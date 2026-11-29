@@ -92,6 +92,12 @@ qualification of the installed exporter, actual event carry and physical gates.
 Actual-owner preparation SHALL follow ADR0267 and retain every existing F0 gate.
 Manufactured-helper qualification SHALL NOT be promoted to owner qualification.
 
+#### Scenario: Complete a separately qualified metadata correction
+
+- **WHEN** the single fresh F18.28 invocation passes all12 previously unstarted changed-seam methods with unchanged18 candidate bytes, independently reviewed complete freeze, actual checkout provenance and post-file/directory-fsync observed return below120s after preparation below600s
+- **THEN** its separate independently audited proof MAY complete artificial F18.26 qualification and populate the reserved0296 consumer result/archive endpoints with exact18 pins and distinct source/saved proof roles; raw pending receipts and the earlier failed0296 evidence SHALL remain unchanged
+- **AND** F18.27 SHALL still require those proof bytes committed plus a fresh actual independent admission under the original strict600s clock before one conditionally authorized native episode; artificial predicates SHALL NOT count as native outcomes or physical qualification
+
 #### Scenario: Preserve a failed startup and correct only its invocation metadata
 
 - **WHEN** the one F18.26 invocation stops in setup before unittest because the parent freeze lacks required recipe-only flag and path-bearing review pin

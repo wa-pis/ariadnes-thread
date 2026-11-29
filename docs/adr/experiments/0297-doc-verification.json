@@ -1,0 +1,56 @@
+{
+  "anchors": 4,
+  "archive_expanded_bytes": 580275,
+  "archive_members": 105,
+  "base_revision": "91b66cfafe9bb589bc7778aed40909cef4ce15c0",
+  "checked_files": {
+    "CURRENT_STATE.md": {
+      "bytes": 2183,
+      "sha256": "9d4910be20e7a19e26102d194b11adbf41ac008891ce8a503cf141bf140275b0"
+    },
+    "docs/adr/0297-qualify-corrected-binding-startup.md": {
+      "bytes": 5841,
+      "sha256": "000c55011f9d9f9a593bd54271f35cbc17839282edb769a632fefea9bceaa1a3"
+    },
+    "docs/adr/README.md": {
+      "bytes": 53571,
+      "sha256": "2226a835fa455fd2914e80fa7bb8b24b494245a537f332e040bff37a5e8c67db"
+    },
+    "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip": {
+      "bytes": 229748,
+      "sha256": "668dca8c952ff4b9cb19bc6ddc5f68c8b1a94965e9a4bcc9dc08fcdb5cdf9d19"
+    },
+    "docs/adr/experiments/0296-native-owner-binding-qualification.json": {
+      "bytes": 5098,
+      "sha256": "e1ad7bf80dc4c5dd787da422233a09278ccbbd65d460a61d7e8fff19936629fe"
+    },
+    "openspec/ROADMAP.md": {
+      "bytes": 101867,
+      "sha256": "95afa12919443e0dc6a9ae3e06a518fbe956c9a017121163d4be71fdbbc5be1f"
+    },
+    "openspec/changes/refine-physical-trajectory/design.md": {
+      "bytes": 644004,
+      "sha256": "213267524840298b7bf588e81e4a380e361c69bf5071ce44851af93209442497"
+    },
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+      "bytes": 197788,
+      "sha256": "930dd6e7df4fe708ed84bada846ffa55fb4d5d4df0e54238e388ff08adee2532"
+    },
+    "openspec/changes/refine-physical-trajectory/tasks.md": {
+      "bytes": 534682,
+      "sha256": "da81968f8c90ffe91f6fe6943ef3829f4e1ad463b30c4c0e99172d66983e2082"
+    }
+  },
+  "corrected_artificial_tests_passed": 12,
+  "local_links": 679,
+  "native_admission": "NOT_ESTABLISHED",
+  "protected_prior_blobs": 1648,
+  "runtime_tests_repeated": false,
+  "schema": "ariadna.f18.freeze-correction-documentary-check.v1",
+  "status": "PASS",
+  "strict_openspec": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Change 'refine-physical-trajectory' is valid\n"
+  }
+}

@@ -1,3 +1,13 @@
+[ADR0297](../../../docs/adr/0297-qualify-corrected-binding-startup.md) completes F18.28 and corrected F18.26 artificial qualification:
+unchanged18candidate bytes, corrected freeze and pinned ROOT/ARTIFICIAL-only shim;
+12methods PASS/0failures/errors. Prep229.973332s<600; one cold/durable0.210328s<120,
+85files273162B/2243logs terminal snapshot, independent source/envelope/saved audit.
+Original0296 startup failure remains immutable and separate; raw pending receipts
+stay pending. Reserved0296qualification proof now published for unchanged cohort.
+Next F18.27 only after committed proof and fresh actual independent strict<600s
+admission;0295choice unconsumed. No native/SPICE/integration/mount occurred;
+physicalF0/strictM3/admissiblepair/99%/mission safety remain open.
+
 [ADR0296](../../../docs/adr/0296-preserve-binding-startup-failure.md) preserves the one F18.26 startup failure: parent freeze omitted
 recipe-only flag/review-pin path; KeyError before tests/candidate imports/identity
 stream. Sourceclosure1179.630590s<1800; external0.163176s<120, exit2/child1,

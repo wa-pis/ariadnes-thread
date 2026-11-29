@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0297 — Qualify corrected binding startup](0297-qualify-corrected-binding-startup.md) —12 artificial methods pass with unchanged18sources; original failure preserved, native admission pending.
+
 - [0296 — Preserve binding startup failure](0296-preserve-binding-startup-failure.md) — zero methods began; immutable failure and bounded fresh metadata-only correction.
 
 - [0295 — Bind one conditional full-owner native test](0295-native-owner-enablement-design.md) — distinct choice, six-file contract and cycle-free proof; native qualification/admission pending.
