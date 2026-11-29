@@ -3,29 +3,30 @@
 Updated: 2026-11-29 (Europe/Samara). Keep under60lines.
 
 ## Current result
-[ADR0295](docs/adr/0295-native-owner-enablement-design.md): F18.25 design/choice
-recorded after “делай дальше”; distinct from consumed0285, NOT actual admission.
-Independent source review identifies six temporary native binding repairs.
-Fixed committed result/archive/source proof avoids self-hash cycles; original
-fixture/run/audit, reusable controls and scientific gates remain unchanged.
-No tests/native calls/SPICE/integration/mount/resource payloads in this stage.
+[ADR0296](docs/adr/0296-preserve-binding-startup-failure.md): F18.26 incomplete.
+Six temporary bindings source-reviewed,18frozen candidates/7unchanged reuse files.
+One artificial invocation FAILED in setup: parent omitted recipe-only flag and
+source_review_pin.path; first KeyError before candidate imports/unittest/identity
+stream. Zero methods/native outcomes/calls/mounts. Sources unchanged.
+Sourceclosure1179.630590s<1800; actual cold/durable0.163176s<120, outer2/child1,
+37files356370B/619logs. Independent saved-failure audit concerns accuracy only.
+[Failure](docs/adr/experiments/0296-native-binding-startup-failure.json).
 
 ## Next and scheduler
-Resume existing ariadna-m3 five-minute standing work within0295 contract.
-F18.26: <=1800s implementation/static, one<=120s focused artificial qualification,
-independent source/saved audit; qualify proof/choice/native branches/clock/caps.
-No native work until qualified bytes committed and fresh actual independent
-admission strict<600s from before all preparation/namespace/mount is observed.
-Then at most one F18.27 original0267 synthetic episode: independent0/1000s,
-8outcomes2arcs, unchanged0.001m/1e-6m/s/1e-9kg and60/45/10/by55/5/65failure caps.
-Pause for new user need or consumed native failure; no automatic native retry.
+ariadna-m3 continues ordinary metadata repair; no user decision needed.
+F18.28: fresh0297 freeze+small pinned ROOT/ARTIFICIAL test-only shim; leave18sources,
+CANDIDATES/native paths/0296failure immutable. <=600s prep/independent review then
+one<=120s cold/durable12not-yet-run-method invocation/2MiB/64KiB. Verify full freeze
+before launch; record actual checkout separately from historical harness BASE.
+Successful native qualification endpoints0296 remain unwritten. No F18.27 until
+corrected committed qualified proof and fresh actual independent<600s admission.
+0295conditional choice unconsumed,0285consumed. No hidden0296retry/native launch.
+Pause for genuine user need or consumed native failure; unchanged scientific gates.
 
 ## Preserved results and physical limits
-[ADR0294](docs/adr/0294-qualify-full-owner-bindings.md):10 artificial methods pass,
-8outcomes2arcs; static1413.733633s, cold/durable1.079061s; independent audit PASS.
-0286oneforward nativeowner only;0285consumed/image detached. Preserve historical
-namespaces/resources/failures;0269cause/countsUNKNOWN;0267reverse independent.
+0294ten artificial methods passed; no unchanged successful campaigns repeated.
+0286oneforward nativeowner only; image detached; preserve all prior evidence.
 Native lifecycle/carry/concurrency/generalABI-FP and physicalclock/force/endpoint
-bounds/F0/strictM3/admissiblepair/99%/mission safety remain open. NoM4–M6/ML/UI.
+bounds/F0/strictM3/admissiblepair/99%/mission safety open. NoM4–M6/ML/UI/newsearch.
 Runtime/tests/CI/deps unchanged; fullsuite/live/Ruff not repeated; strict/docs checked.
 Preserve moon_to_mars.py/main/remotes/history; devonly.

@@ -1,0 +1,147 @@
+{
+  "base_revision": "3570335f6613ad3ee389b2e8954157a16fc82fdd",
+  "checker_correction": "Initial documentary parser tried parsing empty captured harness.stdout.json as JSON; corrected only exact known empty diagnostic allowlist, no candidate/archive/test changes or reruns.",
+  "checker_source": "\"\"\"Check failure accounting and documentation; never rerun qualification.\"\"\"\nfrom pathlib import Path\nfrom urllib.parse import unquote\nimport hashlib,json,re,subprocess,zipfile,os\nR=Path('/Users/agrudin/dev/my/ariadna');P=Path('/private/tmp/ariadna-f18-0296');BASE='3570335f6613ad3ee389b2e8954157a16fc82fdd'\nchanged={'CURRENT_STATE.md','docs/adr/README.md','openspec/ROADMAP.md','openspec/changes/refine-physical-trajectory/tasks.md','openspec/changes/refine-physical-trajectory/design.md','openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md'}\nnew={'docs/adr/0296-preserve-binding-startup-failure.md','docs/adr/experiments/0296-native-binding-startup-failure.json','docs/adr/experiments/0296-native-binding-startup-failure-evidence.zip','docs/adr/experiments/0296-correct-startup-freeze-contract.json'}\nproof='docs/adr/experiments/0296-doc-verification.json'\ndef git(*args):return subprocess.check_output(['git',*args],cwd=R,text=True).strip()\ndef pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\nassert git('rev-parse','HEAD')==BASE and git('branch','--show-current')=='dev'\nassert not git('diff','--cached','--name-only')\nassert set(git('diff','--name-only').splitlines())==changed\nassert set(git('ls-files','--others','--exclude-standard').splitlines())==new\nprotected=0\nfor row in subprocess.check_output(['git','ls-tree','-rz','--full-tree',BASE],cwd=R).split(b'\\0'):\n if not row:continue\n metadata,name=row.split(b'\\t',1);name=name.decode()\n if name in changed:continue\n raw=(R/name).read_bytes();assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\\0'+raw).hexdigest()==metadata.decode().split()[2],name;protected+=1\nresult=json.loads((R/'docs/adr/experiments/0296-native-binding-startup-failure.json').read_bytes());a=result['archive'];archive=R/a['path']\nassert pin(archive.read_bytes())=={k:a[k] for k in ('bytes','sha256')}\nwith zipfile.ZipFile(archive) as z:\n names=z.namelist();assert len(names)==len(set(names))==a['members']==39 and z.testzip() is None\n assert all(not Path(n).is_absolute() and '..' not in Path(n).parts for n in names)\n assert sum(i.file_size for i in z.infolist())==a['expanded_bytes']==367065<2097152\n d={}\n for n in names:\n  if not n.endswith('.json'):continue\n  raw=z.read(n)\n  if not raw:\n   assert n=='harness.stdout.json';continue\n  d[n]=json.loads(raw)\n scope,freeze,review,audit,tool,external=(d[n] for n in ('scope.json','candidate-source-pins.json','candidate-code-review-final.json','startup-failure-evidence-review.json','tool-result.json','external-invocation.json'))\n assert scope['stage']=='F18.26' and scope['base_revision']==BASE\n assert review['status']=='PASS' and not review['findings'] and review['proof_role']=='native-binding-source-review'\n assert review['file_pins']==freeze['files'] and review['candidate_pins']==freeze['candidate_pins']==result['candidate_pins'] and len(freeze['files'])==18\n for path,p in freeze['files'].items():\n  name=str(Path(path).relative_to(P));assert pin(z.read(name))==p==pin(Path(path).read_bytes()),path\n assert pin(z.read('candidate-code-review-final.json'))==freeze['source_review_pin']\n assert 'path' not in freeze['source_review_pin'] and 'recipes_only_before_first_invocation' not in freeze\n assert b\"KeyError: 'recipes_only_before_first_invocation'\" in z.read('harness.stderr.log')\n assert len(z.read('harness.stderr.log'))==external['stderr_bytes']==619 and z.read('harness.stdout.json')==b''\n assert tool['outer_tool_exit_code']==2 and tool['child_exit_code']==external['exit_code']==1\n assert tool['observed_after_external_receipt_fsync_s']==0.16317587532103062<120\n assert external['status']=='PENDING_EXTERNAL_OBSERVATION_FSYNC' and external['stdout'] is None and external['cleanup']['errors']==[]\n assert tool['whole_root']=={'files':37,'structured_bytes':356370,'log_bytes':619}\n assert d['static-closure-observed-return.json']['elapsed_after_static_fsync_s']==1179.6304533751681<1800\n assert d['static-closure-tool-return.json']['observed_after_closure_receipt_fsync_s']==1179.630589667242<1800\n assert audit['status']=='PASS_ACCOUNTED_STARTUP_FAILURE' and audit['success_proof_role_issued'] is False and not audit['findings']\n assert not any(n.startswith('artificial/') for n in names) and 'qualification-result.json' not in names\n assert result['status']=='FAILED_BEFORE_TESTS' and result['artificial_invocations']==1 and result['unittest_methods_started']==0 and not result['new_native_authority']\n with zipfile.ZipFile(R/'docs/adr/experiments/0294-full-owner-binding-qualification-evidence.zip') as old:\n  reuse=d['reuse-pins.json'];assert len(reuse)==7\n  for n,p in reuse.items():assert z.read('candidates/'+n)==old.read('candidates/'+n) and pin(z.read('candidates/'+n))==p\ncorrection=json.loads((R/'docs/adr/experiments/0296-correct-startup-freeze-contract.json').read_bytes())\nassert correction['stage']=='F18.28' and correction['native_candidate_cohort']==result['candidate_pins']\nassert (correction['preparation_s_max'],correction['cold_durable_invocations_max'],correction['cold_durable_s_max'])==(600,1,120)\nassert not(P/'artificial').exists() and not(P/'qualification-result.json').exists()\nassert not Path('/private/tmp/ariadna-f18-full-owner-v1').exists()\nassert not(R/'docs/adr/experiments/0296-native-owner-binding-qualification.json').exists()\nassert not(R/'docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip').exists()\nlinks=anchors=0\nfor name in sorted(changed|{x for x in new if x.endswith('.md')}):\n for dest in re.findall(r'\\[[^\\]]*\\]\\(([^)]+)\\)',(R/name).read_text()):\n  dest=dest.strip('<>')\n  if '://' in dest or dest.startswith(('mailto:','data:')):continue\n  file,_,frag=dest.partition('#');target=((R/name).parent/unquote(file)).resolve() if file else R/name\n  if not target.exists():assert target==R/proof,(name,dest)\n  links+=1\n  if frag and target.suffix=='.md':\n   titles=re.findall(r'^#{1,6}\\s+(.+?)\\s*$',target.read_text(),re.M);slugs={re.sub(r'[^\\w\\- ]','',t.strip().lower().replace('`','')).replace(' ','-') for t in titles}\n   assert unquote(frag) in slugs,(name,dest);anchors+=1\nassert len((R/'CURRENT_STATE.md').read_text().splitlines())<60\ntasks=(R/'openspec/changes/refine-physical-trajectory/tasks.md').read_text()\nassert '- [ ] F18.26 ' in tasks and '- [ ] F18.27 ' in tasks and '- [ ] F18.28 ' in tasks\nsubprocess.run(['git','diff','--check'],cwd=R,check=True)\nv=subprocess.run(['openspec','validate','refine-physical-trajectory','--strict'],cwd=R,capture_output=True,text=True,timeout=60);assert v.returncode==0,v.stdout+v.stderr\nout={'schema':'ariadna.f18.native-binding-failure-documentary-check.v1','status':'PASS','base_revision':BASE,'protected_prior_blobs':protected,'local_links':links,'anchors':anchors,'archive_members':len(names),'archive_expanded_bytes':a['expanded_bytes'],'strict_openspec':{'exit_code':v.returncode,'stdout':v.stdout,'stderr':v.stderr},'checked_files':{n:pin((R/n).read_bytes()) for n in sorted(changed|new)},'experiment_status':'FAILED_BEFORE_TESTS','unittest_methods_started':0,'native_admission':'NOT_ESTABLISHED','runtime_tests_repeated':False}\nwith Path('/private/tmp/ariadna-f18-0296-doc-checks.json').open('x') as f:json.dump(out,f,indent=2,sort_keys=True);f.write('\\n');f.flush();os.fsync(f.fileno())\nprint(json.dumps({k:v for k,v in out.items() if k!='checked_files'}))\n",
+  "checks": {
+    "anchors": 4,
+    "archive_expanded_bytes": 367065,
+    "archive_members": 39,
+    "base_revision": "3570335f6613ad3ee389b2e8954157a16fc82fdd",
+    "checked_files": {
+      "CURRENT_STATE.md": {
+        "bytes": 1988,
+        "sha256": "c86498dbbe6705e77aba1496a77b59349202e18038f1aaa9aa03f8e47a199117"
+      },
+      "docs/adr/0296-preserve-binding-startup-failure.md": {
+        "bytes": 5755,
+        "sha256": "2d07663f5e315f02e829d290ee66f6448377275a25f19925813d9bf28b6552b2"
+      },
+      "docs/adr/README.md": {
+        "bytes": 53371,
+        "sha256": "21ed64b5695c01cc7cadc9b9c0661f4b53f60f633125f66c5281b0e603223336"
+      },
+      "docs/adr/experiments/0296-correct-startup-freeze-contract.json": {
+        "bytes": 5545,
+        "sha256": "2427a8d9be20237aa5e40ae69449795ae717562dd26616228d8c0f212b63cd94"
+      },
+      "docs/adr/experiments/0296-native-binding-startup-failure-evidence.zip": {
+        "bytes": 119329,
+        "sha256": "8a312a679b4d9b903039690708e6aea570cc7507ce452209b5c544a6c9912bdb"
+      },
+      "docs/adr/experiments/0296-native-binding-startup-failure.json": {
+        "bytes": 5177,
+        "sha256": "e3f0a4b60edc9841f6ef2c7de4d76b6162827d33967486579816e2b5906942fb"
+      },
+      "openspec/ROADMAP.md": {
+        "bytes": 101097,
+        "sha256": "d9fef3759622cf528d4295f52df3bc687c41253afb8c573849cc7f231683ae87"
+      },
+      "openspec/changes/refine-physical-trajectory/design.md": {
+        "bytes": 643228,
+        "sha256": "cd44eebc64cb898b5f0958cc81d37257e95c7595fa5e509cfdfaefc48cd01f9d"
+      },
+      "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+        "bytes": 196857,
+        "sha256": "48a3374c8af4135a10e8fc573a6704c17af0f0c544e6368cbd0385d688b29581"
+      },
+      "openspec/changes/refine-physical-trajectory/tasks.md": {
+        "bytes": 534481,
+        "sha256": "f624df00f1635e6c29c437568b5c5bee0ba3e1d30ae177b6a0f4b71b5251b186"
+      }
+    },
+    "experiment_status": "FAILED_BEFORE_TESTS",
+    "local_links": 674,
+    "native_admission": "NOT_ESTABLISHED",
+    "protected_prior_blobs": 1643,
+    "runtime_tests_repeated": false,
+    "schema": "ariadna.f18.native-binding-failure-documentary-check.v1",
+    "status": "PASS",
+    "strict_openspec": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    },
+    "unittest_methods_started": 0
+  },
+  "experiment_status": "FAILED_BEFORE_TESTS",
+  "independent_final_documentary_review": {
+    "checked_utc": "2026-11-29T19:04:18.705943+00:00",
+    "documentary_checker_correction": "Parent first attempted to parse authentic zero-byte harness.stdout.json as JSON. Only the exact known empty-diagnostic allowlist was corrected; candidates/archive/tests were unchanged. This is a documentary checker correction, not a second experimental failure or qualification attempt.",
+    "facts_checked": [
+      "F18.26 remains incomplete: one consumed startup invocation failed before unittest/candidate module loads/known executable stream; twelve methods did not begin, no native outcomes/arcs/worker calls or scientific resource/mount work.",
+      "Exact18 reviewed/frozen candidate identities and seven reused files are preserved. Source PASS and failure-accounting PASS are not successful qualification or native admission.",
+      "Published actual external observation0.16317587532103062s<120 and static1179.630589667242s<1800 match saved records; pending disk observations are distinguished. Terminal37files356370B includes619B stderr, with later failure/publication evidence separately accounted.",
+      "Archive39 unique members,367065 expandedB/119329 compressedB, correct hash; selected original freeze/source/failure reviews/stdout/stderr/normalized tool return are byte-identical. Empty unittest stdout is an authentic retained diagnostic, not valid JSON.",
+      "F18.28 accepts a fresh0297 metadata-only shim and exact envelope validation with same18 candidates/CANDIDATES/native paths. Preparation<=600s and one new<=120s cold/durable artificial invocation under2MiB/64KiB remain bounded; actual checkout revision is recorded separately from historical embedded BASE.",
+      "Successful reserved0296 qualification result/archive endpoints remain absent; F18.27 is unchecked and conditional on corrected committed qualification and fresh actual independent admission. No native retry, scientific gate change, physicalF0/M3/99-percent or mission claim is authorized by these docs.",
+      "Current short state and added ADR/OpenSpec/task sections agree with accepted failure evidence; existing task/history text is preserved by the parent protected-blob/diff checks."
+    ],
+    "findings": [],
+    "intentional_pending_link": "docs/adr/experiments/0296-doc-verification.json will be created from this final review before commit.",
+    "parent_check_pin": {
+      "bytes": 2306,
+      "sha256": "4668a79fea8d4de849bfb6ba075d888b29d85a862eb1a6e6f93d7bd1cf8ed539"
+    },
+    "parent_checks_relied_on": {
+      "anchors": 4,
+      "local_links": 674,
+      "protected_prior_blobs": 1643,
+      "strict_openspec_exit": 0
+    },
+    "reviewed_files": {
+      "CURRENT_STATE.md": {
+        "bytes": 1988,
+        "sha256": "c86498dbbe6705e77aba1496a77b59349202e18038f1aaa9aa03f8e47a199117"
+      },
+      "docs/adr/0296-preserve-binding-startup-failure.md": {
+        "bytes": 5755,
+        "sha256": "2d07663f5e315f02e829d290ee66f6448377275a25f19925813d9bf28b6552b2"
+      },
+      "docs/adr/README.md": {
+        "bytes": 53371,
+        "sha256": "21ed64b5695c01cc7cadc9b9c0661f4b53f60f633125f66c5281b0e603223336"
+      },
+      "docs/adr/experiments/0296-correct-startup-freeze-contract.json": {
+        "bytes": 5545,
+        "sha256": "2427a8d9be20237aa5e40ae69449795ae717562dd26616228d8c0f212b63cd94"
+      },
+      "docs/adr/experiments/0296-native-binding-startup-failure-evidence.zip": {
+        "bytes": 119329,
+        "sha256": "8a312a679b4d9b903039690708e6aea570cc7507ce452209b5c544a6c9912bdb"
+      },
+      "docs/adr/experiments/0296-native-binding-startup-failure.json": {
+        "bytes": 5177,
+        "sha256": "e3f0a4b60edc9841f6ef2c7de4d76b6162827d33967486579816e2b5906942fb"
+      },
+      "openspec/ROADMAP.md": {
+        "bytes": 101097,
+        "sha256": "d9fef3759622cf528d4295f52df3bc687c41253afb8c573849cc7f231683ae87"
+      },
+      "openspec/changes/refine-physical-trajectory/design.md": {
+        "bytes": 643228,
+        "sha256": "cd44eebc64cb898b5f0958cc81d37257e95c7595fa5e509cfdfaefc48cd01f9d"
+      },
+      "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+        "bytes": 196857,
+        "sha256": "48a3374c8af4135a10e8fc573a6704c17af0f0c544e6368cbd0385d688b29581"
+      },
+      "openspec/changes/refine-physical-trajectory/tasks.md": {
+        "bytes": 534481,
+        "sha256": "f624df00f1635e6c29c437568b5c5bee0ba3e1d30ae177b6a0f4b71b5251b186"
+      }
+    },
+    "runtime_work_performed_by_reviewer": false,
+    "saved_failure_review_pin": {
+      "bytes": 10125,
+      "sha256": "9016fe3f061241308db2ac6cb673f17c631aa801178433c9b0fe4142d59e4277"
+    },
+    "schema": "ariadna.f18.native-binding-startup-failure-documentary-independent-review.v1",
+    "scope": "Final documentary consistency only: current ten publication files, new ADR/corrective contract/result and selected immutable archive evidence; no runtime tests, helper imports, source campaign, native/scientific work, mount or resource access.",
+    "status": "PASS"
+  },
+  "native_admission": "NOT_ESTABLISHED",
+  "runtime_tests_ci_dependencies_changed": false,
+  "schema": "ariadna.f18.native-binding-startup-failure-final-verification.v1",
+  "status": "PASS_DOCUMENTARY_FAILURE_ACCOUNTING_ONLY",
+  "successful_qualification_proof_issued": false
+}

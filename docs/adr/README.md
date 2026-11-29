@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0296 — Preserve binding startup failure](0296-preserve-binding-startup-failure.md) — zero methods began; immutable failure and bounded fresh metadata-only correction.
+
 - [0295 — Bind one conditional full-owner native test](0295-native-owner-enablement-design.md) — distinct choice, six-file contract and cycle-free proof; native qualification/admission pending.
 
 - [0294 — Qualify temporary full-owner bindings](0294-qualify-full-owner-bindings.md) — ten artificial methods and independent saved audit pass; native choice/material deferred.

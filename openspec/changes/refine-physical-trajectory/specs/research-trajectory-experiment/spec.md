@@ -92,6 +92,13 @@ qualification of the installed exporter, actual event carry and physical gates.
 Actual-owner preparation SHALL follow ADR0267 and retain every existing F0 gate.
 Manufactured-helper qualification SHALL NOT be promoted to owner qualification.
 
+#### Scenario: Preserve a failed startup and correct only its invocation metadata
+
+- **WHEN** the one F18.26 invocation stops in setup before unittest because the parent freeze lacks required recipe-only flag and path-bearing review pin
+- **THEN** all18 frozen sources and the failed invocation SHALL remain immutable; F18.26 SHALL remain incomplete and no successful native qualification proof/admission SHALL be inferred from source review or failure-audit PASS
+- **AND** F18.28 MAY use fresh0297 metadata and a separately reviewed/frozen test-only ROOT/ARTIFICIAL shim with unchanged CANDIDATES/native paths/18source bytes, <=600s preparation and one<=120s cold/durable artificial invocation under2MiB/64KiB; the complete invocation envelope SHALL be checked before child launch and actual launch checkout SHALL be recorded separately from historical embedded BASE
+- **AND** any successful corrected proof SHALL explicitly preserve/link both episodes without rewriting failed0296 or claiming its tests ran; committed qualified proof and fresh actual independent admission SHALL still be required before F18.27, with every scientific/time/byte/counter gate unchanged
+
 #### Scenario: Qualify native bindings before consuming a distinct conditional choice
 
 - **WHEN** F18.25 records the user's2026-11-29 distinct conditional choice and independently reviews the exact six-file native-enabling contract within600s/2MiB

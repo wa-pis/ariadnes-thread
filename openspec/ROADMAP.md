@@ -1,3 +1,13 @@
+[ADR0296](../docs/adr/0296-preserve-binding-startup-failure.md) preserves the one F18.26 startup failure: parent freeze omitted
+recipe-only flag/review-pin path; KeyError before tests/candidate imports/identity
+stream. Sourceclosure1179.630590s<1800; external0.163176s<120, exit2/child1,
+37files356370B/619logs. All18sources unchanged, no actual native work/admission.
+F18.26 stays incomplete. Next F18.28 fixes only metadata in fresh0297 with pinned
+test-only ROOT/ARTIFICIAL shim, same18sources/12not-yet-run methods, <=600s prep/
+independent review + one<=120s cold/durable/2MiB/64KiB. Preserve failure; no0296retry.
+Reserved successful proof endpoints unwritten; F18.27 forbidden until qualified
+committed proof/fresh actual admission. Routine repair needs no new user choice.
+
 [ADR0295](../docs/adr/0295-native-owner-enablement-design.md) records F18.25 design and the user's2026-11-29 “делай дальше”
 as a distinct conditional choice for one original full-owner native test. Native
 admission/execution are NOT established. Six temporary binding repairs, unchanged
