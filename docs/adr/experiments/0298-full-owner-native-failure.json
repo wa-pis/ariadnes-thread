@@ -1,0 +1,175 @@
+{
+  "analytic_arcs_checked": "UNKNOWN",
+  "archive": {
+    "bytes": 90094,
+    "expanded_bytes": 228674,
+    "members": 47,
+    "path": "docs/adr/experiments/0298-full-owner-native-failure-evidence.zip",
+    "sha256": "b2ef0a35ea20b86700ccfed0ffef3e1539fc7d29acb1c01ba3b9dd06f37a7b7c"
+  },
+  "automation_id": "ariadna-m3",
+  "automation_status": "PAUSED",
+  "base_revision": "0464da7fb88c5cdb8f035c9579a03f81164c31e1",
+  "candidate_pins": {
+    "candidates/controls/admission.py": {
+      "bytes": 21106,
+      "sha256": "1953159497565ba5b770c2df6c15b70578aa43b2a5e1345537a1ae3c92ec1b5b"
+    },
+    "candidates/controls/call-once.py": {
+      "bytes": 3846,
+      "sha256": "b984a4c427f144dea536e707f75aa3bbdde942d3d9ee43fb00d8c4b49d8dbf11"
+    },
+    "candidates/controls/check-preservation.py": {
+      "bytes": 1402,
+      "sha256": "696ad7bad84c5d44e77bd7b35eaa004e92eba0b8bd853bd886353114a2fb5b53"
+    },
+    "candidates/controls/launch-once.py": {
+      "bytes": 6821,
+      "sha256": "57e95d12f572c23e8e39c644998f0490818555d3862a8595c8049977974dde01"
+    },
+    "candidates/controls/native-entry.py": {
+      "bytes": 7870,
+      "sha256": "bfba205275a3c58747ab7b0bb67e71305d2d8b70c2dbbd6594788f57b15a58f8"
+    },
+    "candidates/controls/native.sandbox": {
+      "bytes": 249,
+      "sha256": "b0676b66eb7c524f918164e9022a73f750994c2b6549f26a35da18c9f55c79bb"
+    },
+    "candidates/controls/run-once.py": {
+      "bytes": 5136,
+      "sha256": "44684e13d7b5cee2457c321bc7da3465fcbca37df3a181424fdb79c8a281c4c9"
+    },
+    "candidates/controls/supervisor-adapter.py": {
+      "bytes": 18174,
+      "sha256": "38778b4e391cc04fc0be28c5c37d02d6264e2387fa3bf8b2f91e101138f97f16"
+    },
+    "candidates/decision-template.json": {
+      "bytes": 1584,
+      "sha256": "62e545979e7c086ecb3eb33e1606506d921061d3e0db09158cd793cbcbbc1cea"
+    },
+    "candidates/dispatch-once.py": {
+      "bytes": 15645,
+      "sha256": "9f967fc281a696e038217326b9a98fbec9c641effddc7fbca20a8b08e2cee17e"
+    },
+    "candidates/harness-fixtures.py": {
+      "bytes": 8415,
+      "sha256": "32256724a9a18fd0d0f843c9845ec2a10e029c9ed2ba2d1aaf4b1f79d6019b46"
+    },
+    "candidates/operators/invoke-once.py": {
+      "bytes": 28051,
+      "sha256": "126842357394dd155103ab41042e107b410bd0cc0de6b0f4d7cc1b7cb8353d0d"
+    },
+    "candidates/operators/operator-pins.json": {
+      "bytes": 837,
+      "sha256": "ced14aa8399214a609e550c10de76bd5992a0b911d5559e599f3af92c155ae85"
+    },
+    "candidates/operators/prepare-actual.py": {
+      "bytes": 40926,
+      "sha256": "8d7f886d0ebd31dc578bb675001b2f0311943428beca548950e8312e76aefe68"
+    },
+    "candidates/operators/review-actual.py": {
+      "bytes": 26791,
+      "sha256": "b247e6b7f23e6037c2a6cc1edcade1580006688ffc7bd9e8a0027fa850e95e8b"
+    },
+    "candidates/operators/test-operator-wiring.py": {
+      "bytes": 39405,
+      "sha256": "27b4ffd89e7b8ad6cc657aa92c9ba557d743889352cf4d3a538c57ea59ce9cdb"
+    },
+    "candidates/profile-template.json": {
+      "bytes": 37240,
+      "sha256": "4da1f72ae22e578a90affb3e9e7b237be003467f591cc78b02b89b7d067e353e"
+    },
+    "candidates/runtime-contract.json": {
+      "bytes": 29690,
+      "sha256": "843a5a76f6c0ad4f01759960e4e2d8db8d14876367613fa38758c4c364cc9505"
+    }
+  },
+  "choice_pin": {
+    "bytes": 2615,
+    "sha256": "d7cde4cdd89bf3e0ccaa185535b9399f739dba7d16c022c3b6a846c52e22cd95"
+  },
+  "cleanup": {
+    "errors": [],
+    "groups": [
+      91326
+    ],
+    "postpacket": true,
+    "remaining_groups": [],
+    "status": "PASS"
+  },
+  "conditional_choice_0295_consumed": true,
+  "date": "2026-11-29",
+  "detach": {
+    "postpacket": true,
+    "status": "PASS",
+    "unmounted": true
+  },
+  "earliest_retained_failure": "RunError: streamed log byte cap",
+  "failed_launch_after_receipt_fsync_s": 1.251197417266667,
+  "forensic_preparation_at_packet_start_s": 142.6668079579249,
+  "independent_failure_review_pin": {
+    "bytes": 10532,
+    "sha256": "435f621682eb8edd0163964ef56519b4a69688049d1f4424c5108821110beb90"
+  },
+  "independent_numerical_audit_observed": false,
+  "native_factory_calls": "UNKNOWN",
+  "native_inner_callbacks": "UNKNOWN",
+  "native_operator_invocations": 1,
+  "native_outcomes_checked": "UNKNOWN",
+  "next_requires_user_decision": "Saved-data/source-only investigation of the launch failure; no native retry, new experiment, SPICE query or integration is authorized by this failure record.",
+  "operational_preservation": {
+    "baseline_file_sha256": "4325cbeddd8d05604fc95b46520520f0a001c3a7af716bec2b58897bcc94cc56",
+    "checked_utc": "2026-11-29T19:26:30.096331+00:00",
+    "differences": [],
+    "elapsed_s": 15.503658624831587,
+    "manifest_equal": true,
+    "paths_compared": 71459,
+    "phase": "after",
+    "prefix": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav",
+    "regular_bytes": 1646916124,
+    "schema": "ariadna.f18.operational-preservation.v1",
+    "status": "passed"
+  },
+  "original_preflight_at_packet_start_s": 106.87880179192871,
+  "original_preflight_started_s": 3991270.955561041,
+  "physical_validation": "NOT_ESTABLISHED",
+  "postpins": {
+    "counts": {
+      "control_pins": 8,
+      "ledger_pins": 25,
+      "native_pins": 10,
+      "source_pins": 53
+    },
+    "postpacket": true,
+    "read_only": {
+      "capacity_bytes": 8380178432,
+      "image": "/private/tmp/ariadna-f17-0263/scratch.sparseimage",
+      "mount": "/private/tmp/ariadna-f17-0263/volume",
+      "read_only": true
+    },
+    "resources": 11,
+    "status": "PASS"
+  },
+  "producer_stderr_retained_bytes": 0,
+  "producer_stdout_bytes": 0,
+  "qualification_archive": {
+    "bytes": 229748,
+    "path": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+    "sha256": "668dca8c952ff4b9cb19bc6ddc5f68c8b1a94965e9a4bcc9dc08fcdb5cdf9d19"
+  },
+  "qualification_result_pin": {
+    "bytes": 5098,
+    "sha256": "e1ad7bf80dc4c5dd787da422233a09278ccbbd65d460a61d7e8fff19936629fe"
+  },
+  "raw_rejected_stream_bytes": "UNKNOWN",
+  "retry_authorized": false,
+  "runtime_tests_ci_dependencies_changed": false,
+  "schema": "ariadna.f18.full-owner-native-failure.v1",
+  "stage": "F18.27",
+  "status": "FAILED_CONSUMED_NATIVE_EPISODE",
+  "successful_native_packet_observed": false,
+  "timezone": "Europe/Samara",
+  "upper_operator_failure": [
+    "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  ]
+}

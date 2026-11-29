@@ -1,3 +1,13 @@
+[ADR0298](../docs/adr/0298-preserve-full-owner-native-failure.md) preserves the one consumed F18.27 failure. Actual prepare/
+independent review/admission passed; packet start original106.878802s/forensic
+142.666808s<600. Earliest retained failure: RunError: streamed log byte cap;
+producer/stdout+retainedstderr empty, upper JSONDecodeError secondary. No completed
+packet/numerical audit; inner native counts UNKNOWN, not0. Known-group cleanup,
+postpins/11resources/RO/detach/71459path preservation PASS. Original0295 choice
+CONSUMED, no retry. Independent saved-failure accounting only; F18.27 incomplete.
+Automation ariadna-m3 PAUSED pending user's saved-data/source investigation choice.
+All prior/artificial evidence and scientific gates preserved; physicalF0/M3 open.
+
 [ADR0297](../docs/adr/0297-qualify-corrected-binding-startup.md) completes F18.28 and corrected F18.26 artificial qualification:
 unchanged18candidate bytes, corrected freeze and pinned ROOT/ARTIFICIAL-only shim;
 12methods PASS/0failures/errors. Prep229.973332s<600; one cold/durable0.210328s<120,

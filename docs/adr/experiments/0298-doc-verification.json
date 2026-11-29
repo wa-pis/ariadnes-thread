@@ -1,0 +1,57 @@
+{
+  "anchors": 4,
+  "archive_expanded_bytes": 228674,
+  "archive_members": 47,
+  "automation_status": "PAUSED",
+  "base_revision": "0464da7fb88c5cdb8f035c9579a03f81164c31e1",
+  "checked_files": {
+    "CURRENT_STATE.md": {
+      "bytes": 2090,
+      "sha256": "eea2aa140d113d79467401eda924f1e9f45f1f5857812c258a3f45014d8427f8"
+    },
+    "docs/adr/0298-preserve-full-owner-native-failure.md": {
+      "bytes": 5135,
+      "sha256": "9b1d264a3d1ad926ee810328f325f20d054160e4c5dc7d3db8d6925dc23380c4"
+    },
+    "docs/adr/README.md": {
+      "bytes": 53748,
+      "sha256": "c682b98bcec7988c419b375aa3b1c315e931040a3e144f399062ba29ab799f65"
+    },
+    "docs/adr/experiments/0298-full-owner-native-failure-evidence.zip": {
+      "bytes": 90094,
+      "sha256": "b2ef0a35ea20b86700ccfed0ffef3e1539fc7d29acb1c01ba3b9dd06f37a7b7c"
+    },
+    "docs/adr/experiments/0298-full-owner-native-failure.json": {
+      "bytes": 6349,
+      "sha256": "598e9caa17d2561de46306ef6677b9f10005502283731ea0be16be8925ca9226"
+    },
+    "openspec/ROADMAP.md": {
+      "bytes": 102641,
+      "sha256": "b41c489acc25023ecad7e1f104f8efb9e3230cab94123833e1be28b86a015f3b"
+    },
+    "openspec/changes/refine-physical-trajectory/design.md": {
+      "bytes": 644784,
+      "sha256": "3050723d31e4532fa318473ecbd2e99d495e345f0397437627308f5e8aec6a64"
+    },
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+      "bytes": 198661,
+      "sha256": "b305f646e85c3494d1a51e534c52d8beae33122d637145d1a9e6a02bc48eaa31"
+    },
+    "openspec/changes/refine-physical-trajectory/tasks.md": {
+      "bytes": 535355,
+      "sha256": "2c35e62fd1c8066978e3ad03802726bec146693d2baaa134eeba1e9191f6a14e"
+    }
+  },
+  "local_links": 680,
+  "native_counters": "UNKNOWN",
+  "native_experiment_status": "FAILED_CONSUMED_NATIVE_EPISODE",
+  "protected_prior_blobs": 1652,
+  "runtime_tests_repeated": false,
+  "schema": "ariadna.f18.native-failure-documentary-check.v1",
+  "status": "PASS",
+  "strict_openspec": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Change 'refine-physical-trajectory' is valid\n"
+  }
+}

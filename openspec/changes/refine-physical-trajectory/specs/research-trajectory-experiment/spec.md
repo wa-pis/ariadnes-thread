@@ -92,6 +92,12 @@ qualification of the installed exporter, actual event carry and physical gates.
 Actual-owner preparation SHALL follow ADR0267 and retain every existing F0 gate.
 Manufactured-helper qualification SHALL NOT be promoted to owner qualification.
 
+#### Scenario: Preserve a consumed native launch failure without inferred numerical results
+
+- **WHEN** the one conditionally admitted F18.27 episode records consumed-before-native-entry and a log-cap refusal but leaves producer output empty and no independent numerical audit
+- **THEN** F18.27 SHALL remain incomplete; absent inner call/callback/outcome/arc counters SHALL remain UNKNOWN, a secondary empty-JSON parse error SHALL NOT be substituted for the earliest retained failure, and passing admission/cleanup SHALL NOT count as native or physical success
+- **AND** original evidence and gates SHALL remain immutable, no retry or cap change SHALL occur, exact automation ariadna-m3 SHALL be PAUSED and the user SHALL receive the required next bounded investigation decision after failure evidence, preservation, links, strict validation and commit/push are completed
+
 #### Scenario: Complete a separately qualified metadata correction
 
 - **WHEN** the single fresh F18.28 invocation passes all12 previously unstarted changed-seam methods with unchanged18 candidate bytes, independently reviewed complete freeze, actual checkout provenance and post-file/directory-fsync observed return below120s after preparation below600s
