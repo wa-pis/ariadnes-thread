@@ -1,0 +1,180 @@
+{
+  "base_revision": "6595c345883d3e31ba0848eb48afb92deaf7e609",
+  "checker_source": "\"\"\"Offline documentary invariants only; no runtime tests or native access.\"\"\"\nfrom pathlib import Path\nfrom urllib.parse import unquote\nimport hashlib,json,re,subprocess,zipfile,os\nR=Path('/Users/agrudin/dev/my/ariadna');P=Path('/private/tmp/ariadna-f18-0295');BASE='6595c345883d3e31ba0848eb48afb92deaf7e609'\nchanged={'CURRENT_STATE.md','docs/adr/README.md','openspec/ROADMAP.md','openspec/changes/refine-physical-trajectory/tasks.md','openspec/changes/refine-physical-trajectory/design.md','openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md'}\nnew={'docs/adr/0295-native-owner-enablement-design.md','docs/adr/experiments/0295-full-owner-user-choice.json','docs/adr/experiments/0295-native-owner-enablement-contract.json','docs/adr/experiments/0295-native-owner-enablement-contract-result.json','docs/adr/experiments/0295-native-owner-enablement-contract-evidence.zip'}\nproof='docs/adr/experiments/0295-doc-verification.json'\ndef git(*args):return subprocess.check_output(['git',*args],cwd=R,text=True).strip()\ndef pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\nassert git('rev-parse','HEAD')==BASE and git('branch','--show-current')=='dev'\nassert not git('diff','--cached','--name-only')\nassert set(git('diff','--name-only').splitlines())==changed\nassert set(git('ls-files','--others','--exclude-standard').splitlines())==new\nprotected=0\nfor row in subprocess.check_output(['git','ls-tree','-rz','--full-tree',BASE],cwd=R).split(b'\\0'):\n if not row:continue\n metadata,name=row.split(b'\\t',1);name=name.decode()\n if name in changed:continue\n raw=(R/name).read_bytes()\n assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\\0'+raw).hexdigest()==metadata.decode().split()[2],name\n protected+=1\nresult=json.loads((R/'docs/adr/experiments/0295-native-owner-enablement-contract-result.json').read_bytes());a=result['archive'];archive=R/'docs/adr/experiments'/a['name']\nassert pin(archive.read_bytes())=={k:a[k] for k in ('bytes','sha256')}\nwith zipfile.ZipFile(archive) as z:\n names=z.namelist();assert len(names)==len(set(names))==a['members'] and z.testzip() is None\n assert all(not Path(n).is_absolute() and '..' not in Path(n).parts for n in names)\n assert sum(i.file_size for i in z.infolist())==a['expanded_bytes']<=2097152\n d={n:json.loads(z.read(n)) for n in names if n.endswith('.json')}\n c,q,review,closure=(d[n] for n in ('native-binding-contract.json','user-choice.json','contract-independent-review.json','source-closure-observed.json'))\n assert c['base_revision']==result['base_revision']==BASE and c['stage']=='F18.25' and result['status']=='PASS_DESIGN_ONLY'\n assert len(c['changed_files'])==6 and len(c['unchanged_files'])==7\n assert c['native_material_binding']['result_path']==q['native_binding_result_path']=='docs/adr/experiments/0296-native-owner-binding-qualification.json'\n assert q['user_reply']=='\u0434\u0435\u043b\u0430\u0439 \u0434\u0430\u043b\u044c\u0448\u0435' and q['date']=='2026-11-29' and q['stage']=='F18.27'\n assert q['execution_status']=='NOT_STARTED' and not q['automatic_retry_authorized']\n assert c['choice_pin']==pin(z.read('user-choice.json'))==result['choice_pin']\n assert pin(z.read('native-binding-contract.json'))==result['contract_pin']\n assert review['status']=='PASS' and not review['findings']\n for path,p in review['file_pins'].items():assert pin(z.read(Path(path).name))==p\n assert closure['elapsed_after_fsync_s']==432.457960375119<600\n tool=d['source-closure-tool-return.json'];assert tool['exit_code']==0 and tool['observed_receipt_after_fsync_s']==432.4581656670198<600\n for name,p in closure['pins'].items():assert pin(z.read(name))==p,name\n assert sum(p['bytes'] for p in closure['pins'].values())==182154\n for name,target in [('user-choice.json','0295-full-owner-user-choice.json'),('native-binding-contract.json','0295-native-owner-enablement-contract.json')]:assert z.read(name)==(R/'docs/adr/experiments'/target).read_bytes()\n for key in ('native_calls','tests_run','mounts','resource_payload_reads'):assert result[key]==0\n assert not result['runtime_tests_ci_dependencies_changed'] and not result['unchanged_full_suite_repeated']\n # Retained originals are selected byte-for-byte from the known ancestor, never loaded.\n ancestor=R/c['ancestor_archive']['path'];assert pin(ancestor.read_bytes())=={k:c['ancestor_archive'][k] for k in ('bytes','sha256')}\n with zipfile.ZipFile(ancestor) as old:\n  for n in names:\n   if n.startswith('inputs/') and n not in ('inputs/readiness-source-review.json',):assert z.read(n)==old.read(n[len('inputs/'):]),n\nlinks=anchors=0\nfor name in sorted(changed|{x for x in new if x.endswith('.md')}):\n for dest in re.findall(r'\\[[^\\]]*\\]\\(([^)]+)\\)',(R/name).read_text()):\n  dest=dest.strip('<>')\n  if '://' in dest or dest.startswith(('mailto:','data:')):continue\n  file,_,frag=dest.partition('#');target=((R/name).parent/unquote(file)).resolve() if file else R/name\n  if not target.exists():assert target==R/proof,(name,dest)\n  links+=1\n  if frag and target.suffix=='.md':\n   titles=re.findall(r'^#{1,6}\\s+(.+?)\\s*$',target.read_text(),re.M)\n   slugs={re.sub(r'[^\\w\\- ]','',t.strip().lower().replace('`','')).replace(' ','-') for t in titles}\n   assert unquote(frag) in slugs,(name,dest);anchors+=1\nassert len((R/'CURRENT_STATE.md').read_text().splitlines())<60\nassert '- [x] F18.25 ' in (R/'openspec/changes/refine-physical-trajectory/tasks.md').read_text()\nassert all('- [ ] '+s+' ' in (R/'openspec/changes/refine-physical-trajectory/tasks.md').read_text() for s in ('F18.26','F18.27'))\nsubprocess.run(['git','diff','--check'],cwd=R,check=True)\nv=subprocess.run(['openspec','validate','refine-physical-trajectory','--strict'],cwd=R,capture_output=True,text=True,timeout=60)\nassert v.returncode==0,v.stdout+v.stderr\nout={'schema':'ariadna.f18.native-enablement-design-documentary-check.v1','status':'PASS','base_revision':BASE,'protected_prior_blobs':protected,'local_links':links,'anchors':anchors,'archive_members':len(names),'archive_expanded_bytes':a['expanded_bytes'],'strict_openspec':{'exit_code':v.returncode,'stdout':v.stdout,'stderr':v.stderr},'checked_files':{name:pin((R/name).read_bytes()) for name in sorted(changed|new)},'unchanged_full_suite_repeated':False,'native_admission':'NOT_ESTABLISHED','tests_native_resources':0}\nwith (P/'doc-checks-final.json').open('x') as f:json.dump(out,f,indent=2,sort_keys=True);f.write('\\n');f.flush();os.fsync(f.fileno())\nprint(json.dumps({k:v for k,v in out.items() if k!='checked_files'}))\n",
+  "checks": {
+    "anchors": 4,
+    "archive_expanded_bytes": 184841,
+    "archive_members": 16,
+    "base_revision": "6595c345883d3e31ba0848eb48afb92deaf7e609",
+    "checked_files": {
+      "CURRENT_STATE.md": {
+        "bytes": 1908,
+        "sha256": "ad278f70e68f47a9f4a0064db554a249b166b65ec87b7e46d21792cc2557c244"
+      },
+      "docs/adr/0295-native-owner-enablement-design.md": {
+        "bytes": 6175,
+        "sha256": "b67dbe242c101f8c836e02ad8c4506183b90205239d0a74ecbc85a4e9cc731ff"
+      },
+      "docs/adr/README.md": {
+        "bytes": 53196,
+        "sha256": "ab6c485cfe6689bcdf3829efbe6f7ce6852f65c10b70b1cd40b3c703aa0cfb8e"
+      },
+      "docs/adr/experiments/0295-full-owner-user-choice.json": {
+        "bytes": 2615,
+        "sha256": "d7cde4cdd89bf3e0ccaa185535b9399f739dba7d16c022c3b6a846c52e22cd95"
+      },
+      "docs/adr/experiments/0295-native-owner-enablement-contract-evidence.zip": {
+        "bytes": 65758,
+        "sha256": "a837eeda9ac7c704d15e10ec100bb36ba246287ede1ee5fed877a06f4733d0e5"
+      },
+      "docs/adr/experiments/0295-native-owner-enablement-contract-result.json": {
+        "bytes": 4069,
+        "sha256": "ab7cfbb68ca9588be31b2f59c256fb55d2405b8fe017ed1ae690f73c693c0eb7"
+      },
+      "docs/adr/experiments/0295-native-owner-enablement-contract.json": {
+        "bytes": 8086,
+        "sha256": "59d8af83b09ff443febc53af270c4a313e4264e4102cec2d3637e7f9fe12e1a4"
+      },
+      "openspec/ROADMAP.md": {
+        "bytes": 100315,
+        "sha256": "3e96fc607521eea23264f0f4ad57950a080dd2dc7d4c0fa1899ceb5f1b08e3d2"
+      },
+      "openspec/changes/refine-physical-trajectory/design.md": {
+        "bytes": 642440,
+        "sha256": "c182c0ed8598fe1ee2ca7d83f51554a034716110108c1a3a47fa91236b426444"
+      },
+      "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+        "bytes": 195687,
+        "sha256": "17a802223add940754a1de5860b5e3929bd537812fec77b31fc26cc5e409908c"
+      },
+      "openspec/changes/refine-physical-trajectory/tasks.md": {
+        "bytes": 533290,
+        "sha256": "98a6a19a14191ab25b81a4487766f0aacbb2ce71df9ca99e9c51ebd6b5a855d5"
+      }
+    },
+    "local_links": 672,
+    "native_admission": "NOT_ESTABLISHED",
+    "protected_prior_blobs": 1637,
+    "schema": "ariadna.f18.native-enablement-design-documentary-check.v1",
+    "status": "PASS",
+    "strict_openspec": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    },
+    "tests_native_resources": 0,
+    "unchanged_full_suite_repeated": false
+  },
+  "independent_final_documentary_review": {
+    "archive_selected_original_pins": {
+      "contract-independent-review.json": {
+        "bytes": 4443,
+        "sha256": "14b7471c0457108468aa745f38d6a81c6b78d90c07bdf351ea6a94b71738992c"
+      },
+      "native-binding-contract.json": {
+        "bytes": 8086,
+        "sha256": "59d8af83b09ff443febc53af270c4a313e4264e4102cec2d3637e7f9fe12e1a4"
+      },
+      "source-closure-observed.json": {
+        "bytes": 2410,
+        "sha256": "0021a4c9e4aa2198ddf81be3709e8817e8043bbceba1c3f50672118afa917bb0"
+      },
+      "source-closure-tool-return.json": {
+        "bytes": 277,
+        "sha256": "8ee990d0d72c94700c0eb15f738bf59a041163f587492b434e240a5e532b21c0"
+      },
+      "user-choice.json": {
+        "bytes": 2615,
+        "sha256": "d7cde4cdd89bf3e0ccaa185535b9399f739dba7d16c022c3b6a846c52e22cd95"
+      }
+    },
+    "checked_utc": "2026-11-29T18:29:42.657474+00:00",
+    "factual_checks": [
+      "All11 current file pins match final parent checker; CURRENT under60lines and updated2026-11-29 Europe/Samara. Exact ordinary-chat reply and conditional interpretation agree with immutable choice.",
+      "F18.25 is design/choice only, checked; F18.26 binding implementation/artificial qualification and F18.27 actual native episode remain unchecked/pending. Native admission, actual profile/root creation and consumption are absent.",
+      "Exactly six temporary binding changes, unchanged original fixture/run/audit/reusable controls/runtime mapping and53/10/11/25/86 identities; fixed original two-key input/eight outcomes/two independent0/1000 arcs and existing dimensional/clock/byte/counter limits preserved.",
+      "External committed result/archive/source identity avoids self-hash cycle; qualification measured base is provenance and may differ from final clean actual --base. Known streaming interpreter and original preflight start-before-all-preparation requirements agree with accepted contract.",
+      "Design source closure pre-receipt observation432.457960375119s and actual post-file/directory-fsync tool return432.4581656670198s both below600s; archive retains both distinctly.16members/184841expandedB/65758compressedB and selected originals/pins consistent.",
+      "Zero tests/native/SPICE/integration/mount/resource payloads in current design stage; no full-suite/live/Ruff repetition. Conditional future native authority is not current admission or scientific success; no admissible pair/99percent/F0/M3/safety claim.",
+      "Automation text requests resumption of existing five-minute chain after verified commit; it does not falsely claim already ACTIVE while parent still holds PAUSED. New user need/consumed failure/goal requires pause."
+    ],
+    "findings": [],
+    "independent_contract_review_pin": {
+      "bytes": 4443,
+      "path": "/private/tmp/ariadna-f18-0295/contract-independent-review.json",
+      "sha256": "14b7471c0457108468aa745f38d6a81c6b78d90c07bdf351ea6a94b71738992c"
+    },
+    "parent_final_check_pin": {
+      "bytes": 2450,
+      "path": "/private/tmp/ariadna-f18-0295/doc-checks-final.json",
+      "sha256": "49023e188fa1e4a914452e2061fdf0defdb1e0b8b4b17dc5261032c6e56e34d8"
+    },
+    "parent_mechanical_results": {
+      "anchors": 4,
+      "local_links": 672,
+      "protected_prior_blobs": 1637,
+      "strict_openspec_exit_code": 0
+    },
+    "pending_link": "0295-doc-verification.json intentionally completed by parent after this immutable review; no other unresolved documentary blocker.",
+    "resolved_finding": {
+      "correction": "whole-interpreter identity read instead of the accepted bounded streaming recipe",
+      "initial_wording": "unbounded whole-interpreter identity read",
+      "location": "ADR0295 context",
+      "why": "Retained native stub read was16MiB bounded, while the intended fixed known-executable recipe is streaming. Documentary correction only; no experimental/source-evidence change."
+    },
+    "reviewed_files": {
+      "CURRENT_STATE.md": {
+        "bytes": 1908,
+        "sha256": "ad278f70e68f47a9f4a0064db554a249b166b65ec87b7e46d21792cc2557c244"
+      },
+      "docs/adr/0295-native-owner-enablement-design.md": {
+        "bytes": 6175,
+        "sha256": "b67dbe242c101f8c836e02ad8c4506183b90205239d0a74ecbc85a4e9cc731ff"
+      },
+      "docs/adr/README.md": {
+        "bytes": 53196,
+        "sha256": "ab6c485cfe6689bcdf3829efbe6f7ce6852f65c10b70b1cd40b3c703aa0cfb8e"
+      },
+      "docs/adr/experiments/0295-full-owner-user-choice.json": {
+        "bytes": 2615,
+        "sha256": "d7cde4cdd89bf3e0ccaa185535b9399f739dba7d16c022c3b6a846c52e22cd95"
+      },
+      "docs/adr/experiments/0295-native-owner-enablement-contract-evidence.zip": {
+        "bytes": 65758,
+        "sha256": "a837eeda9ac7c704d15e10ec100bb36ba246287ede1ee5fed877a06f4733d0e5"
+      },
+      "docs/adr/experiments/0295-native-owner-enablement-contract-result.json": {
+        "bytes": 4069,
+        "sha256": "ab7cfbb68ca9588be31b2f59c256fb55d2405b8fe017ed1ae690f73c693c0eb7"
+      },
+      "docs/adr/experiments/0295-native-owner-enablement-contract.json": {
+        "bytes": 8086,
+        "sha256": "59d8af83b09ff443febc53af270c4a313e4264e4102cec2d3637e7f9fe12e1a4"
+      },
+      "openspec/ROADMAP.md": {
+        "bytes": 100315,
+        "sha256": "3e96fc607521eea23264f0f4ad57950a080dd2dc7d4c0fa1899ceb5f1b08e3d2"
+      },
+      "openspec/changes/refine-physical-trajectory/design.md": {
+        "bytes": 642440,
+        "sha256": "c182c0ed8598fe1ee2ca7d83f51554a034716110108c1a3a47fa91236b426444"
+      },
+      "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+        "bytes": 195687,
+        "sha256": "17a802223add940754a1de5860b5e3929bd537812fec77b31fc26cc5e409908c"
+      },
+      "openspec/changes/refine-physical-trajectory/tasks.md": {
+        "bytes": 533290,
+        "sha256": "98a6a19a14191ab25b81a4487766f0aacbb2ce71df9ca99e9c51ebd6b5a855d5"
+      }
+    },
+    "schema": "ariadna.f18.native-owner-enablement-final-documentary-review.v1",
+    "scope": "Final documentary-only independent review: six existing-document diffs, new ADR/result/choice/contract and archive metadata/selected originals. No new source investigation, candidate/helper execution, tests/validator rerun, native/scientific work, mount/resource reads or repository edits.",
+    "status": "PASS"
+  },
+  "native_admission": "NOT_ESTABLISHED",
+  "runtime_tests_ci_dependencies_changed": false,
+  "schema": "ariadna.f18.native-enablement-final-documentary-verification.v1",
+  "status": "PASS",
+  "superseded_wording": "Initial publication said unbounded whole-interpreter read; independent review corrected factual wording before commit. Actual earlier recipe bounded whole read16MiB, target bounded streaming. Initial mechanical checks preserved outside immutable design archive."
+}

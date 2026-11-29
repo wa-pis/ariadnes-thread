@@ -1,31 +1,30 @@
 # Current State
 
-Updated: 2026-11-27 (Europe/Samara). Keep under60lines.
+Updated: 2026-11-29 (Europe/Samara). Keep under60lines.
 
 ## Current result
-[ADR0294](docs/adr/0294-qualify-full-owner-bindings.md): F18.24 ARTIFICIAL bindings
-qualified:18frozen files/10methods,0failures/errors; actual prepare/cold independent
-review/invoke/gate/admit/isolatedentry/unchanged guarded audit accepts8outcomes2arcs.
-Staticclosure1413.733633s<1800; one cold/durable1.079061s<120;1958289B/1560logs;
-independent saved audit PASS. Original fixture/run/audit unchanged.
-Full fake53/10/11/25/86 admission; compact ENTRY_ONLY_ARTIFICIAL negatives explicitly
-unadmitted. Pending disk receipts remain separate from actual observed returns.
-[Result](docs/adr/experiments/0294-full-owner-binding-qualification.json).
+[ADR0295](docs/adr/0295-native-owner-enablement-design.md): F18.25 design/choice
+recorded after “делай дальше”; distinct from consumed0285, NOT actual admission.
+Independent source review identifies six temporary native binding repairs.
+Fixed committed result/archive/source proof avoids self-hash cycles; original
+fixture/run/audit, reusable controls and scientific gates remain unchanged.
+No tests/native calls/SPICE/integration/mount/resource payloads in this stage.
 
-## Next prerequisite and scheduler
-ariadna-m3 PAUSED for distinct explicit native choice under ADR0293/0294.
-Reviewable next scope: one original0267 synthetic full-owner fixture, independent
-0/1000s literals/8outcomes2arcs; unchanged gates/retained environment/resources,
-60s45/10/by55/5 packet,65failure-only,2MiB/64KiBlogs. Before execution separately
-bind actual native material/qualification proof and obtain fresh independent
-admission: originalstrict<600s starts before namespace/mount and includes allprep.
-No actual namespace/profile adoption/nativeauthority here; native material/choice
-is DEFERRED, positive native CLI/OSsandbox/actualresources unqualified.
-No automatic native run or reuse of consumed0285authority.
+## Next and scheduler
+Resume existing ariadna-m3 five-minute standing work within0295 contract.
+F18.26: <=1800s implementation/static, one<=120s focused artificial qualification,
+independent source/saved audit; qualify proof/choice/native branches/clock/caps.
+No native work until qualified bytes committed and fresh actual independent
+admission strict<600s from before all preparation/namespace/mount is observed.
+Then at most one F18.27 original0267 synthetic episode: independent0/1000s,
+8outcomes2arcs, unchanged0.001m/1e-6m/s/1e-9kg and60/45/10/by55/5/65failure caps.
+Pause for new user need or consumed native failure; no automatic native retry.
 
 ## Preserved results and physical limits
+[ADR0294](docs/adr/0294-qualify-full-owner-bindings.md):10 artificial methods pass,
+8outcomes2arcs; static1413.733633s, cold/durable1.079061s; independent audit PASS.
 0286oneforward nativeowner only;0285consumed/image detached. Preserve historical
-namespaces/resources/failures;0269cause/countsUNKNOWN;0267reverse is independent.
+namespaces/resources/failures;0269cause/countsUNKNOWN;0267reverse independent.
 Native lifecycle/carry/concurrency/generalABI-FP and physicalclock/force/endpoint
 bounds/F0/strictM3/admissiblepair/99%/mission safety remain open. NoM4–M6/ML/UI.
 Runtime/tests/CI/deps unchanged; fullsuite/live/Ruff not repeated; strict/docs checked.

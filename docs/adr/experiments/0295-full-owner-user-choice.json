@@ -1,0 +1,53 @@
+{
+  "automatic_retry_authorized": false,
+  "automation": "Resume the existing five-minute standing automation for authorized preparation and this one conditional episode; pause for a genuinely new user decision or achieved goal.",
+  "caps": {
+    "analytic_attempts_max": 2,
+    "audit_bytes": 524288,
+    "audit_finish_s": 55,
+    "audit_s_max": 10,
+    "factory_attempts_max": 3,
+    "failure_only_failsafe_s": 65,
+    "finalization_reserve_s": 5,
+    "inner_logs_bytes": 63488,
+    "input_receipt_bytes": 65536,
+    "logs_bytes": 65536,
+    "new_acquisition_bytes": 0,
+    "outer_logs_bytes": 2048,
+    "packet_s_strict": 60,
+    "precharged_acceleration_callbacks_max": 100000,
+    "preflight_s_strict": 600,
+    "producer_bytes": 1048576,
+    "producer_finish_s": 45,
+    "structured_bytes": 2097152,
+    "visitor_calls_max": 8
+  },
+  "date": "2026-11-29",
+  "decision": "AUTHORIZE_ONE_CONDITIONAL_EPISODE",
+  "execution_status": "NOT_STARTED",
+  "future_authority": "Consumed only by a fresh observed native continuation after all bindings and checks; a failure never authorizes retry.",
+  "gates": {
+    "absolute_mass_kg": 1e-09,
+    "euclidean_position_m": 0.001,
+    "euclidean_velocity_m_s": 1e-06
+  },
+  "interpretation": "Affirmative instruction to proceed with the pending concrete next stage; separate from consumed0285 choice. Not a claim of existing admission or qualification of the enabled native bindings.",
+  "mission_feasibility_claim_authorized": false,
+  "native_admission": "NOT_ESTABLISHED_BY_THIS_CHOICE",
+  "native_binding_qualification_required": true,
+  "native_binding_result_path": "docs/adr/experiments/0296-native-owner-binding-qualification.json",
+  "native_root": "/private/tmp/ariadna-f18-full-owner-v1",
+  "qualification_archive": {
+    "bytes": 683322,
+    "path": "docs/adr/experiments/0294-full-owner-binding-qualification-evidence.zip",
+    "sha256": "114fdda25fd2f67cd486cde6add32b95041c239b3c5bea1863e1ffbdd6be2c00"
+  },
+  "qualification_revision": "6595c345883d3e31ba0848eb48afb92deaf7e609",
+  "question_answered": "Permit preparation of a fixed native profile and, after fresh independent admission, exactly one isolated original full-owner native-kernel test: eight outcomes/two analytic arcs at independent0/1000s, unchanged gates,60s inclusive, no SPICE queries or mission search.",
+  "reply_channel": "ordinary chat, following the outstanding exact-scope question",
+  "schema": "ariadna.f18.full-owner-user-choice.v1",
+  "scientific_contract_change_authorized": false,
+  "stage": "F18.27",
+  "timezone": "Europe/Samara",
+  "user_reply": "делай дальше"
+}

@@ -92,6 +92,14 @@ qualification of the installed exporter, actual event carry and physical gates.
 Actual-owner preparation SHALL follow ADR0267 and retain every existing F0 gate.
 Manufactured-helper qualification SHALL NOT be promoted to owner qualification.
 
+#### Scenario: Qualify native bindings before consuming a distinct conditional choice
+
+- **WHEN** F18.25 records the user's2026-11-29 distinct conditional choice and independently reviews the exact six-file native-enabling contract within600s/2MiB
+- **THEN** only the design/choice MAY be complete; no test/native/resource access, profile adoption or actual admission SHALL follow from this documentary result
+- **AND** F18.26 MAY repair and qualify only the specified bindings within1800s static preparation and one<=120s cold/durable focused artificial invocation; missing/stale/uncommitted/wrong proof/choice/stage/source, invalid original clocks and wrong native mode/counts SHALL refuse before native access, with pending receipts distinct from actual post-fsync observed returns
+- **AND** qualification SHALL use clean committed result -> pinned archive -> exact active bytes without embedding its own future hash or requiring measured provenance base to equal final actual HEAD; all scientific/counter/byte/time gates and unchanged original fixture/runner/auditor SHALL be retained
+- **AND** only committed qualified bytes and fresh independently reviewed actual admission strict<600s from before all preparation MAY consume one F18.27 original synthetic native episode under60/45/10/by55/5/65failure limits; consumed failure SHALL NOT authorize retry or physicalF0/M3/command-pair/probability/safety claims
+
 #### Scenario: Keep qualified artificial bindings separate from a native episode
 
 - **WHEN** F18.24 freezes and independently reviews its exact18candidate files within1800s, then one artificial invocation passes10methods/all8outcomes2arcs with actual guarded audit and external post-fsync observation below120s, independently checked from saved evidence

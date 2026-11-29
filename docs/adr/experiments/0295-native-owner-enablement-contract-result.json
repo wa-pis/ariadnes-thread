@@ -1,0 +1,110 @@
+{
+  "actual_native_admission": "NOT_ESTABLISHED",
+  "archive": {
+    "bytes": 65758,
+    "expanded_bytes": 184841,
+    "members": 16,
+    "name": "0295-native-owner-enablement-contract-evidence.zip",
+    "sha256": "a837eeda9ac7c704d15e10ec100bb36ba246287ede1ee5fed877a06f4733d0e5"
+  },
+  "authority": "One conditional original full-owner episode after qualification and fresh actual admission; not started",
+  "automation": "Resume existing standing five-minute work only within these conditional stages; never duplicate work",
+  "base_revision": "6595c345883d3e31ba0848eb48afb92deaf7e609",
+  "changed_native_files_required": 6,
+  "choice_pin": {
+    "bytes": 2615,
+    "sha256": "d7cde4cdd89bf3e0ccaa185535b9399f739dba7d16c022c3b6a846c52e22cd95"
+  },
+  "contract_pin": {
+    "bytes": 8086,
+    "sha256": "59d8af83b09ff443febc53af270c4a313e4264e4102cec2d3637e7f9fe12e1a4"
+  },
+  "date": "2026-11-29",
+  "independent_review_pin": {
+    "bytes": 4443,
+    "sha256": "14b7471c0457108468aa745f38d6a81c6b78d90c07bdf351ea6a94b71738992c"
+  },
+  "mounts": 0,
+  "native_calls": 0,
+  "next_stages": [
+    "F18.26",
+    "F18.27"
+  ],
+  "resource_payload_reads": 0,
+  "runtime_tests_ci_dependencies_changed": false,
+  "schema": "ariadna.f18.native-owner-enablement-design-result.v1",
+  "source_closure": {
+    "elapsed_after_fsync_s": 432.457960375119,
+    "limit_s": 600,
+    "mounts": 0,
+    "native_calls": 0,
+    "pins": {
+      "contract-independent-review.json": {
+        "bytes": 4443,
+        "sha256": "14b7471c0457108468aa745f38d6a81c6b78d90c07bdf351ea6a94b71738992c"
+      },
+      "inputs/candidate-code-review-final.json": {
+        "bytes": 9724,
+        "sha256": "4839be7a14b6704064434f9570c219be29e5393237f7c556c526f1b41b4b2733"
+      },
+      "inputs/candidate-source-pins.json": {
+        "bytes": 4173,
+        "sha256": "586c346eaab82fa7c072bf0e8b9f847fdca5ebbf443788e54daba005af79cfa7"
+      },
+      "inputs/candidates/controls/native-entry.py": {
+        "bytes": 6951,
+        "sha256": "e6b3cd93e3690db72f52407b2292b2f5935611b40fcdf720b907391ebe04b020"
+      },
+      "inputs/candidates/operators/invoke-once.py": {
+        "bytes": 25215,
+        "sha256": "cbb97ab824ad8e43b4eb6754fee291d4a4470be97ed9f1873e52a50a4c92de76"
+      },
+      "inputs/candidates/operators/prepare-actual.py": {
+        "bytes": 25348,
+        "sha256": "266af34c1c91c1bda67b75a757ae5ac2a1ae9c470e141dc119be625e4f7b6f0b"
+      },
+      "inputs/candidates/operators/review-actual.py": {
+        "bytes": 23831,
+        "sha256": "fc51758886aefd156f5f1d7deaba5a22bbfcb41d3ff2c4d461d6e2bb97c7a823"
+      },
+      "inputs/candidates/runtime-contract.json": {
+        "bytes": 29690,
+        "sha256": "843a5a76f6c0ad4f01759960e4e2d8db8d14876367613fa38758c4c364cc9505"
+      },
+      "inputs/post-run-evidence-review.json": {
+        "bytes": 22565,
+        "sha256": "bffbbf239e398496e21fd0592e1a81ea72bbe00d2871bf1ac1534b5f45008184"
+      },
+      "inputs/readiness-source-review.json": {
+        "bytes": 9026,
+        "sha256": "24263f1653b8b688697379dea3cdd403ab8299f3de30ad7e5ce49072fc7151a6"
+      },
+      "native-binding-contract.json": {
+        "bytes": 8086,
+        "sha256": "59d8af83b09ff443febc53af270c4a313e4264e4102cec2d3637e7f9fe12e1a4"
+      },
+      "scope.json": {
+        "bytes": 1040,
+        "sha256": "d02e5401efbe1c56914025b2ed1b964cdea304dd212c26c38ac1a38e59edc67d"
+      },
+      "user-choice.json": {
+        "bytes": 2615,
+        "sha256": "d7cde4cdd89bf3e0ccaa185535b9399f739dba7d16c022c3b6a846c52e22cd95"
+      },
+      "write-contract.py": {
+        "bytes": 9447,
+        "sha256": "163bbb5967fafbf479637e065266fd3b23644a1177966981ec58df4fbf7f1088"
+      }
+    },
+    "resource_payload_reads": 0,
+    "schema": "ariadna.f18.native-enablement-design-source-closure.v1",
+    "status": "PASS",
+    "tests": 0
+  },
+  "stage": "F18.25",
+  "status": "PASS_DESIGN_ONLY",
+  "tests_run": 0,
+  "timezone": "Europe/Samara",
+  "unchanged_full_suite_repeated": false,
+  "user_reply": "\u0434\u0435\u043b\u0430\u0439 \u0434\u0430\u043b\u044c\u0448\u0435"
+}

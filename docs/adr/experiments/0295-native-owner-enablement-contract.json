@@ -1,0 +1,123 @@
+{
+  "actual_stage": "F18.27",
+  "ancestor_archive": {
+    "bytes": 683322,
+    "path": "docs/adr/experiments/0294-full-owner-binding-qualification-evidence.zip",
+    "sha256": "114fdda25fd2f67cd486cde6add32b95041c239b3c5bea1863e1ffbdd6be2c00"
+  },
+  "base_revision": "6595c345883d3e31ba0848eb48afb92deaf7e609",
+  "changed_files": [
+    "controls/admission.py",
+    "dispatch-once.py",
+    "controls/native-entry.py",
+    "operators/prepare-actual.py",
+    "operators/review-actual.py",
+    "operators/invoke-once.py"
+  ],
+  "choice_path": "docs/adr/experiments/0295-full-owner-user-choice.json",
+  "choice_pin": {
+    "bytes": 2615,
+    "sha256": "d7cde4cdd89bf3e0ccaa185535b9399f739dba7d16c022c3b6a846c52e22cd95"
+  },
+  "clock_and_identity_repairs": [
+    "Capture original preflight start before all actual preparation checks/materialization, before namespace/mount; propagate monotonic start through prepare/review/admit/consume, strict<600.",
+    "Reuse dedicated known-interpreter streaming identity input: fixed6829984B/SHA795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2,16MiB admitted bound; no2MiB reader reuse or payload copy.",
+    "Native invoke requires full-owner schema/mode native/calls8/arcs2 and unchanged original guarded audit. Original<60 packet clock/caps after final file+directory fsync/readback; savedpending receipt is not successful observation."
+  ],
+  "goal_limit": "No admissible pair/99-percent probability/physicalF0/strictM3/mission safety claim.",
+  "implementation_qualification": {
+    "artificial_invocations_max": 1,
+    "cold_durable_artificial_s_max": 120,
+    "implementation_static_s_max": 1800,
+    "logs_bytes_max": 65536,
+    "repository_checks": "Temporary diagnostic changes only: protected prior blobs/links/diff/strict. Any repo executable/test/dependency diff also requires focused checks/frozen make test portable+live<=1800s/Ruff.",
+    "required": [
+      "Freeze/review exact enabled candidates and argv/data recipes before one focused artificial invocation; original0294ten-method/194-case/three-helper/full-suite successes are not repeated unchanged.",
+      "Validate material/proof resolver on tiny fake archives: valid exactschema/groups/member pins; missing/old/stale/uncommitted/wronghash/proofrole/control/operator/choice/stage refuse before native I/O. Keep synthetic and native proof roles distinct.",
+      "Qualify changed native review/decision/status/clock/completion predicates with explicit artificial data/seams, no native imports/resource payloads/mounts. Test native overrides/absence, original clock reset/future/expiry, pending-vs-observed post-fsync completion and wrong mode/counts. Reuse existing guarded-runner/helper evidence.",
+      "Independent connected source and saved-evidence audit; exact provenance and durable inclusive timing. No source containing unresolved stubs may be called ready."
+    ],
+    "structured_bytes_max": 2097152
+  },
+  "native_episode": {
+    "at_most": 1,
+    "caps": {
+      "analytic_attempts_max": 2,
+      "audit_bytes": 524288,
+      "audit_finish_s": 55,
+      "audit_s_max": 10,
+      "factory_attempts_max": 3,
+      "failure_only_failsafe_s": 65,
+      "finalization_reserve_s": 5,
+      "inner_logs_bytes": 63488,
+      "input_receipt_bytes": 65536,
+      "logs_bytes": 65536,
+      "new_acquisition_bytes": 0,
+      "outer_logs_bytes": 2048,
+      "packet_s_strict": 60,
+      "precharged_acceleration_callbacks_max": 100000,
+      "preflight_s_strict": 600,
+      "producer_bytes": 1048576,
+      "producer_finish_s": 45,
+      "structured_bytes": 2097152,
+      "visitor_calls_max": 8
+    },
+    "commands": "Unchanged run(raw,packetdir,started_s=original,inherited_group=True) from isolatedPID=PGID=SID entry; default private sys.executable -m space_nav._owner_endpoint_run --worker produce|audit source repr(start) repr(cutoff), no native substitution, run owns exclusive packetdir.",
+    "failure": "Refuse on prerequisite drift; retain first failure/partial UNKNOWN and owned-group cleanup/detach. Consumed episode is never reset/retried automatically.",
+    "gates": {
+      "absolute_mass_kg": 1e-09,
+      "euclidean_position_m": 0.001,
+      "euclidean_velocity_m_s": 1e-06
+    },
+    "independent_saved_audit": "Original independent own-literal auditor, saved output only, one<=10s audit with unchanged gates; separate source/time/cleanup/preservation/detach evidence. No fresh data/mission-search rerun.",
+    "model": "Unchanged0267original fixture: independent own literal0/1000s, seven-state metadata/settings/oracle,8orderedoutcomes2analytic arcs; not carry/lifetime/concurrency or a mission trajectory.",
+    "preconditions": [
+      "F18.26 committed qualified native-enabling bytes with no unresolved proof stub",
+      "Clean committed dev/native choice/ADR/qualification manifests",
+      "Fresh actual independent read-only preflight and observed review return before consumed continuation"
+    ]
+  },
+  "native_material_binding": {
+    "material": "Extract only8controls+separate gate/runtime mapping and retained0280profile reference; old mapping keeps53source/10native/11resources/25ledgers/86history. No copy of the complete423-member artificial archive to the actual packet.",
+    "qualification_pin_location": "Externally in the committed result, not a literal self-referential candidate constant. Native admission refuses absent/uncommitted/mismatched proof before actual namespace/resource access.",
+    "result_path": "docs/adr/experiments/0296-native-owner-binding-qualification.json",
+    "revision_rule": "The qualification measured_base_revision is provenance, not required to equal final actual --base. Read qualification result/archive/choice from the clean committed actual --base tree; exact source identity joins the qualified and executing bytes. Do not require a final commit to contain its own hash.",
+    "rule": "Read the fixed committed F18.26 result and its immutable archive through bounded readers. Verify exact schema/stage/success, archive hash+length, independent source/saved reviews and exact active source/manifest pins. Compare all deployed native control/operator bytes to qualified archived bytes. Independently verify choice+ADR from clean committed --base dev. No source embeds the hash of its own future proof archive."
+  },
+  "native_review_repair": [
+    "Restore the existing native shared branches currently blocked by artificial=True and an unconditional native refusal. Fixed actual ROOT/REPO/operator paths; exact fresh committed choice/ADR/native-stage/proof pins.",
+    "Use native decision/READY/operational statuses, historical kernel/environment/private Python, actual read-only observation and all8controls+separate gate/operator identities. No fabricated observer or source substitution in native mode.",
+    "Do not infer a literal old reply or0284archive: exact new wording and0294ancestry are bound explicitly."
+  ],
+  "new_native_authority_from_this_documentary_stage": "User conditional choice recorded; actual admission and consumption absent",
+  "next_execution": "F18.27",
+  "next_implementation": "F18.26",
+  "prohibited_now": [
+    "native imports/calls",
+    "SPICE",
+    "integration",
+    "mount",
+    "native/resource payload reads",
+    "actual namespace/profile creation",
+    "acquisition/build",
+    "test execution",
+    "new mission/optimizer/ML/UI/latermilestone"
+  ],
+  "schema": "ariadna.f18.native-owner-enablement-contract.v1",
+  "scope": "Native-enabling source bindings, focused artificial qualification, then at most one separately admitted unchanged0267synthetic native episode",
+  "stage": "F18.25",
+  "status": "ACCEPTED_PREPARATION_NOT_ADMITTED",
+  "unchanged_files": [
+    "controls/call-once.py",
+    "controls/launch-once.py",
+    "controls/run-once.py",
+    "controls/native.sandbox",
+    "controls/check-preservation.py",
+    "controls/supervisor-adapter.py",
+    "runtime-contract.json"
+  ],
+  "unchanged_runtime_mapping_pin": {
+    "bytes": 29690,
+    "sha256": "843a5a76f6c0ad4f01759960e4e2d8db8d14876367613fa38758c4c364cc9505"
+  }
+}

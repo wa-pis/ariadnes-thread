@@ -1,3 +1,13 @@
+[ADR0295](../../../docs/adr/0295-native-owner-enablement-design.md) records F18.25 design and the user's2026-11-29 “делай дальше”
+as a distinct conditional choice for one original full-owner native test. Native
+admission/execution are NOT established. Six temporary binding repairs, unchanged
+original fixture/runner/auditor/gates and cycle-free committed qualification proof
+are fixed. Next F18.26: <=1800s static prep, one <=120s focused artificial check;
+then at most one F18.27 episode after committed qualification/fresh actual<600s
+admission, original60/45/10/by55/5/65failure and byte/counter limits. No SPICE,
+mission search or automatic native retry. Existing five-minute automation may
+resume this authorized chain; physicalF0/M3/admissiblepair/99%/safety remain open.
+
 [ADR0294](../../../docs/adr/0294-qualify-full-owner-bindings.md) completes F18.24 artificial bindings only: exact18frozen files,
 actual prepare/cold-review/invoke/gate/admit/entry/unchanged-audit path;10methods PASS,
 all8outcomes/2arcs. Staticclosure1413.733633s<1800; one cold/durable invocation
