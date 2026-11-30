@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0299 — Diagnose zero stderr capture budget](0299-diagnose-zero-stderr-budget.md) — saved/source-only cause of lost diagnostics; inner failure unknown, repair proposed, scheduler paused.
+
 - [0298 — Preserve full-owner native failure](0298-preserve-full-owner-native-failure.md) — consumed once-only launch failed; counters unknown, scheduler paused, no retry.
 
 - [0297 — Qualify corrected binding startup](0297-qualify-corrected-binding-startup.md) —12 artificial methods pass with unchanged18sources; original failure preserved, native admission pending.

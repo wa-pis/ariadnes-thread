@@ -92,6 +92,14 @@ qualification of the installed exporter, actual event carry and physical gates.
 Actual-owner preparation SHALL follow ADR0267 and retain every existing F0 gate.
 Manufactured-helper qualification SHALL NOT be promoted to owner qualification.
 
+#### Scenario: Diagnose lost stderr from saved records and pinned source only
+
+- **WHEN** a saved launch records a streamed-log cap refusal, the pinned launcher assigns zero aggregate/per-file stderr capacity, and its writer truncates before raising
+- **THEN** the diagnosis SHALL distinguish zero-cap loss from a greater-than64KiB overflow or silence; rejected text/emitter/total raw length and unobserved native counters SHALL remain UNKNOWN, with the empty-producer JSON error recorded separately as secondary
+- **AND** the <=600s original source/saved-only review SHALL pin the selected inputs, retain any wording correction separately, include independent review and observed post-file/directory-fsync closure, and launch zero tests/native/SPICE/integration/mounts
+- **AND** any proposed diagnostic repair SHALL explicitly account all outer logs/copies within2048bytes while retaining inner63488/total65536bytes and2MiB evidence; fresh versioned artificial boundary/failure checks SHALL be required before implementation completion, without modifying frozen sources/evidence or granting a consumed native retry
+- **AND** diagnosis alone SHALL leave F18.27 incomplete and automation ariadna-m3 PAUSED
+
 #### Scenario: Preserve a consumed native launch failure without inferred numerical results
 
 - **WHEN** the one conditionally admitted F18.27 episode records consumed-before-native-entry and a log-cap refusal but leaves producer output empty and no independent numerical audit

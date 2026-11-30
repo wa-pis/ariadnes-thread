@@ -1,0 +1,109 @@
+{
+  "F18_27": "INCOMPLETE",
+  "automation_status": "PAUSED",
+  "base_revision": "fdf687d91056e559e048ef259ad1b1780c1b6bec",
+  "conditional_inference": "Under the pinned unmodified launcher/writer path, the saved specific error is consistent with at least one nonempty stderr read (first read length1..8192), not evidence that output exceeded64KiB. Retained log0 is intentional truncation at zero, not proof of silence. No execution replay was used.",
+  "date": "2026-11-30",
+  "diagnosis_elapsed_after_file_directory_fsync_s": 371.52134254202247,
+  "diagnosis_limit_s": 600,
+  "evidence": {
+    "bytes": 31655,
+    "expanded_bytes": 91180,
+    "members": 20,
+    "path": "docs/adr/experiments/0299-saved-launch-diagnosis-evidence.zip",
+    "sha256": "2bd0708f7e8d8f5613fd65d301ff1cd82bb4d97eb22c5395f2438a31ce80fd7c"
+  },
+  "independent_review": {
+    "bytes": 8070,
+    "sha256": "7a96723f6ee723c5cf4bed00644c4aaa29370b60f8f04bed199d7729e46a4cbf"
+  },
+  "independent_review_status": "PASS",
+  "integrations": 0,
+  "mounts": 0,
+  "native_counters_in_prior_failed_episode": "UNKNOWN",
+  "native_executions": 0,
+  "prior_choice_0295": "CONSUMED",
+  "qualified_artificial_proof": {
+    "bytes": 5098,
+    "path": "docs/adr/experiments/0296-native-owner-binding-qualification.json",
+    "sha256": "e1ad7bf80dc4c5dd787da422233a09278ccbbd65d460a61d7e8fff19936629fe"
+  },
+  "recommended_next": {
+    "minimal_changes": [
+      "Reserve a bounded nonzero stderr prefix through the existing evidence writer from a shared/explicitly subdivided outer2048byte budget; account collector stdout/stderr and all other outer log copies in that same cap. Keep inner63488,total65536 and aggregate2MiB unchanged.",
+      "Preserve earliest launcher failure and bounded diagnostic provenance before parsing a producer; absent/empty/malformed producer stays failed/unavailable with UNKNOWN counters, secondary decode must not mask the launch failure.",
+      "Use a new versioned candidate cohort/fresh artificial namespace and new proof; never patch frozen18sources, consumed actualroot, old qualification or history."
+    ],
+    "native_retry_authorized": false,
+    "prior_successes_not_repeated": true,
+    "required_artificial_cases": [
+      "One-byte stderr at zero versus revised bounded prefix, harmless process only.",
+      "Boundary and over-bound prefix retention/refusal with exact byte counts.",
+      "Combined outer stderr plus collector logs<=2048; inner+outer<=65536; no renamed-log escape.",
+      "Empty/malformed producer after launcher failure preserves first cause and UNKNOWN, never succeeds.",
+      "Cleanup/original-clock/refusal/once-only metadata remain correct."
+    ],
+    "scope": "Proposed versioned software-only diagnostic repair and focused artificial qualification, not executed/authorized by this diagnosis."
+  },
+  "runtime_changed": false,
+  "schema": "ariadna.f18.saved-launch-diagnosis-result.v1",
+  "scientific_or_mission_claim": false,
+  "selected_saved_members": 8,
+  "selected_source_files": 5,
+  "source_supported_checks": [
+    {
+      "conclusion": "The outer launcher initializes aggregate log budget0 and producer.stderr.log per-file cap0; stdout/stderr files begin empty.",
+      "id": "D1",
+      "sites": [
+        "source/launch-once.py:76-81"
+      ]
+    },
+    {
+      "conclusion": "Watcher reads at most8192bytes per pipe chunk. The writer retains allowable prefix before raising; at log cap0 any nonempty stderr chunk retains0bytes then raises exactly streamed log byte cap.",
+      "id": "D2",
+      "sites": [
+        "source/owner-run.py:97-115",
+        "source/owner-run.py:124-139"
+      ]
+    },
+    {
+      "conclusion": "The watched command is sandbox-exec/private Python/native-entry. The saved specific cap error supports the pinned-path conditional nonempty stderr-read inference; its emitter, content and total raw length remain unavailable.",
+      "id": "D3",
+      "sites": [
+        "source/launch-once.py:86-102"
+      ]
+    },
+    {
+      "conclusion": "Empty producer.json is parsed before completed failure classification, producing the recorded secondary JSONDecodeError. This does not establish numerical/native oracle failure.",
+      "id": "D4",
+      "sites": [
+        "source/invoke-once.py:189-224"
+      ]
+    },
+    {
+      "conclusion": "Accept the separate immutable clarification over original D5 wording: inner cap63488 and collector stdout/stderr copies cap2048 are source facts, but caller stderr has a separate65536 cap. Shared ALL-outer2048 enforcement is not established; a future repair must explicitly account every outer log/copy without increasing global65536 or evidence2MiB.",
+      "id": "D5",
+      "sites": [
+        "source/owner-run.py:193",
+        "source/invoke-once.py:177-187",
+        "source/run-once.py:62-66"
+      ]
+    }
+  ],
+  "spice_queries": 0,
+  "stage": "F18.29",
+  "status": "SOURCE_AND_SAVED_DIAGNOSIS_ONLY",
+  "tests_executed": 0,
+  "timezone": "Europe/Samara",
+  "unknown": [
+    "Rejected stderr contents and total raw length.",
+    "Whether sandbox bootstrap, private interpreter, entry validation or later code emitted the diagnostic.",
+    "Native factory/callback/outcome/analytic-arc counts; retain UNKNOWN.",
+    "Whether numerical/native computation began; no numerical failure or success claim."
+  ],
+  "upstream_failure_archive": {
+    "bytes": 90094,
+    "path": "docs/adr/experiments/0298-full-owner-native-failure-evidence.zip",
+    "sha256": "b2ef0a35ea20b86700ccfed0ffef3e1539fc7d29acb1c01ba3b9dd06f37a7b7c"
+  }
+}
