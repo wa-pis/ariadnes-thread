@@ -92,6 +92,17 @@ qualification of the installed exporter, actual event carry and physical gates.
 Actual-owner preparation SHALL follow ADR0267 and retain every existing F0 gate.
 Manufactured-helper qualification SHALL NOT be promoted to owner qualification.
 
+#### Scenario: Design and qualify a fresh diagnostic binding without native authority
+
+- **WHEN** the user requests F18.31 design for connecting the three0300 wrappers to a new native cohort without launching it
+- **THEN** the original <=600s source phase SHALL pin18old sources and three replacements, cover every role/root/stage/hash/equality guard in an exact field map, and retain independent source/contract/ADR review plus observed post-fsync closure within2MiB, with zero tests/native imports/runs/SPICE/integration/mount/resource payload reads
+- **AND** proposed F18.32 SHALL preserve the exact18roles/eight controls plus separate gate/four operators and fixed53source/10native/11resources/25ledger/86history mapping; fresh0302 artificial/candidate roots and full-owner-v2/postpacket SHALL never alias or reuse consumed roots
+- **AND** a versioned external software proof SHALL pin the new18bytes/archive and independent source/saved reviews with native_authority=false, without embedding its own result hash or future choice hash in candidates; old v1 proof or0300 seam qualification SHALL NOT admit changed sources
+- **AND** any later actual choice SHALL be a distinct committed explicit user decision naming exact current proof/archive/root/stage, independently frozen into actual preflight; absent/stale/fixture/consumed0295/wrong-proof choices SHALL fail before actual namespace creation, mount, payload reads or dispatch
+- **AND** targeted artificial qualification SHALL retain1800s prep/review,120s cold/durable invocation, original preflight<600 and60/45/10/by55/5/65failure packet clocks, shared2048outer+63488inner/65536total logs, inclusive2MiB and all unchanged oracle/counter/source/cleanup gates; changed connected boundaries need focused positive/refusal tests rather than replaying unrelated successful campaigns
+- **AND** prospective disjoint writer/reserve accounting SHALL prevent global2MiB overrun under artificial concurrent inner growth, including terminal/cleanup writes; a final aggregate refusal alone SHALL NOT qualify this guarantee, and unresolved enforcement SHALL block native admission without weakening limits
+- **AND** F18.31 design acceptance SHALL NOT mark F18.32 implemented or authorize any native episode, consume a new choice, infer physical completion or resume automation; ariadna-m3 SHALL remain PAUSED
+
 #### Scenario: Qualify bounded diagnostic retention without a native retry
 
 - **WHEN** the user authorizes F18.30 diagnostic repair on artificial data only

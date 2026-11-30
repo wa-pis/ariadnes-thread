@@ -1,11 +1,10 @@
-[ADR0300](../../../docs/adr/0300-retain-bounded-launch-diagnostics.md) completes F18.30 artificial diagnostic qualification:
-three versioned replacements retain bounded stderr/first failure within shared
-outer2048/inner63488/total65536bytes and2MiB.26distinct cases qualified via18initial
-passes+8corrected passes; original26-run remainsFAILED after a fixture-path mismatch.
-Independent source/saved review PASS, same-clock prep1060.833507s<1800, external
-0.328345/0.207664s<120. No native/SPICE/integration/mount or binding/adoption;
-prospective native inner growth/full18cohort remain unqualified. Automation PAUSED,
-0295choice CONSUMED, F18.27/physicalF0/M3 open. See ADR0299 for original diagnosis.
+[ADR0301](../../../docs/adr/0301-bind-diagnostic-wrappers-to-fresh-cohort.md) completes F18.31 source-only binding design: exact18 roles,
+three0300 replacement starting points, freshv2 namespace and cycle-free v2 software
+proof separate from a future explicit choice. All limits unchanged; prospective
+concurrent inner-tree2MiB enforcement remains an admission blocker. Independent
+source/contract/ADR reviews PASS; no implementation/tests/native/SPICE/integration/
+mount or resource payload reads. Proposed F18.32 is not started. Automation PAUSED,
+0295choice CONSUMED; F18.27/physicalF0/M3/admissiblepair/99percent remain open.
 
 [ADR0298](../../../docs/adr/0298-preserve-full-owner-native-failure.md) preserves the one consumed F18.27 failure. Actual prepare/
 independent review/admission passed; packet start original106.878802s/forensic

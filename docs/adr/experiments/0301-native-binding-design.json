@@ -1,0 +1,393 @@
+{
+  "adr_design_review": {
+    "adr_draft_pin": {
+      "bytes": 10127,
+      "sha256": "8e747934153aa6eb7caa6951bff3b295db1dbb2737b6ef4ce0a235a6a6318c14"
+    },
+    "contract_pin": {
+      "bytes": 9544,
+      "sha256": "f904a6c20b5a8cfa4db1fcbcf0327f4a5f41a26934b675440e87bf09e1c7fe78"
+    },
+    "elapsed_original_clock_before_write_s": 401.03580658400006,
+    "execution_counts": {
+      "candidate_imports": 0,
+      "integrations": 0,
+      "mounts": 0,
+      "native_runs": 0,
+      "resource_payload_reads": 0,
+      "spice_queries": 0,
+      "tests": 0
+    },
+    "native_authority": false,
+    "open_boundaries": [
+      "Future implementation/artificial qualification not started.",
+      "Prospective total storage enforcement not yet proven.",
+      "Distinct future native user choice and actual original-clock independent admission required."
+    ],
+    "review": "ADR matches reviewed contract: exact18 roles,0300 starting bytes, fresh namespaces/active pins, cycle-free external v2 software proof independent from future choice, unchanged limits/sandbox/fixture, storage admission gap and full-volume artificial prerequisites. Design acceptance is distinguished from implementation/full-cohort qualification/native authority; F18.27 and physical goals remain open. No false successful native or numerical claims identified. Publication evidence claims must be fulfilled by final artifact/doc checks; this review does not certify publication.",
+    "schema": "ariadna.f18.native-diagnostic-binding-adr-review.v1",
+    "stage": "F18.31",
+    "status": "PASS_SOURCE_DESIGN_ONLY"
+  },
+  "automation_status": "PAUSED",
+  "base_revision": "28b1222391fe638cf973d21bee10a561e9a71f24",
+  "candidate_count": 18,
+  "candidate_inventory": [
+    "candidates/controls/admission.py",
+    "candidates/controls/call-once.py",
+    "candidates/controls/check-preservation.py",
+    "candidates/controls/launch-once.py",
+    "candidates/controls/native-entry.py",
+    "candidates/controls/native.sandbox",
+    "candidates/controls/run-once.py",
+    "candidates/controls/supervisor-adapter.py",
+    "candidates/decision-template.json",
+    "candidates/dispatch-once.py",
+    "candidates/harness-fixtures.py",
+    "candidates/operators/invoke-once.py",
+    "candidates/operators/operator-pins.json",
+    "candidates/operators/prepare-actual.py",
+    "candidates/operators/review-actual.py",
+    "candidates/operators/test-operator-wiring.py",
+    "candidates/profile-template.json",
+    "candidates/runtime-contract.json"
+  ],
+  "evidence": {
+    "bytes": 127448,
+    "expanded_bytes": 395598,
+    "log_bytes": 0,
+    "members": 31,
+    "path": "docs/adr/experiments/0301-native-binding-design-evidence.zip",
+    "sha256": "ca60f32ba1990d332bae98d632272609ebc38f97409319103ed94db57f397151"
+  },
+  "field_map": [
+    {
+      "action": "Start from pinned0300 replacements; change only new namespace references and necessary binding identities. Preserve diagnostic logic, UNKNOWN and native_packet_passed predicate.",
+      "roles": [
+        "controls/launch-once.py",
+        "controls/run-once.py",
+        "operators/invoke-once.py"
+      ]
+    },
+    {
+      "action": "Rebind root/stage/operator/proof/choice constants, every duplicate equality guard, source hashes and current proof validation; separate software qualification from future actual user choice.",
+      "roles": [
+        "controls/admission.py",
+        "operators/prepare-actual.py",
+        "operators/review-actual.py",
+        "dispatch-once.py"
+      ]
+    },
+    {
+      "action": "Rebind fixed root, stage and dependent control hashes where present. Sandbox changes exact execution writepath only; keep deny network/read rule and no broadened permissions.",
+      "roles": [
+        "controls/native-entry.py",
+        "controls/check-preservation.py",
+        "controls/supervisor-adapter.py",
+        "controls/native.sandbox"
+      ]
+    },
+    {
+      "action": "Rebuild active path/hash references after source freeze. Templates remain NOT_ADMITTED with explicit unresolved choice/base/clock; no placeholders in accepted runtime records.",
+      "roles": [
+        "profile-template.json",
+        "decision-template.json",
+        "operators/operator-pins.json"
+      ]
+    },
+    {
+      "action": "Rebind artificial namespace and changed proof fixtures; add focused connected checks. Artificial mode/observer never supplies actual native authority.",
+      "roles": [
+        "harness-fixtures.py",
+        "operators/test-operator-wiring.py"
+      ]
+    },
+    {
+      "action": "Reuse byte-for-byte unless focused source review identifies a necessary binding reference. Runtime mapping remains exact0294 bytes:53source/10native/11resources/25ledger/86history. Record any unanticipated edit before implementation, no silent drift.",
+      "roles": [
+        "controls/call-once.py",
+        "runtime-contract.json"
+      ]
+    }
+  ],
+  "future_native_boundary": "Not authorized or scheduled. Requires separately requested explicit user choice after committed full-cohort proof, fresh actual independent admission<600 from before ALL preparation, exact original resources/private Python/argv and one episode only. Failure consumes authority; no automatic retry.",
+  "independent_design_review": {
+    "base_revision": "28b1222391fe638cf973d21bee10a561e9a71f24",
+    "contract_pin": {
+      "bytes": 9544,
+      "sha256": "f904a6c20b5a8cfa4db1fcbcf0327f4a5f41a26934b675440e87bf09e1c7fe78"
+    },
+    "elapsed_original_clock_before_write_s": 342.46368141699986,
+    "execution_counts": {
+      "candidate_imports": 0,
+      "integrations": 0,
+      "mounts": 0,
+      "native_runs": 0,
+      "resource_payload_reads": 0,
+      "spice_queries": 0,
+      "tests": 0
+    },
+    "findings": {
+      "closed": [
+        "Field map covers exact18 candidate roles;3 corrected0300 files are starting bytes, remaining necessary root/stage/duplicate guards/dependent pins are explicit.",
+        "New proof role separates software qualification from future user choice and avoids prepare self/result/future-choice hash cycle; later candidate edits invalidate proof.",
+        "Native sandbox changes only exact execution writepath; original environment read denial and network denial preserved.",
+        "Shared2048/63488/65536 and inclusive2MiB retained; concurrent inner growth is explicit OPEN admission blocker, final scan is insufficient.",
+        "Full-cohort artificial synthetic53/10/11/25/86 prerequisites, exact8outcome2arc predicate and UNKNOWN negatives explicit.",
+        "Native execution remains unauthorised; freshv2 namespace/new distinct user decision/fresh original-clock admission needed; consumed0295 and roots preserved."
+      ],
+      "unverified": [
+        "No replacement cohort implemented, imported, or executed.",
+        "Prospective storage enforcement and full-cohort binding qualification remain open.",
+        "No physical numerical validation or successful native outcome inferred."
+      ]
+    },
+    "initial_tool_failure": "Ambient /Users/agrudin/ariadna missing; read-only retry used actual /Users/agrudin/dev/my/ariadna successfully.",
+    "native_authority": false,
+    "reviewer": "independent-binding-design-review",
+    "schema": "ariadna.f18.native-diagnostic-binding-design-review.v1",
+    "source_archives": [
+      {
+        "bytes": 229748,
+        "extracted_files_verified": 18,
+        "path": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+        "sha256": "668dca8c952ff4b9cb19bc6ddc5f68c8b1a94965e9a4bcc9dc08fcdb5cdf9d19"
+      },
+      {
+        "bytes": 147448,
+        "extracted_files_verified": 3,
+        "path": "docs/adr/experiments/0300-diagnostic-seams-evidence.zip",
+        "sha256": "6e4ca77fc02299db4ae93d32439212ddb9b4076e9141bc7cde20ece888de29a3"
+      }
+    ],
+    "stage": "F18.31",
+    "status": "PASS_SOURCE_DESIGN_ONLY"
+  },
+  "namespaces": {
+    "created_now": false,
+    "future_artificial": "/private/tmp/ariadna-f18-0302/artificial",
+    "future_candidates": "/private/tmp/ariadna-f18-0302/candidates",
+    "future_native": "/private/tmp/ariadna-f18-full-owner-v2",
+    "future_postpacket": "/private/tmp/ariadna-f18-full-owner-v2-postpacket",
+    "root_policy": "Check absence before creation; preexisting/aliased/nonregular/consumed roots fail. Preserve old roots; no fallback."
+  },
+  "native_authority": false,
+  "next_F18_32": {
+    "checks": [
+      "Exact18 bytes and active hash dependency order; mutation of each changed source pin fails; old proof/oldroot/0295choice refused",
+      "Connected prepare/review/admission/entry/dispatch with explicit synthetic full53/10/11/25/86 fixtures; no real interpreter/native resource observation",
+      "Fresh root/once-only, inherited original clocks including slow preparation and duplicate equality guards; no reset at packet boundary",
+      "Full4outer-path shared2048 plus inner63488/65536 boundaries, nonempty stderr and disk-first primary failure; cleanup/finalization secondary errors cannot replace first",
+      "Inclusive2MiB at boundary/one-byte over and concurrent fake inner growth with durable terminal/cleanup reserve; unresolved prospective guarantee forbids native qualification",
+      "Positive exact8outcome2arc artificial predicate and malformed/empty/failed UNKNOWN negatives; no synthetic native counts reported as actual",
+      "Independent frozen source and saved evidence reviews, monotonic original prep<1800 and actual external post-fsync<120; preserve failed runs, do not repeat unrelated passed campaigns"
+    ],
+    "repository_code_rule": "If repository executable/tests/deps change, focused tests plus frozen make test portable+live and Ruff are mandatory; otherwise targeted temporary artificial qualification and documentary checks only.",
+    "scope": "Versioned temporary cohort only, no repo runtime/test/CI/dependency changes by default; exact18 files, eight active controls plus separate gate, four operators.",
+    "status": "PROPOSED_NOT_STARTED"
+  },
+  "physical_status": "F18.27 incomplete; physicalF0/strictM3/admissible command pair/99percent/mission safety remain open; this is synthetic software qualification design.",
+  "proof": {
+    "authority_rules": "No new choice created now. Software proof never authorizes native. Missing/stale/fixture/consumed/wrongroot/wrongproof choice fails before actual root creation, mount, payload reads or child. Do not copy0295 literal user_reply or NOT_STARTED as authority; consult actual once marker as well. Validate new choice and authorization provenance separately from pure software proof.",
+    "dependency_order": [
+      "Freeze runtime mapping unchanged",
+      "Freeze prepare proof reader without own/qualification-result hash or future choice hash",
+      "Pin prepare in admission; pin admission in dependent entry/gate/reviewer; reject any discovered source hash cycle",
+      "Freeze remaining operators/controls and derive operator-pins then templates",
+      "Run focused artificial qualification, independent source and saved review; external result pins exact18 files and archive; native_authority=false",
+      "Commit proof; only a later distinct explicit user decision may add the fresh committed choice at fixed reserved path. Choice pins this exact result/archive/root/stage; actual independent readback pins choice bytes into decision/preflight. No candidate edit to insert a future choice hash; any source edit invalidates proof."
+    ],
+    "endpoints_status": "RESERVED_ABSENT_NO_AUTHORITY",
+    "future_archive": "docs/adr/experiments/0302-native-diagnostic-binding-evidence.zip",
+    "future_choice": "docs/adr/experiments/0302-native-diagnostic-user-choice.json",
+    "future_result": "docs/adr/experiments/0302-native-diagnostic-binding-qualification.json",
+    "rationale": "v1 couples software proof to consumed native choice. Minimal explicit v2 separates roles, retains exact18 pins/archive and two independent review roles; v1 cannot admit new cohort.",
+    "result_schema": "ariadna.f18.native-owner-binding-qualification-result.v2"
+  },
+  "schema": "ariadna.f18.native-diagnostic-binding-design.v1",
+  "source_inputs": {
+    "source/0296/candidates/controls/admission.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 21106,
+      "member": "candidates/controls/admission.py",
+      "sha256": "1953159497565ba5b770c2df6c15b70578aa43b2a5e1345537a1ae3c92ec1b5b"
+    },
+    "source/0296/candidates/controls/call-once.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 3846,
+      "member": "candidates/controls/call-once.py",
+      "sha256": "b984a4c427f144dea536e707f75aa3bbdde942d3d9ee43fb00d8c4b49d8dbf11"
+    },
+    "source/0296/candidates/controls/check-preservation.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 1402,
+      "member": "candidates/controls/check-preservation.py",
+      "sha256": "696ad7bad84c5d44e77bd7b35eaa004e92eba0b8bd853bd886353114a2fb5b53"
+    },
+    "source/0296/candidates/controls/launch-once.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 6821,
+      "member": "candidates/controls/launch-once.py",
+      "sha256": "57e95d12f572c23e8e39c644998f0490818555d3862a8595c8049977974dde01"
+    },
+    "source/0296/candidates/controls/native-entry.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 7870,
+      "member": "candidates/controls/native-entry.py",
+      "sha256": "bfba205275a3c58747ab7b0bb67e71305d2d8b70c2dbbd6594788f57b15a58f8"
+    },
+    "source/0296/candidates/controls/native.sandbox": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 249,
+      "member": "candidates/controls/native.sandbox",
+      "sha256": "b0676b66eb7c524f918164e9022a73f750994c2b6549f26a35da18c9f55c79bb"
+    },
+    "source/0296/candidates/controls/run-once.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 5136,
+      "member": "candidates/controls/run-once.py",
+      "sha256": "44684e13d7b5cee2457c321bc7da3465fcbca37df3a181424fdb79c8a281c4c9"
+    },
+    "source/0296/candidates/controls/supervisor-adapter.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 18174,
+      "member": "candidates/controls/supervisor-adapter.py",
+      "sha256": "38778b4e391cc04fc0be28c5c37d02d6264e2387fa3bf8b2f91e101138f97f16"
+    },
+    "source/0296/candidates/decision-template.json": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 1584,
+      "member": "candidates/decision-template.json",
+      "sha256": "62e545979e7c086ecb3eb33e1606506d921061d3e0db09158cd793cbcbbc1cea"
+    },
+    "source/0296/candidates/dispatch-once.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 15645,
+      "member": "candidates/dispatch-once.py",
+      "sha256": "9f967fc281a696e038217326b9a98fbec9c641effddc7fbca20a8b08e2cee17e"
+    },
+    "source/0296/candidates/harness-fixtures.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 8415,
+      "member": "candidates/harness-fixtures.py",
+      "sha256": "32256724a9a18fd0d0f843c9845ec2a10e029c9ed2ba2d1aaf4b1f79d6019b46"
+    },
+    "source/0296/candidates/operators/invoke-once.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 28051,
+      "member": "candidates/operators/invoke-once.py",
+      "sha256": "126842357394dd155103ab41042e107b410bd0cc0de6b0f4d7cc1b7cb8353d0d"
+    },
+    "source/0296/candidates/operators/operator-pins.json": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 837,
+      "member": "candidates/operators/operator-pins.json",
+      "sha256": "ced14aa8399214a609e550c10de76bd5992a0b911d5559e599f3af92c155ae85"
+    },
+    "source/0296/candidates/operators/prepare-actual.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 40926,
+      "member": "candidates/operators/prepare-actual.py",
+      "sha256": "8d7f886d0ebd31dc578bb675001b2f0311943428beca548950e8312e76aefe68"
+    },
+    "source/0296/candidates/operators/review-actual.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 26791,
+      "member": "candidates/operators/review-actual.py",
+      "sha256": "b247e6b7f23e6037c2a6cc1edcade1580006688ffc7bd9e8a0027fa850e95e8b"
+    },
+    "source/0296/candidates/operators/test-operator-wiring.py": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 39405,
+      "member": "candidates/operators/test-operator-wiring.py",
+      "sha256": "27b4ffd89e7b8ad6cc657aa92c9ba557d743889352cf4d3a538c57ea59ce9cdb"
+    },
+    "source/0296/candidates/profile-template.json": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 37240,
+      "member": "candidates/profile-template.json",
+      "sha256": "4da1f72ae22e578a90affb3e9e7b237be003467f591cc78b02b89b7d067e353e"
+    },
+    "source/0296/candidates/runtime-contract.json": {
+      "archive": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "bytes": 29690,
+      "member": "candidates/runtime-contract.json",
+      "sha256": "843a5a76f6c0ad4f01759960e4e2d8db8d14876367613fa38758c4c364cc9505"
+    },
+    "source/0300/initial/candidates/controls/launch-once.py": {
+      "archive": "docs/adr/experiments/0300-diagnostic-seams-evidence.zip",
+      "bytes": 8808,
+      "member": "initial/candidates/controls/launch-once.py",
+      "sha256": "f1e7fb24ea5d7e56610a73eabdf8e29d48a3692c0becbb26fcd25126079ae956"
+    },
+    "source/0300/initial/candidates/controls/run-once.py": {
+      "archive": "docs/adr/experiments/0300-diagnostic-seams-evidence.zip",
+      "bytes": 8418,
+      "member": "initial/candidates/controls/run-once.py",
+      "sha256": "4ff406bc7d9ec6c75b2e74ed408b918f51d24f679f13d989b250988b87757acf"
+    },
+    "source/0300/initial/candidates/operators/invoke-once.py": {
+      "archive": "docs/adr/experiments/0300-diagnostic-seams-evidence.zip",
+      "bytes": 30236,
+      "member": "initial/candidates/operators/invoke-once.py",
+      "sha256": "aa782ca2b5723657091cfc05bf80f1b6ed69ba7d1a15aa7ea662410dbda6e007"
+    }
+  },
+  "source_phase_observation": {
+    "closure_pin": {
+      "bytes": 4994,
+      "sha256": "5b896fce957779d550cb8b0013632767fab961e4f87f70d50fdbdb289bcd5623"
+    },
+    "integrations": 0,
+    "mounts": 0,
+    "native_runs": 0,
+    "observed_after_fsync_s": 476.0647842919998,
+    "original_limit_s": 600,
+    "resource_payload_reads": 0,
+    "schema": "ariadna.f18.native-binding-design-post-fsync.v1",
+    "spice_queries": 0,
+    "status": "PASS",
+    "tests": 0
+  },
+  "stage": "F18.31",
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED",
+  "storage_admission_gap": {
+    "acceptance": "No accepted record or successful qualification above bound; no optimistic snapshot-only claim. Prospective native full-tree bound must be demonstrated by enforcement/reservation, with over-bound growth fail-closed and first error retained.",
+    "requirement": "Retain shared four outer log paths and inner log namespace; total evidence includes structured output, stdout, stderr, receipts, pending/finalization and live inner tree. Startup headroom alone is insufficient.",
+    "smallest_next_step": "Use existing writer/controller counters to derive explicit worst-case disjoint inner/outer structured allotments and terminal/cleanup reserve within2MiB, and test with full-volume artificial concurrent inner growth. If available existing enforcement cannot guarantee bound, retain NOT_QUALIFIED; stop for a scoped repair, never weaken caps or add another controller by default.",
+    "status": "OPEN_NO_NATIVE_ADMISSION"
+  },
+  "this_stage_counts": {
+    "integrations": 0,
+    "mounts": 0,
+    "native_runs": 0,
+    "resource_payload_reads": 0,
+    "spice_queries": 0,
+    "tests": 0
+  },
+  "unchanged_limits": {
+    "acceleration_callbacks_max": 100000,
+    "actual_preflight_s_strict": 600,
+    "artificial_invocation_s": 120,
+    "audit_complete_by_s": 55,
+    "audit_s": 10,
+    "combined_logs_bytes": 65536,
+    "evidence_bytes": 2097152,
+    "factory_attempts_max": 3,
+    "failure_only_s": 65,
+    "final_reserve_s": 5,
+    "implementation_review_s": 1800,
+    "inner_logs_bytes": 63488,
+    "integration_attempts_max": 2,
+    "mass_kg": 1e-09,
+    "native_arcs": 2,
+    "native_outcomes": 8,
+    "outer_logs_bytes": 2048,
+    "packet_s": 60,
+    "position_m": 0.001,
+    "producer_s": 45,
+    "source_design_review_s": 600,
+    "velocity_m_s": 1e-06,
+    "visitor_calls_max": 8
+  }
+}

@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0301 — Bind diagnostic wrappers to a fresh native cohort](0301-bind-diagnostic-wrappers-to-fresh-cohort.md) — design only; exact18 field map, fresh namespace/proof, unchanged limits; storage guarantee/native authority open.
+
 - [0300 — Retain bounded launch diagnostics](0300-retain-bounded-launch-diagnostics.md) — three artificial diagnostic seams qualified,26distinct cases via18+8; native binding/run deferred.
 
 - [0299 — Diagnose zero stderr capture budget](0299-diagnose-zero-stderr-budget.md) — saved/source-only cause of lost diagnostics; inner failure unknown, repair proposed, scheduler paused.
