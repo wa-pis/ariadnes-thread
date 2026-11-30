@@ -1,0 +1,1624 @@
+--- 0296/candidates/controls/admission.py
++++ 0302/candidates/controls/admission.py
+@@ -17,0 +18 @@
++import runpy
+@@ -27 +28 @@
+-LIVE_ROOT = Path('/private/tmp/ariadna-f18-full-owner-v1')
++LIVE_ROOT = Path('/private/tmp/ariadna-f18-full-owner-v2')
+@@ -30 +31 @@
+-ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0294/artificial')
++ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0302/artificial')
+@@ -33,3 +34,3 @@
+-NATIVE_EXECUTION_STAGE: str | None = 'F18.27'
+-QUALIFIED_PREPARE = Path('/private/tmp/ariadna-f18-0296/candidates/operators/prepare-actual.py')
+-QUALIFIED_PREPARE_SHA256 = '8d7f886d0ebd31dc578bb675001b2f0311943428beca548950e8312e76aefe68'
++NATIVE_EXECUTION_STAGE: str | None = 'F18.33'
++QUALIFIED_PREPARE = Path('/private/tmp/ariadna-f18-0302/candidates/operators/prepare-actual.py')
++QUALIFIED_PREPARE_SHA256 = '7d1f58383b66e76324b3ae9dc2f7c834dda1a6ec5b406b838427af41ad9fb831'
+@@ -164,15 +165,2 @@
+-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+-    try:
+-        offset = 0
+-        while offset < len(raw):
+-            count = os.write(fd, raw[offset:])
+-            _need(0 < count <= len(raw) - offset, 'record short write')
+-            offset += count
+-        os.fsync(fd)
+-    finally:
+-        os.close(fd)
+-    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+-    try:
+-        os.fsync(fd)
+-    finally:
+-        os.close(fd)
++    diagnostics = runpy.run_path(str(Path(__file__).with_name('run-once.py')))
++    diagnostics['write_outer_record'](path.parent, path, raw, time.monotonic() + 5.0)
+--- 0296/candidates/controls/check-preservation.py
++++ 0302/candidates/controls/check-preservation.py
+@@ -2,2 +2,2 @@
+-import json,hashlib,os,time,sys,datetime
+-p=Path('/private/tmp/ariadna-f18-full-owner-v1');bpath=Path('/private/tmp/ariadna-f17-0263/operational-before.json');assert hashlib.sha256(bpath.read_bytes()).hexdigest()=='4325cbeddd8d05604fc95b46520520f0a001c3a7af716bec2b58897bcc94cc56'
++import json,hashlib,os,time,sys,datetime,runpy
++p=Path('/private/tmp/ariadna-f18-full-owner-v2');bpath=Path('/private/tmp/ariadna-f17-0263/operational-before.json');assert hashlib.sha256(bpath.read_bytes()).hexdigest()=='4325cbeddd8d05604fc95b46520520f0a001c3a7af716bec2b58897bcc94cc56'
+@@ -11 +11,5 @@
+-with(p/('operational-'+sys.argv[1]+'.json')).open('x')as f:json.dump(x,f,indent=2);f.write('\n')
++raw=(json.dumps(x,indent=2,allow_nan=False)+'\n').encode()
++if len(raw)>65536:raise RuntimeError('preservation record64KiB cap before write')
++diagnostics=runpy.run_path(str(p/'run-once.py'))
++diagnostics['write_outer_record'](p,p/('operational-'+sys.argv[1]+'.json'),raw,time.monotonic()+5)
++
+--- 0296/candidates/controls/launch-once.py
++++ 0302/candidates/controls/launch-once.py
+@@ -7,0 +8 @@
++import runpy
+@@ -65,0 +67,6 @@
++    diagnostics = runpy.run_path(str(Path(__file__).with_name('run-once.py')))
++    quota = diagnostics['outer_budget'](work.parent, started + 60.0)
++    # Caller copies are unchanged direct writers; prepay their32KiB+2KiB maxima.
++    caller_reserve = 0  # Direct caller/marker slots remain prepaid through terminal.
++    if quota['total_reserved_bytes'] + 2048 > controller.EVIDENCE_BYTES:
++        raise RuntimeError('insufficient prospective reserve before dispatch')
+@@ -71,0 +79,3 @@
++    marker_raw = controller._json_bytes(marker)
++    if len(marker_raw) > 2048:
++        raise RuntimeError('consumed marker2KiB cap')
+@@ -73 +83,2 @@
+-        stream.write(controller._json_bytes(marker))
++        if stream.write(marker_raw) != len(marker_raw):
++            raise RuntimeError('short consumed marker write')
+@@ -76,3 +87,12 @@
+-    evidence = controller._Evidence(work, 0)
+-    evidence.caps["producer.json"] = controller.REPORT_BYTES
+-    evidence.caps["producer.stderr.log"] = 0
++    usage = diagnostics['log_usage'](work.parent, started + 60.0)
++    quota = diagnostics['outer_budget'](work.parent, started + 60.0)
++    stderr_cap = diagnostics['OUTER_LOG_BYTES'] - usage['outer_bytes']
++    evidence = controller._Evidence(work, stderr_cap)
++    evidence.structured = quota['total_reserved_bytes'] - controller.REPORT_BYTES
++    evidence.caps["producer.json"] = 2048  # Fixed entry result is bounded before stdout.
++    evidence.caps["producer.stderr.log"] = stderr_cap
++    original_write = evidence.write
++    def guarded_write(path: Path, raw: bytes) -> None:
++        diagnostics['guarded_evidence_write'](work.parent, evidence, original_write,
++                                               path, raw, started + 60.0)
++    evidence.write = guarded_write
+@@ -105,0 +126,4 @@
++        except (OSError, RuntimeError, ValueError, TypeError) as exc:
++            report['cleanup_failure'] = f'{type(exc).__name__}: {exc}'[:2048]
++            report['status'] = 'failed'
++            report['failure'] = report['failure'] or report['cleanup_failure']
+@@ -109,0 +134,18 @@
++    report['diagnostic_sync_failures'] = []
++    for path in (output, errors):
++        try:
++            controller._sync(path)
++        except OSError as exc:
++            message = f'{type(exc).__name__}: {exc}'[:2048]
++            report['diagnostic_sync_failures'].append(message)
++            report['status'] = 'failed'
++            report['failure'] = report['failure'] or message
++    report['partial_counts'] = 'UNKNOWN'
++    report['stderr_capture'] = {'path': 'execution/producer.stderr.log',
++                                'retained_bytes': errors.stat().st_size,
++                                'limit_bytes': stderr_cap}
++    try:
++        diagnostics['log_usage'](work.parent, started + 60.0)
++    except (OSError, RuntimeError, ValueError, TypeError) as exc:
++        report['status'] = 'failed'
++        report['failure'] = report['failure'] or f'{type(exc).__name__}: {exc}'[:2048]
+@@ -111 +153 @@
+-    report["group_cleanup_completed"] = True
++    report["group_cleanup_completed"] = report.get("cleanup_failure") is None
+@@ -122,0 +165,5 @@
++    descriptor = os.open(work, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++    try:
++        os.fsync(descriptor)
++    finally:
++        os.close(descriptor)
+--- 0296/candidates/controls/native-entry.py
++++ 0302/candidates/controls/native-entry.py
+@@ -16,4 +16,4 @@
+-_ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0294/artificial')
+-_NATIVE_ROOT = Path('/private/tmp/ariadna-f18-full-owner-v1')
+-NATIVE_EXECUTION_STAGE: str | None = 'F18.27'  # External committed proof and fresh admission are mandatory.
+-ADMISSION_SHA256 = '1953159497565ba5b770c2df6c15b70578aa43b2a5e1345537a1ae3c92ec1b5b'
++_ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0302/artificial')
++_NATIVE_ROOT = Path('/private/tmp/ariadna-f18-full-owner-v2')
++NATIVE_EXECUTION_STAGE: str | None = 'F18.33'  # External committed proof and fresh admission are mandatory.
++ADMISSION_SHA256 = 'de9d4d6cf13a1b388cdd2a87a57d3a2da24bde7ede0ed3adc40b045582a7d269'
+--- 0296/candidates/controls/native.sandbox
++++ 0302/candidates/controls/native.sandbox
+@@ -4 +4 @@
+-(allow file-write* (subpath "/private/tmp/ariadna-f18-full-owner-v1/execution") (literal "/dev/null"))
++(allow file-write* (subpath "/private/tmp/ariadna-f18-full-owner-v2/execution") (literal "/dev/null"))
+--- 0296/candidates/controls/run-once.py
++++ 0302/candidates/controls/run-once.py
+@@ -2 +2,3 @@
+-import datetime,json,os,signal,stat,subprocess,sys,time
++import datetime,json,math,os,signal,stat,subprocess,sys,time,fcntl
++from contextlib import contextmanager
++from collections.abc import Iterator, Callable
+@@ -6,15 +8 @@
+-    structured = logs = 0
+-    for path in root.rglob('*'):
+-        if time.monotonic() >= deadline_s:
+-            raise RuntimeError('original deadline exhausted during aggregate readback')
+-        info = path.lstat()
+-        if stat.S_ISDIR(info.st_mode):
+-            continue
+-        if not stat.S_ISREG(info.st_mode):
+-            raise RuntimeError('nonregular aggregate evidence')
+-        if path.name.endswith('.log'):
+-            logs += info.st_size
+-        else:
+-            structured += info.st_size
+-        if structured > 2097152 or logs > 65536:
+-            raise RuntimeError('aggregate outer-inner evidence/log cap')
++    log_usage(root, deadline_s)
+@@ -41,40 +29,255 @@
+-p=Path('/private/tmp/ariadna-f18-full-owner-v1');assert not(p/'episode-start.json').exists()and not(p/'execution').exists()
+-a=json.loads((p/'launch-admission.json').read_bytes());assert a['status']=='PASS'
+-entered=time.monotonic();process=subprocess.Popen([sys.executable,'-I','-B',str(p/'call-once.py'),str(p/'profile.json')],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+-output=errors=b'';failure=None;groups={}
+-try:
+- output,errors=process.communicate(timeout=65)
+-except subprocess.TimeoutExpired as exc:
+- output=exc.output or b'';errors=exc.stderr or b'';failure='external65s failsafe exhausted; no timely success or retry'
+-finally:
+- try:os.killpg(process.pid,signal.SIGKILL)
+- except ProcessLookupError:pass
+- for name in('parent.pgid','supervisor.pgid'):
+-  record=p/'execution'/name
+-  if not record.exists():groups[name]=None;continue
+-  with record.open('rb')as f:raw=f.read(33)
+-  if len(raw)>32 or not raw.strip().isdigit():raise RuntimeError('invalid outer PGID')
+-  group=int(raw);assert group>1 and group not in{os.getpid(),os.getpgrp()};groups[name]=group
+-  try:os.killpg(group,signal.SIGKILL)
+-  except ProcessLookupError:pass
+- process.wait(timeout=1)
+- process.stdout.close();process.stderr.close()
+-raw_sizes={'stdout':len(output),'stderr':len(errors)}
+-if len(output)>65536 or len(errors)>65536:failure=failure or 'collector output cap; bounded partial retained'
+-output=output[:65536];errors=errors[:65536]
+-for name,data in(('caller-tool-output.json',output),('caller-tool-stderr.log',errors)):
+- with(p/name).open('xb')as f:f.write(data);f.flush();os.fsync(f.fileno())
+-episode=p/'episode-start.json';start=json.loads(episode.read_bytes())['started_s']if episode.exists()else None
+-post=time.monotonic()-start if start is not None else None
+-try:caller=json.loads(output)
+-except(json.JSONDecodeError,UnicodeDecodeError):caller={};failure=failure or 'caller output unavailable or malformed'
+-if start is None:failure=failure or 'caller failed before durable episode start'
+-passed=(failure is None and process.returncode==0 and not errors and post is not None and 0<=post<60 and caller.get('status')=='passed'and caller.get('within60s')is True)
+-x={'schema':'ariadna.f18.full-owner-caller-tool-observation.v1','status':'passed'if passed else'failed','failure':failure,'returncode':process.returncode,'observed_after_output_fsync_s':post,'within60s':post is not None and 0<=post<60,'elapsed_wrapper_s':time.monotonic()-entered,'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'retained_stdout_bytes':len(output),'retained_stderr_bytes':len(errors),'raw_sizes':raw_sizes,'groups':groups,'native_attempt_consumed':(p/'execution/consumed.json').exists(),'finalization':'pending-after-fsync-observation'}
+-with(p/'caller-tool-observation.json').open('x')as f:json.dump(x,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
+-check_aggregate(p, start+60 if start is not None else entered+65)
+-sync_directories(p, start+60 if start is not None else entered+65)
+-observed=time.monotonic()-start if start is not None else None
+-ok=passed and observed is not None and 0<=observed<60
+-print(json.dumps({'status':'passed'if ok else'failed','observed_after_observation_fsync_s':observed,'finalization':'checked-after-fsync'if ok else'failed-or-unavailable-after-fsync','observation':x}),flush=True)
+-raise SystemExit(0 if ok else 2)
++
++OUTER_LOG_BYTES = 2048
++INNER_LOG_BYTES = 63488
++OUTER_LOG_PATHS = frozenset({
++    'execution/producer.stderr.log', 'caller-tool-stderr.log',
++    'collector-actual-stdout.log', 'collector-actual-stderr.log',
++})
++
++
++def log_usage(root: Path, deadline_s: float) -> dict[str, int]:
++    """Count the enclosing tree; every outer log uses the same reserved bytes."""
++    if root.is_symlink() or not root.is_dir():
++        raise RuntimeError('regular evidence root required')
++    if not math.isfinite(deadline_s) or time.monotonic() >= deadline_s:
++        raise RuntimeError('original deadline exhausted during log accounting')
++    outer = inner = total = 0
++    for path in root.rglob('*'):
++        if time.monotonic() >= deadline_s:
++            raise RuntimeError('original deadline exhausted during log accounting')
++        info = path.lstat()
++        if stat.S_ISDIR(info.st_mode):
++            continue
++        if not stat.S_ISREG(info.st_mode):
++            raise RuntimeError('nonregular aggregate evidence')
++        total += info.st_size
++        name = path.relative_to(root).as_posix()
++        if path.name.endswith('.log'):
++            if name in OUTER_LOG_PATHS:
++                outer += info.st_size
++            elif name.startswith('execution/native-packet/'):
++                inner += info.st_size
++            else:
++                raise RuntimeError('unknown outer log path: ' + name)
++        if outer > OUTER_LOG_BYTES or inner > INNER_LOG_BYTES or total > 2097152:
++            raise RuntimeError('aggregate outer-inner evidence/log cap')
++    return {'outer_bytes': outer, 'inner_bytes': inner, 'total_bytes': total}
++
++
++EVIDENCE_BYTES = 2097152
++TERMINAL_BYTES = 65536
++INNER_FILE_CAPS = {
++    'input.json': 90, 'producer.json': 1048576, 'audit.json': 524288,
++    'receipt.json': 65536, 'producer.stderr.log': 63488, 'audit.stderr.log': 63488,
++}
++INNER_RESERVED_BYTES = 1701978  # Named structured maxima plus shared63488 logs.
++DIRECT_FILE_CAPS = {'episode-start.json': 1024, 'execution/consumed.json': 2048,
++                    'caller-output.json': 32768, 'caller-finalization.json': 2048,
++                    'execution/receipt.json': 65536}
++DIRECT_RESERVED_BYTES = sum(DIRECT_FILE_CAPS.values())
++PGID_PATHS = frozenset({'execution/parent.pgid', 'execution/supervisor.pgid'})
++
++
++def outer_budget(root: Path, deadline_s: float) -> dict[str, int]:
++    """Keep the full trusted inner-writer allowance until the terminal record."""
++    usage = log_usage(root, deadline_s)
++    outer_actual = inner_actual = 0
++    for path in root.rglob('*'):
++        if time.monotonic() >= deadline_s:
++            raise RuntimeError('original deadline exhausted during quota accounting')
++        if path.is_dir():
++            continue
++        name = path.relative_to(root).as_posix()
++        size = path.lstat().st_size
++        if name.startswith('execution/native-packet/'):
++            leaf = name.removeprefix('execution/native-packet/')
++            if leaf not in INNER_FILE_CAPS or size > INNER_FILE_CAPS[leaf]:
++                raise RuntimeError('unknown or oversized inner writer')
++            inner_actual += size
++        elif name in PGID_PATHS:
++            if size > 32:
++                raise RuntimeError('PGID32B cap')
++        elif name in DIRECT_FILE_CAPS:
++            if size > DIRECT_FILE_CAPS[name]:
++                raise RuntimeError('prepaid direct writer cap')
++        elif name not in OUTER_LOG_PATHS:
++            outer_actual += size
++    if inner_actual > INNER_RESERVED_BYTES:
++        raise RuntimeError('inner named writer reservation exceeded')
++    post = root.with_name(root.name + '-postpacket')
++    if os.path.lexists(post):
++        post_usage = log_usage(post, deadline_s)
++        if post_usage['outer_bytes'] or post_usage['inner_bytes']:
++            raise RuntimeError('postpacket logs forbidden')
++        outer_actual += post_usage['total_bytes']
++    total = outer_actual + INNER_RESERVED_BYTES + 64 + OUTER_LOG_BYTES + DIRECT_RESERVED_BYTES + TERMINAL_BYTES
++    if total > EVIDENCE_BYTES:
++        raise RuntimeError('prospective enclosing evidence reserve exhausted')
++    return {'outer_actual_bytes': outer_actual, 'inner_actual_bytes': inner_actual,
++            'inner_reserved_bytes': INNER_RESERVED_BYTES, 'pgid_reserved_bytes': 64,
++            'outer_log_reserved_bytes': OUTER_LOG_BYTES,
++            'terminal_reserved_bytes': TERMINAL_BYTES,
++            'direct_reserved_bytes': DIRECT_RESERVED_BYTES, 'total_reserved_bytes': total,
++            'observed_root_bytes': usage['total_bytes']}
++
++
++@contextmanager
++def outer_lock(root: Path, deadline_s: float) -> Iterator[None]:
++    """Serialize trusted outer writers; native inner writes are statically prepaid."""
++    if not math.isfinite(deadline_s):
++        raise RuntimeError('finite outer lock deadline required')
++    descriptor = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++    try:
++        while True:
++            if time.monotonic() >= deadline_s:
++                raise RuntimeError('original outer writer lock deadline exhausted')
++            try:
++                fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
++                break
++            except BlockingIOError:
++                time.sleep(min(0.005, max(0.0, deadline_s - time.monotonic())))
++        yield
++    finally:
++        os.close(descriptor)
++
++
++def write_outer_record(root: Path, path: Path, raw: bytes, deadline_s: float, *,
++                       terminal: bool = False) -> None:
++    """Reserve before opening; outer writes serialize, inner growth stays prepaid."""
++    post = root.with_name(root.name + '-postpacket')
++    if (type(raw) is not bytes or len(raw) > 65536 or type(terminal) is not bool
++            or path.parent not in (root, post) or path.name.endswith('.log')
++            or (terminal and path != post / 'operator-terminal.json')):
++        raise RuntimeError('fixed bounded outer record required')
++    with outer_lock(root, deadline_s):
++        budget = outer_budget(root, deadline_s)
++        required = budget['total_reserved_bytes'] + len(raw) - (TERMINAL_BYTES if terminal else 0)
++        if required > EVIDENCE_BYTES:
++            raise RuntimeError('prospective outer write exceeds enclosing reserve')
++        if path.parent.is_symlink() or not path.parent.is_dir():
++            raise RuntimeError('regular outer containing directory required')
++        with path.open('xb') as stream:
++            if stream.write(raw) != len(raw):
++                raise RuntimeError('short outer record write')
++            stream.flush()
++            os.fsync(stream.fileno())
++        descriptor = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++        try:
++            os.fsync(descriptor)
++        finally:
++            os.close(descriptor)
++        if time.monotonic() >= deadline_s:
++            raise RuntimeError('original deadline exhausted after outer record fsync')
++
++
++def guarded_evidence_write(root: Path, evidence: object,
++                           original_write: Callable[[Path, bytes], None],
++                           path: Path, raw: bytes, deadline_s: float) -> None:
++    """Apply the enclosing quota before forwarding to the unchanged stream writer."""
++    state = vars(evidence)
++    caps, used = state['caps'], state['used']
++    if (type(raw) is not bytes or type(caps) is not dict or type(used) is not dict
++            or path.parent != root / 'execution' or path.name not in caps
++            or type(caps[path.name]) is not int or type(used.get(path.name, 0)) is not int):
++        raise RuntimeError('fixed stream writer contract required')
++    with outer_lock(root, deadline_s):
++        budget = outer_budget(root, deadline_s)
++        if path.name.endswith('.log'):
++            current_logs = log_usage(root, deadline_s)
++            if type(state['logs']) is not int:
++                raise RuntimeError('integer stream log counter required')
++            setattr(evidence, 'log_cap', state['logs'] + OUTER_LOG_BYTES - current_logs['outer_bytes'])
++        elif path.relative_to(root).as_posix() not in DIRECT_FILE_CAPS:
++            retained_max = min(len(raw), caps[path.name] - used.get(path.name, 0))
++            if budget['total_reserved_bytes'] + max(0, retained_max) > EVIDENCE_BYTES:
++                raise RuntimeError('prospective launcher outer write cap')
++        original_write(path, raw)
++
++
++def retain_outer_logs(root: Path, records: dict[str, bytes],
++                      deadline_s: float) -> dict[str, object]:
++    """Retain an exclusive bounded prefix, counting earlier-layer log copies."""
++    if not records or any(name not in OUTER_LOG_PATHS or type(raw) is not bytes
++                          for name, raw in records.items()):
++        raise RuntimeError('fixed outer log paths and bytes required')
++    with outer_lock(root, deadline_s):
++        usage = log_usage(root, deadline_s)
++        outer_budget(root, deadline_s)
++        # Refuse every occupied name before writing any part of the new batch.
++        if any(os.path.lexists(root / name) for name in records):
++            raise RuntimeError('exclusive outer log already exists')
++        remaining = min(OUTER_LOG_BYTES - usage['outer_bytes'], 2097152 - usage['total_bytes'])
++        raw_sizes: dict[str, int] = {}
++        retained_sizes: dict[str, int] = {}
++        for name, raw in records.items():
++            if time.monotonic() >= deadline_s:
++                raise RuntimeError('original deadline exhausted before log write')
++            path = root / name
++            if path.parent.is_symlink() or not path.parent.is_dir():
++                raise RuntimeError('regular containing evidence directory required')
++            retained = raw[:remaining]
++            with path.open('xb') as stream:
++                if stream.write(retained) != len(retained):
++                    raise RuntimeError('short outer log write')
++                stream.flush()
++                os.fsync(stream.fileno())
++            descriptor = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++            try:
++                os.fsync(descriptor)
++            finally:
++                os.close(descriptor)
++            remaining -= len(retained)
++            raw_sizes[name] = len(raw)
++            retained_sizes[name] = len(retained)
++        usage = log_usage(root, deadline_s)
++        return {**usage, 'overflow': raw_sizes != retained_sizes,
++                'raw_sizes': raw_sizes, 'retained_sizes': retained_sizes}
++
++
++def main() -> None:
++    p=Path('/private/tmp/ariadna-f18-full-owner-v2');assert not(p/'episode-start.json').exists()and not(p/'execution').exists()
++    a=json.loads((p/'launch-admission.json').read_bytes());assert a['status']=='PASS'
++    entered=time.monotonic();process=subprocess.Popen([sys.executable,'-I','-B',str(p/'call-once.py'),str(p/'profile.json')],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
++    output=errors=b'';failure=None;groups={}
++    try:
++     output,errors=process.communicate(timeout=65)
++    except subprocess.TimeoutExpired as exc:
++     output=exc.output or b'';errors=exc.stderr or b'';failure='external65s failsafe exhausted; no timely success or retry'
++    finally:
++     try:os.killpg(process.pid,signal.SIGKILL)
++     except ProcessLookupError:pass
++     for name in('parent.pgid','supervisor.pgid'):
++      record=p/'execution'/name
++      if not record.exists():groups[name]=None;continue
++      with record.open('rb')as f:raw=f.read(33)
++      if len(raw)>32 or not raw.strip().isdigit():raise RuntimeError('invalid outer PGID')
++      group=int(raw);assert group>1 and group not in{os.getpid(),os.getpgrp()};groups[name]=group
++      try:os.killpg(group,signal.SIGKILL)
++      except ProcessLookupError:pass
++     process.wait(timeout=1)
++     process.stdout.close();process.stderr.close()
++    raw_sizes={'stdout':len(output),'stderr':len(errors)}
++    if len(output)>65536:failure=failure or 'collector output cap; bounded partial retained'
++    output=output[:65536]
++    write_outer_record(p, p/'caller-tool-output.json', output, entered+65)
++    log_capture=retain_outer_logs(p, {'caller-tool-stderr.log':errors}, entered+65)
++    if log_capture['overflow']:failure=failure or 'shared outer2048B cap; bounded partial retained'
++    errors=errors[:log_capture['retained_sizes']['caller-tool-stderr.log']]
++    episode=p/'episode-start.json';start=json.loads(episode.read_bytes())['started_s']if episode.exists()else None
++    post=time.monotonic()-start if start is not None else None
++    try:caller=json.loads(output)
++    except(json.JSONDecodeError,UnicodeDecodeError):caller={};failure=failure or 'caller output unavailable or malformed'
++    if start is None:failure=failure or 'caller failed before durable episode start'
++    passed=(failure is None and process.returncode==0 and not errors and post is not None and 0<=post<60 and caller.get('status')=='passed'and caller.get('within60s')is True)
++    x={'schema':'ariadna.f18.full-owner-caller-tool-observation.v1','status':'passed'if passed else'failed','failure':failure,'returncode':process.returncode,'observed_after_output_fsync_s':post,'within60s':post is not None and 0<=post<60,'elapsed_wrapper_s':time.monotonic()-entered,'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'retained_stdout_bytes':len(output),'retained_stderr_bytes':len(errors),'raw_sizes':raw_sizes,'groups':groups,'native_attempt_consumed':(p/'execution/consumed.json').exists(),'finalization':'pending-after-fsync-observation'}
++    write_outer_record(p, p/'caller-tool-observation.json', (json.dumps(x,indent=2)+'\n').encode(), entered+65)
++    check_aggregate(p, start+60 if start is not None else entered+65)
++    sync_directories(p, start+60 if start is not None else entered+65)
++    observed=time.monotonic()-start if start is not None else None
++    ok=passed and observed is not None and 0<=observed<60
++    print(json.dumps({'status':'passed'if ok else'failed','observed_after_observation_fsync_s':observed,'finalization':'checked-after-fsync'if ok else'failed-or-unavailable-after-fsync','observation':x}),flush=True)
++    raise SystemExit(0 if ok else 2)
++
++
++if __name__ == '__main__':
++    main()
+--- 0296/candidates/controls/supervisor-adapter.py
++++ 0302/candidates/controls/supervisor-adapter.py
+@@ -14,2 +14,2 @@
+-_ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0294/artificial')
+-_NATIVE_ROOT = Path('/private/tmp/ariadna-f18-full-owner-v1')
++_ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0302/artificial')
++_NATIVE_ROOT = Path('/private/tmp/ariadna-f18-full-owner-v2')
+--- 0296/candidates/dispatch-once.py
++++ 0302/candidates/dispatch-once.py
+@@ -14,0 +15 @@
++import runpy
+@@ -19,2 +20,2 @@
+-LIVE_ROOT = Path('/private/tmp/ariadna-f18-full-owner-v1')
+-ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0294/artificial')
++LIVE_ROOT = Path('/private/tmp/ariadna-f18-full-owner-v2')
++ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0302/artificial')
+@@ -23,4 +24,4 @@
+-NATIVE_EXECUTION_STAGE: str | None = 'F18.27'
+-ARTIFICIAL_EXECUTION_STAGE = 'F18.26_ARTIFICIAL_ONLY'
+-ADMISSION_BYTES = 21106  # Candidate source identity; not native qualification.
+-ADMISSION_SHA256 = '1953159497565ba5b770c2df6c15b70578aa43b2a5e1345537a1ae3c92ec1b5b'
++NATIVE_EXECUTION_STAGE: str | None = 'F18.33'
++ARTIFICIAL_EXECUTION_STAGE = 'F18.32_ARTIFICIAL_ONLY'
++ADMISSION_BYTES = 20797  # Candidate source identity; not native qualification.
++ADMISSION_SHA256 = 'de9d4d6cf13a1b388cdd2a87a57d3a2da24bde7ede0ed3adc40b045582a7d269'
+@@ -67,15 +68,2 @@
+-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+-    try:
+-        offset = 0
+-        while offset < len(raw):
+-            count = os.write(fd, raw[offset:])
+-            _need(0 < count <= len(raw) - offset, 'gate short write')
+-            offset += count
+-        os.fsync(fd)
+-    finally:
+-        os.close(fd)
+-    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+-    try:
+-        os.fsync(fd)
+-    finally:
+-        os.close(fd)
++    diagnostics = runpy.run_path(str(path.parent / 'run-once.py'))
++    diagnostics['write_outer_record'](path.parent, path, raw, time.monotonic() + 5.0)
+@@ -264,0 +253,5 @@
++    diagnostics = runpy.run_path(str(root / 'run-once.py'))
++    quota = diagnostics['outer_budget'](root, started_s + 600)
++    _need(quota['total_reserved_bytes'] + 1024 <= 2097152,
++          'caller episode-start reserve exhausted before dispatch')
++    tick()
+--- 0296/candidates/harness-fixtures.py
++++ 0302/candidates/harness-fixtures.py
+@@ -13 +13 @@
+-ROOT = Path('/private/tmp/ariadna-f18-0294')
++ROOT = Path('/private/tmp/ariadna-f18-0302')
+@@ -38 +38 @@
+-            stream.write(raw)
++            assert stream.write(raw) == len(raw)
+--- 0296/candidates/operators/invoke-once.py
++++ 0302/candidates/operators/invoke-once.py
+@@ -16 +16 @@
+-OPERATOR = Path('/private/tmp/ariadna-f18-0296/candidates/operators')
++OPERATOR = Path('/private/tmp/ariadna-f18-0302/candidates/operators')
+@@ -148,0 +149,31 @@
++def packet_evidence(operator: Any, root: Path) -> dict[str, Any]:
++    """Preserve the lower failure before reading optional producer/audit data."""
++    unknown: dict[str, Any] = {'full_owner_audit_checked': False,
++        'calls_checked': 'UNKNOWN', 'analytic_arcs_checked': 'UNKNOWN'}
++    lower: dict[str, Any] | None = None
++    source: str | None = None
++    for name in ('execution/receipt.json', 'caller-output.json'):
++        try:
++            value = operator.object_value(operator.read(root / name, 65536))
++        except (OSError, ValueError, UnicodeError, RuntimeError, TypeError):
++            continue
++        if value.get('status') == 'failed':
++            failure = value.get('failure')
++            return dict(unknown, failure=failure[:2048] if isinstance(failure, str) and failure
++                        else 'launcher failed without a reported cause', failure_source=name)
++        if value.get('status') == 'passed' and lower is None:
++            lower, source = value, name
++    if lower is None:
++        return dict(unknown, failure='launcher result unavailable or malformed', failure_source=None)
++    try:
++        envelope = operator.object_value(operator.read(root / 'execution/producer.json', 65536))
++        audit = operator.object_value(operator.read(root / 'execution/native-packet/audit.json', 524288))
++    except (OSError, ValueError, UnicodeError, RuntimeError, TypeError) as exc:
++        return dict(unknown, failure='packet evidence unavailable: ' + type(exc).__name__, failure_source='packet evidence')
++    complete = native_packet_passed(envelope, audit)
++    return {'full_owner_audit_checked': complete, 'calls_checked': 8 if complete else 'UNKNOWN',
++            'analytic_arcs_checked': 2 if complete else 'UNKNOWN',
++            'failure': None if complete else 'full native packet audit incomplete',
++            'failure_source': None if complete else 'packet evidence'}
++
++
+@@ -153 +184 @@
+-    post = Path('/private/tmp/ariadna-f18-full-owner-v1-postpacket')
++    post = p.with_name(p.name + '-postpacket')
+@@ -157,0 +189 @@
++    profile, decision, started = reviewed_decision(operator, base)
+@@ -161 +192,0 @@
+-        profile, decision, started = reviewed_decision(operator, base)
+@@ -177,6 +208,9 @@
+-        raw_sizes = {'stdout': len(output), 'stderr': len(errors)}
+-        overflow = len(output) + len(errors) > 2048
+-        retained_output = output[:2048]
+-        retained_errors = errors[:max(0, 2048 - len(retained_output))]
+-        operator.put(p / 'collector-actual-stdout.log', retained_output, raw=True)
+-        operator.put(p / 'collector-actual-stderr.log', retained_errors, raw=True)
++        details = packet_evidence(operator, p)
++        packet = dict(details, status='failed', reason=details['failure'] or 'outer finalization incomplete')
++        if details['failure'] is not None:
++            failures.append(details['failure'])
++        diagnostics = operator.load_module('_full_owner_log_accounting', p / 'run-once.py')
++        capture = diagnostics.retain_outer_logs(p, {
++            'collector-actual-stdout.log': output, 'collector-actual-stderr.log': errors,
++        }, started + 600 + 65)
++        overflow = capture['overflow']
+@@ -184,4 +218,3 @@
+-            operator.put(post / 'outer-output-overflow.json', {'status': 'failed', 'raw_sizes': raw_sizes,
+-                'retained_stdout_bytes': len(retained_output), 'retained_stderr_bytes': len(retained_errors),
+-                'outer_log_bytes_max': 2048, 'partial_counts': 'UNKNOWN', 'postpacket': True})
+-            raise RuntimeError('outer command2048B cap; bounded partial evidence retained')
++            operator.put(post / 'outer-output-overflow.json', dict(capture, status='failed',
++                outer_log_bytes_max=2048, partial_counts='UNKNOWN', postpacket=True))
++            failures.append('shared outer2048B cap; bounded partial evidence retained')
+@@ -195,4 +228,3 @@
+-        envelope = operator.object_value(operator.read(p / 'execution/producer.json'))
+-        audit = operator.object_value(operator.read(p / 'execution/native-packet/audit.json', 524288))
+-        full_owner = native_packet_passed(envelope, audit)
+-        candidate = (process.returncode == 0 and not errors and not timed_out
++        full_owner = details['full_owner_audit_checked']
++        candidate = (not overflow and details['failure'] is None
++            and process.returncode == 0 and not errors and not timed_out
+@@ -203,0 +236,3 @@
++            'failure': details['failure'] or ('shared outer2048B cap' if overflow else None),
++            'failure_source': details['failure_source'],
++            'calls_checked': details['calls_checked'], 'analytic_arcs_checked': details['analytic_arcs_checked'],
+@@ -220 +255,3 @@
+-            'native_attempt_consumed': (p / 'execution/consumed.json').exists()}
++            'native_attempt_consumed': (p / 'execution/consumed.json').exists(),
++            'reason': details['failure'] or ('shared outer2048B cap' if overflow else None),
++            'failure_source': details['failure_source']}
+--- 0296/candidates/operators/operator-pins.json
++++ 0302/candidates/operators/operator-pins.json
+@@ -3,3 +3,3 @@
+-    "/private/tmp/ariadna-f18-0296/candidates/operators/invoke-once.py": {
+-      "bytes": 28051,
+-      "sha256": "126842357394dd155103ab41042e107b410bd0cc0de6b0f4d7cc1b7cb8353d0d"
++    "/private/tmp/ariadna-f18-0302/candidates/operators/invoke-once.py": {
++      "bytes": 30232,
++      "sha256": "4e1b2e3589a5d970830b0b63d006fc7e9d69107a3a2c179850093df6618b13ca"
+@@ -7,3 +7,3 @@
+-    "/private/tmp/ariadna-f18-0296/candidates/operators/prepare-actual.py": {
+-      "bytes": 40926,
+-      "sha256": "8d7f886d0ebd31dc578bb675001b2f0311943428beca548950e8312e76aefe68"
++    "/private/tmp/ariadna-f18-0302/candidates/operators/prepare-actual.py": {
++      "bytes": 42313,
++      "sha256": "7d1f58383b66e76324b3ae9dc2f7c834dda1a6ec5b406b838427af41ad9fb831"
+@@ -11,3 +11,3 @@
+-    "/private/tmp/ariadna-f18-0296/candidates/operators/review-actual.py": {
+-      "bytes": 26791,
+-      "sha256": "b247e6b7f23e6037c2a6cc1edcade1580006688ffc7bd9e8a0027fa850e95e8b"
++    "/private/tmp/ariadna-f18-0302/candidates/operators/review-actual.py": {
++      "bytes": 27687,
++      "sha256": "c813db5f50b090a6914fc4253d94849d1eccd6e009d7ddf64d4ea24d5d5be3b1"
+@@ -15,3 +15,3 @@
+-    "/private/tmp/ariadna-f18-0296/candidates/operators/test-operator-wiring.py": {
+-      "bytes": 39405,
+-      "sha256": "27b4ffd89e7b8ad6cc657aa92c9ba557d743889352cf4d3a538c57ea59ce9cdb"
++    "/private/tmp/ariadna-f18-0302/candidates/operators/test-operator-wiring.py": {
++      "bytes": 47127,
++      "sha256": "8f63e10ef33e9e56be48da43005b05ac05525da6f77c755622e48f7e3a704e91"
+--- 0296/candidates/operators/prepare-actual.py
++++ 0302/candidates/operators/prepare-actual.py
+@@ -14,0 +15 @@
++import runpy
+@@ -22 +23 @@
+-P = Path('/private/tmp/ariadna-f18-full-owner-v1')
++P = Path('/private/tmp/ariadna-f18-full-owner-v2')
+@@ -26,6 +27,4 @@
+-OPERATOR = Path('/private/tmp/ariadna-f18-0296/candidates/operators')
+-CHOICE = 'docs/adr/experiments/0295-full-owner-user-choice.json'
+-AUTHORITY = 'docs/adr/0295-native-owner-enablement-design.md'
+-RESULT_PATH = 'docs/adr/experiments/0296-native-owner-binding-qualification.json'
+-ARCHIVE_PATH = 'docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip'
+-CHOICE_PIN = {'bytes': 2615, 'sha256': 'd7cde4cdd89bf3e0ccaa185535b9399f739dba7d16c022c3b6a846c52e22cd95'}
++OPERATOR = Path('/private/tmp/ariadna-f18-0302/candidates/operators')
++CHOICE = 'docs/adr/experiments/0302-native-diagnostic-user-choice.json'
++RESULT_PATH = 'docs/adr/experiments/0302-native-diagnostic-binding-qualification.json'
++ARCHIVE_PATH = 'docs/adr/experiments/0302-native-diagnostic-binding-evidence.zip'
+@@ -34 +32,0 @@
+-AUTHORITY_PIN = {'bytes': 6175, 'sha256': 'b67dbe242c101f8c836e02ad8c4506183b90205239d0a74ecbc85a4e9cc731ff'}
+@@ -36,3 +34,3 @@
+-NATIVE_EXECUTION_STAGE = 'F18.27'
+-ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0294/artificial')
+-ARTIFICIAL_EXECUTION_STAGE = 'F18.26_ARTIFICIAL_ONLY'
++NATIVE_EXECUTION_STAGE = 'F18.33'
++ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0302/artificial')
++ARTIFICIAL_EXECUTION_STAGE = 'F18.32_ARTIFICIAL_ONLY'
+@@ -102,11 +100,5 @@
+-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+-    try:
+-        offset = 0
+-        while offset < len(data):
+-            count = os.write(fd, data[offset:])
+-            need(0 < count <= len(data) - offset, 'record short write')
+-            offset += count
+-        os.fsync(fd)
+-    finally:
+-        os.close(fd)
+-    sync_dir(path.parent)
++    parent = path.parent
++    root = parent.with_name(parent.name.removesuffix('-postpacket')) if parent.name.endswith('-postpacket') else parent
++    diagnostics = runpy.run_path(str(Path(__file__).parent.parent / 'controls/run-once.py'))
++    diagnostics['write_outer_record'](root, path, data, time.monotonic() + 5.0,
++        terminal=path == root.with_name(root.name + '-postpacket') / 'operator-terminal.json')
+@@ -154,3 +145,0 @@
+-    need(read(REPO / CHOICE) == command(['git', '--no-optional-locks', 'show', base + ':' + CHOICE],
+-                                      timeout=min(10, 600 - tick())), 'committed authorization drift')
+-    tick()
+@@ -172 +161,3 @@
+-    need(NATIVE_EXECUTION_STAGE == 'F18.27' and CHOICE is not None and RESULT_PATH is not None,
++    need(NATIVE_EXECUTION_STAGE == 'F18.33'
++         and CHOICE == 'docs/adr/experiments/0302-native-diagnostic-user-choice.json'
++         and RESULT_PATH == 'docs/adr/experiments/0302-native-diagnostic-binding-qualification.json',
+@@ -173,0 +165,2 @@
++    need((REPO / CHOICE).is_file() and not (REPO / CHOICE).is_symlink(),
++         'fresh distinct native choice is absent; qualification grants no authority')
+@@ -182 +175 @@
+-PROOF_KEYS = {'schema', 'stage', 'status', 'native_authority', 'choice_pin', 'ancestor_archive',
++PROOF_KEYS = {'schema', 'stage', 'status', 'native_authority', 'diagnostic_ancestry', 'ancestor_archive',
+@@ -183,0 +177,5 @@
++DIAGNOSTIC_ANCESTRY = {
++    'binding_archive': {'path': 'docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip',
++        'bytes': 229748, 'sha256': '668dca8c952ff4b9cb19bc6ddc5f68c8b1a94965e9a4bcc9dc08fcdb5cdf9d19'},
++    'diagnostic_archive': {'path': 'docs/adr/experiments/0300-diagnostic-seams-evidence.zip',
++        'bytes': 147448, 'sha256': '6e4ca77fc02299db4ae93d32439212ddb9b4076e9141bc7cde20ece888de29a3'}}
+@@ -228,3 +226,2 @@
+-def validate_qualification(result_raw: bytes, archive_raw: bytes, *, choice_raw: bytes,
+-        authority_raw: bytes, ancestor_raw: bytes, history_raw: bytes,
+-        live_files: dict[str, bytes], artificial: bool = False
++def validate_qualification(result_raw: bytes, archive_raw: bytes, *, ancestor_raw: bytes,
++        history_raw: bytes, live_files: dict[str, bytes], artificial: bool = False
+@@ -232 +229 @@
+-    """Check only bounded proof bytes; explicit fake fixtures grant no native authority."""
++    """Check software proof bytes independently of any future native user choice."""
+@@ -235,17 +232,8 @@
+-    result, choice = object_value(result_raw), object_value(choice_raw)
+-    need(PROOF_KEYS <= set(result) and result['schema'] == 'ariadna.f18.native-owner-binding-qualification-result.v1'
+-         and result['stage'] == 'F18.26' and result['status'] == 'PASS_ARTIFICIAL_NATIVE_BINDINGS_ONLY'
+-         and result['native_authority'] is False, 'qualified artificial native-binding proof role required')
+-    if artificial:
+-        need(result.get('fixture_only') is True and choice.get('fixture_only') is True, 'explicit harmless proof fixture')
+-    else:
+-        need(result.get('fixture_only') is not True and choice.get('fixture_only') is not True, 'fixture proof is never native proof')
+-    need(type(authority_raw) is bytes and 0 < len(authority_raw) <= 65536, 'bounded authority record')
+-    need(authority_raw == b'ARTIFICIAL_AUTHORITY_NO_NATIVE_AUTHORIZATION\n' if artificial
+-         else _bytes_pin(authority_raw) == AUTHORITY_PIN, 'exact authority proof role')
+-    need(result['choice_pin'] == _bytes_pin(choice_raw), 'qualification choice identity')
+-    need(choice['schema'] == 'ariadna.f18.full-owner-user-choice.v1'
+-         and choice['stage'] == NATIVE_EXECUTION_STAGE and choice['decision'] == 'AUTHORIZE_ONE_CONDITIONAL_EPISODE'
+-         and choice['user_reply'] == 'делай дальше' and choice['automatic_retry_authorized'] is False
+-         and choice['execution_status'] == 'NOT_STARTED' and choice['native_root'] == str(P)
+-         and choice['native_binding_result_path'] == RESULT_PATH, 'exact distinct conditional choice')
++    result = object_value(result_raw)
++    need(PROOF_KEYS <= set(result) and 'choice_pin' not in result
++         and result['schema'] == 'ariadna.f18.native-owner-binding-qualification-result.v2'
++         and result['stage'] == 'F18.32' and result['status'] == 'PASS_ARTIFICIAL_NATIVE_BINDINGS_ONLY'
++         and result['native_authority'] is False, 'qualified artificial native-binding v2 proof role required')
++    need(result.get('fixture_only') is True if artificial else result.get('fixture_only') is not True,
++         'explicit harmless proof mode; fixtures never qualify actual bytes')
++    need(result['diagnostic_ancestry'] == DIAGNOSTIC_ANCESTRY, 'fixed0296/0300 diagnostic provenance')
+@@ -257,2 +245 @@
+-        need(_bytes_pin(choice_raw) == CHOICE_PIN and result['ancestor_archive'] == ANCESTOR_PIN
+-             and choice['qualification_archive'] == ANCESTOR_PIN, 'fixed committed choice/ancestor')
++        need(result['ancestor_archive'] == ANCESTOR_PIN, 'fixed committed ancestor')
+@@ -333,0 +321,28 @@
++CHOICE_KEYS = {'schema', 'stage', 'decision', 'explicit_user_authorization', 'user_reply',
++    'automatic_retry_authorized', 'execution_status', 'native_root', 'native_binding_result_path',
++    'native_binding_result_pin', 'qualification_archive'}
++
++
++def validate_native_choice(choice_raw: bytes, result_raw: bytes) -> dict[str, Any]:
++    """Validate separate authorization bytes; this pure check grants no admission."""
++    need(type(choice_raw) is bytes and 0 < len(choice_raw) <= 65536
++         and type(result_raw) is bytes and 0 < len(result_raw) <= 65536, 'bounded choice/proof bytes')
++    choice, result = object_value(choice_raw), object_value(result_raw)
++    need(result.get('schema') == 'ariadna.f18.native-owner-binding-qualification-result.v2'
++         and result.get('stage') == 'F18.32' and result.get('status') == 'PASS_ARTIFICIAL_NATIVE_BINDINGS_ONLY'
++         and result.get('native_authority') is False and result.get('fixture_only') is not True
++         and type(result.get('archive')) is dict and result['archive'].get('path') == ARCHIVE_PATH,
++         'actual qualified software proof required before choice')
++    need(set(choice) == CHOICE_KEYS, 'exact fresh native choice fields')
++    need(choice['schema'] == 'ariadna.f18.full-owner-user-choice.v2'
++         and choice['stage'] == NATIVE_EXECUTION_STAGE
++         and choice['decision'] == 'AUTHORIZE_ONE_CONDITIONAL_EPISODE'
++         and choice['explicit_user_authorization'] is True
++         and type(choice['user_reply']) is str and 0 < len(choice['user_reply'].strip()) <= 8192
++         and choice['automatic_retry_authorized'] is False and choice['execution_status'] == 'NOT_STARTED'
++         and choice['native_root'] == str(P) and choice['native_binding_result_path'] == RESULT_PATH
++         and choice['native_binding_result_pin'] == _bytes_pin(result_raw)
++         and choice['qualification_archive'] == result['archive'], 'fresh exact proof/root/stage choice required')
++    return choice
++
++
+@@ -358 +373 @@
+-    need(result.get('schema') == 'ariadna.f18.native-owner-binding-qualification-result.v1'
++    need(result.get('schema') == 'ariadna.f18.native-owner-binding-qualification-result.v2'
+@@ -367 +381,0 @@
+-    authority_raw = _committed_read(base, AUTHORITY, tick, cap=65536)
+@@ -373,2 +387,6 @@
+-    answer = validate_qualification(result_raw, archive_raw, choice_raw=choice_raw, authority_raw=authority_raw,
+-        ancestor_raw=ancestor_raw, history_raw=history_raw, live_files=live)
++    answer = validate_qualification(result_raw, archive_raw, ancestor_raw=ancestor_raw,
++        history_raw=history_raw, live_files=live)
++    validate_native_choice(choice_raw, result_raw)
++    for row in DIAGNOSTIC_ANCESTRY.values():
++        need(_bytes_pin(_committed_read(base, row['path'], tick))
++             == {key: row[key] for key in ('bytes', 'sha256')}, 'committed diagnostic provenance drift')
+--- 0296/candidates/operators/review-actual.py
++++ 0302/candidates/operators/review-actual.py
+@@ -23 +23 @@
+-LIVE_ROOT = Path('/private/tmp/ariadna-f18-full-owner-v1')
++LIVE_ROOT = Path('/private/tmp/ariadna-f18-full-owner-v2')
+@@ -25,2 +25,2 @@
+-PREP = Path('/private/tmp/ariadna-f18-0296/candidates/operators')
+-ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0294/artificial')
++PREP = Path('/private/tmp/ariadna-f18-0302/candidates/operators')
++ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0302/artificial')
+@@ -31,6 +31,5 @@
+-ADMISSION_PIN = {'bytes': 21106, 'sha256': '1953159497565ba5b770c2df6c15b70578aa43b2a5e1345537a1ae3c92ec1b5b'}
+-QUALIFIED_PIN = {'path': 'docs/adr/experiments/0294-full-owner-binding-qualification-evidence.zip', 'bytes': 683322, 'sha256': '114fdda25fd2f67cd486cde6add32b95041c239b3c5bea1863e1ffbdd6be2c00'}
+-CHOICE = Path('docs/adr/experiments/0295-full-owner-user-choice.json')
+-NATIVE_EXECUTION_STAGE = 'F18.27'
+-AUTHORITY = Path('docs/adr/0295-native-owner-enablement-design.md')
+-CHOICE_SHA = 'd7cde4cdd89bf3e0ccaa185535b9399f739dba7d16c022c3b6a846c52e22cd95'
++ADMISSION_PIN = {'bytes': 20797, 'sha256': 'de9d4d6cf13a1b388cdd2a87a57d3a2da24bde7ede0ed3adc40b045582a7d269'}
++CHOICE = Path('docs/adr/experiments/0302-native-diagnostic-user-choice.json')
++NATIVE_EXECUTION_STAGE = 'F18.33'
++RESULT_PATH = 'docs/adr/experiments/0302-native-diagnostic-binding-qualification.json'
++ARCHIVE_PATH = 'docs/adr/experiments/0302-native-diagnostic-binding-evidence.zip'
+@@ -88 +87,3 @@
+-    for relative in (CHOICE, AUTHORITY):
++    """Independently read back the current committed choice and its exact software proof."""
++    values: dict[str, bytes] = {}
++    for relative in (CHOICE, Path(RESULT_PATH)):
+@@ -92 +93,2 @@
+-        need(len(committed) <= 65536 and committed == current, 'committed distinct choice/ADR')
++        need(0 < len(committed) <= 65536 and committed == current, 'committed distinct choice/proof')
++        values[str(relative)] = current
+@@ -94,4 +96,11 @@
+-    choice_raw = helper._read(REPO / CHOICE)
+-    choice = helper._object(choice_raw)
+-    need(sha(choice_raw) == CHOICE_SHA
+-         and choice['schema'] == 'ariadna.f18.full-owner-user-choice.v1'
++    choice_raw = values[str(CHOICE)]
++    result_raw = values[RESULT_PATH]
++    choice, result = helper._object(choice_raw), helper._object(result_raw)
++    need(set(choice) == {'schema', 'stage', 'decision', 'explicit_user_authorization', 'user_reply',
++         'automatic_retry_authorized', 'execution_status', 'native_root', 'native_binding_result_path',
++         'native_binding_result_pin', 'qualification_archive'}, 'independent exact native choice fields')
++    need(result['schema'] == 'ariadna.f18.native-owner-binding-qualification-result.v2'
++         and result['stage'] == 'F18.32' and result['status'] == 'PASS_ARTIFICIAL_NATIVE_BINDINGS_ONLY'
++         and result['native_authority'] is False and result.get('fixture_only') is not True
++         and result['archive']['path'] == ARCHIVE_PATH
++         and choice['schema'] == 'ariadna.f18.full-owner-user-choice.v2'
+@@ -99,5 +108,6 @@
+-         and choice['user_reply'] == 'делай дальше' and choice['automatic_retry_authorized'] is False
+-         and choice['execution_status'] == 'NOT_STARTED'
+-         and choice['qualification_archive'] == QUALIFIED_PIN
+-         and choice['native_binding_result_path'] == 'docs/adr/experiments/0296-native-owner-binding-qualification.json',
+-         'exact distinct user choice')
++         and choice['explicit_user_authorization'] is True
++         and type(choice['user_reply']) is str and 0 < len(choice['user_reply'].strip()) <= 8192
++         and choice['automatic_retry_authorized'] is False and choice['execution_status'] == 'NOT_STARTED'
++         and choice['native_root'] == str(LIVE_ROOT) and choice['native_binding_result_path'] == RESULT_PATH
++         and choice['native_binding_result_pin'] == {'bytes': len(result_raw), 'sha256': sha(result_raw)}
++         and choice['qualification_archive'] == result['archive'], 'independent fresh distinct proof/root/stage choice')
+@@ -141 +151 @@
+-        PREP = Path('/private/tmp/ariadna-f18-0296/candidates/operators')
++        PREP = Path('/private/tmp/ariadna-f18-0302/candidates/operators')
+@@ -184 +194 @@
+-    candidates = Path('/private/tmp/ariadna-f18-0296/candidates')
++    candidates = Path('/private/tmp/ariadna-f18-0302/candidates')
+@@ -220 +230 @@
+-         and draft['stage'] == ('F18.26_ARTIFICIAL_ONLY' if artificial else NATIVE_EXECUTION_STAGE) and draft['mode'] == profile['mode']
++         and draft['stage'] == ('F18.32_ARTIFICIAL_ONLY' if artificial else NATIVE_EXECUTION_STAGE) and draft['mode'] == profile['mode']
+--- 0296/candidates/operators/test-operator-wiring.py
++++ 0302/candidates/operators/test-operator-wiring.py
+@@ -1 +1 @@
+-"""F18.26: qualify only changed native-binding predicates on explicit artificial data."""
++"""F18.32: qualify fresh diagnostic binding on explicit artificial data only."""
+@@ -4,0 +5 @@
++import ast
+@@ -15 +16,2 @@
+-import subprocess
++import shutil
++import threading
+@@ -24 +26 @@
+-ROOT = Path('/private/tmp/ariadna-f18-0296')
++ROOT = Path('/private/tmp/ariadna-f18-0302')
+@@ -27 +29 @@
+-BASE = '3570335f6613ad3ee389b2e8954157a16fc82fdd'
++BASE = '028c44f3746c744b44d7325544f66266c83d76ec'
+@@ -100 +102 @@
+-    need(total <= 2097152 and logs <= 65536, 'whole0296root2MiB/64KiB cap')
++    need(total <= 2097152 and logs <= 65536, 'whole0302retainedroot2MiB/64KiB cap')
+@@ -133 +135 @@
+-    need(scope['stage'] == 'F18.26' and scope['base_revision'] == BASE and scope['artificial_invocations_max'] == 1,
++    need(scope['stage'] == 'F18.32' and scope['base_revision'] == BASE and scope['artificial_invocation_s_max'] == 120,
+@@ -155 +157 @@
+-        STATE[short] = load('f1826_' + short, CANDIDATES / 'operators' / name)
++        STATE[short] = load('f1832_' + short, CANDIDATES / 'operators' / name)
+@@ -191,3 +192,0 @@
+-    choice = {'fixture_only': True, 'schema': 'ariadna.f18.full-owner-user-choice.v1', 'stage': 'F18.27',
+-        'decision': 'AUTHORIZE_ONE_CONDITIONAL_EPISODE', 'user_reply': 'делай дальше', 'automatic_retry_authorized': False,
+-        'execution_status': 'NOT_STARTED', 'native_root': str(prep.P), 'native_binding_result_path': prep.RESULT_PATH}
+@@ -196,3 +195,3 @@
+-    result = {'fixture_only': True, 'schema': 'ariadna.f18.native-owner-binding-qualification-result.v1',
+-        'stage': 'F18.26', 'status': 'PASS_ARTIFICIAL_NATIVE_BINDINGS_ONLY', 'native_authority': False,
+-        'choice_pin': byte_pin(encoded(choice)), 'ancestor_archive': {'path': 'artificial-ancestor.json', **byte_pin(ancestor_raw)},
++    result = {'fixture_only': True, 'schema': 'ariadna.f18.native-owner-binding-qualification-result.v2',
++        'stage': 'F18.32', 'status': 'PASS_ARTIFICIAL_NATIVE_BINDINGS_ONLY', 'native_authority': False,
++        'diagnostic_ancestry': copy.deepcopy(prep.DIAGNOSTIC_ANCESTRY), 'ancestor_archive': {'path': 'artificial-ancestor.json', **byte_pin(ancestor_raw)},
+@@ -202,2 +201 @@
+-    return {'result': result, 'members': members, 'archive_raw': raw_archive, 'choice_raw': encoded(choice),
+-        'authority_raw': AUTHORITY, 'ancestor_raw': ancestor_raw, 'history_raw': history_raw, 'live_files': live}
++    return {'result': result, 'members': members, 'archive_raw': raw_archive, 'ancestor_raw': ancestor_raw, 'history_raw': history_raw, 'live_files': live}
+@@ -211 +209 @@
+-    for key in ('choice_raw', 'authority_raw', 'ancestor_raw', 'history_raw', 'archive_raw'):
++    for key in ('ancestor_raw', 'history_raw', 'archive_raw'):
+@@ -243 +241 @@
+-        choice_raw=fixture['choice_raw'], authority_raw=fixture['authority_raw'], ancestor_raw=fixture['ancestor_raw'],
++        ancestor_raw=fixture['ancestor_raw'],
+@@ -258 +256 @@
+-    def test_01_complete_exact_artificial_proof_returns_only_metadata(self) -> None:
++    def test_01_v2_software_proof_has_no_choice_and_pins_every_role(self) -> None:
+@@ -261 +258,0 @@
+-        self.assertEqual(contract['qualification'], 'ARTIFICIAL')
+@@ -263,25 +260,16 @@
+-        self.assertEqual(reference['private_python'], 'ARTIFICIAL_NONEXECUTABLE')
+-        self.assertEqual([len(contract[k]) for k in ('old_source_pins', 'appended_source_pins', 'native_pins',
+-            'retained_resources', 'historical_ledger_pins', 'historical_0280_member_pins')], [49, 4, 10, 11, 25, 86])
+-        self.refusal('artificial-proof-is-not-native', lambda f: None, artificial=False)
+-
+-    def test_02_missing_old_schema_stage_and_pending_status_refuse(self) -> None:
+-        self.refusal('missing-proof-field', lambda f: f['result'].pop('proof_roles'))
+-        self.refusal('old-proof-schema', lambda f: f['result'].update(schema='ariadna.f18.full-owner-binding-qualification.v1'))
+-        self.refusal('wrong-qualification-stage', lambda f: f['result'].update(stage='F18.24'))
+-        self.refusal('pending-qualification', lambda f: f['result'].update(status='PENDING_DURABLE_READBACK'))
+-
+-    def test_03_archive_hash_and_executing_control_operator_pins_refuse(self) -> None:
+-        self.refusal('wrong-archive-hash', lambda f: f['result']['archive'].update(sha256='0' * 64))
+-        for role in ('candidates/controls/admission.py', 'candidates/dispatch-once.py',
+-                     'candidates/operators/prepare-actual.py', 'candidates/operators/review-actual.py',
+-                     'candidates/operators/invoke-once.py', 'candidates/operators/operator-pins.json'):
+-            self.refusal('drift-' + Path(role).name, lambda f, role=role: f['live_files'].update({role: b'ARTIFICIAL_CHANGED_EXECUTING_BYTES\n'}))
+-        self.refusal('missing-candidate-role', lambda f: f['result']['candidate_pins'].pop('candidates/controls/admission.py'))
+-
+-    def test_04_distinct_source_saved_roles_and_selective_ancestor(self) -> None:
+-        def wrong_role(f: dict[str, Any]) -> None:
+-            name = 'candidate-code-review-final.json'; value = json.loads(f['members'][name])
+-            value['proof_role'] = 'artificial-native-binding-saved-review'; f['members'][name] = encoded(value)
+-        self.refusal('wrong-source-review-role', wrong_role, rezip=True)
+-        self.refusal('aliased-proof-roles', lambda f: f['result']['proof_roles'].update(saved_review='candidate-code-review-final.json'))
++        self.assertEqual([len(contract[k]) for k in ('old_source_pins', 'appended_source_pins',
++            'native_pins', 'retained_resources', 'historical_ledger_pins', 'historical_0280_member_pins')], [49, 4, 10, 11, 25, 86])
++        self.assertNotIn('choice_pin', STATE['fixture']['result'])
++        self.assertEqual(STATE['fixture']['result']['diagnostic_ancestry'], STATE['prep'].DIAGNOSTIC_ANCESTRY)
++        self.refusal('v1-is-not-new-proof', lambda f: f['result'].update(schema='ariadna.f18.native-owner-binding-qualification-result.v1'))
++        self.refusal('old-stage-is-not-new-proof', lambda f: f['result'].update(stage='F18.26'))
++        self.refusal('choice-coupled-proof-refuses', lambda f: f['result'].update(choice_pin=byte_pin(b'CONSUMED0295')))
++        self.refusal('wrong-diagnostic-ancestry', lambda f: f['result']['diagnostic_ancestry']['diagnostic_archive'].update(sha256='0'*64))
++        self.refusal('artificial-proof-is-never-native', lambda f: None, artificial=False)
++        for index, role in enumerate(sorted(STATE['prep'].CANDIDATE_NAMES)):
++            self.refusal('changed-role-' + str(index), lambda f, role=role: f['live_files'].update({role:b'CHANGED_EXECUTING_SOURCE\n'}))
++        def alias_reviews(f: dict[str, Any]) -> None:
++            f['result']['proof_roles']['saved_review']='candidate-code-review-final.json'
++        self.refusal('aliased-independent-reviews', alias_reviews)
++
++    def test_02_distinct_choice_is_pure_metadata_and_old_authority_refuses(self) -> None:
+@@ -289,3 +277,66 @@
+-        selected = b'{"qualification":"ARTIFICIAL_SELECTED_RUNTIME"}\n'
+-        old_negative = archive({'candidates/runtime-contract.json': selected, 'unselected-negative-profile.json': b'x' * 65537})
+-        self.assertEqual(prep.ancestor_runtime(old_negative), selected)
++        result = copy.deepcopy(STATE['fixture']['result'])
++        result.pop('fixture_only')
++        result_raw = encoded(result)
++        choice = {'schema':'ariadna.f18.full-owner-user-choice.v2', 'stage':prep.NATIVE_EXECUTION_STAGE,
++            'decision':'AUTHORIZE_ONE_CONDITIONAL_EPISODE', 'explicit_user_authorization':True,
++            'user_reply':'ARTIFICIAL EXPLICIT REPLY FOR PURE VALIDATOR ONLY', 'automatic_retry_authorized':False,
++            'execution_status':'NOT_STARTED','native_root':str(prep.P),'native_binding_result_path':prep.RESULT_PATH,
++            'native_binding_result_pin':byte_pin(result_raw),'qualification_archive':result['archive']}
++        accepted = prep.validate_native_choice(encoded(choice), result_raw)
++        self.assertEqual(accepted, choice)
++        refused=[]
++        for name, changes in [('old-schema',{'schema':'ariadna.f18.full-owner-user-choice.v1'}),
++            ('old-stage',{'stage':'F18.27'}),('old-root',{'native_root':'/private/tmp/ariadna-f18-full-owner-v1'}),
++            ('consumed',{'execution_status':'CONSUMED'}),('fixture-authority',{'fixture_only':True}),
++            ('implicit-authority',{'explicit_user_authorization':False}),('retry',{'automatic_retry_authorized':True}),
++            ('wrong-result',{'native_binding_result_pin':{'bytes':1,'sha256':'0'*64}}),
++            ('empty-reply',{'user_reply':''})]:
++            with self.assertRaises((RuntimeError,ValueError,TypeError,KeyError)):
++                prep.validate_native_choice(encoded(dict(choice,**changes)),result_raw)
++            refused.append(name)
++        with self.assertRaises((RuntimeError,ValueError,TypeError,KeyError)):
++            prep.validate_native_choice(encoded(choice),encoded(STATE['fixture']['result']))
++        self.assertFalse((prep.REPO/prep.CHOICE).exists())
++        self.assertFalse(prep.P.exists())
++        put(ARTIFICIAL/'separate-choice-observations.json',{'pure_validator_only':True,'native_authority':False,
++            'native_choice_files_written':0,'native_namespaces_created':0,'refused':refused})
++
++    def test_03_connected_fake_full_cohort_prepare_review_gate_admission(self) -> None:
++        prep, review, invoke = STATE['prep'], STATE['review'], STATE['invoke']
++        fixtures = load('f1832_fixtures', CANDIDATES/'harness-fixtures.py')
++        material, reference = fixtures.create_material(ARTIFICIAL/'connected-fixtures',CANDIDATES)
++        episode=ARTIFICIAL/'connected-episode'
++        def observer(image: Path,mount: Path) -> dict[str,object]:
++            self.assertEqual(image,Path(reference['image']));self.assertEqual(mount,Path(reference['mount']))
++            return {'image':str(image),'mount':str(mount),'read_only':True,'capacity_bytes':1048576}
++        command_calls=[]
++        def command(argv: list[str], *, timeout: float) -> bytes:
++            command_calls.append(argv)
++            self.assertEqual(argv,[reference['outer_python']['path'],'-I','-B',str(episode/'check-preservation.py'),'before'])
++            self.assertGreater(timeout,0)
++            put(episode/'operational-before.json',{'schema':'ariadna.f18.operational-preservation.v1',
++                'status':'ARTIFICIAL_READY','phase':'before','native_authority':False,'manifest_equal':True,'differences':[]})
++            return b'ARTIFICIAL COMMAND OBSERVATION NO NATIVE PROCESS\n'
++        prepared=prep.prepare(BASE,artificial_root=episode,artificial_material=material,
++            artificial_observer=observer,artificial_command=command)
++        self.assertEqual(prepared['status'],'ARTIFICIAL_READY_FOR_INDEPENDENT_REVIEW')
++        returned=review.review(BASE,artificial_root=episode,artificial_reference=reference,artificial_observer=observer)
++        self.assertEqual(returned['status'],'PASS_INDEPENDENT_REVIEW')
++        put(episode/'independent-review-observation.json',{'schema':'ariadna.f18.full-owner-review-observation.v1',
++            'returncode':0,'reviewer_return':returned,'observed_s':time.monotonic()})
++        dispatched=[]
++        def dispatch() -> dict[str,Any]:
++            dispatched.append(True)
++            started=time.monotonic()
++            put(episode/'episode-start.json',{'schema':'ariadna.f18.artificial-packet-clock.v1',
++                'started_s':started,'deadline_s':started+60,
++                'profile_sha256':hashlib.sha256(read(episode/'profile.json')).hexdigest(),'retry_authorized':False})
++            return {'status':'passed','returncode':0,'stdout':{'schema':'ariadna.f18.full-owner-collector.v1',
++                'status':'passed','mode':'artificial','producer_mode':'injected','physical_admission':'unavailable',
++                'completion_requires_outer_finalization':True,'finalization':'checked-after-fsync',
++                'calls_checked':8,'analytic_arcs_checked':2},'finalization':'checked-after-fsync','elapsed_s':0.0,'native_authority':False}
++        result=invoke.invoke(BASE,artificial_root=episode,artificial_reference=reference,
++            artificial_observer=observer,artificial_dispatch=dispatch)
++        self.assertEqual(len(dispatched),1)
++        self.assertFalse(result['native_authority'])
++        self.assertEqual(len(command_calls),1)
+@@ -293,210 +344,10 @@
+-            prep._archive(old_negative)
+-        with self.assertRaises((RuntimeError, KeyError)):
+-            prep.ancestor_runtime(archive({'unselected.json': b'{}'}))
+-        with self.assertRaises(RuntimeError):
+-            prep.ancestor_runtime(archive({'candidates/runtime-contract.json': b'x' * 65537}))
+-        put(ARTIFICIAL / 'selective-ancestor-proof.json', {'selected_sha256': hashlib.sha256(selected).hexdigest(),
+-            'unselected_member_bytes': 65537, 'generic_64KiB_member_gate_unchanged': True, 'native_authority': False})
+-
+-    def test_05_choice_authority_ancestry_and_cohort_drift_refuse(self) -> None:
+-        def choice(f: dict[str, Any], **values: Any) -> None:
+-            f['choice_raw'] = encoded(dict(json.loads(f['choice_raw']), **values)); f['result']['choice_pin'] = byte_pin(f['choice_raw'])
+-        self.refusal('wrong-choice-stage', lambda f: choice(f, stage='F18.16'))
+-        self.refusal('wrong-choice-reply', lambda f: choice(f, user_reply='old consumed reply'))
+-        self.refusal('retry-choice', lambda f: choice(f, automatic_retry_authorized=True))
+-        self.refusal('wrong-choice-pin', lambda f: f['result']['choice_pin'].update(sha256='0' * 64))
+-        self.refusal('wrong-authority-content', lambda f: f.update(authority_raw=b'UNRELATED_ARTIFICIAL_AUTHORITY\n'))
+-        self.refusal('wrong-ancestor-pin', lambda f: f.update(ancestor_raw=b'{}\n'))
+-        def wrong_count(f: dict[str, Any]) -> None:
+-            name = 'candidates/runtime-contract.json'; c = json.loads(f['members'][name])
+-            c['native_pins'].pop(next(iter(c['native_pins']))); f['members'][name] = encoded(c)
+-        self.refusal('runtime-cohort-count', wrong_count, rezip=True, rebind=True)
+-        self.refusal('wrong-history-archive', lambda f: f.update(history_raw=archive({'profile.json': b'{}'})))
+-
+-    def test_06_committed_reader_missing_stale_and_uncommitted_metadata(self) -> None:
+-        prep = STATE['prep']; content = b'ARTIFICIAL_COMMITTED_PROOF\n'; calls = []
+-        def native_io_forbidden(*args: Any, **kwargs: Any) -> Any:
+-            self.fail('unapproved native I/O reached')
+-        def git(argv: list[str], **kwargs: Any) -> bytes:
+-            calls.append(argv)
+-            self.assertEqual(kwargs['cwd'], prep.REPO)
+-            self.assertGreater(kwargs['timeout'], 0)
+-            if argv[:4] == ['git', '--no-optional-locks', 'cat-file', '-s']:
+-                return str(len(content)).encode() + b'\n'
+-            self.assertEqual(argv, ['git', '--no-optional-locks', 'show', BASE + ':artificial-proof.json'])
+-            return content
+-        fake_process = SimpleNamespace(check_output=git, SubprocessError=subprocess.SubprocessError)
+-        with patch.multiple(prep, subprocess=fake_process, read=lambda path, cap=65536: content):
+-            self.assertEqual(prep._committed_read(BASE, 'artificial-proof.json', tick), content)
+-        with patch.multiple(prep, subprocess=fake_process, read=lambda path, cap=65536: b'ARTIFICIAL_UNCOMMITTED_EDIT\n'):
+-            with self.assertRaisesRegex(RuntimeError, 'committed proof drift'):
+-                prep._committed_read(BASE, 'artificial-proof.json', tick)
+-        def missing(argv: list[str], **kwargs: Any) -> bytes:
+-            raise subprocess.CalledProcessError(128, argv, stderr=b'artificial missing committed blob')
+-        with patch.multiple(prep, subprocess=SimpleNamespace(check_output=missing, SubprocessError=subprocess.SubprocessError), read=native_io_forbidden):
+-            with self.assertRaisesRegex(RuntimeError, 'committed proof unavailable') as error:
+-                prep._committed_read(BASE, prep.RESULT_PATH, tick)
+-            self.assertIsInstance(error.exception.__cause__, subprocess.CalledProcessError)
+-        def dirty(argv: list[str], **kwargs: Any) -> bytes:
+-            if argv == ['git', '--no-optional-locks', 'rev-parse', 'HEAD']:
+-                return (BASE + '\n').encode()
+-            if argv == ['git', '--no-optional-locks', 'branch', '--show-current']:
+-                return b'dev\n'
+-            self.assertEqual(argv, ['git', '--no-optional-locks', 'status', '--porcelain'])
+-            return b' M artificial-proof.json\n'
+-        with patch.multiple(prep, command=dirty, read=native_io_forbidden):
+-            with self.assertRaisesRegex(RuntimeError, 'clean committed'):
+-                prep.material(BASE, tick)
+-        put(ARTIFICIAL / 'committed-reader-observations.json', {'real_predicates_on_artificial_git_responses': True,
+-            'canonical_argv': calls, 'missing_stale_uncommitted_refused': True, 'native_io': 0, 'native_authority': False})
+-
+-    def test_07_original_native_preflight_origin_reset_future_and_expiry(self) -> None:
+-        prep = STATE['prep']
+-        class StopBeforeNativeIO(RuntimeError):
+-            pass
+-        observations = []
+-        for name, after in [('valid', 125.0), ('future-reset', 99.0), ('expired', 700.0)]:
+-            clock = SimpleNamespace(value=100.0)
+-            def choice() -> None:
+-                self.assertEqual(clock.value, 100.0); clock.value = after
+-            def material(base: str, original_tick: Any) -> Any:
+-                elapsed = original_tick(); observations.append({'case': name, 'elapsed_s': elapsed})
+-                raise StopBeforeNativeIO('artificial stop before namespace/mount')
+-            fake_os = SimpleNamespace(path=SimpleNamespace(lexists=lambda path: False, ismount=lambda path: False))
+-            with patch.multiple(prep, time=SimpleNamespace(monotonic=lambda: clock.value), require_native_choice=choice,
+-                git_base=lambda base, original_tick: original_tick(), material=material, operator_manifest=lambda: (b'{}', {}), os=fake_os):
+-                if name == 'valid':
+-                    with self.assertRaisesRegex(StopBeforeNativeIO, 'before namespace'):
+-                        prep._prepare_native(BASE)
+-                else:
+-                    with self.assertRaisesRegex(RuntimeError, 'original600s'):
+-                        prep._prepare_native(BASE)
+-        self.assertEqual(observations, [{'case': 'valid', 'elapsed_s': 25.0}])
+-        put(ARTIFICIAL / 'native-clock-origin-observations.json', {'observations': observations,
+-            'start_precedes_choice_git_material_and_namespace': True, 'no_native_io': True, 'native_authority': False})
+-
+-    def test_08_known_interpreter_stream_and_small_identity_refusals(self) -> None:
+-        prep = STATE['prep']
+-        identity = prep.interpreter_pin(tick)
+-        self.assertEqual(identity, {'path': str(prep.OUTER.resolve()), **prep.OUTER_PIN})
+-        fake = ARTIFICIAL / 'tiny-identity.input'; put(fake, b'abc', raw=True)
+-        expected = byte_pin(b'abc')
+-        self.assertEqual(prep.stream_identity(fake, expected, tick), {'path': str(fake), **expected})
+-        with self.assertRaisesRegex(RuntimeError, 'digest differs'):
+-            prep.stream_identity(fake, dict(expected, sha256='0' * 64), tick)
+-        with self.assertRaisesRegex(RuntimeError, 'shape/cap'):
+-            prep.stream_identity(fake, dict(expected, bytes=16777217), tick)
+-        with self.assertRaisesRegex(RuntimeError, 'size/type'):
+-            prep.stream_identity(fake, byte_pin(b'abcd'), tick)
+-        put(ARTIFICIAL / 'streaming-identity-observations.json', {'actual_known_interpreter': identity,
+-            'binary_payload_copied_bytes': 0, 'wrong_hash_overbound_short_size_refused': True, 'native_authority': False})
+-
+-    def test_09_native_guards_refuse_before_profile_or_payload_access(self) -> None:
+-        admission_path = CANDIDATES / 'controls' / 'admission.py'
+-        admission_raw = read(admission_path)
+-        admission = load('f1826_admission', admission_path)
+-        gate = load('f1826_gate', CANDIDATES / 'dispatch-once.py')
+-        entry = load('f1826_entry', CANDIDATES / 'controls' / 'native-entry.py')
+-        calls: list[dict[str, object]] = []
+-        class MissingQualification(RuntimeError):
+-            pass
+-        def no_profile(*args: Any, **kwargs: Any) -> Any:
+-            self.fail('native profile/resource read reached before proof refusal')
+-        def proof_guard(original_tick: Any) -> None:
+-            elapsed = original_tick()
+-            self.assertTrue(math.isfinite(elapsed) and 0 <= elapsed < 45)
+-            calls.append({'guard': 'qualification', 'elapsed_s': elapsed})
+-            raise MissingQualification('artificial unavailable committed qualification')
+-        live_profile = admission.LIVE_ROOT / 'profile.json'
+-        with patch.multiple(admission, require_native_qualification=proof_guard, _read=no_profile):
+-            with self.assertRaisesRegex(MissingQualification, 'unavailable committed'):
+-                admission._profile(live_profile, None)
+-            with self.assertRaisesRegex(RuntimeError, 'replacement observer'):
+-                admission._profile(live_profile, lambda *args: {})
+-        with patch.multiple(admission, require_native_qualification=proof_guard), patch.multiple(gate,
+-                _load_admission=lambda path: admission, _read=no_profile):
+-            with self.assertRaisesRegex(MissingQualification, 'unavailable committed'):
+-                gate._dispatch(live_profile, artificial_observer=None, artificial_dispatch=None)
+-            with self.assertRaisesRegex(RuntimeError, 'replacement observer/dispatch'):
+-                gate._dispatch(live_profile, artificial_observer=lambda *args: {}, artificial_dispatch=None)
+-        self.assertEqual(entry.ADMISSION_SHA256, hashlib.sha256(admission_raw).hexdigest())
+-        read_paths = []
+-        def only_source(path: Path) -> bytes:
+-            read_paths.append(str(path))
+-            self.assertEqual(path, entry._NATIVE_ROOT / 'admission.py')
+-            return admission_raw  # In-memory pinned source, not a native namespace read.
+-        class GuardedModule(ModuleType):
+-            def __getattribute__(self, name: str) -> Any:
+-                return proof_guard if name == 'require_native_qualification' else super().__getattribute__(name)
+-        with patch.multiple(entry, _read=only_source, _read_profile=no_profile, ModuleType=GuardedModule):
+-            with self.assertRaisesRegex(MissingQualification, 'unavailable committed'):
+-                entry.run(entry._NATIVE_ROOT / 'profile.json', time.monotonic())
+-        self.assertEqual(len(calls), 3)
+-        self.assertEqual(read_paths, [str(entry._NATIVE_ROOT / 'admission.py')])
+-        put(ARTIFICIAL / 'early-proof-guard-connections.json', {'qualification': 'ARTIFICIAL_SENTINEL_ONLY',
+-            'actual_guard_connections': ['admission._profile', 'gate._dispatch', 'entry.run'],
+-            'in_memory_admission_source_pin': byte_pin(admission_raw), 'observed_guards': calls,
+-            'native_profile_payload_reads': 0, 'native_authority': False})
+-
+-    def test_10_native_readback_values_reject_artificial_and_obsolete_bindings(self) -> None:
+-        reviewer = STATE['review']; kernel = 'ARTIFICIAL_DECLARED_KERNEL_PATH'
+-        choice_sha = hashlib.sha256(b'ARTIFICIAL_CHOICE').hexdigest()
+-        history = {'environment': {'QUALIFICATION': 'ARTIFICIAL_PREDICATE_ONLY'},
+-            'private_python': str(reviewer.MOUNT / 'env/bin/python'), 'kernel_sha256': reviewer.KERNEL_SHA,
+-            'probe_input': {'kernel_path': kernel}}
+-        profile = {'mode': 'native', 'fixture_input': {'schema': 'ariadna-owner-fixture-input-v1',
+-            'scope': 'synthetic-owner-conformance-only'}, 'environment': history['environment'],
+-            'private_python': history['private_python'], 'kernel_sha256': reviewer.KERNEL_SHA,
+-            'native_pins': {kernel: {'sha256': reviewer.KERNEL_SHA}}}
+-        draft = {'schema': 'ariadna.f18.full-owner-execution-decision.v1', 'stage': 'F18.27',
+-            'mode': 'native', 'status': 'PENDING_INDEPENDENT_REVIEW'}
+-        ready = {'status': 'READY_FOR_INDEPENDENT_REVIEW', 'auth_choice_sha256': choice_sha}
+-        operational = {'schema': 'ariadna.f18.operational-preservation.v1', 'phase': 'before',
+-            'status': 'passed', 'manifest_equal': True, 'differences': [], 'baseline_file_sha256': reviewer.BASELINE_SHA}
+-        original = [profile, {}, history, draft, ready, operational]
+-        reviewer.native_review_values(*original, choice_sha)
+-        variants = [('mode', 0, 'mode', 'artificial'), ('old-stage', 3, 'stage', 'F18.16'),
+-            ('artificial-ready', 4, 'status', 'ARTIFICIAL_READY_FOR_INDEPENDENT_REVIEW'),
+-            ('wrong-choice', 4, 'auth_choice_sha256', '0' * 64), ('wrong-kernel', 0, 'kernel_sha256', '0' * 64),
+-            ('wrong-baseline', 5, 'baseline_file_sha256', '0' * 64)]
+-        refused = []
+-        for name, index, field, value in variants:
+-            values = copy.deepcopy(original); values[index][field] = value
+-            with self.assertRaises(RuntimeError):
+-                reviewer.native_review_values(*values, choice_sha)
+-            refused.append(name)
+-        old_input = copy.deepcopy(original); old_input[0]['fixture_input'].update({f'obsolete_{i}': i for i in range(8)})
+-        with self.assertRaisesRegex(RuntimeError, 'profile/fixture'):
+-            reviewer.native_review_values(*old_input, choice_sha)
+-        def forbidden(*args: Any, **kwargs: Any) -> Any:
+-            self.fail('native readback override reached live source/profile read')
+-        with patch.object(reviewer, '_bootstrap_read', forbidden):
+-            with self.assertRaisesRegex(RuntimeError, 'overrides forbidden before live reads'):
+-                reviewer.review(BASE, artificial_observer=lambda *args: {})
+-        put(ARTIFICIAL / 'native-review-predicate-observations.json', {'qualification': 'ARTIFICIAL_NATIVE_PREDICATE_INPUT',
+-            'metadata_only_accepted': True, 'refused': refused + ['obsolete-ten-key-fixture', 'native-observer-override'],
+-            'native_files_read': 0, 'native_authority': False})
+-
+-    def test_11_native_completion_requires_separate_native_eight_outcome_two_arc_audit(self) -> None:
+-        invoke = STATE['invoke']
+-        envelope = {'schema': 'ariadna.f18.full-owner-collector.v1', 'status': 'passed', 'mode': 'native',
+-            'producer_mode': 'native', 'physical_admission': 'unavailable',
+-            'completion_requires_outer_finalization': True, 'finalization': 'checked-after-fsync',
+-            'calls_checked': 8, 'analytic_arcs_checked': 2}
+-        audit = {'schema': 'ariadna-owner-audit-v1', 'status': 'passed', 'mode': 'native',
+-            'physical_admission': 'unavailable', 'calls_checked': 8, 'analytic_arcs_checked': 2}
+-        self.assertTrue(invoke.native_packet_passed(envelope, audit))
+-        refused = []
+-        for name, which, field, value in [('injected-producer', 0, 'producer_mode', 'injected'),
+-                ('artificial-mode', 0, 'mode', 'artificial'), ('obsolete-ten-outcomes', 0, 'calls_checked', 10),
+-                ('bool-count', 1, 'calls_checked', True), ('missing-independent-arc', 1, 'analytic_arcs_checked', 1),
+-                ('pending-directory-finalization', 0, 'finalization', 'pending'), ('old-audit-schema', 1, 'schema', 'ariadna-owner-completed-audit-v1')]:
+-            pair = [envelope.copy(), audit.copy()]; pair[which][field] = value
+-            self.assertFalse(invoke.native_packet_passed(*pair)); refused.append(name)
+-        self.assertFalse(invoke.native_packet_passed(envelope, None))
+-        self.assertFalse(invoke.native_packet_passed(None, audit))
+-        put(ARTIFICIAL / 'native-completion-predicate-observations.json', {'qualification': 'ARTIFICIAL_NATIVE_PREDICATE_INPUT',
+-            'literal_metadata_only_accepted': True, 'refused': refused, 'native_outcomes_observed': 0,
+-            'native_arc_evaluations': 0, 'native_authority': False})
+-
+-    def test_12_pending_review_needs_distinct_observed_success_and_original_clock(self) -> None:
++            invoke.invoke(BASE,artificial_root=episode,artificial_reference=reference,
++                artificial_observer=observer,artificial_dispatch=dispatch)
++        self.assertEqual(len(dispatched),1)
++        self.assertFalse(prep.P.exists())
++        put(ARTIFICIAL/'connected-observations.json',{'fake_full_cohort':[53,10,11,25,86],
++            'actual_functions':['prepare','review','invoke','gate.dispatch','admission.admit'],
++            'dispatch_callback':'in-memory literal metadata only; no owner or numerical outcomes executed',
++            'native_authority':False,'native_runs':0,'real_mounts':0,'once_refused':True})
++
++    def test_04_rebound_pending_review_preserves_original_clock_and_once(self) -> None:
+@@ -577,0 +429,293 @@
++    def test_05_fresh_native_guards_refuse_before_profile_or_payload_access(self) -> None:
++        admission_path = CANDIDATES / 'controls' / 'admission.py'
++        admission_raw = read(admission_path)
++        admission = load('f1832_admission', admission_path)
++        gate = load('f1832_gate', CANDIDATES / 'dispatch-once.py')
++        entry = load('f1832_entry', CANDIDATES / 'controls' / 'native-entry.py')
++        calls: list[dict[str, object]] = []
++        class MissingQualification(RuntimeError):
++            pass
++        def no_profile(*args: Any, **kwargs: Any) -> Any:
++            self.fail('native profile/resource read reached before proof refusal')
++        def proof_guard(original_tick: Any) -> None:
++            elapsed = original_tick()
++            self.assertTrue(math.isfinite(elapsed) and 0 <= elapsed < 45)
++            calls.append({'guard': 'qualification', 'elapsed_s': elapsed})
++            raise MissingQualification('artificial unavailable committed qualification')
++        self.assertEqual(admission.LIVE_ROOT, Path('/private/tmp/ariadna-f18-full-owner-v2'))
++        self.assertEqual(gate.LIVE_ROOT, admission.LIVE_ROOT)
++        self.assertEqual(entry._NATIVE_ROOT, admission.LIVE_ROOT)
++        live_profile = admission.LIVE_ROOT / 'profile.json'
++        with patch.multiple(admission, require_native_qualification=proof_guard, _read=no_profile):
++            with self.assertRaisesRegex(MissingQualification, 'unavailable committed'):
++                admission._profile(live_profile, None)
++            with self.assertRaisesRegex(RuntimeError, 'replacement observer'):
++                admission._profile(live_profile, lambda *args: {})
++        with patch.multiple(admission, require_native_qualification=proof_guard), patch.multiple(gate,
++                _load_admission=lambda path: admission, _read=no_profile):
++            with self.assertRaisesRegex(MissingQualification, 'unavailable committed'):
++                gate._dispatch(live_profile, artificial_observer=None, artificial_dispatch=None)
++            with self.assertRaisesRegex(RuntimeError, 'replacement observer/dispatch'):
++                gate._dispatch(live_profile, artificial_observer=lambda *args: {}, artificial_dispatch=None)
++        self.assertEqual(entry.ADMISSION_SHA256, hashlib.sha256(admission_raw).hexdigest())
++        read_paths = []
++        def only_source(path: Path) -> bytes:
++            read_paths.append(str(path))
++            self.assertEqual(path, entry._NATIVE_ROOT / 'admission.py')
++            return admission_raw  # In-memory pinned source, not a native namespace read.
++        class GuardedModule(ModuleType):
++            def __getattribute__(self, name: str) -> Any:
++                return proof_guard if name == 'require_native_qualification' else super().__getattribute__(name)
++        with patch.multiple(entry, _read=only_source, _read_profile=no_profile, ModuleType=GuardedModule):
++            with self.assertRaisesRegex(MissingQualification, 'unavailable committed'):
++                entry.run(entry._NATIVE_ROOT / 'profile.json', time.monotonic())
++        self.assertEqual(len(calls), 3)
++        self.assertEqual(read_paths, [str(entry._NATIVE_ROOT / 'admission.py')])
++        put(ARTIFICIAL / 'early-proof-guard-connections.json', {'qualification': 'ARTIFICIAL_SENTINEL_ONLY',
++            'actual_guard_connections': ['admission._profile', 'gate._dispatch', 'entry.run'],
++            'in_memory_admission_source_pin': byte_pin(admission_raw), 'observed_guards': calls,
++            'native_profile_payload_reads': 0, 'native_authority': False})
++
++
++    def test_06_concurrent_inner_growth_keeps_reserved_global_boundary(self) -> None:
++        quota=load('f1832_quota',CANDIDATES/'controls/run-once.py')
++        root=ARTIFICIAL/'disposable-capacity'
++        post=root.with_name(root.name+'-postpacket')
++        (root/'execution/native-packet').mkdir(parents=True)
++        post.mkdir()
++        deadline=STATE['started_s']+115
++        unknown=root/'execution/native-packet/unknown.json'
++        put(unknown,b'X',raw=True)
++        self.assertEqual(read(unknown),b'X')
++        with self.assertRaisesRegex(RuntimeError,'unknown'):
++            quota.outer_budget(root,deadline)
++        put(ARTIFICIAL/'unknown-inner-refusal.json',{'native_authority':False,
++            'refused_unknown_inner_leaf':True,'raw_pin':path_pin(unknown)})
++        unknown.unlink()
++        self.assertEqual(quota.INNER_RESERVED_BYTES,90+1048576+524288+65536+63488)
++        sizes={'input.json':90,'producer.json':1048576,'audit.json':524288,
++            'receipt.json':65536,'producer.stderr.log':63488,'audit.stderr.log':0}
++        started=threading.Event(); release=threading.Event()
++        worker_errors=[]
++        peaks=[]
++        def actual_bytes() -> int:
++            return sum(p.stat().st_size for tree in (root,post) for p in tree.rglob('*') if p.is_file())
++        def inner_writer() -> None:
++            try:
++                for index,(name,size) in enumerate(sizes.items()):
++                    with (root/'execution/native-packet'/name).open('xb') as stream:
++                        remaining=size
++                        while remaining:
++                            block=b'I'*min(65536,remaining)
++                            self.assertEqual(stream.write(block),len(block))
++                            stream.flush();remaining-=len(block)
++                            peaks.append(actual_bytes())
++                        os.fsync(stream.fileno())
++                    if index==0:
++                        started.set()
++                        need(release.wait(2),'artificial growing writer release timeout')
++            except (OSError,RuntimeError,AssertionError,ValueError) as exc:
++                worker_errors.append(type(exc).__name__+': '+str(exc))
++                started.set()
++        worker=threading.Thread(target=inner_writer,name='artificial-inner-growth')
++        worker.start()
++        racers: list[threading.Thread]=[]
++        blocked: threading.Thread | None=None
++        witness={'qualification':'ARTIFICIAL_CAPACITY_ONLY','native_authority':False,
++            'retained_evidence_excludes_disposable_fixture':True}
++        try:
++            self.assertTrue(started.wait(2))
++            initial=quota.outer_budget(root,deadline)
++            self.assertEqual(initial['inner_reserved_bytes'],sum(sizes.values()))
++            self.assertEqual(initial['direct_reserved_bytes'],103424)
++            remaining=2097152-initial['total_reserved_bytes']-1
++            index=0
++            while remaining:
++                raw=b'O'*min(65536,remaining)
++                quota.write_outer_record(root,root/('capacity-'+str(index)+'.json'),raw,deadline)
++                peaks.append(actual_bytes())
++                release.set();remaining-=len(raw);index+=1
++            race_barrier=threading.Barrier(3)
++            race_results=[]
++            def race_writer(name: str) -> None:
++                try:
++                    race_barrier.wait(timeout=2)
++                    quota.write_outer_record(root,root/name,b'R',deadline)
++                    race_results.append({'name':name,'status':'written'})
++                except (OSError,RuntimeError,ValueError) as exc:
++                    race_results.append({'name':name,'status':'refused','failure':str(exc)})
++            racers=[threading.Thread(target=race_writer,args=(name,),name='artificial-'+name)
++                for name in ('race-A.json','race-B.json')]
++            for racer in racers:
++                racer.start()
++            race_barrier.wait(timeout=2)
++            for racer in racers:
++                racer.join(timeout=max(0,deadline-time.monotonic()))
++                self.assertFalse(racer.is_alive())
++            self.assertEqual(sorted(row['status'] for row in race_results),['refused','written'])
++            self.assertEqual(sum((root/row['name']).exists() for row in race_results),1)
++            self.assertTrue(all('prospective' in row['failure'] for row in race_results if row['status']=='refused'))
++            worker.join(timeout=max(0,deadline-time.monotonic()))
++            self.assertFalse(worker.is_alive())
++            self.assertEqual(worker_errors,[])
++            lock_results=[]
++            def blocked_writer() -> None:
++                try:
++                    quota.write_outer_record(root,root/'lock-deadline.json',b'X',time.monotonic()+0.02)
++                    lock_results.append('unexpected write')
++                except (OSError,RuntimeError,ValueError) as exc:
++                    lock_results.append(str(exc))
++            with quota.outer_lock(root,deadline):
++                blocked=threading.Thread(target=blocked_writer,name='artificial-lock-deadline')
++                blocked.start();blocked.join(timeout=1)
++                self.assertFalse(blocked.is_alive())
++            self.assertEqual(len(lock_results),1)
++            self.assertIn('lock deadline',lock_results[0])
++            self.assertFalse((root/'lock-deadline.json').exists())
++            bound=quota.outer_budget(root,deadline)
++            self.assertEqual(bound['total_reserved_bytes'],2097152)
++            self.assertEqual(bound['inner_actual_bytes'],sum(sizes.values()))
++            refused=root/'one-byte-over.json'
++            with self.assertRaisesRegex(RuntimeError,'prospective'):
++                quota.write_outer_record(root,refused,b'X',deadline)
++            self.assertFalse(refused.exists())
++            self.assertEqual(quota.DIRECT_FILE_CAPS,{'episode-start.json':1024,
++                'execution/consumed.json':2048,'caller-output.json':32768,'caller-finalization.json':2048,
++                'execution/receipt.json':65536})
++            for name,size in quota.DIRECT_FILE_CAPS.items():
++                with (root/name).open('xb') as stream:
++                    self.assertEqual(stream.write(b'D'*size),size);stream.flush();os.fsync(stream.fileno())
++            for name in ('parent.pgid','supervisor.pgid'):
++                with (root/'execution'/name).open('xb') as stream:
++                    self.assertEqual(stream.write(b'1'*31+b'\n'),32);stream.flush();os.fsync(stream.fileno())
++            capture=quota.retain_outer_logs(root,{name:b'L'*512 for name in sorted(quota.OUTER_LOG_PATHS)},deadline)
++            self.assertFalse(capture['overflow']);self.assertEqual(capture['outer_bytes'],2048)
++            quota.write_outer_record(root,post/'operator-terminal.json',b'T'*65536,deadline,terminal=True)
++            peaks.append(actual_bytes())
++            self.assertEqual(actual_bytes(),2097152)
++            self.assertLessEqual(max(peaks),2097152)
++            witness.update(status='PASS',prospective_reserved_peak_bytes=2097152,
++                sampled_actual_peak_bytes=max(peaks),terminal_used_bytes=65536,
++                one_byte_over_refused_before_open=True,
++                direct_slot_bytes=sum(quota.DIRECT_FILE_CAPS.values()),
++                concurrent_outer_race=race_results,lock_deadline_refused_before_open=True,
++                proof_basis='Named trusted writer maxima plus serial outer pre-write reservations; sampled peak is observation only')
++        finally:
++            release.set();worker.join(timeout=max(0,deadline-time.monotonic()))
++            need(not worker.is_alive(),'cannot remove live artificial writer fixture')
++            for writer in racers+([blocked] if blocked is not None else []):
++                writer.join(timeout=max(0,deadline-time.monotonic()))
++                need(not writer.is_alive(),'cannot remove live outer writer fixture')
++            witness['worker_errors']=worker_errors
++            witness['disposable_file_pins']={str(path.relative_to(root if path.is_relative_to(root) else post)):
++                {'tree':'root' if path.is_relative_to(root) else 'post',**byte_pin(path.read_bytes())}
++                for tree in (root,post) for path in tree.rglob('*') if path.is_file()}
++            witness['actual_bytes_before_disposal']=actual_bytes()
++            self.assertTrue(all(pin['bytes']>=0 for pin in witness['disposable_file_pins'].values()))
++            put(ARTIFICIAL/'capacity-boundary-observations.json',witness)
++            shutil.rmtree(root);shutil.rmtree(post)
++        self.assertFalse(root.exists());self.assertFalse(post.exists())
++        inventory()
++
++    def test_07_rebound_logs_and_disk_first_failure_keep_unknown_counts(self) -> None:
++        quota=load('f1832_log_quota',CANDIDATES/'controls/run-once.py')
++        root=ARTIFICIAL/'small-log-fixture';(root/'execution').mkdir(parents=True)
++        deadline=STATE['started_s']+115
++        capture=quota.retain_outer_logs(root,{name:b'E'*3000 for name in sorted(quota.OUTER_LOG_PATHS)},deadline)
++        self.assertTrue(capture['overflow'])
++        self.assertEqual(capture['outer_bytes'],2048)
++        self.assertEqual(sum(capture['retained_sizes'].values()),2048)
++        self.assertEqual(set(capture['retained_sizes']),quota.OUTER_LOG_PATHS)
++        with self.assertRaisesRegex(RuntimeError,'exclusive'):
++            quota.retain_outer_logs(root,{'caller-tool-stderr.log':b'X'},deadline)
++        put(root/'execution/receipt.json',{'status':'failed','failure':'ARTIFICIAL EARLIEST FAILURE'})
++        paths=[]
++        def only_first(path: Path,cap: int=65536) -> bytes:
++            paths.append(path)
++            self.assertEqual(path,root/'execution/receipt.json')
++            return read(path,cap)
++        operator=SimpleNamespace(read=only_first,object_value=json.loads)
++        value=STATE['invoke'].packet_evidence(operator,root)
++        self.assertEqual(value['failure'],'ARTIFICIAL EARLIEST FAILURE')
++        self.assertEqual(value['calls_checked'],'UNKNOWN')
++        self.assertEqual(value['analytic_arcs_checked'],'UNKNOWN')
++        self.assertFalse(value['full_owner_audit_checked'])
++        self.assertEqual(paths,[root/'execution/receipt.json'])
++        put(ARTIFICIAL/'rebound-diagnostic-observations.json',{'native_authority':False,
++            'four_outer_logs_share_bytes':2048,'prefix_overflow_retained':True,
++            'earliest_disk_failure_precedes_optional_decoding':True,'unobserved_counts':'UNKNOWN'})
++
++
++    def test_08_launcher_guard_forwards_exact_original_evidence_writer(self) -> None:
++        quota=load('f1832_launcher_quota',CANDIDATES/'controls/run-once.py')
++        source_path=Path('/Users/agrudin/dev/my/ariadna/src/space_nav/_owner_endpoint_run.py')
++        source_raw=read(source_path)
++        mapping=json.loads(read(CANDIDATES/'runtime-contract.json'))
++        source_pins=dict(mapping['old_source_pins'],**mapping['appended_source_pins'])
++        self.assertEqual(byte_pin(source_raw),source_pins[str(source_path)])
++        tree=ast.parse(source_raw)
++        names={'INPUT_BYTES','PRODUCER_BYTES','AUDIT_BYTES','LOG_BYTES','EVIDENCE_BYTES','REPORT_BYTES'}
++        constants=[node for node in tree.body if isinstance(node,ast.Assign)
++            and len(node.targets)==1 and isinstance(node.targets[0],ast.Name) and node.targets[0].id in names]
++        self.assertEqual({node.targets[0].id for node in constants},names)
++        for node in constants:
++            self.assertTrue(all(isinstance(part,(ast.Constant,ast.BinOp,ast.Mult,ast.Add,ast.Sub))
++                for part in ast.walk(node.value)))
++        original_class=next(node for node in tree.body if isinstance(node,ast.ClassDef) and node.name=='_Evidence')
++        class ArtificialRunError(RuntimeError):
++            pass
++        namespace={'Path':Path,'RunError':ArtificialRunError,'Any':Any}
++        # Execute only exact literal constant assignments and the unchanged class AST.
++        exec(compile(ast.Module(body=constants+[original_class],type_ignores=[]),str(source_path),'exec'),namespace)
++        evidence_type=namespace['_Evidence']
++        root=ARTIFICIAL/'disposable-launchguard';(root/'execution').mkdir(parents=True)
++        deadline=STATE['started_s']+115
++        witness={'qualification':'ARTIFICIAL_ORIGINAL_CLASS_SEAM_ONLY','native_authority':False,
++            'source_pin':byte_pin(source_raw),'class_source_pin':byte_pin(ast.get_source_segment(source_raw.decode(),original_class).encode()),
++            'project_module_imported':False,'original_class_methods_modified':False,'status':'INCOMPLETE'}
++        try:
++            evidence=evidence_type(root/'execution',2048)
++            evidence.caps['producer.json']=2048
++            evidence.structured=quota.outer_budget(root,deadline)['total_reserved_bytes']-namespace['REPORT_BYTES']
++            producer=root/'execution/producer.json'
++            with self.assertRaisesRegex(ArtificialRunError,'structured evidence byte cap') as stdout_error:
++                quota.guarded_evidence_write(root,evidence,evidence.write,producer,b'P'*2049,deadline)
++            self.assertEqual(read(producer),b'P'*2048)
++            remaining=2097152-quota.outer_budget(root,deadline)['total_reserved_bytes']
++            index=0
++            while remaining:
++                raw=b'O'*min(65536,remaining)
++                quota.write_outer_record(root,root/('intervening-'+str(index)+'.json'),raw,deadline)
++                remaining-=len(raw);index+=1
++            forwarded=[]
++            def counted_write(path: Path,raw: bytes) -> None:
++                forwarded.append(str(path));evidence.write(path,raw)
++            refused=root/'execution/input.json'
++            with self.assertRaisesRegex(RuntimeError,'prospective launcher outer write'):
++                quota.guarded_evidence_write(root,evidence,counted_write,refused,b'X',deadline)
++            self.assertEqual(forwarded,[]);self.assertFalse(refused.exists())
++            capture=quota.retain_outer_logs(root,{'caller-tool-stderr.log':b'C'*1500},deadline)
++            self.assertEqual(capture['outer_bytes'],1500)
++            stderr=root/'execution/producer.stderr.log'
++            evidence.caps['producer.stderr.log']=2048
++            with self.assertRaisesRegex(ArtificialRunError,'streamed log byte cap') as stderr_error:
++                quota.guarded_evidence_write(root,evidence,evidence.write,stderr,b'E'*549,deadline)
++            self.assertEqual(read(stderr),b'E'*548)
++            self.assertEqual(quota.log_usage(root,deadline)['outer_bytes'],2048)
++            receipt=root/'execution/receipt.json'
++            quota.guarded_evidence_write(root,evidence,evidence.write,receipt,b'R'*65536,deadline)
++            self.assertEqual(len(read(receipt)),65536)
++            self.assertEqual(quota.outer_budget(root,deadline)['total_reserved_bytes'],2097152)
++            witness.update(status='PASS',stdout_retained_bytes=2048,stdout_error=str(stdout_error.exception),
++                fresh_structure_refused_before_original_write=True,other_layer_log_bytes=1500,
++                stderr_prefix_bytes=548,stderr_error=str(stderr_error.exception),
++                shared_outer_logs_bytes=2048,guaranteed_prepaid_receipt_bytes=65536,
++                observed_bytes=quota.log_usage(root,deadline)['total_bytes'])
++        finally:
++            witness['disposable_file_pins']={str(path.relative_to(root)):byte_pin(read(path))
++                for path in root.rglob('*') if path.is_file()}
++            put(ARTIFICIAL/'launchguard-observations.json',witness)
++            shutil.rmtree(root)
++        self.assertFalse(root.exists());inventory()
++
++
+@@ -594 +738 @@
+-    record = {'schema': 'ariadna.f18.native-binding-focused-harness.v1', 'stage': 'F18.26', 'base_revision': BASE,
++    record = {'schema': 'ariadna.f18.native-binding-focused-harness.v1', 'stage': 'F18.32', 'base_revision': BASE,
+@@ -601 +745 @@
+-        'scope': 'Changed proof resolver/native branch predicates only; fabricated metadata, no native namespace or worker',
++        'scope': 'Fresh connected binding on fabricated full metadata; harmless callbacks, no native namespace or worker',
+--- 0296/candidates/profile-template.json
++++ 0302/candidates/profile-template.json
+@@ -6 +6 @@
+-    "adapter_sha256": null,
++    "adapter_sha256": "e2519fd99db9b6c1b41cf1ce2a46b69b3281ab5299ad1b4c70e9d5782e5c6f9b",
+@@ -10,3 +10,3 @@
+-      "bytes": null,
+-      "path": "/private/tmp/ariadna-f18-full-owner-v1/binding-contract.json",
+-      "sha256": null
++      "bytes": 29690,
++      "path": "/private/tmp/ariadna-f18-full-owner-v2/binding-contract.json",
++      "sha256": "843a5a76f6c0ad4f01759960e4e2d8db8d14876367613fa38758c4c364cc9505"
+@@ -15,5 +15,5 @@
+-      "/private/tmp/ariadna-f18-full-owner-v1/admission.py": {
+-        "bytes": null,
+-        "sha256": null
+-      },
+-      "/private/tmp/ariadna-f18-full-owner-v1/call-once.py": {
++      "/private/tmp/ariadna-f18-full-owner-v2/admission.py": {
++        "bytes": 20797,
++        "sha256": "de9d4d6cf13a1b388cdd2a87a57d3a2da24bde7ede0ed3adc40b045582a7d269"
++      },
++      "/private/tmp/ariadna-f18-full-owner-v2/call-once.py": {
+@@ -23,23 +23,23 @@
+-      "/private/tmp/ariadna-f18-full-owner-v1/check-preservation.py": {
+-        "bytes": null,
+-        "sha256": null
+-      },
+-      "/private/tmp/ariadna-f18-full-owner-v1/launch-once.py": {
+-        "bytes": 6821,
+-        "sha256": "57e95d12f572c23e8e39c644998f0490818555d3862a8595c8049977974dde01"
+-      },
+-      "/private/tmp/ariadna-f18-full-owner-v1/native-entry.py": {
+-        "bytes": null,
+-        "sha256": null
+-      },
+-      "/private/tmp/ariadna-f18-full-owner-v1/native.sandbox": {
+-        "bytes": null,
+-        "sha256": null
+-      },
+-      "/private/tmp/ariadna-f18-full-owner-v1/run-once.py": {
+-        "bytes": null,
+-        "sha256": null
+-      },
+-      "/private/tmp/ariadna-f18-full-owner-v1/supervisor-adapter.py": {
+-        "bytes": null,
+-        "sha256": null
++      "/private/tmp/ariadna-f18-full-owner-v2/check-preservation.py": {
++        "bytes": 1601,
++        "sha256": "78317add1461b27282d78a3074beaf189375980a13dd2dc602b4784ec4503f20"
++      },
++      "/private/tmp/ariadna-f18-full-owner-v2/launch-once.py": {
++        "bytes": 9463,
++        "sha256": "c00f3dba85b418920e1cad34f102412f7162091e2f5183d01297b202182e5acd"
++      },
++      "/private/tmp/ariadna-f18-full-owner-v2/native-entry.py": {
++        "bytes": 7870,
++        "sha256": "a6b8157b860bc2b6db907161a694da12640f5306e1a49cc723aace059b6750bc"
++      },
++      "/private/tmp/ariadna-f18-full-owner-v2/native.sandbox": {
++        "bytes": 249,
++        "sha256": "b00b472749fbe16629c088994eb913dbaef8f318ea1ca660b661999e4a07cb67"
++      },
++      "/private/tmp/ariadna-f18-full-owner-v2/run-once.py": {
++        "bytes": 15348,
++        "sha256": "910bffe875ed630fa178a53deeae259e2c795c7f2d17bb4ddac362ac630db432"
++      },
++      "/private/tmp/ariadna-f18-full-owner-v2/supervisor-adapter.py": {
++        "bytes": 18174,
++        "sha256": "e2519fd99db9b6c1b41cf1ce2a46b69b3281ab5299ad1b4c70e9d5782e5c6f9b"
+@@ -48 +48 @@
+-    "entry_sha256": null,
++    "entry_sha256": "a6b8157b860bc2b6db907161a694da12640f5306e1a49cc723aace059b6750bc",
+@@ -69 +69 @@
+-      "path": "/private/tmp/ariadna-f18-full-owner-v1/execution-decision.json",
++      "path": "/private/tmp/ariadna-f18-full-owner-v2/execution-decision.json",
+@@ -429 +429 @@
+-    "launch_sha256": "57e95d12f572c23e8e39c644998f0490818555d3862a8595c8049977974dde01",
++    "launch_sha256": "c00f3dba85b418920e1cad34f102412f7162091e2f5183d01297b202182e5acd",
+@@ -577,3 +577,3 @@
+-      "bytes": null,
+-      "path": "/private/tmp/ariadna-f18-full-owner-v1/dispatch-once.py",
+-      "sha256": null
++      "bytes": 15587,
++      "path": "/private/tmp/ariadna-f18-full-owner-v2/dispatch-once.py",
++      "sha256": "1ad1d7886e4d8f876a1cdf4ca181b51de1f909d40ebaa27ff5bda004ff72a86d"
+@@ -587 +587 @@
+-    "prelaunch_admission": "/private/tmp/ariadna-f18-full-owner-v1/launch-admission.json",
++    "prelaunch_admission": "/private/tmp/ariadna-f18-full-owner-v2/launch-admission.json",
+@@ -648,3 +648,3 @@
+-    "root": "/private/tmp/ariadna-f18-full-owner-v1",
+-    "sandbox_profile": "/private/tmp/ariadna-f18-full-owner-v1/native.sandbox",
+-    "sandbox_sha256": null,
++    "root": "/private/tmp/ariadna-f18-full-owner-v2",
++    "sandbox_profile": "/private/tmp/ariadna-f18-full-owner-v2/native.sandbox",
++    "sandbox_sha256": "b00b472749fbe16629c088994eb913dbaef8f318ea1ca660b661999e4a07cb67",
+@@ -867 +867 @@
+-    "work_directory": "/private/tmp/ariadna-f18-full-owner-v1/execution"
++    "work_directory": "/private/tmp/ariadna-f18-full-owner-v2/execution"

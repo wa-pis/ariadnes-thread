@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0302 — Preserve connected binding capacity refusal](0302-preserve-connected-binding-capacity-refusal.md) — seven artificial methods pass; connected decision refuses4,629B excess before dispatch; NOT_QUALIFIED, scheduler paused.
+
 - [0301 — Bind diagnostic wrappers to a fresh native cohort](0301-bind-diagnostic-wrappers-to-fresh-cohort.md) — design only; exact18 field map, fresh namespace/proof, unchanged limits; storage guarantee/native authority open.
 
 - [0300 — Retain bounded launch diagnostics](0300-retain-bounded-launch-diagnostics.md) — three artificial diagnostic seams qualified,26distinct cases via18+8; native binding/run deferred.

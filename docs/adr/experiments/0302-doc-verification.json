@@ -1,0 +1,72 @@
+{
+  "anchors": 4,
+  "archive_expanded_bytes": 1000929,
+  "archive_log_bytes": 5151,
+  "archive_members": 238,
+  "automation_status": "PAUSED",
+  "base_revision": "028c44f3746c744b44d7325544f66266c83d76ec",
+  "checked_files": {
+    "CURRENT_STATE.md": {
+      "bytes": 2408,
+      "sha256": "3d0a5b04f39296fc288058289d0b2771b4d80b0e513574c80f2c0148a0caa82d"
+    },
+    "docs/adr/0302-preserve-connected-binding-capacity-refusal.md": {
+      "bytes": 9406,
+      "sha256": "a0f54eea9171d952755505813eb9d84d2c947f391a8690195c5c6e0f3af55066"
+    },
+    "docs/adr/README.md": {
+      "bytes": 54604,
+      "sha256": "816183eaa30abb14f905dad0c9b5f2fd50a284b6fc5e58d3d7eebad965eecc79"
+    },
+    "docs/adr/experiments/0302-native-diagnostic-binding-evidence.zip": {
+      "bytes": 382376,
+      "sha256": "cc2c2205a461077a2e5549dda0c8be86f1353a04e2e91e980672ae40696a9101"
+    },
+    "docs/adr/experiments/0302-native-diagnostic-binding-qualification.json": {
+      "bytes": 10350,
+      "sha256": "fea5bb5c0e49ce6fec956360c504630bcc73286e777f95b0b101a5c23b4e1079"
+    },
+    "docs/adr/experiments/0302-native-diagnostic-binding.patch": {
+      "bytes": 104211,
+      "sha256": "5dd7b047f8a1900b49515e7e403c291919f73ad7e263ed6e19ba02d0d4163ec3"
+    },
+    "openspec/ROADMAP.md": {
+      "bytes": 103443,
+      "sha256": "e351309083a84b8a085fa10ad2d7309560acd51bf2049e5b542038f7babfb53b"
+    },
+    "openspec/changes/refine-physical-trajectory/design.md": {
+      "bytes": 645592,
+      "sha256": "1641c2421ced0a1126b3996df8952c4045fc653284e4040f68acf12cdb815227"
+    },
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+      "bytes": 205840,
+      "sha256": "fb1435300e163a6087ed270754a6eb5e90d415421fd4e1c06806b2879a8efceb"
+    },
+    "openspec/changes/refine-physical-trajectory/tasks.md": {
+      "bytes": 539791,
+      "sha256": "8867472b1942db050da55fba235bfe5e1cd78cd89c86af624d6a323da773773b"
+    }
+  },
+  "full_repository_ruff_repeated": false,
+  "fullsuite_repeated": false,
+  "integrations": 0,
+  "local_links": 686,
+  "methods_error": 1,
+  "methods_passed": 7,
+  "mounts": 0,
+  "native_runs": 0,
+  "protected_prior_blobs": 1669,
+  "resource_payload_reads": 0,
+  "retries": 0,
+  "runtime_tests_ci_dependencies_changed": false,
+  "saved_review": "PASS_FAILURE_ACCOUNTING",
+  "schema": "ariadna.f18.native-binding-failure-doc-check.v1",
+  "software_qualification": "NOT_QUALIFIED",
+  "source_review": "PASS",
+  "spice_queries": 0,
+  "status": "PASS",
+  "strict_openspec": {
+    "exit_code": 0,
+    "stdout": "Change 'refine-physical-trajectory' is valid\n"
+  }
+}

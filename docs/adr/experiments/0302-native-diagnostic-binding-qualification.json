@@ -1,0 +1,279 @@
+{
+  "F18_27": "INCOMPLETE",
+  "F18_32": "NOT_QUALIFIED",
+  "actual_native_admission": "NOT_AUTHORIZED_NOT_READY",
+  "actual_tool_observation": {
+    "actual_tool_wall_time_s": 0.275957125,
+    "after_observation_fsync_s": 0.394409875000747,
+    "errors": 1,
+    "failures": 0,
+    "integrations": 0,
+    "limit_s": 120,
+    "mounts": 0,
+    "native_runs": 0,
+    "pending_receipts_not_rewritten": true,
+    "process_exit_code": 2,
+    "resource_payload_reads": 0,
+    "schema": "ariadna.f18.native-binding-tool-observation.v1",
+    "spice_queries": 0,
+    "status": "FAILED",
+    "tests_run": 8,
+    "tool_chunk": "e57e1e"
+  },
+  "ancestor_archive": {
+    "bytes": 683322,
+    "path": "docs/adr/experiments/0294-full-owner-binding-qualification-evidence.zip",
+    "sha256": "114fdda25fd2f67cd486cde6add32b95041c239b3c5bea1863e1ffbdd6be2c00"
+  },
+  "archive": {
+    "bytes": 382376,
+    "expanded_bytes": 1000929,
+    "log_bytes": 5151,
+    "members": 238,
+    "path": "docs/adr/experiments/0302-native-diagnostic-binding-evidence.zip",
+    "sha256": "cc2c2205a461077a2e5549dda0c8be86f1353a04e2e91e980672ae40696a9101"
+  },
+  "automation_status": "PAUSED",
+  "base_revision": "028c44f3746c744b44d7325544f66266c83d76ec",
+  "candidate_pins": {
+    "candidates/controls/admission.py": {
+      "bytes": 20797,
+      "sha256": "de9d4d6cf13a1b388cdd2a87a57d3a2da24bde7ede0ed3adc40b045582a7d269"
+    },
+    "candidates/controls/call-once.py": {
+      "bytes": 3846,
+      "sha256": "b984a4c427f144dea536e707f75aa3bbdde942d3d9ee43fb00d8c4b49d8dbf11"
+    },
+    "candidates/controls/check-preservation.py": {
+      "bytes": 1601,
+      "sha256": "78317add1461b27282d78a3074beaf189375980a13dd2dc602b4784ec4503f20"
+    },
+    "candidates/controls/launch-once.py": {
+      "bytes": 9463,
+      "sha256": "c00f3dba85b418920e1cad34f102412f7162091e2f5183d01297b202182e5acd"
+    },
+    "candidates/controls/native-entry.py": {
+      "bytes": 7870,
+      "sha256": "a6b8157b860bc2b6db907161a694da12640f5306e1a49cc723aace059b6750bc"
+    },
+    "candidates/controls/native.sandbox": {
+      "bytes": 249,
+      "sha256": "b00b472749fbe16629c088994eb913dbaef8f318ea1ca660b661999e4a07cb67"
+    },
+    "candidates/controls/run-once.py": {
+      "bytes": 15348,
+      "sha256": "910bffe875ed630fa178a53deeae259e2c795c7f2d17bb4ddac362ac630db432"
+    },
+    "candidates/controls/supervisor-adapter.py": {
+      "bytes": 18174,
+      "sha256": "e2519fd99db9b6c1b41cf1ce2a46b69b3281ab5299ad1b4c70e9d5782e5c6f9b"
+    },
+    "candidates/decision-template.json": {
+      "bytes": 1584,
+      "sha256": "62e545979e7c086ecb3eb33e1606506d921061d3e0db09158cd793cbcbbc1cea"
+    },
+    "candidates/dispatch-once.py": {
+      "bytes": 15587,
+      "sha256": "1ad1d7886e4d8f876a1cdf4ca181b51de1f909d40ebaa27ff5bda004ff72a86d"
+    },
+    "candidates/harness-fixtures.py": {
+      "bytes": 8434,
+      "sha256": "021ac9321e4e4b9354cb71482659ce9677bc280b16d7731bb11b915ceebb5670"
+    },
+    "candidates/operators/invoke-once.py": {
+      "bytes": 30232,
+      "sha256": "4e1b2e3589a5d970830b0b63d006fc7e9d69107a3a2c179850093df6618b13ca"
+    },
+    "candidates/operators/operator-pins.json": {
+      "bytes": 837,
+      "sha256": "1ab2f0209302b17e3b3a14a1fc6f3ed65381f5a762b846004876372f19bc5629"
+    },
+    "candidates/operators/prepare-actual.py": {
+      "bytes": 42313,
+      "sha256": "7d1f58383b66e76324b3ae9dc2f7c834dda1a6ec5b406b838427af41ad9fb831"
+    },
+    "candidates/operators/review-actual.py": {
+      "bytes": 27687,
+      "sha256": "c813db5f50b090a6914fc4253d94849d1eccd6e009d7ddf64d4ea24d5d5be3b1"
+    },
+    "candidates/operators/test-operator-wiring.py": {
+      "bytes": 47127,
+      "sha256": "8f63e10ef33e9e56be48da43005b05ac05525da6f77c755622e48f7e3a704e91"
+    },
+    "candidates/profile-template.json": {
+      "bytes": 37926,
+      "sha256": "baebffff4a6adb1ba886b9ddbdbc3638c83af457a168c833e003ae19492e10ea"
+    },
+    "candidates/runtime-contract.json": {
+      "bytes": 29690,
+      "sha256": "843a5a76f6c0ad4f01759960e4e2d8db8d14876367613fa38758c4c364cc9505"
+    }
+  },
+  "capacity_refusal": {
+    "basis": "Pure sortedjson re-encoding of the saved pending draft with exactly the frozen artificial invoke status transition; no candidate execution, new tests or native data.",
+    "deficit_bytes": 4629,
+    "files": {
+      "admission.py": {
+        "bytes": 20797,
+        "sha256": "de9d4d6cf13a1b388cdd2a87a57d3a2da24bde7ede0ed3adc40b045582a7d269"
+      },
+      "binding-contract.json": {
+        "bytes": 32528,
+        "sha256": "98866bd63f8df6720cfbf5be532b2033c118951632b743cb2e5d79a73b7c6602"
+      },
+      "call-once.py": {
+        "bytes": 3846,
+        "sha256": "b984a4c427f144dea536e707f75aa3bbdde942d3d9ee43fb00d8c4b49d8dbf11"
+      },
+      "check-preservation.py": {
+        "bytes": 1601,
+        "sha256": "78317add1461b27282d78a3074beaf189375980a13dd2dc602b4784ec4503f20"
+      },
+      "dispatch-once.py": {
+        "bytes": 15587,
+        "sha256": "1ad1d7886e4d8f876a1cdf4ca181b51de1f909d40ebaa27ff5bda004ff72a86d"
+      },
+      "execution-decision-draft.json": {
+        "bytes": 32634,
+        "sha256": "ad1e1020bb3addf21988d2a20228a2353575ce34631666616325e2f4cf1ce1f0"
+      },
+      "independent-preflight-review.json": {
+        "bytes": 1288,
+        "sha256": "b0b5d8b6bc174c08fc987fd0d1c622a2ce55662fb0dd3d5f0780ea28a129dc6e"
+      },
+      "independent-review-observation.json": {
+        "bytes": 843,
+        "sha256": "e9c25a84912afbf2c211c126cc8ad56fa958f028af7ad8269319b8f9635b72b3"
+      },
+      "launch-once.py": {
+        "bytes": 9463,
+        "sha256": "c00f3dba85b418920e1cad34f102412f7162091e2f5183d01297b202182e5acd"
+      },
+      "native-entry.py": {
+        "bytes": 7870,
+        "sha256": "a6b8157b860bc2b6db907161a694da12640f5306e1a49cc723aace059b6750bc"
+      },
+      "native.sandbox": {
+        "bytes": 249,
+        "sha256": "b00b472749fbe16629c088994eb913dbaef8f318ea1ca660b661999e4a07cb67"
+      },
+      "operational-before.json": {
+        "bytes": 173,
+        "sha256": "b254fb61fe7b8b7eb13f09ab518360c6bf7fd39a2c1bcbfa20123e18f9d52ba0"
+      },
+      "operator-preflight.json": {
+        "bytes": 1068,
+        "sha256": "93ffb10d216f0b93f69292a6a3af23f5555961194e3264ba87e953bf7518b361"
+      },
+      "preflight-start.json": {
+        "bytes": 224,
+        "sha256": "90a58a84eb231ba9a107d817d275eeae4cc0372b0ca0f5ea78a74971250f1dac"
+      },
+      "profile.json": {
+        "bytes": 34401,
+        "sha256": "0bae908cf6dbc00d402a1843c41a45f7747c783fe5105a3dfc43fdbd45d5c480"
+      },
+      "run-once.py": {
+        "bytes": 15348,
+        "sha256": "910bffe875ed630fa178a53deeae259e2c795c7f2d17bb4ddac362ac630db432"
+      },
+      "supervisor-adapter.py": {
+        "bytes": 18174,
+        "sha256": "e2519fd99db9b6c1b41cf1ce2a46b69b3281ab5299ad1b4c70e9d5782e5c6f9b"
+      }
+    },
+    "fixed_reserved_bytes": 1873050,
+    "gate_callback_reached": false,
+    "limit_bytes": 2097152,
+    "native_authority": false,
+    "next_proposal": "Compact only pending draft to pinned-profile/finaldecision references; reconstruct unchangedfullsealeddecision and compare sameprospectivepin. Budgetremainingseal/gate/post/terminal before a newscoped artificial qualification; no caps/counter/nativewriter changes.",
+    "outer_actual_bytes": 196094,
+    "outer_allowance_bytes": 224102,
+    "projected_bytes": 2101781,
+    "prospective_decision_bytes": 32637,
+    "prospective_decision_pin": {
+      "bytes": 32637,
+      "sha256": "e4ad6c2a764c7f6d2547c9cd498d5ca2cd28fcf9c816f994156733b2e71dbc95"
+    },
+    "refused_path_absent": true,
+    "remaining_bytes": 28008,
+    "schema": "ariadna.f18.native-binding-capacity-refusal.v1",
+    "status": "OBSERVED_NOT_QUALIFIED"
+  },
+  "critical_temp_source_ruff": "PASS",
+  "date": "2026-12-01",
+  "diagnostic_ancestry": {
+    "binding_archive": {
+      "bytes": 229748,
+      "path": "docs/adr/experiments/0296-native-owner-binding-qualification-evidence.zip",
+      "sha256": "668dca8c952ff4b9cb19bc6ddc5f68c8b1a94965e9a4bcc9dc08fcdb5cdf9d19"
+    },
+    "diagnostic_archive": {
+      "bytes": 147448,
+      "path": "docs/adr/experiments/0300-diagnostic-seams-evidence.zip",
+      "sha256": "6e4ca77fc02299db4ae93d32439212ddb9b4076e9141bc7cde20ece888de29a3"
+    }
+  },
+  "full_repository_ruff_repeated": false,
+  "fullsuite_repeated": false,
+  "integrations": 0,
+  "mounts": 0,
+  "native_authority": false,
+  "native_choice_created": false,
+  "native_runs": 0,
+  "native_v2_namespace_created": false,
+  "next_step": "PROPOSED_ONLY compact pending draft to pinned-profile/finaldecision references; retain full final gate decision and budget all remaining records before separate scoped qualification.",
+  "outer_software_interpreter_identity_hashing": "inherited known outer Conda identity under16MiBinput; no private native/resource observation",
+  "prior0298_inner_counts": "UNKNOWN",
+  "proof_roles": {
+    "saved_review": "post-run-evidence-review.json",
+    "source_review": "candidate-code-review-final.json"
+  },
+  "pure_original_writer_class_ast_executed": true,
+  "readable_diff": {
+    "bytes": 104211,
+    "path": "docs/adr/experiments/0302-native-diagnostic-binding.patch",
+    "sha256": "5dd7b047f8a1900b49515e7e403c291919f73ad7e263ed6e19ba02d0d4163ec3"
+  },
+  "repository_runtime_tests_ci_dependencies_changed": false,
+  "resource_payload_reads": 0,
+  "runtime_mapping_pin": {
+    "bytes": 29690,
+    "sha256": "843a5a76f6c0ad4f01759960e4e2d8db8d14876367613fa38758c4c364cc9505"
+  },
+  "saved_review_status": "PASS_FAILURE_ACCOUNTING",
+  "schema": "ariadna.f18.native-owner-binding-qualification-result.v2",
+  "source_phase": {
+    "closure_pin": {
+      "bytes": 552,
+      "sha256": "6cc9bd6549b0c0c76b7b0910eeac6170176f2570440659dd0b39653b226e0c4a"
+    },
+    "limit_s": 1800,
+    "native_authority": false,
+    "observed_after_source_freeze_file_directory_fsync_s": 1266.5005592500002,
+    "status": "PASS"
+  },
+  "source_review_status": "PASS",
+  "spice_queries": 0,
+  "stage": "F18.32",
+  "status": "NOT_QUALIFIED_CAPACITY_REFUSAL",
+  "test_result": {
+    "all_green": false,
+    "errors": 1,
+    "failed_method": 3,
+    "failures": 0,
+    "gate_callback_reached": false,
+    "invocations": 1,
+    "passed_methods": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "tests_run": 8
+  },
+  "timezone": "Europe/Samara"
+}

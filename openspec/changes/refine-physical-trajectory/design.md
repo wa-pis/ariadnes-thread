@@ -1,10 +1,12 @@
-[ADR0301](../../../docs/adr/0301-bind-diagnostic-wrappers-to-fresh-cohort.md) completes F18.31 source-only binding design: exact18 roles,
-three0300 replacement starting points, freshv2 namespace and cycle-free v2 software
-proof separate from a future explicit choice. All limits unchanged; prospective
-concurrent inner-tree2MiB enforcement remains an admission blocker. Independent
-source/contract/ADR reviews PASS; no implementation/tests/native/SPICE/integration/
-mount or resource payload reads. Proposed F18.32 is not started. Automation PAUSED,
-0295choice CONSUMED; F18.27/physicalF0/M3/admissiblepair/99percent remain open.
+[ADR0302](../../../docs/adr/0302-preserve-connected-binding-capacity-refusal.md) records partial F18.32:18versioned sources frozen,
+independent source review/critical lint PASS; one8method artificial invocation has
+7PASS/1capacity ERROR, not a complete qualification. Connected prepare/review passes,
+then32,637B decision would exceed2MiB by4,629B; refusal precedes file/gate/callback.
+Source closure1266.500559s<1800; external afterfinalfsync0.394409875s<120; independent
+saved-failure accounting PASS. Frozen run retained; no native/SPICE/integration/
+mount/resource payload reads or repository runtime/test/CI/dependency changes.
+Automation PAUSED. Next compact pending-draft design proposed only; no retry or cap
+increase. F18.32/F18.27/native actual/physicalF0/M3/admissiblepair/99percent remain open.
 
 [ADR0298](../../../docs/adr/0298-preserve-full-owner-native-failure.md) preserves the one consumed F18.27 failure. Actual prepare/
 independent review/admission passed; packet start original106.878802s/forensic

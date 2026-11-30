@@ -92,6 +92,14 @@ qualification of the installed exporter, actual event carry and physical gates.
 Actual-owner preparation SHALL follow ADR0267 and retain every existing F0 gate.
 Manufactured-helper qualification SHALL NOT be promoted to owner qualification.
 
+#### Scenario: Preserve the connected binding capacity refusal before dispatch
+
+- **WHEN** the single frozen F18.32 artificial invocation records7passed methods and one connected full-cohort refusal with196094outerbytes,1873050reserved bytes and32637prospective decision bytes
+- **THEN** the projected2101781bytes SHALL refuse before opening the decision file or reaching the gate/callback, preserving the2097152byte limit and exact4629byte deficit; F18.32 SHALL remain NOT_QUALIFIED despite source review and seven successful methods
+- **AND** raw pending receipts, all18source pins and the failed invocation SHALL remain immutable; independent saved-only review SHALL verify the deficit, clocks, disposable capacity witnesses and absence of native authority, without tests, native imports/run, SPICE, integration, mounts or resource payload reads
+- **AND** the inherited known outer Conda software-host identity MAY be hashed under the existing16MiB input bound and the exact pinned pure writer-class AST MAY run on artificial bytes; neither is native runtime/resource/physical qualification, and disposable unit fixtures follow the existing byte/hash-witness cleanup rule
+- **AND** only a separate compact-pending-draft design MAY propose removing duplicate pin maps through exact profile/final-decision identities, retaining full sealed gate checks and budgeting every remaining record under unchanged caps; no repair, retry or cap increase is implied, and automation SHALL pause for the next scoped choice
+
 #### Scenario: Design and qualify a fresh diagnostic binding without native authority
 
 - **WHEN** the user requests F18.31 design for connecting the three0300 wrappers to a new native cohort without launching it
