@@ -1,0 +1,316 @@
+--- frozen-0296/controls/launch-once.py
++++ replacement-0300/controls/launch-once.py
+@@ -7,0 +8 @@
++import runpy
+@@ -65,0 +67,5 @@
++    diagnostics = runpy.run_path(str(Path(__file__).with_name('run-once.py')))
++    initial_usage = diagnostics['log_usage'](work.parent, started + 60.0)
++    # Reserve marker, stdout, final receipt and the shared stderr partition.
++    if initial_usage['total_bytes'] + 3 * controller.REPORT_BYTES + 2048 > controller.EVIDENCE_BYTES:
++        raise RuntimeError('insufficient global evidence reserve before dispatch')
+@@ -76 +82,4 @@
+-    evidence = controller._Evidence(work, 0)
++    usage = diagnostics['log_usage'](work.parent, started + 60.0)
++    stderr_cap = diagnostics['OUTER_LOG_BYTES'] - usage['outer_bytes']
++    evidence = controller._Evidence(work, stderr_cap)
++    evidence.structured = usage['total_bytes'] + stderr_cap
+@@ -78 +87 @@
+-    evidence.caps["producer.stderr.log"] = 0
++    evidence.caps["producer.stderr.log"] = stderr_cap
+@@ -105,0 +115,4 @@
++        except (OSError, RuntimeError, ValueError, TypeError) as exc:
++            report['cleanup_failure'] = f'{type(exc).__name__}: {exc}'[:2048]
++            report['status'] = 'failed'
++            report['failure'] = report['failure'] or report['cleanup_failure']
+@@ -109,0 +123,18 @@
++    report['diagnostic_sync_failures'] = []
++    for path in (output, errors):
++        try:
++            controller._sync(path)
++        except OSError as exc:
++            message = f'{type(exc).__name__}: {exc}'[:2048]
++            report['diagnostic_sync_failures'].append(message)
++            report['status'] = 'failed'
++            report['failure'] = report['failure'] or message
++    report['partial_counts'] = 'UNKNOWN'
++    report['stderr_capture'] = {'path': 'execution/producer.stderr.log',
++                                'retained_bytes': errors.stat().st_size,
++                                'limit_bytes': stderr_cap}
++    try:
++        diagnostics['log_usage'](work.parent, started + 60.0)
++    except (OSError, RuntimeError, ValueError, TypeError) as exc:
++        report['status'] = 'failed'
++        report['failure'] = report['failure'] or f'{type(exc).__name__}: {exc}'[:2048]
+@@ -111 +142 @@
+-    report["group_cleanup_completed"] = True
++    report["group_cleanup_completed"] = report.get("cleanup_failure") is None
+@@ -122,0 +154,5 @@
++    descriptor = os.open(work, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++    try:
++        os.fsync(descriptor)
++    finally:
++        os.close(descriptor)
+--- frozen-0296/controls/run-once.py
++++ replacement-0300/controls/run-once.py
+@@ -2 +2 @@
+-import datetime,json,os,signal,stat,subprocess,sys,time
++import datetime,json,math,os,signal,stat,subprocess,sys,time
+@@ -6,15 +6 @@
+-    structured = logs = 0
+-    for path in root.rglob('*'):
+-        if time.monotonic() >= deadline_s:
+-            raise RuntimeError('original deadline exhausted during aggregate readback')
+-        info = path.lstat()
+-        if stat.S_ISDIR(info.st_mode):
+-            continue
+-        if not stat.S_ISREG(info.st_mode):
+-            raise RuntimeError('nonregular aggregate evidence')
+-        if path.name.endswith('.log'):
+-            logs += info.st_size
+-        else:
+-            structured += info.st_size
+-        if structured > 2097152 or logs > 65536:
+-            raise RuntimeError('aggregate outer-inner evidence/log cap')
++    log_usage(root, deadline_s)
+@@ -41,40 +27,123 @@
+-p=Path('/private/tmp/ariadna-f18-full-owner-v1');assert not(p/'episode-start.json').exists()and not(p/'execution').exists()
+-a=json.loads((p/'launch-admission.json').read_bytes());assert a['status']=='PASS'
+-entered=time.monotonic();process=subprocess.Popen([sys.executable,'-I','-B',str(p/'call-once.py'),str(p/'profile.json')],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+-output=errors=b'';failure=None;groups={}
+-try:
+- output,errors=process.communicate(timeout=65)
+-except subprocess.TimeoutExpired as exc:
+- output=exc.output or b'';errors=exc.stderr or b'';failure='external65s failsafe exhausted; no timely success or retry'
+-finally:
+- try:os.killpg(process.pid,signal.SIGKILL)
+- except ProcessLookupError:pass
+- for name in('parent.pgid','supervisor.pgid'):
+-  record=p/'execution'/name
+-  if not record.exists():groups[name]=None;continue
+-  with record.open('rb')as f:raw=f.read(33)
+-  if len(raw)>32 or not raw.strip().isdigit():raise RuntimeError('invalid outer PGID')
+-  group=int(raw);assert group>1 and group not in{os.getpid(),os.getpgrp()};groups[name]=group
+-  try:os.killpg(group,signal.SIGKILL)
+-  except ProcessLookupError:pass
+- process.wait(timeout=1)
+- process.stdout.close();process.stderr.close()
+-raw_sizes={'stdout':len(output),'stderr':len(errors)}
+-if len(output)>65536 or len(errors)>65536:failure=failure or 'collector output cap; bounded partial retained'
+-output=output[:65536];errors=errors[:65536]
+-for name,data in(('caller-tool-output.json',output),('caller-tool-stderr.log',errors)):
+- with(p/name).open('xb')as f:f.write(data);f.flush();os.fsync(f.fileno())
+-episode=p/'episode-start.json';start=json.loads(episode.read_bytes())['started_s']if episode.exists()else None
+-post=time.monotonic()-start if start is not None else None
+-try:caller=json.loads(output)
+-except(json.JSONDecodeError,UnicodeDecodeError):caller={};failure=failure or 'caller output unavailable or malformed'
+-if start is None:failure=failure or 'caller failed before durable episode start'
+-passed=(failure is None and process.returncode==0 and not errors and post is not None and 0<=post<60 and caller.get('status')=='passed'and caller.get('within60s')is True)
+-x={'schema':'ariadna.f18.full-owner-caller-tool-observation.v1','status':'passed'if passed else'failed','failure':failure,'returncode':process.returncode,'observed_after_output_fsync_s':post,'within60s':post is not None and 0<=post<60,'elapsed_wrapper_s':time.monotonic()-entered,'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'retained_stdout_bytes':len(output),'retained_stderr_bytes':len(errors),'raw_sizes':raw_sizes,'groups':groups,'native_attempt_consumed':(p/'execution/consumed.json').exists(),'finalization':'pending-after-fsync-observation'}
+-with(p/'caller-tool-observation.json').open('x')as f:json.dump(x,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
+-check_aggregate(p, start+60 if start is not None else entered+65)
+-sync_directories(p, start+60 if start is not None else entered+65)
+-observed=time.monotonic()-start if start is not None else None
+-ok=passed and observed is not None and 0<=observed<60
+-print(json.dumps({'status':'passed'if ok else'failed','observed_after_observation_fsync_s':observed,'finalization':'checked-after-fsync'if ok else'failed-or-unavailable-after-fsync','observation':x}),flush=True)
+-raise SystemExit(0 if ok else 2)
++
++OUTER_LOG_BYTES = 2048
++INNER_LOG_BYTES = 63488
++OUTER_LOG_PATHS = frozenset({
++    'execution/producer.stderr.log', 'caller-tool-stderr.log',
++    'collector-actual-stdout.log', 'collector-actual-stderr.log',
++})
++
++
++def log_usage(root: Path, deadline_s: float) -> dict[str, int]:
++    """Count the enclosing tree; every outer log uses the same reserved bytes."""
++    if root.is_symlink() or not root.is_dir():
++        raise RuntimeError('regular evidence root required')
++    if not math.isfinite(deadline_s) or time.monotonic() >= deadline_s:
++        raise RuntimeError('original deadline exhausted during log accounting')
++    outer = inner = total = 0
++    for path in root.rglob('*'):
++        if time.monotonic() >= deadline_s:
++            raise RuntimeError('original deadline exhausted during log accounting')
++        info = path.lstat()
++        if stat.S_ISDIR(info.st_mode):
++            continue
++        if not stat.S_ISREG(info.st_mode):
++            raise RuntimeError('nonregular aggregate evidence')
++        total += info.st_size
++        name = path.relative_to(root).as_posix()
++        if path.name.endswith('.log'):
++            if name in OUTER_LOG_PATHS:
++                outer += info.st_size
++            elif name.startswith('execution/native-packet/'):
++                inner += info.st_size
++            else:
++                raise RuntimeError('unknown outer log path: ' + name)
++        if outer > OUTER_LOG_BYTES or inner > INNER_LOG_BYTES or total > 2097152:
++            raise RuntimeError('aggregate outer-inner evidence/log cap')
++    return {'outer_bytes': outer, 'inner_bytes': inner, 'total_bytes': total}
++
++
++def retain_outer_logs(root: Path, records: dict[str, bytes],
++                      deadline_s: float) -> dict[str, object]:
++    """Retain an exclusive bounded prefix, counting earlier-layer log copies."""
++    if not records or any(name not in OUTER_LOG_PATHS or type(raw) is not bytes
++                          for name, raw in records.items()):
++        raise RuntimeError('fixed outer log paths and bytes required')
++    usage = log_usage(root, deadline_s)
++    # Refuse every occupied name before writing any part of the new batch.
++    if any(os.path.lexists(root / name) for name in records):
++        raise RuntimeError('exclusive outer log already exists')
++    remaining = min(OUTER_LOG_BYTES - usage['outer_bytes'], 2097152 - usage['total_bytes'])
++    raw_sizes: dict[str, int] = {}
++    retained_sizes: dict[str, int] = {}
++    for name, raw in records.items():
++        if time.monotonic() >= deadline_s:
++            raise RuntimeError('original deadline exhausted before log write')
++        path = root / name
++        if path.parent.is_symlink() or not path.parent.is_dir():
++            raise RuntimeError('regular containing evidence directory required')
++        retained = raw[:remaining]
++        with path.open('xb') as stream:
++            if stream.write(retained) != len(retained):
++                raise RuntimeError('short outer log write')
++            stream.flush()
++            os.fsync(stream.fileno())
++        descriptor = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++        try:
++            os.fsync(descriptor)
++        finally:
++            os.close(descriptor)
++        remaining -= len(retained)
++        raw_sizes[name] = len(raw)
++        retained_sizes[name] = len(retained)
++    usage = log_usage(root, deadline_s)
++    return {**usage, 'overflow': raw_sizes != retained_sizes,
++            'raw_sizes': raw_sizes, 'retained_sizes': retained_sizes}
++
++
++def main() -> None:
++    p=Path('/private/tmp/ariadna-f18-full-owner-v1');assert not(p/'episode-start.json').exists()and not(p/'execution').exists()
++    a=json.loads((p/'launch-admission.json').read_bytes());assert a['status']=='PASS'
++    entered=time.monotonic();process=subprocess.Popen([sys.executable,'-I','-B',str(p/'call-once.py'),str(p/'profile.json')],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
++    output=errors=b'';failure=None;groups={}
++    try:
++     output,errors=process.communicate(timeout=65)
++    except subprocess.TimeoutExpired as exc:
++     output=exc.output or b'';errors=exc.stderr or b'';failure='external65s failsafe exhausted; no timely success or retry'
++    finally:
++     try:os.killpg(process.pid,signal.SIGKILL)
++     except ProcessLookupError:pass
++     for name in('parent.pgid','supervisor.pgid'):
++      record=p/'execution'/name
++      if not record.exists():groups[name]=None;continue
++      with record.open('rb')as f:raw=f.read(33)
++      if len(raw)>32 or not raw.strip().isdigit():raise RuntimeError('invalid outer PGID')
++      group=int(raw);assert group>1 and group not in{os.getpid(),os.getpgrp()};groups[name]=group
++      try:os.killpg(group,signal.SIGKILL)
++      except ProcessLookupError:pass
++     process.wait(timeout=1)
++     process.stdout.close();process.stderr.close()
++    raw_sizes={'stdout':len(output),'stderr':len(errors)}
++    if len(output)>65536:failure=failure or 'collector output cap; bounded partial retained'
++    output=output[:65536]
++    with(p/'caller-tool-output.json').open('xb')as f:f.write(output);f.flush();os.fsync(f.fileno())
++    log_capture=retain_outer_logs(p, {'caller-tool-stderr.log':errors}, entered+65)
++    if log_capture['overflow']:failure=failure or 'shared outer2048B cap; bounded partial retained'
++    errors=errors[:log_capture['retained_sizes']['caller-tool-stderr.log']]
++    episode=p/'episode-start.json';start=json.loads(episode.read_bytes())['started_s']if episode.exists()else None
++    post=time.monotonic()-start if start is not None else None
++    try:caller=json.loads(output)
++    except(json.JSONDecodeError,UnicodeDecodeError):caller={};failure=failure or 'caller output unavailable or malformed'
++    if start is None:failure=failure or 'caller failed before durable episode start'
++    passed=(failure is None and process.returncode==0 and not errors and post is not None and 0<=post<60 and caller.get('status')=='passed'and caller.get('within60s')is True)
++    x={'schema':'ariadna.f18.full-owner-caller-tool-observation.v1','status':'passed'if passed else'failed','failure':failure,'returncode':process.returncode,'observed_after_output_fsync_s':post,'within60s':post is not None and 0<=post<60,'elapsed_wrapper_s':time.monotonic()-entered,'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'retained_stdout_bytes':len(output),'retained_stderr_bytes':len(errors),'raw_sizes':raw_sizes,'groups':groups,'native_attempt_consumed':(p/'execution/consumed.json').exists(),'finalization':'pending-after-fsync-observation'}
++    with(p/'caller-tool-observation.json').open('x')as f:json.dump(x,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
++    check_aggregate(p, start+60 if start is not None else entered+65)
++    sync_directories(p, start+60 if start is not None else entered+65)
++    observed=time.monotonic()-start if start is not None else None
++    ok=passed and observed is not None and 0<=observed<60
++    print(json.dumps({'status':'passed'if ok else'failed','observed_after_observation_fsync_s':observed,'finalization':'checked-after-fsync'if ok else'failed-or-unavailable-after-fsync','observation':x}),flush=True)
++    raise SystemExit(0 if ok else 2)
++
++
++if __name__ == '__main__':
++    main()
+--- frozen-0296/operators/invoke-once.py
++++ replacement-0300/operators/invoke-once.py
+@@ -148,0 +149,31 @@
++def packet_evidence(operator: Any, root: Path) -> dict[str, Any]:
++    """Preserve the lower failure before reading optional producer/audit data."""
++    unknown: dict[str, Any] = {'full_owner_audit_checked': False,
++        'calls_checked': 'UNKNOWN', 'analytic_arcs_checked': 'UNKNOWN'}
++    lower: dict[str, Any] | None = None
++    source: str | None = None
++    for name in ('execution/receipt.json', 'caller-output.json'):
++        try:
++            value = operator.object_value(operator.read(root / name, 65536))
++        except (OSError, ValueError, UnicodeError, RuntimeError, TypeError):
++            continue
++        if value.get('status') == 'failed':
++            failure = value.get('failure')
++            return dict(unknown, failure=failure[:2048] if isinstance(failure, str) and failure
++                        else 'launcher failed without a reported cause', failure_source=name)
++        if value.get('status') == 'passed' and lower is None:
++            lower, source = value, name
++    if lower is None:
++        return dict(unknown, failure='launcher result unavailable or malformed', failure_source=None)
++    try:
++        envelope = operator.object_value(operator.read(root / 'execution/producer.json', 65536))
++        audit = operator.object_value(operator.read(root / 'execution/native-packet/audit.json', 524288))
++    except (OSError, ValueError, UnicodeError, RuntimeError, TypeError) as exc:
++        return dict(unknown, failure='packet evidence unavailable: ' + type(exc).__name__, failure_source='packet evidence')
++    complete = native_packet_passed(envelope, audit)
++    return {'full_owner_audit_checked': complete, 'calls_checked': 8 if complete else 'UNKNOWN',
++            'analytic_arcs_checked': 2 if complete else 'UNKNOWN',
++            'failure': None if complete else 'full native packet audit incomplete',
++            'failure_source': None if complete else 'packet evidence'}
++
++
+@@ -153 +184 @@
+-    post = Path('/private/tmp/ariadna-f18-full-owner-v1-postpacket')
++    post = p.with_name(p.name + '-postpacket')
+@@ -177,6 +208,9 @@
+-        raw_sizes = {'stdout': len(output), 'stderr': len(errors)}
+-        overflow = len(output) + len(errors) > 2048
+-        retained_output = output[:2048]
+-        retained_errors = errors[:max(0, 2048 - len(retained_output))]
+-        operator.put(p / 'collector-actual-stdout.log', retained_output, raw=True)
+-        operator.put(p / 'collector-actual-stderr.log', retained_errors, raw=True)
++        details = packet_evidence(operator, p)
++        packet = dict(details, status='failed', reason=details['failure'] or 'outer finalization incomplete')
++        if details['failure'] is not None:
++            failures.append(details['failure'])
++        diagnostics = operator.load_module('_full_owner_log_accounting', p / 'run-once.py')
++        capture = diagnostics.retain_outer_logs(p, {
++            'collector-actual-stdout.log': output, 'collector-actual-stderr.log': errors,
++        }, started + 600 + 65)
++        overflow = capture['overflow']
+@@ -184,4 +218,3 @@
+-            operator.put(post / 'outer-output-overflow.json', {'status': 'failed', 'raw_sizes': raw_sizes,
+-                'retained_stdout_bytes': len(retained_output), 'retained_stderr_bytes': len(retained_errors),
+-                'outer_log_bytes_max': 2048, 'partial_counts': 'UNKNOWN', 'postpacket': True})
+-            raise RuntimeError('outer command2048B cap; bounded partial evidence retained')
++            operator.put(post / 'outer-output-overflow.json', dict(capture, status='failed',
++                outer_log_bytes_max=2048, partial_counts='UNKNOWN', postpacket=True))
++            failures.append('shared outer2048B cap; bounded partial evidence retained')
+@@ -195,4 +228,3 @@
+-        envelope = operator.object_value(operator.read(p / 'execution/producer.json'))
+-        audit = operator.object_value(operator.read(p / 'execution/native-packet/audit.json', 524288))
+-        full_owner = native_packet_passed(envelope, audit)
+-        candidate = (process.returncode == 0 and not errors and not timed_out
++        full_owner = details['full_owner_audit_checked']
++        candidate = (not overflow and details['failure'] is None
++            and process.returncode == 0 and not errors and not timed_out
+@@ -203,0 +236,3 @@
++            'failure': details['failure'] or ('shared outer2048B cap' if overflow else None),
++            'failure_source': details['failure_source'],
++            'calls_checked': details['calls_checked'], 'analytic_arcs_checked': details['analytic_arcs_checked'],
+@@ -220 +255,3 @@
+-            'native_attempt_consumed': (p / 'execution/consumed.json').exists()}
++            'native_attempt_consumed': (p / 'execution/consumed.json').exists(),
++            'reason': details['failure'] or ('shared outer2048B cap' if overflow else None),
++            'failure_source': details['failure_source']}

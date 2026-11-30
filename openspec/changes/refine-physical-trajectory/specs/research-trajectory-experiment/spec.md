@@ -92,6 +92,16 @@ qualification of the installed exporter, actual event carry and physical gates.
 Actual-owner preparation SHALL follow ADR0267 and retain every existing F0 gate.
 Manufactured-helper qualification SHALL NOT be promoted to owner qualification.
 
+#### Scenario: Qualify bounded diagnostic retention without a native retry
+
+- **WHEN** the user authorizes F18.30 diagnostic repair on artificial data only
+- **THEN** a fresh versioned launcher/run-once/invoke cohort SHALL retain a nonzero stderr prefix and the earliest available lower failure, before optional producer/audit decoding; absent/malformed results SHALL fail with UNKNOWN unobserved counters
+- **AND** execution/producer.stderr.log, caller-tool-stderr.log and both collector-actual log copies SHALL share2048bytes; inner native-packet logs SHALL stay within63488bytes, all logs within65536bytes and all retained evidence within2MiB; occupied/nonregular/unknown log paths and expired deadlines SHALL refuse
+- **AND** <=1800s implementation/source review SHALL precede one <=120s focused artificial invocation covering one-byte/exact/overflow prefixes, combined budgets, failed/empty/malformed results, unchanged success predicate, original clocks, cleanup and fsync, with independent source/saved review and exact candidate pins
+- **AND** if the initial26-method artificial invocation records the observed macOS profile-path normalization mismatch before harmless worker dispatch in exactly8methods, its18passes/8failures SHALL remain preserved; one fresh separately reviewed <=120s correction MAY check only those eight with the expected resolved profile path, unchanged three candidate bytes/caps and original1800s preparation clock, without repeating the18successful methods or claiming one all-green26-method episode
+- **AND** disposable synthetic unit fixtures MAY be deleted after their raw-byte/count/hash assertions are recorded; retained qualification evidence SHALL still obey2MiB/64KiB, and actual/native historical logs SHALL NOT be renamed, deleted or rewritten
+- **AND** no native packet/import, SPICE query, integration, mount, consumed retry, new native-binding authority or scientific completion SHALL follow; automation SHALL remain PAUSED and any repository executable/test/dependency change SHALL require the complete portable/live checks before implementation completion
+
 #### Scenario: Diagnose lost stderr from saved records and pinned source only
 
 - **WHEN** a saved launch records a streamed-log cap refusal, the pinned launcher assigns zero aggregate/per-file stderr capacity, and its writer truncates before raising

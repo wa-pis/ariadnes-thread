@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0300 — Retain bounded launch diagnostics](0300-retain-bounded-launch-diagnostics.md) — three artificial diagnostic seams qualified,26distinct cases via18+8; native binding/run deferred.
+
 - [0299 — Diagnose zero stderr capture budget](0299-diagnose-zero-stderr-budget.md) — saved/source-only cause of lost diagnostics; inner failure unknown, repair proposed, scheduler paused.
 
 - [0298 — Preserve full-owner native failure](0298-preserve-full-owner-native-failure.md) — consumed once-only launch failed; counters unknown, scheduler paused, no retry.

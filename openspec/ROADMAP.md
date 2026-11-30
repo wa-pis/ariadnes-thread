@@ -1,11 +1,11 @@
-[ADR0299](../docs/adr/0299-diagnose-zero-stderr-budget.md) completes F18.29 saved/source-only diagnosis:
-zero stderr cap discards any nonempty stderr chunk; empty producer parsing then
-masks the first failure. No64KiB-flood/numerical claim; text/emitter/native counts
-UNKNOWN. Independent review PASS, original closure371.521343s<600; no new run.
-Proposed next software-only repair: bounded stderr/first failure plus explicit
-shared outer2048byte accounting, unchanged inner63488/total65536/2MiB limits,
-fresh candidates/artificial checks. Not implemented or authorized here.
-F18.27 incomplete;0295consumed; automation PAUSED; no native retry.
+[ADR0300](../docs/adr/0300-retain-bounded-launch-diagnostics.md) completes F18.30 artificial diagnostic qualification:
+three versioned replacements retain bounded stderr/first failure within shared
+outer2048/inner63488/total65536bytes and2MiB.26distinct cases qualified via18initial
+passes+8corrected passes; original26-run remainsFAILED after a fixture-path mismatch.
+Independent source/saved review PASS, same-clock prep1060.833507s<1800, external
+0.328345/0.207664s<120. No native/SPICE/integration/mount or binding/adoption;
+prospective native inner growth/full18cohort remain unqualified. Automation PAUSED,
+0295choice CONSUMED, F18.27/physicalF0/M3 open. See ADR0299 for original diagnosis.
 
 [ADR0298](../docs/adr/0298-preserve-full-owner-native-failure.md) preserves the one consumed F18.27 failure. Actual prepare/
 independent review/admission passed; packet start original106.878802s/forensic

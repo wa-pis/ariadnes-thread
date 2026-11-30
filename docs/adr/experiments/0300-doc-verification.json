@@ -1,0 +1,69 @@
+{
+  "anchors": 4,
+  "archive_expanded_bytes": 424573,
+  "archive_log_bytes": 23165,
+  "archive_members": 80,
+  "automation_status": "PAUSED",
+  "base_revision": "db687ffcde451e2fc5e266593359cd1b42247241",
+  "checked_files": {
+    "CURRENT_STATE.md": {
+      "bytes": 1899,
+      "sha256": "9e38b9d178d4382282eabd485172b6ed22c023468420ec147d14c182c7cd6928"
+    },
+    "docs/adr/0300-retain-bounded-launch-diagnostics.md": {
+      "bytes": 6345,
+      "sha256": "08112a34dbef0ac2eeac632b4de8504b0141bc21bdffa0ac78ee12602a63bf12"
+    },
+    "docs/adr/README.md": {
+      "bytes": 54136,
+      "sha256": "8cec11f0ca6d882d36d36327cb92494d29d30189cdd65c1d26e73a37a4b91336"
+    },
+    "docs/adr/experiments/0300-diagnostic-seams-evidence.zip": {
+      "bytes": 147448,
+      "sha256": "6e4ca77fc02299db4ae93d32439212ddb9b4076e9141bc7cde20ece888de29a3"
+    },
+    "docs/adr/experiments/0300-diagnostic-seams-qualification.json": {
+      "bytes": 5351,
+      "sha256": "3cb45c99cafd20b15295047149fad254c2e48cbc8e454adf46f008f1cc5751c2"
+    },
+    "docs/adr/experiments/0300-diagnostic-seams.patch": {
+      "bytes": 19295,
+      "sha256": "135b874b41f033ed58d934c41b396fded52861d293c7f818fbea913d9181f409"
+    },
+    "openspec/ROADMAP.md": {
+      "bytes": 103339,
+      "sha256": "42330d9de56fa24ab03cd38a4530bb5de8b318d53b5d817ee51ca0e231ea2f62"
+    },
+    "openspec/changes/refine-physical-trajectory/design.md": {
+      "bytes": 645488,
+      "sha256": "348b3d700ff0be5f88bc5e4b327451439d4d350c6d57688a69c55cff9db569b8"
+    },
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+      "bytes": 201973,
+      "sha256": "e5d91fba8a26d776c1a54ce44d08fcdd93618923c40012bd07bb69cab8490102"
+    },
+    "openspec/changes/refine-physical-trajectory/tasks.md": {
+      "bytes": 536717,
+      "sha256": "91225230a8f25715c5aa0c71aa24138cd78fdd8811d71579a1affb2a50fd2492"
+    }
+  },
+  "distinct_methods_qualified": 26,
+  "full_repository_ruff_repeated": false,
+  "fullsuite_live_repeated": false,
+  "initial18_plus_corrected8": true,
+  "initial_attempt_preserved_failed": true,
+  "local_links": 685,
+  "native_authority": false,
+  "preserved_old_candidates": 18,
+  "protected_prior_blobs": 1660,
+  "repository_runtime_tests_ci_dependencies_changed": false,
+  "schema": "ariadna.f18.diagnostic-seams-documentary-check.v1",
+  "status": "PASS",
+  "strict_openspec": {
+    "exit_code": 0,
+    "observed_tool_chunk": "ac6304",
+    "stdout": "Change 'refine-physical-trajectory' is valid\n"
+  },
+  "success_predicate_AST_unchanged": true,
+  "total_method_executions": 34
+}

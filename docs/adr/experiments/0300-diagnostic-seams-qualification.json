@@ -1,0 +1,155 @@
+{
+  "F18_27": "INCOMPLETE",
+  "automation_status": "PAUSED",
+  "base_revision": "db687ffcde451e2fc5e266593359cd1b42247241",
+  "candidate_pins": {
+    "controls/launch-once.py": {
+      "bytes": 8808,
+      "sha256": "f1e7fb24ea5d7e56610a73eabdf8e29d48a3692c0becbb26fcd25126079ae956"
+    },
+    "controls/run-once.py": {
+      "bytes": 8418,
+      "sha256": "4ff406bc7d9ec6c75b2e74ed408b918f51d24f679f13d989b250988b87757acf"
+    },
+    "operators/invoke-once.py": {
+      "bytes": 30236,
+      "sha256": "aa782ca2b5723657091cfc05bf80f1b6ed69ba7d1a15aa7ea662410dbda6e007"
+    }
+  },
+  "code_diff": {
+    "bytes": 19295,
+    "path": "docs/adr/experiments/0300-diagnostic-seams.patch",
+    "sha256": "135b874b41f033ed58d934c41b396fded52861d293c7f818fbea913d9181f409"
+  },
+  "code_diff_format": "zero-context unified diff; complete frozen source in evidence archive",
+  "correction": {
+    "change": "Expected resolved profile path plus explicit fresh test ROOT and fixed8selection; candidate bytes unchanged.",
+    "errors": 0,
+    "external_elapsed_s": 0.20766429230570793,
+    "failed": 0,
+    "passed": 8,
+    "prior_successes_repeated": false,
+    "status": "PASS_INJECTED_DIAGNOSTICS",
+    "tests_run": 8
+  },
+  "date": "2026-11-30",
+  "distinct_methods_qualified": 26,
+  "evidence": {
+    "bytes": 147448,
+    "expanded_bytes": 424573,
+    "expanded_log_bytes": 23165,
+    "members": 80,
+    "path": "docs/adr/experiments/0300-diagnostic-seams-evidence.zip",
+    "sha256": "6e4ca77fc02299db4ae93d32439212ddb9b4076e9141bc7cde20ece888de29a3"
+  },
+  "frozen_files_per_invocation": 7,
+  "implementation_scope": "Three versioned replacements; no native cohort binding/adoption or execution.",
+  "independent_saved_review": {
+    "bytes": 18438,
+    "sha256": "e156d8908544962934191aa1e96cc3860ccc240f67d810091c466eb8507dff94"
+  },
+  "independent_source_reviews": {
+    "correction": {
+      "bytes": 5260,
+      "sha256": "e880bc62465bb053c97a6afe203e9a39d1120821684bee3f183c8c3c66a85aed"
+    },
+    "initial": {
+      "bytes": 5925,
+      "sha256": "3d3fef4fbcdb6fd2209b066f3a3ccc57f71bb3a5a8ed5224ac13ca1b9870df8f"
+    }
+  },
+  "initial_attempt": {
+    "errors": 0,
+    "external_elapsed_s": 0.32834504218772054,
+    "failed": 8,
+    "passed": 18,
+    "status": "FAILED_INJECTED_DIAGNOSTICS",
+    "tests_run": 26
+  },
+  "integrations": 0,
+  "limits": {
+    "all_evidence_bytes": 2097152,
+    "artificial_invocation_s": 120,
+    "inner_log_bytes": 63488,
+    "outer_log_bytes": 2048,
+    "total_log_bytes": 65536
+  },
+  "mounts": 0,
+  "native_authority": false,
+  "native_executions": 0,
+  "original18_candidates_preserved": true,
+  "prior0295_choice": "CONSUMED",
+  "prior0298_inner_native_counters": "UNKNOWN",
+  "qualification_accounting": {
+    "correction_scope": "Only expected profile word str(path.resolve()) plus fresh ROOT literals and selection8; exact three replacement candidates and owner-run source input unchanged.",
+    "distinct_methods_qualified": 26,
+    "fresh_correction": {
+      "actual_post_external_file_directory_fsync_s": 0.20766429230570793,
+      "cleanup": {
+        "errors": [],
+        "groups": [
+          32611
+        ],
+        "remaining_groups": []
+      },
+      "errors": 0,
+      "failed": 0,
+      "passed": 8,
+      "skipped": 0,
+      "status": "PASS_INJECTED_DIAGNOSTICS",
+      "terminal_whole_root": {
+        "files": 26,
+        "log_bytes": 1560,
+        "total_bytes": 148325
+      },
+      "tests": 8
+    },
+    "initial_attempt": {
+      "actual_post_external_file_directory_fsync_s": 0.32834504218772054,
+      "cleanup": {
+        "errors": [],
+        "groups": [
+          32182
+        ],
+        "remaining_groups": []
+      },
+      "errors": 0,
+      "failed": 8,
+      "passed": 18,
+      "skipped": 0,
+      "status": "FAILED_INJECTED_DIAGNOSTICS",
+      "terminal_whole_root": {
+        "files": 50,
+        "log_bytes": 21605,
+        "total_bytes": 256016
+      },
+      "tests": 26
+    },
+    "initial_failure_reason": "Eight identical artificial fixture argv assertions compared unresolved /var profile paths to unchanged launcher resolved /private/var paths, before harmless worker dispatch.",
+    "interpretation": "18 first-run successful methods plus precisely8 corrected methods satisfy26 distinct diagnostic methods. Original26-run remains failed; this is not one all-green26-method invocation. The18 successes were not repeated.",
+    "total_method_executions": 34
+  },
+  "remaining_limits": [
+    "No rebound native18-source qualification or adoption",
+    "Prospective concurrent native inner evidence growth not qualified",
+    "PhysicalF0/strictM3/admissiblepair/99percent/mission safety remain open"
+  ],
+  "repository_fullsuite_live_repeated": false,
+  "repository_runtime_tests_ci_dependencies_changed": false,
+  "schema": "ariadna.f18.diagnostic-seams-qualification-result.v1",
+  "source_preparation_elapsed_s": {
+    "correction_from_same_original_clock": 1060.833506916184,
+    "initial": 896.1242084158584,
+    "limit": 1800
+  },
+  "spice_queries": 0,
+  "stage": "F18.30",
+  "static_lint": {
+    "full_repository_ruff_repeated": false,
+    "scope": "Temporary candidate/harness source only; isolated no-cache E9,F63,F7,F82",
+    "status": "PASS"
+  },
+  "status": "PASS_ARTIFICIAL_DIAGNOSTIC_SEAMS",
+  "timezone": "Europe/Samara",
+  "total_method_executions": 34
+}
