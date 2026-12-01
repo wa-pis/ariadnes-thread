@@ -1,0 +1,484 @@
+{
+  "base_revision": "253550493854aac0745001da8b0d8b328d10f2fc",
+  "basis_archive": {
+    "bytes": 382376,
+    "path": "docs/adr/experiments/0302-native-diagnostic-binding-evidence.zip",
+    "sha256": "cc2c2205a461077a2e5549dda0c8be86f1353a04e2e91e980672ae40696a9101"
+  },
+  "budget": {
+    "conditional_positive_envelope": {
+      "acceptance": "At later source freeze independently prove serialized bounds for every positive object, dynamic field/cardinality, copied-source growth and namespace/pin changes. Sum may be recomputed within SAME224102 pool, never silently accepted or caps raised. Any unproved shape/negative headroom => NOT_READY, no qualification/native dispatch.",
+      "before_continuation": 197889,
+      "compact_draft": 1024,
+      "continuation_success_records": {
+        "admission-check.json": 1024,
+        "caller-tool-observation.json": 2048,
+        "caller-tool-output.json": 2048,
+        "collector-actual-observed.json": 256,
+        "collector-actual-return.json": 4096,
+        "execution/producer.json": 2048,
+        "execution/runner-result.json": 2048,
+        "gate-start.json": 1024,
+        "launch-admission.json": 2048,
+        "outer-dispatch.json": 1024,
+        "postpacket/detach.json": 256,
+        "postpacket/group-cleanup.json": 2048,
+        "postpacket/native-packet-return.json": 2048,
+        "postpacket/operational-after.json": 1024,
+        "postpacket/post-native-pins.json": 1024
+      },
+      "continuation_total": 24064,
+      "copied_8controls_plus_gate_observed": 92935,
+      "fixed_ordinary_baseline": 122625,
+      "full_final_decision": 32768,
+      "native_contract_observed": 29690,
+      "ordinary_total": 221953,
+      "preparation_success_records": {
+        "independent-preflight-review.json": 2048,
+        "independent-review-observation.json": 1024,
+        "operational-before.json": 1024,
+        "operator-preflight.json": 2048,
+        "preflight-start.json": 512
+      },
+      "profile": 34816,
+      "residual_for_copied_source_growth_and_envelope_deltas": 2149,
+      "status": "PROPOSED_SOURCE_FREEZE_OBLIGATIONS_NOT_MEASURED_NOT_ADMITTED_NOT_NEW_RAW_CAPS"
+    },
+    "direct_slots": {
+      "caller-finalization.json": 2048,
+      "caller-output.json": 32768,
+      "episode-start.json": 1024,
+      "execution/consumed.json": 2048,
+      "execution/receipt.json": 65536
+    },
+    "failure_paths": "All optional detailed failure/preflight/timeout/overflow/preservation/cleanup records share remaining ordinary pool, each existing raw maximum65536 preserved. All64KiB maxima cannot coexist. Quota refusal BEFORE open is expected; keep first failure/available original receipts, prepaid terminal and UNKNOWN. Do not promise complete diagnostic copies or a pass on all failure paths.",
+    "fixed_components": {
+      "direct_slots": 103424,
+      "inner_named_structured_plus_shared_logs": 1701978,
+      "shared_outer_logs": 2048,
+      "terminal": 65536,
+      "two_pgids": 64
+    },
+    "fixed_reserved_bytes": 1873050,
+    "global_bytes": 2097152,
+    "invariant": "ordinary actual + full inner reserve + twoPGIDs64 + sharedouter2048 + direct103424 + terminal65536 <=2097152 under shared lock; runner-result charged ordinary, producer2048 not double prepaid; postpacket included; successful operational-after rename counted once.",
+    "ordinary_pool_bytes": 224102,
+    "ordinary_records": [
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "preflight-start.json",
+        "role": "preparation",
+        "source_anchor": "prepare-actual.py:478"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "eight controls plus dispatch-once.py",
+        "role": "copied source",
+        "source_anchor": "prepare-actual.py:481"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "binding-contract.json",
+        "role": "copied mapping",
+        "source_anchor": "prepare-actual.py:483"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "operational-before.json",
+        "role": "preservation",
+        "source_anchor": "check-preservation.py:14"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "profile.json",
+        "role": "profile",
+        "source_anchor": "prepare-actual.py:548"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "execution-decision-draft.json",
+        "role": "compact pending",
+        "source_anchor": "prepare-actual.py:530"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "operator-preflight.json",
+        "role": "preparation",
+        "source_anchor": "prepare-actual.py:558"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "operator-preflight-failure.json",
+        "role": "conditional failure",
+        "source_anchor": "prepare-actual.py:565"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "failed-preflight-detach.json",
+        "role": "conditional failure",
+        "source_anchor": "prepare-actual.py:572"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "independent-preflight-review.json",
+        "role": "pending independent review",
+        "source_anchor": "review-actual.py:389-399"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "independent-review-observation.json",
+        "role": "external reviewer return",
+        "source_anchor": "invoke-once.py:44-45; externally retained caller observation"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "execution-decision.json",
+        "role": "full final decision",
+        "source_anchor": "invoke-once.py:193"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "outer-dispatch.json",
+        "role": "dispatch",
+        "source_anchor": "invoke-once.py:198"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "gate-start.json",
+        "role": "gate",
+        "source_anchor": "dispatch-once.py:180"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "admission-check.json",
+        "role": "pending admission",
+        "source_anchor": "admission.py:382"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "launch-admission.json",
+        "role": "observed admission",
+        "source_anchor": "dispatch-once.py:249"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "execution/runner-result.json",
+        "role": "unguarded0302; proposed exact-leaf guard",
+        "source_anchor": "supervisor-adapter.py:111-124,295"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "execution/producer.json",
+        "role": "guarded stream; existing2048B cap",
+        "source_anchor": "launch-once.py:92,100,114"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "caller-tool-output.json",
+        "role": "caller stdout prefix; existing65536B maximum",
+        "source_anchor": "run-once.py:262"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "caller-tool-observation.json",
+        "role": "caller observation",
+        "source_anchor": "run-once.py:273"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "collector-actual-return.json",
+        "role": "actual tool return",
+        "source_anchor": "invoke-once.py:240"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "collector-actual-observed.json",
+        "role": "pending durability",
+        "source_anchor": "invoke-once.py:241"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "postpacket/native-packet-return.json",
+        "role": "postpacket",
+        "source_anchor": "invoke-once.py:257"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "postpacket/group-cleanup.json",
+        "role": "postpacket",
+        "source_anchor": "invoke-once.py:265"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "postpacket/post-native-pins.json",
+        "role": "postpacket",
+        "source_anchor": "invoke-once.py:290"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "postpacket/detach.json",
+        "role": "postpacket",
+        "source_anchor": "invoke-once.py:298"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "operational-after.json -> postpacket/operational-after.json",
+        "role": "one inode renamed, not duplicated",
+        "source_anchor": "invoke-once.py:303-313"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "postpacket/timeout-cleanup.json",
+        "role": "conditional timeout",
+        "source_anchor": "invoke-once.py:206"
+      },
+      {
+        "accounting": "ordinary224102 pool; pre-write shared lock/quota",
+        "path": "postpacket/outer-output-overflow.json",
+        "role": "conditional shared-log overflow",
+        "source_anchor": "invoke-once.py:218"
+      }
+    ],
+    "saved0302_illustration_only": {
+      "caveat": "Pure documentary substitution into saved failed example, not native sizes/measurement/completion prediction.",
+      "full_decision": 32637,
+      "headroom_before_later_records_at_least": 26981,
+      "new_pending_design_max": 1024,
+      "old_pending_draft": 32634,
+      "ordinary_after_decision_at_most": 197121,
+      "outer": 196094,
+      "saved_bytes_at_least": 31610
+    },
+    "terminal_path": "postpacket/operator-terminal.json",
+    "terminal_rule": "Last coordinator record; consume only existing65536 reserve once; no later unreserved outer writer; retain all inner/direct/log reservations if group inactivity is unknown; terminal aggregate/readback checks never reset clocks.",
+    "unconditional_native_gap": {
+      "failure": "Preserve earliest failure; capacity error fails wrapper, counts UNKNOWN unless existing independent complete audit proves them; no retry or truncated numerical/report content to pass.",
+      "old_prospective_guard": false,
+      "old_write_raw_max": 65536,
+      "path": "execution/runner-result.json",
+      "proposed": "Extend existing shared writer only to exact root/execution/runner-result.json, validate regular parent/leaf/source pin, and route adapter copy through original-clock lock/quota before opening. Same full bytes/raw cap; no new controller or general nested-path permission."
+    }
+  },
+  "claims": {
+    "F18_32_complete": false,
+    "all_maximal_reports_fit": false,
+    "integrations": 0,
+    "mounts": 0,
+    "native_imports_or_calls": 0,
+    "native_storage_qualification_complete": false,
+    "new_experiments": 0,
+    "physical_qualification": false,
+    "resource_payload_reads": 0,
+    "spice": 0,
+    "tests": 0
+  },
+  "compact_pending": {
+    "cycle_rule": "profile never pins draft; final decision never pins profile raw/draft/its own final pin; software proof never pins future choice inside candidate bytes",
+    "exact_keys": [
+      "schema",
+      "stage",
+      "mode",
+      "status",
+      "base_revision",
+      "profile",
+      "execution_decision"
+    ],
+    "expected_groups": [
+      "source_pins",
+      "native_pins",
+      "ledger_pins",
+      "control_pins",
+      "resource_pins",
+      "history_member_pins",
+      "history_archive",
+      "contract"
+    ],
+    "full_decision_exact_keys": [
+      "schema",
+      "stage",
+      "mode",
+      "status",
+      "base_revision",
+      "contract_sha256",
+      "expected_pins",
+      "outer_gate_pin",
+      "outer_python_pin"
+    ],
+    "independence": "Reviewer reconstructs independently, not by calling preparation reconstruction; all existing group/resource/history/readback/choice/once/gate checks retained.",
+    "order": [
+      "construct full final decision in memory",
+      "encode/hash final decision",
+      "construct profile containing final pin",
+      "exclusive profile write/fsync/readback",
+      "exclusive compact draft write/fsync/readback",
+      "independent reviewer validates exact profile and reconstructs full decision",
+      "observe successful actual reviewer return on original clock",
+      "invoker rechecks pins/readbacks and reconstructs full decision",
+      "exclusive full decision seal/fsync; unchanged gate checks"
+    ],
+    "parity_rule": "Exact same full v1 serialized bytes for the same NEW frozen profile as existing construction; never historical0302 SHA across changed pins/base/root.",
+    "pins": {
+      "execution_decision": "same exact prospective pin as profile.execution_decision",
+      "profile": "exact root/profile.json raw bytes; exact path/bytes/sha256"
+    },
+    "projection": "full v1 schema; stage/mode/status from existing fixed native/artificial branch; base/profile.base_revision; contract_sha256/profile.contract.sha256; expected groups copied exactly from profile; gate/profile.outer_gate; python/profile.outer_python",
+    "raw_bytes_max": 1024,
+    "schema": "ariadna.f18.full-owner-pending-decision.v1",
+    "serialization": "Existing UTF-8 json.dumps(sort_keys=True, allow_nan=False), default separators and ensure_ascii=True, plus trailing newline; no new encoder.",
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "validation": "Exact objects/keys/types; bytes is int not bool; lowercase64hex; fixed normalized paths, no symlinks, duplicate keys, nonfinite, null, $ref, stale roots/stage/base, old full draft or placeholders."
+  },
+  "date": "2026-12-01",
+  "frozen_source_pins": {
+    "candidates/controls/admission.py": {
+      "bytes": 20797,
+      "sha256": "de9d4d6cf13a1b388cdd2a87a57d3a2da24bde7ede0ed3adc40b045582a7d269"
+    },
+    "candidates/controls/call-once.py": {
+      "bytes": 3846,
+      "sha256": "b984a4c427f144dea536e707f75aa3bbdde942d3d9ee43fb00d8c4b49d8dbf11"
+    },
+    "candidates/controls/check-preservation.py": {
+      "bytes": 1601,
+      "sha256": "78317add1461b27282d78a3074beaf189375980a13dd2dc602b4784ec4503f20"
+    },
+    "candidates/controls/launch-once.py": {
+      "bytes": 9463,
+      "sha256": "c00f3dba85b418920e1cad34f102412f7162091e2f5183d01297b202182e5acd"
+    },
+    "candidates/controls/native-entry.py": {
+      "bytes": 7870,
+      "sha256": "a6b8157b860bc2b6db907161a694da12640f5306e1a49cc723aace059b6750bc"
+    },
+    "candidates/controls/native.sandbox": {
+      "bytes": 249,
+      "sha256": "b00b472749fbe16629c088994eb913dbaef8f318ea1ca660b661999e4a07cb67"
+    },
+    "candidates/controls/run-once.py": {
+      "bytes": 15348,
+      "sha256": "910bffe875ed630fa178a53deeae259e2c795c7f2d17bb4ddac362ac630db432"
+    },
+    "candidates/controls/supervisor-adapter.py": {
+      "bytes": 18174,
+      "sha256": "e2519fd99db9b6c1b41cf1ce2a46b69b3281ab5299ad1b4c70e9d5782e5c6f9b"
+    },
+    "candidates/decision-template.json": {
+      "bytes": 1584,
+      "sha256": "62e545979e7c086ecb3eb33e1606506d921061d3e0db09158cd793cbcbbc1cea"
+    },
+    "candidates/dispatch-once.py": {
+      "bytes": 15587,
+      "sha256": "1ad1d7886e4d8f876a1cdf4ca181b51de1f909d40ebaa27ff5bda004ff72a86d"
+    },
+    "candidates/harness-fixtures.py": {
+      "bytes": 8434,
+      "sha256": "021ac9321e4e4b9354cb71482659ce9677bc280b16d7731bb11b915ceebb5670"
+    },
+    "candidates/operators/invoke-once.py": {
+      "bytes": 30232,
+      "sha256": "4e1b2e3589a5d970830b0b63d006fc7e9d69107a3a2c179850093df6618b13ca"
+    },
+    "candidates/operators/operator-pins.json": {
+      "bytes": 837,
+      "sha256": "1ab2f0209302b17e3b3a14a1fc6f3ed65381f5a762b846004876372f19bc5629"
+    },
+    "candidates/operators/prepare-actual.py": {
+      "bytes": 42313,
+      "sha256": "7d1f58383b66e76324b3ae9dc2f7c834dda1a6ec5b406b838427af41ad9fb831"
+    },
+    "candidates/operators/review-actual.py": {
+      "bytes": 27687,
+      "sha256": "c813db5f50b090a6914fc4253d94849d1eccd6e009d7ddf64d4ea24d5d5be3b1"
+    },
+    "candidates/operators/test-operator-wiring.py": {
+      "bytes": 47127,
+      "sha256": "8f63e10ef33e9e56be48da43005b05ac05525da6f77c755622e48f7e3a704e91"
+    },
+    "candidates/profile-template.json": {
+      "bytes": 37926,
+      "sha256": "baebffff4a6adb1ba886b9ddbdbc3638c83af457a168c833e003ae19492e10ea"
+    },
+    "candidates/runtime-contract.json": {
+      "bytes": 29690,
+      "sha256": "843a5a76f6c0ad4f01759960e4e2d8db8d14876367613fa38758c4c364cc9505"
+    }
+  },
+  "future_scope": {
+    "artificial_stage": "F18.32c_ARTIFICIAL_ONLY",
+    "authorized_now": "design/documentary checks only",
+    "automation": "PAUSED; no implementation/test/native authority follows from design",
+    "candidate_and_artificial_prefix": "/private/tmp/ariadna-f18-0304/{candidates,artificial} (reserved only; not created)",
+    "focused_cases": [
+      "same-new-profile full final v1 byte parity via independent reconstruction and unchanged gate",
+      "compact exactshape/oldfull/null/ref/duplicate/nonfinite/bool/pin/path/root/mode/stage/base/refusal/readback mutation;1024/1025bytes",
+      "changed dependent-source/proof pin refusals; fresh once/original clock; no native choice/root created",
+      "one corrected connected artificial full cohort through callback/terminal; native unavailable",
+      "exact remaining named records including postpacket/conditional faults, existing producer cap, runner-result pre-open exact-bound and onebyteover, sharedlock innergrowth, terminal firstfailure/UNKNOWN and sourcefreeze headroom"
+    ],
+    "future_archive": "docs/adr/experiments/0304-compact-binding-evidence.zip",
+    "future_choice": "docs/adr/experiments/0304-native-diagnostic-user-choice.json",
+    "future_proof": "docs/adr/experiments/0304-compact-binding-qualification.json",
+    "implementation_preparation_s_max": 1800,
+    "limits_unchanged": {
+      "all_evidence": 2097152,
+      "all_logs": 65536,
+      "arcs": 2,
+      "audit_finish_s": 55,
+      "audit_s": 10,
+      "factory_attempts": 3,
+      "failure_only_s": 65,
+      "final_reserve_s": 5,
+      "inner_logs": 63488,
+      "integration_attempts": 2,
+      "mass_kg": 1e-09,
+      "outcomes": 8,
+      "outer_logs": 2048,
+      "packet_s": 60,
+      "position_m": 0.001,
+      "precharged_callbacks": 100000,
+      "preflight_s_strictly_less_than": 600,
+      "producer_s": 45,
+      "velocity_m_s": 1e-06,
+      "visitor_calls": 8
+    },
+    "native_roots_unchanged_absent": [
+      "/private/tmp/ariadna-f18-full-owner-v2",
+      "/private/tmp/ariadna-f18-full-owner-v2-postpacket"
+    ],
+    "native_stage_unchanged_reserved": "F18.33",
+    "one_artificial_cold_durable_s_max": 120,
+    "proof_rule": "Qualified external v2 exact18 cohort/source+saved review only, no candidate self-result/archive/choice hash cycle; negative0302 proof never admits new sources. All duplicated paths/stages/equality guards must agree.",
+    "reuse": "Keep unchanged seven0302 passes as separate evidence; no blanket repeat or retry of consumed0302. Changed accounting/compact connections need focused new checks and independent source/saved review."
+  },
+  "impact": {
+    "dependent_only": [
+      "admission prepare-reader hash",
+      "entry/gate/reviewer admission pins",
+      "eight copied controls plus gate profile pins",
+      "operator manifest four source pins",
+      "templates/fixture builder/focused harness",
+      "external exact18 software proof/archive"
+    ],
+    "semantic_changes": [
+      "prepare native/artificial profile-before-compact-draft",
+      "review independent compact projection/readbacks",
+      "invoke native/artificial compact readback/reconstruction",
+      "run-once exact nested runner-result guard",
+      "supervisor-adapter guard runner-result full copy"
+    ],
+    "templates": "Keep full NOT_ADMITTED decision template; describe compact pending metadata separately without changing full template role or adding a nineteenth source role.",
+    "unchanged": [
+      "original repository runner/fixture/auditor and runtime mapping",
+      "call-once bytes",
+      "full final decision v1 shape and gate semantics",
+      "sandbox permissions except existing exact fresh root rebinding",
+      "all numerical oracles/gates/counters and first-failure/UNKNOWN rules"
+    ]
+  },
+  "implementation": "NOT_STARTED",
+  "native_authority": false,
+  "qualification": "NOT_READY_NOT_RUN",
+  "schema": "ariadna.f18.compact-pending-design.v1",
+  "status": "ACCEPTED_DESIGN_ONLY",
+  "timezone": "Europe/Samara"
+}

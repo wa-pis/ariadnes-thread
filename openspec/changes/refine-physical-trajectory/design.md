@@ -1,3 +1,12 @@
+[ADR0303](../../../docs/adr/0303-compact-pending-decision-budget.md) accepts F18.32b design only:
+exact7key<=1024B pending profile/final pins, independent full9key/8group v1
+reconstruction and unchanged gate checks. Complete writer ledger includes native
+runner-result65536B, requiring pre-open existing shared quota in future correction.
+Fixed1873050B/ordinary224102B unchanged; proposed positive221953B envelope leaves
+2149B growth but is NOT_READY until every frozen serialized shape is proven.
+No implementation/tests/experiments/native/SPICE/integration/mount/resource reads.
+F18.32c proposed only; ariadna-m3 PAUSED;0302 failure/seven passes immutable.
+
 [ADR0302](../../../docs/adr/0302-preserve-connected-binding-capacity-refusal.md) records partial F18.32:18versioned sources frozen,
 independent source review/critical lint PASS; one8method artificial invocation has
 7PASS/1capacity ERROR, not a complete qualification. Connected prepare/review passes,

@@ -18,10 +18,12 @@ Pure artificial tests establish shared2048outer+63488inner/65536total logs,
 concurrent outer locking, trusted inner prepayment, exact2MiB terminal boundary,
 original writer forwarding, first-error/UNKNOWN and changed proof/choice guards.
 These7passes do not complete the connected positive or actual native qualification.
-Next PROPOSED design: compact duplicated pending draft via pinnedprofile/final
-full-decision identities; retain full gate checks and budget all remaining records.
-No repair/retry implemented; do not repeat successful cases or frozen0302run.
-Automation ariadna-m3 PAUSED for this next scoped decision; standing5min preserved.
+[ADR0303](docs/adr/0303-compact-pending-decision-budget.md): compact pending design accepted,
+implementation not started. Exact7keys/1024B draft; full9key/8group decision retained.
+Complete writer ledger: runner-result65536B needs pre-open shared quota; old0302
+native guarantee unqualified. Fixed1873050/ordinary224102B unchanged; conditional
+positive envelope221953B leaves2149B growth, requires independent freeze proof.
+No repair/retry or new tests; seven passes/frozen0302 preserved. Automation PAUSED.
 No native/SPICE/integration/mount/resource payload reads. Known outer Conda host
 identity hashing and pure original writer AST execution explicitly artificial only.
 Repository runtime/tests/CI/dependencies unchanged; portable/live/fullrepoRuff not
@@ -34,4 +36,4 @@ ADR0300's26distinct diagnostic cases via18+8 remain separate; not rerun here.
 F18.27 FAILED/incomplete, old inner calls/callbacks/outcomes/arcs UNKNOWN.
 F18.32/native actual/F0/strictM3/admissiblepair/99percent/mission safety remain open.
 No M4–M6/ML/UI/newsearch. Devonly; main/remotes/history unchanged.
-Measured base028c44f3746c744b44d7325544f66266c83d76ec.
+Design base253550493854aac0745001da8b0d8b328d10f2fc;0302 measured base unchanged.

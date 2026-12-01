@@ -1,0 +1,84 @@
+{
+  "anchors": 4,
+  "automation_status": "PAUSED",
+  "base_revision": "253550493854aac0745001da8b0d8b328d10f2fc",
+  "candidate_executions": 0,
+  "checked_files": {
+    "CURRENT_STATE.md": {
+      "bytes": 2618,
+      "sha256": "9a19427285ae2278f209e952fb818eb1807fdf63878478037e245135bb48986d"
+    },
+    "docs/adr/0303-compact-pending-decision-budget.md": {
+      "bytes": 11478,
+      "sha256": "33dbd439b21700f7e9ff5ef63f8b443fba2a4f81baf95c9814745816cd717e14"
+    },
+    "docs/adr/README.md": {
+      "bytes": 54841,
+      "sha256": "4589da62570ff036e3cc10721d8d5460e6e1d3de9d3fe232b37d020890caf48b"
+    },
+    "docs/adr/experiments/0303-compact-decision-design.json": {
+      "bytes": 21254,
+      "sha256": "46fcb85c72cde9c5039213bd339eb1ffdca1bfaac45442757f01a206fb2157fb"
+    },
+    "openspec/ROADMAP.md": {
+      "bytes": 104097,
+      "sha256": "c682e2dff828525b845ab782e73929df1aad8a667c9e2054db3265cc9bc48d26"
+    },
+    "openspec/changes/refine-physical-trajectory/design.md": {
+      "bytes": 646252,
+      "sha256": "b66a57307b836eaa8ea14536af14b775b81895fa332db55ec4982e732f6f3ada"
+    },
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+      "bytes": 208070,
+      "sha256": "8a90e801b73b6a3f2be4cc91fa9b001d9583a2522c8cffe43b44d1944747320b"
+    },
+    "openspec/changes/refine-physical-trajectory/tasks.md": {
+      "bytes": 541022,
+      "sha256": "87e3029be2a18d79bc49c9f017104fcacabe19b5675e87eb50c8926d369dc495"
+    }
+  },
+  "date": "2026-12-01",
+  "diff_check": "PASS",
+  "experiments": 0,
+  "fullsuite_repeated": false,
+  "implementation_started": false,
+  "independent_reviews": [
+    {
+      "agent": "/root/compact_contract_review",
+      "scope": "compact wire, reconstruction, dependency, unchanged authority; reviewed new ADR/contract/OpenSpec, no actionable findings",
+      "status": "PASS"
+    },
+    {
+      "agent": "/root/compact_budget_review",
+      "scope": "source ledger, unconditional runner-result gap, disjoint budget arithmetic, conditional envelopes/terminal/failure paths; no actionable findings",
+      "status": "PASS"
+    }
+  ],
+  "integrations": 0,
+  "local_links": 689,
+  "mounts": 0,
+  "native_imports_or_calls": 0,
+  "observed_runtime_qualification": false,
+  "ordinary_ledger_entries": 29,
+  "positive_budget_qualified": false,
+  "protected_prior_blobs": 1674,
+  "resource_reads": 0,
+  "ruff_repeated": false,
+  "runtime_tests_ci_dependencies_changed": false,
+  "schema": "ariadna.f18.compact-design-documentary-check.v1",
+  "source_phase": {
+    "budget_s": 1800,
+    "elapsed_after_document_files_fsync_before_this_record_s": 585.4156912910003,
+    "includes_independent_review": true,
+    "start_basis": "source-only design after repository orientation"
+  },
+  "source_pins_verified": 18,
+  "spice_queries": 0,
+  "status": "PASS_DESIGN_ONLY",
+  "strict_openspec": {
+    "exit_code": 0,
+    "stdout": "Change 'refine-physical-trajectory' is valid\n"
+  },
+  "tests": 0,
+  "timezone": "Europe/Samara"
+}

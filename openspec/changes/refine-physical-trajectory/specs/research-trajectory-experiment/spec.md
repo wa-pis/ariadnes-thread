@@ -92,6 +92,16 @@ qualification of the installed exporter, actual event carry and physical gates.
 Actual-owner preparation SHALL follow ADR0267 and retain every existing F0 gate.
 Manufactured-helper qualification SHALL NOT be promoted to owner qualification.
 
+#### Scenario: Design compact pending metadata and the complete remaining budget
+
+- **WHEN** the user requests ADR0303 design after the preserved0302 capacity refusal without implementation or new runs
+- **THEN** the design SHALL specify exact7key pending-only schema, at most1024raw bytes, exact profile/prospective-final path-size-hash pins and cycle-free profile-before-draft construction; the independent reviewer and invoker SHALL reconstruct the same full9key/8group v1 bytes for the same new frozen profile, retaining every full gate, pin, choice, readback, once, clock and durability check
+- **AND** all preparation/review/dispatch/gate/ordinary execution/conditional failure/postpacket/terminal records SHALL appear in one disjoint writer ledger; unconditional native runner-result65536B SHALL require pre-open existing shared lock/quota on its exact nested leaf, with unchanged full content/raw maximum, while artificial-only witnesses SHALL NOT be mistaken for native writers
+- **AND** fixed1873050bytes plus ordinary224102bytes SHALL remain within2097152, retaining shared2048outer+63488inner logs and prepaid terminal; terminal SHALL be the last coordinator record, operational-after rename counted once, and no unknown group inactivity SHALL release trusted inner/direct reservations
+- **AND** the proposed221953byte positive envelope/2149byte copied-source-growth margin SHALL be labelled conditional source-freeze obligations, not measured native sizes or reduced raw caps; every serialized bound/cardinality/pin/root/source delta SHALL require independent proof before any later qualification dispatch, otherwise NOT_READY
+- **AND** maximal65536byte error records MAY refuse before opening in the shared ordinary pool, preserving first failure/available receipts/prepaid terminal/UNKNOWN without omitting checks, truncating numerical fields, promoting pending receipts or claiming complete diagnostics
+- **AND** design acceptance SHALL authorize no candidate creation/implementation/test/experiment/native import/run/SPICE/integration/mount/resource read or retry;0302failure/seven passes/consumed choices and all existing numerical/counter/time limits SHALL remain unchanged, and automation SHALL remain PAUSED
+
 #### Scenario: Preserve the connected binding capacity refusal before dispatch
 
 - **WHEN** the single frozen F18.32 artificial invocation records7passed methods and one connected full-cohort refusal with196094outerbytes,1873050reserved bytes and32637prospective decision bytes
