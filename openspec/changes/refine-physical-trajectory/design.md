@@ -1,3 +1,12 @@
+[ADR0304](../../../docs/adr/0304-preserve-pretest-budget-refusal.md) records F18.32c partial preparation,
+NOT_READY before any qualification: cleanup has no2048B source bound. A synthetic
+51798B snapshot/25991B successful receipt disproves the assumed envelope, not
+actual native behavior. Five semantic roles prepared, initial18source bytes/finding
+and exact reviewer-stage correction preserved; static AST/critical Ruff and
+independent correction review pass. Original source closure581.719539s<1800.
+Zero candidate execution/tests/native/SPICE/integration/mount/resource reads;
+focused harness deferred, no qualified proof/new choice. Automation PAUSED.
+
 [ADR0303](../../../docs/adr/0303-compact-pending-decision-budget.md) accepts F18.32b design only:
 exact7key<=1024B pending profile/final pins, independent full9key/8group v1
 reconstruction and unchanged gate checks. Complete writer ledger includes native

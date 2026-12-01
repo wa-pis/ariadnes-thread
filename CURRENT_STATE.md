@@ -3,37 +3,34 @@
 Updated: 2026-12-01 (Europe/Samara). Keep under60lines.
 
 ## Current result
-[ADR0302](docs/adr/0302-preserve-connected-binding-capacity-refusal.md): F18.32 partial, NOT_QUALIFIED.
-18temporary candidates frozen; independent source review/critical lint PASS.
-One8method artificial run:7PASS/0assertion failures/1connected capacity error.
-Prepare/review passed; decision32637B plus outer196094B+reserve1873050B projects
-2101781B, exceeding2MiB by4629B. Refused before decision/gate/callback.
-[Result](docs/adr/experiments/0302-native-diagnostic-binding-qualification.json),
-[source diff](docs/adr/experiments/0302-native-diagnostic-binding.patch).
-Source closure1266.500559s<1800, actual external finalfsync0.394409875s<120.
-Independent saved audit PASS_FAILURE_ACCOUNTING; pending receipts/run immutable.
+[ADR0304](docs/adr/0304-preserve-pretest-budget-refusal.md): F18.32c partial, NOT_READY.
+Five temporary semantic roles prepared; dependent pins/templates retained in exact18
+source inventory. No candidate execution/tests/qualification invocation occurred.
+ADR0303's required pre-test positive budget proof stopped at cleanup cardinality.
+A source-shaped51798B snapshot can produce25991B successful cleanup JSON instead
+of assumed2048B. This is documentary accounting, not observed native groups.
+[Result](docs/adr/experiments/0304-compact-binding-preparation.json),
+[source diff](docs/adr/experiments/0304-compact-binding-preparation.patch).
+Original source closure581.719539s<1800; focused harness DEFERRED.
 
-## Verified progress and next boundary
-Pure artificial tests establish shared2048outer+63488inner/65536total logs,
-concurrent outer locking, trusted inner prepayment, exact2MiB terminal boundary,
-original writer forwarding, first-error/UNKNOWN and changed proof/choice guards.
-These7passes do not complete the connected positive or actual native qualification.
-[ADR0303](docs/adr/0303-compact-pending-decision-budget.md): compact pending design accepted,
-implementation not started. Exact7keys/1024B draft; full9key/8group decision retained.
-Complete writer ledger: runner-result65536B needs pre-open shared quota; old0302
-native guarantee unqualified. Fixed1873050/ordinary224102B unchanged; conditional
-positive envelope221953B leaves2149B growth, requires independent freeze proof.
-No repair/retry or new tests; seven passes/frozen0302 preserved. Automation PAUSED.
-No native/SPICE/integration/mount/resource payload reads. Known outer Conda host
-identity hashing and pure original writer AST execution explicitly artificial only.
-Repository runtime/tests/CI/dependencies unchanged; portable/live/fullrepoRuff not
-repeated. New code remains archived temporary candidates, not package adoption.
+## Static verification and next boundary
+13Python files parse; critical isolated Ruff PASS. Independent source review found
+one stale reviewer proof-stage; initial18bytes/freeze/finding preserved, exact
+literal+operator-pin correction independently reviewed PASS_SOURCE_ONLY_CORRECTION.
+Full working behavior/native storage qualification is NOT established.
+Conditional source growth1414B leaves735B before unproved shapes, not a fit claim.
+Next requires resolving cleanup receipt topology/size or a compact bounded format
+while preserving all process cleanup/inactivity checks and meaningful evidence.
+No cleanup redesign/group cap/truncation/limit relaxation or new test authorized
+by this refusal. Automation ariadna-m3 PAUSED;5min configuration preserved.
+No native/SPICE/integration/mount/resource reads; native directory-lock sandbox
+permission remains unverified. Repository runtime/tests/CI/dependencies unchanged.
+Full portable/live suites and fullrepoRuff not repeated for partial evidence.
 
 ## Preserved authority and scientific limits
-No nativev2 root or new choice created.0295choiceCONSUMED;0285consumed, no retry.
-Preserve old18sources/full-owner-v1/postpacket/all prior evidence/moon_to_mars.py.
-ADR0300's26distinct diagnostic cases via18+8 remain separate; not rerun here.
-F18.27 FAILED/incomplete, old inner calls/callbacks/outcomes/arcs UNKNOWN.
-F18.32/native actual/F0/strictM3/admissiblepair/99percent/mission safety remain open.
-No M4–M6/ML/UI/newsearch. Devonly; main/remotes/history unchanged.
-Design base253550493854aac0745001da8b0d8b328d10f2fc;0302 measured base unchanged.
+ADR0302 remains one failed8method run with7passes/1capacityerror; no repeat.
+No qualified0304proof/new choice/nativev2root created.0295/0285choicesCONSUMED.
+Old0298native progress/counters UNKNOWN; F18.27 incomplete.
+Preserve all old sources/roots/evidence/moon_to_mars.py/main/remotes/history.
+F18.32/native actual/F0/strictM3/admissiblepair/99percent/mission safety open.
+No M4–M6/ML/UI/newsearch. Devonly. Preparation baseaf8fd834561c467e0517240d490f069c25d3b3d5.

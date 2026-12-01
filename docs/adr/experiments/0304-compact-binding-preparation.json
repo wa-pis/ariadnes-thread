@@ -1,0 +1,215 @@
+{
+  "archive": {
+    "bytes": 242930,
+    "expanded_bytes": 556302,
+    "members": 31,
+    "path": "docs/adr/experiments/0304-compact-binding-preparation-evidence.zip",
+    "sha256": "8a299c0e8886a92731cc539829268dfde74b45957caf32e4f355520ea60826b9"
+  },
+  "arithmetic": {
+    "conditional_ordinary_total": 221953,
+    "excess_using_enforced_raw_bound": 61339,
+    "existing_writer_raw_bound": 65536,
+    "old_cleanup_envelope": 2048,
+    "ordinary_pool": 224102,
+    "ordinary_total_using_only_enforced_raw_bound": 285441,
+    "substituted_excess": 21794,
+    "substituted_ordinary_total": 245896,
+    "witness_cleanup_bytes": 25991
+  },
+  "automation_status": "PAUSED",
+  "base_revision": "af8fd834561c467e0517240d490f069c25d3b3d5",
+  "candidate_pins": {
+    "candidates/controls/admission.py": {
+      "bytes": 20797,
+      "sha256": "784d2af2ce4b18db490977c543a7ac7f49ed21438e6e794d534d254fb42b6649"
+    },
+    "candidates/controls/call-once.py": {
+      "bytes": 3846,
+      "sha256": "b984a4c427f144dea536e707f75aa3bbdde942d3d9ee43fb00d8c4b49d8dbf11"
+    },
+    "candidates/controls/check-preservation.py": {
+      "bytes": 1601,
+      "sha256": "78317add1461b27282d78a3074beaf189375980a13dd2dc602b4784ec4503f20"
+    },
+    "candidates/controls/launch-once.py": {
+      "bytes": 9463,
+      "sha256": "c00f3dba85b418920e1cad34f102412f7162091e2f5183d01297b202182e5acd"
+    },
+    "candidates/controls/native-entry.py": {
+      "bytes": 7870,
+      "sha256": "b9145e92ad57287016a42a590282e5abebb5388e7b563eea9852477173407d63"
+    },
+    "candidates/controls/native.sandbox": {
+      "bytes": 249,
+      "sha256": "b00b472749fbe16629c088994eb913dbaef8f318ea1ca660b661999e4a07cb67"
+    },
+    "candidates/controls/run-once.py": {
+      "bytes": 15799,
+      "sha256": "b63a2782793406c4b98aa1eeb98c221c859ef20b8223df9b0657c41f29a3c048"
+    },
+    "candidates/controls/supervisor-adapter.py": {
+      "bytes": 19136,
+      "sha256": "9f9c21a1dc4cc5925020bb294242e3f1c305ab6d83ee47b85824c2af4dd4d8cb"
+    },
+    "candidates/decision-template.json": {
+      "bytes": 1584,
+      "sha256": "62e545979e7c086ecb3eb33e1606506d921061d3e0db09158cd793cbcbbc1cea"
+    },
+    "candidates/dispatch-once.py": {
+      "bytes": 15588,
+      "sha256": "e7a6c1f582e99ceb78272c54fd6b8e8e00256caf3e5bfdb4f507cb96261d2914"
+    },
+    "candidates/harness-fixtures.py": {
+      "bytes": 8434,
+      "sha256": "512e1a4e4fa72db96afb8dfdb34da8bf72942604d0477416240294125ac2736b"
+    },
+    "candidates/operators/invoke-once.py": {
+      "bytes": 30804,
+      "sha256": "65b8673d97af7af89849a2795cf4cb5191c86b7aa5df0abb54f867be6e700082"
+    },
+    "candidates/operators/operator-pins.json": {
+      "bytes": 837,
+      "sha256": "0de013a2a6400fd319ea9921d59726a878d7e16a5bd0a80ca7070b65f9fa57e4"
+    },
+    "candidates/operators/prepare-actual.py": {
+      "bytes": 45751,
+      "sha256": "4a35d555354d4b8fd4350975dbb9f0418223cae2c8bbd9b44edeb1e99e00960e"
+    },
+    "candidates/operators/review-actual.py": {
+      "bytes": 28901,
+      "sha256": "27e429395973dbcae8476efa317020e9caccf4fa25dec5537c8da7483df7fe12"
+    },
+    "candidates/operators/test-operator-wiring.py": {
+      "bytes": 47127,
+      "sha256": "ad129cb5304c3d65b87c690b47e31955fc0e9ebfe03e6c7d81dab273f8ca4896"
+    },
+    "candidates/profile-template.json": {
+      "bytes": 37926,
+      "sha256": "52579c615188f9b6f22e8343d6f86ec6ce4c0a8fd940e01976d9cd29f665a7cf"
+    },
+    "candidates/runtime-contract.json": {
+      "bytes": 29690,
+      "sha256": "843a5a76f6c0ad4f01759960e4e2d8db8d14876367613fa38758c4c364cc9505"
+    }
+  },
+  "date": "2026-12-01",
+  "documentary_witness": {
+    "classification": "synthetic abstract input/output shape, not an execution or observed native process tree",
+    "generator": "rows=(pid=n,ppid=2,pgid=n) for n in range(3,4503); root process.pid=2; groups=sorted({2}|set(range(3,4503))); assume safe groups, all termination checks return inactive; no calls to cleanup/os.killpg/ps",
+    "groups_count": 4501,
+    "proposed_envelope": 2048,
+    "receipt": {
+      "bytes": 25991,
+      "path": "source-only-witness/documentary-cleanup-shape.json",
+      "sha256": "43b4f3a0f1c037ec88333761224b5c19af9970d19525f9f927cf1179fb0f541c"
+    },
+    "receipt_exceeds_envelope_by": 23943,
+    "receipt_status": "PASS",
+    "snapshot": {
+      "bytes": 51798,
+      "path": "source-only-witness/documentary-ps-shape.txt",
+      "sha256": "a7d2eb282feeb0d99e612fe05f55c4d09ca6b286ceee8b12a53d9df3131e1dc9"
+    },
+    "snapshot_cap": 65536,
+    "snapshot_passes_byte_limit": true,
+    "snapshot_rows": 4500
+  },
+  "executions": {
+    "candidate_imports_or_function_calls": 0,
+    "integrations": 0,
+    "mounts": 0,
+    "native_imports_or_calls": 0,
+    "qualification_invocations": 0,
+    "resource_payload_reads": 0,
+    "root_process_inventory_queries": 1,
+    "scientific_experiments": 0,
+    "spice_queries": 0,
+    "tests": 0
+  },
+  "focused_harness": "DEFERRED; namespaced original baseline retained as source, not a new qualified/runnable harness",
+  "full_repository_ruff_repeated": false,
+  "fullsuite_repeated": false,
+  "implementation": "PARTIAL_TEMPORARY_ONLY",
+  "limitations": [
+    "No full positive shape/cardinality proof or focused harness qualification after decisive pretest gap.",
+    "New directory advisory lock under original native sandbox remains unverified; permissions unchanged.",
+    "Synthetic source-shaped process table is not an observed native process tree or inevitable overrun.",
+    "Prior0298native counters remainUNKNOWN; current never-started native calls are0, not retroactive evidence.",
+    "F18.32/F18.27/native actual/F0/strictM3/admissiblepair/99percent/mission safety remain open."
+  ],
+  "limits_changed": false,
+  "native_authority": false,
+  "native_v2_roots_created": false,
+  "new_choice_created": false,
+  "prepared_semantic_roles": [
+    "prepare-actual.py",
+    "review-actual.py",
+    "invoke-once.py",
+    "run-once.py",
+    "supervisor-adapter.py"
+  ],
+  "pretest_budget_review": {
+    "bytes": 4861,
+    "path": "pre-test-budget-review.json",
+    "reason": "The proposed2048byte successful cleanup envelope has no source-derived group-cardinality bound. Do not assume pinned native libraries never fork or that successfully killed descendant groups are only the two recorded PGIDs.",
+    "sha256": "529d387c052f7626e7a2a4ce29f004a5723b757ef383a8cc8b3c2fdedfc00710",
+    "status": "NOT_READY"
+  },
+  "qualification": "NOT_STARTED",
+  "qualified_proof_created": false,
+  "readable_patch": {
+    "bytes": 20895,
+    "path": "docs/adr/experiments/0304-compact-binding-preparation.patch",
+    "sha256": "0662ef80e7ffa4bb3e15f3c689798ed69cce39104679705ce9cf48f63c71cab9"
+  },
+  "runtime_tests_ci_dependencies_changed": false,
+  "schema": "ariadna.f18.compact-binding-preparation-result.v1",
+  "source_growth_only_illustration": {
+    "conditional_ordinary": 223367,
+    "copied_controls_gate_bytes": 94349,
+    "growth": 1414,
+    "headroom_before_unproved_shapes": 735,
+    "prior_copied_controls_gate_bytes": 92935,
+    "qualification_established": false
+  },
+  "source_phase": {
+    "actual_tool_chunk": "b7d7f0",
+    "actual_tool_post_closure_fsync_s": 581.7195386660005,
+    "clock_reset": false,
+    "closure": {
+      "bytes": 702,
+      "path": "source-phase-closure.json",
+      "sha256": "0dd4db95336d570ec185c769f6336c1ff9c768a94a4f450fec968c92b784b62c"
+    },
+    "limit_s": 1800,
+    "start_s": 15339.639219625,
+    "status": "STOPPED_AT_PREREQUISITE"
+  },
+  "source_review": {
+    "correction": "Exact one stale nativeproof reviewer stage literal plus operator-manifest pin; initial18bytes/freeze/review preserved in pre-review-cohort.zip. Original preparation clock never reset.",
+    "correction_review": {
+      "bytes": 3039,
+      "path": "corrected-partial-static-review.json",
+      "sha256": "00c77e4e1ed3ad69ea762ea5492df199398286c9f24c1002b1906bbb032abdf1"
+    },
+    "correction_status": "PASS_SOURCE_ONLY_CORRECTION",
+    "initial_status": "PARTIAL_STATIC_REVIEW_WITH_FINDING",
+    "preserved_initial_review": {
+      "bytes": 5649,
+      "path": "partial-static-source-review.json",
+      "sha256": "2042b6a5b8a9c0b5af3172018baf14750e01fbdbcf2fb374879c299e27438279"
+    }
+  },
+  "stage": "F18.32c",
+  "static_checks": {
+    "ast_files": 13,
+    "bytes": 771,
+    "critical_ruff": "PASS",
+    "not_runtime_qualification": true,
+    "path": "static-checks.json",
+    "sha256": "b9f389cc0f08142099be6247d0f6f853f2c6596424459e139cc245012a6c7a38"
+  },
+  "status": "NOT_READY_UNPROVEN_CLEANUP_ENVELOPE",
+  "timezone": "Europe/Samara"
+}

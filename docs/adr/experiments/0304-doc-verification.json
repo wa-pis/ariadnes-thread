@@ -1,0 +1,72 @@
+{
+  "anchors": 4,
+  "archive_expanded_bytes": 556302,
+  "archive_members": 31,
+  "automation_status": "PAUSED",
+  "base_revision": "af8fd834561c467e0517240d490f069c25d3b3d5",
+  "candidate_executions": 0,
+  "checked_files": {
+    "CURRENT_STATE.md": {
+      "bytes": 2318,
+      "sha256": "e08dcfa87ff6835ae8e5c7837fd9a618d2e35f46548e8f4ec0968de99c04da7a"
+    },
+    "docs/adr/0304-preserve-pretest-budget-refusal.md": {
+      "bytes": 7315,
+      "sha256": "bc8638f6b4dcb64ab18253d8fe5c06031a0fe41b91f9970883d01f3893ae84af"
+    },
+    "docs/adr/README.md": {
+      "bytes": 55055,
+      "sha256": "eec4b54de0422ad2e8736e286b3519d431c09a80c8c3fa5e452adbb123dcbc68"
+    },
+    "docs/adr/experiments/0304-compact-binding-preparation-evidence.zip": {
+      "bytes": 242930,
+      "sha256": "8a299c0e8886a92731cc539829268dfde74b45957caf32e4f355520ea60826b9"
+    },
+    "docs/adr/experiments/0304-compact-binding-preparation.json": {
+      "bytes": 8578,
+      "sha256": "eb40b73031aa7e99cc7aad3abc5ddbfce0c0822caac8512ed5a34f6a11cffa62"
+    },
+    "docs/adr/experiments/0304-compact-binding-preparation.patch": {
+      "bytes": 20895,
+      "sha256": "0662ef80e7ffa4bb3e15f3c689798ed69cce39104679705ce9cf48f63c71cab9"
+    },
+    "openspec/ROADMAP.md": {
+      "bytes": 104749,
+      "sha256": "03ba92d78b42b8fcf07880db7ec64343b50644b59c8b3bfee8b8bca262f901f5"
+    },
+    "openspec/changes/refine-physical-trajectory/design.md": {
+      "bytes": 646910,
+      "sha256": "594af6b19d22ee42b370eaa58c0b480b0c4904ea3da7346a6c47030900eb6478"
+    },
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+      "bytes": 209279,
+      "sha256": "243762057ff00015bbc2b4b84594a1dd55012dc9769269a9e89e5e8fb868972f"
+    },
+    "openspec/changes/refine-physical-trajectory/tasks.md": {
+      "bytes": 542048,
+      "sha256": "c5ee615dc790c46b72d3133e1748e041e9f9ad86aec14bc973cc25d868eec5a0"
+    }
+  },
+  "current_source_pins": 18,
+  "diff_check": "PASS",
+  "fullrepo_ruff_repeated": false,
+  "fullsuite_repeated": false,
+  "integration": 0,
+  "local_links": 693,
+  "native_imports_or_calls": 0,
+  "prior_source_pins": 18,
+  "protected_prior_blobs": 1677,
+  "qualification": "NOT_READY_NOT_RUN",
+  "runtime_tests_ci_dependencies_changed": false,
+  "schema": "ariadna.f18.compact-pretest-refusal-doc-check.v1",
+  "spice": 0,
+  "status": "PASS_NEGATIVE_EVIDENCE_ONLY",
+  "strict_openspec": {
+    "exit_code": 0,
+    "stdout": "Change 'refine-physical-trajectory' is valid\n"
+  },
+  "synthetic_witness_independently_reproduced": true,
+  "tests": 0,
+  "two_file_source_correction": "VERIFIED",
+  "witness_is_actual_native_observation": false
+}

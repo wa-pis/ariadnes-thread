@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0304 — Preserve compact binding pre-test refusal](0304-preserve-pretest-budget-refusal.md) — partial source preparation; cleanup envelope unproved; zero qualification/tests, NOT_READY and scheduler paused.
+
 - [0303 — Compact pending decisions within the evidence budget](0303-compact-pending-decision-budget.md) — design only; exact compact pins, complete writer ledger and conditional budget; native adapter-copy guard required, no runs.
 
 - [0302 — Preserve connected binding capacity refusal](0302-preserve-connected-binding-capacity-refusal.md) — seven artificial methods pass; connected decision refuses4,629B excess before dispatch; NOT_QUALIFIED, scheduler paused.

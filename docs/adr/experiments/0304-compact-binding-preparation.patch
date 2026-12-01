@@ -1,0 +1,349 @@
+--- 0302/candidates/controls/admission.py
++++ 0304/candidates/controls/admission.py
+@@ -31 +31 @@
+-ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0302/artificial')
++ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0304/artificial')
+@@ -35,2 +35,2 @@
+-QUALIFIED_PREPARE = Path('/private/tmp/ariadna-f18-0302/candidates/operators/prepare-actual.py')
+-QUALIFIED_PREPARE_SHA256 = '7d1f58383b66e76324b3ae9dc2f7c834dda1a6ec5b406b838427af41ad9fb831'
++QUALIFIED_PREPARE = Path('/private/tmp/ariadna-f18-0304/candidates/operators/prepare-actual.py')
++QUALIFIED_PREPARE_SHA256 = '4a35d555354d4b8fd4350975dbb9f0418223cae2c8bbd9b44edeb1e99e00960e'
+--- 0302/candidates/controls/native-entry.py
++++ 0304/candidates/controls/native-entry.py
+@@ -16 +16 @@
+-_ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0302/artificial')
++_ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0304/artificial')
+@@ -19 +19 @@
+-ADMISSION_SHA256 = 'de9d4d6cf13a1b388cdd2a87a57d3a2da24bde7ede0ed3adc40b045582a7d269'
++ADMISSION_SHA256 = '784d2af2ce4b18db490977c543a7ac7f49ed21438e6e794d534d254fb42b6649'
+--- 0302/candidates/controls/run-once.py
++++ 0304/candidates/controls/run-once.py
+@@ -112 +112,5 @@
+-        outer_actual += post_usage['total_bytes']
++        terminal = post / 'operator-terminal.json'
++        sealed = terminal.stat().st_size if os.path.lexists(terminal) else 0
++        if sealed > TERMINAL_BYTES:
++            raise RuntimeError('terminal64KiB cap')
++        outer_actual += post_usage['total_bytes'] - sealed
+@@ -138,0 +143,2 @@
++        if os.path.lexists(root.with_name(root.name + '-postpacket') / 'operator-terminal.json'):
++            raise RuntimeError('terminal record already sealed')
+@@ -149,2 +155,3 @@
+-            or path.parent not in (root, post) or path.name.endswith('.log')
+-            or (terminal and path != post / 'operator-terminal.json')):
++            or (path.parent not in (root, post) and path != root / 'execution/runner-result.json')
++            or path.name.endswith('.log')
++            or terminal != (path == post / 'operator-terminal.json')):
+--- 0302/candidates/controls/supervisor-adapter.py
++++ 0304/candidates/controls/supervisor-adapter.py
+@@ -14 +14 @@
+-_ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0302/artificial')
++_ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0304/artificial')
+@@ -123,0 +124,17 @@
++    return raw
++
++
++def write_runner_result(profile: dict[str, Any], work: Path, value: object, started_s: float) -> bytes:
++    """Retain the full copy through the pinned enclosing pre-open quota."""
++    root = Path(profile['root'])
++    need(work == root / 'execution', 'fixed runner result work directory')
++    helper = root / 'run-once.py'
++    need(type(profile['control_pins']) is dict, 'exact control pins required')
++    row = profile['control_pins'].get(str(helper))
++    need(type(row) is dict and set(row) == {'bytes', 'sha256'}, 'runner quota helper pin required')
++    source = pin({'path': str(helper), **row}, cap=65536, expected_path=helper)
++    raw = encoded(value)
++    need(len(raw) <= 65536, 'outer receipt64KiB cap')
++    namespace: dict[str, Any] = {'__name__': '_full_owner_result_quota'}
++    exec(compile(source, str(helper), 'exec'), namespace)
++    namespace['write_outer_record'](root, work / 'runner-result.json', raw, started_s + 60)
+@@ -295 +312 @@
+-        raw_result = write(work / 'runner-result.json', result if result is not None else {'status': 'failed', 'failure': failure})
++        raw_result = write_runner_result(profile, work, result if result is not None else {'status': 'failed', 'failure': failure}, started_s)
+--- 0302/candidates/dispatch-once.py
++++ 0304/candidates/dispatch-once.py
+@@ -21 +21 @@
+-ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0302/artificial')
++ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0304/artificial')
+@@ -25 +25 @@
+-ARTIFICIAL_EXECUTION_STAGE = 'F18.32_ARTIFICIAL_ONLY'
++ARTIFICIAL_EXECUTION_STAGE = 'F18.32c_ARTIFICIAL_ONLY'
+@@ -27 +27 @@
+-ADMISSION_SHA256 = 'de9d4d6cf13a1b388cdd2a87a57d3a2da24bde7ede0ed3adc40b045582a7d269'
++ADMISSION_SHA256 = '784d2af2ce4b18db490977c543a7ac7f49ed21438e6e794d534d254fb42b6649'
+--- 0302/candidates/harness-fixtures.py
++++ 0304/candidates/harness-fixtures.py
+@@ -13 +13 @@
+-ROOT = Path('/private/tmp/ariadna-f18-0302')
++ROOT = Path('/private/tmp/ariadna-f18-0304')
+--- 0302/candidates/operators/invoke-once.py
++++ 0304/candidates/operators/invoke-once.py
+@@ -16 +16 @@
+-OPERATOR = Path('/private/tmp/ariadna-f18-0302/candidates/operators')
++OPERATOR = Path('/private/tmp/ariadna-f18-0304/candidates/operators')
+@@ -49 +49,2 @@
+-    draft = operator.object_value(operator.read(p / 'execution-decision-draft.json'))
++    draft_raw = operator.read(p / 'execution-decision-draft.json', 1024)
++    draft = operator.object_value(draft_raw)
+@@ -53,2 +54,3 @@
+-    operator.need(draft['status'] == 'PENDING_INDEPENDENT_REVIEW', 'unreviewed decision shape')
+-    decision = dict(draft, status='ADMITTED_ONCE')
++    operator.need(profile['mode'] == 'native' and draft['status'] == 'PENDING_INDEPENDENT_REVIEW',
++                  'native pending decision mode/status')
++    decision = operator.checked_pending_decision(p, profile_raw, draft_raw, base)
+@@ -85,0 +88,3 @@
++    operator.need(operator.read(p / 'profile.json') == profile_raw
++        and operator.read(p / 'execution-decision-draft.json', 1024) == draft_raw,
++        'pending/profile changed after observed review')
+@@ -359 +364,2 @@
+-    draft = operator.object_value(operator.read(p / 'execution-decision-draft.json'))
++    draft_raw = operator.read(p / 'execution-decision-draft.json', 1024)
++    draft = operator.object_value(draft_raw)
+@@ -368 +374 @@
+-        and draft['schema'] == 'ariadna.f18.full-owner-execution-decision.v1'
++        and draft['schema'] == 'ariadna.f18.full-owner-pending-decision.v1'
+@@ -371 +377 @@
+-    decision = dict(draft, status='ARTIFICIAL_EXECUTION_DECISION')
++    decision = operator.checked_pending_decision(p, profile_raw, draft_raw, base)
+@@ -404,0 +411,3 @@
++    operator.need(operator.read(p / 'profile.json') == profile_raw
++        and operator.read(p / 'execution-decision-draft.json', 1024) == draft_raw,
++        'pending/profile changed before seal')
+--- 0302/candidates/operators/operator-pins.json
++++ 0304/candidates/operators/operator-pins.json
+@@ -3,3 +3,3 @@
+-    "/private/tmp/ariadna-f18-0302/candidates/operators/invoke-once.py": {
+-      "bytes": 30232,
+-      "sha256": "4e1b2e3589a5d970830b0b63d006fc7e9d69107a3a2c179850093df6618b13ca"
++    "/private/tmp/ariadna-f18-0304/candidates/operators/invoke-once.py": {
++      "bytes": 30804,
++      "sha256": "65b8673d97af7af89849a2795cf4cb5191c86b7aa5df0abb54f867be6e700082"
+@@ -7,3 +7,3 @@
+-    "/private/tmp/ariadna-f18-0302/candidates/operators/prepare-actual.py": {
+-      "bytes": 42313,
+-      "sha256": "7d1f58383b66e76324b3ae9dc2f7c834dda1a6ec5b406b838427af41ad9fb831"
++    "/private/tmp/ariadna-f18-0304/candidates/operators/prepare-actual.py": {
++      "bytes": 45751,
++      "sha256": "4a35d555354d4b8fd4350975dbb9f0418223cae2c8bbd9b44edeb1e99e00960e"
+@@ -11,3 +11,3 @@
+-    "/private/tmp/ariadna-f18-0302/candidates/operators/review-actual.py": {
+-      "bytes": 27687,
+-      "sha256": "c813db5f50b090a6914fc4253d94849d1eccd6e009d7ddf64d4ea24d5d5be3b1"
++    "/private/tmp/ariadna-f18-0304/candidates/operators/review-actual.py": {
++      "bytes": 28901,
++      "sha256": "27e429395973dbcae8476efa317020e9caccf4fa25dec5537c8da7483df7fe12"
+@@ -15 +15 @@
+-    "/private/tmp/ariadna-f18-0302/candidates/operators/test-operator-wiring.py": {
++    "/private/tmp/ariadna-f18-0304/candidates/operators/test-operator-wiring.py": {
+@@ -17 +17 @@
+-      "sha256": "8f63e10ef33e9e56be48da43005b05ac05525da6f77c755622e48f7e3a704e91"
++      "sha256": "ad129cb5304c3d65b87c690b47e31955fc0e9ebfe03e6c7d81dab273f8ca4896"
+--- 0302/candidates/operators/prepare-actual.py
++++ 0304/candidates/operators/prepare-actual.py
+@@ -27,4 +27,4 @@
+-OPERATOR = Path('/private/tmp/ariadna-f18-0302/candidates/operators')
+-CHOICE = 'docs/adr/experiments/0302-native-diagnostic-user-choice.json'
+-RESULT_PATH = 'docs/adr/experiments/0302-native-diagnostic-binding-qualification.json'
+-ARCHIVE_PATH = 'docs/adr/experiments/0302-native-diagnostic-binding-evidence.zip'
++OPERATOR = Path('/private/tmp/ariadna-f18-0304/candidates/operators')
++CHOICE = 'docs/adr/experiments/0304-native-diagnostic-user-choice.json'
++RESULT_PATH = 'docs/adr/experiments/0304-compact-binding-qualification.json'
++ARCHIVE_PATH = 'docs/adr/experiments/0304-compact-binding-evidence.zip'
+@@ -35,2 +35,2 @@
+-ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0302/artificial')
+-ARTIFICIAL_EXECUTION_STAGE = 'F18.32_ARTIFICIAL_ONLY'
++ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0304/artificial')
++ARTIFICIAL_EXECUTION_STAGE = 'F18.32c_ARTIFICIAL_ONLY'
+@@ -56,0 +57,52 @@
++
++
++
++DECISION_GROUPS = ('source_pins', 'native_pins', 'resource_pins', 'ledger_pins',
++                   'history_member_pins', 'control_pins', 'history_archive', 'contract')
++PENDING_KEYS = {'schema', 'stage', 'mode', 'status', 'base_revision', 'profile', 'execution_decision'}
++
++
++def full_decision(profile: dict[str, Any]) -> dict[str, Any]:
++    """Reconstruct the unchanged full wire from one already-bound profile."""
++    mode = profile['mode']
++    need(type(mode) is str and mode in {'native', 'artificial'}, 'fixed decision mode')
++    return {'schema': 'ariadna.f18.full-owner-execution-decision.v1',
++        'stage': NATIVE_EXECUTION_STAGE if mode == 'native' else ARTIFICIAL_EXECUTION_STAGE,
++        'mode': mode, 'status': 'ADMITTED_ONCE' if mode == 'native' else 'ARTIFICIAL_EXECUTION_DECISION',
++        'base_revision': profile['base_revision'], 'contract_sha256': profile['contract']['sha256'],
++        'expected_pins': {name: profile[name] for name in DECISION_GROUPS},
++        'outer_gate_pin': profile['outer_gate'], 'outer_python_pin': profile['outer_python']}
++
++
++def pending_draft(profile_raw: bytes, root: Path) -> dict[str, Any]:
++    """Pin the exact profile and prospective full decision without a hash cycle."""
++    profile = object_value(profile_raw)
++    decision = full_decision(profile)
++    raw = encoded(decision)
++    final_pin = {'path': str(root / 'execution-decision.json'), 'bytes': len(raw), 'sha256': digest(raw)}
++    need(profile['root'] == str(root) and profile['execution_decision'] == final_pin,
++         'pending profile/final decision identity')
++    draft = {'schema': 'ariadna.f18.full-owner-pending-decision.v1',
++        'stage': decision['stage'], 'mode': profile['mode'], 'status': 'PENDING_INDEPENDENT_REVIEW',
++        'base_revision': profile['base_revision'],
++        'profile': {'path': str(root / 'profile.json'), 'bytes': len(profile_raw), 'sha256': digest(profile_raw)},
++        'execution_decision': final_pin}
++    need(len(encoded(draft)) <= 1024, 'compact pending1024B cap')
++    return draft
++
++
++def checked_pending_decision(root: Path, profile_raw: bytes, draft_raw: bytes,
++                             base: str) -> dict[str, Any]:
++    """Reject stale/expanded pending metadata before sealing the full decision."""
++    need(type(draft_raw) is bytes and len(draft_raw) <= 1024, 'compact pending1024B cap')
++    profile, draft = object_value(profile_raw), object_value(draft_raw)
++    need(set(draft) == PENDING_KEYS and profile['base_revision'] == base,
++         'exact compact pending keys/base')
++    for key in ('profile', 'execution_decision'):
++        row = draft[key]
++        need(type(row) is dict and set(row) == {'path', 'bytes', 'sha256'}
++             and type(row['path']) is str and type(row['bytes']) is int and row['bytes'] > 0
++             and type(row['sha256']) is str and re.fullmatch('[0-9a-f]{64}', row['sha256']) is not None,
++             'exact compact pending path/size/hash pin')
++    need(draft == pending_draft(profile_raw, root), 'compact profile/final/stage/mode/base binding')
++    return full_decision(profile)
+@@ -162,2 +214,2 @@
+-         and CHOICE == 'docs/adr/experiments/0302-native-diagnostic-user-choice.json'
+-         and RESULT_PATH == 'docs/adr/experiments/0302-native-diagnostic-binding-qualification.json',
++         and CHOICE == 'docs/adr/experiments/0304-native-diagnostic-user-choice.json'
++         and RESULT_PATH == 'docs/adr/experiments/0304-compact-binding-qualification.json',
+@@ -235 +287 @@
+-         and result['stage'] == 'F18.32' and result['status'] == 'PASS_ARTIFICIAL_NATIVE_BINDINGS_ONLY'
++         and result['stage'] == 'F18.32c' and result['status'] == 'PASS_ARTIFICIAL_NATIVE_BINDINGS_ONLY'
+@@ -332 +384 @@
+-         and result.get('stage') == 'F18.32' and result.get('status') == 'PASS_ARTIFICIAL_NATIVE_BINDINGS_ONLY'
++         and result.get('stage') == 'F18.32c' and result.get('status') == 'PASS_ARTIFICIAL_NATIVE_BINDINGS_ONLY'
+@@ -530 +581,0 @@
+-        put(P / 'execution-decision-draft.json', dict(decision, status='PENDING_INDEPENDENT_REVIEW'))
+@@ -548,0 +600,4 @@
++        profile_raw = read(P / 'profile.json')
++        need(profile_raw == encoded(profile) and encoded(full_decision(profile)) == encoded(decision),
++             'profile readback and original full decision parity')
++        put(P / 'execution-decision-draft.json', pending_draft(profile_raw, P))
+@@ -660 +714,0 @@
+-    put(root / 'execution-decision-draft.json', dict(decision, status='PENDING_INDEPENDENT_REVIEW'))
+@@ -675,0 +730,4 @@
++    profile_raw = read(root / 'profile.json')
++    need(profile_raw == encoded(profile) and encoded(full_decision(profile)) == encoded(decision),
++         'profile readback and original full decision parity')
++    put(root / 'execution-decision-draft.json', pending_draft(profile_raw, root))
+--- 0302/candidates/operators/review-actual.py
++++ 0304/candidates/operators/review-actual.py
+@@ -25,2 +25,2 @@
+-PREP = Path('/private/tmp/ariadna-f18-0302/candidates/operators')
+-ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0302/artificial')
++PREP = Path('/private/tmp/ariadna-f18-0304/candidates/operators')
++ARTIFICIAL_ROOT = Path('/private/tmp/ariadna-f18-0304/artificial')
+@@ -31,2 +31,2 @@
+-ADMISSION_PIN = {'bytes': 20797, 'sha256': 'de9d4d6cf13a1b388cdd2a87a57d3a2da24bde7ede0ed3adc40b045582a7d269'}
+-CHOICE = Path('docs/adr/experiments/0302-native-diagnostic-user-choice.json')
++ADMISSION_PIN = {'bytes': 20797, 'sha256': '784d2af2ce4b18db490977c543a7ac7f49ed21438e6e794d534d254fb42b6649'}
++CHOICE = Path('docs/adr/experiments/0304-native-diagnostic-user-choice.json')
+@@ -34,2 +34,2 @@
+-RESULT_PATH = 'docs/adr/experiments/0302-native-diagnostic-binding-qualification.json'
+-ARCHIVE_PATH = 'docs/adr/experiments/0302-native-diagnostic-binding-evidence.zip'
++RESULT_PATH = 'docs/adr/experiments/0304-compact-binding-qualification.json'
++ARCHIVE_PATH = 'docs/adr/experiments/0304-compact-binding-evidence.zip'
+@@ -103 +103 @@
+-         and result['stage'] == 'F18.32' and result['status'] == 'PASS_ARTIFICIAL_NATIVE_BINDINGS_ONLY'
++         and result['stage'] == 'F18.32c' and result['status'] == 'PASS_ARTIFICIAL_NATIVE_BINDINGS_ONLY'
+@@ -114,0 +115,12 @@
++
++
++def reconstruct_decision(profile: dict[str, Any], artificial: bool) -> dict[str, Any]:
++    """Independent projection; preparation is not the reviewer's decision oracle."""
++    mode = 'artificial' if artificial else 'native'
++    need(profile['mode'] == mode, 'independent fixed decision mode')
++    return {'schema': 'ariadna.f18.full-owner-execution-decision.v1',
++        'stage': 'F18.32c_ARTIFICIAL_ONLY' if artificial else NATIVE_EXECUTION_STAGE,
++        'mode': mode, 'status': 'ARTIFICIAL_EXECUTION_DECISION' if artificial else 'ADMITTED_ONCE',
++        'base_revision': profile['base_revision'], 'contract_sha256': profile['contract']['sha256'],
++        'expected_pins': {name: profile[name] for name in GROUP_KEYS},
++        'outer_gate_pin': profile['outer_gate'], 'outer_python_pin': profile['outer_python']}
+@@ -129 +141 @@
+-    need(draft['schema'] == 'ariadna.f18.full-owner-execution-decision.v1'
++    need(draft['schema'] == 'ariadna.f18.full-owner-pending-decision.v1'
+@@ -151 +163 @@
+-        PREP = Path('/private/tmp/ariadna-f18-0302/candidates/operators')
++        PREP = Path('/private/tmp/ariadna-f18-0304/candidates/operators')
+@@ -194 +206 @@
+-    candidates = Path('/private/tmp/ariadna-f18-0302/candidates')
++    candidates = Path('/private/tmp/ariadna-f18-0304/candidates')
+@@ -227 +239 @@
+-    draft_raw = helper._read(ROOT / 'execution-decision-draft.json')
++    draft_raw = helper._read(ROOT / 'execution-decision-draft.json', 1024)
+@@ -229,5 +241,12 @@
+-    need(set(draft) == DECISION_KEYS and draft['schema'] == 'ariadna.f18.full-owner-execution-decision.v1'
+-         and draft['stage'] == ('F18.32_ARTIFICIAL_ONLY' if artificial else NATIVE_EXECUTION_STAGE) and draft['mode'] == profile['mode']
+-         and draft['status'] == 'PENDING_INDEPENDENT_REVIEW' and draft['base_revision'] == base
+-         and draft['contract_sha256'] == contract_pin['sha256'], 'exact pending decision')
+-    prospective_raw = encoded(dict(draft, status='ARTIFICIAL_EXECUTION_DECISION' if artificial else 'ADMITTED_ONCE'))
++    need(set(draft) == {'schema', 'stage', 'mode', 'status', 'base_revision', 'profile', 'execution_decision'}
++         and draft['schema'] == 'ariadna.f18.full-owner-pending-decision.v1'
++         and draft['stage'] == ('F18.32c_ARTIFICIAL_ONLY' if artificial else NATIVE_EXECUTION_STAGE)
++         and draft['mode'] == profile['mode'] and draft['status'] == 'PENDING_INDEPENDENT_REVIEW'
++         and draft['base_revision'] == base, 'exact compact pending decision')
++    for field in ('profile', 'execution_decision'):
++        helper._path_pin(draft[field])
++    need(draft['profile'] == {'path': str(ROOT / 'profile.json'), 'bytes': len(profile_raw),
++                              'sha256': sha(profile_raw)}, 'compact exact profile raw pin')
++    decision = reconstruct_decision(profile, artificial)
++    need(set(decision) == DECISION_KEYS, 'independent exact full decision keys')
++    prospective_raw = encoded(decision)
+@@ -235,3 +254,4 @@
+-    need(profile['execution_decision'] == {'path': str(ROOT / 'execution-decision.json'),
+-                                         'bytes': len(prospective_raw), 'sha256': decision_sha},
+-         'prospective final decision pin; never write decision here')
++    final_pin = {'path': str(ROOT / 'execution-decision.json'),
++                 'bytes': len(prospective_raw), 'sha256': decision_sha}
++    need(profile['execution_decision'] == draft['execution_decision'] == final_pin,
++         'prospective full decision pin; never write decision here')
+@@ -241 +261 @@
+-    groups = draft['expected_pins']
++    groups = decision['expected_pins']
+@@ -300 +320 @@
+-    need(profile['outer_gate'] == draft['outer_gate_pin'] == gate_pin, 'separate qualified external gate')
++    need(profile['outer_gate'] == decision['outer_gate_pin'] == gate_pin, 'separate qualified external gate')
+@@ -303 +323 @@
+-    need(profile['outer_python'] == draft['outer_python_pin']
++    need(profile['outer_python'] == decision['outer_python_pin']
+--- 0302/candidates/operators/test-operator-wiring.py
++++ 0304/candidates/operators/test-operator-wiring.py
+@@ -26 +26 @@
+-ROOT = Path('/private/tmp/ariadna-f18-0302')
++ROOT = Path('/private/tmp/ariadna-f18-0304')
+--- 0302/candidates/profile-template.json
++++ 0304/candidates/profile-template.json
+@@ -6 +6 @@
+-    "adapter_sha256": "e2519fd99db9b6c1b41cf1ce2a46b69b3281ab5299ad1b4c70e9d5782e5c6f9b",
++    "adapter_sha256": "9f9c21a1dc4cc5925020bb294242e3f1c305ab6d83ee47b85824c2af4dd4d8cb",
+@@ -17 +17 @@
+-        "sha256": "de9d4d6cf13a1b388cdd2a87a57d3a2da24bde7ede0ed3adc40b045582a7d269"
++        "sha256": "784d2af2ce4b18db490977c543a7ac7f49ed21438e6e794d534d254fb42b6649"
+@@ -33 +33 @@
+-        "sha256": "a6b8157b860bc2b6db907161a694da12640f5306e1a49cc723aace059b6750bc"
++        "sha256": "b9145e92ad57287016a42a590282e5abebb5388e7b563eea9852477173407d63"
+@@ -40,2 +40,2 @@
+-        "bytes": 15348,
+-        "sha256": "910bffe875ed630fa178a53deeae259e2c795c7f2d17bb4ddac362ac630db432"
++        "bytes": 15799,
++        "sha256": "b63a2782793406c4b98aa1eeb98c221c859ef20b8223df9b0657c41f29a3c048"
+@@ -44,2 +44,2 @@
+-        "bytes": 18174,
+-        "sha256": "e2519fd99db9b6c1b41cf1ce2a46b69b3281ab5299ad1b4c70e9d5782e5c6f9b"
++        "bytes": 19136,
++        "sha256": "9f9c21a1dc4cc5925020bb294242e3f1c305ab6d83ee47b85824c2af4dd4d8cb"
+@@ -48 +48 @@
+-    "entry_sha256": "a6b8157b860bc2b6db907161a694da12640f5306e1a49cc723aace059b6750bc",
++    "entry_sha256": "b9145e92ad57287016a42a590282e5abebb5388e7b563eea9852477173407d63",
+@@ -577 +577 @@
+-      "bytes": 15587,
++      "bytes": 15588,
+@@ -579 +579 @@
+-      "sha256": "1ad1d7886e4d8f876a1cdf4ca181b51de1f909d40ebaa27ff5bda004ff72a86d"
++      "sha256": "e7a6c1f582e99ceb78272c54fd6b8e8e00256caf3e5bfdb4f507cb96261d2914"

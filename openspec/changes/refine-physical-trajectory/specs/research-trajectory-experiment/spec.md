@@ -92,6 +92,13 @@ qualification of the installed exporter, actual event carry and physical gates.
 Actual-owner preparation SHALL follow ADR0267 and retain every existing F0 gate.
 Manufactured-helper qualification SHALL NOT be promoted to owner qualification.
 
+#### Scenario: Stop compact qualification at an unproved pre-test cleanup envelope
+
+- **WHEN** F18.32c source preparation cannot establish ADR0303's2048byte positive cleanup receipt bound and a source-shaped51798byte process snapshot permits a25991byte successful receipt
+- **THEN** the prerequisite SHALL remain NOT_READY and qualification invocations/tests SHALL remain zero; the conditional245896byte allocation/21794byte excess SHALL NOT be represented as observed native usage or inevitable overrun, nor SHALL any unproved shape be silently waived
+- **AND** partial temporary candidates, the original18source freeze/review finding and exact reviewer-stage/operator-pin correction SHALL remain separately retained and independently checked within the original1800second source phase without resetting its clock; AST/critical lint SHALL NOT substitute for focused runtime qualification
+- **AND** all existing byte/time/counter/oracle/cleanup/authority gates SHALL remain unchanged; no group-count cap, report truncation, cleanup redesign, native import/run/SPICE/integration/mount/resource read, qualified proof or new choice SHALL follow from this evidence-only stage, and automation SHALL remain PAUSED
+
 #### Scenario: Design compact pending metadata and the complete remaining budget
 
 - **WHEN** the user requests ADR0303 design after the preserved0302 capacity refusal without implementation or new runs
