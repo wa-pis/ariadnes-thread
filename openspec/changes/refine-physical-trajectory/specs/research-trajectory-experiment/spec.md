@@ -29,6 +29,13 @@ SHALL NOT supply production, F18, strict-M3, numerical-accuracy or safety admiss
 - **AND** keep all scientific inputs, kernels, force/integration model, chart, algorithm settings, residual scales and1000m/0.01m/s closure gates unchanged; the first required objective must replay108 within the existing10m/0.0001m/s/1e-6kg numerical comparison gates before further objectives
 - **AND** retain full logs, every trial, optimizer-returned point separately from best measured probes, first error and independent saved-only audit; a stopped optimizer or lower residual cannot become a qualification claim
 
+#### Scenario: Diagnose saved step-size termination without another propagation
+
+- **WHEN** ADR0307's pinned ADR0306 trace is analyzed under resumed research authority
+- **THEN** inspect the pinned local optimizer source and classify saved one-coordinate six-probe batches, checking12 Jacobians/22 other objective calls/94 total, retaining any ambiguity and using actual saved finite differences
+- **AND** compute only saved step/residual/bound/linear-prediction diagnostics within60s analyzer time, recording the exceeded and removed1800s administrative preparation estimate, with artificial affine/rejected-step checks and independent review, zero SPICE/integration/optimization/new objective calls or changed tolerances
+- **AND** distinguish observed displacements from unavailable raw solver steps/trust radii and preserve model/accuracy/safety limitations in the result
+
 ### Requirement: Keep split-Time enclosures conditional on the conversion basis
 
 Split-Time readback preparation SHALL follow ADR0257's conditional adjacent-

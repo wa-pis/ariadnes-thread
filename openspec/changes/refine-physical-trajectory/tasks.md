@@ -1,3 +1,11 @@
+- [x] E3 ADR0307: one offline diagnosis of saved ADR0306 xtol termination under an enforced60s analyzer budget; original1800s preparation estimate exceeded and administratively removed before execution. Verify pinned source/trace, artificial affine/rejected-step fixtures, unambiguous FD batch classification and12/22/94 counts; analyze observed steps, bounds and linear response without claiming unavailable raw solver internals. No native scientific imports/SPICE/integration/optimization/new objective calls or model/tolerance changes. Independent source/saved review, retain artifacts, update ADR/CURRENT/roadmap, verify history/links/diff/strict, commit and push. Verified:7 artificial checks plus3 independent arithmetic identities,
+12/22/94 accounting and21 displacements; six tail secant predictions improve
+while measured costs worsen. Observed last delta1.95779e-8 < source xtol RHS
+2.89013e-8, consistent with recorded stop, not exact raw-step reconstruction.
+One offline process0.205058s<60; independent Decimal audit PASS. No new scientific
+calls, closure or dynamics qualification. Ruff/links/pins/diff/strict verified;
+runtime/tests/CI/deps unchanged, full pytest not repeated.
+
 - [x] E2 ADR0306: continue once from exact ADR0305 optimizer-returned trial108 parameters, not bestprobe110, with100/700/2400s/2460s compute budgets. Verify prior hashes/source/scientific identity, unchanged method/model/tolerances,46 reused artificial checks and7 new auditor checks; independent source review, Ruff and strict before execution. First objective must pass existing replay gates; retain all trials/logs/first error and distinct returned/best points. Independently audit saved results without repropagation, update ADR/CURRENT/roadmap, check links/protected history/diff, commit and push. No automatic retry or production solver adoption. Evidence verified:46+2+7 artificial checks,
 exact zero-difference replay of prior108,94 completed objectives/282arcs,
 218.958414s external; independent saved-only audit and Ruff/strict pass.

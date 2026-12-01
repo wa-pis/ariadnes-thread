@@ -1,0 +1,71 @@
+{
+  "all_six_plain_secant_decreases_measured_increases": true,
+  "analysis_sha256": "b830658a7027556b3e91722076a9964485d457f5d600685b16066de928f474e5",
+  "analyzer_wall_s": 0.11684637500002282,
+  "artificial_checks": [
+    "ordered six-probe grouping",
+    "negative relative increments",
+    "affine Jacobian oracle",
+    "small rejected displacement not closure",
+    "affine residual prediction",
+    "ambiguous batch refused",
+    "bool refused"
+  ],
+  "audit_wall_s": 0.0019072499999310821,
+  "base_revision": "bec064f",
+  "continuous_safety_verified": false,
+  "counts": {
+    "jacobian_batches": 12,
+    "other_objective_points": 22,
+    "total": 94
+  },
+  "evidence": {
+    "bytes": 26350,
+    "expanded_bytes": 73839,
+    "members": 12,
+    "path": "0307-saved-xtol-diagnosis-evidence.zip",
+    "sha256": "e2b8b8ee3fa5d1815cf314b12c06d1437edee68e393014100e02fa1862429034"
+  },
+  "independent_artificial_identities": 3,
+  "independent_audit": "PASS",
+  "independent_audit_sha256": "06a1e055303e448cf569fc3b6f53bae6522c3028b628d171e3b1bbe1b793eec6",
+  "last_observed_delta_norm": 1.9577911772236235e-08,
+  "limitations": [
+    "Observed new-parameter displacement is not exact raw TRF step.",
+    "Plain saved secant prediction is not exact SciPy augmented trust-region model.",
+    "Saved discrepancy does not identify noise, instability, infeasibility or a minimum.",
+    "SVD rank and condition number are not independently recomputed by this stdlib checker."
+  ],
+  "new_physical_objective_calls": 0,
+  "next_question": "Test the local directional accuracy of the saved finite-difference linearization under separately recorded fixed-model scope; no new physical probes in ADR0307.",
+  "optimizer_calls": 0,
+  "physical_accuracy_validated": false,
+  "preparation_estimate": {
+    "continuous_monotonic_measurement": false,
+    "exceeded": true,
+    "filesystem_observation_s": 4298,
+    "initial_s": 1800,
+    "removed_before_first_analysis": true
+  },
+  "process": {
+    "exit_code": 0,
+    "external_wall_s": 0.20505812500050524,
+    "timeout_s": 60
+  },
+  "propagations": 0,
+  "raw_solver_step_trust_radius_model_logged": false,
+  "schema": "ariadna-0307-saved-xtol-diagnosis-result-v1",
+  "scientific_closure": false,
+  "scope": "Saved ADR0306 arithmetic/source diagnosis only; no new dynamics",
+  "source_xtol_rhs_at_returned_point": 2.8901298937089657e-08,
+  "spice_queries": 0,
+  "svd_independently_audited": false,
+  "tail_indices": [
+    88,
+    89,
+    90,
+    91,
+    92,
+    93
+  ]
+}

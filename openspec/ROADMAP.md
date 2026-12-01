@@ -1,4 +1,16 @@
-Current priority (2026-12-01): [ADR0306](../docs/adr/0306-continue-returned-command-point.md)
+Current priority (2026-12-01): [ADR0307](../docs/adr/0307-diagnose-saved-xtol-stop.md)
+completes one offline diagnosis of the saved ADR0306 xtol stop. Seven artificial
+checks and independent Decimal audit pass:12 Jacobian batches/22 other calls,
+94 total and21 observed displacements. In all six tail trials the ordinary
+saved secant model predicts improvement while measured cost rises. Last observed
+parameter delta1.95779e-8 < source xtol RHS2.89013e-8; raw internal steps and
+SciPy quadratic predictions were not logged. No new physical calls or closure.
+Next: bounded local directional/finite-difference accuracy diagnostic preparation,
+fixed model/13kernels/inputs/tolerances. No blind iteration increase or inferred
+minimum. Runtime/tests/CI/deps unchanged; F18/strict M3/physical qualification
+remain open. Automation ACTIVE; statuses below are historical.
+
+Historical priority (2026-12-01): [ADR0306](../docs/adr/0306-continue-returned-command-point.md)
 authorizes one continuation from ADR0305 returnedpoint108, increasing only
 computational budgets to100/700/2400s/2460s. Model, inputs and numerical/closure
 gates stay fixed. First required objective checks same-input replay; full evidence
@@ -10,7 +22,7 @@ replay of108, saved-only audit PASS. Returned81 residual115634569.63873115m /
 small parameter steps only; no budget exhaustion, numerical/safety claim or
 proof of infeasibility. Bestprobe62 retained separately.
 
-Current priority (2026-12-01): [ADR0305](../docs/adr/0305-prioritize-direct-physical-exploration.md)
+Historical priority (2026-12-01): [ADR0305](../docs/adr/0305-prioritize-direct-physical-exploration.md)
 selects one direct full-force exploratory shooting episode rather than further
 F18 metadata-budget work. Scientific inputs/gates remain fixed; operational
 kilobyte quotas do not apply to this new unqualified path. Full logs and trial

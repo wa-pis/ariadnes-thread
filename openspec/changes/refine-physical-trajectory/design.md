@@ -1,3 +1,23 @@
+## Saved xtol diagnosis (2026-12-01)
+
+[ADR0307](../../../docs/adr/0307-diagnose-saved-xtol-stop.md) analyzes only the
+pinned ADR0306 objective trace and installed SciPy1.17.1 primary source. Recover
+only unambiguous ordered six-coordinate finite-difference batches; check12/22/94
+counts, actual parameter/residual displacements, distances to chart bounds and
+linear predictions from actual stored probe increments. Preserve unavailable
+solver internals and ambiguities. One60s analyzer budget; original1800s preparation estimate exceeded and removed before execution, artificial affine
+and rejected-step checks plus independent review, no new physical evaluations
+or tolerance/model change. This diagnoses recorded behavior, not physical
+feasibility or independent numerical accuracy.
+
+Saved diagnosis complete:7 artificial checks,12/22/94 grouping,21 observed
+steps and independent Decimal audit PASS; one0.205058s process within60s.
+All six tail trial directions predict plain-secant improvement but measured
+cost increases. Last observed delta1.95779e-8 is below source xtol RHS2.89013e-8;
+raw internal step/quadratic model were not logged. This suggests checking local
+directional response next, without identifying a cause, minimum or physical
+accuracy. No new physical evaluation or changed tolerance; automation ACTIVE.
+
 ## Continuation from the returned point (2026-12-01)
 
 [ADR0306](../../../docs/adr/0306-continue-returned-command-point.md) records one

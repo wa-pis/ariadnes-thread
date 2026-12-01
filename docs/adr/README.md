@@ -363,3 +363,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0305 — Prioritize direct physical exploration](0305-prioritize-direct-physical-exploration.md) — direct physical pilot complete; residual reduced, target not closed; saved arithmetic audit passes.
 
 - [0306 — Continue from the optimizer-returned command point](0306-continue-returned-command-point.md) — fixed-model continuation complete; xtol stop before budget, target not closed; saved audit passes.
+
+- [0307 — Diagnose the saved xtol stop offline](0307-diagnose-saved-xtol-stop.md) — saved xtol/source diagnosis and independent arithmetic audit pass; no new propagation or target closure.
