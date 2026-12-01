@@ -1,3 +1,20 @@
+## Direct physical exploration (2026-12-01)
+
+[ADR0305](../../../docs/adr/0305-prioritize-direct-physical-exploration.md)
+replaces F18-first scheduling for one unqualified exploratory episode.
+
+| Item | Fixed exploratory contract |
+| --- | --- |
+| Inputs | Exact archived ADR0079 scenario/candidate/initial and target states/analytic seed; verify archive SHA and normalized examples/m3_feasible_mission.toml. No M2 re-search. |
+| Vehicle/boundaries | 2000kg initial, 500kg dry, 1000N, 450s Isp; exact stored UTC/TDB dates and six-state endpoints, unchanged planes/phases. |
+| Model | Existing verified physical environment and nominal three-arc research propagation; fresh environment per objective, resource inventory equal to saved reference. Direct TudatPy/SPICE, no ephemeris fallback or custom native build. |
+| Free variables | Departure and arrival azimuth/elevation (four radian angles), total burn fraction and departure share (two dimensionless fractions). Total duration = fraction*(initial-dry)/mass-rate; departure=share*total, arrival=(1-share)*total. Each fraction is in [1e-6,1-1e-6], preserving positive burns and strict dry-mass margin. Existing canonical/window/domain checks remain authoritative. |
+| Seed | Exact ADR0079 seed converted algebraically into that chart; artificial roundtrip and endpoint-domain checks before execution. |
+| Method | Installed scipy.optimize.least_squares, trf, 2-point Jacobian, relative diff_step=1e-4, x_scale=(.25,.25,.1,.25,.25,.1), linear loss, ftol=xtol=gtol=1e-8, max_nfev=20. No multi-start, fabricated rejected-trial penalties or hidden retries. |
+| Residual | Six signed propagated-minus-target components scaled by (1000m,1000m,1000m,.01m/s,.01m/s,.01m/s). Retain separate position/velocity norms; optimizer termination does not assert target closure. |
+| Runaway control | 1200s shared physical deadline, 140 actual objective calls (including finite-difference probes), separate1260s external process-group timeout. No metadata/log byte quota; report observed storage/time after the run. |
+| Result | Every completed/failed trial, first and best complete run, original endpoint/mass words, measured time/counts and first failure. Save untruncated stdout/stderr separately from finite JSON. Independent saved-data norms/rocket mass check; no tighter replay or physical qualification claim. |
+
 [ADR0304](../../../docs/adr/0304-preserve-pretest-budget-refusal.md) records F18.32c partial preparation,
 NOT_READY before any qualification: cleanup has no2048B source bound. A synthetic
 51798B snapshot/25991B successful receipt disproves the assumed envelope, not

@@ -3,34 +3,32 @@
 Updated: 2026-12-01 (Europe/Samara). Keep under60lines.
 
 ## Current result
-[ADR0304](docs/adr/0304-preserve-pretest-budget-refusal.md): F18.32c partial, NOT_READY.
-Five temporary semantic roles prepared; dependent pins/templates retained in exact18
-source inventory. No candidate execution/tests/qualification invocation occurred.
-ADR0303's required pre-test positive budget proof stopped at cleanup cardinality.
-A source-shaped51798B snapshot can produce25991B successful cleanup JSON instead
-of assumed2048B. This is documentary accounting, not observed native groups.
-[Result](docs/adr/experiments/0304-compact-binding-preparation.json),
-[source diff](docs/adr/experiments/0304-compact-binding-preparation.patch).
-Original source closure581.719539s<1800; focused harness DEFERRED.
+[ADR0305](docs/adr/0305-prioritize-direct-physical-exploration.md) follows the user's
+compute-first decision: direct physical shooting, no F18 quota controller or
+kilobyte metadata/log restrictions. Scientific inputs/model/gates unchanged.
+One pilot:116 full-force trials,348/348 native arcs,254.768868s external wall.
+SciPy max_nfev20/16Jacobians reached, success=false; no operational timeout/error.
 
-## Static verification and next boundary
-13Python files parse; critical isolated Ruff PASS. Independent source review found
-one stale reviewer proof-stage; initial18bytes/freeze/finding preserved, exact
-literal+operator-pin correction independently reviewed PASS_SOURCE_ONLY_CORRECTION.
-Full working behavior/native storage qualification is NOT established.
-Conditional source growth1414B leaves735B before unproved shapes, not a fit claim.
-Next requires resolving cleanup receipt topology/size or a compact bounded format
-while preserving all process cleanup/inactivity checks and meaningful evidence.
-No cleanup redesign/group cap/truncation/limit relaxation or new test authorized
-by this refusal. Automation ariadna-m3 PAUSED;5min configuration preserved.
-No native/SPICE/integration/mount/resource reads; native directory-lock sandbox
-permission remains unverified. Repository runtime/tests/CI/dependencies unchanged.
-Full portable/live suites and fullrepoRuff not repeated for partial evidence.
+## What improved and what remains
+Seed miss197851062193.609m/31160.146688m/s.
+Best measured weighted probe110:176973011.209273m/5764.852310339m/s,
+700.438091kg; optimizer-returned point108 separately retained, not conflated.
+Neither meets1000m/0.01m/s. No infeasibility or residual-floor proof.
+[Result](docs/adr/experiments/0305-direct-shooting-result.json),
+[raw worksheet/logs/states/audit](docs/adr/experiments/0305-direct-shooting-evidence.zip).
+46 artificial checks and independent saved-only audit PASS:13kernel pins,
+all116 endpoint words/norms/scores,348counts and mass error<=2.52204e-08kg.
+This audits arithmetic/accounting; no independent dynamics/tighter replay/safety.
+Next: investigate actual shooting residual/continuation, rather than metadata
+qualification. No automatic retry of this pilot; future runs need an explicit
+recorded compute scope, not necessarily a new user permission for routine choices.
 
-## Preserved authority and scientific limits
-ADR0302 remains one failed8method run with7passes/1capacityerror; no repeat.
-No qualified0304proof/new choice/nativev2root created.0295/0285choicesCONSUMED.
-Old0298native progress/counters UNKNOWN; F18.27 incomplete.
-Preserve all old sources/roots/evidence/moon_to_mars.py/main/remotes/history.
-F18.32/native actual/F0/strictM3/admissiblepair/99percent/mission safety open.
-No M4–M6/ML/UI/newsearch. Devonly. Preparation baseaf8fd834561c467e0517240d490f069c25d3b3d5.
+## Preserved boundaries
+Repository runtime/tests/CI/dependencies unchanged; src/tests+worksheet Ruff and
+strict OpenSpec pass. Portable/live pytest not repeated for archived evidence.
+Legacy and previous evidence unchanged. F18 tasks remain incomplete historical
+qualification; its quota proofs no longer block separately scoped exploration.
+R1/R2 remain ideal-transfer evidence only. Strict M3/F0 qualification, independent
+physical error bounds, admissible mission commands and safety remain open.
+Automation ariadna-m3 PAUSED;5min configuration preserved. No M4–M6/ML/UI work.
+Dev only; no main/remotes/history change. Measured base4a05aa886e7275de0cd11fb8608780f20e3375d6.

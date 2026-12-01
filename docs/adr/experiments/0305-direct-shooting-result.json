@@ -1,0 +1,108 @@
+{
+  "actual_objective_calls": 116,
+  "artificial_checks": 46,
+  "audit_status": "passed-saved-evidence-only",
+  "base_revision": "4a05aa886e7275de0cd11fb8608780f20e3375d6",
+  "best_is_solver_returned_command": false,
+  "best_measured_trial": {
+    "controls": [
+      -0.3577040614655806,
+      0.718570007118824,
+      4549.912420689465,
+      -2.4840484943227032,
+      -0.10962520954842486,
+      1185.0445373579607
+    ],
+    "final_mass_kg": 700.4380909470992,
+    "index": 110,
+    "position_error_m": 176973011.209273,
+    "score": 603037.8663870852,
+    "velocity_error_m_s": 5764.852310339013
+  },
+  "best_scope": "Complete measured finite-difference probe; retained as observation, not an accepted production command.",
+  "continuous_safety_verified": false,
+  "evidence_archive": {
+    "bytes": 61220,
+    "path": "docs/adr/experiments/0305-direct-shooting-evidence.zip",
+    "sha256": "e96e702c18c96e5820c6e461199c7d690621c9e560cc4a0bd03a1650506d811d"
+  },
+  "external_wall_s": 254.7688679999992,
+  "first": {
+    "controls": [
+      0.601437710227714,
+      0.9411424506298727,
+      2860.733099392546,
+      -1.0275369156625593,
+      0.276670700769544,
+      2046.6625545431718
+    ],
+    "final_mass_kg": 887.9664640618066,
+    "index": 0,
+    "position_error_m": 197851062193.60904,
+    "score": 197875598.18874988,
+    "velocity_error_m_s": 31160.14668810916
+  },
+  "first_error": null,
+  "maximum_mass_error_kg": 2.5220337444628146e-08,
+  "native_arcs": {
+    "attempted_arcs_known": 348,
+    "completed_arcs_known": 348,
+    "unknown_trial_indices": []
+  },
+  "numerical_accuracy_validated": false,
+  "optimizer": {
+    "message": "The maximum number of function evaluations is exceeded.",
+    "nfev": 20,
+    "njev": 16,
+    "parameters": [
+      -0.3577040614655806,
+      0.7184981573030937,
+      0.8663746060520802,
+      -2.4840484943227032,
+      -0.10962520954842486,
+      0.7933647024682411
+    ],
+    "status": 0,
+    "success": false
+  },
+  "optimizer_returned_trial": {
+    "controls": [
+      -0.3577040614655806,
+      0.7184981573030937,
+      4549.912420689465,
+      -2.4840484943227032,
+      -0.10962520954842486,
+      1185.0445373579607
+    ],
+    "final_mass_kg": 700.4380909470993,
+    "index": 108,
+    "position_error_m": 176075240.38928667,
+    "score": 605678.3083594705,
+    "velocity_error_m_s": 5795.202523976575
+  },
+  "orientation": "J2000",
+  "origin": "SSB",
+  "position_error_reduction_factor": 1117.9730787292049,
+  "process": {
+    "exit_code": 1,
+    "external_watchdog_s": 1260,
+    "pid": 17635,
+    "timeout": false,
+    "wall_s": 254.7688679999992
+  },
+  "regression_policy": "Repository runtime/tests/CI/dependencies unchanged; portable/live pytest not repeated for archived exploratory evidence. Full src/tests and two worksheets Ruff pass; no production adoption.",
+  "schema": "ariadna-0305-exploration-result-v1",
+  "scientific_closure": false,
+  "scope": "One unqualified full-force six-variable direct-shooting pilot; independent saved arithmetic audit only.",
+  "shared_wall_s": 254.6320770409984,
+  "status": "completed-pilot-without-target-closure",
+  "storage_observed": {
+    "retained_source_data_log_bytes": 254453,
+    "stderr_bytes": 239,
+    "stdout_bytes": 6002
+  },
+  "time_scale": "TDB seconds since J2000",
+  "trial_median_wall_s": 2.1529556254990894,
+  "units": "SI",
+  "velocity_error_reduction_factor": 5.405194272232229
+}

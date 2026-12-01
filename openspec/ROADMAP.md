@@ -1,3 +1,15 @@
+Current priority (2026-12-01): [ADR0305](../docs/adr/0305-prioritize-direct-physical-exploration.md)
+selects one direct full-force exploratory shooting episode rather than further
+F18 metadata-budget work. Scientific inputs/gates remain fixed; operational
+kilobyte quotas do not apply to this new unqualified path. Full logs and trial
+residuals are required, with one shared runaway deadline. F18 and strict M3 remain
+open; earlier entries below are historical. Automation stays PAUSED.
+Pilot complete:116 full-force trials/348 arcs in254.768868s external; the best
+measured weighted probe gives176973011.209273m /5764.852310339013m/s, with
+optimizer-returned trial108 distinguished. No closure; max_nfev20 reached rather
+than an operational failure. Saved arithmetic/mass/pins audit passes, not
+independent dynamics. See retained result/evidence in ADR0305.
+
 [ADR0304](../docs/adr/0304-preserve-pretest-budget-refusal.md) records F18.32c partial preparation,
 NOT_READY before any qualification: cleanup has no2048B source bound. A synthetic
 51798B snapshot/25991B successful receipt disproves the assumed envelope, not

@@ -1,5 +1,27 @@
 ## ADDED Requirements
 
+
+### Requirement: Separate direct physical exploration from operational qualification
+
+A separately recorded exploratory episode MAY use the existing pinned full-force
+propagator without the F18 byte-quota/compact-draft qualification controller. Its
+contract SHALL freeze scientific inputs, six free controls, method, numerical
+profiles, physical-work deadline and an external runaway timeout. Raw logs and
+trial evidence SHALL be retained without the former kilobyte quotas. This path
+SHALL NOT supply production, F18, strict-M3, numerical-accuracy or safety admission.
+
+#### Scenario: Execute one direct exploratory targeting episode
+
+- **WHEN** ADR0305's fixed-input contract and artificial mapping checks pass
+- **THEN** run one fresh least-squares episode with max_nfev=20 (excluding Jacobian probes), at most140 physical objective calls, a shared1200s physical deadline and external1260s process-group timeout, retaining full logs and completed trial state words without reusing consumed F18 roots
+- **AND** keep dates, boundary states, spacecraft, resource hashes, force model and nominal integration profile fixed; operational metadata quotas are absent, while closure still requires <=1000m and <=0.01m/s and physical-domain validity
+
+#### Scenario: Preserve partial exploration without promoting it
+
+- **WHEN** propagation fails, a deadline/work limit is reached, the optimizer stops without closure or only a lower residual is observed
+- **THEN** retain the first error, measured counts and any earlier complete best trial separately; do not fabricate residuals, retry the episode, loosen scientific gates or claim convergence/independent validation/safety
+- **AND** keep original F18 evidence and its incomplete qualification intact, with automation PAUSED
+
 ### Requirement: Keep split-Time enclosures conditional on the conversion basis
 
 Split-Time readback preparation SHALL follow ADR0257's conditional adjacent-
