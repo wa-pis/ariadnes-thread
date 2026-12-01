@@ -29,5 +29,5 @@ simply raising max_nfev did not prevent the observed xtol stop. No extra run yet
 Repository runtime/tests/CI/deps unchanged; src/tests+worksheet Ruff/strict pass.
 Portable/live pytest not repeated for archived evidence. Previous artifacts and
 moon_to_mars.py unchanged. F18 and strict M3/physical qualification/safety open.
-Automation ariadna-m3 PAUSED;5min configuration preserved. No M4–M6/ML/UI work.
+Automation ariadna-m3 ACTIVE; resumed by user every5min after ADR0306. No M4–M6/ML/UI work.
 Dev only; main/remotes/history unchanged. Measured based1682903c51d3f9320d215af69a681325f014595.
