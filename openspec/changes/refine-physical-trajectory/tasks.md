@@ -1,3 +1,11 @@
+- [x] E2 ADR0306: continue once from exact ADR0305 optimizer-returned trial108 parameters, not bestprobe110, with100/700/2400s/2460s compute budgets. Verify prior hashes/source/scientific identity, unchanged method/model/tolerances,46 reused artificial checks and7 new auditor checks; independent source review, Ruff and strict before execution. First objective must pass existing replay gates; retain all trials/logs/first error and distinct returned/best points. Independently audit saved results without repropagation, update ADR/CURRENT/roadmap, check links/protected history/diff, commit and push. No automatic retry or production solver adoption. Evidence verified:46+2+7 artificial checks,
+exact zero-difference replay of prior108,94 completed objectives/282arcs,
+218.958414s external; independent saved-only audit and Ruff/strict pass.
+Returned81:115634569.63873115m/5013.442148329756m/s, no closure. SciPyxtol
+status3/success=true atnfev22/njev12, not max100 or timeout. Bestprobe62
+separately retained. Runtime/tests/CI/deps unchanged; no fullpytest repeat or
+production qualification.
+
 ## Immediate priority — direct physical exploration
 
 - [x] E1 ADR0305: implement one minimal standalone exploratory six-variable shooting runner using existing propagation and installed SciPy, without F18 quota controllers; verify artificial chart roundtrip/domain/residual/error checks and frozen input identity, then strict OpenSpec before one real episode. Retain all140-call/1200s/1260s runaway limits, fixed scientific inputs/model/profile/gates and full logs. Independently audit saved state norms and mass; preserve failed/partial outcomes without qualification. Update ADR/CURRENT/roadmap, verify links/diff/protected history, commit and push. No automatic retry or production solver adoption. Verified pilot:46 artificial checks,

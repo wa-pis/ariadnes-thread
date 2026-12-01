@@ -22,6 +22,13 @@ SHALL NOT supply production, F18, strict-M3, numerical-accuracy or safety admiss
 - **THEN** retain the first error, measured counts and any earlier complete best trial separately; do not fabricate residuals, retry the episode, loosen scientific gates or claim convergence/independent validation/safety
 - **AND** keep original F18 evidence and its incomplete qualification intact, with automation PAUSED
 
+#### Scenario: Continue once from the previous optimizer-returned point
+
+- **WHEN** ADR0306's explicit continuation request and frozen ADR0305 input/source identities are verified
+- **THEN** start one fresh SciPy invocation from the exact stored optimizer.parameters uniquely matching prior trial108, rather than best measured probe110; increase max_nfev to100, total physical objective calls to700, shared physical deadline to2400s and external timeout to2460s
+- **AND** keep all scientific inputs, kernels, force/integration model, chart, algorithm settings, residual scales and1000m/0.01m/s closure gates unchanged; the first required objective must replay108 within the existing10m/0.0001m/s/1e-6kg numerical comparison gates before further objectives
+- **AND** retain full logs, every trial, optimizer-returned point separately from best measured probes, first error and independent saved-only audit; a stopped optimizer or lower residual cannot become a qualification claim
+
 ### Requirement: Keep split-Time enclosures conditional on the conversion basis
 
 Split-Time readback preparation SHALL follow ADR0257's conditional adjacent-

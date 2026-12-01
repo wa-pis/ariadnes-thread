@@ -1,3 +1,15 @@
+Current priority (2026-12-01): [ADR0306](../docs/adr/0306-continue-returned-command-point.md)
+authorizes one continuation from ADR0305 returnedpoint108, increasing only
+computational budgets to100/700/2400s/2460s. Model, inputs and numerical/closure
+gates stay fixed. First required objective checks same-input replay; full evidence
+and independent saved audit follow. Earlier ADR0305 result remains immutable;
+F18/physical qualification and strict M3 remain open. Automation stays PAUSED.
+Continuation complete:94 full-force objectives/282arcs in218.958414s; exact
+replay of108, saved-only audit PASS. Returned81 residual115634569.63873115m /
+5013.442148329756m/s, no closure. SciPyxtol stop at22/100, success=true means
+small parameter steps only; no budget exhaustion, numerical/safety claim or
+proof of infeasibility. Bestprobe62 retained separately.
+
 Current priority (2026-12-01): [ADR0305](../docs/adr/0305-prioritize-direct-physical-exploration.md)
 selects one direct full-force exploratory shooting episode rather than further
 F18 metadata-budget work. Scientific inputs/gates remain fixed; operational

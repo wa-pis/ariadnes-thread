@@ -1,3 +1,16 @@
+## Continuation from the returned point (2026-12-01)
+
+[ADR0306](../../../docs/adr/0306-continue-returned-command-point.md) records one
+user-authorized continuation of ADR0305. Use exact stored optimizer.parameters
+from returned trial108, not best finite-difference probe110; restart the SciPy
+call without restoring internal trust-region history. Keep every scientific and
+algorithmic setting in the preceding experiment unchanged. Only max_nfev100,
+actual objective cap700, shared2400s and external2460s replace20/140/1200/1260.
+First-objective command identity and10m/0.0001m/s/1e-6kg same-input replay gate
+precede further objectives. Full raw evidence and independent saved arithmetic
+checks remain required; no physical qualification follows. Runtime budget uses
+prior2.152956s median (about1507s for700 calls) with headroom, not a speed promise.
+
 ## Direct physical exploration (2026-12-01)
 
 [ADR0305](../../../docs/adr/0305-prioritize-direct-physical-exploration.md)

@@ -3,32 +3,31 @@
 Updated: 2026-12-01 (Europe/Samara). Keep under60lines.
 
 ## Current result
-[ADR0305](docs/adr/0305-prioritize-direct-physical-exploration.md) follows the user's
-compute-first decision: direct physical shooting, no F18 quota controller or
-kilobyte metadata/log restrictions. Scientific inputs/model/gates unchanged.
-One pilot:116 full-force trials,348/348 native arcs,254.768868s external wall.
-SciPy max_nfev20/16Jacobians reached, success=false; no operational timeout/error.
+[ADR0306](docs/adr/0306-continue-returned-command-point.md): one user-requested
+continuation from exact ADR0305 optimizer-returned108, not bestprobe110.
+Model,13kernels, spacecraft, dates/states, chart/method/tolerances unchanged.
+Compute budgets increased20/140/1200s/1260s to100/700/2400s/2460s only.
+Initial108 replay: exact zero state/mass difference.
 
-## What improved and what remains
-Seed miss197851062193.609m/31160.146688m/s.
-Best measured weighted probe110:176973011.209273m/5764.852310339m/s,
-700.438091kg; optimizer-returned point108 separately retained, not conflated.
-Neither meets1000m/0.01m/s. No infeasibility or residual-floor proof.
-[Result](docs/adr/experiments/0305-direct-shooting-result.json),
-[raw worksheet/logs/states/audit](docs/adr/experiments/0305-direct-shooting-evidence.zip).
-46 artificial checks and independent saved-only audit PASS:13kernel pins,
-all116 endpoint words/norms/scores,348counts and mass error<=2.52204e-08kg.
-This audits arithmetic/accounting; no independent dynamics/tighter replay/safety.
-Next: investigate actual shooting residual/continuation, rather than metadata
-qualification. No automatic retry of this pilot; future runs need an explicit
-recorded compute scope, not necessarily a new user permission for routine choices.
+## Measured progress and stopping condition
+94 complete physical objectives,282/282 arcs,218.958414s external wall.
+SciPy stopped byxtol atnfev22/njev12, status3/success=true; no limit/timeout.
+Returnedpoint81:115634569.638731m/5013.442148330m/s,600.594786kg.
+Startingpoint108:176075240.389287m/5795.202523977m/s.
+BestweightedFDprobe62:118653882.598297m/5002.904955569m/s; separate observation.
+Neither meets1000m/0.01m/s; solver success is not physical closure.
+Reason beyond xtol remains undiagnosed; no infeasibility or accuracy proof.
+[Result](docs/adr/experiments/0306-returned-point-continuation-result.json),
+[raw worksheet/logs/states/audit](docs/adr/experiments/0306-returned-point-continuation-evidence.zip).
 
-## Preserved boundaries
-Repository runtime/tests/CI/dependencies unchanged; src/tests+worksheet Ruff and
-strict OpenSpec pass. Portable/live pytest not repeated for archived evidence.
-Legacy and previous evidence unchanged. F18 tasks remain incomplete historical
-qualification; its quota proofs no longer block separately scoped exploration.
-R1/R2 remain ideal-transfer evidence only. Strict M3/F0 qualification, independent
-physical error bounds, admissible mission commands and safety remain open.
+## Verification and next boundary
+46+2+7 artificial checks and independent saved-only audit PASS:13kernel pins,
+all94 endpoint words/norms/scores,282counts and mass error<=2.52204e-08kg.
+The audit checks arithmetic/accounting; no independent dynamics/tighter replay.
+Next useful question: why parameter steps shrink while residual remains large;
+simply raising max_nfev did not prevent the observed xtol stop. No extra run yet.
+Repository runtime/tests/CI/deps unchanged; src/tests+worksheet Ruff/strict pass.
+Portable/live pytest not repeated for archived evidence. Previous artifacts and
+moon_to_mars.py unchanged. F18 and strict M3/physical qualification/safety open.
 Automation ariadna-m3 PAUSED;5min configuration preserved. No M4–M6/ML/UI work.
-Dev only; no main/remotes/history change. Measured base4a05aa886e7275de0cd11fb8608780f20e3375d6.
+Dev only; main/remotes/history unchanged. Measured based1682903c51d3f9320d215af69a681325f014595.

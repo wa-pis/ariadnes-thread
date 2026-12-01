@@ -1,0 +1,137 @@
+{
+  "actual_objective_calls": 94,
+  "artificial_checks": {
+    "exact_seed_and_first_objective": 2,
+    "independent_auditor_adapter": 7,
+    "reused_chart_optimizer": 46
+  },
+  "audit_status": "passed-saved-evidence-only",
+  "base_revision": "d1682903c51d3f9320d215af69a681325f014595",
+  "best_measured_trial": {
+    "controls": [
+      -0.35680209359257253,
+      0.720577662833694,
+      4572.425462814101,
+      -2.492938742552909,
+      -0.2704853808069357,
+      1603.7539112873924
+    ],
+    "final_mass_kg": 600.4555017715029,
+    "index": 62,
+    "position_error_m": 118653882.59829676,
+    "score": 514168.57527487923,
+    "velocity_error_m_s": 5002.9049555688025
+  },
+  "best_scope": "Complete measured finite-difference probe; distinct from optimizer-returned command.",
+  "continuation": {
+    "initial_parameters": [
+      -0.3577040614655806,
+      0.7184981573030937,
+      0.8663746060520802,
+      -2.4840484943227032,
+      -0.10962520954842486,
+      0.7933647024682411
+    ],
+    "previous_archive_sha256": "e96e702c18c96e5820c6e461199c7d690621c9e560cc4a0bd03a1650506d811d",
+    "previous_best_probe_used": false,
+    "previous_result_sha256": "1bfc51535d265e95a249d53d42574bd3ca55a4284722e683bebf8a73f7d31bff",
+    "previous_trial_index": 108
+  },
+  "continuous_safety_verified": false,
+  "evidence_archive": {
+    "bytes": 62321,
+    "path": "docs/adr/experiments/0306-returned-point-continuation-evidence.zip",
+    "sha256": "8aa1def3091ad5bf5fc6ab0cb9837a46c5ba33c7d942c996868e26f51e9d4f1f"
+  },
+  "external_wall_s": 218.95841420799843,
+  "first_error": null,
+  "initial": {
+    "controls": [
+      -0.3577040614655806,
+      0.7184981573030937,
+      4549.912420689465,
+      -2.4840484943227032,
+      -0.10962520954842486,
+      1185.0445373579607
+    ],
+    "final_mass_kg": 700.4380909470993,
+    "index": 0,
+    "position_error_m": 176075240.38928667,
+    "score": 605678.3083594705,
+    "velocity_error_m_s": 5795.202523976575
+  },
+  "initial_replay": {
+    "mass_difference_kg": 0.0,
+    "position_difference_m": 0.0,
+    "velocity_difference_m_s": 0.0
+  },
+  "limits": {
+    "external_watchdog_s": 2460,
+    "log_metadata_byte_quota": null,
+    "max_nfev": 100,
+    "objective_calls": 700,
+    "physical_wall_s": 2400
+  },
+  "maximum_mass_error_kg": 2.5220337444628146e-08,
+  "native_arcs": {
+    "attempted_arcs_known": 282,
+    "completed_arcs_known": 282,
+    "unknown_trial_indices": []
+  },
+  "numerical_accuracy_validated": false,
+  "optimizer": {
+    "message": "`xtol` termination condition is satisfied.",
+    "nfev": 22,
+    "njev": 12,
+    "parameters": [
+      -0.3568022646277314,
+      0.7205356965458228,
+      0.9329368093808965,
+      -2.4929387583201152,
+      -0.27048562095409806,
+      0.7403336980659312
+    ],
+    "status": 3,
+    "success": true
+  },
+  "optimizer_returned_trial": {
+    "controls": [
+      -0.3568022646277314,
+      0.7205356965458228,
+      4571.978662477873,
+      -2.4929387583201152,
+      -0.27048562095409806,
+      1603.5860516798643
+    ],
+    "final_mass_kg": 600.5947859206228,
+    "index": 81,
+    "position_error_m": 115634569.63873115,
+    "score": 514506.924581222,
+    "velocity_error_m_s": 5013.442148329756
+  },
+  "orientation": "J2000",
+  "origin": "SSB",
+  "position_reduction_factor_returned": 1.5226868655228796,
+  "process": {
+    "exit_code": 1,
+    "external_watchdog_s": 2460,
+    "pid": 18825,
+    "timeout": false,
+    "wall_s": 218.95841420799843
+  },
+  "regression_policy": "Repository runtime/tests/CI/dependencies unchanged; portable/live pytest not repeated for archived experiment; full src/tests and worksheets Ruff pass.",
+  "schema": "ariadna-0306-continuation-result-v1",
+  "scientific_closure": false,
+  "scope": "One fixed-model continuation from prior optimizer-returned108; independent saved arithmetic only.",
+  "shared_wall_s": 218.82979612499912,
+  "status": "completed-without-target-closure",
+  "storage_observed": {
+    "retained_source_data_log_bytes": 237073,
+    "stderr_bytes": 239,
+    "stdout_bytes": 4859
+  },
+  "time_scale": "TDB seconds since J2000",
+  "trial_median_wall_s": 2.310302124998998,
+  "units": "SI",
+  "velocity_reduction_factor_returned": 1.1559328606010275
+}
