@@ -1,3 +1,16 @@
+## Fixed directional response (2026-12-02)
+
+[ADR0308](../../../docs/adr/0308-check-a-fixed-directional-response.md) freezes
+x0=ADR0306 returned81, p=trial88−x0, and six ordered objectives: x0, exact88,
+x0−p, x0+p/4, x0−p/4, x0. Compare measured symmetric responses with J81 times
+the actual rounded spans at both scales, plus one-sided and even remainders.
+Keep every physical input/profile/tolerance and optimizer setting unchanged;
+no optimizer is called. Existing10m/0.0001m/s/1e-6kg replay gates apply to81/88
+and the final baseline. Six calls/18 arcs, shared120s/external180s; independent
+saved audit60s. First failure stops without retry or extra scale. Artificial
+qualification and frozen source/coordinate/resource admission precede E6.
+This design does not prove a derivative, accuracy, minimum, feasibility or safety.
+
 ## Saved xtol diagnosis (2026-12-01)
 
 [ADR0307](../../../docs/adr/0307-diagnose-saved-xtol-stop.md) analyzes only the

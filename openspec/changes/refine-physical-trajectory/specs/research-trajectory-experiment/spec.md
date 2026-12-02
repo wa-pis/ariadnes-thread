@@ -36,6 +36,13 @@ SHALL NOT supply production, F18, strict-M3, numerical-accuracy or safety admiss
 - **AND** compute only saved step/residual/bound/linear-prediction diagnostics within60s analyzer time, recording the exceeded and removed1800s administrative preparation estimate, with artificial affine/rejected-step checks and independent review, zero SPICE/integration/optimization/new objective calls or changed tolerances
 - **AND** distinguish observed displacements from unavailable raw solver steps/trust radii and preserve model/accuracy/safety limitations in the result
 
+#### Scenario: Check one fixed direction without retuning the optimizer
+
+- **WHEN** ADR0308 preparation authenticates saved81/88 and qualifies its manufactured arithmetic/failure/limit cases
+- **THEN** freeze six ordered parameter rows x0, exact88, x0−p, x0+p/4, x0−p/4, x0 with p=88−81; keep model/13 kernels/states/vehicle/profiles/tolerances unchanged and reject invalid/collapsed rounded spans without clipping
+- **AND** one separately admitted episode SHALL use at most6 objectives/18 attempted arcs, shared120s/external180s limits, the unchanged10m/0.0001m/s/1e-6kg replay gates for81/88 and the final baseline, full evidence and first-failure stopping without optimization, retry or extra scales
+- **AND** compare measured symmetric responses against J81 times actual saved spans, retaining one-sided/even remainders and an independent60s saved arithmetic audit; arithmetic readback tolerance1e-7 absolute plus1e-12 relative SHALL NOT relax physical gates or establish a true derivative, dynamics accuracy, feasibility or safety
+
 ### Requirement: Keep split-Time enclosures conditional on the conversion basis
 
 Split-Time readback preparation SHALL follow ADR0257's conditional adjacent-

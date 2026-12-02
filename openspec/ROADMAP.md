@@ -1,4 +1,13 @@
-Current priority (2026-12-01): [ADR0307](../docs/adr/0307-diagnose-saved-xtol-stop.md)
+Current priority (2026-12-02): [ADR0308](../docs/adr/0308-check-a-fixed-directional-response.md)
+selects six fixed directional probes around saved81 using the observed81→88
+direction and symmetric scales1/1⁄4, with baseline controls and an independent
+saved arithmetic audit. Design only: no physical/artificial execution yet.
+Next E5 qualifies the minimal existing-path worksheet and auditor on manufactured
+data; E6 only after that qualification and frozen identities/resource admission.
+6 objectives/18 arcs, shared120s/external180s, audit60s; scientific inputs and
+all tolerances remain fixed. Automation ACTIVE. Prior statuses below historical.
+
+Historical priority (2026-12-01): [ADR0307](../docs/adr/0307-diagnose-saved-xtol-stop.md)
 completes one offline diagnosis of the saved ADR0306 xtol stop. Seven artificial
 checks and independent Decimal audit pass:12 Jacobian batches/22 other calls,
 94 total and21 observed displacements. In all six tail trials the ordinary

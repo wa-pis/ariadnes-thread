@@ -26,10 +26,14 @@ Initial1800s preparation estimate exceeded, removed before execution; original
 and amended contracts retained. No claim that preparation met its estimate.
 [Result](docs/adr/experiments/0307-saved-xtol-diagnosis-result.json),
 [evidence](docs/adr/experiments/0307-saved-xtol-diagnosis-evidence.zip).
-Next: minimal local directional/FD accuracy check contract and artificial checks;
-no blind budget increase, tolerance relaxation or new physical run in ADR0307.
+[ADR0308](docs/adr/0308-check-a-fixed-directional-response.md): design fixed
+six probes x0, exact88, x0−p, x0+p/4, x0−p/4, x0 with p=88−81.
+Next E5: qualify minimal existing-path worksheet and independent saved auditor
+on artificial data; E6 not yet executed. Six calls/18 arcs,120s shared/180s
+external, audit60s; actual rounded spans and unchanged replay/science gates.
+No optimizer, native/SPICE or artificial execution in this design stage.
 Runtime/tests/CI/deps unchanged; Ruff/strict pass, fullpytest not repeated.
 Previous evidence and moon_to_mars.py unchanged. F18/strictM3, independent
 dynamics, physical accuracy and mission safety remain open.
 Automation ariadna-m3 ACTIVE every5min; pause for actual user decision/action.
-Dev only; main/remotes/history unchanged. Offline measured base bec064f.
+Dev only; main/remotes/history unchanged. Saved diagnosis base bec064f; design base d51d7c2.

@@ -365,3 +365,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0306 — Continue from the optimizer-returned command point](0306-continue-returned-command-point.md) — fixed-model continuation complete; xtol stop before budget, target not closed; saved audit passes.
 
 - [0307 — Diagnose the saved xtol stop offline](0307-diagnose-saved-xtol-stop.md) — saved xtol/source diagnosis and independent arithmetic audit pass; no new propagation or target closure.
+
+- [0308 — Check a fixed directional response](0308-check-a-fixed-directional-response.md) — six-probe/two-scale fixed-model design; implementation and execution pending.
