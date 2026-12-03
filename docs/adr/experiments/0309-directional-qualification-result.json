@@ -1,0 +1,45 @@
+{
+  "bytes": 45106,
+  "members": 36,
+  "new_physical_objective_calls": 0,
+  "path": "0309-directional-qualification-evidence.zip",
+  "plan_sha256": "26ebe807dffd5ce73bb4d5be7d3f6b6e2e63bec1e3f9aa66d5c4e75475a7dd6e",
+  "propagations": 0,
+  "qualification": [
+    {
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.08823349999875063,
+      "script": "check_artificial.py",
+      "sources_unchanged": true
+    },
+    {
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.1364067079994129,
+      "script": "check_audit.py",
+      "sources_unchanged": true
+    },
+    {
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.09018149999974412,
+      "script": "check_native_adapter.py",
+      "sources_unchanged": true
+    }
+  ],
+  "scientific_closure": false,
+  "sha256": "d5a1f2a0e6fbdb3b4decec20f9f8c6e92627442fb3b3631e867e76f9beab7b23",
+  "source_pins": {
+    "audit.py": "7ae33fadd7643f6ff2880bef7b7cccbbf398a7e16e123b292e5b01f89b2c66ad",
+    "check_artificial.py": "ef4d8b2c573597447d1bf33e018c56848877db1ac673973e8a8f07331699338f",
+    "check_audit.py": "964cdccc9b94d9482741dcf1779f318b43c87fbb43e33929eab1e1dc5b13f665",
+    "check_native_adapter.py": "52381f9c38196aeff76997fc7600bcf243150de47df510db9ba6aa83169f87c3",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "probe.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "watch.py": "d3ae6f8882205a27c3110c48d21b7d7b0c9c4ab1aaa8615efcde7a9ba225aad0"
+  },
+  "spice_queries": 0,
+  "tests_passed": 37
+}

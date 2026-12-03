@@ -1,4 +1,13 @@
-Current priority (2026-12-02): [ADR0308](../docs/adr/0308-check-a-fixed-directional-response.md)
+Current priority (2026-12-03): [ADR0309](../docs/adr/0309-qualify-directional-worksheet.md)
+completes E5 artificial qualification:16+14+7=37 checks pass, eight source hashes
+and six input rows frozen. Native seam/scenario parity, rounded arithmetic,
+first-error retention and watchdog limits verified on manufactured inputs only.
+No physical objective/SPICE/integration or E6 occurred. Next E6: one6-objective/
+18-arc diagnostic after exact source/input/resource admission,120s shared/180s
+external, separate60s saved audit. Fixed model/13kernels/inputs/tolerances;
+no optimizer, retry or extra scale. Automation ACTIVE. Prior statuses historical.
+
+Historical priority (2026-12-02): [ADR0308](../docs/adr/0308-check-a-fixed-directional-response.md)
 selects six fixed directional probes around saved81 using the observed81→88
 direction and symmetric scales1/1⁄4, with baseline controls and an independent
 saved arithmetic audit. Design only: no physical/artificial execution yet.

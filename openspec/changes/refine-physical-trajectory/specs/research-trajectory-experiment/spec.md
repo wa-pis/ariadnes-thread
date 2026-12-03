@@ -43,6 +43,13 @@ SHALL NOT supply production, F18, strict-M3, numerical-accuracy or safety admiss
 - **AND** one separately admitted episode SHALL use at most6 objectives/18 attempted arcs, shared120s/external180s limits, the unchanged10m/0.0001m/s/1e-6kg replay gates for81/88 and the final baseline, full evidence and first-failure stopping without optimization, retry or extra scales
 - **AND** compare measured symmetric responses against J81 times actual saved spans, retaining one-sided/even remainders and an independent60s saved arithmetic audit; arithmetic readback tolerance1e-7 absolute plus1e-12 relative SHALL NOT relax physical gates or establish a true derivative, dynamics accuracy, feasibility or safety
 
+#### Scenario: Qualify the fixed directional worksheet on manufactured data
+
+- **WHEN** E5 prepares ADR0308's separate research worksheet and independent saved auditor
+- **THEN** affine/quadratic oracles, actual rounded asymmetry, exact zero, invalid inputs, replay/first-error retention, call/arc/deadline guards and tamper refusal SHALL pass before physical execution
+- **AND** fabricated native seams SHALL verify canonical tuple controls and JSON-normalized scenario parity, while a fake process verifies absolute remaining time, cleanup and late receipt refusal without scientific imports or a real native child
+- **AND** source hashes and all six parameter/control rows SHALL be frozen; E5 artificial success SHALL NOT establish derivative accuracy, physical qualification or completion of E6
+
 ### Requirement: Keep split-Time enclosures conditional on the conversion basis
 
 Split-Time readback preparation SHALL follow ADR0257's conditional adjacent-

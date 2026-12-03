@@ -11,6 +11,14 @@ saved audit60s. First failure stops without retry or extra scale. Artificial
 qualification and frozen source/coordinate/resource admission precede E6.
 This design does not prove a derivative, accuracy, minimum, feasibility or safety.
 
+E5 qualified by [ADR0309](../../../docs/adr/0309-qualify-directional-worksheet.md):
+37 artificial checks pass with8 unchanged source pins and six frozen rows.
+Native controls use tuples and scenario comparisons normalize archived JSON;
+actual rounded even offsets use accurate summation. First error survives later
+persistence failures; watchdog applies the remaining absolute deadline and
+rejects late receipt finalization. E6 remains unexecuted; artificial seams and
+saved arithmetic do not verify physical dynamics or the actual watchdog receipt.
+
 ## Saved xtol diagnosis (2026-12-01)
 
 [ADR0307](../../../docs/adr/0307-diagnose-saved-xtol-stop.md) analyzes only the
