@@ -1,3 +1,20 @@
+## Saved column attribution (2026-12-05)
+
+[ADR0311](../../../docs/adr/0311-attribute-saved-prediction-by-column.md) designs
+one saved/source-only report from authenticated0306/0310. Bind exact81/82..87/88
+and6E6 rows, five named source files, context/chart/scales and first-baseline r0.
+Use actual nonzero single-coordinate FD increments and actual rounded spans;
+C_ij=J_ij*q_s,j/(2s), s=1/1⁄4. Retain6x6x2 signed scaled/SI terms, sums and
+scaled-cost contributions, descriptive FD/control deltas and explicit unavailable
+zero-denominator ratios. Zero h refuses; zero q/zero response column stays valid.
+Independent Decimal60 reconstructs exact saved binary64 operands without producer
+imports/helpers. Elementwise arithmetic gate abs(actual−expected)<=1e-7+1e-12*
+abs(expected), scaled-cost readback0.001; no physical tolerance change. Qualify on
+manufactured cases first, then one report and one separate saved audit each under
+external60s including final writes. No source-preparation duration is a science
+gate. No new physical work or optimizer, no inferred bad column/derivative/cause.
+E7 design only; E8 qualification and E9 saved analysis remain pending.
+
 ## Fixed directional response (2026-12-02)
 
 [ADR0308](../../../docs/adr/0308-check-a-fixed-directional-response.md) freezes

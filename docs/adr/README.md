@@ -371,3 +371,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0309 — Qualify the fixed directional worksheet](0309-qualify-directional-worksheet.md) — E5 artificial qualification37PASS; E6 unexecuted.
 
 - [0310 — Measure the fixed directional mismatch](0310-measure-fixed-directional-mismatch.md) — E6 six-probe physical diagnostic and saved audit complete; saved-J response disagrees at both scales, no closure.
+
+- [0311 — Attribute the saved prediction by column](0311-attribute-saved-prediction-by-column.md) — saved/source-only design; six columns and two retained spans, implementation and analysis pending.

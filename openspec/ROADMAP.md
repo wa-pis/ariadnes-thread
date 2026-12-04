@@ -1,4 +1,12 @@
-Current priority (2026-12-04): [ADR0310](../docs/adr/0310-measure-fixed-directional-mismatch.md)
+Current priority (2026-12-05): [ADR0311](../docs/adr/0311-attribute-saved-prediction-by-column.md)
+freezes E7 saved/source-only attribution design:8prior/6E6 rows,6columns,
+2existing spans and5named sources. Qualify a minimal report and independent
+Decimal60 auditor first (E8); one saved-only report/audit each under60s follows
+only after qualification/admission (E9). No analysis or new physical work yet.
+Zero/rounding/context and arithmetic rules explicit; scientific settings unchanged.
+ADR0310's measured directional mismatch remains unexplained. Automation ACTIVE.
+
+Historical priority (2026-12-04): [ADR0310](../docs/adr/0310-measure-fixed-directional-mismatch.md)
 completes E6 once:6 objectives/18 arcs,15.086549s physical/15.245671s external,
 one independent saved audit PASS, replay differences zero, actual cleanup and
 source/resource pins unchanged. Saved-J velocity-response prediction disagrees

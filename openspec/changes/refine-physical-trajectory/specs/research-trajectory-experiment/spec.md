@@ -50,6 +50,14 @@ SHALL NOT supply production, F18, strict-M3, numerical-accuracy or safety admiss
 - **AND** fabricated native seams SHALL verify canonical tuple controls and JSON-normalized scenario parity, while a fake process verifies absolute remaining time, cleanup and late receipt refusal without scientific imports or a real native child
 - **AND** source hashes and all six parameter/control rows SHALL be frozen; E5 artificial success SHALL NOT establish derivative accuracy, physical qualification or completion of E6
 
+#### Scenario: Attribute the retained prediction without new physical work
+
+- **WHEN** ADR0311's authenticated0306/0310 input/member/source/context pins and manufactured worksheet/auditor checks pass
+- **THEN** use only saved81/82..87/88 and6E6 rows to reconstruct six ordered columns from actual finite nonzero FD increments and6x6x2 signed contributions at the two existing actual spans, binding r0 to the first E6 baseline and preserving scaled/SI units and control/chart conventions
+- **AND** zero/ambiguous FD increments or changed identities refuse analysis; valid zero direction/response components contribute exact zero, and undefined descriptive ratios retain null with a reason without flooring, clipping or omitting columns
+- **AND** one saved report and one separate independently reconstructed Decimal60 audit each finish within external60s including final writes; elementwise scaled arithmetic uses abs(actual−expected)<=1e-7+1e-12*abs(expected), cost readback uses0.001, and neither threshold relaxes any physical/scientific/replay gate
+- **AND** retain source hashes/anchors, full signed operands/results/logs/first error and source-path caveats without scientific imports, SPICE, integration, optimization, extra scales or claims of column error, true derivative, causality, feasibility or safety
+
 ### Requirement: Keep split-Time enclosures conditional on the conversion basis
 
 Split-Time readback preparation SHALL follow ADR0257's conditional adjacent-
