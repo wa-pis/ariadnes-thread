@@ -1,5 +1,14 @@
 ## First-burn angular secants (2026-12-05)
 
+E12 completed once in
+[ADR0316](../../../docs/adr/0316-measure-fixed-angular-responses.md):six objectives,
+18 arcs, independent saved Decimal60 audit PASS, exact zero replay differences,
+actual cleanup/timing/source/resource readback pass. H/H4 responses differ;
+preregistered column1 substitution partly improves retained E6 agreement but
+leaves substantial discrepancy. This explanatory reuse establishes neither a
+true derivative nor cause/closure/physical accuracy. No new optimizer/axis/scale
+is selected. Next question must be justified from saved/source evidence first.
+
 E11 qualification is complete in
 [ADR0315](../../../docs/adr/0315-qualify-angular-secant-worksheet.md):49manufactured
 methods PASS,11frozen source hashes and six actual parameter/control rows.

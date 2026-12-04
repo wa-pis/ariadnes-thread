@@ -1,4 +1,13 @@
-Current priority (2026-12-05): [ADR0315](../docs/adr/0315-qualify-angular-secant-worksheet.md)
+Current priority (2026-12-05): [ADR0316](../docs/adr/0316-measure-fixed-angular-responses.md)
+completes E12 once:6 objectives/18 arcs, independent saved audit PASS,
+replayzero and unchanged inputs/resources. H/H4 finite responses differ;
+quarter-column1 hybrid partly improves saved E6 discrepancy, without closure,
+true derivative, cause or physical-accuracy proof. Next: bounded saved/source-only
+interpretation and design of the smallest remaining question; no automatic
+physical repeat, second angle, scale, optimizer or scientific-setting change.
+Automation ACTIVE. E11/E12 complete; F18/strict M3 and mission goal remain open.
+
+Historical qualification priority (2026-12-05): [ADR0315](../docs/adr/0315-qualify-angular-secant-worksheet.md)
 completes E11 manufactured qualification:49methods(12+16+11+10) PASS,
 11source hashes/six actual rows, independent Decimal60 audit, full argv/logs,
 replay-boundary and cleanup/first-error checks. E12 physical work not executed.

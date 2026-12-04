@@ -381,3 +381,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0314 — Compare secants of one first-burn angle](0314-compare-one-angular-secant.md) — E10 six-call axis1 design; E11 qualification/E12 physical diagnostic pending.
 
 - [0315 — Qualify the angular secant worksheet](0315-qualify-angular-secant-worksheet.md) — E11 manufactured qualification; six frozen rows, independent Decimal60 audit, E12 pending.
+
+- [0316 — Measure the fixed angular responses once](0316-measure-fixed-angular-responses.md) — E12 six-row comparison and independent saved audit complete; hybrid partly improves agreement, mission closure unmet.

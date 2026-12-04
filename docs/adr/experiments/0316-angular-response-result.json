@@ -1,0 +1,88 @@
+{
+  "actual_attempted_arcs": 18,
+  "actual_completed_arcs": 18,
+  "actual_objectives": 6,
+  "admission": {
+    "kernels": 13,
+    "plan_sha256": "b8cbb6e7ad12861c23879cc6ee7ceeaff0fb80c6f65465c417e98901d62d46ac",
+    "qualified_source_dependencies": 12,
+    "resources": 15,
+    "versions": {
+      "numpy": "1.26.4",
+      "python": "3.12.14",
+      "scipy": "1.17.1",
+      "space-nav": "0.2.0",
+      "spiceypy": "8.2.0",
+      "tudatpy": "1.0.0"
+    }
+  },
+  "base_revision": "cd77e7e67a152abca7285ad588915de27260a887",
+  "baseline": {
+    "final_mass_kg": 600.5947859206228,
+    "position_error_m": 115634569.63873115,
+    "velocity_error_m_s": 5013.442148329756
+  },
+  "continuous_safety_verified": false,
+  "evidence_archive": {
+    "bytes": 138219,
+    "members": 47,
+    "path": "docs/adr/experiments/0316-angular-response-evidence.zip",
+    "sha256": "88e9531ba2fa8768cb9a7e5bd8c6f1d372d0abd0c8307d7653c0f946f509f34d"
+  },
+  "external_audit_wall_s": 0.06727170900558122,
+  "external_native_wall_s": 15.613771917000122,
+  "hybrids": [
+    {
+      "new_cost": 29699816.665659845,
+      "new_position_norm_m": 3499.600377084548,
+      "new_velocity_norm_m_s": 0.8689913846382229,
+      "old_cost": -25627705.83646435,
+      "old_position_norm_m": 7782.914203309421,
+      "old_velocity_norm_m_s": 1.1579932068475232,
+      "scale": 1.0
+    },
+    {
+      "new_cost": 29699816.666169792,
+      "new_position_norm_m": 3708.4102646384126,
+      "new_velocity_norm_m_s": 0.8725497836984668,
+      "old_cost": -25627705.836738303,
+      "old_position_norm_m": 7470.939813947851,
+      "old_velocity_norm_m_s": 1.1545351063463856,
+      "scale": 0.25
+    }
+  ],
+  "independent_audit_sha256": "78ed493d9d8a760dee23aab57ef1d7a555221b4e378cf90bd1fdf362d7e49567",
+  "independent_audit_status": "passed-saved-evidence-only",
+  "independent_result_review": "PASS",
+  "new_optimizer_calls": 0,
+  "physical_accuracy_validated": false,
+  "physical_wall_s": 15.420748333002848,
+  "raw_result_sha256": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+  "replays": {
+    "first_vs81": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    },
+    "last_vs81": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    },
+    "last_vs_first": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    },
+    "positive_vs83": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    }
+  },
+  "scientific_closure": false,
+  "scientific_derivative_accuracy_threshold": null,
+  "source_input_resources_unchanged": true,
+  "stage": "E12",
+  "status": "completed-once-comparison-only"
+}
