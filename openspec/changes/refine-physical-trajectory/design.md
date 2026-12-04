@@ -16,8 +16,20 @@ E5 qualified by [ADR0309](../../../docs/adr/0309-qualify-directional-worksheet.m
 Native controls use tuples and scenario comparisons normalize archived JSON;
 actual rounded even offsets use accurate summation. First error survives later
 persistence failures; watchdog applies the remaining absolute deadline and
-rejects late receipt finalization. E6 remains unexecuted; artificial seams and
+rejects late receipt finalization. At E5 completion E6 was unexecuted; artificial seams and
 saved arithmetic do not verify physical dynamics or the actual watchdog receipt.
+
+E6 executed once in [ADR0310](../../../docs/adr/0310-measure-fixed-directional-mismatch.md):
+6 objectives/18 arcs complete in15.086549s shared/15.245671s external; the one
+independent saved audit passes under60s. Actual receipt/cleanup and all source/
+resource pins checked separately. Baseline/81/88 replay differences are zero.
+At scales1/1⁄4, normalized velocity-response discrepancy is1.157993/1.154535m/s,
+38.9968%/38.8803% of the saved-J predicted response norm. Measured finite cost
+slopes are positive while saved-J predictions are negative. This diagnoses a
+poor prediction in this direction; cause, true derivative, accuracy and closure
+remain unproved. Next is a bounded saved/source-only column/perturbation
+attribution design; no new physics, scales, optimizer or tolerance change.
+
 
 ## Saved xtol diagnosis (2026-12-01)
 

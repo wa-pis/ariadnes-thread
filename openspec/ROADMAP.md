@@ -1,4 +1,13 @@
-Current priority (2026-12-03): [ADR0309](../docs/adr/0309-qualify-directional-worksheet.md)
+Current priority (2026-12-04): [ADR0310](../docs/adr/0310-measure-fixed-directional-mismatch.md)
+completes E6 once:6 objectives/18 arcs,15.086549s physical/15.245671s external,
+one independent saved audit PASS, replay differences zero, actual cleanup and
+source/resource pins unchanged. Saved-J velocity-response prediction disagrees
+with both symmetric scales by about39% of its predicted response norm; cost-slope
+signs oppose. Cause/true derivative/accuracy/closure remain unproved. Next: bounded
+saved/source-only attribution of J81 columns and perturbation/chart conventions;
+no extra physical probes, optimizer or changed settings. Automation ACTIVE.
+
+Historical priority (2026-12-03): [ADR0309](../docs/adr/0309-qualify-directional-worksheet.md)
 completes E5 artificial qualification:16+14+7=37 checks pass, eight source hashes
 and six input rows frozen. Native seam/scenario parity, rounded arithmetic,
 first-error retention and watchdog limits verified on manufactured inputs only.

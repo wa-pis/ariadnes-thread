@@ -369,3 +369,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0308 — Check a fixed directional response](0308-check-a-fixed-directional-response.md) — six-probe/two-scale fixed-model design; implementation and execution pending.
 
 - [0309 — Qualify the fixed directional worksheet](0309-qualify-directional-worksheet.md) — E5 artificial qualification37PASS; E6 unexecuted.
+
+- [0310 — Measure the fixed directional mismatch](0310-measure-fixed-directional-mismatch.md) — E6 six-probe physical diagnostic and saved audit complete; saved-J response disagrees at both scales, no closure.

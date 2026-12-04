@@ -1,0 +1,122 @@
+{
+  "attempted_arcs": 18,
+  "audit_process": {
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-I",
+      "-B",
+      "/private/tmp/ariadna-0310-direction-real/audit.py",
+      "/private/tmp/ariadna-0310-direction-real/prior.json",
+      "/private/tmp/ariadna-0310-direction-real/episode/result.json",
+      "/private/tmp/ariadna-0310-direction-real/audit.json"
+    ],
+    "exit_code": 0,
+    "external_timeout_s": 60,
+    "external_wall_s": 0.04778920800163178,
+    "first_error": null,
+    "timeout": false,
+    "utc": "2026-12-04T00:44:01.944298+00:00"
+  },
+  "base_revision": "ceb4792306cac0b2c2c0e8d528258d7da859f401",
+  "completed_arcs": 18,
+  "continuous_safety_verified": false,
+  "evidence_archive": {
+    "bytes": 60238,
+    "members": 27,
+    "path": "docs/adr/experiments/0310-directional-response-evidence.zip",
+    "sha256": "d635651ee634ad3a0d2ee80f9a3dd8dbfd02faf78bf05266d5044d340a490e88"
+  },
+  "independent_saved_audit": "passed-saved-evidence-only",
+  "maximum_mass_error_kg": 1.2088008808713066e-08,
+  "maximum_scaled_arithmetic_difference": 2.259064619271467e-11,
+  "objective_calls": 6,
+  "optimizer_calls": 0,
+  "physical_accuracy_validated": false,
+  "physical_retries": 0,
+  "physical_wall_s": 15.086549042003753,
+  "process": {
+    "exit_code": 0,
+    "external_watchdog_s": 180,
+    "first_error": null,
+    "pid": 25816,
+    "timeout": false,
+    "wall_s": 15.245671167002001
+  },
+  "raw_result_sha256": "042885db32ac63aab07edfe3f26fda26e62953dd2ed5528e146a36ed7482f861",
+  "replays": {
+    "first_vs81": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    },
+    "last_vs81": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    },
+    "last_vs_first": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    },
+    "positive_vs88": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    }
+  },
+  "saved_observations": {
+    "audit_status": "passed-saved-evidence-only",
+    "baseline_endpoint_hex_and_mass_bitwise_equal": true,
+    "baseline_scaled_cost": 132358687721.01363,
+    "cross_scale_normalized_response_difference_position_m": 793.0100302645974,
+    "cross_scale_normalized_response_difference_velocity_m_s": 0.00419596810069081,
+    "pairs": [
+      {
+        "negative_cost_delta": -5303207.005447388,
+        "normalized_discrepancy_si": [
+          -1832.9704446003916,
+          -416.71595345405876,
+          -7552.504264112258,
+          0.09181553229520346,
+          -1.1060626086630239,
+          0.33036900709949435
+        ],
+        "normalized_position_discrepancy_m": 7782.914203309421,
+        "normalized_velocity_discrepancy_m_s": 1.1579932068475232,
+        "observed_central_cost_slope": 6692781.793106079,
+        "position_discrepancy_over_predicted_norm": 0.005786276753342386,
+        "positive_cost_delta": 8082356.5807647705,
+        "predicted_directional_cost_slope": -25627705.83646435,
+        "scale": 1.0,
+        "velocity_discrepancy_over_predicted_norm": 0.38996760906124794
+      },
+      {
+        "negative_cost_delta": -1583022.7012023926,
+        "normalized_discrepancy_si": [
+          -1614.2333787778398,
+          298.29981544924067,
+          -7288.361237107665,
+          0.09285753004223182,
+          -1.103221183183245,
+          0.32746268776225007
+        ],
+        "normalized_position_discrepancy_m": 7470.939813947851,
+        "normalized_velocity_discrepancy_m_s": 1.1545351063463856,
+        "observed_central_cost_slope": 6684746.604705811,
+        "position_discrepancy_over_predicted_norm": 0.005554336619957747,
+        "positive_cost_delta": 1759350.6011505127,
+        "predicted_directional_cost_slope": -25627705.836738303,
+        "scale": 0.25,
+        "velocity_discrepancy_over_predicted_norm": 0.3888030536824452
+      }
+    ],
+    "physical_accuracy_validated": false,
+    "raw_result_sha256": "042885db32ac63aab07edfe3f26fda26e62953dd2ed5528e146a36ed7482f861",
+    "scientific_closure": false,
+    "scope": "Saved operand summaries after independent Decimal60 audit; not another scientific experiment or error bound."
+  },
+  "scientific_closure": false,
+  "source_resource_and_cleanup_receipt": "postrun.json inside archive",
+  "status": "completed-directional-diagnostic-only"
+}
