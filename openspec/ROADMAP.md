@@ -1,4 +1,13 @@
-Current priority (2026-12-05): [ADR0316](../docs/adr/0316-measure-fixed-angular-responses.md)
+Current priority (2026-12-05): [ADR0317](../docs/adr/0317-separate-response-and-numerical-profile.md)
+completes E13 saved/source review and a concrete proposed numerical-profile study.
+An exact quadratic cannot explain the saved centered-span contrast; rounding/
+dynamics/integration effects remain unseparated. Skip a redundant new worksheet.
+Proposed same-six-command existing tighter bundle requires explicit user approval:
+E14 qualification and E15 execution BLOCKED on that reserved setting choice.
+No new diagnostic arithmetic/physics; model/goal/nominal settings unchanged.
+Automation PAUSED for the decision. E12 remains complete; mission goal unmet.
+
+Historical result priority (2026-12-05): [ADR0316](../docs/adr/0316-measure-fixed-angular-responses.md)
 completes E12 once:6 objectives/18 arcs, independent saved audit PASS,
 replayzero and unchanged inputs/resources. H/H4 finite responses differ;
 quarter-column1 hybrid partly improves saved E6 discrepancy, without closure,

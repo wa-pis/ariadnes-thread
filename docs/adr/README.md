@@ -383,3 +383,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0315 — Qualify the angular secant worksheet](0315-qualify-angular-secant-worksheet.md) — E11 manufactured qualification; six frozen rows, independent Decimal60 audit, E12 pending.
 
 - [0316 — Measure the fixed angular responses once](0316-measure-fixed-angular-responses.md) — E12 six-row comparison and independent saved audit complete; hybrid partly improves agreement, mission closure unmet.
+
+- [0317 — Separate response shape from numerical-profile sensitivity](0317-separate-response-and-numerical-profile.md) — saved algebra/source conclusion; proposed existing tighter-profile comparison awaits user decision, automation paused.

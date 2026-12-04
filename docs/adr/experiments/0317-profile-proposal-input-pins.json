@@ -1,0 +1,77 @@
+{
+  "archive": {
+    "members": {
+      "admission.json": "8ee9e533697544c7964770a6b2b4bd1f4499ff03e17c310073ab423566b368aa",
+      "audit.json": "78ed493d9d8a760dee23aab57ef1d7a555221b4e378cf90bd1fdf362d7e49567",
+      "episode/result.json": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+      "frozen-inputs.json": "0d8ccb5b4205c80bf4534e33925ac288efb4c64635ae489d8fb11c9f14136bd3",
+      "independent-result-review.json": "6164a0fdc5d06351d34a6d8bd4ee2fd3ed89cc697b1d21adb233d5c0c99bf8f5",
+      "postrun.json": "f863db16d4e228c9ab2cdf78f575abc00427cbeecf3ac1c61d2680b7ec588332",
+      "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88"
+    },
+    "name": "0316-angular-response-evidence.zip",
+    "sha256": "88e9531ba2fa8768cb9a7e5bd8c6f1d372d0abd0c8307d7653c0f946f509f34d"
+  },
+  "artificial_execution": 0,
+  "base_revision": "31c41c008bceaec0b318ddde7b118582cc384518",
+  "future_limits": {
+    "attempted_arcs": 18,
+    "audit_wall_s": 60,
+    "external_watchdog_s": 180,
+    "objective_calls": 6,
+    "physical_wall_s": 120
+  },
+  "future_nominal_comparison": "exact retained0316 rows; no repeat",
+  "new_diagnostic_arithmetic": 0,
+  "physical_objectives": 0,
+  "physical_resource_reads": 0,
+  "propagations": 0,
+  "proposed_profile": "existing tighter bundle; user decision required",
+  "saved_algebra_conclusion": "Exact common quadratic has span-independent centered secant at symmetric offsets; stored nonzero contrast does not satisfy this identity. Stored/arithmetic rounding and numeric-profile effects are not bounded.",
+  "saved_full_and_quarter_offsets": [
+    {
+      "factor": 1.0,
+      "q": 0.00014410713930912422,
+      "q_hex": "0x1.2e36ee6a1c000p-13",
+      "u": 7.205356965456211e-05,
+      "u_hex": "0x1.2e36ee6a1c000p-14",
+      "v": -7.205356965456211e-05,
+      "v_hex": "-0x1.2e36ee6a1c000p-14"
+    },
+    {
+      "factor": 0.25,
+      "q": 3.602678482717003e-05,
+      "q_hex": "0x1.2e36ee6a18000p-15",
+      "u": 1.8013392413585017e-05,
+      "u_hex": "0x1.2e36ee6a18000p-16",
+      "v": -1.8013392413585017e-05,
+      "v_hex": "-0x1.2e36ee6a18000p-16"
+    }
+  ],
+  "saved_nonzero_scale_contrast": [
+    14422.845344305038,
+    48028.61630374193,
+    -67942.66731627285,
+    844574.7736498564,
+    -786138.545512721,
+    -494831.9981972277
+  ],
+  "saved_units": {
+    "hybrid_cost_baseline": "first new baseline; not necessarily archived81 words",
+    "hybrid_response_normalization": "2s; s is the dimensionless E6 scale",
+    "position_secant": "m/rad",
+    "remainder_position": "m",
+    "remainder_velocity": "m/s",
+    "response_position": "m",
+    "response_velocity": "m/s",
+    "scaled_residual": "position/1000m; velocity/0.01m/s",
+    "velocity_secant": "(m/s)/rad"
+  },
+  "scientific_imports": 0,
+  "source_pins": {
+    "src/space_nav/research_propagation.py": "94c315cd9d3a5b56bb404fb4a978401b10a0e75408b29ddfdb0b9f1fca95c527",
+    "src/space_nav/trajectory.py": "029bd5f0d10802143aa87a75827f8cce4b97a1ff36c9da7fc479ad3e6d0f0790"
+  },
+  "spice_queries": 0,
+  "status": "design-input-identity-only"
+}

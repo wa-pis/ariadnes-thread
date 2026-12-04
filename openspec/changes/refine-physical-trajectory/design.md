@@ -1,3 +1,23 @@
+## Angular numerical-profile proposal (2026-12-05)
+
+[ADR0317](../../../docs/adr/0317-separate-response-and-numerical-profile.md)
+records the saved algebra/source conclusion: actual symmetric spans have a
+nonzero centered-secant contrast, inconsistent with the exact common-quadratic
+identity, subject to stored/arithmetic rounding. A new quadratic worksheet would
+not resolve the cause and is deferred; no new diagnostic arithmetic was run.
+A proposed next comparison uses the same frozen0316 six commands, existing tighter
+numerical bundle and existing shared engine, with nominal0316 retained unchanged.
+This changes a reserved integration setting: explicit user approval is required
+before E14 qualification or E15 execution; automation is paused for that choice.
+Nominal production/research settings, physics/inputs/closure remain unchanged.
+After approval: qualify minimal engine/auditor adaptation, then at most6objectives/
+18arcs/120s/180s/audit60s. Same-profile tight first/last replay10m/.0001m/s/1e-6kg;
+cross-profile differences are outputs, not nominal-replay failures. Bind the
+complete profile bundle and actual per-arc settings/counters. First tight baseline
+anchors secants; no averaged baseline/mixed-profile hybrid or solver selection.
+Two-profile comparisons reveal sensitivity, not accurate-profile identity,
+convergence, physical error bounds or cause. No new execution in E13.
+
 ## First-burn angular secants (2026-12-05)
 
 E12 completed once in

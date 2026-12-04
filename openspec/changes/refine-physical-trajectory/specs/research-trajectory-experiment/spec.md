@@ -1,5 +1,31 @@
 ## ADDED Requirements
 
+### Requirement: Separate angular response and numerical profile sensitivity
+
+The research workflow SHALL distinguish the saved angular-response identity
+from a proposed numerical-profile sensitivity experiment under ADR0317.
+
+#### Scenario: Preserve the limited saved conclusion and reserve the profile choice
+
+- **WHEN** E13 reviews the already audited0316 symmetric actual spans and nonzero centered-secant contrast
+- **THEN** it SHALL record failure of the necessary exact-common-quadratic identity with stored/arithmetic-rounding caveats, without a new fit, derivative/cause claim, physical execution or redundant quadratic worksheet
+- **AND** diagnostic use of the existing tighter integration bundle SHALL remain proposed until explicit user approval; automation SHALL pause for that reserved numerical-setting decision before E14 or E15
+
+#### Scenario: Qualify the declared profile exception before any execution
+
+- **WHEN** the user explicitly approves the ADR0317 diagnostic profile bundle
+- **THEN** E14 SHALL qualify the minimal existing-engine adapter and independent Decimal60 auditor on manufactured profile/settings/counter/offset/word/unit/baseline/mass/error/time/cleanup cases, freeze exact sources and six rows, retain full logs and review, run applicable checks and commit/push before E15
+- **AND** all initial/target states, epochs, commands, model/resources, solver settings and1000m/0.01m/s mission closure SHALL remain fixed; no nominal-profile replacement or physical qualification follows
+
+#### Scenario: Compare one tighter episode with retained nominal evidence
+
+- **WHEN** explicit profile approval, E14 qualification and fresh exact archive/source/context/Conda/kernel/resource/profile admission all pass
+- **THEN** E15 SHALL execute the six fixed0316 rows once with the complete existing tighter bundle, fresh environments and normally registered1control/3attempted/3completed arcs per row, at most6objectives/18arcs/shared120s/external180s and one60s saved audit, retaining nominal0316 without repeating it
+- **AND** tighter first/last baseline SHALL pass the unchanged same-profile10m/0.0001m/s/1e-6kg repeat gate, while nominal-versus-tighter state/mass/secant differences are descriptive outputs; the first tighter baseline alone anchors signed actual-offset finite responses and all actual per-arc settings SHALL bind to the declared bundle
+- **AND** independent Decimal60 scaled readback before SI SHALL use1e-7+1e-12*abs(expected), retain full first-error/partial-count/argv/log/time/cleanup/source evidence and stop on first failure without retry; no outer observer may kill the cleanup owner, and parent OS finalization is not preemptible
+- **AND** no extra scale/axis, mixed-profile hybrid, optimizer, true derivative, convergence, cause, physical-error bound,99% or safety claim SHALL follow from the two-profile comparison
+
+
 ### Requirement: Compare fixed first-burn angular secants
 
 The research diagnostic SHALL follow ADR0314's single-axis fixed-input contract.
