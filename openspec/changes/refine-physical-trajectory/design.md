@@ -13,7 +13,14 @@ abs(expected), scaled-cost readback0.001; no physical tolerance change. Qualify 
 manufactured cases first, then one report and one separate saved audit each under
 external60s including final writes. No source-preparation duration is a science
 gate. No new physical work or optimizer, no inferred bad column/derivative/cause.
-E7 design only; E8 qualification and E9 saved analysis remain pending.
+E7 design is complete; E8 is qualified by
+[ADR0312](../../../docs/adr/0312-qualify-saved-column-worksheet.md):38manufactured
+checks(16+11+11),9frozen source hashes and separate stdlib Decimal60 auditor.
+Actual binary64 q, signed-zero words and scaled-before-SI arithmetic gates tested;
+optional cancellation ratios omitted while signed columns/sums remain visible.
+Exact source-path notes and full logs retained. E9 real saved analysis remains
+unexecuted, pending fresh archive/member/source/context admission and actual
+report/audit receipts under60s each. No dynamics qualification follows.
 
 ## Fixed directional response (2026-12-02)
 

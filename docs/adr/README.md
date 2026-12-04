@@ -373,3 +373,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0310 — Measure the fixed directional mismatch](0310-measure-fixed-directional-mismatch.md) — E6 six-probe physical diagnostic and saved audit complete; saved-J response disagrees at both scales, no closure.
 
 - [0311 — Attribute the saved prediction by column](0311-attribute-saved-prediction-by-column.md) — saved/source-only design; six columns and two retained spans, implementation and analysis pending.
+
+- [0312 — Qualify the saved column worksheet](0312-qualify-saved-column-worksheet.md) — E8 manufactured qualification38PASS; E9 real saved attribution unexecuted.

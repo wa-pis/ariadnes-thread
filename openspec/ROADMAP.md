@@ -1,4 +1,12 @@
-Current priority (2026-12-05): [ADR0311](../docs/adr/0311-attribute-saved-prediction-by-column.md)
+Current priority (2026-12-05): [ADR0312](../docs/adr/0312-qualify-saved-column-worksheet.md)
+completes E8 manufactured qualification:38checks(16+11+11),9source pins, full
+logs and independent Decimal60 auditor. No E9 real attribution or new physics.
+Next: fresh exact0311 input/source/context admission, then one saved report and
+one separate audit under60s each, with actual receipt/cleanup readback. No E6
+repeat, SPICE, integration, optimizer, new scales or changed tolerances.
+Physical mismatch/cause/closure remain open; automation ACTIVE.
+
+Historical design priority (2026-12-05): [ADR0311](../docs/adr/0311-attribute-saved-prediction-by-column.md)
 freezes E7 saved/source-only attribution design:8prior/6E6 rows,6columns,
 2existing spans and5named sources. Qualify a minimal report and independent
 Decimal60 auditor first (E8); one saved-only report/audit each under60s follows

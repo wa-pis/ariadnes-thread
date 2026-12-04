@@ -1,0 +1,61 @@
+{
+  "base_revision": "17f1cc13e288d534fe8660697d6035e3745460d9",
+  "continuous_safety_verified": false,
+  "evidence_archive": {
+    "bytes": 40796,
+    "members": 22,
+    "path": "docs/adr/experiments/0312-column-qualification-evidence.zip",
+    "sha256": "3a524ab7d2c3889ef238e7ff573628801fbf5224868a46fa1196189c9ed3f18c"
+  },
+  "optimizer_calls": 0,
+  "physical_accuracy_validated": false,
+  "propagations": 0,
+  "qualification": [
+    {
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.12237791599909542,
+      "script": "check_columns.py",
+      "sources_unchanged": true,
+      "timeout": false
+    },
+    {
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.34227537500555627,
+      "script": "check_column_audit.py",
+      "sources_unchanged": true,
+      "timeout": false
+    },
+    {
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.07050304199947277,
+      "script": "check_saved_launch.py",
+      "sources_unchanged": true,
+      "timeout": false
+    }
+  ],
+  "real_saved_attribution_runs": 0,
+  "scientific_closure": false,
+  "scientific_imports": 0,
+  "source_pins": {
+    "audit_columns.py": "549d5404445a095657de8ec89bd4b1ef0d3137de3e94daf3075a5d5651890fc9",
+    "check_column_audit.py": "67b1f77a0109bcba65feba65d2114458de1083dc66ab6631f2c69eb562d4482b",
+    "check_columns.py": "9b2155323e5c74b3e09a726889950fc0d976b2018b830b7b202856110a7f29d2",
+    "check_saved_launch.py": "0052bc435ab845b342ec9379f6561d96ee146f7fbd8bf773a0af7f5bce6d63d0",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "probe.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "report_columns.py": "5dd7272a9592ed01bb4cca0411dea98d4a0928a9ecabc2118bc7efce98c2c5a5",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88"
+  },
+  "spice_queries": 0,
+  "status": "qualified-manufactured-data-only",
+  "test_groups": [
+    16,
+    11,
+    11
+  ],
+  "tests_passed": 38
+}
