@@ -1,5 +1,31 @@
 ## ADDED Requirements
 
+### Requirement: Compare fixed first-burn angular secants
+
+The research diagnostic SHALL follow ADR0314's single-axis fixed-input contract.
+It SHALL distinguish measured finite-response comparisons from derivative
+accuracy, causal diagnosis, held-out validation and command selection.
+
+#### Scenario: Qualify before physical execution
+
+- **WHEN** E11 prepares the axis1 worksheet, existing native adapter and separately written Decimal60 auditor
+- **THEN** affine/quadratic/cubic/cross-coupled/cancelling/zero and rounded-asymmetric cases, invalid words/context/domain/ordering/span, replay/mass failures and6call/18arc/120s/180s/audit60s limits SHALL pass independent or exact-rational manufactured checks, with frozen six-row/control/source words, full logs and first-error/cleanup evidence before E12
+- **AND** qualification SHALL NOT execute SPICE/native work or select a solver Jacobian; runtime/tests/CI/dependency changes additionally require both portable/live make test lanes
+
+#### Scenario: Execute one admitted six-row axis1 comparison
+
+- **WHEN** E11 is qualified and committed/pushed and fresh exact archive/member/source/context/Conda/kernel/resource/model admission passes
+- **THEN** E12 SHALL run exactly81,83,x0-H*e1,x0+(H/4)*e1,x0-(H/4)*e1,81 with H=actual saved83-minus81 in axis1, preserving all other coordinate words, physical inputs/settings and the existing6objective/18attempted-arc/shared120s/external180s limits
+- **AND** first/final baseline replay81, positive full replay83 and final-to-first replay SHALL pass10m/0.0001m/s/1e-6kg; first invalid/incomplete propagation, identity/replay failure or exhausted budget stops without clipping, substitute probes, retry or extra scales
+
+#### Scenario: Audit finite-response comparisons without an accuracy claim
+
+- **WHEN** six fixed rows complete and their replay gates pass
+- **THEN** report one-sided and cross-baseline secants using actual nonzero signed offsets u,v,q=u-v, independent affine-zero remainder E=[u*(rminus-r0)-v*(rplus-r0)]/(u-v), scaled and SI-per-rad units, and a preregistered quarter-secant substitution of only column1 in the two saved E6 directional predictions with other five columns unchanged
+- **AND** one separate Decimal60 saved audit SHALL verify exact binary64 operands/words/context and scaled arithmetic before SI using1e-7+1e-12*abs(expected), scaled-cost0.001, a60s child guard and actual timing/cleanup/pins; optional zero-denominator ratios retain null with reason and zero responses are not omitted
+- **AND** parent OS finalization is not preemptible; an observer SHALL NOT kill the cleanup-owning guard, and improved descriptive hybrid agreement SHALL NOT become derivative accuracy, held-out validation, cause, solver-step choice,1000m/0.01m/s mission closure,99% or safety evidence
+
+
 
 ### Requirement: Separate direct physical exploration from operational qualification
 

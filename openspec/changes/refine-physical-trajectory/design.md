@@ -1,3 +1,25 @@
+## First-burn angular secants (2026-12-05)
+
+[ADR0314](../../../docs/adr/0314-compare-one-angular-secant.md) selects the
+smallest useful next question: axis1 finite-response variation between saved H
+and H/4, other five chart coordinates fixed. Six ordered rows: exact81,exact83,
+x0-H*e1,x0+(H/4)*e1,x0-(H/4)*e1,exact81; H is actual saved83-minus81 in axis1.
+Copy the full positive row exactly; freeze actual rows/words/controls in E11.
+Same6calls/18arcs/shared120s/external180s/audit60s, replay10m/.0001m/s/1e-6kg;
+model/13kernels/epochs/states/vehicle/integration/solver/closure gates unchanged.
+Actual offsets u,v and q=u-v define one-sided and cross-baseline secants. Report
+E=[u*(rminus-r0)-v*(rplus-r0)]/(u-v), which is affine-zero for rounded asymmetric
+offsets without old-J dependence. Keep signed scaled/SI-per-rad metrics and
+contrast×fixedp1 response units, separate position/velocity quantities. Preregister
+quarter-secant substitution of ONLY column1 in both saved E6 spans; five old
+columns stay fixed. E6/E9 informed axis selection, so improved hybrid agreement
+is explanatory reuse, not held-out validation or Jacobian selection.
+No physical derivative-accuracy threshold is invented. Existing arithmetic
+1e-7+1e-12*abs(expected) before SI/cost0.001 and replay gates apply separately.
+Design only(E10): no plan arithmetic/artificial/physical execution. E11 must
+qualify minimal existing-path adaptation and separate Decimal60 audit before E12;
+no automatic second axis, extra scale, optimizer, true derivative/cause/99% claim.
+
 ## Saved column attribution (2026-12-05)
 
 [ADR0311](../../../docs/adr/0311-attribute-saved-prediction-by-column.md) designs

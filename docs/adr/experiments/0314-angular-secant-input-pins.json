@@ -1,0 +1,103 @@
+{
+  "archives": {
+    "0306-returned-point-continuation-evidence.zip": {
+      "members": {
+        "episode/result.json": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6"
+      },
+      "sha256": "8aa1def3091ad5bf5fc6ab0cb9837a46c5ba33c7d942c996868e26f51e9d4f1f"
+    },
+    "0310-directional-response-evidence.zip": {
+      "members": {
+        "admission.json": "dd1de4d83102148be9160e118295a418de90f840fcd5108f0773bbf821fdfc0d",
+        "episode/result.json": "042885db32ac63aab07edfe3f26fda26e62953dd2ed5528e146a36ed7482f861"
+      },
+      "sha256": "d635651ee634ad3a0d2ee80f9a3dd8dbfd02faf78bf05266d5044d340a490e88"
+    },
+    "0313-saved-column-attribution-evidence.zip": {
+      "members": {
+        "audit.json": "948e7dfb1bc729c81b680e24d96ce108cad972c5662894ed265663d4e38eccc5",
+        "report.json": "31aeabc2bdb7837f1716fd3a37229414f8f757d435f569de3aaf93d66a01c9c7"
+      },
+      "sha256": "4effabff5012cce6639aa9accd3aa743295dc2a2f642c58a1f94c8bd68c5754c"
+    }
+  },
+  "artificial_execution": 0,
+  "base_revision": "007f0f58c07f39a065cb5949e129c7cf74763f7d",
+  "base_trial": 81,
+  "derivative_threshold_reason": "comparison-only diagnostic without an independently established derivative uncertainty bound",
+  "direction_trial": 88,
+  "frozen_future_order": [
+    "exact81",
+    "exact83",
+    "x0-H*e1",
+    "x0+(H/4)*e1",
+    "x0-(H/4)*e1",
+    "exact81"
+  ],
+  "future_limits": {
+    "attempted_arcs": 18,
+    "audit_wall_s": 60,
+    "external_watchdog_s": 180,
+    "objective_calls": 6,
+    "physical_wall_s": 120
+  },
+  "named_source_pins": {
+    "_differentiable_functions.py": {
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py",
+      "sha256": "a2bd7ec5b4c1781e02052fbb23220cbfdd5094fae28cb230fc653c03198546e0"
+    },
+    "_lsq/least_squares.py": {
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/least_squares.py",
+      "sha256": "edb25eca998c20b9cc10b3b22faf9b0861f9be5251209481b739f56d857b1b7c"
+    },
+    "_numdiff.py": {
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_numdiff.py",
+      "sha256": "ab92e82d0f93f2c7a35eba0a2800b70cf8015d97ccf094abf556206211beb00b"
+    },
+    "probe.py": {
+      "archive": "0310-directional-response-evidence.zip",
+      "member": "probe.py",
+      "sha256": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94"
+    },
+    "support_explore.py": {
+      "archive": "0310-directional-response-evidence.zip",
+      "member": "support_explore.py",
+      "sha256": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88"
+    }
+  },
+  "new_physical_objectives": 0,
+  "optimizer_calls": 0,
+  "physical_source_and_resource_authority": {
+    "archive": "0310-directional-response-evidence.zip",
+    "future_fresh_file_resource_and_runtime_admission_required": true,
+    "member": "admission.json",
+    "resource_count": 15,
+    "resource_field": "resources",
+    "resource_files_read_or_rehashed_during_design": false,
+    "source_field": "physical_source_pins"
+  },
+  "plan_arithmetic_executed": false,
+  "positive_full_trial": 83,
+  "propagations": 0,
+  "same_input_replay_gates": {
+    "mass_kg": 1e-06,
+    "position_m": 10,
+    "velocity_m_s": 0.0001
+  },
+  "saved_actual_h": 7.205356965456211e-05,
+  "saved_actual_h_hex": "0x1.2e36ee6a1c000p-14",
+  "scale_factors": [
+    1,
+    0.25
+  ],
+  "scaled_arithmetic_readback": {
+    "absolute": 1e-07,
+    "cost_absolute": 0.001,
+    "relative": 1e-12
+  },
+  "scientific_derivative_accuracy_threshold": null,
+  "scientific_imports": 0,
+  "selected_axis": 1,
+  "spice_queries": 0,
+  "status": "design-input-identity-only"
+}

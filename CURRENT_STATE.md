@@ -3,32 +3,33 @@
 Updated: 2026-12-05 (Europe/Samara). Keep under60lines.
 
 ## Current result
-[ADR0313](docs/adr/0313-read-back-saved-column-contributions.md): E9 complete once.
-One saved6column/2span report and independent Decimal60 saved audit PASS;
-observed0.065782s/0.061542s, qualified child60s guards, actual groups absent and
-9sources/inputs unchanged. First-burn angular columns dominate/partly oppose;
-actual h/x0~1e-4, |h/p|>1. All six scaled cost contributions negative, sum~-25.63M.
-This verifies saved prediction assembly, not erroneous columns/true derivative.
-[Result](docs/adr/experiments/0313-saved-column-attribution-result.json),
-[evidence](docs/adr/experiments/0313-saved-column-attribution-evidence.zip).
+[ADR0314](docs/adr/0314-compare-one-angular-secant.md): E10 design complete.
+Minimal axis1 question, exact81/83 and signed savedH with H/4, six fixed rows;
+unchanged6calls/18arcs/shared120s/external180s/audit60s/replay/scientific gates.
+Independent affine-zero rounded-offset remainder, signed scaled/SI-per-rad
+secants and preregistered quarter-column1 hybrid with five old columns fixed.
+Descriptive comparison only; no derivative-accuracy threshold or method choice.
+No plan arithmetic, artificial execution, SPICE or new physical work in design.
+[Input pins](docs/adr/experiments/0314-angular-secant-input-pins.json).
 
-## Physical result remains unchanged
-ADR0310 E6 complete once,6objectives/18arcs, replay differences zero, saved audit
-PASS. Saved-J velocity prediction discrepancy~39% of its predicted response norm;
-measured cost-slope signs oppose prediction. Cause/accuracy remain unproved.
-Baseline115634569.64m/5013.442148m/s, no1000m/0.01m/s closure. No new physical work.
-Model/inputs/tolerances fixed; exact replay does not bound numerical accuracy.
+## Verified prior observations
+ADR0313 E9 complete once, independent saved audit PASS: six columns/two spans.
+First-burn angular contributions dominate/partly oppose; all h/x0~1e-4, |h/p|>1.
+Selected axis1 is largest predicted cost contributor, not a proven bad column.
+ADR0310 E6 complete once; replayzero, predicted velocityresponse discrepancy~39%,
+measured cost-slope signs oppose prediction. Cause/true derivative remain open.
+Baseline115634569.64m/5013.442148m/s; no1000m/0.01m/s closure or accuracy claim.
 
 ## Next boundary
-Design a minimal bounded fidelity diagnostic for the first-burn angular prediction.
-Record fixed operands, distinguish tested hypotheses, limits and independent checks
-before implementation/qualification or new physical execution. Do not select a
-new step/method or repeat E9/E8/E6 by default; no new optimizer/candidate search.
-Parent cleanup/finalization not preemptible; measured observer never kills guard.
-Admission/prelaunch corrections retained; no real report/audit retry occurred.
-Documentation/manifest/720links/2anchors/history/diff/strict checks PASS.
-Runtime/tests/CI/deps unchanged; full pytest/E5/E6/E8 not repeated. Earlier evidence
-and moon_to_mars.py unchanged. F18/strictM3, independent dynamics, physical
-accuracy and mission safety remain open; no99% claim.
+E11 qualifies minimal adapted worksheet/native seam and separate Decimal60 audit
+with independent/rational manufactured cases, full logs, source and six-row pins,
+Ruff/strict/review, then commit/push. No physical E12 in E11.
+E12 only after E11/fresh archive/context/Conda/kernel/resource/model admission:
+one six-row episode plus one saved audit, fixed limits/gates; stop firstfailure.
+No automatic second axis/scale, optimizer, new candidate, setting/tolerance change,
+true derivative/causality/held-out/99%/safety claim. Never kill cleanup-owning guard.
+Design identity/720links/2anchors/history/diff/strict checks PASS.
+Runtime/tests/CI/deps unchanged; full pytest/E9/E8/E5/E6 not repeated. Previous
+evidence and moon_to_mars.py unchanged. F18/strictM3/independent dynamics open.
 Automation ariadna-m3 ACTIVE every5min; pause for actual user decision/action.
-Dev only; main/remotes/history unchanged. E9 measured base189e459.
+Dev only; main/remotes/history unchanged. E10 design base007f0f5.

@@ -1,4 +1,13 @@
-Current priority (2026-12-05): [ADR0313](../docs/adr/0313-read-back-saved-column-contributions.md)
+Current priority (2026-12-05): [ADR0314](../docs/adr/0314-compare-one-angular-secant.md)
+freezes E10's minimal axis1 finite-response design: exact81/83, savedH and H/4,
+six rows, unchanged6calls/18arcs/120s/180s/audit60s/replay/scientific gates.
+Independent affine-zero remainder and preregistered one-column hybrid; comparison
+only, no derivative-accuracy threshold, causal claim or method selection.
+Next E11: manufactured qualification of the minimal existing path/separate audit;
+E12 physical diagnostic only after qualification/fresh admission. No execution
+in this design. E9/E8/E6 completed and must not repeat. Automation ACTIVE.
+
+Historical result priority (2026-12-05): [ADR0313](../docs/adr/0313-read-back-saved-column-contributions.md)
 completes E9 once: saved6column/2span report and independent Decimal60 audit PASS,
 observed0.065782s/0.061542s, qualified child60s guards, groups absent/pins unchanged.
 First-burn angular terms dominate/partly oppose; actual h/x0~1e-4, |h/p|>1.
