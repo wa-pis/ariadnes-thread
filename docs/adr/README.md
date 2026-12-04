@@ -379,3 +379,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0313 — Read back the saved column contributions](0313-read-back-saved-column-contributions.md) — E9 once plus independent saved audit PASS; derivative fidelity/cause/physical closure unproved.
 
 - [0314 — Compare secants of one first-burn angle](0314-compare-one-angular-secant.md) — E10 six-call axis1 design; E11 qualification/E12 physical diagnostic pending.
+
+- [0315 — Qualify the angular secant worksheet](0315-qualify-angular-secant-worksheet.md) — E11 manufactured qualification; six frozen rows, independent Decimal60 audit, E12 pending.

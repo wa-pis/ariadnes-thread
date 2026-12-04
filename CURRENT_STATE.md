@@ -3,33 +3,30 @@
 Updated: 2026-12-05 (Europe/Samara). Keep under60lines.
 
 ## Current result
-[ADR0314](docs/adr/0314-compare-one-angular-secant.md): E10 design complete.
-Minimal axis1 question, exact81/83 and signed savedH with H/4, six fixed rows;
-unchanged6calls/18arcs/shared120s/external180s/audit60s/replay/scientific gates.
-Independent affine-zero rounded-offset remainder, signed scaled/SI-per-rad
-secants and preregistered quarter-column1 hybrid with five old columns fixed.
-Descriptive comparison only; no derivative-accuracy threshold or method choice.
-No plan arithmetic, artificial execution, SPICE or new physical work in design.
-[Input pins](docs/adr/experiments/0314-angular-secant-input-pins.json).
+[ADR0315](docs/adr/0315-qualify-angular-secant-worksheet.md): E11 qualified on
+manufactured data only:49methods(12+16+11+10) PASS,11source pins/six actual rows.
+Native evaluation body unchanged; separate Decimal60 audit, Fraction polynomial
+oracles, signed-zero preflight, exact inclusive replay operands, first-error
+cleanup/log/receipt checks, full argv/logs and independent review retained.
+Plan/control preparation only on saved inputs; no real residual diagnostics,
+SPICE/native/physical run or E12. No derivative/cause/physical-accuracy claim.
 
 ## Verified prior observations
-ADR0313 E9 complete once, independent saved audit PASS: six columns/two spans.
-First-burn angular contributions dominate/partly oppose; all h/x0~1e-4, |h/p|>1.
-Selected axis1 is largest predicted cost contributor, not a proven bad column.
-ADR0310 E6 complete once; replayzero, predicted velocityresponse discrepancy~39%,
-measured cost-slope signs oppose prediction. Cause/true derivative remain open.
-Baseline115634569.64m/5013.442148m/s; no1000m/0.01m/s closure or accuracy claim.
+ADR0313 E9 complete once: saved6column/2span attribution and independent audit.
+First-burn angular contributions dominate/partly oppose; selected axis1 largest
+predicted cost contributor, not a proven faulty column. ADR0310 E6 replayzero,
+velocityresponse prediction discrepancy~39%, cost-slope signs oppose.
+Baseline115634569.64m/5013.442148m/s;1000m/0.01m/s closure unmet.
 
 ## Next boundary
-E11 qualifies minimal adapted worksheet/native seam and separate Decimal60 audit
-with independent/rational manufactured cases, full logs, source and six-row pins,
-Ruff/strict/review, then commit/push. No physical E12 in E11.
-E12 only after E11/fresh archive/context/Conda/kernel/resource/model admission:
-one six-row episode plus one saved audit, fixed limits/gates; stop firstfailure.
-No automatic second axis/scale, optimizer, new candidate, setting/tolerance change,
-true derivative/causality/held-out/99%/safety claim. Never kill cleanup-owning guard.
-Design identity/720links/2anchors/history/diff/strict checks PASS.
-Runtime/tests/CI/deps unchanged; full pytest/E9/E8/E5/E6 not repeated. Previous
-evidence and moon_to_mars.py unchanged. F18/strictM3/independent dynamics open.
+After E11 commit/push, E12 requires fresh exact inherited archive/source/context/
+Conda/kernel/resource/model admission, then one fixed six-row episode plus one
+saved audit:6calls/18arcs/shared120s/external180s/audit60s, unchanged replay gates.
+First failure stops without retry; no automatic second angle/scale or optimizer.
+Frozen six-row controls/source pins and unchanged0312 saved60s guard retained.
+Never kill cleanup-owning guard; parent OS finalization is not preemptible.
+Ruff/links/history/diff/strict verified; runtime/tests/CI/deps unchanged.
+Portable/live pytest and successful E5/E6/E8/E9 not repeated; old evidence and
+moon_to_mars.py intact. F18/strictM3/independent dynamics stay open.
 Automation ariadna-m3 ACTIVE every5min; pause for actual user decision/action.
-Dev only; main/remotes/history unchanged. E10 design base007f0f5.
+Dev only; main/remotes/history unchanged. E11 measured base2d4ad1b.

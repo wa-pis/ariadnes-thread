@@ -1,0 +1,110 @@
+{
+  "base_revision": "2d4ad1bc0cf5b8a46e55f714b905a1a5e647d8c1",
+  "continuous_safety_verified": false,
+  "evidence_archive": {
+    "bytes": 64369,
+    "members": 37,
+    "path": "docs/adr/experiments/0315-angular-qualification-evidence.zip",
+    "sha256": "ad656441fda27d4bf49791e1d378ff71ccdf7acd96ca7a34a7bd8bafad8a28a1"
+  },
+  "frozen_input_producer_sha256": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+  "frozen_plan_rows": 6,
+  "independent_review": "PASS; exact source pins",
+  "new_physical_objectives": 0,
+  "optimizer_calls": 0,
+  "physical_accuracy_validated": false,
+  "propagations": 0,
+  "qualification": [
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0315-angular/check_angular.py"
+      ],
+      "cwd": "/private/tmp/ariadna-0315-angular",
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.20271404199593235,
+      "script": "check_angular.py",
+      "sources_unchanged": true,
+      "tests_passed": 12,
+      "timeout": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0315-angular/check_native_adapter.py"
+      ],
+      "cwd": "/private/tmp/ariadna-0315-angular",
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.14460579099977622,
+      "script": "check_native_adapter.py",
+      "sources_unchanged": true,
+      "tests_passed": 16,
+      "timeout": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0315-angular/check_angular_limits.py"
+      ],
+      "cwd": "/private/tmp/ariadna-0315-angular",
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.14393808300519595,
+      "script": "check_angular_limits.py",
+      "sources_unchanged": true,
+      "tests_passed": 11,
+      "timeout": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0315-angular/check_angular_audit.py"
+      ],
+      "cwd": "/private/tmp/ariadna-0315-angular",
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.5098935829955735,
+      "script": "check_angular_audit.py",
+      "sources_unchanged": true,
+      "tests_passed": 10,
+      "timeout": false
+    }
+  ],
+  "real_native_launches": 0,
+  "real_residual_diagnostics": 0,
+  "scientific_closure": false,
+  "scientific_derivative_accuracy_threshold": null,
+  "source_pins": {
+    "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+    "audit_angular.py": "9df7866c8ff0a813d63813c8d67158a496e0b3cc9cf4e28dbc14b4b90befa4d1",
+    "check_angular.py": "88a3fcb6cf80ae197ef8f1486dd1c0a02a90ba0d799724d57df365460aa25ec4",
+    "check_angular_audit.py": "37da9663953bab58f829344c62e82d755cfff0767c9ed4102c95bbca872e5c61",
+    "check_angular_limits.py": "7ccd0cdb61dc158aa05563a086d900569cbe91cd5768a6bc2dc3e38238c44b0f",
+    "check_native_adapter.py": "b33d81c979157bf817e0fcc0b48f12130820a1fc7daf73763d3a1009d4669c97",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "probe.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "spice_queries": 0,
+  "stage": "E11; E12 not executed",
+  "status": "qualified-manufactured-data-only",
+  "test_groups": [
+    12,
+    16,
+    11,
+    10
+  ],
+  "tests_passed": 49
+}

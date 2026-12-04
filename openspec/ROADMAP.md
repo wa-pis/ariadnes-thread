@@ -1,4 +1,13 @@
-Current priority (2026-12-05): [ADR0314](../docs/adr/0314-compare-one-angular-secant.md)
+Current priority (2026-12-05): [ADR0315](../docs/adr/0315-qualify-angular-secant-worksheet.md)
+completes E11 manufactured qualification:49methods(12+16+11+10) PASS,
+11source hashes/six actual rows, independent Decimal60 audit, full argv/logs,
+replay-boundary and cleanup/first-error checks. E12 physical work not executed.
+Next: fresh exact inherited archive/source/context/Conda/kernel/resource/model
+admission, then one six-row diagnostic/audit at unchanged6/18/120s/180s/60s.
+No repeat E6/E8/E9, new scales/axis/optimizer or scientific setting/gate change.
+No derivative/cause/closure/99% claim. Automation ACTIVE.
+
+Historical design priority (2026-12-05): [ADR0314](../docs/adr/0314-compare-one-angular-secant.md)
 freezes E10's minimal axis1 finite-response design: exact81/83, savedH and H/4,
 six rows, unchanged6calls/18arcs/120s/180s/audit60s/replay/scientific gates.
 Independent affine-zero remainder and preregistered one-column hybrid; comparison
