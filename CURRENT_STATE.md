@@ -3,32 +3,32 @@
 Updated: 2026-12-05 (Europe/Samara). Keep under60lines.
 
 ## Current result
-[ADR0312](docs/adr/0312-qualify-saved-column-worksheet.md): E8 complete,
-16producer+11independent auditor+11launch-seam=38manufactured checks PASS.
-9source hashes unchanged; actual binary64 q, signed-zero words, scaled-before-SI
-arithmetic and first-error/deadline guards tested. Independent Decimal60 auditor
-imports no producer/helper/scientific runtime. Source-path notes retained.
-No real archived attribution, scientific import, SPICE or physical work occurred.
-[Result](docs/adr/experiments/0312-column-qualification-result.json),
-[evidence](docs/adr/experiments/0312-column-qualification-evidence.zip).
+[ADR0313](docs/adr/0313-read-back-saved-column-contributions.md): E9 complete once.
+One saved6column/2span report and independent Decimal60 saved audit PASS;
+observed0.065782s/0.061542s, qualified child60s guards, actual groups absent and
+9sources/inputs unchanged. First-burn angular columns dominate/partly oppose;
+actual h/x0~1e-4, |h/p|>1. All six scaled cost contributions negative, sum~-25.63M.
+This verifies saved prediction assembly, not erroneous columns/true derivative.
+[Result](docs/adr/experiments/0313-saved-column-attribution-result.json),
+[evidence](docs/adr/experiments/0313-saved-column-attribution-evidence.zip).
 
 ## Physical result remains unchanged
 ADR0310 E6 complete once,6objectives/18arcs, replay differences zero, saved audit
-PASS. Saved-J velocity prediction disagrees by~39% of its predicted response
-norm at both existing scales; cost-slope signs oppose. Cause/true derivative/
-accuracy unproved. Baseline115634569.64m/5013.442148m/s, no1000m/0.01m/s closure.
-Scientific model/inputs/tolerances fixed; exact replay does not bound accuracy.
+PASS. Saved-J velocity prediction discrepancy~39% of its predicted response norm;
+measured cost-slope signs oppose prediction. Cause/accuracy remain unproved.
+Baseline115634569.64m/5013.442148m/s, no1000m/0.01m/s closure. No new physical work.
+Model/inputs/tolerances fixed; exact replay does not bound numerical accuracy.
 
 ## Next boundary
-[ADR0311](docs/adr/0311-attribute-saved-prediction-by-column.md) E9: fresh exact
-archive/member/source/context admission and9qualified source hashes, then one
-saved report and one independent saved audit each under60s including final writes.
-Read actual receipts/cleanup separately. No E6 retry, SPICE/native physics,
-propagation/optimizer/new scales or changed tolerances. No column-error claim
-from a large contribution alone. No new controller/campaign.
-Fullsrc/tests+worksheets Ruff, strict OpenSpec and documentation checks PASS.
-Runtime/tests/CI/deps unchanged; full pytest/E5/E6 not repeated. Previous evidence
+Design a minimal bounded fidelity diagnostic for the first-burn angular prediction.
+Record fixed operands, distinguish tested hypotheses, limits and independent checks
+before implementation/qualification or new physical execution. Do not select a
+new step/method or repeat E9/E8/E6 by default; no new optimizer/candidate search.
+Parent cleanup/finalization not preemptible; measured observer never kills guard.
+Admission/prelaunch corrections retained; no real report/audit retry occurred.
+Documentation/manifest/720links/2anchors/history/diff/strict checks PASS.
+Runtime/tests/CI/deps unchanged; full pytest/E5/E6/E8 not repeated. Earlier evidence
 and moon_to_mars.py unchanged. F18/strictM3, independent dynamics, physical
 accuracy and mission safety remain open; no99% claim.
 Automation ariadna-m3 ACTIVE every5min; pause for actual user decision/action.
-Dev only; main/remotes/history unchanged. E8 measured base17f1cc1.
+Dev only; main/remotes/history unchanged. E9 measured base189e459.

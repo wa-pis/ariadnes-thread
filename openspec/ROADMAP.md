@@ -1,4 +1,13 @@
-Current priority (2026-12-05): [ADR0312](../docs/adr/0312-qualify-saved-column-worksheet.md)
+Current priority (2026-12-05): [ADR0313](../docs/adr/0313-read-back-saved-column-contributions.md)
+completes E9 once: saved6column/2span report and independent Decimal60 audit PASS,
+observed0.065782s/0.061542s, qualified child60s guards, groups absent/pins unchanged.
+First-burn angular terms dominate/partly oppose; actual h/x0~1e-4, |h/p|>1.
+Saved arithmetic is verified; derivative fidelity/cause/physical closure are not.
+Next: design the minimal bounded fidelity check for that angular prediction,
+without new physical execution until its own contract and artificial checks.
+Do not repeat E9/E8/E6 or change model/scientific settings. Automation ACTIVE.
+
+Historical qualification priority (2026-12-05): [ADR0312](../docs/adr/0312-qualify-saved-column-worksheet.md)
 completes E8 manufactured qualification:38checks(16+11+11),9source pins, full
 logs and independent Decimal60 auditor. No E9 real attribution or new physics.
 Next: fresh exact0311 input/source/context admission, then one saved report and

@@ -18,9 +18,15 @@ E7 design is complete; E8 is qualified by
 checks(16+11+11),9frozen source hashes and separate stdlib Decimal60 auditor.
 Actual binary64 q, signed-zero words and scaled-before-SI arithmetic gates tested;
 optional cancellation ratios omitted while signed columns/sums remain visible.
-Exact source-path notes and full logs retained. E9 real saved analysis remains
-unexecuted, pending fresh archive/member/source/context admission and actual
-report/audit receipts under60s each. No dynamics qualification follows.
+Exact source-path notes and full logs retained. E9 is complete once in
+[ADR0313](../../../docs/adr/0313-read-back-saved-column-contributions.md): one
+saved report and separate Decimal60 audit PASS, all6columns×2spans, exact input/
+source/context pins unchanged, actual groups absent. Qualified child guards60s;
+non-killing observer measures0.065782s/0.061542s and rejects>=60s after return.
+Parent OS finalization is not preemptible. First-burn angular contributions
+dominate/partly oppose; all actual h/x0~1e-4 and |h/p|>1. This describes saved
+prediction assembly, not bad-column/derivative/cause/physical qualification.
+Next diagnostic requires a separately recorded bounded design before execution.
 
 ## Fixed directional response (2026-12-02)
 

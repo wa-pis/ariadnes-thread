@@ -375,3 +375,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0311 — Attribute the saved prediction by column](0311-attribute-saved-prediction-by-column.md) — saved/source-only design; six columns and two retained spans, implementation and analysis pending.
 
 - [0312 — Qualify the saved column worksheet](0312-qualify-saved-column-worksheet.md) — E8 manufactured qualification38PASS; E9 real saved attribution unexecuted.
+
+- [0313 — Read back the saved column contributions](0313-read-back-saved-column-contributions.md) — E9 once plus independent saved audit PASS; derivative fidelity/cause/physical closure unproved.

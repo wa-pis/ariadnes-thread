@@ -1,0 +1,127 @@
+{
+  "actual_fd_steps": [
+    -3.5680226462775355e-05,
+    7.205356965456211e-05,
+    9.32936809381335e-05,
+    -0.00024929387583183527,
+    -2.7048562095399742e-05,
+    7.403336980660313e-05
+  ],
+  "actual_h_over_direction_coordinate": [
+    {
+      "reason": null,
+      "value": 2.647527288447873
+    },
+    {
+      "reason": null,
+      "value": -4.597441727764791
+    },
+    {
+      "reason": null,
+      "value": 396.3049757640942
+    },
+    {
+      "reason": null,
+      "value": 29971.600928887005
+    },
+    {
+      "reason": null,
+      "value": 184.41902520499931
+    },
+    {
+      "reason": null,
+      "value": 115.81826338532585
+    }
+  ],
+  "audit_sha256": "948e7dfb1bc729c81b680e24d96ce108cad972c5662894ed265663d4e38eccc5",
+  "audit_status": "pass",
+  "base_revision": "189e459699f704bca62b29e50966e8e73d8cfa32",
+  "columns": 6,
+  "continuous_safety_verified": false,
+  "evidence_archive": {
+    "bytes": 98888,
+    "members": 38,
+    "path": "docs/adr/experiments/0313-saved-column-attribution-evidence.zip",
+    "sha256": "4effabff5012cce6639aa9accd3aa743295dc2a2f642c58a1f94c8bd68c5754c"
+  },
+  "independent_saved_audit_runs": 1,
+  "new_physical_objectives": 0,
+  "optimizer_calls": 0,
+  "pairs": 2,
+  "physical_accuracy_validated": false,
+  "prelaunch_review_correction": "non-killing measured observer preserves qualified guard cleanup ownership",
+  "preparation_error": "root context KeyError corrected before report/audit; retained",
+  "process_observations": {
+    "audit": {
+      "exit_code": 0,
+      "external_wall_s": 0.06154200000310084,
+      "first_error": null,
+      "inputs_unchanged": true,
+      "process_groups": {
+        "child": "absent",
+        "wrapper": "absent"
+      },
+      "qualified_receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 28667,
+        "timeout": false,
+        "wall_s": 0.03809262499999022
+      },
+      "sources_unchanged": true,
+      "status": "pass",
+      "timeout": false,
+      "wrapper_pid": 28666
+    },
+    "report": {
+      "exit_code": 0,
+      "external_wall_s": 0.06578174999594921,
+      "first_error": null,
+      "inputs_unchanged": true,
+      "process_groups": {
+        "child": "absent",
+        "wrapper": "absent"
+      },
+      "qualified_receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 28663,
+        "timeout": false,
+        "wall_s": 0.040618208004161716
+      },
+      "sources_unchanged": true,
+      "status": "pass",
+      "timeout": false,
+      "wrapper_pid": 28662
+    }
+  },
+  "propagations": 0,
+  "report_runs": 1,
+  "report_sha256": "31aeabc2bdb7837f1716fd3a37229414f8f757d435f569de3aaf93d66a01c9c7",
+  "scaled_cost_sum_at_scale1": -25627705.83646439,
+  "scientific_closure": false,
+  "scientific_imports": 0,
+  "signed_scaled_cost_terms_at_scale1": [
+    -4013109.902693592,
+    -20720929.228141367,
+    -295883.72459409246,
+    -13.994751907659348,
+    -2194.090199925769,
+    -595574.8960835044
+  ],
+  "source_pins": {
+    "audit_columns.py": "549d5404445a095657de8ec89bd4b1ef0d3137de3e94daf3075a5d5651890fc9",
+    "check_column_audit.py": "67b1f77a0109bcba65feba65d2114458de1083dc66ab6631f2c69eb562d4482b",
+    "check_columns.py": "9b2155323e5c74b3e09a726889950fc0d976b2018b830b7b202856110a7f29d2",
+    "check_saved_launch.py": "0052bc435ab845b342ec9379f6561d96ee146f7fbd8bf773a0af7f5bce6d63d0",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "probe.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "report_columns.py": "5dd7272a9592ed01bb4cca0411dea98d4a0928a9ecabc2118bc7efce98c2c5a5",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88"
+  },
+  "spice_queries": 0,
+  "status": "completed-saved-attribution-only"
+}
