@@ -1,5 +1,22 @@
 ## Angular numerical-profile proposal (2026-12-05)
 
+E15 is complete once in
+[ADR0319](../../../docs/adr/0319-measure-profile-sensitivity.md):6objectives/18arcs,
+80.075731s physical, independent saved audit PASS, word-identical tighter repeat,
+actual settings/source/input/15resources/cleanup PASS. The baseline shifts326.785m/
+.001665008m/s against retained nominal; H/H4 centered dependence persists in both
+bundles. This neither selects the accurate profile nor proves cause/convergence.
+No nominal repeat, optimizer or further physical probe occurred.
+
+A concrete next H/16 measurement is proposed only: original nominal profile,
+same baseline81/axis1, four rows first/±H16/last,4objectives/12arcs within120s/180s/
+audit60s, same nominal0316-baseline/first-last replay and all physical/source/word/
+mass gates. Compare D(H16)−D(H4) with retained D(H4)−D(H), componentwise and separate
+position/velocity norms, without a derivative/adoption threshold. A new scale is
+outside0317 approval. E16 is BLOCKED; automation PAUSED for the explicit decision.
+After approval: artificial qualification/commit/push, then fresh admission and
+one physical episode/audit. No H16 implementation or plan arithmetic in this stage.
+
 User explicitly approved the scoped diagnostic bundle on2026-12-05.
 [ADR0318](../../../docs/adr/0318-qualify-profile-comparison.md) completes E14:
 37manufactured methods(10+8+9+10),13source pins, exact six command/control rows,

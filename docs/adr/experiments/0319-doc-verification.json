@@ -1,0 +1,32 @@
+{
+  "H16_plan_implementation_or_physical_calls": 0,
+  "actual_attempted_arcs": 18,
+  "actual_completed_arcs": 18,
+  "actual_objectives": 6,
+  "archive_CRC_manifest_pins": "pass",
+  "automation_status": "PAUSED for explicit new-scale decision",
+  "base_revision": "6caca3905c7ec89e949a5bfd352764b12531937c",
+  "current_state_lines": 34,
+  "diff_whitespace": "pass",
+  "exact_qualified_sources_inputs_profile_and_complete_settings": "pass",
+  "existing_ADRs_evidence_runtime_tests_CI_dependencies_unchanged": true,
+  "independent_prelaunch_and_result_draft_review": "PASS",
+  "initial_document_validation_failure": {
+    "correction": "moved unchanged requirement text before scenarios",
+    "error": "added scenario preceded requirement text",
+    "scientific_reruns": 0
+  },
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_links_checked": 736,
+  "new_adr_anchor_checks": 2,
+  "optimizer_calls": 0,
+  "physical_accuracy_or_convergence_or_unique_cause_established": false,
+  "portable_live_pytest_and_E14_E11_E12": "not repeated: unchanged runtime/tests/CI/dependencies and earlier qualified code",
+  "postrun_resource_pins_checked": 15,
+  "ruff": "All checks passed!",
+  "same_profile_tighter_repeat": "word identical",
+  "scientific_closure": false,
+  "stage": "E15 completed once; new H16 proposal only",
+  "status": "pass",
+  "strict_openspec": "Change 'refine-physical-trajectory' is valid"
+}

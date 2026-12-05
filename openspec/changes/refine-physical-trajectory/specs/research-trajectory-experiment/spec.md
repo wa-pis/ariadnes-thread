@@ -5,6 +5,16 @@
 The research workflow SHALL distinguish the saved angular-response identity
 from a proposed numerical-profile sensitivity experiment under ADR0317.
 
+#### Scenario: Preserve the completed profile comparison and gate a new span
+
+- **WHEN** the approved E15 comparison completes once with independent saved audit
+- **THEN** the workflow SHALL retain all signed state/mass/finite-response/profile differences and same-profile replay evidence, report persistent H/H4 dependence without accurate-profile/convergence/cause/closure inference, and SHALL NOT repeat either profile episode
+- **AND** the ADR0319 proposal for four original-nominal rows at baseline-first, x0±(H/16)e1 and baseline-last SHALL remain unimplemented/unexecuted until explicit user approval of that new scale; automation SHALL pause for that decision
+- **AND WHEN** that new scale is explicitly approved
+- **THEN** manufactured qualification, source/input/profile/actual-offset freezing, independent arithmetic review/checks and commit/push SHALL precede fresh exact admission to one4objective/12arc episode within shared120s/external180s and one60s saved audit; unchanged nominal0316-baseline/first-last replay10m/.0001m/s/1e-6kg and all physical/mass/first-error/cleanup gates SHALL apply
+- **AND** the result SHALL compare componentwise D(H/16)−D(H/4) with retained D(H/4)−D(H), including separate position/velocity SI norms, without a derivative/adoption pass criterion, new profile/axis/optimizer/command selection or automatic further probe
+
+
 #### Scenario: Preserve the limited saved conclusion and reserve the profile choice
 
 - **WHEN** E13 reviews the already audited0316 symmetric actual spans and nonzero centered-secant contrast

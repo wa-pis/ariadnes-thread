@@ -387,3 +387,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0317 — Separate response shape from numerical-profile sensitivity](0317-separate-response-and-numerical-profile.md) — saved algebra/source conclusion; proposed existing tighter-profile comparison awaits user decision, automation paused.
 
 - [0318 — Qualify the approved numerical-profile comparison](0318-qualify-profile-comparison.md) — E14 user-approved tighter diagnostic,37manufactured methods PASS; real E15 pending fresh admission.
+
+- [0319 — Measure numerical-profile sensitivity once](0319-measure-profile-sensitivity.md) — E15 six-row episode/audit PASS; span dependence persists, H/16 proposal awaits user decision and automation paused.

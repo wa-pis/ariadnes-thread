@@ -1,4 +1,14 @@
-Current priority (2026-12-05): [ADR0318](../docs/adr/0318-qualify-profile-comparison.md)
+Current priority (2026-12-05): [ADR0319](../docs/adr/0319-measure-profile-sensitivity.md)
+completes E15 once6objectives/18arcs/80.075731s physical with independent saved
+audit PASS, zero tighter replay drift and unchanged source/input/resources/cleanup.
+The numerical bundle changes baseline by326.785m/.001665008m/s; centered H/H4
+dependence persists in both profiles. No accurate-profile/cause/convergence/closure.
+Next proposal: original-nominal four-row H/16 comparison,4/12/120s/180s/audit60s,
+qualification first, no optimizer or repeated H/H4. This is a new scale outside
+approved0317 six rows: E16 BLOCKED, automation PAUSED for explicit user decision.
+No H16 implementation, plan arithmetic or physical execution in current stage.
+
+Historical qualification priority (2026-12-05): [ADR0318](../docs/adr/0318-qualify-profile-comparison.md)
 completes E14 after explicit user approval of the existing tighter diagnostic:
 37manufactured methods(10+8+9+10),13source pins/exact six rows and independent
 Decimal60/Fraction/settings-source review PASS. No real E15/native/SPICE yet.
