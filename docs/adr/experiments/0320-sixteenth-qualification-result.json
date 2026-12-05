@@ -1,0 +1,119 @@
+{
+  "base_revision": "b36b29312d180e9d90591909a4df1b4f57110502",
+  "continuous_safety_verified": false,
+  "evidence_archive": {
+    "bytes": 89560,
+    "members": 42,
+    "path": "docs/adr/experiments/0320-sixteenth-qualification-evidence.zip",
+    "sha256": "4718cb04848e138447dca679461bde826db182439f6995d0902320eea506aa8f"
+  },
+  "independent_review": "PASS; exact source and qualification pins",
+  "limits": {
+    "attempted_arcs": 12,
+    "audit_wall_s": 60,
+    "external_watchdog_s": 180,
+    "objective_calls": 4,
+    "physical_wall_s": 120
+  },
+  "physical_accuracy_validated": false,
+  "physical_resource_reads": 0,
+  "plan_rows": 4,
+  "plan_sha256": "852e4a2ad1d810c45badf8a75bffca618441302d6a3a0ea77c13cc2d5b94d489",
+  "profile": "original nominal",
+  "propagations": 0,
+  "qualification": [
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0320-sixteenth/check_sixteenth.py"
+      ],
+      "cwd": "/private/tmp/ariadna-0320-sixteenth",
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.18624895899847616,
+      "script": "check_sixteenth.py",
+      "sources_unchanged": true,
+      "tests_passed": 8,
+      "timeout": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0320-sixteenth/check_native_sixteenth.py"
+      ],
+      "cwd": "/private/tmp/ariadna-0320-sixteenth",
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.2885525410019909,
+      "script": "check_native_sixteenth.py",
+      "sources_unchanged": true,
+      "tests_passed": 8,
+      "timeout": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0320-sixteenth/check_sixteenth_limits.py"
+      ],
+      "cwd": "/private/tmp/ariadna-0320-sixteenth",
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.1823325420045876,
+      "script": "check_sixteenth_limits.py",
+      "sources_unchanged": true,
+      "tests_passed": 10,
+      "timeout": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0320-sixteenth/check_sixteenth_audit.py"
+      ],
+      "cwd": "/private/tmp/ariadna-0320-sixteenth",
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.7234794999967562,
+      "script": "check_sixteenth_audit.py",
+      "sources_unchanged": true,
+      "tests_passed": 7,
+      "timeout": false
+    }
+  ],
+  "real_physical_objectives": 0,
+  "real_residual_diagnostics": 0,
+  "scientific_closure": false,
+  "source_pins": {
+    "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "audit_sixteenth.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "check_native_sixteenth.py": "0110aa315fd27332ba01448b13ed7e10ef714f4acdb699125c6b3758cc31d66f",
+    "check_sixteenth.py": "8a3d73dcc8aa23e65df105c2b27cc65e914d0832cd6cf9005f25c29988c34822",
+    "check_sixteenth_audit.py": "13b509205334befe12e2e425e96d2d00758f207d882e10c8791d6b030c202470",
+    "check_sixteenth_limits.py": "838f0625f765308801506df17fbc34be25c0669b0e272d7e637dcfd2e9bfed2e",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "probe.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "spice_queries": 0,
+  "stage": "E16.1; real E16.2 pending qualified commit/push and fresh admission",
+  "status": "qualified-manufactured-data-only",
+  "test_groups": [
+    8,
+    8,
+    10,
+    7
+  ],
+  "tests_passed": 33
+}

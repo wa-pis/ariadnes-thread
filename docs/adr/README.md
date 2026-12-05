@@ -389,3 +389,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0318 — Qualify the approved numerical-profile comparison](0318-qualify-profile-comparison.md) — E14 user-approved tighter diagnostic,37manufactured methods PASS; real E15 pending fresh admission.
 
 - [0319 — Measure numerical-profile sensitivity once](0319-measure-profile-sensitivity.md) — E15 six-row episode/audit PASS; span dependence persists, H/16 proposal awaits user decision and automation paused.
+
+- [0320 — Qualify the approved H/16 measurement](0320-qualify-sixteenth-measurement.md) — E16.1 user-approved four-row nominal plan,33manufactured methods PASS; E16.2 pending fresh admission.

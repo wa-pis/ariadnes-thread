@@ -1,5 +1,14 @@
 ## Angular numerical-profile proposal (2026-12-05)
 
+User approved the four-row H/16 measurement on2026-12-05.
+[ADR0320](../../../docs/adr/0320-qualify-sixteenth-measurement.md) completes E16.1:
+33manufactured methods/14source pins/four frozen rows, independent Fraction/
+Decimal60/settings/native/caps/replay/error checks and exact-source review PASS.
+Historical nominal6/18 and new4/12 contracts stay separate. No real E16.2 ran.
+Following qualification commit/push, fresh exact admission permits the already
+approved one four-row nominal episode and saved audit at4/12/120s/180s/audit60s.
+No repeated user confirmation, additional probe or optimizer is authorized.
+
 E15 is complete once in
 [ADR0319](../../../docs/adr/0319-measure-profile-sensitivity.md):6objectives/18arcs,
 80.075731s physical, independent saved audit PASS, word-identical tighter repeat,

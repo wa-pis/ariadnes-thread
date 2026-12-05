@@ -1,4 +1,12 @@
-Current priority (2026-12-05): [ADR0319](../docs/adr/0319-measure-profile-sensitivity.md)
+Current priority (2026-12-05): [ADR0320](../docs/adr/0320-qualify-sixteenth-measurement.md)
+completes user-approved E16.1:33manufactured methods/14source pins/four nominal
+H/16 rows and independent audit/review/Ruff/strict PASS; no real E16.2 yet.
+Next after commit/push: fresh exact admission, then the already approved single
+4objective/12arc episode/shared120s/external180s and one60s saved audit.
+Nominal first baseline replays0316; last replays first. No H/H4 repeats, extra
+scale/axis/profile/optimizer or derivative/convergence/physical-accuracy claim.
+
+Historical result priority (2026-12-05): [ADR0319](../docs/adr/0319-measure-profile-sensitivity.md)
 completes E15 once6objectives/18arcs/80.075731s physical with independent saved
 audit PASS, zero tighter replay drift and unchanged source/input/resources/cleanup.
 The numerical bundle changes baseline by326.785m/.001665008m/s; centered H/H4
