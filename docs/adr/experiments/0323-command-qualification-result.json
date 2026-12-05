@@ -1,0 +1,169 @@
+{
+  "actual_space_nav_tudatpy_spiceypy_imports": 0,
+  "base_revision": "d21eb7ef755cbbfeb375b94191b5fb310a65f42a",
+  "continuous_safety_verified": false,
+  "evidence_archive": {
+    "bytes": 102871,
+    "members": 42,
+    "path": "docs/adr/experiments/0323-command-qualification-evidence.zip",
+    "sha256": "24b46575209ee5a515b40f0ab13c7c678d35cd16a08734321acd6a451af09754"
+  },
+  "independent_review": "PASS; exact source and frozen evidence reviewed",
+  "limits": {
+    "attempted_arcs": 9,
+    "audit_wall_s": 60,
+    "external_watchdog_s": 180,
+    "objective_calls": 3,
+    "physical_wall_s": 120,
+    "preparation_wall_s": 60,
+    "proposal_audit_wall_s": 60
+  },
+  "physical_accuracy_validated": false,
+  "physical_resource_reads": 0,
+  "propagations": 0,
+  "qualification": [
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0323-command-qualification/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0323-command-qualification/check_proposal.py",
+        "-v"
+      ],
+      "cwd": "/private/tmp/ariadna-0323-command-qualification",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 42008,
+        "timeout": false,
+        "wall_s": 0.569127666996792
+      },
+      "script": "check_proposal.py",
+      "sources_unchanged": true,
+      "tests": 16
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0323-command-qualification/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0323-command-qualification/check_trial.py",
+        "-v"
+      ],
+      "cwd": "/private/tmp/ariadna-0323-command-qualification",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 42010,
+        "timeout": false,
+        "wall_s": 1.8994816250051372
+      },
+      "script": "check_trial.py",
+      "sources_unchanged": true,
+      "tests": 9
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0323-command-qualification/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0323-command-qualification/check_trial_native.py",
+        "-v"
+      ],
+      "cwd": "/private/tmp/ariadna-0323-command-qualification",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 42320,
+        "timeout": false,
+        "wall_s": 0.998269750009058
+      },
+      "script": "check_trial_native.py",
+      "sources_unchanged": true,
+      "tests": 7
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0323-command-qualification/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0323-command-qualification/check_audit_trial.py",
+        "-v"
+      ],
+      "cwd": "/private/tmp/ariadna-0323-command-qualification",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 42322,
+        "timeout": false,
+        "wall_s": 1.2737635829980718
+      },
+      "script": "check_audit_trial.py",
+      "sources_unchanged": true,
+      "tests": 20
+    }
+  ],
+  "real_input_members_extracted": false,
+  "real_native_objectives": 0,
+  "real_saved_data_solves": 0,
+  "reused_helper_pins": {
+    "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+    "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "scientific_closure": false,
+  "source_pins": {
+    "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "audit_trial.py": "736d046bfc5d1a06bf43b3a42056d9d9c7d9c8a07aa4a94476d63d3f8ac4fb81",
+    "check_audit_trial.py": "978422a33deb950bb39851d98a4469df56fb4c35d91007a8f87b023783ad3787",
+    "check_proposal.py": "bca1303dd57694f0890ba7af417595b9eb747daf6e532e5bacabea25e103f36d",
+    "check_trial.py": "efb7535905bd4881d025782f4af3ceb940199fcdeeb59dfd635d084c21829e64",
+    "check_trial_native.py": "e614c71411e0d44033a0953ae40e6ceee52e72a9d5b04a80120d31f9a98c02f6",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+    "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "proposal.py": "f16e93de564a6f3079e57857df46b4d71397fc7f9873efb6bbc6fdd38cb905ba",
+    "qualification_bootstrap.py": "a2ac8e7cc6639b028e4be676685400a64d7d28f95989740aada4ca685660ee4f",
+    "qualify.py": "cb702259d335452fb9945c048de7a58b5eee246ebec447168c260f11737b9f06",
+    "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+    "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "9b74c73efb51804fea3f6fc1537a62eda8588726459e9973fc0aa981c4a61ce7",
+    "trial_fixtures.py": "042ba7dcbef758f34786946df313333e58a221945b7a31bd91eefa69bce2a241",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "spice_queries": 0,
+  "stage": "E17.2; E17.3 not executed or authorized",
+  "status": "qualified-manufactured-data-only",
+  "test_groups": [
+    16,
+    9,
+    7,
+    20
+  ],
+  "tests_passed": 52
+}

@@ -1,5 +1,21 @@
 ## One bounded command trial after H/16 (2026-12-05)
 
+### E17.2 manufactured qualification (2026-12-05)
+
+[ADR0323](../../../docs/adr/0323-qualify-bounded-command-trial.md) qualifies the
+archived saved-model/proposal, three-row adapter and independent Decimal60 auditor
+with52manufactured methods(16+9+7+20), frozen sources, full guarded logs, independent
+review/Ruff/strict. Raw SI residuals decide physical norms/closure; scaled residuals
+serve cost policy only. Separate sum(r_i*r_i)/2 costs precede Decimal60 subtraction;
+readback never relaxes exact policy gates. BVLS reported total nit includes
+initialization; configured main max_iter100 and the60s guard remain authoritative.
+Independent raw-bound proposal audit precedes native imports, and fresh first-row
+readiness precedes candidate work. No real saved-data proposal, native/SPICE/
+integration or E17.3 occurred. Runtime/tests/CI/dependencies remain unchanged;
+archive-only checks apply. The original E17.1 design below is preserved as the
+preregistered recipe. E17.3 still requires a separate explicit instruction and
+fresh admission after the qualified commit/push; automation remains PAUSED.
+
 ### Question and present boundary
 
 Can one preregistered, bounded change of the existing six controls reduce the

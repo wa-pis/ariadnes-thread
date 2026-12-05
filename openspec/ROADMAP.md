@@ -1,4 +1,14 @@
-Current priority (2026-12-05): [ADR0322](../docs/adr/0322-design-one-bounded-command-trial.md)
+Current priority (2026-12-05): [ADR0323](../docs/adr/0323-qualify-bounded-command-trial.md)
+completes E17.2 with52manufactured methods(16+9+7+20), independent exact-source/
+evidence review,22source pins, Ruff and strict OpenSpec. One bounded experimental
+proposal, three-row adapter and independent Decimal60 auditors are qualified on
+fabricated data only. No real saved-data solve, native work, SPICE or integration.
+Next E17.3 needs an explicit instruction after commit/push and fresh admission:
+one60s saved proposal/check, then only baseline/candidate/baseline3objectives/9arcs
+with120s/180s/audit60s. Weighted progress stays separate from1000m/.01m/s closure.
+Automation PAUSED; actual proposal/mission goal/strict M3 remain unqualified.
+
+Historical design priority (2026-12-05): [ADR0322](../docs/adr/0322-design-one-bounded-command-trial.md)
 completes E17.1 design only, without new scientific calculations. Smaller H16
 contrast is one-axis evidence; no six-column derivative/accuracy/closure claim.
 Next E17.2: manufacture-only qualification of one bounded six-control proposal

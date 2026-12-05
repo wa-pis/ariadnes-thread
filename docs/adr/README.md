@@ -395,3 +395,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0321 — Measure the original-nominal H/16 response once](0321-measure-sixteenth-response.md) — E16.2 four objectives/twelve arcs and independent saved audit PASS; smaller finite-response contrast, no derivative or target-closure proof.
 
 - [0322 — Design one bounded command trial after H/16](0322-design-one-bounded-command-trial.md) — E17.1 design only; one future bounded six-control proposal and bracketing trial, no calculations or execution authority.
+
+- [0323 — Qualify one bounded command proposal and trial](0323-qualify-bounded-command-trial.md) — E17.2:52manufactured methods and independent review PASS; no real saved-data proposal, SPICE, integration or E17.3.
