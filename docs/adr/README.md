@@ -385,3 +385,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0316 — Measure the fixed angular responses once](0316-measure-fixed-angular-responses.md) — E12 six-row comparison and independent saved audit complete; hybrid partly improves agreement, mission closure unmet.
 
 - [0317 — Separate response shape from numerical-profile sensitivity](0317-separate-response-and-numerical-profile.md) — saved algebra/source conclusion; proposed existing tighter-profile comparison awaits user decision, automation paused.
+
+- [0318 — Qualify the approved numerical-profile comparison](0318-qualify-profile-comparison.md) — E14 user-approved tighter diagnostic,37manufactured methods PASS; real E15 pending fresh admission.

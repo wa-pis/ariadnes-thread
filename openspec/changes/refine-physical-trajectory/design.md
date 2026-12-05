@@ -1,5 +1,16 @@
 ## Angular numerical-profile proposal (2026-12-05)
 
+User explicitly approved the scoped diagnostic bundle on2026-12-05.
+[ADR0318](../../../docs/adr/0318-qualify-profile-comparison.md) completes E14:
+37manufactured methods(10+8+9+10),13source pins, exact six command/control rows,
+independent Decimal60/Fraction/settings-source checks and exact-source review PASS.
+The standalone shared engine registers controls normally with fresh budgets;
+complete actual three-arc settings are bound. Each profile uses its own first
+baseline; cross-profile offsets remain outputs, with tight-only repeat gates.
+Qualified guards reused unchanged; no real E15/native/SPICE/resource read occurred.
+E15 follows the qualified commit/push and fresh exact admission; approval is no
+longer pending. The historical proposal below retains the original decision gate.
+
 [ADR0317](../../../docs/adr/0317-separate-response-and-numerical-profile.md)
 records the saved algebra/source conclusion: actual symmetric spans have a
 nonzero centered-secant contrast, inconsistent with the exact common-quadratic

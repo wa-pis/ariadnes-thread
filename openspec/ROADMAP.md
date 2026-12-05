@@ -1,4 +1,14 @@
-Current priority (2026-12-05): [ADR0317](../docs/adr/0317-separate-response-and-numerical-profile.md)
+Current priority (2026-12-05): [ADR0318](../docs/adr/0318-qualify-profile-comparison.md)
+completes E14 after explicit user approval of the existing tighter diagnostic:
+37manufactured methods(10+8+9+10),13source pins/exact six rows and independent
+Decimal60/Fraction/settings-source review PASS. No real E15/native/SPICE yet.
+Next after commit/push: fresh exact archive/source/context/Conda/kernel/resource/
+profile admission, one tighter-only six-row episode and one saved audit under
+6/18/120s/180s/audit60s. Nominal0316 retained without repeat; tight-only baseline
+replay, descriptive profile differences. Physics/mission gates unchanged; no
+profile adoption, convergence/cause/closure claim. Resume automation after push.
+
+Historical design priority (2026-12-05): [ADR0317](../docs/adr/0317-separate-response-and-numerical-profile.md)
 completes E13 saved/source review and a concrete proposed numerical-profile study.
 An exact quadratic cannot explain the saved centered-span contrast; rounding/
 dynamics/integration effects remain unseparated. Skip a redundant new worksheet.

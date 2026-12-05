@@ -1,0 +1,115 @@
+{
+  "base_revision": "7f083ace11512a9a3b1158ef510110b3c4013089",
+  "continuous_safety_verified": false,
+  "convergence_established": false,
+  "evidence_archive": {
+    "bytes": 83932,
+    "members": 40,
+    "path": "docs/adr/experiments/0318-profile-qualification-evidence.zip",
+    "sha256": "070cc059d613c7efdfc1df4fbbca592afd6b80c6630dd4ce68f656d7b3a126f0"
+  },
+  "frozen_plan_rows": 6,
+  "frozen_plan_sha256": "b8cbb6e7ad12861c23879cc6ee7ceeaff0fb80c6f65465c417e98901d62d46ac",
+  "independent_review": "PASS; exact source and qualification pins",
+  "optimizer_calls": 0,
+  "physical_accuracy_validated": false,
+  "physical_objectives": 0,
+  "physical_resource_reads": 0,
+  "profile": "existing tighter; not adopted as nominal",
+  "propagations": 0,
+  "qualification": [
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0318-profile/check_profile.py"
+      ],
+      "cwd": "/private/tmp/ariadna-0318-profile",
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.12790724999649683,
+      "script": "check_profile.py",
+      "sources_unchanged": true,
+      "tests_passed": 10,
+      "timeout": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0318-profile/check_native_profile.py"
+      ],
+      "cwd": "/private/tmp/ariadna-0318-profile",
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.290734792004514,
+      "script": "check_native_profile.py",
+      "sources_unchanged": true,
+      "tests_passed": 8,
+      "timeout": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0318-profile/check_profile_limits.py"
+      ],
+      "cwd": "/private/tmp/ariadna-0318-profile",
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 0.18023645799985388,
+      "script": "check_profile_limits.py",
+      "sources_unchanged": true,
+      "tests_passed": 9,
+      "timeout": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0318-profile/check_profile_audit.py"
+      ],
+      "cwd": "/private/tmp/ariadna-0318-profile",
+      "exit_code": 0,
+      "external_timeout_s": 60,
+      "external_wall_s": 1.050771000001987,
+      "script": "check_profile_audit.py",
+      "sources_unchanged": true,
+      "tests_passed": 10,
+      "timeout": false
+    }
+  ],
+  "real_native_launches": 0,
+  "real_profile_diagnostics": 0,
+  "scientific_closure": false,
+  "source_pins": {
+    "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "audit_profile.py": "4e5598551becbf3fa9f6114eb3cfb4308bed5d111f528f9f98f573b084c7ffd9",
+    "check_native_profile.py": "761652005dd69f2ba1be841df1b122b99a6adba3b3d85bd32edfd8b248708345",
+    "check_profile.py": "edbb5be5946d46b45905bf9f28f8dd395958ea433b7e730c5a2a2c9e9cce8217",
+    "check_profile_audit.py": "9e6d906e99e0e373628041dd046870d9ca158273bd8791b6ec558111e670fccb",
+    "check_profile_limits.py": "18da0ff27dd7e2666ea998502b3f034a501628657651a62d1ddfb4b668e679fb",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "probe.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "profile_fixtures.py": "7d7d14286a100b2e64b60699514281cead5f81ba83729a5ac2a23db2adb474a9",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "spice_queries": 0,
+  "stage": "E14; E15 not executed",
+  "status": "qualified-manufactured-data-only",
+  "test_groups": [
+    10,
+    8,
+    9,
+    10
+  ],
+  "tests_passed": 37,
+  "user_approval": "2026-12-05 Europe/Samara; diagnostic existing tighter bundle on same six commands only"
+}

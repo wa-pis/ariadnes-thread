@@ -3,28 +3,31 @@
 Updated: 2026-12-05 (Europe/Samara). Keep under60lines.
 
 ## Current result
-[ADR0317](docs/adr/0317-separate-response-and-numerical-profile.md): E13 saved
-algebra/source review and proposed diagnostic complete; no new arithmetic/physics.
-Saved symmetric H/H4 spans have a nonzero centered-secant contrast, inconsistent
-with an exact common quadratic, subject to stored/arithmetic rounding. A new
-quadratic worksheet would not separate causes and was dropped after review.
-Control direction is trigonometric; this axis leaves durations/boundaries fixed.
-Adaptive numerical-profile effects and nonlinear dynamics remain unseparated.
+[ADR0318](docs/adr/0318-qualify-profile-comparison.md): E14 qualifies the existing
+tighter numerical bundle diagnostic after the user's explicit approval today.
+37manufactured methods(10+8+9+10) PASS;13source pins and exact six command/control
+rows frozen. Standalone shared engine, fresh counters, all actual arc settings,
+Fraction/Decimal60 checks, own first baselines, tight-only replay and exact-source
+review verified. Qualified guards reused unchanged. No real native/SPICE,
+resource read, propagation, physical objective or real profile diagnostic.
 
-## Required user decision
-Permit diagnostic use of the existing tighter numerical bundle on the SAME six
-commands? Nominal0316 is retained, no repeat; physics/inputs/goal unchanged.
-This is a reserved integration-setting change, so E14 qualification and E15
-execution are blocked until explicit approval. Automation ariadna-m3 PAUSED.
-Proposed6objectives/18arcs/120s/180s/audit60s, same-profile tight first/last replay;
-cross-profile differences descriptive, no convergence/true-derivative claim.
-No new implementation, SPICE/native execution or tolerance adoption occurred.
+## Next boundary
+After E14 commit/push: E15 fresh exact archive/source/context/Conda/kernel/resource/
+profile admission, then ONE tighter-only6objective/18arc episode/shared120s/
+external180s plus one60s independent saved audit. Keep nominal0316 without repeat.
+First/last tighter replay10m/.0001m/s/1e-6kg only; cross-profile differences are
+outputs. No averaged baseline, mixed-profile hybrid, new axis/scale or optimizer.
+User approval is limited to this diagnostic profile exception, not adoption.
+Physics,13kernels, states/epochs/vehicle/solver and1000m/.01m/s closure unchanged.
+First failure stops without retry; never kill cleanup-owning guard.
+Resume ariadna-m3 every5min after verified push; pause for real user need or goal.
 
-## Verified baseline
-ADR0316 E12 complete once6objectives/18arcs; independent saved audit PASS,
-replayzero/source-resource/actual cleanup pass. Quarter-column1 hybrid partly
-improves E6 agreement; baseline115634569.64m/5013.442148m/s, closure unmet.
-E11 qualified49manufactured methods. E11/E12/earlier successful work not repeated.
-Links/history/diff/strict verified; runtime/tests/CI/deps unchanged, full pytest
-not repeated. Old ADR/evidence and moon_to_mars.py intact. F18/strict M3 open.
-Dev only; main/remotes/history unchanged. E13 measured base31c41c0.
+## Prior observations and limits
+ADR0316/E12 completed once with independent saved audit PASS/replayzero.
+Quarter-column1 hybrid partly improves saved E6 agreement; causes remain unresolved.
+Baseline115634569.64m/5013.442148m/s; mission closure and command-pair goal unmet.
+Two numerical bundles do not prove accuracy, convergence, cause,99% or safety.
+Ruff/links/history/diff/strict verified; runtime/tests/CI/dependencies unchanged.
+Portable/live pytest and successful E11/E12 work not repeated. Old evidence and
+moon_to_mars.py intact. F18/strict M3/independent physical qualification remain open.
+Dev only; main/remotes/history unchanged. E14 measured base7f083ac.
