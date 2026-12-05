@@ -2,29 +2,32 @@
 
 Updated: 2026-12-05 (Europe/Samara). Keep under60lines.
 
-## Current result
-[ADR0321](docs/adr/0321-measure-sixteenth-response.md): approved E16.2 complete ONCE,
-4objectives/12arcs/11.645791s physical/11.897081s external; independent saved
-Decimal60 audit PASS0.060653s. Both nominal replay differences exactly zero;
-actual settings,44physical sources/inputs/15resources and absent groups verified.
-H16−H4 centered vector-contrast norms8,970,452.596m/rad/791.007597(m/s)/rad;
-retained H4−H84,445,085.671m/rad/12,554.597036(m/s)/rad. Smaller contrast observed;
-no true derivative, convergence, unique cause or physical-accuracy certificate.
-Raw4bf0f02d…d3d01; audit5f08a86e…58437, full evidence in0321 archive.
+## Current decision
+[ADR0322](docs/adr/0322-design-one-bounded-command-trial.md): E17.1 design complete.
+H16 gives smaller one-axis finite-response contrast, not a qualified Jacobian.
+Next: one experimental model (H16 column1 + five archived81 forward columns),
+one bounded linear proposal and a baseline/candidate/baseline progress test.
+Local envelope comes from saved81→88, angle1 also capped by actual H16 offsets;
+original six-variable chart, physical data/model and nominal profile stay fixed.
+Predictions use actual rounded commands; invalid/repeated/no-improvement proposal
+stops before native work. Measured improvement and physical closure stay separate.
 
 ## Next boundary
-Approved four-row measurement complete. Automation ariadna-m3 remains PAUSED.
-Any further scientific scale/axis/profile, optimizer or command selection needs
-a separate concrete decision; do not repeat E16.2 or retained H/H4 episodes.
-Original physics/13kernels/vehicle/states/epochs/solver/1000m/.01m/s goal unchanged.
-Baseline target miss115634569.639m/5013.442148m/s; admissible pair still unproved.
+E17.2: future manufactured-only implementation/independent qualification,
+review/Ruff/strict and commit/push. No real saved-data solve during qualification.
+E17.3: later explicit execution instruction, ONE60s saved proposal + ONE60s
+independent check before fresh native admission, then at most3objectives/9arcs/
+shared120s/external180s and ONE60s result audit. No per-step reconfirmation after
+that explicit instruction while prerequisites pass. No fallback/second candidate,
+backtracking or automatic nonlinear iteration. Automation ariadna-m3 PAUSED.
+Current stage performs no scientific arithmetic/solve/candidate/native/SPICE/
+integration or kernel reads. Implementation/execution have not started.
 
-## Verification and limits
-E16.1 qualified33manufactured methods on14frozen sources, committed d615343.
-Before real launch, an outer4-vs6 plan-comparison error failed with0native calls;
-corrected fresh admission independently reviewed, original failure retained.
-No scientific retry, altered settings/caps or new optimizer. Ruff/links/history/
-CRC/manifest/diff/strict verified; runtime/tests/CI/deps unchanged, full portable/
-live pytest and successful qualifications/episodes not repeated. Historical
-ADR/evidence and moon_to_mars.py intact. F18/strict M3/physical qualification open.
-Dev only; main/remotes/history unchanged. E16.2 measured base d615343.
+## Retained facts and limits
+E16.2 completed once in ADR0321:4objectives/12arcs/11.645791s physical, audit PASS,
+zero nominal replays. Baseline miss115634569.639m/5013.442148m/s; goal unmet.
+Closure remains1000m/.01m/s plus physical validity; lower weighted cost can worsen
+one norm and does not establish an admissible pair/accuracy/safety/strict M3.
+Docs/source/independent design review, links/history/diff/strict verified; runtime/
+tests/CI/deps and older ADR/evidence/moon_to_mars.py unchanged. No pytest rerun.
+Dev only; main/remotes/history unchanged. E17.1 base a4722d2.

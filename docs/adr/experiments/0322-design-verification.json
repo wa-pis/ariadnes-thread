@@ -1,0 +1,177 @@
+{
+  "all_preexisting_ADRs_evidence_runtime_tests_CI_dependencies_unchanged": true,
+  "automation_status": "PAUSED",
+  "base_revision": "a4722d2768621a4a67dd1ade8ad46ea0c8c6bafe",
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "external_wall_s": 0.025647583999671042,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "openspec",
+        "list",
+        "--json"
+      ],
+      "exit_code": 0,
+      "external_wall_s": 0.826836041000206,
+      "stderr": "",
+      "stdout": "{\n  \"changes\": [\n    {\n      \"name\": \"refine-physical-trajectory\",\n      \"completedTasks\": 265,\n      \"totalTasks\": 303,\n      \"lastModified\": \"2026-12-05T11:32:53.833Z\",\n      \"status\": \"in-progress\"\n    }\n  ],\n  \"root\": {\n    \"path\": \"/Users/agrudin/dev/my/ariadna\",\n    \"source\": \"nearest\"\n  }\n}\n"
+    },
+    {
+      "argv": [
+        "openspec",
+        "validate",
+        "refine-physical-trajectory",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "external_wall_s": 0.6472257919958793,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  ],
+  "current_state_lines": 33,
+  "draft_sha256": {
+    "adr": "4d0008d8c34e7bb1efddd6677adcdca214b1e7c2a0d3e136f5ad67d3c8cb0cd2",
+    "design": "d282abcb6273bba447262b3ffbc750740fee0cd1d1c91ab5ce0077395259e4f4",
+    "spec": "4673e2b11387e28fbea55d2ac245067d97d1872602f7ac767ac3bfddcf773921"
+  },
+  "implementation_and_execution_authorized_by_this_design_task": false,
+  "independent_reviews": {
+    "audit-design": {
+      "receipt": {
+        "caveats": [
+          "This review does not certify derivatives, five older model columns, optimizer optimality, physical accuracy, feasibility, convergence, closure, F18, strict M3 or safety.",
+          "The .001 sign margin and .25 model-usefulness policy are experimental algebraic policies, not physical uncertainty bounds.",
+          "A weighted-cost improvement may worsen a physical norm; explicit separate norms and a trade-off flag are required.",
+          "E17.2 manufactured qualification and an explicitly authorized E17.3 execution remain future stages; no implementation or scientific execution is authorized by this receipt."
+        ],
+        "checks": {
+          "acceptance_comparators": "Independent Decimal60 reconstruction from frozen raw binary64 residual/model/actual-displacement operands; exact Decimal('0.001') and Decimal('0.25') policy constants; strict and inclusive inequalities are explicit.",
+          "classification_agreement": "Producer/independent readiness and improvement classifications must agree; disagreement is inconclusive, prevents pre-candidate admission when detected there, and cannot qualify improvement.",
+          "novelty": "Both parameter-word and actual six-control-word novelty are required against all authenticated measured points; changed-parameter/same-control aliases are refused and included in manufactured qualification.",
+          "physical_and_execution_gates": "Original bounds, chart/control mapping, positive durations/coast, above-dry and rocket mass ledgers, baseline replays, source/context/profile/settings/runtime/resource admission, counters/time/first-error/cleanup and one-candidate stopping remain separate gates.",
+          "qualification_boundary": "Heuristic model usefulness, exploratory weighted-cost improvement, nominal target closure and strict M3 physical/numerical/safety qualification remain distinct.",
+          "readback_separation": "Component and cost readback tolerances check reported-value agreement only, without relaxing readiness or improvement inequalities."
+        },
+        "draft_sha256": {
+          "/private/tmp/ariadna-0322-adr.md": "4d0008d8c34e7bb1efddd6677adcdca214b1e7c2a0d3e136f5ad67d3c8cb0cd2",
+          "/private/tmp/ariadna-0322-design.md": "d282abcb6273bba447262b3ffbc750740fee0cd1d1c91ab5ce0077395259e4f4",
+          "/private/tmp/ariadna-0322-spec.md": "4673e2b11387e28fbea55d2ac245067d97d1872602f7ac767ac3bfddcf773921"
+        },
+        "optimizer_auditor_native_spice_execution_performed": false,
+        "repository_edits_performed": false,
+        "resource_files_read_or_hashed": false,
+        "scientific_arithmetic_performed": false,
+        "scientific_imports_performed": false,
+        "scope": "Independent read-only review of the exact E17.1 design/spec/ADR drafts; text inspection and SHA256 bookkeeping only.",
+        "status": "PASS"
+      },
+      "sha256": "bc411fef17d21a80adf425e4d826ed82785d4c2bf4a3710594ab9a3c33dfbaec"
+    },
+    "design": {
+      "receipt": {
+        "archive_sha256_verified": {
+          "0306-returned-point-continuation-evidence.zip": "8aa1def3091ad5bf5fc6ab0cb9837a46c5ba33c7d942c996868e26f51e9d4f1f",
+          "0316-angular-response-evidence.zip": "88e9531ba2fa8768cb9a7e5bd8c6f1d372d0abd0c8307d7653c0f946f509f34d",
+          "0321-sixteenth-response-evidence.zip": "d3470d3a304bacb6f6aecf12439580173c55c35a148eddb82a051e41b66168c6"
+        },
+        "caveats": [
+          "No B/p/scales/candidate assembly, numerical formula evaluation, vector/ratio/norm/fit/solve calculation, scientific/native import, SPICE query, integration, audit/test execution or physical resource read/hash was performed in this review. Only this exclusive review JSON is written.",
+          "The local envelope and .25 usefulness policy are experimental preregistered choices, not optimal radius, uncertainty bounds, physical tolerances or standard SciPy acceptance rules. The .001 scaled-cost sign margin is not physical uncertainty.",
+          "SciPy exact denotes its dense floating-point least-squares mode. A successful bounded linear solve need not certify global optimality independently; proposal verification and held-out physical response determine the limited research outcome.",
+          "One-axis H16 evidence and five older measured forward secants do not establish an accurate Jacobian, convergence, unique cause, admissible command pair, feasibility/infeasibility, local/global mission optimum, independent physical accuracy, F18/strict M3/99% or continuous safety.",
+          "A restrictive box, refused rounded-bound/duplicate command, failed solve or absent qualifying proposal must remain a stopped or inconclusive preparation outcome, not proof no admissible command pair exists. No silent enlargement or second solve follows.",
+          "Future artificial qualification must enforce the complete updated word/alias, exact-threshold, classification, baseline-bracket, independent arithmetic, physical-domain and failure/time/cleanup contract before commit/push and fresh authorized execution. Implementation and actual execution are not qualified by this design review.",
+          "Child guard bounds do not make parent OS cleanup/final wait/filesystem finalization hard preemptible. Outer observers must preserve cleanup ownership and reject late return after return; source/resource/process admission and after-return observations remain future execution requirements.",
+          "Publication links/anchors, protected-history/diff/OpenSpec verification, commit/push and automation state changes remain the parent publishing task; this receipt reviews the exact draft contents, not unpublished final artifacts."
+        ],
+        "draft_paths": {
+          "adr": "/private/tmp/ariadna-0322-adr.md",
+          "design": "/private/tmp/ariadna-0322-design.md",
+          "spec": "/private/tmp/ariadna-0322-spec.md"
+        },
+        "draft_sha256": {
+          "adr": "4d0008d8c34e7bb1efddd6677adcdca214b1e7c2a0d3e136f5ad67d3c8cb0cd2",
+          "design": "d282abcb6273bba447262b3ffbc750740fee0cd1d1c91ab5ce0077395259e4f4",
+          "spec": "4673e2b11387e28fbea55d2ac245067d97d1872602f7ac767ac3bfddcf773921"
+        },
+        "findings": [
+          "No remaining blocker. Three drafts consistently separate E17.1 documentation-only, E17.2 future artificial qualification, and a later explicitly authorized complete E17.3 execution pipeline; no repeated permission for already scoped passing substeps.",
+          "Fixed six-control chart, duration coupling, physical model/inputs/epochs/vehicle/resources and original nominal settings remain unchanged. Available command constraints, positive durations/coast, strict dry mass and separate1000m/.01m/s mission closure remain explicit.",
+          "Experimental B recipe binds five actual-span forward columns from saved81 and only column1 from retained nominal H16 centered response. Scaled residual units, actual binary64 offsets, provenance and baseline/settings omissions are explicit; no six-column derivative qualification is inferred.",
+          "Data-defined coordinate box uses abs(saved88-saved81), additionally caps axis1 by both actual H16 offsets, and intersects the original chart. Finite/nonzero scales, strict bounds, one fixed BVLS proposal, actual rounded displacement, all control words, domain and novelty checks prevent unrestricted extrapolation, silent clipping or a fallback solve.",
+          "Required correction incorporated: candidate must be novel in BOTH parameter words and actual six-control words versus every measured input point including baseline. Changed fractions mapping to an already measured control tuple are refused and covered by future manufactured tests.",
+          "Pinned SciPy1.17.1 text supports dense lsq_linear BVLS with exact dense least-squares mode and configured tol/max_iter. Source tries the unconstrained dense solution first and uses BVLS if needed. BVLS initialization is additional to its main iteration cap and shares the same60s child deadline, accurately described.",
+          "Future pipeline is bounded to one proposal60s, one independent proposal check60s, fresh exact admission, at most baseline-first/candidate/baseline-last3objectives/9attempted arcs with shared120s/native180s, and one independent saved result audit60s. No native H/H4/H16 repeat ladder, additional candidate, backtracking or optimizer continuation is authorized.",
+          "Both prescribed replay gates, fresh1control/3+3 counters, full settings/mass/rocket/partial-count/first-error/cleanup evidence and the nonkilling observer ownership rule are retained. The candidate stays frozen when first new baseline anchors its refreshed prediction.",
+          "Readiness and improvement policies now use independent Decimal60 reconstruction from frozen binary64 operands, exact Decimal .001/.25 constants and unrelaxed strict/inclusive inequalities. Reported-value tolerances cannot soften acceptance; producer/independent classification disagreement is inconclusive, stops pre-candidate admission when applicable, and cannot qualify improvement.",
+          "Copied contrast norms, zero replay observations and target miss match retained evidence already reviewed. Weighted improvement remains separate from individual norm trade-offs, nominal closure and strict physical qualification; closure can be recorded independently of the model-quality flag."
+        ],
+        "reviewer": "column_design_review",
+        "schema": "ariadna-independent-design-review-v1",
+        "scope": "Exact ADR0322/OpenSpec E17.1 design-only scientific/contract review; source text, saved copied values and SHA bookkeeping only",
+        "source_sha256": {
+          "_numdiff.py": "ab92e82d0f93f2c7a35eba0a2800b70cf8015d97ccf094abf556206211beb00b",
+          "bvls.py": "eeee41f0b7d46efdd9459f030192ae0d348d45f0c40664ec9f6e5566d30cb0a9",
+          "lsq_linear.py": "1c1569f468569bdafb99e1613e9e56057f87f8b1d3b45546bca200312808db82",
+          "qualified_support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88"
+        },
+        "status": "PASS"
+      },
+      "sha256": "d833b16eb1f6d72ea6e8478abe21d5bddbe08db6d7b659cc997dd4af031b685a"
+    }
+  },
+  "inspected_source_sha256": {
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/lsq_linear.py": "1c1569f468569bdafb99e1613e9e56057f87f8b1d3b45546bca200312808db82",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_numdiff.py": "ab92e82d0f93f2c7a35eba0a2800b70cf8015d97ccf094abf556206211beb00b",
+    "/private/tmp/ariadna-0321-sixteenth-real-v2/audit_sixteenth.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "/private/tmp/ariadna-0321-sixteenth-real-v2/probe.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "/private/tmp/ariadna-0321-sixteenth-real-v2/support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88"
+  },
+  "kernel_resource_reads": 0,
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_links_checked": 745,
+  "native_objectives": 0,
+  "new_adr_anchor_checks": 2,
+  "new_requirements": 1,
+  "new_when_then_scenarios": 4,
+  "propagations": 0,
+  "retained_archive_checks": {
+    "0306-returned-point-continuation-evidence.zip": {
+      "bytes": 62321,
+      "member_check": "historical archive has no manifest; whole ZIP SHA/CRC and raw result SHA PASS",
+      "sha256": "8aa1def3091ad5bf5fc6ab0cb9837a46c5ba33c7d942c996868e26f51e9d4f1f"
+    },
+    "0313-saved-column-attribution-evidence.zip": {
+      "bytes": 98888,
+      "member_check": "CRC/manifest/member SHA PASS",
+      "sha256": "4effabff5012cce6639aa9accd3aa743295dc2a2f642c58a1f94c8bd68c5754c"
+    },
+    "0316-angular-response-evidence.zip": {
+      "bytes": 138219,
+      "member_check": "CRC/manifest/member SHA PASS",
+      "sha256": "88e9531ba2fa8768cb9a7e5bd8c6f1d372d0abd0c8307d7653c0f946f509f34d"
+    },
+    "0321-sixteenth-response-evidence.zip": {
+      "bytes": 166682,
+      "member_check": "CRC/manifest/member SHA PASS",
+      "sha256": "d3470d3a304bacb6f6aecf12439580173c55c35a148eddb82a051e41b66168c6"
+    }
+  },
+  "runtime_tests": "not rerun: documentation-only; no fresh runtime qualification claim",
+  "scientific_arithmetic_model_candidate_ratio_solve_or_audit_evaluations": 0,
+  "scientific_imports": [],
+  "sole_active_change": "refine-physical-trajectory",
+  "spice_queries": 0,
+  "stage": "E17.1",
+  "status": "PASS_DESIGN_ONLY"
+}

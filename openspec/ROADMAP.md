@@ -1,4 +1,14 @@
-Current priority (2026-12-05): [ADR0321](../docs/adr/0321-measure-sixteenth-response.md)
+Current priority (2026-12-05): [ADR0322](../docs/adr/0322-design-one-bounded-command-trial.md)
+completes E17.1 design only, without new scientific calculations. Smaller H16
+contrast is one-axis evidence; no six-column derivative/accuracy/closure claim.
+Next E17.2: manufacture-only qualification of one bounded six-control proposal
+and three-row actual-progress test. Future explicitly authorized E17.3: one saved
+linear solve/check, then baseline/candidate/baseline at3objectives/9arcs under
+unchanged120s/180s/audit60s, actual progress separate from1000m/.01m/s closure.
+No automatic diagnostic ladder, candidate retry or optimizer continuation.
+Automation PAUSED; implementation and real execution have not started.
+
+Historical result priority (2026-12-05): [ADR0321](../docs/adr/0321-measure-sixteenth-response.md)
 completes approved E16.2 once4objectives/12arcs/11.645791s physical; one independent
 saved audit PASS, both nominal replays zero, actual settings/source/input/resources/
 cleanup verified. H16-minus-H4 centered-response contrast is smaller in both SI

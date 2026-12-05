@@ -1,3 +1,171 @@
+## One bounded command trial after H/16 (2026-12-05)
+
+### Question and present boundary
+
+Can one preregistered, bounded change of the existing six controls reduce the
+measured nominal terminal residual, using the saved H/16 response as a proposal
+heuristic? This replaces further diagnostic ladders as the immediate research
+priority. [ADR0322](../../../docs/adr/0322-design-one-bounded-command-trial.md)
+records the decision and alternatives. E17.1 is design only: no new model assembly,
+ratios, candidate, solve, response calculation, scientific import, SPICE or
+propagation. E17.2 is future manufactured qualification; E17.3 requires a later
+explicit execution instruction covering the complete bounded pipeline below.
+Automation stays PAUSED; an approved E17.3 needs no repeated permission while
+its stated prerequisites and gates hold.
+
+### Evidence and fixed problem
+
+ADR0321 reports smaller nominal D(H/16)−D(H/4) vector-contrast norms than the
+retained D(H/4)−D(H), with zero baseline replays. These are one-axis finite
+responses. ADR0316's quarter-column substitution improved retained directional
+discrepancies without eliminating them; ADR0307's original continuation stopped
+on xtol while all six tail points worsened the weighted cost. None establishes
+an accurate six-column Jacobian, a local optimum or feasibility.
+
+Freeze exact returned/base81 and the same scenario, initial/target states and
+epochs, dates/phases/planes, 13 kernels/two harmonic files, full force model,
+vehicle and original nominal three-arc settings. Use SI, SSB/J2000 and TDB seconds
+since J2000. Physical data remain initial mass 2000 kg, dry mass 500 kg, maximum
+thrust 1000 N and Isp 450 s; all other spacecraft fields remain pinned too.
+Residual scales remain (1000 m,1000 m,1000 m,.01 m/s,.01 m/s,.01 m/s), linear loss.
+Closure remains position <=1000 m AND velocity <=.01 m/s with physical validity.
+
+| Chart entries | Meaning | Existing bounds | Treatment |
+| --- | --- | --- | --- |
+| x0,x3 | First TNW angle of departure/arrival burn, rad | [-pi,pi] | Free only inside the local proposal box |
+| x1,x4 | Second TNW angle of departure/arrival burn, rad | [-pi/2,pi/2] | Same; only column1 has H/16 observations |
+| x2 | Fraction of available total burn time, dimensionless | [1e-6,1-1e-6] | Free; changes both durations at fixed share |
+| x5 | Departure share of total burn time, dimensionless | [1e-6,1-1e-6] | Free; reallocates both durations |
+| Boundary states/epochs, vehicle, force/integration data | Existing physical problem | Exact archived values | Fixed; no extra mission variables |
+
+Let M be the unchanged available maximum burn duration. The existing mapping is
+T=x2*M, departure duration=x5*T, arrival duration=(1-x5)*T. The first burn starts
+at the fixed initial epoch and the second ends at the fixed final epoch; require
+positive durations/coast and all boundary masses strictly above dry mass.
+
+### Future proposal: one solve, not a new nonlinear optimizer
+
+Authenticate these immutable archive/member pairs before arithmetic:
+
+| Archive | SHA256 | Member / role |
+| --- | --- | --- |
+| 0306-returned-point-continuation-evidence.zip | `8aa1def3091ad5bf5fc6ab0cb9837a46c5ba33c7d942c996868e26f51e9d4f1f` | episode/result.json, exact81,82..87 and88 |
+| 0316-angular-response-evidence.zip | `88e9531ba2fa8768cb9a7e5bd8c6f1d372d0abd0c8307d7653c0f946f509f34d` | episode/result.json, nominal context and prior measured rows |
+| 0321-sixteenth-response-evidence.zip | `d3470d3a304bacb6f6aecf12439580173c55c35a148eddb82a051e41b66168c6` | episode/result.json, nominal H16 rows/settings; audit.json |
+
+Use a new name B for an experimental response model, not an adopted Jacobian.
+For j!=1, B[:,j]=(r0306[82+j]-r0306[81])/h_j, where h_j is the actual signed
+stored parameter difference on that sole chart coordinate. For column1 use
+(r0321[1]-r0321[2])/q16 with the actual retained binary64 span/words. Use scaled
+residuals throughout this algebra. Bind all target/context/profile/control and
+baseline words; old0316 metadata omissions are handled by its authenticated
+source, never by inventing missing actual settings. A same-profile replay does
+not qualify the five older columns or the mixed model's derivative accuracy.
+
+Freeze p=parameters0306[88]-parameters0306[81]. Define s_j=abs(p_j), except
+s_1=min(abs(p_1),abs(u16),abs(v16)), using the actual saved H16 offsets. Require
+all six scales finite and nonzero. This is a conservative experimental step
+envelope, not an error bound, optimal trust radius or evidence about other axes.
+No numerical value of p,s,B or a new candidate is computed in E17.1.
+
+Let r0 be the retained0321 first baseline, A=B*diag(s), and for each coordinate
+l_j=max(-1,(LOWER_j-xbase_j)/s_j),
+u_j=min(1,(UPPER_j-xbase_j)/s_j).
+Require finite l_j<u_j. Generate exactly one z by installed SciPy1.17.1
+`lsq_linear(A,-r0,bounds=(l,u),method='bvls',lsq_solver='exact',tol=1e-10,max_iter=100)`.
+The100 limit applies to main iterations; BVLS initialization is additional and
+shares the same60s child deadline. Solver tolerance is algebraic, not a relaxed
+physical tolerance. No nonlinear objective calls, FD probes or new integrator
+profile are part of this proposal solve. Require successful finite solver return;
+its claimed optimum need not be independently certified to test one proposal.
+
+Form the final binary64 xtrial=xbase+s*z once. Use actual rounded delta=xtrial-xbase
+in every prediction and retain xtrial,delta,controls and hex words. Check exact
+original chart bounds AND abs(delta_j)<=s_j, original control mapping, times,
+coast and rocket mass domain; refuse invalid/collapsed commands. There is no
+post-solve clipping, wrapping, inverse-chart reconstruction or fallback proposal.
+Require a nonzero candidate distinct in BOTH parameter words AND actual six-control
+words from every measured point in the three input archives, including baseline.
+Distinct fractions mapping to an already measured control tuple are a collapsed
+physical command and SHALL be refused; otherwise stop without another solve or
+native call.
+An independent Decimal60 proposal check binds the complete B assembly, signs,
+actual offsets, scale/bound/control words and predicted decrease before native
+admission. It checks a valid predicted-improving proposal, not global optimality.
+
+### Future single physical trial and decisions
+
+After artificial qualification is committed/pushed, one explicitly authorized
+E17.3 pipeline may run: proposal<=60s, independent proposal check<=60s, fresh exact
+source/archive/Conda/kernel/resource/profile/process admission, then only
+baseline-first -> frozen-candidate -> baseline-last. No change of the candidate
+after its freeze. Maximum3 objectives/9 attempted arcs/shared120s physical,
+external180s using the existing cleanup-owning guard; one independent saved
+result audit<=60s follows successful completion. The physical limits are retained
+from E16, not extrapolated runtime guarantees. Each row has fresh budgets and
+normally registers1 control/3 attempted/3 completed arcs; retain actual settings,
+state/mass words, complete logs/first error/time/counter/cleanup/postpin evidence.
+The observer must not kill the cleanup owner; late OS finalization is rejected.
+
+First baseline must replay retained0321 nominal, last must replay first, under
+inclusive10 m/.0001 m/s/1e-6 kg gates. All original force/domain/sampled guard and
+four-boundary rocket/mass checks remain. First failure stops, preserving partial
+counts; no automatic retry, backtracking, radius/scale change or second candidate.
+
+Define F(r)=.5*sum(r_i^2). Before native entry require saved-baseline predicted
+reduction >.001. After first baseline, recompute only the frozen proposal's
+prediction using this new baseline: pred=F(rfirst)-F(rfirst+B*actual_delta).
+Require pred>.001 before candidate propagation; do not rebuild B or re-solve.
+After all three rows, ared_first=F(rfirst)-F(rcandidate) and
+ared_last=F(rlast)-F(rcandidate). An exploratory nominal-model improvement requires
+both actual decreases >.001 AND ared_first>=.25*pred, with all replay/domain gates.
+Report pred, both actual decreases and ared_first/pred; .25 is a new preregistered
+model-usefulness policy, not a SciPy acceptance rule or physical accuracy bound.
+The .001 scaled-cost sign margin reuses the saved arithmetic precision convention;
+it is not a physical uncertainty bound. Independent Decimal60 readback uses the
+existing component predicate1e-7+1e-12*abs(expected), applied before SI, and cost
+readback .001. Reconstruct pred, both actual decreases and
+ared_first-.25*pred independently from frozen raw binary64 residual/model/actual-
+displacement operands via Decimal.from_float at precision60. Policy constants are
+exact Decimal('0.001') and Decimal('0.25'); apply the strict/inclusive inequalities
+above without any tolerance relaxation. Cost readback tolerance applies only to
+reported-value agreement. Require producer and independent readiness/improvement
+classifications to agree; disagreement is inconclusive, prevents native admission
+when found at proposal/pre-candidate checks, and cannot qualify improvement.
+
+Report position and velocity norms separately against both baselines. A weighted
+improvement MAY worsen either physical norm: retain a visible trade-off flag,
+not an admissibility label. Keep separate results for no proposal, aborted trial,
+no measured improvement, exploratory improvement, and nominal target closure.
+Closure is evaluated independently of the model-quality flag: a physically valid
+candidate meeting1000m/.01m/s is recorded even if the proxy predicts it poorly.
+Nominal closure alone still does not satisfy strict M3's independent numerical/
+physical error-bound, continuity/collision/safety obligations. After any outcome
+stop for saved-result interpretation; no automatic next nonlinear iteration.
+
+### Qualification and source rationale
+
+E17.2 must test independent affine/box/coupled and rank-deficient or zero-response
+fixtures, wrong column/sign/unit/offset/control pins, rounded boundary/collapse/
+repeat-point/changed-parameter-same-control refusal, fractional duration coupling,
+physical-domain and mass
+failures, positive-prediction/negative-actual and bracket-baseline cases, separate
+norm trade-offs/closure, exact .001/.25 boundaries, first-error/partial-count/time
+and cleanup paths with injected fake native work. Audit arithmetic independently;
+never qualify with a producer calling itself as oracle. Do not execute real saved
+proposal arithmetic, SPICE or integration during manufactured qualification.
+Reuse unchanged guard/source tests by byte identity; no new framework/byte quotas.
+Runtime/tests/CI/dependency changes additionally require both make test lanes.
+
+The inspected primary SciPy documentation describes bounded linear least squares
+and BVLS; its convex linear problem does not make the nonlinear trajectory problem
+convex or reachable: [lsq_linear,1.17.0](https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.optimize.lsq_linear.html),
+[pinned1.17.1 implementation](https://github.com/scipy/scipy/blob/v1.17.1/scipy/optimize/_lsq/lsq_linear.py).
+[The pinned finite-difference source](https://github.com/scipy/scipy/blob/v1.17.1/scipy/optimize/_numdiff.py)
+confirms explicit relative steps depend on coordinate magnitude; changing x_scale
+alone does not select smaller finite-difference increments. The new bounded solve
+is our experimental proposal policy, not a claim about a standard mission solver.
+
 ## Angular numerical-profile proposal (2026-12-05)
 
 [ADR0321](../../../docs/adr/0321-measure-sixteenth-response.md) completes the

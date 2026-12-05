@@ -393,3 +393,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0320 — Qualify the approved H/16 measurement](0320-qualify-sixteenth-measurement.md) — E16.1 user-approved four-row nominal plan,33manufactured methods PASS; E16.2 pending fresh admission.
 
 - [0321 — Measure the original-nominal H/16 response once](0321-measure-sixteenth-response.md) — E16.2 four objectives/twelve arcs and independent saved audit PASS; smaller finite-response contrast, no derivative or target-closure proof.
+
+- [0322 — Design one bounded command trial after H/16](0322-design-one-bounded-command-trial.md) — E17.1 design only; one future bounded six-control proposal and bracketing trial, no calculations or execution authority.

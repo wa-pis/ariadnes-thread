@@ -1,5 +1,42 @@
 ## ADDED Requirements
 
+### Requirement: Test one bounded command proposal after the H16 diagnosis
+
+The exploratory workflow SHALL use ADR0322's fixed-input one-proposal contract
+when testing the saved angular-response information for actual command progress.
+It SHALL distinguish a heuristic response model, measured nominal improvement,
+nominal closure and strict physical qualification.
+
+#### Scenario: Preserve the design-only boundary and qualify first
+
+- **WHEN** E17.1 reviews retained H16 evidence and specifies the next trial
+- **THEN** it SHALL copy existing observations without new model assembly, ratio/fit/solve/candidate arithmetic, scientific imports, SPICE or propagation, and keep automation PAUSED
+- **AND WHEN** E17.2 is later implemented
+- **THEN** independent manufactured arithmetic and injected-native checks SHALL cover the ADR0322 model/bounds/actual-word/mass/replay/prediction/acceptance/failure/time/cleanup contract before commit/push; no real saved-data proposal or E17.3 execution SHALL occur during that qualification
+
+#### Scenario: Generate and freeze exactly one experimental proposal
+
+- **WHEN** a later explicit E17.3 execution instruction follows qualified commit/push and exact authenticated0306/0316/0321 inputs
+- **THEN** the workflow SHALL assemble B from five saved81 forward columns and the nominal H16 centered column1, retain the ADR0322 signed actual offsets, data-defined six-coordinate local envelope and original chart, and perform at most one60s bounded linear solve plus one60s independent proposal check
+- **AND** the final rounded candidate SHALL be finite, physically in domain, distinct in BOTH parameter and actual six-control words from every authenticated measured input point (including baseline and fraction-mapping aliases), within both original chart and frozen local envelope, and predicted-improving by more than.001 scaled cost; failed solve/check/admission SHALL stop without clipping, fallback, second solve or native launch
+- **AND** no true-Jacobian claim, nonlinear optimizer, freed date/phase/plane/vehicle input, changed numerical profile, physical tolerance or new dependency SHALL be introduced
+
+#### Scenario: Measure one frozen candidate with bracketing replay
+
+- **WHEN** the frozen proposal and fresh source/archive/context/Conda/kernel/resource/profile/process admission pass
+- **THEN** the workflow SHALL run only baseline-first,candidate,baseline-last at most3objectives/9attempted arcs/shared120s/external180s, with fresh1control/3attempted/3completed ledgers and actual nominal settings per completed row, followed by one60s independent saved audit
+- **AND** first baseline SHALL replay retained0321 nominal and last SHALL replay first within inclusive10m/.0001m/s/1e-6kg; first invalid/incomplete row, identity/domain/replay/clock failure SHALL stop without retry/backtracking/changed radius or candidate, preserving raw evidence/partial counts and cleanup ownership
+- **AND** the candidate SHALL stay frozen; the first new baseline SHALL anchor its actual-displacement prediction without another solve, and pred<=.001 SHALL prevent candidate propagation
+
+#### Scenario: Separate observed progress from mission admissibility
+
+- **WHEN** all three fixed rows and their independent audit complete
+- **THEN** an exploratory improvement SHALL require both bracketing actual cost decreases>.001 and first-baseline actual decrease>=.25*pred, with the original scaled residuals, separate physical norms/trade-off flag and all domain/replay gates; Decimal60 component readback SHALL use1e-7+1e-12*abs(expected) before SI and cost readback.001, with independent Decimal60 reconstruction from frozen raw binary64 operands and exact Decimal('0.001')/Decimal('0.25') policy constants
+- **AND** readback tolerance SHALL apply only to reported-value agreement, never acceptance inequalities; producer and independent readiness/improvement classifications SHALL agree, otherwise the outcome SHALL be inconclusive, native admission SHALL stop when detected before candidate propagation, and improvement SHALL NOT be qualified
+- **AND** .001/.25 SHALL remain arithmetic/model-usefulness policies, never physical error bounds; lower weighted cost MAY worsen one physical norm and SHALL NOT be called an admissible command pair
+- **AND** nominal closure SHALL be reported independently under the original <=1000m AND <=.01m/s plus physical validity, regardless of the model-quality flag; independent error-bound/continuity/collision/safety requirements and strict M3 SHALL remain open until separately verified
+- **AND** every outcome SHALL be retained and followed by a stop for interpretation, without automatic optimizer continuation or another candidate
+
 ### Requirement: Separate angular response and numerical profile sensitivity
 
 The research workflow SHALL distinguish the saved angular-response identity
