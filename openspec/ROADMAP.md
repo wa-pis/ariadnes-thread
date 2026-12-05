@@ -1,4 +1,15 @@
-Current priority (2026-12-05): [ADR0323](../docs/adr/0323-qualify-bounded-command-trial.md)
+Current priority (2026-12-05): [ADR0324](../docs/adr/0324-retain-bounded-proposal-refusal.md)
+closes E17.3 as consumed once, NO-PROPOSAL. One saved solve was refused at its
+exact box check; one independent non-ready rejection confirms non-admission only.
+No candidate/prediction, native admission, physical trial/result audit or measured
+progress;0native/SPICE/arcs/integration. No timeout/retry/changed scientific gate.
+Returned z/model/bounds/solver metadata were not retained, so the numeric cause
+and violation magnitude remain unknown. Inputs/sources/15resources unchanged;
+independent failure accounting and conditional-stop interpretation verified.
+Next: separately scope diagnostic retention before any new scientific run.
+Automation PAUSED; mission goal/F18/strict M3 remain open.
+
+Historical qualification priority (2026-12-05): [ADR0323](../docs/adr/0323-qualify-bounded-command-trial.md)
 completes E17.2 with52manufactured methods(16+9+7+20), independent exact-source/
 evidence review,22source pins, Ruff and strict OpenSpec. One bounded experimental
 proposal, three-row adapter and independent Decimal60 auditors are qualified on

@@ -1,5 +1,21 @@
 ## One bounded command trial after H/16 (2026-12-05)
 
+### E17.3 consumed NO-PROPOSAL outcome (2026-12-05)
+
+[ADR0324](../../../docs/adr/0324-retain-bounded-proposal-refusal.md) retains the
+single authorized attempt: one BVLS call refused by the exact solver-output box
+check before candidate/prediction construction. The60s proposal guard returned
+exit1 without timeout after0.806183s. One independent60s audit rejected the saved
+non-ready/error packet before model arithmetic, exit1 after0.047944s. This is
+non-admission confirmation, not a passed numeric proposal audit. Native admission,
+three-row trial and physical-result audit never ran; all native/SPICE/arc counts0.
+The failure packet omits z/model/bounds/solver metadata: no independent numeric
+violation magnitude/cause, model usefulness, progress or infeasibility conclusion.
+Original inputs/sources/15resources/limits/mission gates remain intact; no second
+solve, clipping or tolerance change. E17.3 closes only its conditional stop branch,
+not model/physical/result/M3 qualification. Automation PAUSED; any diagnostic-
+retention repair or new run requires a separately scoped decision.
+
 ### E17.2 manufactured qualification (2026-12-05)
 
 [ADR0323](../../../docs/adr/0323-qualify-bounded-command-trial.md) qualifies the

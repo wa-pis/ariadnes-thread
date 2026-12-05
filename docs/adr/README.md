@@ -397,3 +397,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0322 — Design one bounded command trial after H/16](0322-design-one-bounded-command-trial.md) — E17.1 design only; one future bounded six-control proposal and bracketing trial, no calculations or execution authority.
 
 - [0323 — Qualify one bounded command proposal and trial](0323-qualify-bounded-command-trial.md) — E17.2:52manufactured methods and independent review PASS; no real saved-data proposal, SPICE, integration or E17.3.
+
+- [0324 — Retain the single bounded proposal refusal](0324-retain-bounded-proposal-refusal.md) — E17.3 consumed once: exact-box refusal and independent non-ready rejection;0native, missing solver diagnostics, no retry or arithmetic/mission qualification.

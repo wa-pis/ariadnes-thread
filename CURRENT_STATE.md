@@ -2,31 +2,28 @@
 
 Updated: 2026-12-05 (Europe/Samara). Keep under60lines.
 
-## Current result
-[ADR0323](docs/adr/0323-qualify-bounded-command-trial.md): E17.2 complete on
-manufactured data only.52methods(16+9+7+20), independent exact-source/evidence
-review,22source pins, guarded full logs, Ruff/strict PASS. No real saved-data
-proposal solve, native work, SPICE or integration; runtime/tests/CI/deps unchanged.
-Archived proposal uses one experimental hybrid model, data-defined box and BVLS;
-actual rounded commands must be finite, in-domain, within envelope and novel.
-Three-row adapter runs independent readiness after first baseline before candidate;
-Decimal60 policy preserves exact.001/.25 gates, raw SI decides physical closure.
-Development failures and review repairs retained without rewriting older evidence.
+## Current outcome
+[ADR0324](docs/adr/0324-retain-bounded-proposal-refusal.md): E17.3 consumed once,
+NO-PROPOSAL. One BVLS call refused by exact output-box check before candidate/
+prediction construction;60s guard exit1 at0.806183s, no timeout. Independent
+non-ready audit exit1 at0.047944s confirms non-admission, not numeric correctness.
+No native admission, physical trial/result audit, SPICE or integration;0arcs.
+Raw z/model/bounds/solver metadata absent: coordinate/magnitude/cause unknown.
+Independent failure-accounting/prose review, source/input/15resource postpins,
+recorded cleanup, links/archive/diff/Ruff/strict verified. No retry or gate change.
 
 ## Next boundary
-E17.3 remains unexecuted and needs a separate explicit instruction after this
-qualified commit/push, then fresh source/input/context/Conda/kernel/resource/
-profile/process admission. ONE60s saved proposal + ONE60s independent check;
-stop before native work if no distinct valid predicted-improving candidate.
-Otherwise baseline-first/candidate/baseline-last only,3objectives/9arcs/shared120s/
-external180s and ONE60s result audit. No fallback, second solve/candidate,
-backtracking or automatic continuation. Automation ariadna-m3 PAUSED.
+Choose a separately scoped diagnostic-retention design before any new solve.
+Possible repair: preserve solver return/model/actual bounds even on refusal,
+qualify manufactured failures, then seek new scientific authorization.
+No such repair/run is implemented or authorized here. Do not retry consumed E17.3,
+clip z, relax bounds, change physics or continue an optimizer automatically.
+Automation ariadna-m3 PAUSED; M3/F18 and mission goal remain open.
 
-## Retained facts and limits
-E16.2 completed once in ADR0321:4objectives/12arcs/11.645791s physical, audit PASS,
-zero nominal replays. Baseline miss115634569.639m/5013.442148m/s; goal unmet.
-Closure stays1000m/.01m/s plus physical validity; lower cost can worsen one norm.
-Artificial qualification proves neither an admissible command pair nor physical
-accuracy/safety/strict M3. Older ADR/evidence and moon_to_mars.py unchanged.
-No portable/live pytest rerun for archive-only changes; no allowed SPICE this stage.
-Dev only; main/remotes/history unchanged. E17.2 base d21eb7e.
+## Retained facts
+ADR0323 qualified52manufactured methods and22Python+policy pins; unchanged.
+ADR0321 retained baseline miss115634569.639m/5013.442148m/s; not recalculated.
+Closure stays1000m/.01m/s plus physical validity; no admissible pair established.
+Failure proves neither infeasibility nor numeric/model/physical accuracy or safety.
+Runtime/tests/CI/dependencies, older ADR/evidence and moon_to_mars.py unchanged.
+No full pytest or earlier successful science rerun. Dev only; base9a4b83e.

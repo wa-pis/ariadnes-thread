@@ -1,0 +1,115 @@
+{
+  "all_archive_crc_member_pins_and_reviews_match": true,
+  "all_preexisting_ADRs_evidence_runtime_tests_CI_dependencies_unchanged": true,
+  "arithmetic_model_audit_passed": false,
+  "artifact_manifest_members": 56,
+  "automation_status": "PAUSED",
+  "base_revision": "9a4b83ec54f3262a6776a54f45270ace606f6230",
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "external_wall_s": 0.018378415988991037,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "openspec",
+        "list",
+        "--json"
+      ],
+      "exit_code": 0,
+      "external_wall_s": 1.2395093329978408,
+      "stderr": "",
+      "stdout": "{\n  \"changes\": [\n    {\n      \"name\": \"refine-physical-trajectory\",\n      \"completedTasks\": 267,\n      \"totalTasks\": 303,\n      \"lastModified\": \"2026-12-05T18:47:45.785Z\",\n      \"status\": \"in-progress\"\n    }\n  ],\n  \"root\": {\n    \"path\": \"/Users/agrudin/dev/my/ariadna\",\n    \"source\": \"nearest\"\n  }\n}\n"
+    },
+    {
+      "argv": [
+        "openspec",
+        "validate",
+        "refine-physical-trajectory",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "external_wall_s": 0.7287252090027323,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  ],
+  "current_state_lines": 29,
+  "draft_sha256": {
+    "CURRENT_STATE.md": "4cac6798d3e17158aacf9308aae13de36417f50f5407897c928b359c816efdb6",
+    "docs/adr/0324-retain-bounded-proposal-refusal.md": "1853acf35511581af41b97dbaf1c8343ae4d767616ec8f820a01a3c44b22e9a4",
+    "docs/adr/README.md": "be3b11050b7b4ba20e3fe4fb0836d013061ea9121fcc2213abd49a1847571c52",
+    "openspec/ROADMAP.md": "6d7b291813d71c0ee219008f3c16144988afe57fb6e3c9a9b646a1b7f50bbe22",
+    "openspec/changes/refine-physical-trajectory/design.md": "28ac3b8808b2e75cea0df0737fbe2085cecf5a80975dd999dac022502cb09a9d",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "596b8c1a204c6b7127301157f7e6657bef8810ab20ec06ce87a3af52c9e179ab"
+  },
+  "evidence_archive": {
+    "bytes": 193923,
+    "members": 57,
+    "path": "docs/adr/experiments/0324-bounded-command-trial-evidence.zip",
+    "sha256": "0cd7a07db602322c1fd195a131297c8948299ebb529e56fde88179ea2f5a75ce"
+  },
+  "independent_evidence_review": "PASS_FAILURE_ACCOUNTING",
+  "independent_interpretation_review": "PASS_FAILURE_INTERPRETATION",
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "limits": "Original 60s proposal/60s audit and conditional 3objectives/9arcs/120s/180s/60s preserved; native branch never entered.",
+  "local_links_checked": 751,
+  "markdown_anchors_checked": 5,
+  "native_objectives": 0,
+  "physical_accuracy_validated": false,
+  "physical_result_audit_executed": false,
+  "primary_refusal_independently_numerically_verified": false,
+  "propagations": 0,
+  "raw_proposal_and_refusal_audit_exit1_receipts_preserved": [
+    {
+      "exit_code": 1,
+      "external_watchdog_s": 60,
+      "first_error": "CalledProcessError: Command '['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python', '-I', '-B', '/private/tmp/ariadna-0324-command-trial/proposal.py', '/private/tmp/ariadna-0324-command-trial/prior.json', '/private/tmp/ariadna-0324-command-trial/nominal.json', '/private/tmp/ariadna-0324-command-trial/sixteenth.json', '/private/tmp/ariadna-0324-command-trial/proposal.json']' returned non-zero exit status 1.",
+      "pid": 44886,
+      "timeout": false,
+      "wall_s": 0.8061825830081943
+    },
+    {
+      "exit_code": 1,
+      "external_watchdog_s": 60,
+      "first_error": "CalledProcessError: Command '['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python', '-I', '-B', '/private/tmp/ariadna-0324-command-trial/audit_trial.py', 'proposal', '/private/tmp/ariadna-0324-command-trial/prior.json', '/private/tmp/ariadna-0324-command-trial/nominal.json', '/private/tmp/ariadna-0324-command-trial/sixteenth.json', '/private/tmp/ariadna-0324-command-trial/proposal.json', '/private/tmp/ariadna-0324-command-trial/proposal-audit.json']' returned non-zero exit status 1.",
+      "pid": 44911,
+      "timeout": false,
+      "wall_s": 0.04794437499367632
+    }
+  ],
+  "ruff": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff",
+      "check",
+      "--no-cache",
+      "src",
+      "tests",
+      "/private/tmp/ariadna-0324-command-trial",
+      "/private/tmp/ariadna-0324-execute.py",
+      "/private/tmp/ariadna-0324-admit.py",
+      "/private/tmp/ariadna-0324-audit-refusal.py",
+      "/private/tmp/ariadna-0324-post-refusal.py"
+    ],
+    "exit_code": 0,
+    "external_wall_s": 0.033510374996694736,
+    "stderr": "",
+    "stdout": "All checks passed!\n"
+  },
+  "runtime_tests": "not rerun: retained evidence/documentation only; runtime/tests/CI/dependencies unchanged",
+  "scientific_closure": false,
+  "scientific_code_imports_by_document_verifier": 0,
+  "sole_active_change": "refine-physical-trajectory",
+  "solver_invocations_in_authorized_attempt": 1,
+  "spice_queries": 0,
+  "stage": "E17.3 consumed NO-PROPOSAL",
+  "status": "PASS_FAILURE_DOCUMENTATION_ONLY",
+  "verifier_sha256": "c47f94bcbb679bf9054dd90043bb92fb8ced65bd2b1bad5639fc60a7e0a099ae"
+}
