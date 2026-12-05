@@ -1,4 +1,13 @@
-Current priority (2026-12-05): [ADR0320](../docs/adr/0320-qualify-sixteenth-measurement.md)
+Current priority (2026-12-05): [ADR0321](../docs/adr/0321-measure-sixteenth-response.md)
+completes approved E16.2 once4objectives/12arcs/11.645791s physical; one independent
+saved audit PASS, both nominal replays zero, actual settings/source/input/resources/
+cleanup verified. H16-minus-H4 centered-response contrast is smaller in both SI
+norms than retained H4-minus-H; no derivative/convergence/accuracy/closure proof.
+Admission-only4-vs6 comparison repair retained with zero native starts before fix;
+no scientific retry. No further scale/axis/profile/optimizer/command selection.
+Automation PAUSED for separately scoped next decision; mission goal still unmet.
+
+Historical qualification priority (2026-12-05): [ADR0320](../docs/adr/0320-qualify-sixteenth-measurement.md)
 completes user-approved E16.1:33manufactured methods/14source pins/four nominal
 H/16 rows and independent audit/review/Ruff/strict PASS; no real E16.2 yet.
 Next after commit/push: fresh exact admission, then the already approved single

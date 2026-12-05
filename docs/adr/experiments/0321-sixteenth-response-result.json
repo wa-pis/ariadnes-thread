@@ -1,0 +1,90 @@
+{
+  "admissible_command_pair_established": false,
+  "automation_status": "PAUSED; approved four-row measurement complete, further scientific scope requires a separate decision",
+  "base_revision": "d615343e8ee13fa4ac42179a35699bdfd316dfe1",
+  "baseline_repeat_word_identical": true,
+  "continuous_safety_verified": false,
+  "contrast_norms": {
+    "quarter_minus_full": {
+      "position_norm": 84445085.67067061,
+      "position_unit": "m/rad",
+      "velocity_norm": 12554.59703641021,
+      "velocity_unit": "(m/s)/rad"
+    },
+    "sixteenth_minus_quarter": {
+      "position_norm": 8970452.596428625,
+      "position_unit": "m/rad",
+      "velocity_norm": 791.0075965221258,
+      "velocity_unit": "(m/s)/rad"
+    }
+  },
+  "evidence_archive": {
+    "bytes": 166682,
+    "members": 54,
+    "path": "docs/adr/experiments/0321-sixteenth-response-evidence.zip",
+    "sha256": "d3470d3a304bacb6f6aecf12439580173c55c35a148eddb82a051e41b66168c6"
+  },
+  "execution": {
+    "actual_attempted_arcs": 12,
+    "actual_completed_arcs": 12,
+    "actual_control_attempts": 4,
+    "actual_objectives": 4,
+    "audit_sha256": "5f08a86ee3491fac33fa4d40bcfb6359b7f4b12e97fabb2ef52624548fb58437",
+    "continuous_safety_verified": false,
+    "external_audit_wall_s": 0.06065333299920894,
+    "external_native_wall_s": 11.897080583003117,
+    "failed_file_admission_native_objectives": 0,
+    "physical_accuracy_validated": false,
+    "physical_source_count": 44,
+    "physical_wall_s": 11.64579062499979,
+    "process_groups": {
+      "audit": {
+        "child": "absent",
+        "wrapper": "absent"
+      },
+      "native": {
+        "child": "absent",
+        "wrapper": "absent"
+      }
+    },
+    "raw_result_sha256": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01",
+    "replays": {
+      "first_vs_retained_nominal": {
+        "mass_difference_kg": 0.0,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "last_vs_first": {
+        "mass_difference_kg": 0.0,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      }
+    },
+    "resource_count": 15,
+    "scientific_closure": false,
+    "source_input_resources_unchanged": true,
+    "status": "PASS_ACTUAL_RECEIPTS_AND_CLEANUP"
+  },
+  "file_admission_correction": {
+    "corrected_admit_sha256": "84c80aac082b0b5cdc1254f4ddedca1abad24f92c552d155f69f6c827f10613f",
+    "correction": "compare new four-row plan to frozen four-row plan; separately bind historical six-row plan via unchanged qualified reference; no physical/settings/input/budget change",
+    "failed_admission_sha256": "6950004290d995f29bed67035de4e7b2acc342b6ab356c55bdec13c6148ff7eb",
+    "failed_directory": "/private/tmp/ariadna-0321-sixteenth-real",
+    "first_error": "AssertionError at old line87: chained new-plan/frozen-plan/retained-six-row-plan equality",
+    "native_objectives_started": 0,
+    "old_admit_sha256": "1d5bf71737b85a97e0e11b40e6cd358b3026af5892a1f8598e6273c5161ff8b1",
+    "physical_or_audit_retry": false,
+    "status": "file-only admission adapter corrected; native not started"
+  },
+  "interpretation": "smaller observed centered-response contrast at H16 versus H4; finite-span evidence only, no true derivative/convergence/unique cause/physical accuracy or command selection",
+  "nominal_baseline": {
+    "final_mass_kg": 600.5947859206228,
+    "position_error_m": 115634569.63873115,
+    "velocity_error_m_s": 5013.442148329756
+  },
+  "physical_accuracy_validated": false,
+  "qualified_archive_sha256": "4718cb04848e138447dca679461bde826db182439f6995d0902320eea506aa8f",
+  "scientific_closure": false,
+  "stage": "E16.2 original-nominal H16",
+  "status": "completed-once-independent-audit-passed"
+}

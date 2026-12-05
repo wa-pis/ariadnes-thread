@@ -391,3 +391,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0319 — Measure numerical-profile sensitivity once](0319-measure-profile-sensitivity.md) — E15 six-row episode/audit PASS; span dependence persists, H/16 proposal awaits user decision and automation paused.
 
 - [0320 — Qualify the approved H/16 measurement](0320-qualify-sixteenth-measurement.md) — E16.1 user-approved four-row nominal plan,33manufactured methods PASS; E16.2 pending fresh admission.
+
+- [0321 — Measure the original-nominal H/16 response once](0321-measure-sixteenth-response.md) — E16.2 four objectives/twelve arcs and independent saved audit PASS; smaller finite-response contrast, no derivative or target-closure proof.

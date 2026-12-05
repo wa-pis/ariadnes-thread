@@ -1,5 +1,21 @@
 ## Angular numerical-profile proposal (2026-12-05)
 
+[ADR0321](../../../docs/adr/0321-measure-sixteenth-response.md) completes the
+approved E16.2 once:4objectives/12arcs,11.645791s physical/11.897081s external,
+one independent saved audit PASS, both nominal replays zero and source/input/
+15resources/actual settings/cleanup verified. An outer file-only new4-versus-old6
+plan-comparison defect was corrected before any native objective; original failure
+is preserved, without scientific retry or changed settings/caps.
+D(H16)−D(H4) vector-contrast norms are8,970,452.596m/rad/791.007597(m/s)/rad,
+smaller than retained D(H4)−D(H)84,445,085.671/12,554.597036. Full componentwise
+contrasts/actual offsets/units retained. This is finite-span evidence only, not a
+true derivative/convergence/cause/physical-accuracy/command-pair certificate.
+No repeated H/H4, further scale/axis/profile/optimizer/command selection followed.
+Approved measurement complete; automation PAUSED for any separate next scope.
+
+Historical qualification status follows; E16.2 pending statements below describe
+the boundary before its single completed execution, not current authorization.
+
 User approved the four-row H/16 measurement on2026-12-05.
 [ADR0320](../../../docs/adr/0320-qualify-sixteenth-measurement.md) completes E16.1:
 33manufactured methods/14source pins/four frozen rows, independent Fraction/

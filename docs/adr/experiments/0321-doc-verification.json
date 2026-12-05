@@ -1,0 +1,59 @@
+{
+  "actual_attempted_arcs": 12,
+  "actual_completed_arcs": 12,
+  "actual_objectives": 4,
+  "actual_receipts_replays_postpins_cleanup": "PASS",
+  "archive_crc_manifest_pins": "pass",
+  "base_revision": "d615343e8ee13fa4ac42179a35699bdfd316dfe1",
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "external_wall_s": 0.021196792004047893,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests",
+        "/private/tmp/ariadna-0321-sixteenth-real-v2"
+      ],
+      "exit_code": 0,
+      "external_wall_s": 0.02607437499682419,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    {
+      "argv": [
+        "openspec",
+        "validate",
+        "refine-physical-trajectory",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "external_wall_s": 0.7843774170032702,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  ],
+  "current_state_lines": 30,
+  "existing_ADRs_evidence_runtime_tests_CI_dependencies_unchanged": true,
+  "file_admission_failure_and_correction_preserved": true,
+  "independent_prelaunch_and_result_reviews": "PASS",
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_links_checked": 741,
+  "new_adr_anchor_checks": 2,
+  "one_independent_saved_audit": "PASS",
+  "physical_accuracy_or_closure_established": false,
+  "portable_live_pytest_and_previous_qualifications": "not repeated: no runtime/tests/CI/dependency changes",
+  "qualified_scientific_sources_unchanged": true,
+  "status": "pass"
+}
