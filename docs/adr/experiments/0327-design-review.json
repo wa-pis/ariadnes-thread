@@ -1,0 +1,107 @@
+{
+  "base_revision": "4f8705690587769352dc41e81aba8d18012f25db",
+  "blockers": [],
+  "caveats": [
+    "PASS applies to design only. E17.7 caller code and manufactured qualification do not yet exist under this design; no real runner or new scientific authorization is established by this receipt.",
+    "Source-only readback used authenticated0326 Python/text/metadata members and static reasoning. No real input payload extraction/read, scientific module import, formula or real-response calculation, solve/audit/test/native/SPICE/integration or kernel/resource read occurred. Only text/JSON/source reads, SHA bookkeeping and this exclusive external review write.",
+    "Archive SHA/source pins authenticate previous evidence; they do not prove a future caller has executed safely. Final frozen caller/qualification and fresh explicit E17.8 grant remain necessary.",
+    "Process preflight/absence are observations, not continuous exclusion. Existing guard may keep only the first OS error and OS wait/fsync/finalization is not hard-preemptible. A late-looking saved packet alone never proves bounded completion.",
+    "Root owns remaining documentation/history/legacy/link/strict checks, archival publication, commit/push and automation management. Review does not claim pending checks were executed."
+  ],
+  "draft_sha256": {
+    "CURRENT_STATE.md": "02d64f5f1b225904b136cc92e5cae82c0a83ad192504473387c1440ecd63ada5",
+    "docs/adr/0327-design-offline-diagnostic-episode.md": "6d1c313b28f1deaa2e11724f1ec726a846e9c50697f72faecbd7b3f2f0438057",
+    "docs/adr/README.md": "826d4219aa102d0222e1edbeb720672558a1b3957a15839a6920152babaa1a16",
+    "openspec/ROADMAP.md": "9a441be2200e09d9547e05d9680008cc6b87200ee31524faaf774ab9e878e2d2",
+    "openspec/changes/refine-physical-trajectory/design.md": "6a4b9da1fb50f86f9d87f48c15d2a014b992b43b6671bcf96f5509db545d293d",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "63fae1bca148b3b7b2e45876603538b2a0b031e0bd95531aa77fa91e16f2dd51",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "5d11dd678e28381c220ab145c98fe90df1b0ce4c2970c9f262df4ae238bdce27"
+  },
+  "findings": [
+    "Current design and subsequent E17.7 manufactured-only caller preparation are distinguished from reserved E17.8 real-input preparation/solve. Automation may do routine work but must pause before that explicit decision; consumed E17.3 is not reopened.",
+    "Only the fixed producer and diagnostics-mode child argv are allowed under unchanged separate60s guards/import blocker. Ready cannot dispatch proposal-mode/result-mode audit, probe/watch/trial/native or any physical environment/admission.",
+    "Fresh grant-bound exclusive destination, exact source/policy/input/runtime/argv identities and stage counters prohibit same-grant replacement paths, stale outputs and retry. Administrative checks perform no model/argument/candidate arithmetic.",
+    "Producer exit0-ready and ordinary handled exit1-no-proposal are separate consistent outcomes. Guard nonzero/CalledProcessError stays intact; matched raw packet/stdout/pins/receipts/time/after-return cleanup can permit one diagnostics readback only. Operational failure, malformed/late/inconsistent evidence stops without another scientific checker.",
+    "Independent audit raw bindings and exit/status/false-authority flags are explicit. Verified/partial/failed are all terminal and provide no command, mission/M3/accuracy/physics/safety qualification.",
+    "Old guard first-error-only limitation and cleanup ownership are stated honestly. No new hard-finalization or secondary-OS-error-completeness promise is made; interruption/timeout evidence cannot enable another solve or native path.",
+    "New caller manufactured checklist covers both producer outcomes, exact bindings/modes, fixed fresh grants/paths, bad/partial/late/signal/timeout/process/cleanup evidence, all diagnostic verdicts, mismatch refusal and zero retry/native branches. Existing85-source qualification is reused by identity unless affected sources/contracts change.",
+    "Physical/kernel/harmonic reads, replay/mass/physical admission and live mission-suite execution are excluded from this offline route. Existing physical gates remain unchanged, unexercised and unsatisfied.",
+    "New local ADR/requirement/design/index/current/roadmap/task references resolve textually to the named headings/paths. Root retains responsibility for complete link/anchor/strict/publication verification."
+  ],
+  "reviewed_markdown_count": 7,
+  "reviewer": "column_design_review",
+  "schema": "ariadna-independent-design-review-v1",
+  "scope": "E17.6 exact seven-document design review for a future dedicated offline producer/diagnostics caller. No implementation or real payload/numeric execution review.",
+  "source_archive_relative_path": "docs/adr/experiments/0326-refusal-diagnostics-evidence.zip",
+  "source_archive_sha256": "01cffd8c449d7cec7d14f7adbd1f92c50834ecb5cfe73a8a799407fd913432ae",
+  "source_fact_anchors": [
+    {
+      "fact": "CLI takes three fixed raw inputs and output, returns ready exit0 or handled no-proposal exit1, preserving diagnostics",
+      "line": 547,
+      "member": "proposal.py"
+    },
+    {
+      "fact": "serialization/write/late-output failures return1 and retain separate stderr evidence; a saved ready-looking file alone is insufficient",
+      "line": 585,
+      "member": "proposal.py"
+    },
+    {
+      "fact": "qualified CLI distinguishes diagnostics/proposal/result modes; offline caller must fix diagnostics only",
+      "line": 747,
+      "member": "audit_trial.py"
+    },
+    {
+      "fact": "diagnostic failed verdict returns1; verified/partial return0 and all diagnostics deny readiness/native authority",
+      "line": 780,
+      "member": "audit_trial.py"
+    },
+    {
+      "fact": "one absolute60s deadline begins before child launch; guard owns session cleanup",
+      "line": 23,
+      "member": "run_saved.py"
+    },
+    {
+      "fact": "guard preserves first_error only; expected CalledProcessError cannot prove absence of all later OS errors",
+      "line": 33,
+      "member": "run_saved.py"
+    },
+    {
+      "fact": "guard owns cleanup/finalization; outer observer must not kill it",
+      "line": 58,
+      "member": "run_saved.py"
+    },
+    {
+      "fact": "retained import blocker denies actual space_nav/tudatpy/spiceypy imports and permits offline NumPy/SciPy",
+      "line": 15,
+      "member": "qualification_bootstrap.py"
+    }
+  ],
+  "source_pins": {
+    "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "audit_trial.py": "6d2360331f6959068f339c8a84e77a8c9ba60fec831c45922585bac9baba015c",
+    "check_audit_trial.py": "436bcbbb168eff3537b7952135804024c840c1fb6184d5ae1786cb0a498fc05a",
+    "check_diagnostics_audit.py": "0bab8bae8afa34360f38ee885fd094369a3f581c31e6e058f4c2a09fe1d68672",
+    "check_diagnostics_producer.py": "631a003cf864326d5a437ea6d3467b82510a0f2e3ef7fd868eb3ae808e9500de",
+    "check_proposal.py": "52ed65e98c1d9d6628ff90118873a5cffd8f0de77b2d4241934de3f988cf0fbf",
+    "check_trial.py": "efb7535905bd4881d025782f4af3ceb940199fcdeeb59dfd635d084c21829e64",
+    "check_trial_native.py": "2aaf8dece7d88c03d2b01b58645cb04d676b37572f890848376b8efe5a4da3de",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+    "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "proposal.py": "22500b3236b18457634fc1a60bfcd10cef844faca8949c90a3b8dcc5c3b5e5ae",
+    "qualification_bootstrap.py": "1490f28fa4df3e892bbdcfac9ec0938822f4d602832717dfc4b87d4f55884401",
+    "qualify.py": "c5be092b92eee1836ec345395af577e608327362b90e59bd72d511aed80f5d05",
+    "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+    "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "f226db5cf9d00c955a5fc255008361222781b3bf0c42350fff9be639129999de",
+    "trial_fixtures.py": "9a2d0fea7c62f1124e0553f899788483cc8272363a323f3938c275f90c7678fb",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "source_policy_sha256": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+  "status": "PASS_DESIGN_ONLY"
+}

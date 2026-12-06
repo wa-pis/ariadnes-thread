@@ -1,0 +1,383 @@
+{
+  "E17_3_repeated": false,
+  "E17_7": "pending manufactured-only implementation",
+  "E17_8": "reserved user decision; not authorized",
+  "archived_runtime_workbook_modified": false,
+  "automation": {
+    "id": "ariadna-m3",
+    "interval_minutes": 5,
+    "prompt_sha256": "ced93bb87519834084756feb3342e90bd5de68b890c9ce077895b3f417e961eb",
+    "status": "ACTIVE",
+    "target_thread_id": "01a06901-f960-72e2-841b-672deb3eb02d"
+  },
+  "base_revision": "4f8705690587769352dc41e81aba8d18012f25db",
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_s": 0.024151083998731337
+    },
+    {
+      "argv": [
+        "openspec",
+        "list",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"changes\": [\n    {\n      \"name\": \"refine-physical-trajectory\",\n      \"completedTasks\": 270,\n      \"totalTasks\": 307,\n      \"lastModified\": \"2026-12-06T08:36:13.996Z\",\n      \"status\": \"in-progress\"\n    }\n  ],\n  \"root\": {\n    \"path\": \"/Users/agrudin/dev/my/ariadna\",\n    \"source\": \"nearest\"\n  }\n}\n",
+      "wall_s": 0.7475076250120765
+    },
+    {
+      "argv": [
+        "openspec",
+        "validate",
+        "refine-physical-trajectory",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n",
+      "wall_s": 0.6208718329871772
+    }
+  ],
+  "current_state_lines": 28,
+  "date": "2026-12-06",
+  "draft_sha256": {
+    "CURRENT_STATE.md": "02d64f5f1b225904b136cc92e5cae82c0a83ad192504473387c1440ecd63ada5",
+    "docs/adr/0327-design-offline-diagnostic-episode.md": "6d1c313b28f1deaa2e11724f1ec726a846e9c50697f72faecbd7b3f2f0438057",
+    "docs/adr/README.md": "826d4219aa102d0222e1edbeb720672558a1b3957a15839a6920152babaa1a16",
+    "openspec/ROADMAP.md": "9a441be2200e09d9547e05d9680008cc6b87200ee31524faaf774ab9e878e2d2",
+    "openspec/changes/refine-physical-trajectory/design.md": "6a4b9da1fb50f86f9d87f48c15d2a014b992b43b6671bcf96f5509db545d293d",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "63fae1bca148b3b7b2e45876603538b2a0b031e0bd95531aa77fa91e16f2dd51",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "5d11dd678e28381c220ab145c98fe90df1b0ce4c2970c9f262df4ae238bdce27"
+  },
+  "earlier_ADR_evidence_runtime_tests_CI_dependencies_unchanged": true,
+  "fixed_input_sha256": {
+    "nominal": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+    "prior": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+    "sixteenth": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01"
+  },
+  "independent_design_review_sha256": "fbea5fd9f8d9b82cea1f7c04a37b5af741408eb7571166f6e00613a7df1d8689",
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_links_checked": 759,
+  "markdown_anchors_checked": 5,
+  "matching_scientific_test_processes": [],
+  "measurable_scenarios": 4,
+  "model_box_candidate_solver_audit_arithmetic": 0,
+  "physical_accuracy_validated": false,
+  "physical_resource_reads": 0,
+  "policy_sha256": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+  "previous_controller_archive_sha256": "0cd7a07db602322c1fd195a131297c8948299ebb529e56fde88179ea2f5a75ce",
+  "process_check_scope": "Recorded command predicate, not continuous process exclusion.",
+  "propagations": 0,
+  "qualified_archive_sha256": "01cffd8c449d7cec7d14f7adbd1f92c50834ecb5cfe73a8a799407fd913432ae",
+  "qualified_source_pins": {
+    "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "audit_trial.py": "6d2360331f6959068f339c8a84e77a8c9ba60fec831c45922585bac9baba015c",
+    "check_audit_trial.py": "436bcbbb168eff3537b7952135804024c840c1fb6184d5ae1786cb0a498fc05a",
+    "check_diagnostics_audit.py": "0bab8bae8afa34360f38ee885fd094369a3f581c31e6e058f4c2a09fe1d68672",
+    "check_diagnostics_producer.py": "631a003cf864326d5a437ea6d3467b82510a0f2e3ef7fd868eb3ae808e9500de",
+    "check_proposal.py": "52ed65e98c1d9d6628ff90118873a5cffd8f0de77b2d4241934de3f988cf0fbf",
+    "check_trial.py": "efb7535905bd4881d025782f4af3ceb940199fcdeeb59dfd635d084c21829e64",
+    "check_trial_native.py": "2aaf8dece7d88c03d2b01b58645cb04d676b37572f890848376b8efe5a4da3de",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+    "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "proposal.py": "22500b3236b18457634fc1a60bfcd10cef844faca8949c90a3b8dcc5c3b5e5ae",
+    "qualification_bootstrap.py": "1490f28fa4df3e892bbdcfac9ec0938822f4d602832717dfc4b87d4f55884401",
+    "qualify.py": "c5be092b92eee1836ec345395af577e608327362b90e59bd72d511aed80f5d05",
+    "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+    "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "f226db5cf9d00c955a5fc255008361222781b3bf0c42350fff9be639129999de",
+    "trial_fixtures.py": "9a2d0fea7c62f1124e0553f899788483cc8272363a323f3938c275f90c7678fb",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "real_input_payload_reads": 0,
+  "ruff": "not rerun: Markdown/JSON only; no code or configuration changes",
+  "scientific_closure": false,
+  "scientific_imports": 0,
+  "sole_active_change": "refine-physical-trajectory",
+  "spice_queries": 0,
+  "stage": "E17.6",
+  "static_source_facts": {
+    "0324/execute-before-format.py.txt": {
+      "bytes": 5770,
+      "scope": "source-only; no real input member read",
+      "sha256": "55b515c02a0e5bfbe3613a8fd49bfd293b0aa2f7e9afd3b9d2cb05d17bdb7b53"
+    },
+    "audit_trial.py": {
+      "bytes": 46276,
+      "functions": {
+        "_audit_proposal": {
+          "end_line": 604,
+          "start_line": 585
+        },
+        "_audit_result": {
+          "end_line": 715,
+          "start_line": 670
+        },
+        "actual_arguments": {
+          "end_line": 413,
+          "start_line": 405
+        },
+        "audit_diagnostics": {
+          "end_line": 575,
+          "start_line": 562
+        },
+        "audit_proposal": {
+          "end_line": 617,
+          "start_line": 607
+        },
+        "audit_result": {
+          "end_line": 729,
+          "start_line": 718
+        },
+        "bind_ready_fields": {
+          "end_line": 439,
+          "start_line": 424
+        },
+        "bounded_text": {
+          "end_line": 246,
+          "start_line": 244
+        },
+        "candidate_admission": {
+          "end_line": 229,
+          "start_line": 188
+        },
+        "check_prediction": {
+          "end_line": 105,
+          "start_line": 96
+        },
+        "cost": {
+          "end_line": 74,
+          "start_line": 73
+        },
+        "decimal_text": {
+          "end_line": 65,
+          "start_line": 62
+        },
+        "diagnostics_base": {
+          "end_line": 421,
+          "start_line": 416
+        },
+        "frozen_prediction": {
+          "end_line": 86,
+          "start_line": 77
+        },
+        "inspect_diagnostics": {
+          "end_line": 559,
+          "start_line": 442
+        },
+        "load_retained": {
+          "end_line": 46,
+          "start_line": 37
+        },
+        "main": {
+          "end_line": 812,
+          "start_line": 739
+        },
+        "matrix": {
+          "end_line": 55,
+          "start_line": 53
+        },
+        "physical_norms": {
+          "end_line": 621,
+          "start_line": 620
+        },
+        "prediction_status": {
+          "end_line": 93,
+          "start_line": 89
+        },
+        "ready_diagnostics": {
+          "end_line": 582,
+          "start_line": 578
+        },
+        "reconstructed_model": {
+          "end_line": 185,
+          "start_line": 108
+        },
+        "result_admission": {
+          "end_line": 667,
+          "start_line": 624
+        },
+        "scalar_cost": {
+          "end_line": 59,
+          "start_line": 58
+        },
+        "solve_input_structure": {
+          "end_line": 402,
+          "start_line": 389
+        },
+        "source_bindings": {
+          "end_line": 241,
+          "start_line": 238
+        },
+        "strict_json": {
+          "end_line": 736,
+          "start_line": 733
+        },
+        "typed_array": {
+          "end_line": 325,
+          "start_line": 297
+        },
+        "typed_return": {
+          "end_line": 386,
+          "start_line": 328
+        },
+        "typed_scalar": {
+          "end_line": 294,
+          "start_line": 249
+        },
+        "word_vector": {
+          "end_line": 70,
+          "start_line": 68
+        }
+      },
+      "sha256": "6d2360331f6959068f339c8a84e77a8c9ba60fec831c45922585bac9baba015c"
+    },
+    "proposal.py": {
+      "bytes": 32584,
+      "functions": {
+        "capture_array": {
+          "end_line": 133,
+          "start_line": 110
+        },
+        "capture_result": {
+          "end_line": 181,
+          "start_line": 146
+        },
+        "capture_scalar": {
+          "end_line": 107,
+          "start_line": 86
+        },
+        "capture_snapshot": {
+          "end_line": 208,
+          "start_line": 197
+        },
+        "capture_unbounded": {
+          "end_line": 143,
+          "start_line": 136
+        },
+        "captured_finite": {
+          "end_line": 238,
+          "start_line": 232
+        },
+        "command": {
+          "end_line": 296,
+          "start_line": 281
+        },
+        "diagnostic_error": {
+          "end_line": 194,
+          "start_line": 184
+        },
+        "diagnostics_complete": {
+          "end_line": 229,
+          "start_line": 211
+        },
+        "equal_words": {
+          "end_line": 278,
+          "start_line": 276
+        },
+        "input_rows": {
+          "end_line": 301,
+          "start_line": 299
+        },
+        "load": {
+          "end_line": 44,
+          "start_line": 33
+        },
+        "main": {
+          "end_line": 607,
+          "start_line": 547
+        },
+        "new_diagnostics": {
+          "end_line": 75,
+          "start_line": 65
+        },
+        "policy": {
+          "end_line": 441,
+          "start_line": 416
+        },
+        "prediction": {
+          "end_line": 413,
+          "start_line": 397
+        },
+        "prepare_model": {
+          "end_line": 377,
+          "start_line": 304
+        },
+        "propose": {
+          "end_line": 519,
+          "start_line": 451
+        },
+        "read_inputs": {
+          "end_line": 544,
+          "start_line": 531
+        },
+        "solve_arguments": {
+          "end_line": 273,
+          "start_line": 266
+        },
+        "solve_box": {
+          "end_line": 448,
+          "start_line": 444
+        },
+        "source_bindings": {
+          "end_line": 62,
+          "start_line": 59
+        },
+        "type_name": {
+          "end_line": 79,
+          "start_line": 78
+        },
+        "unavailable": {
+          "end_line": 83,
+          "start_line": 82
+        },
+        "unique_object": {
+          "end_line": 528,
+          "start_line": 522
+        },
+        "validate_candidate": {
+          "end_line": 394,
+          "start_line": 380
+        },
+        "validate_ready_diagnostics": {
+          "end_line": 263,
+          "start_line": 241
+        }
+      },
+      "sha256": "22500b3236b18457634fc1a60bfcd10cef844faca8949c90a3b8dcc5c3b5e5ae"
+    },
+    "qualification_bootstrap.py": {
+      "bytes": 803,
+      "functions": {},
+      "sha256": "1490f28fa4df3e892bbdcfac9ec0938822f4d602832717dfc4b87d4f55884401"
+    },
+    "run_saved.py": {
+      "bytes": 4289,
+      "functions": {
+        "run": {
+          "end_line": 114,
+          "start_line": 15
+        }
+      },
+      "sha256": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c"
+    }
+  },
+  "status": "PASS_DESIGN_ONLY",
+  "tests": "not rerun: design only; immutable E17.5 qualification reused by identity",
+  "timezone": "Europe/Samara"
+}

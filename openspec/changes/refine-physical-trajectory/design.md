@@ -1,3 +1,108 @@
+## One offline diagnostic episode after E17.5 (2026-12-06)
+
+[ADR0327](../../../docs/adr/0327-design-offline-diagnostic-episode.md) defines
+E17.6. The user resumed routine project work and five-minute automation after
+E17.5. This permits the present design and subsequent E17.7 manufactured-only
+caller qualification. A new real saved-data attempt E17.8 remains reserved for
+an explicit user decision after its concrete qualified contract is reviewable.
+E17.3 stays consumed; E17.8 is a new, separately identified diagnostic episode.
+
+### Question and fixed operands
+
+Can one unchanged v2 producer attempt retain its actual returned operands and
+receive independent diagnostic readback, including an ordinary handled refusal?
+The scientific model, three input roles/raw hashes, chart, box, BVLS settings,
+policies and physical gates remain those of ADR0322/0325/0326. Do not recover or
+claim the unsaved historical offending coordinate. Authenticate the ADR0326 ZIP,
+its final qualification/reviews, all 24 source pins and retained-provenance JSON;
+expected prior/nominal/sixteenth hashes come from the pinned source constants.
+The design verification records those identities without reading input payloads.
+
+The later caller reuses unchanged run_saved.py and qualification_bootstrap.py.
+Add only the necessary offline orchestration and its manufactured checks; no new
+guard, retry/optimizer framework, checkpoint or public API. Only two fixed child
+argv are allowed: pinned Python -I -B + pinned import blocker + proposal.py with
+three fixed input paths/output, then audit_trial.py diagnostics with the same
+paths and that exact output. The blocker denies space_nav/tudatpy/spiceypy,
+while existing NumPy/SciPy are allowed for the offline proposal. Never dispatch
+probe.py, watch.py, trial.run, proposal-mode audit or result-mode audit.
+trial.py remains present solely because the qualified source binding includes it.
+
+### Fresh admission and one-attempt accounting
+
+Before any child, require the qualified caller revision, clean dev, original
+source/policy identities, pinned interpreter/runtime versions, fixed input raw
+hashes and a fresh exclusive episode destination bound to one explicit grant.
+Record exact argv/cwd, source/input/grant identities and stage counters. Claim
+the destination exclusively before dispatch; an existing or interrupted episode
+cannot be retried, overwritten or bypassed with another root under the same grant.
+E17.7 injects manufactured grants/paths/processes; it must never open the real
+saved input members or launch a real-data role. Real preparation/dispatch belongs
+to the separately approved E17.8, after E17.7 is committed and pushed.
+
+Each child has its original 60 s absolute guard, including its finalization;
+record parent observation as well and reject a late observation. The cleanup
+owner is never killed by a second observer. Setup/evidence bookkeeping is not
+another solve allowance. At most one producer and one diagnostic auditor are
+attempted; no automatic continuation, second candidate or replacement invocation.
+Verify returned/stored receipts agree, fresh full logs/packet identities persist,
+source/input pins remain unchanged and relevant process groups are absent.
+Missing/ambiguous cleanup, unreadable receipts, signals, unexpected exit, timeout,
+late serialization/save/observation or malformed/missing packet stop this episode.
+Preserve available error/log/hash evidence without invoking another scientific
+checker, reconstructing a model or treating partial bytes as a result.
+
+### Producer outcome and diagnostic readback
+
+For normal exit0 require a strict v2 ready packet with null core first_error.
+For ordinary exit1 require a strict v2 no-proposal packet with its core error and
+a matching bounded, normally terminated child. Retain the guard's nonzero exit
+and CalledProcessError; classify this as an observed refusal, not guard success.
+Bind the fresh packet bytes to producer stdout and source/input identities;
+CLI output/serialization-error evidence must not be relabelled ordinary refusal.
+The old guard retains only first_error: an expected exit1 cannot prove absence
+of every later OS flush/cleanup/save error. Keep this explicit limitation; readable
+receipts/logs, measured timing, pins and observed absent groups are the available
+evidence, not a new durability/OS-completeness guarantee.
+
+Only either of those bounded, consistent outcomes may trigger the single separate
+60 s diagnostics child. Controller checks before it are administrative strict-JSON,
+raw hashes/schema/status/source and process checks only. All model/argument/typed-
+word/exact-bound arithmetic stays in that one qualified independent audit child;
+never call producer/model/trial/admission functions again in the controller.
+
+Bind the audit to the exact raw proposal and three input hashes/current sources.
+verified-diagnostics-only and partial-diagnostics have exit0; failed has exit1.
+Every outcome is terminal and must retain ready=false, proposal_admissible=false,
+native_authorized=false and false scientific/physical/safety claims. A completed
+diagnostic observation, a producer ready packet and a valid command are distinct.
+Even ready plus verified diagnostics opens no admission/native/physical path.
+Audit/process/schema/identity disagreement stops with original evidence; no retry.
+Unknown/unobserved solver counters stay explicitly unavailable, never invented.
+
+### Qualification, budgets and authority
+
+E17.7 tests this caller on fabricated files and injected processes/clocks/I/O:
+exit0/ready and exit1/refusal readback; schema/status/exit/raw mismatch; bad pins,
+real-role denial, stale/grant-reuse/output-exists zero-child refusal; timeout/
+signal/partial/missing/late output; audit verified/partial/failed and binding/flag
+mismatch; complete first-error/log/receipt/cleanup/observed-time handling and at
+most one producer/auditor with zero native dispatch for every branch. Reuse the
+85 unchanged E17.5 tests by exact source/evidence identity; do not repeat them
+unless their sources/contracts change. Run the complete new manufactured caller
+suite under the original guard/import blocker, freeze sources, independent review,
+applicable Ruff and strict OpenSpec; publish fresh evidence, commit and push.
+Runtime/test/CI/dependency changes additionally require both pinned make test lanes;
+none is needed for this archived caller. No real-data solve occurs in E17.7.
+
+E17.8 is not authorized by this design or automation resumption. Before its real
+input preparation/solve, pause ariadna-m3 and present the fixed qualified one-
+producer/one-diagnostic contract for the reserved decision. No SPICE, kernel/
+harmonic resource reads, integration, new physical environment/admission, native
+trial or physical audit belongs to this offline episode. Original future native
+3-objective/9-arc/120 s/180 s/result-audit60 s, replay, .001/.25 policy and
+1000 m/.01 m/s gates remain unchanged, not exercised or satisfied by this work.
+
 ## Retain optimizer diagnostics through a handled refusal (2026-12-06)
 
 ### E17.5 manufactured qualification (2026-12-06)

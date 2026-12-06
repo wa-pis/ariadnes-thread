@@ -1,5 +1,28 @@
 ## ADDED Requirements
 
+### Requirement: Observe one versioned offline diagnostic episode
+
+The archived caller SHALL separate bounded process observation, optimizer outcome
+and diagnostic integrity, preserving the original numerical policy and never
+admitting native work. Real-data execution requires its own explicit approved
+scope after manufactured caller qualification.
+
+#### Scenario: Admission or destination is not fresh
+- **WHEN** a caller/source/input identity, explicit grant, fixed argv or exclusive destination is missing, changed, reused or inconsistent
+- **THEN** the caller attempts zero scientific children and preserves a stopped admission record without retry or overwrite.
+
+#### Scenario: Bounded ready or handled refusal is observed
+- **WHEN** the one producer terminates within its original 60 s guard and parent observation, with matched receipts/cleanup/raw bytes and exit0-ready or ordinary exit1-no-proposal evidence
+- **THEN** at most one separate 60 s diagnostics-mode child may read that exact packet; exit1 and the guard first_error remain preserved as a refusal rather than process success, with the old guard's first-error-only OS limitation explicit.
+
+#### Scenario: Process or output evidence is incomplete
+- **WHEN** timeout, signal, late return/save/observation, malformed or missing packet, mismatched pins/receipts or ambiguous cleanup is observed
+- **THEN** the episode stops with available logs/errors/identities and no diagnostic arithmetic, replacement solve, retry or native dispatch.
+
+#### Scenario: Diagnostic child returns any verdict
+- **WHEN** the independent diagnostics-mode child returns verified-diagnostics-only, partial-diagnostics or failed, or its process/evidence fails
+- **THEN** the caller retains exact raw proposal/input/source bindings and terminal failure accounting; every diagnostic verdict has ready=false, proposal_admissible=false and native_authorized=false, including a producer ready outcome, and no scientific/physical/safety qualification follows.
+
 ### Requirement: Retain available optimizer evidence on a handled refusal
 
 The future ADR0325 versioned research packet SHALL preserve available model,

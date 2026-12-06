@@ -1,4 +1,14 @@
-Current priority (2026-12-06): [ADR0326](../docs/adr/0326-qualify-refusal-diagnostics.md)
+Current priority (2026-12-06): [ADR0327](../docs/adr/0327-design-offline-diagnostic-episode.md)
+completes E17.6 design only. Automation resumed every five minutes for routine
+project work. Next E17.7 qualifies a minimal offline caller on manufactured data:
+one v2 producer and one diagnostics-mode audit, each under the original 60 s guard.
+Ordinary handled exit1 may be inspected; operational failures stop without retry.
+Even ready never opens native admission. Existing E17.5 qualification is reused
+by identity; no numerical test, real payload read, solve, SPICE or integration here.
+Real E17.8 remains a reserved explicit decision after the caller is qualified;
+pause automation at that boundary. Physical gates/M3/mission goal remain open.
+
+Historical qualification priority (2026-12-06): [ADR0326](../docs/adr/0326-qualify-refusal-diagnostics.md)
 completes E17.5 with 85 manufactured checks,24source pins, independent review,
 full logs, Ruff and strict OpenSpec. V2 captures available model/actual arguments/
 optimizer return through handled refusal; diagnostics never authorize commands.

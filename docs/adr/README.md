@@ -403,3 +403,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0325 — Design diagnostics that survive a handled refusal](0325-design-refusal-diagnostics.md) — E17.4 design only: actual model/arguments/return, first-error precedence and diagnostic-only audit; implementation and real execution deferred.
 
 - [0326 — Qualify diagnostics through a handled refusal](0326-qualify-refusal-diagnostics.md) — E17.5: 85 manufactured checks and independent reviews PASS; v2 diagnostics/consumers, no real saved-data run or physical qualification.
+
+- [0327 — Design one offline diagnostic episode](0327-design-offline-diagnostic-episode.md) — E17.6: two bounded offline steps, handled-refusal readback, no native route; manufactured E17.7 next, real E17.8 reserved.
