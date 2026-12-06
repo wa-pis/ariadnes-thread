@@ -1,5 +1,47 @@
 ## ADDED Requirements
 
+### Requirement: Retain available optimizer evidence on a handled refusal
+
+The future ADR0325 versioned research packet SHALL preserve available model,
+actual solve arguments and optimizer return through handled failures without
+changing the ADR0322 mathematical recipe or granting execution authority.
+Diagnostic verification SHALL be distinct from proposal/native admission.
+
+#### Scenario: Preserve the design-only boundary
+
+- **WHEN** E17.4 specifies refusal diagnostics after the consumed E17.3 attempt
+- **THEN** only source/text/provenance/document checks SHALL run; new model/box/solver/candidate/audit arithmetic, scientific imports, resource/kernel reads, SPICE and propagation SHALL remain zero
+- **AND** E17.3 and all historical artifacts SHALL remain immutable; E17.5 implementation and any real saved-data run SHALL require later instructions, with automation PAUSED
+
+#### Scenario: Capture only values that actually became available
+
+- **WHEN** a future qualified proposal path prepares a model, dispatches its one solve and receives a return or exception
+- **THEN** one mutable result envelope SHALL retain an independent frozen model after successful preparation and the actual A, b, lower, upper and solver settings before dispatch; the returned object SHALL be captured before post-return deadline/success/finite/bounds checks
+- **AND** stage, dispatch-attempt and return counters, source/raw-input pins, units and binary64 words SHALL distinguish not-reached, unavailable, incomplete and captured fields; missing preparation or return data SHALL NOT be recomputed, synthesized or labelled captured
+- **AND** the actual SciPy1.17.1 return keys x, fun, cost, optimality, active_mask, unbounded_sol, nit, status, message and success SHALL be retained with types/shapes and exact numeric words; unsupported/oversized/missing data SHALL be explicitly incomplete, without arbitrary repr, clipping or a second solve
+- **AND** capture SHALL follow the fixed6x6/length6 input and result shapes, the four-item exact-solver tuple with empty residuals and length6 singular values, scalar metadata and4096-code-point returned-message/secondary-error cap; mismatches or longer text SHALL record type/shape/length and unavailable reason, never a silently truncated complete value
+
+#### Scenario: Preserve the original refusal and fail closed on missing diagnostics
+
+- **WHEN** capture, encoding or writing fails before or after a core validation refusal
+- **THEN** the original core first_error SHALL remain primary when present; capture/encoding/write errors SHALL be separate secondary evidence and SHALL NOT mask it or cause a retry
+- **AND** a core-success path with incomplete mandatory diagnostics SHALL refuse observability instead of becoming ready; nonfinite or malformed returned values MAY be recorded as tagged evidence but SHALL still fail scientific admission
+- **AND** the workflow SHALL attempt one final strict-JSON write to a fresh exclusive output and retain full stdout/stderr/guard receipts; write failure and absent evidence SHALL be explicit, with no overwrite, checkpoint/journal or durability promise for hard kill, OOM, unwritable storage or power loss
+
+#### Scenario: Independently inspect refusal evidence without admitting a command
+
+- **WHEN** a future independent diagnostic audit reads a versioned ready or refused packet
+- **THEN** its receipt SHALL retain the raw packet SHA256 as soon as bytes are read, plus available raw-input/source pins even on a later parse/schema/validation failure; unread bytes SHALL have explicit unavailable identity
+- **AND** the stdlib auditor SHALL independently verify provenance, availability, shape/type/word consistency and, only from complete captured operands, model/actual-argument agreement and each coordinate's original inclusive exact bound predicate without tolerance or another solve; missing operands SHALL make that check unavailable
+- **AND** a verified-diagnostics-only verdict SHALL never replace the ready proposal audit or authorize native work; corrupt/inconsistent evidence SHALL fail, supported incomplete evidence SHALL remain partial, and cause/convergence/optimality/physical claims SHALL NOT be inferred from diagnostic completeness
+
+#### Scenario: Qualify the new schema and its admission boundaries first
+
+- **WHEN** a later explicit E17.5 instruction implements this design on manufactured inputs
+- **THEN** the complete affected artificial suite SHALL cover early/model/dispatch/returned/late failures, exact and adjacent bound values, signed zero/nonfinite/malformed returns, metadata and alias mutation, capture/write/serialization errors, raw pins on failed audits, existing-output refusal, one-dispatch/no-retry and unchanged valid-ready behavior with independent oracles
+- **AND** future v2 producer, diagnostic/ready/result auditors, trial adapter and frozen source bindings SHALL be tested together; v1 historical evidence SHALL remain readable only in its declared historical role, and v1 receipts SHALL NOT admit v2 packets or vice versa
+- **AND** unchanged60s proposal and60s audit guards SHALL include capture/final serialization without resetting or extending deadlines; original3objective/9arc/120s/180s and scientific gates SHALL stay fixed, with no SPICE, integration or saved-real-data solve during manufactured qualification
+
 ### Requirement: Test one bounded command proposal after the H16 diagnosis
 
 The exploratory workflow SHALL use ADR0322's fixed-input one-proposal contract

@@ -1,0 +1,156 @@
+{
+  "E17_3_repeated": false,
+  "all_prior_ADR_evidence_runtime_tests_CI_dependencies_unchanged": true,
+  "automation_status": "PAUSED",
+  "base_revision": "1ab3bd89025ac89ebb5cbf411a88fca462534fd0",
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_s": 0.024848542001564056
+    },
+    {
+      "argv": [
+        "openspec",
+        "list",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"changes\": [\n    {\n      \"name\": \"refine-physical-trajectory\",\n      \"completedTasks\": 268,\n      \"totalTasks\": 305,\n      \"lastModified\": \"2026-12-06T07:47:06.497Z\",\n      \"status\": \"in-progress\"\n    }\n  ],\n  \"root\": {\n    \"path\": \"/Users/agrudin/dev/my/ariadna\",\n    \"source\": \"nearest\"\n  }\n}\n",
+      "wall_s": 1.042548875004286
+    },
+    {
+      "argv": [
+        "openspec",
+        "validate",
+        "refine-physical-trajectory",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n",
+      "wall_s": 0.6010968330083415
+    }
+  ],
+  "current_state_lines": 31,
+  "date": "2026-12-06",
+  "draft_sha256": {
+    "CURRENT_STATE.md": "6a8ae71b6a537a461a553e75fcaca882183fc32d968a8fb4e9c64e43c1b50baf",
+    "docs/adr/0325-design-refusal-diagnostics.md": "ef6a456d35bc37878e9ebf2ace31350eb3516fe4350f7f24fe29c0380380b50d",
+    "docs/adr/README.md": "c63741f5194ef626e011e8c562c2f342dc955b7f9e4cb56f5ab682fb5b417a73",
+    "openspec/ROADMAP.md": "61183f0d30e2fad374299a9ac6cb015e0bf7118476993ee1a275564fb24dc301",
+    "openspec/changes/refine-physical-trajectory/design.md": "41d748c0eb2611e8d31696954ae6f9479d38fbf95ed7b7d0fcd171240f2ab70b",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "20346d8aa0ac75bce5a6742977d2f262f0ac2484e94c958180aacc659e4060ae",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "d3377625a8cf0d80978ff65c6335a075fefd1c4397330b231f0ec4991b1158da"
+  },
+  "implementation_started": false,
+  "independent_design_review_sha256": "4ed53f877b299a862267ccf015770d2fba6450e9b42b691997d454d4ab2e3d14",
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_links_checked": 755,
+  "manufactured_qualification": "deferred E17.5; not run",
+  "markdown_anchors_checked": 5,
+  "matching_pinned_python_or_test_commands": [],
+  "measurable_scenarios": 5,
+  "model_box_result_candidate_arithmetic": 0,
+  "optimizer_invocations": 0,
+  "physical_accuracy_validated": false,
+  "physical_resource_reads": 0,
+  "process_check_scope": "Recorded command predicate; not continuous exclusion.",
+  "propagations": 0,
+  "real_execution_authorized": false,
+  "retained_evidence_archive_sha256": "0cd7a07db602322c1fd195a131297c8948299ebb529e56fde88179ea2f5a75ce",
+  "ruff": "not rerun: Markdown/JSON documentation only; no Python or configuration changes",
+  "runtime_tests": "not rerun: documentation-only design; no runtime/test/CI/dependency change",
+  "scientific_closure": false,
+  "scientific_diagnostic_audits": 0,
+  "scientific_imports": 0,
+  "sole_active_change": "refine-physical-trajectory",
+  "source_facts": {
+    "audit_trial.py": {
+      "bytes": 22869,
+      "functions": {
+        "_audit_proposal": {
+          "end_line": 246,
+          "start_line": 228
+        },
+        "main": {
+          "end_line": 417,
+          "start_line": 373
+        }
+      },
+      "sha256": "736d046bfc5d1a06bf43b3a42056d9d9c7d9c8a07aa4a94476d63d3f8ac4fb81"
+    },
+    "installed-scipy-1.17.1/bvls.py": {
+      "bytes": 5195,
+      "optimize_result_literals": [
+        {
+          "keys": [
+            "x",
+            "fun",
+            "cost",
+            "optimality",
+            "active_mask",
+            "nit",
+            "status",
+            "initial_cost"
+          ],
+          "line": 180
+        }
+      ],
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/bvls.py",
+      "sha256": "eeee41f0b7d46efdd9459f030192ae0d348d45f0c40664ec9f6e5566d30cb0a9"
+    },
+    "installed-scipy-1.17.1/lsq_linear.py": {
+      "bytes": 15053,
+      "optimize_result_literals": [
+        {
+          "keys": [
+            "x",
+            "fun",
+            "cost",
+            "optimality",
+            "active_mask",
+            "unbounded_sol",
+            "nit",
+            "status",
+            "message",
+            "success"
+          ],
+          "line": 336
+        }
+      ],
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/lsq_linear.py",
+      "sha256": "1c1569f468569bdafb99e1613e9e56057f87f8b1d3b45546bca200312808db82"
+    },
+    "proposal.py": {
+      "bytes": 16934,
+      "functions": {
+        "main": {
+          "end_line": 314,
+          "start_line": 288
+        },
+        "prepare_model": {
+          "end_line": 150,
+          "start_line": 77
+        },
+        "propose": {
+          "end_line": 264,
+          "start_line": 224
+        }
+      },
+      "sha256": "f16e93de564a6f3079e57857df46b4d71397fc7f9873efb6bbc6fdd38cb905ba"
+    }
+  },
+  "source_scope": "Static text/AST/hash/CRC only; no source execution or saved numerical operand reconstruction.",
+  "spice_queries": 0,
+  "stage": "E17.4",
+  "status": "PASS_DESIGN_ONLY",
+  "timezone": "Europe/Samara"
+}

@@ -1,4 +1,14 @@
-Current priority (2026-12-05): [ADR0324](../docs/adr/0324-retain-bounded-proposal-refusal.md)
+Current priority (2026-12-06): [ADR0325](../docs/adr/0325-design-refusal-diagnostics.md)
+completes E17.4 design only: retain actual model/solve arguments/optimizer return
+through handled refusal, separate original/diagnostic errors, bind failed-audit raw
+pins and keep diagnostic verification distinct from command/native admission.
+One in-memory v2 envelope/final output; no new numerical recipe, checkpoint or guard.
+Next E17.5 requires a later implementation instruction and manufactured-only
+qualification of all producer/auditor/adapter/schema failure and success seams.
+No calculations, scientific imports, resource reads, SPICE, integration or new
+execution authority here. E17.3 stays consumed; automation PAUSED, mission/M3 open.
+
+Historical outcome priority (2026-12-05): [ADR0324](../docs/adr/0324-retain-bounded-proposal-refusal.md)
 closes E17.3 as consumed once, NO-PROPOSAL. One saved solve was refused at its
 exact box check; one independent non-ready rejection confirms non-admission only.
 No candidate/prediction, native admission, physical trial/result audit or measured

@@ -1,0 +1,109 @@
+{
+  "base_revision": "1ab3bd89025ac89ebb5cbf411a88fca462534fd0",
+  "blockers": [],
+  "caveats": [
+    "Static design PASS is not implementation qualification, successful model arithmetic or physical validation. Future code must demonstrate this contract with manufactured checks.",
+    "No reviewed-source module import, scientific package import, formula evaluation, real-input metrics, solve, candidate/audit calculations, tests, SPICE/native/integration or physical-resource/kernel reads occurred. Only text/diff/source reads and SHA bookkeeping; sole write is this external exclusive receipt.",
+    "Hard kill/OOM, unwritable or full storage, power loss or unobserved return can leave only guard logs/receipt. OS wait/fsync/finalization is not hard-preemptible; no extra cleanup-owner timeout/reset is authorized.",
+    "Existing values are cited, not recomputed; this design cannot recover or establish the unsaved numeric violation from consumed E17.3.",
+    "Root owns remaining documentation verification, protected-history/link/strict checks, archival publication and commit/push; this review does not claim pending checks were executed."
+  ],
+  "draft_sha256": {
+    "CURRENT_STATE.md": "6a8ae71b6a537a461a553e75fcaca882183fc32d968a8fb4e9c64e43c1b50baf",
+    "docs/adr/0325-design-refusal-diagnostics.md": "ef6a456d35bc37878e9ebf2ace31350eb3516fe4350f7f24fe29c0380380b50d",
+    "docs/adr/README.md": "c63741f5194ef626e011e8c562c2f342dc955b7f9e4cb56f5ab682fb5b417a73",
+    "openspec/ROADMAP.md": "61183f0d30e2fad374299a9ac6cb015e0bf7118476993ee1a275564fb24dc301",
+    "openspec/changes/refine-physical-trajectory/design.md": "41d748c0eb2611e8d31696954ae6f9479d38fbf95ed7b7d0fcd171240f2ab70b",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "20346d8aa0ac75bce5a6742977d2f262f0ac2484e94c958180aacc659e4060ae",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "d3377625a8cf0d80978ff65c6335a075fefd1c4397330b231f0ec4991b1158da"
+  },
+  "findings": [
+    "PASS: one in-memory envelope and one attempted fresh exclusive strict-JSON output address handled refusal without checkpoints, journals, new framework or hard-kill durability claims.",
+    "Independent model and actual rounded solve-input copies precede dispatch; returned supported fields precede deadline/success/finite/bounds gates. No exception-path reconstruction or new scientific work fills absent data.",
+    "Complete actual outer lsq_linear inventory excludes deleted initial_cost. Fixed6x6/result/tuple shapes, empty square-system residuals, legitimate integer and floating metadata, binary64 words/tags, signed zero, nonfinite availability and4096-code-point diagnostic text cap are explicit. Unsupported/oversized values never become silently truncated complete evidence.",
+    "Original core refusal wins over capture/encoding/write errors; core success with incomplete mandatory evidence refuses observability. No later candidate/scientific path continues merely to populate diagnostics.",
+    "Independent stdlib diagnostic mode retains raw SHA on failures and unavailable stages; diagnostics-only/partial/failed verdicts never grant proposal/native authority. v1/v2 producer/auditor/trial/source bindings require explicit migration and valid-ready qualification.",
+    "Future manufactured suite covers earlier/later exceptions, return/deadline/bound adjacent words, malformed/nonfinite/signed-zero/oversized data, alias mutation, capture/write/serialization errors, raw pins, output exclusivity, error precedence, no false-ready and one-dispatch unchanged guard limits.",
+    "E17.3 stays consumed; E17.4 is documentation only, E17.5 unchecked and requires later explicit manufactured-only implementation instruction. No real execution task, retry, new candidate, changed bound/profile/tolerance or mission/M3 qualification is authorized."
+  ],
+  "reviewed_markdown_count": 7,
+  "reviewer": "column_design_review",
+  "schema": "ariadna-independent-design-review-v1",
+  "scope": "Exact final seven Markdown files and diff; E17.4 static contract/source design review only.",
+  "source_fact_anchors": [
+    {
+      "fact": "model is local to propose and exists after preparation",
+      "line": 229,
+      "source": "proposal.py"
+    },
+    {
+      "fact": "one solve return precedes post-return deadline, success, finite and bounds checks",
+      "line": 234,
+      "source": "proposal.py"
+    },
+    {
+      "fact": "main discards reached local evidence on handled exception",
+      "line": 298,
+      "source": "proposal.py"
+    },
+    {
+      "fact": "ready/null-error guard precedes reconstruction",
+      "line": 230,
+      "source": "audit_trial.py"
+    },
+    {
+      "fact": "SHA is assigned only after successful audit; failure block replaces packet",
+      "line": 398,
+      "source": "audit_trial.py"
+    },
+    {
+      "fact": "exact solver returns four-item lstsq tuple",
+      "line": 150,
+      "source": "scipy_lsq_linear"
+    },
+    {
+      "fact": "exact path uses NumPy lstsq",
+      "line": 315,
+      "source": "scipy_lsq_linear"
+    },
+    {
+      "fact": "unconstrained return allows floating active_mask",
+      "line": 338,
+      "source": "scipy_lsq_linear"
+    },
+    {
+      "fact": "outer return deletes internal initial_cost",
+      "line": 359,
+      "source": "scipy_lsq_linear"
+    },
+    {
+      "fact": "square6x6 has empty residuals",
+      "line": 2234,
+      "source": "numpy_lstsq"
+    },
+    {
+      "fact": "fixed square6x6 has six singular values",
+      "line": 2239,
+      "source": "numpy_lstsq"
+    }
+  ],
+  "source_identity": {
+    "archive_relative_path": "docs/adr/experiments/0324-bounded-command-trial-evidence.zip",
+    "archive_sha256": "0cd7a07db602322c1fd195a131297c8948299ebb529e56fde88179ea2f5a75ce",
+    "local_primary_sources": {
+      "numpy_lstsq": {
+        "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/numpy/linalg/linalg.py",
+        "sha256": "90354ad460716d48e5460c570a811f911266f32acdaf522eee1327dab28af111"
+      },
+      "scipy_lsq_linear": {
+        "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/lsq_linear.py",
+        "sha256": "1c1569f468569bdafb99e1613e9e56057f87f8b1d3b45546bca200312808db82"
+      }
+    },
+    "member_sha256": {
+      "audit_trial.py": "736d046bfc5d1a06bf43b3a42056d9d9c7d9c8a07aa4a94476d63d3f8ac4fb81",
+      "proposal.py": "f16e93de564a6f3079e57857df46b4d71397fc7f9873efb6bbc6fdd38cb905ba"
+    }
+  },
+  "status": "PASS_DESIGN_ONLY"
+}

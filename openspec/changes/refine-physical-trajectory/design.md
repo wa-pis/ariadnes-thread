@@ -1,3 +1,137 @@
+## Retain optimizer diagnostics through a handled refusal (2026-12-06)
+
+[ADR0325](../../../docs/adr/0325-design-refusal-diagnostics.md) defines E17.4,
+design only. E17.3 is consumed NO-PROPOSAL in ADR0324 and is not reopened.
+No numerical model/box/result reconstruction, solve, candidate, diagnostic audit,
+scientific import, kernel/resource read, SPICE or integration occurs here.
+
+### Minimal future packet and capture order
+
+Extend the existing archived research producer/auditor/trial path with a new
+`ariadna-command-proposal-v2` packet; public space-nav Python/CLI interfaces,
+dependencies, physical model, formulas and bound/admission policies stay fixed.
+Use one in-memory envelope and one final strict-JSON output. No sidecar snapshot,
+checkpoint, event journal, generic serializer service or new guard is needed.
+The final envelope contains the existing outcome/first_error/qualification flags
+and a `diagnostics` section with explicit stage, availability, dispatch_attempts,
+returns, source/raw-input identities, frozen model, actual solve_input and captured
+optimizer_result. Reuse existing model field names/units/hex conventions rather
+than inventing a second mathematical model. On ready packets the authoritative
+model/solver fields must agree with their diagnostic snapshots.
+
+| Capture boundary | Evidence required when reached |
+| --- | --- |
+| Input reads / model preparation | Raw input/source pins as available; stage and unavailable reason when a read or model fails. Only a successfully returned model is called complete. |
+| After prepare_model returns | Independent copy of the complete context/B/r0/x0/controls0/h/p/s/H16 offsets/local bounds/units/hex/input model. Never rebuild it in an exception handler. |
+| Before the single solver dispatch | Independent copies of exact rounded A, b, lower, upper, dimensions and binary64 words plus method=bvls, lsq_solver=exact, tol=1e-10, max_iter=100. Save actual passed values, not a reconstruction after return. |
+| First observation after return | Capture the returned fields before the existing post-return deadline, success, finite-vector, bounds, candidate or prediction gates. Count dispatch attempts separately from returns; a lazy-import/dispatch exception is not a completed solve. |
+| Finalization after ready or handled refusal | Preserve all reached evidence, original core first_error, separate diagnostic errors, final outcome and guard timing. Never do further model/candidate arithmetic after the original refusal just to fill fields. |
+
+The pinned outer `lsq_linear` return contains x, fun, cost, optimality,
+active_mask, unbounded_sol, nit, status, message and success. Capture the actual
+key set and every supported returned field, including the exact-solver tuple
+(x_lsq, residuals, rank, singular_values). Empty residual arrays and floating
+active_mask are legitimate representations. Internal BVLS initial_cost is deleted
+by lsq_linear before return: do not reconstruct it or promise it as returned data.
+Missing/extra/unsupported fields must have explicit diagnostic disposition.
+Do not recompute fun/cost/optimality/rank/SVD, call repr on arbitrary objects,
+coerce invalid values into scientific inputs, or omit a troublesome coordinate.
+
+Use a small schema-specific encoding for the known scalar/array/tuple return:
+retain container kind, shape and dtype, integers/booleans/strings as distinct
+types, and exact binary64 bit words for floating operands. JSON numeric readbacks
+are finite only; signed zero and NaN/infinity have explicit tags/word provenance,
+never JSON NaN/Infinity tokens. Non-binary64 floating types, unsupported, oversized or inaccessible
+values are marked incomplete with reason rather than silently converted/truncated.
+Bound the schema traversal explicitly: A is6x6; b/lower/upper/x/fun/active_mask
+are length6; exact unbounded_sol is a four-item tuple with x_lsq length6,
+residuals length0 for this square system, scalar rank and singular_values length6.
+Retain unexpected shapes as incomplete/mismatch, not as valid solver data.
+Returned message and secondary diagnostic-error strings have a4096-code-point
+capture cap; larger text records its type/length and fixed unavailable reason,
+never a truncated value labelled complete. This is a local capture-schema cap,
+not a new global evidence quota; original core first_error precedence is intact.
+Unsupported nesting or size refuses observability. This is diagnostic evidence,
+not a relaxation of the finite scientific-value contract or reconstruction of
+unknown object state. Copies cannot share mutable solver/model arrays.
+
+### Error precedence, write behavior and limits
+
+Capture is observational and best-effort: a capture error is recorded separately,
+then the original already-scoped core checks determine any primary scientific
+refusal in their existing order. An original core refusal wins over an earlier
+capture/encoding problem. If the core passes but mandatory evidence is incomplete,
+return no-proposal with an observability error; never manufacture ready status.
+No extra solve, candidate, clipping, retry, bound margin or profile change follows.
+After a core refusal stop its scientific path; retain absent later values as such.
+
+Keep one final exclusive output and the existing full stdout/stderr/guard receipts.
+The minimal encoder must produce strict JSON for supported values; if encoding or
+write still fails, report the original error plus the separate output error in
+stderr/guard evidence and do not claim a saved complete packet. A previously
+existing destination is never overwritten. No in-memory design guarantees a file
+after hard kill/OOM, unwritable/full storage or power loss; timeout may leave only
+the existing guard logs/receipt. A return not observed before termination is
+unavailable, not a recovered optimizer result. No historical artifact is replaced.
+
+Capture and serialization consume the unchanged60s proposal budget, not an extra
+allowance; diagnostic audit uses the existing60s guard. No fresh clock/reset,
+unbounded cleanup extension or observer that kills the cleanup owner is added.
+The conditional native3objective/9arc/shared120s/external180s/result-audit60s
+contract, replay gates, .001/.25 policy and1000m/.01m/s physical closure remain.
+
+### Independent verification and compatibility
+
+Add only a diagnostic mode to the versioned archived stdlib auditor, with the
+existing argument layout: `audit_trial.py diagnostics prior nominal sixteenth
+proposal output`. It reads saved evidence; it does not import the producer/solver,
+perform a solve, compute a new candidate or launch native work. Bind the raw
+proposal SHA before parsing and preserve it in failure receipts; input identities
+are recorded only as bytes become available. Read/schema errors retain the first
+error and available pins. Authenticate sources/input roles independently.
+
+Reconstruct only the checks supported by complete captured operands: expected
+model and actual A/b/bounds agreement from raw inputs, type/shape/word consistency,
+freeze/mutation checks, solver metadata and each original inclusive bound test.
+Use independent exact binary64-to-rational comparisons for per-coordinate
+below/inside/above classification; no rounding margin and no new solver. This
+future readback may identify a captured violation, but cannot prove the optimizer's
+internals, its mathematical convergence or the historical unsaved E17.3 result.
+Do not evaluate checks with missing/nonfinite/malformed prerequisites.
+
+A receipt reports `verified-diagnostics-only`, `partial-diagnostics` or `failed`,
+per-check availability and raw identities. All diagnostic receipts state
+proposal_admissible=false/native_authorized=false, including those for ready
+packets. Partial means an honestly recorded unavailable stage, not a scientific
+pass; corrupt/contradictory capture fails. Model/value integrity passes never
+replace existing proposal/candidate/ready/result audits or qualify physics.
+All proposal/ready/result/native consumers must explicitly bind the new schema
+and frozen producer/auditor source versions and reject mismatched receipts.
+Historical v1 reads remain historical; v1 no-proposal remains non-admissible and
+old successful receipts cannot authorize v2. Qualify the new valid-ready path
+without silently accepting unknown schemas or changing admission inequalities.
+
+### Future qualification and authority
+
+E17.5 is a later manufacture-only implementation task, not authorized by E17.4.
+Use fabricated input archives, injected solve results/clocks/I/O and independent
+oracles to test early input/model failures; solver raise/no return/false success;
+post-return deadline; boundary equality/one-adjacent-word outside; nonfinite,
+signed-zero, wrong-shape/dtype/missing/extra/oversized returns; argument/model alias
+mutation; and refusals both before and after candidate construction. Verify
+capture failure before core failure preserves the latter; core success with
+missing diagnostics refuses; JSON/write failures and existing outputs retain the
+right primary/secondary errors and never overwrite evidence. Verify raw SHA on
+failed/partial audits, diagnostic PASS cannot admit, mixed v1/v2 receipt refusal,
+unchanged valid-ready arithmetic/word/mass/prediction behavior and one-dispatch
+limits, timing and cleanup. Run the complete affected manufactured suite, Ruff,
+independent review and strict OpenSpec; any runtime/test/CI/dependency change also
+requires both pinned make test lanes. Do not introduce such changes just for
+this archived repair. No real saved-data solve, SPICE or integration is included.
+No new real execution task is authorized or scheduled; a later explicit decision
+must name fresh admission/inputs/limits/output. E17.3 stays consumed, automation
+PAUSED, strict M3 and mission goal open.
+
 ## One bounded command trial after H/16 (2026-12-05)
 
 ### E17.3 consumed NO-PROPOSAL outcome (2026-12-05)
