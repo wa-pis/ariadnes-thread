@@ -1,4 +1,13 @@
-Current priority (2026-12-06): [ADR0327](../docs/adr/0327-design-offline-diagnostic-episode.md)
+Current priority (2026-12-06): [ADR0328](../docs/adr/0328-qualify-offline-diagnostic-caller.md)
+completes E17.7 with 25 manufactured caller checks, 27 source pins,
+independent review, Ruff and strict OpenSpec. Existing24-source E17.5 qualification
+is reused by identity; no scientific arithmetic, real payloads, SPICE or integration.
+One bounded producer/diagnostics path is qualified with injected execution only;
+every branch denies native. Automation PAUSED for the reserved E17.8 decision:
+one new fixed-input offline producer plus diagnostic audit,60 s each, no native.
+No real attempt is authorized yet; E17.3 stays consumed and M3/mission goal open.
+
+Historical design priority (2026-12-06): [ADR0327](../docs/adr/0327-design-offline-diagnostic-episode.md)
 completes E17.6 design only. Automation resumed every five minutes for routine
 project work. Next E17.7 qualifies a minimal offline caller on manufactured data:
 one v2 producer and one diagnostics-mode audit, each under the original 60 s guard.

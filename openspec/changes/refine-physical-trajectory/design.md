@@ -1,5 +1,17 @@
 ## One offline diagnostic episode after E17.5 (2026-12-06)
 
+### E17.7 manufactured caller qualification (2026-12-06)
+
+[ADR0328](../../../docs/adr/0328-qualify-offline-diagnostic-caller.md) qualifies the
+minimal archived caller on 25 manufactured methods and 27 frozen Python
+source pins. All24 qualified sources/guards/policy and mathematical/physical gates
+are unchanged; their85 earlier tests are reused by identity. The new suite proves
+administrative routing/error/binding/cleanup/one-attempt behavior with injected
+children, not a real producer/solver/diagnostic result. Even ready cannot reach
+native. No actual saved-data preparation/solve, SPICE, resource or integration
+occurs. Automation is PAUSED before the reserved E17.8 decision. The original
+contract below remains the preregistered design, not an instruction to repeat E17.7.
+
 [ADR0327](../../../docs/adr/0327-design-offline-diagnostic-episode.md) defines
 E17.6. The user resumed routine project work and five-minute automation after
 E17.5. This permits the present design and subsequent E17.7 manufactured-only

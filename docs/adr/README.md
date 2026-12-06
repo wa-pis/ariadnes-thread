@@ -405,3 +405,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0326 — Qualify diagnostics through a handled refusal](0326-qualify-refusal-diagnostics.md) — E17.5: 85 manufactured checks and independent reviews PASS; v2 diagnostics/consumers, no real saved-data run or physical qualification.
 
 - [0327 — Design one offline diagnostic episode](0327-design-offline-diagnostic-episode.md) — E17.6: two bounded offline steps, handled-refusal readback, no native route; manufactured E17.7 next, real E17.8 reserved.
+
+- [0328 — Qualify the offline diagnostic caller](0328-qualify-offline-diagnostic-caller.md) — E17.7: 25 manufactured methods, immutable v2 sources, independent review; no real attempt, automation paused before E17.8 decision.
