@@ -1,5 +1,21 @@
 ## Retain optimizer diagnostics through a handled refusal (2026-12-06)
 
+### E17.5 manufactured qualification (2026-12-06)
+
+[ADR0326](../../../docs/adr/0326-qualify-refusal-diagnostics.md) implements this
+archived v2 design with 85 manufactured methods (16+9+7+20+11+22),24frozen Python
+sources and independent source/evidence reviews. Typed return capture, core error
+precedence, explicit raw availability, corrupt/partial distinction, exact-bound
+readback and diagnostic/ready/result/native schema/source/mode isolation pass.
+Initial81-method qualification and subsequent consistency repairs remain separate;
+final qualification-03 passes. Existing mathematical/native helpers, guards and
+scientific gates are intact. No runtime/test/CI/dependency change, real saved-data
+solve, physical-resource read, SPICE or propagation occurs. This qualifies only
+the artificial archived path; E17.3 remains consumed and no new real execution
+is authorized. Automation stays PAUSED; strict M3 and mission goal remain open.
+The original design below is preserved as the preregistered implementation contract;
+its earlier authorization boundary is historical, not a request to repeat E17.5.
+
 [ADR0325](../../../docs/adr/0325-design-refusal-diagnostics.md) defines E17.4,
 design only. E17.3 is consumed NO-PROPOSAL in ADR0324 and is not reopened.
 No numerical model/box/result reconstruction, solve, candidate, diagnostic audit,

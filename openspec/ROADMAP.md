@@ -1,4 +1,14 @@
-Current priority (2026-12-06): [ADR0325](../docs/adr/0325-design-refusal-diagnostics.md)
+Current priority (2026-12-06): [ADR0326](../docs/adr/0326-qualify-refusal-diagnostics.md)
+completes E17.5 with 85 manufactured checks,24source pins, independent review,
+full logs, Ruff and strict OpenSpec. V2 captures available model/actual arguments/
+optimizer return through handled refusal; diagnostics never authorize commands.
+Final qualification-03 follows retained81-method first qualification and explicit
+source-review repairs. Production/physics/history/gates stay unchanged.
+Next: separately scope any new real attempt with fresh admission and output;
+no real saved-data solve, SPICE, integration or automatic retry is authorized.
+E17.3 stays consumed, automation PAUSED; mission goal/strict M3 remain open.
+
+Historical design priority (2026-12-06): [ADR0325](../docs/adr/0325-design-refusal-diagnostics.md)
 completes E17.4 design only: retain actual model/solve arguments/optimizer return
 through handled refusal, separate original/diagnostic errors, bind failed-audit raw
 pins and keep diagnostic verification distinct from command/native admission.

@@ -2,30 +2,28 @@
 
 Updated: 2026-12-06 (Europe/Samara). Keep under 60 lines.
 
-## Current decision
-[ADR0325](docs/adr/0325-design-refusal-diagnostics.md): E17.4 design only.
-Future v2 packet retains the prepared model, actual solve arguments/bounds and
-optimizer return before validation, with exact words and explicit availability.
-One in-memory envelope and final strict JSON; no checkpoint/durability promise.
-Core first_error stays primary; capture/write errors are separate. Missing
-mandatory diagnostics refuse observability, never ready/native admission.
-Independent diagnostic mode binds raw SHA even on failure; no proposal authority.
-Static source/design review and documentation checks only; no numerical tests.
+## Current result
+[ADR0326](docs/adr/0326-qualify-refusal-diagnostics.md): E17.5 complete on fabricated
+inputs only. 85 methods (16+9+7+20+11+22), six60s-guarded groups,24source pins,
+independent source/evidence review, Ruff/docs/strict PASS.
+V2 retains model/actual solve arguments/typed optimizer return before core gates;
+original first_error wins over capture/I/O errors. Partial/nonfinite evidence
+cannot become ready. Diagnostic verdict never grants proposal/native admission.
+Ready/result/trial consumers bind schema, source identities and exact audit mode.
+Initial81-method qualification and subsequent consistency repairs preserved.
 
 ## Next boundary
-E17.5 needs a later explicit implementation instruction and manufactured-only
-qualification of capture/errors/encoding/auditor/schema/valid-ready integration.
-No implementation or new scientific run is authorized by E17.4.
-E17.3 remains consumed; do not retry, clip outputs, relax bounds or change physics.
+No real saved-data run or new execution is authorized by E17.5.
+A later attempt needs explicit scope, fresh admission, fixed limits and new output.
+E17.3 remains consumed; no clipping, relaxed bounds or automatic retry.
+Guard completion remains mandatory; late saved ready text alone is not admissible.
 Automation ariadna-m3 PAUSED; M3/F18 and mission goal remain open.
 
 ## Retained facts
-ADR0324: one E17.3 BVLS attempt refused at exact output-box check; diagnostics lost.
-Its independent non-ready rejection confirms non-admission, not numeric cause.
-No native trial/SPICE/integration; historical offending coordinate/magnitude unknown.
-ADR0323 qualified 52 manufactured methods; unchanged and not rerun here.
-ADR0321 retained miss 115634569.639 m / 5013.442148 m/s; not recalculated.
-Closure stays 1000 m / .01 m/s plus physical validity; no admissible pair established.
+ADR0324's unsaved offending coordinate/magnitude/cause remains unknown.
+ADR0323 previous52methods migrated and passed; no actual native/SPICE/integration.
+ADR0321 miss115634569.639m/5013.442148m/s not recalculated; closure1000m/.01m/s fixed.
+No real input extraction or physical-resource read in this stage.
 Earlier ADR/evidence, runtime/tests/CI/dependencies and moon_to_mars.py unchanged.
-No model/box/result/solve/candidate/audit arithmetic or physical-resource reads.
-Base 1ab3bd8, dev only. Runtime tests not rerun for this design-only stage.
+Full affected artificial suite ran; portable/live runtime pytest not rerun.
+Base0aae8ea, dev only. No command-pair, physical accuracy or safety qualification.
