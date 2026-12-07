@@ -2,25 +2,27 @@
 
 Updated: 2026-12-07 (Europe/Samara). Keep under 60 lines.
 
-## Current design
-[ADR0330](docs/adr/0330-design-strict-bound-candidate.md): E17.9 design only.
-Prospective adjacent-boundary-projection-v1 keeps raw solver words immutable.
-Only exact immediate outward-neighbor words may copy exact stored endpoints;
-anything farther outside refuses atomically. Emitted closed-box checks have no margin.
-Actual rounded commands/displacement and existing strict prediction gates are rechecked.
-New v3 proposal/audit/trial/caller bindings distinguish raw and emitted vectors.
-No guarantee of ready/useful commands, solver optimality or physical closure.
+## Verified stage
+[ADR0331](docs/adr/0331-qualify-strict-bound-candidate.md): E17.10 complete on artificial data.
+Adjacent-boundary-projection-v1 preserves raw solver words; separate feasibility z
+copies only eligible immediate outward neighbors to exact stored endpoints.
+V3 producer/auditor/trial/caller bindings recheck actual rounded commands/progress.
+Independent integer-bit/Fraction audit keeps diagnostics separate from admission.
+147 methods / nine groups PASS; original 60 s parent guard 7.932300125 s.
+All 29 source/two metadata pins frozen; independent source/saved reviews and Ruff PASS.
+Qualification-01 fixture contradictions retained; qualification-02 is final PASS.
+Strict OpenSpec/document checks recorded in ADR0331 evidence.
 
-## Next steps
-E17.10 implementation/manufactured qualification requires a separate instruction.
-Run full affected checks; old85+25 proofs alone do not qualify changed semantics.
-E17.11 real offline use needs a later explicit choice after qualified commit/push.
-Automation ariadna-m3 PAUSED; no new calculation or old-grant reuse authorized.
+## Next boundary
+E17.11 requires a separate explicit choice after E17.10 qualified commit/push.
+One new fixed-input offline producer + diagnostic audit may then be scoped,60s each.
+No native/physical continuation even ready; no old grant/packet repair or retry.
+Automation ariadna-m3 PAUSED; E17.11 has not run.
 
-## Retained facts
-ADR0329 E17.8 consumed once: raw z[3] below lower; diagnostics audit PASS only.
-No new projection/neighbor/model/solver/candidate/prediction/audit arithmetic here.
-Runtime/tests/CI/dependencies, old ADR/evidence and moon_to_mars.py unchanged.
-No scientific imports/resources/SPICE/native/integration or runtime tests this stage.
-Closure1000m/.01m/s and .001/.25 gates unchanged; M3/mission goal/safety open.
-Measured base20a81d6, initially clean dev; design verification recorded with ADR0330.
+## Limits and retained facts
+No real input payload, real-data projection/solve/audit, resources/SPICE/native/integration.
+Actual SciPy solves used fabricated inputs; native/process seams were injected.
+Public runtime/tests/CI/dependencies, old ADR/evidence and moon_to_mars.py unchanged.
+Full portable/live make test not rerun for this archived artificial-only change.
+.001/.25/1000m/.01m/s gates unchanged; no actual admissible pair/physical/mission/safety claim.
+Base300e4753 initially clean dev; new source/evidence identities in ADR0331.

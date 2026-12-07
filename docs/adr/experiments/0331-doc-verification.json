@@ -1,0 +1,149 @@
+{
+  "E17_11_run": false,
+  "active_changes": [
+    "refine-physical-trajectory"
+  ],
+  "applicable_ruff": "passed",
+  "archive_CRC": "passed",
+  "automation_status": "PAUSED",
+  "base_revision": "300e4753d4939d8510b1c1d8d5def6102c7fdb52",
+  "continuous_safety_verified": false,
+  "date": "2026-12-07 Europe/Samara",
+  "diff_check": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "document_and_evidence_sha256": {
+    "CURRENT_STATE.md": "f4e5f5f23cecd9b0309aa3977e9750b9428d951fed460241d4db4ad6e9fa1534",
+    "docs/adr/0331-qualify-strict-bound-candidate.md": "0586a550b3c38c0dff3c3392c9f07e3e3c83abd97b1d01fb5cd8b78b6a0b6c00",
+    "docs/adr/README.md": "d21bc9433ed01af42b0f30d17a570c5019ec2aaab6258ce7e5874402b8a83796",
+    "docs/adr/experiments/0331-strict-bound-evidence.zip": "10e5a59518b14bb2e37daf0d77d3ef23eb6d9ee83052bd9e04969977bac0eddf",
+    "docs/adr/experiments/0331-strict-bound-result.json": "a1190ee460bb046066b6b56a1e8ab9295ddb34e755290acb9e52aec00936f505",
+    "openspec/ROADMAP.md": "8c7a2096e55a112b2880891c8ceb38b3e8092bb3b01799366d8524e72ceac27c",
+    "openspec/changes/refine-physical-trajectory/design.md": "c076bde0f9552464e21c4f3f31d4d52eb70a35c59cb5c2b217511c6eb5d3938b",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "61eed97c43c82ed2c5993cb48418515e72455748663f226024311b40f47a250b"
+  },
+  "full_affected_manufactured_methods": 147,
+  "independent_doc_review": {
+    "checks": {
+      "all_29_source_pins_match_archive_members": true,
+      "all_children_pass_original_60s": true,
+      "archive_metadata_matches": true,
+      "corrected_first_failure_count_labels_are_precise": true,
+      "e17_11_remains_unrun_unauthorized_automation_paused": true,
+      "final_counts_147_methods_nine_groups": true,
+      "final_group_rows_match_published_report": true,
+      "fresh_contract_26_core_sources_plus_three_caller_exclusions": true,
+      "no_full_runtime_suite_or_old_v3_proof_reuse_claim": true,
+      "parent_matches_7_932300124986796s_original_60s": true,
+      "report_has_no_real_or_physical_result_claim": true,
+      "source_metadata_maps_exactly_reported": true,
+      "two_metadata_pins_match_archive_members": true
+    },
+    "content_assessment": [
+      "All latest stage summaries consistently mark E17.10 manufactured implementation/qualification complete and E17.11 reserved for a later explicit choice after qualified commit/push.",
+      "New ADR distinguishes raw solver diagnostics from emitted feasibility and preserves complete finite typed-return prerequisites, exact closed bounds, atomic neighbor policy and downstream strict checks.",
+      "Manufactured qualification and injected physical seams are explicit; actual fabricated-input SciPy solves are correctly distinguished from real saved-data work.",
+      "No text claims an actual ready real command pair, BVLS optimality, physical accuracy, 99% success probability, mission/M3 closure or safety.",
+      "Historical ADR0330/E17.9 and ADR0329/consumed E17.8 are described as history; earlier failures remain retained rather than reinterpreted as new execution authority.",
+      "Qualification-01 correction is confined to contradictory artificial fixture packets; final qualification-02 results and archive metadata support the stated 147/9/29/2 counts."
+    ],
+    "findings": [],
+    "limits": [
+      "Read-only documentary/administrative review only; no tests, source execution, optimizer, candidate/prediction arithmetic, real payloads, scientific resources, SPICE/TudatPy/native engine or integration.",
+      "Only latest requested excerpts and selected administrative archive metadata were read; no historical process logs loaded.",
+      "Existing independent source/saved reviews were not rerun. Source bytes were hashed solely to compare archived qualification pins.",
+      "Local links/anchors, strict OpenSpec, protected-history/legacy/diff checks, final documentation receipt and commit/push are owned by root and not independently repeated here."
+    ],
+    "project_type": "generic Markdown ADR/OpenSpec research documentation",
+    "resolved_observations": [
+      {
+        "description": "The initial observed_failing_methods=22 label could imply 22 failed methods, whereas 22 was the failing group total. Root corrected the latest report to failing_group_methods_observed=22, failed_methods=3 and failed_subtests=7 before this pinned review. Immutable archive unchanged.",
+        "file": "docs/adr/experiments/0331-strict-bound-result.json",
+        "severity": "minor"
+      }
+    ],
+    "review_status": "PASS",
+    "reviewed_archive_metadata_members": {
+      "freeze-02.json": "68ba78981260b81bd1918d3ce96464b360cfa90521f4239dfa6cc5a7d79071ba",
+      "qualification-01-repair.json": "24945b8cc54cacedb28740b5e10d85a0fcd1dcbe2690314f6cce1a4a78c3ccf5",
+      "qualification-02/result.json": "2e979895984ca1da5844d99d2d1e185f49a3bff60dc13105eee84e2d88df9f60",
+      "qualification-guard-02/process.json": "34467b710a6ebfd9aeb14c4f0b54fb798edee5b9ab209d3859f30a63a7ee2f2e",
+      "qualified-contract.json": "6dc66ff0a222120e6e4f9cb8eb4545c0c3c133481cf49bdcc15ddc0d1baaaef9"
+    },
+    "reviewed_files": {
+      "CURRENT_STATE.md": {
+        "bytes": 1677,
+        "review_scope": "full current state, lines 1-28",
+        "sha256": "f4e5f5f23cecd9b0309aa3977e9750b9428d951fed460241d4db4ad6e9fa1534"
+      },
+      "docs/adr/0331-qualify-strict-bound-candidate.md": {
+        "bytes": 6798,
+        "review_scope": "full new ADR, lines 1-108",
+        "sha256": "0586a550b3c38c0dff3c3392c9f07e3e3c83abd97b1d01fb5cd8b78b6a0b6c00"
+      },
+      "docs/adr/experiments/0331-strict-bound-evidence.zip": {
+        "bytes": 251322,
+        "review_scope": "archive membership/size/digest; selected latest administrative metadata and source/metadata digest checks only; no process-log loading",
+        "sha256": "10e5a59518b14bb2e37daf0d77d3ef23eb6d9ee83052bd9e04969977bac0eddf"
+      },
+      "docs/adr/experiments/0331-strict-bound-result.json": {
+        "bytes": 11000,
+        "review_scope": "full current result metadata; newest corrected failure-count labels",
+        "sha256": "a1190ee460bb046066b6b56a1e8ab9295ddb34e755290acb9e52aec00936f505"
+      },
+      "openspec/ROADMAP.md": {
+        "bytes": 123612,
+        "review_scope": "current E17.10 priority lines 1-9; historical E17.9 heading/context only lines 11-17",
+        "sha256": "8c7a2096e55a112b2880891c8ceb38b3e8092bb3b01799366d8524e72ceac27c"
+      },
+      "openspec/changes/refine-physical-trajectory/design.md": {
+        "bytes": 709528,
+        "review_scope": "new E17.10 implementation section lines 1-22; historical boundary heading only",
+        "sha256": "c076bde0f9552464e21c4f3f31d4d52eb70a35c59cb5c2b217511c6eb5d3938b"
+      },
+      "openspec/changes/refine-physical-trajectory/tasks.md": {
+        "bytes": 566128,
+        "review_scope": "E17.9/E17.10/E17.11 checklist lines 1-3 only",
+        "sha256": "61eed97c43c82ed2c5993cb48418515e72455748663f226024311b40f47a250b"
+      }
+    },
+    "reviewer": "e1710_producer",
+    "schema": "ariadna-e1710-documentary-review-v1",
+    "skill": "/Users/agrudin/.agents/skills/review-docs/SKILL.md",
+    "stage": "E17.10"
+  },
+  "independent_doc_review_sha256": "e64374757da5f164f178fb6add7e9a35a6018c51bb5f6cb23e8073106c3d9728",
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_anchors_checked": 5,
+  "local_links_checked": 771,
+  "metadata_files": 2,
+  "physical_accuracy_validated": false,
+  "physical_resource_reads": 0,
+  "prior_ADR_evidence_unchanged": true,
+  "propagations": 0,
+  "public_portable_live_tests_rerun": false,
+  "public_runtime_tests_CI_dependencies_unchanged": true,
+  "qualification": "qualification-02",
+  "real_input_payloads_extracted": false,
+  "real_native_objectives": 0,
+  "real_saved_data_projection_solve_audit": false,
+  "scientific_closure": false,
+  "source_files": 29,
+  "sources_match_final_qualification_archive": true,
+  "spice_queries": 0,
+  "stage": "E17.10",
+  "status": "passed",
+  "strict_openspec": {
+    "argv": [
+      "/opt/homebrew/bin/openspec",
+      "validate",
+      "refine-physical-trajectory",
+      "--strict"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Change 'refine-physical-trajectory' is valid\n"
+  }
+}

@@ -1,4 +1,14 @@
-Current priority (2026-12-07): [ADR0330](../docs/adr/0330-design-strict-bound-candidate.md)
+Current priority (2026-12-07): [ADR0331](../docs/adr/0331-qualify-strict-bound-candidate.md)
+completes E17.10 on manufactured data: versioned producer/auditor/trial/caller,
+raw-versus-emitted identity, atomic neighbor policy and unchanged strict gates.
+147 methods / nine groups PASS; original 60 s parent 7.932300125 s, all 29 source/two
+metadata pins frozen, independent source/saved reviews and Ruff/strict verified.
+First qualification's partial-fixture contradictions retained and corrected;
+final qualification-02 passes. No real payload/solve/audit, SPICE/native/integration.
+Next E17.11 remains an explicit separate choice after qualified commit/push;
+automation PAUSED, no actual admissible pair or physical/M3/mission/safety claim.
+
+Historical design priority (2026-12-07): [ADR0330](../docs/adr/0330-design-strict-bound-candidate.md)
 defines E17.9: one prospective adjacent-boundary projection, immutable raw solver
 evidence, exact final closed bounds and unchanged scientific gates. No new numerical
 work. E17.10 must qualify the complete affected v3 producer/auditor/trial/caller

@@ -1,5 +1,28 @@
 ## Exactly bounded candidate construction (2026-12-07)
 
+### E17.10 manufactured implementation (2026-12-07)
+
+[ADR0331](../../../docs/adr/0331-qualify-strict-bound-candidate.md) implements the
+following accepted E17.9 design in the archived v3 producer/auditor/trial/caller.
+All147 manufactured methods in nine groups pass under original guards; final
+qualification-02 parent 7.932300125 s, all 29 Python sources / two metadata frozen.
+Fresh26-core-source contract excludes the three caller files to avoid hash cycles;
+final cohort binds every file. The old archive is a baseline, not a new proof.
+Independent source/repair/saved review, applicable Ruff and strict OpenSpec pass.
+Raw diagnostics-v1 and solver.z stay immutable; independent bit/Fraction audit
+checks emitted evidence separately and diagnostics never admits a new candidate.
+Complete finite captured successful typed status/nit prerequisites precede
+construction; later failures retain available feasibility and original first_error.
+The retained failed first cohort exposed contradictory artificial partial packets;
+only those fixture payloads changed, with all earlier evidence preserved.
+No public runtime/tests/CI/dependency change, real input payload/projection/solve/
+audit, SPICE/resource/native/integration or E17.11. Full portable/live make test
+is not rerun for this artificial archived-only scope. E17.11 remains a separate
+explicit choice after qualified commit/push; automation PAUSED. No actual command
+pair, physical accuracy, mission/M3 closure or safety qualification follows.
+
+### Historical E17.9 design
+
 [ADR0330](../../../docs/adr/0330-design-strict-bound-candidate.md) defines E17.9,
 design only. The user requests a strictly bounded result without weaker tolerances
 and explicitly excludes new calculations. No projection, neighbor evaluation,

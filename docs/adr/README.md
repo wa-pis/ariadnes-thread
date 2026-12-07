@@ -411,3 +411,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0327 — Design one offline diagnostic episode](0327-design-offline-diagnostic-episode.md) — E17.6: two bounded offline steps, handled-refusal readback, no native route; manufactured E17.7 next, real E17.8 reserved.
 
 - [0328 — Qualify the offline diagnostic caller](0328-qualify-offline-diagnostic-caller.md) — E17.7: 25 manufactured methods, immutable v2 sources, independent review; no real attempt, automation paused before E17.8 decision.
+
+- [0331 — Qualify exactly bounded candidate construction](0331-qualify-strict-bound-candidate.md) — E17.10: 147 manufactured methods / nine groups PASS; independent bit/rational audit and v3 consumers, E17.11 unrun.
