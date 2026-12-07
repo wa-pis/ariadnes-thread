@@ -1,0 +1,254 @@
+{
+  "actual_user_decision": "\u0434\u0435\u043b\u0430\u0439",
+  "admissible_command_pair": false,
+  "auditor_attempts": 1,
+  "automation_status": "PAUSED",
+  "base_revision": "7ee454a70142df098f20ec86e1179f71389d576b",
+  "bounds_readback": {
+    "coordinates": [
+      {
+        "axis": 0,
+        "classification": "inside",
+        "x_bits": "3fb89bccc2873d78"
+      },
+      {
+        "axis": 1,
+        "classification": "inside",
+        "x_bits": "3ff0000000000000"
+      },
+      {
+        "axis": 2,
+        "classification": "inside",
+        "x_bits": "3ff0000000000000"
+      },
+      {
+        "axis": 3,
+        "classification": "below",
+        "x_bits": "bff0000000000001"
+      },
+      {
+        "axis": 4,
+        "classification": "inside",
+        "x_bits": "bff0000000000000"
+      },
+      {
+        "axis": 5,
+        "classification": "inside",
+        "x_bits": "3ff0000000000000"
+      }
+    ],
+    "method": "exact binary64-to-rational inclusive comparisons; no margin",
+    "status": "verified"
+  },
+  "continuous_safety_verified": false,
+  "date": "2026-12-07",
+  "diagnostic_checks": {
+    "bounds": {
+      "coordinates": [
+        {
+          "axis": 0,
+          "classification": "inside",
+          "x_bits": "3fb89bccc2873d78"
+        },
+        {
+          "axis": 1,
+          "classification": "inside",
+          "x_bits": "3ff0000000000000"
+        },
+        {
+          "axis": 2,
+          "classification": "inside",
+          "x_bits": "3ff0000000000000"
+        },
+        {
+          "axis": 3,
+          "classification": "below",
+          "x_bits": "bff0000000000001"
+        },
+        {
+          "axis": 4,
+          "classification": "inside",
+          "x_bits": "bff0000000000000"
+        },
+        {
+          "axis": 5,
+          "classification": "inside",
+          "x_bits": "3ff0000000000000"
+        }
+      ],
+      "method": "exact binary64-to-rational inclusive comparisons; no margin",
+      "status": "verified"
+    },
+    "model": {
+      "reason": null,
+      "status": "verified"
+    },
+    "optimizer_result": {
+      "reason": null,
+      "status": "verified"
+    },
+    "raw_input_provenance": {
+      "reason": null,
+      "status": "verified"
+    },
+    "solve_input": {
+      "reason": null,
+      "status": "verified"
+    }
+  },
+  "diagnostic_status": "verified-diagnostics-only",
+  "diagnostics_complete": true,
+  "evidence_archive": {
+    "bytes": 233132,
+    "members": 57,
+    "path": "docs/adr/experiments/0329-offline-diagnostic-evidence.zip",
+    "sha256": "17a844e4860dfb46c243415021ccadb935219ab4a43ac9eb31e3231aedb156d1"
+  },
+  "input_sha256": {
+    "nominal": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+    "prior": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+    "sixteenth": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01"
+  },
+  "limitation": "Expected exit1 retains only the guard first error; absence of all later OS errors is not proven.",
+  "native_dispatches": 0,
+  "new_scientific_retry_authorized": false,
+  "new_solver_attempt_is_distinct": true,
+  "old_85_plus_25_manufactured_methods_reused_by_identity": true,
+  "old_E17_3_repeated_under_old_grant": false,
+  "old_E17_3_return_recovered": false,
+  "operational_error": null,
+  "physical_accuracy_validated": false,
+  "physical_resource_reads": 0,
+  "pre_dispatch_observer_error": "Relative administrative review path corrected before root/grant/child creation; no qualified source change or consumed-attempt retry",
+  "producer_attempts": 1,
+  "producer_first_error": "ValueError: solver output outside declared box",
+  "producer_outcome": "observed-refusal",
+  "propagations": 0,
+  "qualified_caller_ADR": "0328",
+  "qualified_sources_unchanged": true,
+  "refused_coordinate": {
+    "axis_zero_based": 3,
+    "classification_from_independent_audit": "below",
+    "stored_bits": "bff0000000000001",
+    "stored_lower": -1.0,
+    "stored_value": -1.0000000000000002,
+    "variable": "z[3]"
+  },
+  "review_sha256": {
+    "review-prelaunch.json": "e2efaa57272c54499fe74e0eaaafef7da130c7fff7580541d09fec121df76843",
+    "review-saved.json": "5ecc60519ec855fdcfc5ff9e480b92f49adc6688bbd350cfe2f56e8791177549"
+  },
+  "rows": [
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0329-offline-diagnostic/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0329-offline-diagnostic/proposal.py",
+        "/private/tmp/ariadna-0329-offline-diagnostic/prior.json",
+        "/private/tmp/ariadna-0329-offline-diagnostic/nominal.json",
+        "/private/tmp/ariadna-0329-offline-diagnostic/sixteenth.json",
+        "/private/tmp/ariadna-0329-offline-diagnostic/episode-01/proposal.json"
+      ],
+      "artifact_sha256": {
+        "process.json": "92e29562131ac9d52e4645eaf6e7cfd15222136919187708463e57b6985740cb",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "a74dd55504231b6997f56e646222cf06d95e105b154b3bb2daacc183e24c02c4"
+      },
+      "core_first_error": "ValueError: solver output outside declared box",
+      "cwd": "/private/tmp/ariadna-0329-offline-diagnostic",
+      "group_absent": true,
+      "guard_return_wall_s": 0.5423208749853075,
+      "kind": "producer",
+      "observed_wall_s": 0.5788887919916306,
+      "packet_path": "/private/tmp/ariadna-0329-offline-diagnostic/episode-01/proposal.json",
+      "packet_sha256": "a74dd55504231b6997f56e646222cf06d95e105b154b3bb2daacc183e24c02c4",
+      "receipt": {
+        "exit_code": 1,
+        "external_watchdog_s": 60,
+        "first_error": "CalledProcessError: Command '['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python', '-I', '-B', '/private/tmp/ariadna-0329-offline-diagnostic/qualification_bootstrap.py', '/private/tmp/ariadna-0329-offline-diagnostic/proposal.py', '/private/tmp/ariadna-0329-offline-diagnostic/prior.json', '/private/tmp/ariadna-0329-offline-diagnostic/nominal.json', '/private/tmp/ariadna-0329-offline-diagnostic/sixteenth.json', '/private/tmp/ariadna-0329-offline-diagnostic/episode-01/proposal.json']' returned non-zero exit status 1.",
+        "pid": 61941,
+        "timeout": false,
+        "wall_s": 0.5419557080022059
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0329-offline-diagnostic/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0329-offline-diagnostic/audit_trial.py",
+        "diagnostics",
+        "/private/tmp/ariadna-0329-offline-diagnostic/prior.json",
+        "/private/tmp/ariadna-0329-offline-diagnostic/nominal.json",
+        "/private/tmp/ariadna-0329-offline-diagnostic/sixteenth.json",
+        "/private/tmp/ariadna-0329-offline-diagnostic/episode-01/proposal.json",
+        "/private/tmp/ariadna-0329-offline-diagnostic/episode-01/diagnostics.json"
+      ],
+      "artifact_sha256": {
+        "process.json": "a31c2e97e57c23632110c912e1710d9c16ee801e9b0b2823f584fb7ed3f02eab",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "5a437b2134f52922aaf0f43e36475896bdaed5e20c1a7dc24b4c47ee22b37d81"
+      },
+      "cwd": "/private/tmp/ariadna-0329-offline-diagnostic",
+      "group_absent": true,
+      "guard_return_wall_s": 0.07694704202003777,
+      "kind": "auditor",
+      "observed_wall_s": 0.11251150001771748,
+      "packet_path": "/private/tmp/ariadna-0329-offline-diagnostic/episode-01/diagnostics.json",
+      "packet_sha256": "5a437b2134f52922aaf0f43e36475896bdaed5e20c1a7dc24b4c47ee22b37d81",
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 61949,
+        "timeout": false,
+        "wall_s": 0.07658550000633113
+      },
+      "stderr": ""
+    }
+  ],
+  "runtime_tests_rerun": false,
+  "scientific_closure": false,
+  "solver_dispatch_attempts": 1,
+  "solver_returns": 1,
+  "source_pins": {
+    "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "audit_trial.py": "6d2360331f6959068f339c8a84e77a8c9ba60fec831c45922585bac9baba015c",
+    "check_audit_trial.py": "436bcbbb168eff3537b7952135804024c840c1fb6184d5ae1786cb0a498fc05a",
+    "check_diagnostic_run.py": "123c8f5a7a2db70c06433c8e88847cb29e0505e4af0724563f1ad413b90527ef",
+    "check_diagnostics_audit.py": "0bab8bae8afa34360f38ee885fd094369a3f581c31e6e058f4c2a09fe1d68672",
+    "check_diagnostics_producer.py": "631a003cf864326d5a437ea6d3467b82510a0f2e3ef7fd868eb3ae808e9500de",
+    "check_proposal.py": "52ed65e98c1d9d6628ff90118873a5cffd8f0de77b2d4241934de3f988cf0fbf",
+    "check_trial.py": "efb7535905bd4881d025782f4af3ceb940199fcdeeb59dfd635d084c21829e64",
+    "check_trial_native.py": "2aaf8dece7d88c03d2b01b58645cb04d676b37572f890848376b8efe5a4da3de",
+    "diagnostic_run.py": "66a5077fabb1f950c7f356b1181c11bf988d861297bd0343e0cc50400c05455a",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+    "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "proposal.py": "22500b3236b18457634fc1a60bfcd10cef844faca8949c90a3b8dcc5c3b5e5ae",
+    "qualification_bootstrap.py": "1490f28fa4df3e892bbdcfac9ec0938822f4d602832717dfc4b87d4f55884401",
+    "qualified-contract.json": "1d6ffb189d1264010a79c280bf48057c2e9362b06b051f90b8b022e4218827d6",
+    "qualify.py": "c5be092b92eee1836ec345395af577e608327362b90e59bd72d511aed80f5d05",
+    "qualify_caller.py": "9bb45105ccebd0e75bfcf0cc5bc9cac039306de9074a3b354d7378f66a659943",
+    "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+    "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+    "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "f226db5cf9d00c955a5fc255008361222781b3bf0c42350fff9be639129999de",
+    "trial_fixtures.py": "9a2d0fea7c62f1124e0553f899788483cc8272363a323f3938c275f90c7678fb",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "spice_queries": 0,
+  "stage": "E17.8",
+  "status": "COMPLETED_DIAGNOSTICS_ONLY_NO_PROPOSAL",
+  "timezone": "Europe/Samara",
+  "user_continuation_after_interruption": "\u0437\u0430\u0432\u0438\u0441\u043b\u0438?"
+}

@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0329 — Retain one complete offline refusal diagnosis](0329-retain-offline-refusal-diagnosis.md) — one observed refusal, complete operands/return and independently verified exact bound classification; no command or physical admission.
+
 - [0304 — Preserve compact binding pre-test refusal](0304-preserve-pretest-budget-refusal.md) — partial source preparation; cleanup envelope unproved; zero qualification/tests, NOT_READY and scheduler paused.
 
 - [0303 — Compact pending decisions within the evidence budget](0303-compact-pending-decision-budget.md) — design only; exact compact pins, complete writer ledger and conditional budget; native adapter-copy guard required, no runs.

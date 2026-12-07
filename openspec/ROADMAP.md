@@ -1,4 +1,12 @@
-Current priority (2026-12-06): [ADR0328](../docs/adr/0328-qualify-offline-diagnostic-caller.md)
+Current priority (2026-12-07): [ADR0329](../docs/adr/0329-retain-offline-refusal-diagnosis.md)
+retains the single explicitly approved E17.8 offline diagnostic episode.
+Producer exit1 refuses z[3]=-1.0000000000000002 below lower -1; independent
+diagnostics-only audit verifies full model/arguments/return and exact bound readback.
+One solve/one diagnostic, unchanged27 sources/two metadata/three inputs, no native,
+SPICE/resources/integration; no admissible pair or physical/mission qualification.
+Automation PAUSED at the new policy/episode choice; no clipping/relaxation/retry.
+
+Historical qualification priority (2026-12-06): [ADR0328](../docs/adr/0328-qualify-offline-diagnostic-caller.md)
 completes E17.7 with 25 manufactured caller checks, 27 source pins,
 independent review, Ruff and strict OpenSpec. Existing24-source E17.5 qualification
 is reused by identity; no scientific arithmetic, real payloads, SPICE or integration.

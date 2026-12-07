@@ -1,5 +1,21 @@
 ## One offline diagnostic episode after E17.5 (2026-12-06)
 
+### E17.8 retained execution result (2026-12-07)
+
+[ADR0329](../../../docs/adr/0329-retain-offline-refusal-diagnosis.md) records the
+subsequently explicit user permission and one consumed offline episode after the
+qualified E17.7 commit/push. One producer exit1 retains a complete model, actual
+solve arguments and typed return; one independent diagnostics-mode audit exits0.
+Its exact bound check classifies z[3]=-1.0000000000000002 below lower -1 and the
+other five coordinates inside. The original refusal and CalledProcessError stay
+intact. No timeout/operational error, changed source/input, retry, native dispatch,
+SPICE/resource read or propagation occurs. A pre-dispatch external administrative
+hash-observer path error is retained separately; no grant/child existed then.
+This answers diagnostic integrity only, not admissible commands or physical closure.
+Automation remains PAUSED for any new policy/episode decision. Earlier reservation
+text below is the preregistered contract, not a current request to repeat E17.8.
+
+
 ### E17.7 manufactured caller qualification (2026-12-06)
 
 [ADR0328](../../../docs/adr/0328-qualify-offline-diagnostic-caller.md) qualifies the

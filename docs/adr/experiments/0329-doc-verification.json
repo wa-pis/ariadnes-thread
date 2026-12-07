@@ -1,0 +1,119 @@
+{
+  "admissible_command_pair": false,
+  "auditor_attempts": 1,
+  "automation_status": "PAUSED",
+  "base_revision": "7ee454a70142df098f20ec86e1179f71389d576b",
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_s": 0.023326208000071347
+    },
+    {
+      "argv": [
+        "openspec",
+        "list",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"changes\": [\n    {\n      \"name\": \"refine-physical-trajectory\",\n      \"completedTasks\": 272,\n      \"totalTasks\": 308,\n      \"lastModified\": \"2026-12-07T18:24:11.301Z\",\n      \"status\": \"in-progress\"\n    }\n  ],\n  \"root\": {\n    \"path\": \"/Users/agrudin/dev/my/ariadna\",\n    \"source\": \"nearest\"\n  }\n}\n",
+      "wall_s": 0.8639717909973115
+    },
+    {
+      "argv": [
+        "openspec",
+        "validate",
+        "refine-physical-trajectory",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n",
+      "wall_s": 0.6146354580123443
+    }
+  ],
+  "current_state_lines": 25,
+  "date": "2026-12-07",
+  "diagnostic_status": "verified-diagnostics-only",
+  "draft_sha256": {
+    "CURRENT_STATE.md": "de8f147a5cbda82955257163fe0aa6a197b86c56d34db12e22ec7a8c7cd57c51",
+    "docs/adr/0329-retain-offline-refusal-diagnosis.md": "2ef44cb745e2e89b7331dcbf2c83e2bb96bdb3e2b673bc211e163250a998bfb6",
+    "docs/adr/README.md": "5b977a48ed1334476ff35c28bf0556f8c81ac8acd25154f3ddc00ec5259c05fc",
+    "openspec/ROADMAP.md": "89977ee037127fc4fa2bedacb785cfa649a9ef61d6850bc37273f7e430ce3d8b",
+    "openspec/changes/refine-physical-trajectory/design.md": "1414acd152f7317a53e516f0aecea33261838e0ef400023388c90c433122272a",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "63fae1bca148b3b7b2e45876603538b2a0b031e0bd95531aa77fa91e16f2dd51",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "e03d65357278ad94c68350672882c85bf4343418c0c20bd7b29c8236e851d3d4"
+  },
+  "earlier_ADR_evidence_unchanged": true,
+  "evidence_archive_members": 57,
+  "evidence_archive_sha256": "17a844e4860dfb46c243415021ccadb935219ab4a43ac9eb31e3231aedb156d1",
+  "exact_bound_arithmetic_repeated": false,
+  "input_sha256": {
+    "nominal": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+    "prior": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+    "sixteenth": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01"
+  },
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_links_checked": 766,
+  "markdown_anchors_checked": 5,
+  "measurable_scenarios": 4,
+  "native_dispatches": 0,
+  "old_tests_repeated": false,
+  "physical_accuracy_validated": false,
+  "physical_resource_reads": 0,
+  "producer_attempts": 1,
+  "producer_outcome": "observed-refusal",
+  "propagations": 0,
+  "public_runtime_tests_CI_dependencies_changed": false,
+  "qualified_source_metadata_pins": {
+    "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "audit_trial.py": "6d2360331f6959068f339c8a84e77a8c9ba60fec831c45922585bac9baba015c",
+    "check_audit_trial.py": "436bcbbb168eff3537b7952135804024c840c1fb6184d5ae1786cb0a498fc05a",
+    "check_diagnostic_run.py": "123c8f5a7a2db70c06433c8e88847cb29e0505e4af0724563f1ad413b90527ef",
+    "check_diagnostics_audit.py": "0bab8bae8afa34360f38ee885fd094369a3f581c31e6e058f4c2a09fe1d68672",
+    "check_diagnostics_producer.py": "631a003cf864326d5a437ea6d3467b82510a0f2e3ef7fd868eb3ae808e9500de",
+    "check_proposal.py": "52ed65e98c1d9d6628ff90118873a5cffd8f0de77b2d4241934de3f988cf0fbf",
+    "check_trial.py": "efb7535905bd4881d025782f4af3ceb940199fcdeeb59dfd635d084c21829e64",
+    "check_trial_native.py": "2aaf8dece7d88c03d2b01b58645cb04d676b37572f890848376b8efe5a4da3de",
+    "diagnostic_run.py": "66a5077fabb1f950c7f356b1181c11bf988d861297bd0343e0cc50400c05455a",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+    "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "proposal.py": "22500b3236b18457634fc1a60bfcd10cef844faca8949c90a3b8dcc5c3b5e5ae",
+    "qualification_bootstrap.py": "1490f28fa4df3e892bbdcfac9ec0938822f4d602832717dfc4b87d4f55884401",
+    "qualified-contract.json": "1d6ffb189d1264010a79c280bf48057c2e9362b06b051f90b8b022e4218827d6",
+    "qualify.py": "c5be092b92eee1836ec345395af577e608327362b90e59bd72d511aed80f5d05",
+    "qualify_caller.py": "9bb45105ccebd0e75bfcf0cc5bc9cac039306de9074a3b354d7378f66a659943",
+    "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+    "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+    "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "f226db5cf9d00c955a5fc255008361222781b3bf0c42350fff9be639129999de",
+    "trial_fixtures.py": "9a2d0fea7c62f1124e0553f899788483cc8272363a323f3938c275f90c7678fb",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "reviews": {
+    "review-prelaunch.json": "e2efaa57272c54499fe74e0eaaafef7da130c7fff7580541d09fec121df76843",
+    "review-saved.json": "5ecc60519ec855fdcfc5ff9e480b92f49adc6688bbd350cfe2f56e8791177549"
+  },
+  "runtime_tests_rerun": false,
+  "scientific_closure": false,
+  "sole_active_change": "refine-physical-trajectory",
+  "solver_dispatch_attempts": 1,
+  "solver_returns": 1,
+  "spice_queries": 0,
+  "stage": "E17.8",
+  "status": "PASS_SAVED_DIAGNOSTIC_DOCUMENTATION",
+  "timezone": "Europe/Samara"
+}
