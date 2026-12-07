@@ -1,4 +1,12 @@
-Current priority (2026-12-07): [ADR0329](../docs/adr/0329-retain-offline-refusal-diagnosis.md)
+Current priority (2026-12-07): [ADR0330](../docs/adr/0330-design-strict-bound-candidate.md)
+defines E17.9: one prospective adjacent-boundary projection, immutable raw solver
+evidence, exact final closed bounds and unchanged scientific gates. No new numerical
+work. E17.10 must qualify the complete affected v3 producer/auditor/trial/caller
+path on manufactured data; E17.11 real use remains a separate explicit choice.
+No implementation or new scientific run is authorized here; automation PAUSED.
+M3/mission goal remains open; a ready or useful command is not guaranteed.
+
+Historical retained-result priority (2026-12-07): [ADR0329](../docs/adr/0329-retain-offline-refusal-diagnosis.md)
 retains the single explicitly approved E17.8 offline diagnostic episode.
 Producer exit1 refuses z[3]=-1.0000000000000002 below lower -1; independent
 diagnostics-only audit verifies full model/arguments/return and exact bound readback.

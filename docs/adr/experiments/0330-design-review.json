@@ -1,0 +1,141 @@
+{
+  "actions_performed": {
+    "administrative_read_only_source_document_hashing": true,
+    "model_box_candidate_solver_prediction_or_numerical_audit_evaluations": 0,
+    "native_dispatches": 0,
+    "nextafter_evaluated": false,
+    "physical_resource_reads": 0,
+    "propagations": 0,
+    "repository_drafts_edited": false,
+    "retained_real_input_json_read": false,
+    "scientific_imports": [],
+    "scientific_source_executed": false,
+    "spice_queries": 0,
+    "temporary_review_artifact_written": true,
+    "tests_or_numerical_qualification_run": false
+  },
+  "base_revision": "20a81d6273bb83b410ec47d4bb365a604c98afff",
+  "blockers": [],
+  "draft_sha256": {
+    "CURRENT_STATE.md": "3f1aad25279c584eba546effc67350a2eb23b48159bce90d607b6ba371e95c75",
+    "docs/adr/0330-design-strict-bound-candidate.md": "bd8528ed8c9eeae267dbb22a47ba35bd8454de2c9ee2cde93771bc0f10e658e8",
+    "docs/adr/README.md": "95d1370b36b0487915334f31688aced30c0e294930d013a5e0bbdecfcf32709e",
+    "docs/adr/experiments/0330-source-facts.json": "70fef41dfd91a48ba19e4b45e18e254a87f9d13b296f4106cf4d768b73b25a8d",
+    "openspec/ROADMAP.md": "d399ba441e6fb566fb1ff8b9e46cb98cda8adf1e489678288010d123f65db075",
+    "openspec/changes/refine-physical-trajectory/design.md": "acfc0e596ae719f6855b3e2957e8963e69002ba39bcc09fe714750904cca0e03",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "dc4e74e84eaa8ef7abee82cb87092e017530eced4b1149b14fba9de45a6faf30",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "db0e74a8c88bea6ee7509031e7c1b7a96cc752d7f483d3bd0c45ddea1bb70a3e"
+  },
+  "limitations": [
+    "Review establishes prospective design coherence and exact reviewed identities only; implementation, runtime behavior and numerical qualification remain unverified.",
+    "One-neighbor eligibility is a conservative policy choice, not a proved bound on BVLS errors; future outputs and downstream checks may refuse.",
+    "Installed SciPy source checks establish byte identity only, not algorithm execution, optimality or external documentation verification.",
+    "No real saved return was projected, interpreted as a new candidate or used to infer readiness or physical success."
+  ],
+  "resolved_during_review": [
+    {
+      "additional_scenarios_added": 0,
+      "issue": "Initial audit scenario appeared to require candidate/prediction admission arithmetic in diagnostics and early-refusal packets with unavailable operands.",
+      "resolution": "Before qualification, exact design and scenario now limit diagnostics to available raw/feasibility evidence, mark missing prerequisites unavailable, fail contradictions and reserve candidate/prediction admission to ready proposal/result modes."
+    }
+  ],
+  "reviewed_conditions": {
+    "all_connected_v3_consumers_and_fresh_source_contracts_in_scope": true,
+    "automation_paused_and_old_grants_immutable": true,
+    "complete_affected_manufactured_regressions_required": true,
+    "conditional_membership_only_no_ready_or_optimality_guarantee": true,
+    "diagnostics_check_available_raw_and_feasibility_without_candidate_arithmetic": true,
+    "feasibility_z_separate_and_versioned": true,
+    "finite_validation_and_atomic_far_outside_refusal": true,
+    "in_box_words_and_corrected_endpoint_words_preserved": true,
+    "independent_bit_and_exact_rational_oracle_no_producer_helper": true,
+    "no_implementation_or_scientific_authorization": true,
+    "old_85_plus_25_not_blindly_reused": true,
+    "one_step_word_match_and_signed_zero_rule_explicit": true,
+    "original_closed_box_exact_inclusive_zero_margin": true,
+    "proposal_result_modes_revalidate_candidate_admission": true,
+    "raw_capture_and_solver_z_identity_preserved": true,
+    "raw_return_and_feasibility_retained_on_later_failure": true,
+    "rounded_mapping_domain_displacement_and_prediction_revalidated": true
+  },
+  "reviewer": "independent subagent strict_bounds_design_review",
+  "scenario_count": 8,
+  "scenarios": [
+    "Preserve an already bounded return",
+    "Construct only an eligible boundary candidate",
+    "Refuse an ineligible or incomplete return",
+    "Revalidate actual rounded commands and prediction",
+    "Audit raw and emitted vectors independently",
+    "Reject mixed versions and forged policy evidence",
+    "Qualify on manufactured data before any real use",
+    "Preserve the design-only and one-attempt boundary"
+  ],
+  "scope": "Exact first design section, new first requirement, ADR0330, first three E17.9/E17.10/E17.11 tasks, CURRENT, ROADMAP top, ADR index and source-facts metadata; source text only",
+  "source_facts_metadata_comparison": {
+    "archived_source_and_metadata_pins": {
+      "audit_trial.py": {
+        "read_only_temp_bytes_match": true,
+        "same_as_committed_0329_summary": true,
+        "sha256": "6d2360331f6959068f339c8a84e77a8c9ba60fec831c45922585bac9baba015c"
+      },
+      "diagnostic_run.py": {
+        "read_only_temp_bytes_match": true,
+        "same_as_committed_0329_summary": true,
+        "sha256": "66a5077fabb1f950c7f356b1181c11bf988d861297bd0343e0cc50400c05455a"
+      },
+      "proposal.py": {
+        "read_only_temp_bytes_match": true,
+        "same_as_committed_0329_summary": true,
+        "sha256": "22500b3236b18457634fc1a60bfcd10cef844faca8949c90a3b8dcc5c3b5e5ae"
+      },
+      "qualification_bootstrap.py": {
+        "read_only_temp_bytes_match": true,
+        "same_as_committed_0329_summary": true,
+        "sha256": "1490f28fa4df3e892bbdcfac9ec0938822f4d602832717dfc4b87d4f55884401"
+      },
+      "qualified-contract.json": {
+        "read_only_temp_bytes_match": true,
+        "same_as_committed_0329_summary": true,
+        "sha256": "1d6ffb189d1264010a79c280bf48057c2e9362b06b051f90b8b022e4218827d6"
+      },
+      "retained-provenance.json": {
+        "read_only_temp_bytes_match": true,
+        "same_as_committed_0329_summary": true,
+        "sha256": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe"
+      },
+      "run_saved.py": {
+        "read_only_temp_bytes_match": true,
+        "same_as_committed_0329_summary": true,
+        "sha256": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c"
+      },
+      "support_explore.py": {
+        "read_only_temp_bytes_match": true,
+        "same_as_committed_0329_summary": true,
+        "sha256": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88"
+      },
+      "trial.py": {
+        "read_only_temp_bytes_match": true,
+        "same_as_committed_0329_summary": true,
+        "sha256": "f226db5cf9d00c955a5fc255008361222781b3bf0c42350fff9be639129999de"
+      }
+    },
+    "committed_summary": "20a81d6273bb83b410ec47d4bb365a604c98afff:docs/adr/experiments/0329-offline-diagnostic-result.json",
+    "installed_scipy_source_identity_only": {
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/bvls.py": {
+        "read_only_bytes_match": true,
+        "sha256": "eeee41f0b7d46efdd9459f030192ae0d348d45f0c40664ec9f6e5566d30cb0a9"
+      },
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/lsq_linear.py": {
+        "read_only_bytes_match": true,
+        "sha256": "1c1569f468569bdafb99e1613e9e56057f87f8b1d3b45546bca200312808db82"
+      },
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/trf_linear.py": {
+        "read_only_bytes_match": true,
+        "sha256": "8c8b3b5af88ebbff0aa5beec4e59fc5bb60b82472776fd1e1883f5e60fe60b88"
+      }
+    }
+  },
+  "status": "PASS_DESIGN_ONLY",
+  "then_count": 8,
+  "when_count": 8
+}

@@ -1,3 +1,171 @@
+## Exactly bounded candidate construction (2026-12-07)
+
+[ADR0330](../../../docs/adr/0330-design-strict-bound-candidate.md) defines E17.9,
+design only. The user requests a strictly bounded result without weaker tolerances
+and explicitly excludes new calculations. No projection, neighbor evaluation,
+candidate/prediction/model reconstruction, optimizer, numerical audit, scientific
+import, SPICE/resource read or integration is performed by this design stage.
+The saved ADR0329 observation is cited, never transformed or rerun.
+
+### Decision and limited guarantee
+
+Keep the same six-variable model, chart, raw input identities, original box and
+single BVLS call (`lsq_solver=exact`, `tol=1e-10`, `max_iter=100`). Add one explicit,
+versioned candidate-construction rule, `adjacent-boundary-projection-v1`, after
+immutable raw-return capture and successful finite-return validation. It may
+replace only an immediate outward binary64 neighbor with the exact stored bound.
+This changes raw-return eligibility and candidate construction prospectively;
+it is not the former rejection rule under another name. Raw optimizer output
+outside the box remains outside in diagnostics and is never admitted as-is.
+
+The guarantee is conditional: every normalized vector emitted by this rule lies
+in the original closed box, or the rule refuses. “Strict” means zero acceptance
+margin, with endpoints allowed; it does not mean an open interval or a guarantee
+that a ready/useful command exists. Neighbor eligibility is conservative policy,
+not an established error bound on SciPy/BVLS or a proof of the old failure's cause.
+Do not use epsilon/isclose, enlarge/shrink the box, adjust tolerance/iterations,
+change solver, perform a second solve or search for a different candidate.
+
+### Exact finite-word rule
+
+Use the existing typed/finite-vector validation without broadening accepted types.
+Require exactly six finite binary64 raw coordinates and six finite ordered stored
+lower/upper bounds, with lower < upper. Preserve captured model/actual solve
+arguments and raw OptimizeResult, including x and its words, before this rule.
+For each coordinate r with stored bounds l,u, classify without a soft margin:
+
+| Raw coordinate | Eligibility | Emitted coordinate/action |
+| --- | --- | --- |
+| l <= r <= u | allowed | copy r bits unchanged / unchanged |
+| r < l and r bits equal nextafter(l,-infinity) bits | allowed | copy exact l bits / lower-bound |
+| r > u and r bits equal nextafter(u,+infinity) bits | allowed | copy exact u bits / upper-bound |
+| anything else | refuse entire vector | no emitted vector |
+
+`nextafter` above means one step of pinned Python's binary64 operation, including
+its signed-zero semantics. Compare words for eligibility, not a ULP-distance
+estimate or a rounded subtraction. Infinity is only a direction argument;
+nonfinite raw/bounds are rejected first, including an infinite outward neighbor.
+In-box signed-zero words stay unchanged; replaced endpoints retain their stored
+zero sign. A numerically equal but differently signed zero is not a word match
+to the prescribed outward neighbor. Evaluate at most six coordinates in one
+pass; reject atomically if any outside coordinate is ineligible. No successive
+nudges, partial successful vector, retry, fallback or second projection.
+
+The membership argument needs no experiment: each returned element is either an
+already in-box finite operand or one of its finite stored endpoints. It says
+nothing about optimality, objective decrease or feasibility after later rounding.
+Do not apply this argument or compute a new vector on ADR0329's real saved data
+during this design stage.
+
+### Raw evidence and candidate contract
+
+Use new archived `ariadna-command-proposal-v3`, `ariadna-command-audit-v3` and
+`ariadna-command-trial-v3` envelopes. Keep `ariadna-command-diagnostics-v1` as raw
+capture with unchanged meaning. Old v2 archives, failures and grants stay immutable;
+new paths reject mixed schemas/source pins/policy identities rather than upgrading
+an old packet in place. Public space-nav APIs/dependencies are unchanged.
+
+| Field | Meaning in the new contract |
+| --- | --- |
+| diagnostics.optimizer_result.fields.x | untouched typed raw solver vector |
+| solver.z / solver.z_hex | raw vector/words, still matching captured x |
+| feasibility.policy | adjacent-boundary-projection-v1 |
+| feasibility.status | identity, projected, refused, or unavailable |
+| feasibility.z / feasibility.z_hex | separate emitted normalized vector/words; null without a complete eligible vector |
+| feasibility.actions | six ordered unchanged/lower-bound/upper-bound entries for an emitted vector; null otherwise |
+| feasibility.reason | null on complete identity/projection, explicit stage/reason otherwise |
+| candidate.parameters/controls/actual_delta | actual binary64 mapping from feasibility.z, never raw solver.z |
+
+Retain an explicit unavailable record when failure precedes raw/argument capture,
+and refused when a complete raw vector is ineligible. Missing/corrupt/mismatched
+records cannot grant ready. Bound words are referenced from captured solve_input,
+already independently matched to the frozen model, not recomputed loosely.
+An eligible projection is recorded as candidate construction, not a fake solver
+error or an overwrite of the original optimizer x. Any actual core failure remains
+primary under existing v2 diagnostic-retention rules. No historical first_error
+is removed. All available raw data and feasibility status persist on later refusal.
+Raw fun/cost/optimality/active_mask/success/status/nit remain metadata of the raw
+solve; never relabel them as metrics or optimality certificates for projected z.
+
+### Strict checks after construction
+
+Verify emitted z against the original bounds with exact inclusive comparisons.
+Then derive actual rounded x=x0+s*z, controls and actual rounded displacement from
+that emitted vector. Reuse unchanged chart/control coupling, finite/domain,
+positive durations/coast, dry-mass, noncollapsed/local-envelope and prior measured
+parameter/control-word exclusion checks. A later rounded mapping can still fail;
+stop without adjusting bounds, nudging x or constructing another command.
+
+Recompute the existing Decimal60 prediction from the frozen model and actual
+rounded displacement. Require the unchanged predicted-reduction > .001 predicate;
+never reuse a raw-point prediction/cost as the projected candidate's evidence.
+The .25 measured-progress policy, replay/physical integration gates and final
+1000 m/.01 m/s closure remain unchanged. No projected candidate is presumed to
+improve, be distinct, satisfy physical closure, or inherit solver optimality.
+
+The independent auditor must not import/call the producer's projection helper.
+Reconstruct eligibility/actions/emitted words using independently specified
+binary64 bit-neighbor logic (signed-zero cases explicit) and exact-rational
+inclusive membership checks. Diagnostics mode verifies all available raw model,
+solve-input/return and feasibility evidence. Missing prerequisites are explicitly
+unavailable; contradictions fail. It does not construct or admit a candidate or
+perform candidate/prediction arithmetic, even on a ready producer packet. Ready
+proposal/result modes additionally revalidate mapping/controls/actual delta and
+Decimal60 prediction before their evidence-only admission. Raw-bound classifications
+stay separate: a below raw value can coexist with a verified emitted endpoint;
+neither report overwrites the other. Diagnostic-only verification retains
+ready/proposal_admissible/native_authorized=false. Any future proposal-mode
+evidence pass remains distinct from explicit native authorization.
+
+### Connected implementation and manufactured qualification
+
+E17.10, only after a separate implementation instruction, versions the existing
+archived sources; add one small finite-vector policy helper, not a new optimizer,
+guard/framework, dependency or runtime feature. Required connected scope:
+
+- proposal.py: capture order, policy record, raw-versus-emitted identity, mapping,
+  ready validation and refusal retention; preserve the one raw solve/settings.
+- audit_trial.py: raw diagnostics plus independent eligibility/readback, candidate,
+  proposal/result admission and all new envelope/source/policy bindings.
+- trial.py: packet mapping from emitted z and raw solver identity; new envelope,
+  independent proposal-mode raw audit, result consumers and fake-native seams.
+- diagnostic_run.py: explicit new schema and fresh qualified contract/pins; same
+  two offline argv, original guards/first-error ownership and no native branch.
+- affected fixtures/checks/qualify/qualify_caller manifests, source contracts and
+  qualification proof: version-consistent, with old evidence left untouched.
+
+Run the complete affected manufactured suite, including existing regression
+checks migrated to the new packet semantics. Reuse only genuinely unchanged
+unaffected source/contract proof; the old85+25 is not a v3 qualification.
+Tests must cover identity/exact endpoints, lower/upper outward neighbor, several
+eligible axes, any farther outside axis rejecting the whole vector, signed zeros,
+subnormal/exponent-transition/finite-extreme boundaries, invalid finite/shape/type
+and changed bounds/words. Use fixed independently reviewed bit-pattern fixtures
+and an independent rational/bit oracle, not the producer helper as expected output.
+Also cover raw-return immutability and late-failure retention, mapping roundoff,
+duplicate/collapsed/control/mass/coast refusal, prediction exact equality/failure,
+source/schema/policy mixing, forged actions/vector, ready/refusal/partial audit
+and result/trial/caller branches. All native behavior is injected, never imported.
+
+Keep the original 60 s guard for each manufactured child and the existing
+qualification runner; no new preparation clock/reset or extra solve allowance.
+Freeze/review exact sources, retain full logs, perform independent source/saved
+review, applicable Ruff and strict OpenSpec. Any production/runtime/tests/CI or
+dependency changes additionally require frozen full portable/live make test;
+none is proposed. Publish new immutable qualification evidence and commit/push.
+No tests or numerical qualification run as part of E17.9 design.
+
+### Reserved real episode and unchanged authority
+
+E17.11 remains a separate explicit choice after E17.10 passes and is committed/
+pushed. At most one newly identified fixed-input offline producer plus one
+independent diagnostics-mode audit, original 60 s each, may then be proposed;
+zero SPICE/resource/native/integration even ready. Do not repair/reinterpret the
+consumed E17.8 packet into a new candidate or reuse its grant. Actual command/
+physical trial work requires its own later scope and authority; original future
+3-objective/9-arc/shared120 s/external180 s/result-audit60 s ceilings stay intact.
+Automation remains PAUSED. This design grants no implementation or scientific run.
+
 ## One offline diagnostic episode after E17.5 (2026-12-06)
 
 ### E17.8 retained execution result (2026-12-07)

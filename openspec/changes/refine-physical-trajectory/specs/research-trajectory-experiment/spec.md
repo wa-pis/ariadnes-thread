@@ -1,5 +1,45 @@
 ## ADDED Requirements
 
+### Requirement: Construct an exactly bounded candidate without relaxed acceptance
+
+The versioned archived proposal path SHALL keep raw optimizer evidence immutable
+and use adjacent-boundary-projection-v1 to emit an exactly in-box normalized
+candidate or refuse. This changes candidate construction, not the final box,
+scientific tolerances or execution authority.
+
+#### Scenario: Preserve an already bounded return
+- **WHEN** a complete successful finite raw six-vector lies inside its finite ordered original bounds
+- **THEN** the emitted normalized vector has bit-identical coordinates, including signed zeros and exact endpoints, and an identity policy record; no second solve is attempted.
+
+#### Scenario: Construct only an eligible boundary candidate
+- **WHEN** every outside raw coordinate is word-identical to the immediate outward binary64 neighbor of its corresponding stored bound
+- **THEN** one separate vector copies exactly those stored-bound words and preserves other raw words, records six actions, and passes exact inclusive membership before downstream validation; raw capture and solver metadata remain unchanged.
+
+#### Scenario: Refuse an ineligible or incomplete return
+- **WHEN** any raw coordinate is farther outside, nonfinite, malformed, missing, or inconsistent with captured bounds/source/words, or any finite-bound ordering is invalid
+- **THEN** the whole vector is refused or explicitly unavailable, no partial candidate/nudge/retry/fallback is emitted, available diagnostics and the first actual core error are retained, and no admission is granted.
+
+#### Scenario: Revalidate actual rounded commands and prediction
+- **WHEN** an emitted normalized vector is mapped to rounded parameters, controls and actual displacement
+- **THEN** all original exact chart/envelope/coupling/mass/coast/distinctness checks and independently recomputed Decimal60 predicted reduction > .001 must pass; any failure stops without a new candidate or weaker .001/.25/1000 m/.01 m/s gates.
+
+#### Scenario: Audit raw and emitted vectors independently
+- **WHEN** a new-version diagnostic or proposal/result packet is audited
+- **THEN** an independent bit/rational oracle validates all available raw and feasibility evidence without calling the producer helper, marks missing prerequisites unavailable and fails contradictions; ready proposal/result modes additionally revalidate actual candidate/prediction admission, while raw classifications remain separate and diagnostic-only flags deny proposal/native/physical qualification.
+
+#### Scenario: Reject mixed versions and forged policy evidence
+- **WHEN** a caller/trial/result consumer receives an old-schema, mixed-source or wrong-policy packet, altered raw/emitted words or inconsistent actions
+- **THEN** it refuses before a native boundary; only qualified proposal-v3/audit-v3/trial-v3 bindings may use the new policy and old archives/grants remain immutable.
+
+#### Scenario: Qualify on manufactured data before any real use
+- **WHEN** the future implementation is submitted for qualification
+- **THEN** the full affected manufactured regression suite covers both bounds, identity, atomic far-outside refusal, signed-zero/subnormal/extreme words, mapping and policy failures, retention and all consumer/caller seams under original guards with independent review; old qualification alone grants no new-version readiness.
+
+#### Scenario: Preserve the design-only and one-attempt boundary
+- **WHEN** E17.9 is recorded or E17.10 is later implemented on artificial data
+- **THEN** no retained-real projection/solve/candidate/prediction, numerical real-data audit, SPICE/resource/native/integration or E17.8 retry follows; E17.11 requires a separate explicit choice after qualified commit/push and automation stays PAUSED.
+
+
 ### Requirement: Observe one versioned offline diagnostic episode
 
 The archived caller SHALL separate bounded process observation, optimizer outcome

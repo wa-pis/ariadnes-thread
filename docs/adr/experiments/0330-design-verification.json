@@ -1,0 +1,90 @@
+{
+  "archived_source_sha256": {
+    "audit_trial.py": "6d2360331f6959068f339c8a84e77a8c9ba60fec831c45922585bac9baba015c",
+    "diagnostic_run.py": "66a5077fabb1f950c7f356b1181c11bf988d861297bd0343e0cc50400c05455a",
+    "proposal.py": "22500b3236b18457634fc1a60bfcd10cef844faca8949c90a3b8dcc5c3b5e5ae",
+    "qualification_bootstrap.py": "1490f28fa4df3e892bbdcfac9ec0938822f4d602832717dfc4b87d4f55884401",
+    "qualified-contract.json": "1d6ffb189d1264010a79c280bf48057c2e9362b06b051f90b8b022e4218827d6",
+    "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "f226db5cf9d00c955a5fc255008361222781b3bf0c42350fff9be639129999de"
+  },
+  "automation_status": "PAUSED",
+  "base_revision": "20a81d6273bb83b410ec47d4bb365a604c98afff",
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_s": 0.023485041980165988
+    },
+    {
+      "argv": [
+        "openspec",
+        "list",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"changes\": [\n    {\n      \"name\": \"refine-physical-trajectory\",\n      \"completedTasks\": 273,\n      \"totalTasks\": 311,\n      \"lastModified\": \"2026-12-07T18:36:28.742Z\",\n      \"status\": \"in-progress\"\n    }\n  ],\n  \"root\": {\n    \"path\": \"/Users/agrudin/dev/my/ariadna\",\n    \"source\": \"nearest\"\n  }\n}\n",
+      "wall_s": 0.7913429999898653
+    },
+    {
+      "argv": [
+        "openspec",
+        "validate",
+        "refine-physical-trajectory",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n",
+      "wall_s": 0.7478065000032075
+    }
+  ],
+  "current_state_lines": 26,
+  "date": "2026-12-07",
+  "draft_sha256": {
+    "CURRENT_STATE.md": "3f1aad25279c584eba546effc67350a2eb23b48159bce90d607b6ba371e95c75",
+    "docs/adr/0330-design-strict-bound-candidate.md": "bd8528ed8c9eeae267dbb22a47ba35bd8454de2c9ee2cde93771bc0f10e658e8",
+    "docs/adr/README.md": "95d1370b36b0487915334f31688aced30c0e294930d013a5e0bbdecfcf32709e",
+    "docs/adr/experiments/0330-source-facts.json": "70fef41dfd91a48ba19e4b45e18e254a87f9d13b296f4106cf4d768b73b25a8d",
+    "openspec/ROADMAP.md": "d399ba441e6fb566fb1ff8b9e46cb98cda8adf1e489678288010d123f65db075",
+    "openspec/changes/refine-physical-trajectory/design.md": "acfc0e596ae719f6855b3e2957e8963e69002ba39bcc09fe714750904cca0e03",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "dc4e74e84eaa8ef7abee82cb87092e017530eced4b1149b14fba9de45a6faf30",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "db0e74a8c88bea6ee7509031e7c1b7a96cc752d7f483d3bd0c45ddea1bb70a3e"
+  },
+  "earlier_ADR_evidence_unchanged": true,
+  "implementation_authorized": false,
+  "independent_review_sha256": "3d2093a43f2a7089162262cded737ac91182ee92206d90c68df317a4df67a2fa",
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_links_checked": 768,
+  "markdown_anchors_checked": 5,
+  "measurable_scenarios": 8,
+  "model_box_candidate_solver_audit_calculations": 0,
+  "physical_accuracy_validated": false,
+  "physical_resource_reads": 0,
+  "primary_references": [
+    "https://docs.python.org/3.12/library/math.html#math.nextafter",
+    "https://github.com/scipy/scipy/blob/v1.17.1/scipy/optimize/_lsq/lsq_linear.py"
+  ],
+  "projection_or_neighbor_evaluations": 0,
+  "propagations": 0,
+  "real_run_authorized": false,
+  "runtime_tests_CI_dependencies_changed": false,
+  "runtime_tests_rerun": false,
+  "scientific_closure": false,
+  "scientific_imports": [],
+  "sole_active_change": "refine-physical-trajectory",
+  "source_facts_sha256": "70fef41dfd91a48ba19e4b45e18e254a87f9d13b296f4106cf4d768b73b25a8d",
+  "spice_queries": 0,
+  "stage": "E17.9",
+  "status": "PASS_STRICT_BOUND_DESIGN_DOCUMENTATION",
+  "timezone": "Europe/Samara"
+}

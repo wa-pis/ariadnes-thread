@@ -1,0 +1,26 @@
+{
+  "archived_source_sha256": {
+    "audit_trial.py": "6d2360331f6959068f339c8a84e77a8c9ba60fec831c45922585bac9baba015c",
+    "diagnostic_run.py": "66a5077fabb1f950c7f356b1181c11bf988d861297bd0343e0cc50400c05455a",
+    "proposal.py": "22500b3236b18457634fc1a60bfcd10cef844faca8949c90a3b8dcc5c3b5e5ae",
+    "qualification_bootstrap.py": "1490f28fa4df3e892bbdcfac9ec0938822f4d602832717dfc4b87d4f55884401",
+    "qualified-contract.json": "1d6ffb189d1264010a79c280bf48057c2e9362b06b051f90b8b022e4218827d6",
+    "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "f226db5cf9d00c955a5fc255008361222781b3bf0c42350fff9be639129999de"
+  },
+  "base_revision": "20a81d6273bb83b410ec47d4bb365a604c98afff",
+  "installed_scipy_source_sha256": {
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/bvls.py": "eeee41f0b7d46efdd9459f030192ae0d348d45f0c40664ec9f6e5566d30cb0a9",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/lsq_linear.py": "1c1569f468569bdafb99e1613e9e56057f87f8b1d3b45546bca200312808db82",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/trf_linear.py": "8c8b3b5af88ebbff0aa5beec4e59fc5bb60b82472776fd1e1883f5e60fe60b88"
+  },
+  "model_box_candidate_solver_audit_calculations": 0,
+  "physical_resource_reads": 0,
+  "propagations": 0,
+  "retained_bound_classification": "ADR0329 reports zero-based axis3 below lower; no fresh comparison or projection",
+  "scientific_imports": [],
+  "scope": "SOURCE/RETAINED-REPORT-ONLY; no source execution or numerical evaluations",
+  "spice_queries": 0
+}
