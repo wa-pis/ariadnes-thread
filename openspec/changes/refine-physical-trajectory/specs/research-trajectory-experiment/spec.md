@@ -1,5 +1,36 @@
 ## ADDED Requirements
 
+### Requirement: Independently admit the exact saved E17.11 proposal and prediction
+
+The offline proposal check SHALL reuse the unchanged qualified proposal auditor
+for the exact ADR0332 saved candidate and prediction under ADR0333. Diagnostics
+verification alone SHALL NOT count as candidate/prediction admission or authorize
+native execution. Scientific gates, inputs, sources and policy remain unchanged.
+
+#### Scenario: Preserve the design-only boundary
+- **WHEN** E17.12 records this contract
+- **THEN** zero real payload extractions, candidate/model/prediction evaluations, tests, solver or audit executions, physical-resource reads, SPICE queries or integrations occur; E17.13 remains unstarted and automation PAUSED.
+
+#### Scenario: Bind the exact saved packet before future dispatch
+- **WHEN** E17.13 is separately explicitly authorized after design commit/push
+- **THEN** preflight authenticates ADR0332 archive and the exact proposal/diagnostic, three input, 29 source and two metadata SHA256 identities from ADR0333, pinned interpreter/runtime, fixed proposal-only argv, absence of pending work and fresh exclusive output separate from trial paths; mismatch stops before numerical dispatch.
+
+#### Scenario: Revalidate independent candidate and prediction evidence
+- **WHEN** the one proposal-mode audit evaluates the fixed saved packet
+- **THEN** it independently checks complete v3 raw/emitted policy and source/input bindings, model reconstruction, exact rounded command/word/chart/envelope/coupling/coast/dry-mass/novelty predicates and Decimal60 prediction with unchanged readback rules and strict reduction >.001; any failed predicate denies admission without a new candidate or weaker gate.
+
+#### Scenario: Distinguish evidence admission from physical authority
+- **WHEN** exit0 reports audit-v3 passed-proposal-evidence-only with mode proposal, precision60, first_error null and ready true
+- **THEN** success additionally requires exact saved identities, raw output/stdout and returned/stored receipt agreement, timely process cleanup observation and independent saved-evidence review, while native_authorized and physical/scientific/safety claims remain false; no trial or result-mode execution follows.
+
+#### Scenario: Preserve a refusal without diagnostic-mode assumptions
+- **WHEN** the unchanged proposal CLI returns exit1 with a failed proposal-mode packet
+- **THEN** retain the first error, available raw pins, complete stdout/stderr traceback and guard CalledProcessError, deny admission and stop without retry, repair or a diagnostics-only stderr policy.
+
+#### Scenario: Enforce one overlapping audit budget
+- **WHEN** the future independent audit is dispatched
+- **THEN** at most one auditor and zero producer/solver/native invocations occur under the original overlapping internal/external 60 s limits, completed parent observation including finalization must be <60 s, and timeout, late/missing/contradictory output, identity drift or operational/cleanup failure preserves evidence and denies admission without a second attempt.
+
 ### Requirement: Construct an exactly bounded candidate without relaxed acceptance
 
 The versioned archived proposal path SHALL keep raw optimizer evidence immutable

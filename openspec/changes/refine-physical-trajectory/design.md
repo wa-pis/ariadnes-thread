@@ -1,3 +1,30 @@
+## Saved E17.11 proposal admission (2026-12-07)
+
+[ADR0333](../../../docs/adr/0333-design-saved-proposal-admission.md) defines E17.12,
+design only. Reuse the unchanged qualified proposal-mode auditor for the exact
+ADR0332 proposal and prediction; no producer rerun, new adapter or new candidate.
+All 29 source/two metadata/three input pins and exact proposal/diagnostic SHA are
+fixed in the source-facts artifact. The old diagnostics-only receipt is provenance,
+not admission. The CLI needs external enforcement of this exact saved proposal SHA.
+
+Reserved E17.13 is one later explicitly authorized `audit_trial.py proposal`
+dispatch under the unchanged guard/import blocker, with overlapping internal and
+external 60 s limits. A fresh exclusive output outside trial paths, complete logs,
+raw/returned/stored receipts, pins and independent saved-evidence review are
+required. No second solve or numerical audit on review; no result/native route.
+Validate the independent raw/emitted bit policy, actual rounded mapping, exact
+chart/envelope/coast/mass/novelty predicates and Decimal60 prediction. Preserve
+readback rules and strict predicted reduction >.001; no physical gate is relaxed.
+
+A valid exit0 proposal-mode evidence receipt can admit this local prediction only,
+with native_authorized=false and no physical/scientific/safety claim. Valid exit1
+retains failed packet, traceback and guard CalledProcessError as refusal; operational
+errors, missing output, wrong pins, late completion or cleanup failure deny admission.
+Stop without retry/repair/automatic physical continuation. No source/payload math,
+audit/test/solve, SPICE/resource/native/integration occurs in E17.12. Automation
+PAUSED; E17.13 and any physical trial remain separate choices. See ADR0333 for exact
+fixed identities, predicates, argv, outcome table and verification.
+
 ## Exactly bounded candidate construction (2026-12-07)
 
 ### E17.11 retained offline result (2026-12-07)

@@ -1,0 +1,241 @@
+{
+  "exact_draft_review": {
+    "actions_performed": [
+      "Read documentary/source text",
+      "Hash allowed source/metadata/archive bytes and compare saved manifest identities",
+      "Read git documentary status/diff and compare pre-existing documentary tails",
+      "Write this review JSON under /private/tmp"
+    ],
+    "base_revision": "9071b05ccb22e02ba6e02e4000f2d6b765294b8d",
+    "checks": {
+      "base_revision_is_HEAD": true,
+      "corrected_guard_wording": true,
+      "current_state_under60_lines": true,
+      "fixed_archive": true,
+      "fixed_diagnostics": true,
+      "fixed_inputs": true,
+      "fixed_proposal": true,
+      "fixed_saved_result": true,
+      "metadata_exactly2": true,
+      "new_requirement_six_scenarios": true,
+      "original_wrong_wording_absent": true,
+      "prior_adr_index_retained": true,
+      "prior_design_retained": true,
+      "prior_requirement_history_retained": true,
+      "prior_roadmap_retained_except_historical_label": true,
+      "prior_tasks_retained": true,
+      "scope_authority_false": true,
+      "source_metadata_subset": true,
+      "source_review_identity": true,
+      "sources_exactly29": true
+    },
+    "findings": [],
+    "prohibited_actions_not_performed": [
+      "No numerical/test/solver/auditor source execution or import",
+      "No opening/extracting real raw inputs or saved proposal/diagnostic scientific payload",
+      "No candidate/prediction arithmetic or numerical comparison",
+      "No SPICE/native/integration/physical resource read",
+      "No repository edit or commit/push"
+    ],
+    "proof_claim_limits": [
+      "The fixed saved candidate is not evaluated and no PASS/refusal outcome for it is inferred.",
+      "The unchanged147-method qualification is prior proof reused by exact identity, not rerun or independently re-executed in this review.",
+      "This source/draft review does not itself establish parent documentation-verification claims (strict OpenSpec, all links/anchors, full protected-history/legacy checks); those belong to the separate pending parent verification artifact.",
+      "Source pin and archived identity checks establish byte identity; no scientific payload extraction, model reconstruction, numerical comparison or physical-resource probing was used."
+    ],
+    "resolved_findings": [
+      {
+        "location": "ADR0333 one audit evidence and stopping rules",
+        "original": "The original guard records only the first OS error.",
+        "problem": "Guard first_error may also retain CalledProcessError, TimeoutExpired and RuntimeError. OS-only was narrower than source behavior.",
+        "repair": "The original guard retains only the first recorded process/guard error; later OS-error, durability and hard-real-time limitations retained.",
+        "resolution": "Root applied wording repair; corrected ADR bytes pinned in this review.",
+        "severity": "low"
+      }
+    ],
+    "reviewed_archive": {
+      "bytes": 263371,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0332-offline-bounded-diagnostic-evidence.zip",
+      "sha256": "5b9afa506074bde7e5f3543e2fb36eea869d212e9a203e7952a009b88d849157"
+    },
+    "reviewed_file_sha256": {
+      "CURRENT_STATE.md": "0080b619fe7bf2c9d9e828ff9e909cc7e4a6cb9b9c52b38c2bcf1bf4148e6a3d",
+      "docs/adr/0333-design-saved-proposal-admission.md": "bf5446804e288bfe889fa9656a369890b3a49d64684f1ddfa7e398cdea697050",
+      "docs/adr/README.md": "f8b0da14352ef522ba65b630aa21dd3842ce6f5cae9ab43584c1404743bb465a",
+      "docs/adr/experiments/0333-source-facts.json": "b3571a741841f93ea7f86419e2da9973dce1fbf46cc6556e9d144ba0e1d4f1b7",
+      "openspec/ROADMAP.md": "06d3d8fa69bc7e7058370cc368773fa746973f34f11759e2b6b3f48168714364",
+      "openspec/changes/refine-physical-trajectory/design.md": "983eb93239199a4293adbf0568b7f9f2509f4265c3cb74658bccfa1e0f3f884a",
+      "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "802e82c6abd485185d6cf8e87c3c34ba8a153141cf2c95e9fd8b67e5f6ac15d0",
+      "openspec/changes/refine-physical-trajectory/tasks.md": "a49e1a9837532148a3052ba4b25cc6dc6962131733424c72c500a9b744904226"
+    },
+    "reviewed_metadata_sha256": {
+      "qualified-contract.json": "6dc66ff0a222120e6e4f9cb8eb4545c0c3c133481cf49bdcc15ddc0d1baaaef9",
+      "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe"
+    },
+    "reviewed_source_sha256": {
+      "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+      "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+      "audit_trial.py": "00e756b5638c018026865458dd3aceac12737f38a0bcbb8edf4b4ba63057d702",
+      "check_audit_trial.py": "436bcbbb168eff3537b7952135804024c840c1fb6184d5ae1786cb0a498fc05a",
+      "check_diagnostic_run.py": "209f4284db2847d2a38db3150bbc56ad6cc112aa19344fd3d1fcaae78f2df84e",
+      "check_diagnostics_audit.py": "23adac06f3de8ac6f39966f4d3b9ff704f2f1bdbf5b3a09e96087a03f05781d5",
+      "check_diagnostics_producer.py": "f0134611ef1bb1c6dae3951f75642aba05cad454e6dbb94ab63c901f71ae2677",
+      "check_feasibility.py": "07efd1faad268d45d1990fa14e5ba84f523da8e9e75095bddf024166016e1af9",
+      "check_feasibility_audit.py": "ef09c28f51e72b1a20caf538c67986344eea8141ef81fb65114a89b7f255c560",
+      "check_proposal.py": "e6d3f9a8c86e66601a00607629a216c4024d1b4658e26095fbf433dfc9d68937",
+      "check_trial.py": "7e911690bc1760f6e27be671d6d683eb676ae1d5bface49a3382fa8aee92be44",
+      "check_trial_native.py": "3c26122a1ae46c4386234d4744497b9b2ae70f3c8f972c1b2747fe8db9e6dbe8",
+      "diagnostic_run.py": "f1775732fc10ce6dfcfb596d73cce125f510a7534e56c6ff774bcb95154150b6",
+      "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+      "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+      "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+      "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+      "proposal.py": "037496aae353b090109a1587e027faafae1e5fed52806d7887621c7c0de56908",
+      "qualification_bootstrap.py": "1490f28fa4df3e892bbdcfac9ec0938822f4d602832717dfc4b87d4f55884401",
+      "qualify.py": "1e027ad548c69644c2360da89bef817322f66a424c234fc5d6f9d1bfbcea6bc5",
+      "qualify_caller.py": "1852d235be3f4df539c95569f04b3b1e06ea4ec216c1b067055715d08b05f148",
+      "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+      "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+      "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+      "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+      "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+      "trial.py": "cae744a25d3294a6d5f298c909d142626fe7dd77ad4a0b88c388cba94c0e8942",
+      "trial_fixtures.py": "9a2d0fea7c62f1124e0553f899788483cc8272363a323f3938c275f90c7678fb",
+      "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+    },
+    "reviewer": "independent consumer/source reviewer",
+    "schema": "ariadna-independent-exact-design-review-v1",
+    "scope": [
+      "New ADR0333 and0333-source-facts.json",
+      "CURRENT_STATE.md",
+      "Only new first0333design section",
+      "Only new E17.12/E17.13 top tasks",
+      "Only first research-trajectory-experiment requirement and six scenarios",
+      "Only first roadmap priority and new ADR index entry"
+    ],
+    "source_review": {
+      "path": "/private/tmp/e1712-proposal-mode-source-review.json",
+      "sha256": "78e551ac12be8218c2528d6508b6e00f19ff8428efcf8ce3426a21e34735616e",
+      "status": "PASS"
+    },
+    "source_semantics_confirmed": [
+      "No new adapter or qualification needed for byte-identical existing proposal CLI under unchanged original run_saved guard/import blocker; pinned all29 source+2metadata remain administrative requirements because receipt source_bindings authenticates only proposal/audit/trial trio.",
+      "External exact E17.11 saved proposal SHA enforcement required; historical diagnostics-only receipt is provenance, not input to proposal CLI and not admission.",
+      "Proposal path invokes ready_diagnostics/inspect_diagnostics model reconstruction, independent raw/emitted bit/rational policy, actual rounded command/domain/strict dry-mass/novelty predicates and Decimal60 frozen prediction without executing producer/solver/native.",
+      "Unchanged vector/matrix readback 1e-7+1e-12*abs(expected), scalar cost absolute .001, exact decimal reduction text, strict predicted reduction>.001 and readiness agreement are accurately distinguished from exact box/word predicates.",
+      "Success mode proposal, passed-proposal-evidence-only, ready true, native_authorized false and false physical/scientific/safety claims does not establish actual progress, physical accuracy, optimizer optimality or native authority.",
+      "Handled exit1 failed proposal-mode receipt retains CLI traceback and original guard CalledProcessError separately; timeout/write/identity/output/readback/cleanup/late failures deny admission, no suppression or replay.",
+      "Original external/internal60s checks overlap; completed parent observation includes receipt/readback/finalization, no reset or second budget.",
+      "Current E17.12 design grants no execution. One E17.13 audit remains unstarted, after commit/push and separate explicit instruction. No trial/probe/watch/result/native route or automatic continuation."
+    ],
+    "stage": "E17.12 ADR0333 design only",
+    "status": "PASS"
+  },
+  "exact_draft_review_sha256": "ac049bcb465a1c0c2c5cda0b73640c605560eebb814743341b9b8f0c4129ca5f",
+  "schema": "ariadna-e1712-independent-review-v1",
+  "source_review": {
+    "checks": {
+      "archive_metadata_match": true,
+      "archive_sources_match": true,
+      "metadata_match_saved_review": true,
+      "source_count_29": true,
+      "sources_match_saved_review": true
+    },
+    "design_requirements": [
+      "Fresh separately authorized single-use grant and fresh destination, all29 source+2metadata plus exact three saved input, saved proposal, prior diagnostics and source archive hashes bound before future launch.",
+      "One unchanged guarded proposal-mode auditor child only; zero producer, solver, tests, native, SPICE, integration, or retry.",
+      "Retain complete stdout, stderr, raw receipt and exit code including valid policy refusal; bind returned/stored/exact SHA and original guard elapsed/process cleanup observations.",
+      "A pass establishes saved proposal/prediction evidence gate only; it is no native authorization, scientific qualification, measured physical progress, physical closure or optimizer certification."
+    ],
+    "evidence_archive": {
+      "bytes": 263371,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0332-offline-bounded-diagnostic-evidence.zip",
+      "sha256": "5b9afa506074bde7e5f3543e2fb36eea869d212e9a203e7952a009b88d849157"
+    },
+    "findings": [],
+    "fixed_input_pins": {
+      "nominal": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+      "prior": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+      "sixteenth": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01"
+    },
+    "fixed_saved_artifact_pins": {
+      "episode/diagnostics.json": "6f34d5ae6a41eaa2de77fd1f5d552163703a5f13fdccd1b274092226c4ceebac",
+      "episode/proposal.json": "77d4e6c2efe458b5554a0c170290906b938be91b3260b72a50921b18ba018beb",
+      "episode/result.json": "e8b385af5a8acd9469943ac4f8189a51c435d3ee15ad75af093b2d3f59113dae"
+    },
+    "limitations": [
+      "This is a design/source review only; it does not determine whether the fixed saved proposal passes proposal-mode admission.",
+      "Earlier147-method qualification proof is reused unchanged; no tests repeated.",
+      "This reviewer did not reopen scientific raw inputs, saved proposal or diagnostics payload, recompute prediction or launch any scientific child."
+    ],
+    "metadata_pins": {
+      "qualified-contract.json": "6dc66ff0a222120e6e4f9cb8eb4545c0c3c133481cf49bdcc15ddc0d1baaaef9",
+      "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe"
+    },
+    "method": "Read-only source inspection and stdlib metadata hashing; no audited source imported or executed; no raw scientific inputs or saved proposal opened; no candidate/prediction arithmetic or numerical comparison performed.",
+    "minimal_existing_path": {
+      "argv_shape": [
+        "PYTHON",
+        "-I",
+        "-B",
+        "qualification_bootstrap.py",
+        "audit_trial.py",
+        "proposal",
+        "prior.json",
+        "nominal.json",
+        "sixteenth.json",
+        "saved-proposal.json",
+        "fresh-proposal-audit.json"
+      ],
+      "guard": "Unchanged run_saved.run with default clock/popen and absolute original60s guard covering child launch, complete logs, cleanup, receipt finalization; separate parent elapsed/readback/cleanup observation.",
+      "native_authorized": false,
+      "runtime_adapter_required": false
+    },
+    "schema": "ariadna-independent-design-source-review-v1",
+    "source_facts": [
+      "audit_proposal uses Decimal precision60; _audit_proposal invokes ready_diagnostics -> inspect_diagnostics, complete model branch invokes reconstructed_model, then independent candidate_admission and check_prediction.",
+      "Reconstruction uses retained saved evidence and verifies context/source/raw role identity, units/SI/TDB/SSB/J2000/kernel identity metadata, model matrix readback and exact words for model values; no kernel load, SPICE query, solver or integration.",
+      "Candidate policy independently verifies raw solver capture and adjacent-boundary-projection-v1; emitted exact word mapping, rounded displacement inside exact local envelope, chart, positive burn durations, strict remaining coast and strict departure/terminal ideal dry-mass predicates, full archived parameter/control novelty.",
+      "Prediction uses frozen stored binary64 B, actual_delta, and r0 converted to Decimal; retained vector tolerance is 1e-7 + 1e-12*abs(expected), scalar reduction float readback absolute<=0.001, decimal reduction text exact and strict policy reduction>0.001. No new formulas or tolerances.",
+      "Success mode=proposal,status=passed-proposal-evidence-only,ready=true,native_authorized=false,scientific_imports=[],scientific_closure=false,physical_accuracy_validated=false,continuous_safety_verified=false. Success has no proposal_admissible field.",
+      "CLI records proposal raw SHA and fixed input SHA observations, but exact E17.11 proposal SHA binding must be administrative. Prior diagnostics receipt SHA is provenance only; proposal CLI does not consume it.",
+      "Proposal refusal is exit1 with raw failed audit-v3 mode proposal, available identities and traceback stderr. Original run_saved receipt preserves CalledProcessError first_error separately; do not erase or convert to guard success.",
+      "Output is exclusive-create. Failure to create output, unhandled serialization or missing/mismatched readback is incomplete operational evidence, not evidence of valid policy refusal.",
+      "trial.run after consuming a proposal audit imports space_nav native/physical modules. No invocation of trial/probe/watch or automatic continuation is permitted by proposal-only design."
+    ],
+    "source_pins": {
+      "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+      "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+      "audit_trial.py": "00e756b5638c018026865458dd3aceac12737f38a0bcbb8edf4b4ba63057d702",
+      "check_audit_trial.py": "436bcbbb168eff3537b7952135804024c840c1fb6184d5ae1786cb0a498fc05a",
+      "check_diagnostic_run.py": "209f4284db2847d2a38db3150bbc56ad6cc112aa19344fd3d1fcaae78f2df84e",
+      "check_diagnostics_audit.py": "23adac06f3de8ac6f39966f4d3b9ff704f2f1bdbf5b3a09e96087a03f05781d5",
+      "check_diagnostics_producer.py": "f0134611ef1bb1c6dae3951f75642aba05cad454e6dbb94ab63c901f71ae2677",
+      "check_feasibility.py": "07efd1faad268d45d1990fa14e5ba84f523da8e9e75095bddf024166016e1af9",
+      "check_feasibility_audit.py": "ef09c28f51e72b1a20caf538c67986344eea8141ef81fb65114a89b7f255c560",
+      "check_proposal.py": "e6d3f9a8c86e66601a00607629a216c4024d1b4658e26095fbf433dfc9d68937",
+      "check_trial.py": "7e911690bc1760f6e27be671d6d683eb676ae1d5bface49a3382fa8aee92be44",
+      "check_trial_native.py": "3c26122a1ae46c4386234d4744497b9b2ae70f3c8f972c1b2747fe8db9e6dbe8",
+      "diagnostic_run.py": "f1775732fc10ce6dfcfb596d73cce125f510a7534e56c6ff774bcb95154150b6",
+      "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+      "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+      "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+      "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+      "proposal.py": "037496aae353b090109a1587e027faafae1e5fed52806d7887621c7c0de56908",
+      "qualification_bootstrap.py": "1490f28fa4df3e892bbdcfac9ec0938822f4d602832717dfc4b87d4f55884401",
+      "qualify.py": "1e027ad548c69644c2360da89bef817322f66a424c234fc5d6f9d1bfbcea6bc5",
+      "qualify_caller.py": "1852d235be3f4df539c95569f04b3b1e06ea4ec216c1b067055715d08b05f148",
+      "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+      "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+      "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+      "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+      "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+      "trial.py": "cae744a25d3294a6d5f298c909d142626fe7dd77ad4a0b88c388cba94c0e8942",
+      "trial_fixtures.py": "9a2d0fea7c62f1124e0553f899788483cc8272363a323f3938c275f90c7678fb",
+      "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+    },
+    "stage": "E17.12 design for reserved E17.13 proposal-mode audit",
+    "status": "PASS"
+  },
+  "source_review_sha256": "78e551ac12be8218c2528d6508b6e00f19ff8428efcf8ce3426a21e34735616e"
+}

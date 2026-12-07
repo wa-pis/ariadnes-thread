@@ -1,4 +1,12 @@
-Current priority (2026-12-07): [ADR0332](../docs/adr/0332-retain-ready-bounded-candidate.md)
+Current priority (2026-12-07): [ADR0333](../docs/adr/0333-design-saved-proposal-admission.md)
+completes E17.12 design only: independently admit the exact saved E17.11 candidate
+and prediction with the existing qualified proposal auditor, unchanged strict
+gates/pins, one overlapping 60 s budget and no native authority. No numerical
+work, payload extraction, tests, SPICE/resources/integration or execution here.
+Next: E17.13 is reserved for a separate explicit instruction after design commit/push;
+no new adapter/producer/solver is needed. Automation PAUSED; M3 remains open.
+
+Historical retained-result priority (2026-12-07): [ADR0332](../docs/adr/0332-retain-ready-bounded-candidate.md)
 completes explicitly approved E17.11 once: one v3 producer ready and one independent
 diagnostics-only audit verified; guard 0.623393166 s / 0.069019875 s, one solve/return.
 Raw below-bound axis3 stays raw; emitted exact lower endpoint independently verified.

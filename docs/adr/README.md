@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0333 — Design admission of the saved E17.11 proposal](0333-design-saved-proposal-admission.md) — E17.12: unchanged independent auditor, exact saved candidate/prediction, one reserved offline audit; design only, no native authority.
+
 - [0332 — Retain one ready bounded offline candidate](0332-retain-ready-bounded-candidate.md) — E17.11 consumed once: producer ready, independent diagnostics-only audit PASS; no proposal-mode or physical admission.
 
 - [0330 — Design an exactly bounded candidate](0330-design-strict-bound-candidate.md) — prospective adjacent-neighbor projection, immutable raw return, strict emitted-vector checks and versioned independent audit; design only.
