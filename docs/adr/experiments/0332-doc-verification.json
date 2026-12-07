@@ -1,0 +1,149 @@
+{
+  "active_changes": [
+    "refine-physical-trajectory"
+  ],
+  "administrative_ruff": "passed",
+  "archive_CRC": "passed",
+  "auditor_attempts": 1,
+  "automation_status": "PAUSED",
+  "base_revision": "521b727d0e77842b69064026d020aad303f06647",
+  "candidate_prediction_independently_validated": false,
+  "continuous_safety_verified": false,
+  "date": "2026-12-07 Europe/Samara",
+  "diff_check": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "document_and_evidence_sha256": {
+    "CURRENT_STATE.md": "5dceb51533bea8ad4aef46175699239c50c912027fddd0fa3f9788b6f2788230",
+    "docs/adr/0332-retain-ready-bounded-candidate.md": "cba72e4dba08da004fad4a9a91fff6ab8abf024ae4ae69ca863ece77a53cef03",
+    "docs/adr/README.md": "c4abecc07990b2b880aea229c4de8e2f6710e4336bcb9e4e0c2a46991e6c7a1f",
+    "docs/adr/experiments/0332-offline-bounded-diagnostic-evidence.zip": "5b9afa506074bde7e5f3543e2fb36eea869d212e9a203e7952a009b88d849157",
+    "docs/adr/experiments/0332-offline-bounded-diagnostic-result.json": "d2c5a553d1d2c3b65bbaa67f1917000f136454551b3d669431bc1cf60b004652",
+    "openspec/ROADMAP.md": "1379056b15e1862daf214a01b94d9c17c8757e6e7b5a1d9fe184b3ced51411b4",
+    "openspec/changes/refine-physical-trajectory/design.md": "988759f654b3615e9e159d0164b8592be4becc98984d19def594ac0009ca8571",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "0963b2172fc749cfb76c0b2b8f6ec486e41ba060c59a20387944a3a3084e4846"
+  },
+  "independent_doc_review": {
+    "assessment": [
+      "The documents distinguish a ready producer from a verified diagnostics-only audit. The saved audit explicitly reports ready=false, proposal_admissible=false and native_authorized=false.",
+      "Raw z[3]=-1.0000000000000002 remains below with word bff0000000000001. The separate feasibility record emits exact -1.0 at axis3 with one lower-bound action and five unchanged actions. This review compares retained evidence only; it performs no neighbor, projection or candidate calculation.",
+      "BVLS/exact/tol1e-10/max_iter100 and returned success/status/nit metadata are described without an optimality certificate. The local-model reduction is explicitly producer-only, with no claimed measured progress.",
+      "No independent candidate/prediction admission, actual admissible command pair, physical accuracy, 99% probability, mission/M3 closure or safety follows. The next saved proposal-mode admission and any actual trial require separately scoped authority.",
+      "Existing 29-source/two-metadata maps exactly match the E17.10 qualified summary. The reused 147-method proof is identified as unchanged identity, not a new test execution. Three raw input identity claims rely on existing saved postcheck/review; the inputs were not read in this review."
+    ],
+    "checks": {
+      "archive_size_count_digest_and_selected_artifact_hashes_match_summary": true,
+      "both_child_receipts_exit_zero_no_timeout_original_sixty_seconds": true,
+      "diagnostics_only_verification_keeps_ready_admission_native_flags_false": true,
+      "emitted_axis_three_exact_minus_one_and_only_lower_bound_action": true,
+      "latest_documents_consistently_mark_e17_11_consumed_once": true,
+      "next_saved_proposal_mode_admission_is_separately_scoped_without_new_authority": true,
+      "one_hundred_forty_seven_manufactured_methods_reused_by_identity_not_rerun": true,
+      "one_producer_auditor_and_solver_dispatch_return_recorded": true,
+      "printed_guard_and_parent_times_match_saved_receipts_to_shown_precision": true,
+      "producer_prediction_clearly_attributed_without_independent_admission": true,
+      "raw_axis_three_below_bound_word_preserved": true,
+      "twenty_nine_source_and_two_metadata_maps_equal_qualified_e17_10_summary": true,
+      "zero_spice_physical_resource_native_integration_and_no_success_probability_or_physical_claim": true
+    },
+    "findings": [],
+    "limits": [
+      "No producer, solver, auditor, source module, tests or scientific arithmetic was executed. Only ordinary read-only text/archive/JSON inspection and hashing utilities were used, plus writing this requested review artifact.",
+      "No prior.json, nominal.json or sixteenth.json payload was read or extracted; no SPICE/resource/native engine/integration occurred.",
+      "No historical process logs were loaded. Selected latest diagnostics output, process receipts and saved postcheck metadata were read; episode result bytes were hashed only.",
+      "Root owns links/anchors, strict OpenSpec, protected-history/legacy/diff/archive CRC checks and final commit/push. Those are not independently repeated here."
+    ],
+    "observed_times_s": {
+      "auditor_guard": 0.0690198749944102,
+      "auditor_parent_observation": 0.10175770899513736,
+      "producer_guard": 0.6233931659953669,
+      "producer_parent_observation": 0.6574192499974743
+    },
+    "resolved_observations": [
+      "Root qualified current-state no-errors wording as no observed errors before final pinning, matching the stated guard-observation limit.",
+      "Root replaced the summary's generic Expected exit1 limitation with neutral guard/durability wording and retained the original exact caller template separately as caller_reported_limitation. The original archive/episode remains unchanged."
+    ],
+    "review_scope": "Read-only review of latest documentary claims and selected saved administrative metadata; no numerical reexecution.",
+    "review_status": "PASS",
+    "reviewed_files": {
+      "CURRENT_STATE.md": {
+        "scope": "Complete latest current state, including final no-observed-errors wording",
+        "sha256": "5dceb51533bea8ad4aef46175699239c50c912027fddd0fa3f9788b6f2788230"
+      },
+      "docs/adr/0332-retain-ready-bounded-candidate.md": {
+        "scope": "Complete new ADR0332",
+        "sha256": "cba72e4dba08da004fad4a9a91fff6ab8abf024ae4ae69ca863ece77a53cef03"
+      },
+      "docs/adr/experiments/0331-strict-bound-result.json": {
+        "scope": "source_pins and metadata_pins maps compared with new result using read-only JSON extraction/diff; no historical logs loaded",
+        "sha256": "a1190ee460bb046066b6b56a1e8ab9295ddb34e755290acb9e52aec00936f505"
+      },
+      "docs/adr/experiments/0332-offline-bounded-diagnostic-evidence.zip": {
+        "bytes": 263371,
+        "members": 62,
+        "scope": "Archive listing/size/digest and selected saved outputs/receipts/postcheck only; no three raw inputs or process logs read",
+        "sha256": "5b9afa506074bde7e5f3543e2fb36eea869d212e9a203e7952a009b88d849157"
+      },
+      "docs/adr/experiments/0332-offline-bounded-diagnostic-result.json": {
+        "scope": "Complete latest documentary result summary, including final neutral limitation and separately attributed unchanged caller template",
+        "sha256": "d2c5a553d1d2c3b65bbaa67f1917000f136454551b3d669431bc1cf60b004652"
+      },
+      "openspec/ROADMAP.md": {
+        "scope": "Current priority lines 1-9 only; historical heading boundary read",
+        "sha256": "1379056b15e1862daf214a01b94d9c17c8757e6e7b5a1d9fe184b3ced51411b4"
+      },
+      "openspec/changes/refine-physical-trajectory/design.md": {
+        "scope": "New E17.11 retained-result section only; E17.10 boundary heading read",
+        "sha256": "988759f654b3615e9e159d0164b8592be4becc98984d19def594ac0009ca8571"
+      },
+      "openspec/changes/refine-physical-trajectory/tasks.md": {
+        "scope": "Top E17.9/E17.10/E17.11 checklist, focused on completed E17.11",
+        "sha256": "0963b2172fc749cfb76c0b2b8f6ec486e41ba060c59a20387944a3a3084e4846"
+      }
+    },
+    "reviewed_saved_artifact_pins": {
+      "episode/auditor/process.json": "13655b39de4575321e5a96d7678dcb993897bbb0784ac6f95967b16f10b9cf3b",
+      "episode/diagnostics.json": "6f34d5ae6a41eaa2de77fd1f5d552163703a5f13fdccd1b274092226c4ceebac",
+      "episode/producer/process.json": "6c72b86e27fd2bb70c818474b235617982c37120f8a66076cb040b3b9a342b46",
+      "episode/result.json": "e8b385af5a8acd9469943ac4f8189a51c435d3ee15ad75af093b2d3f59113dae"
+    },
+    "reviewer": "e1710_producer",
+    "schema": "ariadna-e1711-documentary-review-v1",
+    "stage": "E17.11"
+  },
+  "independent_doc_review_sha256": "d68d0ddcfb4029db9b03dae6addebea70d450414e3181b8605682f25ffd544ca",
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_anchors_checked": 5,
+  "local_links_checked": 775,
+  "manufactured_tests_repeated": false,
+  "native_dispatches": 0,
+  "physical_accuracy_validated": false,
+  "physical_resource_reads": 0,
+  "prior_ADR_evidence_unchanged": true,
+  "producer_attempts": 1,
+  "propagations": 0,
+  "proposal_mode_audit_run": false,
+  "public_portable_live_tests_rerun": false,
+  "public_runtime_tests_CI_dependencies_unchanged": true,
+  "qualified_manufactured_methods_reused_by_identity": 147,
+  "qualified_sources_inputs_unchanged": true,
+  "scientific_closure": false,
+  "solver_dispatch_attempts": 1,
+  "solver_returns": 1,
+  "spice_queries": 0,
+  "stage": "E17.11",
+  "status": "passed",
+  "strict_openspec": {
+    "argv": [
+      "/opt/homebrew/bin/openspec",
+      "validate",
+      "refine-physical-trajectory",
+      "--strict"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Change 'refine-physical-trajectory' is valid\n"
+  }
+}

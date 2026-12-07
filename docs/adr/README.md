@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0332 — Retain one ready bounded offline candidate](0332-retain-ready-bounded-candidate.md) — E17.11 consumed once: producer ready, independent diagnostics-only audit PASS; no proposal-mode or physical admission.
+
 - [0330 — Design an exactly bounded candidate](0330-design-strict-bound-candidate.md) — prospective adjacent-neighbor projection, immutable raw return, strict emitted-vector checks and versioned independent audit; design only.
 
 - [0329 — Retain one complete offline refusal diagnosis](0329-retain-offline-refusal-diagnosis.md) — one observed refusal, complete operands/return and independently verified exact bound classification; no command or physical admission.

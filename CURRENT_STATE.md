@@ -3,26 +3,25 @@
 Updated: 2026-12-07 (Europe/Samara). Keep under 60 lines.
 
 ## Verified stage
-[ADR0331](docs/adr/0331-qualify-strict-bound-candidate.md): E17.10 complete on artificial data.
-Adjacent-boundary-projection-v1 preserves raw solver words; separate feasibility z
-copies only eligible immediate outward neighbors to exact stored endpoints.
-V3 producer/auditor/trial/caller bindings recheck actual rounded commands/progress.
-Independent integer-bit/Fraction audit keeps diagnostics separate from admission.
-147 methods / nine groups PASS; original 60 s parent guard 7.932300125 s.
-All 29 source/two metadata pins frozen; independent source/saved reviews and Ruff PASS.
-Qualification-01 fixture contradictions retained; qualification-02 is final PASS.
-Strict OpenSpec/document checks recorded in ADR0331 evidence.
+[ADR0332](docs/adr/0332-retain-ready-bounded-candidate.md): E17.11 consumed once.
+One fixed-input producer exit0 ready; one diagnostics-only audit exit0 verified.
+Guard times 0.623393166 s / 0.069019875 s; one solve/return, no observed errors or retry.
+Raw z[3]=-1.0000000000000002 remains below; separate emitted z[3]=-1.0.
+Only axis3 lower-bound action; independent bit/Fraction feasibility audit PASS.
+All 29 source/two metadata/three input pins unchanged; saved-only review PASS.
+Admission/native/physical/safety flags remain false despite ready producer.
+Producer prediction is retained, not an independently admitted/measured result.
 
 ## Next boundary
-E17.11 requires a separate explicit choice after E17.10 qualified commit/push.
-One new fixed-input offline producer + diagnostic audit may then be scoped,60s each.
-No native/physical continuation even ready; no old grant/packet repair or retry.
-Automation ariadna-m3 PAUSED; E17.11 has not run.
+Separately scope proposal-mode admission of this exact saved candidate/prediction
+before deciding any physical trial; no new run or native work authorized here.
+Automation ariadna-m3 PAUSED; E17.11 grant consumed, no repair/retry follows.
 
 ## Limits and retained facts
-No real input payload, real-data projection/solve/audit, resources/SPICE/native/integration.
-Actual SciPy solves used fabricated inputs; native/process seams were injected.
-Public runtime/tests/CI/dependencies, old ADR/evidence and moon_to_mars.py unchanged.
-Full portable/live make test not rerun for this archived artificial-only change.
-.001/.25/1000m/.01m/s gates unchanged; no actual admissible pair/physical/mission/safety claim.
-Base300e4753 initially clean dev; new source/evidence identities in ADR0331.
+No SPICE, physical-resource reads, native dispatches or integration.
+[ADR0331](docs/adr/0331-qualify-strict-bound-candidate.md) 147-method manufactured proof reused
+by unchanged29-source/two-metadata identity, not rerun. Admin Ruff/strict/document
+verification in ADR0332; public runtime/tests/CI/dependencies and history unchanged.
+.001/.25/1000m/.01m/s and future 3-objective/9-arc/120 s/180 s/audit-60 s gates unchanged.
+No independently admissible pair/actual progress/physical/M3/mission/safety claim.
+Base521b727d initially clean pushed dev; exact new evidence identities in ADR0332.

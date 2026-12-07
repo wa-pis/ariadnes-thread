@@ -1,4 +1,14 @@
-Current priority (2026-12-07): [ADR0331](../docs/adr/0331-qualify-strict-bound-candidate.md)
+Current priority (2026-12-07): [ADR0332](../docs/adr/0332-retain-ready-bounded-candidate.md)
+completes explicitly approved E17.11 once: one v3 producer ready and one independent
+diagnostics-only audit verified; guard 0.623393166 s / 0.069019875 s, one solve/return.
+Raw below-bound axis3 stays raw; emitted exact lower endpoint independently verified.
+All 29 source/two metadata/three input identities unchanged; prelaunch/saved review,
+admin Ruff and strict OpenSpec verified. No native/SPICE/resources/integration,
+proposal-mode admission, actual trajectory improvement or physical/M3/mission claim.
+Next: separately scope exact saved proposal/prediction admission before any trial.
+Automation PAUSED; this grant is consumed, no second candidate/retry/new run authorized.
+
+Historical qualification priority (2026-12-07): [ADR0331](../docs/adr/0331-qualify-strict-bound-candidate.md)
 completes E17.10 on manufactured data: versioned producer/auditor/trial/caller,
 raw-versus-emitted identity, atomic neighbor policy and unchanged strict gates.
 147 methods / nine groups PASS; original 60 s parent 7.932300125 s, all 29 source/two

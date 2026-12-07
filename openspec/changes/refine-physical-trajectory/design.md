@@ -1,5 +1,23 @@
 ## Exactly bounded candidate construction (2026-12-07)
 
+### E17.11 retained offline result (2026-12-07)
+
+[ADR0332](../../../docs/adr/0332-retain-ready-bounded-candidate.md) records the
+subsequent explicit user authorization and one consumed fixed-input v3 episode.
+Producer exit0 ready; one independent diagnostics-only audit exit0 verified,
+original 60 s guards 0.623393166 s / 0.069019875 s; one solver dispatch/return, no retry.
+Raw z[3] remains below (-1.0000000000000002, bff0000000000001); separate emitted
+z[3]=-1.0 copies the exact lower endpoint, with five unchanged actions. Independent
+integer-bit/Fraction verification preserves both reports and denies admission.
+Producer rounded commands/prediction are ready; no independent proposal-mode
+candidate/prediction admission or actual physical comparison is performed.
+All 29 source/two metadata/three input pins, authority/claim/receipt/cleanup/raw
+bindings and saved-only review pass. Existing 147 manufactured proof reused by
+identity, not repeated; admin Ruff/strict/links/history/legacy/archive verified.
+Zero SPICE/resource/native/integration; no actual admissible-pair/closure/physical/
+M3/safety claim. Grant consumed; automation PAUSED. Separately scope exact saved
+proposal-mode admission before any trial; no new run follows from this result.
+
 ### E17.10 manufactured implementation (2026-12-07)
 
 [ADR0331](../../../docs/adr/0331-qualify-strict-bound-candidate.md) implements the
