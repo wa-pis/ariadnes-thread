@@ -1,3 +1,11 @@
+[ADR0338](../../../docs/adr/0338-design-joint-terminal-progress.md) adds the
+prospective E18 joint-progress experiment after measured E17.15 cost/position
+trade-off: preserve old cost/scales/physics, constrain both predicted terminal
+blocks and separately require actual nonregression against both baselines.
+E18.1 is design only; later E18.2 qualifies a coherent versioned path and separately
+authorized E18.3 may run one conditional pipeline. No new calculations or current
+execution authority; automation PAUSED and M3 remains open.
+
 [ADR0286](../../../docs/adr/0286-verify-single-completed-owner.md) completes one
 F18.16 synthetic completed-owner episode: fresh actual consumption49.032074083s<600,
 original packet3.524682125s<60 and separate canonical saved audit0.076664125s<10.

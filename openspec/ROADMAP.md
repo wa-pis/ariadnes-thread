@@ -1,4 +1,15 @@
-Current priority (2026-12-08): [ADR0337](../docs/adr/0337-measure-admitted-candidate-comparison.md)
+Current priority (2026-12-08): [ADR0338](../docs/adr/0338-design-joint-terminal-progress.md)
+completes E18.1 source-only interpretation/design: summed weighted cost permitted
+E17.15 velocity gain to compensate position loss. Preserve old scales/gates/physics;
+prospectively constrain predicted blocks and require joint_target_progress = old
+improvement AND NOT trade_off. One same-box SLSQP proposal, not new weights or
+an enlarged variable set. No computations/tests/resources/SPICE/native occurred.
+Next E18.2: separately instructed coherent v4 manufactured qualification; E18.3:
+later explicitly authorized one conditional proposal/audit/trial/audit pipeline,
+unchanged60s/60s/3objectives9arcs120s180s/60s, stop on any outcome. Source/draft/docs/
+strict verified. Automation PAUSED; feasibility/model adequacy/target/M3 remain open.
+
+Historical retained-result priority (2026-12-08): [ADR0337](../docs/adr/0337-measure-admitted-candidate-comparison.md)
 completes explicitly authorized E17.15 once: one3-row/9-arc physical comparison and
 one independent result audit. Both baseline replays exact; audited cost improves,
 position penalty/trade-off true, nominal target closure false. Physical8.008040958s,

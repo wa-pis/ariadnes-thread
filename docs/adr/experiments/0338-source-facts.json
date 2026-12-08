@@ -1,0 +1,78 @@
+{
+  "archive": {
+    "bytes": 303216,
+    "members": 76,
+    "path": "docs/adr/experiments/0337-admitted-candidate-comparison-evidence.zip",
+    "sha256": "ec27c1e33d12f8eb80ab42798a980ec96aad97eaefef34109b6fa87e2dedfe68"
+  },
+  "base_revision": "52c9eebbe332a03256bbcfec7d34b306ddea0ac4",
+  "date": "2026-12-08",
+  "existing_classification_copied": {
+    "improvement": true,
+    "nominal_closure": false,
+    "position_worsened": true,
+    "trade_off": true,
+    "velocity_worsened": false
+  },
+  "existing_norms_copied": {
+    "baseline_first": {
+      "position_m": 115634569.63873115,
+      "velocity_m_s": 5013.442148329756
+    },
+    "baseline_last": {
+      "position_m": 115634569.63873115,
+      "velocity_m_s": 5013.442148329756
+    },
+    "candidate": {
+      "position_m": 116194298.964783,
+      "velocity_m_s": 5011.998984579478
+    }
+  },
+  "model_assemblies": 0,
+  "model_candidate_prediction_audit_evaluations": 0,
+  "native_dispatches": 0,
+  "no_new_cost_contributions_or_ratios_computed": true,
+  "physical_resource_content_reads": 0,
+  "propagations": 0,
+  "prospective_policy": "joint_target_progress = improvement and not trade_off",
+  "references": [
+    "https://docs.scipy.org/doc/scipy-1.17.0/reference/optimize.minimize-slsqp.html",
+    "https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.optimize.lsq_linear.html",
+    "https://github.com/scipy/scipy/blob/v1.17.1/scipy/optimize/_slsqp_py.py"
+  ],
+  "retained_summary_sha256": "9035218035d466144ee3e9ff976cbb518a3a99c429a2806f66e59c0096b67bda",
+  "schema": "ariadna-e181-source-facts-v1",
+  "scientific_imports": [],
+  "scipy_source": {
+    "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_slsqp_py.py",
+    "sha256": "c8362e8d36440f3de97b58562aadb86661271ea7f66160505f51a601aff71609",
+    "version": "1.17.1"
+  },
+  "scope": "saved summary fields and source/metadata identity only; no numerical evaluation",
+  "solver_calls": 0,
+  "source_functions": {
+    "proposal.py": [
+      "SCALES",
+      "solve_arguments",
+      "solve_box",
+      "prediction",
+      "policy",
+      "command",
+      "validate_candidate"
+    ],
+    "support_explore.py": [
+      "residual",
+      "controls"
+    ]
+  },
+  "source_interpretation": "Half sum of six squared position/1000m and velocity/.01m/s residuals; improvement does not require NOT trade_off; oldBVLS has coordinate bounds only.",
+  "spice_queries": 0,
+  "tests_run": 0,
+  "workbook_source_sha256": {
+    "audit_trial.py": "00e756b5638c018026865458dd3aceac12737f38a0bcbb8edf4b4ba63057d702",
+    "proposal.py": "037496aae353b090109a1587e027faafae1e5fed52806d7887621c7c0de56908",
+    "qualified-contract.json": "6dc66ff0a222120e6e4f9cb8eb4545c0c3c133481cf49bdcc15ddc0d1baaaef9",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "cae744a25d3294a6d5f298c909d142626fe7dd77ad4a0b88c388cba94c0e8942"
+  }
+}

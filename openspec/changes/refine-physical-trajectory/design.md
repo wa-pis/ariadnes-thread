@@ -1,3 +1,145 @@
+## Joint terminal progress after E17.15 (2026-12-08)
+
+[ADR0338](../../../docs/adr/0338-design-joint-terminal-progress.md) is E18.1 design
+only. E17.15's retained flags show weighted improvement with a position penalty,
+not a failure of its old acceptance rule. The sum of tolerance-scaled squares can
+improve without both norms improving. Do not recalculate contribution sizes or
+claim a unique force/Jacobian cause from these saved flags.
+
+### Frozen problem and prospective acceptance
+
+Keep the original81 center, six chart variables (four TNW angles, total-burn
+fraction and departure share), coupled command mapping, mass/coast domains,
+nominal force/integrator model, epochs/initial/target states, physical sources,
+scenario/reference/runtime/kernels and all old scientific/replay/time gates.
+Keep the declared hybrid B (H16 column1 plus five old81 forward columns), x0,
+r0, s and original lower/upper z box; do not rebuild derivatives, rebase on the
+E17 candidate, enlarge the box or infer model adequacy. The E17 candidate is not
+a joint-progress incumbent. Its measured words enter the exclusion set only.
+
+Keep old improvement, position_worsened, velocity_worsened, trade_off and
+nominal_closure fields. In the new version add:
+
+```text
+joint_target_progress = improvement and not trade_off
+```
+
+Use the existing independently reconstructed Decimal60 SI norm semantics:
+position_worsened/velocity_worsened mean candidate norm strictly exceeds that
+norm for EITHER baseline-first OR baseline-last; trade_off is their OR. Equality
+is allowed. The old weighted gate already requires actual cost reduction>.001
+against BOTH baselines, predicted reduction>.001 and actual-first>=.25*prediction;
+these strict inequalities persist. Do not add a per-block epsilon or soften
+comparison with a report/readback tolerance. Do not use displayed rounded norms.
+Evidence PASS, weighted improvement, joint progress, trade-off and nominal
+1000m/.01m/s closure remain separate classifications. Historical E17 records and
+all M3/numerical/physical/safety qualification flags keep their existing meanings.
+
+### One constrained saved-model proposal
+
+Use the existing binary64 A[i,j]=B[i,j]*s[j] construction and normalized z chart;
+the mathematical affine model is m(z)=r0+A*z, x=x0+s*z. This notation defines the
+optimizer model, not an instruction to assemble or evaluate it during E18.1.
+Split m and r0 into three-position and three-velocity tolerance-scaled blocks.
+For the future optimizer define P0=||r0_position||^2, V0=||r0_velocity||^2,
+C=max(1,P0+V0), Cp=max(1,P0), Cv=max(1,V0). These positive dimensionless constants
+are computed once from frozen r0 and must be finite/positive (otherwise refuse).
+They only normalize numerical function values; no later baseline rebases them.
+Acceptance keeps the original unscaled cost/decrease and physical tolerances.
+
+```text
+minimize f(z) = .5 * (m(z).T * m(z)) / C
+subject to original lower <= z <= original upper
+           gp(z) = (P0 - ||m_position(z)||^2) / Cp >= 0
+           gv(z) = (V0 - ||m_velocity(z)||^2) / Cv >= 0
+jac_f  = A.T * m / C
+jac_gp = -2 * A_position.T * m_position / Cp
+jac_gv = -2 * A_velocity.T * m_velocity / Cv
+```
+
+Call installed SciPy1.17.1 minimize(method='SLSQP') exactly once, start z=zeros(6),
+original finite bounds, two old-style inequality functions and their analytic
+Jacobians, options ftol=1e-10,maxiter=100,disp=False. Require zero within the
+original box; invalid/nonfinite construction refuses without another start.
+No finite-difference Jacobian, workers, physical callback, parameter search,
+continuation or repeated solve. The60s producer guard includes imports/model/
+solve/validation/finalization; internal and external clocks overlap. The numerical
+ftol is a solver stop only and cannot admit a violated physical or block gate.
+
+Retain source/input/solver arguments and actual result fields (x,fun,jac,nit,nfev,
+njev,status,message,success,multipliers when returned) and available diagnostics
+through refusal, with explicit missing-field reasons when unavailable. A complete
+successful SLSQP return requires success=true/status=0 and its mandatory finite
+fields, including the two inequality multipliers. Do not retain BVLS positive-status
+or cost-field assumptions. Solver success alone does not admit a command. Preserve the
+qualified adjacent-boundary-projection-v1 box-only construction with raw/emitted
+words separate; no inequality projection, post-hoc constraint repair or clipping.
+After final rounded parameters/controls and actual_delta are constructed, repeat
+independent prediction/domain/box/mass/coast gates using r0+B*actual_delta after
+rounding, not nominal A*z. Require tolerance-scaled predicted position
+and velocity norms no greater than the model baseline norms using the existing
+Decimal60 reconstruction (not optimizer gp/gv or solver ftol). At this stage
+use the frozen r0; retain old strict predicted total decrease>.001.
+
+Refuse if EITHER parameter words OR actual-control words match any measured point.
+Require both parameter-word and actual-control-word novelty against every old
+measured point AND all E17.15 rows from ADR0337. Bind exact retained E17.15 result/
+result-audit bytes and review provenance; reject a duplicate even if another
+fraction representation maps to the same burn commands. E17.15 is not rerun.
+If the sole result fails success, finite data, exact predicates, rounding/mapping,
+novelty or positive prediction, retain refusal and deny native; no alternative
+seed, weight, box or candidate is tried. This is not a global feasibility certificate.
+
+### Connected qualification and one later conditional pipeline
+
+E18.2 versions only the changed proposal/auditor/trial/caller/schema and affected
+fixtures/source bindings as one coherent v4 cohort; preserve v3 evidence. Do not
+let the v3 auditor accept the new solver/policy by weakening its old checks.
+Unchanged guards/helpers and147-method evidence are reused by identity where
+applicable; every changed executable seam needs applicable manufactured coverage.
+The producer may import existing SciPy/NumPy, never TudatPy/SPICE/native; the
+independent auditor retains its stdlib/import-blocked path and reconstructs policy
+without producer formulas/helpers. Source review completes before dispatch.
+
+Manufactured verification must include: an analytic case where unconstrained
+weighted improvement sacrifices position but the constrained solve yields a
+known nonregressing candidate; raw constrained violation despite solver success;
+zero/equality blocks; first/last baseline disagreement; exact equality versus
+one representable worsening; old weighted progress but joint=false; rounded
+mapping/adjacent-boundary emission recheck; collapsed/duplicate E17 controls;
+nonfinite/malformed/failure diagnostics; complete raw/input/source/schema pins;
+original deadlines/partial counts/exceptions/warnings/cleanup and caller gates.
+Use independent analytic/exact toy oracles for the new constraints/gradients,
+not copied production expressions alone. No real saved-data model/solve, SPICE
+or propagation in qualification. Full make test portable+live is required if
+public runtime/tests/CI/dependencies change; otherwise qualify affected archived
+path and perform Ruff/strict/docs checks without blanket replay on unchanged code.
+
+E18.3 is reserved for a later explicit execution instruction after the coherent
+implementation is qualified/committed/pushed. That one grant may conditionally
+cover: one offline producer under60s, one independent proposal audit under60s,
+then ONLY if admitted/novel fresh physical admission and the existing three-row
+trial at3objectives/9attempted arcs/shared120s/external180s, and only after a timely
+complete native result one result audit under60s. Each phase has its own existing
+ceiling with overlapping internal/external timers; no phase may reset another's
+budget. No repeat producer/audit/native attempt or new design/approval ladder
+between the grant's stated conditional substeps.
+
+Before candidate propagation, baseline-first must replay the retained baseline
+and anchor the same frozen candidate prediction; recheck BOTH predicted blocks
+and old>.001 decrease against that new baseline, without changing B/box/commands.
+Failure stops before candidate, preserving partial native counts; no normal
+complete-result audit follows an aborted/inconsistent native episode. After all
+three rows, independent result audit computes old weighted improvement AND new
+joint_target_progress against both baselines, preserving10m/.0001m/s/1e-6kg replay,
+1e-6kg mass-ledger, full words/settings/context and1000m/.01m/s closure gates.
+Actual regression does not stop baseline-last or suppress the one audit of a
+complete timely result. That audit may PASS evidence with joint=false; no automatic
+continuation follows any outcome.
+
+No numerical feasibility, candidate, convergence or closure result is asserted by
+this design. E18.1 performs zero scientific/test/native work; automation PAUSED.
+
 ## Admitted candidate physical comparison result (2026-12-08)
 
 [ADR0337](../../../docs/adr/0337-measure-admitted-candidate-comparison.md) consumes

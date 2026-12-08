@@ -1,0 +1,60 @@
+{
+  "application_ci_dependencies_legacy_history_unchanged": true,
+  "application_tests_rerun": false,
+  "automation_status": "PAUSED",
+  "base_revision": "52c9eebbe332a03256bbcfec7d34b306ddea0ac4",
+  "checks": {
+    "administrative_ruff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 31,
+  "date": "2026-12-08",
+  "document_and_artifact_sha256": {
+    "CURRENT_STATE.md": "0a7becbcaff4485c1a0185b81d2c37c6d140c232df78f537f60e7e20a58db4ef",
+    "docs/adr/0338-design-joint-terminal-progress.md": "102c73900a53248ef4c981e84422a6d99ceb11785bde273544fd3472d36a2b99",
+    "docs/adr/README.md": "0b036132c0c7640ae402aced71d19bed382c56238b3ce4377497b5061c370176",
+    "docs/adr/experiments/0338-draft-review.json": "593f8626c4d425f4601b79fa2830647bf48042c11c4eacf8eecc091a0cde1cd4",
+    "docs/adr/experiments/0338-source-facts.json": "a9cb53903172a33370fb9f5c5c2cd0df076e70a09c072e1087ee4e56e6f12293",
+    "docs/adr/experiments/0338-source-review.json": "667396ba4af845ed3ccf6aa0a7bd82675e5da7830d2f8e0b38fa8cb1e4ab32bc",
+    "openspec/ROADMAP.md": "ae11fc8cdd41655e34c18d82f3333674d21feb2f8d9e828dd59d93248c4b3dbe",
+    "openspec/changes/refine-physical-trajectory/design.md": "13f6da78dc7f4d254669916ff87ebf4ae155229703a479e14a10371810f310ec",
+    "openspec/changes/refine-physical-trajectory/proposal.md": "1658018c8e738bd576e3db967ed8e9f42ffe993940d0203b70e8820b49c4a80e",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "12d9e9c82eace28e689fd505e8e13844aa724f2aabcd1cb36a4b6b674efa4b10",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "2e67df52031e9dfa606a29780db23d707a4eba7d80f38ac5e17c347ab206ee0e"
+  },
+  "draft_review_status": "PASS",
+  "integrations": 0,
+  "local_links_and_anchors_verified": 843,
+  "native_dispatches": 0,
+  "new_scientific_evaluations": 0,
+  "new_when_then_scenarios": 7,
+  "physical_resource_content_reads": 0,
+  "primary_reference_verification": "Primary SciPy documentation and exact v1.17.1 source opened and checked by root; interface support only, no solver execution.",
+  "primary_references": [
+    "https://docs.scipy.org/doc/scipy-1.17.0/reference/optimize.minimize-slsqp.html",
+    "https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.optimize.lsq_linear.html",
+    "https://github.com/scipy/scipy/blob/v1.17.1/scipy/optimize/_slsqp_py.py"
+  ],
+  "protected_tracked_files_unchanged": 1808,
+  "retained_archive_sha256": "ec27c1e33d12f8eb80ab42798a980ec96aad97eaefef34109b6fa87e2dedfe68",
+  "reviewed_document_draft_sha256": "1fc5453e25281f42379ed2dcc50ef47298646f3a29c0d088f0579a749d4b4bf3",
+  "schema": "ariadna-e181-document-verification-v1",
+  "scientific_imports": [],
+  "sole_active_change": "refine-physical-trajectory",
+  "source_review_status": "PASS_SOURCE_FACTS_AND_DESIGN_CRITIQUE",
+  "spice_queries": 0,
+  "status": "passed"
+}

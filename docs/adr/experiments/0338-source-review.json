@@ -1,0 +1,70 @@
+{
+  "archive": {
+    "bytes": 303216,
+    "members": 76,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0337-admitted-candidate-comparison-evidence.zip",
+    "sha256": "ec27c1e33d12f8eb80ab42798a980ec96aad97eaefef34109b6fa87e2dedfe68"
+  },
+  "date": "2026-12-08",
+  "delegated_independent_critique": "Producer agent independently agrees on block nonregression and preserved strict improvement; BVLS has no block constraints; new weights do not guarantee joint nonregression; feasible constrained step remains unestablished. Final minimal wording retains existing strict weighted gates and adds only NOT trade_off.",
+  "options": {
+    "constrained_step": "Suitable next candidate formulation only after exact method/constraints/workcaps/failure behavior are separately fixed and qualified; current BVLS API cannot encode block-norm constraints.",
+    "new_weights": "Changes preferences among trade-offs and may return another compromise; by itself cannot guarantee both blocks nonregress or imply target closure.",
+    "point_block_nonregression": "Smallest unambiguous change to the meaning of joint-target progress; can honestly conclude no admissible candidate under current recipe."
+  },
+  "recommended_policy": {
+    "additional_actual_requirement": "Candidate position and velocity block norms must each be no greater than each of both bracketing baselines. Preserve the existing strict actual weighted-cost decrease against each baseline; add no separate stronger same-block strictness predicate, epsilon or readback-tolerance acceptance margin.",
+    "generation_limit": "An acceptance filter alone may reject the unchanged BVLS solution. A future candidate-generation recipe must explicitly address block constraints and one-attempt/work/error contracts; do not silently repeat solve, line search, alter box or weights.",
+    "historical_interpretation": "E17.15 remains its originally audited weighted improvement with trade_off=true and nominal_closure=false; prospective joint-target progress is not retroactively substituted into the consumed contract.",
+    "minimal_predicate": "joint_target_progress = existing weighted improvement AND NOT trade_off",
+    "model_screen": "Predicted block nonregression can screen a future constrained step, but is not evidence that nonlinear measured blocks will be nonregressing. Actual three-row audit remains decisive.",
+    "name": "prospective joint-target-progress",
+    "preserve": "All existing weighted improvement, physics, context/cohort/box, raw/rounded feasibility, chart/mass/coast/novelty, strict.001/.25 and1000m/.01m/s closure gates remain."
+  },
+  "reviewed_file_sha256": {
+    "docs/adr/0322-design-one-bounded-command-trial.md": "4d0008d8c34e7bb1efddd6677adcdca214b1e7c2a0d3e136f5ad67d3c8cb0cd2",
+    "docs/adr/0337-measure-admitted-candidate-comparison.md": "55ec30d3c7a7d1a3c252fbbe14abf79741f04ebd14b45564ca34fd88d3764812",
+    "docs/adr/experiments/0337-admitted-candidate-comparison-result.json": "9035218035d466144ee3e9ff976cbb518a3a99c429a2806f66e59c0096b67bda",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "f7c48cedc7a2c754620571c376c91ece0a350fe967f5ab64aea648f14003c4a6"
+  },
+  "reviewed_source_sha256": {
+    "audit_trial.py": "00e756b5638c018026865458dd3aceac12737f38a0bcbb8edf4b4ba63057d702",
+    "proposal.py": "037496aae353b090109a1587e027faafae1e5fed52806d7887621c7c0de56908",
+    "qualified-contract.json": "6dc66ff0a222120e6e4f9cb8eb4545c0c3c133481cf49bdcc15ddc0d1baaaef9",
+    "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "cae744a25d3294a6d5f298c909d142626fe7dd77ad4a0b88c388cba94c0e8942"
+  },
+  "schema": "ariadna-0338-independent-source-design-review-v1",
+  "scope": "Read-only authenticated source/config identity and existing textual evidence. No numerical evaluation, candidate/model assembly, norms, solver/auditor/tests, scientific imports, resource contents, SPICE or propagation.",
+  "source_facts": [
+    {
+      "fact": "Three position residual components use1000m scale; three velocity components use.01m/s. Weighted objective is half summed squared scaled residual components, not a component-block nonregression constraint.",
+      "source": "proposal.py:SCALES;support_explore.py:residual;proposal.py:policy"
+    },
+    {
+      "fact": "Existing improvement requires strict predicted and both bracketing actual cost reductions>.001 plus first actual reduction>=.25prediction; position_worsened/velocity_worsened/trade_off are separate classifications, not improvement predicates.",
+      "source": "proposal.py:policy"
+    },
+    {
+      "fact": "Six chart coordinates are four departure/arrival TNW angles, total burn-time fraction and departure share. Burn durations are coupled; this does not add epoch/state/spacecraft/force degrees of freedom.",
+      "source": "support_explore.py:controls"
+    },
+    {
+      "fact": "Saved hybrid6x6 response uses five retained forward columns and H16 centered column1, frozen returned81 center/local scales/intersection box. BVLS/exact lsq_linear minimizes one linear residual objective subject only to coordinate bounds.",
+      "source": "proposal.py:prepare_model/solve_arguments/solve_box"
+    },
+    {
+      "fact": "Already measured parameter words or actual control words are refused. Repeating unchanged solve/model/filter does not establish a new admissible candidate.",
+      "source": "proposal.py:validate_candidate"
+    }
+  ],
+  "status": "PASS_SOURCE_FACTS_AND_DESIGN_CRITIQUE",
+  "unestablished": [
+    "A novel joint-nonregressing predicted or physical step exists in the frozen local box.",
+    "Saved hybrid model is sufficiently accurate for new constraints or that one successful weighted step validates all six columns.",
+    "Six control parameters provide controllability/full rank/feasibility under frozen mission epochs and physics.",
+    "A deprecation warning explains scientific trade-off; no such causal link is established.",
+    "New candidate, physical experiment, adaptation, model/cohort/box/weights change, or closure is authorized by this design-only task."
+  ]
+}

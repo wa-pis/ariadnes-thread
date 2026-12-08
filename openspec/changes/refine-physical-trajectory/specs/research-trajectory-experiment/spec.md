@@ -1,5 +1,40 @@
 ## ADDED Requirements
 
+### Requirement: Seek joint terminal progress without a position/velocity trade-off
+
+The next prospective command experiment SHALL preserve the frozen mission,
+local-model inputs, box, physical model, tolerances and old weighted-progress
+meaning while adding independently checked joint nonregression under ADR0338.
+
+#### Scenario: Preserve the design-only boundary and historical result
+- **WHEN** E18.1 records the E17.15 interpretation and next recipe
+- **THEN** zero tests, scientific model/cost/norm/candidate/prediction/audit/solver evaluations, physical-resource reads, SPICE queries or integrations occur; E17.15 remains a valid old weighted trade-off, E18.2/E18.3 remain unstarted and automation PAUSED.
+
+#### Scenario: Generate a different constrained proposal without retuning physics
+- **WHEN** the future qualified E18 producer constructs one local step
+- **THEN** it uses the original81 frozen hybrid model/box and six-variable coupled chart with one installed SLSQP solve from zero, analytic objective/two block-constraint Jacobians, ftol1e-10/maxiter100 under the existing60s guard; predicted position and velocity blocks may not increase, and no new weights, derivatives, profile, epoch, state, spacecraft or enlarged domain is substituted.
+
+#### Scenario: Admit only final rounded commands and a new measured point
+- **WHEN** the sole optimizer return is mapped through the existing box-construction and command policy
+- **THEN** independent Decimal60 reconstruction verifies final actual_delta predicted block nonincrease and old>.001 decrease, exact box/domain/mass/coast and raw/emitted identities, both parameter/control-word novelty including all ADR0337 measured rows and fresh versioned source/input bindings; solver ftol/readback tolerances never soften admission and refusal grants zero native authority.
+
+#### Scenario: Qualify the entire changed path before real use
+- **WHEN** E18.2 implements the prospective v4 cohort on manufactured data
+- **THEN** independent known toy/oracle checks cover analytic constraints/gradients, trade-off versus jointly nonregressing proposals, equality/zero/one-word worsening and both-baseline comparisons, raw/emitted/coupled/duplicate policies, solver/refusal diagnostics and source/schema/receipt/deadline/caller seams; no real saved-data solve, physical resource query or integration is performed and unchanged qualification is reused only by identity.
+
+#### Scenario: Run one later expressly authorized conditional pipeline
+- **WHEN** E18.3 is separately explicitly authorized after qualified commit/push
+- **THEN** fresh exact admission permits at most one producer60s and independent proposal-audit60s, only then if ready/novel one3-objective/9-arc/shared120s/external180s frozen trial and conditional result-audit60s; first-baseline replay and reanchored predicted-block/old decrease checks precede candidate propagation, with no reset/retry/new candidate or extra approval between already authorized conditional substeps.
+
+#### Scenario: Distinguish joint progress from cost and closure
+- **WHEN** the future independent audit evaluates a complete valid three-row result
+- **THEN** old improvement and worsening/trade_off fields retain exact Decimal60 comparisons against BOTH baselines, joint_target_progress equals improvement AND NOT trade_off, equality in one block is allowed, and no epsilon or rounded display admits worsening; evidence PASS may coexist with joint=false and nominal1000m/.01m/s closure, physical accuracy, M3 and safety remain separate.
+
+#### Scenario: Preserve refusal without claiming infeasibility or continuing automatically
+- **WHEN** a solver, predicted-block, mapping, novelty, source, resource, timing, replay or receipt admission fails, or the one pipeline finishes with any outcome
+- **THEN** retain available raw return/diagnostics/partial counts and stop further continuation without fallback, repeated solve/audit/native run, constraint repair, enlarged box or changed scientific tolerance; pre-candidate failure denies candidate propagation and an aborted/inconsistent native episode does not dispatch a normal complete-result audit. Actual block regression alone never terminates baseline-last or suppresses the one audit of a complete timely three-row result; that audit records joint=false, then continuation stops. No global infeasibility or target-success claim follows.
+
+
 ### Requirement: Compare the admitted saved candidate in the fixed physical model
 
 The future physical comparison SHALL reuse ADR0335's exact E17.11 proposal,

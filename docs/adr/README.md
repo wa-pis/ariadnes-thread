@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0338 — Seek joint terminal progress after the measured trade-off](0338-design-joint-terminal-progress.md) — E18.1 design: same cost/physics/box, predicted block constraints and actual joint-progress gate; no calculations or execution.
+
 - [0337 — Measure the admitted candidate in the nominal model](0337-measure-admitted-candidate-comparison.md) — E17.15: one3-row/9-arc trial and independent result audit; cost improves with position penalty, target closure false; administrative false refusal preserved.
 
 - [0336 — Record preparation for the physical comparison](0336-record-physical-comparison-preparation.md) — 36 launch identities, 44 package sources and 15 resource path metadata checks; no native admission or calculation.
