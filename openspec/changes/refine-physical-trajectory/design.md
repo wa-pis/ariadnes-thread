@@ -1,3 +1,22 @@
+## E17.13 saved proposal admission result (2026-12-08)
+
+[ADR0334](../../../docs/adr/0334-retain-saved-proposal-admission.md) records the
+explicitly authorized single saved proposal-mode audit. Exit0 audit-v3 status
+passed-proposal-evidence-only, ready=true, precision60, native_authorized=false;
+original 60 s guard 0.074868792 s, completed parent observation 0.076258417 s.
+Independent candidate/word/domain/feasibility and local Decimal60 prediction gates
+pass. The audited predicted scaled-cost reduction is
+9846780.435174944714715181884347536643619690066288011910, strictly >.001.
+
+All 29 source/two metadata/three input/proposal/historical-diagnostic identities
+are unchanged. Exclusive claim, exact proposal-only argv/default guard, full raw
+output/logs/receipts, timely cleanup and independent prelaunch/saved review pass.
+No second audit/producer/solver or SPICE/resource/native/integration; actual
+trajectory improvement was not measured. Unchanged 147-method qualification
+reused by identity, not rerun. Admin Ruff/document checks/strict verified. Admission covers this one
+candidate and local prediction only; no physical/optimality/99%/M3/safety claim.
+Grant consumed and automation PAUSED; any physical comparison is a separate choice.
+
 ## Saved E17.11 proposal admission (2026-12-07)
 
 [ADR0333](../../../docs/adr/0333-design-saved-proposal-admission.md) defines E17.12,

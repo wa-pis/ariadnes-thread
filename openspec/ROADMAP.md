@@ -1,4 +1,13 @@
-Current priority (2026-12-07): [ADR0333](../docs/adr/0333-design-saved-proposal-admission.md)
+Current priority (2026-12-08): [ADR0334](../docs/adr/0334-retain-saved-proposal-admission.md)
+completes explicitly authorized E17.13 once: independent saved proposal-mode audit
+admits the exact E17.11 candidate and local prediction; guard0.074868792s/
+parent0.076258417s, no error/retry. All36 frozen identities, raw receipts/cleanup,
+independent review, admin Ruff/document checks and strict verified. No new solve,
+SPICE/resources/native/integration; actual physical improvement and M3 closure
+remain unestablished. Automation PAUSED and grant consumed. Any physical comparison requires separate
+scope/decision; this evidence does not authorize an automatic trial.
+
+Historical design priority (2026-12-07): [ADR0333](../docs/adr/0333-design-saved-proposal-admission.md)
 completes E17.12 design only: independently admit the exact saved E17.11 candidate
 and prediction with the existing qualified proposal auditor, unchanged strict
 gates/pins, one overlapping 60 s budget and no native authority. No numerical

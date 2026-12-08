@@ -1,0 +1,265 @@
+{
+  "archive_CRC": "passed",
+  "archive_members": 61,
+  "audit_dispatch_attempts": 1,
+  "automation_status": "PAUSED",
+  "base_revision": "f5cfc2358cf9da6ada100667027712cb7e8a8ee1",
+  "candidate_prediction_independently_admitted": true,
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "dev\n",
+      "wall_s": 0.011365791986463591
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "f5cfc2358cf9da6ada100667027712cb7e8a8ee1\n",
+      "wall_s": 0.010522208991460502
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "origin/dev"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "f5cfc2358cf9da6ada100667027712cb7e8a8ee1\n",
+      "wall_s": 0.010110584000358358
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "f5cfc2358cf9da6ada100667027712cb7e8a8ee1"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "CURRENT_STATE.md\ndocs/adr/README.md\nopenspec/ROADMAP.md\nopenspec/changes/refine-physical-trajectory/design.md\nopenspec/changes/refine-physical-trajectory/tasks.md\n",
+      "wall_s": 0.015196249994914979
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "--others",
+        "--exclude-standard"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "docs/adr/0334-retain-saved-proposal-admission.md\ndocs/adr/experiments/0334-saved-proposal-admission-evidence.zip\ndocs/adr/experiments/0334-saved-proposal-admission-result.json\n",
+      "wall_s": 0.013492916012182832
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_s": 0.023431582987541333
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/openspec",
+        "validate",
+        "refine-physical-trajectory",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n",
+      "wall_s": 0.8600027089996729
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/openspec",
+        "list",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"changes\": [\n    {\n      \"name\": \"refine-physical-trajectory\",\n      \"completedTasks\": 277,\n      \"totalTasks\": 313,\n      \"lastModified\": \"2026-12-08T06:06:32.994Z\",\n      \"status\": \"in-progress\"\n    }\n  ],\n  \"root\": {\n    \"path\": \"/Users/agrudin/dev/my/ariadna\",\n    \"source\": \"nearest\"\n  }\n}\n",
+      "wall_s": 0.6533954159822315
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff",
+        "check",
+        "--no-cache",
+        "/private/tmp/ariadna-0334-saved-proposal-admission/administrative"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n",
+      "wall_s": 0.012971000018296763
+    }
+  ],
+  "continuous_safety_verified": false,
+  "current_state_lines": 29,
+  "date": "2026-12-08",
+  "draft_sha256": {
+    "CURRENT_STATE.md": "277c0d853a04117d41e9ea20c0c610d21075a2728711feff61912ec190cdcfb6",
+    "docs/adr/0334-retain-saved-proposal-admission.md": "2d448fc9f19e471172fdc422a4ee91d721f3bffe2b77c9c09d6cda515cc50f09",
+    "docs/adr/README.md": "b14c9707b2d4f06e538d22a3c9be0e9c0a9f3a0d081ba67092eed001433a66b7",
+    "docs/adr/experiments/0334-saved-proposal-admission-result.json": "49f300238328ad30cd0e62b73a799d38b13f71edb60436ad056c5064d4d598e5",
+    "openspec/ROADMAP.md": "b70c338abd230a26bf485afb5068360391715415728da005267d783ae91a04ba",
+    "openspec/changes/refine-physical-trajectory/design.md": "20dfa1872d183cc0d19966cfe4ff70b1161822dc81780732b2c3ac11cf89fa8d",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "378cd67585028ae761249d8091b0dbc0d66758b5746e4a3d9238d85edf3a9ef6"
+  },
+  "evidence_archive_sha256": "59b6f395c07439ceb5e25abc0fda96775852cdb8f50858a55d2d9514b7039f8b",
+  "frozen_files_checked": 36,
+  "independent_doc_review": {
+    "base_revision": "f5cfc2358cf9da6ada100667027712cb7e8a8ee1",
+    "checks": {
+      "ADR_current_design_prediction_text_exact": true,
+      "ADR_date_Dec8": true,
+      "ADR_exact_timing_text": true,
+      "archive_all21_saved_artifacts": true,
+      "archive_all36_frozen_pins": true,
+      "archive_exact_SHA_bytes_members": true,
+      "archive_saved_review_exact": true,
+      "archive_unique_relative_members": true,
+      "archived_final_administrative_Ruff_record_pass": true,
+      "canonical_ADR_decision_status": true,
+      "current_state_date_Dec8": true,
+      "current_state_under60_lines": true,
+      "design_physical_result_not_inferred": true,
+      "new_design_result_date_Dec8": true,
+      "only_E1713_task_line_changed": true,
+      "prior_ADR_index_retained": true,
+      "prior_design_unchanged": true,
+      "prior_roadmap_retained_except_historical_label": true,
+      "result_date_Dec8": true,
+      "result_exact_prediction_text": true,
+      "result_false_physical_authority_claims": true,
+      "result_fixed_proposal_and_historical_diagnostics": true,
+      "result_full_guard_receipt_exact": true,
+      "result_input_pins": true,
+      "result_local_prediction_scope": true,
+      "result_metadata_pins": true,
+      "result_no_operational_error": true,
+      "result_once_and36pins": true,
+      "result_qualification_identity_only": true,
+      "result_raw_audit_pin": true,
+      "result_source_pins": true,
+      "result_timing_and_guard": true,
+      "result_zero_other_numerical_native": true,
+      "roadmap_date_Dec8": true,
+      "roadmap_physical_M3_remain_unestablished": true,
+      "saved_review_exact_identity": true,
+      "strict_gate_not_readback_claim": true,
+      "writer_Ruff_repair_admin_only": true
+    },
+    "claims_confirmed": [
+      "Exact saved E17.11 candidate/local prediction passed the unchanged independently implemented qualified proposal-mode auditor once; no replacement candidate, solver run or second numerical audit.",
+      "Exact prediction text and guard/parent time values match the saved receipt; the review performs string/metadata identity only, not prediction arithmetic or independent threshold recomparison.",
+      "All36 raw source/metadata/input/proposal/historicaldiagnostic identities and21 previously reviewed administrative/evidence artifacts match in immutable new61member capsule.",
+      "Proposal-v3 / audit-v3 scope and unchanged gate/readback interpretation remain linked toADR0333/source; native_authorized=false, no automatic physical continuation or measured physical/M3/safety claim.",
+      "Permission consumed once, automationPAUSED, frozen147-method qualification reused by identity with no numerical test replay.",
+      "Structured RuffE702 document-writer correction is administrative after the successful audit; initial check failed before writer execution, corrected writer source pinned, no scientific source change or repeat. Final three prose review fixes were made to final docs after writer-generated draft; capsule was not repacked or rerun."
+    ],
+    "document_preparation_observation_sha256": "1547daaee7e76c68dab6acfd9986eec98db06aeffb8da7c502d5ce7b025e1b94",
+    "findings": [],
+    "independent_saved_review": {
+      "path": "/private/tmp/e1713-independent-saved-review.json",
+      "sha256": "ddfa994159e136d255da81dea7df7eeb69b97d5ae563578a2cbb0232d268e490",
+      "status": "PASS"
+    },
+    "method_and_limits": [
+      "Read-only final documentary/source/manifest/log review and archive byte hashes only; no audited/test/producer/solver import or execution.",
+      "No scientific raw input or saved proposal/diagnostic JSON parsing; those archive bytes only hashed. No candidate/model/prediction arithmetic and no numerical audit replay.",
+      "Saved audit success/source identity supports evidence admission under common archived inputs/model assumptions; it does not prove actual physical improvement, optimizer optimality, physical accuracy, arrival, probability of success, mission/M3 closure or safety.",
+      "Original process/guard first-error, durability and hard-real-time limitations retained. This documentary PASS grants no further numerical/native authority."
+    ],
+    "pending_parent_verification": [
+      "Parent final0334-doc-verification artifact not yet created at this review. Claims of final links/anchors/full protected-history/legacy/diff/strict documentary verification remain parent responsibilities before completion/commit.",
+      "This reviewer compared preserved prior design/roadmap/task/index content for requested scope; it did not independently repeat the complete repository documentary verification."
+    ],
+    "resolved_findings": [
+      {
+        "location": "ADR0334decision status",
+        "problem": "Initial status text added scope words to canonical accepted token, inconsistent with AGENTS.md:85/ADRREADME allowed status set.",
+        "repair": "Decision status changed to accepted; proposal-evidence-only scope remains explicit in independent fields/body.",
+        "resolution": "Corrected bytes pinned."
+      },
+      {
+        "location": "New design result physical statement",
+        "problem": "Initial wording could imply actual trajectory improvement was established absent instead of unmeasured.",
+        "repair": "States actual trajectory improvement was not measured.",
+        "resolution": "Corrected bytes pinned."
+      },
+      {
+        "location": "New roadmap priority physical/M3 statement",
+        "problem": "Initial wording compressed physical improvement/M3 closure into no-work phrase.",
+        "repair": "States actual physical improvement and M3 closure remain unestablished.",
+        "resolution": "Corrected bytes pinned."
+      }
+    ],
+    "reviewed_evidence_archive": {
+      "bytes": 248711,
+      "members": 61,
+      "path": "docs/adr/experiments/0334-saved-proposal-admission-evidence.zip",
+      "sha256": "59b6f395c07439ceb5e25abc0fda96775852cdb8f50858a55d2d9514b7039f8b"
+    },
+    "reviewed_file_sha256": {
+      "CURRENT_STATE.md": "277c0d853a04117d41e9ea20c0c610d21075a2728711feff61912ec190cdcfb6",
+      "docs/adr/0334-retain-saved-proposal-admission.md": "2d448fc9f19e471172fdc422a4ee91d721f3bffe2b77c9c09d6cda515cc50f09",
+      "docs/adr/README.md": "b14c9707b2d4f06e538d22a3c9be0e9c0a9f3a0d081ba67092eed001433a66b7",
+      "docs/adr/experiments/0334-saved-proposal-admission-result.json": "49f300238328ad30cd0e62b73a799d38b13f71edb60436ad056c5064d4d598e5",
+      "openspec/ROADMAP.md": "b70c338abd230a26bf485afb5068360391715415728da005267d783ae91a04ba",
+      "openspec/changes/refine-physical-trajectory/design.md": "20dfa1872d183cc0d19966cfe4ff70b1161822dc81780732b2c3ac11cf89fa8d",
+      "openspec/changes/refine-physical-trajectory/tasks.md": "378cd67585028ae761249d8091b0dbc0d66758b5746e4a3d9238d85edf3a9ef6"
+    },
+    "reviewer": "independent source/consumer reviewer",
+    "schema": "ariadna-independent-retained-result-doc-review-v1",
+    "scope": [
+      "NewADR0334",
+      "New0334saved-proposal-admission-result.json",
+      "CURRENT_STATE",
+      "Only new top design result section",
+      "Only new current roadmap priority",
+      "Only E17.13task line",
+      "Only newADRindex entry"
+    ],
+    "stage": "E17.13 ADR0334 retained result",
+    "status": "PASS"
+  },
+  "independent_doc_review_sha256": "347f0986e3b8e95a4fdd9106a9716c7e9c9769aefb108bffe87c4607130b34fa",
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_anchors_checked": 5,
+  "local_links_checked": 783,
+  "native_authorized": false,
+  "native_dispatches": 0,
+  "new_execution_authorized": false,
+  "no_candidate_model_prediction_arithmetic_in_postchecks_or_reviews": true,
+  "physical_accuracy_validated": false,
+  "physical_resource_reads": 0,
+  "prior_ADR_evidence_unchanged": true,
+  "producer_invocations": 0,
+  "propagations": 0,
+  "public_runtime_tests_CI_dependencies_unchanged": true,
+  "qualified_methods_reused_by_identity": 147,
+  "runtime_manufactured_tests_repeated": false,
+  "schema": "ariadna-e1713-document-verification-v1",
+  "scientific_closure": false,
+  "solver_invocations": 0,
+  "spice_queries": 0,
+  "stage": "E17.13",
+  "status": "passed"
+}

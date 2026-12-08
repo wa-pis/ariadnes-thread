@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0334 — Retain admission of the saved E17.11 proposal](0334-retain-saved-proposal-admission.md) — E17.13: one independent saved proposal audit PASS; candidate/local prediction admitted, no native or physical qualification.
+
 - [0333 — Design admission of the saved E17.11 proposal](0333-design-saved-proposal-admission.md) — E17.12: unchanged independent auditor, exact saved candidate/prediction, one reserved offline audit; design only, no native authority.
 
 - [0332 — Retain one ready bounded offline candidate](0332-retain-ready-bounded-candidate.md) — E17.11 consumed once: producer ready, independent diagnostics-only audit PASS; no proposal-mode or physical admission.
