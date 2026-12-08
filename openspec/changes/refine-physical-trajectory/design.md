@@ -1,3 +1,25 @@
+## Saved final prediction diagnosis (2026-12-08)
+
+[ADR0341](../../../docs/adr/0341-diagnose-saved-prediction-refusal.md) specifies
+E18.4 under the user's new checking instruction. Authenticate ADR0340's exact
+refusal and39 fixed files; after manufactured controls reconstruct only the saved
+raw/emitted return, sequential binary64 rounded chart/controls/actual_delta and
+unchanged Decimal60 final prediction once. Independently audit exact words and
+Fraction affine/block signs plus Decimal60 operation-order parity once. Each real
+step has a60s guard/caller-readback limit; disagreement stops without a retry.
+Report reduction>.001 and the two block-nonincrease flags separately, with signed
+margins and clearly descriptive SI norms. No A*z substitution, new optimizer,
+command selection, model/physics/box/scales/epsilon change, SPICE, resources or
+integration. No command/native/physical/target/M3 admission; automation stays PAUSED.
+
+Outcome:31 manufactured checks pass; one diagnosis/independent audit agrees that
+only position_nonincrease=false. Local predicted position norm grows14.45micrometres,
+velocity improves0.169421018865...m/s, old weighted decrease passes. Fraction exact
+and Decimal60 signs/rounded command words agree; no solver/native replay. Final
+receipt/source/archive/doc checks pass. This does not distinguish optimizer-model
+constraint error from final mapping; no separate A*z comparison was performed.
+Automation stays PAUSED; a future interior-reserve recipe needs its own design.
+
 ## Joint terminal progress real attempt (2026-12-08)
 
 [ADR0340](../../../docs/adr/0340-record-joint-progress-refusal.md) consumes E18.3
@@ -11,7 +33,7 @@ Guardexit1/no timeout, receipt/readback/source joins and independent saved revie
 agree. Later conditional phases remain unrun; zero native objectives/arcs/SPICE.
 Automation was enabled then PAUSED after the terminal outcome. One method attempt
 is consumed, not a proof of local infeasibility or target/physical/M3 acceptance.
-Next user decision is a minimal offline saved-gate reconstruction, no new solve.
+The saved-gate reconstruction was then pending; ADR0341 above records its outcome.
 Qualified scientific sources/physics/scales/box/gates and historical evidence stay
 unchanged. Administrative process-scope repair preceded all scientific execution.
 

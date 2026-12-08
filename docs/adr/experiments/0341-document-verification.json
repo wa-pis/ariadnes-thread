@@ -1,0 +1,44 @@
+{
+  "automation_status": "PAUSED",
+  "base_revision": "a1a55d3066b477bffa9d1832bc1f37e457942664",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 32,
+  "date": "2026-12-08",
+  "document_artifact_sha256": {
+    "CURRENT_STATE.md": "79c3508d0fad8e8eb8b641a745ad0a7cc4849803079def4ae87f10cf204cf9dc",
+    "docs/adr/0341-diagnose-saved-prediction-refusal.md": "e7099b419e78e45e0c0950b03027d13216ff3ce498d9c108b32eba00574c8c4f",
+    "docs/adr/README.md": "7330eccb3d01bf6d4e51dbe260c8e9e0dbfcc4408d6ee08b6d804bd63fb64216",
+    "docs/adr/experiments/0341-saved-gate-diagnosis-evidence.zip": "882bebc6b6785a240a7f69f6ef8bf3d807e8e62c09342676fc67f38b57a580ae",
+    "docs/adr/experiments/0341-saved-gate-diagnosis-result.json": "68f64fca5f31d945ad35ade83ea9c5d1d6db4bc2be1a74cba6825be59012fdb4",
+    "openspec/ROADMAP.md": "242bc10a9308e97cadd15b4bc63b76d8b7eee80171ba78c1a4ca79d37c15d511",
+    "openspec/changes/refine-physical-trajectory/design.md": "16fa9d8fd12a84ceafcf5cc37da9876f0bb2cbfef670d57ee065a16b81167dfa",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "36ee8a22fe24079114a305fc51d9ac60f19fd9945b741b44a4c7d89b3c316b7a",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "40e9c623711f184ef51e378e4c384821425f7be252232794b2887b5329513dc6"
+  },
+  "full_application_suite_rerun": false,
+  "local_links_and_anchors_verified": 804,
+  "manifest_members_verified": 72,
+  "manufactured_checks_passed": 31,
+  "optimizer_calls": 0,
+  "propagations": 0,
+  "protected_tracked_files_unchanged": 1822,
+  "schema": "ariadna-e184-document-verification-v1",
+  "spice_queries": 0,
+  "status": "passed"
+}

@@ -1,4 +1,15 @@
-Current priority (2026-12-08): [ADR0340](../docs/adr/0340-record-joint-progress-refusal.md)
+Current priority (2026-12-08): [ADR0341](../docs/adr/0341-diagnose-saved-prediction-refusal.md)
+completes E18.4:31 manufactured checks, one saved-point Decimal60 reconstruction,
+one independent Fraction/Decimal60 audit. Only predicted position nonincrease
+fails (+0.0000144473964...m); velocity improves0.169421018865...m/s and old total
+decrease passes. Exact words/signs/pins/receipts agree; source frozen, no retry.
+These are local-model predictions, no new optimization/SPICE/dynamics/admission.
+Ruff/strict/docs/history verified; unchanged application suites not repeated.
+Automation PAUSED. Next user decision: interior-reserve generation design while
+retaining strict final gates; no new method/experiment authorized by this result.
+Solver-model versus final-mapping attribution not separately computed; M3 open.
+
+Historical E18.3 attempt (2026-12-08): [ADR0340](../docs/adr/0340-record-joint-progress-refusal.md)
 retains the single E18.3 attempt: one SLSQP return, status0/success=true but final
 rounded-command prediction readiness refuses. Complete model/solve/return saved;
 which of the three predicate components failed is unobserved, no reconstruction.
@@ -7,8 +18,8 @@ Independent saved/source/receipt review PASS; zero proposal audit/physical prefl
 SPICE/objectives/arcs/result audit.16 manufactured administrative checks and
 Ruff/docs/history/strict verified; fixed qualified scientific sources unchanged.
 Automation enabled then PAUSED on terminal refusal; conditional pipeline consumed.
-Next user decision: minimal independent offline reconstruction of saved final gate,
-without new solver/SPICE/propagation. No infeasibility/target/accuracy/M3 claim.
+At that stage the next decision was saved-gate reconstruction without new solver/
+SPICE/propagation; ADR0341 above records completion. No infeasibility/target/M3 claim.
 
 Historical E18.2 qualification (2026-12-08): [ADR0339](../docs/adr/0339-qualify-joint-terminal-progress.md)
 completes E18.2 manufactured qualification: v4 constrained proposal/independent audit/

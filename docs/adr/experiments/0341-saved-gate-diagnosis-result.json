@@ -1,0 +1,171 @@
+{
+  "automation_status": "PAUSED",
+  "base_revision": "a1a55d3066b477bffa9d1832bc1f37e457942664",
+  "date": "2026-12-08",
+  "evidence_archive": {
+    "bytes": 562533,
+    "members": 73,
+    "path": "docs/adr/experiments/0341-saved-gate-diagnosis-evidence.zip",
+    "sha256": "882bebc6b6785a240a7f69f6ef8bf3d807e8e62c09342676fc67f38b57a580ae"
+  },
+  "exact_predicates": {
+    "position_nonincrease": false,
+    "ready": false,
+    "total_decrease_gt_0_001": true,
+    "velocity_nonincrease": true
+  },
+  "exact_reduction": "426525610455641098160955227082524121822101758300571309598455636911/50216813883093446110686315385661331328818843555712276103168",
+  "exact_threshold_margin": "53315701300678035534732722621479725804555053371469058255342920100979/6277101735386680763835789423207666416102355444464034512896000",
+  "failed_predicates": [
+    "position_nonincrease"
+  ],
+  "fixed_workbook_pins": {
+    "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "audit_trial.py": "a545ecef21315fdd8e42f658b8d0fc7a64a04196d8ca454e752f1879ca753406",
+    "check_audit_trial.py": "c7eeb0dc49bbcf6604b1777ca1c9266d29856159793adeddb57e12ad3a78daaa",
+    "check_diagnostic_run.py": "9431c512fcb8e39aa8c0958cd41d1040b3da1e06309fe448de840321643f2050",
+    "check_diagnostics_audit.py": "b0653844dd2258515feaef742862fdd4e5eb880030d62ff0e6c2b7874c49d89b",
+    "check_diagnostics_producer.py": "e28bfddedc74c7ef76b5d91bd121b54bb0f23d3b18187717cb6cd82794bca26f",
+    "check_feasibility.py": "f9a5e1b4061b33b9eefbb5af54e0073c87de27b302dbbf97bf0a8d7aad1c8e25",
+    "check_feasibility_audit.py": "1f63337163e4ae06c4d33556da3a9a99d7f28cb18817f97f594f53df80aa4d93",
+    "check_joint_audit.py": "380f6810e4dc7f63278434d1872acaf5a8d6eec51e3da3c02c1f7d53452e7753",
+    "check_joint_proposal.py": "8cda48c4d1342f6d7590227b04581ca3e4044a5e20d9f5275d1d77b544319d7d",
+    "check_measured.py": "5ef579fe2b97c10dcfbd3febec7c153680e95dc0374ed0534cc719ba4b1f1b2c",
+    "check_proposal.py": "077373aefbb9fc77ec4d3a8acd23a53d5949c18e58bd6734b3a6a7c24218d70c",
+    "check_trial.py": "5079ad7d8f7360fb964acdf3e189ca1a8a8df96a22ad9eb4af8bd79da754ebba",
+    "check_trial_native.py": "1b2a31a6468cc1c8bef2ffed317d86d88efd390b810cca09f3869afd975daccb",
+    "diagnostic_run.py": "49df19a1e7efdb32ca4d6477423e0653e10ddd843c4d377cd6b9c8dbdbb4b01b",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "measured.py": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+    "measured.zip": "ec27c1e33d12f8eb80ab42798a980ec96aad97eaefef34109b6fa87e2dedfe68",
+    "nominal.json": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+    "prior.json": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+    "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+    "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "proposal.py": "f09f31b2e070a2a90e0ef22b02ecdcccb3fccb3d7702f68671706a8d013faa5a",
+    "qualification_bootstrap.py": "a4d13ca57bf25638e4a25f299345d2841309121b3d7306093d1b359556b42b02",
+    "qualified-contract.json": "5bf776b18782789c1c4a50d7311fd388be63a62f9d06091ffe28c8ad9f6ae275",
+    "qualify.py": "46f9b7895cda3033e1c9884e937131c2467a1afefdb63f6c138b47c572b23ee8",
+    "qualify_caller.py": "9fe45da2c06e009af82677d892a46bf2988c3d420711f376d009e79ce200a566",
+    "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+    "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "sixteenth.json": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01",
+    "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+    "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "6b918e7a8831b7c422b167b98def2094ec7f50a5139b1d9061577aa62536b6ae",
+    "trial_fixtures.py": "050c4ff3bb7e7dbcb25a612516cdd1e9a8b35a280656a9933b8f5c7e59ac6c7a",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "frozen_source_manifest_sha256": "70f64be953126494a240540bd79b378c4b03cc4309746a229c9394d0aadfc164",
+  "full_portable_live_suite_rerun": false,
+  "independent_audit_sha256": "43c3edd0f14dff16271a7b5f68631d01b7bfd467a85e6c5661f82483aeef5945",
+  "independent_saved_point_audits": 1,
+  "independent_saved_review": {
+    "sha256": "21e9c1a734683dfd8b3c5fd4d8fa82c0f6be4943f7c8648f335fa15a31a301cb",
+    "status": "PASS_SAVED_EVIDENCE_SOURCE_RECEIPTS"
+  },
+  "manufactured_checks": {
+    "independent": 21,
+    "primary": 10,
+    "total": 31
+  },
+  "new_command_selected": false,
+  "optimizer_calls": 0,
+  "phase_evidence": {
+    "audit": {
+      "completion": {
+        "completed_readback_wall_s": 0.06069320801179856,
+        "parent_sha256": "d06948ba0eacb7fe2c93cd0da270b4f1eb70d812d1ffbf3abfd27454d2fed36b",
+        "passed": true,
+        "payload_sha256": "43c3edd0f14dff16271a7b5f68631d01b7bfd467a85e6c5661f82483aeef5945"
+      },
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 5181,
+        "timeout": false,
+        "wall_s": 0.03825058302027173
+      },
+      "tool_observation_sha256": "71cc671490e85a37940475dae2ae86dadca6cb30513bbcb734781ca8188eaf10"
+    },
+    "diagnosis": {
+      "completion": {
+        "completed_readback_wall_s": 0.09650220797630027,
+        "parent_sha256": "99aeafa49cb007b407de2adc10d09a93a8b22d99dfb82e8d0c21937579de9f6a",
+        "passed": true,
+        "payload_sha256": "c561c3af452116cc04c9e0b48c22cb8af41f0a731d139eb84804fa736046fb00"
+      },
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 5169,
+        "timeout": false,
+        "wall_s": 0.07312616700073704
+      },
+      "tool_observation_sha256": "c5e1abc3139e8b3ae63412b18cc5f6eaef6f1ee6c6e7f24f43d5af742985e8d6"
+    }
+  },
+  "physical_accuracy_validated": false,
+  "predicates": {
+    "position_nonincrease": false,
+    "reduction_gt_0_001": true,
+    "velocity_nonincrease": true
+  },
+  "prediction": {
+    "predicted_position_nonincrease": false,
+    "predicted_reduction": 8493681.248846414,
+    "predicted_reduction_decimal": "8493681.248846414326441970606657641907468174587695243962",
+    "predicted_residual": [
+      -34388.405059485645,
+      55384.00485422661,
+      95506.03802540262,
+      -219287.3570722224,
+      -386076.24214541505,
+      -232781.49553421588
+    ],
+    "predicted_velocity_nonincrease": true,
+    "ready": false
+  },
+  "primary_result_sha256": "c561c3af452116cc04c9e0b48c22cb8af41f0a731d139eb84804fa736046fb00",
+  "propagations": 0,
+  "proposal_admitted": false,
+  "public_runtime_tests_CI_dependencies_changed": false,
+  "real_saved_diagnoses": 1,
+  "refusal_sha256": "8d2ef4139a5ed5dc135880793365d09252b7b9ab4e9c28dae3e474b7086667c6",
+  "schema": "ariadna-e184-retained-diagnosis-v1",
+  "scientific_closure": false,
+  "si_display": [
+    {
+      "block": "position",
+      "norm_after_si": "115634569.638745599643595710726966822735565466446152002874575",
+      "norm_before_si": "115634569.638731152247189967482252185093879731308960996487388",
+      "norm_change_si_signed": "0.0000144473964057432447146376416857351371910063871868143404731196",
+      "norm_unit": "m",
+      "squared_change_scaled_exact": "83893136565651812264695126858193388526495368727872588881/25108406941546723055343157692830665664409421777856138051584",
+      "squared_change_si_exact": "1310830258838309566635861357159271695726490136373009201265625/392318858461667547739736838950479151006397215279002157056",
+      "squared_change_si_signed": "3341.23693155675148816479517891347799624757712080624065700529"
+    },
+    {
+      "block": "velocity",
+      "norm_after_si": "5013.27272731088983373901726975795423292999162826493527684124",
+      "norm_before_si": "5013.44214832975518448007446803803968760501877645830872779117",
+      "norm_change_si_signed": "-0.169421018865350741057198280085454675027148193373450949915454",
+      "norm_unit": "m/s",
+      "squared_change_scaled_exact": "-104132229135628475275050546715629699384837682330826825763263727/6129982163463555433433388108601236734474956488734408704",
+      "squared_change_si_exact": "-3460386855764176663671883215949694047592200563217440594110050169845595408875774597190878783575/2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376",
+      "squared_change_si_signed": "-1698.73625010340662916817293128052435640803825510604320852930"
+    }
+  ],
+  "si_display_note": "Position uses exact 1000m; velocity uses frozen binary64 0.01m/s. Norms are Decimal60 displays; gate signs use exact scaled block squares.",
+  "source_archive_sha256": "ad1e6dbc339dd305fd1f2e761cde066ecb665564cdbe5275b29fc0248d89c9d6",
+  "spice_queries": 0,
+  "stage": "E18.4",
+  "status": "diagnosed-saved-refusal-independently-verified",
+  "unresolved": "Whether optimizer-model constraint error or final word mapping accounts for the small violation was not separately compared; no A*z diagnostic or new solve was added."
+}

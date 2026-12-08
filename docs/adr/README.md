@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0341 — Diagnose the saved final-prediction refusal](0341-diagnose-saved-prediction-refusal.md) — E18.4:31 manufactured checks, one saved reconstruction and independent Fraction/Decimal60 audit PASS; only predicted position nonincrease fails (+14.45micrometres), no new solve or dynamics.
+
 - [0340 — Retain the joint-progress proposal refusal](0340-record-joint-progress-refusal.md) — E18.3 consumed once: solver success, final combined prediction gate refuses; no numerical audit/native, individual cause unobserved, automation paused.
 
 - [0339 — Qualify joint terminal progress on manufactured data](0339-qualify-joint-terminal-progress.md) — E18.2: v4 constrained proposal/audit/trial/caller, 170 manufactured methods; no real execution.

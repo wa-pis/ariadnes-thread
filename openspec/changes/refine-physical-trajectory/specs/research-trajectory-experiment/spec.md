@@ -35,6 +35,11 @@ meaning while adding independently checked joint nonregression under ADR0338.
 - **THEN** retain available raw return/diagnostics/partial counts and stop further continuation without fallback, repeated solve/audit/native run, constraint repair, enlarged box or changed scientific tolerance; pre-candidate failure denies candidate propagation and an aborted/inconsistent native episode does not dispatch a normal complete-result audit. Actual block regression alone never terminates baseline-last or suppresses the one audit of a complete timely three-row result; that audit records joint=false, then continuation stops. No global infeasibility or target-success claim follows.
 
 
+#### Scenario: Diagnose a saved refusal under a new explicit instruction
+- **WHEN** E18.4 is explicitly instructed after E18.3 has stopped with a saved final-prediction refusal
+- **THEN** at most one authenticated saved-point reconstruction and one independent saved audit run under60s each, after manufactured checks; unchanged binary64 mapping and Decimal60 final gate are checked against independent exact-rational word/affine/block arithmetic, all three predicate signs and SI display units are retained, and no new optimization, command selection, SPICE, physical-resource query, integration, tolerance change or scientific/native admission occurs. Disagreement or failure stops without a repeat and automation remains PAUSED.
+
+
 ### Requirement: Compare the admitted saved candidate in the fixed physical model
 
 The future physical comparison SHALL reuse ADR0335's exact E17.11 proposal,
