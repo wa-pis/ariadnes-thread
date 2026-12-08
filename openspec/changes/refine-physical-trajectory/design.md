@@ -1,3 +1,19 @@
+## Physical comparison preparation (2026-12-08)
+
+[ADR0336](../../../docs/adr/0336-record-physical-comparison-preparation.md) records
+metadata-only preparation of the existing E17.15 launch. All36 future staging
+identities,44 package sources,scenario/reference and four Conda records match.
+All15 historical resource candidate paths are regular/readable and match expected
+sizes; their contents/hashes, native resolution, coverage and interoperability
+remain unverified. TudatPy version metadata comes from its identical Conda record,
+not an import or discoverable Python distribution. Exact argv/paths and remaining
+preconditions are retained; no native workbook or execution authority is created.
+Independent metadata/source review, docs/pins/Ruff/strict verified. No scientific
+arithmetic, tests, resource-content reads, SPICE/native/integration. Existing
+ADR0335 gates/budgets/path remain unchanged; E17.15 is still unchecked and requires
+a separate explicit execution instruction plus fresh physical preflight. Useful
+preparation is complete; automation PAUSED at that decision, not a new design gate.
+
 ## Admitted candidate physical comparison (2026-12-08)
 
 [ADR0335](../../../docs/adr/0335-design-admitted-candidate-comparison.md) defines

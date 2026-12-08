@@ -1,0 +1,57 @@
+{
+  "administrative_ruff": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "All checks passed!\n"
+  },
+  "allowed_new_files": [
+    "docs/adr/0336-record-physical-comparison-preparation.md",
+    "docs/adr/experiments/0336-document-verification.json",
+    "docs/adr/experiments/0336-metadata-review.json",
+    "docs/adr/experiments/0336-preparation.json",
+    "docs/adr/experiments/0336-prepare-metadata.py.txt"
+  ],
+  "artifact_sha256": {
+    "docs/adr/experiments/0336-metadata-review.json": "cdbb15fe71cc6a2f72c626050162599afa2625db2e03411b0af7971a1bbb1f83",
+    "docs/adr/experiments/0336-preparation.json": "4e0f24c6d041cd2bc75e7a64cc80f06359391cce7ad7f3d8532d1a4fb1f730a6",
+    "docs/adr/experiments/0336-prepare-metadata.py.txt": "55781f054053f0798aa784b24946379b6421b82e6084cb7337f5e912fcdd1b7a"
+  },
+  "automation": {
+    "id": "ariadna-m3",
+    "rrule": "FREQ=MINUTELY;INTERVAL=5",
+    "status": "PAUSED",
+    "target_thread_id": "01a06901-f960-72e2-841b-672deb3eb02d"
+  },
+  "base_revision": "8aa2e3f1d22a5296af6d41a5b59dc43870c7e260",
+  "changed_tracked_files": [
+    "CURRENT_STATE.md",
+    "docs/adr/README.md",
+    "openspec/ROADMAP.md",
+    "openspec/changes/refine-physical-trajectory/design.md",
+    "openspec/changes/refine-physical-trajectory/tasks.md"
+  ],
+  "current_state_lines": 31,
+  "date": "2026-12-08",
+  "diff_check": "passed",
+  "e1715_complete": false,
+  "integrations": 0,
+  "local_links_and_anchors_checked": 790,
+  "moon_to_mars_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "native_dispatches": 0,
+  "openspec_strict": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "Change 'refine-physical-trajectory' is valid\n"
+  },
+  "physical_readiness_established": false,
+  "protected_tracked_files_unchanged": 1801,
+  "qualification_rerun": false,
+  "resource_content_reads": 0,
+  "result": "passed",
+  "reviewed_document_draft_sha256": "afa8f71a04ea8ded54a3ea5f00c3a1e538bc16be20d779ca1018bff521b8758e",
+  "runtime_tests_rerun": false,
+  "schema": "ariadna-e1715-preparation-document-verification-v1",
+  "scientific_calculations": 0,
+  "scope": "documentary verification only; no scientific application execution",
+  "spice_queries": 0
+}

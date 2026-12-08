@@ -1,12 +1,20 @@
-Current priority (2026-12-08): [ADR0335](../docs/adr/0335-design-admitted-candidate-comparison.md)
+Current priority (2026-12-08): [ADR0336](../docs/adr/0336-record-physical-comparison-preparation.md)
+completes metadata-only preparation for ADR0335/E17.15:36 staging identities,
+44 package sources,scenario/reference and four Conda records match; all15 resource
+candidate paths are regular/readable with expected sizes. Current resource hashes,
+coverage/resolution/native readiness remain unverified. Exact argv/paths retained;
+no scientific math/tests/resource-content reads/SPICE/native/integration. Independent
+metadata/source review, docs/Ruff/strict verified. Automation PAUSED at separate
+explicit E17.15 execution instruction; fresh physical admission precedes one frozen
+three-row trial and conditional result audit. Scientific gates unchanged; M3 open.
+
+Historical design priority (2026-12-08): [ADR0335](../docs/adr/0335-design-admitted-candidate-comparison.md)
 completes E17.14 design only: one fixed nominal-model baseline/candidate/baseline
 comparison using qualified existing trial/result-auditor entries, unchanged
 3objective/9arc/120s/180s/audit60s and scientific gates. Exact E17.13 receipt bound
 separately; evidence PASS and actual improvement/closure are distinct outcomes.
 No calculations, payload extraction, resource/kernel reads, tests, SPICE or native
-execution occurred in E17.14. User resumed automation on 2026-12-08 for permitted
-source/metadata/documentary preparation only; automation ACTIVE. E17.15 still needs
-a separate explicit execution instruction. Physical readiness/results/M3 remain open.
+execution occurred in E17.14. Physical readiness/results/M3 remain open.
 
 Historical retained-result priority (2026-12-08): [ADR0334](../docs/adr/0334-retain-saved-proposal-admission.md)
 completes explicitly authorized E17.13 once: independent saved proposal-mode audit

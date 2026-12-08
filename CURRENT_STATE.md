@@ -3,29 +3,29 @@
 Updated: 2026-12-08 (Europe/Samara). Keep under 60 lines.
 
 ## Verified stage
-[ADR0335](docs/adr/0335-design-admitted-candidate-comparison.md): E17.14 design only.
-One future fixed nominal-model baseline/candidate/baseline comparison using the
-existing qualified trial/result-auditor path; no new adapter/solver/candidate.
-Exact E17.11 proposal and E17.13 audit/context/source pins remain fixed.
-Unchanged3-objective/9-arc/shared120s/external180s/audit60s, replay/mass/word/gates.
-Evidence PASS, actual progress, trade-offs and nominal closure remain separate.
-Source/draft/document checks and strict verified; no calculations or native work.
+[ADR0336](docs/adr/0336-record-physical-comparison-preparation.md): metadata preparation.
+36 future staging identities,44 package sources,scenario/reference/four Conda
+record identities match; all15 resource candidate paths readable/regular/expected size.
+Exact native/audit argv and remaining preconditions retained, no workbook created.
+Independent metadata/source/version review, links/pins/admin Ruff/diff/strict verified.
+No scientific calculations, tests, resource-content reads, SPICE/native/integration.
 
 ## Next boundary
-E17.15 requires a separate explicit execution instruction after design commit/push.
-Fresh resource/kernel/runtime/source/scenario/receipt/output/native admission first;
-then one trial and conditional result audit, independent saved review, stop.
-No runtime/resource availability or physical outcome is established by this design.
-Automation ariadna-m3 ACTIVE for permitted source/metadata/documentary preparation.
-User resumed it on 2026-12-08; pause when an execution decision is required.
-No native execution, retry or automatic physical continuation is authorized.
+[ADR0335](docs/adr/0335-design-admitted-candidate-comparison.md): E17.15 remains open.
+Needs separate explicit execution instruction, then fresh resource-content/kernel/
+resolver/runtime/source/scenario/receipt/output/native-authority and process checks.
+One existing baseline/candidate/baseline trial; conditional result audit, retain, stop.
+Keep3objectives/9attempted arcs/shared120s/external180s/audit60s and all scientific gates.
+Current metadata does not establish native readiness or physical-resource hashes.
+Automation ariadna-m3 PAUSED after useful preparation; execution decision required.
+No new adapter, solver, design ladder, candidate or generic qualification is needed.
 
 ## Limits and retained facts
-[ADR0334](docs/adr/0334-retain-saved-proposal-admission.md): E17.13 admitted the exact saved
-candidate and local prediction; no actual trajectory improvement measured yet.
-[ADR0331](docs/adr/0331-qualify-strict-bound-candidate.md): 147-method qualification reused
-by unchanged identity, not rerun. No tests, scientific/model/prediction/audit math,
-payload extraction, physical resources, SPICE, native calls or integration now.
+[ADR0334](docs/adr/0334-retain-saved-proposal-admission.md): exact saved E17.11 candidate
+and local prediction admitted; no actual trajectory improvement measured yet.
+[ADR0331](docs/adr/0331-qualify-strict-bound-candidate.md): unchanged147-method proof
+reused by identity, not rerun. TudatPy version from identical Conda record only;
+no discoverable distribution metadata or native import/interop check.
 Runtime/tests/CI/dependencies/history and moon_to_mars.py unchanged.
-.001/.25/1000m/.01m/s scientific gates unchanged; M3/physical accuracy/safety open.
-Basee345ff1e initially clean pushed dev; exact source/draft evidence in ADR0335.
+.001/.25/1000m/.01m/s gates unchanged; actual closure/physical accuracy/M3/safety open.
+Base8aa2e3f initially clean pushed dev; full preparation evidence in ADR0336.

@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0336 — Record preparation for the physical comparison](0336-record-physical-comparison-preparation.md) — 36 launch identities, 44 package sources and 15 resource path metadata checks; no native admission or calculation.
+
 - [0335 — Design a physical comparison of the admitted candidate](0335-design-admitted-candidate-comparison.md) — E17.14: existing three-row trial and result audit, fixed commands/model/gates; design only, native execution reserved.
 
 - [0334 — Retain admission of the saved E17.11 proposal](0334-retain-saved-proposal-admission.md) — E17.13: one independent saved proposal audit PASS; candidate/local prediction admitted, no native or physical qualification.

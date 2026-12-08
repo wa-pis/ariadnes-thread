@@ -1,0 +1,171 @@
+"""Prepare E17.15 identities and path stats without scientific/resource imports."""
+from __future__ import annotations
+
+import hashlib
+import importlib.metadata
+import json
+import os
+from pathlib import Path
+import platform
+import stat
+import subprocess
+import sys
+from typing import Any
+import zipfile
+
+REPO = Path('/Users/agrudin/dev/my/ariadna')
+WORK = Path('/private/tmp/ariadna-0336-execution-preparation-complete')
+FUTURE = Path('/private/tmp/ariadna-e1715-native')
+PYTHON = '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python'
+BASE = '8aa2e3f1d22a5296af6d41a5b59dc43870c7e260'
+
+
+def digest(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def load_archive(summary_name: str) -> tuple[dict[str, Any], zipfile.ZipFile]:
+    summary = json.loads((REPO / summary_name).read_bytes())
+    record = summary['evidence_archive']
+    path = REPO / record['path']
+    assert digest(path.read_bytes()) == record['sha256']
+    return record, zipfile.ZipFile(path)
+
+
+def path_metadata(path: Path) -> dict[str, Any]:
+    # Kernel/physical files are only stat/access targets, never opened here.
+    try:
+        value = path.stat()
+        return {'path': str(path), 'exists': True, 'regular_file': stat.S_ISREG(value.st_mode),
+                'size_bytes': value.st_size, 'mtime_ns': value.st_mtime_ns,
+                'readable_by_access_check': os.access(path, os.R_OK),
+                'content_read': False, 'content_hash_verified': False}
+    except OSError as error:
+        return {'path': str(path), 'exists': False, 'error': f'{type(error).__name__}: {error}',
+                'content_read': False, 'content_hash_verified': False}
+
+
+def main() -> None:
+    assert sys.executable == PYTHON and sys.flags.isolated and sys.flags.dont_write_bytecode
+    assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=REPO, text=True).strip() == BASE
+    assert not subprocess.check_output(['git', 'status', '--porcelain'], cwd=REPO, text=True).strip()
+    WORK.mkdir()
+    recent, capsule = load_archive('docs/adr/experiments/0334-saved-proposal-admission-result.json')
+    historic, old_capsule = load_archive('docs/adr/experiments/0321-sixteenth-response-result.json')
+    with capsule, old_capsule:
+        pins = json.loads(capsule.read('input-bindings.json'))
+        assert len(pins) == 36
+        assert all(digest(capsule.read(name)) == pin for name, pin in pins.items())
+        prior = json.loads(capsule.read('workbook/prior.json'))
+        old_raw = old_capsule.read('admission.json')
+        old = json.loads(old_raw)
+        metadata_records = {item['name']: item for item in prior['runtime']['spice']['kernels']}
+        assert len(metadata_records) == 13
+        harmonic = {item['file_name']: item for item in prior['environment']['harmonic_fields']}
+        assert len(harmonic) == 2
+        resources = []
+        for item in old['resources']:
+            path = Path(item['path'])
+            if path.name in metadata_records:
+                expected = metadata_records[path.name]
+                assert item['sha256'] == expected['sha256'] and item['bytes'] == expected['size_bytes']
+                role = 'spice-kernel'
+            else:
+                expected = harmonic[path.name]
+                assert item['sha256'] == expected['expected_sha256'] == expected['actual_sha256']
+                role = 'gravity-coefficients'
+            resources.append({'role': role, 'path_origin': 'historical ADR0321 admission, not a freshly resolved native path',
+                              'expected_sha256': item['sha256'], 'expected_size_bytes': item['bytes'],
+                              'historical_mtime_ns': item['mtime_ns'], **path_metadata(path)})
+        assert len(resources) == 15
+        assert {Path(item['path']).name for item in resources} == set(metadata_records) | set(harmonic)
+        physical_sources = prior['source_sha256']
+        current = {p.name: digest(p.read_bytes()) for p in sorted((REPO / 'src/space_nav').glob('*.py'))}
+        source_comparison = {'expected_sha256': physical_sources, 'observed_sha256': current,
+                             'exact_set_and_hash_match': current == physical_sources}
+        repository_inputs = []
+        for relative, expected in [('examples/m3_feasible_mission.toml', prior['scenario_sha256']),
+                                   ('docs/adr/experiments/0079-research-reference.json', prior['reference_sha256'])]:
+            path = REPO / relative
+            observed = digest(path.read_bytes())
+            repository_inputs.append({'path': str(path), 'expected_sha256': expected,
+                                      'observed_sha256': observed, 'identity_match': expected == observed})
+        conda_records = {}
+        for name, item in old['conda_records'].items():
+            path = Path(item['path'])
+            available = path.is_file()
+            observed = digest(path.read_bytes()) if available else None
+            conda_records[name] = {**item, 'exists': available, 'observed_sha256': observed,
+                                   'identity_match': observed == item['sha256']}
+        distributions = {}
+        for name in ('numpy', 'scipy', 'tudatpy', 'spiceypy', 'space-nav'):
+            try:
+                distributions[name] = importlib.metadata.version(name)
+            except importlib.metadata.PackageNotFoundError:
+                distributions[name] = None
+        runtime = {'python': platform.python_version(), **distributions}
+        runtime_sources = {name: 'distribution metadata' for name in distributions}
+        runtime_sources['python'] = 'interpreter platform metadata'
+        for name, item in conda_records.items():
+            record = json.loads(Path(item['path']).read_bytes())
+            assert item['identity_match'] and record['name'] == name
+            assert record['version'] == item['version'] and record['build'] == item['build']
+            if runtime[name] is None:
+                runtime[name] = record['version']
+                runtime_sources[name] = 'byte-identical authoritative Conda record; no distribution metadata'
+
+        assert not any(name.split('.')[0] in ('numpy', 'scipy', 'tudatpy', 'spiceypy', 'space_nav')
+                       for name in sys.modules)
+        sources = json.loads((REPO / 'docs/adr/experiments/0335-source-facts.json').read_text())
+        staging = []
+        for name, expected in sources['source_sha256'].items():
+            staging.append({'member': 'workbook/' + name, 'destination': str(FUTURE / 'workbook' / name), 'sha256': expected})
+        for name, expected in sources['metadata_sha256'].items():
+            staging.append({'member': 'workbook/' + name, 'destination': str(FUTURE / 'workbook' / name), 'sha256': expected})
+        for name, expected in sources['input_sha256'].items():
+            staging.append({'member': 'workbook/' + name + '.json', 'destination': str(FUTURE / 'workbook' / (name + '.json')), 'sha256': expected})
+        staging.extend([{'member': 'retained/proposal.json', 'destination': str(FUTURE / 'workbook/proposal.json'), 'sha256': sources['proposal_sha256']},
+                        {'member': 'episode/audit.json', 'destination': str(FUTURE / 'workbook/proposal-audit.json'), 'sha256': sources['proposal_audit_sha256']}])
+        assert len(staging) == 36
+        assert all(digest(capsule.read(item['member'])) == item['sha256'] for item in staging)
+        child = [PYTHON, '-I', '-B', str(FUTURE / 'workbook/qualification_bootstrap.py'),
+                 str(FUTURE / 'workbook/audit_trial.py'), 'result',
+                 *[str(FUTURE / 'workbook' / (name + '.json')) for name in ('prior', 'nominal', 'sixteenth', 'proposal')],
+                 str(FUTURE / 'workbook/episode/result.json'), str(FUTURE / 'result-audit.json')]
+        state = {'schema': 'ariadna-e1715-metadata-preparation-v1', 'date': '2026-12-08', 'base_revision': BASE,
+                 'scope': 'saved metadata, source/config identities and path stats only',
+                 'source_archive': recent, 'historical_resource_archive': historic,
+                 'historical_admission_raw_sha256': digest(old_raw), 'staging': staging,
+                 'physical_sources': source_comparison, 'repository_inputs': repository_inputs,
+                 'conda_records': conda_records, 'runtime_distribution_metadata': distributions,
+                 'runtime_metadata': runtime, 'runtime_metadata_sources': runtime_sources,
+                 'runtime_metadata_match': runtime == old['versions'], 'interpreter': PYTHON,
+                 'resources': resources, 'resource_content_reads': 0, 'resource_content_hashes_verified': 0,
+                 'all_resource_paths_regular_readable_expected_size': all(item.get('regular_file') and item.get('readable_by_access_check') and item.get('size_bytes') == item['expected_size_bytes'] for item in resources),
+                 'future_root': str(FUTURE), 'future_root_exists': FUTURE.exists(), 'future_root_created': False,
+                 'native_guard_argv': [PYTHON, '-I', '-B', str(FUTURE / 'workbook/watch.py')],
+                 'native_child_argv': [PYTHON, '-I', '-B', str(FUTURE / 'workbook/probe.py'), str(FUTURE / 'workbook/episode')],
+                 'result_audit_child_argv': child,
+                 'result_audit_guard_argv': [PYTHON, '-I', '-B', str(FUTURE / 'workbook/run_saved.py'), str(FUTURE / 'result-audit-guard'), *child],
+                 'limits': {'objective_calls': 3, 'attempted_arcs': 9, 'physical_wall_s': 120, 'external_watchdog_s': 180, 'result_audit_wall_s': 60},
+                 'missing_preconditions': ['separate explicit E17.15 physical execution instruction', 'fresh current resource content SHA256 verification and resolver/runtime/environment admission', 'fresh native authority claim and exclusive staging/output', 'fresh Git/process/resource checks immediately before dispatch'],
+                 'native_execution_authorized': False, 'physical_readiness_established': False,
+                 'scientific_imports': [], 'scientific_calculations': 0, 'model_candidate_prediction_audit_evaluations': 0,
+                 'spice_queries': 0, 'native_dispatches': 0, 'propagations': 0,
+                 'saved_prior_parsed_for': 'source/resource identity metadata only; no candidate/control/state transformation',
+                 'native_episode_started': False}
+    with (WORK / 'preparation.json').open('x') as out:
+        out.write(json.dumps(state, indent=2, sort_keys=True) + '\n')
+    print(json.dumps({'qualified_staging_files': len(staging), 'physical_source_files': len(physical_sources),
+                      'physical_source_identity_match': state['physical_sources']['exact_set_and_hash_match'],
+                      'scenario_reference_identity_match': all(item['identity_match'] for item in repository_inputs),
+                      'conda_record_identity_match': all(item['identity_match'] for item in conda_records.values()),
+                      'runtime_metadata_match': state['runtime_metadata_match'],
+                      'distributions_without_metadata': [name for name, value in distributions.items() if value is None],
+                      'resource_paths': len(resources), 'resource_path_metadata_match': state['all_resource_paths_regular_readable_expected_size'],
+                      'future_root_exists': state['future_root_exists'], 'physical_content_reads': 0,
+                      'native_dispatches': 0}, indent=2))
+
+
+if __name__ == '__main__':
+    main()
