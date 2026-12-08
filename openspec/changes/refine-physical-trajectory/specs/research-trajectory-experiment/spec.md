@@ -1,5 +1,36 @@
 ## ADDED Requirements
 
+### Requirement: Compare the admitted saved candidate in the fixed physical model
+
+The future physical comparison SHALL reuse ADR0335's exact E17.11 proposal,
+E17.13 audit and qualified three-row trial/result-auditor path, with unchanged
+inputs, scientific gates and budgets. Evidence consistency, nominal-model progress
+and target closure SHALL remain separate classifications.
+
+#### Scenario: Preserve the design and native authority boundary
+- **WHEN** E17.14 is completed under generic continuation after E17.13
+- **THEN** zero tests, scientific/model/prediction/audit calculations, payload extractions, physical-resource reads, SPICE queries or integrations occur; E17.15 needs a separate explicit execution instruction and automation remains PAUSED.
+
+#### Scenario: Bind the already admitted candidate before propagation
+- **WHEN** E17.15 is explicitly authorized after design commit/push
+- **THEN** preflight authenticates all fixed source/input/context/kernel/runtime/physical-resource identities, exact raw proposal and E17.13 audit, no pending work, fresh exclusive output and one-use native authority; any missing or changed prerequisite stops before propagation without replacement data or a new candidate.
+
+#### Scenario: Measure and replay three frozen rows
+- **WHEN** the existing native path executes the fixed commands
+- **THEN** only baseline-first/candidate/baseline-last at unchanged mission epochs may run, with at most3objectives/9attempted arcs/shared physical<120s/external<180s, exact words/settings/context and existing mass-ledger gates; baseline replays must satisfy10m/.0001m/s/1e-6kg and a failed first-baseline prediction stops before candidate propagation.
+
+#### Scenario: Audit one completed result with exact receipt provenance
+- **WHEN** the native episode completes within all gates
+- **THEN** at most one unchanged result-mode audit runs under the overlapping internal/external60s limits with offline blocker, raw/source/receipt/cleanup/returned-stored bindings and independent saved review; E17.13 audit identity is separately checked because result mode does not consume that receipt.
+
+#### Scenario: Report progress independently of evidence pass
+- **WHEN** the result auditor verifies the saved three-row evidence
+- **THEN** record actual reductions>.001 against both baselines and first reduction>=.25*prediction, separate SI position/velocity norms and trade-off flags, and unchanged1000m/.01m/s nominal closure; passed-result-evidence-only may truthfully contain false improvement/closure flags and never grants physical/M3/safety qualification or further native authority.
+
+#### Scenario: Preserve failure and stop without a new attempt
+- **WHEN** any native row, resource/pin/replay/time/mass/receipt/audit/classification check fails or the episode finishes with any valid outcome
+- **THEN** retain all available raw/partial/count/error evidence and stop without retry, reset budgets, gate relaxation, automatic candidate/profile change or physical continuation; an aborted or operationally inconsistent native episode does not dispatch the normal complete-result audit.
+
 ### Requirement: Independently admit the exact saved E17.11 proposal and prediction
 
 The offline proposal check SHALL reuse the unchanged qualified proposal auditor

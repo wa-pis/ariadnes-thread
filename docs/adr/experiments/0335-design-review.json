@@ -1,0 +1,266 @@
+{
+  "exact_draft_review": {
+    "base_revision": "e345ff1e32e6f3aff807fb3739482f30c48938ba",
+    "checks": {
+      "aborted_native_no_normal_complete_result_audit": true,
+      "all29sourcepins": true,
+      "archive_hash_size_membercount": true,
+      "archived_29source_2meta_exact": true,
+      "automation_PAUSED": true,
+      "base_revision_is_HEAD": true,
+      "bothmetadatapins": true,
+      "canonical_ADR_status_separate_implementation_verification": true,
+      "collect120_subset_native180_explicit": true,
+      "conditional_result60_separate_phase": true,
+      "current_frozen_metadata_match": true,
+      "current_frozen_sources_match": true,
+      "current_state_under60_lines": true,
+      "date_Dec8": true,
+      "declared_zero_current_science": true,
+      "design_only_native_authority_false": true,
+      "exact_existing_limits": true,
+      "exact_three_role_order": true,
+      "fixed_E1713_proposal_audit_pin": true,
+      "fixed_input_pins": true,
+      "fixed_proposal_pin": true,
+      "historical_diagnostics_only_provenance": true,
+      "native_child_without_blocker": true,
+      "no_new_numerical_adapter_required": true,
+      "nominal_closure_existing_binary64_velocity_limit": true,
+      "preflight_vs_trial_import_timing_explicit": true,
+      "prior_ADR_index_retained": true,
+      "prior_design_unchanged": true,
+      "prior_requirements_unchanged": true,
+      "prior_roadmap_retained_except_label": true,
+      "prior_tasks_unchanged": true,
+      "qualified147identity_reuse": true,
+      "readback_not_soft_acceptance": true,
+      "result_child_mode_with_blocker": true,
+      "result_raw_audit_binding_gap_explicit": true,
+      "same_model_not_independent_physical_validation": true,
+      "six_new_scenarios": true,
+      "source_archive_identity": true,
+      "source_review_identity": true,
+      "strict_progress_criteria_unchanged": true,
+      "valid_falseprogress_evidencePASS_explicit": true
+    },
+    "findings": [],
+    "pre_draft_source_clarifications_resolved": [
+      {
+        "issue": "Existing physical source/reference checks occur after nativeimports and runtime/kernel/environment validation during firstrow env build.",
+        "resolution": "Draft explicitly separates future metadata admission before nativedispatch from later native checks; current availability/interoperability remains unestablished."
+      },
+      {
+        "issue": "Shared120s begins inside collect; nativeexternal180s includes imports/preparation/lock and nativework, resultaudit60s is separate with overlapping internal/external limits.",
+        "resolution": "Exact timing relationships stated without resetting/extending budgets."
+      },
+      {
+        "issue": "Result auditor does not consume/check exact7e40proposal-audit receipt; trial captures actualrawsha and checks admittedrawproposal, external metadata must enforce exactreceipt identity.",
+        "resolution": "Draft requires exactoldrawreceipt binding and trialresult references via preflight/entry/savedreview, distinct canonical/rawproposal hashes."
+      },
+      {
+        "issue": "Future existing trial/resultmode does frozenvalidation and firstbaseline reanchoredprediction arithmetic, despite no new solve/candidate/standaloneproposal audit.",
+        "resolution": "Draft allows exactly theseexistingconsistency checks in future execution; currentdesign remains zeroevaluation."
+      },
+      {
+        "issue": "passed-result-evidence-only can report improvement=false/closure=false; same-modelreplays and arithmetic audit are not independent physical validation.",
+        "resolution": "Draft separates evidence, strictprogress, tradeoffs, nominalclosure and externalphysical/M3/safety qualification; allvalid outcomes stop."
+      }
+    ],
+    "proof_claim_limits": [
+      "Parent0335-design-verification artifact not yet created at this exactdraftreview; final links/anchors/fullprotectedhistory/runtime/legacy/diff/strict documentary claims remain parentresponsibilities before completion/commit.",
+      "No presentphysicalresource/kernel/runtime/nativeinteroperability availability or physicalresult is established by sourceidentity/manufacturedqualification.",
+      "The reviewer has not run or numerically assessed the fixedcandidate, model, prediction or futureclassification; sourceconditions, constants and metadata identities only were checked."
+    ],
+    "reviewed_archive": {
+      "bytes": 248711,
+      "members": 61,
+      "path": "docs/adr/experiments/0334-saved-proposal-admission-evidence.zip",
+      "sha256": "59b6f395c07439ceb5e25abc0fda96775852cdb8f50858a55d2d9514b7039f8b"
+    },
+    "reviewed_file_sha256": {
+      "CURRENT_STATE.md": "34c09d452aa70c9be968edcda4c5de8d44f5efb598d4d5e94747ef37b0d07142",
+      "docs/adr/0335-design-admitted-candidate-comparison.md": "414b90c39db54bd6618d38332d3708a3d7b6c0d57bc6603fabdbf4d498ed989d",
+      "docs/adr/README.md": "f06ea86ec7f99b5d63827c40b4665bb375cdcbe5dd84d7a58447566848e44c82",
+      "docs/adr/experiments/0335-source-facts.json": "82219df1b481baf17cbe6591876b0fbd5c3945da8d72e0dba6347cd6b258c509",
+      "openspec/ROADMAP.md": "bbbeb616ffe18b94f068e2c959d9361e7014082d4dcf203f886ee189ada03379",
+      "openspec/changes/refine-physical-trajectory/design.md": "ca20e9375ae0b1219e38f4ffd70da3117125fab099ac5af60619fbc8363104d6",
+      "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "f7c48cedc7a2c754620571c376c91ece0a350fe967f5ab64aea648f14003c4a6",
+      "openspec/changes/refine-physical-trajectory/tasks.md": "5cd90dd50f7f5719f511846e3e1e3a1d9b17f3c012e36b652a7358d7a1527c01"
+    },
+    "reviewed_metadata_sha256": {
+      "qualified-contract.json": "6dc66ff0a222120e6e4f9cb8eb4545c0c3c133481cf49bdcc15ddc0d1baaaef9",
+      "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe"
+    },
+    "reviewed_source_sha256": {
+      "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+      "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+      "audit_trial.py": "00e756b5638c018026865458dd3aceac12737f38a0bcbb8edf4b4ba63057d702",
+      "check_audit_trial.py": "436bcbbb168eff3537b7952135804024c840c1fb6184d5ae1786cb0a498fc05a",
+      "check_diagnostic_run.py": "209f4284db2847d2a38db3150bbc56ad6cc112aa19344fd3d1fcaae78f2df84e",
+      "check_diagnostics_audit.py": "23adac06f3de8ac6f39966f4d3b9ff704f2f1bdbf5b3a09e96087a03f05781d5",
+      "check_diagnostics_producer.py": "f0134611ef1bb1c6dae3951f75642aba05cad454e6dbb94ab63c901f71ae2677",
+      "check_feasibility.py": "07efd1faad268d45d1990fa14e5ba84f523da8e9e75095bddf024166016e1af9",
+      "check_feasibility_audit.py": "ef09c28f51e72b1a20caf538c67986344eea8141ef81fb65114a89b7f255c560",
+      "check_proposal.py": "e6d3f9a8c86e66601a00607629a216c4024d1b4658e26095fbf433dfc9d68937",
+      "check_trial.py": "7e911690bc1760f6e27be671d6d683eb676ae1d5bface49a3382fa8aee92be44",
+      "check_trial_native.py": "3c26122a1ae46c4386234d4744497b9b2ae70f3c8f972c1b2747fe8db9e6dbe8",
+      "diagnostic_run.py": "f1775732fc10ce6dfcfb596d73cce125f510a7534e56c6ff774bcb95154150b6",
+      "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+      "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+      "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+      "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+      "proposal.py": "037496aae353b090109a1587e027faafae1e5fed52806d7887621c7c0de56908",
+      "qualification_bootstrap.py": "1490f28fa4df3e892bbdcfac9ec0938822f4d602832717dfc4b87d4f55884401",
+      "qualify.py": "1e027ad548c69644c2360da89bef817322f66a424c234fc5d6f9d1bfbcea6bc5",
+      "qualify_caller.py": "1852d235be3f4df539c95569f04b3b1e06ea4ec216c1b067055715d08b05f148",
+      "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+      "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+      "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+      "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+      "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+      "trial.py": "cae744a25d3294a6d5f298c909d142626fe7dd77ad4a0b88c388cba94c0e8942",
+      "trial_fixtures.py": "9a2d0fea7c62f1124e0553f899788483cc8272363a323f3938c275f90c7678fb",
+      "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+    },
+    "reviewer": "independent source/consumer reviewer",
+    "reviewer_boundaries": [
+      "No scientific/test/producer/auditor/solver source imported or executed; no native/SPICE/integration/resource access.",
+      "No rawscientificinput or savedproposal/candidate/model payload extracted/parsed; no candidate/model/prediction arithmetic or realnumericcomparison.",
+      "Read-onlysource/document/metadata/hash/git-tail inspection; no repositoryedit, no source changes or tests repeated."
+    ],
+    "schema": "ariadna-independent-exact-physical-design-review-v1",
+    "scope": [
+      "NewADR0335 and0335-source-facts.json",
+      "CURRENT_STATE",
+      "Only new first0335design section",
+      "Only newtopE17.14/E17.15tasks",
+      "Only firstnewrequirement and6scenarios",
+      "Only currentroadmap priority and newADRindex entry"
+    ],
+    "source_contract_assessment": "Existing unchanged watch/probe/trial/resultauditor suffices for the one fixedfuture comparison. No unnecessary implementation or qualification ladder is introduced; changed executable seams require only applicable qualification before later use. Genericcontinuation does not authorize E17.15/native/SPICE/integration.",
+    "source_review": {
+      "path": "/private/tmp/e1714-independent-source-review.json",
+      "sha256": "f84ce5fa8752988677ab7016c9e390fc410aa557d83e90c233099e23ef125875",
+      "status": "PASS-SOURCE-FACTS"
+    },
+    "stage": "E17.14 ADR0335 design only",
+    "status": "PASS"
+  },
+  "exact_draft_review_sha256": "664a0e258f5a6dc98da64ab6a62833ba6a0ad239d0b28624ae18f17d6b32760a",
+  "schema": "ariadna-e1714-independent-review-v1",
+  "source_review": {
+    "base_revision": "e345ff1e32e6f3aff807fb3739482f30c48938ba",
+    "checks": {
+      "all29_current_source_pins": true,
+      "archive_SHA": true,
+      "both_metadata_pins": true,
+      "metadata_archive_match": true,
+      "source_archive_match": true
+    },
+    "findings": [],
+    "fixed_input_pins": {
+      "nominal": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+      "prior": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+      "sixteenth": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01"
+    },
+    "fixed_saved_proposal_audit_sha256": "7e40a32e6617daab12ccd91b8cf59b7294d6beb12c543a29c5fa24e5a74b3bcf",
+    "fixed_saved_proposal_sha256": "77d4e6c2efe458b5554a0c170290906b938be91b3260b72a50921b18ba018beb",
+    "fixed_trial_flow": [
+      "trial.run exclusive-creates output; reads and SHA-checks3raw inputs, parses raw proposal and proposal-audit; requires audit-v3 passed-proposal-evidence-only, proposal-mode/readytrue/precision60/noerror, raw proposal SHA/inputpins/currentsource trio before native imports; captures actual raw proposal and proposal-audit hashes in state.",
+      "packet binds readyv3 diagnostics/raw capture/emitted policy, exact prepared model/candidate/domain/words/box/prediction and policy, then fixes baseline-first,candidate,baseline-last plan with nominal settings. Canonical proposal_sha256 differs from separately captured raw proposal SHA; keep both meanings.",
+      "Before native work, offlinepreparation failure returns aborted with first_error; after boundary imports space_nav physicalmodules, checks fixed reference/scenario/top-levelphysicalsource pins and scenario/environment/context.",
+      "Sharedcollect deadline120s begins before its fresh packet validation; includes all3row work/environment construction/row checks/prediction/replays/persistence. Import/scenario/reference/lock preparation occurs beforecollect and stays inside external180s, not an extra120s budget.",
+      "Each row gets fresh _ResearchBudget with remaining shared deadline and one registered control; _compose_research_run uses tighter=False/originalnominal. Maximum3objectives/9attempted arcs with exact1control and3attempted+completed arcs required per completedrow; any error aborts remaining rows.",
+      "Firstbaseline must replay retainedH16 within unchanged10m/.0001m/s/1e-6kg and retain positive independently agreed predicted reduction>.001 before candidate. Finalbaseline must replay newfirstbaseline; failures stop without candidate repair/backtracking/retry.",
+      "Completed rows require exact parameter/control/state/residual words, original settings, finite scaled/SI residuals, fourboundarymass handoffs, dry<mass<=initial and rocket-mass ledger tolerance1e-6kg. Result emits original false scientific/numericalaccuracy/safety flags.",
+      "Physicalresultcompleted with noerror is a data-completeness condition; source policy independently classifies weighted improvement/nominalclosure/tradeoffs. A complete negative policy outcome is retained, no automatic newstep."
+    ],
+    "historical_diagnostics_sha256": "6f34d5ae6a41eaa2de77fd1f5d552163703a5f13fdccd1b274092226c4ceebac",
+    "immutable_source_archive": {
+      "bytes": 248711,
+      "members": 61,
+      "path": "docs/adr/experiments/0334-saved-proposal-admission-evidence.zip",
+      "sha256": "59b6f395c07439ceb5e25abc0fda96775852cdb8f50858a55d2d9514b7039f8b"
+    },
+    "independent_cross_check": "Idle qualified auditor independently read result mode and confirmed rawbindings, elapsed/replay/ledger gates and distinction between evidencepass versus improvement/closure booleans; no sources executed or realpayload read.",
+    "limitations": [
+      "Sourcefacts establish minimal reusable path and contracts, not actual currentphysicalreadiness or any expectedfutureoutcome.",
+      "Allfrozen source/meta/outerarchive hashes verified; real input/proposal/model/candidate payloads and physicalresources were not opened, parsed or recomputed.",
+      "No tests, numericalaudit/producer/solver, scientific/native imports, SPICE or integration; no repositorymutation."
+    ],
+    "metadata_pins": {
+      "qualified-contract.json": "6dc66ff0a222120e6e4f9cb8eb4545c0c3c133481cf49bdcc15ddc0d1baaaef9",
+      "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe"
+    },
+    "method": "Read-only frozen source/metadata/namedADR inspection and byte identity hashing; no numerical source/test execution/import, no scientific raw input/proposal parsing and no candidate/model/prediction arithmetic.",
+    "minimal_reuse": {
+      "active_fixed_workbook_files": "All29qualified source files,2metadata,3original inputs, raw saved proposal as proposal.json and raw E17.13 audit as proposal-audit.json (36 active files); historicaldiagnostics optional extra provenance.",
+      "blocker_boundary": "qualification_bootstrap must not wrap native probe; it intentionally blocks space_nav/tudatpy/spiceypy. It remains applicable to the independent result-audit child.",
+      "future_arithmetic_required": "trial.packet recomputes/checks frozen model and prediction inrun and collect; first measured baseline anchors a prediction checked independently before candidate. Result auditor internally repeats proposal admission checks plus measured policy arithmetic. Do not promise zero model/prediction arithmetic in a future physical execution.",
+      "native_entry": "Unchanged watch.py main runs from its own authenticated fresh source/workbook directory; its sole child argv is pinnedPYTHON -I -B WORK/probe.py WORK/episode. probe dynamically loads localtrial.py and calls trial.run(output).",
+      "new_numerical_adapter_required": false,
+      "no_producer_or_solve": "trial imports existing proposal helpers for validation/model/prediction but never calls propose/solve_box; no new candidate, projection, solver dispatch or proposal-mode CLI rerun is needed.",
+      "result_audit_entry": "One later unchanged run_saved.run with pinnedPYTHON -I -B qualification_bootstrap.py audit_trial.py result prior nominal sixteenth proposal result fresh_out; result audit is standard-library-only and may keep the no-science import blocker."
+    },
+    "missing_preconditions_and_risks": [
+      "Genericcontinuation does not satisfy the existing explicit nativeboundary; current task isdesign only. A future fresh one-use explicit authority, exact dispatch/destination/source/input/proposal/audit/runtime/resource contract and source/admissionreview are required before physical/native/SPICE actions.",
+      "Actual current reference/scenario/physicalsource/nativepackage/runtime/kernel/resource/environment readiness is not established by this source review or147injected-native qualification. Preserve allfixedphysicalcontext and13kernel identities; no physical-resource reads occur now.",
+      "Physical source/reference/scenario checks happen after native imports inexistingtrial.run; environment/runtime/kernel checks occur duringfirstrow environment construction. Do not claim every mismatch aborts before allnative/SPICE unless future authorized administrativepreflight separately proves required metadata first.",
+      "trial.run does not enforce exact saved77d4... proposalSHA or7e40... auditSHA against compiledconstants, nor do its receipts grant nativeauthority; fresh administrativepins must fixboth and all29+2source/context identities. Historicaldiagnosticreceipt is provenanceonly.",
+      "watch uses rootexisting source directory with fresh exclusive stdout/stderr/process and absent episode; it has no stageglobal one-usegrant mechanism. Administrativepreflight must enforce fresh isolateddestination/executionclaim, no pendingworkers, exclusiveownership and no retries.",
+      "Original watch180s and run_saved60s guards preserve only first error and have cleanup/storage/hardrealtime limits; parent must retain complete logs/raw receipts/availablepartialrows, compare returned/stored evidence, observe ownedgroupabsence and timelyfinalization. Never resetbudgets or suppress CalledProcessError.",
+      "No changing dates/masses/plane/model/physics/integrator/box/tolerances, tighterprofile, secantladder, proposalregeneration, optimizercontinuation, secondcandidate or automaticphysicalcontinuation follows from this design or later negative/positiveclassification."
+    ],
+    "result_evidence_gates": [
+      "audit_trial.py result CLI binds3compiled raw inputpins, actual proposal/result raw SHA and requires result.proposal_raw_sha256 equal actual proposal SHA. It exclusively creates raw audit output and preserves traceback/failed receipt on refusal.",
+      "It rechecks _audit_proposal plus trial-v3 completed/noerror, false qualification flags, exact context/model/fullproposal/canonical hash, limits3/9/120/180/60, nominalprofile/originalsettings, observedkernel+version identities, all3rowroles/words/control+arc counts/replays/ledger/time.",
+      "Improvement classification uses Decimal60 frozen binary64 operands: predicted>.001, first actual>.001,last actual>.001 and first actual-.25*predicted>=0. Exact Decimal policy gates are distinct from unchanged scalar/vector readback tolerance.",
+      "Candidate nominalclosure classification uses positionnorm<=1000m and velocitynorm<=Decimal.from_float(.01). It is distinct from progress, numerical/physicalaccuracy and mission/M3/safety qualification.",
+      "passed-result-evidence-only can validly carry improvement=false and nominal_closure=false; PASS means independently consistent evidence/classification, not success of either physicalpredicate. Bothnorms and position/velocityworsened/tradeoff flags must be reported.",
+      "Result audit does not read proposal-audit.json or verify proposal_audit_raw_sha256/7e40...; surrounding administrative preflight+savedreview must bind those exact bytes and capturedfield. trial.run itself captures but does not enforce this particular auditSHA.",
+      "Internal resultaudit60s excludes initial CLI I/O/finalserialization, so unchanged run_saved absolute60s external guard is needed. The2audit60checks overlap; sharedphysical120 is inside nativeexternal180, and resultaudit60 is separate\u2014not added native allowance."
+    ],
+    "reviewed_document_sha256": {
+      "docs/adr/0322-design-one-bounded-command-trial.md": "4d0008d8c34e7bb1efddd6677adcdca214b1e7c2a0d3e136f5ad67d3c8cb0cd2",
+      "docs/adr/0331-qualify-strict-bound-candidate.md": "0586a550b3c38c0dff3c3392c9f07e3e3c83abd97b1d01fb5cd8b78b6a0b6c00",
+      "docs/adr/0334-retain-saved-proposal-admission.md": "2d448fc9f19e471172fdc422a4ee91d721f3bffe2b77c9c09d6cda515cc50f09",
+      "docs/adr/experiments/0334-saved-proposal-admission-result.json": "49f300238328ad30cd0e62b73a799d38b13f71edb60436ad056c5064d4d598e5"
+    },
+    "schema": "ariadna-independent-next-physical-design-source-review-v1",
+    "source_pins": {
+      "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+      "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+      "audit_trial.py": "00e756b5638c018026865458dd3aceac12737f38a0bcbb8edf4b4ba63057d702",
+      "check_audit_trial.py": "436bcbbb168eff3537b7952135804024c840c1fb6184d5ae1786cb0a498fc05a",
+      "check_diagnostic_run.py": "209f4284db2847d2a38db3150bbc56ad6cc112aa19344fd3d1fcaae78f2df84e",
+      "check_diagnostics_audit.py": "23adac06f3de8ac6f39966f4d3b9ff704f2f1bdbf5b3a09e96087a03f05781d5",
+      "check_diagnostics_producer.py": "f0134611ef1bb1c6dae3951f75642aba05cad454e6dbb94ab63c901f71ae2677",
+      "check_feasibility.py": "07efd1faad268d45d1990fa14e5ba84f523da8e9e75095bddf024166016e1af9",
+      "check_feasibility_audit.py": "ef09c28f51e72b1a20caf538c67986344eea8141ef81fb65114a89b7f255c560",
+      "check_proposal.py": "e6d3f9a8c86e66601a00607629a216c4024d1b4658e26095fbf433dfc9d68937",
+      "check_trial.py": "7e911690bc1760f6e27be671d6d683eb676ae1d5bface49a3382fa8aee92be44",
+      "check_trial_native.py": "3c26122a1ae46c4386234d4744497b9b2ae70f3c8f972c1b2747fe8db9e6dbe8",
+      "diagnostic_run.py": "f1775732fc10ce6dfcfb596d73cce125f510a7534e56c6ff774bcb95154150b6",
+      "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+      "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+      "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+      "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+      "proposal.py": "037496aae353b090109a1587e027faafae1e5fed52806d7887621c7c0de56908",
+      "qualification_bootstrap.py": "1490f28fa4df3e892bbdcfac9ec0938822f4d602832717dfc4b87d4f55884401",
+      "qualify.py": "1e027ad548c69644c2360da89bef817322f66a424c234fc5d6f9d1bfbcea6bc5",
+      "qualify_caller.py": "1852d235be3f4df539c95569f04b3b1e06ea4ec216c1b067055715d08b05f148",
+      "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+      "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+      "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+      "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+      "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+      "trial.py": "cae744a25d3294a6d5f298c909d142626fe7dd77ad4a0b88c388cba94c0e8942",
+      "trial_fixtures.py": "9a2d0fea7c62f1124e0553f899788483cc8272363a323f3938c275f90c7678fb",
+      "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+    },
+    "stage": "ADR0335 next physical comparison design only",
+    "status": "PASS-SOURCE-FACTS"
+  },
+  "source_review_sha256": "f84ce5fa8752988677ab7016c9e390fc410aa557d83e90c233099e23ef125875"
+}

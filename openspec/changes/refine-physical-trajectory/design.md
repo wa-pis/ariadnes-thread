@@ -1,3 +1,33 @@
+## Admitted candidate physical comparison (2026-12-08)
+
+[ADR0335](../../../docs/adr/0335-design-admitted-candidate-comparison.md) defines
+E17.14 design only. Reuse the exact E17.11 raw proposal and E17.13 raw admission
+receipt with all qualified source/input/context pins. Existing watch.py -> probe.py
+-> trial.run measures baseline-first/candidate/baseline-last at identical mission
+epochs, at most3objectives/9attempted arcs/shared120s/external180s. No new adapter,
+producer, solve or candidate. Frozen model/prediction consistency checks and the
+new first-baseline prediction are part of the future existing trial, not forbidden
+as if they were a second command search. Replay10m/.0001m/s/1e-6kg, exact words,
+nominal settings/runtime/environment and mass/partial/first-error gates persist.
+
+Reserved E17.15 requires separate explicit native authorization, fresh resource/
+source/runtime/kernel/scenario/reference/receipt/output admission and no pending
+work. Current design performs no such physical preflight or execution. Only after
+a completed timely native result, one existing result-mode audit runs under its
+original overlapping internal/external60s guard and offline blocker. Result mode
+does not consume the earlier proposal-audit receipt; surrounding preflight/trial/
+saved review must bind exact7e40... bytes and result raw audit reference separately.
+
+Independently classify evidence consistency, actual reductions against both
+baselines >.001 with first reduction>=.25*prediction, trade-offs and nominal
+1000m/.01m/s closure. A result-audit PASS may correctly report no improvement or
+closure. Same-model propagation and arithmetic consistency do not establish
+independent physical accuracy or mission/M3/safety qualification. Stop on first
+failure with partial evidence and no retry; after any result stop for a separate
+next step. No tests, model/prediction arithmetic, raw payload extraction, resources,
+SPICE/native/integration now. Automation PAUSED; existing147-method proof reused
+by unchanged identity, no generic-continuation authority for physical execution.
+
 ## E17.13 saved proposal admission result (2026-12-08)
 
 [ADR0334](../../../docs/adr/0334-retain-saved-proposal-admission.md) records the

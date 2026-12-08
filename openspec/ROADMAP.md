@@ -1,4 +1,13 @@
-Current priority (2026-12-08): [ADR0334](../docs/adr/0334-retain-saved-proposal-admission.md)
+Current priority (2026-12-08): [ADR0335](../docs/adr/0335-design-admitted-candidate-comparison.md)
+completes E17.14 design only: one fixed nominal-model baseline/candidate/baseline
+comparison using qualified existing trial/result-auditor entries, unchanged
+3objective/9arc/120s/180s/audit60s and scientific gates. Exact E17.13 receipt bound
+separately; evidence PASS and actual improvement/closure are distinct outcomes.
+No calculations, payload extraction, resource/kernel reads, tests, SPICE or native
+execution here. E17.15 requires separate explicit instruction after commit/push;
+automation PAUSED, any physical availability/result/mission/M3 claim remains open.
+
+Historical retained-result priority (2026-12-08): [ADR0334](../docs/adr/0334-retain-saved-proposal-admission.md)
 completes explicitly authorized E17.13 once: independent saved proposal-mode audit
 admits the exact E17.11 candidate and local prediction; guard0.074868792s/
 parent0.076258417s, no error/retry. All36 frozen identities, raw receipts/cleanup,

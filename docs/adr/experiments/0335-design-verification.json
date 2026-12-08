@@ -1,0 +1,137 @@
+{
+  "E17_15_started": false,
+  "automation_status": "PAUSED",
+  "base_revision": "e345ff1e32e6f3aff807fb3739482f30c48938ba",
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "dev\n",
+      "wall_s": 0.010380250023445114
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "e345ff1e32e6f3aff807fb3739482f30c48938ba\n",
+      "wall_s": 0.008584208990214393
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "origin/dev"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "e345ff1e32e6f3aff807fb3739482f30c48938ba\n",
+      "wall_s": 0.007839750003768131
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "e345ff1e32e6f3aff807fb3739482f30c48938ba"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "CURRENT_STATE.md\ndocs/adr/README.md\nopenspec/ROADMAP.md\nopenspec/changes/refine-physical-trajectory/design.md\nopenspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md\nopenspec/changes/refine-physical-trajectory/tasks.md\n",
+      "wall_s": 0.01439712499268353
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "--others",
+        "--exclude-standard"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "docs/adr/0335-design-admitted-candidate-comparison.md\ndocs/adr/experiments/0335-design-review.json\ndocs/adr/experiments/0335-source-facts.json\n",
+      "wall_s": 0.011349333013640717
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_s": 0.024085458018817008
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/openspec",
+        "validate",
+        "refine-physical-trajectory",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n",
+      "wall_s": 0.8211993750010151
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/openspec",
+        "list",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"changes\": [\n    {\n      \"name\": \"refine-physical-trajectory\",\n      \"completedTasks\": 278,\n      \"totalTasks\": 315,\n      \"lastModified\": \"2026-12-08T07:06:15.510Z\",\n      \"status\": \"in-progress\"\n    }\n  ],\n  \"root\": {\n    \"path\": \"/Users/agrudin/dev/my/ariadna\",\n    \"source\": \"nearest\"\n  }\n}\n",
+      "wall_s": 0.6761011669877917
+    }
+  ],
+  "continuous_safety_verified": false,
+  "current_state_lines": 29,
+  "date": "2026-12-08",
+  "draft_sha256": {
+    "CURRENT_STATE.md": "34c09d452aa70c9be968edcda4c5de8d44f5efb598d4d5e94747ef37b0d07142",
+    "docs/adr/0335-design-admitted-candidate-comparison.md": "414b90c39db54bd6618d38332d3708a3d7b6c0d57bc6603fabdbf4d498ed989d",
+    "docs/adr/README.md": "f06ea86ec7f99b5d63827c40b4665bb375cdcbe5dd84d7a58447566848e44c82",
+    "docs/adr/experiments/0335-design-review.json": "51de087cecad180a1061c0011f9c2fad432b6e297dd504584ee380203355c877",
+    "docs/adr/experiments/0335-source-facts.json": "82219df1b481baf17cbe6591876b0fbd5c3945da8d72e0dba6347cd6b258c509",
+    "openspec/ROADMAP.md": "bbbeb616ffe18b94f068e2c959d9361e7014082d4dcf203f886ee189ada03379",
+    "openspec/changes/refine-physical-trajectory/design.md": "ca20e9375ae0b1219e38f4ffd70da3117125fab099ac5af60619fbc8363104d6",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "f7c48cedc7a2c754620571c376c91ece0a350fe967f5ab64aea648f14003c4a6",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "5cd90dd50f7f5719f511846e3e1e3a1d9b17f3c012e36b652a7358d7a1527c01"
+  },
+  "earlier_ADR_evidence_unchanged": true,
+  "independent_review_sha256": "51de087cecad180a1061c0011f9c2fad432b6e297dd504584ee380203355c877",
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_links_checked": 787,
+  "markdown_anchors_checked": 5,
+  "measurable_scenarios": 6,
+  "model_candidate_prediction_audit_evaluations": 0,
+  "native_dispatches": 0,
+  "native_interoperability_established": false,
+  "new_native_execution_authorized": false,
+  "physical_accuracy_validated": false,
+  "physical_resource_availability_established": false,
+  "physical_resource_reads": 0,
+  "propagations": 0,
+  "public_runtime_tests_CI_dependencies_unchanged": true,
+  "qualified_methods_reused_by_unchanged_identity": 147,
+  "raw_scientific_payloads_extracted_or_parsed": false,
+  "runtime_tests_rerun": false,
+  "schema": "ariadna-e1714-document-verification-v1",
+  "scientific_closure": false,
+  "scientific_imports": [],
+  "source_metadata_identity_bound": true,
+  "spice_queries": 0,
+  "stage": "E17.14",
+  "status": "passed"
+}
