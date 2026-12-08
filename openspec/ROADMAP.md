@@ -1,4 +1,14 @@
-Current priority (2026-12-08): [ADR0338](../docs/adr/0338-design-joint-terminal-progress.md)
+Current priority (2026-12-08): [ADR0339](../docs/adr/0339-qualify-joint-terminal-progress.md)
+completes E18.2 manufactured qualification: v4 constrained proposal/independent audit/
+trial/caller, strict predicted-block and actual joint-progress gates, fixed fourth
+measured archive role. All 170 methods/12 groups pass once in 9.591900333995 s under 60 s;
+33-source/two-metadata pins, independent reviews/Ruff/docs/history/strict verified.
+No public code/tests/CI/dependency change or full portable/live replay; zero real
+saved-data solve/audit/SPICE/native/integration. Next E18.3 needs explicit execution
+after qualified commit/push: one conditional proposal/audit/trial/audit pipeline,
+unchanged budgets and no retries. Automation PAUSED; real feasibility/target/M3 open.
+
+Historical design priority (2026-12-08): [ADR0338](../docs/adr/0338-design-joint-terminal-progress.md)
 completes E18.1 source-only interpretation/design: summed weighted cost permitted
 E17.15 velocity gain to compensate position loss. Preserve old scales/gates/physics;
 prospectively constrain predicted blocks and require joint_target_progress = old

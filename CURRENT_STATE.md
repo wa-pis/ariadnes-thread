@@ -3,29 +3,30 @@
 Updated: 2026-12-08 (Europe/Samara). Keep under 60 lines.
 
 ## Verified stage
-[ADR0338](docs/adr/0338-design-joint-terminal-progress.md): E18.1 design only.
-E17 summed tolerance-scaled squares allowed velocity gain to compensate position loss.
-Keep old cost/1000m/.01m/s scales/.001/.25/physics/box and E17 evidence meanings.
-Prospective joint_target_progress = old improvement AND NOT trade_off, against both baselines.
-One future same-model/same-box SLSQP proposal with two predicted block constraints,
-analytic gradients, exact final rounded-command/novelty admission; existence unknown.
-Independent source/draft review, primary references, links/pins/history/legacy/diff/strict.
-Zero new numerical evaluations/tests/scientific imports/resource contents/SPICE/native.
+[ADR0339](docs/adr/0339-qualify-joint-terminal-progress.md): E18.2 manufactured qualification.
+170 methods/12 groups PASS; final connected parent 9.591900333995 s under original 60 s.
+All 33 sources/two metadata pins frozen; independent source/repair/saved reviews pass.
+Proposal/audit/trial-v4, diagnostics-v2, contract-v2; original model-v1 unchanged.
+One SLSQP analytic two-block recipe; strict final rounded-command prediction/novelty.
+Fourth measured archive input binds old commands; parser exercised on fake archives only.
+Joint_target_progress = old improvement AND NOT trade_off against both baselines.
+First-baseline predicted blocks checked before candidate; actual tradeoff keeps final baseline/audit.
+Ruff src/tests/cohort, links/artifact/pins/history/legacy/diff/strict verified.
+Public runtime/tests/CI/dependencies unchanged; full portable/live suite not rerun.
+Zero real saved-data solve/audit/resource queries/SPICE/native/physical propagation.
 
 ## Next boundary
-E18.2 needs an implementation instruction: coherent v4 affected path and manufactured tests.
-Keep147-method proof by unchanged identity; qualify all changed seams before real use.
-E18.3 later needs an explicit execution instruction after qualified commit/push:
+E18.3 needs a later explicit execution instruction after qualified commit/push:
 one conditional producer60s/proposal-audit60s/trial3objectives9arcs120s180s/result-audit60s.
-No repeated design/approval ladder between that grant's conditional substeps.
-Automation ariadna-m3 PAUSED; no implementation or scientific execution authority now.
-No new weights/derivatives/free variables, larger box, physical model or tolerances adopted.
+Only admitted novel proposal can reach native; incomplete native has no complete-result audit.
+No repeat solver/candidate/audit/native or extra approval ladder within the stated grant.
+Automation ariadna-m3 PAUSED; no real execution or scheduler restart authorized now.
+Original physics/scales/tolerances/hybrid model/box/command chart remain fixed.
 
-## Retained result and limits
-[ADR0337](docs/adr/0337-measure-admitted-candidate-comparison.md): E17.15 once, audited
-weighted improvement with position penalty; joint target closure false, baseline replays zero.
-Its original helper false refusal/warning/review-order deviation remain preserved.
-Local model validity/constrained-step feasibility/global convergence unproved.
-Joint progress will not by itself establish target closure/physical accuracy/M3/safety.
-Public runtime/tests/CI/dependencies/history and moon_to_mars.py unchanged.
-Base52c9eeb initially clean pushed dev; only E18.1 complete.
+## Retained limits
+[ADR0338](docs/adr/0338-design-joint-terminal-progress.md) is the accepted design.
+[ADR0337](docs/adr/0337-measure-admitted-candidate-comparison.md) preserves weighted gain with position penalty.
+Real constrained feasibility/local-model validity/global convergence remain unproved.
+Joint progress alone will not establish target closure/physical accuracy/M3/safety.
+Pre-repair auditor schema/path findings and missing exact preimage are retained honestly.
+moon_to_mars.py and historical evidence unchanged. Basefe42489 initially clean pushed dev.

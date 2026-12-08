@@ -1,0 +1,47 @@
+{
+  "E18_3_run": false,
+  "application_ci_dependencies_legacy_history_unchanged": true,
+  "automation_status": "PAUSED",
+  "base_revision": "fe424892a4e1ff94907cfda9e7fc00271ccaf607",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 32,
+  "date": "2026-12-08",
+  "document_artifact_sha256": {
+    "CURRENT_STATE.md": "b4e564791142de9f190a7107238d6e68d0b5b86221e22e6fb92a6c152255c3ac",
+    "docs/adr/0339-qualify-joint-terminal-progress.md": "2819d73d31273147a3f11bf9c8ad3f5f5871b01997a4b5aab911dfba9611ff14",
+    "docs/adr/README.md": "37db4e793f4c6d31b12d49ca5365f963ede2076ca4e001cc12595e0579f336b3",
+    "docs/adr/experiments/0339-joint-progress-evidence.zip": "1c6c5d7bb2087ef1a07a394be5173e0833af4175e1d06ac491f534b1b0629804",
+    "docs/adr/experiments/0339-joint-progress-result.json": "f558245c26130f5cdf36bfebaa93832c1a2b1ec416d207d0be9c7a7c7ac57d16",
+    "openspec/ROADMAP.md": "b8e20ee7f0c369191adc9ec2f9760af03c77808921643a92acb37ae3772ac2a6",
+    "openspec/changes/refine-physical-trajectory/design.md": "ec17696d593e81343c5d16bc12a22c68da188bf146f2c911a49e037092954d8c",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "f5793a726fb45acc068ca7bf01bbaa8001de7a7597edd32ef2c3904ad61bc6b7"
+  },
+  "full_portable_live_suite_rerun": false,
+  "groups_passed": 12,
+  "local_links_and_anchors_verified": 797,
+  "manifest_members_verified": 96,
+  "parent_wall_s": 9.591900333995,
+  "propagations": 0,
+  "protected_tracked_files_unchanged": 1815,
+  "real_saved_data_experiment": false,
+  "schema": "ariadna-e182-document-verification-v1",
+  "spice_queries": 0,
+  "status": "passed",
+  "tests_passed": 170
+}

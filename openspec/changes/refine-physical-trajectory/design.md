@@ -1,3 +1,18 @@
+## Joint terminal progress manufactured qualification (2026-12-08)
+
+[ADR0339](../../../docs/adr/0339-qualify-joint-terminal-progress.md) completes E18.2:
+coherent proposal/audit/trial-v4, diagnostics-v2 and v2 source contract, model-v1
+unchanged. One analytic SLSQP recipe and strict rounded-command Decimal60 predicted
+block gates; measured archive role binds old command exclusions. First-baseline
+reanchoring precedes candidate; actual joint progress remains separate from cost
+and closure without stopping baseline-last or complete-result audit.
+All 170 manufactured methods/12 groups pass under original 60 s parent in 9.591900333995 s;
+33-source/two-metadata frozen pins and independent source/repair/saved reviews agree.
+No real saved-data solve/audit/resources/SPICE/native or physical qualification.
+Public runtime/tests/CI/dependencies unchanged; full portable/live suite not rerun.
+E18.3 remains separately instructed one conditional pipeline, no current execution
+authority or scheduler restart; automation PAUSED. Existing gates/physics preserved.
+
 ## Joint terminal progress after E17.15 (2026-12-08)
 
 [ADR0338](../../../docs/adr/0338-design-joint-terminal-progress.md) is E18.1 design
