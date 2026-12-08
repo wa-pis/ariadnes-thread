@@ -1,4 +1,15 @@
-Current priority (2026-12-08): [ADR0336](../docs/adr/0336-record-physical-comparison-preparation.md)
+Current priority (2026-12-08): [ADR0337](../docs/adr/0337-measure-admitted-candidate-comparison.md)
+completes explicitly authorized E17.15 once: one3-row/9-arc physical comparison and
+one independent result audit. Both baseline replays exact; audited cost improves,
+position penalty/trade-off true, nominal target closure false. Physical8.008040958s,
+nativeguard8.204113292s,audit0.074912250s; original extra-warning refusal/order
+deviation retained and independently resolved without native retry or relaxed gates.
+Exact pre/post identities, four manufactured caller checks, source/saved reviews,
+Ruff/docs/archive/strict verified; no public runtime change or repeated147-method
+qualification. Stop at separate next decision, automation PAUSED; M3/physical
+accuracy/mission safety remain open. No automatic optimizer/candidate continuation.
+
+Historical preparation priority (2026-12-08): [ADR0336](../docs/adr/0336-record-physical-comparison-preparation.md)
 completes metadata-only preparation for ADR0335/E17.15:36 staging identities,
 44 package sources,scenario/reference and four Conda records match; all15 resource
 candidate paths are regular/readable with expected sizes. Current resource hashes,

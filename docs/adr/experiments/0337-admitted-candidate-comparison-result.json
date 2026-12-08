@@ -1,0 +1,94 @@
+{
+  "administrative_deviations": [
+    "native dispatch preceded final administrative review",
+    "original helper false refusal from extra empty-stderr condition; original receipt remains false",
+    "original8.225163s is process-return observation, not complete administrative readback timing"
+  ],
+  "application_tests_rerun": false,
+  "attempted_arcs": 9,
+  "audit_sha256": "563c2bcdf4cf4a7141c585d3a598a605260bc4cef6f20fcfe466d8c553785686",
+  "automation_status": "PAUSED",
+  "base_revision": "88e46c5c4812eadfc1562ff212785e7d5ed52ca5",
+  "classification": {
+    "improvement": true,
+    "nominal_closure": false,
+    "position_worsened": true,
+    "trade_off": true,
+    "velocity_worsened": false
+  },
+  "completed_arcs": 9,
+  "continuous_safety_verified": false,
+  "date": "2026-12-08",
+  "evidence_archive": {
+    "bytes": 303216,
+    "members": 76,
+    "path": "docs/adr/experiments/0337-admitted-candidate-comparison-evidence.zip",
+    "sha256": "ec27c1e33d12f8eb80ab42798a980ec96aad97eaefef34109b6fa87e2dedfe68"
+  },
+  "manufactured_caller_checks": 4,
+  "native_dispatches": 1,
+  "native_guard_wall_s": 8.204113291983958,
+  "native_parent_complete_readback_wall_measured": false,
+  "native_parent_process_return_wall_s": 8.225162999995518,
+  "native_retries": 0,
+  "new_solves": 0,
+  "norms": {
+    "baseline_first": {
+      "position_m": 115634569.63873115,
+      "velocity_m_s": 5013.442148329756
+    },
+    "baseline_last": {
+      "position_m": 115634569.63873115,
+      "velocity_m_s": 5013.442148329756
+    },
+    "candidate": {
+      "position_m": 116194298.964783,
+      "velocity_m_s": 5011.998984579478
+    }
+  },
+  "objective_calls": 3,
+  "physical_accuracy_validated": false,
+  "physical_wall_s": 8.008040957996855,
+  "policy_decimal": {
+    "actual_reduction_first": "7461057.926353597613411939021005862436239364221535197430",
+    "actual_reduction_last": "7461057.926353597613411939021005862436239364221535197430",
+    "predicted_reduction": "9846780.435174944714715181884347536643619690066288011910",
+    "quality_margin": "4999362.81755986143473314354991897827533444170496319445250"
+  },
+  "post_audit_identities": {
+    "base_revision": "88e46c5c4812eadfc1562ff212785e7d5ed52ca5",
+    "conda_record_hashes_unchanged": 4,
+    "git_clean": true,
+    "physical_source_hashes_unchanged": 44,
+    "repository_input_hashes_unchanged": 2,
+    "resource_content_hashes_unchanged": 15,
+    "schema": "ariadna-e1715-post-audit-identities-v1",
+    "scope": "byte identities only; no new model/native/SPICE/audit evaluation",
+    "staged_hashes_unchanged": 36
+  },
+  "qualification_147_rerun": false,
+  "quality_ratio": 0.7577154761876276,
+  "replays": {
+    "first_vs_retained": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    },
+    "last_vs_first": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    }
+  },
+  "resolution": "separate independent operational reassessment under unchanged ADR0335 permits the already authorized conditional audit; audit-only caller source-reviewed and four manufactured checks pass; no native retry",
+  "result_audit_dispatches": 1,
+  "result_audit_guard_wall_s": 0.07491225001285784,
+  "result_audit_parent_readback_wall_s": 0.09592395799700171,
+  "result_audit_post_save_deadline_check_passed": true,
+  "result_sha256": "bea9eaca64a08c145cc17e073ed8fab9a59f259a75afa173fb19deaea9710b72",
+  "saved_review_sha256": "587c05c20e47ae6a0666bc1c56236cce6ce46b69231de3fe7fc59cb08c22fc1e",
+  "saved_review_status": "PASS_SAVED_EVIDENCE_WITH_RETAINED_PROCESS_DEVIATIONS",
+  "schema": "ariadna-e1715-retained-comparison-v1",
+  "scientific_closure": false,
+  "stage": "E17.15"
+}

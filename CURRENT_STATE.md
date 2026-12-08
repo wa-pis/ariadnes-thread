@@ -3,29 +3,28 @@
 Updated: 2026-12-08 (Europe/Samara). Keep under 60 lines.
 
 ## Verified stage
-[ADR0336](docs/adr/0336-record-physical-comparison-preparation.md): metadata preparation.
-36 future staging identities,44 package sources,scenario/reference/four Conda
-record identities match; all15 resource candidate paths readable/regular/expected size.
-Exact native/audit argv and remaining preconditions retained, no workbook created.
-Independent metadata/source/version review, links/pins/admin Ruff/diff/strict verified.
-No scientific calculations, tests, resource-content reads, SPICE/native/integration.
+[ADR0337](docs/adr/0337-measure-admitted-candidate-comparison.md): E17.15 consumed once.
+One nominal baseline/candidate/baseline trial:3objectives/9completed arcs;
+physical8.008040958s/nativeguard8.204113292s. One result audit PASS0.074912250s.
+Both baseline replays exactly zero; independent saved provenance/classification review.
+Cost improvement=true,position_worsened=true,velocity_worsened=false,trade_off=true.
+Position115634569.639 ->116194298.965m; velocity5013.442148 ->5011.998985m/s.
+Nominal1000m/.01m/s target closure=false; same-model improvement only.
+All36staged/44source/2inputs/4Conda/15resource identities agree before/after.
+Four manufactured caller checks/source reviews/Ruff/docs/archive/strict verified.
+
+## Retained administrative deviation
+Native launched before final administrative review; original extra empty-stderr
+condition falsely refused a239-byte deprecatedAPI warning despite native exit0.
+Original helper/receipt/review immutable; independent operational reassessment
+permits the already-authorized sole audit through a checked audit-only caller.
+No native retry.8.225163s is process-return observation, not full parent readback.
+Audit readback0.095923958s; separate post-save deadline check passed.
 
 ## Next boundary
-[ADR0335](docs/adr/0335-design-admitted-candidate-comparison.md): E17.15 remains open.
-Needs separate explicit execution instruction, then fresh resource-content/kernel/
-resolver/runtime/source/scenario/receipt/output/native-authority and process checks.
-One existing baseline/candidate/baseline trial; conditional result audit, retain, stop.
-Keep3objectives/9attempted arcs/shared120s/external180s/audit60s and all scientific gates.
-Current metadata does not establish native readiness or physical-resource hashes.
-Automation ariadna-m3 PAUSED after useful preparation; execution decision required.
-No new adapter, solver, design ladder, candidate or generic qualification is needed.
-
-## Limits and retained facts
-[ADR0334](docs/adr/0334-retain-saved-proposal-admission.md): exact saved E17.11 candidate
-and local prediction admitted; no actual trajectory improvement measured yet.
-[ADR0331](docs/adr/0331-qualify-strict-bound-candidate.md): unchanged147-method proof
-reused by identity, not rerun. TudatPy version from identical Conda record only;
-no discoverable distribution metadata or native import/interop check.
-Runtime/tests/CI/dependencies/history and moon_to_mars.py unchanged.
-.001/.25/1000m/.01m/s gates unchanged; actual closure/physical accuracy/M3/safety open.
-Base8aa2e3f initially clean pushed dev; full preparation evidence in ADR0336.
+Stop after this outcome; new candidate/search/objective/episode requires separate scope.
+Automation ariadna-m3 PAUSED; current instruction consumed, no automatic continuation.
+[ADR0335](docs/adr/0335-design-admitted-candidate-comparison.md) gates/budgets unchanged.
+147-method proof reused by identity; full application tests not rerun on unchanged code.
+Physical/numerical accuracy,M3/scientific closure/continuous safety remain unvalidated.
+No runtime/CI/dependency/history or moon_to_mars.py change; base88e46c5 clean pushed dev.

@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0337 — Measure the admitted candidate in the nominal model](0337-measure-admitted-candidate-comparison.md) — E17.15: one3-row/9-arc trial and independent result audit; cost improves with position penalty, target closure false; administrative false refusal preserved.
+
 - [0336 — Record preparation for the physical comparison](0336-record-physical-comparison-preparation.md) — 36 launch identities, 44 package sources and 15 resource path metadata checks; no native admission or calculation.
 
 - [0335 — Design a physical comparison of the admitted candidate](0335-design-admitted-candidate-comparison.md) — E17.14: existing three-row trial and result audit, fixed commands/model/gates; design only, native execution reserved.

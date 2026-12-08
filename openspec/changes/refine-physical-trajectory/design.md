@@ -1,3 +1,24 @@
+## Admitted candidate physical comparison result (2026-12-08)
+
+[ADR0337](../../../docs/adr/0337-measure-admitted-candidate-comparison.md) consumes
+the explicitly approved E17.15 once: three nominal objectives/nine completed arcs,
+physical8.008040958s/nativeguard8.204113292s, one independent result audit0.074912250s
+and caller readback0.095923958s with post-save deadline check. Both baseline replays
+are exactly zero; all fixed raw/source/context/runtime/resource/mass/word/time gates
+and independent saved review pass. Audited improvement=true, position_worsened=true,
+velocity_worsened=false, trade_off=true, nominal_closure=false. Position error grows
+115634569.63873115 ->116194298.964783m; velocity error falls5013.442148329756
+->5011.998984579478m/s. Same-model scaled-cost improvement is not target closure.
+Native dispatch preceded final administrative review; original helper falsely
+refused the retained239-byte deprecation warning. Original evidence is immutable;
+independent operational reassessment plus a source-reviewed/four-case manufactured
+checked audit-only caller admits the already-authorized sole audit, with no native
+retry or scientific gate change.8.225163s remains process-return observation, not
+full administrative-readback timing. All36/44/2/4/15 pre/post identities retained;
+Ruff/document/archive checks/strict pass. Public application/full147-method tests
+not rerun on unchanged code. Stop for a separate next decision; automation PAUSED,
+M3/physical accuracy/safety remain open. No automatic new solve/candidate/episode.
+
 ## Physical comparison preparation (2026-12-08)
 
 [ADR0336](../../../docs/adr/0336-record-physical-comparison-preparation.md) records

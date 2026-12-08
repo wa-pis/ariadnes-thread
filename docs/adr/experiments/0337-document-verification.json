@@ -1,0 +1,95 @@
+{
+  "application_ci_dependencies_legacy_history_unchanged": true,
+  "application_tests_rerun": false,
+  "archive_manifest_members_verified": 75,
+  "artifact_sha256": {
+    "docs/adr/experiments/0337-admitted-candidate-comparison-evidence.zip": "ec27c1e33d12f8eb80ab42798a980ec96aad97eaefef34109b6fa87e2dedfe68",
+    "docs/adr/experiments/0337-admitted-candidate-comparison-result.json": "9035218035d466144ee3e9ff976cbb518a3a99c429a2806f66e59c0096b67bda"
+  },
+  "automation_status": "PAUSED",
+  "base_revision": "88e46c5c4812eadfc1562ff212785e7d5ed52ca5",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 30,
+  "date": "2026-12-08",
+  "document_draft_review": {
+    "assessment": [
+      "The draft accurately reports measured cost improvement in the fixed nominal model alongside worse position error and improved velocity error. It explicitly denies target closure, physical accuracy and mission readiness.",
+      "The exact retained Decimal reduction and reported ratio are copied consistently, without recalculation. The ratio is explicitly model agreement, not accuracy or probability.",
+      "Physical execution, guard timing, native process-return observation, audit mandatory readback and separate post-save deadline check are distinguished. The draft does not invent a complete native-parent administrative duration or a new time allowance.",
+      "The 239-byte warning, initial helper false refusal, execution-before-review deviation and original retention weakness remain disclosed. The correction is confined to the already-authorized conditional result audit, with no native retry or relaxed scientific gate.",
+      "Every generated status surface stops at a separate next decision, keeps automation paused and introduces no automatic new candidate, solve, episode, search or objective change."
+    ],
+    "checks": {
+      "audit_readback_duration_distinct_from_separate_post_save_deadline_check": true,
+      "native_parent_duration_explicitly_process_return_not_complete_admin_readback": true,
+      "no_new_scientific_gate_retry_or_automatic_execution_authority": true,
+      "nominal_closure_false_and_unchanged_1000m_001m_s_target_explicit": true,
+      "original_exception_retention_weakness_and_bounded_audit_only_correction_disclosed": true,
+      "original_warning_false_admin_refusal_and_review_order_deviation_retained_in_text": true,
+      "physical_numerical_scientific_closure_and_safety_limits_preserved": true,
+      "physical_time_and_audit_guard_readback_times_match_saved_fields_to_displayed_precision": true,
+      "position_penalty_velocity_improvement_tradeoff_explicit": true,
+      "quality_ratio_not_described_as_accuracy_or_success_probability": true,
+      "reported_decimal_reduction_and_quality_ratio_match_saved_audit_strings": true,
+      "three_objectives_nine_completed_arcs_and_zero_replay_differences_match_saved_audit": true,
+      "weighted_progress_distinct_from_target_closure_and_accuracy": true
+    },
+    "classification_compared": {
+      "improvement": true,
+      "nominal_closure": false,
+      "position_worsened": true,
+      "trade_off": true,
+      "velocity_worsened": false
+    },
+    "draft": "/private/tmp/ariadna-0337-documents.py",
+    "draft_sha256": "511f35aa82c9c7e95c65f145576bd417c7777bfed74cb1003a7cda3f2071ea9d",
+    "findings": [],
+    "limits": [
+      "No draft/source/auditor/native/test execution and no formula, candidate, prediction, force, trajectory or other scientific recomputation occurred.",
+      "Only the named latest draft and permitted retained output fields were reviewed. No three raw inputs, native warning logs, historical logs or resource contents were read.",
+      "Preflight identity totals, warning byte count and the native guard/process-return times are documentary claims retained with appropriate labels; their underlying artifacts were outside this narrow review. The permitted result/audit/audit-parent fields independently support the classification, physical time, audit time, audit readback, counters and replay statements.",
+      "Root remains sole editor/executor. Links, protected history, archive/document verification, strict OpenSpec and final publishing are separate root checks."
+    ],
+    "review_scope": "Read-only review of the exact document-generator source text and permitted retained result/audit classifications, counters, policy strings, receipt fields and timing labels. The draft was not executed.",
+    "reviewed_evidence": {
+      "/private/tmp/ariadna-e1715-native/result-audit-parent.json": {
+        "fields_read": "one dispatch, argv metadata, guard receipt, retained parent observation, returned/stored/output matches, process-group absence and first_error",
+        "sha256": "b7538db1954221c93b02f01ce1ca1589e27f89d56f870b6ed0808144f3522a36"
+      },
+      "/private/tmp/ariadna-e1715-native/result-audit.json": {
+        "fields_read": "result-evidence status/mode, Decimal precision, objective/arc counters, policy classifications and retained decimal strings, reported quality ratio, replay differences and validation/authority flags",
+        "sha256": "563c2bcdf4cf4a7141c585d3a598a605260bc4cef6f20fcfe466d8c553785686"
+      },
+      "/private/tmp/ariadna-e1715-native/workbook/episode/result.json": {
+        "fields_read": "status, first_error, policy, prediction, validation flags, profile, limits, physical_wall_s/wall_s, trial roles/outcomes/counters/SI error reports; no context/model/state operands",
+        "sha256": "bea9eaca64a08c145cc17e073ed8fab9a59f259a75afa173fb19deaea9710b72"
+      }
+    },
+    "reviewer": "e1710_producer",
+    "schema": "ariadna-e1715-document-draft-review-v1",
+    "status": "PASS_DOCUMENTARY_DRAFT_ONLY"
+  },
+  "local_links_and_anchors_verified": 791,
+  "new_scientific_evaluations": 0,
+  "protected_tracked_files_unchanged": 1806,
+  "reviewed_document_draft_sha256": "511f35aa82c9c7e95c65f145576bd417c7777bfed74cb1003a7cda3f2071ea9d",
+  "schema": "ariadna-e1715-document-verification-v1",
+  "status": "passed",
+  "unchanged_147_method_qualification_rerun": false
+}
