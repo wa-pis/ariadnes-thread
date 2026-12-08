@@ -3,28 +3,28 @@
 Updated: 2026-12-08 (Europe/Samara). Keep under 60 lines.
 
 ## Verified stage
-[ADR0342](docs/adr/0342-design-position-generation-reserve.md): E19.1 design only.
-Generation position constraint targets fixed exactdecimal rho='0.00000001'; velocity unchanged.
-Same SLSQP/objective/6variables/B/box/four inputs/ftol1e-10/maxiter100/zero start.
-Fixed headroom is engineering policy, not a demonstrated sufficient numerical/physical bound.
-Strict Decimal60 final nonregression, old>.001/.25 and actual joint/closure meanings unchanged.
-Mapped reserve attainment is diagnostic only; equality never claims positive retained reserve.
-Available final candidate/prediction snapshots survive refusal; prospective coherentv5/diagv3.
-Source facts/API/draft/WHEN-THEN/links/history/legacy/diff/strict verified.
-Zero new scientific calculations/tests/inputs extraction/resources/SPICE/integration.
+[ADR0343](docs/adr/0343-qualify-position-generation-reserve.md): E19.2 manufactured implementation complete.
+194 tests/14 groups PASS; one full frozen qualification11.596289540990256s under60s.
+35 sources/two metadata unchanged; independent source/saved/pin/receipt/cleanup review PASS.
+Generation rho exactdecimal='0.00000001'; original SLSQP/objective/box/Jacobians/physics unchanged.
+Coherent proposal/audit/trial-v5, diagnostics-v3/contract-v3; model-v1 retained.
+Strict Decimal60 final nonregression and old>.001/.25/actual joint/closure meanings unchanged.
+Mapped reserve diagnostic may be false while old-ready; no guaranteed retained reserve.
+Supported-baseline guard before dispatch, direct solve and ready readback; equality allowed.
+Reached final candidate/prediction survive refusal; raw d.complete does not itself admit.
+Independent analytic/word/ordered-Decimal60/artificial interior/forgery/time checks pass.
+Ruff, strict, links/archives/history/legacy/diff checked; unchanged public suites not repeated.
+Zero saved-real-data model/candidate/solve, physical resources/SPICE/integration/E19.3.
 
 ## Next boundary
-Automation ariadna-m3 remains PAUSED; no implementation or experiment authorized now.
-Next E19.2 needs separate manufactured-only implementation instruction, connected qualification.
+Automation ariadna-m3 remains PAUSED.
 E19.3 requires qualified commit/push and later explicit one conditional pipeline instruction.
+No real feasibility or sufficient-buffer/actual-progress/target/physical/M3/safety proof.
 No target tuning, restoration/restart, new box/weights/model/physics or automatic continuation.
-No guaranteed reserve retention; a stronger retention promise needs a separate policy.
 
 ## Retained limits
+[ADR0342](docs/adr/0342-design-position-generation-reserve.md): fixed headroom is engineering policy.
 [ADR0341](docs/adr/0341-diagnose-saved-prediction-refusal.md):only predicted position gate failed.
 Copied +14.45micrometres worsening; remaining predicted miss~115635km; local model only.
-[ADR0340](docs/adr/0340-record-joint-progress-refusal.md):original E18.3 one-solve refusal consumed.
-[ADR0338](docs/adr/0338-design-joint-terminal-progress.md):old admission/actual policy unchanged.
-Solver-versus-mapping cause, local feasibility/model validity/target/physical/M3/safety unproved.
-Public runtime/tests/CI/dependencies, old evidence and moon_to_mars.py unchanged.
-Base45f124f initially clean pushed dev.
+Earlier experiments and evidence remain immutable; moon_to_mars.py unchanged.
+Public runtime/tests/CI/dependencies unchanged. Basea2c6935 initially clean pushed dev.

@@ -34,6 +34,10 @@ all existing final prediction, actual-progress and physical qualification gates.
 - **WHEN** E19.3 is later explicitly authorized after qualification commit/push
 - **THEN** fresh source/input/runtime/resource/authority admission permits only the inherited60s/60s/3objectives9arcs120s180s/conditional60s pipeline once, with baseline replay/reanchored old prediction gates and actual joint policy against both baselines unchanged; reserve diagnostics never promote weighted/joint/closure/physical/M3/safety claims, all outcomes are retained, and continuation stops without retry.
 
+#### Scenario: Retain manufactured qualification without native authority
+- **WHEN** E19.2 completes under ADR0343
+- **THEN** the complete affected 194-test/14-group manufactured suite passes under the inherited60s guards with all35 sources/two metadata unchanged, independent analytic/word/Decimal60 and source/saved evidence checks pass, unavailable/final refusal diagnostics remain truthful, and no saved-real-data evaluation, SPICE, physical integration, E19.3 or physical/M3/safety claim follows; automation remains PAUSED.
+
 ### Requirement: Seek joint terminal progress without a position/velocity trade-off
 
 The next prospective command experiment SHALL preserve the frozen mission,

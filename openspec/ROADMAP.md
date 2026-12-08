@@ -1,4 +1,14 @@
-Current priority (2026-12-08): [ADR0342](../docs/adr/0342-design-position-generation-reserve.md)
+Current priority (2026-12-08): [ADR0343](../docs/adr/0343-qualify-position-generation-reserve.md)
+completes E19.2:194 manufactured tests/14 groups PASS, one frozen full qualification
+11.596289540990256s under60s;35 sources/two metadata unchanged. Coherent v5,
+diagnostics-v3/contract-v3 and fixed rho generation-only path retain model-v1 and
+all strict final/actual gates. Independent source/saved/analytic/word/Decimal60,
+receipt/pin/cleanup, Ruff/docs/history/strict checks pass. No saved-real-data
+model/candidate/solve, SPICE, physical integration or E19.3. Public suites unchanged
+and not replayed. Automation PAUSED; later explicit E19.3 remains reserved after
+qualified commit/push. No real feasibility, physical/M3 or retained-reserve claim.
+
+Historical E19.1 design (2026-12-08): [ADR0342](../docs/adr/0342-design-position-generation-reserve.md)
 accepts E19.1 design only: fixed normalized position generation reserve rho='0.00000001',
 unchanged objective/velocity/box/physics and all strict final/actual rules. Fixed
 headroom is a heuristic target, not a rounding/accuracy bound or retained guarantee.

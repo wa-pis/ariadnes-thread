@@ -1,0 +1,48 @@
+{
+  "E19_3_run": false,
+  "automation_status": "PAUSED",
+  "base_revision": "a2c69356c2004cf6abbd948292c6ec7aa308ab4c",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 30,
+  "date": "2026-12-08",
+  "document_artifact_sha256": {
+    "CURRENT_STATE.md": "f1bb0daeda9d8d0fc0af05d256276bc31040360ad22ec4f1e746e3c18b80ac8a",
+    "docs/adr/0343-qualify-position-generation-reserve.md": "5f90ce822040fbdce7e662665b0ff717173ceefd020f8ee0463d36a3e0f1fd84",
+    "docs/adr/README.md": "7fd83d4b129ad5c8cd8b8dc4cb8578f7182364d51866078e7efe8b1560b43837",
+    "docs/adr/experiments/0343-position-reserve-evidence.zip": "b271f5f36b2f6adf1c72eb1062530e284fc56157eb4e6903a5376bebf28c11af",
+    "docs/adr/experiments/0343-position-reserve-result.json": "4f9f79efc99dec24c7679715842ccc127ec52197f0bb2660e8867419f87822a3",
+    "openspec/ROADMAP.md": "875f9259825dd7f3b43ba7a6e7621b1d627d5f4bd88f73df30c941d7141e02bb",
+    "openspec/changes/refine-physical-trajectory/design.md": "74642f1e121eb4f1051b0470a671e8383fd333844ec14c307c6425fde4d6f26f",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "0ee946e5a7d1768d6082659f2fed5c775a7ba16aab0205625869d751f791fb3d",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "dc6a5816a49f5099644e284ff91f52da20a1cf9c40c6fe74cb9905c8d283a0ff"
+  },
+  "full_application_suite_rerun": false,
+  "groups_passed": 14,
+  "local_links_and_anchors_verified": 809,
+  "manifest_members_verified": 128,
+  "manufactured_tests_passed": 194,
+  "parent_wall_s": 11.596289540990256,
+  "propagations": 0,
+  "protected_tracked_files_unchanged": 1830,
+  "real_saved_data_solve": false,
+  "runtime_test_reason": "Only archived research sources changed; complete affected manufactured suite passed, public runtime/tests/CI/dependencies unchanged; no SPICE/integration authorized.",
+  "schema": "ariadna-e192-document-verification-v1",
+  "spice_queries": 0,
+  "status": "passed"
+}

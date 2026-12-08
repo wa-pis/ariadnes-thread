@@ -1,3 +1,5 @@
+- [0343 — Qualify position generation reserve](0343-qualify-position-generation-reserve.md): E19.2;194 manufactured tests/14 groups PASS; v5/diagnostics-v3, strict old gates unchanged; no real data, SPICE or E19.3.
+
 # Architecture Decision Records (ADRs)
 
 - [0342 — Add a position reserve to command generation](0342-design-position-generation-reserve.md) — E19.1 design only: fixed inward position target, unchanged strict admission; retention diagnostic, no computations or execution.

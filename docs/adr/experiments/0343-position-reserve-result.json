@@ -1,0 +1,492 @@
+{
+  "E19_3_run": false,
+  "automation_status": "PAUSED",
+  "base_revision": "a2c69356c2004cf6abbd948292c6ec7aa308ab4c",
+  "continuous_safety_verified": false,
+  "date": "2026-12-08",
+  "evidence_archive": {
+    "bytes": 266434,
+    "members": 129,
+    "path": "docs/adr/experiments/0343-position-reserve-evidence.zip",
+    "sha256": "b271f5f36b2f6adf1c72eb1062530e284fc56157eb4e6903a5376bebf28c11af"
+  },
+  "frozen_admission": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-I",
+      "-B",
+      "/private/tmp/ariadna-0343-position-reserve/run_saved.py",
+      "/private/tmp/ariadna-0343-connected-01",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-I",
+      "-B",
+      "/private/tmp/ariadna-0343-position-reserve/qualify_caller.py",
+      "qualification-01"
+    ],
+    "base_revision": "a2c69356c2004cf6abbd948292c6ec7aa308ab4c",
+    "child_budget_s": 60,
+    "cwd": "/Users/agrudin/dev/my/ariadna",
+    "groups": 14,
+    "metadata_sha256": {
+      "qualified-contract.json": "5f80aae2688b9711e47c4ea19d01ba914017c08e7feac9aad7c4ba425ae86bb4",
+      "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe"
+    },
+    "parent_budget_s": 60,
+    "propagations": 0,
+    "real_input_members_extracted": false,
+    "real_saved_data_solve": false,
+    "source_frozen": true,
+    "source_sha256": {
+      "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+      "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+      "audit_trial.py": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+      "check_audit_trial.py": "d9ea9b2786f11baf5134f3c8b6129f6e519a79c4750cdd9d6954c2825f38ee7c",
+      "check_diagnostic_run.py": "30b12d5684cda44e06f4ca3d959e29523248f7644b959c7b245ff5d5330874b9",
+      "check_diagnostics_audit.py": "409aef81898021cdab43ece24272680cab66c06e101bb9c9ff07ebf46d35ae66",
+      "check_diagnostics_producer.py": "57326e04f8ddcc334b899fad1c95d0e14a641d82297652f4ae930048464a5eca",
+      "check_feasibility.py": "0cec6e56c85b3fff32646ad8e5b81129bac8ba4d03f7ad59cdb9139b60980dc6",
+      "check_feasibility_audit.py": "c6b040ecdf5af8f5ee9b9df0f6e2fe8d9531a8c2d741316c73944b205357e275",
+      "check_joint_audit.py": "aee249e7f36709d1aadf1ef2bbb60ae822bd5954cddd37f2f51e317ed21710aa",
+      "check_joint_proposal.py": "57744fc22ffd424d90a42b6f880efedc50fde13452fd228d950a24073b5cf827",
+      "check_measured.py": "5ef579fe2b97c10dcfbd3febec7c153680e95dc0374ed0534cc719ba4b1f1b2c",
+      "check_proposal.py": "077373aefbb9fc77ec4d3a8acd23a53d5949c18e58bd6734b3a6a7c24218d70c",
+      "check_reserve_audit.py": "3ce5ee209208f9daa4bf042f6d0ce204e52e70da03a0fdc90fe553b40806ec4f",
+      "check_reserve_proposal.py": "d325815069605bd2b2899eb4ee133cb6b09149cd54b7f5d725c5b5b864083074",
+      "check_trial.py": "e28d4488dc159aec42aac2e5165f6744bae4136412f9609ec7e3d63a1c29cbd2",
+      "check_trial_native.py": "a56c5b65db5fd7375b70886f2eb42e86630f711ea3e6917c8b6478806001f937",
+      "diagnostic_run.py": "29362e111f92969c0b0546fdacd5dca293318e5c44f48299c4465c7727b3e2c4",
+      "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+      "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+      "measured.py": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+      "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+      "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+      "proposal.py": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "qualification_bootstrap.py": "496030f809767492a5761b5ec69f9908b755f61df7c9eb7e634ff66894da2506",
+      "qualify.py": "3bdf7d12dfd301f4d4b7e28a241bd796f8ac3b760152039dc145f8c07ae1ae5b",
+      "qualify_caller.py": "9fe45da2c06e009af82677d892a46bf2988c3d420711f376d009e79ce200a566",
+      "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+      "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+      "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+      "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+      "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+      "trial.py": "3247adf2d766996d6138438a7bc185b98dcd6758a307254a45f263d30ef761bb",
+      "trial_fixtures.py": "050c4ff3bb7e7dbcb25a612516cdd1e9a8b35a280656a9933b8f5c7e59ac6c7a",
+      "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+    },
+    "spice_queries": 0,
+    "stage": "E19.2"
+  },
+  "full_portable_live_suite_rerun": false,
+  "groups": [
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_audit_trial.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 8966,
+        "timeout": false,
+        "wall_s": 1.7551594999968074
+      },
+      "script": "check_audit_trial.py",
+      "sources_unchanged": true,
+      "tests": 21
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_diagnostic_run.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 8979,
+        "timeout": false,
+        "wall_s": 1.123227042000508
+      },
+      "script": "check_diagnostic_run.py",
+      "sources_unchanged": true,
+      "tests": 30
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_diagnostics_audit.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 8980,
+        "timeout": false,
+        "wall_s": 0.8517205000098329
+      },
+      "script": "check_diagnostics_audit.py",
+      "sources_unchanged": true,
+      "tests": 22
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_diagnostics_producer.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 8982,
+        "timeout": false,
+        "wall_s": 0.481594333978137
+      },
+      "script": "check_diagnostics_producer.py",
+      "sources_unchanged": true,
+      "tests": 12
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_feasibility.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 8984,
+        "timeout": false,
+        "wall_s": 0.25208350000320934
+      },
+      "script": "check_feasibility.py",
+      "sources_unchanged": true,
+      "tests": 21
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_feasibility_audit.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 8985,
+        "timeout": false,
+        "wall_s": 0.4248703339835629
+      },
+      "script": "check_feasibility_audit.py",
+      "sources_unchanged": true,
+      "tests": 11
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_joint_audit.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 8986,
+        "timeout": false,
+        "wall_s": 0.2998536250088364
+      },
+      "script": "check_joint_audit.py",
+      "sources_unchanged": true,
+      "tests": 9
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_joint_proposal.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 8990,
+        "timeout": false,
+        "wall_s": 0.4239308750256896
+      },
+      "script": "check_joint_proposal.py",
+      "sources_unchanged": true,
+      "tests": 6
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_measured.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 8992,
+        "timeout": false,
+        "wall_s": 0.08536050000111572
+      },
+      "script": "check_measured.py",
+      "sources_unchanged": true,
+      "tests": 5
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_proposal.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 8993,
+        "timeout": false,
+        "wall_s": 0.593337333004456
+      },
+      "script": "check_proposal.py",
+      "sources_unchanged": true,
+      "tests": 16
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_reserve_audit.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 8996,
+        "timeout": false,
+        "wall_s": 0.30796608299715444
+      },
+      "script": "check_reserve_audit.py",
+      "sources_unchanged": true,
+      "tests": 9
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_reserve_proposal.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 8999,
+        "timeout": false,
+        "wall_s": 0.421755082992604
+      },
+      "script": "check_reserve_proposal.py",
+      "sources_unchanged": true,
+      "tests": 10
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_trial.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 9028,
+        "timeout": false,
+        "wall_s": 2.818742667004699
+      },
+      "script": "check_trial.py",
+      "sources_unchanged": true,
+      "tests": 15
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0343-position-reserve/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0343-position-reserve/check_trial_native.py",
+        "-v"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 9037,
+        "timeout": false,
+        "wall_s": 1.654645167000126
+      },
+      "script": "check_trial_native.py",
+      "sources_unchanged": true,
+      "tests": 7
+    }
+  ],
+  "independent_saved_review": {
+    "sha256": "29b1251b1be6cf4acc1e95f298eba69249bc580dc1b24d7545c5cc394b504ced",
+    "status": "PASS"
+  },
+  "input_roles": [
+    "prior",
+    "nominal",
+    "sixteenth",
+    "measured"
+  ],
+  "joint_policy": "improvement and not trade_off",
+  "metadata_pins": {
+    "qualified-contract.json": "5f80aae2688b9711e47c4ea19d01ba914017c08e7feac9aad7c4ba425ae86bb4",
+    "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe"
+  },
+  "packet_versions": {
+    "audit": 5,
+    "diagnostics": 3,
+    "model": 1,
+    "proposal": 5,
+    "source_contract": 3,
+    "trial": 5
+  },
+  "parent_receipt": {
+    "exit_code": 0,
+    "external_watchdog_s": 60,
+    "first_error": null,
+    "pid": 8965,
+    "timeout": false,
+    "wall_s": 11.596289540990256
+  },
+  "physical_accuracy_validated": false,
+  "physical_resource_reads": 0,
+  "position_reserve": {
+    "guaranteed_retained": false,
+    "rho_p": "0.00000001",
+    "rho_solver": 1e-08,
+    "rho_solver_hex": "0x1.5798ee2308c3ap-27",
+    "role": "generation target only"
+  },
+  "propagations": 0,
+  "public_runtime_tests_CI_dependencies_changed": false,
+  "real_input_members_extracted": false,
+  "real_native_objectives": 0,
+  "real_saved_data_solve": false,
+  "scientific_closure": false,
+  "solver": "SLSQP-one-solve-position-reserve-v2",
+  "source_pins": {
+    "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "audit_trial.py": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+    "check_audit_trial.py": "d9ea9b2786f11baf5134f3c8b6129f6e519a79c4750cdd9d6954c2825f38ee7c",
+    "check_diagnostic_run.py": "30b12d5684cda44e06f4ca3d959e29523248f7644b959c7b245ff5d5330874b9",
+    "check_diagnostics_audit.py": "409aef81898021cdab43ece24272680cab66c06e101bb9c9ff07ebf46d35ae66",
+    "check_diagnostics_producer.py": "57326e04f8ddcc334b899fad1c95d0e14a641d82297652f4ae930048464a5eca",
+    "check_feasibility.py": "0cec6e56c85b3fff32646ad8e5b81129bac8ba4d03f7ad59cdb9139b60980dc6",
+    "check_feasibility_audit.py": "c6b040ecdf5af8f5ee9b9df0f6e2fe8d9531a8c2d741316c73944b205357e275",
+    "check_joint_audit.py": "aee249e7f36709d1aadf1ef2bbb60ae822bd5954cddd37f2f51e317ed21710aa",
+    "check_joint_proposal.py": "57744fc22ffd424d90a42b6f880efedc50fde13452fd228d950a24073b5cf827",
+    "check_measured.py": "5ef579fe2b97c10dcfbd3febec7c153680e95dc0374ed0534cc719ba4b1f1b2c",
+    "check_proposal.py": "077373aefbb9fc77ec4d3a8acd23a53d5949c18e58bd6734b3a6a7c24218d70c",
+    "check_reserve_audit.py": "3ce5ee209208f9daa4bf042f6d0ce204e52e70da03a0fdc90fe553b40806ec4f",
+    "check_reserve_proposal.py": "d325815069605bd2b2899eb4ee133cb6b09149cd54b7f5d725c5b5b864083074",
+    "check_trial.py": "e28d4488dc159aec42aac2e5165f6744bae4136412f9609ec7e3d63a1c29cbd2",
+    "check_trial_native.py": "a56c5b65db5fd7375b70886f2eb42e86630f711ea3e6917c8b6478806001f937",
+    "diagnostic_run.py": "29362e111f92969c0b0546fdacd5dca293318e5c44f48299c4465c7727b3e2c4",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "measured.py": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+    "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+    "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "proposal.py": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+    "qualification_bootstrap.py": "496030f809767492a5761b5ec69f9908b755f61df7c9eb7e634ff66894da2506",
+    "qualify.py": "3bdf7d12dfd301f4d4b7e28a241bd796f8ac3b760152039dc145f8c07ae1ae5b",
+    "qualify_caller.py": "9fe45da2c06e009af82677d892a46bf2988c3d420711f376d009e79ce200a566",
+    "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+    "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "3247adf2d766996d6138438a7bc185b98dcd6758a307254a45f263d30ef761bb",
+    "trial_fixtures.py": "050c4ff3bb7e7dbcb25a612516cdd1e9a8b35a280656a9933b8f5c7e59ac6c7a",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "spice_queries": 0,
+  "stage": "E19.2",
+  "status": "passed",
+  "tests_passed": 194
+}
