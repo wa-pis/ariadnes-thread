@@ -1,0 +1,59 @@
+{
+  "schema": "ariadna-e191-independent-draft-review-v1",
+  "status": "PASS",
+  "findings": [],
+  "base_revision": "45f124f17c6512f97ce332de7d3d27ea7024f2a1",
+  "scope": "Independent source-only review of the final E19.1 design draft; no implementation or scientific execution.",
+  "document_artifact_sha256": {
+    "docs/adr/0342-design-position-generation-reserve.md": "c64c3a6b52f6c9f32eaf10365b46cf32a42f8c0f88faceadbd585702579dab58",
+    "openspec/changes/refine-physical-trajectory/design.md": "8070b913e194f240513041ac26620b08507762c0a0dca9d8e20eccb3a4788bed",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "a046ccc0b2509403d694a25e9e789aa31794e48e9f8fbbfe61e96898fa848704",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "13fd0f726c447516052d4beb5b9954526633e498157d16eb3bec6d56163d650e",
+    "CURRENT_STATE.md": "781c0987b30691354ed963986a85ee13616b88ccafa6a3f19fa605f32b8417d2",
+    "openspec/ROADMAP.md": "05fbd3abaa7256b48b3e8bc2467d9f381d8e07e644457c816819508d7810e13d",
+    "docs/adr/README.md": "d74517130f13e44b2a9351fcd1472614212a485032df9531f8de14f10d3727fc",
+    "docs/adr/experiments/0342-source-facts.json": "415b7f3a87be0a023fc369b232d358dce65adc4c90b8df5a08545f31922a5e8a"
+  },
+  "checks": [
+    "ADR0342, new OpenSpec requirement and design choose one fixed exact-decimal rho_p='0.00000001' for position generation only; solver float/hex and exact-key arguments must be bound together. The factor100 alongside unchanged ftol is explicitly an a priori engineering policy, not a measured sufficient buffer, physical tolerance or rounding bound.",
+    "The existing position block callback and normalized scalar operation order are retained, with rho_solver subtracted afterward. Objective, velocity constraint, analytic Jacobians, original six-variable chart, hybrid B, box, four input roles and installed SLSQP settings remain unchanged.",
+    "Zero-in-box remains required while the zero start is intentionally reserve-infeasible. Finite frozen P0/Cp below the solver reserve refuses before solving, equality remains allowed, and no target shrinking, restoration solve, new seed, inequality repair or retry is introduced.",
+    "Original final Decimal60 r0+B*actual_delta position and velocity nonincrease, strict predicted decrease>.001 and all domain/novelty/provenance/time gates continue to decide readiness. There is no mapped-rho admission gate or new strict-positive substitute for allowed equality.",
+    "Mapped normalized gain is diagnostic, uses internal Decimal60 operands and the frozen producer Cp before float display, and compares against the exact decimal policy target. Equality or target loss can satisfy original readiness only with truthful reserve diagnostics; neither may claim a retained positive reserve.",
+    "Available bounded candidate/final_prediction records and reserve diagnostics must survive later refusal, with first errors and missing-stage reasons retained. Readiness requires complete truthful versioned diagnostics and does not require reserve_met=true.",
+    "Prospective proposal/audit/trial-v5, diagnostics-v3, source-contract-v3 and connected callers/fixtures/source metadata migrate coherently while model-v1 and old capsules stay immutable. No public API, package source, dependency or unrelated framework change is proposed.",
+    "E19.2 remains separately instructed manufactured-only implementation with independent analytic/word/Decimal60 coverage of shifted constraints, equality/unsupported baselines, target loss, original-gate refusal, snapshots and changed seams. E19.3 remains a later explicitly authorized single inherited conditional pipeline after qualified commit/push; current design grants neither implementation nor execution.",
+    "Actual audit semantics against both baselines, reanchored old prediction gates, nominal closure and all replay/mass/context/time gates remain separate from reserve diagnostics. Timely complete actual-regression results retain their one audit; incomplete/late/inconsistent native episodes get no normal complete-result audit.",
+    "Source-only archive/member SHA256 checks independently match the source_capsule/source_summary identities and four member pins recorded in 0342-source-facts.json. Directly read proposal.py solve_arguments, prediction, solver_functions and solve_box excerpts agree with the source-facts text and the retained old-gate interpretation.",
+    "Copied ADR0341 observations and limitation language remain local-model-only; no cause is assigned between solver-model arithmetic and final mapping. CURRENT_STATE, ROADMAP, ADR index and E19 tasks consistently identify the design-only stage and paused automation. New requirement scenarios each contain WHEN/THEN and the implementation tasks name their prospective verification."
+  ],
+  "resolved_clarifications": [
+    "Changed ambiguous readiness wording to explicitly state that readiness does not require reserve_met=true.",
+    "Labeled symbolic formulas and explicitly retained the existing three-row position callback before the scalar reserve subtraction; additional clipping is prohibited without contradicting inherited construction."
+  ],
+  "authenticated_source_metadata": {
+    "capsule_path": "docs/adr/experiments/0341-saved-gate-diagnosis-evidence.zip",
+    "capsule_sha256": "882bebc6b6785a240a7f69f6ef8bf3d807e8e62c09342676fc67f38b57a580ae",
+    "summary_path": "docs/adr/experiments/0341-saved-gate-diagnosis-result.json",
+    "summary_sha256": "68f64fca5f31d945ad35ade83ea9c5d1d6db4bc2be1a74cba6825be59012fdb4",
+    "source_member_sha256": {
+      "episode/workbook/proposal.py": "f09f31b2e070a2a90e0ef22b02ecdcccb3fccb3d7702f68671706a8d013faa5a",
+      "episode/workbook/audit_trial.py": "a545ecef21315fdd8e42f658b8d0fc7a64a04196d8ca454e752f1879ca753406",
+      "episode/workbook/measured.py": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+      "episode/workbook/trial.py": "6b918e7a8831b7c422b167b98def2094ec7f50a5139b1d9061577aa62536b6ae"
+    }
+  },
+  "limitations": [
+    "No numerical suitability, attainable reserve size, feasibility, convergence, actual progress, local-model validity, physical accuracy, target closure, M3 or safety conclusion is established.",
+    "No scientific source was imported or executed, no scientific formula or real/synthetic model/candidate/gate/solver calculation was performed, and no raw real-input member was extracted or evaluated. Scientific source text was read only.",
+    "This review does not itself run strict OpenSpec validation, local-link/protected-history checks, Ruff or runtime suites; the parent document-verification stage owns those checks.",
+    "External API pages and local SciPy installation metadata were not independently browsed or rehashed in this source-only review; their references are design support, not evidence that the chosen buffer will suffice."
+  ],
+  "scientific_evaluations": 0,
+  "optimizer_calls": 0,
+  "tests_run": 0,
+  "physical_resource_reads": 0,
+  "spice_queries": 0,
+  "propagations": 0,
+  "repository_edits": 0
+}

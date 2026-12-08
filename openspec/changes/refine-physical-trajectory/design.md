@@ -1,3 +1,113 @@
+## Position generation reserve (2026-12-08)
+
+[ADR0342](../../../docs/adr/0342-design-position-generation-reserve.md) accepts
+E19.1 design only. ADR0341's position-gate diagnosis is copied, not recomputed.
+No reserve feasibility, SI size, numerical benefit or causal attribution is evaluated.
+
+### Frozen model and one constant shift
+
+Reuse E18's original81 x0/r0/s/lower/upper/B, binary64 A=B*s, P0/V0/C/Cp/Cv,
+six-variable coupled chart, four fixed input roles, model-v1 and nominal physics.
+No new derivative, center, profile, objective weight or measured-row exclusion.
+Use the fixed exact-decimal rho_p='0.00000001'; freeze its solver float/hex operand
+alongside unchanged ftol1e-10. The100*ftol factor is an a priori engineering policy,
+not a proven rounding allowance or physical accuracy statement. It is not tuned
+from saved operands and no SI improvement size is calculated in this design.
+
+```text
+m = r0 + A*z
+f = .5*(m.T*m)/C                                      # unchanged
+position_constraint = ((P0 - m_position.T*m_position)/Cp) - rho_solver >= 0
+velocity_constraint = (V0 - m_velocity.T*m_velocity)/Cv >= 0
+jac_f  = A.T*m/C                                     # unchanged
+jac_position = -2*A_position.T*m_position/Cp           # constant shift only
+jac_velocity = -2*A_velocity.T*m_velocity/Cv           # unchanged
+```
+
+The formulas above are symbolic. Preserve the existing position callback
+residual = r0[:3] + A[:3] @ z and its normalized scalar operation order, then
+subtract rho_solver; do not replace block evaluation by a full six-row product.
+Keep the existing objective/velocity evaluation paths unchanged. Do not subtract
+a rounded SI radius or renormalize Cp. Store the exact policy string and finite solver float/hex in the
+new exact-key solve arguments/recipe. Validate fixed finite P0>=0/Cp>0 and
+available=P0/Cp before solving; if available<rho_solver, retain no-proposal with
+reason unsupported-position-reserve. Equality remains allowed. This is a method
+scope refusal, not a scenario error, a box-feasibility proof or mission impossibility.
+
+One installed SciPy1.17.1 SLSQP call, original zero start/original box, two
+inequalities and analytic Jacobians, ftol1e-10/maxiter100/dispFalse. Zero-in-box is
+still required although the reserve makes zero inequality-infeasible. No extra
+feasibility solver, warm start, alternate seed, additional clipping, inequality projection,
+reserve reduction, iteration extension, callback campaign or second solve. The
+existing60s producer guard includes all preparation, diagnostics and finalization.
+
+### Keep admission unchanged and retain diagnostics
+
+After adjacent-boundary-projection-v1 box-only construction, use the actual
+rounded parameter/control words and actual_delta. Old ready semantics remain:
+Decimal60 prediction from B*actual_delta, position AND velocity nonincrease,
+strict old predicted decrease>.001, finite/box/domain/mass/coast/novelty and
+source/role/schema/time/receipt gates. Do not test the original gates at A*z,
+accept a small worsening, add strict>0 in place of allowed equality, or make
+reserve attainment a new hard mapped threshold.
+
+Compute diagnostic normalized mapped gain using the same internal Decimal60
+predicted vector and frozen Cp, before converting to display floats:
+
+```text
+mapped_gain_p = (sum(D(r0_position)^2) - sum(predicted_position_decimal^2))/D(Cp)
+mapped_reserve_met = mapped_gain_p >= Decimal(rho_p)
+```
+
+D means Decimal.from_float and the existing precision60/order. This is a
+normalized squared-position gain, not metres or percent mission success. Store
+its signed decimal value, exact rho target and boolean separately from old
+readiness; the independent auditor reconstructs them from source-bound operands.
+A lost target with valid old gates can be admitted only under the old meaning,
+with reserve_met=false. Mapped equality must never be labelled achieved positive
+reserve. Reserve-met cannot promote joint_target_progress/closure or bypass refusal.
+No new A*z causal analysis is required; raw return/solve arguments remain saved.
+
+Add bounded candidate/final_prediction availability snapshots before refusal,
+including mapped reserve diagnostics whenever those stages were reached. Preserve
+raw fit fields/counts, first errors and missing-stage reasons; do not synthesize
+records when construction was not reached. Ready requires truthful complete
+versioned diagnostics; it does not require reserve_met=true. Freeze proposal/audit/trial-v5,
+diagnostics-v3 and source-contract-v3 coherently across producer, auditor, trial,
+all callers/fixtures and source/metadata pins; model-v1/old evidence unchanged.
+No public API, package source, CI, dependency or unrelated diagnostic framework.
+
+### Qualification and later execution boundaries
+
+E19.2 is a separately instructed manufactured-only implementation. Reuse the
+connected affected E18 suite by source identity where unchanged and qualify all
+new paths together: constant-shift values/unchanged analytic derivatives; known
+interior feasible toy; zero/insufficient baseline including equality boundary;
+intentionally inequality-infeasible zero start; fixed rho/ftol/argument forgeries;
+old equality/one-word worsening/weighted/velocity/word/novelty gates; mapping that
+loses target yet passes old gates versus mapping that violates old gates; final
+candidate/prediction preserved through refusal; malformed/nonfinite diagnostics,
+schema/source/role and receipt/timeout/cleanup/caller cases. Independently check
+shifted polynomial/derivatives and final mapped diagnostics with explicit
+arithmetic semantics, not an implementation-mirroring assertion. Run no saved
+real model/candidate/solver, SPICE or native work in E19.2. No full application/live
+replay if public runtime/tests/CI/dependencies remain unchanged; otherwise use
+required project checks. Applicable Ruff, strict and documentary checks still apply.
+
+E19.3 stays reserved for later explicit instruction after qualified commit/push:
+one exact fresh-admitted producer60s/proposal-audit60s, only then if admitted/novel
+one unchanged baseline/candidate/baseline3objectives/9arcs/shared120s/external180s,
+conditional complete-result-audit60s. First-baseline replay and reanchored old
+predicted gates precede candidate propagation; Cp remains frozen. Log reserve
+attainment under model baseline and first-baseline reanchoring distinctly, without
+a new hard reserve or actual-progress gate. Original actual weighted>.001/.25,
+joint nonregression against BOTH baselines, nominal1000m/.01m/s and all replay/
+mass/context/time gates remain unchanged. Preserve complete timely actual-regression
+results for their one audit; incomplete/late/inconsistent native results get no
+normal complete-result audit. Stop on any terminal outcome with no retries or
+extra approval ladder inside a later already-authorized conditional pipeline.
+Automation stays PAUSED; E19.1 grants no implementation or execution authority.
+
 ## Saved final prediction diagnosis (2026-12-08)
 
 [ADR0341](../../../docs/adr/0341-diagnose-saved-prediction-refusal.md) specifies
@@ -18,7 +128,7 @@ velocity improves0.169421018865...m/s, old weighted decrease passes. Fraction ex
 and Decimal60 signs/rounded command words agree; no solver/native replay. Final
 receipt/source/archive/doc checks pass. This does not distinguish optimizer-model
 constraint error from final mapping; no separate A*z comparison was performed.
-Automation stays PAUSED; a future interior-reserve recipe needs its own design.
+Automation stayed PAUSED; the later generation-only recipe is specified by ADR0342 above.
 
 ## Joint terminal progress real attempt (2026-12-08)
 

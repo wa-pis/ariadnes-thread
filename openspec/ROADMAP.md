@@ -1,12 +1,23 @@
-Current priority (2026-12-08): [ADR0341](../docs/adr/0341-diagnose-saved-prediction-refusal.md)
+Current priority (2026-12-08): [ADR0342](../docs/adr/0342-design-position-generation-reserve.md)
+accepts E19.1 design only: fixed normalized position generation reserve rho='0.00000001',
+unchanged objective/velocity/box/physics and all strict final/actual rules. Fixed
+headroom is a heuristic target, not a rounding/accuracy bound or retained guarantee.
+Mapped attainment is diagnostic only; final available candidate/prediction survive
+refusal. Coherent v5/diagnostics-v3/source-contract-v3 qualification is specified.
+Source/primary API/draft/WHEN-THEN/docs/history/strict verified; zero scientific
+calculations/tests/resources/SPICE/native/integration. Next E19.2: separately
+instructed manufactured implementation; E19.3: later qualified explicit one pipeline.
+Automation PAUSED. No feasibility, target, physical accuracy or M3 claim.
+
+Historical E18.4 diagnosis (2026-12-08): [ADR0341](../docs/adr/0341-diagnose-saved-prediction-refusal.md)
 completes E18.4:31 manufactured checks, one saved-point Decimal60 reconstruction,
 one independent Fraction/Decimal60 audit. Only predicted position nonincrease
 fails (+0.0000144473964...m); velocity improves0.169421018865...m/s and old total
 decrease passes. Exact words/signs/pins/receipts agree; source frozen, no retry.
 These are local-model predictions, no new optimization/SPICE/dynamics/admission.
 Ruff/strict/docs/history verified; unchanged application suites not repeated.
-Automation PAUSED. Next user decision: interior-reserve generation design while
-retaining strict final gates; no new method/experiment authorized by this result.
+Automation was PAUSED; the later generation-only reserve design is ADR0342 above.
+No new method execution was authorized by the E18.4 result.
 Solver-model versus final-mapping attribution not separately computed; M3 open.
 
 Historical E18.3 attempt (2026-12-08): [ADR0340](../docs/adr/0340-record-joint-progress-refusal.md)

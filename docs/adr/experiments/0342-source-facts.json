@@ -1,0 +1,75 @@
+{
+  "base_revision": "45f124f17c6512f97ce332de7d3d27ea7024f2a1",
+  "copied_saved_failed_predicates": [
+    "position_nonincrease"
+  ],
+  "copied_saved_predicates": {
+    "position_nonincrease": false,
+    "reduction_gt_0_001": true,
+    "velocity_nonincrease": true
+  },
+  "copied_saved_si_display": [
+    {
+      "block": "position",
+      "norm_after_si": "115634569.638745599643595710726966822735565466446152002874575",
+      "norm_before_si": "115634569.638731152247189967482252185093879731308960996487388",
+      "norm_change_si_signed": "0.0000144473964057432447146376416857351371910063871868143404731196",
+      "norm_unit": "m",
+      "squared_change_scaled_exact": "83893136565651812264695126858193388526495368727872588881/25108406941546723055343157692830665664409421777856138051584",
+      "squared_change_si_exact": "1310830258838309566635861357159271695726490136373009201265625/392318858461667547739736838950479151006397215279002157056",
+      "squared_change_si_signed": "3341.23693155675148816479517891347799624757712080624065700529"
+    },
+    {
+      "block": "velocity",
+      "norm_after_si": "5013.27272731088983373901726975795423292999162826493527684124",
+      "norm_before_si": "5013.44214832975518448007446803803968760501877645830872779117",
+      "norm_change_si_signed": "-0.169421018865350741057198280085454675027148193373450949915454",
+      "norm_unit": "m/s",
+      "squared_change_scaled_exact": "-104132229135628475275050546715629699384837682330826825763263727/6129982163463555433433388108601236734474956488734408704",
+      "squared_change_si_exact": "-3460386855764176663671883215949694047592200563217440594110050169845595408875774597190878783575/2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376",
+      "squared_change_si_signed": "-1698.73625010340662916817293128052435640803825510604320852930"
+    }
+  ],
+  "date": "2026-12-08",
+  "local_scipy_metadata_sha256": "1d0a8a19a3144ca6b9a582f0ba5241dbe0f8f5841247bcb6f3241db2ebb86e93",
+  "local_scipy_source_sha256": "c8362e8d36440f3de97b58562aadb86661271ea7f66160505f51a601aff71609",
+  "optimizer_calls": 0,
+  "physical_resource_reads": 0,
+  "primary_references": [
+    {
+      "reviewed_claim": "SLSQP accepts inequalities and analytic Jacobians; ftol participates in stopping checks including constraint residuals, not an exact post-mapping certificate.",
+      "url": "https://docs.scipy.org/doc/scipy-1.17.0/reference/optimize.minimize-slsqp.html"
+    },
+    {
+      "reviewed_claim": "Pinned wrapper forwards ftol and clips the initial vector to variable bounds before evaluating declared constraints; this is not a feasibility or convergence guarantee.",
+      "url": "https://github.com/scipy/scipy/blob/v1.17.1/scipy/optimize/_slsqp_py.py"
+    }
+  ],
+  "propagations": 0,
+  "proposed_policy": {
+    "apriori_factor": 100,
+    "existing_ftol": "1e-10",
+    "is_roundoff_bound": false,
+    "position_reserve_decimal": "0.00000001",
+    "role": "generation target only"
+  },
+  "qualified_source_excerpts": {
+    "prediction": "def prediction(model: dict[str, Any], actual_delta: list[float],\n               rfirst: list[float] | None = None) -> dict[str, Any]:\n    \"\"\"Apply exact Decimal policy to frozen binary64 model operands, without soft gates.\"\"\"\n    with localcontext() as context:\n        context.prec = 60\n        D = Decimal.from_float\n        r = [D(v) for v in vector(model['r0'] if rfirst is None else rfirst)]\n        delta = [D(v) for v in vector(actual_delta)]\n        B = [vector(row) for row in model['B']]\n        if len(B) != 6:\n            raise ValueError('6x6 finite model required')\n        predicted = [a + sum((D(b) * d for b, d in zip(row, delta)), Decimal(0)) for a, row in zip(r, B)]\n        decrease = sum((a * a for a in r), Decimal(0)) / 2 - sum((b * b for b in predicted), Decimal(0)) / 2\n        nonincrease = [sum((v * v for v in predicted[part:part + 3]), Decimal(0))\n                       <= sum((v * v for v in r[part:part + 3]), Decimal(0))\n                       for part in (0, 3)]\n        return {'predicted_residual': vector([float(v) for v in predicted]),\n                'predicted_reduction': number(float(decrease)),\n                'predicted_reduction_decimal': str(decrease),\n                'predicted_position_nonincrease': nonincrease[0],\n                'predicted_velocity_nonincrease': nonincrease[1],\n                'ready': decrease > Decimal('0.001') and all(nonincrease)}",
+    "solve_arguments": "def solve_arguments(model: dict[str, Any]) -> dict[str, Any]:\n    A = [[number(value * scale) for value, scale in zip(row, model['s'])] for row in model['B']]\n    r0, lower, upper = vector(model['r0']), vector(model['lower']), vector(model['upper'])\n    if any(not lo <= 0. <= hi or lo >= hi for lo, hi in zip(lower, upper)):\n        raise ValueError('zero start inside nonempty original proposal box required')\n    P0 = number(sum(value * value for value in r0[:3]))\n    V0 = number(sum(value * value for value in r0[3:]))\n    constants = {'P0': P0, 'V0': V0, 'C': number(max(1., P0 + V0)),\n                 'Cp': max(1., P0), 'Cv': max(1., V0)}\n    if any(constants[key] <= 0 for key in ('C', 'Cp', 'Cv')):\n        raise ValueError('finite positive frozen normalization required')\n    arguments = {'A': A, 'A_hex': [words(row) for row in A],\n                 'shape': {'A': [6, 6], 'r0': [6], 'z0': [6], 'lower': [6], 'upper': [6]},\n                 'analytic_recipe': 'ariadna-joint-affine-slsqp-v1',\n                 'method': 'SLSQP', 'ftol': 1e-10, 'ftol_hex': (1e-10).hex(),\n                 'maxiter': 100, 'disp': False, **constants}\n    for key, value in (('r0', r0), ('z0', [0.] * 6), ('lower', lower), ('upper', upper)):\n        arguments[key], arguments[key + '_hex'] = value, words(value)\n    arguments.update({key + '_hex': value.hex() for key, value in constants.items()})\n    return arguments",
+    "solve_box": "def solve_box(arguments: dict[str, Any]) -> Any:\n    from scipy.optimize import minimize\n    objective, gradient, position, position_gradient, velocity, velocity_gradient = solver_functions(arguments)\n    return minimize(objective, arguments['z0'], method='SLSQP', jac=gradient,\n                    bounds=list(zip(arguments['lower'], arguments['upper'])),\n                    constraints=({'type': 'ineq', 'fun': position, 'jac': position_gradient},\n                                 {'type': 'ineq', 'fun': velocity, 'jac': velocity_gradient}),\n                    options={'ftol': 1e-10, 'maxiter': 100, 'disp': False})",
+    "solver_functions": "def solver_functions(arguments: dict[str, Any]) -> tuple[Callable[..., Any], ...]:\n    \"\"\"Build analytic affine callbacks from the one frozen argument snapshot.\"\"\"\n    import numpy as np\n    A, r0 = np.asarray(arguments['A']), np.asarray(arguments['r0'])\n    C, Cp, Cv = arguments['C'], arguments['Cp'], arguments['Cv']\n\n    def objective(z: Any) -> float:\n        residual = r0 + A @ z\n        return float(.5 * (residual @ residual) / C)\n\n    def gradient(z: Any) -> Any:\n        return A.T @ (r0 + A @ z) / C\n\n    def position(z: Any) -> float:\n        residual = r0[:3] + A[:3] @ z\n        return float((arguments['P0'] - residual @ residual) / Cp)\n\n    def position_gradient(z: Any) -> Any:\n        return -2 * A[:3].T @ (r0[:3] + A[:3] @ z) / Cp\n\n    def velocity(z: Any) -> float:\n        residual = r0[3:] + A[3:] @ z\n        return float((arguments['V0'] - residual @ residual) / Cv)\n\n    def velocity_gradient(z: Any) -> Any:\n        return -2 * A[3:].T @ (r0[3:] + A[3:] @ z) / Cv\n\n    return objective, gradient, position, position_gradient, velocity, velocity_gradient"
+  },
+  "schema": "ariadna-e191-source-facts-v1",
+  "scientific_evaluations": 0,
+  "scope": "Source/metadata and copied saved observations only; no raw real model/candidate evaluated or extracted.",
+  "source_capsule_sha256": "882bebc6b6785a240a7f69f6ef8bf3d807e8e62c09342676fc67f38b57a580ae",
+  "source_pins": {
+    "audit_trial.py": "a545ecef21315fdd8e42f658b8d0fc7a64a04196d8ca454e752f1879ca753406",
+    "measured.py": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+    "proposal.py": "f09f31b2e070a2a90e0ef22b02ecdcccb3fccb3d7702f68671706a8d013faa5a",
+    "trial.py": "6b918e7a8831b7c422b167b98def2094ec7f50a5139b1d9061577aa62536b6ae"
+  },
+  "source_summary_sha256": "68f64fca5f31d945ad35ade83ea9c5d1d6db4bc2be1a74cba6825be59012fdb4",
+  "spice_queries": 0,
+  "tests_run": 0
+}

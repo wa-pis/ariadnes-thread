@@ -1,5 +1,39 @@
 ## ADDED Requirements
 
+### Requirement: Generate with a position reserve without relaxing admission
+
+A prospective E19 producer SHALL aim inside the original predicted-position
+admissible region using ADR0342's fixed generation-only reserve, while preserving
+all existing final prediction, actual-progress and physical qualification gates.
+
+#### Scenario: Preserve the design-only boundary
+- **WHEN** E19.1 records the position-reserve design
+- **THEN** only authenticated source/metadata and copied saved observations are reviewed; zero scientific formula/model/candidate/gate/solver evaluations, tests, resource reads, SPICE or integrations occur; E19.2/E19.3 remain unstarted and automation PAUSED.
+
+#### Scenario: Shift generation without tuning or changing the frozen problem
+- **WHEN** a later qualified E19 producer makes its sole solve
+- **THEN** it uses the original six-variable/hybrid-model/four-input/box/objective setup and one installed SLSQP zero start with ftol1e-10/maxiter100, replacing only gp>=0 by gp-rho_solver>=0 for exact policy rho_p='0.00000001'; velocity and analytic Jacobians stay unchanged, decimal/float/hex target and exact arguments are bound, and no adaptive reserve, new seed, feasibility-restoration solve or retry occurs.
+
+#### Scenario: Refuse an unsupported generation baseline without a fallback
+- **WHEN** the finite frozen producer P0/Cp is below the positive fixed solver reserve
+- **THEN** generation stops before solving with a preserved method-scope no-proposal reason; equality remains allowed, zero must stay in the original box despite initial inequality infeasibility, and neither a smaller target nor physical/global infeasibility is inferred.
+
+#### Scenario: Keep strict final admission independent of target attainment
+- **WHEN** raw solver words have been mapped to final rounded commands
+- **THEN** unchanged Decimal60 B*actual_delta position/velocity nonincrease and old>.001 decrease plus all domain/novelty/provenance/time gates decide old readiness; the internal-Decimal60 mapped normalized position gain and reserve_met are independently checked diagnostics only, so mapped equality or target loss never claims a retained positive reserve, while a positive target flag never permits an original-gate failure.
+
+#### Scenario: Preserve the final evidence through refusal
+- **WHEN** construction or prediction was reached before a later refusal
+- **THEN** bounded available candidate/final_prediction snapshots and reserve diagnostics, raw return/arguments and first-error/missing-stage evidence survive in coherent proposal/audit/trial-v5 and diagnostics-v3/source-contract-v3 consumers; unavailable stages are not fabricated, original model-v1/history remain unchanged, and no scientific/native admission follows refusal.
+
+#### Scenario: Qualify the complete path before any later real episode
+- **WHEN** E19.2 is separately instructed
+- **THEN** connected manufactured checks and independent analytic/word/Decimal60 oracles cover interior/unsupported/equality baselines, constant-shift derivatives, target loss with old gates passing, exact worsening refusal, retained final diagnostics and all affected schema/source/role/caller/time seams; no saved-real-data solve/audit, resources, SPICE or native integration runs, and relevant Ruff/strict/document checks precede commit/push.
+
+#### Scenario: Preserve later physical execution and progress meanings
+- **WHEN** E19.3 is later explicitly authorized after qualification commit/push
+- **THEN** fresh source/input/runtime/resource/authority admission permits only the inherited60s/60s/3objectives9arcs120s180s/conditional60s pipeline once, with baseline replay/reanchored old prediction gates and actual joint policy against both baselines unchanged; reserve diagnostics never promote weighted/joint/closure/physical/M3/safety claims, all outcomes are retained, and continuation stops without retry.
+
 ### Requirement: Seek joint terminal progress without a position/velocity trade-off
 
 The next prospective command experiment SHALL preserve the frozen mission,

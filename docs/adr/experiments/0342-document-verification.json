@@ -1,0 +1,46 @@
+{
+  "automation_status": "PAUSED",
+  "base_revision": "45f124f17c6512f97ce332de7d3d27ea7024f2a1",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff_document_tools": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 30,
+  "date": "2026-12-08",
+  "document_artifact_sha256": {
+    "CURRENT_STATE.md": "781c0987b30691354ed963986a85ee13616b88ccafa6a3f19fa605f32b8417d2",
+    "docs/adr/0342-design-position-generation-reserve.md": "c64c3a6b52f6c9f32eaf10365b46cf32a42f8c0f88faceadbd585702579dab58",
+    "docs/adr/README.md": "d74517130f13e44b2a9351fcd1472614212a485032df9531f8de14f10d3727fc",
+    "docs/adr/experiments/0342-draft-review.json": "b4ef0fcd7f26a56f7deed6f7a0ac4b7a98c09dd6a4a7ee49d8ce557a20bee156",
+    "docs/adr/experiments/0342-source-facts.json": "415b7f3a87be0a023fc369b232d358dce65adc4c90b8df5a08545f31922a5e8a",
+    "openspec/ROADMAP.md": "05fbd3abaa7256b48b3e8bc2467d9f381d8e07e644457c816819508d7810e13d",
+    "openspec/changes/refine-physical-trajectory/design.md": "8070b913e194f240513041ac26620b08507762c0a0dca9d8e20eccb3a4788bed",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "13fd0f726c447516052d4beb5b9954526633e498157d16eb3bec6d56163d650e",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "a046ccc0b2509403d694a25e9e789aa31794e48e9f8fbbfe61e96898fa848704"
+  },
+  "full_application_suite_rerun": false,
+  "local_links_and_anchors_verified": 807,
+  "optimizer_calls": 0,
+  "physical_resource_reads": 0,
+  "propagations": 0,
+  "protected_tracked_files_unchanged": 1826,
+  "runtime_test_reason": "Design/documentation only; user forbids new calculations, no implementation/runtime/tests/CI/dependencies changed.",
+  "schema": "ariadna-e191-document-verification-v1",
+  "scientific_evaluations": 0,
+  "spice_queries": 0,
+  "status": "passed",
+  "tests_run": 0
+}

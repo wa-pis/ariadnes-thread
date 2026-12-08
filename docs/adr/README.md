@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0342 — Add a position reserve to command generation](0342-design-position-generation-reserve.md) — E19.1 design only: fixed inward position target, unchanged strict admission; retention diagnostic, no computations or execution.
+
 - [0341 — Diagnose the saved final-prediction refusal](0341-diagnose-saved-prediction-refusal.md) — E18.4:31 manufactured checks, one saved reconstruction and independent Fraction/Decimal60 audit PASS; only predicted position nonincrease fails (+14.45micrometres), no new solve or dynamics.
 
 - [0340 — Retain the joint-progress proposal refusal](0340-record-joint-progress-refusal.md) — E18.3 consumed once: solver success, final combined prediction gate refuses; no numerical audit/native, individual cause unobserved, automation paused.
