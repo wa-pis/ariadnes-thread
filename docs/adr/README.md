@@ -1,5 +1,7 @@
 # Architecture Decision Records (ADRs)
 
+- [0340 — Retain the joint-progress proposal refusal](0340-record-joint-progress-refusal.md) — E18.3 consumed once: solver success, final combined prediction gate refuses; no numerical audit/native, individual cause unobserved, automation paused.
+
 - [0339 — Qualify joint terminal progress on manufactured data](0339-qualify-joint-terminal-progress.md) — E18.2: v4 constrained proposal/audit/trial/caller, 170 manufactured methods; no real execution.
 
 - [0338 — Seek joint terminal progress after the measured trade-off](0338-design-joint-terminal-progress.md) — E18.1 design: same cost/physics/box, predicted block constraints and actual joint-progress gate; no calculations or execution.

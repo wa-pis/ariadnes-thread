@@ -1,12 +1,24 @@
-Current priority (2026-12-08): [ADR0339](../docs/adr/0339-qualify-joint-terminal-progress.md)
+Current priority (2026-12-08): [ADR0340](../docs/adr/0340-record-joint-progress-refusal.md)
+retains the single E18.3 attempt: one SLSQP return, status0/success=true but final
+rounded-command prediction readiness refuses. Complete model/solve/return saved;
+which of the three predicate components failed is unobserved, no reconstruction.
+Guardexit1/no timeout0.4334275840083137s, caller readback0.4562810420175083s.
+Independent saved/source/receipt review PASS; zero proposal audit/physical preflight/
+SPICE/objectives/arcs/result audit.16 manufactured administrative checks and
+Ruff/docs/history/strict verified; fixed qualified scientific sources unchanged.
+Automation enabled then PAUSED on terminal refusal; conditional pipeline consumed.
+Next user decision: minimal independent offline reconstruction of saved final gate,
+without new solver/SPICE/propagation. No infeasibility/target/accuracy/M3 claim.
+
+Historical E18.2 qualification (2026-12-08): [ADR0339](../docs/adr/0339-qualify-joint-terminal-progress.md)
 completes E18.2 manufactured qualification: v4 constrained proposal/independent audit/
 trial/caller, strict predicted-block and actual joint-progress gates, fixed fourth
 measured archive role. All 170 methods/12 groups pass once in 9.591900333995 s under 60 s;
 33-source/two-metadata pins, independent reviews/Ruff/docs/history/strict verified.
 No public code/tests/CI/dependency change or full portable/live replay; zero real
-saved-data solve/audit/SPICE/native/integration. Next E18.3 needs explicit execution
-after qualified commit/push: one conditional proposal/audit/trial/audit pipeline,
-unchanged budgets and no retries. Automation PAUSED; real feasibility/target/M3 open.
+saved-data solve/audit/SPICE/native/integration at that stage. E18.3 then required
+explicit execution after qualified commit/push: one conditional pipeline, unchanged
+budgets and no retries. Automation was PAUSED; ADR0340 above records the later attempt.
 
 Historical design priority (2026-12-08): [ADR0338](../docs/adr/0338-design-joint-terminal-progress.md)
 completes E18.1 source-only interpretation/design: summed weighted cost permitted

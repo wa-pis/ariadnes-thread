@@ -1,0 +1,100 @@
+{
+  "administrative_manufactured_checks_passed": 16,
+  "application_ci_dependencies_legacy_history_unchanged": true,
+  "automation_status": "PAUSED",
+  "base_revision": "942afab8e2a2a86b81320e4088261e5d5af6d4fd",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "finalizer_ruff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "clarification_verifier_source": "\"\"\"Clarify two historical E18.2 labels; preserve the first documentary receipt.\"\"\"\nfrom pathlib import Path\nimport hashlib\nimport json\nimport re\nimport subprocess\nfrom urllib.parse import unquote\n\nREPO = Path('/Users/agrudin/dev/my/ariadna')\nREPORT = REPO/'docs/adr/experiments/0340-document-verification.json'\n\n\ndef sha(raw: bytes) -> str:\n    return hashlib.sha256(raw).hexdigest()\n\n\ndef main() -> None:\n    previous_raw = REPORT.read_bytes()\n    previous = json.loads(previous_raw)\n    expected = previous['document_artifact_sha256']\n    replacements = {\n        'openspec/ROADMAP.md': (\n            ('Current priority (2026-12-08): [ADR0339]', 'Historical E18.2 qualification (2026-12-08): [ADR0339]'),\n            ('saved-data solve/audit/SPICE/native/integration. Next E18.3 needs explicit execution\\nafter qualified commit/push: one conditional proposal/audit/trial/audit pipeline,\\nunchanged budgets and no retries. Automation PAUSED; real feasibility/target/M3 open.',\n             'saved-data solve/audit/SPICE/native/integration at that stage. E18.3 then required\\nexplicit execution after qualified commit/push: one conditional pipeline, unchanged\\nbudgets and no retries. Automation was PAUSED; ADR0340 above records the later attempt.'),\n        ),\n        'openspec/changes/refine-physical-trajectory/design.md': (\n            ('E18.3 remains separately instructed one conditional pipeline, no current execution\\nauthority or scheduler restart; automation PAUSED. Existing gates/physics preserved.',\n             'At E18.2 completion E18.3 required a separate instruction for one conditional pipeline;\\nthere was no execution authority or scheduler restart then. Automation was PAUSED.\\nADR0340 above records the subsequent attempt; existing gates/physics are preserved.'),\n        ),\n    }\n    for name,pairs in replacements.items():\n        path = REPO/name\n        raw = path.read_bytes()\n        assert sha(raw) == expected[name]\n        text = raw.decode()\n        for before,after in pairs:\n            assert text.count(before) == 1, (name,before)\n            text = text.replace(before,after,1)\n        path.write_text(text)\n    assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip() == previous['base_revision']\n    assert subprocess.check_output(['git','branch','--show-current'],cwd=REPO,text=True).strip() == 'dev'\n    changed = set(subprocess.check_output(['git','diff','--name-only'],cwd=REPO,text=True).splitlines())\n    assert changed <= set(expected)\n    assert all(sha((REPO/name).read_bytes()) == digest for name,digest in expected.items() if name not in replacements)\n    links = 0\n    for name in expected:\n        path = REPO/name\n        if path.suffix != '.md':\n            continue\n        for target in re.findall(r'\\[[^\\]]*\\]\\(([^)]+)\\)',path.read_text()):\n            if '://' in target or target.startswith(('mailto:','data:')):\n                continue\n            part,_,anchor = target.partition('#')\n            dest = (path.parent/unquote(part)).resolve() if part else path\n            assert dest.is_file(),(name,target)\n            if anchor and dest.suffix == '.md':\n                headings = re.findall(r'^#{1,6}\\s+(.+)$',dest.read_text(),re.MULTILINE)\n                slugs = {re.sub(r'[^\\w\\- ]','',h.lower().replace('`','')).replace(' ','-') for h in headings}\n                assert unquote(anchor) in slugs,(name,target)\n            links += 1\n    assert links == previous['local_links_and_anchors_verified']\n    checks = {}\n    for name,argv in (\n        ('strict',['/opt/homebrew/bin/openspec','validate','refine-physical-trajectory','--strict']),\n        ('diff',['git','diff','--check']),\n        ('finalizer_ruff',['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff','check','--no-cache',__file__]),\n    ):\n        result = subprocess.run(argv,cwd=REPO,check=True,capture_output=True,text=True)\n        checks[name] = {'exit_code':result.returncode,'stdout':result.stdout,'stderr':result.stderr}\n    final = {**previous,'checks':{**previous['checks'],**checks},\n             'document_artifact_sha256':{name:sha((REPO/name).read_bytes()) for name in expected},\n             'preclarification_receipt_sha256':sha(previous_raw),'preclarification_receipt':previous,\n             'independent_doc_review':'ADR/current/result consistent; immediate ADR0339 roadmap/design present-tense boundaries needed historical labels. Two historical context labels clarified without scientific change.',\n             'clarification_verifier_source':Path(__file__).read_text()}\n    REPORT.write_text(json.dumps(final,indent=2,sort_keys=True)+'\\n')\n    print('Historical context clarified; original receipt preserved inside final verification. strict/diff/links and finalizer Ruff PASS.')\n\n\nif __name__ == '__main__':\n    main()\n",
+  "current_state_lines": 32,
+  "date": "2026-12-08",
+  "document_artifact_sha256": {
+    "CURRENT_STATE.md": "22a3be72ac59f96643cff7b3b123728ffc22b49dd5c0c7527f952e0983538e0c",
+    "docs/adr/0340-record-joint-progress-refusal.md": "99204b60262e58eab51e0e4751150620c1075d0098e01edeb470380d7634e87b",
+    "docs/adr/README.md": "59491db72a166e7ff43687e80c7a4d5751a5dbbcf9210b7360322c214759b234",
+    "docs/adr/experiments/0340-joint-progress-attempt-evidence.zip": "ad1e6dbc339dd305fd1f2e761cde066ecb665564cdbe5275b29fc0248d89c9d6",
+    "docs/adr/experiments/0340-joint-progress-attempt-result.json": "da14a53a745683bd98a67b8ac526566c1347ba493032c00c237e942ee36f1877",
+    "openspec/ROADMAP.md": "0bb6c428e15356bb2a3a0dbe36e883e3b35c4c897e44e1c8356e259f07cd6878",
+    "openspec/changes/refine-physical-trajectory/design.md": "c45e0d92394646a5bebc7cc7ac25780ab0e595e9b400bb33d10bb1cf8ae9ebd8",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "8ab0708df29e5fc0008c5731c63234346d6755edcc1d0a6408f1895ee1605f57"
+  },
+  "full_portable_live_suite_rerun": false,
+  "independent_doc_review": "ADR/current/result consistent; immediate ADR0339 roadmap/design present-tense boundaries needed historical labels. Two historical context labels clarified without scientific change.",
+  "local_links_and_anchors_verified": 802,
+  "manifest_members_verified": 65,
+  "preclarification_receipt": {
+    "administrative_manufactured_checks_passed": 16,
+    "application_ci_dependencies_legacy_history_unchanged": true,
+    "automation_status": "PAUSED",
+    "base_revision": "942afab8e2a2a86b81320e4088261e5d5af6d4fd",
+    "checks": {
+      "diff": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "ruff": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "All checks passed!\n"
+      },
+      "strict": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "Change 'refine-physical-trajectory' is valid\n"
+      }
+    },
+    "current_state_lines": 32,
+    "date": "2026-12-08",
+    "document_artifact_sha256": {
+      "CURRENT_STATE.md": "22a3be72ac59f96643cff7b3b123728ffc22b49dd5c0c7527f952e0983538e0c",
+      "docs/adr/0340-record-joint-progress-refusal.md": "99204b60262e58eab51e0e4751150620c1075d0098e01edeb470380d7634e87b",
+      "docs/adr/README.md": "59491db72a166e7ff43687e80c7a4d5751a5dbbcf9210b7360322c214759b234",
+      "docs/adr/experiments/0340-joint-progress-attempt-evidence.zip": "ad1e6dbc339dd305fd1f2e761cde066ecb665564cdbe5275b29fc0248d89c9d6",
+      "docs/adr/experiments/0340-joint-progress-attempt-result.json": "da14a53a745683bd98a67b8ac526566c1347ba493032c00c237e942ee36f1877",
+      "openspec/ROADMAP.md": "830fab10428a8dc9ed8640632704fdf42866f223992cdeddc4a9ef85a42bc1fb",
+      "openspec/changes/refine-physical-trajectory/design.md": "caab73c156514760be79b0b5976104b722597d7ce728598c819b1560f64241cb",
+      "openspec/changes/refine-physical-trajectory/tasks.md": "8ab0708df29e5fc0008c5731c63234346d6755edcc1d0a6408f1895ee1605f57"
+    },
+    "full_portable_live_suite_rerun": false,
+    "local_links_and_anchors_verified": 802,
+    "manifest_members_verified": 65,
+    "propagations": 0,
+    "proposal_audits": 0,
+    "protected_tracked_files_unchanged": 1819,
+    "real_saved_data_solve": true,
+    "schema": "ariadna-e183-document-verification-v1",
+    "scientific_refusal_not_qualification": true,
+    "spice_queries": 0,
+    "status": "passed"
+  },
+  "preclarification_receipt_sha256": "18bf9e46301d4050a11c34995efcc09712ad71343d7a45f063bc19e9de66d43e",
+  "propagations": 0,
+  "proposal_audits": 0,
+  "protected_tracked_files_unchanged": 1819,
+  "real_saved_data_solve": true,
+  "schema": "ariadna-e183-document-verification-v1",
+  "scientific_refusal_not_qualification": true,
+  "spice_queries": 0,
+  "status": "passed"
+}

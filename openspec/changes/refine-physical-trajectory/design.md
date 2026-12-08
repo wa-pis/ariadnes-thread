@@ -1,3 +1,20 @@
+## Joint terminal progress real attempt (2026-12-08)
+
+[ADR0340](../../../docs/adr/0340-record-joint-progress-refusal.md) consumes E18.3
+once under the user's automation/research instruction. The qualified fixed39-file
+cohort and four inputs produce one complete SLSQP return: status0/success=true,
+nit/nfev/njev10/10/10, then no-proposal at the combined final prediction gate.
+The failure path does not save candidate/prediction components; which predicate
+failed is unknown. The normalized optimizer fun is not the final actual-delta
+admission. No reconstruction or independent numerical audit is added here.
+Guardexit1/no timeout, receipt/readback/source joins and independent saved review
+agree. Later conditional phases remain unrun; zero native objectives/arcs/SPICE.
+Automation was enabled then PAUSED after the terminal outcome. One method attempt
+is consumed, not a proof of local infeasibility or target/physical/M3 acceptance.
+Next user decision is a minimal offline saved-gate reconstruction, no new solve.
+Qualified scientific sources/physics/scales/box/gates and historical evidence stay
+unchanged. Administrative process-scope repair preceded all scientific execution.
+
 ## Joint terminal progress manufactured qualification (2026-12-08)
 
 [ADR0339](../../../docs/adr/0339-qualify-joint-terminal-progress.md) completes E18.2:
@@ -10,8 +27,9 @@ All 170 manufactured methods/12 groups pass under original 60 s parent in 9.5919
 33-source/two-metadata frozen pins and independent source/repair/saved reviews agree.
 No real saved-data solve/audit/resources/SPICE/native or physical qualification.
 Public runtime/tests/CI/dependencies unchanged; full portable/live suite not rerun.
-E18.3 remains separately instructed one conditional pipeline, no current execution
-authority or scheduler restart; automation PAUSED. Existing gates/physics preserved.
+At E18.2 completion E18.3 required a separate instruction for one conditional pipeline;
+there was no execution authority or scheduler restart then. Automation was PAUSED.
+ADR0340 above records the subsequent attempt; existing gates/physics are preserved.
 
 ## Joint terminal progress after E17.15 (2026-12-08)
 

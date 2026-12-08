@@ -3,30 +3,30 @@
 Updated: 2026-12-08 (Europe/Samara). Keep under 60 lines.
 
 ## Verified stage
-[ADR0339](docs/adr/0339-qualify-joint-terminal-progress.md): E18.2 manufactured qualification.
-170 methods/12 groups PASS; final connected parent 9.591900333995 s under original 60 s.
-All 33 sources/two metadata pins frozen; independent source/repair/saved reviews pass.
-Proposal/audit/trial-v4, diagnostics-v2, contract-v2; original model-v1 unchanged.
-One SLSQP analytic two-block recipe; strict final rounded-command prediction/novelty.
-Fourth measured archive input binds old commands; parser exercised on fake archives only.
-Joint_target_progress = old improvement AND NOT trade_off against both baselines.
-First-baseline predicted blocks checked before candidate; actual tradeoff keeps final baseline/audit.
-Ruff src/tests/cohort, links/artifact/pins/history/legacy/diff/strict verified.
-Public runtime/tests/CI/dependencies unchanged; full portable/live suite not rerun.
-Zero real saved-data solve/audit/resource queries/SPICE/native/physical propagation.
+[ADR0340](docs/adr/0340-record-joint-progress-refusal.md): E18.3 consumed once, no-proposal.
+One SLSQP dispatch/return; status0/success=true, nit/nfev/njev10/10/10.
+Complete model/solve/return diagnostics; final combined prediction readiness refused.
+Which of decrease>.001/position nonincrease/velocity nonincrease failed is unknown:
+refusal packet omits final candidate/prediction; no reconstruction was run.
+Solver normalized fun is not the final rounded-command acceptance calculation.
+Guardexit1/no timeout0.4334275840083137s; caller readback0.4562810420175083s.
+Independent saved/source/receipt/pin/noncontinuation review PASS, no scientific audit.
+39 staged files and four inputs fixed; no public runtime/tests/CI/dependency change.
+Administrative process-filter false positive repaired before science;16 artificial checks.
+Zero proposal audits/physical preflights/SPICE/objectives/arcs/result audits.
+Ruff, docs/artifact/history/legacy/diff/strict verified; unchanged full suites not repeated.
 
 ## Next boundary
-E18.3 needs a later explicit execution instruction after qualified commit/push:
-one conditional producer60s/proposal-audit60s/trial3objectives9arcs120s180s/result-audit60s.
-Only admitted novel proposal can reach native; incomplete native has no complete-result audit.
-No repeat solver/candidate/audit/native or extra approval ladder within the stated grant.
-Automation ariadna-m3 PAUSED; no real execution or scheduler restart authorized now.
+Automation ariadna-m3 enabled then PAUSED on the terminal refusal, as instructed.
+No retry, new candidate, independent prediction calculation or physical run authorized now.
+Suggested user decision: reconstruct the final rounded candidate and three predicates
+from saved operands once offline, independently checking the reason for refusal.
+No new optimizer/SPICE/propagation is needed for that proposed diagnostic.
 Original physics/scales/tolerances/hybrid model/box/command chart remain fixed.
 
 ## Retained limits
-[ADR0338](docs/adr/0338-design-joint-terminal-progress.md) is the accepted design.
-[ADR0337](docs/adr/0337-measure-admitted-candidate-comparison.md) preserves weighted gain with position penalty.
-Real constrained feasibility/local-model validity/global convergence remain unproved.
-Joint progress alone will not establish target closure/physical accuracy/M3/safety.
-Pre-repair auditor schema/path findings and missing exact preimage are retained honestly.
-moon_to_mars.py and historical evidence unchanged. Basefe42489 initially clean pushed dev.
+[ADR0339](docs/adr/0339-qualify-joint-terminal-progress.md):170 methods/12 groups qualified at942afab.
+[ADR0338](docs/adr/0338-design-joint-terminal-progress.md):same-box joint-progress method.
+[ADR0337](docs/adr/0337-measure-admitted-candidate-comparison.md):old weighted gain/position penalty.
+Local/global infeasibility, model validity, target closure, physical accuracy/M3/safety unproved.
+moon_to_mars.py and historical evidence unchanged. Base942afab initially clean pushed dev.
