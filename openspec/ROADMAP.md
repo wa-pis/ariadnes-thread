@@ -4,8 +4,9 @@ comparison using qualified existing trial/result-auditor entries, unchanged
 3objective/9arc/120s/180s/audit60s and scientific gates. Exact E17.13 receipt bound
 separately; evidence PASS and actual improvement/closure are distinct outcomes.
 No calculations, payload extraction, resource/kernel reads, tests, SPICE or native
-execution here. E17.15 requires separate explicit instruction after commit/push;
-automation PAUSED, any physical availability/result/mission/M3 claim remains open.
+execution occurred in E17.14. User resumed automation on 2026-12-08 for permitted
+source/metadata/documentary preparation only; automation ACTIVE. E17.15 still needs
+a separate explicit execution instruction. Physical readiness/results/M3 remain open.
 
 Historical retained-result priority (2026-12-08): [ADR0334](../docs/adr/0334-retain-saved-proposal-admission.md)
 completes explicitly authorized E17.13 once: independent saved proposal-mode audit

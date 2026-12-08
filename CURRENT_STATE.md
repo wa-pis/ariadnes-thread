@@ -16,7 +16,9 @@ E17.15 requires a separate explicit execution instruction after design commit/pu
 Fresh resource/kernel/runtime/source/scenario/receipt/output/native admission first;
 then one trial and conditional result audit, independent saved review, stop.
 No runtime/resource availability or physical outcome is established by this design.
-Automation ariadna-m3 PAUSED; no retry or automatic physical continuation authorized.
+Automation ariadna-m3 ACTIVE for permitted source/metadata/documentary preparation.
+User resumed it on 2026-12-08; pause when an execution decision is required.
+No native execution, retry or automatic physical continuation is authorized.
 
 ## Limits and retained facts
 [ADR0334](docs/adr/0334-retain-saved-proposal-admission.md): E17.13 admitted the exact saved
