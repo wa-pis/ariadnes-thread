@@ -1,3 +1,26 @@
+## Position generation reserve real outcome (2026-12-08)
+
+[ADR0344](../../../docs/adr/0344-record-position-reserve-comparison.md) records
+the explicitly instructed sole E19.3: one ready proposal and independent proposal
+audit, one fresh-admitted nominal baseline/candidate/baseline trial and independent
+result audit PASS. All3 objectives/9 arcs complete with fixed physics/gates;
+physical7.983899332990404s/nativeguard8.158902458992088s under120/180s. Exact
+baseline replays,41/43 staged bindings and106 post identities/cleanup verified.
+Both actual misses decrease:115634569.63873115 to115633894.73990835m and
+5013.442148329756 to5013.434336075674m/s; trade_off=false. Actual weighted
+reduction469703.94085866157... versus predicted8493680.32387353035... gives
+quality_ratio0.05530040252850649<unchanged0.25. Thus improvement=false,
+joint_target_progress=false and nominal1000m/.01m/s closure=false.
+Normalized mapped position gain9.999782000485277...E-9 misses rho1E-8 under both
+saved-model and first-baseline reanchoring, so reserve_met=false; old strict
+prediction admission still passes as specified. This target flag grants no
+physical/progress override.56 manufactured administrative checks and independent
+saved/source/receipt/cleanup reviews pass; qualified science/public suites unchanged.
+Evidence correctness and actual block nonregression do not qualify local-model
+prediction quality, physical accuracy, integration convergence, M3 or safety.
+Stop with grant consumed/automation PAUSED; no retry, retuning or continuation
+is selected. Any further diagnosis/revision needs separately defined scope.
+
 ## Position generation reserve (2026-12-08)
 
 [ADR0342](../../../docs/adr/0342-design-position-generation-reserve.md) accepts

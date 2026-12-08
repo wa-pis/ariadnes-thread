@@ -1,4 +1,17 @@
-Current priority (2026-12-08): [ADR0343](../docs/adr/0343-qualify-position-generation-reserve.md)
+Current priority (2026-12-08): [ADR0344](../docs/adr/0344-record-position-reserve-comparison.md)
+retains E19.3 consumed once: ready proposal and independent proposal audit, one
+nominal3-objective/9-arc trial and independent result audit PASS. Both actual
+misses decrease, trade_off=false; quality_ratio0.05530040252850649<unchanged0.25
+makes improvement/joint_target_progress=false. Nominal closure false; remaining
+miss~115634km/5.013km/s. Mapped reserve_met=false remains diagnostic only.
+Physical7.983899332990404s/nativeguard8.158902458992088s; replay exact, all limits pass.
+Fresh staging/resources and post106 identities,56 administrative checks, independent
+saved/source/receipt/cleanup review, Ruff/docs/history/strict verified. Qualified
+science and public runtime/tests/CI/dependencies unchanged; suites not repeated.
+Grant consumed and automation PAUSED. No new method or automatic continuation;
+next saved analysis/revision needs separate scope. No physical/M3/safety claim.
+
+Historical E19.2 qualification (2026-12-08): [ADR0343](../docs/adr/0343-qualify-position-generation-reserve.md)
 completes E19.2:194 manufactured tests/14 groups PASS, one frozen full qualification
 11.596289540990256s under60s;35 sources/two metadata unchanged. Coherent v5,
 diagnostics-v3/contract-v3 and fixed rho generation-only path retain model-v1 and

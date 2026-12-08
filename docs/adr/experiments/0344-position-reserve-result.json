@@ -1,0 +1,584 @@
+{
+  "administrative_checks_passed": 56,
+  "attempted_arcs": 9,
+  "audit_decisions": {
+    "improvement": false,
+    "joint_target_progress": false,
+    "nominal_closure": false,
+    "position_worsened": false,
+    "trade_off": false,
+    "velocity_worsened": false
+  },
+  "automation_status": "PAUSED",
+  "base_revision": "ae7b95b0861504fce25d97c092e8470fab933794",
+  "completed_arcs": 9,
+  "continuous_safety_verified": false,
+  "date": "2026-12-08",
+  "evidence_archive": {
+    "bytes": 685820,
+    "members": 106,
+    "path": "docs/adr/experiments/0344-position-reserve-evidence.zip",
+    "sha256": "23ed115e983a92c4426afe39296dd28483e3d7c027502593a1a68485aa01a62a"
+  },
+  "final_prediction": {
+    "mapped_gain_p_decimal": "9.99978200048527723627001517862082616705024917081459525871915E-9",
+    "mapped_reserve_met": false,
+    "predicted_position_nonincrease": true,
+    "predicted_reduction": 8493680.323873531,
+    "predicted_reduction_decimal": "8493680.323873530354082170886284234995898767264334847223",
+    "predicted_residual": [
+      -34388.40525897673,
+      55384.00406751046,
+      95506.03770976109,
+      -219287.35719800383,
+      -386076.24243147974,
+      -232781.49523246032
+    ],
+    "predicted_velocity_nonincrease": true,
+    "ready": true,
+    "rho_p": "0.00000001"
+  },
+  "first_error": null,
+  "fixed_workbook_pins": {
+    "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "audit_trial.py": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+    "check_audit_trial.py": "d9ea9b2786f11baf5134f3c8b6129f6e519a79c4750cdd9d6954c2825f38ee7c",
+    "check_diagnostic_run.py": "30b12d5684cda44e06f4ca3d959e29523248f7644b959c7b245ff5d5330874b9",
+    "check_diagnostics_audit.py": "409aef81898021cdab43ece24272680cab66c06e101bb9c9ff07ebf46d35ae66",
+    "check_diagnostics_producer.py": "57326e04f8ddcc334b899fad1c95d0e14a641d82297652f4ae930048464a5eca",
+    "check_feasibility.py": "0cec6e56c85b3fff32646ad8e5b81129bac8ba4d03f7ad59cdb9139b60980dc6",
+    "check_feasibility_audit.py": "c6b040ecdf5af8f5ee9b9df0f6e2fe8d9531a8c2d741316c73944b205357e275",
+    "check_joint_audit.py": "aee249e7f36709d1aadf1ef2bbb60ae822bd5954cddd37f2f51e317ed21710aa",
+    "check_joint_proposal.py": "57744fc22ffd424d90a42b6f880efedc50fde13452fd228d950a24073b5cf827",
+    "check_measured.py": "5ef579fe2b97c10dcfbd3febec7c153680e95dc0374ed0534cc719ba4b1f1b2c",
+    "check_proposal.py": "077373aefbb9fc77ec4d3a8acd23a53d5949c18e58bd6734b3a6a7c24218d70c",
+    "check_reserve_audit.py": "3ce5ee209208f9daa4bf042f6d0ce204e52e70da03a0fdc90fe553b40806ec4f",
+    "check_reserve_proposal.py": "d325815069605bd2b2899eb4ee133cb6b09149cd54b7f5d725c5b5b864083074",
+    "check_trial.py": "e28d4488dc159aec42aac2e5165f6744bae4136412f9609ec7e3d63a1c29cbd2",
+    "check_trial_native.py": "a56c5b65db5fd7375b70886f2eb42e86630f711ea3e6917c8b6478806001f937",
+    "diagnostic_run.py": "29362e111f92969c0b0546fdacd5dca293318e5c44f48299c4465c7727b3e2c4",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+    "measured.py": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+    "measured.zip": "ec27c1e33d12f8eb80ab42798a980ec96aad97eaefef34109b6fa87e2dedfe68",
+    "nominal.json": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+    "prior.json": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+    "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+    "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "proposal.py": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+    "qualification_bootstrap.py": "496030f809767492a5761b5ec69f9908b755f61df7c9eb7e634ff66894da2506",
+    "qualified-contract.json": "5f80aae2688b9711e47c4ea19d01ba914017c08e7feac9aad7c4ba425ae86bb4",
+    "qualify.py": "3bdf7d12dfd301f4d4b7e28a241bd796f8ac3b760152039dc145f8c07ae1ae5b",
+    "qualify_caller.py": "9fe45da2c06e009af82677d892a46bf2988c3d420711f376d009e79ce200a566",
+    "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+    "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "sixteenth.json": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01",
+    "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+    "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "3247adf2d766996d6138438a7bc185b98dcd6758a307254a45f263d30ef761bb",
+    "trial_fixtures.py": "050c4ff3bb7e7dbcb25a612516cdd1e9a8b35a280656a9933b8f5c7e59ac6c7a",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "full_portable_live_suite_rerun": false,
+  "global_or_local_infeasibility_proved": false,
+  "independent_saved_review": {
+    "sha256": "674839a7bdd9af8c76b5c5af8bed4d38027ed732a3853c3bcf00ac95dee52d33",
+    "status": "PASS_SAVED_EVIDENCE_AND_ADMINISTRATIVE_PROVENANCE"
+  },
+  "native_internal_wall_s": 8.026131833990803,
+  "native_objectives": 3,
+  "native_stderr_bytes": 239,
+  "norms": {
+    "baseline_first": {
+      "position_m": 115634569.63873115,
+      "velocity_m_s": 5013.442148329756
+    },
+    "baseline_last": {
+      "position_m": 115634569.63873115,
+      "velocity_m_s": 5013.442148329756
+    },
+    "candidate": {
+      "position_m": 115633894.73990835,
+      "velocity_m_s": 5013.434336075674
+    }
+  },
+  "numerical_accuracy_validated": false,
+  "one_solver_dispatch": 1,
+  "optimizer_saved_fields": {
+    "fun": 0.49996791415633496,
+    "message": "Optimization terminated successfully",
+    "nfev": 10,
+    "nit": 10,
+    "njev": 10,
+    "status": 0,
+    "success": true
+  },
+  "phase_observations": {
+    "native": {
+      "completion": {
+        "completed_readback_wall_s": 8.644761292001931,
+        "eligible_to_advance": true,
+        "parent_sha256": "56cd44f5265f6c2a73c440a0c7bf02b5f575ba90f3b8554737e62f6f12fd1436",
+        "payload_sha256": "fc1309eead7d7d08ea73f3be491e43031d3551d5e2bcfd960192a2faa26a9c61",
+        "proposal_audit_sha256": "4f4fc78a082bde806203d85e982c34e3c0057c9cf26e7bebf94c78ee4d244d03"
+      },
+      "receipt": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+          "-I",
+          "-B",
+          "/private/tmp/ariadna-0344-e193/workbook/probe.py",
+          "/private/tmp/ariadna-0344-e193/workbook/episode"
+        ],
+        "exit_code": 0,
+        "external_watchdog_s": 180,
+        "first_error": null,
+        "pid": 11179,
+        "timeout": false,
+        "wall_s": 8.158902458992088
+      },
+      "tool_observation_sha256": "8dd861eb302d3d5be0cf8bde16f9601f4fd0b5f8c807ef87e9c6f18ec42cc27d"
+    },
+    "producer": {
+      "completion": {
+        "completed_readback_wall_s": 0.31709437500103377,
+        "eligible_to_advance": true,
+        "parent_sha256": "5c18a5abbb233b8955e0635dd191edb782e72b5c8e1e1665db21e554f026c5af",
+        "payload_sha256": "0aa1f016b97e839da4297210deb46ebbe91a4b9f2c729a3914e98411ede47714"
+      },
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 11115,
+        "timeout": false,
+        "wall_s": 0.2943742089846637
+      },
+      "tool_observation_sha256": "9a9d3301be7b5bd5b3bb62390714165db8926082f945d58e9bf03694d8d57ba6"
+    },
+    "proposal-audit": {
+      "completion": {
+        "completed_readback_wall_s": 0.09250620799139142,
+        "eligible_to_advance": true,
+        "parent_sha256": "4065572e705759021572502df87de99efc191b3b1559e6370c499280ebbdc8a3",
+        "payload_sha256": "4f4fc78a082bde806203d85e982c34e3c0057c9cf26e7bebf94c78ee4d244d03"
+      },
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 11127,
+        "timeout": false,
+        "wall_s": 0.07013354200171307
+      },
+      "tool_observation_sha256": "e431c44bd4660e335344c605034262d42094362f1411c8fe49f08e061af559b5"
+    },
+    "result-audit": {
+      "completion": {
+        "completed_readback_wall_s": 0.09621904202504084,
+        "eligible_to_advance": true,
+        "parent_sha256": "3a3484adb6f2b4986ea54ac9392a134b665a2dcc8851252c0b527f155f2aceac",
+        "payload_sha256": "ee111e19a661a9f081b78c5f377a79f029698ee17c30714e4aaaa0f2d29c4cdc"
+      },
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 11189,
+        "timeout": false,
+        "wall_s": 0.07461541600059718
+      },
+      "tool_observation_sha256": "fd18091ac15c7e376fa1c00b7b076d33791872939afd5014a5a25f7896e0156d"
+    }
+  },
+  "physical_accuracy_validated": false,
+  "physical_preflight": {
+    "administrative_review_sha256": "1eb3289c87ed5e636c14f7448bf51f7ded9f0617251ce8088b3aacf53016a2ba",
+    "authority_sha256": "8f3c8e9dec8f1c40070c92bc284a7aa0adc7b7dae31625a3ddece98f3210d149",
+    "base_revision": "ae7b95b0861504fce25d97c092e8470fab933794",
+    "conda_record_sha256": {
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/conda-meta/numpy-1.26.4-py312h8442bc7_0.json": "6d744345532cde670532e62b9bb7764cb4523d4e13553fac0c856ae5d6229642",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/conda-meta/scipy-1.17.1-py312h4519d97_1.json": "dfa871d30291cb51ada809623a668e1dfee292fd10057016924f1a4200fdbd23",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/conda-meta/spiceypy-8.2.0-py312hf57c059_0.json": "c5f76727768f4e5aa937585f394426c02c3d6163394960a363e75d61e2fd0ea8",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/conda-meta/tudatpy-1.0.0-py312h2196d89_3.json": "26b84d68ee96cc430a708bd90d42d574954abfa79145c6fe12aed517a4390cc9"
+    },
+    "disk_free_bytes": 54855024640,
+    "exclusive_future_paths_absent": true,
+    "first_error": null,
+    "full_cohort_sha256": {
+      "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+      "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+      "audit_trial.py": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+      "check_audit_trial.py": "d9ea9b2786f11baf5134f3c8b6129f6e519a79c4750cdd9d6954c2825f38ee7c",
+      "check_diagnostic_run.py": "30b12d5684cda44e06f4ca3d959e29523248f7644b959c7b245ff5d5330874b9",
+      "check_diagnostics_audit.py": "409aef81898021cdab43ece24272680cab66c06e101bb9c9ff07ebf46d35ae66",
+      "check_diagnostics_producer.py": "57326e04f8ddcc334b899fad1c95d0e14a641d82297652f4ae930048464a5eca",
+      "check_feasibility.py": "0cec6e56c85b3fff32646ad8e5b81129bac8ba4d03f7ad59cdb9139b60980dc6",
+      "check_feasibility_audit.py": "c6b040ecdf5af8f5ee9b9df0f6e2fe8d9531a8c2d741316c73944b205357e275",
+      "check_joint_audit.py": "aee249e7f36709d1aadf1ef2bbb60ae822bd5954cddd37f2f51e317ed21710aa",
+      "check_joint_proposal.py": "57744fc22ffd424d90a42b6f880efedc50fde13452fd228d950a24073b5cf827",
+      "check_measured.py": "5ef579fe2b97c10dcfbd3febec7c153680e95dc0374ed0534cc719ba4b1f1b2c",
+      "check_proposal.py": "077373aefbb9fc77ec4d3a8acd23a53d5949c18e58bd6734b3a6a7c24218d70c",
+      "check_reserve_audit.py": "3ce5ee209208f9daa4bf042f6d0ce204e52e70da03a0fdc90fe553b40806ec4f",
+      "check_reserve_proposal.py": "d325815069605bd2b2899eb4ee133cb6b09149cd54b7f5d725c5b5b864083074",
+      "check_trial.py": "e28d4488dc159aec42aac2e5165f6744bae4136412f9609ec7e3d63a1c29cbd2",
+      "check_trial_native.py": "a56c5b65db5fd7375b70886f2eb42e86630f711ea3e6917c8b6478806001f937",
+      "diagnostic_run.py": "29362e111f92969c0b0546fdacd5dca293318e5c44f48299c4465c7727b3e2c4",
+      "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+      "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+      "measured.py": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+      "measured.zip": "ec27c1e33d12f8eb80ab42798a980ec96aad97eaefef34109b6fa87e2dedfe68",
+      "nominal.json": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+      "prior.json": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+      "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+      "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+      "proposal-audit.json": "4f4fc78a082bde806203d85e982c34e3c0057c9cf26e7bebf94c78ee4d244d03",
+      "proposal.json": "0aa1f016b97e839da4297210deb46ebbe91a4b9f2c729a3914e98411ede47714",
+      "proposal.py": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "qualification_bootstrap.py": "496030f809767492a5761b5ec69f9908b755f61df7c9eb7e634ff66894da2506",
+      "qualified-contract.json": "5f80aae2688b9711e47c4ea19d01ba914017c08e7feac9aad7c4ba425ae86bb4",
+      "qualify.py": "3bdf7d12dfd301f4d4b7e28a241bd796f8ac3b760152039dc145f8c07ae1ae5b",
+      "qualify_caller.py": "9fe45da2c06e009af82677d892a46bf2988c3d420711f376d009e79ce200a566",
+      "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+      "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+      "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+      "sixteenth.json": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01",
+      "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+      "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+      "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+      "trial.py": "3247adf2d766996d6138438a7bc185b98dcd6758a307254a45f263d30ef761bb",
+      "trial_fixtures.py": "050c4ff3bb7e7dbcb25a612516cdd1e9a8b35a280656a9933b8f5c7e59ac6c7a",
+      "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+    },
+    "kernel_pool_and_environment_check": "unchanged first-row native admission; no extra environment build here",
+    "limits": {
+      "attempted_arcs": 9,
+      "external_watchdog_s": 180,
+      "objective_calls": 3,
+      "physical_wall_s": 120,
+      "result_audit_wall_s": 60
+    },
+    "metadata_sha256": "5cc14d1b2a34dff789eec0bb055445e8727a543110c3d702d82f3a168ea4a11e",
+    "native_dispatches": 0,
+    "native_resource_directory_getters": {
+      "gravity": "/Users/agrudin/.tudat/resource/gravity_models",
+      "spice": "/Users/agrudin/.tudat/resource/spice_kernels"
+    },
+    "pending_work": {
+      "relevant": [],
+      "unrelated_candidates": []
+    },
+    "physical_environment_builds": 0,
+    "physical_source_sha256": {
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/__init__.py": "56af2f12a1b4ea3cf1b65201c560b1dff44cb786e9e81d2735c0430b8daa0174",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_coupled_benchmark.py": "22a58d0457a5c0aeaca9ee6bc00aa50c07ec666bcdb643f2b74dd5eea0151b0f",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_coupled_benchmark_oracle.py": "0118227170ddfe2c816266a948cc618c6f665d8dfbe74fe8e59315b15a919f45",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_coupled_benchmark_run.py": "216ccd347c5a8025d24a54ffb55ab97a2267461907cb3e6ebae2a3e2b23e408d",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_coupled_bridge.py": "95b1efda14fa407a83630474b70ac633214ea114a2533220e6fb86d7f41765c6",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_import_probe.py": "ffcc586d948ea7aa05036faada10910fccf28721deadaf7a2e7d7bb00b912a61",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_import_probe_audit.py": "2ce1f87b7575ddf03a733e15a45e59dc0403fb4e06c5f47db4e30ba8443f3d82",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_native_arc_conformance.py": "f144877186bab451a13378af22cf2f0ec528afb6fd3ed81abb009c7e999b8169",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_native_arc_oracle.py": "6d039c9e0e29969c3541dc0c5dc73f7e8bd569a471931b4e347c3114ae277568",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_oem_audit.py": "a531dec0b774f29a78b02a2b65c7418bd27919bacbcf8f2893372c9b80541247",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_owner_completed_audit.py": "3213558068c7ddf0b55b215cd22aee9729878700066665c07781d2739fcd3bd0",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_owner_completed_probe.py": "64d5460c922bd4153b78e7771da2f8166b74a14251f9eb9693070de211993ac0",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_owner_endpoint_audit.py": "409c629c27efabccd96a6f0da85942b51f0a8bd79d2c943f5da09d9138f94eba",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_owner_endpoint_fixture.py": "48c33d3388d9d780312da25666fae9726c53576d46eefd285ef97d20232c5ee0",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_owner_endpoint_run.py": "ba41c64e880b369ffc83844a3185fce40f2020d4a55e671b768cfd32f96988d4",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_owner_setup_audit.py": "91f81ffa4dc37d05ed586a4871cc89a575e380cb4f577de71e128eecb53bffe3",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_owner_setup_probe.py": "1d0e1d05d66b0fbbd91fa6c943772e2b62362c94620840df9c3a9100f4e0295b",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_realized_clock_packet.py": "0937a152c1cc7d7c29975fe6613e514e9a1fbab121fbede090b7ea6eb7c8a25f",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/_realized_clock_run.py": "383debb54bedad8d8b6efb3b518d7ac11eb9956f11f140e7da7b7de36c74d59c",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/bezier_local_targeting.py": "88621f68d2efee4d4f456617dd3b169964a813fd6fc713c7143b2cda01d6bd7f",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/bounded_local_targeting.py": "f528e9668d8dfa59afab5717f8b75559a16f7967e849500fff2014d32d53faa1",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/cli.py": "435b3788835cec0a40be65ff5b1057ef49eb3975a405be7ac91f76c83fbd2c5b",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/coast_diagnostic.py": "eef6551783af3df0cefae2b039d3f5541fb1aaf452c59e67e5edbc8a25439ff5",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/ephemeris.py": "70535eb56881ffbc197903e53b675716128ea4630fb4d377bcf63b1a5d56bfea",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/errors.py": "ac5dc35b2953346e0f7b53973761b844e5a1572cfc753d5563975932e7feb5a7",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/explorer.py": "0e151f806a8467adc11f88aa86b9721330e20c140c89d7583fbdfbf74b3b81b1",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/explorer_help.py": "1ffc03c954a5e15c4f5641937b4189548fc7b2471e1d6352f34c4d86354ea5b2",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/explorer_ui.py": "14da24cdb5802ebcb3cc775a31ef0b6da1af229a6aa887e7946258095906eb0b",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/local_burn.py": "2ccc39a486bb71f0b9ae4e0c75c4453a440f76611967b278df25e7abec31bd01",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/local_targeting.py": "8c8b596800b4fd310dd5fe66e0a792147b0e46dd82cde9541440bc7973aa5cc7",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/lunar_departure.py": "7f17240c063ad72eed484e2f2d75547b701751e7da70b8f499cd7d35a7b6dffb",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/models.py": "2a6817fa0f26b1275264af1a20af798464c651ba1142114f27402ea8441123f8",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research.py": "1b85f7e91e1c0bff10c8b670a9df5ffb8968d458af1dd188bef67585574c590c",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_columns.py": "c012e3485d708dd7e593030ce3ba7e2b73d72815320d5147fe703f05d2480530",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_correction.py": "fbd502e1818f632ea9574fc2548331a3567f25e509f0df4132343a1e1cbca1b1",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_experiment.py": "4c37dc5d90c25ee45b49192b00b4d38e2ff1e1cad1fa675e70d73173fe5e859a",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_export.py": "4c4001539f4169de7e32c833ded8eb5fc9a9e22e007e86391b6a73d117470eb2",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_propagation.py": "94c315cd9d3a5b56bb404fb4a978401b10a0e75408b29ddfdb0b9f1fca95c527",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_response.py": "533e735b99cbc3ca18181b84d3808a4e6c6a990f802a094ec4960166e211cc69",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/scenario.py": "2564e84a756aabde9a3d387ebb6b2d9cbf845ff54fceff5215ff6a3d8397f16d",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/targeting_experiment.py": "4e7bd91c3e2a0afdbf172fd8313a6ef159a4316c8909653063d41dd727340e99",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/trajectory.py": "029bd5f0d10802143aa87a75827f8cce4b97a1ff36c9da7fc479ad3e6d0f0790",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/transfer.py": "92ca8779a6d2077750c4953260c26b20be3395579d72ed27bca24faa37be0cdb"
+    },
+    "preflight_native_imports_attempted": [
+      "tudatpy",
+      "tudatpy.data"
+    ],
+    "preflight_scope": "source/input/resource hashes, metadata and two native directory getters only",
+    "preparation_sha256": "b38b8332fd7ffc36c3eaea2abad75175b7ebe848a9f1dce158d1669a947504d4",
+    "propagations": 0,
+    "proposal_audit_sha256": "4f4fc78a082bde806203d85e982c34e3c0057c9cf26e7bebf94c78ee4d244d03",
+    "proposal_sha256": "0aa1f016b97e839da4297210deb46ebbe91a4b9f2c729a3914e98411ede47714",
+    "repository_input_sha256": {
+      "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0079-research-reference.json": "17f03d9557be6e439af5f1c388e1eb092f55236b3c2afc3de65006d5f639c235",
+      "/Users/agrudin/dev/my/ariadna/examples/m3_feasible_mission.toml": "2c3b2a140d6e6ea00c2173caab5c51b1c4be87a112d2dec28a40cd1e2a0a9b42"
+    },
+    "resource_sha256": {
+      "/Users/agrudin/.tudat/resource/gravity_models/Mars/jgmro120d.txt": "d13b31d46862838abe62ebab3cef8209244588abe14e4e5e481c0fb64354e980",
+      "/Users/agrudin/.tudat/resource/gravity_models/Moon/gggrx_1200l_sha.tab": "3f4652c01db58e14a4e4c67fe8225874d10120a29cbd7699f5068469ef65b21d",
+      "/Users/agrudin/.tudat/resource/spice_kernels/NOE-4-2020.bsp": "bd05fc94f3f2c873b26bfc420759bc82df306593c1ed4173716b8472b115ab9b",
+      "/Users/agrudin/.tudat/resource/spice_kernels/NOE-4-2020.tpc": "0edbcf5f8a1265f2937594f55d7fe395526d610e14445c3d77448e0df1adcf21",
+      "/Users/agrudin/.tudat/resource/spice_kernels/NOE-5-2021.bsp": "85063d326f068f4a6e5bd4f56c4c4bae330c0cea210d18d190451f33cb3add24",
+      "/Users/agrudin/.tudat/resource/spice_kernels/NOE-5-2021.tpc": "069cb44cef6809e84a618bbb3b8efde2fe42224ff0636b59808034a9c806cec6",
+      "/Users/agrudin/.tudat/resource/spice_kernels/NOE-6-2018-MAIN-v2.bsp": "ff2188d11c8cd31933e6757e81cd43e66644e218d041c72628ebf291754e7f39",
+      "/Users/agrudin/.tudat/resource/spice_kernels/NOE-6-2018-MAIN-v2.tpc": "2f3084319850f92b2fc6adaaf7846b1362c7775b56c550c9b10615fc7fedc3cc",
+      "/Users/agrudin/.tudat/resource/spice_kernels/codes_300ast_20100725.bsp": "7bb92faaadac29ec0b62aa96041a37c92ae24b9a5460de03d3fcaa2f63fe51f0",
+      "/Users/agrudin/.tudat/resource/spice_kernels/codes_300ast_20100725.tf": "15ee3b1731817774672725ccc226b249eb9ca5aa5d0a6a7805c91e5f57497f40",
+      "/Users/agrudin/.tudat/resource/spice_kernels/inpop19a_TDB_m100_p100_spice.bsp": "01f095b148ef1e5aad6f95213c188ca5b0d8a58901d19a95b0c11082b1d3a0c6",
+      "/Users/agrudin/.tudat/resource/spice_kernels/inpop19a_TDB_m100_p100_spice.tpc": "55798de268f64f43f5ccf71dae84e1d1603a99301f80251c4d74cb8f26a72eee",
+      "/Users/agrudin/.tudat/resource/spice_kernels/juice_mat_crema_4_0_20220601_20330626_v01.bsp": "79ea4e0483909305dcf40280e16b859f0c7050420517cb35a60b1b166d8edd76",
+      "/Users/agrudin/.tudat/resource/spice_kernels/naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+      "/Users/agrudin/.tudat/resource/spice_kernels/pck00010.tpc": "59468328349aa730d18bf1f8d7e86efe6e40b75dfb921908f99321b3a7a701d2"
+    },
+    "resources": [
+      {
+        "bytes": 126143,
+        "device": 16777234,
+        "inode": 25815324,
+        "mtime_ns": 1678185061000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/pck00010.tpc",
+        "sha256": "59468328349aa730d18bf1f8d7e86efe6e40b75dfb921908f99321b3a7a701d2"
+      },
+      {
+        "bytes": 18826,
+        "device": 16777234,
+        "inode": 25815323,
+        "mtime_ns": 1772743581000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/inpop19a_TDB_m100_p100_spice.tpc",
+        "sha256": "55798de268f64f43f5ccf71dae84e1d1603a99301f80251c4d74cb8f26a72eee"
+      },
+      {
+        "bytes": 369,
+        "device": 16777234,
+        "inode": 25815314,
+        "mtime_ns": 1678185060000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/NOE-4-2020.tpc",
+        "sha256": "0edbcf5f8a1265f2937594f55d7fe395526d610e14445c3d77448e0df1adcf21"
+      },
+      {
+        "bytes": 1150,
+        "device": 16777234,
+        "inode": 25815329,
+        "mtime_ns": 1678185060000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/NOE-5-2021.tpc",
+        "sha256": "069cb44cef6809e84a618bbb3b8efde2fe42224ff0636b59808034a9c806cec6"
+      },
+      {
+        "bytes": 1201,
+        "device": 16777234,
+        "inode": 25815373,
+        "mtime_ns": 1678185060000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/NOE-6-2018-MAIN-v2.tpc",
+        "sha256": "2f3084319850f92b2fc6adaaf7846b1362c7775b56c550c9b10615fc7fedc3cc"
+      },
+      {
+        "bytes": 61864960,
+        "device": 16777234,
+        "inode": 25815322,
+        "mtime_ns": 1678185060000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/codes_300ast_20100725.bsp",
+        "sha256": "7bb92faaadac29ec0b62aa96041a37c92ae24b9a5460de03d3fcaa2f63fe51f0"
+      },
+      {
+        "bytes": 25584,
+        "device": 16777234,
+        "inode": 25815369,
+        "mtime_ns": 1689345297000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/codes_300ast_20100725.tf",
+        "sha256": "15ee3b1731817774672725ccc226b249eb9ca5aa5d0a6a7805c91e5f57497f40"
+      },
+      {
+        "bytes": 22318080,
+        "device": 16777234,
+        "inode": 25815320,
+        "mtime_ns": 1678185061000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/inpop19a_TDB_m100_p100_spice.bsp",
+        "sha256": "01f095b148ef1e5aad6f95213c188ca5b0d8a58901d19a95b0c11082b1d3a0c6"
+      },
+      {
+        "bytes": 244004864,
+        "device": 16777234,
+        "inode": 25815376,
+        "mtime_ns": 1661413406000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/NOE-4-2020.bsp",
+        "sha256": "bd05fc94f3f2c873b26bfc420759bc82df306593c1ed4173716b8472b115ab9b"
+      },
+      {
+        "bytes": 455586816,
+        "device": 16777234,
+        "inode": 25815374,
+        "mtime_ns": 1661413551000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/NOE-5-2021.bsp",
+        "sha256": "85063d326f068f4a6e5bd4f56c4c4bae330c0cea210d18d190451f33cb3add24"
+      },
+      {
+        "bytes": 222214144,
+        "device": 16777234,
+        "inode": 25815326,
+        "mtime_ns": 1661413562000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/NOE-6-2018-MAIN-v2.bsp",
+        "sha256": "ff2188d11c8cd31933e6757e81cd43e66644e218d041c72628ebf291754e7f39"
+      },
+      {
+        "bytes": 2904064,
+        "device": 16777234,
+        "inode": 25815364,
+        "mtime_ns": 1678185061000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/juice_mat_crema_4_0_20220601_20330626_v01.bsp",
+        "sha256": "79ea4e0483909305dcf40280e16b859f0c7050420517cb35a60b1b166d8edd76"
+      },
+      {
+        "bytes": 5257,
+        "device": 16777234,
+        "inode": 25815361,
+        "mtime_ns": 1678185061000000000,
+        "path": "/Users/agrudin/.tudat/resource/spice_kernels/naif0012.tls",
+        "sha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b"
+      },
+      {
+        "bytes": 87913291,
+        "device": 16777234,
+        "inode": 25815413,
+        "mtime_ns": 1661515843000000000,
+        "path": "/Users/agrudin/.tudat/resource/gravity_models/Moon/gggrx_1200l_sha.tab",
+        "sha256": "3f4652c01db58e14a4e4c67fe8225874d10120a29cbd7699f5068469ef65b21d"
+      },
+      {
+        "bytes": 893027,
+        "device": 16777234,
+        "inode": 25815410,
+        "mtime_ns": 1661411504000000000,
+        "path": "/Users/agrudin/.tudat/resource/gravity_models/Mars/jgmro120d.txt",
+        "sha256": "d13b31d46862838abe62ebab3cef8209244588abe14e4e5e481c0fb64354e980"
+      }
+    ],
+    "runtime_metadata": {
+      "numpy": "1.26.4",
+      "python": "3.12.14",
+      "scipy": "1.17.1",
+      "space-nav": "0.2.0",
+      "spiceypy": "8.2.0",
+      "tudatpy": "1.0.0"
+    },
+    "schema": "ariadna-e193-physical-preflight-v1",
+    "space_nav_resolution": "/Users/agrudin/dev/my/ariadna/src/space_nav/__init__.py",
+    "spice_queries": 0,
+    "staged_sha256": {
+      "angular_fixtures.py": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+      "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+      "audit_trial.py": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+      "check_audit_trial.py": "d9ea9b2786f11baf5134f3c8b6129f6e519a79c4750cdd9d6954c2825f38ee7c",
+      "check_diagnostic_run.py": "30b12d5684cda44e06f4ca3d959e29523248f7644b959c7b245ff5d5330874b9",
+      "check_diagnostics_audit.py": "409aef81898021cdab43ece24272680cab66c06e101bb9c9ff07ebf46d35ae66",
+      "check_diagnostics_producer.py": "57326e04f8ddcc334b899fad1c95d0e14a641d82297652f4ae930048464a5eca",
+      "check_feasibility.py": "0cec6e56c85b3fff32646ad8e5b81129bac8ba4d03f7ad59cdb9139b60980dc6",
+      "check_feasibility_audit.py": "c6b040ecdf5af8f5ee9b9df0f6e2fe8d9531a8c2d741316c73944b205357e275",
+      "check_joint_audit.py": "aee249e7f36709d1aadf1ef2bbb60ae822bd5954cddd37f2f51e317ed21710aa",
+      "check_joint_proposal.py": "57744fc22ffd424d90a42b6f880efedc50fde13452fd228d950a24073b5cf827",
+      "check_measured.py": "5ef579fe2b97c10dcfbd3febec7c153680e95dc0374ed0534cc719ba4b1f1b2c",
+      "check_proposal.py": "077373aefbb9fc77ec4d3a8acd23a53d5949c18e58bd6734b3a6a7c24218d70c",
+      "check_reserve_audit.py": "3ce5ee209208f9daa4bf042f6d0ce204e52e70da03a0fdc90fe553b40806ec4f",
+      "check_reserve_proposal.py": "d325815069605bd2b2899eb4ee133cb6b09149cd54b7f5d725c5b5b864083074",
+      "check_trial.py": "e28d4488dc159aec42aac2e5165f6744bae4136412f9609ec7e3d63a1c29cbd2",
+      "check_trial_native.py": "a56c5b65db5fd7375b70886f2eb42e86630f711ea3e6917c8b6478806001f937",
+      "diagnostic_run.py": "29362e111f92969c0b0546fdacd5dca293318e5c44f48299c4465c7727b3e2c4",
+      "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+      "fixtures.py": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+      "measured.py": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+      "measured.zip": "ec27c1e33d12f8eb80ab42798a980ec96aad97eaefef34109b6fa87e2dedfe68",
+      "nominal.json": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+      "prior.json": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+      "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+      "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+      "proposal.py": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "qualification_bootstrap.py": "496030f809767492a5761b5ec69f9908b755f61df7c9eb7e634ff66894da2506",
+      "qualified-contract.json": "5f80aae2688b9711e47c4ea19d01ba914017c08e7feac9aad7c4ba425ae86bb4",
+      "qualify.py": "3bdf7d12dfd301f4d4b7e28a241bd796f8ac3b760152039dc145f8c07ae1ae5b",
+      "qualify_caller.py": "9fe45da2c06e009af82677d892a46bf2988c3d420711f376d009e79ce200a566",
+      "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+      "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+      "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+      "sixteenth.json": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01",
+      "sixteenth_fixtures.py": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+      "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+      "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+      "trial.py": "3247adf2d766996d6138438a7bc185b98dcd6758a307254a45f263d30ef761bb",
+      "trial_fixtures.py": "050c4ff3bb7e7dbcb25a612516cdd1e9a8b35a280656a9933b8f5c7e59ac6c7a",
+      "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+    },
+    "status": "admitted-to-single-native-dispatch",
+    "wall_s": 2.884262209001463
+  },
+  "physical_preflights": 1,
+  "physical_wall_s": 7.983899332990404,
+  "policy_decimal": {
+    "actual_reduction_first": "469703.940858661573781408888504668790414391110754621650",
+    "actual_reduction_last": "469703.940858661573781408888504668790414391110754621650",
+    "predicted_reduction": "8493680.323873530354082170886284234995898767264334847223",
+    "quality_margin": "-1653716.14010972101473913383306638995856030070532909015575"
+  },
+  "position_reserve": {
+    "mapped_gain_p_decimal": "9.99978200048527723627001517862082616705024917081459525871915E-9",
+    "mapped_reserve_met": false,
+    "rho_p": "0.00000001"
+  },
+  "post_observation_sha256": "4791c57a3c66599776cfbf6669df4f08bbbf9f003ca4574efb128a96de9c15b0",
+  "producer_status": "ready",
+  "proposal_audit_status": "passed-proposal-evidence-only",
+  "proposal_audits": 1,
+  "public_runtime_tests_CI_dependencies_changed": false,
+  "qualified_capsule_sha256": "b271f5f36b2f6adf1c72eb1062530e284fc56157eb4e6903a5376bebf28c11af",
+  "quality_ratio": 0.05530040252850649,
+  "quality_ratio_required_minimum": 0.25,
+  "raw_proposal_audit_sha256": "4f4fc78a082bde806203d85e982c34e3c0057c9cf26e7bebf94c78ee4d244d03",
+  "raw_proposal_sha256": "0aa1f016b97e839da4297210deb46ebbe91a4b9f2c729a3914e98411ede47714",
+  "raw_result_audit_sha256": "ee111e19a661a9f081b78c5f377a79f029698ee17c30714e4aaaa0f2d29c4cdc",
+  "raw_result_sha256": "fc1309eead7d7d08ea73f3be491e43031d3551d5e2bcfd960192a2faa26a9c61",
+  "real_saved_data_solve": true,
+  "reanchored_position_reserve": {
+    "mapped_gain_p_decimal": "9.99978200048527723627001517862082616705024917081459525871915E-9",
+    "mapped_reserve_met": false,
+    "rho_p": "0.00000001"
+  },
+  "replays": {
+    "first_vs_retained": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    },
+    "last_vs_first": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    }
+  },
+  "result_audit_status": "passed-result-evidence-only",
+  "result_audits": 1,
+  "schema": "ariadna-e193-retained-comparison-v1",
+  "scientific_closure": false,
+  "scientific_retry": false,
+  "solver_returns": 1,
+  "source_admission_review_sha256": "1eb3289c87ed5e636c14f7448bf51f7ded9f0617251ce8088b3aacf53016a2ba",
+  "spice_query_count": null,
+  "spice_query_count_reason": "Native physics used the fixed SPICE resources; individual query count not instrumented.",
+  "stage": "E19.3",
+  "status": "completed-audited-quality-gate-not-met"
+}

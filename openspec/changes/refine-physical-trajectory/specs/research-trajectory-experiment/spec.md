@@ -38,6 +38,10 @@ all existing final prediction, actual-progress and physical qualification gates.
 - **WHEN** E19.2 completes under ADR0343
 - **THEN** the complete affected 194-test/14-group manufactured suite passes under the inherited60s guards with all35 sources/two metadata unchanged, independent analytic/word/Decimal60 and source/saved evidence checks pass, unavailable/final refusal diagnostics remain truthful, and no saved-real-data evaluation, SPICE, physical integration, E19.3 or physical/M3/safety claim follows; automation remains PAUSED.
 
+#### Scenario: Preserve the single audited real E19 outcome without promoting progress
+- **WHEN** the explicitly instructed E19.3 completes once under ADR0344
+- **THEN** one ready proposal/proposal audit and one complete3-objective/9-arc nominal trial/result audit pass their unchanged budgets with exact replay/provenance/cleanup; both actual miss blocks decrease and trade_off=false, but quality_ratio0.05530040252850649<0.25 yields improvement=false, joint_target_progress=false and nominal_closure=false, while mapped reserve_met=false remains diagnostic only; retain all receipts/resources/sources and56 administrative checks, stop without retry with automation PAUSED, and claim no physical-accuracy, M3, safety or automatic next-step authority.
+
 ### Requirement: Seek joint terminal progress without a position/velocity trade-off
 
 The next prospective command experiment SHALL preserve the frozen mission,

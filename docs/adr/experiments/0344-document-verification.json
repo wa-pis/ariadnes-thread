@@ -1,0 +1,41 @@
+{
+  "automation_status": "PAUSED",
+  "base_revision": "ae7b95b0861504fce25d97c092e8470fab933794",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 33,
+  "date": "2026-12-08",
+  "document_artifact_sha256": {
+    "CURRENT_STATE.md": "74ffee581db66ccfcf157350d439adbd524eff05be9373b89a68e93371e20d60",
+    "docs/adr/0344-record-position-reserve-comparison.md": "3c1b507867276602757081a6858ad318f99b43d0831fc28c2233cf89829512ec",
+    "docs/adr/README.md": "76d0d40573bac1be2714b43478371eb121c5c93336759c6b919e7b23162cb960",
+    "docs/adr/experiments/0344-position-reserve-evidence.zip": "23ed115e983a92c4426afe39296dd28483e3d7c027502593a1a68485aa01a62a",
+    "docs/adr/experiments/0344-position-reserve-result.json": "5be62cbc0477b62ee9de10df88c25b7a8a0b2a89ac8505628818596547e23543",
+    "openspec/ROADMAP.md": "cdc5ac2955a41514c17978250cc49bc1217aa98141f1bb1afb5a5fb52547e509",
+    "openspec/changes/refine-physical-trajectory/design.md": "28870ab1fe26e13c4464befc42be58d504cab68da019b6f511e902c6f341e227",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "0ee09fa2d96c611c17b338fff5c491726fc15fb92741638935fe455080e5179e",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "3012f00787925bd5d0c9d05ec888773b152692d796611b28b1f03de11a5d0649"
+  },
+  "full_application_suite_rerun": false,
+  "local_links_and_anchors_verified": 811,
+  "manifest_members_verified": 105,
+  "protected_tracked_files_unchanged": 1834,
+  "runtime_test_reason": "Bounded experiment/documentation only; qualified scientific cohort and public runtime/tests/CI/dependencies unchanged; new administrative checks retained.",
+  "schema": "ariadna-e193-document-verification-v1",
+  "status": "passed"
+}
