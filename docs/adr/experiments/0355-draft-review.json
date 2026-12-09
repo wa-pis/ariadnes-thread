@@ -1,0 +1,65 @@
+{
+  "schema": "ariadna-0355-independent-contract-draft-review-v1",
+  "status": "PASS",
+  "findings": [],
+  "repository": "/Users/agrudin/dev/my/ariadna",
+  "base_revision": "b441e9c0dc5b0d6515da1be1fb31fc830e50e6f7",
+  "reviewed_file_sha256": {
+    "CURRENT_STATE.md": "74fec720e7e6be882575c08a8e53a4267ed53100280064988c471e352b7e00ad",
+    "docs/adr/README.md": "518c19984a9606928539b73478a5d3042fcb8c09462899c7af967902186b9798",
+    "openspec/ROADMAP.md": "dadc331dbef8c8963247d9e65f13a6ba41178aef6fe79c39b8cc0b2d03d96e1b",
+    "docs/adr/0355-design-retained-fixed-proposal-admission.md": "7412214e31167fa0e61e76b98b65e05650338a82ec7c3361ce6622fa7b47f16b",
+    "openspec/changes/refine-physical-trajectory/design.md": "85f6ab8be214084e785c63e0d234fceab6a183cdff2e5a3c3831483f854e4a6a",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "4973585259023d67f0eed743e425be98f641a501ea0a00ec31123d5ade5a2843",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "b3f85834d69d92c7ce6b19264079348fd615ecf7562bbdeeac0c9ad7eb4a5f69",
+    "docs/adr/experiments/0355-retained-admission-source-facts.json": "bfdf6c834baf23cc6ae4b56ecb033740dfe0d69cfb0059af62565e6d80253a69"
+  },
+  "scope": "Exact eight-file design-only contract review; static archived source, copied historical metadata and raw byte identities only.",
+  "static_facts_checked": {
+    "pinned_prior_capsules_match": true,
+    "historical_member_hashes_match": true,
+    "original_source_count": 28,
+    "original_source_hashes_match": true,
+    "changed_original_production_sources_in0354": [
+      "fixed_parent.py"
+    ],
+    "unchanged_original_production_sources": 27,
+    "proposal_source_map_count": 16,
+    "proposal_source_map_unchanged_across0353_0354": true,
+    "parent_excluded_from_proposal_source_map": true
+  },
+  "observations": [
+    "The distinct retained-admission record is limited to the exact pinned0353 ready child/import-failed parent case. It retains parent/tool exit1, completionfalse, exact first error and original claims/receipts/config/authority; ordinary prior_completion and native/result-audit prerequisites stay strict.",
+    "Raw original proposal/input bytes and its16-file source map remain unchanged. The new controller/config/runtime/revision/authority cohort is separate from original28-source provenance and the sole qualified0354 parent change; relocation changes paths only.",
+    "The future claim is canonical for the original capsule/proposal and independent of output directory. Authority binds the fixed location, attempted outcomes consume the audit grant, missing/inconsistent recorded claims stop, and Git/local-claim replay protection is explicitly not distributed or deletion-resistant.",
+    "Metadata preparation and the one unchanged independent proposal audit have distinct inclusive60s ceilings, with no numerical work hidden in preparation and no deadline reset for a resumed phase. Final actual exit, raw/source/admission/authority/claim identities, stdout/receipt/readback/late and cleanup remain mandatory.",
+    "E21.4 is design only. E21.5 and E21.6 remain pending and require later instruction/qualification as specified. Automation remains PAUSED, E21.3 incomplete, constructor/native/result-audit counts zero and native_authorized=false; no real grant, adapter or numerical audit is created by the design.",
+    "Six new scenarios cover the permitted case, malformed provenance, source compatibility, one-use authority, fresh-process artificial qualification and the design boundary without a generic recovery switch or scientific gate change."
+  ],
+  "implementation_constraints": [
+    "Honor the now-explicit contract-fixed canonical namespace plus original capsule/proposal identities; a new authority/config/output cannot choose a fresh replay namespace.",
+    "Keep metadata admission and subsequent numerical audit evidence separate. A later audit PASS does not promote the failed producer completion or automatically authorize any native path."
+  ],
+  "tests_executed": 0,
+  "scientific_arithmetic": 0,
+  "archived_or_scientific_helpers_imported_or_executed": false,
+  "numerical_audits_or_constructor_calls": 0,
+  "scientific_resource_reads": 0,
+  "spice_or_integration_calls": 0,
+  "repository_edits": false,
+  "limits": [
+    "Prior complete-manifest byte checks are reused by unchanged whole-capsule identities; no helper validation or numerical evaluation was rerun. Root owns final link/history/strict/document verification and commit/push. This review grants no implementation or real audit/native authority."
+  ],
+  "scoped_refresh": {
+    "previous_review_path": "/private/tmp/ariadna-0355-draft-review-initial.json",
+    "previous_review_sha256": "13d92fd9def0d3f3491a7abbade88dfe5e68e23e71baa3a08fee2f1e72720353",
+    "changed_files": [
+      "docs/adr/0355-design-retained-fixed-proposal-admission.md",
+      "openspec/changes/refine-physical-trajectory/design.md"
+    ],
+    "only_two_namespace_prose_changes_verified_by_inverse_byte_hash": true,
+    "other_six_reviewed_files_unchanged": true,
+    "historical_source_and_byte_fact_checks_reused_without_rerun": true,
+    "assessment": "Both ADR and OpenSpec now explicitly fix the canonical claim namespace across grants/output roots and forbid selecting another namespace through a new authority/config. The additions implement the previous review constraint and change no scope, budget, scientific gate, historical outcome or execution authority."
+  }
+}

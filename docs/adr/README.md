@@ -1,3 +1,5 @@
+- [0355 — Design retained fixed-proposal admission](0355-design-retained-fixed-proposal-admission.md): audit-only provenance path; original0353 failure immutable, no replay, implementation and saved audit pending.
+
 - [0354 — Fix isolated parent bootstrap](0354-fix-isolated-parent-bootstrap.md): 16 fresh-process metadata checks PASS; common bootstrap fixed, no constructor/scientific replay, E21.3 incomplete and automation paused.
 
 - [0353 — Retain fixed-step parent import failure](0353-record-fixed-step-parent-import-failure.md): E21.3 constructor consumed; child ready, parent exit1; no independent proposal audit or physics, automation paused.

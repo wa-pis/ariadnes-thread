@@ -1,3 +1,11 @@
+Current priority (2026-12-09): [ADR0355](../docs/adr/0355-design-retained-fixed-proposal-admission.md)
+completes E21.4 design only: separate audit-only admission of original0353 proposal,
+preserving parent exit1/completionfalse and consumed constructor. Exact capsule/raw/
+16 scientific source identities, fresh authority/one-use claim, unchanged auditor
+and inclusive60s specified. E21.5 artificial implementation and E21.6 explicitly
+reserved saved audit pending. E21.3 incomplete, automation PAUSED; zero new science,
+SPICE/integration or native authority. Ordinary complete-only phase checks unchanged.
+
 Current priority (2026-12-09): [ADR0354](../docs/adr/0354-fix-isolated-parent-bootstrap.md)
 completes E21.2a narrow parent bootstrap repair.16 new metadata-only checks PASS,
 inclusive4.735564833s<60; legacy cold parent fails, repaired real branch accepts

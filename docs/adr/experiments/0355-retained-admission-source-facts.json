@@ -1,0 +1,172 @@
+{
+  "automation_status": "PAUSED",
+  "base_revision": "b441e9c0dc5b0d6515da1be1fb31fc830e50e6f7",
+  "capsules": {
+    "353": {
+      "bytes": 2066821,
+      "manifest_verified": true,
+      "members": 65,
+      "path": "docs/adr/experiments/0353-fixed-step-parent-failure-evidence.zip",
+      "sha256": "0ca04bf48032efbcc8ab564914060734fdfd36a72cc6037e0531611ae613288e"
+    },
+    "354": {
+      "bytes": 4841620,
+      "manifest_verified": true,
+      "members": 1667,
+      "path": "docs/adr/experiments/0354-parent-bootstrap-evidence.zip",
+      "sha256": "6e78fcccebbeb74c198c4476423440a54abd8cac9e90ebecedd3f8813690271f"
+    }
+  },
+  "changed_production_source_0354": [
+    "fixed_parent.py"
+  ],
+  "date": "2026-12-09",
+  "historical_member_sha256": {
+    "phase-authority.json": "04a5551cda06a5bb55c53fa89989eebc4cb1f752315ea36ac626eea1df1e3e20",
+    "post-observation.json": "99dfa4d403b26d4ceda4742eaeaeccdc529931a5eedf1024e6b595e282de68ba",
+    "preparation.json": "e8ca76b622021a3d78294772c68f1187a2143c2ce1356bf82527b4f35ccd0b0f",
+    "producer-claim.json": "2ee00c5cf8f809573b141345c51e0314b26bc8b167acd62ae3ccc26951152ddd",
+    "producer-completion.json": "d789aedb85f70a8d1ab72ed42265feec49c832ac463ca94a0695dba77d779773",
+    "producer-guard/process.json": "828e863c6be58d52078f2f3c137720e447964a7d5bbff9ec37e3195ab8648a38",
+    "producer-guard/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "producer-guard/stdout.log": "9383ad10a042aac571dd71c535f16a0e25f65e69343829120b4b7f92df407343",
+    "producer-parent.json": "ed625eed71de7b54b4976219b9e53b995bbeadca09e9b5d87a47b7ad8e44ae4a",
+    "producer-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "producer-stdout.log": "bf6e30910d2ee0f2f94a8a35b32a3b60fc3f0366769ca8e24a864e5541c5376b",
+    "producer-tool-observation.json": "efc272bf83312498b496d49fa7bbc1d5ce936194042331e5f0c669f9d1116d0f",
+    "workbook/phase-inputs.json": "0d3f5afb38f382b4e4e4cea012860e17d64f189f357179f9c8cd3d1351d40634",
+    "workbook/proposal.json": "9383ad10a042aac571dd71c535f16a0e25f65e69343829120b4b7f92df407343"
+  },
+  "implementation_complete": false,
+  "integrations": 0,
+  "new_constructor_dispatches": 0,
+  "new_native_dispatches": 0,
+  "new_numerical_audit_dispatches": 0,
+  "new_scientific_evaluations": 0,
+  "ordinary_completion_remains_ineligible": true,
+  "original_guard_exit_code": 0,
+  "original_input_sha256": {
+    "capsule0344": "23ed115e983a92c4426afe39296dd28483e3d7c027502593a1a68485aa01a62a",
+    "capsule0347": "dabdaff4bb9f4cc8011f17248242ac1ebef636511151fdc5c43b06acbd9596cc",
+    "full_proposal": "0aa1f016b97e839da4297210deb46ebbe91a4b9f2c729a3914e98411ede47714",
+    "full_proposal_audit": "4f4fc78a082bde806203d85e982c34e3c0057c9cf26e7bebf94c78ee4d244d03",
+    "full_result": "fc1309eead7d7d08ea73f3be491e43031d3551d5e2bcfd960192a2faa26a9c61",
+    "full_result_audit": "ee111e19a661a9f081b78c5f377a79f029698ee17c30714e4aaaa0f2d29c4cdc",
+    "measured": "ec27c1e33d12f8eb80ab42798a980ec96aad97eaefef34109b6fa87e2dedfe68",
+    "nominal": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+    "prior": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+    "sixteenth": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01",
+    "summary0344": "5be62cbc0477b62ee9de10df88c25b7a8a0b2a89ac8505628818596547e23543",
+    "summary0347": "65fdba8bca7a7ef231b66c412a548a5ed835dbc2c27dafcbca4d0becd922b81f"
+  },
+  "original_later_dispatch_counts": {
+    "native_dispatches": 0,
+    "proposal_audit_dispatches": 0,
+    "result_audit_dispatches": 0
+  },
+  "original_outer_exit_code": 1,
+  "original_parent_eligible": false,
+  "original_parent_failure": "ModuleNotFoundError: No module named 'fixed_audit'",
+  "original_source_sha256": {
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "audit_trial.py": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixed-helper-pins.json": "cc5d1b26781677db2bd0910a78dccaeeb9df638e4f7a375a57c942d1267d8d32",
+    "fixed_admission.py": "1a8d61a5671b4a063297c840ffbb8514e3a908f45cfaa54551e391836598ead0",
+    "fixed_audit.py": "e80e834385911789a48ea6237e26ec952af416742f4e9e2f38ff6e0d231e7a69",
+    "fixed_caller.py": "b866f22c4e706344bc39e501fdc48feb171579fec1f7ec627ada8fffac4decf8",
+    "fixed_candidate.py": "6dbab5f66e34ffc76c427698a00b5c3215ea629d58f1073d7757fbcc1e8000fc",
+    "fixed_entry.py": "c772e4a8b95d562de8a61bfd15250863c5012ec971837d6205535c4e76546aa5",
+    "fixed_inputs.py": "f52620f4f034155da75c8b51616eaff080a6d89c62030f65338f635e5b58bc7b",
+    "fixed_native.py": "6e15df3edbf49893e18c5e40bb7825ab48dfd743d149488357b064d15c5d421c",
+    "fixed_parent.py": "a8721184b5f3017a4cfe27624e0c7ffc4cb4a31cf8e6476421500d7738a33b57",
+    "fixed_proposal.py": "d2a887641bffd85653d1a803a61e7d65543d536fa75b63c8868f236ba5d3a3a6",
+    "fixed_protocol_audit.py": "d0c41aa2b911ad5cea74f589838653818a3bf263e93fa23c9ba6de0cd9a8ae7c",
+    "fixed_result_audit.py": "963fc76dadd497a316416f16b1391a66c662668656358dbf4f508c52f970e86d",
+    "fixed_trial.py": "0ffdfead71c2e4159604394d4b3cb0dcd05971dbf520a0e8804eb460792f0a9f",
+    "measured.py": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+    "old_trial.py": "3247adf2d766996d6138438a7bc185b98dcd6758a307254a45f263d30ef761bb",
+    "probe.py": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+    "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "proposal.py": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+    "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+    "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+    "trial.py": "8fd9b84b239743c30114eb4e0212707bf1a00429b2b87b56c420067e142f0e74",
+    "watch.py": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b"
+  },
+  "original_stdout_equals_proposal": true,
+  "proposal_metadata": {
+    "construction_attempts": 1,
+    "first_error": null,
+    "method": "exact-half-chart-v1",
+    "native_authorized": false,
+    "optimizer_calls": 0,
+    "schema": "ariadna-fixed-step-proposal-v1",
+    "status": "ready"
+  },
+  "proposal_scientifically_admitted": false,
+  "real_audit_authorized": false,
+  "schema": "ariadna-retained-fixed-proposal-design-facts-v1",
+  "scope": "byte identities, copied historical metadata and static source locations only",
+  "source_locations_in_0353_capsule": {
+    "fixed_caller.py": {
+      "advances": [
+        414,
+        471
+      ],
+      "ready": [
+        94,
+        125
+      ]
+    },
+    "fixed_entry.py": {
+      "execute": [
+        219,
+        454
+      ]
+    },
+    "fixed_parent.py": {
+      "prior_completion": [
+        183,
+        275
+      ],
+      "run_phase": [
+        287,
+        527
+      ]
+    },
+    "fixed_protocol_audit.py": {
+      "audit_proposal": [
+        274,
+        331
+      ],
+      "source_bindings": [
+        74,
+        91
+      ]
+    }
+  },
+  "spice_queries": 0,
+  "timezone": "Europe/Samara",
+  "unchanged_proposal_source_sha256": {
+    "angular_reference.py": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+    "audit_trial.py": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+    "directional_reference.py": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+    "fixed-helper-pins.json": "cc5d1b26781677db2bd0910a78dccaeeb9df638e4f7a375a57c942d1267d8d32",
+    "fixed_audit.py": "e80e834385911789a48ea6237e26ec952af416742f4e9e2f38ff6e0d231e7a69",
+    "fixed_candidate.py": "6dbab5f66e34ffc76c427698a00b5c3215ea629d58f1073d7757fbcc1e8000fc",
+    "fixed_inputs.py": "f52620f4f034155da75c8b51616eaff080a6d89c62030f65338f635e5b58bc7b",
+    "fixed_proposal.py": "d2a887641bffd85653d1a803a61e7d65543d536fa75b63c8868f236ba5d3a3a6",
+    "fixed_protocol_audit.py": "d0c41aa2b911ad5cea74f589838653818a3bf263e93fa23c9ba6de0cd9a8ae7c",
+    "measured.py": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+    "profile_reference.py": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+    "proposal.py": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+    "retained-provenance.json": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+    "retained_audit.py": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+    "sixteenth_reference.py": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+    "support_explore.py": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88"
+  }
+}

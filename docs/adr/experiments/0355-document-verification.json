@@ -1,0 +1,110 @@
+{
+  "base_revision": "b441e9c0dc5b0d6515da1be1fb31fc830e50e6f7",
+  "constructor_dispatches": 0,
+  "date": "2026-12-09",
+  "full_E21_3_complete": false,
+  "implementation_complete": false,
+  "independent_document_review": {
+    "base_revision": "b441e9c0dc5b0d6515da1be1fb31fc830e50e6f7",
+    "checks": {
+      "capsules": {
+        "353": {
+          "bytes": 2066821,
+          "closed_manifest_verified": true,
+          "members": 65,
+          "path": "docs/adr/experiments/0353-fixed-step-parent-failure-evidence.zip",
+          "sha256": "0ca04bf48032efbcc8ab564914060734fdfd36a72cc6037e0531611ae613288e"
+        },
+        "354": {
+          "bytes": 4841620,
+          "closed_manifest_verified": true,
+          "members": 1667,
+          "path": "docs/adr/experiments/0354-parent-bootstrap-evidence.zip",
+          "sha256": "6e78fcccebbeb74c198c4476423440a54abd8cac9e90ebecedd3f8813690271f"
+        }
+      },
+      "changed_production_sources_0354": [
+        "fixed_parent.py"
+      ],
+      "diff_check": "PASS",
+      "existing_local_links_and_anchors_checked": 850,
+      "historical_member_bindings": 14,
+      "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+      "original_input_bindings": 12,
+      "original_production_sources": 28,
+      "protected_history_unchanged": true,
+      "scientific_and_execution_boundaries_consistent": true,
+      "static_function_locations_verified": true,
+      "tasks": "E21.4 design complete; E21.5 and E21.6 pending; E21.3 incomplete",
+      "unchanged_proposal_sources": 16
+    },
+    "findings": [],
+    "helper_imports_executed": false,
+    "ordered_completion_preconditions": {
+      "currently_missing_links": [
+        {
+          "from": "docs/adr/0355-design-retained-fixed-proposal-admission.md",
+          "target": "docs/adr/experiments/0355-document-verification.json"
+        }
+      ],
+      "review_and_verification_artifacts": [
+        "docs/adr/experiments/0355-document-verification.json",
+        "docs/adr/experiments/0355-draft-review.json"
+      ],
+      "root_strict_validation": "not rerun by reviewer; root owns final validation and retention"
+    },
+    "reviewed_file_sha256": {
+      "CURRENT_STATE.md": "74fec720e7e6be882575c08a8e53a4267ed53100280064988c471e352b7e00ad",
+      "docs/adr/0355-design-retained-fixed-proposal-admission.md": "7412214e31167fa0e61e76b98b65e05650338a82ec7c3361ce6622fa7b47f16b",
+      "docs/adr/README.md": "518c19984a9606928539b73478a5d3042fcb8c09462899c7af967902186b9798",
+      "docs/adr/experiments/0355-retained-admission-source-facts.json": "bfdf6c834baf23cc6ae4b56ecb033740dfe0d69cfb0059af62565e6d80253a69",
+      "openspec/ROADMAP.md": "dadc331dbef8c8963247d9e65f13a6ba41178aef6fe79c39b8cc0b2d03d96e1b",
+      "openspec/changes/refine-physical-trajectory/design.md": "85f6ab8be214084e785c63e0d234fceab6a183cdff2e5a3c3831483f854e4a6a",
+      "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "b3f85834d69d92c7ce6b19264079348fd615ecf7562bbdeeac0c9ad7eb4a5f69",
+      "openspec/changes/refine-physical-trajectory/tasks.md": "4973585259023d67f0eed743e425be98f641a501ea0a00ec31123d5ade5a2843"
+    },
+    "schema": "ariadna-retained-admission-design-document-review-v1",
+    "scientific_work_executed": false,
+    "scope": "Read-only documentation, closed capsule manifests, copied metadata, static AST locations and local links; no helper imports or numerical evaluation.",
+    "status": "PASS",
+    "strict_validation_executed": false,
+    "tests_executed": false
+  },
+  "independent_draft_review_sha256": "c1b525c0a8a1706149129c24738bf8e08917aa8e8d4e8945c30d3641e17abf4b",
+  "independent_review_source_sha256": "cdd8613a29eef639c2df6237ad80438d8a208925371ad59cc6ceddc479f56bd3",
+  "integrations": 0,
+  "native_authorized": false,
+  "note": "Independent reviewer reported the then-pending verification link; root resolves it by retaining this new artifact. No historical evidence is overwritten.",
+  "numerical_audit_dispatches": 0,
+  "real_audit_authorized": false,
+  "root_final_checks": {
+    "automation_status": "PAUSED",
+    "current_state_lines": 33,
+    "expected_verification_link_resolved_on_retention": true,
+    "git_diff_check": "passed",
+    "legacy_identity": "unchanged",
+    "protected_tracked_files_unchanged": 1885,
+    "single_active_change": true,
+    "strict_command": "openspec validate refine-physical-trajectory --strict",
+    "strict_exit_code": 0,
+    "strict_output": "Change 'refine-physical-trajectory' is valid\n",
+    "writer_Ruff": "passed"
+  },
+  "runtime_tests_rerun": false,
+  "schema": "ariadna-retained-admission-design-document-verification-v1",
+  "scientific_calculations": 0,
+  "source_artifact_sha256": {
+    "CURRENT_STATE.md": "74fec720e7e6be882575c08a8e53a4267ed53100280064988c471e352b7e00ad",
+    "docs/adr/0355-design-retained-fixed-proposal-admission.md": "7412214e31167fa0e61e76b98b65e05650338a82ec7c3361ce6622fa7b47f16b",
+    "docs/adr/README.md": "518c19984a9606928539b73478a5d3042fcb8c09462899c7af967902186b9798",
+    "docs/adr/experiments/0355-draft-review.json": "c1b525c0a8a1706149129c24738bf8e08917aa8e8d4e8945c30d3641e17abf4b",
+    "docs/adr/experiments/0355-retained-admission-source-facts.json": "bfdf6c834baf23cc6ae4b56ecb033740dfe0d69cfb0059af62565e6d80253a69",
+    "openspec/ROADMAP.md": "dadc331dbef8c8963247d9e65f13a6ba41178aef6fe79c39b8cc0b2d03d96e1b",
+    "openspec/changes/refine-physical-trajectory/design.md": "85f6ab8be214084e785c63e0d234fceab6a183cdff2e5a3c3831483f854e4a6a",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "b3f85834d69d92c7ce6b19264079348fd615ecf7562bbdeeac0c9ad7eb4a5f69",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "4973585259023d67f0eed743e425be98f641a501ea0a00ec31123d5ade5a2843"
+  },
+  "spice_queries": 0,
+  "stage": "E21.4 design only",
+  "status": "passed"
+}

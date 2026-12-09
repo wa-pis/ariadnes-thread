@@ -1,3 +1,45 @@
+## Retained fixed-proposal audit admission (2026-12-09)
+
+[ADR0355](../../../docs/adr/0355-design-retained-fixed-proposal-admission.md) designs
+one narrow audit-only adapter for the original0353 proposal9383ad10...407343.
+The original constructor is consumed. Parent/tool exit1, exact fixed_audit import
+error and completionfalse remain immutable; ordinary prior_completion still rejects.
+Do not add a skip flag, fabricate success, rerun construction or edit the proposal.
+
+Authenticate the pinned0353 capsule/closed manifest/summary, all historical source,
+input/config/authority/claim/receipt/log/completion/tool/post-observation joins,
+successful timely child guard/raw==stdout/cleanup/no-late evidence and zero later
+dispatches. Only the exact documented failure is eligible for a separately typed
+metadata admission; missing/mutated/unknown/late/scientific failures refuse. Pin the
+original16-file scientific source map exactly;0354 changed only the parent among28.
+New adapter/source/config/runtime/revision bindings are distinct historical/current
+cohorts. Relocation changes paths only, never raw bytes or original config.
+
+The new retained-admission-v1 record binds those proofs and a future explicit
+audit-only authority/canonical authority-side claim/exclusive output. It records
+eligible_for_independent_proposal_audit=true, producer_completion_eligible=false,
+proposal_scientifically_admitted=false and native_authorized=false. It cannot satisfy
+ordinary producer/native/result-audit completion. Preserve the historical failure
+even after later audit PASS. No real execution authority is issued by this design.
+
+After separately instructed artificial qualification and commit/push, E21.6 requires
+explicit instruction and fresh clean qualified authority: one proposal audit, zero
+constructor/native/result-audit. Atomically claim once before dispatch at a bound
+canonical authority-side location keyed original capsule/proposal, independent of
+output directory; its namespace is contract-fixed across grants, never selectable
+by new authority/config. Retain/check claim plus Git history, refuse missing/inconsistent
+previous evidence, and consume on any attempted outcome. This local replay guard is
+not a distributed/deletion-resistant ledger. Never write into immutable0353 evidence.
+
+Reuse unchanged fixed_entry proposal-audit/run_saved and independent protocol auditor
+with the same eight scientific/four supporting raw inputs; bootstrap explicitly in
+a fresh pinned isolated process. Preparation<60s and audit inclusive<60s include final
+readback/cleanup, with original source/raw/receipt/stdout/timely-exit/late-veto checks.
+No numerical admission work is smuggled into metadata preparation. Preserve every
+outcome and pause. No native preflight/resources/SPICE/propagation or alternate
+native path, gate/physics/command change or mission claim. E21.3 remains incomplete.
+E21.4 is design only; E21.5 artificial implementation and E21.6 saved audit pending.
+
 ## Isolated parent bootstrap repair (2026-12-09)
 
 [ADR0354](../../../docs/adr/0354-fix-isolated-parent-bootstrap.md) repairs only

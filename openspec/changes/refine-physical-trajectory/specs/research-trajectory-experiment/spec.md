@@ -6,6 +6,36 @@ E21 SHALL test the usefulness of one deterministic alpha=1/2 chart midpoint of
 the authenticated E19.3 displacement, with truthful optimizer-free provenance,
 unchanged nominal physics and strict admission, and independently audited results.
 
+#### Scenario: Admit only the pinned retained constructor evidence to an audit-only path
+
+- **WHEN** a later qualified adapter receives the original0353 capsule/closed manifest/summary, raw proposal9383ad10...407343, exact source/input/config/authority/claim/receipt/stdout/tool/completion proofs and sealed evidence of zero later dispatches
+- **THEN** only the documented parent fixed_audit import failure with successful timely child guard, parent/tool exit1, completionfalse, unchanged bytes, cleanup and no late veto can produce a separate retained-admission-v1 record with eligible_for_independent_proposal_audit=true, producer_completion_eligible=false, proposal_scientifically_admitted=false and native_authorized=false; ordinary phase completion checks still reject that failed producer, with no constructor replay or receipt rewrite.
+
+#### Scenario: Refuse incomplete or altered retained provenance without scientific work
+
+- **WHEN** the retained capsule/member cohort, original failure class, raw/stdout/receipt/source/input/config/authority joins, prior-phase inventory or post-readback identities are missing, extra, inconsistent, late or changed
+- **THEN** metadata admission retains the first error and launches zero numerical auditors or native work; fresh output-path absence alone never establishes unused phase authority, and neither ready metadata nor the0354 bootstrap repair constitutes independent scientific admission.
+
+#### Scenario: Bind current audit control without rewriting historical source identity
+
+- **WHEN** the future adapter stages a path-relocated copy for the retained audit
+- **THEN** the exact16-file scientific source map in the original proposal remains unchanged and equal to0353/0354 helpers, original28-source provenance and the sole qualified parent change are explicit, new controller/config/runtime/revision bindings are separate, original config/authority remain historical only, and the unchanged independent auditor and guard receive exact original raw inputs and proposal bytes.
+
+#### Scenario: Consume one audit-only grant without advancing to physical work
+
+- **WHEN** E21.5 artificial qualification is committed/pushed and E21.6 is later explicitly instructed with fresh clean qualified authority binding original capsule/proposal, current sources/runtime/config, canonical authority-side claim and exclusive output
+- **THEN** at most one independent proposal audit is claimed before launch, regardless of relocated output directories; preparation and audit each remain inclusive<60s with final actual outer exit/receipt/stdout/readback/source/raw/late/cleanup checks, every attempted outcome consumes the grant and is retained before pausing, native_authorized staysfalse and constructor/native/result-audit dispatch counts remainzero, with no E21.3 completion or physical/M3 claim.
+
+#### Scenario: Qualify retained admission artificially before any saved audit
+
+- **WHEN** E21.5 is separately instructed
+- **THEN** the complete affected fresh-process artificial metadata cohort checks the exact allowed case, preserved failure and ordinary rejection, corrupt/missing/extra members, boolean/forged counts, wrong errors/identities/authority/aliases, relocated or consumed claims, post-readback mutation, failed/partial/late responses and receipt/stdout/cleanup faults under the original limits with zero scientific/resource/SPICE/integration calls; no unchanged successful mathematical cohort or saved-real-data audit is replayed, and E21.6 remains unstarted.
+
+#### Scenario: Preserve the retained-admission design boundary
+
+- **WHEN** E21.4 records ADR0355
+- **THEN** only source/byte/copy-metadata facts and the audit-only contract are checked with links/history/legacy/diff/strict validation, no constructor, numerical audit/test/scientific calculation/SPICE/integration runs, E21.5/E21.6 remain pending, E21.3 remains incomplete and automation stays PAUSED.
+
 #### Scenario: Qualify the common bootstrap in a fresh real-mode parent with artificial metadata
 
 - **WHEN** the fixed parent is tested in fresh pinned isolated processes with no dependency preloads or workbook search path, fabricated authority/input hashes and an opaque unchanged-guarded child response replacing scientific work
