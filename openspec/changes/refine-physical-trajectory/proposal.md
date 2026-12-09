@@ -1,3 +1,11 @@
+[ADR0347](../../../docs/adr/0347-record-saved-model-discrepancy.md) completes
+E20.3 once: independent exact/Decimal60 diagnostic PASS, velocity overprediction
+with opposite position contribution; no unique physical/numerical cause or
+mission progress/closure. User grant consumed, automation PAUSED. No new search,
+model/profile/radius/rho/threshold adoption or retry follows this saved result.
+
+### Historical E20.2 qualification and grant
+
 [ADR0346](../../../docs/adr/0346-qualify-saved-model-discrepancy.md) qualifies E20.2 on manufactured inputs. The user2026-12-09 authorizes continuation through one conditional E20.3 after qualified commit/push; automation ACTIVE every5min, foreground owner, stop/pause at its result/refusal/inconsistency or required decision. All original physics/gates and no-new-search boundaries remain.
 
 ### Historical E20.1 proposal

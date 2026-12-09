@@ -1,3 +1,5 @@
+- [0347 — Localize the saved prediction gap](0347-record-saved-model-discrepancy.md): E20.3 once; independent exact/Decimal60 audit PASS, velocity overprediction and opposite position gap; strict progress/closure false, automation paused.
+
 - [0346 — Qualify saved model discrepancy](0346-qualify-saved-model-discrepancy.md): E20.2;83 manufactured methods/5 groups PASS, exact rational/independent Decimal60; conditional E20.3 authorized next.
 
 - [0345 — Diagnose the saved prediction discrepancy](0345-design-saved-model-discrepancy.md): E20.1 design only; exact saved H16 anchor permits two-leg model-gap localization before another command, unchanged strict gates; no calculations.

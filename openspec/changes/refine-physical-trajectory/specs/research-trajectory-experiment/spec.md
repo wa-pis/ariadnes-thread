@@ -36,6 +36,10 @@ localization from physical causal attribution.
 - **WHEN** user2026-12-09 requests continuation and automation and E20.2 qualifies under ADR0346
 - **THEN** the complete affected manufactured suite and source/guard/receipt/word/unit evidence pass before commit/push; five-minute automation may continue once into conditional E20.3 with foreground ownership, all fixed inputs/gates/60s budgets unchanged, then pauses on that outcome/refusal/inconsistency or required user decision without retry or new search.
 
+#### Scenario: Preserve the independently verified saved outcome without causal overclaim
+- **WHEN** E20.3 completes once under ADR0347
+- **THEN** exact signed rational identities and separate original Decimal60 parity pass, the positive velocity gap and negative position gap remain signed with both-leg defects and explicit interaction, all old decisions stay unchanged,18 post identities and both absent groups/raw/receipt/readback/late-veto/independent-saved-review evidence are retained, automation is PAUSED, and no unique derivative/force cause, new search/model/profile or physical/target/M3/safety proof is claimed.
+
 ### Requirement: Generate with a position reserve without relaxing admission
 
 A prospective E19 producer SHALL aim inside the original predicted-position

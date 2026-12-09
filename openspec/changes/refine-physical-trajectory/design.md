@@ -1,3 +1,16 @@
+## Saved two-leg diagnostic outcome (2026-12-09)
+
+[ADR0347](../../../docs/adr/0347-record-saved-model-discrepancy.md) completes one
+E20.3 worksheet and conditional independent audit, exact rational identities and
+separate original Decimal60 parity PASS. Velocity cost gap is positive; position
+gap is negative, partially offsetting it. Both saved legs have nonzero defects;
+remaining-five-plus-interactions is not an individual derivative/force diagnosis.
+Old ratio0.05530040252850649 and strict false improvement/joint/closure persist.
+No SPICE/native/resources/integration/new model/command/search or weakened gates.
+Returned/stored receipts/readback/late veto/cleanup/source pins and independent
+saved review pass. Automation PAUSED after outcome; future corrective design
+requires its own scope, no automatic radius/profile/B/rho or retry.
+
 ## Saved two-leg model discrepancy (2026-12-09)
 
 [ADR0345](../../../docs/adr/0345-design-saved-model-discrepancy.md) accepts E20.1

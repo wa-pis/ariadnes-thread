@@ -1,0 +1,182 @@
+{
+  "administrative_manufactured_methods": 4,
+  "audit_calls": 1,
+  "audit_sha256": "25097f6fe17e58a0936517ff31a0b8f5c2c13be9a599e4bc6f96daa72a5fba90",
+  "automation_status": "PAUSED",
+  "base_revision": "d9712d1c84532d7c061db97f1832462d4de4af4b",
+  "continuous_safety_verified": false,
+  "date": "2026-12-09",
+  "display_note": "Conversions of independently audited exact rational outputs only; no new gates/norms/model/experiment. Exact capsule records remain authoritative.",
+  "e_si_display": [
+    -374.8352615478002,
+    271.53714957494435,
+    -1108.8730911786047,
+    0.02253713102585382,
+    -0.2858145844269319,
+    0.10477320063226853
+  ],
+  "evidence_archive": {
+    "bytes": 758230,
+    "members": 49,
+    "path": "docs/adr/experiments/0347-model-discrepancy-evidence.zip",
+    "sha256": "dabdaff4bb9f4cc8011f17248242ac1ebef636511151fdc5c43b06acbd9596cc"
+  },
+  "gate_parity": {
+    "decisions": {
+      "improvement": false,
+      "joint_target_progress": false,
+      "nominal_closure": false,
+      "position_worsened": false,
+      "trade_off": false,
+      "velocity_worsened": false
+    },
+    "policy_decimal": {
+      "actual_reduction_first": "469703.940858661573781408888504668790414391110754621650",
+      "actual_reduction_last": "469703.940858661573781408888504668790414391110754621650",
+      "predicted_reduction": "8493680.323873530354082170886284234995898767264334847223",
+      "quality_margin": "-1653716.14010972101473913383306638995856030070532909015575"
+    },
+    "prediction_flags": {
+      "predicted_position_nonincrease": true,
+      "predicted_velocity_nonincrease": true
+    },
+    "quality_ratio": 0.05530040252850649,
+    "reserve": {
+      "mapped_gain_p_decimal": "9.99978200048527723627001517862082616705024917081459525871915E-9",
+      "mapped_reserve_met": false,
+      "rho_p": "0.00000001"
+    }
+  },
+  "independent_saved_review": "passed-saved-evidence-review-only",
+  "input_sha256": {
+    "capsule": "23ed115e983a92c4426afe39296dd28483e3d7c027502593a1a68485aa01a62a",
+    "proposal": "0aa1f016b97e839da4297210deb46ebbe91a4b9f2c729a3914e98411ede47714",
+    "proposal_audit": "4f4fc78a082bde806203d85e982c34e3c0057c9cf26e7bebf94c78ee4d244d03",
+    "result": "fc1309eead7d7d08ea73f3be491e43031d3551d5e2bcfd960192a2faa26a9c61",
+    "result_audit": "ee111e19a661a9f081b78c5f377a79f029698ee17c30714e4aaaa0f2d29c4cdc",
+    "sixteenth": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01",
+    "summary": "5be62cbc0477b62ee9de10df88c25b7a8a0b2a89ac8505628818596547e23543"
+  },
+  "native_arcs": 0,
+  "native_authorized": false,
+  "native_objectives": 0,
+  "new_scientific_suite_rerun": false,
+  "phases": {
+    "audit": {
+      "eligible_to_advance": true,
+      "first_error": null,
+      "payload_sha256": "25097f6fe17e58a0936517ff31a0b8f5c2c13be9a599e4bc6f96daa72a5fba90",
+      "process_group_absent": true,
+      "readback_wall_s": 0.07866629201453179,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 25041,
+        "timeout": false,
+        "wall_s": 0.07590166700538248
+      },
+      "returned_stored_receipt_match": true,
+      "total_caller_wall_s": 0.13768908398924395
+    },
+    "worksheet": {
+      "eligible_to_advance": true,
+      "first_error": null,
+      "payload_sha256": "9eeb080ca0afdfdb0341e391c98d722887fca0a84163c1d8c1776b6ad7f708da",
+      "process_group_absent": true,
+      "readback_wall_s": 0.07575487496796995,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 25027,
+        "timeout": false,
+        "wall_s": 0.07267374999355525
+      },
+      "returned_stored_receipt_match": true,
+      "total_caller_wall_s": 0.13634712499333546
+    }
+  },
+  "physical_accuracy_validated": false,
+  "physical_resource_reads": 0,
+  "propagations": 0,
+  "report_sha256": "9eeb080ca0afdfdb0341e391c98d722887fca0a84163c1d8c1776b6ad7f708da",
+  "retry_authorized": false,
+  "schema": "ariadna-e203-retained-result-v1",
+  "scientific_closure": false,
+  "scientific_qualification_methods_reused_by_identity": 83,
+  "signed_cost_displays": {
+    "position": {
+      "actual_reduction": 78041.4071797327,
+      "direct_gap": -77974.55186872935,
+      "expanded_gap": -77974.55186872935,
+      "gap": -77974.55186872935,
+      "linear_error": -77975.27378544396,
+      "predicted_reduction": 66.85531100336442,
+      "quadratic_error": 0.7219167146194437
+    },
+    "total": {
+      "actual_reduction": 469703.94085866155,
+      "direct_gap": 8023976.383014869,
+      "expanded_gap": 8023976.383014869,
+      "gap": 8023976.383014869,
+      "linear_error": 8023509.78448557,
+      "predicted_reduction": 8493680.323873531,
+      "quadratic_error": 466.59852929834886
+    },
+    "velocity": {
+      "actual_reduction": 391662.53367892886,
+      "direct_gap": 8101950.934883598,
+      "expanded_gap": 8101950.934883598,
+      "gap": 8101950.934883598,
+      "linear_error": 8101485.058271014,
+      "predicted_reduction": 8493613.468562527,
+      "quadratic_error": 465.8766125837294
+    }
+  },
+  "signed_five_term_displays": {
+    "position": {
+      "anchor_square": 0.021634276716166044,
+      "interaction": 0.20194865367681755,
+      "model_anchor": -13229.89956331404,
+      "model_other": -64745.374222129925,
+      "other_square": 0.49833378422646013
+    },
+    "total": {
+      "anchor_square": 7.353294310707152,
+      "interaction": 101.76273169110553,
+      "model_anchor": 1064658.6583552342,
+      "model_other": 6958851.126130336,
+      "other_square": 357.48250329653615
+    },
+    "velocity": {
+      "anchor_square": 7.331660033990985,
+      "interaction": 101.5607830374287,
+      "model_anchor": 1077888.5579185484,
+      "model_other": 7023596.5003524665,
+      "other_square": 356.9841695123097
+    }
+  },
+  "source_sha256": {
+    "auditor.py": "de5e72961567dbe1252068f75603dd6268c479f7cac6370a93a163ce8b330a15",
+    "inputs.py": "2418b4de0397fe6e8633a18bd3b20b341408497d59bda9d5bbefa4efdd136c4a",
+    "worksheet.py": "c717ef33838b6368958cefa4e220f02e5bf188ff0e4fa0754bbebb11bc95416e"
+  },
+  "spice_calls": 0,
+  "stage": "E20.3",
+  "status": "passed-diagnostic-evidence-only",
+  "unique_derivative_or_physical_cause_identified": false,
+  "units": {
+    "cost": "dimensionless weighted squared residual / 2",
+    "e_si": [
+      "m",
+      "m",
+      "m",
+      "m/s",
+      "m/s",
+      "m/s"
+    ],
+    "vectors_scaled": "dimensionless weighted residual"
+  },
+  "worksheet_calls": 1
+}

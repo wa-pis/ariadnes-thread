@@ -1,4 +1,16 @@
-Current priority (2026-12-09): [ADR0346](../docs/adr/0346-qualify-saved-model-discrepancy.md)
+Current priority (2026-12-09): [ADR0347](../docs/adr/0347-record-saved-model-discrepancy.md)
+completes E20.3 once: worksheet and independent exact/Decimal60 audit PASS.
+Saved velocity improvement is overpredicted; position improves more than predicted.
+Both observed legs have model defects; exact signed block/cross-term identities close.
+Old ratio0.05530040252850649<.25, improvement/joint/closure=false persist.
+No unique derivative/physical cause; no native/SPICE/resources/propagation/new command.
+18 post identities, receipts/readback/late-veto/cleanup and saved review verified.
+Automation PAUSED at the required outcome boundary; E20 grant consumed, no retry.
+Next scientific choice: scope a bounded model-fidelity/smaller-step design, retaining
+all gates, before adopting a new radius/model/profile or running a new candidate.
+No feasible-command, physical accuracy, M3 or safety proof; public runtime unchanged.
+
+Historical E20.2 qualification (2026-12-09): [ADR0346](../docs/adr/0346-qualify-saved-model-discrepancy.md)
 completes E20.2: 83 manufactured methods/5 groups PASS, exact rational diagnostic
 and independent expanded algebra/Decimal60 historical-gate parity, inherited60s
 guard/source/word/receipt/deadline/cleanup checks. Zero saved-real-data arithmetic,
