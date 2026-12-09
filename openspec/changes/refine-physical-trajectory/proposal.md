@@ -1,3 +1,16 @@
+[ADR0345](../../../docs/adr/0345-design-saved-model-discrepancy.md) scopes E20
+within the existing M3 change: diagnose the already measured E19.3 prediction gap
+using its exact saved positive-H16 anchor before choosing another search change.
+E20.1 is source/saved-identity interpretation and design only. Later E20.2 qualifies
+a minimal manufactured-only offline worksheet/auditor; separately instructed E20.3
+may analyze the fixed saved point once with no SPICE or integration. The strict
+old progress/closure/physics gates and historical outcomes stay unchanged.
+
+Non-goals for E20: new command search, model fitting, automatic trust-region/radius
+policy, new derivatives/profiles/kernels/physical data, new public framework or
+stack, mission/accuracy/M3/safety qualification and any current scientific execution.
+Automation PAUSED. Earlier proposal entries below retain their historical scope.
+
 [ADR0338](../../../docs/adr/0338-design-joint-terminal-progress.md) adds the
 prospective E18 joint-progress experiment after measured E17.15 cost/position
 trade-off: preserve old cost/scales/physics, constrain both predicted terminal

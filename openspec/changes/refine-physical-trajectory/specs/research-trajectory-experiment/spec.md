@@ -1,5 +1,37 @@
 ## ADDED Requirements
 
+### Requirement: Localize the saved model discrepancy before changing the search
+
+The E20 diagnostic SHALL explain the saved E19.3 model-versus-nominal cost gap
+using the fixed positive-H16 anchor and exact emitted commands, while preserving
+all existing admission, physics and mission gates and distinguishing arithmetic
+localization from physical causal attribution.
+
+#### Scenario: Preserve the design-only boundary and copied outcome
+- **WHEN** E20.1 records ADR0345
+- **THEN** only authenticated source text, saved observations and exact word/provenance comparisons are reviewed; copied ratio0.05530040252850649 and old false improvement/joint/closure remain unchanged, no scientific formula/model/cost/ratio/audit/test/solve/resource/SPICE/integration evaluation occurs, and E20.2/E20.3 remain unstarted with automation PAUSED.
+
+#### Scenario: Authenticate the exact two-leg observation without selecting another point
+- **WHEN** a later qualified diagnostic admits its saved inputs
+- **THEN** the frozen0344 summary/capsule/raw outputs/source/context/scales and old passed audits bind the exact E19.3 three-row result plus positive-sixteenth plan/trial index1; anchor axis1 word and stored delta/u16 equal the fixed candidate words, other five anchor parameters equal baseline and H16 baseline scaled-residual words equal E19.3 baseline-first words, and any missing, nonfinite, malformed, changed-role/hash/word/setting input refuses without interpolation, alternate sign/anchor or new model.
+
+#### Scenario: Close the signed discrepancy identities with exact arithmetic
+- **WHEN** the saved diagnostic evaluates its fixed six-component/two-leg inputs
+- **THEN** exact binary64-to-rational p_a/p_o/u_a/u_o/q_a/q_o produce e=q_a+q_o=r_c-m, pred-ared=F(r_c)-F(m)=m·e+e·e/2 and the five-term two-leg expansion exactly for position/velocity/total; preserve signs, zero gaps and cancellation, explicit cross terms and SI-labelled displays, with no epsilon, display-float substitution or per-column causal allocation.
+
+#### Scenario: Keep diagnostic arithmetic separate from original policy decisions
+- **WHEN** the independent verifier checks the report
+- **THEN** unshared rational/expanded-component arithmetic verifies exact diagnostic identities and an independent original-order Decimal60 replay matches retained first-baseline prediction/both-baseline actual decimal strings and flags; rational and rounded representations stay explicitly distinct, old .001/.25/block/1000m/.01m/s/replay/physical criteria are unchanged, and no diagnostic PASS admits the candidate or grants native authority.
+
+#### Scenario: Qualify the entire small path on manufactured inputs before real use
+- **WHEN** E20.2 is separately instructed
+- **THEN** complete affected manufactured tests cover independent known two-leg/polynomial/cancellation/zero/large-residual/coupled-duration/rounding examples, anchor/source/schema/word/policy forgeries, malformed input, zero-native and refusal/time/receipt/readback/cleanup seams under the inherited60s guards; appropriate Ruff/strict/docs and any changed public-code full portable/live suite pass before qualification, with zero saved-real-data arithmetic, SPICE or integration.
+
+#### Scenario: Run one later saved-only diagnostic and stop without a new search
+- **WHEN** E20.3 is explicitly instructed after qualified commit/push and fresh exact admission
+- **THEN** at most one saved worksheet and conditional independent auditor run under60s each including readback/finalization, with zero new native objectives/arcs/SPICE/resources/probes/solves/candidates; retain every complete/partial result and raw/source/receipt/cleanup identity, stop on any outcome without retry or automatic model/radius/profile/reserve change, keep automation PAUSED and claim neither a uniquely faulty column nor physical/target/M3/safety closure.
+
+
 ### Requirement: Generate with a position reserve without relaxing admission
 
 A prospective E19 producer SHALL aim inside the original predicted-position

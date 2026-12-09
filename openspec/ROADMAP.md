@@ -1,4 +1,17 @@
-Current priority (2026-12-08): [ADR0344](../docs/adr/0344-record-position-reserve-comparison.md)
+Current priority (2026-12-09): [ADR0345](../docs/adr/0345-design-saved-model-discrepancy.md)
+completes E20.1 source/saved-identity interpretation and design only. E19.3's
+poor ratio is confirmed affine-prediction/nominal-response disagreement; the
+physical/numerical source is unassigned. Exact saved positive-H16 anchor matches
+candidate axis1; other five anchor parameters remain baseline. Next E20.2:
+separately instructed artificial-only worksheet/auditor qualification, then later
+explicit E20.3: one saved two-leg discrepancy diagnosis/audit60s each, zero native.
+Signed component/block/cross-term identities and original Decimal60 gate parity
+are specified without new tolerances, models, candidates or causal overclaim.
+Source/anchor/raw identities, independent draft/docs/history/strict verified;
+zero new scientific arithmetic/tests/resources/SPICE/integration. Automation PAUSED.
+No automatic radius/profile/B/rho/search change or physical/M3/safety claim.
+
+Historical E19.3 outcome (2026-12-08): [ADR0344](../docs/adr/0344-record-position-reserve-comparison.md)
 retains E19.3 consumed once: ready proposal and independent proposal audit, one
 nominal3-objective/9-arc trial and independent result audit PASS. Both actual
 misses decrease, trade_off=false; quality_ratio0.05530040252850649<unchanged0.25

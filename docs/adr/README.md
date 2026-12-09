@@ -1,3 +1,5 @@
+- [0345 — Diagnose the saved prediction discrepancy](0345-design-saved-model-discrepancy.md): E20.1 design only; exact saved H16 anchor permits two-leg model-gap localization before another command, unchanged strict gates; no calculations.
+
 - [0344 — Record the position-reserve physical comparison](0344-record-position-reserve-comparison.md): E19.3 once; proposal/result audits PASS, both actual misses decrease, quality ratio0.0553<0.25; strict progress/target false.
 
 - [0343 — Qualify position generation reserve](0343-qualify-position-generation-reserve.md): E19.2;194 manufactured tests/14 groups PASS; v5/diagnostics-v3, strict old gates unchanged; no real data, SPICE or E19.3.

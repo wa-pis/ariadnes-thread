@@ -1,0 +1,54 @@
+{
+  "E20_2_started": false,
+  "E20_3_run": false,
+  "automation_status": "PAUSED",
+  "base_revision": "811a3a83842e519703f37e56d559fbf8102d62ab",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff_administration": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 32,
+  "date": "2026-12-09",
+  "document_artifact_sha256": {
+    "CURRENT_STATE.md": "fe6f52461d95fd56174721ed5e4e65095a52a1c018647b1346fb18a4b2879703",
+    "docs/adr/0345-design-saved-model-discrepancy.md": "464df518d02901277b53d0ac9782348ae27db40a7505df950bc289a75f2c6587",
+    "docs/adr/README.md": "60510b64878ca75169357e105e0d24fe4aa114ebb260e6b357908e3ec5a37826",
+    "docs/adr/experiments/0345-draft-review.json": "9a807e097330ba3f5f16e62654163f3c6009f72e416bbc7c4f2f92a9c933fb7a",
+    "docs/adr/experiments/0345-model-source-facts.json": "b010094666ec0f68ba5cf1c13852feaf26f6448cd9a562a960e4c8a6d68067af",
+    "openspec/ROADMAP.md": "0d45b0cfbc35b8dbe4688530314e020f9fb152f3c1adb89b9a29f1c1b943344f",
+    "openspec/changes/refine-physical-trajectory/design.md": "91ae092b9478b303671ec855b00e06690b2a9df6ec7ade12acd6f76bfe4aafa9",
+    "openspec/changes/refine-physical-trajectory/proposal.md": "836682ec282e52180b3d7b636560de5360650536b9b553aa110ceb2e551bcdba",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "fe3fc9889b7d5753bd04adc005c1523a4e24b2c9c8ee6e2813a7336e278a5951",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "065aa6b44745ab0b092dc7ed35c67fa69009f606fc267df1b4c288d0d70eddc6"
+  },
+  "external_primary_references_checked": [
+    "https://ceres-solver.readthedocs.io/latest/nnls_solving.html#trust-region-methods",
+    "https://github.com/scipy/scipy/blob/v1.17.1/scipy/optimize/_lsq/common.py"
+  ],
+  "integrations": 0,
+  "local_links_and_anchors_verified": 869,
+  "old_capsule_manifest_members_verified": 105,
+  "protected_tracked_files_unchanged": 1837,
+  "runtime_test_reason": "Documentation-only stage; no scientific arithmetic or tests requested; public runtime/tests/CI/dependencies and qualified cohorts unchanged.",
+  "runtime_tests_rerun": false,
+  "schema": "ariadna-e201-document-verification-v1",
+  "scientific_calculations": 0,
+  "scientific_imports": [],
+  "scientific_tests": 0,
+  "spice_queries": 0,
+  "stage": "E20.1",
+  "status": "passed"
+}

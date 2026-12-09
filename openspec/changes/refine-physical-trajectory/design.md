@@ -1,3 +1,137 @@
+## Saved two-leg model discrepancy (2026-12-09)
+
+[ADR0345](../../../docs/adr/0345-design-saved-model-discrepancy.md) accepts E20.1
+design only. All displayed E19.3 values are copied. The following algebra is
+symbolic, not newly computed. No scientific imports/evaluations/tests/SPICE or
+integration in this stage. Automation PAUSED; E20.2/E20.3 need later instructions.
+
+### Question, fixed input and the saved anchor
+
+Why does the exact emitted E19.3 command produce less weighted cost reduction
+than its affine prediction? First localize, without a new candidate or trajectory,
+the model discrepancy into (a) the saved pure-axis1 response and (b) the remaining
+five changes plus interactions. A nonzero defect is not a unique physical cause.
+
+Authenticate [0344 summary](../../../docs/adr/experiments/0344-position-reserve-result.json)
+SHA256 `5be62cbc0477b62ee9de10df88c25b7a8a0b2a89ac8505628818596547e23543`
+and its capsule SHA256 `23ed115e983a92c4426afe39296dd28483e3d7c027502593a1a68485aa01a62a`
+(685820 bytes/106 members); bind its exact manifest and raw proposal/proposal-audit/
+result/result-audit identities. Read only the saved members needed for the worksheet:
+`episode/workbook/proposal.json`, `episode/workbook/proposal-audit.json`,
+`episode/workbook/episode/result.json`, `episode/result-audit.json`,
+`episode/workbook/sixteenth.json` and source/provenance/receipt evidence.
+The sixteenth input pin remains
+`4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01`.
+No fresh source/kernel/resource substitution or dynamic anchor selection.
+
+Require the old audits passed, exact raw/source/context/units/row identities,
+three complete nominal rows in baseline-first/candidate/baseline-last order,
+and exact E19.3 replay words. Fixed positive-sixteenth plan/trial index1 is the
+anchor. Its axis1 parameter word equals candidate `0x1.70eaa523fed4ap-1`, its
+other five parameters equal x0, and stored candidate actual_delta[1]/model.u16
+words equal `0x1.2e36ee6a20000p-18`. Authenticate its nominal settings/context and
+old H16 baseline/replay evidence too; H16 baseline scaled-residual words must
+equal E19.3 baseline-first words, or this diagnostic refuses rather than mixing
+baselines. Missing/wrong word, sign, role, shape,
+nonfinite/bool numeric field or input provenance refuses; do not choose a nearest
+row, alternate sign, interpolated point or manufactured fallback.
+
+B, x0, actual_delta, original box, s, rho, Cp and four original input-role pins are
+frozen, not rebuilt/refit. Physical epochs/initial/target/mass/force/integration
+settings and all gates remain unchanged. The diagnostic has zero command authority.
+
+### Symbolic diagnostic and arithmetic contract
+
+Let r_b, r_a and r_c be the stored six-component scaled residuals for E19.3
+baseline-first, saved positive-H16 anchor and E19.3 candidate. Residual scales stay
+(1000m,1000m,1000m,.01m/s,.01m/s,.01m/s); these objective weights are not accuracy
+or acceptance tolerances. State conventions remain SSB/J2000, TDB seconds since
+J2000 and SI. Display changes in m/m/s separately, never combine SI norms as a cost.
+Let d be the stored actual_delta from rounded commands; never replace it by s*z.
+All operands below are exact rationals decoded from frozen binary64 words:
+
+```text
+p_a = B[:,1]*d[1]                  # pure axis1 model contribution
+p_o = sum(B[:,j]*d[j], j != 1)     # other five model contributions
+m   = r_b + p_a + p_o
+u_a = r_a - r_b                   # observed pure-axis leg
+u_o = r_c - r_a                   # observed rest plus interactions
+q_a = u_a - p_a
+q_o = u_o - p_o
+e   = r_c - m = q_a + q_o
+F(r) = dot(r,r)/2
+pred = F(r_b)-F(m)
+ared = F(r_b)-F(r_c)
+gap  = pred-ared = F(r_c)-F(m)
+     = dot(m,e)+dot(e,e)/2
+     = dot(m,q_a)+dot(m,q_o)+dot(q_a,q_a)/2
+       +dot(q_a,q_o)+dot(q_o,q_o)/2
+```
+
+Report all six p_a/p_o/u_a/u_o/q_a/q_o/m/e components and the two physical-unit
+rescaled discrepancy blocks, using the frozen scales only for descriptive m/m/s
+display; these are nominal-model discrepancies, not true physical-error bounds.
+Report the two signed cost-gap forms and their five-term
+expansion for position and velocity blocks and total. Exact rational equalities
+must close to zero with no numerical slack. Preserve numerator/denominator text;
+Decimal/SI displays are descriptive only. No division by a block gap or claim of
+percentage attribution: zero gaps, opposite signs and cancellation remain valid.
+The q_a/q_o cross term is explicit, never allocated to an individual column.
+
+Exact-rational diagnostic arithmetic is distinct from historical Decimal60 gate
+arithmetic. Independently replay the original precision60/from_float/operation
+order for the first-baseline prediction and both-baseline actual costs; require
+exact agreement with the retained decimal strings and boolean classifications.
+Do not impose exact equality between rational results and Decimal60-rounded
+results or between rational m and displayed binary64 predicted_residual.
+A raw-word/display/old-policy disagreement is reported/refused, never absorbed by
+loosening .001,0.25, block nonincrease,1000m/.01m/s, replay or physical gates.
+Preserve improvement/joint_target_progress/nominal_closure=false, trade_off=false
+and reserve_met=false as the recorded E19.3 outcome; the worksheet cannot admit it.
+
+### Minimal implementation, independent qualification and later episode
+
+Research-only stdlib worksheet plus separate auditor, using existing offline
+input/guard conventions; no public package/API/CLI, dependencies, optimizer or new
+execution framework. Auditor imports no producer or scientific numerical helper;
+independent expanded component algebra and exact rational oracles check the report,
+with an independent Decimal60 trace for historical gate parity. Pin source/input/
+raw-report hashes and retain first errors, complete/partial evidence, full stderr,
+returned/stored receipts, argv, cleanup and caller readback. Warnings are not a veto.
+
+E20.2 is manufactured-only implementation and complete affected qualification.
+Cover known two-leg response, defect confined to either leg, simultaneous/cancelling
+leg defects, zero total and block gaps, positive/negative/cross terms, large common
+residual with small cost change, nonsymmetric coupled duration columns, and display
+rounding versus exact operands. Known analytic polynomial/vector examples must
+check the independent identities. Reject wrong anchor sign/index/one-word endpoint,
+other-coordinate drift, wrong B/delta/model/source/raw hash/role/scales and forged
+Decimal60 decisions; reject malformed/nonfinite/bool/duplicate-key input. Include
+zero-native boundary, refusal/partial evidence and60s receipt/deadline/cleanup cases.
+Run the complete affected manufactured suite under the existing60s guards and
+Ruff/strict/docs checks before qualification commit/push. Reuse unchanged scientific
+cohorts by identity; if public runtime/tests/CI/dependencies change, also run the
+required frozen full portable/live suite. No saved-real-data arithmetic in E20.2.
+
+E20.3 is later separately instructed after qualified commit/push: one fresh-admitted
+saved worksheet <60s and, only with complete timely consistent output, one independent
+auditor <60s including imports/preparation/readback/finalization. Budgets cover the
+small fixed six-component/two-leg problem and reuse inherited guards; not physical
+limits or evidence of expected numerical quality. Zero native imports/objectives/
+arcs, kernel/resource-content reads, SPICE queries, optimizations, new probes,
+candidates, models or continuation. Authenticate before scientific work, bound
+one-use/exclusive paths and reject pending conflicting work. Neither metadata-only
+preparation nor this design consumes/authorizes the future real episode.
+
+Completion is an independently consistent signed component/block decomposition
+and exact historical-gate parity, including a zero/mixed or inconclusive result.
+Do not label the largest model contribution or defect a uniquely faulty derivative.
+The second leg includes all five changes and interactions; deterministic numerical
+error/nonlinearity/derivative error remain unresolved. Stop on any failure or completed
+outcome, automation PAUSED. Later choose a bounded corrective experiment/design
+from the evidence; do not automatically shrink radii, modify B, tune rho, adopt a
+tighter profile, rerun E19.3 or weaken acceptance. No physical/M3/safety proof.
+
 ## Position generation reserve real outcome (2026-12-08)
 
 [ADR0344](../../../docs/adr/0344-record-position-reserve-comparison.md) records

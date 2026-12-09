@@ -1,0 +1,89 @@
+{
+  "schema": "ariadna-0345-independent-design-review-v1",
+  "date": "2026-12-09",
+  "base_revision": "811a3a83842e519703f37e56d559fbf8102d62ab",
+  "repository": "/Users/agrudin/dev/my/ariadna",
+  "status": "PASS",
+  "findings": [],
+  "reviewed_file_sha256": {
+    "CURRENT_STATE.md": "fe6f52461d95fd56174721ed5e4e65095a52a1c018647b1346fb18a4b2879703",
+    "docs/adr/README.md": "60510b64878ca75169357e105e0d24fe4aa114ebb260e6b357908e3ec5a37826",
+    "openspec/ROADMAP.md": "0d45b0cfbc35b8dbe4688530314e020f9fb152f3c1adb89b9a29f1c1b943344f",
+    "openspec/changes/refine-physical-trajectory/design.md": "91ae092b9478b303671ec855b00e06690b2a9df6ec7ade12acd6f76bfe4aafa9",
+    "openspec/changes/refine-physical-trajectory/proposal.md": "836682ec282e52180b3d7b636560de5360650536b9b553aa110ceb2e551bcdba",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "065aa6b44745ab0b092dc7ed35c67fa69009f606fc267df1b4c288d0d70eddc6",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "fe3fc9889b7d5753bd04adc005c1523a4e24b2c9c8ee6e2813a7336e278a5951",
+    "docs/adr/0345-design-saved-model-discrepancy.md": "464df518d02901277b53d0ac9782348ae27db40a7505df950bc289a75f2c6587",
+    "docs/adr/experiments/0345-model-source-facts.json": "b010094666ec0f68ba5cf1c13852feaf26f6448cd9a562a960e4c8a6d68067af"
+  },
+  "scope": "Read-only independent review of the exact E20.1 final draft: source/provenance, copied saved identities, symbolic algebra, requirements and future authority boundaries. Only this review JSON is written, outside the repository.",
+  "criteria": {
+    "source_backed_interpretation": {
+      "status": "PASS",
+      "evidence": "Authenticated source excerpts establish five ordered signed forward secants at saved center81 and centered nominal H16 replacement of column1, analytic SLSQP differentiation of the frozen affine surrogate, final prediction from B times stored actual_delta and first-baseline reanchoring. Copied actual/predicted reductions and quality ratio are retained observations, not recalculated. No unique numerical or physical cause is claimed."
+    },
+    "exact_saved_anchor_and_baseline": {
+      "status": "PASS",
+      "positive_H16_plan_role": "positive-sixteenth",
+      "positive_H16_trial_role": "positive-sixteenth",
+      "positive_H16_trial_index": 1,
+      "anchor_and_candidate_axis1_parameter_word": "0x1.70eaa523fed4ap-1",
+      "candidate_axis1_actual_delta_and_model_u16_word": "0x1.2e36ee6a20000p-18",
+      "anchor_other_five_parameter_words_equal_E19_baseline_words": true,
+      "H16_baseline_scaled_residual_words_equal_E19_first_baseline_words": true,
+      "evidence": "Direct representation/word comparisons of the authenticated archived JSON confirm every identity above without scientific arithmetic. The final design and requirement explicitly refuse a changed sign/index/role/word or a baseline-word mismatch."
+    },
+    "archive_source_and_raw_pins": {
+      "status": "PASS",
+      "source_facts_sha256": "b010094666ec0f68ba5cf1c13852feaf26f6448cd9a562a960e4c8a6d68067af",
+      "capsule_sha256": "23ed115e983a92c4426afe39296dd28483e3d7c027502593a1a68485aa01a62a",
+      "capsule_bytes": 685820,
+      "capsule_members": 106,
+      "evidence": "Capsule and facts hashes, every member hash and exact source excerpt cited in source facts, and both external saved-record hashes match. Proposal and result model objects agree. Final design binds the summary/capsule/manifest/raw proposal and passed audits/result/source/context/scales and original input-role pins, with no substitute anchor or resource."
+    },
+    "symbolic_two_leg_and_cost_identities": {
+      "status": "PASS",
+      "evidence": "By symbolic substitution, u_a+u_o=r_c-r_b and p_a+p_o=m-r_b, hence e=q_a+q_o=r_c-m. The signed gap pred-ared=F(r_c)-F(m)=m dot e+e dot e/2 has the stated five-term two-leg expansion, including positive q_a dot q_o. Identities apply separately to position and velocity blocks and sum to total. Zero and signed/cancelling terms need no ratio or slack. No input values or formulas were numerically evaluated."
+    },
+    "arithmetic_and_units": {
+      "status": "PASS",
+      "evidence": "Diagnostic rationals decode frozen binary64 operands and must close exactly. Independent original-order precision60 Decimal.from_float historical gate replay is a distinct check; no equality with rounded Decimal60 values or displayed binary64 predicted_residual is imposed. Frozen scale rescaling is descriptive nominal-model discrepancy in m/m/s, never a physical-error bound or mixed-unit cost."
+    },
+    "causal_limits_and_acceptance": {
+      "status": "PASS",
+      "evidence": "The first leg is the saved pure-axis1 response with exact baseline word parity. The second leg includes the remaining five changes and interactions at the shifted anchor, so neither its defect nor the explicit cross term uniquely identifies a faulty column, derivative, force, numerical profile or integration cause. All old progress/closure/replay/physical criteria and recorded false outcome flags remain unchanged; no diagnostic PASS admits the old candidate."
+    },
+    "minimal_scope_qualification_and_future_grants": {
+      "status": "PASS",
+      "evidence": "One research-only stdlib worksheet plus separate auditor reuses existing offline guards. E20.2 is separately instructed and manufactured-only with independent analytic/rational/Decimal60, malformed-input and time/receipt/readback/cleanup qualification. E20.3 is later separately instructed after qualified commit/push and fresh exact admission: at most one saved worksheet and conditional independent auditor under60s each including readback/finalization, zero native work or new search. No public API/dependency/solver framework, model fit, automatic radius/profile/rho/search change, retry or unsupported physical/M3/safety promise is introduced."
+    },
+    "openspec_and_document_consistency": {
+      "status": "PASS",
+      "evidence": "ADR, current state, roadmap, proposal, E20 tasks and the added requirement agree on design-only completion, reserved later implementation/execution and PAUSED automation. The requirement has measurable WHEN/THEN scenarios. Final diff whitespace check passed. Strict validation and broader document verification remain the parent stage checks, not a scientific runtime claim of this review."
+    },
+    "primary_explanatory_links": {
+      "status": "PASS",
+      "sources": [
+        {
+          "url": "https://ceres-solver.readthedocs.io/latest/nnls_solving.html#trust-region-methods",
+          "supported_claim": "Actual/predicted reduction assesses how well the local linear model predicts objective decrease; trust-region size responds to that agreement."
+        },
+        {
+          "url": "https://github.com/scipy/scipy/blob/v1.17.1/scipy/optimize/_lsq/common.py",
+          "supported_claim": "The pinned update_tr_radius helper calculates actual_reduction/predicted_reduction and updates the trust-region radius."
+        }
+      ],
+      "evidence": "Read as primary source text only. These references support a future option; the final ADR does not prescribe a radius, adopt a new stack or authorize a continued search."
+    }
+  },
+  "not_performed": [
+    "scientific imports or execution",
+    "saved scientific formula/model/cost/ratio/derivative evaluation",
+    "solver or auditor execution",
+    "manufactured or runtime tests",
+    "physical-resource/kernel-content reads",
+    "SPICE queries",
+    "native objectives/arcs or integration"
+  ],
+  "limitations": "This PASS reviews the exact document design and authenticated source/word identities only. It does not execute E20.2 or E20.3, independently reproduce old scientific audit arithmetic, establish the numerical source of the mismatch, or qualify physics, convergence, M3 or safety."
+}

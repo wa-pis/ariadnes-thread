@@ -1,0 +1,634 @@
+{
+  "purpose": "Source excerpts and copied saved values only for ADR0345 design; no scientific recomputation, source execution, model evaluation, norm/cost/derivative/solve/audit/test/native/resource read.",
+  "repository": "/Users/agrudin/dev/my/ariadna",
+  "base_revision_requested": "811a3a83842e519703f37e56d559fbf8102d62ab",
+  "archive": "docs/adr/experiments/0344-position-reserve-evidence.zip",
+  "archive_sha256": "23ed115e983a92c4426afe39296dd28483e3d7c027502593a1a68485aa01a62a",
+  "members": {
+    "episode/workbook/proposal.py": {
+      "sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "manifest_identity_pass": true,
+      "excerpts": [
+        {
+          "start_line": 341,
+          "end_line": 360,
+          "text": "def solve_arguments(model: dict[str, Any]) -> dict[str, Any]:\n    A = [[number(value * scale) for value, scale in zip(row, model['s'])] for row in model['B']]\n    r0, lower, upper = vector(model['r0']), vector(model['lower']), vector(model['upper'])\n    if any(not lo <= 0. <= hi or lo >= hi for lo, hi in zip(lower, upper)):\n        raise ValueError('zero start inside nonempty original proposal box required')\n    P0 = number(sum(value * value for value in r0[:3]))\n    V0 = number(sum(value * value for value in r0[3:]))\n    constants = {'P0': P0, 'V0': V0, 'C': number(max(1., P0 + V0)),\n                 'Cp': max(1., P0), 'Cv': max(1., V0)}\n    if any(constants[key] <= 0 for key in ('C', 'Cp', 'Cv')):\n        raise ValueError('finite positive frozen normalization required')\n    arguments = {'A': A, 'A_hex': [words(row) for row in A],\n                 'shape': {'A': [6, 6], 'r0': [6], 'z0': [6], 'lower': [6], 'upper': [6]},\n                 'analytic_recipe': 'ariadna-joint-affine-slsqp-reserve-v2',\n                 'rho_p': RHO_P, 'rho_solver': float(RHO_P), 'rho_solver_hex': float(RHO_P).hex(),\n                 'method': 'SLSQP', 'ftol': 1e-10, 'ftol_hex': (1e-10).hex(),\n                 'maxiter': 100, 'disp': False, **constants}\n    for key, value in (('r0', r0), ('z0', [0.] * 6), ('lower', lower), ('upper', upper)):\n        arguments[key], arguments[key + '_hex'] = value, words(value)\n    arguments.update({key + '_hex': value.hex() for key, value in constants.items()})"
+        },
+        {
+          "start_line": 419,
+          "end_line": 465,
+          "text": "    base = prior['trials'][81]\n    x0 = vector(base['parameters'])\n    equal_words(x0, prior['optimizer']['parameters'], 'exact returned81 required')\n    controls0 = command(prior, x0)\n    equal_words(controls0, base['controls'], 'baseline command words')\n    reference.check_replay(sixteenth['trials'][0], base)\n    reference.check_replay(sixteenth['trials'][3], sixteenth['trials'][0])\n    h, columns = [], []\n    for j in range(6):\n        row = prior['trials'][82 + j]\n        xp = vector(row['parameters'])\n        if [k for k in range(6) if xp[k].hex() != x0[k].hex()] != [j]:\n            raise ValueError('six ordered one-coordinate probes required')\n        if row['outcome'] != 'completed' or row.get('error'):\n            raise ValueError('completed forward probe required')\n        equal_words(row['controls'], command(prior, xp), 'forward control mapping')\n        step = number(xp[j] - x0[j])\n        if not step:\n            raise ValueError('nonzero actual forward increment required')\n        h.append(step)\n        columns.append(vector([(a - b) / step for a, b in zip(vector(row['scaled_residual']), vector(base['scaled_residual']))]))\n    plus, minus = sixteenth['trials'][1:3]\n    u = number(plus['parameters'][1] - x0[1])\n    v = number(minus['parameters'][1] - x0[1])\n    q = number(u - v)\n    if not u or not v or not q or (u > 0) == (v > 0):\n        raise ValueError('opposing nonzero actual H16 offsets required')\n    columns[1] = vector([(a - b) / q for a, b in zip(vector(plus['scaled_residual']), vector(minus['scaled_residual']))])\n    p = vector([a - b for a, b in zip(vector(prior['trials'][88]['parameters']), x0)])\n    s = [abs(value) for value in p]\n    s[1] = min(s[1], abs(u), abs(v))\n    if any(value <= 0 for value in s):\n        raise ValueError('six nonzero local scales required')\n    lower = vector([max(-1., (lo - value) / scale) for lo, value, scale in zip(support.LOWER, x0, s)])\n    upper = vector([min(1., (hi - value) / scale) for hi, value, scale in zip(support.UPPER, x0, s)])\n    if any(lo >= hi for lo, hi in zip(lower, upper)):\n        raise ValueError('nonempty finite proposal box required')\n    matrix = [vector(list(row)) for row in zip(*columns)]\n    model = {'schema': 'ariadna-command-model-v1',\n             'context': deepcopy({key: prior[key] for key in reference.CONTEXT_KEYS}),\n             'input_pins': {key: INPUT_PINS[key] for key in ('prior', 'nominal', 'sixteenth')},\n             'B': matrix, 'B_hex': [words(row) for row in matrix],\n             'units': deepcopy(UNITS), 'u16': u, 'v16': v, 'q16': q,\n             'u16_hex': u.hex(), 'v16_hex': v.hex(), 'q16_hex': q.hex()}\n    for key, value in (('h', h), ('p', p), ('s', s), ('lower', lower), ('upper', upper),\n                       ('x0', x0), ('controls0', controls0), ('r0', vector(sixteenth['trials'][0]['scaled_residual']))):\n        model[key], model[key + '_hex'] = value, words(value)"
+        },
+        {
+          "start_line": 487,
+          "end_line": 516,
+          "text": "def prediction(model: dict[str, Any], actual_delta: list[float],\n               rfirst: list[float] | None = None, *, cp: float | None = None) -> dict[str, Any]:\n    \"\"\"Apply exact Decimal policy to frozen binary64 model operands, without soft gates.\"\"\"\n    # Freeze normalization at the original model baseline, including reanchoring.\n    frozen_cp = number(max(1., number(sum(v * v for v in vector(model['r0'])[:3])))) if cp is None else number(cp)\n    if frozen_cp <= 0:\n        raise ValueError('finite positive frozen position normalization required')\n    with localcontext() as context:\n        context.prec = 60\n        D = Decimal.from_float\n        r = [D(v) for v in vector(model['r0'] if rfirst is None else rfirst)]\n        delta = [D(v) for v in vector(actual_delta)]\n        B = [vector(row) for row in model['B']]\n        if len(B) != 6:\n            raise ValueError('6x6 finite model required')\n        predicted = [a + sum((D(b) * d for b, d in zip(row, delta)), Decimal(0)) for a, row in zip(r, B)]\n        decrease = sum((a * a for a in r), Decimal(0)) / 2 - sum((b * b for b in predicted), Decimal(0)) / 2\n        nonincrease = [sum((v * v for v in predicted[part:part + 3]), Decimal(0))\n                       <= sum((v * v for v in r[part:part + 3]), Decimal(0))\n                       for part in (0, 3)]\n        gain_p = (sum((v * v for v in r[:3]), Decimal(0))\n                  - sum((v * v for v in predicted[:3]), Decimal(0))) / D(frozen_cp)\n        return {'mapped_gain_p_decimal': str(gain_p), 'rho_p': RHO_P,\n                'mapped_reserve_met': gain_p >= Decimal(RHO_P),\n                'predicted_residual': vector([float(v) for v in predicted]),\n                'predicted_reduction': number(float(decrease)),\n                'predicted_reduction_decimal': str(decrease),\n                'predicted_position_nonincrease': nonincrease[0],\n                'predicted_velocity_nonincrease': nonincrease[1],\n                'ready': decrease > Decimal('0.001') and all(nonincrease)}"
+        },
+        {
+          "start_line": 519,
+          "end_line": 545,
+          "text": "def policy(model: dict[str, Any], candidate: dict[str, Any],\n           trials: list[dict[str, Any]]) -> dict[str, Any]:\n    \"\"\"Classify one bracketing trial; weighted progress and nominal closure are separate.\"\"\"\n    if len(trials) != 3:\n        raise ValueError('three completed trial rows required')\n    with localcontext() as context:\n        context.prec = 60\n        D = Decimal.from_float\n        raw = [[D(v) for v in vector(row['scaled_residual'])] for row in trials]\n        costs = [sum((v * v for v in row), Decimal(0)) / 2 for row in raw]\n        pred = Decimal(prediction(model, candidate['actual_delta'], trials[0]['scaled_residual'])['predicted_reduction_decimal'])\n        first, last = costs[0] - costs[1], costs[2] - costs[1]\n        margin = first - Decimal('0.25') * pred\n        si = [[D(v) for v in vector(row['residual_si'])] for row in trials]\n        norms = [[sum((v * v for v in row[part:part + 3]), Decimal(0)).sqrt() for part in (0, 3)] for row in si]\n        result: dict[str, Any] = {}\n        for key, value in (('predicted_reduction', pred), ('actual_reduction_first', first),\n                           ('actual_reduction_last', last), ('quality_margin', margin)):\n            result[key], result[key + '_decimal'] = number(float(value)), str(value)\n        pos = any(norms[1][0] > norms[i][0] for i in (0, 2))\n        vel = any(norms[1][1] > norms[i][1] for i in (0, 2))\n        result.update(quality_ratio=number(float(first / pred)) if pred > 0 else None,\n                      improvement=pred > Decimal('0.001') and first > Decimal('0.001') and last > Decimal('0.001') and margin >= 0,\n                      nominal_closure=norms[1][0] <= Decimal(1000) and norms[1][1] <= D(.01),\n                      position_worsened=pos, velocity_worsened=vel, trade_off=pos or vel)\n        result['joint_target_progress'] = result['improvement'] and not result['trade_off']\n        return result"
+        },
+        {
+          "start_line": 548,
+          "end_line": 575,
+          "text": "def solver_functions(arguments: dict[str, Any]) -> tuple[Callable[..., Any], ...]:\n    \"\"\"Build analytic affine callbacks from the one frozen argument snapshot.\"\"\"\n    import numpy as np\n    A, r0 = np.asarray(arguments['A']), np.asarray(arguments['r0'])\n    C, Cp, Cv = arguments['C'], arguments['Cp'], arguments['Cv']\n\n    def objective(z: Any) -> float:\n        residual = r0 + A @ z\n        return float(.5 * (residual @ residual) / C)\n\n    def gradient(z: Any) -> Any:\n        return A.T @ (r0 + A @ z) / C\n\n    def position(z: Any) -> float:\n        residual = r0[:3] + A[:3] @ z\n        return float((arguments['P0'] - residual @ residual) / Cp) - arguments['rho_solver']\n\n    def position_gradient(z: Any) -> Any:\n        return -2 * A[:3].T @ (r0[:3] + A[:3] @ z) / Cp\n\n    def velocity(z: Any) -> float:\n        residual = r0[3:] + A[3:] @ z\n        return float((arguments['V0'] - residual @ residual) / Cv)\n\n    def velocity_gradient(z: Any) -> Any:\n        return -2 * A[3:].T @ (r0[3:] + A[3:] @ z) / Cv\n\n    return objective, gradient, position, position_gradient, velocity, velocity_gradient"
+        },
+        {
+          "start_line": 658,
+          "end_line": 670,
+          "text": "    emitted = vector(feasible['z'])\n    if any(not lo <= value <= hi for value, lo, hi in zip(emitted, model['lower'], model['upper'])):\n        raise ValueError('emitted vector outside declared box')\n    x = vector([number(a + s * value) for a, s, value in zip(model['x0'], model['s'], emitted)])\n    c = command(prior, x)\n    delta = vector([a - b for a, b in zip(x, model['x0'])])\n    candidate: dict[str, Any] = {}\n    for key, value in (('parameters', x), ('controls', c), ('actual_delta', delta)):\n        candidate[key], candidate[key + '_hex'] = value, words(value)\n    d['stage'] = 'candidate'\n    capture_snapshot(d, 'final_candidate', candidate)\n    validate_candidate(prior, nominal, sixteenth, measured, model, candidate)\n    pred = prediction(model, delta, cp=arguments['Cp'])"
+        }
+      ]
+    },
+    "episode/workbook/support_explore.py": {
+      "sha256": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+      "manifest_identity_pass": true,
+      "excerpts": [
+        {
+          "start_line": 17,
+          "end_line": 32,
+          "text": "PREVIOUS = Path(__file__).parent / 'prior/episode/result.json'\nPREVIOUS_SHA = '1bfc51535d265e95a249d53d42574bd3ca55a4284722e683bebf8a73f7d31bff'\nSCALES = (1000., 1000., 1000., .01, .01, .01)\nLOWER = (-math.pi, -math.pi / 2, 1e-6, -math.pi, -math.pi / 2, 1e-6)\nUPPER = (math.pi, math.pi / 2, 1 - 1e-6, math.pi, math.pi / 2, 1 - 1e-6)\n\n\ndef controls(x: Sequence[float], maximum_burn_s: float) -> tuple[float, ...]:\n    if len(x) != 6 or not math.isfinite(maximum_burn_s) or maximum_burn_s <= 0:\n        raise ValueError('six parameters and positive finite maximum burn required')\n    if any(isinstance(v, bool) or not math.isfinite(float(v)) or not lo <= v <= hi\n           for v, lo, hi in zip(x, LOWER, UPPER)):\n        raise ValueError('parameter outside finite chart domain')\n    total_s = float(x[2]) * maximum_burn_s\n    return (float(x[0]), float(x[1]), float(x[5]) * total_s,\n            float(x[3]), float(x[4]), (1 - float(x[5])) * total_s)"
+        },
+        {
+          "start_line": 47,
+          "end_line": 59,
+          "text": "def residual(final: Sequence[float], target: Sequence[float]) -> tuple[float, ...]:\n    if len(final) != 6 or len(target) != 6:\n        raise ValueError('six state components required')\n    values = tuple(float(a) - float(b) for a, b in zip(final, target))\n    if not all(math.isfinite(v) for v in values):\n        raise ValueError('nonfinite terminal residual')\n    return tuple(v / scale for v, scale in zip(values, SCALES))\n\n\ndef fit(evaluate: Callable[[Sequence[float]], Sequence[float]], x: Sequence[float]) -> Any:\n    from scipy.optimize import least_squares\n    return least_squares(evaluate, x, bounds=(LOWER, UPPER), method='trf', jac='2-point',\n                         diff_step=1e-4, x_scale=(.25, .25, .1, .25, .25, .1),"
+        }
+      ]
+    },
+    "episode/workbook/trial.py": {
+      "sha256": "3247adf2d766996d6138438a7bc185b98dcd6758a307254a45f263d30ef761bb",
+      "manifest_identity_pass": true,
+      "excerpts": [
+        {
+          "start_line": 54,
+          "end_line": 78,
+          "text": "            or words([a + s * value for a, s, value in zip(model['x0'], model['s'], z)])\n            != proposal['candidate']['parameters_hex']\n            or canonical(proposal['policy_constants']) != canonical(core.POLICY)\n            or any(proposal[key] is not False for key in ('scientific_closure',\n                       'numerical_accuracy_validated', 'continuous_safety_verified'))):\n        raise ValueError('frozen successful one-solve recipe/words required')\n    predicted = core.prediction(model, proposal['candidate']['actual_delta'],\n                                cp=proposal['diagnostics']['solve_input']['Cp'])\n    if (canonical(predicted) != canonical(proposal['prediction'])\n            or predicted['ready'] is not True\n            or predicted['predicted_position_nonincrease'] is not True\n            or predicted['predicted_velocity_nonincrease'] is not True\n            or not Decimal(predicted['predicted_reduction_decimal']) > Decimal('.001')):\n        raise ValueError('positive frozen proposal prediction required')\n    candidate = proposal['candidate']\n    baseline = {'parameters': model['x0'], 'parameters_hex': model['x0_hex'],\n                'controls': model['controls0'], 'controls_hex': model['controls0_hex']}\n    chosen = {key: candidate[key] for key in baseline}\n    plan = [dict(deepcopy(baseline), role='baseline-first'),\n            dict(deepcopy(chosen), role='candidate'),\n            dict(deepcopy(baseline), role='baseline-last')]\n    return {'schema': 'ariadna-command-trial-v5', 'context': deepcopy(model['context']),\n            'proposal_sha256': hashlib.sha256(canonical(proposal).encode()).hexdigest(),\n            'proposal': deepcopy(proposal), 'model': deepcopy(model),\n            'profile': 'nominal', 'expected_integrator_settings': expected_settings(),"
+        },
+        {
+          "start_line": 163,
+          "end_line": 175,
+          "text": "                if row['index'] == 0:\n                    reference.check_replay(row, sixteenth['trials'][0])\n                    state['prediction'] = core.prediction(model, candidate['actual_delta'],\n                                                          row['scaled_residual'],\n                                                          cp=proposal['diagnostics']['solve_input']['Cp'])\n                    ready = auditor.prediction_status(model, candidate, row['scaled_residual'])\n                    if (state['prediction']['ready'] is not ready or ready is not True\n                            or state['prediction']['predicted_position_nonincrease'] is not True\n                            or state['prediction']['predicted_velocity_nonincrease'] is not True\n                            or not Decimal(state['prediction']['predicted_reduction_decimal']) > Decimal('.001')):\n                        raise ValueError('independent first-baseline prediction not ready/agreed')\n                if row['index'] == 2:\n                    reference.check_replay(row, state['trials'][0])"
+        },
+        {
+          "start_line": 325,
+          "end_line": 359,
+          "text": "                env = physical._build_physical_environment(\n                    candidate, scenario.spacecraft, budget=budget\n                )\n                inventory = {\n                    \"model_id\": env.model_id,\n                    \"origin\": env.origin,\n                    \"orientation\": env.orientation,\n                    \"initial_epoch_tdb_s\": env.initial_epoch_tdb_s,\n                    \"final_epoch_tdb_s\": env.final_epoch_tdb_s,\n                    \"harmonic_fields\": [asdict(v) for v in env.harmonic_fields],\n                    \"gravity\": [asdict(v) for v in env.gravity_acceleration_inventory],\n                    \"solar_radiation_pressure\": asdict(env.solar_radiation_pressure),\n                    \"relativity\": asdict(env.relativity),\n                    \"collision_resource\": asdict(env.collision_resource),\n                }\n                if json.loads(json.dumps(inventory)) != prior[\"environment\"]:\n                    raise ValueError(\"physical environment changed\")\n                if row[\"index\"] == 0:\n                    runtime = _runtime_manifest(scenario.limits.random_seed)\n                    if (\n                        runtime[\"spice\"] != prior[\"runtime\"][\"spice\"]\n                        or runtime[\"versions\"] != prior[\"runtime\"][\"versions\"]\n                    ):\n                        raise ValueError(\"kernel/runtime pins changed\")\n                    state[\"observed_runtime\"] = runtime\n                result = _compose_research_run(\n                    budget,\n                    scenario,\n                    env,\n                    initial,\n                    target,\n                    tuple(row[\"controls\"]),\n                    tighter=False,\n                    register_control=True,\n                )"
+        }
+      ]
+    },
+    "episode/workbook/sixteenth_reference.py": {
+      "sha256": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+      "manifest_identity_pass": true,
+      "excerpts": [
+        {
+          "start_line": 120,
+          "end_line": 145,
+          "text": "def diagnostics(\n    prior: dict[str, Any], rows: list[dict[str, Any]], nominal: dict[str, Any]\n) -> dict[str, Any]:\n    same_context(prior, nominal)\n    if len(rows) != 4:\n        raise ValueError(\"four nominal rows required\")\n    pairs = []\n    for factor, source, ip, im, label in (\n        (1.0, nominal[\"trials\"], 1, 2, \"retained-nominal\"),\n        (0.25, nominal[\"trials\"], 3, 4, \"retained-nominal\"),\n        (0.0625, rows, 1, 2, \"new-nominal\"),\n    ):\n        u = number(source[ip][\"parameters\"][1] - source[0][\"parameters\"][1])\n        v = number(source[im][\"parameters\"][1] - source[0][\"parameters\"][1])\n        q = number(u - v)\n        if not u or not v or not q or (u > 0) == (v > 0):\n            raise ValueError(\"nonzero opposing offsets required\")\n        rp, rm, r0 = (vector(source[i][\"scaled_residual\"]) for i in (ip, im, 0))\n        values = {\n            \"forward\": vector([(a - b) / u for a, b in zip(rp, r0)]),\n            \"backward\": vector([(a - b) / v for a, b in zip(rm, r0)]),\n            \"centered\": vector([(a - b) / q for a, b in zip(rp, rm)]),\n            \"remainder\": vector(\n                [(u * (b - c) - v * (a - c)) / q for a, b, c in zip(rp, rm, r0)]\n            ),\n        }"
+        }
+      ]
+    },
+    "episode/workbook/proposal.json": {
+      "sha256": "0aa1f016b97e839da4297210deb46ebbe91a4b9f2c729a3914e98411ede47714",
+      "manifest_identity_pass": true
+    },
+    "episode/workbook/episode/result.json": {
+      "sha256": "fc1309eead7d7d08ea73f3be491e43031d3551d5e2bcfd960192a2faa26a9c61",
+      "manifest_identity_pass": true
+    },
+    "episode/workbook/sixteenth.json": {
+      "sha256": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01",
+      "manifest_identity_pass": true
+    },
+    "episode/workbook/prior.json": {
+      "sha256": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+      "manifest_identity_pass": true
+    },
+    "episode/workbook/nominal.json": {
+      "sha256": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+      "manifest_identity_pass": true
+    }
+  },
+  "copied_saved_values": {
+    "result_policy": {
+      "actual_reduction_first": 469703.94085866155,
+      "actual_reduction_first_decimal": "469703.940858661573781408888504668790414391110754621650",
+      "actual_reduction_last": 469703.94085866155,
+      "actual_reduction_last_decimal": "469703.940858661573781408888504668790414391110754621650",
+      "improvement": false,
+      "joint_target_progress": false,
+      "nominal_closure": false,
+      "position_worsened": false,
+      "predicted_reduction": 8493680.323873531,
+      "predicted_reduction_decimal": "8493680.323873530354082170886284234995898767264334847223",
+      "quality_margin": -1653716.140109721,
+      "quality_margin_decimal": "-1653716.14010972101473913383306638995856030070532909015575",
+      "quality_ratio": 0.05530040252850649,
+      "trade_off": false,
+      "velocity_worsened": false
+    },
+    "proposal_prediction": {
+      "mapped_gain_p_decimal": "9.99978200048527723627001517862082616705024917081459525871915E-9",
+      "mapped_reserve_met": false,
+      "predicted_position_nonincrease": true,
+      "predicted_reduction": 8493680.323873531,
+      "predicted_reduction_decimal": "8493680.323873530354082170886284234995898767264334847223",
+      "predicted_residual": [
+        -34388.40525897673,
+        55384.00406751046,
+        95506.03770976109,
+        -219287.35719800383,
+        -386076.24243147974,
+        -232781.49523246032
+      ],
+      "predicted_velocity_nonincrease": true,
+      "ready": true,
+      "rho_p": "0.00000001"
+    },
+    "model_metadata": {
+      "schema": "ariadna-command-model-v1",
+      "input_pins": {
+        "nominal": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+        "prior": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+        "sixteenth": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01"
+      },
+      "h": [
+        -3.5680226462775355e-05,
+        7.205356965456211e-05,
+        9.32936809381335e-05,
+        -0.00024929387583183527,
+        -2.7048562095399742e-05,
+        7.403336980660313e-05
+      ],
+      "p": [
+        -1.3476811596413452e-05,
+        -1.567253571033156e-05,
+        2.354088054490333e-07,
+        -8.317669664137384e-09,
+        -1.466690438545193e-07,
+        6.392201682414722e-07
+      ],
+      "s": [
+        1.3476811596413452e-05,
+        4.50334810342401e-06,
+        2.354088054490333e-07,
+        8.317669664137384e-09,
+        1.466690438545193e-07,
+        6.392201682414722e-07
+      ],
+      "u16": 4.50334810342401e-06,
+      "v16": -4.50334810342401e-06,
+      "q16": 9.00669620684802e-06,
+      "units": {
+        "chart": [
+          "rad",
+          "rad",
+          "1",
+          "rad",
+          "rad",
+          "1"
+        ],
+        "residual": "position/1000m; velocity/0.01m/s"
+      }
+    },
+    "candidate": {
+      "actual_delta": [
+        4.8182321175094245e-06,
+        4.50334810342401e-06,
+        1.046506836743788e-08,
+        -1.554312234475219e-14,
+        -4.306011103238916e-11,
+        6.158210930085062e-08
+      ],
+      "actual_delta_hex": [
+        "0x1.435898f440000p-18",
+        "0x1.2e36ee6a20000p-18",
+        "0x1.6793b70000000p-27",
+        "-0x1.1800000000000p-46",
+        "-0x1.7ac2c00000000p-35",
+        "0x1.087e3ec800000p-24"
+      ],
+      "controls": [
+        -0.3567974463956139,
+        0.7205401998939263,
+        4571.979094067613,
+        -2.492938758320131,
+        -0.27048562099715817,
+        1603.5856893635273
+      ],
+      "controls_hex": [
+        "-0x1.6d5c4f4e430bdp-2",
+        "0x1.70eaa523fed4ap-1",
+        "0x1.1dbfaa5e8a81bp+12",
+        "-0x1.3f189e02f5394p+1",
+        "-0x1.14fa2ec0e259bp-2",
+        "0x1.90e57bef3d7dcp+10"
+      ],
+      "parameters": [
+        -0.3567974463956139,
+        0.7205401998939263,
+        0.9329368198459649,
+        -2.492938758320131,
+        -0.27048562099715817,
+        0.7403337596480405
+      ],
+      "parameters_hex": [
+        "-0x1.6d5c4f4e430bdp-2",
+        "0x1.70eaa523fed4ap-1",
+        "0x1.dda9e514f200ep-1",
+        "-0x1.3f189e02f5394p+1",
+        "-0x1.14fa2ec0e259bp-2",
+        "0x1.7b0d06cba0493p-1"
+      ]
+    },
+    "feasibility_status": "identity",
+    "feasibility_actions": [
+      "unchanged",
+      "unchanged",
+      "unchanged",
+      "unchanged",
+      "unchanged",
+      "unchanged"
+    ],
+    "H16_pair_diagnostics": {
+      "backward": [
+        105239517.42094323,
+        253513271.6025726,
+        116343388.61838545,
+        38370954.31066401,
+        96987498.33969057,
+        -94182492.35174702
+      ],
+      "centered": [
+        105232154.76877142,
+        253529282.9119712,
+        116300692.34194727,
+        38482299.27167953,
+        96173078.26211111,
+        -93964867.68922843
+      ],
+      "factor": 0.0625,
+      "forward": [
+        105224792.11659962,
+        253545294.22136983,
+        116257996.0655091,
+        38593644.23269504,
+        95358658.18453166,
+        -93747243.02670982
+      ],
+      "q": 9.00669620684802e-06,
+      "q_hex": "0x1.2e36ee6a20000p-17",
+      "remainder": [
+        -0.03315658569410235,
+        0.07210449981353394,
+        -0.19227619552113023,
+        0.5014251190150386,
+        -3.667617111757856,
+        0.9800396112114185
+      ],
+      "si": {
+        "backward": [
+          105239517420.94324,
+          253513271602.5726,
+          116343388618.38545,
+          383709.54310664017,
+          969874.9833969057,
+          -941824.9235174702
+        ],
+        "centered": [
+          105232154768.77142,
+          253529282911.97122,
+          116300692341.94727,
+          384822.9927167953,
+          961730.7826211111,
+          -939648.6768922843
+        ],
+        "forward": [
+          105224792116.59962,
+          253545294221.36984,
+          116257996065.5091,
+          385936.44232695043,
+          953586.5818453166,
+          -937472.4302670982
+        ],
+        "remainder": [
+          -33.15658569410235,
+          72.10449981353393,
+          -192.27619552113023,
+          0.005014251190150386,
+          -0.036676171117578565,
+          0.009800396112114185
+        ]
+      },
+      "source": "new-nominal",
+      "u": 4.50334810342401e-06,
+      "u_hex": "0x1.2e36ee6a20000p-18",
+      "v": -4.50334810342401e-06,
+      "v_hex": "-0x1.2e36ee6a20000p-18"
+    },
+    "H16_repeat_residual_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "trial_observations": [
+      {
+        "role": "baseline-first",
+        "parameters_hex": [
+          "-0x1.6d5d92a6dc001p-2",
+          "0x1.70ea0e08879f9p-1",
+          "0x1.dda9e4bb0d132p-1",
+          "-0x1.3f189e02f5371p+1",
+          "-0x1.14fa2ec024f85p-2",
+          "0x1.7b0d04baa3cbap-1"
+        ],
+        "controls_hex": [
+          "-0x1.6d5d92a6dc001p-2",
+          "0x1.70ea0e08879f9p-1",
+          "0x1.1dbfa899fc849p+12",
+          "-0x1.3f189e02f5371p+1",
+          "-0x1.14fa2ec024f85p-2",
+          "0x1.90e581dee7b22p+10"
+        ],
+        "scaled_residual": [
+          -34573.122819213866,
+          55381.42300212097,
+          95440.82386653137,
+          -219278.55130963054,
+          -386095.2803646483,
+          -232794.70174852785
+        ],
+        "position_error_m": 115634569.63873115,
+        "velocity_error_m_s": 5013.442148329756,
+        "final_mass_kg": 600.5947859206228
+      },
+      {
+        "role": "candidate",
+        "parameters_hex": [
+          "-0x1.6d5c4f4e430bdp-2",
+          "0x1.70eaa523fed4ap-1",
+          "0x1.dda9e514f200ep-1",
+          "-0x1.3f189e02f5394p+1",
+          "-0x1.14fa2ec0e259bp-2",
+          "0x1.7b0d06cba0493p-1"
+        ],
+        "controls_hex": [
+          "-0x1.6d5c4f4e430bdp-2",
+          "0x1.70eaa523fed4ap-1",
+          "0x1.1dbfaa5e8a81bp+12",
+          "-0x1.3f189e02f5394p+1",
+          "-0x1.14fa2ec0e259bp-2",
+          "0x1.90e57bef3d7dcp+10"
+        ],
+        "scaled_residual": [
+          -34388.78009423828,
+          55384.27560466003,
+          95504.92883666992,
+          -219285.10348490125,
+          -386104.8238899224,
+          -232771.0179123971
+        ],
+        "position_error_m": 115633894.73990835,
+        "velocity_error_m_s": 5013.434336075674,
+        "final_mass_kg": 600.594770252935
+      },
+      {
+        "role": "baseline-last",
+        "parameters_hex": [
+          "-0x1.6d5d92a6dc001p-2",
+          "0x1.70ea0e08879f9p-1",
+          "0x1.dda9e4bb0d132p-1",
+          "-0x1.3f189e02f5371p+1",
+          "-0x1.14fa2ec024f85p-2",
+          "0x1.7b0d04baa3cbap-1"
+        ],
+        "controls_hex": [
+          "-0x1.6d5d92a6dc001p-2",
+          "0x1.70ea0e08879f9p-1",
+          "0x1.1dbfa899fc849p+12",
+          "-0x1.3f189e02f5371p+1",
+          "-0x1.14fa2ec024f85p-2",
+          "0x1.90e581dee7b22p+10"
+        ],
+        "scaled_residual": [
+          -34573.122819213866,
+          55381.42300212097,
+          95440.82386653137,
+          -219278.55130963054,
+          -386095.2803646483,
+          -232794.70174852785
+        ],
+        "position_error_m": 115634569.63873115,
+        "velocity_error_m_s": 5013.442148329756,
+        "final_mass_kg": 600.5947859206228
+      }
+    ],
+    "H16_positive_anchor": {
+      "role": "positive-sixteenth",
+      "index": 1,
+      "parameters": [
+        -0.3568022646277314,
+        0.7205401998939263,
+        0.9329368093808965,
+        -2.4929387583201152,
+        -0.27048562095409806,
+        0.7403336980659312
+      ],
+      "parameters_hex": [
+        "-0x1.6d5d92a6dc001p-2",
+        "0x1.70eaa523fed4ap-1",
+        "0x1.dda9e4bb0d132p-1",
+        "-0x1.3f189e02f5371p+1",
+        "-0x1.14fa2ec024f85p-2",
+        "0x1.7b0d04baa3cbap-1"
+      ],
+      "controls": [
+        -0.3568022646277314,
+        0.7205401998939263,
+        4571.978662477873,
+        -2.4929387583201152,
+        -0.27048562095409806,
+        1603.5860516798643
+      ],
+      "scaled_residual": [
+        -34099.25895120239,
+        56523.22572198486,
+        95964.37409262086,
+        -219104.750695071,
+        -385665.84713216795,
+        -233216.8782176134
+      ],
+      "final_state_hex": [
+        "0x1.3649be16e53fdp+37",
+        "-0x1.972aed7871ec3p+36",
+        "-0x1.96747c629aa53p+35",
+        "0x1.97441ea1020cfp+13",
+        "0x1.35985c48de9e8p+14",
+        "0x1.fd02f6d58d10fp+12"
+      ],
+      "final_mass_kg": 600.5947859206227,
+      "position_error_m": 116476588.21423337,
+      "velocity_error_m_s": 5011.338640591864
+    },
+    "summary_policy_decimal": {
+      "actual_reduction_first": "469703.940858661573781408888504668790414391110754621650",
+      "actual_reduction_last": "469703.940858661573781408888504668790414391110754621650",
+      "predicted_reduction": "8493680.323873530354082170886284234995898767264334847223",
+      "quality_margin": "-1653716.14010972101473913383306638995856030070532909015575"
+    },
+    "summary_quality_ratio": 0.05530040252850649,
+    "summary_quality_ratio_required_minimum": 0.25
+  },
+  "identity_comparisons_no_scientific_arithmetic": {
+    "candidate_axis1_equals_saved_positive_H16_endpoint": true,
+    "proposal_and_result_models_equal": true,
+    "proposal_and_trial_candidate_words_equal": true,
+    "first_and_last_trial_state_words_equal": true,
+    "input_hashes_equal_model_input_pins": true
+  },
+  "confirmed_source_interpretation": [
+    "The response model is affine in the six chart parameters. It is not a second physical force model.",
+    "The model starts from prior trials[81] and six ordered signed forward secants from trials[82:88], then replaces column1 with nominal plus/minus H16 centered secant using actual rounded spans.",
+    "The final admission and quality denominator use r0+B*actual_delta after rounded chart mapping, not merely optimizer A*z.",
+    "SLSQP analytic gradients differentiate the frozen affine surrogate objective/constraints; they do not supply fresh physical-dynamics derivatives.",
+    "The trial uses the same pinned physical inventory/runtime and original nominal integration settings, with tighter=False; the first baseline reanchors the prediction.",
+    "The quality ratio is agreement of actual and predicted weighted reductions for the measured command, not mission accuracy or success probability."
+  ],
+  "unresolved": [
+    "No unique attribution of the E19.3 mismatch to five old columns, H16 finite-span dependence, coupled chart/nonlinear response, deterministic integration sensitivity, or another implementation error is established.",
+    "Identical baseline replays establish repeatability under these same inputs/settings, not physical accuracy, derivative validity, or numerical convergence.",
+    "The existing candidate and H16 positive endpoint share the axis1 parameter word; their remaining five parameters differ. This allows a prospective telescoping decomposition but does not identify separate column errors or interactions without further evidence."
+  ],
+  "related_source_records": [
+    "docs/adr/0321-measure-sixteenth-response.md",
+    "docs/adr/0322-design-one-bounded-command-trial.md",
+    "docs/adr/0338-design-joint-terminal-progress.md",
+    "docs/adr/0341-diagnose-saved-prediction-refusal.md",
+    "docs/adr/0342-design-position-generation-reserve.md",
+    "docs/adr/0343-qualify-position-generation-reserve.md",
+    "docs/adr/0344-record-position-reserve-comparison.md"
+  ],
+  "saved_anchor_identity": {
+    "positive_H16_trial_role": "positive-sixteenth",
+    "positive_H16_trial_index": 1,
+    "positive_H16_plan_role": "positive-sixteenth",
+    "positive_H16_axis1_parameter_hex": "0x1.70eaa523fed4ap-1",
+    "candidate_axis1_parameter_hex": "0x1.70eaa523fed4ap-1",
+    "candidate_axis1_actual_delta_hex": "0x1.2e36ee6a20000p-18",
+    "model_u16_hex": "0x1.2e36ee6a20000p-18",
+    "candidate_axis1_actual_delta_word_equals_model_u16_word": true,
+    "other_five_axis_indices": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "anchor_other_five_parameter_hex": [
+      "-0x1.6d5d92a6dc001p-2",
+      "0x1.dda9e4bb0d132p-1",
+      "-0x1.3f189e02f5371p+1",
+      "-0x1.14fa2ec024f85p-2",
+      "0x1.7b0d04baa3cbap-1"
+    ],
+    "baseline_other_five_parameter_hex": [
+      "-0x1.6d5d92a6dc001p-2",
+      "0x1.dda9e4bb0d132p-1",
+      "-0x1.3f189e02f5371p+1",
+      "-0x1.14fa2ec024f85p-2",
+      "0x1.7b0d04baa3cbap-1"
+    ],
+    "anchor_other_five_words_equal_baseline_words": true
+  },
+  "external_saved_records": {
+    "docs/adr/experiments/0344-position-reserve-result.json": {
+      "sha256": "5be62cbc0477b62ee9de10df88c25b7a8a0b2a89ac8505628818596547e23543",
+      "top_level_keys": [
+        "administrative_checks_passed",
+        "attempted_arcs",
+        "audit_decisions",
+        "automation_status",
+        "base_revision",
+        "completed_arcs",
+        "continuous_safety_verified",
+        "date",
+        "evidence_archive",
+        "final_prediction",
+        "first_error",
+        "fixed_workbook_pins",
+        "full_portable_live_suite_rerun",
+        "global_or_local_infeasibility_proved",
+        "independent_saved_review",
+        "native_internal_wall_s",
+        "native_objectives",
+        "native_stderr_bytes",
+        "norms",
+        "numerical_accuracy_validated",
+        "one_solver_dispatch",
+        "optimizer_saved_fields",
+        "phase_observations",
+        "physical_accuracy_validated",
+        "physical_preflight",
+        "physical_preflights",
+        "physical_wall_s",
+        "policy_decimal",
+        "position_reserve",
+        "post_observation_sha256",
+        "producer_status",
+        "proposal_audit_status",
+        "proposal_audits",
+        "public_runtime_tests_CI_dependencies_changed",
+        "qualified_capsule_sha256",
+        "quality_ratio",
+        "quality_ratio_required_minimum",
+        "raw_proposal_audit_sha256",
+        "raw_proposal_sha256",
+        "raw_result_audit_sha256",
+        "raw_result_sha256",
+        "real_saved_data_solve",
+        "reanchored_position_reserve",
+        "replays",
+        "result_audit_status",
+        "result_audits",
+        "schema",
+        "scientific_closure",
+        "scientific_retry",
+        "solver_returns",
+        "source_admission_review_sha256",
+        "spice_query_count",
+        "spice_query_count_reason",
+        "stage",
+        "status"
+      ]
+    },
+    "docs/adr/experiments/0344-document-verification.json": {
+      "sha256": "d226a697131bff77b788118b1c2e8c75944579a8599b655b46710d14018906f2",
+      "top_level_keys": [
+        "automation_status",
+        "base_revision",
+        "checks",
+        "current_state_lines",
+        "date",
+        "document_artifact_sha256",
+        "full_application_suite_rerun",
+        "local_links_and_anchors_verified",
+        "manifest_members_verified",
+        "protected_tracked_files_unchanged",
+        "runtime_test_reason",
+        "schema",
+        "status"
+      ]
+    }
+  },
+  "summary_to_archive_identity_join": {
+    "archive_sha256_equal": true,
+    "raw_proposal_sha256": true,
+    "raw_result_sha256": true,
+    "raw_proposal_audit_sha256": true,
+    "raw_result_audit_sha256": true
+  }
+}
