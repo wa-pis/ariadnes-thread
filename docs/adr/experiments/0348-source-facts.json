@@ -1,0 +1,833 @@
+{
+  "anchors": {
+    "auditor_raw_input_proposal_result_bindings": {
+      "end_line": 1055,
+      "source_member": "episode/workbook/audit_trial.py",
+      "source_sha256": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+      "start_line": 986,
+      "text": "def main(argv: list[str]) -> int:\n    \"\"\"Bind every available raw identity before parsing; never invent a missing SHA.\"\"\"\n    output_path: Path | None = None\n    proposal_sha: str | None = None\n    input_hashes: dict[str, str] = {}\n    result_sha: str | None = None\n    mode: str | None = None\n    try:\n        require(bool(argv) and argv[0] in ('diagnostics', 'proposal', 'result'),\n                'usage: audit_trial.py diagnostics|proposal|result prior nominal sixteenth measured proposal [result] out')\n        mode = argv[0]\n        require(len(argv) == (8 if mode == 'result' else 7), 'audit argument count')\n        output_path = Path(argv[-1])\n        proposal_raw = Path(argv[5]).read_bytes()\n        proposal_sha = hashlib.sha256(proposal_raw).hexdigest()\n        loaded = []\n        for name, filename, pin in zip(('prior', 'nominal', 'sixteenth'), argv[1:4],\n                                       (PRIOR_SHA, NOMINAL_SHA, SIXTEENTH_SHA)):\n            raw = Path(filename).read_bytes()\n            digest = hashlib.sha256(raw).hexdigest()\n            input_hashes[name] = digest\n            require(digest == pin, 'raw SHA256 mismatch: ' + filename)\n            loaded.append(strict_json(raw))\n        measured_path = Path(argv[4])\n        measured_raw = measured_path.read_bytes()\n        input_hashes['measured'] = hashlib.sha256(measured_raw).hexdigest()\n        require(input_hashes['measured'] == MEASURED_SHA, 'raw measured archive identity')\n        measured = read_measured(measured_path)\n        loaded.append(measured)\n        proposal = strict_json(proposal_raw)\n        if mode == 'diagnostics':\n            output = audit_diagnostics(*loaded, proposal)\n            if output['status'] == 'failed':\n                print(output['first_error'], file=sys.stderr)\n        elif mode == 'proposal':\n            output = audit_proposal(*loaded, proposal)\n        else:\n            raw = Path(argv[6]).read_bytes()\n            result_sha = hashlib.sha256(raw).hexdigest()\n            result = strict_json(raw)\n            require(result.get('proposal_raw_sha256') == proposal_sha,\n                    'raw-bound proposal identity required')\n            output = audit_result(*loaded, proposal, result)\n        # Captured raw pins are checked only for roles the producer actually observed.\n        if output['status'] != 'failed':\n            for name, value in proposal['diagnostics']['input_sha256'].items():\n                require(input_hashes.get(name) == value, 'producer/auditor raw input disagreement')\n        code = 1 if output['status'] == 'failed' else 0\n    except (OSError, ValueError, TypeError, KeyError, IndexError, ArithmeticError) as error:\n        traceback.print_exc()\n        output = diagnostics_base('failed', f'{type(error).__name__}: {error}')\n        output['mode'] = mode\n        code = 1\n    roles = tuple(INPUT_PINS)\n    output['input_sha256'] = {name: input_hashes.get(name) for name in roles}\n    output['input_availability'] = {name: 'observed' if name in input_hashes else 'unavailable'\n                                    for name in roles}\n    output['input_unavailable_reason'] = {\n        name: None if name in input_hashes else 'raw bytes not read before first failure'\n        for name in roles}\n    output['proposal_sha256'] = proposal_sha\n    output['proposal_availability'] = 'observed' if proposal_sha is not None else 'unavailable'\n    output['proposal_unavailable_reason'] = (None if proposal_sha is not None else\n                                               'proposal bytes unavailable before first failure')\n    if result_sha is not None:\n        output['result_sha256'] = result_sha\n    try:\n        output['workbook_source_sha256'] = source_bindings()\n    except OSError as error:\n        print(f'source binding unavailable: {type(error).__name__}: {error}', file=sys.stderr)"
+    },
+    "candidate_and_novelty": {
+      "end_line": 484,
+      "source_member": "episode/workbook/proposal.py",
+      "source_sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "start_line": 469,
+      "text": "def validate_candidate(prior: dict[str, Any], nominal: dict[str, Any],\n                       sixteenth: dict[str, Any], measured: dict[str, Any], model: dict[str, Any],\n                       candidate: dict[str, Any]) -> None:\n    measured_source.validate_record(measured, model['context'])\n    x = vector(candidate['parameters'])\n    c = command(prior, x)\n    delta = vector([a - b for a, b in zip(x, vector(model['x0']))])\n    for key, expected in (('parameters', x), ('controls', c), ('actual_delta', delta)):\n        equal_words(candidate[key], expected, 'candidate ' + key)\n        if candidate[key + '_hex'] != words(expected):\n            raise ValueError('candidate words: ' + key)\n    if not any(delta) or any(abs(d) > s for d, s in zip(delta, vector(model['s']))):\n        raise ValueError('collapsed or outside local envelope')\n    for row in [*input_rows(prior, nominal, sixteenth), *measured['rows']]:\n        if words(vector(row['parameters'])) == words(x) or words(vector(row['controls'])) == words(c):\n            raise ValueError('already measured parameter/control words')"
+    },
+    "chart_coupled_controls": {
+      "end_line": 32,
+      "source_member": "episode/workbook/support_explore.py",
+      "source_sha256": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+      "start_line": 20,
+      "text": "LOWER = (-math.pi, -math.pi / 2, 1e-6, -math.pi, -math.pi / 2, 1e-6)\nUPPER = (math.pi, math.pi / 2, 1 - 1e-6, math.pi, math.pi / 2, 1 - 1e-6)\n\n\ndef controls(x: Sequence[float], maximum_burn_s: float) -> tuple[float, ...]:\n    if len(x) != 6 or not math.isfinite(maximum_burn_s) or maximum_burn_s <= 0:\n        raise ValueError('six parameters and positive finite maximum burn required')\n    if any(isinstance(v, bool) or not math.isfinite(float(v)) or not lo <= v <= hi\n           for v, lo, hi in zip(x, LOWER, UPPER)):\n        raise ValueError('parameter outside finite chart domain')\n    total_s = float(x[2]) * maximum_burn_s\n    return (float(x[0]), float(x[1]), float(x[5]) * total_s,\n            float(x[3]), float(x[4]), (1 - float(x[5])) * total_s)"
+    },
+    "command_domain": {
+      "end_line": 384,
+      "source_member": "episode/workbook/proposal.py",
+      "source_sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "start_line": 369,
+      "text": "def command(prior: dict[str, Any], x: list[float]) -> list[float]:\n    \"\"\"Preserve the existing chart, coupling, positive coast and dry-mass domain.\"\"\"\n    vehicle = prior['scenario']['spacecraft']\n    initial, dry, rate = (number(vehicle['initial_mass_kg']),\n                          number(vehicle['dry_mass_kg']), number(prior['mass_rate_kg_s']))\n    if not initial > dry > 0 or rate <= 0:\n        raise ValueError('mass/rate domain')\n    maximum = number((initial - dry) / rate)\n    c = vector(list(support.controls(vector(x), maximum)))\n    span = number(prior['target_state']['epoch_tdb_s'] - prior['initial_state']['epoch_tdb_s'])\n    total = number(c[2] + c[5])\n    if min(c[2], c[5]) <= 0 or total >= min(number(prior['candidate']['flight_time_s']), span):\n        raise ValueError('positive duration/coast required')\n    if number(initial - rate * total) <= dry:\n        raise ValueError('command mass must stay strictly above dry mass')\n    return c"
+    },
+    "decimal60_final_prediction": {
+      "end_line": 516,
+      "source_member": "episode/workbook/proposal.py",
+      "source_sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "start_line": 487,
+      "text": "def prediction(model: dict[str, Any], actual_delta: list[float],\n               rfirst: list[float] | None = None, *, cp: float | None = None) -> dict[str, Any]:\n    \"\"\"Apply exact Decimal policy to frozen binary64 model operands, without soft gates.\"\"\"\n    # Freeze normalization at the original model baseline, including reanchoring.\n    frozen_cp = number(max(1., number(sum(v * v for v in vector(model['r0'])[:3])))) if cp is None else number(cp)\n    if frozen_cp <= 0:\n        raise ValueError('finite positive frozen position normalization required')\n    with localcontext() as context:\n        context.prec = 60\n        D = Decimal.from_float\n        r = [D(v) for v in vector(model['r0'] if rfirst is None else rfirst)]\n        delta = [D(v) for v in vector(actual_delta)]\n        B = [vector(row) for row in model['B']]\n        if len(B) != 6:\n            raise ValueError('6x6 finite model required')\n        predicted = [a + sum((D(b) * d for b, d in zip(row, delta)), Decimal(0)) for a, row in zip(r, B)]\n        decrease = sum((a * a for a in r), Decimal(0)) / 2 - sum((b * b for b in predicted), Decimal(0)) / 2\n        nonincrease = [sum((v * v for v in predicted[part:part + 3]), Decimal(0))\n                       <= sum((v * v for v in r[part:part + 3]), Decimal(0))\n                       for part in (0, 3)]\n        gain_p = (sum((v * v for v in r[:3]), Decimal(0))\n                  - sum((v * v for v in predicted[:3]), Decimal(0))) / D(frozen_cp)\n        return {'mapped_gain_p_decimal': str(gain_p), 'rho_p': RHO_P,\n                'mapped_reserve_met': gain_p >= Decimal(RHO_P),\n                'predicted_residual': vector([float(v) for v in predicted]),\n                'predicted_reduction': number(float(decrease)),\n                'predicted_reduction_decimal': str(decrease),\n                'predicted_position_nonincrease': nonincrease[0],\n                'predicted_velocity_nonincrease': nonincrease[1],\n                'ready': decrease > Decimal('0.001') and all(nonincrease)}"
+    },
+    "diagnostics_completion_solver_coupling": {
+      "end_line": 263,
+      "source_member": "episode/workbook/proposal.py",
+      "source_sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "start_line": 241,
+      "text": "def diagnostics_complete(diagnostics: dict[str, Any]) -> bool:\n    bindings = diagnostics.get('workbook_source_sha256', {})\n    availability = diagnostics.get('availability', {})\n    complete = (diagnostics.get('schema') == 'ariadna-command-diagnostics-v3'\n                and diagnostics.get('stage') in ('returned', 'candidate', 'prediction', 'validated')\n                and all(type(diagnostics.get(key)) is int and diagnostics[key] == 1\n                        for key in ('dispatch_attempts', 'returns'))\n                and type(bindings) is dict\n                and set(bindings) == {'proposal.py', 'audit_trial.py', 'trial.py', 'measured.py'}\n                and all(type(value) is str and len(value) == 64 for value in bindings.values())\n                and diagnostics.get('errors') == []\n                and type(availability) is dict\n                and set(availability) == {'model', 'solve_input', 'optimizer_result', 'final_candidate', 'final_prediction'}\n                and all(type(record) is dict\n                        and type(record.get('available')) is bool and record['available']\n                        and type(record.get('complete')) is bool and record['complete']\n                        for record in (availability[name] for name in ('model', 'solve_input', 'optimizer_result')))\n                and all(type(availability[name]) is dict\n                        and type(availability[name].get('available')) is bool\n                        and type(availability[name].get('complete')) is bool\n                        and (not availability[name]['available'] or availability[name]['complete'])\n                        for name in ('final_candidate', 'final_prediction')))\n    diagnostics['complete'] = bool(complete)"
+    },
+    "diagnostics_envelope": {
+      "end_line": 114,
+      "source_member": "episode/workbook/proposal.py",
+      "source_sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "start_line": 103,
+      "text": "def new_diagnostics() -> dict[str, Any]:\n    \"\"\"Create one explicit, initially unavailable, in-memory capture envelope.\"\"\"\n    return {'schema': 'ariadna-command-diagnostics-v3', 'stage': 'initialized',\n            'dispatch_attempts': 0, 'returns': 0, 'workbook_source_sha256': {},\n            'input_sha256': {}, 'expected_input_sha256': dict(INPUT_PINS),\n            'input_availability': dict.fromkeys(INPUT_PINS, 'unavailable'),\n            'availability': {name: {'available': False, 'complete': False,\n                                    'reason': 'not reached'}\n                             for name in ('model', 'solve_input', 'optimizer_result', 'final_candidate', 'final_prediction')},\n            'model': None, 'solve_input': None, 'optimizer_result': None,\n            'final_candidate': None, 'final_prediction': None,\n            'errors': [], 'complete': False}"
+    },
+    "independent_candidate_admission": {
+      "end_line": 289,
+      "source_member": "episode/workbook/audit_trial.py",
+      "source_sha256": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+      "start_line": 246,
+      "text": "def candidate_admission(prior: dict[str, Any], nominal: dict[str, Any],\n                        sixteenth: dict[str, Any], measured: dict[str, Any],\n                        proposal: dict[str, Any]) -> None:\n    model, solver, candidate = proposal['model'], proposal['solver'], proposal['candidate']\n    require(solver['method'] == 'SLSQP' and number(solver['ftol']) == number(1e-10)\n            and type(solver['maxiter']) is int and solver['maxiter'] == 100\n            and solver['disp'] is False, 'frozen SLSQP configuration')\n    require(solver['success'] is True and type(solver['status']) is int\n            and solver['status'] == 0 and type(solver['message']) is str\n            and type(solver['nit']) is int and solver['nit'] <= 100\n            and all(type(solver[name]) is int and solver[name] >= 0\n                    for name in ('nit', 'nfev', 'njev')), 'successful finite SLSQP return')\n    raw = [float(v) for v in vector(solver['z'])]\n    R.words(raw, solver['z_hex'], 'solver raw z words')\n    feasibility = proposal['feasibility']\n    verify_feasibility(feasibility, raw, proposal['diagnostics']['solve_input'])\n    require(feasibility['status'] in ('identity', 'projected'), 'emitted feasibility required')\n    z = feasibility['z']\n    x0, s = [float(v) for v in vector(model['x0'])], [float(v) for v in vector(model['s'])]\n    final = [x + scale * value for x, scale, value in zip(x0, s, z)]\n    word_vector(candidate, 'parameters', final)\n    actual = [x - base for x, base in zip(final, x0)]\n    word_vector(candidate, 'actual_delta', actual)\n    require(any(value != 0 for value in actual), 'collapsed candidate')\n    require(all(abs(number(value)) <= number(scale) for value, scale in zip(actual, s)),\n            'actual rounded displacement exceeds envelope')\n    controls = R.control_values(final, prior)\n    word_vector(candidate, 'controls', controls)\n    # Require the ideal rocket domain before any propagation, including terminal dry mass.\n    vehicle = prior['scenario']['spacecraft']\n    initial, dry, rate = (number(vehicle['initial_mass_kg']), number(vehicle['dry_mass_kg']),\n                          number(prior['mass_rate_kg_s']))\n    require(initial - rate * number(controls[2]) > dry\n            and initial - rate * (number(controls[2]) + number(controls[5])) > dry,\n            'candidate rocket mass domain')\n    measured_admission(prior, measured)\n    parameter_words = tuple(v.hex() for v in final)\n    control_words = tuple(v.hex() for v in controls)\n    rows = [row for archive in (prior, nominal, sixteenth) for row in archive['trials']]\n    for row in rows + measured['rows']:\n        require(parameter_words != tuple(float(v).hex() for v in vector(row['parameters'])),\n                'candidate repeats measured parameter words')\n        require(control_words != tuple(float(v).hex() for v in vector(row['controls'])),\n                'candidate repeats measured control words')"
+    },
+    "independent_diagnostics_completion": {
+      "end_line": 774,
+      "source_member": "episode/workbook/audit_trial.py",
+      "source_sha256": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+      "start_line": 728,
+      "text": "    complete = attempts == returns == 1 and not d['errors'] and all(complete_parts)\n    require(type(d['complete']) is bool and d['complete'] == complete,\n            'diagnostics completeness contradiction')\n    if proposal['status'] == 'ready':\n        require(complete and result_finite and stage == 'validated',\n                'ready diagnostic integrity requires complete finite validated capture')\n        for name, authoritative in (('final_candidate', 'candidate'), ('final_prediction', 'prediction')):\n            require(available[name]['complete'] and R.canonical(d[name]) ==\n                    R.canonical(proposal[authoritative]), 'authoritative/final snapshot mismatch: ' + name)\n        bind_ready_fields(proposal, decoded)\n    bounds: dict[str, Any] = {'status': 'unavailable',\n                              'reason': 'complete finite x/model/actual bounds required'}\n    if (available['model']['complete'] and available['solve_input']['complete']\n            and x_complete_finite):\n        x = decoded['x']\n        lower, upper = d['solve_input']['lower'], d['solve_input']['upper']\n        classifications = []\n        for axis in range(6):\n            value, lo, hi = Fraction.from_float(x[axis]), Fraction.from_float(lower[axis]), Fraction.from_float(upper[axis])\n            classification = 'below' if value < lo else 'above' if value > hi else 'inside'\n            classifications.append({'axis': axis, 'classification': classification,\n                                    'x_bits': d['optimizer_result']['fields']['x']['items'][axis]['bits']})\n        bounds = {'status': 'verified', 'coordinates': classifications,\n                  'method': 'exact binary64-to-rational inclusive comparisons; no margin'}\n    checks['bounds'] = bounds\n    feasibility = proposal['feasibility']\n    prerequisites = (available['model']['complete'] and available['solve_input']['complete']\n                     and x_complete_finite and result_finite\n                     and decoded.get('success') is True\n                     and type(decoded.get('status')) is int and decoded['status'] == 0\n                     and type(decoded.get('nit')) is int and decoded['nit'] <= 100\n                     and all(type(decoded.get(name)) is int and decoded[name] >= 0\n                             for name in ('nit', 'nfev', 'njev')))\n    if feasibility['status'] == 'unavailable':\n        require(proposal['status'] == 'no-proposal' and stage != 'validated'\n                and 'candidate' not in proposal and 'prediction' not in proposal,\n                'unavailable feasibility cannot accompany constructed/validated/ready evidence')\n    else:\n        require(prerequisites, 'feasibility requires successful finite captured return and bounds')\n    checks['feasibility'] = verify_feasibility(\n        feasibility, decoded['x'] if prerequisites else None,\n        d['solve_input'] if prerequisites else None)\n    if proposal['status'] == 'ready':\n        require(feasibility['status'] in ('identity', 'projected'),\n                'ready proposal requires emitted feasibility')\n    checks['raw_input_provenance'] = {'status': 'verified' if len(d['input_sha256']) == len(INPUT_PINS) else 'unavailable',\n                                     'reason': None if len(d['input_sha256']) == len(INPUT_PINS) else 'raw bytes not all observed by producer API'}"
+    },
+    "independent_diagnostics_identity": {
+      "end_line": 632,
+      "source_member": "episode/workbook/audit_trial.py",
+      "source_sha256": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+      "start_line": 600,
+      "text": "def inspect_diagnostics(prior: dict[str, Any], nominal: dict[str, Any],\n                        sixteenth: dict[str, Any], measured: dict[str, Any],\n                        proposal: dict[str, Any]) -> dict[str, Any]:\n    R.canonical(proposal)  # Reject JSON NaN/Infinity, including irrelevant extra fields.\n    require(proposal['schema'] == 'ariadna-command-proposal-v5', 'diagnostic proposal schema v5')\n    require(proposal['status'] in ('ready', 'no-proposal'), 'diagnostic outcome')\n    require(proposal['first_error'] is None if proposal['status'] == 'ready' else\n            type(proposal['first_error']) is str and bool(proposal['first_error']),\n            'diagnostic first error/outcome')\n    for key in CLAIMS:\n        require(proposal[key] is False, 'diagnostic scientific claim')\n    expected_sources = source_bindings()\n    require(proposal['workbook_source_sha256'] == expected_sources, 'producer/auditor/trial source binding')\n    d = proposal['diagnostics']\n    require(d['schema'] == 'ariadna-command-diagnostics-v3'\n            and d['workbook_source_sha256'] == expected_sources, 'diagnostic source/schema binding')\n    require(d['expected_input_sha256'] == INPUT_PINS, 'expected raw input role pins')\n    require(type(d['input_sha256']) is dict and set(d['input_sha256']) <= set(INPUT_PINS)\n            and set(d['input_availability']) == set(INPUT_PINS), 'raw input role availability')\n    for name in INPUT_PINS:\n        observed = name in d['input_sha256']\n        require(d['input_availability'][name] == ('observed' if observed else 'unavailable'),\n                'raw input availability contradiction')\n        if observed:\n            require(d['input_sha256'][name] == INPUT_PINS[name], 'observed raw input identity')\n    stage = d['stage']\n    require(stage in STAGES, 'capture stage')\n    attempts, returns = d['dispatch_attempts'], d['returns']\n    require(type(attempts) is int and type(returns) is int and 0 <= returns <= attempts <= 1,\n            'one dispatch/observed return counters')\n    position = STAGES.index(stage)\n    require((attempts == 1) == (position >= STAGES.index('dispatch'))\n            and (returns == 1) == (position >= STAGES.index('returned')), 'stage/counter consistency')"
+    },
+    "independent_feasibility": {
+      "end_line": 571,
+      "source_member": "episode/workbook/audit_trial.py",
+      "source_sha256": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+      "start_line": 511,
+      "text": "def expected_feasibility(raw: list[float], lower: list[float],\n                         upper: list[float]) -> dict[str, Any]:\n    \"\"\"Reconstruct the finite-word rule independently; use rational inclusive membership.\"\"\"\n    for values in (raw, lower, upper):\n        require(type(values) is list and len(values) == 6 and all(\n            type(value) is float and math.isfinite(value) for value in values),\n            'feasibility requires six finite binary64 operands')\n    require(all(Fraction(lo) < Fraction(hi) for lo, hi in zip(lower, upper)),\n            'feasibility ordered bounds')\n    emitted, actions = [], []\n    for value, lo, hi in zip(raw, lower, upper):\n        rational, low, high = Fraction(value), Fraction(lo), Fraction(hi)\n        if low <= rational <= high:\n            emitted.append(value)\n            actions.append('unchanged')\n            continue\n        below = rational < low\n        endpoint = lo if below else hi\n        bits = int.from_bytes(struct.pack('>d', value), 'big')\n        if bits != outward_word(endpoint, lower=below):\n            return {'policy': FEASIBILITY_POLICY, 'status': 'refused', 'z': None,\n                    'z_hex': None, 'actions': None,\n                    'reason': 'raw outside word is not the immediate outward neighbor'}\n        emitted.append(endpoint)\n        actions.append('lower-bound' if below else 'upper-bound')\n    require(all(Fraction(lo) <= Fraction(value) <= Fraction(hi)\n                for value, lo, hi in zip(emitted, lower, upper)), 'emitted exact rational box')\n    return {'policy': FEASIBILITY_POLICY,\n            'status': 'identity' if all(action == 'unchanged' for action in actions) else 'projected',\n            'z': emitted, 'z_hex': [value.hex() for value in emitted],\n            'actions': actions, 'reason': None}\n\n\ndef verify_feasibility(record: dict[str, Any], raw: list[float] | None,\n                       arguments: dict[str, Any] | None) -> dict[str, Any]:\n    \"\"\"Check only feasibility evidence; never map a candidate or compute a prediction.\"\"\"\n    require(type(record) is dict and set(record) ==\n            {'policy', 'status', 'z', 'z_hex', 'actions', 'reason'}, 'feasibility record fields')\n    require(record['policy'] == FEASIBILITY_POLICY, 'feasibility policy identity')\n    status = record['status']\n    require(status in ('identity', 'projected', 'refused', 'unavailable'), 'feasibility status')\n    if status in ('refused', 'unavailable'):\n        require(record['z'] is None and record['z_hex'] is None and record['actions'] is None,\n                'atomic feasibility refusal/unavailability')\n        require(bool(bounded_text(record['reason'], 'feasibility reason')),\n                'feasibility reason required')\n    else:\n        require(record['reason'] is None, 'emitted feasibility reason')\n    if status == 'unavailable':\n        return {'status': 'unavailable', 'reason': record['reason']}\n    require(raw is not None and arguments is not None, 'feasibility prerequisites unavailable')\n    expected = expected_feasibility(raw, arguments['lower'], arguments['upper'])\n    require(status == expected['status'], 'independent feasibility status disagreement')\n    if status != 'refused':\n        require(type(record['z']) is list and all(type(value) is float for value in record['z']),\n                'emitted binary64 vector type')\n        word_vector(record, 'z', expected['z'])\n        require(record['actions'] == expected['actions'], 'independent feasibility actions disagreement')\n    return {'status': 'verified', 'feasibility_status': status,\n            'actions': expected['actions'],\n            'method': 'independent binary64 integer neighbors and exact rational inclusive membership'}"
+    },
+    "independent_proposal_audit": {
+      "end_line": 831,
+      "source_member": "episode/workbook/audit_trial.py",
+      "source_sha256": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+      "start_line": 796,
+      "text": "def ready_diagnostics(prior: dict[str, Any], nominal: dict[str, Any],\n                      sixteenth: dict[str, Any], measured: dict[str, Any],\n                        proposal: dict[str, Any]) -> None:\n    observed = inspect_diagnostics(prior, nominal, sixteenth, measured, proposal)\n    require(observed['complete'] and observed['finite_return']\n            and proposal['diagnostics']['stage'] == 'validated'\n            and observed['checks']['feasibility']['status'] == 'verified'\n            and proposal['feasibility']['status'] in ('identity', 'projected'),\n            'complete finite ready diagnostics and feasibility required')\n\n\ndef _audit_proposal(prior: dict[str, Any], nominal: dict[str, Any],\n                    sixteenth: dict[str, Any], measured: dict[str, Any],\n                        proposal: dict[str, Any]) -> dict[str, Any]:\n    require(proposal['schema'] == 'ariadna-command-proposal-v5'\n            and proposal['status'] == 'ready' and proposal['first_error'] is None,\n            'ready proposal without first error required')\n    for key in CLAIMS:\n        require(proposal[key] is False, 'scientific qualification claim: ' + key)\n    require(R.canonical(proposal['policy_constants']) == R.canonical(POLICY),\n            'exact policy constants')\n    require(0 <= number(proposal['preparation_wall_s']) < 60, 'proposal preparation deadline')\n    ready_diagnostics(prior, nominal, sixteenth, measured, proposal)\n    candidate_admission(prior, nominal, sixteenth, measured, proposal)\n    reduction = check_prediction(proposal['prediction'], proposal['model'], proposal['candidate'],\n                                 proposal['model']['r0'], proposal['diagnostics']['solve_input']['Cp'])\n    require(prediction_status(proposal['model'], proposal['candidate'], proposal['model']['r0']),\n            'saved-baseline predicted reduction and joint block policy')\n    return {'schema': 'ariadna-command-audit-v5', 'status': 'passed-proposal-evidence-only',\n            'mode': 'proposal', 'first_error': None, 'decimal_precision': 60,\n            'workbook_source_sha256': source_bindings(), 'predicted_reduction_decimal': str(reduction),\n            'mapped_position_reserve_model_baseline': {\n                key: proposal['prediction'][key]\n                for key in ('mapped_gain_p_decimal', 'rho_p', 'mapped_reserve_met')},\n            'ready': True, 'native_authorized': False, 'scientific_imports': [], 'scientific_closure': False,\n            'physical_accuracy_validated': False, 'continuous_safety_verified': False}"
+    },
+    "independent_result_classification": {
+      "end_line": 952,
+      "source_member": "episode/workbook/audit_trial.py",
+      "source_sha256": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+      "start_line": 898,
+      "text": "def _audit_result(prior: dict[str, Any], nominal: dict[str, Any],\n                  sixteenth: dict[str, Any], measured: dict[str, Any],\n                  proposal: dict[str, Any],\n                  result: dict[str, Any]) -> dict[str, Any]:\n    _audit_proposal(prior, nominal, sixteenth, measured, proposal)\n    result_admission(prior, proposal, result)\n    rows = result['trials']\n    replays = {'first_vs_retained': R.replay(rows[0], sixteenth['trials'][0],\n                                            'first vs retained H16'),\n               'last_vs_first': R.replay(rows[2], rows[0], 'last vs first')}\n    pred = check_prediction(result['prediction'], proposal['model'], proposal['candidate'],\n                            rows[0]['scaled_residual'], proposal['diagnostics']['solve_input']['Cp'])\n    require(prediction_status(proposal['model'], proposal['candidate'], rows[0]['scaled_residual']),\n            'first-baseline predicted reduction and joint block policy')\n    residuals = [vector(row['scaled_residual']) for row in rows]\n    costs = [cost(row) for row in residuals]\n    first, last = costs[0] - costs[1], costs[2] - costs[1]\n    margin = first - D('.25') * pred\n    expected = {'predicted_reduction': pred, 'actual_reduction_first': first,\n                'actual_reduction_last': last, 'quality_margin': margin}\n    policy = result['policy']\n    for name, value in expected.items():\n        scalar_cost(policy[name], value, name)\n        decimal_text(policy[name + '_decimal'], value, name)\n    ratio = first / pred\n    R.close_decimal(number(policy['quality_ratio']), ratio, 'quality ratio readback')\n    norms = [physical_norms(vector(row['residual_si'])) for row in rows]\n    pos = any(norms[1][0] > norms[i][0] for i in (0, 2))\n    vel = any(norms[1][1] > norms[i][1] for i in (0, 2))\n    decisions = {'improvement': first > D('.001') and last > D('.001') and margin >= 0,\n                 'nominal_closure': norms[1][0] <= D(1000)\n                 and norms[1][1] <= D.from_float(.01),\n                 'position_worsened': pos, 'velocity_worsened': vel, 'trade_off': pos or vel}\n    decisions['joint_target_progress'] = decisions['improvement'] and not decisions['trade_off']\n    for name, wanted in decisions.items():\n        require(type(policy[name]) is bool and policy[name] == wanted,\n                'producer/independent classification disagreement: ' + name)\n    norm_records = {role: {'position_m': float(n[0]), 'velocity_m_s': float(n[1])}\n                    for role, n in zip(('baseline_first', 'candidate', 'baseline_last'), norms)}\n    # Finite JSON output is also required, independently of admission/classification.\n    R.canonical(norm_records)\n    return {'schema': 'ariadna-command-audit-v5', 'status': 'passed-result-evidence-only',\n            'mode': 'result', 'first_error': None, 'decimal_precision': 60,\n            'workbook_source_sha256': source_bindings(), 'objective_calls_checked': 3,\n            'control_attempts_checked': 3, 'attempted_arcs_checked': 9, 'completed_arcs_checked': 9,\n            'replays': replays, 'policy_decimal': {key: str(value) for key, value in expected.items()},\n            'mapped_position_reserve_model_baseline': {\n                key: proposal['prediction'][key]\n                for key in ('mapped_gain_p_decimal', 'rho_p', 'mapped_reserve_met')},\n            'mapped_position_reserve_first_baseline': {\n                key: result['prediction'][key]\n                for key in ('mapped_gain_p_decimal', 'rho_p', 'mapped_reserve_met')},\n            'quality_ratio': float(ratio), 'norms': norm_records, **decisions,\n            'native_authorized': False, 'scientific_imports': [], 'scientific_closure': False,\n            'physical_accuracy_validated': False, 'continuous_safety_verified': False}"
+    },
+    "measured_authentication_and_wordpool": {
+      "end_line": 89,
+      "source_member": "episode/workbook/measured.py",
+      "source_sha256": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+      "start_line": 45,
+      "text": "def validate_record(record: dict[str, Any], context: dict[str, Any]) -> None:\n    \"\"\"Check authenticated metadata/context and exact finite command words.\"\"\"\n    require(type(record) is dict and set(record) == {'schema', *PINS, 'context', 'rows'}, 'record shape')\n    require(record['schema'] == SCHEMA, 'record schema')\n    require(all(record[key] == expected for key, expected in PINS.items()), 'retained pins')\n    require(type(context) is dict and record['context'] == context, 'context mismatch')\n    rows = record['rows']\n    require(type(rows) is list and len(rows) == 3, 'three measured rows')\n    for row in rows:\n        require(type(row) is dict and set(row) == {'parameters', 'parameters_hex', 'controls', 'controls_hex'}, 'row shape')\n        for name in ('parameters', 'controls'):\n            values, words = row[name], row[name + '_hex']\n            require(type(values) is list and len(values) == 6 and type(words) is list and len(words) == 6, 'six command words')\n            require(all(type(v) in (float, int) and math.isfinite(v) for v in values), 'finite commands')\n            require(words == [float(v).hex() for v in values], 'command words mismatch')\n\n\ndef read_archive(path: str | Path) -> dict[str, Any]:\n    \"\"\"Read only the exactly pinned result/audit/review from a prior episode ZIP.\"\"\"\n    raw = Path(path).read_bytes()\n    require(hashlib.sha256(raw).hexdigest() == PINS['sha256'], 'archive SHA mismatch')\n    records: dict[str, Any] = {}\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        names = archive.namelist()\n        require(len(names) == len(set(names)), 'duplicate archive member')\n        for key, name in MEMBERS.items():\n            data = archive.read(name)\n            require(hashlib.sha256(data).hexdigest() == PINS[key], 'member SHA mismatch: ' + name)\n            records[key] = json.loads(data, object_pairs_hook=object_pairs, parse_constant=invalid_constant)\n    result, audit, review = (records[key] for key in MEMBERS)\n    require(result['schema'] == 'ariadna-command-trial-v3' and result['status'] == 'completed'\n            and result['first_error'] is None and len(result['trials']) == 3, 'completed v3 result')\n    require(audit['schema'] == 'ariadna-command-audit-v3'\n            and audit['status'] == 'passed-result-evidence-only' and audit['first_error'] is None\n            and audit['objective_calls_checked'] == 3 and audit['completed_arcs_checked'] == 9,\n            'completed independent audit')\n    require(audit['workbook_source_sha256'] == result['proposal']['workbook_source_sha256'], 'result/audit source join')\n    require(review['status'] == REVIEW_STATUS\n            and review['raw_result_sha256'] == PINS['result_sha256']\n            and review['raw_result_audit_sha256'] == PINS['audit_sha256'], 'saved independent review join')\n    record = {'schema': SCHEMA, **PINS, 'context': deepcopy(result['context']),\n              'rows': [{key: deepcopy(row[key]) for key in ('parameters', 'parameters_hex', 'controls', 'controls_hex')}\n                       for row in result['trials']]}\n    validate_record(record, result['context'])\n    return record"
+    },
+    "measured_schema_and_member_pins": {
+      "end_line": 25,
+      "source_member": "episode/workbook/measured.py",
+      "source_sha256": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+      "start_line": 13,
+      "text": "PINS = {\n    'sha256': 'ec27c1e33d12f8eb80ab42798a980ec96aad97eaefef34109b6fa87e2dedfe68',\n    'result_sha256': 'bea9eaca64a08c145cc17e073ed8fab9a59f259a75afa173fb19deaea9710b72',\n    'audit_sha256': '563c2bcdf4cf4a7141c585d3a598a605260bc4cef6f20fcfe466d8c553785686',\n    'review_sha256': '587c05c20e47ae6a0666bc1c56236cce6ce46b69231de3fe7fc59cb08c22fc1e',\n}\nMEMBERS = {\n    'result_sha256': 'workbook/episode/result.json',\n    'audit_sha256': 'result-audit.json',\n    'review_sha256': 'administration/e1715-independent-saved-review.json',\n}\nSCHEMA = 'ariadna-command-measured-v1'\nREVIEW_STATUS = 'PASS_SAVED_EVIDENCE_WITH_RETAINED_PROCESS_DEVIATIONS'"
+    },
+    "model_origin_and_box": {
+      "end_line": 465,
+      "source_member": "episode/workbook/proposal.py",
+      "source_sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "start_line": 419,
+      "text": "    base = prior['trials'][81]\n    x0 = vector(base['parameters'])\n    equal_words(x0, prior['optimizer']['parameters'], 'exact returned81 required')\n    controls0 = command(prior, x0)\n    equal_words(controls0, base['controls'], 'baseline command words')\n    reference.check_replay(sixteenth['trials'][0], base)\n    reference.check_replay(sixteenth['trials'][3], sixteenth['trials'][0])\n    h, columns = [], []\n    for j in range(6):\n        row = prior['trials'][82 + j]\n        xp = vector(row['parameters'])\n        if [k for k in range(6) if xp[k].hex() != x0[k].hex()] != [j]:\n            raise ValueError('six ordered one-coordinate probes required')\n        if row['outcome'] != 'completed' or row.get('error'):\n            raise ValueError('completed forward probe required')\n        equal_words(row['controls'], command(prior, xp), 'forward control mapping')\n        step = number(xp[j] - x0[j])\n        if not step:\n            raise ValueError('nonzero actual forward increment required')\n        h.append(step)\n        columns.append(vector([(a - b) / step for a, b in zip(vector(row['scaled_residual']), vector(base['scaled_residual']))]))\n    plus, minus = sixteenth['trials'][1:3]\n    u = number(plus['parameters'][1] - x0[1])\n    v = number(minus['parameters'][1] - x0[1])\n    q = number(u - v)\n    if not u or not v or not q or (u > 0) == (v > 0):\n        raise ValueError('opposing nonzero actual H16 offsets required')\n    columns[1] = vector([(a - b) / q for a, b in zip(vector(plus['scaled_residual']), vector(minus['scaled_residual']))])\n    p = vector([a - b for a, b in zip(vector(prior['trials'][88]['parameters']), x0)])\n    s = [abs(value) for value in p]\n    s[1] = min(s[1], abs(u), abs(v))\n    if any(value <= 0 for value in s):\n        raise ValueError('six nonzero local scales required')\n    lower = vector([max(-1., (lo - value) / scale) for lo, value, scale in zip(support.LOWER, x0, s)])\n    upper = vector([min(1., (hi - value) / scale) for hi, value, scale in zip(support.UPPER, x0, s)])\n    if any(lo >= hi for lo, hi in zip(lower, upper)):\n        raise ValueError('nonempty finite proposal box required')\n    matrix = [vector(list(row)) for row in zip(*columns)]\n    model = {'schema': 'ariadna-command-model-v1',\n             'context': deepcopy({key: prior[key] for key in reference.CONTEXT_KEYS}),\n             'input_pins': {key: INPUT_PINS[key] for key in ('prior', 'nominal', 'sixteenth')},\n             'B': matrix, 'B_hex': [words(row) for row in matrix],\n             'units': deepcopy(UNITS), 'u16': u, 'v16': v, 'q16': q,\n             'u16_hex': u.hex(), 'v16_hex': v.hex(), 'q16_hex': q.hex()}\n    for key, value in (('h', h), ('p', p), ('s', s), ('lower', lower), ('upper', upper),\n                       ('x0', x0), ('controls0', controls0), ('r0', vector(sixteenth['trials'][0]['scaled_residual']))):\n        model[key], model[key + '_hex'] = value, words(value)"
+    },
+    "producer_attempt_return_and_mapping": {
+      "end_line": 695,
+      "source_member": "episode/workbook/proposal.py",
+      "source_sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "start_line": 596,
+      "text": "def propose(prior: dict[str, Any], nominal: dict[str, Any], sixteenth: dict[str, Any],\n            measured: dict[str, Any],\n            *, solve: Callable[..., Any] | None = None,\n            clock: Callable[[], float] = time.monotonic,\n            diagnostics: dict[str, Any] | None = None,\n            feasibility: dict[str, Any] | None = None) -> dict[str, Any]:\n    \"\"\"Try exactly one solve; failures never synthesize or retry a proposal.\"\"\"\n    began = clock()\n    d = new_diagnostics() if diagnostics is None else diagnostics\n    feasible = new_feasibility() if feasibility is None else feasibility\n    feasible.clear()\n    feasible.update(new_feasibility())\n    try:\n        d['workbook_source_sha256'] = source_bindings()\n    except Exception as error:\n        diagnostic_error(d, 'source-bindings', error)\n    model = prepare_model(prior, nominal, sixteenth)\n    measured_source.validate_record(measured, model['context'])\n    d['stage'] = 'model'\n    capture_snapshot(d, 'model', model)\n    frozen = canonical(model)\n    if clock() - began >= PREP_LIMIT:\n        raise RuntimeError('proposal deadline before solve')\n    arguments = solve_arguments(model)\n    d['stage'] = 'solve-input'\n    capture_snapshot(d, 'solve_input', arguments)\n    require_reserve_support(arguments)\n    d['stage'] = 'dispatch'\n    d['dispatch_attempts'] += 1\n    fit = (solve_box if solve is None else solve)(arguments)\n    d['returns'] += 1\n    d['stage'] = 'returned'\n    capture_snapshot(d, 'optimizer_result', fit)\n    feasible['reason'] = 'successful finite immutable raw return not yet validated'\n    if clock() - began >= PREP_LIMIT:\n        raise RuntimeError('proposal deadline after solve')\n    if canonical(model) != frozen or type(fit.success) is not bool or not fit.success:\n        raise ValueError('successful finite one-solve return with frozen model required')\n    z = vector(list(fit.x))\n    # Construction now follows the complete successful finite raw-return gates.\n    if (type(fit.status) is not int or fit.status != 0\n            or any(type(getattr(fit, key)) is not int or getattr(fit, key) < 0\n                   for key in ('nit', 'nfev', 'njev')) or fit.nit > 100):\n        raise ValueError('successful solver status/nonnegative total iteration count required')\n    if not diagnostics_complete(d):\n        raise ValueError('incomplete mandatory proposal diagnostics')\n    fields = d['optimizer_result']['fields']\n    if not all(captured_finite(value) for value in fields.values()):\n        raise ValueError('nonfinite optimizer diagnostics cannot admit a proposal')\n    captured_z = [struct.unpack('>d', bytes.fromhex(item['bits']))[0]\n                  for item in fields['x']['items']]\n    if words(z) != words(captured_z):\n        raise ValueError('captured optimizer x changed')\n    for key in ('success', 'status', 'nit', 'nfev', 'njev'):\n        if fields[key]['value'] != getattr(fit, key):\n            raise ValueError('captured optimizer metadata changed: ' + key)\n    if canonical(arguments) != canonical(d['solve_input']) or canonical(arguments) != canonical(solve_arguments(model)):\n        raise ValueError('incomplete or mutated mandatory solve diagnostics')\n    feasible.clear()\n    feasible.update(construct_feasibility(z, d['solve_input']['lower'], d['solve_input']['upper']))\n    if feasible['status'] not in ('identity', 'projected'):\n        raise ValueError(feasible['reason'])\n    emitted = vector(feasible['z'])\n    if any(not lo <= value <= hi for value, lo, hi in zip(emitted, model['lower'], model['upper'])):\n        raise ValueError('emitted vector outside declared box')\n    x = vector([number(a + s * value) for a, s, value in zip(model['x0'], model['s'], emitted)])\n    c = command(prior, x)\n    delta = vector([a - b for a, b in zip(x, model['x0'])])\n    candidate: dict[str, Any] = {}\n    for key, value in (('parameters', x), ('controls', c), ('actual_delta', delta)):\n        candidate[key], candidate[key + '_hex'] = value, words(value)\n    d['stage'] = 'candidate'\n    capture_snapshot(d, 'final_candidate', candidate)\n    validate_candidate(prior, nominal, sixteenth, measured, model, candidate)\n    pred = prediction(model, delta, cp=arguments['Cp'])\n    d['stage'] = 'prediction'\n    capture_snapshot(d, 'final_prediction', pred)\n    if not pred['ready']:\n        raise ValueError('no predicted-improving proposal')\n    elapsed = number(clock() - began)\n    if elapsed < 0 or elapsed >= PREP_LIMIT:\n        raise RuntimeError('proposal deadline before return')\n    result = {'schema': SCHEMA, 'status': 'ready', 'first_error': None,\n              'diagnostics': d, 'feasibility': feasible,\n              'workbook_source_sha256': deepcopy(d['workbook_source_sha256']),\n            'model': model, 'candidate': candidate, 'prediction': pred, 'policy_constants': dict(POLICY),\n            'solver': {'method': 'SLSQP', 'ftol': 1e-10, 'maxiter': 100, 'disp': False,\n                       'success': fit.success, 'status': int(fit.status), 'nit': int(fit.nit),\n                       'nfev': int(fit.nfev), 'njev': int(fit.njev),\n                       'message': d['optimizer_result']['fields']['message']['value'], 'z': z, 'z_hex': words(z)},\n            'preparation_wall_s': elapsed,\n            'scientific_closure': False, 'numerical_accuracy_validated': False,\n            'continuous_safety_verified': False}\n    d['stage'] = 'validated'\n    if canonical(arguments) != canonical(d['solve_input']):\n        raise ValueError('incomplete or mutated mandatory solve diagnostics')\n    validate_ready_diagnostics(result)\n    elapsed = number(clock() - began)\n    if elapsed < 0 or elapsed >= PREP_LIMIT:\n        raise RuntimeError('proposal deadline after diagnostic validation')"
+    },
+    "ready_diagnostics_solver_coupling": {
+      "end_line": 338,
+      "source_member": "episode/workbook/proposal.py",
+      "source_sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "start_line": 276,
+      "text": "def validate_ready_diagnostics(proposal: dict[str, Any]) -> None:\n    \"\"\"Require mandatory captured evidence and authoritative ready fields to agree.\"\"\"\n    d = proposal['diagnostics']\n    if (proposal['schema'] != SCHEMA or proposal.get('status') != 'ready'\n            or proposal.get('first_error') is not None or not diagnostics_complete(d)\n            or d['stage'] != 'validated'\n            or proposal['workbook_source_sha256'] != source_bindings()\n            or d['workbook_source_sha256'] != proposal['workbook_source_sha256']\n            or canonical(d['model']) != canonical(proposal['model'])\n            or any(not d['availability'][name]['available']\n                   or not d['availability'][name]['complete']\n                   for name in ('final_candidate', 'final_prediction'))\n            or canonical(d['final_candidate']) != canonical(proposal['candidate'])\n            or canonical(d['final_prediction']) != canonical(proposal['prediction'])\n            or d['expected_input_sha256'] != INPUT_PINS):\n        raise ValueError('incomplete or mismatched mandatory proposal diagnostics')\n    model, observed = proposal['model'], d['solve_input']\n    expected = solve_arguments(model)\n    require_reserve_support(expected)\n    if canonical(observed) != canonical(expected):\n        raise ValueError('captured solve arguments changed')\n    fields = d['optimizer_result']['fields']\n    if not all(captured_finite(value) for value in fields.values()):\n        raise ValueError('nonfinite optimizer diagnostics cannot admit a proposal')\n    z = [struct.unpack('>d', bytes.fromhex(item['bits']))[0] for item in fields['x']['items']]\n    if words(z) != proposal['solver']['z_hex'] or words(z) != words(proposal['solver']['z']):\n        raise ValueError('captured optimizer x changed')\n    for key in ('nit', 'nfev', 'njev', 'status', 'message', 'success'):\n        if fields[key]['value'] != proposal['solver'][key]:\n            raise ValueError('captured optimizer metadata changed: ' + key)\n    solver = proposal['solver']\n    if (type(solver['success']) is not bool or not solver['success']\n            or type(solver['status']) is not int or solver['status'] != 0\n            or any(type(solver[key]) is not int or solver[key] < 0 for key in ('nit', 'nfev', 'njev'))\n            or solver['nit'] > 100\n            or type(solver['ftol']) is not float or type(solver['maxiter']) is not int\n            or type(solver['disp']) is not bool\n            or any(solver[key] != expected[key]\n                   for key in ('method', 'ftol', 'maxiter', 'disp'))):\n        raise ValueError('successful original solver settings/metadata required')\n    feasibility = construct_feasibility(z, observed['lower'], observed['upper'])\n    if (feasibility['status'] not in ('identity', 'projected')\n            or canonical(proposal.get('feasibility')) != canonical(feasibility)):\n        raise ValueError('missing or mismatched emitted feasibility evidence')\n    emitted = vector(feasibility['z'])\n    if any(not lo <= value <= hi for value, lo, hi in\n           zip(emitted, observed['lower'], observed['upper'])):\n        raise ValueError('emitted vector outside declared box')\n    x = vector([number(a + s * value)\n                for a, s, value in zip(model['x0'], model['s'], emitted)])\n    delta = vector([a - b for a, b in zip(x, model['x0'])])\n    candidate = proposal['candidate']\n    for key, wanted in (('parameters', x), ('controls', command(model['context'], x)),\n                        ('actual_delta', delta)):\n        equal_words(candidate[key], wanted, 'emitted candidate ' + key)\n        if candidate[key + '_hex'] != words(wanted):\n            raise ValueError('emitted candidate words: ' + key)\n    if not any(delta) or any(abs(value) > scale for value, scale in zip(delta, model['s'])):\n        raise ValueError('collapsed or outside local envelope')\n    predicted = prediction(model, delta, cp=observed['Cp'])\n    if (not predicted['ready'] or canonical(proposal['prediction']) != canonical(predicted)\n            or canonical(proposal['policy_constants']) != canonical(POLICY)):\n        raise ValueError('emitted candidate prediction/policy changed')"
+    },
+    "result_identity_and_embedded_proposal": {
+      "end_line": 895,
+      "source_member": "episode/workbook/audit_trial.py",
+      "source_sha256": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+      "start_line": 852,
+      "text": "def result_admission(prior: dict[str, Any], proposal: dict[str, Any],\n                     result: dict[str, Any]) -> None:\n    require(result['schema'] == 'ariadna-command-trial-v5'\n            and result['status'] == 'completed' and result['first_error'] is None,\n            'completed three-row result without first error required')\n    for key in CLAIMS:\n        require(result[key] is False, 'scientific qualification claim: ' + key)\n    model, candidate = proposal['model'], proposal['candidate']\n    require(R.canonical(result['context']) == R.canonical(model['context'])\n            and R.canonical(result['model']) == R.canonical(model)\n            and R.canonical(result['proposal']) == R.canonical(proposal),\n            'frozen model/proposal/context identity')\n    require(result['proposal_sha256']\n            == hashlib.sha256(R.canonical(proposal).encode()).hexdigest(),\n            'canonical proposal SHA256')\n    require(result['limits'] == LIMITS and all(type(v) is int for v in result['limits'].values()),\n            'three objectives/nine arcs fixed limits')\n    require(result['profile'] == 'nominal'\n            and R.canonical(result['expected_integrator_settings'])\n            == R.canonical(R.nominal_settings()), 'complete original nominal settings')\n    for key in ('spice', 'versions'):\n        require(R.canonical(result['observed_runtime'][key])\n                == R.canonical(prior['runtime'][key]), 'observed runtime identities')\n    plan = []\n    for role, record in (('baseline-first', {'parameters': model['x0'],\n                                           'controls': model['controls0']}),\n                         ('candidate', candidate),\n                         ('baseline-last', {'parameters': model['x0'],\n                                           'controls': model['controls0']})):\n        plan.append({'role': role, 'parameters': record['parameters'],\n                     'controls': record['controls']})\n    R.check_plan(result['plan'], plan, trials=False)\n    R.check_plan(result['trials'], plan, trials=True)\n    for row in result['plan'] + result['trials']:\n        R.words(row['controls'], row['controls_hex'], 'frozen control hex')\n    for row in result['trials']:\n        require(row['profile'] == 'nominal', 'actual row nominal profile')\n        require(type(row['control_attempts']) is int and row['control_attempts'] == 1,\n                'one registered control per row')\n        require(type(row['integrator_settings_json']) is str, 'actual settings JSON required')\n        settings = json.loads(row['integrator_settings_json'], object_pairs_hook=R.unique_object)\n        require(R.canonical(settings) == R.canonical(R.nominal_settings()),\n                'actual complete three-arc settings')\n    R.check_ledger(prior, result)"
+    },
+    "solve_arguments_recipe": {
+      "end_line": 361,
+      "source_member": "episode/workbook/proposal.py",
+      "source_sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "start_line": 341,
+      "text": "def solve_arguments(model: dict[str, Any]) -> dict[str, Any]:\n    A = [[number(value * scale) for value, scale in zip(row, model['s'])] for row in model['B']]\n    r0, lower, upper = vector(model['r0']), vector(model['lower']), vector(model['upper'])\n    if any(not lo <= 0. <= hi or lo >= hi for lo, hi in zip(lower, upper)):\n        raise ValueError('zero start inside nonempty original proposal box required')\n    P0 = number(sum(value * value for value in r0[:3]))\n    V0 = number(sum(value * value for value in r0[3:]))\n    constants = {'P0': P0, 'V0': V0, 'C': number(max(1., P0 + V0)),\n                 'Cp': max(1., P0), 'Cv': max(1., V0)}\n    if any(constants[key] <= 0 for key in ('C', 'Cp', 'Cv')):\n        raise ValueError('finite positive frozen normalization required')\n    arguments = {'A': A, 'A_hex': [words(row) for row in A],\n                 'shape': {'A': [6, 6], 'r0': [6], 'z0': [6], 'lower': [6], 'upper': [6]},\n                 'analytic_recipe': 'ariadna-joint-affine-slsqp-reserve-v2',\n                 'rho_p': RHO_P, 'rho_solver': float(RHO_P), 'rho_solver_hex': float(RHO_P).hex(),\n                 'method': 'SLSQP', 'ftol': 1e-10, 'ftol_hex': (1e-10).hex(),\n                 'maxiter': 100, 'disp': False, **constants}\n    for key, value in (('r0', r0), ('z0', [0.] * 6), ('lower', lower), ('upper', upper)):\n        arguments[key], arguments[key + '_hex'] = value, words(value)\n    arguments.update({key + '_hex': value.hex() for key, value in constants.items()})\n    return arguments"
+    },
+    "solver_feasibility_policy": {
+      "end_line": 100,
+      "source_member": "episode/workbook/proposal.py",
+      "source_sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "start_line": 55,
+      "text": "SCHEMA = 'ariadna-command-proposal-v5'\nRHO_P = '0.00000001'\nFEASIBILITY_POLICY = 'adjacent-boundary-projection-v1'\nSOURCE_WORK = Path(__file__).parent\nRETURN_KEYS = ('x', 'fun', 'jac', 'nit', 'nfev', 'njev', 'status', 'message',\n               'success', 'multipliers')\n\n\ndef new_feasibility(reason: str = 'raw solve arguments/return not available') -> dict[str, Any]:\n    \"\"\"Keep construction explicitly unavailable until its prerequisites pass.\"\"\"\n    return {'policy': FEASIBILITY_POLICY, 'status': 'unavailable',\n            'z': None, 'z_hex': None, 'actions': None, 'reason': reason}\n\n\ndef construct_feasibility(raw: Any, lower: Any, upper: Any) -> dict[str, Any]:\n    \"\"\"Emit one finite six-word vector, changing only immediate outward neighbors.\"\"\"\n    try:\n        z, lo, hi = vector(raw), vector(lower), vector(upper)\n    except (TypeError, ValueError, OverflowError) as error:\n        return new_feasibility('invalid finite construction operands: ' + str(error))\n    if any(a >= b for a, b in zip(lo, hi)):\n        return new_feasibility('six finite strictly ordered construction bounds required')\n    emitted: list[float] = []\n    actions: list[str] = []\n    for axis, (value, a, b) in enumerate(zip(z, lo, hi)):\n        if a <= value <= b:\n            chosen, action = value, 'unchanged'\n        elif value < a and value.hex() == math.nextafter(a, -math.inf).hex():\n            chosen, action = a, 'lower-bound'\n        elif value > b and value.hex() == math.nextafter(b, math.inf).hex():\n            chosen, action = b, 'upper-bound'\n        else:\n            result = new_feasibility('solver output outside declared box at coordinate ' + str(axis))\n            result['status'] = 'refused'\n            return result\n        emitted.append(chosen)\n        actions.append(action)\n    return {'policy': FEASIBILITY_POLICY,\n            'status': 'identity' if all(action == 'unchanged' for action in actions) else 'projected',\n            'z': emitted, 'z_hex': words(emitted), 'actions': actions, 'reason': None}\n\n\ndef source_bindings() -> dict[str, str]:\n    \"\"\"Bind the four current admission sources, independently of input WORK.\"\"\"\n    return {name: hashlib.sha256((SOURCE_WORK / name).read_bytes()).hexdigest()\n            for name in ('proposal.py', 'audit_trial.py', 'trial.py', 'measured.py')}"
+    },
+    "trial_collection_reanchoring_and_caps": {
+      "end_line": 203,
+      "source_member": "episode/workbook/trial.py",
+      "source_sha256": "3247adf2d766996d6138438a7bc185b98dcd6758a307254a45f263d30ef761bb",
+      "start_line": 119,
+      "text": "def collect(prior: dict[str, Any], nominal: dict[str, Any], sixteenth: dict[str, Any],\n            measured: dict[str, Any], proposal: dict[str, Any], state: dict[str, Any],\n            evaluate: Callable[[dict[str, Any], float], None],\n            persist: Callable[[dict[str, Any]], None],\n            clock: Callable[[], float] = time.monotonic) -> None:\n    began = clock()\n    deadline = began + 120.\n\n    def retain_error(exc: Exception) -> None:\n        state['status'] = 'aborted'\n        if state['first_error'] is None:\n            state['first_error'] = f'{type(exc).__name__}: {exc}'\n\n    try:\n        fresh = packet(prior, nominal, sixteenth, measured, proposal)\n        if (state['trials'] or state['status'] != 'prepared' or state['first_error'] is not None\n                or any(canonical(state[key]) != canonical(value) for key, value in fresh.items())):\n            raise ValueError('fresh exact frozen trial packet required')\n        frozen_inputs = canonical([prior, nominal, sixteenth, measured, proposal])\n        immutable = canonical({key: value for key, value in fresh.items()\n                               if key not in ('status', 'first_error', 'trials')})\n        model, candidate = deepcopy(state['model']), deepcopy(proposal['candidate'])\n        auditor = core.load('audit_trial')\n        completed_rows = canonical([])\n        for item in deepcopy(fresh['plan']):\n            if clock() >= deadline or len(state['trials']) >= 3:\n                raise RuntimeError('shared deadline/objective cap reached')\n            if sum(row['attempted_arcs'] for row in state['trials']) + 3 > 9:\n                raise RuntimeError('attempted arc cap reached')\n            row = dict(deepcopy(item), index=len(state['trials']), outcome='started',\n                       control_attempts=0, attempted_arcs=0, completed_arcs=0)\n            state['trials'].append(row)\n            persist(state)\n            started = clock()\n            try:\n                evaluate(row, deadline)\n                if (frozen_inputs != canonical([prior, nominal, sixteenth, measured, proposal])\n                        or completed_rows != canonical(state['trials'][:-1])\n                        or immutable != canonical({key: state[key] for key in fresh\n                                                   if key not in ('status', 'first_error', 'trials')})):\n                    raise ValueError('frozen model/candidate/input identity changed')\n                check_row(prior, row, item)\n                if clock() >= deadline:\n                    raise RuntimeError('shared deadline reached after objective')\n                if row['index'] == 0:\n                    reference.check_replay(row, sixteenth['trials'][0])\n                    state['prediction'] = core.prediction(model, candidate['actual_delta'],\n                                                          row['scaled_residual'],\n                                                          cp=proposal['diagnostics']['solve_input']['Cp'])\n                    ready = auditor.prediction_status(model, candidate, row['scaled_residual'])\n                    if (state['prediction']['ready'] is not ready or ready is not True\n                            or state['prediction']['predicted_position_nonincrease'] is not True\n                            or state['prediction']['predicted_velocity_nonincrease'] is not True\n                            or not Decimal(state['prediction']['predicted_reduction_decimal']) > Decimal('.001')):\n                        raise ValueError('independent first-baseline prediction not ready/agreed')\n                if row['index'] == 2:\n                    reference.check_replay(row, state['trials'][0])\n            except Exception as exc:\n                row['error'] = f'{type(exc).__name__}: {exc}'\n                retain_error(exc)\n                raise\n            finally:\n                row['wall_s'] = clock() - started\n                persist(state)\n            completed_rows = canonical(state['trials'])\n        state['policy'] = core.policy(model, candidate, state['trials'])\n        if clock() >= deadline:\n            raise RuntimeError('shared deadline reached before finalization')\n        state['status'] = 'completed'\n    except Exception as exc:\n        retain_error(exc)\n    finally:\n        state['physical_wall_s'] = clock() - began\n        try:\n            persist(state)\n        except Exception as exc:\n            retain_error(exc)\n        completed = clock()\n        if completed >= deadline:\n            state['physical_wall_s'] = completed - began\n            retain_error(RuntimeError('shared deadline reached during final result save'))\n            try:\n                persist(state)\n            except Exception as exc:\n                retain_error(exc)"
+    },
+    "trial_packet_solver_v5_and_embedded_proposal": {
+      "end_line": 81,
+      "source_member": "episode/workbook/trial.py",
+      "source_sha256": "3247adf2d766996d6138438a7bc185b98dcd6758a307254a45f263d30ef761bb",
+      "start_line": 31,
+      "text": "def packet(prior: dict[str, Any], nominal: dict[str, Any], sixteenth: dict[str, Any],\n           measured: dict[str, Any], proposal: dict[str, Any]) -> dict[str, Any]:\n    core.validate_ready_diagnostics(proposal)\n    model = core.prepare_model(prior, nominal, sixteenth)\n    if (proposal['schema'] != 'ariadna-command-proposal-v5'\n            or proposal['status'] != 'ready' or proposal['first_error'] is not None\n            or canonical(proposal['model']) != canonical(model)\n            or not 0 <= number(proposal['preparation_wall_s']) < 60):\n        raise ValueError('fresh ready frozen proposal/model required')\n    core.validate_candidate(prior, nominal, sixteenth, measured, model, proposal['candidate'])\n    solver = proposal['solver']\n    raw_z = vector(solver['z'])\n    feasibility = proposal['feasibility']\n    z = vector(feasibility['z'])\n    if (solver['success'] is not True or solver['method'] != 'SLSQP'\n            or solver['ftol'] != 1e-10 or solver['disp'] is not False\n            or type(solver['maxiter']) is not int or solver['maxiter'] != 100\n            or solver['z_hex'] != words(raw_z)\n            or feasibility['policy'] != 'adjacent-boundary-projection-v1'\n            or feasibility['status'] not in ('identity', 'projected')\n            or feasibility['reason'] is not None\n            or feasibility['z_hex'] != words(z)\n            or any(not lo <= value <= hi for value, lo, hi in zip(z, model['lower'], model['upper']))\n            or words([a + s * value for a, s, value in zip(model['x0'], model['s'], z)])\n            != proposal['candidate']['parameters_hex']\n            or canonical(proposal['policy_constants']) != canonical(core.POLICY)\n            or any(proposal[key] is not False for key in ('scientific_closure',\n                       'numerical_accuracy_validated', 'continuous_safety_verified'))):\n        raise ValueError('frozen successful one-solve recipe/words required')\n    predicted = core.prediction(model, proposal['candidate']['actual_delta'],\n                                cp=proposal['diagnostics']['solve_input']['Cp'])\n    if (canonical(predicted) != canonical(proposal['prediction'])\n            or predicted['ready'] is not True\n            or predicted['predicted_position_nonincrease'] is not True\n            or predicted['predicted_velocity_nonincrease'] is not True\n            or not Decimal(predicted['predicted_reduction_decimal']) > Decimal('.001')):\n        raise ValueError('positive frozen proposal prediction required')\n    candidate = proposal['candidate']\n    baseline = {'parameters': model['x0'], 'parameters_hex': model['x0_hex'],\n                'controls': model['controls0'], 'controls_hex': model['controls0_hex']}\n    chosen = {key: candidate[key] for key in baseline}\n    plan = [dict(deepcopy(baseline), role='baseline-first'),\n            dict(deepcopy(chosen), role='candidate'),\n            dict(deepcopy(baseline), role='baseline-last')]\n    return {'schema': 'ariadna-command-trial-v5', 'context': deepcopy(model['context']),\n            'proposal_sha256': hashlib.sha256(canonical(proposal).encode()).hexdigest(),\n            'proposal': deepcopy(proposal), 'model': deepcopy(model),\n            'profile': 'nominal', 'expected_integrator_settings': expected_settings(),\n            'limits': dict(LIMITS), 'plan': plan, 'trials': [], 'status': 'prepared',\n            'first_error': None, 'scientific_closure': False,\n            'numerical_accuracy_validated': False, 'continuous_safety_verified': False}"
+    },
+    "trial_raw_audit_before_native": {
+      "end_line": 267,
+      "source_member": "episode/workbook/trial.py",
+      "source_sha256": "3247adf2d766996d6138438a7bc185b98dcd6758a307254a45f263d30ef761bb",
+      "start_line": 223,
+      "text": "    try:\n        inputs = []\n        for name in ('prior', 'nominal', 'sixteenth', 'measured'):\n            path = WORK / (name + ('.zip' if name == 'measured' else '.json'))\n            raw = path.read_bytes()\n            if hashlib.sha256(raw).hexdigest() != core.INPUT_PINS[name]:\n                raise ValueError('pinned raw input required: ' + name)\n            inputs.append(core.measured_source.read_archive(path) if name == 'measured'\n                          else json.loads(raw, object_pairs_hook=core.unique_object))\n        prior, nominal, sixteenth, measured = inputs\n        raw_proposal = (WORK / 'proposal.json').read_bytes()\n        proposal_sha = hashlib.sha256(raw_proposal).hexdigest()\n        proposal = json.loads(raw_proposal, object_pairs_hook=core.unique_object)\n        raw_audit = (WORK / 'proposal-audit.json').read_bytes()\n        admitted = json.loads(raw_audit, object_pairs_hook=core.unique_object)\n        if (admitted['schema'] != 'ariadna-command-audit-v5'\n                or admitted['status'] != 'passed-proposal-evidence-only'\n                or admitted['proposal_sha256'] != proposal_sha\n                or canonical(admitted['input_sha256']) != canonical(core.INPUT_PINS)\n                or admitted['ready'] is not True\n                or admitted.get('mode') != 'proposal'\n                or admitted.get('workbook_source_sha256') != core.source_bindings()\n                or type(admitted['decimal_precision']) is not int\n                or admitted['decimal_precision'] != 60\n                or admitted.get('first_error') is not None):\n            raise ValueError('separate raw-bound proposal audit required before native imports')\n        state = packet(prior, nominal, sixteenth, measured, proposal)\n        state['proposal_raw_sha256'] = proposal_sha\n        state['proposal_audit_raw_sha256'] = hashlib.sha256(raw_audit).hexdigest()\n        persist(state)\n    except Exception as exc:\n        state['status'] = 'aborted'\n        if state['first_error'] is None:\n            state['first_error'] = f'{type(exc).__name__}: {exc}'\n        state['wall_s'] = time.monotonic() - entry_began\n        try:\n            persist(state)\n        except Exception:\n            pass\n        return 1\n    try:\n        from space_nav.cli import _runtime_manifest\n        from space_nav.coast_diagnostic import _load_reference\n        from space_nav.explorer import SCIENCE_LOCK\n        from space_nav.models import ImpulsiveTransferCandidate, TrajectoryBoundaryState"
+    },
+    "unchanged_actual_policy": {
+      "end_line": 545,
+      "source_member": "episode/workbook/proposal.py",
+      "source_sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "start_line": 519,
+      "text": "def policy(model: dict[str, Any], candidate: dict[str, Any],\n           trials: list[dict[str, Any]]) -> dict[str, Any]:\n    \"\"\"Classify one bracketing trial; weighted progress and nominal closure are separate.\"\"\"\n    if len(trials) != 3:\n        raise ValueError('three completed trial rows required')\n    with localcontext() as context:\n        context.prec = 60\n        D = Decimal.from_float\n        raw = [[D(v) for v in vector(row['scaled_residual'])] for row in trials]\n        costs = [sum((v * v for v in row), Decimal(0)) / 2 for row in raw]\n        pred = Decimal(prediction(model, candidate['actual_delta'], trials[0]['scaled_residual'])['predicted_reduction_decimal'])\n        first, last = costs[0] - costs[1], costs[2] - costs[1]\n        margin = first - Decimal('0.25') * pred\n        si = [[D(v) for v in vector(row['residual_si'])] for row in trials]\n        norms = [[sum((v * v for v in row[part:part + 3]), Decimal(0)).sqrt() for part in (0, 3)] for row in si]\n        result: dict[str, Any] = {}\n        for key, value in (('predicted_reduction', pred), ('actual_reduction_first', first),\n                           ('actual_reduction_last', last), ('quality_margin', margin)):\n            result[key], result[key + '_decimal'] = number(float(value)), str(value)\n        pos = any(norms[1][0] > norms[i][0] for i in (0, 2))\n        vel = any(norms[1][1] > norms[i][1] for i in (0, 2))\n        result.update(quality_ratio=number(float(first / pred)) if pred > 0 else None,\n                      improvement=pred > Decimal('0.001') and first > Decimal('0.001') and last > Decimal('0.001') and margin >= 0,\n                      nominal_closure=norms[1][0] <= Decimal(1000) and norms[1][1] <= D(.01),\n                      position_worsened=pos, velocity_worsened=vel, trade_off=pos or vel)\n        result['joint_target_progress'] = result['improvement'] and not result['trade_off']\n        return result"
+    }
+  },
+  "archive": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0344-position-reserve-evidence.zip",
+    "sha256": "23ed115e983a92c4426afe39296dd28483e3d7c027502593a1a68485aa01a62a"
+  },
+  "facts": [
+    {
+      "anchors": [
+        "chart_coupled_controls",
+        "command_domain"
+      ],
+      "id": "F1",
+      "text": "Chart parameters x0/x1/x3/x4 are angles; x2 sets total-burn fraction and x5 departure share. total_s=x[2]*maximum_burn_s, departure=x[5]*total_s, arrival=(1-x[5])*total_s. Regenerate controls from constructed parameters; interpolating saved controls does not implement that same chart path."
+    },
+    {
+      "anchors": [
+        "producer_attempt_return_and_mapping",
+        "candidate_and_novelty",
+        "decimal60_final_prediction"
+      ],
+      "id": "F2",
+      "text": "The old producer emits rounded binary64 x, then recomputes actual_delta as x-model.x0, stores parameter/control/delta words, validates domain/novelty, and predicts from actual_delta. Preserve that authoritative rounded-displacement rule."
+    },
+    {
+      "anchors": [
+        "decimal60_final_prediction",
+        "independent_proposal_audit",
+        "trial_collection_reanchoring_and_caps"
+      ],
+      "id": "F3",
+      "text": "Strict final ready is Decimal60 weighted reduction>.001 and position/velocity squared-block nonincrease. Original Cp is frozen even at first physical-baseline reanchoring. rho_p reserve is diagnostic, not final ready gate."
+    },
+    {
+      "anchors": [
+        "chart_coupled_controls",
+        "command_domain",
+        "independent_candidate_admission"
+      ],
+      "id": "F4",
+      "text": "Mapping enforces finite original chart, positive burn durations, positive coast within flight time and epoch span, valid mass rate and terminal mass strictly above dry mass. Independent candidate admission separately checks burn1 and terminal dry-mass domain."
+    },
+    {
+      "anchors": [
+        "candidate_and_novelty",
+        "independent_candidate_admission",
+        "measured_authentication_and_wordpool"
+      ],
+      "id": "F5",
+      "text": "Existing novelty pool includes all prior/nominal/sixteenth trials plus three authenticated measured archive rows; duplicate parameter OR control word vectors refuse admission. E19.3 saved x1 is outside that original input pool; explicitly include authenticated E19.3 saved endpoints/trial rows in the next novelty pool."
+    },
+    {
+      "anchors": [
+        "diagnostics_completion_solver_coupling",
+        "ready_diagnostics_solver_coupling",
+        "independent_diagnostics_completion",
+        "independent_candidate_admission",
+        "trial_packet_solver_v5_and_embedded_proposal"
+      ],
+      "id": "F6",
+      "text": "V5 proposal/diagnostics-v3 cannot truthfully describe constructor-only generation: completeness requires exactly one dispatch and optimizer return, ten captured optimizer fields, finite successful SLSQP settings/status, and solver-bound feasibility. Independent audit and trial packet repeat these checks."
+    },
+    {
+      "anchors": [
+        "solver_feasibility_policy",
+        "independent_feasibility",
+        "independent_diagnostics_completion"
+      ],
+      "id": "F7",
+      "text": "adjacent-boundary-projection-v1 is solver-return-dependent: original z bounds or one immediate outward neighbor repaired to boundary. Its prerequisites/status cannot be claimed for direct parameter construction."
+    },
+    {
+      "anchors": [
+        "trial_packet_solver_v5_and_embedded_proposal",
+        "trial_raw_audit_before_native",
+        "result_identity_and_embedded_proposal",
+        "auditor_raw_input_proposal_result_bindings"
+      ],
+      "id": "F8",
+      "text": "Trial embeds full deep-copied proposal/model/context, canonical proposal SHA, raw proposal SHA and raw proposal-audit SHA. Native imports follow a separate successful raw-bound proposal audit with matching sources/input pins/Decimal precision. Result audit revalidates proposal and all embedded identities."
+    },
+    {
+      "anchors": [
+        "unchanged_actual_policy",
+        "trial_collection_reanchoring_and_caps",
+        "independent_result_classification"
+      ],
+      "id": "F9",
+      "text": "Actual classification remains baseline-first/candidate/baseline-last, three objectives/nine arcs, unchanged nominal profile/settings/replay, both actual weighted reductions>.001, first reduction>=.25*prediction, and physical block nonregression. Target closure separately remains1000m/.01m/s."
+    }
+  ],
+  "limitations": [
+    "No half-step vector, prediction, quality ratio, feasibility result or native result computed.",
+    "No claim that fixed half-step passes strict prediction or improves actual model fidelity.",
+    "No derivative/force/profile/numerical diagnosis, physical accuracy, continuous safety or M3 completion established.",
+    "Parent owns final pin table and E21.1 design decision."
+  ],
+  "member_manifest": {
+    "administration/ariadna-0344-administrative-checks-01.json": {
+      "sha256": "c0833861ddeed160e8632f1d85f78f5c022104de773265cb7a5b3842728beba7",
+      "size_bytes": 2626
+    },
+    "administration/ariadna-0344-administrative-checks.json": {
+      "sha256": "c611049f26d49f4af8b89113c4a0c6df4c1e9de7c5747c51b8e11e1ae113160e",
+      "size_bytes": 2935
+    },
+    "administration/ariadna-0344-admission-review.json": {
+      "sha256": "1eb3289c87ed5e636c14f7448bf51f7ded9f0617251ce8088b3aacf53016a2ba",
+      "size_bytes": 7860
+    },
+    "administration/ariadna-0344-check-administration.py": {
+      "sha256": "da00905153f1d8940d5a22f7135db0c2390711653e983b12d0383f53c439f957",
+      "size_bytes": 16489
+    },
+    "administration/ariadna-0344-independent-saved-review.json": {
+      "sha256": "674839a7bdd9af8c76b5c5af8bed4d38027ed732a3853c3bcf00ac95dee52d33",
+      "size_bytes": 40340
+    },
+    "administration/ariadna-0344-phase.py": {
+      "sha256": "95fc53efa2445ca7b7bee8a0cb3319f6e3da4079d9031bab4e5a56cfd37308c9",
+      "size_bytes": 17469
+    },
+    "administration/ariadna-0344-physical-metadata.json": {
+      "sha256": "5cc14d1b2a34dff789eec0bb055445e8727a543110c3d702d82f3a168ea4a11e",
+      "size_bytes": 24044
+    },
+    "administration/ariadna-0344-physical-preflight.py": {
+      "sha256": "ec7680bc7cafe3045fa52500105f58655d27d4733ecc1a40058a5d9d6035a3da",
+      "size_bytes": 12156
+    },
+    "administration/ariadna-0344-physical-source-review.json": {
+      "sha256": "ef87501f93faef0e3377eba05dff97afe429a2f9cc6999d4a32ef50c88a4a9d1",
+      "size_bytes": 6490
+    },
+    "administration/ariadna-0344-prepare.py": {
+      "sha256": "75cbb4f6c01074813fb063a89bc72b3b661f29ebf3c2db2578a13740785bf226",
+      "size_bytes": 6200
+    },
+    "administration/ariadna-0344-processes.py": {
+      "sha256": "2df78327e9f5578b56595892256901510eedb403832befe35f0ea41ea68ee483",
+      "size_bytes": 1955
+    },
+    "administration/ariadna-0344-retain.py": {
+      "sha256": "ecd6676a3f54fa13a21d2ddb08ea50c228b277927d062645a790fa281ec552a9",
+      "size_bytes": 13370
+    },
+    "administration/ariadna-0344-update-docs.py": {
+      "sha256": "1db6741f8a94e1cba2cfd283ab1f41665fb00ce8493fb2206dc0752be14f4ed8",
+      "size_bytes": 8006
+    },
+    "administration/ariadna-0344-verify-documents.py": {
+      "sha256": "0af80aa3370cb60c3c7e462b669ad14968e2d9ea1f2faedbaa7878707784da6b",
+      "size_bytes": 5719
+    },
+    "episode/authority.json": {
+      "sha256": "8f3c8e9dec8f1c40070c92bc284a7aa0adc7b7dae31625a3ddece98f3210d149",
+      "size_bytes": 1584
+    },
+    "episode/fresh-process-observation.json": {
+      "sha256": "7062b4482669041d4a0b5ec619649c379a2fa037f2ff6aad5e0709896e348806",
+      "size_bytes": 112
+    },
+    "episode/native-claim.json": {
+      "sha256": "9a233f31addd9bfd4b23e858eb0b1b5b266794ed42d46384567593825c389cc0",
+      "size_bytes": 10278
+    },
+    "episode/native-completion.json": {
+      "sha256": "7d5292a0b1cd6439b9aab8951bf7d435023a6710251e930ab53d74351ac90253",
+      "size_bytes": 354
+    },
+    "episode/native-parent.json": {
+      "sha256": "56cd44f5265f6c2a73c440a0c7bf02b5f575ba90f3b8554737e62f6f12fd1436",
+      "size_bytes": 1123
+    },
+    "episode/native-stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "episode/native-stdout.log": {
+      "sha256": "4e1ff7a3e9499b7170d167e850da39c303a1bad8459f6f5b88c0c5c02ff1fa96",
+      "size_bytes": 319
+    },
+    "episode/native-tool-observation.json": {
+      "sha256": "8dd861eb302d3d5be0cf8bde16f9601f4fd0b5f8c807ef87e9c6f18ec42cc27d",
+      "size_bytes": 111
+    },
+    "episode/physical-preflight-claim.json": {
+      "sha256": "e041225f44da827cd37b75cdd35778ffe96a755e6827817e248c6205e89809be",
+      "size_bytes": 243
+    },
+    "episode/physical-preflight-stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "episode/physical-preflight-stdout.log": {
+      "sha256": "84d6d326f0ce766fe4634f6bff697fa5921736aab5c6e3363488f2e75af0e3f7",
+      "size_bytes": 22158
+    },
+    "episode/physical-preflight-tool-observation.json": {
+      "sha256": "cc0e1c2c2b63ded5e72db527040b1299912d0f9ef32d7335f45fb446fe3c7982",
+      "size_bytes": 141
+    },
+    "episode/physical-preflight.json": {
+      "sha256": "fc2b2a6dc2e3529c63d0366fd60cda7903033269b7df921e41e4071c7f98d3c8",
+      "size_bytes": 23626
+    },
+    "episode/post-observation.json": {
+      "sha256": "4791c57a3c66599776cfbf6669df4f08bbbf9f003ca4574efb128a96de9c15b0",
+      "size_bytes": 15438
+    },
+    "episode/preflight-native-claim.json": {
+      "sha256": "12dd31a18c689eec4264342cdf5fbc736a1122ce7b43b473206b2ed17e12eef0",
+      "size_bytes": 520
+    },
+    "episode/preparation.json": {
+      "sha256": "b38b8332fd7ffc36c3eaea2abad75175b7ebe848a9f1dce158d1669a947504d4",
+      "size_bytes": 7330
+    },
+    "episode/producer-claim.json": {
+      "sha256": "4cea0e8ecfc262bc0279632cb7ce13db8d490b89fc9e608c8101ac7266c9fa03",
+      "size_bytes": 1243
+    },
+    "episode/producer-completion.json": {
+      "sha256": "de9423695c59ce229d6bfc64fa68995f605a28ff7e834be0f51cb036962bf123",
+      "size_bytes": 261
+    },
+    "episode/producer-guard/process.json": {
+      "sha256": "ce9aec9742a88a29737e276a595fad8d29e9dd3b2211cb6f6b31f90f6ef8733f",
+      "size_bytes": 141
+    },
+    "episode/producer-guard/stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "episode/producer-guard/stdout.log": {
+      "sha256": "0aa1f016b97e839da4297210deb46ebbe91a4b9f2c729a3914e98411ede47714",
+      "size_bytes": 72710
+    },
+    "episode/producer-parent.json": {
+      "sha256": "5c18a5abbb233b8955e0635dd191edb782e72b5c8e1e1665db21e554f026c5af",
+      "size_bytes": 1476
+    },
+    "episode/producer-stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "episode/producer-stdout.log": {
+      "sha256": "61c142174abdd7bcdc36b6e371dbad77ade812bb0e39a93fc07c2a86c26d3e2d",
+      "size_bytes": 127
+    },
+    "episode/producer-tool-observation.json": {
+      "sha256": "9a9d3301be7b5bd5b3bb62390714165db8926082f945d58e9bf03694d8d57ba6",
+      "size_bytes": 111
+    },
+    "episode/proposal-audit-claim.json": {
+      "sha256": "fa72efbfc8771d897e29ce80f25c80ae7d3d0782f77675101d295385f5587604",
+      "size_bytes": 1472
+    },
+    "episode/proposal-audit-completion.json": {
+      "sha256": "7c4766af27a769cbb115f184cb01834b8d85d9cadf1ad5351de3e2d7084df8c4",
+      "size_bytes": 261
+    },
+    "episode/proposal-audit-guard/process.json": {
+      "sha256": "1ed88b3ee48d47953a27f2a757a723a280ef9b0e7d928701e97ad522861ff6b6",
+      "size_bytes": 142
+    },
+    "episode/proposal-audit-guard/stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "episode/proposal-audit-guard/stdout.log": {
+      "sha256": "4f4fc78a082bde806203d85e982c34e3c0057c9cf26e7bebf94c78ee4d244d03",
+      "size_bytes": 1811
+    },
+    "episode/proposal-audit-parent.json": {
+      "sha256": "4065572e705759021572502df87de99efc191b3b1559e6370c499280ebbdc8a3",
+      "size_bytes": 1576
+    },
+    "episode/proposal-audit-stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "episode/proposal-audit-stdout.log": {
+      "sha256": "48c24d7defddc8b6a86fa6453cd9e6f80bb1a00749d3975d5c81534835f563fc",
+      "size_bytes": 128
+    },
+    "episode/proposal-audit-tool-observation.json": {
+      "sha256": "e431c44bd4660e335344c605034262d42094362f1411c8fe49f08e061af559b5",
+      "size_bytes": 111
+    },
+    "episode/result-audit-claim.json": {
+      "sha256": "9655f0756a0ad1f0b997116784cd0a0c5745767414b5a633e01e1cdc4e4d9f38",
+      "size_bytes": 1792
+    },
+    "episode/result-audit-completion.json": {
+      "sha256": "c09df58eb2dbafbd59a6a5a4e1c40de6f2995cf2feddb84f32819a31db97e11c",
+      "size_bytes": 261
+    },
+    "episode/result-audit-guard/process.json": {
+      "sha256": "584d1b3e3cfb3c2e81495df4545da224eb026e3f42aa350cb7832e009c82ac5a",
+      "size_bytes": 142
+    },
+    "episode/result-audit-guard/stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "episode/result-audit-guard/stdout.log": {
+      "sha256": "ee111e19a661a9f081b78c5f377a79f029698ee17c30714e4aaaa0f2d29c4cdc",
+      "size_bytes": 3340
+    },
+    "episode/result-audit-parent.json": {
+      "sha256": "3a3484adb6f2b4986ea54ac9392a134b665a2dcc8851252c0b527f155f2aceac",
+      "size_bytes": 1626
+    },
+    "episode/result-audit-stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "episode/result-audit-stdout.log": {
+      "sha256": "9471cc5a52110dc74636481394626877edf1469d5706caf025d497b4ed27f71f",
+      "size_bytes": 128
+    },
+    "episode/result-audit-tool-observation.json": {
+      "sha256": "fd18091ac15c7e376fa1c00b7b076d33791872939afd5014a5a25f7896e0156d",
+      "size_bytes": 111
+    },
+    "episode/result-audit.json": {
+      "sha256": "ee111e19a661a9f081b78c5f377a79f029698ee17c30714e4aaaa0f2d29c4cdc",
+      "size_bytes": 3340
+    },
+    "episode/workbook/angular_fixtures.py": {
+      "sha256": "a117833313e8ba165e7f3dc6976347feee03e348bd79a6d6658a3ae750bca7ab",
+      "size_bytes": 2844
+    },
+    "episode/workbook/angular_reference.py": {
+      "sha256": "322a5edf250bd4e0bd2986ad5d7f74185a7c13e7b464255fcc0c2e8fbb9b0d47",
+      "size_bytes": 25296
+    },
+    "episode/workbook/audit_trial.py": {
+      "sha256": "71817099969f0cbfd34aee6ce6ba0da1251ee4405f5a33f626c13bd1241f8fd2",
+      "size_bytes": 62487
+    },
+    "episode/workbook/check_audit_trial.py": {
+      "sha256": "d9ea9b2786f11baf5134f3c8b6129f6e519a79c4750cdd9d6954c2825f38ee7c",
+      "size_bytes": 29197
+    },
+    "episode/workbook/check_diagnostic_run.py": {
+      "sha256": "30b12d5684cda44e06f4ca3d959e29523248f7644b959c7b245ff5d5330874b9",
+      "size_bytes": 40450
+    },
+    "episode/workbook/check_diagnostics_audit.py": {
+      "sha256": "409aef81898021cdab43ece24272680cab66c06e101bb9c9ff07ebf46d35ae66",
+      "size_bytes": 24593
+    },
+    "episode/workbook/check_diagnostics_producer.py": {
+      "sha256": "57326e04f8ddcc334b899fad1c95d0e14a641d82297652f4ae930048464a5eca",
+      "size_bytes": 17120
+    },
+    "episode/workbook/check_feasibility.py": {
+      "sha256": "0cec6e56c85b3fff32646ad8e5b81129bac8ba4d03f7ad59cdb9139b60980dc6",
+      "size_bytes": 21009
+    },
+    "episode/workbook/check_feasibility_audit.py": {
+      "sha256": "c6b040ecdf5af8f5ee9b9df0f6e2fe8d9531a8c2d741316c73944b205357e275",
+      "size_bytes": 23028
+    },
+    "episode/workbook/check_joint_audit.py": {
+      "sha256": "aee249e7f36709d1aadf1ef2bbb60ae822bd5954cddd37f2f51e317ed21710aa",
+      "size_bytes": 9052
+    },
+    "episode/workbook/check_joint_proposal.py": {
+      "sha256": "57744fc22ffd424d90a42b6f880efedc50fde13452fd228d950a24073b5cf827",
+      "size_bytes": 7972
+    },
+    "episode/workbook/check_measured.py": {
+      "sha256": "5ef579fe2b97c10dcfbd3febec7c153680e95dc0374ed0534cc719ba4b1f1b2c",
+      "size_bytes": 5529
+    },
+    "episode/workbook/check_proposal.py": {
+      "sha256": "077373aefbb9fc77ec4d3a8acd23a53d5949c18e58bd6734b3a6a7c24218d70c",
+      "size_bytes": 13027
+    },
+    "episode/workbook/check_reserve_audit.py": {
+      "sha256": "3ce5ee209208f9daa4bf042f6d0ce204e52e70da03a0fdc90fe553b40806ec4f",
+      "size_bytes": 14322
+    },
+    "episode/workbook/check_reserve_proposal.py": {
+      "sha256": "d325815069605bd2b2899eb4ee133cb6b09149cd54b7f5d725c5b5b864083074",
+      "size_bytes": 15481
+    },
+    "episode/workbook/check_trial.py": {
+      "sha256": "e28d4488dc159aec42aac2e5165f6744bae4136412f9609ec7e3d63a1c29cbd2",
+      "size_bytes": 21827
+    },
+    "episode/workbook/check_trial_native.py": {
+      "sha256": "a56c5b65db5fd7375b70886f2eb42e86630f711ea3e6917c8b6478806001f937",
+      "size_bytes": 20255
+    },
+    "episode/workbook/diagnostic_run.py": {
+      "sha256": "29362e111f92969c0b0546fdacd5dca293318e5c44f48299c4465c7727b3e2c4",
+      "size_bytes": 27491
+    },
+    "episode/workbook/directional_reference.py": {
+      "sha256": "8d516afd564e1da27fa56bd6e09b70102b9b2bc6fee0dc45609cfbb5074cda94",
+      "size_bytes": 16951
+    },
+    "episode/workbook/episode/result.json": {
+      "sha256": "fc1309eead7d7d08ea73f3be491e43031d3551d5e2bcfd960192a2faa26a9c61",
+      "size_bytes": 144296
+    },
+    "episode/workbook/fixtures.py": {
+      "sha256": "9b22e94108cf4c43ec53114bf085d7428e78cbd62192dae5491fdb930c0a88c6",
+      "size_bytes": 3905
+    },
+    "episode/workbook/measured.py": {
+      "sha256": "a05a17fd2fb33272c951d9f171d0412805b8994f46aaf1f7ef822ccd78d1892f",
+      "size_bytes": 4527
+    },
+    "episode/workbook/measured.zip": {
+      "sha256": "ec27c1e33d12f8eb80ab42798a980ec96aad97eaefef34109b6fa87e2dedfe68",
+      "size_bytes": 303216
+    },
+    "episode/workbook/nominal.json": {
+      "sha256": "a9ae85dc8d0b31a207924e57f7b34cb35b4d75df91ffacbc3770d254c176014d",
+      "size_bytes": 53008
+    },
+    "episode/workbook/prior.json": {
+      "sha256": "9a145c3f895db18baefabacc977100f38c9305db40c1f373de5fc2b75073bdb6",
+      "size_bytes": 160625
+    },
+    "episode/workbook/probe.py": {
+      "sha256": "60cb11ac67403a1b84fe2ed663b5f871d65634700f5aed00b135d3f0b9eaf8b0",
+      "size_bytes": 427
+    },
+    "episode/workbook/process.json": {
+      "sha256": "6e894cea37e49f4b64e21c0dc6f3c8c75fac8adec49fd4bf5dc58510ebdbcdd0",
+      "size_bytes": 359
+    },
+    "episode/workbook/profile_reference.py": {
+      "sha256": "a13dd6d0333b2c2865da0004b647831ebc304d3c321a5005c247c5abfdca38a4",
+      "size_bytes": 20673
+    },
+    "episode/workbook/proposal-audit.json": {
+      "sha256": "4f4fc78a082bde806203d85e982c34e3c0057c9cf26e7bebf94c78ee4d244d03",
+      "size_bytes": 1811
+    },
+    "episode/workbook/proposal.json": {
+      "sha256": "0aa1f016b97e839da4297210deb46ebbe91a4b9f2c729a3914e98411ede47714",
+      "size_bytes": 72710
+    },
+    "episode/workbook/proposal.py": {
+      "sha256": "2fa5bcf079970f1b47a4fc2bfca6c5b3f6444e7d50c4f884854b47c0c7ecf59d",
+      "size_bytes": 43233
+    },
+    "episode/workbook/qualification_bootstrap.py": {
+      "sha256": "496030f809767492a5761b5ec69f9908b755f61df7c9eb7e634ff66894da2506",
+      "size_bytes": 803
+    },
+    "episode/workbook/qualified-contract.json": {
+      "sha256": "5f80aae2688b9711e47c4ea19d01ba914017c08e7feac9aad7c4ba425ae86bb4",
+      "size_bytes": 4626
+    },
+    "episode/workbook/qualify.py": {
+      "sha256": "3bdf7d12dfd301f4d4b7e28a241bd796f8ac3b760152039dc145f8c07ae1ae5b",
+      "size_bytes": 3254
+    },
+    "episode/workbook/qualify_caller.py": {
+      "sha256": "9fe45da2c06e009af82677d892a46bf2988c3d420711f376d009e79ce200a566",
+      "size_bytes": 584
+    },
+    "episode/workbook/retained-provenance.json": {
+      "sha256": "e8a725b4a87d51e4ac16a00c68f5da79069c897a8c7edd40cd602d180fa5b2fe",
+      "size_bytes": 1179
+    },
+    "episode/workbook/retained_audit.py": {
+      "sha256": "a38d3e5081002fb5706288991f8df609a8725c635aa64d2f531069d6dd1d8eba",
+      "size_bytes": 22727
+    },
+    "episode/workbook/run_saved.py": {
+      "sha256": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+      "size_bytes": 4289
+    },
+    "episode/workbook/sixteenth.json": {
+      "sha256": "4bf0f02d4470439e05b92da253919579985c88cc7859184d06dbe0ab80dd3d01",
+      "size_bytes": 49579
+    },
+    "episode/workbook/sixteenth_fixtures.py": {
+      "sha256": "5a694ace87cfd6538da8335bddc0386724cd74a5cf67db3caf605774a58985a9",
+      "size_bytes": 2751
+    },
+    "episode/workbook/sixteenth_reference.py": {
+      "sha256": "aef877a4a373fdffa08d20f84a32f7dff7a8f39a038b6eefcccc0a32b10ab76d",
+      "size_bytes": 19878
+    },
+    "episode/workbook/stderr.log": {
+      "sha256": "1397844b0149dcafb73bfb3273ae8071dfffc7c14990efbae4732665ba63c1a6",
+      "size_bytes": 239
+    },
+    "episode/workbook/stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "episode/workbook/support_explore.py": {
+      "sha256": "84f04b4073a0910f092c0374f02e0da3285780119af1f004717e96017029fa88",
+      "size_bytes": 14132
+    },
+    "episode/workbook/trial.py": {
+      "sha256": "3247adf2d766996d6138438a7bc185b98dcd6758a307254a45f263d30ef761bb",
+      "size_bytes": 21739
+    },
+    "episode/workbook/trial_fixtures.py": {
+      "sha256": "050c4ff3bb7e7dbcb25a612516cdd1e9a8b35a280656a9933b8f5c7e59ac6c7a",
+      "size_bytes": 3955
+    },
+    "episode/workbook/watch.py": {
+      "sha256": "9101f7be2f295c7761ac136587d3bd4bbb001b73f6ce901dfac77274b2d8860b",
+      "size_bytes": 4189
+    },
+    "evidence-manifest.json": {
+      "sha256": "56925dce0c0dd0583a54517cbfb6e6114983161888e678786f3c05b4ceefa375",
+      "size_bytes": 15591
+    }
+  },
+  "method": {
+    "genuine_input_evaluation_performed": false,
+    "native_or_spice_calls": false,
+    "operations": [
+      "Read AGENTS.md, CURRENT_STATE.md, ADR0347 and ADR0344",
+      "Read immutable0344 source text",
+      "Read JSON schema/provenance/word fields and perform exact metadata/word equality joins",
+      "Hash source/archive/member bytes with stdlib SHA256",
+      "Write temporary source-facts artifact"
+    ],
+    "resource_content_read": false,
+    "scientific_arithmetic_performed": false,
+    "scientific_imports": [],
+    "source_imports": [],
+    "tests_run": false,
+    "word_encoding_note": "A missing historical *_hex field is represented with float(v).hex(); no scientific operations or arithmetic on saved inputs."
+  },
+  "minimal_truthful_adaptation": {
+    "constructor": "Pin x0 and saved emitted x1 by exact words/provenance, alpha=1/2 and one exact operation order before execution. Construct one parameter vector once. Do not substitute saved raw solver z or average command durations for emitted x1.",
+    "diagnostics": "Capture fixed operands/recipe/result words, model/final-candidate/prediction snapshots, complete input/source identities, stages/first-error/deadlines. New optimizer attempts/returns are zero and optimizer result unavailable/not-applicable with explicit reason; saved solver evidence stays historical. New-schema completion is constructor-based.",
+    "failure": "No proposal/native call on nonfinite/collapsed/repeated/out-of-domain/out-of-envelope/strict-prediction refusal, absent/mismatched diagnostics/source/input evidence, timeout or changed saved source. Retain first failed condition; no fallback candidate.",
+    "feasibility": "For direct fixed construction use strict bounds/domain membership and refuse on failure; no repair/projection/radius adjustment. Preserve chart and local envelope. If normalized membership is retained, pin that arithmetic and keep it derived; a normalized-coordinate roundtrip must not redefine the fixed half-step.",
+    "independence": "Independent fixed-step auditor reconstructs prescribed finite-word construction with an independent oracle; checks operand/result words, context/model/source/raw joins, strict domain/envelope/novelty and unchanged Decimal60 prediction; does not import/call producer construction/prediction.",
+    "recommended": "Use separately versioned narrow fixed-step proposal/diagnostics and matching audit/trial admission adapter in an isolated future experimental workbook; retain immutable0344 sources. Reuse unchanged command/domain/actual_delta/prediction/actual-policy and native trial body. No optimizer abstraction, line search, radius option or alternate B.",
+    "source_binding": "Pin all new constructor/auditor/trial adapters and reused helpers. Old four-source v5 binding is historical, not sufficient for added code. Bind exact0344 archive/proposal/audits/trial references and updated novelty source role separately.",
+    "trial_reach": "Update trial packet/raw-audit schema checks plus result schema/embedded-proposal verification and result-audit proposal entry. Keep first-baseline reanchoring, actual policy/caps and native science body."
+  },
+  "options": [
+    {
+      "disposition": "reject",
+      "option": "Fabricate successful optimizer object through old propose",
+      "reason": "Manufactures SLSQP dispatch/return/metadata."
+    },
+    {
+      "disposition": "reject",
+      "option": "Change source literals but claim unchanged v5 qualification",
+      "reason": "Changes producer/audit/trial contracts and source identities."
+    },
+    {
+      "disposition": "recommended",
+      "option": "Separately versioned narrow fixed-step constructor and audit/trial admission",
+      "reason": "Explicit one-step contract preserving scientific formulas and physical gates."
+    },
+    {
+      "disposition": "defer",
+      "option": "Generic generator interface/optimizer family/line search framework",
+      "reason": "Not needed for one pinned half-step; expands qualification scope."
+    }
+  ],
+  "repository": "/Users/agrudin/dev/my/ariadna",
+  "saved_metadata": {
+    "proposal_audit_schema": "ariadna-command-audit-v5",
+    "proposal_audit_status": "passed-proposal-evidence-only",
+    "proposal_schema": "ariadna-command-proposal-v5",
+    "proposal_status": "ready",
+    "result_audit_schema": "ariadna-command-audit-v5",
+    "result_audit_status": "passed-result-evidence-only",
+    "saved_policy_flags": {
+      "improvement": false,
+      "joint_target_progress": false,
+      "nominal_closure": false,
+      "trade_off": false
+    },
+    "saved_policy_flags_only_not_recomputed": true,
+    "source_binding_keys": [
+      "audit_trial.py",
+      "measured.py",
+      "proposal.py",
+      "trial.py"
+    ],
+    "trial_schema": "ariadna-command-trial-v5",
+    "trial_status": "completed",
+    "word_and_metadata_joins": {
+      "archived_source_bytes_match_proposal_source_bindings": true,
+      "proposal_audit_raw_sha_matches_trial": true,
+      "proposal_audit_sources_match_proposal_sources": true,
+      "proposal_raw_sha_matches_proposal_audit": true,
+      "proposal_raw_sha_matches_trial": true,
+      "result_audit_sources_match_proposal_sources": true,
+      "trial_embedded_model_matches_saved_proposal_model": true,
+      "trial_embedded_proposal_matches_saved_proposal": true,
+      "trial_raw_sha_matches_result_audit": true,
+      "x0_model_words_match_h16_baseline": true,
+      "x0_model_words_match_prior81": true,
+      "x0_model_words_match_trial_first": true,
+      "x0_model_words_match_trial_last": true,
+      "x1_proposal_control_words_match_trial_candidate": true,
+      "x1_proposal_words_match_plan_candidate": true,
+      "x1_proposal_words_match_trial_candidate": true
+    },
+    "x0_control_hex": [
+      "-0x1.6d5d92a6dc001p-2",
+      "0x1.70ea0e08879f9p-1",
+      "0x1.1dbfa899fc849p+12",
+      "-0x1.3f189e02f5371p+1",
+      "-0x1.14fa2ec024f85p-2",
+      "0x1.90e581dee7b22p+10"
+    ],
+    "x0_parameter_hex": [
+      "-0x1.6d5d92a6dc001p-2",
+      "0x1.70ea0e08879f9p-1",
+      "0x1.dda9e4bb0d132p-1",
+      "-0x1.3f189e02f5371p+1",
+      "-0x1.14fa2ec024f85p-2",
+      "0x1.7b0d04baa3cbap-1"
+    ],
+    "x1_actual_delta_hex": [
+      "0x1.435898f440000p-18",
+      "0x1.2e36ee6a20000p-18",
+      "0x1.6793b70000000p-27",
+      "-0x1.1800000000000p-46",
+      "-0x1.7ac2c00000000p-35",
+      "0x1.087e3ec800000p-24"
+    ],
+    "x1_control_hex": [
+      "-0x1.6d5c4f4e430bdp-2",
+      "0x1.70eaa523fed4ap-1",
+      "0x1.1dbfaa5e8a81bp+12",
+      "-0x1.3f189e02f5394p+1",
+      "-0x1.14fa2ec0e259bp-2",
+      "0x1.90e57bef3d7dcp+10"
+    ],
+    "x1_parameter_hex": [
+      "-0x1.6d5c4f4e430bdp-2",
+      "0x1.70eaa523fed4ap-1",
+      "0x1.dda9e514f200ep-1",
+      "-0x1.3f189e02f5394p+1",
+      "-0x1.14fa2ec0e259bp-2",
+      "0x1.7b0d06cba0493p-1"
+    ]
+  },
+  "schema": "ariadna-0348-source-facts-v1",
+  "scope": "E21.1 source/metadata-only assistance for one deterministic fixed half-step; no implementation or scientific execution"
+}

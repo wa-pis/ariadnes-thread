@@ -1,0 +1,71 @@
+{
+  "E21_2_started": false,
+  "E21_3_run": false,
+  "automation_interval_minutes": 5,
+  "automation_status": "ACTIVE",
+  "base_revision": "27674ed80aa1ee9792be0d7827cc112818c9613b",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff_administration": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 30,
+  "date": "2026-12-09",
+  "document_artifact_sha256": {
+    "CURRENT_STATE.md": "6365f35dca3678404fa1e4fb57dfcedaad46508c00de42a3e1e5391b190d2fd9",
+    "docs/adr/0348-design-one-fixed-half-step.md": "435d27be589f71e8271892abd11aa708a451e8613175bec004a757b5b939b256",
+    "docs/adr/README.md": "dc27b5a5f67ad7f39c59c4bc0740501e5da4bc2b2f2ba111518c68df7908715b",
+    "docs/adr/experiments/0348-draft-review.json": "4a685a6799050dcfb90650f703e6a4f16376d84d5e32961f411d39a33de69800",
+    "docs/adr/experiments/0348-scientific-review.json": "9a757be4894796b67eb039e1cc18be7282f213c24a11d8b57b7fa783a5df66ba",
+    "docs/adr/experiments/0348-source-facts.json": "b3c8b5c4bbe6502a355b1ef83b56ec827c61e5c20d3120b5a537b5238c9f2546",
+    "openspec/ROADMAP.md": "b612ab211b4eb07a43eb76baaf824574718fa1d34b136324f362d69a65773ac5",
+    "openspec/changes/refine-physical-trajectory/design.md": "33256a008848c8607c45cc8288125bb9817fed83fd567650f9da63363a236b72",
+    "openspec/changes/refine-physical-trajectory/proposal.md": "7029de36f4090fa405c02d44d5ee07a707952165871d542373c281c13989341c",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "889f7c752573b7ba25a4275d1330ec9e2380dff2a9fd105a0ce2da575103aed5",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "df1229bc31bde9a5bb0ff152519fd13c88dc8031d2e0fd69c9e2c3458eae34ca",
+    "openspec/config.yaml": "0dced147778507d1311a26ce42e83923ac98369ebe8338ecf5b694a81f70ef0d"
+  },
+  "external_primary_references_checked": [
+    "https://ceres-solver.readthedocs.io/latest/nnls_solving.html#trust-region-methods",
+    "https://github.com/scipy/scipy/blob/v1.17.1/scipy/optimize/_lsq/common.py#L205-L227"
+  ],
+  "integrations": 0,
+  "local_links_and_anchors_verified": 881,
+  "old_archives": {
+    "0344": {
+      "archive_sha256": "23ed115e983a92c4426afe39296dd28483e3d7c027502593a1a68485aa01a62a",
+      "manifest_members_verified": 105,
+      "summary_sha256": "5be62cbc0477b62ee9de10df88c25b7a8a0b2a89ac8505628818596547e23543"
+    },
+    "0347": {
+      "archive_sha256": "dabdaff4bb9f4cc8011f17248242ac1ebef636511151fdc5c43b06acbd9596cc",
+      "manifest_members_verified": 48,
+      "summary_sha256": "65fdba8bca7a7ef231b66c412a548a5ed835dbc2c27dafcbca4d0becd922b81f"
+    }
+  },
+  "protected_tracked_files_unchanged": 1848,
+  "resource_content_reads": 0,
+  "runtime_test_reason": "Documentation-only stage; public runtime/tests/CI/dependencies and qualified cohorts unchanged.",
+  "runtime_tests_rerun": false,
+  "saved_word_metadata_joins_verified": 16,
+  "schema": "ariadna-e211-document-verification-v1",
+  "scientific_calculations": 0,
+  "scientific_imports": [],
+  "scientific_tests": 0,
+  "source_anchors_verified": 25,
+  "spice_queries": 0,
+  "stage": "E21.1",
+  "status": "passed"
+}

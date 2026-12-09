@@ -1,4 +1,15 @@
-Current priority (2026-12-09): [ADR0347](../docs/adr/0347-record-saved-model-discrepancy.md)
+Current priority (2026-12-09): [ADR0348](../docs/adr/0348-design-one-fixed-half-step.md)
+completes E21.1 design: ONE fixed alpha1/2 midpoint between exact E19.3 chart
+endpoints; no optimizer/B rebuild/physics or strict-gate change. Regenerate coupled
+commands and actual rounded displacement; truthful fixed-step protocol/consumers.
+Pre-candidate exact baseline SI+scaled words are an experiment-comparability
+premise; mismatch stops inconclusive after baseline only, old replay gates intact.
+Source/16word joins/independent reviews/docs/strict verified; zero scientific math,
+tests/resources/SPICE/native/propagation. Automation ACTIVE every5min for routine
+implementation/complete affected manufactured qualification after design commit/push.
+Real E21.3 remains explicit after qualification; no alpha sweep/retry/mission proof.
+
+Historical E20.3 outcome (2026-12-09): [ADR0347](../docs/adr/0347-record-saved-model-discrepancy.md)
 completes E20.3 once: worksheet and independent exact/Decimal60 audit PASS.
 Saved velocity improvement is overpredicted; position improves more than predicted.
 Both observed legs have model defects; exact signed block/cross-term identities close.

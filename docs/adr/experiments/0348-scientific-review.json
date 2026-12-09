@@ -1,0 +1,54 @@
+{
+  "stage": "E21.1 independent scientific design review",
+  "review_mode": "Read-only repository/source review; temporary review artifact only",
+  "status": "support_with_explicit_contract",
+  "scientific_arithmetic_performed": false,
+  "tests_performed": false,
+  "native_imports_or_execution": false,
+  "spice_or_physical_resource_reads": false,
+  "repository_edits": false,
+  "external_sources_used": false,
+  "source_documents": [
+    "AGENTS.md",
+    "CURRENT_STATE.md",
+    "docs/adr/0345-design-saved-model-discrepancy.md",
+    "docs/adr/0347-record-saved-model-discrepancy.md",
+    "docs/adr/0342-design-position-generation-reserve.md",
+    "docs/adr/0344-record-position-reserve-comparison.md",
+    "openspec/changes/refine-physical-trajectory/design.md",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md"
+  ],
+  "recommendation": "Select one predeclared chart midpoint as one bounded local-model observation; do not describe it as a demonstrated remedy or the start of a shrinking search.",
+  "minimal_complete_contract": [
+    "Authenticate the frozen E19.3 x0 and exact emitted x1 chart parameter words, model B, old box, input roles, contexts and immutable E20/full-step evidence. Never substitute optimizer z, a displayed delta or inferred controls.",
+    "For every coordinate, decode the two binary64 endpoint words exactly, form their exact rational midpoint, then correctly round once to binary64 under an explicit ties-to-even policy. Keep endpoint, exact midpoint and emitted midpoint words in the proposal record. Do not halve an optimizer displacement or use an alternative expression with extra binary64 rounding.",
+    "Pass the resulting chart words through the unchanged coupled physical command mapping. Compute and retain actual_delta from the emitted rounded chart/control path exactly as required by the existing producer. Keep the requested midpoint, actual displacement and final control words distinct.",
+    "Require the unchanged original box, domain, coast, mass, source and both parameter/control-word novelty checks. Midpoint geometry grants no exemption; equality with either endpoint, an old measured row or an old command is a preserved refusal with no repair or alternate alpha.",
+    "Apply the unchanged original-order Decimal60 final weighted decrease greater than .001 and both predicted-block nonincrease checks to B times actual_delta. Preserve available prediction and diagnostics before any refusal. Carry the existing rho as a truthful diagnostic only; there is no optimizer or rho-driven generation in this method.",
+    "Freeze B, physical mission epochs, initial/target state, spacecraft, kernels, integration profile, weights, original box and mapping. No optimizer, derivative rebuilding, B fitting, recentering, parameter sweep, adaptive shrinking or campaign.",
+    "After separately instructed manufactured qualification and a later explicit execution grant, allow at most proposal60s, conditional independent proposal-audit60s, conditional baseline-first/candidate/baseline-last at most3objectives/9attempted arcs with shared physical120s/external180s, and conditional independent complete-result audit60s, preserving existing inclusive finalization/readback/receipt/cleanup boundaries.",
+    "First-baseline replay and reanchored final predicted admission precede candidate propagation. An actual regression does not suppress baseline-last or the one audit of a complete timely result. Refusal, inconsistency, incomplete output or a completed audited outcome consumes the bounded attempt and stops without retry.",
+    "Keep actual weighted decrease greater than .001 against both baselines, first-baseline actual reduction at least .25 of its reanchored predicted reduction, and actual position/velocity nonworsening against both baselines unchanged. Keep evidence consistency, improvement, joint target progress and nominal closure separate; no new diagnostic threshold grants progress or native authority."
+  ],
+  "predeclared_full_vs_midpoint_comparison": {
+    "primary": "Use one full-step row from retained E20/ADR0347 evidence and one new midpoint row. For each retain the exact emitted chart/control words and actual_delta; six signed baseline-anchored affine residual defects; position, velocity and total predicted reduction, actual reduction and signed prediction-minus-actual gap; unchanged .25 quality margin and old decision flags. Use original Decimal60 gates, with exact rational diagnostic values explicitly separate.",
+    "question": "Does this one fixed half-chart step satisfy the unchanged .25 actual-versus-predicted usefulness test and actual joint nonregression? Do not add a Taylor, error-order, ratio-ordering or scaled-defect-contrast experiment.",
+    "baseline_context": "Before candidate propagation, require exact SI and scaled residual-word equality of new baseline-first with the retained full-step baseline-first as an explicit step-comparison premise. Preserve the inherited physical replay tolerances unchanged. Exact-word mismatch is an inconclusive comparison refusal after baseline-first only, at most1objective/3attempted arcs; it is not automatically an inherited physical-replay failure or numerical-accuracy finding. Retain partial/refusal evidence and do not dispatch the ordinary complete three-row result auditor.",
+    "baseline_premise_assessment": "Exact equality is stronger than the inherited replay tolerances and must be named as a new experiment-comparability prerequisite, not presented as an unchanged old acceptance rule. Frozen source/context/force/integrator pins and prior exact replay make it a defensible clean step-only comparison. Checking both SI and scaled words is mildly redundant under a frozen conversion but cheaply makes the premise explicit. The smaller alternative is own-baseline reanchoring with recorded drift and weaker attribution; that alternative is not selected.",
+    "avoid": [
+      "Ranking fidelity only by a smaller absolute cost gap: a smaller displacement can reduce the absolute gap without improving relative model usefulness.",
+      "Dividing by an old block gap or old defect; zero, sign changes and cancellation must remain ordinary defined outcomes.",
+      "Treating position and velocity signed gaps as unsigned shares or percentages of one cause.",
+      "Reusing the saved positive-H16 two-leg decomposition for the midpoint: no measured midpoint axis1 anchor exists, and the old anchor belongs to a different displacement.",
+      "Rerunning the E20 worksheet, old full step or unchanged successful qualification merely to populate the comparison. Read the immutable retained outputs instead."
+    ]
+  },
+  "critical_assessment": [
+    "The fixed half step is an a priori engineering choice. The saved E20 velocity-dominated gap motivates examining a shorter displacement but does not prove that one half is sufficient or optimal.",
+    "Coordinate midpoint and coupled command midpoint are different objects. The unchanged chart mapping and all final gates are essential to make the experiment reproducible and scientifically comparable.",
+    "A complete midpoint PASS would establish one nominal-model observation meeting unchanged gates. A FAIL or refusal remains useful bounded evidence and does not imply local/global infeasibility.",
+    "A new midpoint observation cannot establish convergence, asymptotic error order, a uniquely faulty B column, physical accuracy, an accurate integration profile, target closure, M3 completion or safety.",
+    "No new model fitting or expanded causal decomposition is needed for this question. The smallest complete design reuses the qualified mapping, final gate, physical three-row trial and auditors, changing only fixed candidate generation and its manufactured qualification."
+  ],
+  "review_limits": "No candidate, midpoint word, scientific formula, norm, cost, ratio, gate, solver or diagnostic has been numerically evaluated. No tests or native/scientific execution were run. This artifact reviews the proposed contract only and does not approve any future execution."
+}

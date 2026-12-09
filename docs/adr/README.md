@@ -1,3 +1,5 @@
+- [0348 — Test one fixed half-chart step](0348-design-one-fixed-half-step.md): E21.1 design only; exact midpoint, truthful zero-optimizer provenance, unchanged model/gates and reserved nominal comparison; automation active for routine artificial work.
+
 - [0347 — Localize the saved prediction gap](0347-record-saved-model-discrepancy.md): E20.3 once; independent exact/Decimal60 audit PASS, velocity overprediction and opposite position gap; strict progress/closure false, automation paused.
 
 - [0346 — Qualify saved model discrepancy](0346-qualify-saved-model-discrepancy.md): E20.2;83 manufactured methods/5 groups PASS, exact rational/independent Decimal60; conditional E20.3 authorized next.

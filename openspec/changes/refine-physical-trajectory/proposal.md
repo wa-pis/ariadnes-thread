@@ -1,3 +1,18 @@
+[ADR0348](../../../docs/adr/0348-design-one-fixed-half-step.md) scopes E21 inside
+M3: test ONE predeclared alpha1/2 step between saved E19.3 chart endpoints, retaining
+B/physical data/gates and actual command coupling. A truthful fixed-step protocol
+avoids fabricated SLSQP provenance. Exact first-baseline comparability precedes
+candidate dispatch; independent old policy checks decide progress, separate from
+nominal target closure/physical accuracy. This commit is design/source-only.
+
+Non-goals: optimizer/adaptive line-search framework, new derivatives/B/kernel/
+profile/rho/weights/thresholds, current candidate arithmetic or physical execution,
+public API/UI/ML/M4-M6 or mission/safety proof. Five-minute automation is ACTIVE
+for routine E21 design/manufactured work with foreground ownership; E21.3 requires
+its explicit qualified execution boundary, stop on result/refusal/user need.
+
+### Historical E20 outcome
+
 [ADR0347](../../../docs/adr/0347-record-saved-model-discrepancy.md) completes
 E20.3 once: independent exact/Decimal60 diagnostic PASS, velocity overprediction
 with opposite position contribution; no unique physical/numerical cause or

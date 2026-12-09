@@ -1,5 +1,47 @@
 ## ADDED Requirements
 
+### Requirement: Test one fixed half-chart step without changing the model or gates
+
+E21 SHALL test the usefulness of one deterministic alpha=1/2 chart midpoint of
+the authenticated E19.3 displacement, with truthful optimizer-free provenance,
+unchanged nominal physics and strict admission, and independently audited results.
+
+#### Scenario: Preserve the design boundary and scoped automation
+- **WHEN** E21.1 records ADR0348 under the user's next-step and automation instruction
+- **THEN** only source/saved metadata and copied observations are reviewed, zero midpoint/control/model/prediction/cost/ratio/audit/test/SPICE/native/resource calculations occur, automation is ACTIVE every5min with foreground ownership, routine E21.2 may follow verified design commit/push, and real E21.3 remains behind explicit qualified execution authority.
+
+#### Scenario: Construct the exact predeclared midpoint without another proposal method
+- **WHEN** the qualified fixed constructor later receives authenticated0344 endpoints/model/input-role/source/raw/word identities
+- **THEN** alpha is exactly1/2, identical coordinate words are preserved, every other exact rational midpoint rounds once to binary64 nearest ties-even with +0 for exactzero, and endpoint/alpha/emitted/delta/z words are retained with one construction attempt and zero optimizer calls, without projection, fallback, another alpha or B rebuild.
+
+#### Scenario: Regenerate coupled commands and reject repeated or invalid words
+- **WHEN** midpoint parameters have been emitted
+- **THEN** unchanged chart operation order regenerates both finite-burn commands, actual_delta comes from emitted_x_minus_x0, observed z_actual passes unchanged box plus local/chart/mass/positive-duration/coast gates, and duplicate complete parameter OR physical-control tuples in all old inputs including0344x1 refuse without repair or native work.
+
+#### Scenario: Preserve strict prediction and distinguish the generation-only reserve
+- **WHEN** final rounded commands are assessed for proposal readiness
+- **THEN** original Decimal60 B*actual_delta reduction must exceed.001 with both position/velocity squared blocks nonincreasing, original Cp/rho mapped fields remain diagnostic, no fake SLSQP/reserve-generation result or additional mapped-rho gate is created, and independent word/Decimal60 admission agrees exactly.
+
+#### Scenario: Migrate only the fixed method's connected consumers truthfully
+- **WHEN** deterministic fixed-step packets reach diagnostics/auditor/trial/caller
+- **THEN** distinct fixed-step-v1 schema/method/source/raw-input bindings identify one construction and zero solves with unavailable solver fields explicitly not-applicable, proposal/result embedded identities and audit prerequisites remain exact, and mixed-v5/fixed-step or forged optimizer/repair claims refuse before native imports while historical v5 evidence/readers stay unchanged.
+
+#### Scenario: Stop before the candidate when baseline comparability fails
+- **WHEN** the later baseline-first SI or scaled residual word differs from0344baseline-first
+- **THEN** classify the fixed-step comparison inconclusive, stop before candidate/final-baseline dispatch at <=1objective/3attempted arcs, preserve raw partial/first-error/word evidence and skip ordinary full-result audit, without relaxing or relabelling inherited10m/.0001m/s/1e-6kg replay limits.
+
+#### Scenario: Keep comparison, actual joint progress and closure distinct
+- **WHEN** an explicitly authorized comparable three-row trial completes
+- **THEN** independent original-order Decimal60 checks require actual reductions against both baselines>.001 and first reduction>=.25*prediction for nominal improvement, both SI blocks nonworsening for joint progress, and separate1000m/.01m/s closure/physical gates; preserve six signed model defects and position/velocity/total predicted/actual/signed-gap diagnostics without changing old outcomes, dividing by old gaps or claiming derivative order/unique physical cause/mission accuracy from a smaller step.
+
+#### Scenario: Qualify all affected manufactured paths before real use
+- **WHEN** E21.2 is implemented
+- **THEN** the complete affected source-frozen artificial suite covers independent rounding/coupling/word/domain/box/mass/novelty/policy/schema/source/zero-optimizer/exact-comparability/partial/time/receipt/readback/late/cleanup and injected3objective9arc cases under inherited60s guards, Ruff/strict/docs/history pass, unchanged cohorts are reused by identity and changed public runtime/tests/CI/dependencies also receive both full portable/live lanes, with zero saved-real-data arithmetic/resources/SPICE/native.
+
+#### Scenario: Consume at most one later qualified real comparison and stop
+- **WHEN** E21.3 is explicitly authorized after qualified commit/push and fresh exact admission
+- **THEN** at most one fixed constructor60s, conditional proposal-audit60s, comparable3objective9arc120sphysical180sexternal trial and complete-only result-audit60s run with exclusive claims/pins and inclusive caller/late/cleanup checks; retain every result/refusal/partial, pause automation at its agreed outcome or required user participation, and do not retry, quarter-step, refit, retune or claim physical/target/M3/safety closure.
+
 ### Requirement: Localize the saved model discrepancy before changing the search
 
 The E20 diagnostic SHALL explain the saved E19.3 model-versus-nominal cost gap

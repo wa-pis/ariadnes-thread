@@ -1,0 +1,165 @@
+{
+  "schema": "ariadna-0348-independent-draft-review-v1",
+  "status": "PASS",
+  "reviewer": "independent e21_scientific_review subagent",
+  "base_revision": "27674ed80aa1ee9792be0d7827cc112818c9613b",
+  "observed_head": "27674ed80aa1ee9792be0d7827cc112818c9613b",
+  "scope": "Exact current E21.1 draft plus two evidence JSON, reviewed read-only; substantive contract review and source/hash bookkeeping only.",
+  "reviewed_files_sha256": {
+    "CURRENT_STATE.md": "6365f35dca3678404fa1e4fb57dfcedaad46508c00de42a3e1e5391b190d2fd9",
+    "docs/adr/README.md": "dc27b5a5f67ad7f39c59c4bc0740501e5da4bc2b2f2ba111518c68df7908715b",
+    "docs/adr/0348-design-one-fixed-half-step.md": "435d27be589f71e8271892abd11aa708a451e8613175bec004a757b5b939b256",
+    "openspec/ROADMAP.md": "b612ab211b4eb07a43eb76baaf824574718fa1d34b136324f362d69a65773ac5",
+    "openspec/changes/refine-physical-trajectory/design.md": "33256a008848c8607c45cc8288125bb9817fed83fd567650f9da63363a236b72",
+    "openspec/changes/refine-physical-trajectory/proposal.md": "7029de36f4090fa405c02d44d5ee07a707952165871d542373c281c13989341c",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "889f7c752573b7ba25a4275d1330ec9e2380dff2a9fd105a0ce2da575103aed5",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "df1229bc31bde9a5bb0ff152519fd13c88dc8031d2e0fd69c9e2c3458eae34ca",
+    "openspec/config.yaml": "0dced147778507d1311a26ce42e83923ac98369ebe8338ecf5b694a81f70ef0d",
+    "docs/adr/experiments/0348-source-facts.json": "b3c8b5c4bbe6502a355b1ef83b56ec827c61e5c20d3120b5a537b5238c9f2546",
+    "docs/adr/experiments/0348-scientific-review.json": "9a757be4894796b67eb039e1cc18be7282f213c24a11d8b57b7fa783a5df66ba"
+  },
+  "reviewed_textual_file_count": 9,
+  "reviewed_evidence_json_count": 2,
+  "findings": [],
+  "substantive_checks": {
+    "fixed_question_and_limits": "PASS: one fixed alpha1/2 gate-usefulness observation; no optimizer, adaptive campaign, B fit, convergence/order or unique-cause claim.",
+    "midpoint_recipe": "PASS: exact frozen chart endpoints, identical-word preservation, explicit signed/exact-zero behavior, exact rational midpoint and one nearest-even binary64 rounding; no extra floating expression or optimizer-z substitution.",
+    "coupled_chart_and_actual_displacement": "PASS: regenerated controls preserve old coupled operation order; emitted_x_minus_x0 is authoritative, observed normalized coordinate never regenerates the midpoint.",
+    "admission_and_novelty": "PASS: strict old box/envelope/chart/domain/burn/coast/mass rules and duplicate parameter OR control tuples including old full x1; no repair or alternate alpha.",
+    "prediction_and_rho": "PASS: unchanged original-order Decimal60 >.001 and both predicted-block nonincrease, frozen Cp; rho diagnostic without optimizer/reserve-generation claim or added rho gate.",
+    "truthful_protocol_and_consumers": "PASS: distinct narrow fixed-step schemas/adapters and zero optimizer provenance, matched proposal/result/embedded/source/raw audit bindings, independent arithmetic, historical v5 rejection/readers preserved.",
+    "baseline_comparability": "PASS: exact SI+scaled words are separately named stronger experiment-comparability premise; inherited replay tolerances unchanged, mismatch is inconclusive partial after at most1objective/3attempted arcs with no candidate/final baseline/ordinary full-result audit.",
+    "actual_and_closure_rules": "PASS: unchanged >.001 both-baseline actual reductions and .25 first-baseline usefulness, both-baseline actual SI block nonworsening, separate evidence/progress/closure/physical/safety classifications.",
+    "full_vs_half_diagnostics": "PASS: signed six-component defects and block predicted/actual/gap values, copied old ratio and new ratio/margin; no division by old gaps, ratio-ordering threshold, causal allocation or smaller-gap proof.",
+    "qualification_and_execution_boundary": "PASS: complete affected manufactured source-frozen qualification is routine current scope after design commit/push; real E21.3 explicitly reserved after qualification without new intermediate permission ladders.",
+    "budgets_and_failure": "PASS: inherited constructor60/audit60/3objective9arc120physical180external/complete-only result-audit60 with readback/finalization/late/cleanup/source/one-use claims, partial retention and stop/no retry.",
+    "status_and_spec_consistency": "PASS: ADR, recipe, measurable WHEN/THEN scenarios, tasks, proposal, roadmap, CURRENT and config align on E21.1 design-only, authorized routine E21.2, reserved E21.3 and scoped automation."
+  },
+  "identity_bookkeeping": {
+    "head_matches_base": true,
+    "source_facts_archive_sha256_matches": true,
+    "source_facts_anchor_checks": {
+      "auditor_raw_input_proposal_result_bindings": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "candidate_and_novelty": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "chart_coupled_controls": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "command_domain": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "decimal60_final_prediction": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "diagnostics_completion_solver_coupling": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "diagnostics_envelope": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "independent_candidate_admission": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "independent_diagnostics_completion": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "independent_diagnostics_identity": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "independent_feasibility": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "independent_proposal_audit": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "independent_result_classification": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "measured_authentication_and_wordpool": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "measured_schema_and_member_pins": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "model_origin_and_box": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "producer_attempt_return_and_mapping": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "ready_diagnostics_solver_coupling": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "result_identity_and_embedded_proposal": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "solve_arguments_recipe": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "solver_feasibility_policy": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "trial_collection_reanchoring_and_caps": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "trial_packet_solver_v5_and_embedded_proposal": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "trial_raw_audit_before_native": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      },
+      "unchanged_actual_policy": {
+        "source_sha256_matches": true,
+        "source_excerpt_matches": true
+      }
+    }
+  },
+  "limits": {
+    "new_scientific_arithmetic_performed": false,
+    "midpoint_or_candidate_evaluated": false,
+    "model_prediction_cost_ratio_gate_or_scientific_audit_evaluated": false,
+    "scientific_tests_run": false,
+    "runtime_or_manufactured_tests_run": false,
+    "scientific_or_archived_source_imports": [],
+    "physical_resource_content_read": false,
+    "native_imports_or_calls": false,
+    "spice_queries": false,
+    "propagation": false,
+    "repository_edits": false,
+    "execution_authorized_by_review": false
+  },
+  "bookkeeping_operations": [
+    "Read current draft files and git diff/status/base revision.",
+    "Parse source-facts/scientific-review JSON as documents.",
+    "Compare source-facts anchors to retained archived source text; hash source/archive/document bytes with SHA256.",
+    "Write this temporary independent review artifact only."
+  ],
+  "not_repeated": "No old successful qualification, E20 worksheet/auditor, old full-step trial, test suite, strict validation or link checker was rerun by this review. Parent owns routine document checks and final commit/push bookkeeping."
+}

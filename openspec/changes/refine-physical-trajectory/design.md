@@ -1,3 +1,168 @@
+## One fixed half-chart-step comparison (2026-12-09)
+
+[ADR0348](../../../docs/adr/0348-design-one-fixed-half-step.md) scopes E21 after
+E20's completed saved diagnosis. E21.1 is design/source/metadata only: zero midpoint,
+control, delta, prediction, cost, ratio, audit or test evaluations, scientific
+imports, resource reads, SPICE or propagation. Earlier values below are copied.
+User2026-12-09 requests this next design and enables five-minute automation.
+Routine E21.2 implementation/manufactured qualification may follow its verified
+commit/push; one real E21.3 remains reserved for explicit execution authority.
+
+### Question and fixed versus derived quantities
+
+Does ONE fixed half-step along the already measured E19.3 chart displacement
+produce a novel valid command pair that passes the unchanged predicted, actual
+model-usefulness and joint nonregression rules in the same nominal physical model?
+This is a fixed observation, not an optimizer, line-search campaign, adopted trust
+region, proof of convergence, true derivative, numerical order or unique cause.
+Alpha=1/2 is a predeclared engineering probe, not an empirically selected optimum.
+No alpha sweep, second candidate, automatic quarter-step or re-fit follows refusal.
+
+| Item | Contract |
+| --- | --- |
+| Scientific context | Same0344 source/scenario/reference/Conda/kernel identities, dates, initial/target states, planes/phases, mass/thrust/Isp, forces and original nominal three-arc settings; SI, SSB/J2000, TDB seconds since J2000. |
+| Model | Exact saved model-v1 B/B_hex, x0, r0, local s/lower/upper, units, original Cp and rho_p remain frozen; no prepare_model/rebuild/fit/solve. |
+| Endpoints | x0=0344 proposal.model.x0; x1=0344 proposal.candidate.parameters, with complete exact word/control/raw/source joins to0344 three-row result and old passed audits. |
+| Selected probe | Exact policy alpha='1/2', binary64 0.5; fixed before implementation, no optimized/free scientific variable. |
+| Derived parameters | Six correctly rounded midpoint words, derived later by the rule below; no values are calculated in E21.1. |
+| Derived controls | Existing chart-to-controls mapping, including coupled total duration/departure share; no interpolation of saved control/duration tuples. |
+| Evaluation | One later baseline-first/candidate/baseline-last nominal trial, at most3objectives/9arcs; oldfull endpoint is a saved reference, never repropagated. |
+| Reference and limits | Actual nominal engine response is the comparison for affine B; independent arithmetic/word/policy audit is not an independent force-model truth or physical-accuracy benchmark. |
+
+Authenticate0344 summary SHA256
+`5be62cbc0477b62ee9de10df88c25b7a8a0b2a89ac8505628818596547e23543`
+and capsule SHA256
+`23ed115e983a92c4426afe39296dd28483e3d7c027502593a1a68485aa01a62a`,
+its exact manifest, raw proposal/proposal-audit/result/result-audit, four original
+input roles prior/nominal/sixteenth/measured, source/receipt/context/units/word joins.
+Bind0347 summary/capsule/raw report/audit identities as completed explanatory
+provenance, without rerunning its consumed worksheet or auditor. Use actual
+emitted x1 words, not optimizer z, a displayed approximation or an old refused point.
+The [source facts](../../../docs/adr/experiments/0348-source-facts.json) retain
+all endpoint words and source anchors. No resource substitution or hidden defaults.
+
+### Deterministic construction and strict pre-native admission
+
+For each coordinate, preserve the word if x0_i and x1_i have identical binary64
+words (including signed zero). Otherwise decode both finite words as exact
+rationals, form (x0_i+x1_i)/2 exactly, and round once to binary64 round-to-nearest,
+ties-to-even. An exactly zero rational midpoint uses +0.0. No float summation/
+subtraction sequence may silently substitute a differently rounded midpoint.
+Record exact endpoint words, alpha, six emitted words and construction status.
+Individual coordinates may round to an endpoint; the complete parameter AND
+physical-control vectors must each be novel, distinct from both endpoints and
+all authenticated measured tuples. Otherwise refuse, never select another point.
+
+Regenerate physical controls from these parameters using the unchanged chart:
+indices0/1/3/4 are TNW angles; index2 sets total-burn fraction and index5 departure
+share. Preserve the existing binary64 operation order for maximum burn time,
+total time, departure and arrival durations; do not halve/interpolate controls.
+Derive actual_delta by the original binary64 emitted_x_minus_x0 rule and store
+its words. Derive and store observed z_actual=actual_delta/s for the unchanged
+closed lower/upper box check; this diagnostic coordinate never regenerates x.
+Require finite original chart/box/local-envelope values, any nonzero displacement,
+positive durations/coast within flight-time/epoch span, burn1 and final masses
+strictly above dry mass, and all old domain/source/receipt/time checks. Do not
+clip, project, search adjacent boundary words, wrap to another chart or repair.
+
+Extend novelty admission with authenticated E19.3 parameter/control tuples,
+including x1, in addition to prior/nominal/sixteenth/measured; a duplicate in
+EITHER complete parameter tuple OR physical-control tuple refuses. Final prediction
+is original Decimal60/from_float r0+B*actual_delta, with original operation order,
+strict reduction>.001 and BOTH squared position/velocity blocks nonincreasing.
+Recheck after mapping; nominal geometry or an optimizer-free method is no exemption.
+Copy original Cp; rho_p='0.00000001' and mapped gain/target flag stay diagnostic.
+There is no reserve-generation solve, fake reserve constraint or new mapped-rho gate.
+
+### Truthful narrow protocol and coupled consumers
+
+Old proposal-v5/diagnostics-v3, its auditor and trial require a successful real
+SLSQP dispatch/return and solver-bound feasibility. Do not fabricate these records
+or claim unchanged qualification for changed sources. Use a distinct archived
+fixed-step-v1 method contract: proposal, diagnostics, proposal/result audit and
+trial schemas distinguish deterministic construction, with optimizer_calls=0,
+one construction attempt, explicit no-solver/feasibility-repair applicability,
+raw source/input/endpoint/word bindings and retained available stages/first error.
+Absent optimizer arguments/return stay explicitly not-applicable, not invented.
+The old E19 solver record is immutable input provenance, not this run's solver.
+
+Implement only narrow constructor/admission/caller adapters and corresponding
+schema discrimination. Reuse unchanged command/prediction/physical engine/guard
+and independent audit arithmetic by pinned identity where their contracts fit.
+Do not introduce a generic generator/optimizer/execution framework. Native entry
+requires the new successful raw-bound proposal audit, exact source/input/payload
+hashes, embedded proposal/model/context identity and explicit current authority.
+Mixed v5/fixed-step records refuse before native imports. Independent fixed-step
+auditor reconstructs rounding/controls/actual_delta/box/novelty/prediction without
+calling producer construction or numerical helpers. Do not weaken old-v5 readers.
+No public package/API/UI/dependency change is planned; earlier archives stay immutable.
+
+### One later measured comparison and scientific decisions
+
+After explicit E21.3 authority and fresh resource/source/runtime/coverage admission,
+run only baseline-first,candidate,baseline-last at the original nominal profile.
+Before candidate dispatch require baseline-first SI AND scaled residual words to
+match0344 baseline-first exactly. This separately named experiment-comparability
+premise permits a clean fixed-step comparison with the saved full-step observation.
+It is stronger than, and does not replace or reinterpret, inherited physical
+replay limits10m/.0001m/s/1e-6kg. A word mismatch is inconclusive comparability,
+not proof of physical inaccuracy: stop after baseline-first, at most1objective/
+3attempted arcs, retain partial evidence and do not run the ordinary full-result
+audit, candidate or final baseline. Do not silently reanchor to a different study.
+
+When comparable and complete, retain original first-baseline reanchored prediction,
+bracketing replay/mass/word/ledger gates and independent Decimal60 decisions:
+actual reductions against BOTH baselines>.001 and first reduction>=.25*prediction
+for nominal improvement; additionally neither SI miss block may worsen against
+either baseline for joint_target_progress. Report nominal closure separately at
+1000m/.01m/s and preserve every physical validity gate. Evidence-audit PASS,
+proposal admissibility, nominal improvement, joint progress, target closure,
+physical/numerical accuracy and mission safety are distinct classifications.
+
+Retain six signed affine residual defects (scaled and labelled m/m/s) plus
+position/velocity/total predicted reduction, actual reduction and signed gap.
+Use independent exact-rational binary64 diagnostic identities where reported;
+keep them separate from original Decimal60 gate arithmetic/readback. Report the
+old full-step quality ratio0.05530040252850649 as copied context and new half-step
+ratio/margin truthfully; do not divide by old gaps, add a ratio-ordering threshold,
+claim smaller absolute gap proves fidelity, or infer error order from two points.
+No new .25 threshold or mission criterion is chosen from the observation.
+
+### Qualification, budgets and stopping
+
+E21.2: complete affected manufactured suite under inherited60s guards, with sources
+frozen, independent analytic midpoint/bit/ties-to-even/signed-zero/subnormal/extreme/
+endpoint-rounding oracles, coupled-duration examples, exact delta versus nominal
+half displacement, strict box/domain/mass/novelty including oldx1, policy boundaries,
+no-reserve/zero-optimizer truthfulness, source/raw/schema/method forgeries, mixed-v5
+consumer rejection, exact-comparability pre-candidate stop, partial/first-error/
+stderr/receipt/late/readback/cleanup and injected3objective9arc paths. Producer and
+auditor cannot share scientific implementations. Reuse unchanged qualified cohorts
+by identity; run the complete NEW affected suite, Ruff/strict/docs/history; public
+portable/live full suite only if public runtime/tests/CI/dependencies change.
+No saved-real-data midpoint/prediction/audit, resources/SPICE/native in E21.2.
+
+E21.3, reserved explicit real execution after qualified commit/push:
+
+| Phase | Maximum | Why sufficient / rule |
+| --- | --- | --- |
+| Fixed constructor | one <60s | Six fixed coordinates and saved validation; includes imports/preparation/readback/finalization, no solve. |
+| Independent proposal audit | conditional one <60s | Fixed word/metadata/Decimal60 checks, no native work. |
+| Nominal trial | conditional <=3objectives/9arcs,120s shared physical,180s external | Same three-arc baseline bracket as0344; old complete physical duration7.983899332990404s is copied evidence of scale, not a guarantee or physical time limit. No oldfull replay. |
+| Independent result audit | only complete timely trial, one <60s | Fixed saved result, original decisions and diagnostics; no second propagation. |
+
+Budgets are inherited ceilings, not accuracy tolerances. Reuse existing guards;
+all caller import/preparation/readback/finalization and process-group/late veto
+requirements apply. Fresh exclusive paths/one-use claims, authority/source/input
+pins and no pending conflicting job precede scientific work. Retain every complete,
+refused, partial, aborted or late outcome with full stderr (warnings alone no veto)
+and first-error evidence. No successful-phase replay, adaptive shrink, new solver,
+candidate/model/profile/kernel/rho/weight or threshold change follows an outcome.
+Automation may perform routine design/manufactured work under the current user
+grant; pause when explicit real execution/user data/access/decision is required,
+or after the agreed real result/scientific refusal/inconsistency. No M4-M6/ML/UI,
+D17/D18, general mission search, physical/M3/safety proof or external publication.
+
 ## Saved two-leg diagnostic outcome (2026-12-09)
 
 [ADR0347](../../../docs/adr/0347-record-saved-model-discrepancy.md) completes one
