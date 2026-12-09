@@ -1,3 +1,22 @@
+## Retained physical artificial qualification (2026-12-09)
+
+[ADR0359](../../../docs/adr/0359-qualify-retained-physical-check.md) completes only E21.8: 48 new artificial
+methods/5 groups, frozen execution, original guard 40.749963208s<60 and
+independent source/draft verification. Closed saved proof and distinct current
+physical control preserve original failed/consumed phases. The36 current files
+retain30 historical sources, version only the orchestration shim and add four
+Python helpers plus physical-pins.json; scientific16/trial6/guards unchanged.
+Preparation performs fresh complete-span coverage once, then stores a source/raw/
+runtime-bound proof for metadata-only rejoins. Actual external preparation exit
+is required before native dispatch; native metadata binds raw8/proposal/audit/six
+sources. Complete-only audit and SI/scaled comparability, one-use claims and
+strict60/180/shared120/60s retain the ADR0358 contract. Future outer finalizer
+observations remain part of the original phase clock, not a reset.
+No real saved admission, physical resources, SPICE/integration or E21.9 occurred;
+public runtime/tests/CI/dependencies unchanged and their successful suites reused.
+E21.9 remains unchecked pending explicit instruction, E21.3 physical/M3 incomplete,
+automation PAUSED; artificial PASS proves no physical progress or mission safety.
+
 ## Retained proposal physical-check design (2026-12-09)
 
 [ADR0358](../../../docs/adr/0358-design-retained-proposal-physical-check.md) specifies E21.7 design only after

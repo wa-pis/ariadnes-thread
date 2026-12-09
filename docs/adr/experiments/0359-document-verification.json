@@ -1,0 +1,55 @@
+{
+  "E21_8_checked_E21_9_E21_3_unchecked": true,
+  "automation_status": "PAUSED",
+  "base_revision": "bba84d6251235063d9f0e8f3406f3ac26867ef9e",
+  "capsule_sha256": "1a1b6e007f8cd4693eddec571377aabe70a06c141235348f89cb08015b388f1e",
+  "control_source_count": 36,
+  "date": "2026-12-09",
+  "diff_check": "",
+  "frozen_files": 45,
+  "independent_draft_review": {
+    "sha256": "fb6a116dbc0eba90e1c1715d3522a6af9e47456bf87a8ee650f36d94b77a70dd",
+    "status": "PASS"
+  },
+  "initial_expected_pending_retention_links": [
+    {
+      "from": "docs/adr/0359-qualify-retained-physical-check.md",
+      "target": "experiments/0359-draft-review.json"
+    },
+    {
+      "from": "docs/adr/0359-qualify-retained-physical-check.md",
+      "target": "experiments/0359-document-verification.json"
+    }
+  ],
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_links_and_anchors_checked": 860,
+  "protected_history_and_public_runtime_ci_dependencies_unchanged": true,
+  "real_grant_claim_or_scientific_outcome_created": false,
+  "retention_link_targets": [
+    "0359-draft-review.json",
+    "0359-document-verification.json"
+  ],
+  "reviewed_file_sha256": {
+    "CURRENT_STATE.md": "3e2e0c75a0884a719f85f02b2a3b4bd92d06fa7e209c470ed468fb84ee95d443",
+    "docs/adr/0359-qualify-retained-physical-check.md": "0903c974cc29470e6070c57eff2939211bf5ab993f480ae99d0fa0600b05fe15",
+    "docs/adr/README.md": "7b91c5fa5faeced89e8fe654e73be21dc82d6b10c43c9acc2d8256f37f3d6098",
+    "openspec/ROADMAP.md": "086d7f8756bb656216aa31b5db1ce53bb2edd519351538cf6af0e7028a3d2be3",
+    "openspec/changes/refine-physical-trajectory/design.md": "6fbbb88840f192552b6355f8514198fb904921ffd332fa7fb5aa6000599c27ce",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "4a700145394308344ee6287e634e7e3ac78aaf7465513e5566df91e817771d95",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "7b80d8861b9563a080fc5dc680e48cd876fd987863ef59ec90f9d0833740401e"
+  },
+  "ruff": {
+    "exit_code": 0,
+    "stdout": "All checks passed!\n"
+  },
+  "schema": "ariadna-e218-document-check-v1",
+  "source_scientific16_trial6_guards3_unchanged": true,
+  "status": "PASS",
+  "strict_openspec": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Change 'refine-physical-trajectory' is valid\n"
+  },
+  "tests_run": 48,
+  "verification_script_sha256": "4d327e3b16b21468c8d7803a6259b4af17548213fed00b30929f42318931fe4a"
+}

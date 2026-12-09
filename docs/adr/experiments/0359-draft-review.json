@@ -1,0 +1,59 @@
+{
+  "base_revision": "bba84d6251235063d9f0e8f3406f3ac26867ef9e",
+  "documentation": {
+    "automation": "PAUSED",
+    "expected_pending_review_verification_targets": [
+      "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0359-document-verification.json",
+      "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0359-draft-review.json"
+    ],
+    "future_external_finalizer": "actual outer return/readback must remain within original phase clock; no self-certified future exit",
+    "historical_and_public_files_unchanged_from_base": true,
+    "local_links_and_anchors_checked": 860,
+    "real_continuous_coverage_provider": "source reviewed, not executed; explicit manufactured callbacks used",
+    "scientific_claims": "No actual progress, accuracy, target/M3 completion, 99% probability or safety claim",
+    "tasks": "E21.8 checked; E21.9 pending"
+  },
+  "evidence": {
+    "actual_cold_observation_pairs": 6,
+    "actual_exit_receipt_stdout_readback_join": true,
+    "capsule_members": 1245,
+    "closed_manifest_hashed_members": 1244,
+    "cold_pin_joins_checked": 807,
+    "current_controls": 36,
+    "formal_complete_cold_case": "cold-artificial-complete-hddssbmd",
+    "formal_partial_cold_case": "cold-artificial-stop-guapl1an",
+    "frozen_executed_files": 45,
+    "groups": 5,
+    "guard_wall_s": 40.749963207985274,
+    "old_sources": 31,
+    "recorded_group_absent": true,
+    "tests_run": 48,
+    "unchanged_guards": 3,
+    "unchanged_historical_sources": 30,
+    "unchanged_proposal_scientific_sources": 16,
+    "unchanged_trial_kernels": 6
+  },
+  "findings": [],
+  "review_limits": {
+    "SPICE_or_integration_or_physical_resource_access": false,
+    "genuine_saved_input_numerics_read_or_evaluated": false,
+    "real0357_admission_validated": false,
+    "real_E21_9_attempted": false,
+    "scientific_helpers_imported_or_called": false,
+    "scope": "Retained artificial0359 metadata/source identities and draft documentation only; strict/Ruff checks owned by root.",
+    "tests_rerun": false
+  },
+  "reviewed_file_sha256": {
+    "/Users/agrudin/dev/my/ariadna/CURRENT_STATE.md": "3e2e0c75a0884a719f85f02b2a3b4bd92d06fa7e209c470ed468fb84ee95d443",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0359-qualify-retained-physical-check.md": "0903c974cc29470e6070c57eff2939211bf5ab993f480ae99d0fa0600b05fe15",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/README.md": "7b91c5fa5faeced89e8fe654e73be21dc82d6b10c43c9acc2d8256f37f3d6098",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0359-retained-physical-evidence.zip": "1a1b6e007f8cd4693eddec571377aabe70a06c141235348f89cb08015b388f1e",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0359-retained-physical-qualification-result.json": "37ad6ccdacdf9b5261fc260bc556346ae138ec2a0e58991931c168268fc6e81e",
+    "/Users/agrudin/dev/my/ariadna/openspec/ROADMAP.md": "086d7f8756bb656216aa31b5db1ce53bb2edd519351538cf6af0e7028a3d2be3",
+    "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/design.md": "6fbbb88840f192552b6355f8514198fb904921ffd332fa7fb5aa6000599c27ce",
+    "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "4a700145394308344ee6287e634e7e3ac78aaf7465513e5566df91e817771d95",
+    "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/tasks.md": "7b80d8861b9563a080fc5dc680e48cd876fd987863ef59ec90f9d0833740401e"
+  },
+  "schema": "ariadna-retained-physical-draft-review-v1",
+  "status": "PASS"
+}

@@ -38,6 +38,10 @@ and distinguish nominal response evidence from physical accuracy or mission safe
 - **WHEN** E21.8 is separately implemented under ADR0358
 - **THEN** the complete affected cold-process artificial cohort verifies preserved old failure and consumed phases, closed saved/current proof and replay/alias/mutation/authority faults, preflight/coverage refusals, shared bounds and SI/scaled-only pre-candidate stops, conditional complete-only result audit/false-progress PASS, first-error/partial/late/actual-outer-exit/readback/cleanup with zero genuine scientific/resource/native/SPICE/integration calls, while unchanged successful cohorts are reused by source identity and no E21.9 grant or run is created.
 
+#### Scenario: Preserve the qualified artificial boundary
+- **WHEN** E21.8 is recorded under ADR0359 after its complete new artificial cohort
+- **THEN** the frozen36-file current control cohort preserves30 historical sources plus unchanged16 proposal/six trial scientific cohorts and guards, native admission checks exact raw8/proposal/audit/six-source metadata, coverage is freshly checked once during preparation and later rejoined without queries, external preparation completion is required before native dispatch, E21.9 remains unchecked with zero genuine saved admissions/resources/SPICE/integration or real authority/claim, and artificial evidence establishes no physical accuracy or target/M3/safety completion.
+
 ### Requirement: Test one fixed half-chart step without changing the model or gates
 
 E21 SHALL test the usefulness of one deterministic alpha=1/2 chart midpoint of

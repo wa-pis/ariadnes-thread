@@ -1,3 +1,11 @@
+Current priority (2026-12-09): [ADR0359](../docs/adr/0359-qualify-retained-physical-check.md)
+completes E21.8 artificially: 48 new methods/5 groups PASS, frozen cohort,
+unchanged guard 40.749963208s<60, independent source/draft/Ruff/docs/strict checks.
+Closed0357 proof, separate36-file typed physical control; unchanged30 historical
+sources/16 proposal scientific/six trial kernels/guards. No real saved admission,
+resources/SPICE/integration or E21.9 grant/claim. E21.9 awaits explicit instruction;
+E21.3 physical/M3 incomplete, automation PAUSED. All original gates remain fixed.
+
 Current priority (2026-12-09): [ADR0358](../docs/adr/0358-design-retained-proposal-physical-check.md)
 completes E21.7 design only: verify closed0357 audit evidence without rerunning
 its consumed adapter; separate typed physical admission/E21.9 native-only grant,
