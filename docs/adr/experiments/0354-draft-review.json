@@ -1,0 +1,63 @@
+{
+  "schema": "ariadna-0354-independent-draft-review-v1",
+  "status": "PASS",
+  "findings": [],
+  "repository": "/Users/agrudin/dev/my/ariadna",
+  "reviewed_file_sha256": {
+    "CURRENT_STATE.md": "1bc9784b0c8db3e8c38be774fed2e8f344ce9b1ba7a3c12f4cb2f9f92f8002c7",
+    "docs/adr/README.md": "1f422bcddb8675d9caa27129169383e4294c0436c708a50fe1d0174313493fd9",
+    "openspec/ROADMAP.md": "18f098f93d0aaa97d0122fae930597a01781e2445ada1869380224e73f6c0057",
+    "docs/adr/0354-fix-isolated-parent-bootstrap.md": "593c6f0e607e2a3bc80bdc1985cf717bb727f282c131a0862eefb175d8358b56",
+    "openspec/changes/refine-physical-trajectory/design.md": "d09eb3de26a4b12f06386c2e49906cdb83d90c349b7d26cb7c5e76c78e460af1",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "2d680bd23d3c260642d55bb3a9705a465775757e99204e3bf2ed58a06df35071",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "d0f60e15bac13c1a28338be5eea3756cb2eb01a549d9a9ee13d9addeba4e282e",
+    "docs/adr/experiments/0354-parent-bootstrap-result.json": "69cfb34c0373151017692d1f1a3677306ed85ec430d86989a10bd81749ef53d4",
+    "docs/adr/experiments/0354-parent-bootstrap-evidence.zip": "6e78fcccebbeb74c198c4476423440a54abd8cac9e90ebecedd3f8813690271f"
+  },
+  "scope": "Exact final seven-Markdown-plus-summary/capsule consistency review against immutable source reviews and saved artificial qualification metadata; no helper or test execution.",
+  "verified_metadata": {
+    "capsule_members": 1667,
+    "unique_members": 1667,
+    "manifest_exact_member_set": true,
+    "manifest_hash_or_size_mismatches": [],
+    "summary_capsule_hash_and_size_match": true,
+    "source_count": 31,
+    "source_hashes_match_capsule": true,
+    "final_review_preserved": true,
+    "initial_review_preserved": true,
+    "final_methods": 16,
+    "final_status": "passed",
+    "final_errors": 0,
+    "final_failures": 0,
+    "initial_methods": 16,
+    "initial_errors": 16,
+    "initial_status": "failed",
+    "returned_stored_receipt_match": true,
+    "guard_exit_code": 0,
+    "late_veto": false,
+    "process_group_absent": true,
+    "inclusive_wall_s_copied_from_summary": 4.7355648330412805,
+    "constructor_dispatches": 0,
+    "scientific_audit_dispatches": 0,
+    "scientific_calculations": 0,
+    "spice_queries": 0,
+    "integrations": 0
+  },
+  "observations": [
+    "The draft describes exactly one changed production parent,27 unchanged0352 helpers and31 frozen source files. The common bootstrap repair and fabricated real-branch test scope match the preserved source review and capsule.",
+    "Sixteen final metadata-only methods pass; the original-parent control retains the precise missing-fixed_audit failure and the repaired real parent accepts opaque metadata through the actual admission/readiness path. Delegated scientific work is explicitly replaced with an unchanged-guarded bytewriter and no scientific proposal validity is claimed.",
+    "The initial16-error harness attempt and both source reviews are preserved. Module-definition allowance and saving diagnostics before guard assertions are correctly described as test-only corrections; the production parent hash remains70b4a35c across attempts.",
+    "Summary and docs consistently report no constructor replay, scientific computation/audit, genuine operands/resources, SPICE or integration. The prior0353 consumed producer and failed completion remain immutable; this stage adds no recovery adapter or saved-data authority.",
+    "E21.2a is complete only for the artificial bootstrap repair. E21.3 stays unchecked/incomplete and automation PAUSED. Future retained-evidence admission requires a separate contract and cannot promote failed receipts or repeat construction."
+  ],
+  "tests_or_strict_rerun": 0,
+  "scientific_arithmetic": 0,
+  "scientific_helpers_imported_or_executed": false,
+  "scientific_resource_reads": 0,
+  "native_or_spice_calls": 0,
+  "real_data_numerical_audit": false,
+  "repository_edits": false,
+  "limits": [
+    "This PASS verifies exact draft consistency and saved byte/metadata identities, not scientific validity or fresh runtime observations. Root owns final document/strict verification and commit/push. No repair follow-on, saved continuation or real retry authority is granted."
+  ]
+}

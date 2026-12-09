@@ -1,3 +1,11 @@
+Current priority (2026-12-09): [ADR0354](../docs/adr/0354-fix-isolated-parent-bootstrap.md)
+completes E21.2a narrow parent bootstrap repair.16 new metadata-only checks PASS,
+inclusive4.735564833s<60; legacy cold parent fails, repaired real branch accepts
+opaque metadata. One production source changed,27 identical helpers; no constructor,
+scientific audits/calculation/resources/SPICE/integration. E21.3 remains incomplete,
+ariadna-m3 PAUSED; separately specify retained-proposal admission without construction
+or promotion of0353 failed receipts before any real continuation.
+
 Current priority (2026-12-09): [ADR0353](../docs/adr/0353-record-fixed-step-parent-import-failure.md)
 retains the ONE explicitly authorized E21.3 constructor: child ready, parent exit1
 (ModuleNotFoundError fixed_audit), completion ineligible. Sources28/inputs12 unchanged,

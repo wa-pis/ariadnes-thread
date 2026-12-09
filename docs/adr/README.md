@@ -1,3 +1,5 @@
+- [0354 — Fix isolated parent bootstrap](0354-fix-isolated-parent-bootstrap.md): 16 fresh-process metadata checks PASS; common bootstrap fixed, no constructor/scientific replay, E21.3 incomplete and automation paused.
+
 - [0353 — Retain fixed-step parent import failure](0353-record-fixed-step-parent-import-failure.md): E21.3 constructor consumed; child ready, parent exit1; no independent proposal audit or physics, automation paused.
 
 - [0352 — Qualify isolated fixed-step phase chain](0352-qualify-fixed-step-phase-chain.md): E21.2 complete artificially;39 new checks PASS; automation paused for explicit E21.3.

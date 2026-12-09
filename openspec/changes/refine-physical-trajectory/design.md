@@ -1,3 +1,22 @@
+## Isolated parent bootstrap repair (2026-12-09)
+
+[ADR0354](../../../docs/adr/0354-fix-isolated-parent-bootstrap.md) repairs only
+fixed_parent.py: load missing fixed_inputs/fixed_audit/fixed_protocol_audit in that
+order after identity checks and before the branch split. Preserve denylist, real
+interpreter restriction, clocks/counts/gates/receipt and complete-only continuation.
+One source changes;27 production helpers remain exact0352. Sixteen fresh -I -B
+metadata-only methods pass under60s, inclusive4.735564833s. They exercise actual
+real-mode parent startup/advancement with opaque JSON from an unchanged-guarded
+bytewriter child; only the delegated scientific command is substituted. They never
+call a constructor, numerical auditor/prediction or physical work. Legacy source
+reproduces fixed_audit import failure; metadata/error/authority/identity stops remain.
+Both artificial attempts and31 frozen sources are retained. The first fixture
+mistakenly blocked eagerly loaded module definitions; final fixture permits those
+definitions while blocking scientific functions and retaining failure diagnostics.
+No saved-real continuation/recovery adapter or authority is added. E21.3 remains
+incomplete;0353 proposal/failure immutable, automation PAUSED. Separately specify
+future no-replay retained admission; metadata acceptance is not scientific validity.
+
 ## Consumed E21.3 prefix and stopped parent (2026-12-09)
 
 [ADR0353](../../../docs/adr/0353-record-fixed-step-parent-import-failure.md) records

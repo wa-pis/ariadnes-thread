@@ -6,6 +6,11 @@ E21 SHALL test the usefulness of one deterministic alpha=1/2 chart midpoint of
 the authenticated E19.3 displacement, with truthful optimizer-free provenance,
 unchanged nominal physics and strict admission, and independently audited results.
 
+#### Scenario: Qualify the common bootstrap in a fresh real-mode parent with artificial metadata
+
+- **WHEN** the fixed parent is tested in fresh pinned isolated processes with no dependency preloads or workbook search path, fabricated authority/input hashes and an opaque unchanged-guarded child response replacing scientific work
+- **THEN** both branches load fixed_inputs/fixed_audit/fixed_protocol_audit after identity checks, the repaired real branch accepts valid metadata while the old parent control reproduces the import error, and invalid metadata/identities/authority/limits still refuse; the complete affected metadata cohort passes under60s with zero constructor, scientific-audit/resource/SPICE/integration calls, retaining all initial/final outcomes without granting saved-data continuation or altering failed E21.3 evidence.
+
 #### Scenario: Preserve an ineligible real parent after a ready constructor
 
 - **WHEN** an explicitly authorized E21.3 constructor returns ready under the guard but its fresh isolated parent fails loading a dependency and exits nonzero

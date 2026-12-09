@@ -1,0 +1,52 @@
+{
+  "artificial_methods_retained": 16,
+  "automation_status": "PAUSED",
+  "base_revision": "262b1181d0a14c762194df1cb6e2713ea044cf04",
+  "changed_production_sources": [
+    "fixed_parent.py"
+  ],
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff_stage_sources_and_admin": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "evidence_manifest_members_verified": 1666,
+  "frozen_sources_verified": 31,
+  "full_E21_3_complete": false,
+  "local_links_and_anchors_verified": 847,
+  "new_scientific_evaluations_or_tests_in_this_verification": 0,
+  "old_successful_public_or_archived_cohorts_repeated": false,
+  "protected_tracked_files_unchanged": 1880,
+  "runtime_test_scope": "Retained16-method metadata cohort only; no test, constructor, scientific helper, public portable/live suite or old mathematical cohort is run by this verifier.",
+  "saved_real_continuation_authorized": false,
+  "schema": "ariadna-parent-bootstrap-document-verification-v1",
+  "source_artifact_sha256": {
+    "CURRENT_STATE.md": "1bc9784b0c8db3e8c38be774fed2e8f344ce9b1ba7a3c12f4cb2f9f92f8002c7",
+    "docs/adr/0354-fix-isolated-parent-bootstrap.md": "593c6f0e607e2a3bc80bdc1985cf717bb727f282c131a0862eefb175d8358b56",
+    "docs/adr/README.md": "1f422bcddb8675d9caa27129169383e4294c0436c708a50fe1d0174313493fd9",
+    "docs/adr/experiments/0354-draft-review.json": "01ae67f94d7d47fa6cfaf3fed5939d2148c118ae784a492f34fe3fcbb2c54117",
+    "docs/adr/experiments/0354-parent-bootstrap-evidence.zip": "6e78fcccebbeb74c198c4476423440a54abd8cac9e90ebecedd3f8813690271f",
+    "docs/adr/experiments/0354-parent-bootstrap-result.json": "69cfb34c0373151017692d1f1a3677306ed85ec430d86989a10bd81749ef53d4",
+    "openspec/ROADMAP.md": "18f098f93d0aaa97d0122fae930597a01781e2445ada1869380224e73f6c0057",
+    "openspec/changes/refine-physical-trajectory/design.md": "d09eb3de26a4b12f06386c2e49906cdb83d90c349b7d26cb7c5e76c78e460af1",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "d0f60e15bac13c1a28338be5eea3756cb2eb01a549d9a9ee13d9addeba4e282e",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "2d680bd23d3c260642d55bb3a9705a465775757e99204e3bf2ed58a06df35071"
+  },
+  "stage": "E21.2a metadata-only parent bootstrap repair",
+  "status": "passed",
+  "unchanged_production_helpers": 27,
+  "verifier_retained_in_capsule": false,
+  "verifier_source_sha256": "951c44e37cf9ee91f072c4dc574d6ccee46f180b9262ab0fd6983c2f8b403cf4"
+}
