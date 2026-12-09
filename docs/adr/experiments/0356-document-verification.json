@@ -1,0 +1,112 @@
+{
+  "E21_6_run": false,
+  "base_revision": "b6fdda3d1a122de569f323ee026e4d034a04a143",
+  "constructor_dispatches": 0,
+  "date": "2026-12-09",
+  "full_E21_3_complete": false,
+  "genuine_operand_resource_reads": 0,
+  "independent_document_review": {
+    "base_revision": "b6fdda3d1a122de569f323ee026e4d034a04a143",
+    "checks": {
+      "closed_manifest_members": 114,
+      "cohort_wall_s": 13.532202957954723,
+      "cold_actual_outer_exit_output_receipt_and_finalizer_exit": true,
+      "cold_parent_pins": 57,
+      "cold_records": 2,
+      "cold_verdict_pins": 60,
+      "development_observations_retained": 2,
+      "frozen_sources": 34,
+      "guard_wall_s": 13.591380457975902,
+      "late_and_caller_error_vetoes_absent": true,
+      "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+      "local_links_and_anchors_checked": 851,
+      "methods": 32,
+      "process_groups_independently_observed_absent": [
+        78168,
+        78211
+      ],
+      "protected_history_unchanged": true,
+      "qualification_returned_stored_receipt_and_compact_stdout_join": true,
+      "resolved_initial_source_findings": 6,
+      "source_review_bindings_verified": true,
+      "tasks_and_scientific_boundaries": "E21.5 artificial implementation complete; E21.6 pending; E21.3 incomplete; real authority/native/scientific-admission false; automation PAUSED",
+      "test_groups": {
+        "adapter": 20,
+        "cold_process": 1,
+        "proof": 11
+      },
+      "unchanged_0354_production_sources": 28
+    },
+    "findings": [],
+    "helper_imports_executed": false,
+    "ordered_completion_preconditions": {
+      "currently_missing_links": [
+        {
+          "from": "docs/adr/0356-qualify-retained-proposal-admission.md",
+          "target": "docs/adr/experiments/0356-document-verification.json"
+        }
+      ],
+      "review_and_verification_artifacts": [
+        "docs/adr/experiments/0356-document-verification.json",
+        "docs/adr/experiments/0356-draft-review.json"
+      ],
+      "root_owned_checks": "Strict OpenSpec and Ruff outcomes to be added by root; not rerun by reviewer."
+    },
+    "reviewed_file_sha256": {
+      "CURRENT_STATE.md": "48ffce71db6c9c0648ace1ca960890b51e6de28844b0edc2b6ac6966386af90d",
+      "docs/adr/0356-qualify-retained-proposal-admission.md": "2ad05c36772f2c2be6f226a0d50801dc8e3d05c4dbd64e28b81e813b3b4d1bbc",
+      "docs/adr/README.md": "0d3c2f772c2fda5615a8f32abd078874d6119c69aab49910fd8b8d9d42dbaa69",
+      "docs/adr/experiments/0356-retained-admission-evidence.zip": "a7ceee32e45133f3875a6c1c5636a41a7db14c9d4427d30c19041ab0cc5c2ec3",
+      "docs/adr/experiments/0356-retained-admission-result.json": "dbc1458e1e84a1053acf093709566d558a076ea98efe564ccf1191e0a1a6bdfa",
+      "openspec/ROADMAP.md": "2c792980c398462e2660067df64d7977bf1f52ca834ec626ec08829e058e1020",
+      "openspec/changes/refine-physical-trajectory/design.md": "ef5261a14ffa60cc5bf203ce142aa082463ef6f8f7895d9eff61d570f35a448e",
+      "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "7ae15b261fd43481db5410df02fe00e651ab269a024376c3cf099b6f5c39e891",
+      "openspec/changes/refine-physical-trajectory/tasks.md": "13c871ca7994bebf0ea93f72b06e92bfe68775512d8d07bff6f8283c180d47d4"
+    },
+    "schema": "ariadna-retained-admission-qualification-document-review-v1",
+    "scientific_work_executed": false,
+    "scope": "Read-only documents and saved metadata/hash review; no tests, helper imports, retained validate calls or scientific work rerun.",
+    "status": "PASS",
+    "strict_validation_executed": false,
+    "tests_executed": false
+  },
+  "independent_draft_review_sha256": "12410c2734747b9d9496a653cdafc6f19bae650df2c39d3a504e9f1b19ecd09c",
+  "independent_review_source_sha256": "9cbc9bd0e9af0635af565ebcc8b97a751972182bf8be34b13e5e084d504c48c2",
+  "integrations": 0,
+  "native_authorized": false,
+  "new_artificial_methods": 32,
+  "note": "The reviewer reported the then-pending verification link; root resolves it by retaining this artifact. No original scientific evidence is overwritten and no successful cohort is rerun during these document checks.",
+  "numerical_audit_dispatches": 0,
+  "public_portable_live_suite_rerun": false,
+  "real_audit_authorized": false,
+  "root_final_checks": {
+    "Ruff_new_source_admin_and_public_src_tests": "passed",
+    "automation_status": "PAUSED",
+    "current_state_lines": 33,
+    "expected_verification_link_resolved_on_retention": true,
+    "git_diff_check": "passed",
+    "legacy_identity": "unchanged",
+    "local_links_and_anchors_verified": 852,
+    "protected_tracked_files_unchanged": 1889,
+    "single_active_change": true,
+    "strict_command": "openspec validate refine-physical-trajectory --strict",
+    "strict_exit_code": 0,
+    "strict_output": "Change 'refine-physical-trajectory' is valid\n"
+  },
+  "schema": "ariadna-retained-admission-qualification-document-verification-v1",
+  "source_artifact_sha256": {
+    "CURRENT_STATE.md": "48ffce71db6c9c0648ace1ca960890b51e6de28844b0edc2b6ac6966386af90d",
+    "docs/adr/0356-qualify-retained-proposal-admission.md": "2ad05c36772f2c2be6f226a0d50801dc8e3d05c4dbd64e28b81e813b3b4d1bbc",
+    "docs/adr/README.md": "0d3c2f772c2fda5615a8f32abd078874d6119c69aab49910fd8b8d9d42dbaa69",
+    "docs/adr/experiments/0356-draft-review.json": "12410c2734747b9d9496a653cdafc6f19bae650df2c39d3a504e9f1b19ecd09c",
+    "docs/adr/experiments/0356-retained-admission-evidence.zip": "a7ceee32e45133f3875a6c1c5636a41a7db14c9d4427d30c19041ab0cc5c2ec3",
+    "docs/adr/experiments/0356-retained-admission-result.json": "dbc1458e1e84a1053acf093709566d558a076ea98efe564ccf1191e0a1a6bdfa",
+    "openspec/ROADMAP.md": "2c792980c398462e2660067df64d7977bf1f52ca834ec626ec08829e058e1020",
+    "openspec/changes/refine-physical-trajectory/design.md": "ef5261a14ffa60cc5bf203ce142aa082463ef6f8f7895d9eff61d570f35a448e",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "7ae15b261fd43481db5410df02fe00e651ab269a024376c3cf099b6f5c39e891",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "13c871ca7994bebf0ea93f72b06e92bfe68775512d8d07bff6f8283c180d47d4"
+  },
+  "spice_queries": 0,
+  "stage": "E21.5 artificial implementation complete",
+  "status": "passed"
+}

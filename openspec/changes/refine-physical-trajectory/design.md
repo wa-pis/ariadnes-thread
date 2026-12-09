@@ -1,3 +1,27 @@
+## Retained admission qualification outcome (2026-12-09)
+
+[ADR0356](../../../docs/adr/0356-qualify-retained-proposal-admission.md) completes
+E21.5 with two narrow metadata modules, unchanged28 legacy helpers and separate
+31-source control identity. Strict65-member evidence proof preserves original parent
+failure; current source/raw/config/admission/authority/claim rejoin precedes dispatch.
+Finalization reconstructs the closed57-pin proof, actual external completion output,
+receipt/raw/cleanup and original deadline; test clock injection is mode-bound.
+One canonical claim plus reachable Git history prevents ordinary relocated replay.
+Future real outcomes, including failed claims, must use NNNN-retained-audit-result.json
+with schema ariadna-retained-fixed-audit-outcome-v1 and capsule/proposal SHA keys,
+retaining actual outer finalizer exit/output and vetoes. No such real record here.
+
+Complete32 artificial methods/3groups PASS with34 frozen files; cohort13.532202958s,
+unchanged guard13.591380458s<60 through startup/imports/readback/result/final exit.
+Root documentation/retention is outside that test receipt. Fresh workers use a real
+guarded byte-writer substitution and actual outer observations, not numerical audits.
+Final forbidden science/import/genuine-read attempts are zero. Source-review repairs,
+development bootstrap/blocker observations, final independent review and complete
+cohort evidence are retained. Public runtime/tests/CI/dependencies unchanged; old
+mathematical/public suites not repeated. E21.6 unrun/unauthorized, E21.3 incomplete,
+native/scientific-admission flags false and automation PAUSED. All scientific gates,
+original receipts and consumed constructor remain unchanged.
+
 ## Retained fixed-proposal audit admission (2026-12-09)
 
 [ADR0355](../../../docs/adr/0355-design-retained-fixed-proposal-admission.md) designs

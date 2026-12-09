@@ -6,6 +6,11 @@ E21 SHALL test the usefulness of one deterministic alpha=1/2 chart midpoint of
 the authenticated E19.3 displacement, with truthful optimizer-free provenance,
 unchanged nominal physics and strict admission, and independently audited results.
 
+#### Scenario: Preserve complete artificial retained-admission qualification without a real audit
+
+- **WHEN** E21.5 qualifies the unchanged mathematical helpers plus narrow retained proof/controller on artificial archives and guarded byte-writer responses
+- **THEN** the complete32-method cohort passes with34 frozen files and28 unchanged legacy sources under60s, finalization rejoins the exact57-pin source/raw/claim/receipt/stdout cohort plus bound external tool observation and actual cleanup, mode-bound clocks and Git-history replay refusals pass, every real attempted outcome is reserved for a keyed NNNN-retained-audit-result.json/outcome-v1 record with finalizer exit/veto evidence, and no genuine proposal admission, numerical audit, E21.6, SPICE or integration runs; native_authorized staysfalse, E21.3 incomplete and automation PAUSED.
+
 #### Scenario: Admit only the pinned retained constructor evidence to an audit-only path
 
 - **WHEN** a later qualified adapter receives the original0353 capsule/closed manifest/summary, raw proposal9383ad10...407343, exact source/input/config/authority/claim/receipt/stdout/tool/completion proofs and sealed evidence of zero later dispatches

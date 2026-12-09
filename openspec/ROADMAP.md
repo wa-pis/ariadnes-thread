@@ -1,3 +1,10 @@
+Current priority (2026-12-09): [ADR0356](../docs/adr/0356-qualify-retained-proposal-admission.md)
+completes E21.5 artificially: closed retained proof, audit-only prepare/execute/finalize,
+canonical claim/Git replay checks and actual external observations;32methods PASS,
+34frozen files,28legacy sources unchanged, guard13.591380458s<60. No genuine saved
+admission, numerical audit, SPICE/integration or E21.6. Source/draft/Ruff/docs/strict
+verified. E21.6 requires later explicit instruction; E21.3 incomplete, automation PAUSED.
+
 Current priority (2026-12-09): [ADR0355](../docs/adr/0355-design-retained-fixed-proposal-admission.md)
 completes E21.4 design only: separate audit-only admission of original0353 proposal,
 preserving parent exit1/completionfalse and consumed constructor. Exact capsule/raw/
