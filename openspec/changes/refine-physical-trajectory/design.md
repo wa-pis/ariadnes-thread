@@ -5,6 +5,13 @@ design only. All displayed E19.3 values are copied. The following algebra is
 symbolic, not newly computed. No scientific imports/evaluations/tests/SPICE or
 integration in this stage. Automation PAUSED; E20.2/E20.3 need later instructions.
 
+[ADR0346](../../../docs/adr/0346-qualify-saved-model-discrepancy.md) completes
+E20.2 manufactured qualification. User2026-12-09 now authorizes E20.2 and, after
+qualified commit/push, one conditional E20.3. Automation ACTIVE every5min with
+foreground ownership; pause after that outcome/refusal/inconsistency or user need.
+This later grant satisfies the reserved-instruction boundary, without changing
+any scientific inputs, tolerances or once-only60s worksheet/audit limits.
+
 ### Question, fixed input and the saved anchor
 
 Why does the exact emitted E19.3 command produce less weighted cost reduction

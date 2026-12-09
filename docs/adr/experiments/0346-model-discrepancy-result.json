@@ -1,0 +1,157 @@
+{
+  "E20_3_started": false,
+  "automation_status": "ACTIVE",
+  "base_revision": "333acf0be02b29281f8ad0df8dce1acd1e2d93aa",
+  "evidence_archive": {
+    "bytes": 62019,
+    "members": 52,
+    "path": "docs/adr/experiments/0346-model-discrepancy-evidence.zip",
+    "sha256": "d6ca722839af233db9bd5845cd56afe5fa63c3a2511f2a5f5f3b956fdafae19e"
+  },
+  "external_receipt": {
+    "exit_code": 0,
+    "external_watchdog_s": 60,
+    "first_error": null,
+    "pid": 24073,
+    "timeout": false,
+    "wall_s": 1.0455739999888465
+  },
+  "groups": [
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0346-e202/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0346-e202/check_auditor.py",
+        "-v"
+      ],
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 24075,
+        "timeout": false,
+        "wall_s": 0.23225929198088124
+      },
+      "script": "check_auditor.py",
+      "sources_unchanged": true,
+      "tests": 16
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0346-e202/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0346-e202/check_connected.py",
+        "-v"
+      ],
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 24078,
+        "timeout": false,
+        "wall_s": 0.13138562499079853
+      },
+      "script": "check_connected.py",
+      "sources_unchanged": true,
+      "tests": 4
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0346-e202/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0346-e202/check_inputs.py",
+        "-v"
+      ],
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 24079,
+        "timeout": false,
+        "wall_s": 0.23636458301916718
+      },
+      "script": "check_inputs.py",
+      "sources_unchanged": true,
+      "tests": 38
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0346-e202/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0346-e202/check_phase.py",
+        "-v"
+      ],
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 24080,
+        "timeout": false,
+        "wall_s": 0.2889467920176685
+      },
+      "script": "check_phase.py",
+      "sources_unchanged": true,
+      "tests": 12
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-I",
+        "-B",
+        "/private/tmp/ariadna-0346-e202/qualification_bootstrap.py",
+        "/private/tmp/ariadna-0346-e202/check_worksheet.py",
+        "-v"
+      ],
+      "passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "external_watchdog_s": 60,
+        "first_error": null,
+        "pid": 24091,
+        "timeout": false,
+        "wall_s": 0.07721145800314844
+      },
+      "script": "check_worksheet.py",
+      "sources_unchanged": true,
+      "tests": 13
+    }
+  ],
+  "native_objectives": 0,
+  "propagations": 0,
+  "public_runtime_test_reason": "Public runtime/tests/CI/dependencies unchanged; complete affected archived manufactured suite qualified per ADR0345.",
+  "public_runtime_tests_rerun": false,
+  "real_saved_data_arithmetic": false,
+  "source_sha256": {
+    "auditor.py": "de5e72961567dbe1252068f75603dd6268c479f7cac6370a93a163ce8b330a15",
+    "check_auditor.py": "1ff024030933bc5e45d294702fa341dd5fb4b9fafbd92f54cba60130dbd0318a",
+    "check_connected.py": "6cbeb893a59a9ba225506f2d0b6a88763f60eade731d8e303d523020ae1fd801",
+    "check_inputs.py": "72fc2fde5f33e0a804c14e03355c425033076355e2d4350a4a3e983b505fc15d",
+    "check_phase.py": "12d6cad09ca810d205f5b65aea91043fd66dfc2f8c25ef80253d0d14831e147d",
+    "check_worksheet.py": "1c57b813a1c1ef59ec0282d85f2877df6b205f0e7647291b0494919d1ff41c4c",
+    "fixtures.py": "c898665aae436a1db91d37e1bdba22856418a0416d59fd47b0489a85553d37bb",
+    "inputs.py": "2418b4de0397fe6e8633a18bd3b20b341408497d59bda9d5bbefa4efdd136c4a",
+    "phase.py": "bc923c64692e063e32cb50fe9e46dbd363d6b8c484d35b136cc493f5a9a95691",
+    "qualification_bootstrap.py": "496030f809767492a5761b5ec69f9908b755f61df7c9eb7e634ff66894da2506",
+    "qualify.py": "9aba24b2ac29009b33b9bf74d4a26ee400d7b750f3c853565d6a2ac6fcd57b5c",
+    "run_saved.py": "61b528917f0f1d234ef49474075ba9082574c3173a0c1b35ea1794d75270cc8c",
+    "worksheet.py": "c717ef33838b6368958cefa4e220f02e5bf188ff0e4fa0754bbebb11bc95416e"
+  },
+  "spice_queries": 0,
+  "stage": "E20.2",
+  "status": "passed",
+  "tests_passed": 83,
+  "user_grant": "2026-12-09: continue, enable automation, work until results; E20.2 then one conditional E20.3",
+  "wall_s": 0.975912458030507
+}

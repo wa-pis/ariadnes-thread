@@ -1,4 +1,13 @@
-Current priority (2026-12-09): [ADR0345](../docs/adr/0345-design-saved-model-discrepancy.md)
+Current priority (2026-12-09): [ADR0346](../docs/adr/0346-qualify-saved-model-discrepancy.md)
+completes E20.2: 83 manufactured methods/5 groups PASS, exact rational diagnostic
+and independent expanded algebra/Decimal60 historical-gate parity, inherited60s
+guard/source/word/receipt/deadline/cleanup checks. Zero saved-real-data arithmetic,
+SPICE/integration or public runtime/tests/CI/dependency changes.
+User authorizes one conditional E20.3 after qualified commit/push; automation ACTIVE
+every5min, foreground owner, stop/pause after its outcome/refusal/user need.
+No new candidate/model/radius/profile/rho/search, tolerance change or physical/M3 proof.
+
+Historical E20.1 design (2026-12-09): [ADR0345](../docs/adr/0345-design-saved-model-discrepancy.md)
 completes E20.1 source/saved-identity interpretation and design only. E19.3's
 poor ratio is confirmed affine-prediction/nominal-response disagreement; the
 physical/numerical source is unassigned. Exact saved positive-H16 anchor matches

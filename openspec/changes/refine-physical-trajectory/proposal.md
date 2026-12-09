@@ -1,3 +1,7 @@
+[ADR0346](../../../docs/adr/0346-qualify-saved-model-discrepancy.md) qualifies E20.2 on manufactured inputs. The user2026-12-09 authorizes continuation through one conditional E20.3 after qualified commit/push; automation ACTIVE every5min, foreground owner, stop/pause at its result/refusal/inconsistency or required decision. All original physics/gates and no-new-search boundaries remain.
+
+### Historical E20.1 proposal
+
 [ADR0345](../../../docs/adr/0345-design-saved-model-discrepancy.md) scopes E20
 within the existing M3 change: diagnose the already measured E19.3 prediction gap
 using its exact saved positive-H16 anchor before choosing another search change.

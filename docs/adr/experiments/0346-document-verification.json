@@ -1,0 +1,46 @@
+{
+  "archive_members_verified": 51,
+  "artifact_sha256": {
+    "CURRENT_STATE.md": "f758368c9574dcd0d3ab9786c9eb5acb63f24d6e56a64fc7012ad01479ac5008",
+    "docs/adr/0346-qualify-saved-model-discrepancy.md": "b0b0b9cb660ebe1be3584d064007b15e3f57d412ab1a7788f8d47c4f753fc8ea",
+    "docs/adr/README.md": "9220d6ccc8555ef43766c056e25744863c37db8b5398fbb287cc8edfc694aff6",
+    "docs/adr/experiments/0346-model-discrepancy-evidence.zip": "d6ca722839af233db9bd5845cd56afe5fa63c3a2511f2a5f5f3b956fdafae19e",
+    "docs/adr/experiments/0346-model-discrepancy-result.json": "da3fc31301e056fc5d416b16782e6c6b0b99c6ede4f60e8f1957917612c4b242",
+    "openspec/ROADMAP.md": "ff579088f6011f57e047a657d628815c8b052b6e5e3c288d7cae19ba6ad61562",
+    "openspec/changes/refine-physical-trajectory/design.md": "afc55a70cf42dceecfbe1bae20545dbfd4c52b802016d3a897b168475ac8111b",
+    "openspec/changes/refine-physical-trajectory/proposal.md": "7d0f89d8a3806b6a9618636ac26e9a007850f0cc11ff1850e9894da65bc57c71",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "604ea549a78cb1984ec46ccd7b79acb0ab3ed2ee4ca6e58ef600c657d958f5fc",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "35cc17c8c0cbde268624a2b9ee58a97bef77d4371f2c11587ae0542f235d763e"
+  },
+  "automation_status": "ACTIVE",
+  "base_revision": "333acf0be02b29281f8ad0df8dce1acd1e2d93aa",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 27,
+  "date": "2026-12-09",
+  "local_links_and_anchors_verified": 870,
+  "native_objectives": 0,
+  "propagations": 0,
+  "protected_tracked_files_unchanged": 1841,
+  "public_runtime_tests_reason": "No public runtime/tests/CI/dependencies change; complete affected archived manufactured suite qualified in ADR0346.",
+  "public_runtime_tests_rerun": false,
+  "schema": "ariadna-e20-document-verification-v1",
+  "spice_queries": 0,
+  "stage": "E20.2",
+  "status": "passed"
+}

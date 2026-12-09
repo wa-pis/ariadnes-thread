@@ -32,6 +32,10 @@ localization from physical causal attribution.
 - **THEN** at most one saved worksheet and conditional independent auditor run under60s each including readback/finalization, with zero new native objectives/arcs/SPICE/resources/probes/solves/candidates; retain every complete/partial result and raw/source/receipt/cleanup identity, stop on any outcome without retry or automatic model/radius/profile/reserve change, keep automation PAUSED and claim neither a uniquely faulty column nor physical/target/M3/safety closure.
 
 
+#### Scenario: Consume the later user grant without duplicating foreground work
+- **WHEN** user2026-12-09 requests continuation and automation and E20.2 qualifies under ADR0346
+- **THEN** the complete affected manufactured suite and source/guard/receipt/word/unit evidence pass before commit/push; five-minute automation may continue once into conditional E20.3 with foreground ownership, all fixed inputs/gates/60s budgets unchanged, then pauses on that outcome/refusal/inconsistency or required user decision without retry or new search.
+
 ### Requirement: Generate with a position reserve without relaxing admission
 
 A prospective E19 producer SHALL aim inside the original predicted-position
