@@ -1,0 +1,46 @@
+{
+  "E21_3_run": false,
+  "automation_status": "ACTIVE",
+  "base_revision": "835c68718dcda94098fbc384ae794f4b8cd44aeb",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff_administration": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 34,
+  "evidence_manifest_members_verified": 36,
+  "full_E21_2_complete": false,
+  "local_links_and_anchors_verified": 832,
+  "native_ready": false,
+  "new_scientific_evaluations_or_tests_in_this_verification": 0,
+  "old_successful_public_or_archived_cohorts_repeated": false,
+  "protected_tracked_files_unchanged": 1860,
+  "runtime_test_scope": "55 complete NEW artificial methods for this protocol unit only; public runtime/tests/CI/dependencies unchanged.",
+  "schema": "ariadna-fixed-protocol-unit-document-verification-v1",
+  "source_artifact_sha256": {
+    "CURRENT_STATE.md": "24643f7d1b6a9541afa70f19dd7f836303fe99595d4a217a531d4f60fbbb6573",
+    "docs/adr/0350-qualify-fixed-step-protocol.md": "d3793e253ae6f7bf1511a34ae878e8181d4acccfd1d1c26b6644f0984b2eeeff",
+    "docs/adr/README.md": "a3c8c787794e4275c44f975e2ea736905a2fe17c8970c85637422d4281059559",
+    "docs/adr/experiments/0350-draft-review.json": "c56cf8bca3949c3bace232b6808bc1a31f6b6efcc7ba5d352e048c33807150ab",
+    "docs/adr/experiments/0350-fixed-step-protocol-evidence.zip": "bdfcb74816a57d884061c259700547b0851e57c8ca54231f8a124784de6f340c",
+    "docs/adr/experiments/0350-fixed-step-protocol-result.json": "b74c974b7c0057e60e966a7dbf1d21afad9dd58ba480da67854a4db457411f66",
+    "openspec/ROADMAP.md": "9fd0198d96c87e0650706885a1f680e8c6e5a36ba7c93f966f67c7a87827c29e",
+    "openspec/changes/refine-physical-trajectory/design.md": "67ae8f3cc8514e9eb1c384b417d2288b187e1bd7d94351b08ab69289d71100a3",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "0537eae755b1bdb13dbb595ab99cc880371a8516a5c7f66b5c817be4abb88af2",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "cd6d6fb11bb88303f35a56b06a9af03f5d2396bd90acdff8b247321b5c15d799"
+  },
+  "stage": "E21.2 bounded authenticated proposal unit",
+  "status": "passed"
+}

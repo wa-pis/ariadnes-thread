@@ -1,3 +1,5 @@
+- [0350 — Qualify authenticated fixed-step proposals](0350-qualify-fixed-step-protocol.md): 55 artificial methods PASS; proposal evidence only, full E21.2/native integration pending.
+
 - [0349 — Qualify fixed half-step arithmetic draft](0349-qualify-fixed-step-draft.md): 40 artificial methods PASS; full authenticated E21.2 integration pending, no native readiness.
 
 - [0348 — Test one fixed half-chart step](0348-design-one-fixed-half-step.md): E21.1 design only; exact midpoint, truthful zero-optimizer provenance, unchanged model/gates and reserved nominal comparison; automation active for routine artificial work.

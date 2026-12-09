@@ -1,4 +1,12 @@
-Current priority (2026-12-09): [ADR0349](../docs/adr/0349-qualify-fixed-step-draft.md)
+Current priority (2026-12-09): [ADR0350](../docs/adr/0350-qualify-fixed-step-protocol.md)
+qualifies E21.2 authenticated raw/proposal/diagnostics/independent ready-audit unit:
+55 new artificial methods/4groups PASS;23 sources/meta frozen,inclusive1.648800500s<60.
+Truthful no-optimizer protocol/native_authorized=false; old arithmetic reused unchanged.
+Full E21.2 unchecked: refusal/partial admission, trial/caller/exact-baseline stop,
+result audit and complete affected qualification remain. Automation ACTIVE every5min.
+No real saved-data arithmetic/audit/SPICE/resources/native/public runtime change/E21.3.
+
+Historical E21.2 arithmetic unit (2026-12-09): [ADR0349](../docs/adr/0349-qualify-fixed-step-draft.md)
 qualifies first E21.2 arithmetic DRAFT unit40 artificial methods/3groups under60s;
 source review/19source pins/receipts/readback/late/cleanup/Ruff/strict pass.
 Full E21.2 remains unchecked: authenticated diagnostics/proposal/audits and connected

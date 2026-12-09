@@ -1,3 +1,22 @@
+## Authenticated fixed-step proposal unit outcome (2026-12-09)
+
+[ADR0350](../../../docs/adr/0350-qualify-fixed-step-protocol.md) qualifies the
+bounded E21.2 raw-eight-role/proposal/diagnostics/independent ready-audit unit:
+55 new artificial methods/4groups PASS;23 frozen sources/meta (14 identical0349),
+inclusive1.6488004999700934s<60; receipts/readback/final exit/late/cleanup verified.
+Truthful zero optimizer/explicit no-solver records; first-error/snapshots/raw/source
+joins retained. Shared raw-metadata I/O, independently repeated joins/arithmetic.
+Historical model.r0 keeps only its original H16-source identity; no new exact old
+replay gate. Future exact new-first/0344full-first comparability remains pending.
+Initial malformed-ZIP finding and artificial error-prefix assertion failure retained
+and corrected; full new qualification passes with zero forbidden import attempts.
+Full E21.2 stays unchecked pending refusal/partial admission, trial/caller/schema,
+pre-candidate exact-baseline stop, complete-result audit and full affected tests.
+Proposal/audit native_authorized=false; internal native_ready=false. Automation
+ACTIVE for ordinary remaining implementation; no real saved-data arithmetic/audit,
+resources/SPICE/native/propagation, E21.3 or physical/progress/closure claim.
+Public runtime/tests/CI/dependencies unchanged; old successful cohorts not repeated.
+
 ## Fixed half-step arithmetic unit outcome (2026-12-09)
 
 [ADR0349](../../../docs/adr/0349-qualify-fixed-step-draft.md) qualifies the first

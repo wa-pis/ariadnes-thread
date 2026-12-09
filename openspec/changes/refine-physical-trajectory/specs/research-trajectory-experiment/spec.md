@@ -10,6 +10,10 @@ unchanged nominal physics and strict admission, and independently audited result
 - **WHEN** the E21.2 arithmetic constructor and independent verifier are qualified on manufactured operands
 - **THEN** the packet remains explicitly native_ready=false with zero optimizer calls, full authenticated diagnostics/trial/caller/result integration remains pending and E21.2 stays unchecked until its complete affected qualification passes, without a real saved-data evaluation or E21.3 authority.
 
+#### Scenario: Authenticate a truthful fixed-step proposal without native authority
+- **WHEN** the fixed-step proposal and independent ready-proposal audit are qualified on manufactured eight-role archives
+- **THEN** exact raw/source/model/word/diagnostic joins pass with zero optimizer calls and no invented solver/repair provenance, unavailable/refused stages retain their first error, proposal/audit native_authorized=false, and full E21.2 remains unchecked pending connected refusal/trial/caller/comparability/result qualification; historical replay tolerances are unchanged and no E21.3 execution is authorized.
+
 #### Scenario: Preserve the design boundary and scoped automation
 - **WHEN** E21.1 records ADR0348 under the user's next-step and automation instruction
 - **THEN** only source/saved metadata and copied observations are reviewed, zero midpoint/control/model/prediction/cost/ratio/audit/test/SPICE/native/resource calculations occur, automation is ACTIVE every5min with foreground ownership, routine E21.2 may follow verified design commit/push, and real E21.3 remains behind explicit qualified execution authority.
