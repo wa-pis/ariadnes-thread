@@ -1,3 +1,20 @@
+## Fixed-step trial integration unit outcome (2026-12-09)
+
+[ADR0351](../../../docs/adr/0351-qualify-fixed-step-trial.md) qualifies archive/refusal
+admission, fixed trial/exact pre-candidate SI+scaled stop, unchanged lazy engine
+adapter, narrow native caller and independent complete-result audit on manufactured
+inputs only.70 methods/6groups PASS;36 sources/meta frozen,18 inherited0350 identical;
+inclusive4.882144708011765s<60, receipts/readback/final exit/late/cleanup verified.
+Row identity/index/role and exclusive authority-side claim close reviewed bypasses.
+Independent old Decimal60/replay/mass/joint/closure gates preserved; signed rational
+model diagnostics do not establish physical error. Native tests use fake modules
+and dummy files only; no genuine science/resources/SPICE/propagation/real commands.
+Guarded01/02 startup errors retained; explicit dependency preloads qualified fresh03.
+Full E21.2 unchecked/native_ready=false: isolated fixed phase entries and complete
+four-phase parent/guard/raw-stdout/readback adapters plus affected qualification
+remain. ACTIVE automation may finish those ordinary steps; no E21.3 authority.
+Public runtime/tests/CI/dependencies and old successful cohorts unchanged.
+
 ## Authenticated fixed-step proposal unit outcome (2026-12-09)
 
 [ADR0350](../../../docs/adr/0350-qualify-fixed-step-protocol.md) qualifies the

@@ -1,4 +1,12 @@
-Current priority (2026-12-09): [ADR0350](../docs/adr/0350-qualify-fixed-step-protocol.md)
+Current priority (2026-12-09): [ADR0351](../docs/adr/0351-qualify-fixed-step-trial.md)
+qualifies archive/refusal/trial/native adapter/caller/independent result unit:
+70 new artificial methods/6groups PASS;36 source/meta pins,inclusive4.882144708s<60.
+Exact pre-candidate comparability stop and one-use authority invariants verified.
+Full E21.2 unchecked: isolated phase entries and complete existing four-phase
+parent/guard/raw-stdout/readback path qualification remain; automation ACTIVE.
+No genuine scientific/native/resource/SPICE/propagation/real saved-data evaluation.
+
+Historical E21.2 proposal unit (2026-12-09): [ADR0350](../docs/adr/0350-qualify-fixed-step-protocol.md)
 qualifies E21.2 authenticated raw/proposal/diagnostics/independent ready-audit unit:
 55 new artificial methods/4groups PASS;23 sources/meta frozen,inclusive1.648800500s<60.
 Truthful no-optimizer protocol/native_authorized=false; old arithmetic reused unchanged.

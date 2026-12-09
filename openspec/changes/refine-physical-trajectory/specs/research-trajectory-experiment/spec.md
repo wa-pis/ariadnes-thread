@@ -14,6 +14,10 @@ unchanged nominal physics and strict admission, and independently audited result
 - **WHEN** the fixed-step proposal and independent ready-proposal audit are qualified on manufactured eight-role archives
 - **THEN** exact raw/source/model/word/diagnostic joins pass with zero optimizer calls and no invented solver/repair provenance, unavailable/refused stages retain their first error, proposal/audit native_authorized=false, and full E21.2 remains unchecked pending connected refusal/trial/caller/comparability/result qualification; historical replay tolerances are unchanged and no E21.3 execution is authorized.
 
+#### Scenario: Stop a fixed trial before the candidate on exact baseline mismatch
+- **WHEN** an admitted fixed-step trial completes the first three arcs but either SI or scaled residual words differ from saved0344 full-first, or its current row identity/index/role changes
+- **THEN** it retains the first outcome/counts and first error, does not dispatch the candidate/final baseline or ordinary full-result audit, keeps original physical replay tolerances unchanged, and one authority cannot dispatch again through a different output directory.
+
 #### Scenario: Preserve the design boundary and scoped automation
 - **WHEN** E21.1 records ADR0348 under the user's next-step and automation instruction
 - **THEN** only source/saved metadata and copied observations are reviewed, zero midpoint/control/model/prediction/cost/ratio/audit/test/SPICE/native/resource calculations occur, automation is ACTIVE every5min with foreground ownership, routine E21.2 may follow verified design commit/push, and real E21.3 remains behind explicit qualified execution authority.

@@ -1,0 +1,46 @@
+{
+  "E21_3_run": false,
+  "automation_status": "ACTIVE",
+  "base_revision": "4b8e1380e83f77f5f4c1cb7639409fcf1e7093e0",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff_administration": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 36,
+  "evidence_manifest_members_verified": 77,
+  "full_E21_2_complete": false,
+  "local_links_and_anchors_verified": 835,
+  "native_ready": false,
+  "new_scientific_evaluations_or_tests_in_this_verification": 0,
+  "old_successful_public_or_archived_cohorts_repeated": false,
+  "protected_tracked_files_unchanged": 1865,
+  "runtime_test_scope": "70 complete NEW artificial methods for this trial unit only; public runtime/tests/CI/dependencies unchanged.",
+  "schema": "ariadna-fixed-trial-unit-document-verification-v1",
+  "source_artifact_sha256": {
+    "CURRENT_STATE.md": "b036d3b4a69d5fe31375b3ef48d9469dbc39e46c9772c19f4c78276c2bba728e",
+    "docs/adr/0351-qualify-fixed-step-trial.md": "390f242469ae76d14b5510364eb6cdd7c30d952c762d981f3b7e6e468b0657d6",
+    "docs/adr/README.md": "56154cd158e6bf445d758297241f6720ca449a900e9bcf8b08bcb6827f354d46",
+    "docs/adr/experiments/0351-draft-review.json": "518ccabec8499a5082a9566de5355809d5bb2d15b32c61086356a694ef033544",
+    "docs/adr/experiments/0351-fixed-step-trial-evidence.zip": "acb1dd55bcf4d491c85e70551e93155685bdd382e159be2d05b6c3d3a9d315a4",
+    "docs/adr/experiments/0351-fixed-step-trial-result.json": "9aa2c45c5b9d0d4bec1cbe99fdc0cd23fbf17152b2d34d2209555e8fafa9b137",
+    "openspec/ROADMAP.md": "351ef39bcc6e3b3d6310f4416e8bfd455b050d408d02f88163c1585702c8554f",
+    "openspec/changes/refine-physical-trajectory/design.md": "899058636613d5a0c3d0550cdfd0aa360a6bc631cab55b93234a62c7eb7fa1e6",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "8583894cd9f150e06310dceba4a488817eb70903576b00ff0b984e267b4e7309",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "42883f15c90bdb9c78cb6b8ea20e561a74b7627deacf9a67b752ccfcb54a0c9c"
+  },
+  "stage": "E21.2 bounded artificial trial integration unit",
+  "status": "passed"
+}
