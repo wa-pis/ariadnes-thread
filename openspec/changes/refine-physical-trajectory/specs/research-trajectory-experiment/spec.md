@@ -6,6 +6,10 @@ E21 SHALL test the usefulness of one deterministic alpha=1/2 chart midpoint of
 the authenticated E19.3 displacement, with truthful optimizer-free provenance,
 unchanged nominal physics and strict admission, and independently audited results.
 
+#### Scenario: Keep a qualified internal draft separate from native readiness
+- **WHEN** the E21.2 arithmetic constructor and independent verifier are qualified on manufactured operands
+- **THEN** the packet remains explicitly native_ready=false with zero optimizer calls, full authenticated diagnostics/trial/caller/result integration remains pending and E21.2 stays unchecked until its complete affected qualification passes, without a real saved-data evaluation or E21.3 authority.
+
 #### Scenario: Preserve the design boundary and scoped automation
 - **WHEN** E21.1 records ADR0348 under the user's next-step and automation instruction
 - **THEN** only source/saved metadata and copied observations are reviewed, zero midpoint/control/model/prediction/cost/ratio/audit/test/SPICE/native/resource calculations occur, automation is ACTIVE every5min with foreground ownership, routine E21.2 may follow verified design commit/push, and real E21.3 remains behind explicit qualified execution authority.

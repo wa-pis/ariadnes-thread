@@ -1,3 +1,5 @@
+- [0349 — Qualify fixed half-step arithmetic draft](0349-qualify-fixed-step-draft.md): 40 artificial methods PASS; full authenticated E21.2 integration pending, no native readiness.
+
 - [0348 — Test one fixed half-chart step](0348-design-one-fixed-half-step.md): E21.1 design only; exact midpoint, truthful zero-optimizer provenance, unchanged model/gates and reserved nominal comparison; automation active for routine artificial work.
 
 - [0347 — Localize the saved prediction gap](0347-record-saved-model-discrepancy.md): E20.3 once; independent exact/Decimal60 audit PASS, velocity overprediction and opposite position gap; strict progress/closure false, automation paused.

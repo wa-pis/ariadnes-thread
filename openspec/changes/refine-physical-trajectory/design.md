@@ -1,3 +1,19 @@
+## Fixed half-step arithmetic unit outcome (2026-12-09)
+
+[ADR0349](../../../docs/adr/0349-qualify-fixed-step-draft.md) qualifies the first
+coherent E21.2 unit: exact fixed midpoint/coupled-control/actual-word/prediction
+draft plus independent integer-rounding verifier,40 artificial methods/3 groups.
+Nineteen sources frozen; inclusive0.406242375029251s<60, receipts/readback/late/cleanup
+pass, zero forbidden scientific/native import attempts. Attempt01 isolated-loader
+failure retained, corrected source qualified in fresh02; no real experiment retry.
+Internal schema explicitly native_ready=false; no real input authentication or
+native-admissible proposal. Full E21.2 stays unchecked pending authenticated
+protocol/diagnostics/audits, connected trial/caller/comparator/result path and
+complete affected guarded artificial qualification. Automation ACTIVE for these
+ordinary remaining steps, no repeat of the unchanged successful draft cohort.
+No saved-real-data midpoint/model/prediction/audit, SPICE/resources/propagation,
+public runtime/tests/CI/dependency change, E21.3 or physical/progress/closure claim.
+
 ## One fixed half-chart-step comparison (2026-12-09)
 
 [ADR0348](../../../docs/adr/0348-design-one-fixed-half-step.md) scopes E21 after

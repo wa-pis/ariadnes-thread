@@ -1,0 +1,82 @@
+{
+  "checks": {
+    "all_manifest_hash_size_match": true,
+    "all_pins_match_archived_bytes": true,
+    "capsule_bytes_matches_summary": true,
+    "capsule_members_matches_summary": true,
+    "capsule_sha_matches_summary": true,
+    "core_six_review_unchanged": true,
+    "first_startup_failure_raw_evidence_retained": true,
+    "forty_methods_three_groups": true,
+    "group_counts_exact_16_16_8": true,
+    "inclusive_time_exact_copied_value": true,
+    "manifest_exact_member_set": true,
+    "native_and_full_task_flags_false": true,
+    "new_scenario_keeps_integration_pending": true,
+    "nineteen_pinned_sources": true,
+    "observed_child_and_inclusive_times_within_original60": true,
+    "old_attempt_wrapper_and_pin_bytes_retained": true,
+    "qualification_pins_raw_sha_join": true,
+    "qualified_no_errors_failures": true,
+    "qualifier_and_caller_source_match_live_copy": true,
+    "result_raw_sha_join": true,
+    "returned_stored_guard_receipt_join": true,
+    "saved_receipt_readback_and_late_fields_pass": true,
+    "summary_and_both_before_after_maps_equal_pins": true,
+    "task_E21_2_unchecked": true,
+    "task_E21_3_unchecked": true,
+    "zero_recorded_forbidden_import_attempts": true
+  },
+  "document_assessment": [
+    "ADR0349 calls only the arithmetic draft complete and full E21.2 incomplete. CURRENT, topROADMAP, topdesign, task row, new measurable WHEN/THEN scenario and ADR index consistently retain native_ready=false and pending authenticated protocol/diagnostics/audits/trial/caller/comparator/result/full qualification.",
+    "Summary groups16constructor+16independent+8connected match raw final qualification metadata;40methods/3groups,19frozen sources, zero forbidden imports and copied inclusive0.406242375029251s match saved records.",
+    "Attempt01 is accurately retained as isolated -I module startup failure before unittest execution. Existing stderr identifies missing fixed_audit import; original wrapper and pin bytes/process/stderr survive. Fresh02 is administrative loader correction, not a real experiment retry.",
+    "The prior bounded source review remains valid by all six exact source/metadata identities, including the resolved positive-total position/velocity block-tradeoff test gap.",
+    "Automation remains active only for ordinary remaining implementation/manufactured qualification. E21.3 remains unchecked and behind explicit qualified execution; no full task, native readiness, actual mission progress/closure, physical accuracy or safety claim is made."
+  ],
+  "findings": [],
+  "limits": [
+    "This review checks saved metadata/source consistency; it does not rerun qualification, audits, science or live process observations.",
+    "Root owns final strict/docs/link/history/legacy verification and commit/push; document-verification artifact is not independently rerun here.",
+    "Only the coherent draft unit is qualified. E21.2 remains unchecked until all pending connected authenticated artificial scope is complete."
+  ],
+  "new_qualifier_source_assessment": [
+    "qualify_fixed.py uses an explicit three-group NEW affected list, verifies pinned19sources before and after, rejects cached forbidden modules, installs a recording blocker for numpy/scipy/tudatpy/spiceypy/space_nav, and preloads fixed_audit before importing tests under isolated -I.",
+    "The qualifier writes internal-draft false flags, measured counts/tracebacks/import attempts and before/after pins. It does not import/run saved scientific data or any native entry.",
+    "qualify_caller.py starts inclusive timing before imports/preparation, reuses pinned unchanged run_saved60s guard, retains guard receipt equality, nullable missing-result handling, source/pin before-after identity, process-group absence and readback/final fsync deadline checks. The recorded complete02 success matches these predicates.",
+    "These are qualification wrappers for the artificial draft unit; no claim that full fixed-step scientific admission/trial/caller adapters have been implemented or qualified follows."
+  ],
+  "review_method": {
+    "native_or_spice": false,
+    "repository_edits": false,
+    "resource_reads": false,
+    "saved_scientific_arithmetic": false,
+    "source_and_metadata_only": true,
+    "source_modules_imported_or_executed": false,
+    "tests_rerun": false
+  },
+  "reviewed_capsule": {
+    "bytes": 117682,
+    "known_summary_sha256": "840f12530ca841c5674116a84b60fcf88aa5acef946a6742d64521968affb072",
+    "members": 36,
+    "path": "docs/adr/experiments/0349-fixed-step-draft-evidence.zip",
+    "sha256": "840f12530ca841c5674116a84b60fcf88aa5acef946a6742d64521968affb072"
+  },
+  "reviewed_file_sha256": {
+    "CURRENT_STATE.md": "56bd8c28c11d24c04755d79be289b2cf5f6e58d758eda8d577779a5c73bb1ded",
+    "docs/adr/0349-qualify-fixed-step-draft.md": "9d0f36e3b6f1093d0c4c99500c44a8875b7c63ce8da2be270702957d24545d99",
+    "docs/adr/README.md": "22100a11b94ee65cf0a58eea2a4f3643e22837bd36ac8813692180b77f5a9212",
+    "docs/adr/experiments/0349-fixed-step-draft-result.json": "eb2c7bb66075beb4ffef7f4112297c61642d61301c9af1994fdb108dbbc3d329",
+    "openspec/ROADMAP.md": "3824794b9b48397ecfaf55ab857a2bb2b06b676cbe57ca6eb5d2afdc243d970f",
+    "openspec/changes/refine-physical-trajectory/design.md": "287711ea96dcd444479c517e878b2e48daca03a7aeb0732597ddf3f4b6c00f22",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "f62ff20f7ef60d87fe5ce875d4e1fe05e9260c28ce43136276c4ae93302ff6bd",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "24a2cf3cc1fd883ea830fb24481b9e260318a0cf3aa4670f2eca5fa67cf36fcc"
+  },
+  "reviewed_qualifier_source_sha256": {
+    "qualify_caller.py": "bba554ed0d4d34979c0be3dee4a61ec05127406530cb7e96ee2791285f860ced",
+    "qualify_fixed.py": "ad52fbf55f4698a1404841cb0ebe0352c2c35a4ea93add1e9c51b405bcf1966e"
+  },
+  "schema": "ariadna-0349-exact-bounded-draft-review-v1",
+  "scope": "Final exact document/evidence metadata and new qualifier/caller source review for0349 first E21.2 internal arithmetic unit only",
+  "status": "PASS"
+}

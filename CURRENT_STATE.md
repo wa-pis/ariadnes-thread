@@ -2,29 +2,29 @@
 
 Updated: 2026-12-09 (Europe/Samara). Keep under 60 lines.
 
-## Verified design
-[ADR0348](docs/adr/0348-design-one-fixed-half-step.md): E21.1 design only.
-ONE fixed alpha1/2 exact-rational/nearest-even chart midpoint of saved E19.3 x0/x1.
-Regenerate coupled controls, original emitted actual_delta and strict old gates.
-Truthful fixed-step protocol, zero optimizer, no B/profile/physics/rho/threshold change.
-Exact baseline SI+scaled word comparability before candidate; mismatch stops partial.
-Source/25anchors/16word joins/independent scientific+draft review/docs/strict verified.
-Zero scientific arithmetic/tests/audits/resources/SPICE/native/propagation.
+## Verified bounded unit
+[ADR0349](docs/adr/0349-qualify-fixed-step-draft.md): E21.2 arithmetic draft only.
+Exact midpoint, pinned original coupled command/prediction and independent verifier.
+40 artificial methods/3groups PASS;19 sources frozen, inclusive0.406242375s<60.
+Receipts/readback/late/cleanup/source review/Ruff/docs/history/strict verified.
+First isolated-loader startup failure retained, corrected fresh02 qualified.
+No saved-real-data arithmetic/candidate/audit/resources/SPICE/native/propagation.
+Public runtime/tests/CI/dependencies unchanged; old successful cohorts not repeated.
 
 ## Active scope / next
-User2026-12-09 enables ariadna-m3 every5min; ACTIVE, foreground owner, no duplicate work.
-After this design commit/push: E21.2 minimal constructor/independent audit/trial/caller
-adapters and complete affected manufactured qualification, source frozen,60s guards.
-E21.3 new real fixed candidate/nominal trial reserved for explicit qualified execution.
-Stop/pause on required user decision/access/data, scientific refusal/inconsistency
-or agreed real result. No alpha sweep, solver, new B/kernel/profile/rho/gate changes.
-No numerical order/unique cause/physical accuracy/M3/safety proof.
+ariadna-m3 ACTIVE every5min; bounded unit committed, no active test/process/owner.
+E21.2 remains INCOMPLETE; internal packets have native_ready=false.
+Continue authenticated fixed-step proposal/diagnostics/source/raw-input audit and
+connected trial/caller/schema/exact-baseline-comparability/result adapters/tests.
+Reuse this draft unit by identity; run complete newly affected artificial groups.
+E21.3 real candidate/nominal trial reserved for explicit qualified execution.
+Stop/pause on required user participation or real scientific refusal/result;
+expected negative artificial test cases are not a real experimental refusal.
+No alpha sweep, solver, B/profile/kernel/rho/weight/gate change or physical/M3 proof.
 
-## Preserved evidence
-[ADR0347](docs/adr/0347-record-saved-model-discrepancy.md): E20.3 once, audits PASS;
-velocity overprediction, opposite position gap, old ratio.05530040252850649<.25.
-Improvement/joint/closure=false; trade_off=false; no uniquely assigned cause.
-[ADR0346](docs/adr/0346-qualify-saved-model-discrepancy.md):83 methods/5 groups PASS;
-four later administrative cases PASS; unchanged suites not repeated.
-[ADR0344](docs/adr/0344-record-position-reserve-comparison.md): both actual misses decrease,
-remaining nominal position miss~115634km; old runs consumed, do not repeat.
+## Preserved scope and evidence
+[ADR0348](docs/adr/0348-design-one-fixed-half-step.md): fixed alpha1/2 recipe, old gates.
+[ADR0347](docs/adr/0347-record-saved-model-discrepancy.md): old ratio.0553004025<.25,
+no actual admissibility/joint/closure result; causes remain unassigned.
+[ADR0344](docs/adr/0344-record-position-reserve-comparison.md): old miss~115634km;
+these artificial tests do not change it; old real attempts consumed, no replay.

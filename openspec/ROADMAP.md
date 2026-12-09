@@ -1,4 +1,12 @@
-Current priority (2026-12-09): [ADR0348](../docs/adr/0348-design-one-fixed-half-step.md)
+Current priority (2026-12-09): [ADR0349](../docs/adr/0349-qualify-fixed-step-draft.md)
+qualifies first E21.2 arithmetic DRAFT unit40 artificial methods/3groups under60s;
+source review/19source pins/receipts/readback/late/cleanup/Ruff/strict pass.
+Full E21.2 remains unchecked: authenticated diagnostics/proposal/audits and connected
+trial/caller/exact-baseline-comparability/result path plus full affected qualification.
+Internal native_ready=false; automation ACTIVE for ordinary remaining implementation.
+No real saved-data arithmetic/SPICE/native/resources/public runtime change or E21.3.
+
+Historical E21.1 design (2026-12-09): [ADR0348](../docs/adr/0348-design-one-fixed-half-step.md)
 completes E21.1 design: ONE fixed alpha1/2 midpoint between exact E19.3 chart
 endpoints; no optimizer/B rebuild/physics or strict-gate change. Regenerate coupled
 commands and actual rounded displacement; truthful fixed-step protocol/consumers.

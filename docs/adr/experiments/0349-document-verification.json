@@ -1,0 +1,46 @@
+{
+  "E21_3_run": false,
+  "automation_status": "ACTIVE",
+  "base_revision": "845a7f29486821da858b210b0d080d964e1230e8",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff_administration": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 30,
+  "evidence_manifest_members_verified": 35,
+  "full_E21_2_complete": false,
+  "local_links_and_anchors_verified": 828,
+  "native_ready": false,
+  "new_scientific_evaluations_or_tests_in_this_verification": 0,
+  "old_successful_public_or_archived_cohorts_repeated": false,
+  "protected_tracked_files_unchanged": 1855,
+  "runtime_test_scope": "40 complete NEW artificial methods for this draft unit only; public runtime/tests/CI/dependencies unchanged.",
+  "schema": "ariadna-fixed-draft-unit-document-verification-v1",
+  "source_artifact_sha256": {
+    "CURRENT_STATE.md": "56bd8c28c11d24c04755d79be289b2cf5f6e58d758eda8d577779a5c73bb1ded",
+    "docs/adr/0349-qualify-fixed-step-draft.md": "9d0f36e3b6f1093d0c4c99500c44a8875b7c63ce8da2be270702957d24545d99",
+    "docs/adr/README.md": "22100a11b94ee65cf0a58eea2a4f3643e22837bd36ac8813692180b77f5a9212",
+    "docs/adr/experiments/0349-draft-review.json": "ee444b47ed00b57db827218e67e24947157588345af932122c016331adb9a8bc",
+    "docs/adr/experiments/0349-fixed-step-draft-evidence.zip": "840f12530ca841c5674116a84b60fcf88aa5acef946a6742d64521968affb072",
+    "docs/adr/experiments/0349-fixed-step-draft-result.json": "eb2c7bb66075beb4ffef7f4112297c61642d61301c9af1994fdb108dbbc3d329",
+    "openspec/ROADMAP.md": "3824794b9b48397ecfaf55ab857a2bb2b06b676cbe57ca6eb5d2afdc243d970f",
+    "openspec/changes/refine-physical-trajectory/design.md": "287711ea96dcd444479c517e878b2e48daca03a7aeb0732597ddf3f4b6c00f22",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "f62ff20f7ef60d87fe5ce875d4e1fe05e9260c28ce43136276c4ae93302ff6bd",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "24a2cf3cc1fd883ea830fb24481b9e260318a0cf3aa4670f2eca5fa67cf36fcc"
+  },
+  "stage": "E21.2 first bounded arithmetic unit",
+  "status": "passed"
+}
