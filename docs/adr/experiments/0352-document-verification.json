@@ -1,0 +1,46 @@
+{
+  "E21_3_run": false,
+  "automation_status": "PAUSED",
+  "base_revision": "ef1c2e2cd1cb8c6c520c923b97b0e01c06067b96",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff_administration": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "current_state_lines": 35,
+  "evidence_manifest_members_verified": 71,
+  "full_E21_2_complete": true,
+  "local_links_and_anchors_verified": 838,
+  "native_ready": false,
+  "new_scientific_evaluations_or_tests_in_this_verification": 0,
+  "old_successful_public_or_archived_cohorts_repeated": false,
+  "protected_tracked_files_unchanged": 1870,
+  "runtime_test_scope": "39 complete NEW artificial methods for this phase integration only; public runtime/tests/CI/dependencies unchanged.",
+  "schema": "ariadna-fixed-phase-chain-document-verification-v1",
+  "source_artifact_sha256": {
+    "CURRENT_STATE.md": "fd8e366ab06f073178fb2230c72e1474f3ed09abed51c72b3c110549b2e5c52e",
+    "docs/adr/0352-qualify-fixed-step-phase-chain.md": "8989285fc33d8371d3f4315e8959eb161574744b8d3b0ff659595375ba6ca1fb",
+    "docs/adr/README.md": "630aa885a7e3d6b2b664f5f119005e186ef5c61a997dceada856f199d18ebad9",
+    "docs/adr/experiments/0352-draft-review.json": "20f578c7418bc2767a0af013d30dc49f0160ce3a4aaa113573ca612e436f5712",
+    "docs/adr/experiments/0352-fixed-step-phase-evidence.zip": "f589d942d26d847e169eeb05ff4ad4197a4891a6e6f5cfde609f3758e4fb6bf0",
+    "docs/adr/experiments/0352-fixed-step-phase-result.json": "433fcc8c780345ed722ae098b3d6194b8fed543d0dd6061338dc204495d5708e",
+    "openspec/ROADMAP.md": "f8dbcbbadf99371a3dc99134c18d63dbe097751cc43a7971009c3b7a8a260aef",
+    "openspec/changes/refine-physical-trajectory/design.md": "819741edbdc98243b7031e8db53014bfd342919a1d4baefbb9081bb603c30ecc",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "44aa91ed069a96ccc8e95a06de8785c1e9304d009e35f5be96c5ba4aca7b2252",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "d8898efd62ab51522ba0df8ab086633431b6c294b8817a4ddbce4c794792f920"
+  },
+  "stage": "E21.2 complete artificial phase integration",
+  "status": "passed"
+}
