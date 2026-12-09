@@ -6,6 +6,11 @@ E21 SHALL test the usefulness of one deterministic alpha=1/2 chart midpoint of
 the authenticated E19.3 displacement, with truthful optimizer-free provenance,
 unchanged nominal physics and strict admission, and independently audited results.
 
+#### Scenario: Preserve an ineligible real parent after a ready constructor
+
+- **WHEN** an explicitly authorized E21.3 constructor returns ready under the guard but its fresh isolated parent fails loading a dependency and exits nonzero
+- **THEN** retain the one consumed constructor payload, exact source/raw/stdout/receipt/completion and first error, keep E21.3 incomplete and automation PAUSED, and dispatch zero proposal audits, native preflights, objectives or result audits; do not replay construction or promote the failed completion, and require fresh-process artificial repair qualification plus separately specified saved-evidence admission before continuation.
+
 #### Scenario: Keep a qualified internal draft separate from native readiness
 - **WHEN** the E21.2 arithmetic constructor and independent verifier are qualified on manufactured operands
 - **THEN** the packet remains explicitly native_ready=false with zero optimizer calls, full authenticated diagnostics/trial/caller/result integration remains pending and E21.2 stays unchecked until its complete affected qualification passes, without a real saved-data evaluation or E21.3 authority.

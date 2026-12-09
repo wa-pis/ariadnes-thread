@@ -1,0 +1,55 @@
+{
+  "schema": "ariadna-0353-independent-draft-review-v1",
+  "status": "PASS",
+  "findings": [],
+  "repository": "/Users/agrudin/dev/my/ariadna",
+  "reviewed_file_sha256": {
+    "CURRENT_STATE.md": "695c558848230cbc04b51947e25836b5164ab20b82a679669c712831941b2d4e",
+    "docs/adr/README.md": "e71be5d77a302e0781afc46141ab9b173060996267a1f3f4bac9e165db39fe5e",
+    "openspec/ROADMAP.md": "2b3bcd1af965ec62199fe319800e29094af717a3821aeee8de90b5502ecaa07d",
+    "docs/adr/0353-record-fixed-step-parent-import-failure.md": "c71e2a867c169fb3d624ac86a1fa429241db5823a4fa2d6e0494f84487b95db1",
+    "openspec/changes/refine-physical-trajectory/design.md": "fab85af620a087b3ccb80c37ec8ea1f23ab24fe37d55fca603eba92ea1bed88c",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "04163a5183423fa6bd87b514e551568e23f0ca5c4d6fbbe90d386fda71907dc3",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "127ca7c3fab90e4b3743defbe75cf693f3481598406b800a26ed8e4997569dbd",
+    "docs/adr/experiments/0353-fixed-step-parent-failure-result.json": "aa88e8a4e93ca1a106fc743664a3a8a887545ee9fecde49c9d3a65fdfd96ecbd",
+    "docs/adr/experiments/0353-fixed-step-parent-failure-evidence.zip": "0ca04bf48032efbcc8ab564914060734fdfd36a72cc6037e0531611ae613288e"
+  },
+  "scope": "Exact final seven-Markdown-plus-summary/capsule consistency review against retained administrative metadata and the preserved source-only import-gap review; no scientific proposal audit.",
+  "verified_metadata": {
+    "capsule_members": 65,
+    "manifest_exact_member_set": true,
+    "manifest_member_hash_or_size_mismatches": [],
+    "summary_capsule_hash_and_size_match": true,
+    "qualified_source_hashes_match_capsule": 28,
+    "raw_input_hashes_match_capsule": 12,
+    "own_import_gap_review_preserved_byte_identically": true,
+    "constructor_attempts": 1,
+    "producer_status": "ready",
+    "optimizer_calls": 0,
+    "guard_exit": 0,
+    "outer_parent_exit": 1,
+    "completion_eligible_to_advance": false,
+    "proposal_audit_dispatches": 0,
+    "native_dispatches": 0,
+    "result_audit_dispatches": 0,
+    "automation_status": "PAUSED",
+    "retry_authorized": false
+  },
+  "observations": [
+    "Ready producer metadata and successful guard/readback evidence are described separately from parent import failure and final ineligible completion. The proposal raw hash/stdout equality and empty retained stderr match the capsule.",
+    "The first error, fresh real-mode dependency-loading asymmetry and test preload/manufactured-branch coverage gap match the preserved import-gap review. Prior qualification remains a historical pass, with the missed seam explicitly disclosed.",
+    "E21.3 remains unchecked and incomplete. The constructor is consumed, failed records remain immutable, no later phase is claimed, and no scientific rejection, independent command admissibility, nominal progress, accuracy, closure, M3 or safety claim is made.",
+    "The next-step text requires artificial fresh-process repair qualification and separately specified retained-evidence admission before any saved-data continuation; it does not authorize continuation or a constructor replay.",
+    "Observed external/tool timing is distinguished from monotonic guard/readback timing. The final external readback observation is copied as4.889s; no new timing or scientific calculation was performed."
+  ],
+  "tests_or_strict_rerun": 0,
+  "scientific_arithmetic": 0,
+  "scientific_helpers_imported_or_executed": false,
+  "scientific_resource_reads": 0,
+  "spice_or_native_calls": 0,
+  "real_data_numerical_audit": false,
+  "repository_edits": false,
+  "limits": [
+    "This PASS verifies the exact draft claims and metadata/byte identities. It does not independently certify the ready proposal numerically, repeat phase execution, or grant repair/continuation/retry authority. Root owns final strict/document verification and commit/push."
+  ]
+}

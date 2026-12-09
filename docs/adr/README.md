@@ -1,3 +1,5 @@
+- [0353 — Retain fixed-step parent import failure](0353-record-fixed-step-parent-import-failure.md): E21.3 constructor consumed; child ready, parent exit1; no independent proposal audit or physics, automation paused.
+
 - [0352 — Qualify isolated fixed-step phase chain](0352-qualify-fixed-step-phase-chain.md): E21.2 complete artificially;39 new checks PASS; automation paused for explicit E21.3.
 
 - [0351 — Qualify fixed-step trial and independent result audit](0351-qualify-fixed-step-trial.md): 70 artificial methods PASS; full E21.2 phase entries/parent qualification pending, no real execution.

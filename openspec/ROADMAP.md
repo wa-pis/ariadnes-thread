@@ -1,3 +1,12 @@
+Current priority (2026-12-09): [ADR0353](../docs/adr/0353-record-fixed-step-parent-import-failure.md)
+retains the ONE explicitly authorized E21.3 constructor: child ready, parent exit1
+(ModuleNotFoundError fixed_audit), completion ineligible. Sources28/inputs12 unchanged,
+guard0.127923834s, parent0.260311583s, observed external readback4.889s<60.
+Automation PAUSED on inconsistency; E21.3 incomplete. No independent proposal audit,
+physical preflight/resources/SPICE/native/arcs/result audit. Repair/qualify fresh
+real-process bootstrap artificially, then separately specify no-replay saved admission;
+no retry, receipt promotion or scientific conclusion. Public runtime unchanged.
+
 Current priority (2026-12-09): [ADR0352](../docs/adr/0352-qualify-fixed-step-phase-chain.md)
 completes E21.2 implementation/artificial qualification:39 new methods/2groups PASS,
 36 files frozen,29 identical0351,inclusive6.968451792s<60. Independent reviews,

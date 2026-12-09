@@ -1,0 +1,55 @@
+{
+  "automation_status": "PAUSED",
+  "base_revision": "bf8cb473141763ab8f66effe7d3943a0a46df100",
+  "checks": {
+    "diff": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ruff_repository": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "ruff_verifier": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    "strict": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    }
+  },
+  "evidence_manifest_members_verified": 64,
+  "fixed_sources_unchanged": 28,
+  "full_E21_3_complete": false,
+  "local_links_and_anchors_verified": 843,
+  "native_objectives": 0,
+  "new_scientific_evaluations_or_tests_in_this_verification": 0,
+  "old_successful_public_or_archived_cohorts_repeated": false,
+  "physical_preflights": 0,
+  "preliminary_document_check": "Initial strict validation rejected scenario before SHALL text; moved after requirement text, final strict passes.",
+  "proposal_audits": 0,
+  "protected_tracked_files_unchanged": 1875,
+  "raw_inputs_retained": 12,
+  "retained_admin_script_lint": "Additional Ruff of actual retained retention script found cosmetic E701 at line65; immutable historical support script preserved, not deployed runtime. Repository and final verifier Ruff pass.",
+  "runtime_test_scope": "No runtime/source/test/CI/dependency change; full portable/live and artificial cohorts not rerun.",
+  "schema": "ariadna-e213-failure-document-verification-v1",
+  "source_artifact_sha256": {
+    "CURRENT_STATE.md": "695c558848230cbc04b51947e25836b5164ab20b82a679669c712831941b2d4e",
+    "docs/adr/0353-record-fixed-step-parent-import-failure.md": "c71e2a867c169fb3d624ac86a1fa429241db5823a4fa2d6e0494f84487b95db1",
+    "docs/adr/README.md": "e71be5d77a302e0781afc46141ab9b173060996267a1f3f4bac9e165db39fe5e",
+    "docs/adr/experiments/0353-draft-review.json": "95073516fdb56b72806e59a6cf9be26200bfd5067b7cf63fe878ae8320739c4d",
+    "docs/adr/experiments/0353-fixed-step-parent-failure-evidence.zip": "0ca04bf48032efbcc8ab564914060734fdfd36a72cc6037e0531611ae613288e",
+    "docs/adr/experiments/0353-fixed-step-parent-failure-result.json": "aa88e8a4e93ca1a106fc743664a3a8a887545ee9fecde49c9d3a65fdfd96ecbd",
+    "openspec/ROADMAP.md": "2b3bcd1af965ec62199fe319800e29094af717a3821aeee8de90b5502ecaa07d",
+    "openspec/changes/refine-physical-trajectory/design.md": "fab85af620a087b3ccb80c37ec8ea1f23ab24fe37d55fca603eba92ea1bed88c",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "127ca7c3fab90e4b3743defbe75cf693f3481598406b800a26ed8e4997569dbd",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "04163a5183423fa6bd87b514e551568e23f0ca5c4d6fbbe90d386fda71907dc3"
+  },
+  "stage": "E21.3 partial; retained parent failure",
+  "status": "passed"
+}

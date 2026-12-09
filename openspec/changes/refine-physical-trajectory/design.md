@@ -1,3 +1,18 @@
+## Consumed E21.3 prefix and stopped parent (2026-12-09)
+
+[ADR0353](../../../docs/adr/0353-record-fixed-step-parent-import-failure.md) records
+explicit user authority after0352/bf8cb47 and the one consumed fixed constructor.
+Exact28 sources/12 inputs admitted. Child proposal ready, construction_attempts1,
+optimizer_calls0; guard exit0, parent exit1 on missing fixed_audit import and
+completion false. Guard0.127923834s,parent0.260311583s,external readback4.889s<60;
+raw/stdout/source/receipt/cleanup preserved. No independent proposal audit or physical
+preflight/resources/SPICE/objective/arc/result audit. E21.3 stays incomplete.
+Real parent bootstrap differs from manufactured tests with preloaded modules.
+Automation PAUSED. Preserve failed receipts/proposal; no replay or eligibility rewrite.
+A future artificial fresh-process repair and separately specified retained-proposal
+admission must precede any continuation. No new scientific gate, physics result,
+M3 completion or safety claim; old tests/evidence remain historical, unmodified.
+
 ## Fixed-step phase-chain qualification outcome (2026-12-09)
 
 [ADR0352](../../../docs/adr/0352-qualify-fixed-step-phase-chain.md) completes E21.2:
