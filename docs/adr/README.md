@@ -1,3 +1,5 @@
+- [0358 — Design retained proposal physical check](0358-design-retained-proposal-physical-check.md): E21.7 design only; separate saved-proof/native-only continuation, unchanged bracket/gates/budgets; E21.8/E21.9 pending, no runs.
+
 - [0357 — Record retained proposal audit](0357-record-retained-proposal-audit.md): E21.6 independent proposal-evidence audit PASS once; actual outer exits0 and finalization0.743s<60; no native authority, E21.3 incomplete.
 
 - [0356 — Qualify retained-proposal admission](0356-qualify-retained-proposal-admission.md):32 artificial methods PASS;34 files frozen,28 legacy sources unchanged, no E21.6 or scientific work.

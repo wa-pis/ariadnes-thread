@@ -1,3 +1,38 @@
+## Retained proposal physical-check design (2026-12-09)
+
+[ADR0358](../../../docs/adr/0358-design-retained-proposal-physical-check.md) specifies E21.7 design only after
+0357's successful proposal-evidence audit. Question: do the exact saved half-step
+commands improve the unchanged nominal physical response under the original gates?
+No new candidate, model, variable, physics, scientific source, data or tolerance is selected.
+
+Use a read-only closed0357/original0353 proof reader and a distinct typed physical
+admission/native-only E21.9 controller. Never rerun consumed E21.6 admission/audit,
+forge ordinary completions or masquerade a new grant as E21.3. Reuse unchanged
+trial/native/result numerical kernels and old physical-admission predicates;
+new orchestration proof lives outside closed scientific result/source schemas.
+A separately pinned trial.py orchestration shim may reuse unchanged probe/watch;
+the exact six scientific trial sources and original archived shim remain immutable.
+Pin original proposal/audit/verdict, current qualified source/runtime/revision,
+preflight44/15/2/4 identity cohorts and all original scenario/state/model settings.
+Canonical native/result-audit claims plus keyed Git outcomes consume one episode
+across grants/output relocation. No grant/preflight/claim is created by this design.
+
+Later, separately instructed after E21.8 artificial qualification commit/push:
+preparation/preflight<60s; ONE native bracket<=3objectives/9arcs with shared physical
+<120s and inclusive external<180s; complete-only independent result audit<60s.
+Exact SI AND scaled first-baseline words must match0344 before candidate; mismatch
+stops after<=1objective/3attempted arcs without candidate/final/full audit. Preserve
+original replay10m/.0001m/s/1e-6kg, actual >.001 BOTH baselines, first >=.25 prediction,
+both SI-block nonregression, and separate1000m/.01m/s closure. Result-audit PASS can
+coexist with false progress flags; no physical-accuracy/target/M3/safety proof.
+All inclusive phase clocks include actual final outer exit/readback/cleanup, with
+no reset or late-veto bypass. Retain every outcome and pause without retry.
+
+E21.7 checks only saved/source/AST metadata, independent contract/draft review,
+links/history/legacy/diff/strict. E21.8 new complete artificial cold-process
+qualification and E21.9 real conditional pipeline remain unchecked; zero tests,
+scientific/resource/SPICE/integration runs here, automation PAUSED.
+
 ## Retained proposal audit outcome (2026-12-09)
 
 [ADR0357](../../../docs/adr/0357-record-retained-proposal-audit.md) records explicitly instructed E21.6:

@@ -1,5 +1,43 @@
 ## ADDED Requirements
 
+### Requirement: Check the audited retained proposal in the unchanged nominal physical model
+
+The retained physical continuation SHALL consume the completed E21.6 evidence
+without replaying failed or consumed phases, preserve every original E21 gate,
+and distinguish nominal response evidence from physical accuracy or mission safety.
+
+#### Scenario: Preserve the design-only boundary
+- **WHEN** E21.7 records ADR0358
+- **THEN** only byte/source/AST metadata and document checks occur, no tests/scientific evaluation/physical resource contents/SPICE/integration/native grants or claims are used, E21.8/E21.9 remain pending, E21.3 physical trial/M3 incomplete and automation PAUSED.
+
+#### Scenario: Admit the final saved proof without reopening a consumed phase
+- **WHEN** the later qualified physical reader receives the exact original0353 and closed0357 evidence at relocated paths
+- **THEN** it authenticates fixed archive-member mappings, raw proposal/audit/verdict, exact48/57/60-pin and original/current source/claim/receipt/actual-finalizer-exit/output/timing/cleanup/veto joins, preserves producer completionfalse/outerexit1 and consumed E21.6, and emits only a distinct typed physical-admission record with native_authorized=false; it never invokes retained_adapter admission/finalization, another constructor/proposal-audit, old absolute paths or old PIDs.
+
+#### Scenario: Require separate qualified physical authority and unchanged resources
+- **WHEN** E21.8 has been qualified and committed/pushed and E21.9 is explicitly instructed
+- **THEN** a fresh native-only E21.9 authority binds the current clean pushed revision/runtime/config, exact original proof/payload/source maps and preflight44sources/15resources/2repository inputs/4Conda records plus complete original epoch coverage, constructor/proposal-audit/optimizer counts stayzero, no E21.3 grant or successful completion is fabricated, and missing/changed/aliased/inconsistent prerequisites stop before native imports; old ordinary completion/authority predicates and scientific kernels remain unchanged.
+
+#### Scenario: Consume one physical episode across output relocations
+- **WHEN** a later authorized episode reaches native dispatch or an eligible result audit
+- **THEN** contract-fixed original-capsule/proposal-keyed canonical episode and result-audit claims plus reachable keyed Git outcome history prevent another dispatch through changed grants/output paths, every attempted outcome is retained, missing/inconsistent recorded claims stop for review, and no retry, alpha sweep or point/model/profile/gate/budget change follows.
+
+#### Scenario: Stop before the candidate when exact baseline comparability fails
+- **WHEN** baseline-first completes but either SI or scaled residual words differ from saved0344 full-first
+- **THEN** the outcome is inconclusive-comparability after at most1objective/3attempted arcs, candidate/final baseline/full-result audit counts stayzero, original replay10m/0.0001m/s/0.000001kg is unchanged and no physical-inaccuracy conclusion is inferred from that word mismatch.
+
+#### Scenario: Audit only timely complete comparable nominal evidence
+- **WHEN** one later native episode completes comparable baseline/candidate/baseline data with valid original row/mass/runtime/settings/replay gates
+- **THEN** at most3objectives/9attempted arcs share elapsed<120s inside native elapsed<180s, preparation/preflight and complete-only result audit each remain elapsed<60s through final actual outer exit/stdout/receipt/readback/cleanup without reset or late-veto bypass, all source/raw/grant/preflight/claim identities are rechecked, offline audit payload equals its stdout while native result.json uses exact hash/readback plus unaltered stdout/stderr logs rather than payload==stdout, and partial/failed/late evidence never advances to the ordinary full-result audit.
+
+#### Scenario: Keep audited evidence separate from nominal progress and closure
+- **WHEN** the single unchanged independent result audit validates complete comparable output
+- **THEN** report evidence PASS separately from actual reduction>0.001 against BOTH baselines and first>=0.25 prediction, joint nonincrease of BOTH SI miss blocks against EITHER baseline, and original1000m/0.01m/s closure; unchanged proposal subchecks inside this result audit are not a second proposal-audit phase, new orchestration provenance stays outside closed scientific result/source schemas, false progress may coexist with audit PASS, and no physical accuracy/convergence/99% probability/M3/safety proof follows.
+
+#### Scenario: Qualify the entire new continuation on artificial responses first
+- **WHEN** E21.8 is separately implemented under ADR0358
+- **THEN** the complete affected cold-process artificial cohort verifies preserved old failure and consumed phases, closed saved/current proof and replay/alias/mutation/authority faults, preflight/coverage refusals, shared bounds and SI/scaled-only pre-candidate stops, conditional complete-only result audit/false-progress PASS, first-error/partial/late/actual-outer-exit/readback/cleanup with zero genuine scientific/resource/native/SPICE/integration calls, while unchanged successful cohorts are reused by source identity and no E21.9 grant or run is created.
+
 ### Requirement: Test one fixed half-chart step without changing the model or gates
 
 E21 SHALL test the usefulness of one deterministic alpha=1/2 chart midpoint of

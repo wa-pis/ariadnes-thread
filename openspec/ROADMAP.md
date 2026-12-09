@@ -1,3 +1,13 @@
+Current priority (2026-12-09): [ADR0358](../docs/adr/0358-design-retained-proposal-physical-check.md)
+completes E21.7 design only: verify closed0357 audit evidence without rerunning
+its consumed adapter; separate typed physical admission/E21.9 native-only grant,
+unchanged trial/native/result kernels. Future baseline/candidate/baseline<=3rows/
+9arcs with exact pre-candidate comparability and original .001/.25/block/replay/
+closure gates; preparation<60s, native<180s/sharedphysical<120s, result audit<60s.
+E21.8 artificial qualification and later explicitly instructed E21.9 pending.
+No tests/resources/SPICE/integration or native grants/claims; E21.3 physical/M3
+incomplete, automation PAUSED. Original0353 failure and consumed E21.6 immutable.
+
 Current priority (2026-12-09): [ADR0357](../docs/adr/0357-record-retained-proposal-audit.md)
 completes E21.6: ONE saved independent proposal-evidence audit PASS, original0353
 proposal unchanged.31 qualified sources/12 raw inputs; preparation0.271565917s,
