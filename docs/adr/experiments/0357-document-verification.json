@@ -1,0 +1,101 @@
+{
+  "base_revision": "69f59094a73867d68ff08f8867a3a05b371bf482",
+  "date": "2026-12-09",
+  "full_E21_3_complete": false,
+  "independent_draft_review": {
+    "activity": {
+      "auditor_dispatches": 0,
+      "constructor_dispatches": 0,
+      "integrations": 0,
+      "repo_edits": 0,
+      "scientific_arithmetic": 0,
+      "scientific_helpers_imported_or_executed": 0,
+      "spice_calls": 0,
+      "tests": 0
+    },
+    "base_revision": "69f59094a73867d68ff08f8867a3a05b371bf482",
+    "findings": [],
+    "limitations": [
+      "No scientific audit, tests, helper imports, scientific calculations or resource/native/SPICE/integration work was repeated.",
+      "Whole-repository link/history/strict checks are attributed to root verification; the two ordered missing files are expected outputs to be retained immediately after this report.",
+      "The reviewer authored the qualified finalize function earlier; independent controller source review and independent saved-evidence metadata checks remain separately retained."
+    ],
+    "observations": [
+      "E21.6 is complete as one proposal-evidence audit only. E21.3 physical trial/M3 remain incomplete, native_authorized=false and automation PAUSED; separate physical continuation is not granted.",
+      "ADR, CURRENT, roadmap, design, tasks, new scenario and keyed outcome agree with retained receipts: zero new constructors/optimizer/native/result-audit/SPICE/integration, one unchanged Decimal60 proposal audit, ready=true, first_error=null and no retry.",
+      "Original0353 capsule/summary/proposal, outer exit1 and failed completion remain immutable/ineligible. Historical construction_attempts1 is distinguished from zero new constructor dispatches.",
+      "Reported31 qualified sources,28 unchanged legacy files,16 scientific sources,12 raw inputs and exact57/60-pin parent/verdict cohorts agree with the independent saved-evidence review and retained outcome.",
+      "Preparation0.271565917s, audit guard0.121773083s, parent0.423513625s and unreset external observer through finalizer return/readback0.743s retain separate clock provenance. Later retention/review is excluded.",
+      "Independently checked capsule identity,71 unique safe members and closed70-member SHA256 manifest; unchanged original capsule and exact independent outcome-review artifact are retained.",
+      "Canonical consumed claim and tracked outcome schema/key pair preserve replay prevention; actual audit/finalizer exit/output, raw/source/receipt/stdout/readback/cleanup and veto evidence are retained.",
+      "The scoped diff introduces documentation/evidence only, without numerical runtime/formula/gate or public test/CI/dependency changes; successful suites are not repeated."
+    ],
+    "ordered_missing": [
+      "docs/adr/experiments/0357-draft-review.json",
+      "docs/adr/experiments/0357-document-verification.json"
+    ],
+    "reviewed_file_sha256": {
+      "CURRENT_STATE.md": "41ae549c4092f2bf0ef9c106da5ee2e9a8bd45ee62ab55f46190dc54263c32ff",
+      "docs/adr/0357-record-retained-proposal-audit.md": "aed42a588efbadd71027e50085b37bedd6c6aecf1f2ce72ca0adc7c7d73a2ad3",
+      "docs/adr/README.md": "8de20bfc18fadcf75d823e4f574b054cb1854c991ea6e2af3900a81c394021c2",
+      "docs/adr/experiments/0357-retained-audit-evidence.zip": "a13ec3e1681126c1cece372787b99d69efbc9563a65e0a68163f9cd25740d5c0",
+      "docs/adr/experiments/0357-retained-audit-result.json": "e85b540a9943d40f5d8ac0f7417ba191994c610d33da69ff2056a08befe40bff",
+      "openspec/ROADMAP.md": "2a56cc0ac3563cde96dfe0ada8a50dde5c51c26707153d38ca56bb6ad0e3e065",
+      "openspec/changes/refine-physical-trajectory/design.md": "f35804dd543761ec0e64388f5f91419f4c68b94b799b22c55f85acf1fb9b0b32",
+      "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "775c9a75c941794ec5b0c3f306fd36d10751e862b4bee2e3c4648fddda40d5f3",
+      "openspec/changes/refine-physical-trajectory/tasks.md": "2b17c788e86922aad172db47621712c26822ba61e71ebde11783c799096ab42b"
+    },
+    "root_reported_checks_not_repeated": [
+      "856 relative links/anchors, with only the two expected review/verification placeholders absent",
+      "strict OpenSpec exit0",
+      "Ruff administrative sources and diff check PASS",
+      "protected history/legacy identity and single active change"
+    ],
+    "schema": "ariadna-retained-audit-independent-draft-review-v1",
+    "scope": "Scoped final seven-Markdown/outcome/capsule documentation and retained fact review only; independent saved-evidence review reused without repeating scientific evaluation.",
+    "status": "PASS"
+  },
+  "independent_draft_review_sha256": "016f8ee3ed2e00b8a5995155c73a255ebf11d0c0a00f2ab4967cdae184f7da09",
+  "integrations": 0,
+  "native_authorized": false,
+  "new_constructor_dispatches": 0,
+  "note": "The draft/root checks identified only the then-pending review and verification artifact links. This retention resolves both; no original evidence or runtime source is changed and no successful audit or test suite is replayed.",
+  "proposal_audit_dispatches": 1,
+  "public_runtime_tests_ci_dependencies_changed": false,
+  "root_final_checks": {
+    "Ruff_administrative_scripts": "passed",
+    "automation_status": "PAUSED",
+    "closed_manifest_members": 71,
+    "current_state_lines": 31,
+    "expected_review_verification_links_resolved_on_retention": true,
+    "git_diff_check": "passed",
+    "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+    "local_links_and_anchors_checked": 856,
+    "protected_tracked_history_unchanged": true,
+    "qualified_sources": 31,
+    "single_active_change": [
+      "refine-physical-trajectory"
+    ],
+    "strict_command": "openspec validate refine-physical-trajectory --strict",
+    "strict_exit_code": 0,
+    "strict_output": "Change 'refine-physical-trajectory' is valid\n"
+  },
+  "schema": "ariadna-e216-document-verification-v1",
+  "source_artifact_sha256": {
+    "CURRENT_STATE.md": "41ae549c4092f2bf0ef9c106da5ee2e9a8bd45ee62ab55f46190dc54263c32ff",
+    "docs/adr/0357-record-retained-proposal-audit.md": "aed42a588efbadd71027e50085b37bedd6c6aecf1f2ce72ca0adc7c7d73a2ad3",
+    "docs/adr/README.md": "8de20bfc18fadcf75d823e4f574b054cb1854c991ea6e2af3900a81c394021c2",
+    "docs/adr/experiments/0357-draft-review.json": "016f8ee3ed2e00b8a5995155c73a255ebf11d0c0a00f2ab4967cdae184f7da09",
+    "docs/adr/experiments/0357-retained-audit-evidence.zip": "a13ec3e1681126c1cece372787b99d69efbc9563a65e0a68163f9cd25740d5c0",
+    "docs/adr/experiments/0357-retained-audit-result.json": "e85b540a9943d40f5d8ac0f7417ba191994c610d33da69ff2056a08befe40bff",
+    "openspec/ROADMAP.md": "2a56cc0ac3563cde96dfe0ada8a50dde5c51c26707153d38ca56bb6ad0e3e065",
+    "openspec/changes/refine-physical-trajectory/design.md": "f35804dd543761ec0e64388f5f91419f4c68b94b799b22c55f85acf1fb9b0b32",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "775c9a75c941794ec5b0c3f306fd36d10751e862b4bee2e3c4648fddda40d5f3",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "2b17c788e86922aad172db47621712c26822ba61e71ebde11783c799096ab42b"
+  },
+  "spice_queries": 0,
+  "stage": "E21.6 saved proposal-evidence audit complete only",
+  "status": "PASS",
+  "tests_or_scientific_work_rerun_during_document_review": false,
+  "timezone": "Europe/Samara"
+}

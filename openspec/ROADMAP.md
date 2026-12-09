@@ -1,3 +1,12 @@
+Current priority (2026-12-09): [ADR0357](../docs/adr/0357-record-retained-proposal-audit.md)
+completes E21.6: ONE saved independent proposal-evidence audit PASS, original0353
+proposal unchanged.31 qualified sources/12 raw inputs; preparation0.271565917s,
+guard0.121773083s,parent0.423513625s, actual finalizer return0.743s<60; both outer
+exits0, exact57/60pins, cleanup/no-veto and independent saved review verified.
+Canonical claim and keyed outcome-v1 consumed/retained; no retry. E21.3 physical
+trial/M3 incomplete, native_authorized=false, automation PAUSED; no constructor,
+SPICE/integration/native/result-audit. Separately scope physical continuation.
+
 Current priority (2026-12-09): [ADR0356](../docs/adr/0356-qualify-retained-proposal-admission.md)
 completes E21.5 artificially: closed retained proof, audit-only prepare/execute/finalize,
 canonical claim/Git replay checks and actual external observations;32methods PASS,

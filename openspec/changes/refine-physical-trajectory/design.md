@@ -1,3 +1,28 @@
+## Retained proposal audit outcome (2026-12-09)
+
+[ADR0357](../../../docs/adr/0357-record-retained-proposal-audit.md) records explicitly instructed E21.6:
+fresh tracked0356 source31, unchanged legacy28/scientific16 and original12 raw
+inputs/proposal. Metadata preparation0.271565917s<60; one unchanged independent
+Decimal60 proposal audit PASS, ready=true, first_error=null. Canonical claim is
+consumed before dispatch. Zero new constructors/optimizer/native/result-audit work;
+construction_attempts1 belongs to the original0353 payload, not a new construction.
+
+Guard0.121773083s,parent0.423513625s, original external observer through actual
+finalizer tool return/readback0.743s<60; both outer exits0, no budget reset.
+Exact57-pin parent and60-pin verdict/raw/source/claim/receipt/stdout/readback joins
+verified, group absent, no late/caller-error vetoes. Tool-reported durations are
+separate retained observations; later metadata review and retention are outside
+that timing interval. Independent source/pre-dispatch and saved-evidence review
+PASS without another numerical audit. Capsule and keyed outcome-v1 retain the
+consumed attempt, actual finalizer tool exit/output and veto inventory for replay
+prevention. Original parent/tool exit1 and completionfalse stay immutable.
+
+E21.6 is proposal evidence only: E21.3 physical trial/M3 incomplete, no native
+authority/SPICE/integration/objectives/arcs/result audit or physical accuracy,
+actual-progress, target or safety conclusion. Automation stays PAUSED; separately
+scope physical continuation/admission. All original scientific gates/model/limits
+remain unchanged; public runtime/tests/CI/dependencies unchanged, suites not repeated.
+
 ## Retained admission qualification outcome (2026-12-09)
 
 [ADR0356](../../../docs/adr/0356-qualify-retained-proposal-admission.md) completes

@@ -6,6 +6,11 @@ E21 SHALL test the usefulness of one deterministic alpha=1/2 chart midpoint of
 the authenticated E19.3 displacement, with truthful optimizer-free provenance,
 unchanged nominal physics and strict admission, and independently audited results.
 
+#### Scenario: Preserve one successful saved proposal audit without granting physical work
+
+- **WHEN** explicitly authorized E21.6 authenticates original0353 bytes and the tracked0356 source cohort and completes one independent proposal audit through the qualified retained path
+- **THEN** the recorded outcome is passed-proposal-evidence-only with Decimal60, ready=true and first_error=null, exact57/60-pin parent/verdict and actual outer exit0/stdout/receipt/readback/cleanup/no-veto checks pass within preparation<60s and audit inclusive<60s through actual finalizer return, the canonical claim and keyed outcome-v1 consume the attempt, historical parent/tool exit1 and completionfalse remain unchanged, constructor/native/result-audit/SPICE/integration counts stayzero, E21.3 physical trial/M3 remain incomplete and automation PAUSED; no actual improvement, physical accuracy, target closure or safety proof follows.
+
 #### Scenario: Preserve complete artificial retained-admission qualification without a real audit
 
 - **WHEN** E21.5 qualifies the unchanged mathematical helpers plus narrow retained proof/controller on artificial archives and guarded byte-writer responses
