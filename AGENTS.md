@@ -13,8 +13,8 @@
 - Update `CURRENT_STATE.md` after a completed unit or material blocker with the
   verified revision/checks, next action and links. Keep it under 60 lines;
   durable rationale belongs in `docs/adr/`, not a growing status diary.
-- User enabled automation `ariadna-m3` every 5 minutes on 2026-11-01. If user
-  participation is required, pause it and report the exact needed decision/action.
+- Read the automation status from `CURRENT_STATE.md` and the latest user instruction.
+  Do not reactivate an old schedule implicitly. Pause when user participation is required.
   Use subagents only when explicitly requested by the user.
 
 ## Mission and scope
@@ -22,6 +22,29 @@
 - Build Ariadna, an open, extensible ground-based space-navigation platform with an open specification, reference implementation, and interoperability tests. Moon-to-Mars is the first reference use case; see `openspec/VISION.md`. Do not represent it as onboard or flight-qualified software, an adopted industry standard, or a certified CCSDS implementation.
 - Follow the current priority and milestone dependencies in `openspec/ROADMAP.md`. Keep at most one active OpenSpec change and do not implement later-milestone behavior early. Reconcile a changed plan with the active specification before implementation; a roadmap edit cannot relax a scientific gate.
 - Explicit user instructions override this file. Otherwise, make reasonable reversible assumptions and continue until the active task is complete.
+
+## Coherent research workflow
+
+- Use one falsifiable question and a complete bounded campaign as the planning unit.
+  One accepted design covers its declared implementation, qualification and execution
+  phases; routine reversible work within authorization needs no repeated permission.
+  Explicitly reserved scientific runs still need the stated authorization.
+- Keep current roadmap/proposal/design/tasks short. Replace obsolete current text;
+  preserve historical snapshots and anchors instead of appending another diary entry.
+  Read historical sections only for a named question. Do not requeue consumed episodes.
+- Maintain a reusable research entry and tests in the repository. Archive exact evidence;
+  do not make a new chain of ad-hoc adapters the only way to run each experiment.
+- Qualify the actual cold-process entry before calling an implementation ready. Inject
+  the evaluator/data boundary, not a separate admission path or a preloaded module table.
+- Separate artifact validity, process success, predictive quality, target closure and
+  physical accuracy. Recovery must preserve failure evidence and cannot repeat a consumed
+  scientific phase or turn a failed process into success.
+- Use one decision ADR for a consequential campaign/method and one result record for
+  its completed or partial evidence. Ordinary import/wrapper fixes use tests and commit
+  rationale unless they change scientific scope, acceptance or recovery semantics.
+- Retain explicit resource caps and all failed attempts. Size budgets from measured
+  workloads; explain prospective changes before execution. Never loosen scientific
+  tolerances to obtain a successful status.
 
 ## Scientific contract
 

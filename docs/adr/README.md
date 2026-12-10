@@ -1,3 +1,5 @@
+- [0361 — Consolidate research and test sensitivities](0361-consolidate-research-and-test-sensitivities.md): compact current plans, cold-process qualification and one all-six E22 campaign; design only, no scientific run.
+
 - [0360 — Record retained physical result](0360-record-retained-physical-result.md): E21.9 one3row/9arc observation + independent audit PASS;5.521885% prediction ratio<25%, strict progress/closure false; no retry, M3 incomplete.
 
 - [0359 — Qualify retained physical check](0359-qualify-retained-physical-check.md): E21.8 48 artificial methods PASS;36 controls, unchanged kernels/guards; no E21.9, physical progress or M3 claim.

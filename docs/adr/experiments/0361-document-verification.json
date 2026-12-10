@@ -1,0 +1,57 @@
+{
+  "administrative_script_ruff": "All checks passed!\n",
+  "automation": "PAUSED",
+  "base_revision": "b11a42e9bea90b462d30682a027a0338f9508a6b",
+  "historical_ADR_evidence_scientific_specs_runtime_tests_CI_dependencies_unchanged": true,
+  "historical_anchors_preserved": 518,
+  "independent_design_reviews": {
+    "process": {
+      "findings": [],
+      "scope": "History/current authority, unresolved obligations, actual cold-process qualification and future recovery without phase replay.",
+      "status": "PASS"
+    },
+    "scientific": {
+      "findings": [],
+      "scope": "Fixed grid, offsets, two profiles, diagnostics, counts, budgets, scientific gates and prospective recovery; no execution.",
+      "status": "PASS"
+    }
+  },
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_links_checked": 2148,
+  "pending_self_link": [
+    {
+      "source": "docs/adr/0361-consolidate-research-and-test-sensitivities.md",
+      "target": "experiments/0361-document-verification.json"
+    }
+  ],
+  "reviewed_file_sha256": {
+    "AGENTS.md": "8974915e65ecc0f24653e26a717a64d706a97be1a0859053d2ebe4d14e534932",
+    "CONTRIBUTING.md": "42728c5b57aa62f77d16e676eb4ff66846d62715b3c6bafd31c0b5399f3a42f0",
+    "CURRENT_STATE.md": "51b22ea10b9c0265bc562795c97229bb337aaddfd142d93f2de68d9b82adae27",
+    "docs/adr/0361-consolidate-research-and-test-sensitivities.md": "58acb3334b72be62bfcd91cf3c4041a215a29c4a9527692e78d920f498ce2969",
+    "docs/adr/README.md": "7ff2cd70c7ee7b6c08faf7dfa64468be45924c670bf3154d618b758669a8b9e7",
+    "openspec/ROADMAP.history-through-e21.md": "5a91589b8e31b739947c938355a8613a49362effbd2adf258617e28281f76689",
+    "openspec/ROADMAP.md": "fb9b2faf8eaa438a02a2b29c15cdee50f58179ba51f362b97cf225ba07943420",
+    "openspec/changes/refine-physical-trajectory/design.history-through-e21.md": "df7af888a386ab827e037959b4cea1f1804471cb349e8995ec8d5cc3c7f9b460",
+    "openspec/changes/refine-physical-trajectory/design.md": "8a4b57a732fa84c955d460d3206b828f94f7ec57b4c95780b8e178b48c7711bb",
+    "openspec/changes/refine-physical-trajectory/proposal.history-through-e21.md": "7029de36f4090fa405c02d44d5ee07a707952165871d542373c281c13989341c",
+    "openspec/changes/refine-physical-trajectory/proposal.md": "336ffd3df8f552b8a0c940893f8b2237ec838507d5df30ae3477e29105479c02",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "96133926e7b011867b0d33d4de367e6d70973aed4d80096a2a808ccf9dcd836c",
+    "openspec/changes/refine-physical-trajectory/tasks.history-through-e21.md": "d01821b5298e6b74a90374e9c78db5e7924477961d7051cd1bb98b2dcf74b239",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "a2715cf22dd5279ca5503a30d787c6b0418049ef1982fbc5a2c276334d29d9f7",
+    "openspec/config.yaml": "dc91a17048c2d9cadbc443cf1cd537ee56105fc6234df754a73d7bf213229506"
+  },
+  "schema": "ariadna-document-verification-v1",
+  "scientific_evaluations": 0,
+  "snapshots_sha256": {
+    "openspec/ROADMAP.history-through-e21.md": "5a91589b8e31b739947c938355a8613a49362effbd2adf258617e28281f76689",
+    "openspec/changes/refine-physical-trajectory/design.history-through-e21.md": "df7af888a386ab827e037959b4cea1f1804471cb349e8995ec8d5cc3c7f9b460",
+    "openspec/changes/refine-physical-trajectory/proposal.history-through-e21.md": "7029de36f4090fa405c02d44d5ee07a707952165871d542373c281c13989341c",
+    "openspec/changes/refine-physical-trajectory/tasks.history-through-e21.md": "d01821b5298e6b74a90374e9c78db5e7924477961d7051cd1bb98b2dcf74b239"
+  },
+  "status": "PASS",
+  "strict_openspec": "Change 'refine-physical-trajectory' is valid\n",
+  "tests_rerun": false,
+  "unresolved_tasks_preserved": 37,
+  "verification_scope": "Documentation and plan only; E22 implementation and scientific execution remain pending."
+}

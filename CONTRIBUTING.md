@@ -63,7 +63,9 @@ Static type checking and automatic whole-repository formatting are not enforced.
 
 Use `dev` unless the user specifies another branch. Make small Conventional
 Commits (for example `ci: run the pinned scientific test suite`). Do not push
-without explicit authorization. Submit a pull request with the problem, behavior,
+without explicit authorization; the owner has standing authorization for verified
+Ariadna stage commits/pushes on dev (see AGENTS.md). Submit a pull request with
+the problem, behavior,
 and actual verification results; use the repository PR template.
 
 Behavior changes follow the active OpenSpec milestone. Keep at most one active
@@ -84,3 +86,15 @@ requiring pull requests and the `Python quality and scientific tests` status che
 blocking force pushes and branch deletion. Require an independent review when
 another maintainer is available. These server-side settings are not installed by
 committing this repository configuration.
+
+## Research campaigns and process tests
+
+Follow the current OpenSpec campaign and AGENTS.md. Keep executable research
+code and regression tests maintained; evidence capsules preserve exact versions
+and raw results. A successful synthetic helper test does not qualify the actual
+launcher. Exercise the real isolated entry and process chain with artificial
+data, including missing imports and post-save failures, before native execution.
+Report evidence integrity, prediction quality and target closure separately.
+Use one coherent qualification stage and the required test lanes; documentation
+reorganization alone needs links, facts, diff and OpenSpec checks, not a new
+scientific experiment or repeated successful runtime suite.

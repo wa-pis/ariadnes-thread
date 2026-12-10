@@ -1,5 +1,45 @@
 ## ADDED Requirements
 
+### Requirement: Check all six command sensitivities in one bounded campaign
+The system SHALL implement E22 as the fixed all-six, two-span, two-profile diagnostic
+specified in the current design. It SHALL preserve the physical model and existing
+scientific gates and SHALL NOT adopt a new model or accept a candidate from this diagnostic.
+
+#### Scenario: Freeze a complete representable grid before propagation
+- **WHEN** E22 preparation receives the authenticated E21 baseline/hybrid B and original offset words
+- **THEN** it freezes all 24 rounded perturbations and two 26-row profile schedules, validates actual offsets, chart/control/mass/coast domains and explicit historical replay roles before native work; any invalid grid performs zero native evaluations and no clipping or scale substitution.
+
+#### Scenario: Bound and independently analyze the complete campaign
+- **WHEN** one authorized E22 campaign completes with the admitted identical controls across nominal and tighter profiles
+- **THEN** at most 52 evaluations and 156 attempted arcs occur within shared physical 1200 s, native external 1320 s, preparation 120 s, audit 60 s and total 1800 s, without resetting clocks; independent raw-word analysis checks all 6 axes x 2 spans x 2 profiles and reports signed span/profile/B contrasts, original replay gates and explicit zero denominators without a derivative-accuracy, candidate or M3 claim.
+
+#### Scenario: Preserve partial evidence without restarting
+- **WHEN** a row, physical validity check, original deadline or source/evidence check fails
+- **THEN** the campaign stops, retains the first error, completed rows, attempted counts and process/clock evidence, classifies partial failure and schedules no replacement probe or native retry.
+
+### Requirement: Qualify the actual execution path and recover persisted artifacts
+The system SHALL qualify the actual fresh-process E22 path and SHALL separate
+persisted artifact validity from process completion and scientific acceptance.
+
+#### Scenario: Exercise the same entry in a clean process
+- **WHEN** E22.2 is qualified using a manufactured evaluator at full 52-row volume
+- **THEN** the actual entry, dependency bootstrap, subprocess and output paths execute in fresh pinned -I -B children without module preloads, a test-only admission branch or mocked process launch; positive, import-failure, partial, timing and corrupted-output cases have independent expected outcomes.
+
+#### Scenario: Audit complete artifacts after a later administrative failure
+- **WHEN** future E22 raw output is complete but a later parent/logging operation fails
+- **THEN** an independently qualified validator may admit only the saved artifact with complete source/context/count/hash/timing evidence to the already scoped audit, retaining the failed process status and consuming zero new native evaluations; missing evidence prevents admission, and historical E21 eligibility is never rewritten.
+
+### Requirement: Keep the current research plan short and history addressable
+The project SHALL use compact current proposal/design/tasks/roadmap documents,
+with immutable historical snapshots and working historical links. One campaign
+SHALL be the unit of scientific planning and reporting; ordinary wrapper repairs
+SHALL NOT require new scientific grants or ADRs unless they change the contract.
+
+#### Scenario: Preserve history when replacing the active plan
+- **WHEN** ADR0361 consolidates the E21 planning history
+- **THEN** the four snapshots are byte-identical to base b11a42e, every pre-existing heading anchor remains addressable, all 37 unresolved task entries remain explicitly retained, M3/task 3.9 stays open and old grants cannot be replayed.
+
+
 ### Requirement: Check the audited retained proposal in the unchanged nominal physical model
 
 The retained physical continuation SHALL consume the completed E21.6 evidence
