@@ -1,3 +1,19 @@
+## Retained physical observation (2026-12-10)
+
+[ADR0360](../../../docs/adr/0360-record-retained-physical-result.md) records E21.9 ONE unchanged nominal
+baseline/candidate/baseline trial:3objectives/9arcs, exact SI+scaled first-baseline
+words and zero first/last replay discrepancies. Fresh44/15/2/4 resources/runtime/
+coverage and distinct grant were admitted; both canonical claims are consumed.
+Actual inclusive finalizer returns18.780/28.636/13.087s remain<60/180/60,
+shared physical11.211407542s<120, actual outer exits0 and cleanup/no-veto.
+Independent result-evidence audit and saved review PASS. Both SI miss blocks
+decrease, but quality ratio5.521885%<25% required: strict improvement,
+joint progress and1000m/.01m/s closure remain false. Evidence completeness does
+not imply useful model response, target/M3 closure, physical accuracy or safety.
+Historical0353 failure/consumed phases remain immutable; the physical observation
+exists through the separate E21.9 path. No new point/model/criteria or retry is
+permitted; choose a separate scoped next direction. Automation remains PAUSED.
+
 ## Retained physical artificial qualification (2026-12-09)
 
 [ADR0359](../../../docs/adr/0359-qualify-retained-physical-check.md) completes only E21.8: 48 new artificial

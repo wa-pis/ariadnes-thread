@@ -1,0 +1,52 @@
+{
+  "E21_9_checked_E21_3_unchecked": true,
+  "actual_tool_chunks_already_independently_reviewed_without_reexecution": true,
+  "automation_status": "PAUSED",
+  "base_revision": "86e68da153e837d0ac734f3c48bb0a30c8367045",
+  "closed_members": 105,
+  "copied_result_audit_source_raw_counts_flags_clocks_claims_verified": true,
+  "current36_scientific16_trial6_guards3_unchanged": true,
+  "diff_check": {
+    "exit_code": 0,
+    "stdout": ""
+  },
+  "expected_pending_retention_links": [
+    {
+      "source": "docs/adr/0360-record-retained-physical-result.md",
+      "target": "experiments/0360-document-verification.json"
+    }
+  ],
+  "legacy_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+  "local_links_and_anchors_checked": 866,
+  "manifest_hashed_members": 104,
+  "new_scientific_or_test_dispatches": 0,
+  "protected_history_public_runtime_tests_CI_dependencies_unchanged": true,
+  "real_consumed_claims_and_keyed_outcome_exist": true,
+  "reviewed_file_sha256": {
+    "/Users/agrudin/dev/my/ariadna/CURRENT_STATE.md": "72f96b0c4aa981a532fd88edf29134bf40c7312099c6cd68245d811e77c94149",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0360-record-retained-physical-result.md": "e4e6ee96c54a4a0b24043e8814466d3622d78fe0f2aae3dd77cd96d565a7bb86",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/README.md": "622b726a7d34d24665beff07782674c3c2e33435e6823f5665d9abae86db1578",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0360-retained-physical-evidence.zip": "b0a714ee613a71474ac3b3688c96f6f12bffcf3df0491052bc6ad93df1708025",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0360-retained-physical-result.json": "aaf18da74a287a3d81fae983dbef1909e4d09cad0f495338a9fad2c63e05f577",
+    "/Users/agrudin/dev/my/ariadna/openspec/ROADMAP.md": "5a91589b8e31b739947c938355a8613a49362effbd2adf258617e28281f76689",
+    "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/design.md": "df7af888a386ab827e037959b4cea1f1804471cb349e8995ec8d5cc3c7f9b460",
+    "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "0a85682088f2154811eb5394b9a3d7bb937aae4354bd7ab9c58363f219bd0666",
+    "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/tasks.md": "d01821b5298e6b74a90374e9c78db5e7924477961d7051cd1bb98b2dcf74b239"
+  },
+  "ruff": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "All checks passed!\n"
+  },
+  "schema": "ariadna-e219-document-verification-v1",
+  "scope": "Document/byte/metadata verification only; no scientific helper imports, proof/audit reruns, SPICE or integration.",
+  "sealed_saved_review_sha256": "b2511ef6cd571f48707cb8ecbbe8bb7751e5c0e9a97b7cc5b2cadb1e3bfaffa8",
+  "single_active_change": "refine-physical-trajectory",
+  "status": "PASS",
+  "strict_openspec": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Change 'refine-physical-trajectory' is valid\n"
+  },
+  "verifier_source_sha256": "5dc12c3bfcb52d3e565b13185bc2b8d23bc3323928a8d43f9c7d5cd8a24316fb"
+}

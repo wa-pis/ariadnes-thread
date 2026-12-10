@@ -1,3 +1,12 @@
+Current priority (2026-12-10): [ADR0360](../docs/adr/0360-record-retained-physical-result.md)
+completes E21.9 ONE retained nominal observation:3objectives/9arcs, exact first
+SI+scaled comparability and zero replay differences; independent result audit and
+saved review PASS. Actual return clocks18.780/28.636/13.087s<60/180/60,
+physical11.211407542s<120. Both SI misses decrease, but quality ratio
+5.521885%<25%; improvement/joint progress/closure=false. Claims consumed/keyed
+outcome retained; no retry or next experiment authorized. Original0353 failure
+unchanged, E21.9 response exists separately, M3 incomplete; automation PAUSED.
+
 Current priority (2026-12-09): [ADR0359](../docs/adr/0359-qualify-retained-physical-check.md)
 completes E21.8 artificially: 48 new methods/5 groups PASS, frozen cohort,
 unchanged guard 40.749963208s<60, independent source/draft/Ruff/docs/strict checks.

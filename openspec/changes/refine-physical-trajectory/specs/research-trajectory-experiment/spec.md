@@ -42,6 +42,10 @@ and distinguish nominal response evidence from physical accuracy or mission safe
 - **WHEN** E21.8 is recorded under ADR0359 after its complete new artificial cohort
 - **THEN** the frozen36-file current control cohort preserves30 historical sources plus unchanged16 proposal/six trial scientific cohorts and guards, native admission checks exact raw8/proposal/audit/six-source metadata, coverage is freshly checked once during preparation and later rejoined without queries, external preparation completion is required before native dispatch, E21.9 remains unchecked with zero genuine saved admissions/resources/SPICE/integration or real authority/claim, and artificial evidence establishes no physical accuracy or target/M3/safety completion.
 
+#### Scenario: Retain a complete observation that fails strict progress
+- **WHEN** E21.9 under ADR0360 completes one comparable3row/9arc trial and independent result audit with actual outer exit0, original clocks and exact raw/source/resource/claim/receipt/readback/cleanup joins
+- **THEN** record result-evidence PASS separately from quality ratio0.055218845838880794<0.25, improvement=false, joint_target_progress=false and nominal_closure=false despite both SI miss blocks decreasing; retain the consumed canonical claims and keyed original capsule/proposal outcome without retry or gate changes, preserve original0353 failure, and leave M3 incomplete and automation PAUSED.
+
 ### Requirement: Test one fixed half-chart step without changing the model or gates
 
 E21 SHALL test the usefulness of one deterministic alpha=1/2 chart midpoint of

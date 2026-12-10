@@ -1,0 +1,113 @@
+{
+  "M3_complete": false,
+  "attempted_arcs": 9,
+  "audit_decimal_precision": 60,
+  "automation_status": "PAUSED",
+  "base_revision": "86e68da153e837d0ac734f3c48bb0a30c8367045",
+  "capsule_sha256": "0ca04bf48032efbcc8ab564914060734fdfd36a72cc6037e0531611ae613288e",
+  "completed_arcs": 9,
+  "conda_record_count": 4,
+  "constructor_dispatches": 0,
+  "consumed_episode_claim_sha256": "7c6ee7ded4ac20f738f1f1e6be4796886b49d5c8984f364430ec83efb3974b00",
+  "consumed_result_audit_claim_sha256": "5c0504559ee85fa474e21caf3c33ac9ab632aef2bcde8f45ea7fb2a360d21959",
+  "continuous_safety_verified": false,
+  "date": "2026-12-10",
+  "evidence_capsule": "0360-retained-physical-evidence.zip",
+  "evidence_capsule_sha256": "b0a714ee613a71474ac3b3688c96f6f12bffcf3df0491052bc6ad93df1708025",
+  "evidence_member_count": 105,
+  "exact_first_baseline_SI_and_scaled_matches": true,
+  "first_error": null,
+  "improvement": false,
+  "independent_saved_review_sha256": "b2511ef6cd571f48707cb8ecbbe8bb7751e5c0e9a97b7cc5b2cadb1e3bfaffa8",
+  "integrations_performed": true,
+  "joint_target_progress": false,
+  "limits_s": {
+    "native": 180,
+    "prepare": 60,
+    "result-audit": 60,
+    "shared_physical": 120
+  },
+  "native_authority_consumed": true,
+  "native_authorized": false,
+  "native_authorized_semantics": "No unconsumed authority for another dispatch; the actual one-use E21.9 grant was exercised.",
+  "native_dispatches": 1,
+  "native_objective_calls": 3,
+  "nominal_closure": false,
+  "norms": {
+    "baseline_first": {
+      "position_m": 115634569.63873115,
+      "velocity_m_s": 5013.442148329756
+    },
+    "baseline_last": {
+      "position_m": 115634569.63873115,
+      "velocity_m_s": 5013.442148329756
+    },
+    "candidate": {
+      "position_m": 115633979.7278275,
+      "velocity_m_s": 5013.438826043454
+    }
+  },
+  "optimizer_calls": 0,
+  "original_E21_3_chain_complete": false,
+  "phase_external_inclusive_wall_s": {
+    "native": 28.636,
+    "prepare": 18.78,
+    "result-audit": 13.087
+  },
+  "physical_accuracy_validated": false,
+  "physical_observation_complete": true,
+  "physical_source_count": 44,
+  "policy_decimal": {
+    "actual_reduction_first": "234774.766000922304320760865124419027104123169902294421",
+    "actual_reduction_last": "234774.766000922304320760865124419027104123169902294421",
+    "predicted_reduction": "4251714.472373347935620387156267128494468905266960382354",
+    "quality_margin": "-828153.85209241467958433592394236309651310314683780116750"
+  },
+  "position_improvement_m": 589.910903647542,
+  "position_worsened": false,
+  "post_readback_pin_checks": 408,
+  "preparation_dispatches": 1,
+  "prerequisite_evidence_capsule_sha256": "a13ec3e1681126c1cece372787b99d69efbc9563a65e0a68163f9cd25740d5c0",
+  "process_groups_absent": true,
+  "producer_completion_eligible": false,
+  "proposal_audit_dispatches": 0,
+  "proposal_audit_sha256": "956a7adb9077e68598dabdc47dcf4a08025ee2387a499c04e0386aae8a688aab",
+  "proposal_sha256": "9383ad10a042aac571dd71c535f16a0e25f65e69343829120b4b7f92df407343",
+  "public_or_artificial_test_suites_rerun": false,
+  "public_runtime_tests_ci_dependencies_changed": false,
+  "quality_ratio": 0.055218845838880794,
+  "quality_ratio_required": 0.25,
+  "raw_input_count": 12,
+  "replays": {
+    "first_vs_retained": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    },
+    "last_vs_first": {
+      "mass_difference_kg": 0.0,
+      "position_difference_m": 0.0,
+      "velocity_difference_m_s": 0.0
+    }
+  },
+  "repository_input_count": 2,
+  "resource_count": 15,
+  "result_audit_dispatches": 1,
+  "result_audit_sha256": "b2098ddb19dfdba6326ff340c422f02da15fa2f45504c51cbd0c2c07214f2261",
+  "result_evidence_audited": true,
+  "result_sha256": "92299d6881ba1087202f734c604875f653d480fc96ce83a07295e948c42b4147",
+  "retry_authorized": false,
+  "schema": "ariadna-retained-fixed-physical-outcome-v1",
+  "scope_limit": "One unchanged nominal-model response and independent arithmetic/evidence audit; not independent force-model truth, physical accuracy, target/M3 closure, probability or safety.",
+  "shared_physical_wall_s": 11.211407541995868,
+  "source_count": 36,
+  "spice_used": true,
+  "stage": "E21.9",
+  "status": "completed-observation-strict-progress-failed",
+  "timezone": "Europe/Samara",
+  "timing_scope": "Each original phase begins before actual exec dispatch and ends after its actual finalizer tool return/readback; actual exec/write_stdin transport chunks retained separately from qualified monotonic clocks. Later metadata review/document retention excluded.",
+  "velocity_improvement_m_s": 0.0033222863012269954,
+  "velocity_worsened": false,
+  "verdict_sha256": "f332a173f65b255130ba400eb7b3442aff754349d4d920be9f6766ef3ae88c31",
+  "veto_files": []
+}
