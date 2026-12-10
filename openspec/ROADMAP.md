@@ -11,16 +11,18 @@ independent agreement for an ideal coast does not validate finite burns.
 complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 0.25); terminal miss remains about 115,634 km and 5,013 m/s. E21 is consumed.
 
-## Next coherent work unit
+## Current diagnostic outcome and next work unit
 
-E22 checks all six command sensitivities at two spans and both existing numerical
-profiles. [ADR0362](../docs/adr/0362-qualify-maintained-sensitivity-campaign.md)
-records E22.2 implementation and full cold-process qualification. E22.3 remains
-reserved for one separately authorized campaign and independent saved-data report.
+[ADR0363](../docs/adr/0363-record-sensitivity-audit-refusal.md): E22.3 performed one
+complete 52-evaluation/156-arc collection in the two existing profiles. The sole
+independent audit stopped at historical-match metadata for tighter-profile rows.
+Numerical sensitivity diagnostics remain unverified; E22.3 is incomplete.
+Preserve the full observations and failed receipt. Correct and qualify the
+populated-history audit path before a distinct saved-only check; propagation does
+not need repeating. No repair, repeated audit, model adoption or new candidate
+was performed in this evidence stage. Automation remains PAUSED.
 See [active tasks](changes/refine-physical-trajectory/tasks.md) and
 [recipe](changes/refine-physical-trajectory/design.md#e22-campaign-recipe).
-Manufactured qualification and existing regression tests passed; no E22 real grid,
-new solver or mission command was evaluated. Automation remains PAUSED.
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |

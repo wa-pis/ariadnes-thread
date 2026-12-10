@@ -1,0 +1,75 @@
+{
+  "review_scope": "independent read-only saved evidence, source and process review; no grid regeneration or numerical-audit replay",
+  "identity_checks_passed": true,
+  "authenticated_files": {
+    "current_package_sources": 48,
+    "original_physical_sources": 44,
+    "resources": 15,
+    "conda_records": 4,
+    "repository_inputs": 2
+  },
+  "bindings_checked": [
+    "outer launcher SHA",
+    "closed capsule SHA",
+    "request and native/audit claims",
+    "canonical input identity",
+    "raw artifact and worker/parent receipts",
+    "inner and outer stdout/stderr hashes"
+  ],
+  "saved_native_result": {
+    "exit_code": 0,
+    "status": "complete-comparison-only",
+    "rows": 52,
+    "objective_calls": 52,
+    "attempted_arcs": 156,
+    "completed_arcs": 156,
+    "all_rows_match_stored_plan": true,
+    "first_error": null
+  },
+  "timing_seconds": {
+    "inclusive_preparation": 1.0939347500097938,
+    "physical_collection": 396.8829390829778,
+    "inclusive_native_return": 398.09096633299487,
+    "audit_outer_return": 0.12198654201347381,
+    "total": 398.21495004202006,
+    "all_original_caps_met": true
+  },
+  "independent_audit": {
+    "exit_code": 2,
+    "passed": false,
+    "failure": "E22 audit: frozen plan",
+    "audit_json_present": false,
+    "numerical_diagnostics_verified": false
+  },
+  "mismatch": {
+    "field": "historical_matches",
+    "profile": "tighter",
+    "row_indices": [
+      26,
+      28,
+      31,
+      32,
+      35,
+      40,
+      44,
+      47,
+      51
+    ],
+    "producer_rule": "nominal-history matches only for nominal profile",
+    "auditor_rule": "nominal-history matches for both profiles"
+  },
+  "qualification_gap": {
+    "cold_fixture": "empty historical_nominal",
+    "audit_history_test": "manually assigns matches to both profiles rather than using the producer-generated plan"
+  },
+  "cleanup": {
+    "outer_pids_2951_2952_5164_absent": true,
+    "remaining_campaign_or_worker_processes": false,
+    "late_or_worker_error_markers": false
+  },
+  "warnings": [
+    "TudatPy mass_rate.custom deprecation warning retained in native stderr"
+  ],
+  "scientific_acceptance": false,
+  "e22_3_complete": false
+}

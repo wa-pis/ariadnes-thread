@@ -1,7 +1,7 @@
 # Active research design — E22
 
 [ADR0361](../../../docs/adr/0361-consolidate-research-and-test-sensitivities.md)
-is the current prospective workflow. Historical grants remain consumed; E21
+is the E22 scientific contract. Historical grants remain consumed; E21
 receipts and all prior scientific acceptance rules remain unchanged.
 
 ## E22 campaign recipe
@@ -152,7 +152,25 @@ physical 1200 s starts at collection, with no profile/row resets. Atomic phase
 markers, first-error retention, exact input identity and consistent process-status
 readback prevent accidental recovery promotion. Audit preserves parent failure.
 Full 52/156 artificial cold chains, 125 focused tests, required portable/live
-lanes, Ruff and strict OpenSpec passed. Scientific gates and E22.3 remain open.
+lanes, Ruff and strict OpenSpec passed historically. ADR0363 subsequently exposed
+a populated-history composition gap; these passes do not qualify the faulty
+auditor for another real saved-data check.
+
+## E22.3 retained result and repair boundary
+
+[ADR0363](../../../docs/adr/0363-record-sensitivity-audit-refusal.md) records one
+complete native 52/156 collection, followed by an independent audit refusal at
+`frozen plan`. Nine tighter rows have nominal-history matches assigned by the
+auditor although the producer correctly excludes them. No numerical diagnostic
+was independently accepted. E22.3 stays incomplete and its dispatches are consumed.
+
+The minimal next correction is nominal-only matching in the independent plan,
+a genuine full producer-to-auditor cold test with nonempty history, and correction
+of the standalone test that manually encoded the wrong tighter matches. A later
+saved-only audit must retain the original producer/source identity and failed
+receipt and identify corrected audit code separately. The current evidence commit
+changes no runtime and performs neither a second audit nor new propagation.
+All physical, replay, readback and scientific tolerances remain unchanged.
 
 
 <!-- historical-anchor-index -->

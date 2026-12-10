@@ -1,3 +1,5 @@
+- [0363 — Preserve the sensitivity run and audit refusal](0363-record-sensitivity-audit-refusal.md): native 52/156 complete within caps; independent audit rejects profile-specific history metadata; no retry, E22.3 incomplete.
+
 - [0362 — Qualify the maintained sensitivity campaign](0362-qualify-maintained-sensitivity-campaign.md): E22.2 complete; 125 focused checks, full portable/live lanes and cold-process recovery; E22.3 unexecuted.
 
 - [0361 — Consolidate research and test sensitivities](0361-consolidate-research-and-test-sensitivities.md): compact current plans, cold-process qualification and one all-six E22 campaign; design only, no scientific run.

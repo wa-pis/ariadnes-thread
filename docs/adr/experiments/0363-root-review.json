@@ -1,0 +1,110 @@
+{
+  "schema": "ariadna-e223-saved-transport-review-v1",
+  "scope": "identity, bookkeeping, clocks and static metadata failure localization only; no repeated numerical audit",
+  "raw_sha256": "9b60b7faba507970ae6068332848e830b9411e1dc3620961f9c8f48618a61653",
+  "request_sha256": "a520b15e4885b7bf6a8670bce4953a5de041d41652c357da5a535f17a6e5e600",
+  "source_files_verified": 48,
+  "counts": {
+    "objectives": 52,
+    "attempted_arcs": 156,
+    "completed_arcs": 156
+  },
+  "timing_s": {
+    "input_resolution_s": 0.08642787497956306,
+    "inclusive_preparation_s": 1.0939347500097938,
+    "physical_collection_s": 396.8829390829778,
+    "native_through_outer_readback_s": 398.09096633299487,
+    "audit_through_outer_readback_s": 0.12198654201347381,
+    "campaign_s": 398.21495004202006
+  },
+  "metadata_mismatches": [
+    {
+      "index": 26,
+      "profile": "tighter",
+      "recorded": [],
+      "unscoped_auditor_lookup": [
+        81,
+        94,
+        99,
+        100,
+        103,
+        104,
+        106
+      ]
+    },
+    {
+      "index": 28,
+      "profile": "tighter",
+      "recorded": [],
+      "unscoped_auditor_lookup": [
+        82
+      ]
+    },
+    {
+      "index": 31,
+      "profile": "tighter",
+      "recorded": [],
+      "unscoped_auditor_lookup": [
+        101
+      ]
+    },
+    {
+      "index": 32,
+      "profile": "tighter",
+      "recorded": [],
+      "unscoped_auditor_lookup": [
+        102
+      ]
+    },
+    {
+      "index": 35,
+      "profile": "tighter",
+      "recorded": [],
+      "unscoped_auditor_lookup": [
+        84
+      ]
+    },
+    {
+      "index": 40,
+      "profile": "tighter",
+      "recorded": [],
+      "unscoped_auditor_lookup": [
+        85
+      ]
+    },
+    {
+      "index": 44,
+      "profile": "tighter",
+      "recorded": [],
+      "unscoped_auditor_lookup": [
+        86
+      ]
+    },
+    {
+      "index": 47,
+      "profile": "tighter",
+      "recorded": [],
+      "unscoped_auditor_lookup": [
+        87
+      ]
+    },
+    {
+      "index": 51,
+      "profile": "tighter",
+      "recorded": [],
+      "unscoped_auditor_lookup": [
+        81,
+        94,
+        99,
+        100,
+        103,
+        104,
+        106
+      ]
+    }
+  ],
+  "first_error": "E22: E22 audit: frozen plan",
+  "numerical_audit_passed": false,
+  "scientific_acceptance": false,
+  "native_repeated": false
+}

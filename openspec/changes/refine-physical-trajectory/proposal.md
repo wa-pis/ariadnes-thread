@@ -21,11 +21,14 @@ Deliver a qualified full execution path, a frozen 52-evaluation diagnostic plan,
 and eventually one complete or partial evidence record with independent analysis.
 No optimizer, automatic model adoption, tolerance relaxation, new force model,
 new kernel/stack, public UI, M4–M6, ML or proof of mission feasibility is included.
-[ADR0362](../../../docs/adr/0362-qualify-maintained-sensitivity-campaign.md) records
-E22.2 qualification of the maintained path. This implementation stage does not
-execute the future campaign or re-enable automation.
-Later genuine execution requires explicit campaign authorization after qualification;
-one authorization then covers its defined rows, profiles and audit.
+[ADR0363](../../../docs/adr/0363-record-sensitivity-audit-refusal.md) records one
+complete native E22.3 collection and failed independent audit: nominal-history
+matches were wrongly applied to the tighter profile by the auditor. The saved
+observations remain available; their numerical diagnostics are not yet independently
+verified. Correct/qualify the populated-history audit path before a distinct
+saved-only check, preserving the original failed receipt. No propagation retry,
+new model or scientific threshold change is included; automation stays PAUSED.
+
 
 
 <!-- historical-anchor-index -->

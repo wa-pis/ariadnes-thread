@@ -8,16 +8,19 @@ the original failed E21.3 chain remains incomplete.
 
 - [x] E22.1: consolidate planning/rules and specify one all-six sensitivity campaign, two spans/two existing profiles, actual-offset analysis, full cold-process qualification, recovery and budgets. Verify exact historical snapshots and anchors, unchanged evidence/runtime/gates, independent design review, local links/diff and strict OpenSpec; commit/push. Documentation only; no scientific arithmetic, tests, SPICE or propagation.
 - [x] E22.2: implement the coherent maintained entry, preflight grid, collector and independent offline analysis together, reusing existing scientific kernels and watchdogs. Qualify the exact cold-process path on manufactured full 52-evaluation/156-arc data, analytic/zero/nonlinear/coupled/rounding cases and import/error/timeout/corruption/recovery cases. Verify focused tests, both full portable/live lanes, Ruff, source review and strict OpenSpec; retain results, commit/push. No E22 campaign or unapproved model/solver adoption.
-- [ ] E22.3: after E22.2 qualification and explicit campaign authorization, admit the exact complete grid/resources/runtime, execute one bounded nominal+tighter comparison and independently analyze saved data. Verify actual outputs/counts/shared deadlines/replay/source/mass/cleanup and separate evidence quality from model/mission claims. Retain complete or partial outcome, update status and one result ADR, commit/push; stop on failure or completion. No automatic retry, new grid or optimizer.
+- [ ] E22.3: after E22.2 qualification and explicit campaign authorization, admit the exact complete grid/resources/runtime, execute one bounded nominal+tighter comparison and independently analyze saved data. Verify actual outputs/counts/shared deadlines/replay/source/mass/cleanup and separate evidence quality from model/mission claims. Retain complete or partial outcome, update status and one result ADR, commit/push; stop on failure or completion. No automatic retry, new grid or optimizer. **ADR0363 outcome:** one native dispatch completed 52/156; the sole independent audit failed at frozen-plan historical metadata. The attempt is consumed and this task remains incomplete; preserve raw data and failed receipts, no native retry.
 
 ## E22 handoff and unresolved history
 
-Automation stays PAUSED. [ADR0362](../../../docs/adr/0362-qualify-maintained-sensitivity-campaign.md)
-records complete E22.2 qualification: 125 focused checks, 8400 portable passes
-(42 existing archive skips), 413 live passes, Ruff and strict OpenSpec.
-E22.3 is the next reserved work unit; no genuine campaign has been executed.
-A later model or iterative solver change follows evidence and a concrete acceptance criterion, not another
-arbitrary alpha probe. Current scientific thresholds remain unchanged.
+Automation stays PAUSED. [ADR0363](../../../docs/adr/0363-record-sensitivity-audit-refusal.md)
+records native collection complete and independent numerical audit failed.
+E22.2's historical test passes remain recorded in ADR0362, but its empty-history
+cold fixture and inconsistent standalone history test missed this composition.
+Next repair: align nominal-only historical matches and qualify a full manufactured
+52-row cold chain with nonempty history; a later distinct saved-only audit must
+preserve original source identities and failed claims. No repair or second audit
+was performed in this evidence stage. No new SPICE/integration, model adoption,
+changed tolerance, replay of the consumed campaign or new optimizer is authorized.
 
 The exact previous task ledger is [retained here](tasks.history-through-e21.md).
 All PREVIOUS completed and incomplete statuses remain historical facts. The

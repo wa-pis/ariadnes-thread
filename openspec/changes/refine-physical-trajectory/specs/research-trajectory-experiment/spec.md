@@ -25,6 +25,10 @@ persisted artifact validity from process completion and scientific acceptance.
 - **WHEN** E22.2 is qualified using a manufactured evaluator at full 52-row volume
 - **THEN** the actual entry, dependency bootstrap, subprocess and output paths execute in fresh pinned -I -B children without module preloads, a test-only admission branch or mocked process launch; positive, import-failure, partial, timing and corrupted-output cases have independent expected outcomes.
 
+#### Scenario: Preserve profile-specific historical matches with populated data
+- **WHEN** the full manufactured 52-row cold producer-to-auditor path contains nonempty nominal history with controls shared by both numerical profiles
+- **THEN** all stored and independently reconstructed plan metadata agree exactly, historical matches reference nominal rows only, tighter-profile matches remain empty, the complete audit passes, and deliberate cross-profile match attribution is rejected without claiming numerical verification.
+
 #### Scenario: Audit complete artifacts after a later administrative failure
 - **WHEN** future E22 raw output is complete but a later parent/logging operation fails
 - **THEN** an independently qualified validator may admit only the saved artifact with complete source/context/count/hash/timing evidence to the already scoped audit, retaining the failed process status and consuming zero new native evaluations; missing evidence prevents admission, and historical E21 eligibility is never rewritten.
