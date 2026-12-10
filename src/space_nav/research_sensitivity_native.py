@@ -1,0 +1,435 @@
+"""Lazy E22 data adapter and existing three-arc native evaluator.
+
+Importing this module never loads kernels or queries ephemerides. A real campaign
+must be explicitly admitted by the maintained runner before calling ``prepare``.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import asdict
+import hashlib
+import io
+import json
+import math
+from pathlib import Path, PurePosixPath
+import time
+from types import SimpleNamespace
+from typing import Any
+import zipfile
+
+_ARCS = ("departure-burn", "coast", "arrival-burn")
+_SCALES = (1000.0, 1000.0, 1000.0, 0.01, 0.01, 0.01)
+_MEMBERS = {
+    "proposal": "episode/workbook/proposal.json",
+    "result": "episode/workbook/episode/result.json",
+    "audit": "episode/result-audit.json",
+    "prior": "episode/inputs/prior.json",
+    "nominal": "episode/inputs/nominal.json",
+    "sixteenth": "episode/inputs/sixteenth.json",
+    "preflight": "episode/physical-preflight.json",
+    "staging": "episode/staging.json",
+}
+
+
+def _json(raw: bytes) -> dict[str, Any]:
+    def pairs(items: list[tuple[str, Any]]) -> dict[str, Any]:
+        value: dict[str, Any] = {}
+        for key, item in items:
+            if key in value:
+                raise ValueError(f"duplicate JSON key: {key}")
+            value[key] = item
+        return value
+
+    def reject(item: str) -> None:
+        raise ValueError(f"nonfinite JSON value: {item}")
+
+    value = json.loads(raw, object_pairs_hook=pairs, parse_constant=reject)
+    if type(value) is not dict:
+        raise ValueError("JSON object required")
+    json.dumps(value, allow_nan=False)
+    return value
+
+
+def _sha(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _same(left: Any, right: Any, label: str) -> None:
+    if json.dumps(left, sort_keys=True, allow_nan=False) != json.dumps(
+        right, sort_keys=True, allow_nan=False
+    ):
+        raise ValueError(f"E22 retained {label} differs")
+
+
+def _positive(value: Any, label: str) -> float:
+    if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+        raise ValueError(f"positive finite {label} required")
+    return float(value)
+
+
+def expected_settings() -> dict[str, dict[str, Any]]:
+    """The unchanged ADR0319 nominal and tighter three-arc numerical bundles."""
+    profiles: dict[str, dict[str, Any]] = {}
+    for profile in ("nominal", "tighter"):
+        tighter = profile == "tighter"
+        profiles[profile] = {}
+        for arc in _ARCS:
+            if arc == "coast":
+                steps = (75.0, 1e-5, 21600.0) if tighter else (300.0, 1e-3, 86400.0)
+            else:
+                steps = (0.25, 1e-8, 7.5) if tighter else (1.0, 1e-6, 30.0)
+            profiles[profile][arc] = {
+                "coefficient_set": "rkdp_87" if tighter else "rkf_78",
+                "relative_tolerance": 1e-13 if tighter else 1e-11,
+                "absolute_tolerances_si": (
+                    [1e-5] * 3 + [1e-8] * 3 + [1e-11]
+                    if tighter
+                    else [1e-3] * 3 + [1e-6] * 3 + [1e-9]
+                ),
+                "initial_step_s": steps[0],
+                "minimum_step_s": steps[1],
+                "maximum_step_s": steps[2],
+                "assess_termination_on_minor_steps": False,
+                "minimum_step_handling": "throw_exception_below_minimum",
+                "accept_infinity_step": False,
+                "accept_nan_step": False,
+            }
+    return profiles
+
+
+def load_retained_inputs(
+    capsule_path: Path, expected_sha256: str, repo: Path
+) -> dict[str, Any]:
+    """Authenticate a closed E21.9 capsule and expose fixed E22 data, without SPICE.
+
+    The expected SHA must come from the approved retained outcome. No archive
+    code is imported and no files are extracted. Native calls are separate.
+    """
+    capsule_path, repo = capsule_path.resolve(), repo.resolve()
+    raw = capsule_path.read_bytes()
+    if _sha(raw) != expected_sha256:
+        raise ValueError("E22 retained capsule SHA256 differs")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        names = archive.namelist()
+        if len(set(names)) != len(names) or any(
+            PurePosixPath(n).is_absolute() or ".." in PurePosixPath(n).parts
+            for n in names
+        ):
+            raise ValueError("duplicate or unsafe retained member")
+        manifest = _json(archive.read("evidence-manifest.json"))
+        if manifest.get("schema") != "ariadna-e219-closed-evidence-manifest-v1":
+            raise ValueError("closed E21.9 manifest required")
+        pins = manifest["member_sha256"]
+        if type(pins) is not dict or set(pins) != set(names) - {
+            "evidence-manifest.json"
+        }:
+            raise ValueError("closed retained member inventory differs")
+        for name, pin in pins.items():
+            if _sha(archive.read(name)) != pin:
+                raise ValueError(f"retained member SHA256 differs: {name}")
+        data = {role: _json(archive.read(name)) for role, name in _MEMBERS.items()}
+        member_pins = {role: pins[name] for role, name in _MEMBERS.items()}
+    proposal, result, audit = data["proposal"], data["result"], data["audit"]
+    prior, preflight, staging = data["prior"], data["preflight"], data["staging"]
+    if proposal.get("status") != "ready" or result.get("status") != "completed":
+        raise ValueError("complete retained proposal and physical observation required")
+    if (
+        audit.get("status") != "passed-result-evidence-only"
+        or audit.get("first_error") is not None
+    ):
+        raise ValueError("retained result evidence audit required")
+    _same(result["proposal"], proposal, "embedded proposal")
+    _same(result["model"], proposal["model"], "response model")
+    _same(audit["result_sha256"], member_pins["result"], "audited result pin")
+    _same(audit["proposal_sha256"], member_pins["proposal"], "audited proposal pin")
+    _same(member_pins["proposal"], staging["proposal_sha256"], "proposal pin")
+    _same(
+        member_pins["proposal"], result["proposal_raw_sha256"], "physical proposal pin"
+    )
+    for role in ("prior", "nominal", "sixteenth"):
+        _same(member_pins[role], staging["input_sha256"][role], f"{role} pin")
+    if len(result["trials"]) != 3 or not result["baseline_comparability"]["matches"]:
+        raise ValueError("comparable three-row E21 observation required")
+    if preflight.get("first_error") is not None:
+        raise ValueError("failed retained preflight")
+    _same(
+        preflight["proposal_sha256"], member_pins["proposal"], "preflight proposal pin"
+    )
+    model = proposal["model"]
+    for key, value in model["context"].items():
+        _same(value, prior[key], f"physical context {key}")
+    _same(
+        result["expected_integrator_settings"],
+        expected_settings()["nominal"],
+        "nominal settings",
+    )
+    spacecraft = prior["scenario"]["spacecraft"]
+    initial = _positive(spacecraft["initial_mass_kg"], "initial mass")
+    dry = _positive(spacecraft["dry_mass_kg"], "dry mass")
+    rate = _positive(prior["mass_rate_kg_s"], "mass rate")
+    if dry >= initial:
+        raise ValueError("dry mass must be below initial mass")
+    baseline = result["trials"][0]
+    historical = [
+        (role, index, row)
+        for role in ("prior", "nominal", "sixteenth", "result")
+        for index, row in enumerate(data[role]["trials"])
+    ]
+    if any(
+        row.get("outcome") != "completed" or row.get("profile", "nominal") != "nominal"
+        for _, _, row in historical
+    ):
+        raise ValueError("completed historical nominal controls required")
+    baseline_fields = (
+        "final_state_si",
+        "residual_si",
+        "scaled_residual",
+        "final_mass_kg",
+    )
+    inputs = {
+        "schema": "ariadna-e22-input-v1",
+        "model": {key: model[key] for key in ("x0_hex", "h_hex", "u16_hex", "B_hex")},
+        "maximum_burn_s": (initial - dry) / rate,
+        "flight_time_s": prior["candidate"]["flight_time_s"],
+        "initial_mass_kg": initial,
+        "dry_mass_kg": dry,
+        "mass_rate_kg_s": rate,
+        "target_state_si": [
+            *prior["target_state"]["position_m"],
+            *prior["target_state"]["velocity_m_s"],
+        ],
+        "nominal_baseline": {key: baseline[key] for key in baseline_fields},
+        "historical_nominal": [
+            {
+                "controls_hex": [float(v).hex() for v in row["controls"]],
+                "final_state_si": row["final_state_si"],
+                "final_mass_kg": row["final_mass_kg"],
+                "source_member": _MEMBERS[role],
+                "source_row_index": index,
+            }
+            for role, index, row in historical
+        ],
+        "context": {
+            "origin": "SSB",
+            "orientation": "J2000",
+            "time_scale": "TDB seconds since J2000",
+            "candidate": prior["candidate"],
+            "initial_state": prior["initial_state"],
+            "target_state": prior["target_state"],
+            "environment": prior["environment"],
+        },
+        "settings": expected_settings(),
+        "provenance": {
+            "retained_capsule_sha256": expected_sha256,
+            "member_sha256": member_pins,
+            "historical_controls_are_replays": True,
+        },
+        "native": {
+            "capsule_path": str(capsule_path),
+            "capsule_sha256": expected_sha256,
+            "repository": str(repo),
+            "prior": prior,
+            "preflight": preflight,
+        },
+    }
+    return inputs
+
+
+def _current_file(path: Path, expected: str, deadline_s: float) -> None:
+    if time.monotonic() >= deadline_s:
+        raise TimeoutError("E22 preparation deadline")
+    before = path.stat()
+    actual = _sha(path.read_bytes())
+    after = path.stat()
+    if actual != expected or (
+        before.st_size,
+        before.st_mtime_ns,
+        before.st_ctime_ns,
+    ) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+        raise ValueError(f"E22 pinned file changed: {path}")
+    if time.monotonic() >= deadline_s:
+        raise TimeoutError("E22 preparation deadline")
+
+
+def _dependencies() -> SimpleNamespace:
+    """Import actual physics only after explicit native admission and byte checks."""
+    from space_nav import ephemeris, trajectory
+    from space_nav.cli import _runtime_manifest
+    from space_nav.coast_diagnostic import _load_reference
+    from space_nav.explorer import SCIENCE_LOCK
+    from space_nav.models import ImpulsiveTransferCandidate, TrajectoryBoundaryState
+    from space_nav.research import _ResearchBudget
+    from space_nav.research_propagation import _compose_research_run
+    from space_nav.scenario import load_scenario
+
+    return SimpleNamespace(
+        ephemeris=ephemeris,
+        physical=trajectory,
+        runtime=_runtime_manifest,
+        reference=_load_reference,
+        lock=SCIENCE_LOCK,
+        candidate=ImpulsiveTransferCandidate,
+        boundary=TrajectoryBoundaryState,
+        budget=_ResearchBudget,
+        compose=_compose_research_run,
+        scenario=load_scenario,
+    )
+
+
+def _inventory(env: Any) -> dict[str, Any]:
+    return {
+        "model_id": env.model_id,
+        "origin": env.origin,
+        "orientation": env.orientation,
+        "initial_epoch_tdb_s": env.initial_epoch_tdb_s,
+        "final_epoch_tdb_s": env.final_epoch_tdb_s,
+        "harmonic_fields": [asdict(v) for v in env.harmonic_fields],
+        "gravity": [asdict(v) for v in env.gravity_acceleration_inventory],
+        "solar_radiation_pressure": asdict(env.solar_radiation_pressure),
+        "relativity": asdict(env.relativity),
+        "collision_resource": asdict(env.collision_resource),
+    }
+
+
+def prepare(
+    inputs: dict[str, Any], deadline_s: float
+) -> Callable[[dict[str, Any], float], None]:
+    """Admit the exact retained data/resources and return the shared native evaluator.
+
+    The runner supplies its original preparation deadline. Each evaluation gets
+    the original shared collection deadline, never a new per-row time allowance.
+    """
+    _positive(deadline_s, "deadline")
+    if time.monotonic() >= deadline_s:
+        raise TimeoutError("E22 preparation deadline")
+    native = inputs["native"]
+    repo = Path(native["repository"])
+    retained = load_retained_inputs(
+        Path(native["capsule_path"]), native["capsule_sha256"], repo
+    )
+    _same(inputs, retained, "input bundle")
+    prior, preflight = native["prior"], native["preflight"]
+    sources = prior["source_sha256"]
+    if (
+        len(sources) != 44
+        or len(preflight["resource_sha256"]) != 15
+        or len(preflight["conda_record_sha256"]) != 4
+    ):
+        raise ValueError(
+            "E22 requires original 44 sources, 15 resources and 4 Conda records"
+        )
+    files: list[tuple[Path, str]] = []
+    for name, pin in sources.items():
+        if Path(name).name != name or not name.endswith(".py"):
+            raise ValueError("invalid physical source name")
+        files.append((repo / "src/space_nav" / name, pin))
+    scenario_path = repo / "examples/m3_feasible_mission.toml"
+    reference_path = repo / "docs/adr/experiments/0079-research-reference.json"
+    files.extend(
+        (
+            (scenario_path, prior["scenario_sha256"]),
+            (reference_path, prior["reference_sha256"]),
+        )
+    )
+    for group in ("resource_sha256", "conda_record_sha256"):
+        for path, pin in preflight[group].items():
+            files.append((Path(path), pin))
+    for path, pin in files:
+        _current_file(path, pin, deadline_s)
+    api = _dependencies()
+    scenario = api.scenario(scenario_path)
+    _same(scenario.to_dict(), prior["scenario"], "normalized scenario")
+    reference = api.reference(reference_path, scenario)
+    _same(
+        reference["provenance"]["environment"],
+        prior["environment"],
+        "reference environment",
+    )
+    candidate_raw = dict(prior["candidate"])
+    for field in ("departure_v_infinity_m_s", "arrival_v_infinity_m_s"):
+        candidate_raw[field] = tuple(candidate_raw[field])
+    candidate = api.candidate(**candidate_raw)
+    boundaries = []
+    for field in ("initial_state", "target_state"):
+        raw = dict(prior[field])
+        for key in ("position_m", "velocity_m_s"):
+            raw[key] = tuple(raw[key])
+        boundaries.append(api.boundary(**raw))
+    initial, target = boundaries
+    with api.lock:
+        api.ephemeris._ensure_standard_kernels()
+        api.physical._validate_direct_spice_coverage(
+            candidate.candidate_id,
+            candidate.departure_epoch_tdb_s,
+            candidate.arrival_epoch_tdb_s,
+        )
+        runtime = api.runtime(scenario.limits.random_seed)
+        for key in ("spice", "versions"):
+            _same(runtime[key], prior["runtime"][key], f"runtime {key}")
+    if time.monotonic() >= deadline_s:
+        raise TimeoutError("E22 preparation deadline after coverage")
+
+    def evaluate(row: dict[str, Any], collection_deadline_s: float) -> None:
+        if row["profile"] not in ("nominal", "tighter"):
+            raise ValueError("unknown E22 profile")
+        remaining = collection_deadline_s - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("E22 shared collection deadline")
+        budget = api.budget(candidate.candidate_id, remaining)
+        # _ResearchBudget construction reads the clock again; bind the original
+        # absolute deadline so that constructor overhead cannot extend the budget.
+        budget.deadline_monotonic_s = collection_deadline_s
+        try:
+            with api.lock:
+                budget.check()
+                env = api.physical._build_physical_environment(
+                    candidate, scenario.spacecraft, budget=budget
+                )
+                _same(_inventory(env), prior["environment"], "physical environment")
+                controls = tuple(float.fromhex(word) for word in row["controls_hex"])
+                result = api.compose(
+                    budget,
+                    scenario,
+                    env,
+                    initial,
+                    target,
+                    controls,
+                    tighter=row["profile"] == "tighter",
+                    register_control=True,
+                )
+                if result.profile != row["profile"]:
+                    raise ValueError("E22 result profile differs")
+                row.update(
+                    outcome=result.outcome,
+                    settings=json.loads(result.integrator_settings_json),
+                )
+                _same(
+                    row["settings"],
+                    inputs["settings"][row["profile"]],
+                    "integrator settings",
+                )
+                if result.outcome != "completed":
+                    raise RuntimeError(result.reason)
+                end = result.boundaries[-1]
+                final = [*end.position_m, *end.velocity_m_s]
+                residual = [a - b for a, b in zip(final, inputs["target_state_si"])]
+                row.update(
+                    final_state_si=final,
+                    final_mass_kg=result.boundary_masses_kg[-1],
+                    residual_si=residual,
+                    scaled_residual=[v / s for v, s in zip(residual, _SCALES)],
+                    boundary_masses_kg=list(result.boundary_masses_kg),
+                )
+                budget.check()
+                if row["index"] == 51:
+                    for path, pin in files:
+                        _current_file(path, pin, collection_deadline_s)
+        finally:
+            row.update(
+                control_attempts=budget.control_attempts,
+                attempted_arcs=budget.native_arc_propagations,
+                completed_arcs=budget.completed_arcs,
+            )
+
+    return evaluate

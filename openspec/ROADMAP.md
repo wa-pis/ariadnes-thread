@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-10. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-11. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -14,12 +14,13 @@ complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 ## Next coherent work unit
 
 E22 checks all six command sensitivities at two spans and both existing numerical
-profiles. Implement and qualify one complete cold-process path; then execute one
-separately authorized bounded campaign and report the scientific result together.
+profiles. [ADR0362](../docs/adr/0362-qualify-maintained-sensitivity-campaign.md)
+records E22.2 implementation and full cold-process qualification. E22.3 remains
+reserved for one separately authorized campaign and independent saved-data report.
 See [active tasks](changes/refine-physical-trajectory/tasks.md) and
 [recipe](changes/refine-physical-trajectory/design.md#e22-campaign-recipe).
-Current commit changes planning/rules only. No campaign, solver or new commands
-have been evaluated. Automation remains PAUSED.
+Manufactured qualification and existing regression tests passed; no E22 real grid,
+new solver or mission command was evaluated. Automation remains PAUSED.
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |

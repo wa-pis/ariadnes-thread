@@ -21,7 +21,9 @@ Deliver a qualified full execution path, a frozen 52-evaluation diagnostic plan,
 and eventually one complete or partial evidence record with independent analysis.
 No optimizer, automatic model adoption, tolerance relaxation, new force model,
 new kernel/stack, public UI, M4–M6, ML or proof of mission feasibility is included.
-This planning stage does not execute the future campaign or re-enable automation.
+[ADR0362](../../../docs/adr/0362-qualify-maintained-sensitivity-campaign.md) records
+E22.2 qualification of the maintained path. This implementation stage does not
+execute the future campaign or re-enable automation.
 Later genuine execution requires explicit campaign authorization after qualification;
 one authorization then covers its defined rows, profiles and audit.
 

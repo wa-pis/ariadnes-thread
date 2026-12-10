@@ -1,3 +1,5 @@
+- [0362 — Qualify the maintained sensitivity campaign](0362-qualify-maintained-sensitivity-campaign.md): E22.2 complete; 125 focused checks, full portable/live lanes and cold-process recovery; E22.3 unexecuted.
+
 - [0361 — Consolidate research and test sensitivities](0361-consolidate-research-and-test-sensitivities.md): compact current plans, cold-process qualification and one all-six E22 campaign; design only, no scientific run.
 
 - [0360 — Record retained physical result](0360-record-retained-physical-result.md): E21.9 one3row/9arc observation + independent audit PASS;5.521885% prediction ratio<25%, strict progress/closure false; no retry, M3 incomplete.

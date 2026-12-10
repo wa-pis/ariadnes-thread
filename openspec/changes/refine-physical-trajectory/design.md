@@ -135,6 +135,26 @@ limitations, actual cost and suggested next decision. Keep source/receipt tests
 separate from predictive usefulness, terminal closure and physical accuracy.
 
 
+## E22 qualified implementation
+
+[ADR0362](../../../docs/adr/0362-qualify-maintained-sensitivity-campaign.md) records
+E22.2 qualification. Maintained modules separate the pure grid/collector, native
+data adapter, independent offline analyzer and private process entry.
+`python -I -B -m space_nav.research_sensitivity_cli` provides `run`, `audit` and
+`prepare-retained`; `--evaluator PATH` substitutes only the evaluator/data seam.
+Native preparation and execution require `--authorize-native` plus the separately
+reserved E22.3 instruction. No real bundle or grid was assembled in E22.2.
+
+The original 44 physical source files, including the historical watchdog, remain
+unchanged. The new entry adapts that process-group cleanup pattern for phase
+changes and closed pipes. Native 1320 s starts at the original campaign start;
+physical 1200 s starts at collection, with no profile/row resets. Atomic phase
+markers, first-error retention, exact input identity and consistent process-status
+readback prevent accidental recovery promotion. Audit preserves parent failure.
+Full 52/156 artificial cold chains, 125 focused tests, required portable/live
+lanes, Ruff and strict OpenSpec passed. Scientific gates and E22.3 remain open.
+
+
 <!-- historical-anchor-index -->
 
 Historical section links below preserve existing bookmarks. They describe prior

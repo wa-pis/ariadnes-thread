@@ -1,0 +1,98 @@
+{
+  "schema": "ariadna-e22-qualification-v1",
+  "date": "2026-12-11",
+  "stage": "E22.2",
+  "base_revision": "2304787f063b98388622c6223c6ee2b257735698",
+  "source_and_test_sha256": {
+    "src/space_nav/research_sensitivity.py": "f4069e54d737217a40bb2ce92287e68f95739cdf4c6e67446d6c283fab0e944d",
+    "src/space_nav/research_sensitivity_audit.py": "84dd0a9bd1a4ce3381c7165b5a05ef6804c9ddd70430e1a1d6f52d4dd4c5ffc8",
+    "src/space_nav/research_sensitivity_cli.py": "9936cefd7b4dc51033c473e2c005afbf53c4060a72d2ad7dc8a86e4f9c1131ce",
+    "src/space_nav/research_sensitivity_native.py": "5aa3b72b2247a1effc70751e43836e2a88ff1ccc23bf713895afbd1ca0257dad",
+    "tests/fixtures/e22_evaluator.py": "7273ebd03a13aaec462569287496782ef06b39b10be17343393fcc5d6deb4d04",
+    "tests/test_research_sensitivity.py": "90000d3233d8be6774c7b4db523aac2ec1bb787cd0a06cb3fa72c54fdc64641f",
+    "tests/test_research_sensitivity_audit.py": "6499891d49c48dc84d3f8ca2850f5167f3786dd438089d9ce9f6fd5bbf7daf8f",
+    "tests/test_research_sensitivity_cli.py": "bbb268e02940d8551b40e386a8303161facc56c744d32009e1f2689859bbb1f1",
+    "tests/test_research_sensitivity_native.py": "b3ebb171a776bf503281c58a6a8496759b3f5ad18f0b60b4891965347523ed12",
+    "tests/test_research_sensitivity_watchdog.py": "1ccec51fd8771481619f2bf30b07265615850f8d3ade2bb4d9e10455f5deff4b"
+  },
+  "protected_sha256": {
+    "moon_to_mars.py": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+    "src/space_nav/_owner_endpoint_run.py": "ba41c64e880b369ffc83844a3185fce40f2020d4a55e671b768cfd32f96988d4",
+    "openspec/ROADMAP.history-through-e21.md": "5a91589b8e31b739947c938355a8613a49362effbd2adf258617e28281f76689",
+    "openspec/changes/refine-physical-trajectory/proposal.history-through-e21.md": "7029de36f4090fa405c02d44d5ee07a707952165871d542373c281c13989341c",
+    "openspec/changes/refine-physical-trajectory/design.history-through-e21.md": "df7af888a386ab827e037959b4cea1f1804471cb349e8995ec8d5cc3c7f9b460",
+    "openspec/changes/refine-physical-trajectory/tasks.history-through-e21.md": "d01821b5298e6b74a90374e9c78db5e7924477961d7051cd1bb98b2dcf74b239"
+  },
+  "scope": {
+    "e22_campaign_executed": false,
+    "e22_real_input_prepared": false,
+    "existing_live_regressions_executed": true,
+    "scientific_acceptance": false,
+    "model_adopted": false,
+    "automation": "PAUSED"
+  },
+  "checks": {
+    "targeted": {
+      "command": "python -m pytest -q -ra --offline tests/test_research_sensitivity{,_audit,_cli,_native,_watchdog}.py (five explicit paths)",
+      "passed": 125,
+      "exit_code": 0
+    },
+    "ruff": {
+      "command": "ruff check src tests",
+      "exit_code": 0
+    },
+    "portable": {
+      "command": "python -m pytest -q -ra --offline",
+      "passed": 8400,
+      "skipped": 42,
+      "deselected": 413,
+      "seconds": 246.46,
+      "exit_code": 0,
+      "skip_scope": "existing opt-in exact historical environment checks; no marker changes"
+    },
+    "live": {
+      "command": "python -m pytest -q -ra -m live",
+      "passed": 413,
+      "exit_code": 0,
+      "summary": "413 passed, 8442 deselected in 626.95s (0:10:26)"
+    },
+    "openspec": {
+      "command": "openspec validate refine-physical-trajectory --strict",
+      "exit_code": 0
+    }
+  },
+  "review_repairs": [
+    "Preserve original 44 physical sources by leaving historical watcher unchanged.",
+    "Enforce original physical/native/total clocks; atomically publish phase markers.",
+    "Retain first error when parent finalization also fails.",
+    "Include all retained nominal history and qualify actual pure dataclass/inventory seams.",
+    "Reject inconsistent process status and signed-zero input identity during recovery."
+  ],
+  "interrupted_checks": [
+    {
+      "scope": "first full regression attempt",
+      "exit_code": 143,
+      "reason": "Stopped before checkout mutation after final review found receipt-classification gap; not counted as pass."
+    },
+    {
+      "scope": "first live lane following successful portable lane",
+      "exit_code": null,
+      "reason": "No terminal summary; no process remained at handoff. Only incomplete live lane rerun on identical frozen source."
+    }
+  ],
+  "log_sha256": {
+    "0362-targeted-tests.log": "84e9054444d083aaf92d046b08d6cf4e66b25e3d3ac0ab19545238e6c44b5df2",
+    "0362-required-tests.log": "73b81c5010922abf1427f469becc24b1b8db3422851c4286874048f574860597",
+    "0362-live-tests.log": "c6d77a0c061edf1bdd17cb8913728ca67f966d9ddb3d7c16a527b6e029591d96",
+    "0362-interrupted-tests.log": "e52dbadf83c1740abf12cd47daed18ed3e99a5db3b405cd0da75960a11d97ea9",
+    "0362-openspec.log": "e100704efd79d707c2c8e21e8f643cd71afcf906342dc7ad0830859d153b0cf0"
+  },
+  "documentation_checks": {
+    "local_file_links_checked": 838,
+    "historical_unresolved_tasks_preserved": 37,
+    "current_state_lines": 35,
+    "protected_files_match_base": true,
+    "qualified_runtime_and_test_bytes_unchanged": true,
+    "tracked_original_runtime_unchanged": true
+  }
+}
