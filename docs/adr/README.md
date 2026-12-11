@@ -1,3 +1,5 @@
+- [0368 — Qualify distinct derived sensitivity evidence](0368-qualify-derived-sensitivity-evidence.md) — E22.7 artificial cold pair, strict dual-failure provenance and 60/60/150 s watchdogs;208 targeted/8483 portable/413 live pass, no E22.8.
+
 - [0367 — Derive a new report from the retained sensitivity observations](0367-design-derived-sensitivity-report.md) — design only: separate corrected report, both failed audits preserved, independent verification and 60/60/150 s caps; no launch.
 
 - [0366 — Round diagnostic contrasts only at their output boundary](0366-round-diagnostic-contrasts-once.md) — artificial cancellation reproduction and rational producer diagnostics, unchanged auditor/tolerances; no real-data retry.

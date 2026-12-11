@@ -413,6 +413,14 @@ def main(argv: list[str] | None = None) -> int:
     archive_parser.add_argument("output", type=Path)
     archive_worker = commands.add_parser("_archive-audit-worker")
     archive_worker.add_argument("output", type=Path)
+    derived_parser = commands.add_parser("derive-archive")
+    derived_parser.add_argument("capsule", type=Path)
+    derived_parser.add_argument("sha256")
+    derived_parser.add_argument("failed_capsule", type=Path)
+    derived_parser.add_argument("failed_sha256")
+    derived_parser.add_argument("output", type=Path)
+    derived_audit = commands.add_parser("audit-derived")
+    derived_audit.add_argument("output", type=Path)
     prepare_parser = commands.add_parser("prepare-retained")
     prepare_parser.add_argument("capsule", type=Path)
     prepare_parser.add_argument("sha256")
@@ -426,6 +434,13 @@ def main(argv: list[str] | None = None) -> int:
     worker_audit.add_argument("deadline", type=float)
     args = parser.parse_args(argv)
     try:
+        if args.command == "derive-archive":
+            from .research_sensitivity_derived import derive_worker
+            return derive_worker(args.capsule, args.sha256, args.failed_capsule,
+                                 args.failed_sha256, args.output)
+        if args.command == "audit-derived":
+            from .research_sensitivity_derived import audit_worker
+            return audit_worker(args.output)
         if args.command == "_worker":
             return _worker(args.output)
         if args.command == "_audit-worker":

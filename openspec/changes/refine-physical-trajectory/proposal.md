@@ -29,8 +29,9 @@ was checked only on artificial data. The next design,
 [ADR0367](../../../docs/adr/0367-design-derived-sensitivity-report.md), specifies a
 separate corrected report and independent check directly against the retained
 observations. Preserve original raw/diagnostics and failures; no native retry,
-scientific gate change or implicit real execution. Design is complete; subsequent
-implementation/qualification and one real-data episode remain separate tasks.
+scientific gate change or implicit real execution. Design and artificial implementation qualification are complete in
+[ADR0368](../../../docs/adr/0368-qualify-derived-sensitivity-evidence.md); the single
+real-data episode remains separately reserved.
 Automation stays PAUSED.
 
 

@@ -1,0 +1,190 @@
+{
+  "artificial_witness": {
+    "artificial_only": true,
+    "changed_leaves": [
+      {
+        "classification": "classification-change",
+        "derived": "zero-reference-norm",
+        "original": null,
+        "path": [
+          "columns",
+          0,
+          "relative_to_B_velocity",
+          "reason"
+        ],
+        "unit": "1"
+      },
+      {
+        "classification": "classification-change",
+        "derived": null,
+        "original": 0.0,
+        "path": [
+          "columns",
+          0,
+          "relative_to_B_velocity",
+          "value"
+        ],
+        "unit": "1"
+      },
+      {
+        "absolute_difference": 1.0,
+        "classification": "numeric-change",
+        "derived": -4.500534328144565,
+        "original": -3.500534328144565,
+        "path": [
+          "span_contrasts",
+          0,
+          "delta_si",
+          0
+        ],
+        "unit": "m/rad",
+        "within_display_tolerance": false
+      }
+    ],
+    "cold_pair_completed": true,
+    "evidence_sha256": "a5f35d65b70c8a8523f57087c9707f40ed77b0b2a7c43c403f2ab40564a7f561",
+    "new_native_calls": 0,
+    "new_spice_queries": 0,
+    "phase_seconds": {
+      "audit": 0.0674681660002534,
+      "derive": 0.06713491700065788,
+      "episode": 0.1406901669997751
+    },
+    "qualified_derived_source_sha256": "cbe7161ae1a4a634babe404c9238eda55a2742f5debbfd81f3af9116e7d157a4",
+    "real_data_read": false,
+    "schema": "ariadna-e227-artificial-witness-v1"
+  },
+  "base_revision": "39806ae700f76fe68fdc6f007a1b8e582362ccfa",
+  "checks": {
+    "live": {
+      "deselected": 8525,
+      "passed": 413,
+      "seconds": 620.2
+    },
+    "portable": {
+      "deselected": 413,
+      "passed": 8483,
+      "seconds": 247.79,
+      "skipped": 42
+    },
+    "required": {
+      "checkout_unchanged": true,
+      "command": [
+        "make",
+        "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+        "check"
+      ],
+      "exit_code": 0,
+      "seconds": 873.6089936659992
+    },
+    "ruff": "passed",
+    "strict_openspec": "passed",
+    "targeted": {
+      "checkout_unchanged": true,
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "--offline",
+        "tests/test_research_sensitivity.py",
+        "tests/test_research_sensitivity_archive.py",
+        "tests/test_research_sensitivity_audit.py",
+        "tests/test_research_sensitivity_cli.py",
+        "tests/test_research_sensitivity_derived.py",
+        "tests/test_research_sensitivity_lineage.py",
+        "tests/test_research_sensitivity_native.py",
+        "tests/test_research_sensitivity_watchdog.py"
+      ],
+      "exit_code": 0,
+      "seconds": 14.477197166001133
+    },
+    "targeted_count": 208,
+    "targeted_seconds": 14.22
+  },
+  "date": "2026-12-12",
+  "frozen_checkout_snapshot_sha256": "36869067f911a2bbaeff8153d5682f61f61a87221c1bad50f7f8833f5d3e1a57",
+  "interrupted_before_final_receipt_fix": {
+    "assertion_failures": 0,
+    "checks": {
+      "required": {
+        "checkout_unchanged": true,
+        "command": [
+          "make",
+          "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "check"
+        ],
+        "exit_code": 2,
+        "seconds": 167.19706525000038
+      },
+      "targeted": {
+        "checkout_unchanged": true,
+        "command": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-ra",
+          "--offline",
+          "tests/test_research_sensitivity.py",
+          "tests/test_research_sensitivity_archive.py",
+          "tests/test_research_sensitivity_audit.py",
+          "tests/test_research_sensitivity_cli.py",
+          "tests/test_research_sensitivity_derived.py",
+          "tests/test_research_sensitivity_lineage.py",
+          "tests/test_research_sensitivity_native.py",
+          "tests/test_research_sensitivity_watchdog.py"
+        ],
+        "exit_code": 0,
+        "seconds": 13.381379250000464
+      }
+    },
+    "live_executed": false,
+    "portable_passed": 4757,
+    "portable_skipped": 14,
+    "reason": "deliberate clean interrupt before source edits after strict receipt admission review"
+  },
+  "log_sha256": {
+    "0368-interrupted-required-tests.log": "bb167249fb00c3fd433bf4a6ba6e3acb610a3721c2698efcd087725e2b4b00c8",
+    "0368-required-tests.log": "fec309e4d44300cebbecdd12f45edaeebe8093700ff0a310bb4a4db1d0fb637e",
+    "0368-targeted-tests.log": "3c24531488e67aaf60cbe8905c65cdb6a08852c5e8dae9868acb2f42556e8e47"
+  },
+  "measured_revision": "base plus exact source/test identities",
+  "protected": {
+    "both_failed_capsules_unchanged": true,
+    "historical_unresolved_entries_preserved": 37,
+    "history_snapshots_unchanged": true,
+    "legacy_and_math_native_sources_unchanged": true,
+    "qualified_code_still_matches": true
+  },
+  "schema": "ariadna-e227-derived-report-qualification-v1",
+  "scope": {
+    "automation": "PAUSED",
+    "e228_executed": false,
+    "existing_live_regressions_executed": true,
+    "model_adopted": false,
+    "new_e22_native_calls": 0,
+    "new_e22_spice_queries": 0,
+    "real_e22_numeric_admission_or_report": false,
+    "tolerances_changed": false
+  },
+  "source_and_test_sha256": {
+    "src/space_nav/research_sensitivity.py": "af8cc12cf3ae86abc757d72f30c6381edd5c3f4f046745a864e8a2b9a9fa402b",
+    "src/space_nav/research_sensitivity_archive.py": "a1d74386fcfb9733c3a11e35e72e51d620f7aca8bb471647f2ebc535937a7968",
+    "src/space_nav/research_sensitivity_audit.py": "1b8218c6e0ec95f5fa38cf49584a95cfd2cf175d4aa203c4276cc70bfa4e968d",
+    "src/space_nav/research_sensitivity_cli.py": "505827b12d220fde6f053feb2afc13c563bd4c7bd8569579f683084c48d2a7bb",
+    "src/space_nav/research_sensitivity_derived.py": "cbe7161ae1a4a634babe404c9238eda55a2742f5debbfd81f3af9116e7d157a4",
+    "src/space_nav/research_sensitivity_lineage.py": "6131c711bf17619de7e623399833f5081f9bbf76178124b31018bada958a1f54",
+    "src/space_nav/research_sensitivity_native.py": "5aa3b72b2247a1effc70751e43836e2a88ff1ccc23bf713895afbd1ca0257dad",
+    "tests/fixtures/e22_evaluator.py": "99db32c570fde27424587a1fa3e5479f0052829f8cde56ff30b517ae70b0e546",
+    "tests/test_research_sensitivity.py": "90000d3233d8be6774c7b4db523aac2ec1bb787cd0a06cb3fa72c54fdc64641f",
+    "tests/test_research_sensitivity_archive.py": "0544f865f90d25106270509f52a08418286e5cfa870c8bc2d0c7eff43cedc914",
+    "tests/test_research_sensitivity_audit.py": "80072c1ccdf7a47a27fe9176e998d2e0bf67d54ce6ee9f0bfa7bbd4a8e00e816",
+    "tests/test_research_sensitivity_cli.py": "f446566b5c0cc9ebb247e2ea1951750c6627c45ca58dc0ca7eb0a7df43a63883",
+    "tests/test_research_sensitivity_derived.py": "9f3bbfca32fed2758f18b025d66930ed6c1d9b540aefe003a2862654ab64ba2c",
+    "tests/test_research_sensitivity_lineage.py": "4045f1beb4059cc44a5135d9aa7701461b844d1e533fe95994f08641131d7604",
+    "tests/test_research_sensitivity_native.py": "b3ebb171a776bf503281c58a6a8496759b3f5ad18f0b60b4891965347523ed12",
+    "tests/test_research_sensitivity_watchdog.py": "1ccec51fd8771481619f2bf30b07265615850f8d3ade2bb4d9e10455f5deff4b"
+  }
+}

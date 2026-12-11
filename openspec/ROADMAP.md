@@ -17,8 +17,9 @@ complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 identified corrected report from the fixed original52 observations, retaining
 original diagnostics and both failed audits. Independent audit reconstructs the
 original observations and checks only new derived diagnostics; caps60/60/150 s.
-Design complete; implementation/artificial cold qualification and real execution
-are separate reserved tasks. No new report, numeric audit or propagation ran.
+[ADR0368](../docs/adr/0368-qualify-derived-sensitivity-evidence.md): implementation
+and artificial cold qualification complete (208 targeted/8483 portable/413 live).
+E22.8 remains separately reserved; no real report or numerical real audit ran.
 [ADR0366](../docs/adr/0366-round-diagnostic-contrasts-once.md) qualifies artificial
 arithmetic only. E22 numerical verification/M3 remain open; automation stays PAUSED.
 See [active tasks](changes/refine-physical-trajectory/tasks.md) and

@@ -1,0 +1,25 @@
+{
+  "closed_findings": [
+    "before-read hard watchdog",
+    "hard phase readback watchdog",
+    "consumed pre-start phase replay",
+    "boolean exit-code admission",
+    "fixed derive clock joins and audit causality"
+  ],
+  "date": "2026-12-12",
+  "limitations": [
+    "POSIX main-thread private caller without existing timer",
+    "generic inventory traversal/unit helper shared; mathematical analyzer unchanged and independent"
+  ],
+  "reviewed_source_and_test_sha256": {
+    "src/space_nav/research_sensitivity_cli.py": "505827b12d220fde6f053feb2afc13c563bd4c7bd8569579f683084c48d2a7bb",
+    "src/space_nav/research_sensitivity_derived.py": "cbe7161ae1a4a634babe404c9238eda55a2742f5debbfd81f3af9116e7d157a4",
+    "src/space_nav/research_sensitivity_lineage.py": "6131c711bf17619de7e623399833f5081f9bbf76178124b31018bada958a1f54",
+    "tests/test_research_sensitivity_derived.py": "9f3bbfca32fed2758f18b025d66930ed6c1d9b540aefe003a2862654ab64ba2c",
+    "tests/test_research_sensitivity_lineage.py": "4045f1beb4059cc44a5135d9aa7701461b844d1e533fe95994f08641131d7604"
+  },
+  "reviewer": "separate read-only collaboration agent",
+  "reviewer_real_data_or_native_calls": 0,
+  "schema": "ariadna-e227-independent-review-v1",
+  "status": "passed-no-blocking-findings"
+}

@@ -222,9 +222,10 @@ future real-data readback requires a separate decision. Automation paused here.
 
 ## E22 derived report contract
 
-[ADR0367](../../../docs/adr/0367-design-derived-sensitivity-report.md) is design
-only. Authenticate the fixed ADR0363 original capsule/raw and ADR0365 second-failure
-capsule, exact closed inventories, original/failed claims/receipts/logs/sources and
+[ADR0367](../../../docs/adr/0367-design-derived-sensitivity-report.md) defines the
+contract; [ADR0368](../../../docs/adr/0368-qualify-derived-sensitivity-evidence.md)
+qualifies its implementation only on artificial data. Authenticate the fixed ADR0363
+original capsule/raw and ADR0365 second-failure capsule, exact closed inventories, original/failed claims/receipts/logs/sources and
 cross-capsule request joins. Original source identities and current qualified
 producer/checker identities are separate; archived code is never executed.
 
@@ -255,8 +256,14 @@ calls. Existing observations justify provisional caps only; demonstrate full-vol
 artificial cold-chain readiness first. Audit requires derivation exit0, complete
 on-time report/receipts, unchanged sources and no late veto. Partial/failing/late
 artifacts stay failed, with first error and no retry, clock reset or new-namespace
-escape. No recovery feature is included. This design runs no tests/derivation/real
-numeric audit; implementation/qualification and real execution remain reserved.
+escape. No recovery feature is included. The qualified private outer caller is
+`research_sensitivity_derived.run_episode(grant_path, grant_sha256, output)`;
+its canonical JSON grant pins both capsule paths/hashes, current sources and the
+single output. It requires the POSIX main thread without a pre-existing real
+timer and restores the handler. Per-phase timer clipping also covers blocking
+readback/fsync; receipt exit types, original clock formulas and audit causal order
+are checked independently. The full artificial cold pair and required regression
+lanes passed; E22.8 and numerical real-data admission/derivation/audit remain reserved.
 
 <!-- historical-anchor-index -->
 
