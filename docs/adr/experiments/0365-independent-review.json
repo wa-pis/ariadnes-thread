@@ -1,0 +1,22 @@
+{
+  "scope": "independent read-only provenance and static-source review; no numerical replay",
+  "capsule_members_checked": 87,
+  "original_sources_checked": 48,
+  "current_sources_checked": 49,
+  "original_capsule_unchanged": true,
+  "current_sources_match_qualified_commit": "9e3c8a66144dfcb49099e77261dc0168779bdd11",
+  "rows": 52,
+  "attempted_arcs": 156,
+  "completed_arcs": 156,
+  "dispatches": 1,
+  "new_native_calls": 0,
+  "new_spice_queries": 0,
+  "audit_exit_code": 2,
+  "audit_passed": false,
+  "audit_report_present": false,
+  "outer_seconds": 0.13212974999987637,
+  "completion_sha256": "80023ef164d772eed6ddb4bdd1520e2f2eb5bc749b8332e8793a03048fff00ca",
+  "stderr_sha256": "7f2a093c1bfa16015dd707a78abaf8333794b6632c672c81a77108a0053edd0d",
+  "confirmed_source_difference": "producer subtracts rounded central secants; auditor subtracts exact rational centers before final rounding",
+  "unverified_hypothesis": "cancellation/rounding explains observed mismatch; magnitude not measured"
+}

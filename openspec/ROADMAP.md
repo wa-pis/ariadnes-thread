@@ -13,13 +13,13 @@ complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 
 ## Current diagnostic outcome and next work unit
 
-[ADR0364](../docs/adr/0364-repair-saved-sensitivity-audit.md): nominal-only history
-matching and archive-audit entry passed 139 targeted, 8414 portable and 413 live
-tests. [ADR0363](../docs/adr/0363-record-sensitivity-audit-refusal.md) retains the
-complete 52/156 native collection and failed original audit. Next: one already
-authorized 60 s saved-only audit with original/current source identities separate.
-No real saved audit has run under this repair yet, and no propagation, B/candidate
-adoption or changed tolerance is authorized. Automation remains PAUSED.
+[ADR0365](../docs/adr/0365-record-saved-sensitivity-arithmetic-refusal.md): corrected
+saved-only audit passed the historical metadata boundary but failed the first SI
+span-contrast component. One dispatch,0.132130s, no new native/SPICE calls.
+Both failed audits and original52/156 observations are retained. The next useful
+work is an artificial cancellation-scale regression and consistent diagnostic
+arithmetic; no retry or tolerance change occurred. E22 numerical verification
+and M3 remain incomplete. Automation stays PAUSED.
 See [active tasks](changes/refine-physical-trajectory/tasks.md) and
 [recipe](changes/refine-physical-trajectory/design.md#e22-campaign-recipe).
 

@@ -1,0 +1,40 @@
+{
+  "schema": "ariadna-e22-saved-audit-outcome-v1",
+  "date": "2026-12-11",
+  "base_revision": "9e3c8a66144dfcb49099e77261dc0168779bdd11",
+  "status": "failed-diagnostic-readback",
+  "source_capsule_sha256": "14f52942f981c84139cbc5a9c3bb44cec61c37ebcb69767e7f48c2ebb10bc375",
+  "original_raw_sha256": "9b60b7faba507970ae6068332848e830b9411e1dc3620961f9c8f48618a61653",
+  "original_failed_audit_completion_sha256": "aa895e674c591bb47bb316a868a866ad7241a10a04e3d441c4a7352f2b94d950",
+  "retained_counts": {
+    "objective_calls": 52,
+    "attempted_arcs": 156,
+    "completed_arcs": 156
+  },
+  "dispatches": 1,
+  "new_native_calls": 0,
+  "new_spice_queries": 0,
+  "audit": {
+    "audit_sha256": null,
+    "deadline_s": 5437.310822833,
+    "exit_code": 2,
+    "finished_s": 5377.3936455,
+    "first_error": "ValueError: independent audit worker failed; see retained stderr",
+    "passed": false,
+    "schema": "ariadna-e22-audit-completion-v1",
+    "start_s": 5377.310822833
+  },
+  "outer": {
+    "exit_code": 2,
+    "elapsed_s": 0.13212974999987637,
+    "limit_s": 60,
+    "first_error": null,
+    "capsule_unchanged": true,
+    "within_external_limit": true
+  },
+  "error": "E22: E22 audit: diagnostics.span_contrasts[0].delta_si[0]",
+  "scientific_acceptance": false,
+  "model_adopted": false,
+  "numerical_diagnostics_verified": false,
+  "next_boundary": "artificial cancellation-scale diagnostic test and consistent arithmetic remedy; no retry or propagation performed"
+}

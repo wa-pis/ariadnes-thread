@@ -192,6 +192,18 @@ occurs. Reject corrupted/incomplete/late evidence and preserve a new failure
 without automatic retry. Success verifies comparison evidence only; original
 E22.3 failure, model/target/M3 gates and paused automation remain explicit.
 
+## E22 saved-only audit result
+
+[ADR0365](../../../docs/adr/0365-record-saved-sensitivity-arithmetic-refusal.md):
+one corrected archive audit on 9e3c8a6 passed the old metadata boundary but failed
+at `diagnostics.span_contrasts[0].delta_si[0]`. Exit2, external0.132130s<60s;
+no complete audit report, new native evaluation or SPICE query. Original52/156
+observations and both failed audits remain immutable. The producer's rounded
+intermediate secants and auditor's exact-rational contrasts have different
+rounding paths; cancellation is a hypothesis to test on manufactured data, not
+a measured trajectory error. Do not retry or relax thresholds. E22.4 numerical
+verification, E22.3 historical execution and M3 gates remain incomplete.
+
 <!-- historical-anchor-index -->
 
 Historical section links below preserve existing bookmarks. They describe prior

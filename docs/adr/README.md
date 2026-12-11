@@ -1,3 +1,5 @@
+- [0365 — Record the saved sensitivity arithmetic refusal](0365-record-saved-sensitivity-arithmetic-refusal.md) — one offline audit reaches span-contrast arithmetic and fails; no native retry, original evidence preserved.
+
 - [0364 — Repair and separately audit saved sensitivity evidence](0364-repair-saved-sensitivity-audit.md) — nominal history correction, populated cold qualification and distinct 60 s saved-only audit; no native retry.
 
 - [0363 — Preserve the sensitivity run and audit refusal](0363-record-sensitivity-audit-refusal.md): native 52/156 complete within caps; independent audit rejects profile-specific history metadata; no retry, E22.3 incomplete.
