@@ -1,0 +1,69 @@
+{
+  "schema": "ariadna-e22-rounding-repair-qualification-v1",
+  "date": "2026-12-12",
+  "base_revision": "819d889ffc2d1177b4a5892cca8cc722f1290aa9",
+  "measured_revision": "base plus exact source/test identities below",
+  "source_and_test_sha256": {
+    "src/space_nav/research_sensitivity_audit.py": "1b8218c6e0ec95f5fa38cf49584a95cfd2cf175d4aa203c4276cc70bfa4e968d",
+    "src/space_nav/research_sensitivity_archive.py": "a1d74386fcfb9733c3a11e35e72e51d620f7aca8bb471647f2ebc535937a7968",
+    "src/space_nav/research_sensitivity_cli.py": "364fc520404b92721e0091255ad663f35cf0905b832e69e38a96b8abe32ea42d",
+    "src/space_nav/research_sensitivity_native.py": "5aa3b72b2247a1effc70751e43836e2a88ff1ccc23bf713895afbd1ca0257dad",
+    "src/space_nav/research_sensitivity.py": "af8cc12cf3ae86abc757d72f30c6381edd5c3f4f046745a864e8a2b9a9fa402b",
+    "tests/test_research_sensitivity_cli.py": "f446566b5c0cc9ebb247e2ea1951750c6627c45ca58dc0ca7eb0a7df43a63883",
+    "tests/test_research_sensitivity.py": "90000d3233d8be6774c7b4db523aac2ec1bb787cd0a06cb3fa72c54fdc64641f",
+    "tests/test_research_sensitivity_watchdog.py": "1ccec51fd8771481619f2bf30b07265615850f8d3ade2bb4d9e10455f5deff4b",
+    "tests/test_research_sensitivity_native.py": "b3ebb171a776bf503281c58a6a8496759b3f5ad18f0b60b4891965347523ed12",
+    "tests/test_research_sensitivity_archive.py": "0544f865f90d25106270509f52a08418286e5cfa870c8bc2d0c7eff43cedc914",
+    "tests/test_research_sensitivity_audit.py": "80072c1ccdf7a47a27fe9176e998d2e0bf67d54ce6ee9f0bfa7bbd4a8e00e816",
+    "tests/fixtures/e22_evaluator.py": "99db32c570fde27424587a1fa3e5479f0052829f8cde56ff30b517ae70b0e546"
+  },
+  "checks": {
+    "targeted": {
+      "passed": 152,
+      "seconds": 9.56,
+      "exit_code": 0
+    },
+    "required": {
+      "command": "make CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda check",
+      "exit_code": 0,
+      "seconds": 842.2014541670005,
+      "checkout_unchanged": true,
+      "base_revision": "819d889ffc2d1177b4a5892cca8cc722f1290aa9"
+    },
+    "portable": {
+      "passed": 8427,
+      "skipped": 42,
+      "deselected": 413,
+      "seconds": 239.09
+    },
+    "live": {
+      "passed": 413,
+      "deselected": 8469,
+      "seconds": 598.16
+    },
+    "ruff": "passed"
+  },
+  "log_sha256": {
+    "0366-targeted-tests.log": "6ab7fabce153edba1ce58e285542166bacc2b3be1976703029f281531492bc0e",
+    "0366-required-tests.log": "c54547d62290c0d471e5eb679177300d5829becd05b7eeca251a0ddf38266954"
+  },
+  "protected": {
+    "independent_auditor_unchanged": true,
+    "physical_kernels_unchanged": true,
+    "old_evidence_capsules_unchanged": true,
+    "legacy_unchanged": true,
+    "historical_snapshots_unchanged": true,
+    "historical_unresolved_tasks_preserved": 37
+  },
+  "scope": {
+    "new_e22_native_calls": 0,
+    "real_archive_numerical_readback": false,
+    "real_audit_retry": false,
+    "existing_live_regressions_executed": true,
+    "tolerances_changed": false,
+    "model_adopted": false,
+    "automation": "PAUSED"
+  },
+  "artificial_result": "legacy B/span/profile displays rejected under unchanged tolerance; corrected full52 cold diagnostic accepted; minsub norm remains nonzero",
+  "independent_review": "connected producer, contract and test review; no blocking finding"
+}

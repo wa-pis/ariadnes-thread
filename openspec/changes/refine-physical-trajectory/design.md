@@ -204,6 +204,22 @@ rounding paths; cancellation is a hypothesis to test on manufactured data, not
 a measured trajectory error. Do not retry or relax thresholds. E22.4 numerical
 verification, E22.3 historical execution and M3 gates remain incomplete.
 
+## E22 diagnostic rounding repair
+
+[ADR0366](../../../docs/adr/0366-round-diagnostic-contrasts-once.md) defines the
+artificial reproduction and producer correction. Treat stored scaled-residual,
+B and actual binary64 u/v/q words as exact rational operands. Preserve secants
+through B/span/profile differences and SI scaling; round each displayed field
+only at output. Never feed rounded displayed columns into later contrasts.
+Reference norms use unrounded vectors with finite output and unchanged zero/null
+rules. The independent analyzer and 1e-7+1e-12*abs(expected) display tolerance stay
+unchanged. Decimal90 artificial raw-word oracles and a full populated cold chain
+must accept the fix and reject premature-rounding results, including exact zero,
+small norms, angular and fraction units. Required full suites run on frozen code.
+No real archive numerical analysis, audit retry, new SPICE experiment, integration
+or new report derived from real rows occurs in this repair. Preserve old evidence;
+future real-data readback requires a separate decision. Automation paused here.
+
 <!-- historical-anchor-index -->
 
 Historical section links below preserve existing bookmarks. They describe prior

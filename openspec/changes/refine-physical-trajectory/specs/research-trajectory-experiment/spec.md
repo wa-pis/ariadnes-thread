@@ -17,6 +17,10 @@ scientific gates and SHALL NOT adopt a new model or accept a candidate from this
 - **WHEN** a row, physical validity check, original deadline or source/evidence check fails
 - **THEN** the campaign stops, retains the first error, completed rows, attempted counts and process/clock evidence, classifies partial failure and schedules no replacement probe or native retry.
 
+#### Scenario: Preserve small contrasts between large secants
+- **WHEN** manufactured 52-row observations produce large nearby secants whose premature binary64 rounding exceeds the existing display tolerance on a B, span or profile contrast
+- **THEN** the producer keeps exact rational intermediates from stored binary64 residual/B/actual-offset words through each contrast and SI scaling, converts each displayed field only at output, agrees with an independent Decimal90 raw-word oracle and the unchanged auditor under 1e-7+1e-12*abs(expected), preserves finite/zero/null and parameter-unit rules, and a legacy-rounded or corrupted contrast is rejected; no old evidence or scientific tolerance is changed.
+
 ### Requirement: Qualify the actual execution path and recover persisted artifacts
 The system SHALL qualify the actual fresh-process E22 path and SHALL separate
 persisted artifact validity from process completion and scientific acceptance.

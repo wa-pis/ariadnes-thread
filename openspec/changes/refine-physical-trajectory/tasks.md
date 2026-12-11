@@ -12,6 +12,8 @@ the original failed E21.3 chain remains incomplete.
 
 - [ ] E22.4: under ADR0364 and the user's repair instruction, correct nominal-only history, qualify populated full cold chains and the distinct archive admission/audit with artificial corruption/failure tests, full portable/live regressions, Ruff and strict OpenSpec. Commit/push the qualified repair, then perform one 60 s saved-only audit of the fixed ADR0363 capsule, preserving its failed audit and original sources/clocks. Record the first outcome and independent review, update status, commit/push. No E22 native retry/new SPICE query or model/gate changes. Qualification: ADR0364, 139 targeted / 8414 portable / 413 live pass. ADR0365: distinct saved audit consumed, exit2 at diagnostics.span_contrasts[0].delta_si[0] in0.132130s; zero new native/SPICE. Numerical verification remains incomplete; preserve both failures, no retry.
 
+- [x] E22.5: under ADR0366 reproduce premature-rounding failure with manufactured large close secants, correct producer diagnostics through exact rational intermediates without changing the auditor or tolerances, verify independent Decimal90/legacy-rejection, angular/fraction/zero/small-norm and populated full cold-path cases, then full portable/live, Ruff, strict OpenSpec and protected history/source checks. Record artificial evidence and qualification, update ADR/status, commit/push. No numerical real-archive readback, real audit, new propagation or SPICE experiment; pause at that boundary. Verified ADR0366: 152 targeted, 8427 portable /42 existing archive skips,413 live pass; independent checker and all tolerances unchanged.
+
 ## E22 handoff and unresolved history
 
 Automation stays PAUSED. [ADR0363](../../../docs/adr/0363-record-sensitivity-audit-refusal.md)

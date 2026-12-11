@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-11. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-12. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -13,13 +13,14 @@ complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 
 ## Current diagnostic outcome and next work unit
 
-[ADR0365](../docs/adr/0365-record-saved-sensitivity-arithmetic-refusal.md): corrected
-saved-only audit passed the historical metadata boundary but failed the first SI
-span-contrast component. One dispatch,0.132130s, no new native/SPICE calls.
-Both failed audits and original52/156 observations are retained. The next useful
-work is an artificial cancellation-scale regression and consistent diagnostic
-arithmetic; no retry or tolerance change occurred. E22 numerical verification
-and M3 remain incomplete. Automation stays PAUSED.
+[ADR0366](../docs/adr/0366-round-diagnostic-contrasts-once.md): reproduce rounding
+loss on artificial observations and qualify exact-intermediate producer diagnostics
+under unchanged rules. Artificial reproduction and regression qualification passed: 152 targeted,
+8427 portable and 413 live; independent auditor/tolerances unchanged.
+[ADR0365](../docs/adr/0365-record-saved-sensitivity-arithmetic-refusal.md) retains
+the failed saved-only audit; both failures and original52/156 data stay immutable.
+No real archive numerical readback, retry, model adoption or propagation occurs.
+E22 numerical verification and M3 remain incomplete. Automation stays PAUSED.
 See [active tasks](changes/refine-physical-trajectory/tasks.md) and
 [recipe](changes/refine-physical-trajectory/design.md#e22-campaign-recipe).
 

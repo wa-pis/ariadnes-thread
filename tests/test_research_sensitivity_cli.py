@@ -242,3 +242,26 @@ def test_signed_zero_input_identity_cannot_change_during_recovery(tmp_path: Path
         (out / name).write_text(json.dumps(record))
     assert invoke('audit', out).returncode == 2
     assert 'raw input/clock identity changed' in (out / 'audit.stderr.log').read_text()
+
+
+def test_large_close_secants_pass_actual_cold_chain_with_history(tmp_path: Path) -> None:
+    trace = tmp_path / "evaluations.jsonl"
+    output, process = launch(tmp_path, variant="cancellation", trace_path=str(trace))
+    assert process.returncode == 0, process.stderr
+    raw = packet(output / "raw.json")
+    assert (raw["objective_calls"], raw["attempted_arcs"], raw["completed_arcs"]) == (52, 156, 156)
+    assert len(trace.read_text().splitlines()) == 52
+    history = raw["inputs"]["historical_nominal"]
+    assert len(history) == 3 and history[0] == history[2]
+    for records in (raw["plan"], raw["rows"]):
+        assert [row["historical_matches"] for row in records] == [
+            [0, 2] if i in (0, 25) else [1] if i == 1 else [] for i in range(52)]
+    assert raw["rows"][1]["final_state_si"] == history[1]["final_state_si"]
+    before = trace.read_bytes()
+    audit = invoke("audit", output)
+    assert audit.returncode == 0, audit.stderr + (output / "audit.stderr.log").read_text()
+    report = packet(output / "audit.json")
+    assert (report["rows_checked"], report["attempted_arcs_checked"], report["columns_checked"]) == (52, 156, 24)
+    assert report["arithmetic"] == "exact-rational-from-binary64"
+    assert report["scientific_acceptance"] is report["model_adopted"] is False
+    assert trace.read_bytes() == before

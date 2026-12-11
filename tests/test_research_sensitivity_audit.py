@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import ast
 from copy import deepcopy
+from decimal import Decimal, localcontext
+from fractions import Fraction
 import inspect
 import math
 from typing import Any
@@ -19,6 +21,10 @@ _X0 = [0.25, 0.3, 0.4, -0.2, 0.1, 0.6]
 def _response(x: list[float], kind: str, profile: str) -> list[float]:
     if kind == "zero":
         return [0.0] * 6
+    if kind == "cancellation":
+        gain = 1e14 if profile == "nominal" else math.nextafter(1e14, math.inf)
+        return [gain * (v - center) * scale
+                for v, center, scale in zip(x, _X0, _SCALES)]
     if kind == "coupled":
         values = [v + 0.3*v*v + 0.2*v*x[(i+1) % 6] for i, v in enumerate(x)]
     else:
@@ -32,7 +38,7 @@ def _response(x: list[float], kind: str, profile: str) -> list[float]:
 
 def _inputs(kind: str) -> dict[str, Any]:
     final = _response(_X0, kind, "nominal")
-    slope = 2e-200 if kind == "tiny" else 2.0
+    slope = 1e14 if kind == "cancellation" else 2e-200 if kind == "tiny" else 2.0
     return {
         "schema": "ariadna-e22-input-v1",
         "model": {"x0_hex": [v.hex() for v in _X0],
@@ -241,3 +247,123 @@ def test_tiny_nonzero_norm_is_not_classified_as_exact_zero() -> None:
     relative["denominator"] = 0.0
     with pytest.raises(ValueError, match="zero denominator"):
         independent.audit_result(raw)
+
+
+def _probe_pair(
+    raw: dict[str, Any], profile: str, axis: int, factor: str,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    probes = [row for row in raw["rows"] if row["profile"] == profile
+              and row["axis"] == axis and row["factor"] == factor]
+    return (next(row for row in probes if row["sign"] == 1),
+            next(row for row in probes if row["sign"] == -1))
+
+
+def _decimal_secant(
+    raw: dict[str, Any], profile: str, axis: int, factor: str, component: int,
+    direction: str = "central",
+) -> Decimal:
+    """Independent 90-digit divided difference of the retained binary64 words."""
+    plus, minus = _probe_pair(raw, profile, axis, factor)
+    base = next(row for row in raw["rows"] if row["profile"] == profile
+                and row["role"] == "baseline-first")
+    first, second = {"forward": (plus, base), "backward": (minus, base),
+                     "central": (plus, minus)}[direction]
+    with localcontext() as context:
+        context.prec = 90
+        response = (Decimal.from_float(first["scaled_residual"][component])
+                    - Decimal.from_float(second["scaled_residual"][component]))
+        parameter = (Decimal.from_float(float.fromhex(first["parameters_hex"][axis]))
+                     - Decimal.from_float(float.fromhex(second["parameters_hex"][axis])))
+        center = float.fromhex(raw["inputs"]["model"]["x0_hex"][axis])
+        first_offset = float.fromhex(first["parameters_hex"][axis]) - center
+        second_offset = float.fromhex(second["parameters_hex"][axis]) - center
+        # This fixture has exact local differences, including the displayed span.
+        assert parameter == Decimal.from_float(first_offset - second_offset)
+        return response / parameter
+
+
+def _legacy_central(
+    raw: dict[str, Any], profile: str, axis: int, factor: str, component: int,
+) -> float:
+    plus, minus = _probe_pair(raw, profile, axis, factor)
+    center = float.fromhex(raw["inputs"]["model"]["x0_hex"][axis])
+    u = float.fromhex(plus["parameters_hex"][axis]) - center
+    v = float.fromhex(minus["parameters_hex"][axis]) - center
+    return (plus["scaled_residual"][component] - minus["scaled_residual"][component]) / (u - v)
+
+
+def test_large_close_secants_match_decimal_raw_word_oracle_and_units() -> None:
+    raw = _result("cancellation", historical=True)
+    independent.audit_result(raw)
+    assert raw["inputs"]["historical_nominal"]
+    for column in raw["diagnostics"]["columns"]:
+        axis, profile, factor = column["axis"], column["profile"], column["factor"]
+        assert column["parameter_unit"] == ("fraction" if axis in (2, 5) else "rad")
+        for direction in ("forward", "backward", "central"):
+            with localcontext() as context:
+                context.prec = 90
+                expected = _decimal_secant(raw, profile, axis, factor, axis, direction)
+                assert column[direction + "_scaled"][axis] == float(expected)
+                assert column[direction + "_si"][axis] == float(
+                    expected * Decimal.from_float(_SCALES[axis]))
+            assert all(value == 0.0 for i, value in enumerate(column[direction + "_scaled"])
+                       if i != axis)
+        zero_group = "velocity" if axis < 3 else "position"
+        assert column["relative_to_B_" + zero_group] == {
+            "value": None, "denominator": 0.0, "reason": "zero-reference-norm"}
+    for name in ("span_contrasts", "profile_contrasts"):
+        for contrast in raw["diagnostics"][name]:
+            assert all(value == 0.0 for i, value in enumerate(contrast["delta_si"])
+                       if i != contrast["axis"])
+
+
+@pytest.mark.parametrize(("kind", "axis"), [
+    ("B", 0), ("B", 2), ("B", 3), ("B", 5),
+    ("span", 0), ("span", 3),
+    ("profile", 0), ("profile", 2), ("profile", 3), ("profile", 5),
+])
+def test_rounded_secant_cancellation_exceeds_unchanged_audit_tolerance(
+    kind: str, axis: int,
+) -> None:
+    raw = _result("cancellation")
+    independent.audit_result(raw)
+    factor = "1"
+    with localcontext() as context:
+        context.prec = 90
+        nominal = _decimal_secant(raw, "nominal", axis, factor, axis)
+        old_nominal = _legacy_central(raw, "nominal", axis, factor, axis)
+        if kind == "B":
+            reference = float.fromhex(raw["inputs"]["model"]["B_hex"][axis][axis])
+            expected = nominal - Decimal.from_float(reference)
+            legacy = old_nominal - reference
+            section, field = "columns", "central_minus_B_scaled"
+            record = next(c for c in raw["diagnostics"][section]
+                          if c["profile"] == "nominal" and c["axis"] == axis and c["factor"] == factor)
+        else:
+            other_profile, other_factor = (("nominal", "1/2") if kind == "span"
+                                            else ("tighter", factor))
+            expected = (_decimal_secant(raw, other_profile, axis, other_factor, axis)
+                        - nominal) * Decimal.from_float(_SCALES[axis])
+            legacy = (_legacy_central(raw, other_profile, axis, other_factor, axis)
+                      - old_nominal) * _SCALES[axis]
+            section, field = kind + "_contrasts", "delta_si"
+            record = next(c for c in raw["diagnostics"][section] if c["axis"] == axis
+                          and (c["profile"] == "nominal" if kind == "span" else c["factor"] == factor))
+        rounded = float(expected)
+        assert record[field][axis] == rounded
+        tolerance = 1e-7 + 1e-12 * abs(rounded)
+        assert abs(legacy - rounded) > tolerance
+    # Retain every observation and change just the legacy diagnostic display.
+    legacy_raw = deepcopy(raw)
+    index = raw["diagnostics"][section].index(record)
+    legacy_raw["diagnostics"][section][index][field][axis] = legacy
+    with pytest.raises(ValueError, match=section):
+        independent.audit_result(legacy_raw)
+
+
+def test_subnormal_relative_norm_preserves_nonzero_denominator() -> None:
+    span = float.fromhex("0x1.bb67ae8584caap+1")
+    value = Fraction(math.ulp(0.0)) / Fraction(span)
+    expected = {"value": 1.0, "denominator": math.ulp(0.0), "reason": None}
+    assert producer._relative([value] * 3, [value] * 3) == expected
+    assert independent._relative([value] * 3, [value] * 3) == expected

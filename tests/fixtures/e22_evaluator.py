@@ -4,6 +4,7 @@ from __future__ import annotations
 from fractions import Fraction
 import importlib.abc
 import json
+import math
 from pathlib import Path
 import sys
 import time
@@ -12,14 +13,22 @@ from typing import Any
 SCALES = (1000.0, 1000.0, 1000.0, 0.01, 0.01, 0.01)
 
 
+def _cancellation_state(x: list[float], x0: list[float], profile: str) -> list[float]:
+    gain = 1e14 if profile == "nominal" else math.nextafter(1e14, math.inf)
+    return [gain * (value - center) * scale for value, center, scale in zip(x, x0, SCALES)]
+
+
 def inputs(variant: str = "affine", **options: Any) -> dict[str, Any]:
     x0 = [0.1, 0.2, 0.4, -0.2, 0.1, 0.5]
-    baseline = [0.0] * 6 if variant == "zero" else [1., 2., 3., 4., 5., 6.]
+    baseline = [0.0] * 6 if variant in {"zero", "cancellation"} else [1., 2., 3., 4., 5., 6.]
     final = [a*b for a, b in zip(baseline, SCALES)]
-    matrix = [[0.0 if variant == "zero" else float(i == j) for j in range(6)] for i in range(6)]
+    gain = 0.0 if variant == "zero" else 1e14 if variant == "cancellation" else 1.0
+    matrix = [[gain if i == j else 0.0 for j in range(6)] for i in range(6)]
     probe_angle = float(Fraction(x0[0]) + Fraction(0.01))
     probe_state = list(final)
-    if variant != "zero":
+    if variant == "cancellation":
+        probe_state = _cancellation_state([probe_angle, *x0[1:]], x0, "nominal")
+    elif variant != "zero":
         probe_state[0] = 1010.1 if variant == "quadratic" else 1010.0
     history = [{"controls_hex": [v.hex() for v in commands],
                 "final_state_si": list(state), "final_mass_kg": 800.0}
@@ -77,8 +86,10 @@ def prepare(data: dict[str, Any], deadline: float) -> Any:
         d = [v-b for v, b in zip(x,x0)]
         scaled = ([0.0]*6 if options["variant"] == "zero" else
                   [b+v+(v*v if options["variant"] == "quadratic" else 0.0) for b,v in zip(base,d)])
+        final = (_cancellation_state(x, x0, row["profile"]) if options["variant"] == "cancellation"
+                 else [a*b for a,b in zip(scaled,SCALES)])
         controls = [float.fromhex(v) for v in row["controls_hex"]]
-        row.update(outcome="completed", final_state_si=[a*b for a,b in zip(scaled,SCALES)],
+        row.update(outcome="completed", final_state_si=final,
                    final_mass_kg=data["initial_mass_kg"]-data["mass_rate_kg_s"]*(controls[2]+controls[5]),
                    settings=data["settings"][row["profile"]])
         if options.get("trace_path"):

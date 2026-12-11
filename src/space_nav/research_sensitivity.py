@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from copy import deepcopy
+from decimal import Decimal, localcontext
 from fractions import Fraction
 import json
 import math
@@ -227,26 +228,35 @@ def _validate_row(inputs: dict[str, Any], row: dict[str, Any], plan: dict[str, A
         _check_replay(row, inputs["historical_nominal"][match])
 
 
-def _relative(delta: Sequence[float], reference: Sequence[float]) -> dict[str, Any]:
-    numerator, denominator = math.hypot(*delta), math.hypot(*reference)
+def _norm(values: Sequence[Fraction]) -> float:
+    squared = sum((v * v for v in values), Fraction())
+    with localcontext() as context:
+        context.prec = 60
+        return number(float((Decimal(squared.numerator) / Decimal(squared.denominator)).sqrt()))
+
+
+def _relative(delta: Sequence[Fraction], reference: Sequence[Fraction]) -> dict[str, Any]:
+    numerator, denominator = _norm(delta), _norm(reference)
     number(numerator)
     number(denominator)
     return {"value": number(numerator / denominator) if denominator else None,
             "denominator": denominator, "reason": None if denominator else "zero-reference-norm"}
 
 
-def _contrast(delta: Sequence[float], reference: Sequence[float]) -> dict[str, Any]:
-    return {"delta_scaled": vector(delta), "delta_si": vector([a * b for a, b in zip(delta, SCALES)]),
+def _contrast(delta: Sequence[Fraction], reference: Sequence[Fraction]) -> dict[str, Any]:
+    return {"delta_scaled": vector([float(a) for a in delta]),
+            "delta_si": vector([float(a * Fraction(b)) for a, b in zip(delta, SCALES)]),
             "relative_position": _relative(delta[:3], reference[:3]),
             "relative_velocity": _relative(delta[3:], reference[3:])}
 
 
 def diagnostics(inputs: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Display signed finite-span contrasts; no numerical-accuracy acceptance gate."""
+    """Derive contrasts from exact binary64 operands; round only output fields."""
     if len(rows) != 52:
         raise ValueError("complete 52-row diagnostic required")
     x0 = decode(inputs["model"]["x0_hex"])
-    matrix = [decode(row) for row in inputs["model"]["B_hex"]]
+    matrix = [[Fraction(v) for v in decode(row)] for row in inputs["model"]["B_hex"]]
+    nominal_centers: dict[tuple[int, str], list[Fraction]] = {}
     columns = []
     spans = []
     profiles = []
@@ -263,30 +273,34 @@ def diagnostics(inputs: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str,
                 u = decode(plus["parameters_hex"])[axis] - x0[axis]
                 v = decode(minus["parameters_hex"])[axis] - x0[axis]
                 q = number(u - v)
-                f0, fp, fm = [vector(row["scaled_residual"]) for row in (base, plus, minus)]
-                forward = vector([(a - b) / u for a, b in zip(fp, f0)])
-                backward = vector([(a - b) / v for a, b in zip(fm, f0)])
-                central = vector([(a - b) / q for a, b in zip(fp, fm)])
+                f0, fp, fm = [[Fraction(v) for v in vector(row["scaled_residual"])]
+                              for row in (base, plus, minus)]
+                forward = [(a - b) / Fraction(u) for a, b in zip(fp, f0)]
+                backward = [(a - b) / Fraction(v) for a, b in zip(fm, f0)]
+                central = [(a - b) / Fraction(q) for a, b in zip(fp, fm)]
                 old = [row[axis] for row in matrix]
-                delta = vector([a - b for a, b in zip(central, old)])
+                delta = [a - b for a, b in zip(central, old)]
                 column = {"profile": profile, "axis": axis, "factor": factor,
                           "u": u, "v": v, "q": q,
                           "u_hex": u.hex(), "v_hex": v.hex(), "q_hex": q.hex(),
-                          "forward_scaled": forward, "backward_scaled": backward,
-                          "central_scaled": central,
-                          "forward_si": vector([a * b for a, b in zip(forward, SCALES)]),
-                          "backward_si": vector([a * b for a, b in zip(backward, SCALES)]),
-                          "central_si": vector([a * b for a, b in zip(central, SCALES)]),
-                          "central_minus_B_scaled": delta,
+                          "forward_scaled": vector([float(a) for a in forward]),
+                          "backward_scaled": vector([float(a) for a in backward]),
+                          "central_scaled": vector([float(a) for a in central]),
+                          "forward_si": vector([float(a * Fraction(b)) for a, b in zip(forward, SCALES)]),
+                          "backward_si": vector([float(a * Fraction(b)) for a, b in zip(backward, SCALES)]),
+                          "central_si": vector([float(a * Fraction(b)) for a, b in zip(central, SCALES)]),
+                          "central_minus_B_scaled": vector([float(a) for a in delta]),
                           "parameter_unit": "fraction" if axis in (2, 5) else "rad",
                           "relative_to_B_position": _relative(delta[:3], old[:3]),
                           "relative_to_B_velocity": _relative(delta[3:], old[3:])}
                 columns.append(column)
                 central_by_span.append(central)
                 if profile_index:
-                    nominal = columns[axis * 2 + span_index]["central_scaled"]
+                    nominal = nominal_centers[axis, factor]
                     profiles.append({"axis": axis, "factor": factor,
                                      **_contrast([a - b for a, b in zip(central, nominal)], nominal)})
+                else:
+                    nominal_centers[axis, factor] = central
             full, half = central_by_span
             spans.append({"profile": profile, "axis": axis,
                           **_contrast([a - b for a, b in zip(half, full)], full)})
