@@ -173,6 +173,25 @@ changes no runtime and performs neither a second audit nor new propagation.
 All physical, replay, readback and scientific tolerances remain unchanged.
 
 
+## E22 saved-only audit repair
+
+[ADR0364](../../../docs/adr/0364-repair-saved-sensitivity-audit.md) authorizes
+nominal-only history correction, full populated-history cold qualification and
+one distinct audit of the closed ADR0363 capsule after qualification. Authenticate
+its fixed SHA256, exact closed inventory, original source/evaluator/input/log and
+receipt hashes, and original native timing. Read archived sources only as bytes;
+never execute them or require old producer hashes to equal the repaired checkout.
+Pin the current complete package inventory separately before/after the cold audit.
+Retain old failed claim/completion/stderr identities in the new report.
+
+`audit-archive CAPSULE SHA256 OUTPUT` uses an exclusive new directory and one new
+60 s offline-only deadline from before authentication through final readback,
+with the existing watchdog and late veto. It does not reset or extend any old
+campaign clock. No SPICE, propagation, evaluator construction or old receipt edit
+occurs. Reject corrupted/incomplete/late evidence and preserve a new failure
+without automatic retry. Success verifies comparison evidence only; original
+E22.3 failure, model/target/M3 gates and paused automation remain explicit.
+
 <!-- historical-anchor-index -->
 
 Historical section links below preserve existing bookmarks. They describe prior

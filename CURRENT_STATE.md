@@ -3,35 +3,27 @@
 Updated: 2026-12-11 (Europe/Samara). Keep under 60 lines.
 
 ## Current outcome
-[ADR0363](docs/adr/0363-record-sensitivity-audit-refusal.md): E22.3 native collection complete,
-52 evaluations / 156 attempted and completed arcs, one dispatch, all original caps met.
-The sole independent audit failed at `E22 audit: frozen plan`; no audit.json.
-E22.3 remains incomplete. All observations, failed receipts and source bytes are retained.
-The producer's numerical diagnostics are not independently verified.
+[ADR0364](docs/adr/0364-repair-saved-sensitivity-audit.md): saved-audit repair qualified.
+Historical nominal observations are matched only to nominal rows; full artificial
+cold chains include baseline, probe and duplicate history. The new audit-archive
+entry authenticates original source/receipt bytes separately from the repaired checker.
 
-## Localized failure and next work unit
-Auditor historical_matches lacks the producer's nominal-only condition, creating
-nine tighter-profile metadata mismatches. The cold fixture had empty history;
-a standalone audit test manually encoded the same incorrect cross-profile matches.
-Correct that auditor/test convention and qualify a full artificial cold chain with
-nonempty history, then use a distinct saved-only audit preserving original source
-identity and failed receipts. No repair or second audit has run yet.
-The complete saved observations need no new SPICE queries or integration.
-[Contract](openspec/changes/refine-physical-trajectory/design.md#e22-campaign-recipe)
-and [tasks](openspec/changes/refine-physical-trajectory/tasks.md) retain the unchanged gates.
-No native retry, model adoption, new optimizer or old consumed-episode replay is authorized.
+## Next authorized step
+One distinct 60 s offline audit of the fixed ADR0363 capsule, already authorized.
+No saved real audit run yet; preserve its first outcome without native retry.
+[ADR0363](docs/adr/0363-record-sensitivity-audit-refusal.md) retains complete
+52/156 data and the failed original audit; E22.3 stays historically failed.
+[Tasks](openspec/changes/refine-physical-trajectory/tasks.md): E22.4 qualification
+passed; saved-data verification pending. No new B or candidate adoption.
 Automation ariadna-m3 remains PAUSED.
 
 ## Scientific boundary
-[ADR0360](docs/adr/0360-record-retained-physical-result.md): E21.9 strict progress/closure fail;
+[ADR0360](docs/adr/0360-record-retained-physical-result.md): strict progress/closure fail;
 quality ratio 0.055218845838880794 < 0.25; miss about 115,634 km / 5,013 m/s.
-The hybrid B is not validated. M3/task3.9, physical accuracy and mission safety stay open.
+M3/task3.9, physical accuracy and mission safety remain open.
 
 ## Verification
-Native0/audit2. Inclusive preparation 1.094 s; physical396.883 s; native return398.091 s;
-audit return0.122 s; campaign398.215 s. Caps120/1200/1320/60/1800 s unchanged.
-Independent saved identity/count/clock/failure review passed; no numerical audit replay.
-All48 package sources,44 original physical sources,15 resources,4 Conda records and
-2 repository inputs authenticated. Runtime/tests/dependencies unchanged; ADR0362's
-125 focused,8400 portable/42 archive skips,413 live passes reused by source identity.
-This stage checks closed capsule, protected history/legacy, links/diff and strict OpenSpec.
+139 targeted, 8414 portable passes / 42 existing archive skips, 413 live passes.
+Only the interrupted live lane was repeated; its durable log and checkout freeze verified.
+Ruff, strict OpenSpec and local links/diff checked before commit.
+Original44 physical sources, legacy, historical snapshots and0363 evidence unchanged.

@@ -171,7 +171,7 @@ def _plan(inputs: dict[str, Any]) -> list[dict[str, Any]]:
                 _require(tuple(controls_hex) not in distinct, "distinct grid controls")
                 distinct.add(tuple(controls_hex))
             matches = [i for i, old in enumerate(history)
-                       if old["controls_hex"] == controls_hex]
+                       if profile == "nominal" and old["controls_hex"] == controls_hex]
             plan.append({"index": len(plan), "profile": profile, "role": role,
                          "axis": axis, "factor": factor, "sign": sign,
                          "parameters_hex": _words(parameters), "controls_hex": controls_hex,

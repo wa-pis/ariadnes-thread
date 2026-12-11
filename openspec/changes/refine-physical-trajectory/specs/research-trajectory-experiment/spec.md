@@ -33,6 +33,10 @@ persisted artifact validity from process completion and scientific acceptance.
 - **WHEN** future E22 raw output is complete but a later parent/logging operation fails
 - **THEN** an independently qualified validator may admit only the saved artifact with complete source/context/count/hash/timing evidence to the already scoped audit, retaining the failed process status and consuming zero new native evaluations; missing evidence prevents admission, and historical E21 eligibility is never rewritten.
 
+#### Scenario: Separately audit authenticated saved evidence after checker repair
+- **WHEN** the populated-history checker and actual cold archive path have passed qualification and the user-authorized ADR0364 saved-only audit starts
+- **THEN** the fixed closed capsule, every member, original source/evaluator/input/receipt/log and original timing are authenticated, current checker source identities are pinned separately, old failed claim/completion/stderr remain unchanged, and one exclusive output is finalized within a new 60 s offline-only budget with zero new native evaluations or SPICE queries; a failed/late audit is retained without retry and neither outcome renews the consumed campaign or claims model/target/M3 completion.
+
 ### Requirement: Keep the current research plan short and history addressable
 The project SHALL use compact current proposal/design/tasks/roadmap documents,
 with immutable historical snapshots and working historical links. One campaign

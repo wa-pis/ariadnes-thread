@@ -54,8 +54,14 @@ def _inputs(kind: str) -> dict[str, Any]:
     }
 
 
-def _result(kind: str = "affine") -> dict[str, Any]:
+def _result(kind: str = "affine", *, historical: bool = False) -> dict[str, Any]:
     inputs = _inputs(kind)
+    if historical:
+        inputs["historical_nominal"] = [{
+            "controls_hex": [v.hex() for v in [0.25, 0.3, 24.0, -0.2, 0.1, 16.0]],
+            "final_state_si": _response(_X0, kind, "nominal"),
+            "final_mass_kg": 1600.0,
+        }]
     plan = producer.build_plan(inputs)
     tick = 1.0
 
@@ -193,18 +199,22 @@ def test_audit_rejects_missing_extra_and_signed_zero_evidence() -> None:
 
 
 def test_historical_replay_is_checked_independently() -> None:
-    raw = _result()
-    baseline = raw["rows"][0]
-    raw["inputs"]["historical_nominal"] = [{
-        "controls_hex": baseline["controls_hex"],
-        "final_state_si": baseline["final_state_si"],
-        "final_mass_kg": baseline["final_mass_kg"],
-    }]
-    for record in raw["plan"] + raw["rows"]:
-        record["historical_matches"] = [0] if record["role"] != "probe" else []
+    raw = _result(historical=True)
+    for records in (raw["plan"], raw["rows"]):
+        assert records[0]["historical_matches"] == records[25]["historical_matches"] == [0]
+        assert all(row["historical_matches"] == [] for row in records[26:])
     independent.audit_result(raw)
     raw["inputs"]["historical_nominal"][0]["final_state_si"] = [1e9]*6
     with pytest.raises(ValueError, match="historical"):
+        independent.audit_result(raw)
+
+
+@pytest.mark.parametrize("index", [26, 51])
+def test_nominal_history_cannot_be_attributed_to_tighter_profile(index: int) -> None:
+    raw = _result(historical=True)
+    raw["plan"][index]["historical_matches"] = [0]
+    raw["rows"][index]["historical_matches"] = [0]
+    with pytest.raises(ValueError, match="frozen plan"):
         independent.audit_result(raw)
 
 

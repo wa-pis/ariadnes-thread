@@ -48,6 +48,15 @@ def test_full_cold_chain_and_independent_audit(tmp_path: Path, variant: str) -> 
     assert (raw['objective_calls'],raw['attempted_arcs'],raw['completed_arcs'])==(52,156,156)
     assert len(trace.read_text().splitlines())==52
     assert {r['profile'] for r in raw['rows']}=={'nominal','tighter'}
+    history = raw['inputs']['historical_nominal']
+    assert len(history) == 3 and history[0] == history[2]
+    assert history[1]['controls_hex'] == raw['rows'][1]['controls_hex']
+    expected_probe_x_m = {'affine': 1010.0, 'zero': 0.0, 'quadratic': 1010.1}[variant]
+    assert history[1]['final_state_si'][0] == expected_probe_x_m
+    assert raw['rows'][1]['final_state_si'][0] == pytest.approx(expected_probe_x_m, rel=0, abs=1e-10)
+    for records in (raw['plan'], raw['rows']):
+        assert [row['historical_matches'] for row in records] == [
+            [0, 2] if i in (0, 25) else [1] if i == 1 else [] for i in range(52)]
     before=trace.read_bytes()
     audit=invoke('audit',output)
     assert audit.returncode==0,audit.stderr+(output/'audit.stderr.log').read_text()

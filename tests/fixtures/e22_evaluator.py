@@ -1,6 +1,7 @@
 """Manufactured evaluator/data seam used by the actual E22 cold entry."""
 from __future__ import annotations
 
+from fractions import Fraction
 import importlib.abc
 import json
 from pathlib import Path
@@ -16,6 +17,16 @@ def inputs(variant: str = "affine", **options: Any) -> dict[str, Any]:
     baseline = [0.0] * 6 if variant == "zero" else [1., 2., 3., 4., 5., 6.]
     final = [a*b for a, b in zip(baseline, SCALES)]
     matrix = [[0.0 if variant == "zero" else float(i == j) for j in range(6)] for i in range(6)]
+    probe_angle = float(Fraction(x0[0]) + Fraction(0.01))
+    probe_state = list(final)
+    if variant != "zero":
+        probe_state[0] = 1010.1 if variant == "quadratic" else 1010.0
+    history = [{"controls_hex": [v.hex() for v in commands],
+                "final_state_si": list(state), "final_mass_kg": 800.0}
+               for commands, state in (
+                   ([0.1, 0.2, 100.0, -0.2, 0.1, 100.0], final),
+                   ([probe_angle, 0.2, 100.0, -0.2, 0.1, 100.0], probe_state),
+                   ([0.1, 0.2, 100.0, -0.2, 0.1, 100.0], final))]
     return {"schema": "ariadna-e22-input-v1",
             "model": {"x0_hex": [v.hex() for v in x0], "h_hex": [0.01.hex()]*6,
                       "u16_hex": 0.005.hex(), "B_hex": [[v.hex() for v in r] for r in matrix]},
@@ -24,7 +35,7 @@ def inputs(variant: str = "affine", **options: Any) -> dict[str, Any]:
             "target_state_si": [0.0]*6,
             "nominal_baseline": {"final_state_si": final, "residual_si": final,
                                  "scaled_residual": [a/b for a, b in zip(final,SCALES)], "final_mass_kg": 800.0},
-            "historical_nominal": [],
+            "historical_nominal": history,
             "context": {"origin": "SSB", "orientation": "J2000",
                         "time_scale": "TDB seconds since J2000", "variant": variant, **options},
             "settings": {p: {"fixture": True, "profile": p} for p in ("nominal", "tighter")},

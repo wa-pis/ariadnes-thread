@@ -13,14 +13,13 @@ complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 
 ## Current diagnostic outcome and next work unit
 
-[ADR0363](../docs/adr/0363-record-sensitivity-audit-refusal.md): E22.3 performed one
-complete 52-evaluation/156-arc collection in the two existing profiles. The sole
-independent audit stopped at historical-match metadata for tighter-profile rows.
-Numerical sensitivity diagnostics remain unverified; E22.3 is incomplete.
-Preserve the full observations and failed receipt. Correct and qualify the
-populated-history audit path before a distinct saved-only check; propagation does
-not need repeating. No repair, repeated audit, model adoption or new candidate
-was performed in this evidence stage. Automation remains PAUSED.
+[ADR0364](../docs/adr/0364-repair-saved-sensitivity-audit.md): nominal-only history
+matching and archive-audit entry passed 139 targeted, 8414 portable and 413 live
+tests. [ADR0363](../docs/adr/0363-record-sensitivity-audit-refusal.md) retains the
+complete 52/156 native collection and failed original audit. Next: one already
+authorized 60 s saved-only audit with original/current source identities separate.
+No real saved audit has run under this repair yet, and no propagation, B/candidate
+adoption or changed tolerance is authorized. Automation remains PAUSED.
 See [active tasks](changes/refine-physical-trajectory/tasks.md) and
 [recipe](changes/refine-physical-trajectory/design.md#e22-campaign-recipe).
 

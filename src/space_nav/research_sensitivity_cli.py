@@ -18,6 +18,7 @@ import signal
 import subprocess
 import sys
 import time
+import zipfile
 from typing import Any
 
 LIMITS = {"prepare": 120.0, "physical": 1200.0, "native": 1320.0,
@@ -30,7 +31,7 @@ def _bytes(value: object) -> bytes:
     return (json.dumps(value, allow_nan=False, sort_keys=True) + "\n").encode()
 
 
-def _digest(path: Path) -> str:
+def _digest(path: Path | zipfile.Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
 
@@ -43,7 +44,7 @@ def _unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def _read(path: Path) -> dict[str, Any]:
+def _read(path: Path | zipfile.Path) -> dict[str, Any]:
     value = json.loads(path.read_bytes(), object_pairs_hook=_unique)
     if not isinstance(value, dict):
         raise ValueError(f"{path.name}: JSON object required")
@@ -280,10 +281,15 @@ def run(inputs: dict[str, Any], directory: Path, *, evaluator: Path = NATIVE,
 
 
 def _admit_saved(directory: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    _verify_sources(_read(directory / "request.json"))
+    return _admit_receipts(directory)
+
+
+def _admit_receipts(directory: Path | zipfile.Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    # Archive admission authenticates original source bytes separately from current code.
     request = _read(directory / "request.json")
     if request.get("schema") != "ariadna-e22-request-v1":
         raise ValueError("E22 request required")
-    _verify_sources(request)
     if (directory / "parent-late.json").exists():
         raise ValueError("late parent cannot admit a complete artifact")
     request_pin = _digest(directory / "request.json")
@@ -361,6 +367,11 @@ def audit(directory: Path) -> dict[str, Any]:
                                             "start_s": start, "deadline_s": deadline})
     command = [sys.executable, "-I", "-B", "-m", MODULE, "_audit-worker",
                str(directory), repr(deadline)]
+    return _supervise_audit(directory, command, start, deadline)
+
+
+def _supervise_audit(directory: Path, command: Sequence[str], start: float,
+                     deadline: float) -> dict[str, Any]:
     error = None
     observation: dict[str, Any] = {"exit_code": None}
     try:
@@ -396,6 +407,12 @@ def main(argv: list[str] | None = None) -> int:
     run_parser.add_argument("--authorize-native", action="store_true")
     audit_parser = commands.add_parser("audit")
     audit_parser.add_argument("output", type=Path)
+    archive_parser = commands.add_parser("audit-archive")
+    archive_parser.add_argument("capsule", type=Path)
+    archive_parser.add_argument("sha256")
+    archive_parser.add_argument("output", type=Path)
+    archive_worker = commands.add_parser("_archive-audit-worker")
+    archive_worker.add_argument("output", type=Path)
     prepare_parser = commands.add_parser("prepare-retained")
     prepare_parser.add_argument("capsule", type=Path)
     prepare_parser.add_argument("sha256")
@@ -413,6 +430,14 @@ def main(argv: list[str] | None = None) -> int:
             return _worker(args.output)
         if args.command == "_audit-worker":
             return _audit_worker(args.output, args.deadline)
+        if args.command == "_archive-audit-worker":
+            from .research_sensitivity_archive import audit_worker
+            return audit_worker(args.output)
+        if args.command == "audit-archive":
+            from .research_sensitivity_archive import audit_archive
+            result = audit_archive(args.capsule, args.sha256, args.output)
+            print(json.dumps(result, sort_keys=True, allow_nan=False))
+            return 0 if result["passed"] else 2
         if args.command == "prepare-retained":
             if not args.authorize_native:
                 raise ValueError("retained real campaign preparation requires explicit authorization")
