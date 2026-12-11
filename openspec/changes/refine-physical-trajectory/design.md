@@ -220,6 +220,44 @@ No real archive numerical analysis, audit retry, new SPICE experiment, integrati
 or new report derived from real rows occurs in this repair. Preserve old evidence;
 future real-data readback requires a separate decision. Automation paused here.
 
+## E22 derived report contract
+
+[ADR0367](../../../docs/adr/0367-design-derived-sensitivity-report.md) is design
+only. Authenticate the fixed ADR0363 original capsule/raw and ADR0365 second-failure
+capsule, exact closed inventories, original/failed claims/receipts/logs/sources and
+cross-capsule request joins. Original source identities and current qualified
+producer/checker identities are separate; archived code is never executed.
+
+The maintained private entry adds `derive-archive CAPSULE SHA256 FAILED_AUDIT_CAPSULE
+FAILED_SHA256 OUTPUT` and `audit-derived OUTPUT`. Reuse admission/watchdog/exclusive
+writes. The later real execution request freezes one canonical output/claim
+location and source/method episode identity; changed output paths cannot renew
+a consumed grant. A new typed derived-report.json stores corrected 24 columns/12 span/12
+profile contrasts/baseline replay, source/context/row identities, the canonical
+original-diagnostics hash and both failures; it contains no replacement observations.
+Retain a deterministic changed-leaf inventory with units and old/new values,
+absolute differences/tolerance tags for numeric pairs and explicit null/reason
+classification changes otherwise. Shape and profile/axis/factor/unit descriptors
+stay exact; the unchanged independent rules verify derived null/zero classifications.
+
+A fresh independent audit reauthenticates both originals and the new artifact,
+reconstructs rows/context solely from original raw, and checks an in-memory view
+with only diagnostics taken from the new report through unchanged audit_result.
+No serialized repaired raw, mutated original object, producer arithmetic import
+or reclassification of old failures. Only the derived report's evidence may pass;
+E22.3/E22.4, model adoption, target closure and M3 remain open.
+
+A qualified caller starts the new clock/watchdog before cold CLI creation and
+source/input reads. External caps: derivation60 s, independent audit60 s, total150 s
+through parent exit/receipts/readback/cleanup, clipped by one original new deadline.
+Work is exactly one retained52-row set/24 columns and zero native/SPICE/optimizer
+calls. Existing observations justify provisional caps only; demonstrate full-volume
+artificial cold-chain readiness first. Audit requires derivation exit0, complete
+on-time report/receipts, unchanged sources and no late veto. Partial/failing/late
+artifacts stay failed, with first error and no retry, clock reset or new-namespace
+escape. No recovery feature is included. This design runs no tests/derivation/real
+numeric audit; implementation/qualification and real execution remain reserved.
+
 <!-- historical-anchor-index -->
 
 Historical section links below preserve existing bookmarks. They describe prior

@@ -14,15 +14,17 @@ the original failed E21.3 chain remains incomplete.
 
 - [x] E22.5: under ADR0366 reproduce premature-rounding failure with manufactured large close secants, correct producer diagnostics through exact rational intermediates without changing the auditor or tolerances, verify independent Decimal90/legacy-rejection, angular/fraction/zero/small-norm and populated full cold-path cases, then full portable/live, Ruff, strict OpenSpec and protected history/source checks. Record artificial evidence and qualification, update ADR/status, commit/push. No numerical real-archive readback, real audit, new propagation or SPICE experiment; pause at that boundary. Verified ADR0366: 152 targeted, 8427 portable /42 existing archive skips,413 live pass; independent checker and all tolerances unchanged.
 
+- [x] E22.6: design ADR0367's separately identified corrected report, immutable original/both-failure provenance, independent observed-row reconstruction, unchanged numeric gates, cold qualification and external60/60/150s budget. Verify source/recorded metadata, capsule inventory/hashes, independent design review, local links/protected history/diff and strict OpenSpec; commit/push. Documentation only; zero real numeric admission/derivation/audit, tests, SPICE or integration.
+- [ ] E22.7: after an implementation instruction, implement the maintained derive-archive/audit-derived pair under ADR0367, reuse admission/watchdog and unchanged independent arithmetic, qualify full artificial52 data plus all provenance/classification/failure/deadline cases and both full regression lanes/Ruff/strict. Preserve raw/failures and qualified identity; record evidence, commit/push. No real-data derivation/audit or new experiment.
+- [ ] E22.8: only after E22.7 qualification/push and a separate explicit real-data instruction, admit pinned capsules/current sources/outer caller and run one bounded derivation plus conditional independent audit under ADR0367. Retain complete/partial evidence and both failures, verify full counts/source/clock/late/cleanup and separate derived acceptance from physical claims; record result, commit/push and pause. No native/SPICE calls, old-audit replay, retry or tolerance change.
+
 ## E22 handoff and unresolved history
 
-Automation stays PAUSED. [ADR0363](../../../docs/adr/0363-record-sensitivity-audit-refusal.md)
-retains the failed original audit; [ADR0364](../../../docs/adr/0364-repair-saved-sensitivity-audit.md)
-defines the qualified repair. ADR0365 records its consumed saved-only audit,
-which passed historical metadata and failed a span-contrast arithmetic check.
-This does not repeat propagation or reset the original clock. E22.3 remains a
-failed historical execution; its numerical data can be verified separately.
-No model adoption, changed tolerance, consumed-campaign replay or optimizer.
+Automation stays PAUSED. [ADR0367](../../../docs/adr/0367-design-derived-sensitivity-report.md)
+specifies the next report without running it. ADR0363/0365 retain both failed
+audits and original52/156 data; ADR0366 qualifies artificial corrected arithmetic.
+Only a separately identified derived report may later pass; E22.3/E22.4 historical
+outcomes and M3 remain incomplete. Implementation and real execution are reserved.
 
 The exact previous task ledger is [retained here](tasks.history-through-e21.md).
 All PREVIOUS completed and incomplete statuses remain historical facts. The

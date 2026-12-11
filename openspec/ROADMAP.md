@@ -13,14 +13,14 @@ complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 
 ## Current diagnostic outcome and next work unit
 
-[ADR0366](../docs/adr/0366-round-diagnostic-contrasts-once.md): reproduce rounding
-loss on artificial observations and qualify exact-intermediate producer diagnostics
-under unchanged rules. Artificial reproduction and regression qualification passed: 152 targeted,
-8427 portable and 413 live; independent auditor/tolerances unchanged.
-[ADR0365](../docs/adr/0365-record-saved-sensitivity-arithmetic-refusal.md) retains
-the failed saved-only audit; both failures and original52/156 data stay immutable.
-No real archive numerical readback, retry, model adoption or propagation occurs.
-E22 numerical verification and M3 remain incomplete. Automation stays PAUSED.
+[ADR0367](../docs/adr/0367-design-derived-sensitivity-report.md): design a separately
+identified corrected report from the fixed original52 observations, retaining
+original diagnostics and both failed audits. Independent audit reconstructs the
+original observations and checks only new derived diagnostics; caps60/60/150 s.
+Design complete; implementation/artificial cold qualification and real execution
+are separate reserved tasks. No new report, numeric audit or propagation ran.
+[ADR0366](../docs/adr/0366-round-diagnostic-contrasts-once.md) qualifies artificial
+arithmetic only. E22 numerical verification/M3 remain open; automation stays PAUSED.
 See [active tasks](changes/refine-physical-trajectory/tasks.md) and
 [recipe](changes/refine-physical-trajectory/design.md#e22-campaign-recipe).
 

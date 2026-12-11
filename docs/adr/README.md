@@ -1,3 +1,5 @@
+- [0367 — Derive a new report from the retained sensitivity observations](0367-design-derived-sensitivity-report.md) — design only: separate corrected report, both failed audits preserved, independent verification and 60/60/150 s caps; no launch.
+
 - [0366 — Round diagnostic contrasts only at their output boundary](0366-round-diagnostic-contrasts-once.md) — artificial cancellation reproduction and rational producer diagnostics, unchanged auditor/tolerances; no real-data retry.
 
 - [0365 — Record the saved sensitivity arithmetic refusal](0365-record-saved-sensitivity-arithmetic-refusal.md) — one offline audit reaches span-contrast arithmetic and fails; no native retry, original evidence preserved.

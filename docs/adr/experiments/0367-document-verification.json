@@ -1,0 +1,30 @@
+{
+  "schema": "ariadna-e22-derived-report-design-checks-v1",
+  "date": "2026-12-12",
+  "base_revision": "305064b78248880abf0535f7ff49bbf792333a11",
+  "checks": {
+    "local_links_checked": 851,
+    "historical_unresolved_entries_preserved": 37,
+    "history_snapshots_unchanged": true,
+    "qualified_source_test_hashes_unchanged": true,
+    "both_failed_capsules_unchanged": true,
+    "strict_openspec": "passed",
+    "diff_check": "passed"
+  },
+  "scope": {
+    "design_only": true,
+    "implementation_started": false,
+    "tests_rerun": false,
+    "real_numerical_admission": false,
+    "derived_report_generated": false,
+    "real_numeric_audit": false,
+    "spice_queries": 0,
+    "integrations": 0,
+    "automation": "PAUSED"
+  },
+  "provisional_limits_s": {
+    "derive": 60,
+    "audit": 60,
+    "whole_episode": 150
+  }
+}

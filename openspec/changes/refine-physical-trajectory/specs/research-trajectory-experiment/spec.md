@@ -41,6 +41,31 @@ persisted artifact validity from process completion and scientific acceptance.
 - **WHEN** the populated-history checker and actual cold archive path have passed qualification and the user-authorized ADR0364 saved-only audit starts
 - **THEN** the fixed closed capsule, every member, original source/evaluator/input/receipt/log and original timing are authenticated, current checker source identities are pinned separately, old failed claim/completion/stderr remain unchanged, and one exclusive output is finalized within a new 60 s offline-only budget with zero new native evaluations or SPICE queries; a failed/late audit is retained without retry and neither outcome renews the consumed campaign or claims model/target/M3 completion.
 
+### Requirement: Derive a distinct report without rewriting retained observations
+The system SHALL keep corrected E22 diagnostic evidence separate from original
+observations/diagnostics and both failed audits, following ADR0367. Design
+acceptance SHALL NOT authorize implementation or real-data execution.
+
+#### Scenario: Preserve the design-only boundary
+- **WHEN** ADR0367 is recorded
+- **THEN** only source/outcome/inventory/hash and documentation checks occur; zero derivations, numerical real-data admissions/audits, SPICE queries or integrations run, original code/evidence stay byte-identical, and implementation/qualification and the single real episode remain unchecked.
+
+#### Scenario: Authenticate both failures and derive one new artifact
+- **WHEN** a later authorized derivation receives the pinned original and second-failure capsules
+- **THEN** it authenticates exact closed inventories and source/request/raw/claim/receipt/log/timing joins, emits a separately identified 52-row-derived report with 24 columns/12 span/12 profile contrasts and both baseline replays, current source pins and the canonical original-diagnostics hash, and leaves original rows/inputs/commands/masses/settings/clocks/diagnostics/failure bytes unchanged; a deterministic unit-tagged changed-leaf inventory records numeric differences and any null/reason classification changes without relaxing the mathematical rules.
+
+#### Scenario: Independently verify the derived comparison
+- **WHEN** timely complete derivation exits0 with consistent source/report/receipt identities and no late veto
+- **THEN** a fresh independent process reauthenticates both originals, reconstructs all non-diagnostic raw fields from the original capsule, checks only a temporary in-memory diagnostics substitution with the unchanged auditor and 1e-7+1e-12*abs(expected), verifies lineage/descriptors/inventory and current sources before/after, and labels any pass as derived evidence only; no producer arithmetic import, repaired raw serialization, old-failure promotion or model/target/M3 acceptance occurs.
+
+#### Scenario: Bound the new offline episode and preserve failures
+- **WHEN** a later single derived-report episode is dispatched after qualification and explicit execution authority
+- **THEN** an outer clock/watchdog starts before cold CLI creation/input reads, derivation and independent audit each finish within60s and the full episode within150s including actual parent exit/receipt/readback/cleanup, one retained52-row set uses zero new native/SPICE/optimizer calls, the pinned execution request fixes a canonical source/method/output/claim identity before dispatch so changing output cannot renew a consumed grant, and any failed/late/changed/missing prerequisite stops acceptance with the first failure preserved and no audit after failed derivation, retry, deadline reset or recovery promotion.
+
+#### Scenario: Qualify the actual derived-report path before real use
+- **WHEN** the future implementation is qualified
+- **THEN** its full52-row artificial cold pair with populated history, cancellation and both prior failures passes independent expected-value checks, corruption/identity/classification/partial/timeout/late/output-reuse cases reject, both input capsules stay byte-identical, and focused/full portable/live/Ruff/strict checks complete on frozen source; real-data execution still requires the separate reserved instruction.
+
 ### Requirement: Keep the current research plan short and history addressable
 The project SHALL use compact current proposal/design/tasks/roadmap documents,
 with immutable historical snapshots and working historical links. One campaign
