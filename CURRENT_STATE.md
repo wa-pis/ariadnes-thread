@@ -14,11 +14,13 @@ Numerical diagnostic acceptance remains incomplete; no model/candidate adoption.
 Test large-offset/cancellation arithmetic on manufactured observations. Producer
 subtracts rounded secants; independent checker keeps exact fractions until final
 rounding. This is a plausible explanation, not a measured error decomposition.
-Agree a consistent derived-report remedy with unchanged tolerances and preserve
-old raw evidence. No repair, repeat audit or propagation follows automatically.
+User authorized automation on 2026-12-11 for artificial reproduction and a minimal
+diagnostic repair with unchanged tolerances and preserved old raw evidence.
+A new real-data numerical audit, SPICE or propagation still needs a separate decision.
 [Tasks](openspec/changes/refine-physical-trajectory/tasks.md): E22.4 qualification
 passed, independent numerical verification failed; E22.3 historically failed.
-Automation ariadna-m3 remains PAUSED.
+Automation ariadna-m3 ACTIVE every 5 minutes; pause when user participation is needed
+or before the reserved real-data boundary. Current prompt starts from ADR0365.
 
 ## Scientific boundary
 [ADR0360](docs/adr/0360-record-retained-physical-result.md): strict progress/closure fail;
