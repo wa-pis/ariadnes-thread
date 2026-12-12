@@ -23,14 +23,13 @@ five-minute automation for the remaining six-hour window, until 2026-12-12
 18:05:31 Europe/Samara. [ADR0377](../docs/adr/0377-relinearize-native-targeting-with-central-jacobians.md)
 fixes one native TRF campaign with fresh measured central Jacobians, addressing
 the historical [TRF failure](../docs/adr/0307-diagnose-saved-xtol-stop.md).
-E26.2 is qualified: 127 targeted/8981 portable/413 live, Ruff and frozen full checks pass. Next: fresh admission before one E26.3 run, capped at285 native
-evaluations/855 arcs and1500s inclusive. No E25 replay, blind old restart,
-production adoption or changed scientific conditions. Ordinary qualified phases
-may proceed autonomously; pause for audited closure, a genuine user decision,
-blocker or the deadline. No defensible target-closure ETA yet.
-[ADR0375](../docs/adr/0375-generate-commands-with-two-interior-reserves.md) qualifies
-the unchanged E25 runtime: 390 targeted/8854 portable/413 live, Ruff pass.
-See [active tasks](changes/refine-physical-trajectory/tasks.md).
+E26.2 is qualified:127 targeted/8981 portable/413 live,Ruff and frozen full checks.
+[ADR0378](../docs/adr/0378-record-bounded-native-central-targeting.md) consumes E26.3:
+20-J cap,265 complete observations/795 arcs; independent partial audit PASS.
+No optimizer return/selected command, paired replays or final resource verification;
+closure=false. Best nonprobe observation94595.811km/4382.553498m/s is not adopted.
+Specify one substantive successor before further native work; no retry or blind
+cap increase. The original authority/deadline and scientific contract remain fixed.
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |

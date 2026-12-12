@@ -4,7 +4,7 @@ E25 is complete with local progress but without target closure in
 [ADR0376](../../../docs/adr/0376-record-first-prospective-central-command-progress.md).
 The user resumed automation within the remaining original six-hour window.
 [ADR0377](../../../docs/adr/0377-relinearize-native-targeting-with-central-jacobians.md)
-fixes the next coherent E26 campaign; qualification must precede its one execution.
+fixes the consumed E26 campaign; ADR0378 preserves its partial cap outcome.
 Historical unresolved obligations below remain unresolved; they are not queued
 for replay. M3/task 3.9 is open. E21.9 is complete as a negative observation;
 the original failed E21.3 chain remains incomplete.
@@ -13,7 +13,9 @@ the original failed E21.3 chain remains incomplete.
 
 - [x] E26.1: reconcile E25's prospective success with the saved ADR0307 TRF failure; specify one bounded closure question, unchanged physical conditions, six free controls, fresh central-Jacobian TRF, independent evidence checks, measurable confirmation/stop criteria and justified 285-evaluation/1500-second caps in ADR0377 and OpenSpec before new numerical work. Verify independent reviews, source/evidence facts, local links, protected history, diff and strict validation; commit/push. No new point, optimizer, native call or SPICE query.
 - [x] E26.2: implement the maintained native solver, separate trace auditor and cold entry using original physics/admission/watchdogs, with exact seed/return/probe/prediction lineage, central actual-offset arithmetic, inset bounds, strict mass/event checks, raw failure durability and all work/time guards. Qualify manufactured complete cold/multiple-Jacobian/full285-volume and failure cases, real SciPy on artificial data, targeted and frozen full portable/live/Ruff/strict checks; retain exact qualification, commit/push. No retained E26 solve/native work before qualified push. **Verified ADR0377:** 127 targeted/8981 portable/42 existing archive skips/413 live, Ruff; frozen full check and strict pass.
-- [ ] E26.3: after qualification and fresh input/resource/window admission, consume one identified native central-relinearization campaign and conditional independent complete/partial evidence audit under ADR0377. Verify actual all-row/arc accounting, returned versus best-probe distinction, frozen local predictions, paired center/seed replays, unchanged local criteria and separate two-profile terminal confirmation. Retain the first complete or partial outcome without retry, record ADR/OpenSpec/CURRENT, commit/push. Continue only on a separately justified question within the existing authority; pause for a fixed-science change, blocker, confirmed closure or deadline.
+- [x] E26.3: after qualification and fresh input/resource/window admission, consume one identified native central-relinearization campaign and conditional independent complete/partial evidence audit under ADR0377. Verify actual all-row/arc accounting, returned versus best-probe distinction, frozen local predictions, paired center/seed replays, unchanged local criteria and separate two-profile terminal confirmation. Retain the first complete or partial outcome without retry, record ADR/OpenSpec/CURRENT, commit/push. Continue only on a separately justified question within the existing authority; pause for a fixed-science change, blocker, confirmed closure or deadline.
+
+**E26.3 verified outcome [ADR0378](../../../docs/adr/0378-record-bounded-native-central-targeting.md):** twenty-J cap;265 complete observations/795 arcs; partial evidence audit and saved-only review PASS. No optimizer return/selected command, paired replays or final resource verification; closure false. Episode consumed without retry.
 
 ## E25 — fixed two-block interior generation
 

@@ -1,32 +1,31 @@
 # Current State
 
-Updated: 2026-12-12 (Europe/Samara). Keep under 60 lines.
+Updated: 2026-12-12 (Europe/Samara). Keep under60 lines.
 
-## Current decision
-[ADR0377](docs/adr/0377-relinearize-native-targeting-with-central-jacobians.md): E26.2
-qualifies one full-native TRF campaign with fresh central Jacobians at each center.
-Exact E25 seed, original broad inset physical chart, original tolerances/physics.
-Three maintained modules reuse the existing evaluator/admission/watchdogs.
+## Current result
+[ADR0378](docs/adr/0378-record-bounded-native-central-targeting.md): E26.3 consumed
+once. Twenty-J cap stopped one native TRF after265 complete observations/795 arcs.
+Independent partial audit and separate saved-data review PASS; caller/episode fail
+is preserved. No optimizer return, selected command, paired replay, tighter
+confirmation or final resource verification. Closure=false; infeasibility unproved.
+
+## Observation and practical boundary
+Best nonprobe row264:94595810.599m/4382.553498m/s miss,505.908931kg final.
+Last callback row251 is separate; neither is a returned/confirmed command.
+Late cost predictions are useful; this does not establish physical accuracy.
+[ADR0376](docs/adr/0376-record-first-prospective-central-command-progress.md)'s E25
+remains the last independently admitted pair:115000040.255m/5013.402742m/s miss.
+Original physical problem and1000m/.01m/s terminal gates remain unchanged.
 
 ## Next step and authority
-Automation ariadna-m3 is ACTIVE for the remaining original six-hour window ending
-2026-12-12 18:05:31 Europe/Samara. After qualified push and fresh input/resource/
-window admission, consume E26.3 once:285 evaluations/855 arcs,1500s inclusive.
-No E25/old episode replay, fallback or blind limit increase. Keep the candidate,
-initial/target epochs/states, spacecraft, model, kernels and scientific gates fixed.
-Pause for independently audited closure, actual required user decision/access/
-conflict, a scientific-contract change or the deadline. Routine phases are authorized.
+Automation ariadna-m3 remains ACTIVE until the original six-hour deadline:
+2026-12-12 18:05:31 Europe/Samara. Specify one evidence-supported successor before
+new calculations; no E26 retry, fallback promotion, blind cap increase or h/4 chain.
+Routine qualified phases are authorized. Pause on audited closure, needed user
+choice/access/conflict, fixed-science change or deadline. M3/task3.9 remains open.
 
-## Verified qualification
-127 targeted/8981 portable/42 existing archive skips/413 live,Ruff PASS.
-Full makecheck ran on a completely frozen checkout; six new source/test files and
-exact logs are pinned in ADR0377. Manufactured full285/855 data, multiple central
-batches, real SciPy/cold entry, independent partial/complete audit and guards pass.
-No retained E26 solver, candidate or campaign propagation has run.
-
-## Scientific result retained
-[ADR0376](docs/adr/0376-record-first-prospective-central-command-progress.md): E25
-local progress=true, closure=false; miss115000040.255m/5013.402742m/s,
-final600.559801kg above500kg dry. Its99.3172% cost-prediction ratio is not physical
-accuracy or success probability. Numerical/model/accuracy/safety/M3 stay separate;
-M3/task3.9 remains open. E26 result is unverified until its one audited execution.
+## Verified qualification and evidence
+[ADR0377](docs/adr/0377-relinearize-native-targeting-with-central-jacobians.md):
+127 targeted/8981 portable/42 existing archive skips/413 live,Ruff and strict PASS.
+Runtime unchanged; no repeated full tests for evidence retention. All593 snapshots,
+receipts,265 rows/20 Jacobians and exact source/input pins are retained in ADR0378.

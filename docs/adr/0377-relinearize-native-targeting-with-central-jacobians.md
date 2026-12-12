@@ -2,7 +2,7 @@
 
 Date: 2026-12-12 (Europe/Samara)
 Decision status: accepted within the renewed six-hour research authority
-Implementation: E26.2 qualified; 127 targeted/8981 portable/413 live, Ruff PASS; E26.3 not run
+Implementation: E26.2 qualified; 127 targeted/8981 portable/413 live, Ruff PASS; E26.3 consumed as partial evidence in [ADR0378](0378-record-bounded-native-central-targeting.md)
 Scope / milestone: M3, one nonlinear research campaign; no production adoption
 Base revision: `a97730e97209c80edcfc385774a3cddacb19a211`
 Related OpenSpec: [design](../../openspec/changes/refine-physical-trajectory/design.md#e26-native-central-relinearization), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-relinearize-native-targeting-with-fixed-central-probes)

@@ -1,0 +1,67 @@
+{
+  "audit_sha256": "5b603dff032e4cda348b7a340efe6137be0544245c92212994c17efc97fc893c",
+  "base_revision": "3be1d47bbda51d3e22cbcc6584af019b958377cf",
+  "best_nonprobe_observation": {
+    "final_mass_kg": 505.9089308910707,
+    "position_m": 94595810.5986846,
+    "row_id": 264,
+    "velocity_m_s": 4382.553498276101
+  },
+  "best_probe_observation": {
+    "final_mass_kg": 505.76971873227404,
+    "position_m": 93114701.00126985,
+    "row_id": 191,
+    "velocity_m_s": 4385.27897271513
+  },
+  "caller_finalized_s": 746.268442499997,
+  "complete_central_batches": 20,
+  "confirmed_closure": false,
+  "continuous_safety_verified": false,
+  "counts": {
+    "attempted_arcs": 795,
+    "completed_arcs": 795,
+    "native_evaluations": 265,
+    "objective_requests": 24,
+    "solver_calls": 1
+  },
+  "episode_passed": false,
+  "evidence_sha256": "91facf9c803a180e869eac72d5ca961a27d2609c7cd477bbf520f2fd3f687022",
+  "external_process_exit_code": 2,
+  "final_resources_verified": false,
+  "first_error": "ValueError: E26 twenty central batches",
+  "global_paired_progress": null,
+  "independent_dynamics_verified": false,
+  "independent_partial_audit_passed": true,
+  "independent_saved_review_passed": true,
+  "infeasibility_established": false,
+  "interpretation": "All 265 physics observations completed. Fixed twenty-central-batch budget stopped before optimizer return. Best nonprobe/probe/callback observations are not selected commands or confirmed endpoints.",
+  "last_callback_observation": {
+    "final_mass_kg": 505.90933619794055,
+    "position_m": 93525837.70964593,
+    "row_id": 251,
+    "velocity_m_s": 4385.6402648667245
+  },
+  "local_final_progress": null,
+  "model_adopted": false,
+  "nominal_closure": null,
+  "optimizer_returned": false,
+  "originals_unchanged": true,
+  "paired_replays_performed": false,
+  "result_sha256": "cdcb212361149f793c8723fb542df177d0b8a96eb7f7838ef809897789073cb4",
+  "retry_permitted": false,
+  "review_sha256": "ceebd24a46602b4ff1e67d01cc65f4f3326d03169118e938ce8aaf248ac9c8a9",
+  "schema": "ariadna-e26-outcome-v1",
+  "scientific_acceptance": false,
+  "seed": {
+    "final_mass_kg": 600.5598007845747,
+    "position_m": 115000040.25452517,
+    "velocity_m_s": 5013.402742046909
+  },
+  "selected_row_id": null,
+  "shared_limit_s": 1500,
+  "snapshot_bytes": 308735495,
+  "snapshot_count": 593,
+  "stationarity_established": false,
+  "status": "consumed-partial-at-fixed-central-batch-cap",
+  "tighter_closure": null
+}

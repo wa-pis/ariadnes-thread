@@ -1,4 +1,6 @@
-- [0377 — Relinearize native targeting with central Jacobians](0377-relinearize-native-targeting-with-central-jacobians.md) — one E26 nonlinear TRF campaign, fresh full central batches and confirmed endpoint rules; qualified 127 targeted/8981 portable/413 live; one 285-evaluation / 1500-second run pending.
+- [0378 — Record bounded native central targeting](0378-record-bounded-native-central-targeting.md) —265 complete observations/795 arcs;20-J cap, no optimizer return or selected command; independent partial audit PASS, closure false.
+
+- [0377 — Relinearize native targeting with central Jacobians](0377-relinearize-native-targeting-with-central-jacobians.md) — one E26 nonlinear TRF campaign, fresh full central batches and confirmed endpoint rules; qualified 127 targeted/8981 portable/413 live; one bounded run consumed as partial evidence in ADR0378.
 
 - [0376 — Record the first prospective central-command progress](0376-record-first-prospective-central-command-progress.md) — one E25 solve and nominal three-row / nine-arc trial pass independent evidence and local progress checks; quality ratio 0.993172, closure false, automatic continuation stopped.
 
