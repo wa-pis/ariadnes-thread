@@ -1,10 +1,16 @@
-# Active research tasks — E25
+# Active research tasks — next target-closure campaign
 
-The E25 section is the current schedule. [ADR0375](../../../docs/adr/0375-generate-commands-with-two-interior-reserves.md)
-and [recipe](design.md#e25-interior-generation-policy) govern this bounded campaign.
+E25 is complete with local progress but without target closure in
+[ADR0376](../../../docs/adr/0376-record-first-prospective-central-command-progress.md).
+The user resumed automation within the remaining original six-hour window.
+E26.1 is the next preparation; it does not itself specify or launch a new solver.
 Historical unresolved obligations below remain unresolved; they are not queued
 for replay. M3/task 3.9 is open. E21.9 is complete as a negative observation;
 the original failed E21.3 chain remains incomplete.
+
+## E26 — prepare one coherent target-closure campaign
+
+- [ ] E26.1: reconcile E25's prospective success with the saved ADR0307 TRF failure; specify one bounded closure/reachability question, unchanged fixed scientific conditions, free controls, method, independent evidence checks, measurable completion/stop criteria and justified work/time caps in ADR and OpenSpec before new numerical work. Verify source/evidence facts, local links, protected history, diff and strict validation; commit/push. The user's renewed automation authority covers ordinary subsequent implementation, qualification and identified execution within the recorded scope and original deadline; pause for an actual scientific-contract change, blocker or user choice, not merely a routine phase boundary. No blind optimizer restart, E25 replay or automatic h/4 chain.
 
 ## E25 — fixed two-block interior generation
 

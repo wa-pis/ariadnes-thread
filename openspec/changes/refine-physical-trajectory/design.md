@@ -1,4 +1,17 @@
-# Active research design — E22
+# Active research design — next target-closure campaign
+
+The user resumed five-minute automation after the E25 result in
+[ADR0376](../../../docs/adr/0376-record-first-prospective-central-command-progress.md),
+within the original window ending 2026-12-12 18:05:31 Europe/Samara. Next is
+[E26.1](tasks.md#e26--prepare-one-coherent-target-closure-campaign): specify a bounded
+closure/reachability campaign addressing [ADR0307](../../../docs/adr/0307-diagnose-saved-xtol-stop.md)
+before implementation or numerical work. This update changes no method, physical
+input, gate or consumed-episode permission. The completed recipes below remain
+retained contracts; they are not an automatic rerun queue.
+
+<a id="active-research-design--e22"></a>
+
+## Retained E22 contract
 
 [ADR0361](../../../docs/adr/0361-consolidate-research-and-test-sensitivities.md)
 is the E22 scientific contract. Historical grants remain consumed; E21

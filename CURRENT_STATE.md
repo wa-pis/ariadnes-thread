@@ -16,12 +16,17 @@ accuracy or success probability. Continuous safety/independent dynamics unverifi
 [Exact commands and endpoint](docs/adr/experiments/0376-command-pair.json) are retained
 as research evidence; no production adoption or M3/task 3.9 closure.
 
-## Next decision
-The user's nearest selected goal (admissible pair plus independent audit) is reached
-within the six-hour grant ending 2026-12-12 18:05:31 Europe/Samara. Stop automatic
-microsteps; automation ariadna-m3 stays PAUSED. No E25 replay or another solve.
-A future bounded target-closure/reachability formulation must address the previous
-[TRF failure](docs/adr/0307-diagnose-saved-xtol-stop.md); no blind restart or ETA promise.
+## Active authorization and next work
+After the E25 result, the user explicitly resumed five-minute automation on
+2026-12-12. Automation ariadna-m3 is ACTIVE for the remaining original six-hour
+window, ending 2026-12-12 18:05:31 Europe/Samara. No E25 replay.
+Next: E26.1, specify one coherent target-closure/reachability campaign addressing
+the previous [TRF failure](docs/adr/0307-diagnose-saved-xtol-stop.md), rather than
+blindly restart TRF or chain h/4 steps. Then carry ordinary design, implementation,
+qualification and identified execution forward without repeated permission.
+Keep the original candidate, initial/target states, physics, mass and scientific
+thresholds fixed. Stop on independently audited closure, a required user decision,
+access/conflict blocker or the deadline; set ariadna-m3 PAUSED and report why.
 
 ## Verified evidence
 [ADR0375](docs/adr/0375-generate-commands-with-two-interior-reserves.md): 390 targeted,

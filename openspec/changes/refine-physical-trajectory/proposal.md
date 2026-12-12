@@ -1,6 +1,18 @@
-# E25 — generate a prospective command with interior reserves
+# Current goal — close the fixed finite-burn reference trajectory
 
-[ADR0374](../../../docs/adr/0374-record-strict-velocity-boundary-refusal.md) consumes E24 at an exact velocity-boundary refusal before native work. [ADR0375](../../../docs/adr/0375-generate-commands-with-two-interior-reserves.md) defines one fixed interior successor using the same maintained path. No E25 solve has run.
+The user resumed five-minute automation after
+[ADR0376](../../../docs/adr/0376-record-first-prospective-central-command-progress.md).
+The original six-hour window ends 2026-12-12 18:05:31 Europe/Samara. E26.1 prepares
+one coherent closure/reachability campaign that addresses the historical
+[TRF failure](../../../docs/adr/0307-diagnose-saved-xtol-stop.md). Keep the original
+candidate, initial/target states, mass, force model, kernels and scientific gates.
+Ordinary qualified phases may proceed within their prospective design and budgets;
+pause for audited closure, a required user decision, blocker or the deadline.
+No new numerical method or scientific execution is specified by this status update.
+
+## E25 — generate a prospective command with interior reserves
+
+[ADR0374](../../../docs/adr/0374-record-strict-velocity-boundary-refusal.md) consumes E24 at an exact velocity-boundary refusal before native work. [ADR0375](../../../docs/adr/0375-generate-commands-with-two-interior-reserves.md) defines the fixed interior successor. E25 is complete in ADR0376: one solve, three objectives/nine arcs and independent audits pass local progress; closure remains false. Its episode is consumed and must not be replayed.
 
 E22 comparison and E23 retrospective response checks are complete in ADR0369 and
 [ADR0372](../../../docs/adr/0372-record-fixed-central-response-result.md). The next
@@ -44,8 +56,9 @@ led to the distinct report qualified in ADR0368. [ADR0369](../../../docs/adr/036
 records the single completed E22.8: corrected comparison and independent audit
 PASS on52 saved observations, without new native/SPICE calls. This does not
 promote either historical audit or establish model fitness/target closure.
-The six-hour user grant permits a separately specified bounded response-model
-successor; scientific conditions and strict gates stay fixed. Automation stays PAUSED.
+The six-hour user grant permitted the separately specified response-model successor;
+scientific conditions and strict gates stayed fixed. Automation was PAUSED at that
+stage; the latest renewed authority is stated above.
 
 
 <!-- historical-anchor-index -->
