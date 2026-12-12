@@ -3,26 +3,29 @@
 Updated: 2026-12-12 (Europe/Samara). Keep under 60 lines.
 
 ## Current decision
-[ADR0375](docs/adr/0375-generate-commands-with-two-interior-reserves.md): E25.2 qualifies
-the fixed optional interior method in the same maintained path. Targets2e-8/2e-5,
-delivered floors1e-8/1e-5; legacy absent-field behavior preserved. No new adapter.
-No retained E25 solve or native trial has run.
+[ADR0376](docs/adr/0376-record-first-prospective-central-command-progress.md): E25
+delivers one admissible command pair under the fixed nominal model with independently
+audited evidence. All four cold phases pass; one solve/25 iterations, 3 objectives/
+9 arcs. Both bracketing baselines reproduce saved words exactly.
 
-## Next step
-User's six-hour budget ends2026-12-12 18:05:31 Europe/Samara.
-After qualified push and fresh unchanged input/resource/canonical admission,
-consume E25.3 once: same model/box/x0/mass/initial/target/physics and strict gates,
-60/60/180/60/420s,max1solve/3objectives/9arcs. No refused-z restart or fallback.
-Automation ariadna-m3 remains PAUSED; authorized current-chat work continues.
+## Result and practical boundary
+Terminal miss: 115000040.255 m/5013.402742 m/s; local progress=true, closure=false.
+Improvement versus bracketing baseline: 634529.384 m/0.0394063 m/s; final 600.559801 kg
+above 500 kg dry. Cost improvement is 99.3172% of this step's prediction, NOT 99% physical
+accuracy or success probability. Continuous safety/independent dynamics unverified.
+[Exact commands and endpoint](docs/adr/experiments/0376-command-pair.json) are retained
+as research evidence; no production adoption or M3/task 3.9 closure.
+
+## Next decision
+The user's nearest selected goal (admissible pair plus independent audit) is reached
+within the six-hour grant ending 2026-12-12 18:05:31 Europe/Samara. Stop automatic
+microsteps; automation ariadna-m3 stays PAUSED. No E25 replay or another solve.
+A future bounded target-closure/reachability formulation must address the previous
+[TRF failure](docs/adr/0307-diagnose-saved-xtol-stop.md); no blind restart or ETA promise.
 
 ## Verified evidence
-390 targeted/8854 portable/42 existing archive skips/413 live,Ruff PASS.
-Full makecheck ran on a frozen checkout; eightexactfile pins/logs in ADR0375.
-[ADR0374](docs/adr/0374-record-strict-velocity-boundary-refusal.md): E24 consumed,
-exact velocity gain-3.51589e-15 refused before native work; independent review
-confirms negative sign, unchanged evidence and0native. No promotion or replay.
-
-## Scientific boundary
-Physical endpoint unchanged115633979.728m/5013.438826m/s; closure=false.
-Retrospective central response defect0.806245% is not trajectory accuracy.
-No B/candidate adoption; M3/task3.9, physical accuracy and mission safety remain open.
+[ADR0375](docs/adr/0375-generate-commands-with-two-interior-reserves.md): 390 targeted,
+8854 portable/42 existing archive skips/413 live, Ruff pass on frozen checkout.
+Qualified c74a85d runtime unchanged for result retention; no repeated runtime tests.
+E25 finalizes in 10.662106 s inside 420 s; Decimal90 review passes and preserves
+original bytes. [Outcome](docs/adr/experiments/0376-outcome.json) links exact evidence.

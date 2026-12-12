@@ -1,0 +1,98 @@
+{
+  "base_revision": "c74a85d691178b989f50daaa1b05fb15c8830724",
+  "boundary_masses_kg": [
+    2000.0,
+    963.9238357577792,
+    963.9238357577792,
+    600.5598007845747
+  ],
+  "candidate_id": "d0001-t0035",
+  "classification": "admissible-under-fixed-nominal-model-with-audited-local-progress",
+  "closure_limits": {
+    "position_m": 1000.0,
+    "velocity_m_s": 0.01
+  },
+  "commands": {
+    "arrival_azimuth_rad": -2.492939950155841,
+    "arrival_duration_s": 1603.522761100149,
+    "arrival_elevation_rad": -0.27048574682200416,
+    "departure_azimuth_rad": -0.3568111846843471,
+    "departure_duration_s": 4572.196342175442,
+    "departure_elevation_rad": 0.7205368223828487
+  },
+  "commands_hex": {
+    "arrival_azimuth_rad": "-0x1.3f18a80267d5ap+1",
+    "arrival_duration_s": "0x1.90e174eaf930bp+10",
+    "arrival_elevation_rad": "-0x1.14fa373289e01p-2",
+    "departure_azimuth_rad": "-0x1.6d5fe94443e0bp-2",
+    "departure_duration_s": "0x1.1dc32437b1659p+12",
+    "departure_elevation_rad": "0x1.70ea33cf656cdp-1"
+  },
+  "continuous_safety_verified": false,
+  "direction_frames": {
+    "arrival": "Mars-relative TNW",
+    "departure": "Moon-relative TNW"
+  },
+  "dry_mass_kg": 500.0,
+  "epochs": {
+    "arrival_epoch_tdb_s": 1004169273.4122404,
+    "arrival_epoch_utc": "2031-10-27T19:53:24.229781Z",
+    "departure_epoch_tdb_s": 978995455.2304223,
+    "departure_epoch_utc": "2031-01-09T11:09:46.046266Z"
+  },
+  "fixed_target_state_si": [
+    166618731287.60736,
+    -109354766688.84215,
+    -54649434090.925285,
+    15223.562462486618,
+    23670.748593047167,
+    10476.354044428026
+  ],
+  "generation_method": "central-slsqp-interior-two-block-v1",
+  "independent_audit_sha256": "77d022faa4977be378c739bd2fecfee77c74efcf2dbb50cc2e3d930f6676faa3",
+  "independent_dynamics_verified": false,
+  "measured_final_state_hex": [
+    "0x1.36497488ffb35p+37",
+    "-0x1.972bedf6dc976p+36",
+    "-0x1.967724fbec352p+35",
+    "0x1.973998593ba14p+13",
+    "0x1.3590576b189b4p+14",
+    "0x1.fd04d2b61f73bp+12"
+  ],
+  "measured_final_state_si": [
+    166584029471.96255,
+    -109299294061.78696,
+    -54554863583.381485,
+    13031.199388948306,
+    19812.085369476772,
+    8144.301443217143
+  ],
+  "measured_residual_si": [
+    -34701815.64480591,
+    55472627.05519104,
+    94570507.54380035,
+    -2192.363073538312,
+    -3858.6632235703946,
+    -2332.052601210883
+  ],
+  "measured_terminal_errors": {
+    "final_mass_kg": 600.5598007845747,
+    "position_m": 115000040.25452517,
+    "velocity_m_s": 5013.402742046909
+  },
+  "model_adopted": false,
+  "progress_passed": true,
+  "proposal_sha256": "836d98e57da7d151fc80d50c3cfc76928f49a1ec8bc26bc5405c113927410876",
+  "result_sha256": "551afc7ba6d7212c1b820ef385bf6b601917db0de04c3d56807a18b09a68fdf6",
+  "schema": "ariadna-e25-research-command-pair-v1",
+  "scientific_acceptance": false,
+  "state_contract": {
+    "mass_unit": "kg",
+    "orientation": "J2000",
+    "origin": "SSB",
+    "position_unit": "m",
+    "time_scale": "TDB seconds since J2000",
+    "velocity_unit": "m/s"
+  },
+  "target_closure": false
+}

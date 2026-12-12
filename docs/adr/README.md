@@ -1,4 +1,6 @@
-- [0375 — Generate commands with two interior reserves](0375-generate-commands-with-two-interior-reserves.md) — fixed2xtargets versus exact delivered floors; E25 policy qualified390 targeted/8854 portable/413 live; unchanged scientific gates, retained trial pending.
+- [0376 — Record the first prospective central-command progress](0376-record-first-prospective-central-command-progress.md) — one E25 solve and nominal three-row / nine-arc trial pass independent evidence and local progress checks; quality ratio 0.993172, closure false, automatic continuation stopped.
+
+- [0375 — Generate commands with two interior reserves](0375-generate-commands-with-two-interior-reserves.md) — fixed 2x targets versus exact delivered floors; E25 qualified with 390 targeted / 8854 portable / 413 live checks; completed prospective result in ADR0376, unchanged scientific gates.
 
 - [0374 — Record the strict velocity-boundary refusal](0374-record-strict-velocity-boundary-refusal.md) — E24 consumed after one successful solver return with negative exact velocity gain; independent review confirms refusal,0native.
 

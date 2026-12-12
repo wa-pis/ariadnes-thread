@@ -2,7 +2,7 @@
 
 Date: 2026-12-12 (Europe/Samara)
 Decision status: accepted within the user's six-hour campaign
-Implementation: E25.2 qualified;390 targeted/8854 portable/413 live,Ruff PASS; E25.3 not run
+Implementation: E25.2 qualified; E25.3 complete with prospective progress PASS and closure FAIL
 Scope / milestone: M3; stronger fixed generation, unchanged physical admission
 Base revision: `3f93e2eb2e4439f28934a5d2b70324777c7f819a`
 Related OpenSpec: [design](../../openspec/changes/refine-physical-trajectory/design.md#e25-interior-generation-policy), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-generate-a-command-with-fixed-interior-block-reserves)
@@ -112,6 +112,9 @@ The live lane tests established SPICE behavior; it is not E25.3.
 [Implementation document checks](experiments/0375-implementation-verification.json)
 cover links, protected history/source/evidence, diff and strict OpenSpec.
 
-After qualified push and fresh admission, the current six-hour grant authorizes
-one separately identified E25 episode under the same budgets. E24 is not replayed;
-no retained E25 point, solver, new SPICE query or propagation ran in qualification.
+Qualification performed no retained E25 solve, new SPICE query or propagation.
+After qualified push and fresh admission, the single separately identified E25
+episode completed under the same budgets. [ADR0376](0376-record-first-prospective-central-command-progress.md)
+records three objectives / nine arcs, both independent audits and saved review,
+prospective progress PASS and closure FAIL. The episode is consumed; retain the
+research point and stop automatic small-step continuation. E24 remains unchanged.

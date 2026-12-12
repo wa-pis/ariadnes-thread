@@ -7,20 +7,24 @@ Updated: 2026-12-12. Decision: [ADR0361](../docs/adr/0361-consolidate-research-a
 Deliver one physically consistent Moon-to-Mars finite-burn example. M3 remains
 open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
-[ADR0360](../docs/adr/0360-record-retained-physical-result.md) records E21.9:
-complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
-0.25); terminal miss remains about 115,634 km and 5,013 m/s. E21 is consumed.
 
-## Current diagnostic
+## Current result and next decision
 
-[ADR0374](../docs/adr/0374-record-strict-velocity-boundary-refusal.md): E24 consumed
-at exact velocity-boundary refusal; no native work or replay.
-[ADR0375](../docs/adr/0375-generate-commands-with-two-interior-reserves.md): E25.2
-qualifies the fixed interior two-block method in the same maintained cold path;
-390 targeted/8854 portable/413 live pass. Next: one separately identified
-E25.3 after qualified push and fresh admission. Physics/model/box/target/gates
-remain fixed; generation slack is not an uncertainty or convergence guarantee.
-Six-hour budget ends2026-12-12 18:05:31 Europe/Samara; automation stays PAUSED.
+[ADR0376](../docs/adr/0376-record-first-prospective-central-command-progress.md)
+records E25: one admissible command pair in the fixed nominal model, with independent
+proposal/result audits and saved-only Decimal90 review. Both actual blocks improve:
+634.529 km and 0.0394063 m/s versus exact bracketing baselines. Terminal miss remains
+115000.040 km/5013.402742 m/s; closure is false. The 99.3172% weighted-cost prediction
+ratio is local model usefulness, not physical accuracy or success probability.
+One solve/25 iterations, 3 objectives/9 arcs; 10.662106 s inside 420 s.
+
+The nearest selected goal is demonstrated within the user's six-hour campaign.
+Stop automatic microsteps; keep automation PAUSED. No E25 replay or production
+adoption. A new bounded closure/reachability formulation must address the historical
+[TRF failure](../docs/adr/0307-diagnose-saved-xtol-stop.md), rather than enlarge the
+old cap or chain another tiny affine step. No defensible target-closure ETA yet.
+[ADR0375](../docs/adr/0375-generate-commands-with-two-interior-reserves.md) qualifies
+the unchanged runtime: 390 targeted/8854 portable/413 live, Ruff pass.
 See [active tasks](changes/refine-physical-trajectory/tasks.md).
 
 | Milestone | Status | Exit criterion |

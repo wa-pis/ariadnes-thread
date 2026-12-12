@@ -1,0 +1,88 @@
+{
+  "actual_reductions": [
+    75147821.92509009,
+    75147821.92509009
+  ],
+  "base_revision": "c74a85d691178b989f50daaa1b05fb15c8830724",
+  "baseline": {
+    "final_mass_kg": 600.5947859206228,
+    "position_m": 115634569.63873115,
+    "velocity_m_s": 5013.442148329756
+  },
+  "baseline_comparisons": {
+    "first_vs_saved": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    "last_vs_first": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    "last_vs_saved": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    }
+  },
+  "both_actual_blocks_nonregressing": true,
+  "caller_finalized_s": 10.662106042000232,
+  "candidate": {
+    "final_mass_kg": 600.5598007845747,
+    "position_m": 115000040.25452517,
+    "velocity_m_s": 5013.402742046909
+  },
+  "continuous_safety_verified": false,
+  "counts": {
+    "attempted_arcs": 9,
+    "completed_arcs": 9,
+    "control_attempts": 3,
+    "objective_evaluations": 3,
+    "solver_calls": 1,
+    "solver_iterations": 25
+  },
+  "evidence_sha256": "c303746b6ec17b8fc6a003e28c9bb4cb696054dbaa564a8a9b95fe103dda2909",
+  "generation_method": "central-slsqp-interior-two-block-v1",
+  "improvement_vs_bracketing_baselines": {
+    "final_mass_kg": 0.034985136048135246,
+    "position_m": 634529.3842059821,
+    "velocity_m_s": 0.0394062828463575
+  },
+  "improvement_vs_previous_e21_candidate": {
+    "position_m": 633939.4733023345,
+    "velocity_m_s": 0.0360839965451305
+  },
+  "independent_dynamics_verified": false,
+  "independent_saved_review_passed": true,
+  "interpretation": "Weighted cost reduction agrees with this local prediction; this is not physical accuracy or success probability.",
+  "model_adopted": false,
+  "position_response_defect_m": 463.3898525695389,
+  "predicted_reduction": 75664431.14320228,
+  "previous_e21_candidate": {
+    "final_mass_kg": 600.594778086779,
+    "position_m": 115633979.7278275,
+    "velocity_m_s": 5013.438826043454
+  },
+  "proposal_audit_passed": true,
+  "quality_ratios": [
+    0.9931723636812329,
+    0.9931723636812329
+  ],
+  "relative_response_defect": {
+    "denominator": 1002.5442746315999,
+    "reason": null,
+    "value": 0.003868703604101689
+  },
+  "result_audit_passed": true,
+  "retry_permitted": false,
+  "schema": "ariadna-e25-outcome-v1",
+  "scientific_acceptance": false,
+  "shared_limit_s": 420.0,
+  "source_and_inputs_unchanged": true,
+  "status": "consumed-complete-prospective-local-progress",
+  "stop": "Nearest selected goal is demonstrated under the fixed nominal model; no automatic microstep campaign.",
+  "strict_progress": true,
+  "target_closure": false,
+  "velocity_response_defect_m_s": 0.038507653719003734
+}
