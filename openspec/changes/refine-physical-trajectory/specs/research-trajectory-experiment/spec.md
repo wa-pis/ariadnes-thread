@@ -1,5 +1,27 @@
 ## ADDED Requirements
 
+### Requirement: Validate a fixed central model against excluded command responses
+
+The system SHALL perform ADR0370's bounded E23 retrospective response challenge
+before considering another model-based command trial, preserving all scientific gates.
+
+#### Scenario: Freeze one complete model and excluded challenge set
+
+- **WHEN** qualified E22 evidence is available and the six-hour campaign authorizes E23
+- **THEN** the system SHALL authenticate the three fixed closed capsules, bind original context/baseline/parameter/control/audit words, use all six nominal full-span columns, and evaluate all12 nominal half-span signed rows plus the saved E21.9 mixed response without selection, refitting, optimizer, native or SPICE calls.
+
+#### Scenario: Independently verify the fixed response prediction
+
+- **WHEN** the maintained producer computes response and weighted-cost predictions from exact actual deltas
+- **THEN** a separate cold Decimal90 checker SHALL reconstruct from original operands without producer arithmetic imports, verify every component/ratio/classification under unchanged display tolerance, and reject source/context/word/capsule corruption; exact-zero norms SHALL produce null with reason and no epsilon.
+- **AND** the report SHALL preserve old-B and central predictions, actual SI blocks, signed vector defects, reduction/ratio and unchanged0.25/0.001/nonregression gates, explicitly label retrospective usefulness, and claim no model adoption, new physical accuracy or target closure.
+
+#### Scenario: Qualify and execute one bounded saved-data challenge
+
+- **WHEN** full-shape artificial cold tests and required portable/live/Ruff/strict checks qualify the implementation and a canonical retained output is fixed
+- **THEN** one exclusive producer plus conditional independent audit MAY execute within60s each and150s total, including input/startup/output/readback/cleanup, with at most13 responses and zero optimizer/native/SPICE; a consumed failure SHALL remain immutable with no retry.
+- **AND** any prospective physical successor SHALL specify its fixed method/commands, resources, budget and response criterion before dispatch, while retaining1000m/0.01m/s closure and all previous gates.
+
 ### Requirement: Check all six command sensitivities in one bounded campaign
 The system SHALL implement E22 as the fixed all-six, two-span, two-profile diagnostic
 specified in the current design. It SHALL preserve the physical model and existing

@@ -10,10 +10,11 @@ No new native/SPICE calls, optimizer or physical propagation.
 
 ## Next step
 User grants six hours, ending2026-12-12 18:05:31 Europe/Samara.
-Investigate predictive response: fix a full central matrix, challenge it against
-saved multiaxis commands excluded from fitting, then define a prospective physical
-response test before adoption. Keep conditions/strict gates fixed; stop on needed
-user decision. Automation ariadna-m3 remains PAUSED; current-chat work continues.
+[ADR0370](docs/adr/0370-validate-a-fixed-central-response-model.md) fixes the whole
+nominal/full-span matrix and13 excluded saved responses. Qualify maintained pure
+producer/independent Decimal90 checker, then execute one saved-only challenge.
+No automatic native launch/adoption; keep conditions/strict gates fixed.
+Automation ariadna-m3 remains PAUSED; current-chat work continues.
 
 ## Verified evidence
 52 rows/156 original arcs;24 columns/12 span/12 profile contrasts verified.

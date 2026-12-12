@@ -4,6 +4,23 @@
 is the E22 scientific contract. Historical grants remain consumed; E21
 receipts and all prior scientific acceptance rules remain unchanged.
 
+## E23 fixed central model challenge
+
+[ADR0370](../../../docs/adr/0370-validate-a-fixed-central-response-model.md) governs
+the next bounded campaign. Freeze the complete nominal/full E22 central matrix;
+validate against all12 nominal half-span signed observations and the saved E21.9
+mixed command, excluded from fitting. Report old B alongside it, using actual
+rounded parameter deltas and exact intermediate arithmetic. Radians/fractions
+are chart coordinates; do not pass these columns to the old600-second scaling.
+Authenticate ADR0363/0369/0360 closed inputs, joined audits and context/baseline/
+commands. Independent Decimal90 checking, zero/null cases and full artificial cold
+qualification precede one saved-only execution. Caps60/60/150s;13 responses,
+zero optimizer/native/SPICE. Preserve the old0.25 quality/0.001 reduction and SI
+nonregression gates; retrospective predictive usefulness is not model adoption.
+A prospective fixed mixed-direction test needs a specified method/commands/budget
+before physical dispatch. The user's six-hour grant covers qualified ordinary
+successors, ending2026-12-12 18:05:31 Europe/Samara; stop on needed scientific changes.
+
 ## E22 campaign recipe
 
 Question: how do all six measured command sensitivities vary with finite span

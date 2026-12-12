@@ -18,6 +18,12 @@ the original failed E21.3 chain remains incomplete.
 - [x] E22.7: after an implementation instruction, implement the maintained derive-archive/audit-derived pair under ADR0367, reuse admission/watchdog and unchanged independent arithmetic, qualify full artificial52 data plus all provenance/classification/failure/deadline cases and both full regression lanes/Ruff/strict. Preserve raw/failures and qualified identity; record evidence, commit/push. No real-data derivation/audit or new experiment. **Verified ADR0368:**208 targeted,8483 portable/42 archive skips,413 live pass; full artificial52 cold pair and all strict admission/deadline cases qualified.
 - [x] E22.8: only after E22.7 qualification/push and a separate explicit real-data instruction, admit pinned capsules/current sources/outer caller and run one bounded derivation plus conditional independent audit under ADR0367. Retain complete/partial evidence and both failures, verify full counts/source/clock/late/cleanup and separate derived acceptance from physical claims; record result, commit/push and pause. No native/SPICE calls, old-audit replay, retry or tolerance change. **Verified ADR0369:**52 rows/24 columns, both phases exit0, outer0.217648s<150s; original failures preserved.
 
+## E23 — fixed central-model response challenge
+
+- [x] E23.1: specify ADR0370's fixed complete matrix,13 excluded retrospective responses, raw-operand independent arithmetic, unchanged scientific gates and60/60/150s budget. Verify links/facts/diff and strict OpenSpec; commit/push before implementation. No numerical predictions or native work in design.
+- [ ] E23.2: implement maintained admission/producer and independent Decimal90 checker with actual isolated commands; qualify full artificial capsule shapes, affine/nonlinear/coupled/cancellation/zero and source/context/command corruption, time/exit/replay guards. Verify focused tests, both full portable/live lanes, Ruff and strict OpenSpec; record qualification, commit/push. No retained E23 run before qualification.
+- [ ] E23.3: under the six-hour grant and only after qualified push, freeze canonical output/current sources/input pins and execute one saved-only producer/audit pair. Verify all13 excluded responses, six columns, actual clocks, unchanged inputs and separate predictive/model/physical statuses; retain result, update ADR/OpenSpec/CURRENT, commit/push. No automatic retry, native/SPICE/optimizer or tolerance change.
+
 ## E22 handoff and unresolved history
 
 [ADR0369](../../../docs/adr/0369-record-derived-sensitivity-result.md) records the
