@@ -13,13 +13,12 @@ complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 
 ## Current diagnostic outcome and next work unit
 
-[ADR0369](../docs/adr/0369-record-derived-sensitivity-result.md): E22.8 comparison
-complete on52 retained observations. [ADR0370](../docs/adr/0370-validate-a-fixed-central-response-model.md)
-fixes the complete nominal/full central matrix and13 excluded saved responses.
-[ADR0371](../docs/adr/0371-qualify-fixed-central-response-challenge.md): maintained
-cold producer/independent Decimal90 checker qualified;119 targeted/8602 portable/
-413 live pass. Next E23.3: one saved-only retrospective response challenge after
-qualified push/admission, zero native/SPICE/optimizer. Gates remain fixed.
+[ADR0372](../docs/adr/0372-record-fixed-central-response-result.md): E23.3 complete,
+all13 excluded responses independently verify. Fixed central mixed response defect
+0.806245% versus old15.684625%; its conservative cost ratio3.346194 passes the
+retrospective gate. This is not an accuracy percentage or physical target closure.
+Next: specify one prospective frozen command trial before native dispatch, using
+unchanged physics/strict gates. Qualified runtime evidence is in [ADR0371](../docs/adr/0371-qualify-fixed-central-response-challenge.md).
 The six-hour current-chat budget ends2026-12-12 18:05:31 Europe/Samara; automation
 stays PAUSED. See [active tasks](changes/refine-physical-trajectory/tasks.md).
 

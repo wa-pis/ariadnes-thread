@@ -1,3 +1,5 @@
+- [0372 — Record the fixed central-model response challenge](0372-record-fixed-central-response-result.md) — E23.3 evidence PASS; mixed response defect15.68%→0.81%, conservative cost ratio3.346; prospective trial and closure still open.
+
 - [0371 — Qualify the fixed central response challenge](0371-qualify-fixed-central-response-challenge.md) —119 targeted/8602 portable/413 live pass; maintained cold run and independent Decimal90 checks, no retained E23 prediction.
 
 - [0370 — Validate one fixed central response model before command fitting](0370-validate-a-fixed-central-response-model.md) — E23 fixed nominal/full matrix,13 excluded saved responses, independent arithmetic; six-hour bounded campaign, no automatic model/native adoption.

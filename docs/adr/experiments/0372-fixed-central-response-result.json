@@ -1,0 +1,133 @@
+{
+  "actual_primary": {
+    "closure": false,
+    "nonregression_both": true,
+    "position_m": 115633979.7278275,
+    "reductions": [
+      234774.7660009223,
+      234774.7660009223
+    ],
+    "velocity_m_s": 5013.438826043454
+  },
+  "audit_sha256": "62413bb1abcca349d65eba86a7d11c4ecb54ac5c036ba6caad3959763bac60ab",
+  "base_revision": "514d92d134fca99717c5884b27f6b598e8431196",
+  "fitting_columns": 6,
+  "half_span_max_response_defect": {
+    "central": 0.011717010869410746,
+    "old_B": 0.03279030368676312
+  },
+  "interpretation": "Central response defect0.806245% versus old15.684625%; its cost reduction prediction is conservative by factor3.346194, not an accuracy/goal percentage. Prospective fixed mixed trial still needed.",
+  "model_adopted": false,
+  "new_native_calls": 0,
+  "new_spice_queries": 0,
+  "optimizer_calls": 0,
+  "outer_finalized_s": 0.2750677079966408,
+  "primary": {
+    "central_progress_screen": true,
+    "id": "e21-mixed",
+    "old_B_progress_screen": false
+  },
+  "primary_models": {
+    "central": {
+      "defect_scaled": [
+        -0.09043135540513486,
+        -0.3069167777217832,
+        -0.08147753309741668,
+        -0.46467407968579827,
+        0.4156092454446826,
+        0.36249241979557423
+      ],
+      "position_defect_m": 330.1731771164534,
+      "predicted_position_m": 115634167.03078336,
+      "predicted_reduction": 70161.72754885368,
+      "predicted_residual_scaled": [
+        -34480.956133769105,
+        55382.85030091774,
+        95472.8450479524,
+        -219281.41360854995,
+        -386100.58706595184,
+        -232783.1025801324
+      ],
+      "predicted_velocity_m_s": 5013.441677467377,
+      "prediction_reason": null,
+      "progress_screen": true,
+      "quality_ratios": [
+        3.3461942030638907,
+        3.3461942030638907
+      ],
+      "relative_response_defect": {
+        "denominator": 98.37433287073479,
+        "reason": null,
+        "value": 0.008062450110988264
+      },
+      "response_scaled": [
+        92.16668544476077,
+        1.427298796763937,
+        32.021181421037106,
+        -2.8622989194003394,
+        -5.306701303541229,
+        11.599168395461772
+      ],
+      "velocity_defect_m_s": 0.007211475574667038
+    },
+    "old_B": {
+      "defect_scaled": [
+        -0.2825260362831213,
+        -0.170150693389042,
+        -0.6672177362913062,
+        1.0759711848975757,
+        -14.410058648915848,
+        5.358402787518489
+      ],
+      "position_defect_m": 744.2793341617906,
+      "predicted_position_m": 115634527.86110832,
+      "predicted_reduction": 4251714.472373348,
+      "predicted_residual_scaled": [
+        -34480.76403908823,
+        55382.713534833405,
+        95473.4307881556,
+        -219282.95425381453,
+        -386085.7613980575,
+        -232788.0984905001
+      ],
+      "predicted_velocity_m_s": 5013.357437680073,
+      "prediction_reason": null,
+      "progress_screen": false,
+      "quality_ratios": [
+        0.055218845838880794,
+        0.055218845838880794
+      ],
+      "relative_response_defect": {
+        "denominator": 98.37433287073479,
+        "reason": null,
+        "value": 0.15684624512536077
+      },
+      "response_scaled": [
+        92.35878012563876,
+        1.2905327124311958,
+        32.60692162423099,
+        -4.402944183983713,
+        9.518966590819302,
+        6.603258027738857
+      ],
+      "velocity_defect_m_s": 0.1541168338272008
+    }
+  },
+  "progress_screen_ids": {
+    "central": [
+      "e22-half-axis3--",
+      "e22-half-axis4--",
+      "e21-mixed"
+    ],
+    "old_B": [
+      "e22-half-axis3--",
+      "e22-half-axis4--"
+    ]
+  },
+  "report_sha256": "afe293c30373ffd05a24ed6732eb904f457cadfdd05f51331e1e02c054250e19",
+  "rows": 13,
+  "schema": "ariadna-e233-result-summary-v1",
+  "scientific_acceptance": false,
+  "status": "passed-retrospective-evidence-only",
+  "target_state_unchanged": true
+}
