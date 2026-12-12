@@ -1,5 +1,35 @@
 ## ADDED Requirements
 
+### Requirement: Relinearize native targeting with fixed central probes
+
+The system SHALL perform ADR0377's single qualified `native-trf-central-full-v1`
+research campaign from the exact E25 command, preserving the fixed physical
+problem and scientific gates. This is not a production solver or an E25 replay.
+
+#### Scenario: Measure and use a complete central Jacobian
+
+- **WHEN** the one pinned TRF call requests a Jacobian at a completed nonprobe center
+- **THEN** the system SHALL preflight all twelve original full-span signed probes, use actual rounded offsets and exact secant intermediates, retain every native observation and supply the complete fresh six-column chart Jacobian without 600-second scaling, clipping, one-sided substitution or incomplete-column reuse.
+- **AND** the broad inset physical chart, original variable/residual scales and frozen solver settings SHALL be fixed before execution; the differentiation span SHALL NOT become another h/4 proposal box.
+
+#### Scenario: Separate local predictions from terminal closure
+
+- **WHEN** a valid internal trial trades SI blocks or SciPy returns success without reaching the fixed target
+- **THEN** the system SHALL retain its signed evidence and frozen pre-dispatch prediction without claiming closure or admissible progress; the returned candidate SHALL match a completed nonprobe row, never a substituted best probe.
+- **AND** independent Decimal90 analysis SHALL preserve the original >0.001 / >=0.25 / both-SI-block local rules against the corresponding two center baselines, report seed-baseline improvements separately, and use null-with-reason for an unavailable/nonpositive prediction.
+
+#### Scenario: Confirm one returned command in the unchanged model
+
+- **WHEN** a normal returned command meets the nominal 1000 m / 0.01 m/s limits
+- **THEN** its fresh nominal repeat and existing tighter-profile run SHALL both close, all four boundary comparisons SHALL meet 10 m / 0.0001 m/s / 1e-6 kg, and mass, events, resources and independent evidence checks SHALL pass before reporting confirmed research closure.
+- **AND** same-model closure SHALL remain separate from physical accuracy, continuous safety and M3 qualification.
+
+#### Scenario: Qualify, bound and retain the whole cold episode
+
+- **WHEN** artificial full-path and full-volume qualification plus required targeted/portable/live/Ruff/strict checks and push permit one retained E26 execution
+- **THEN** the active before-read watchdog and actual work counters SHALL enforce at most one solver, 40 nonprobe calls, 20 twelve-probe batches, 285 total native evaluations and 855 attempted arcs, with reserved confirmation capacity; preparation/collection/native/audit/total caps SHALL be 120/1200/1320/60/1500 seconds and truncated by the user's remaining window.
+- **AND** first invalid or incomplete physical work, deadline, resource or audit failure SHALL preserve durable raw evidence and partial counts without penalties, fallback, retry or a second seed; old episodes and scientific thresholds SHALL remain unchanged.
+
 ### Requirement: Generate a command with fixed interior block reserves
 
 For the explicit `central-slsqp-interior-two-block-v1` method the system SHALL use

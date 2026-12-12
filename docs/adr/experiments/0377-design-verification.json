@@ -1,0 +1,30 @@
+{
+  "base_revision": "a97730e97209c80edcfc385774a3cddacb19a211",
+  "closed_capsule_sha256": {
+    "0363-sensitivity-evidence.zip": "14f52942f981c84139cbc5a9c3bb44cec61c37ebcb69767e7f48c2ebb10bc375",
+    "0376-prospective-trial-evidence.zip": "c303746b6ec17b8fc6a003e28c9bb4cb696054dbaa564a8a9b95fe103dda2909"
+  },
+  "closed_members_checked": {
+    "0363-sensitivity-evidence.zip": 86,
+    "0376-prospective-trial-evidence.zip": 37
+  },
+  "diff_check": "passed",
+  "historical_unresolved_entries_preserved": 37,
+  "history_snapshots_unchanged": true,
+  "independent_reviews": 3,
+  "installed_scipy_source_sha256": {
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/common.py": "87f56c7cf40cddfcbe316618d966cf0ef7f366cb013ac665df199a116c5fb0c7",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/least_squares.py": "edb25eca998c20b9cc10b3b22faf9b0861f9be5251209481b739f56d857b1b7c",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/trf.py": "0c7c29d5d3fd6915720e9547f051d47e14ca5a821e7872686aa8cf1d1c4e4893"
+  },
+  "installed_scipy_version": "1.17.1",
+  "legacy_unchanged": true,
+  "local_links_checked": 875,
+  "new_native_calls": 0,
+  "new_optimizer_calls": 0,
+  "new_spice_queries": 0,
+  "original_physical_sources_unchanged": 44,
+  "runtime_tests_rerun": false,
+  "schema": "ariadna-e26-design-checks-v1",
+  "strict_openspec": "passed"
+}

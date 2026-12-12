@@ -20,10 +20,12 @@ as research evidence; no production adoption or M3/task 3.9 closure.
 After the E25 result, the user explicitly resumed five-minute automation on
 2026-12-12. Automation ariadna-m3 is ACTIVE for the remaining original six-hour
 window, ending 2026-12-12 18:05:31 Europe/Samara. No E25 replay.
-Next: E26.1, specify one coherent target-closure/reachability campaign addressing
-the previous [TRF failure](docs/adr/0307-diagnose-saved-xtol-stop.md), rather than
-blindly restart TRF or chain h/4 steps. Then carry ordinary design, implementation,
-qualification and identified execution forward without repeated permission.
+[ADR0377](docs/adr/0377-relinearize-native-targeting-with-central-jacobians.md) fixes
+E26: one nonlinear TRF with fresh twelve-probe central Jacobians at each center,
+original physical chart inset, exact E25 seed and unchanged solver/native tolerances.
+Next: E26.2 artificial cold/full285 qualification, full required checks and push;
+then one E26.3 within285 evaluations/855 arcs and1500s inclusive. No h/4 chain.
+Local prediction quality and confirmed two-profile terminal closure stay separate.
 Keep the original candidate, initial/target states, physics, mass and scientific
 thresholds fixed. Stop on independently audited closure, a required user decision,
 access/conflict blocker or the deadline; set ariadna-m3 PAUSED and report why.

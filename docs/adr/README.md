@@ -1,3 +1,5 @@
+- [0377 — Relinearize native targeting with central Jacobians](0377-relinearize-native-targeting-with-central-jacobians.md) — one E26 nonlinear TRF campaign, fresh full central batches and confirmed endpoint rules; design only, qualification before one 285-evaluation / 1500-second run.
+
 - [0376 — Record the first prospective central-command progress](0376-record-first-prospective-central-command-progress.md) — one E25 solve and nominal three-row / nine-arc trial pass independent evidence and local progress checks; quality ratio 0.993172, closure false, automatic continuation stopped.
 
 - [0375 — Generate commands with two interior reserves](0375-generate-commands-with-two-interior-reserves.md) — fixed 2x targets versus exact delivered floors; E25 qualified with 390 targeted / 8854 portable / 413 live checks; completed prospective result in ADR0376, unchanged scientific gates.

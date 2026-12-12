@@ -2,12 +2,46 @@
 
 The user resumed five-minute automation after the E25 result in
 [ADR0376](../../../docs/adr/0376-record-first-prospective-central-command-progress.md),
-within the original window ending 2026-12-12 18:05:31 Europe/Samara. Next is
-[E26.1](tasks.md#e26--prepare-one-coherent-target-closure-campaign): specify a bounded
-closure/reachability campaign addressing [ADR0307](../../../docs/adr/0307-diagnose-saved-xtol-stop.md)
-before implementation or numerical work. This update changes no method, physical
-input, gate or consumed-episode permission. The completed recipes below remain
-retained contracts; they are not an automatic rerun queue.
+within the original window ending 2026-12-12 18:05:31 Europe/Samara.
+[ADR0377](../../../docs/adr/0377-relinearize-native-targeting-with-central-jacobians.md)
+fixes E26 below. Qualification precedes its one identified execution; original
+physical inputs, scientific gates and consumed episodes remain unchanged.
+
+## E26 native central relinearization
+
+Use one installed SciPy 1.17.1 TRF call from exact E25 parameters, with a freshly
+measured callable central Jacobian at every requested center. Keep original
+six chart variables, residual scales, natural x_scale, linear loss and all three
+solver tolerances 1e-8. Use a broad original-chart inset that accommodates all
+fixed full E22 signed spans, including axis 1's u16. Preflight 64 corners and each
+complete twelve-probe batch; use exact actual-offset secants, no 600-second scaling.
+This changes derivative measurement and relinearization, not the physical problem.
+
+Authenticate the original0363 and seed0376 closed capsules, their context/audit/
+receipt/source joins, and fresh original44 physical sources/15 resources/four
+Conda records. Reuse prepare_trial, chart/domain/mass/event checks, three-arc
+physics and existing active/process watchdogs. Add a maintained solver, independent
+trace checker and cold entry; leave E24/E25 unchanged. Freeze predictions from the
+latest completed central batch before nonprobe trials. Select the actual returned
+nonprobe command; retain best probes separately and never substitute them.
+
+Fresh E25 seed replay precedes the solver. After normal return, repeat the selected
+command, replay its prediction center and the E25 seed; use original replay gates.
+Independently preserve >0.001/0.25/both-SI-block local classifications against the
+corresponding center baselines, separate from global seed improvement. Only if the
+nominal repeat closes, run the frozen tighter command; both profiles must close
+and all four boundaries agree within10m/0.0001m/s/1e-6kg. Numerical/model/accuracy/
+safety/M3 decisions remain separate; solver success is not closure.
+
+Caps: one solve,40 nonprobe requests,20 full batches,285 native evaluations/855
+attempted arcs including one initial seed and four reserved confirmation rows;
+120s preparation,1200s shared collection,1320s native,60s offline audit,1500s inclusive
+parent, additionally bounded by the user deadline. Qualify artificial complete
+cold/full-volume/error paths, targeted and frozen full portable/live/Ruff/strict
+checks, then push before one retained run. Stop first failure without invented
+residuals, fallback or retry. Detailed fixed recipe/selection/budgets are in ADR0377.
+
+The completed recipes below remain retained contracts, not an automatic rerun queue.
 
 <a id="active-research-design--e22"></a>
 

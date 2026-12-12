@@ -2,13 +2,16 @@
 
 The user resumed five-minute automation after
 [ADR0376](../../../docs/adr/0376-record-first-prospective-central-command-progress.md).
-The original six-hour window ends 2026-12-12 18:05:31 Europe/Samara. E26.1 prepares
-one coherent closure/reachability campaign that addresses the historical
-[TRF failure](../../../docs/adr/0307-diagnose-saved-xtol-stop.md). Keep the original
+The original six-hour window ends 2026-12-12 18:05:31 Europe/Samara.
+[ADR0377](../../../docs/adr/0377-relinearize-native-targeting-with-central-jacobians.md)
+specifies one nonlinear native TRF campaign with freshly measured central Jacobians
+to address the historical [TRF failure](../../../docs/adr/0307-diagnose-saved-xtol-stop.md).
+Qualify its complete maintained cold path before one identified run. Keep the original
 candidate, initial/target states, mass, force model, kernels and scientific gates.
 Ordinary qualified phases may proceed within their prospective design and budgets;
 pause for audited closure, a required user decision, blocker or the deadline.
-No new numerical method or scientific execution is specified by this status update.
+This is a new bounded method, not a replay of E25 or the old one-sided recipe;
+no new scientific point has been calculated in design preparation.
 
 ## E25 — generate a prospective command with interior reserves
 
