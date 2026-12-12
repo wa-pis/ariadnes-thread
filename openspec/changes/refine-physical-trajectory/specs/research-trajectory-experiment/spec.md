@@ -1,5 +1,28 @@
 ## ADDED Requirements
 
+### Requirement: Test one prospective fixed central command pair
+
+The system SHALL perform ADR0373's qualified bounded E24 proposal and trial with
+unchanged physical conditions and scientific acceptance gates.
+
+#### Scenario: Freeze and independently admit one new rounded proposal
+
+- **WHEN** qualified E23 evidence passes the fixed retrospective challenge and the six-hour grant authorizes E24
+- **THEN** one pinned normalized affine SLSQP call SHALL use the entire nominal/full matrix, h/4 chart box, zero start,100 iterations maximum,ftol1e-10 and declared analytic block constraints; it SHALL retain its first return and never clip/retry/select columns.
+- **AND** an independent Decimal90 auditor SHALL reconstruct actual rounded words/mapping/box/mass/coast and predictions from original operands, enforce predicted reduction>0.001/both-block nonregression/position reserve and command novelty against all retained controls before any native work.
+
+#### Scenario: Observe one prospective command under fixed physics
+
+- **WHEN** the successful fixed proposal audit and fresh original-source/resource/runtime/coverage admission permit native dispatch
+- **THEN** the system SHALL evaluate baseline-first/newcandidate/baseline-last at most3 objectives/9 attempted arcs, reject unequal saved-baseline SI/scaled words before candidate dispatch, retain all rows/counts/masses/settings and perform explicit final resource verification without posing as an E22 row.
+- **AND** a separate offline auditor SHALL apply unchanged0.001/0.25/both-SI-block/replay rules and separate1000m/0.01m/s closure, preserving all negative/partial outcomes and scientific limitations.
+
+#### Scenario: Qualify and bound the whole cold campaign
+
+- **WHEN** the E24 implementation is prepared for retained execution
+- **THEN** complete artificial cold paths and failure cases, required portable/live regressions,Ruff and strict validation SHALL pass on frozen sources before push and one retained attempt; active before-read watchdogs SHALL cover60/60/180/60s phases,total420s, native prep60s/collection120s and actual parent readback/cleanup.
+- **AND** any consumed failure SHALL remain immutable with no second solve, native retry, changed science gates or automatic adoption; the six-hour deadline or needed user scientific decision SHALL stop work.
+
 ### Requirement: Validate a fixed central model against excluded command responses
 
 The system SHALL perform ADR0370's bounded E23 retrospective response challenge

@@ -1,3 +1,5 @@
+- [0373 — Test one prospective central-model command pair](0373-test-one-prospective-central-command-pair.md) — E24 fixed h/4 affine SLSQP, independent rounded-command checks and one3-objective nominal trial; design before execution.
+
 - [0372 — Record the fixed central-model response challenge](0372-record-fixed-central-response-result.md) — E23.3 evidence PASS; mixed response defect15.68%→0.81%, conservative cost ratio3.346; prospective trial and closure still open.
 
 - [0371 — Qualify the fixed central response challenge](0371-qualify-fixed-central-response-challenge.md) —119 targeted/8602 portable/413 live pass; maintained cold run and independent Decimal90 checks, no retained E23 prediction.

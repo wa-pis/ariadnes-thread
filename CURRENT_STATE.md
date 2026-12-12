@@ -11,9 +11,10 @@ All half-span negative/trade-off outcomes retained. Zero optimizer/native/SPICE.
 
 ## Next step
 User's six-hour budget ends2026-12-12 18:05:31 Europe/Samara.
-Specify one prospective frozen mixed-command trial using the fixed whole central
-matrix, exact command words, unchanged physics/gates and explicit caps before
-implementation/qualification/dispatch. No automatic native launch follows E23.
+[ADR0373](docs/adr/0373-test-one-prospective-central-command-pair.md) fixes E24:
+one h/4 bounded normalized SLSQP proposal, independent actual-word validation,
+then one conditional nominal3-row/9-arc trial. Qualify the complete cold path and
+required regressions before retained execution. Physics/target/gates unchanged.
 Automation ariadna-m3 remains PAUSED; current-chat work continues.
 
 ## Verified evidence

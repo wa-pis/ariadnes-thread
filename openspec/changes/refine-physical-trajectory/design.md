@@ -4,6 +4,20 @@
 is the E22 scientific contract. Historical grants remain consumed; E21
 receipts and all prior scientific acceptance rules remain unchanged.
 
+## E24 prospective command trial
+
+[ADR0373](../../../docs/adr/0373-test-one-prospective-central-command-pair.md)
+fixes one normalized affine SLSQP construction using all nominal/full columns,
+effective h/4 box, original mapping and E19 position-generation reserve1e-8.
+Freeze exact delivered words/predictions, independently audit before native work,
+then baseline/newcandidate/baseline under unchanged nominal physics:3 objectives/
+9 arcs. Verify original44 physical sources/15 resources/four Conda records and
+explicit final resource check. Keep0.001/0.25/both-SI-block gates and separate
+1000m/0.01m/s closure. Caps60/60/180/60s,total420s; native prep60/collection120s.
+Full artificial cold qualification and required regressions/push precede the ONE
+retained campaign under the user's remaining six-hour grant. No retries, second
+solve, line sweep, source/physics/threshold substitution or automatic model adoption.
+
 ## E23 fixed central model challenge
 
 [ADR0370](../../../docs/adr/0370-validate-a-fixed-central-response-model.md) governs
