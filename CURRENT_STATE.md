@@ -15,8 +15,9 @@ closure=false. Tighter confirmation not triggered; M3/task3.9 remains open.
 This establishes a returned/replayed nominal research command, not convergence,
 physical accuracy or mission safety. Solver stopped on work limit, not stationarity.
 Near-ceiling fuel and rejected/accepted trial history do not establish infeasibility.
-Ask whether a measurable feasible direction toward closure exists locally in the
-fixed six-control chart, or basin exploration is needed; no blind continuation chain.
+[ADR0381](docs/adr/0381-test-the-saved-affine-command-model.md) fixes the next
+saved-only question at J9/row126: affine witness, exact box exclusion or inconclusive.
+Design only; implementation and retained linear solve await renewed work authority.
 E25/E26/E27 and all prior failures stay consumed; no probe/fallback promotion.
 
 ## Qualification

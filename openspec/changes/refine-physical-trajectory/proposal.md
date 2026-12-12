@@ -1,5 +1,12 @@
 # Current goal — return and confirm one fixed-target continuation
 
+Current next decision: [ADR0381](../../../docs/adr/0381-test-the-saved-affine-command-model.md)
+specifies a saved-only affine feasibility diagnostic at returned row126/J9, with
+one bounded linear solve and an independent exact supporting bound. Only design
+is completed in this window; implementation/execution await renewed authority.
+No further native continuation, changed physics or automatic window extension.
+
+
 [ADR0379](../../../docs/adr/0379-return-and-confirm-one-native-continuation.md)
 defines the final native continuation in the remaining original six-hour window
 ending2026-12-12 18:05:31 Europe/Samara. E26 is consumed at its20-J cap in

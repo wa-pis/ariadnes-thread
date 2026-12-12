@@ -38,6 +38,12 @@ progress=false and closure=false. No further native continuation this window;
 only substantive saved-evidence interpretation/method design until the original
 18:05:31 Europe/Samara deadline. No fixed scientific condition is relaxed.
 
+[ADR0381](../docs/adr/0381-test-the-saved-affine-command-model.md) selects the next
+methodical question: does saved J9 at returned row126 predict a closing point
+inside the original box? Design only: one bounded linear solve with an independent
+exact affine lower bound, no physical reachability claim. Implementation and
+retained use await renewed authority after the original window; no native retry.
+
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |
 | M1 | Archived | Reproducible environment, scenario/time/frame/SPICE contract. |

@@ -1,3 +1,5 @@
+- [0381 — Test the saved affine command model](0381-test-the-saved-affine-command-model.md) — bounded saved-only design; no implementation or run; no physical reachability claim.
+
 - [0380 — Record the confirmed native continuation](0380-record-confirmed-native-continuation.md) — actual returned/replayed endpoint,142 complete observations/426 arcs, independent complete audit PASS; both-block seed improvement, local progress/closure false.
 
 - [0379 — Return and confirm one native continuation](0379-return-and-confirm-one-native-continuation.md) — final bounded continuation from exact callback251,18 normal requests under unchanged20-J cap; qualified189 targeted/9043 portable/413 live; E27.3 consumed with complete evidence in ADR0380.

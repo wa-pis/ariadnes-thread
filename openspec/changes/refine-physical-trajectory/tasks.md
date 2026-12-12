@@ -9,6 +9,12 @@ Historical unresolved obligations below remain unresolved; they are not queued
 for replay. M3/task 3.9 is open. E21.9 is complete as a negative observation;
 the original failed E21.3 chain remains incomplete.
 
+## E28 — diagnose the saved affine model
+
+- [x] E28.1: specify ADR0381's one saved-only J9/row126 affine question, exact supporting certificate, fixed operands/method, independent decisions, qualification and budgets. Verify saved facts, independent design review, sources/links, protected history/evidence, diff and strict; commit/push. No calculations or implementation in this window.
+- [ ] E28.2: after renewed work authority, implement the existing-entry saved-only mode and separate exact checker; qualify artificial analytic witness/exclusion/inconclusive, rounding, identity, cold import and budget paths, E26/E27 compatibility and targeted/frozen portable/live/Ruff/strict. Retain checks and commit/push before retained use.
+- [ ] E28.3: only after renewed authority and qualification, consume one fixed saved-data diagnostic (120/60/240 s, one linear solve, native/SPICE/integration zero), independently classify affine witness/exclusion/inconclusive without physical admission, retain original result/failure, update ADR/OpenSpec/CURRENT and commit/push. No automatic native successor.
+
 ## E27 — return and confirm one authenticated continuation
 
 - [x] E27.1: specify ADR0379's single substantive successor from exact final callback251, fresh observation/input admission, fixed18-request TRF under unchanged physics/spans/work/time/scientific gates, independent decisions and final-run stopping rules. Verify facts, independent reviews, links, history/source/evidence preservation, diff and strict; commit/push before new computation.

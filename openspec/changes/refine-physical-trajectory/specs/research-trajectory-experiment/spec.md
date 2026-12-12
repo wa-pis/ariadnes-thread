@@ -1,5 +1,28 @@
 ## ADDED Requirements
 
+### Requirement: Diagnose the saved affine model without native work
+
+Under ADR0381 the system SHALL test only the fixed saved row126/J9 affine model,
+using the admitted E27 capsule, rounded matrix/residual words and original inset.
+Design acceptance SHALL NOT authorize implementation or a retained solve beyond
+the original six-hour window without renewed work authority.
+
+#### Scenario: Preserve one bounded model and solver
+
+- **WHEN** renewed authority and complete artificial/cold/mandatory qualification permit E28 retained analysis
+- **THEN** the system SHALL authenticate row126, J9 and probes127–138 and run one pinned BVLS/exact linear solve with100 iterations maximum, tol1e-10,120 s producer/60 s checker/240 s parent, preserving actual status and delivered words without clipping, retry, new native/SPICE/integration or nonlinear optimizer calls.
+
+#### Scenario: Independently classify the affine result
+
+- **WHEN** a delivered saved-model point and exact supporting lower bound are independently checked
+- **THEN** an affine witness SHALL require both normalized block norms<=1 and unchanged domain/mapping/mass/coast checks; only strict L>1 SHALL exclude closure in that fixed affine box, while weak/equal bounds SHALL NOT exclude closure and a nonclosing solver output without a verified strict bound SHALL remain inconclusive.
+- **AND** no affine result SHALL imply nonlinear reachability/infeasibility, authorize a physical command, change scientific gates or promote consumed episodes.
+
+#### Scenario: Refuse corrupt or incomplete evidence
+
+- **WHEN** matrix/source/capsule/row identities, arithmetic independence, delivered bounds, watchdogs or required qualification fail
+- **THEN** the system SHALL preserve refusal and partial evidence with zero native dispatch; exact zeros SHALL remain exact and no tolerance, fallback or automatic second solve SHALL be introduced.
+
 ### Requirement: Relinearize native targeting with fixed central probes
 
 The system SHALL perform ADR0377's single qualified `native-trf-central-full-v1`
