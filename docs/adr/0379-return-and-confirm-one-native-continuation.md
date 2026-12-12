@@ -2,7 +2,7 @@
 
 Date: 2026-12-12 (Europe/Samara)
 Decision status: accepted within the existing six-hour authority
-Implementation / verification: E27.2 qualified;189 targeted/9043 portable/413 live,Ruff PASS; no retained E27.3
+Implementation / verification: E27.2 qualified;189 targeted/9043 portable/413 live,Ruff PASS; E27.3 consumed in [ADR0380](0380-record-confirmed-native-continuation.md)
 Scope / milestone: M3; final identified native continuation in the current window
 Base revision: `c1cefd19ba6be9d8d43d49a3147ec522616af8e0`
 Related OpenSpec: [design](../../openspec/changes/refine-physical-trajectory/design.md#e27-confirmed-native-continuation), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-return-and-confirm-one-authenticated-native-continuation)

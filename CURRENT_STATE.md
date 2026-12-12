@@ -2,32 +2,33 @@
 
 Updated: 2026-12-12 (Europe/Samara). Keep under60 lines.
 
-## Current decision and next run
-[ADR0379](docs/adr/0379-return-and-confirm-one-native-continuation.md): E27.2
-qualifies the final native continuation from exact last callback251 in closed E26.
-Only fixed max_nfev18 changes; original20J/285 evaluations/855 arcs/1500s remain.
-After qualified push and fresh original inputs/resources/1800s window admission,
-consume E27.3 once. Select only genuine returned x, then existing replays/resources
-and conditional tighter confirmation; no best/probe fallback or another continuation.
+## Current result
+[ADR0380](docs/adr/0380-record-confirmed-native-continuation.md): E27.3 consumed once.
+Actual status0/eighteen-request return;10 Jacobians,142 observations/426 arcs.
+Returned126, return/center/seed replays and final resources PASS; independent
+complete audit and separate saved-data review PASS. All nominal replays are exact.
+Miss78046376.661m/4302.204227m/s; final500.432611kg above500kg dry.
+Both SI blocks improve against paired new seed251; final-local progress=false,
+closure=false. Tighter confirmation not triggered; M3/task3.9 remains open.
 
-## Current scientific boundary
-[ADR0378](docs/adr/0378-record-bounded-native-central-targeting.md): E26 is consumed
-at twenty-J cap;265 complete observations/795 arcs, independent partial audit PASS.
-No returned/selected command, paired replays or final resource verification.
-Best nonprobe264:94595810.599m/4382.553498m/s miss; last callback251 is distinct.
-[ADR0376](docs/adr/0376-record-first-prospective-central-command-progress.md)'s E25
-remains the last independently admitted pair; target closure remains false.
-Fixed physics/target and1000m/.01m/s terminal gates remain; M3/task3.9 is open.
+## Scientific interpretation and next question
+This establishes a returned/replayed nominal research command, not convergence,
+physical accuracy or mission safety. Solver stopped on work limit, not stationarity.
+Near-ceiling fuel and rejected/accepted trial history do not establish infeasibility.
+Ask whether a measurable feasible direction toward closure exists locally in the
+fixed six-control chart, or basin exploration is needed; no blind continuation chain.
+E25/E26/E27 and all prior failures stay consumed; no probe/fallback promotion.
 
-## Verified qualification
-189 targeted/9043 portable/42 existing archive skips/413 live,Ruff PASS.
-Full makecheck ran on completely frozen checkout; six maintained source/test files
-and exact logs are pinned in ADR0379. Genuine artificial cold18-request/status0,
-return/center/seed replays/resources/independent audit and refusal cases pass.
-No retained E27.3 has run. Established live checks do not prove physical accuracy.
+## Qualification
+[ADR0379](docs/adr/0379-return-and-confirm-one-native-continuation.md):189 targeted,
+9043 portable/42 existing archive skips/413 live,Ruff,frozen full check and strict PASS.
+Qualified d21775d runtime unchanged for result retention; no repeated full tests.
+Exact commands, raw traces,320 snapshots and identities are retained in ADR0380.
 
 ## Authority and stop
-Automation ariadna-m3 is ACTIVE until2026-12-12 18:05:31 Europe/Samara, the original
-six-hour deadline. Routine qualified phases are authorized. Pause on audited
-closure, actual needed user decision/access/conflict, fixed-science change or deadline.
-E27 is the final native continuation this window; no consumed episode is replayed.
+Automation ariadna-m3 remains ACTIVE until the original deadline2026-12-12
+18:05:31 Europe/Samara (14:05:31UTC). E27 is the final native continuation this
+window. Only substantive saved-data interpretation/method design may proceed;
+no new native work or consumed episode replay. Keep the scientific contract fixed.
+Pause on audited closure, actual required user choice/access/conflict, needed
+fixed-contract change or deadline. Token expense is not a stop condition.

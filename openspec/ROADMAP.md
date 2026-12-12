@@ -28,10 +28,15 @@ E26.2 is qualified:127 targeted/8981 portable/413 live,Ruff and frozen full chec
 20-J cap,265 complete observations/795 arcs; independent partial audit PASS.
 No optimizer return/selected command, paired replays or final resource verification;
 closure=false. Best nonprobe observation94595.811km/4382.553498m/s is not adopted.
-[ADR0379](../docs/adr/0379-return-and-confirm-one-native-continuation.md) specifies
-one final continuation from exact callback251 with18 requests under unchanged
-20-J/work/time/scientific caps; qualify and push before its one identified run.
-No E26 retry, best-point fallback or blind cap increase. The original authority/deadline and scientific contract remain fixed.
+[ADR0379](../docs/adr/0379-return-and-confirm-one-native-continuation.md) is qualified:
+189 targeted/9043 portable/413 live,Ruff and frozen full check PASS.
+[ADR0380](../docs/adr/0380-record-confirmed-native-continuation.md) consumes E27:
+status0/18-request limit,142 observations/426 arcs; genuine returned command,
+exact replays/resources and independent complete audit PASS. Miss78046.377km/
+4302.204227m/s, final500.432611kg. Both paired-seed blocks improve, final local
+progress=false and closure=false. No further native continuation this window;
+only substantive saved-evidence interpretation/method design until the original
+18:05:31 Europe/Samara deadline. No fixed scientific condition is relaxed.
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |

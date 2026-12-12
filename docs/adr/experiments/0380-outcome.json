@@ -1,0 +1,119 @@
+{
+  "audit_sha256": "d7faef8bf66441f083f9509c03c6b2905ecad873547d8e548fc10dc979f23cb2",
+  "base_revision": "d21775d5c67e0d36d7986f6268a77e57959487c3",
+  "baseline_comparisons": {
+    "center_last_vs_center": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    "returned_vs_selected": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    "seed_first_vs_saved": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    "seed_last_vs_first": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    }
+  },
+  "best_probe_id": 129,
+  "caller_finalized_s": 395.45923337500426,
+  "complete_central_batches": 10,
+  "confirmed_closure": false,
+  "continuous_safety_verified": false,
+  "counts": {
+    "attempted_arcs": 426,
+    "completed_arcs": 426,
+    "native_evaluations": 142,
+    "objective_requests": 18,
+    "solver_calls": 1
+  },
+  "episode_passed": true,
+  "evidence_sha256": "bcb14626f8f6a93da6bde14682f4bd4c47ee38ed9c7e6d4cbf1837246a73f23e",
+  "external_process_exit_code": 0,
+  "final_resources_verified": true,
+  "further_native_continuation_this_window": false,
+  "global_seed": {
+    "nonregression_both": true,
+    "position_m": 78046376.66062681,
+    "reductions": [
+      4952319328.571998,
+      4952319328.571998
+    ],
+    "velocity_m_s": 4302.204226678428
+  },
+  "improvement_vs_paired_new_seed": {
+    "position_m": 15479461.049019111,
+    "velocity_m_s": 83.43603818829602
+  },
+  "independent_complete_audit_passed": true,
+  "independent_dynamics_verified": false,
+  "independent_saved_review_passed": true,
+  "infeasibility_established": false,
+  "interpretation": "Actual returned command and exact nominal replays establish a complete research observation with both-block new-seed improvement. Eighteen-request stop is not stationarity, local progress or terminal closure; quality ratio is cost prediction, not physical accuracy.",
+  "local": {
+    "nonregression_both": false,
+    "prediction_reason": null,
+    "progress_passed": false,
+    "quality_ratios": [
+      1.3217481288444746,
+      1.3217481288444746
+    ],
+    "reductions": [
+      134994131.80432755,
+      134994131.80432755
+    ]
+  },
+  "method": "native-trf-central-continuation-v1",
+  "model_adopted": false,
+  "nominal_closure": false,
+  "numerical_agreement": null,
+  "optimizer_active_mask": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "optimizer_optimality": 9266713573864.525,
+  "optimizer_returned": true,
+  "optimizer_status": 0,
+  "optimizer_success": false,
+  "originals_unchanged": true,
+  "result_sha256": "7118ac4549de22d080ab9fa73a602a98c0c493957ca2ea7a3359d8c17e9673f1",
+  "retry_permitted": false,
+  "returned_endpoint": {
+    "final_mass_kg": 500.4326106030531,
+    "position_m": 78046376.66062681,
+    "velocity_m_s": 4302.204226678428
+  },
+  "review_sha256": "630fa1878ac8ab945c25c95d8e2a3708c78d97676471b0b4f03c424dcd0201b7",
+  "schema": "ariadna-e27-outcome-v1",
+  "scientific_acceptance": false,
+  "seed": {
+    "final_mass_kg": 505.90933619794055,
+    "position_m": 93525837.70964593,
+    "velocity_m_s": 4385.6402648667245
+  },
+  "selected_row_id": 126,
+  "shared_limit_s": 1500,
+  "snapshot_bytes": 92483153,
+  "snapshot_count": 320,
+  "stationarity_established": false,
+  "status": "consumed-complete-evidence-at-normal-solver-limit;target-unclosed",
+  "tighter_closure": null,
+  "verification": {
+    "center_last_id": 140,
+    "returned_repeat_id": 139,
+    "returned_tighter_id": null,
+    "seed_last_id": 141
+  }
+}

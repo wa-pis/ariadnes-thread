@@ -1,0 +1,107 @@
+{
+  "base_revision": "d21775d5c67e0d36d7986f6268a77e57959487c3",
+  "boundary_masses_kg": [
+    2000.0,
+    961.2965975069707,
+    961.2965975069707,
+    500.4326106030531
+  ],
+  "candidate_id": "d0001-t0035",
+  "chart_parameters_hex": [
+    "-0x1.6c9fe34905ff5p-2",
+    "0x1.717f3ec6bd58dp-1",
+    "0x1.ffda32aa1827cp-1",
+    "-0x1.30d06c44779a7p+1",
+    "-0x1.2e27bff092dafp-2",
+    "0x1.62a578fa87855p-1"
+  ],
+  "classification": "returned-replayed-nominal-command-with-global-seed-improvement;local-progress-false;target-unclosed",
+  "closure_limits": {
+    "position_m": 1000.0,
+    "velocity_m_s": 0.01
+  },
+  "commands": {
+    "arrival_azimuth_rad": -2.381360562735796,
+    "arrival_duration_s": 2033.7893177451144,
+    "arrival_elevation_rad": -0.29507350831837703,
+    "departure_azimuth_rad": -0.35607867367934826,
+    "departure_duration_s": 4583.790324869951,
+    "departure_elevation_rad": 0.7216739289857955
+  },
+  "commands_hex": {
+    "arrival_azimuth_rad": "-0x1.30d06c44779a7p+1",
+    "arrival_duration_s": "0x1.fc72842e935adp+10",
+    "arrival_elevation_rad": "-0x1.2e27bff092dafp-2",
+    "departure_azimuth_rad": "-0x1.6c9fe34905ff5p-2",
+    "departure_duration_s": "0x1.1e7ca52bb0da8p+12",
+    "departure_elevation_rad": "0x1.717f3ec6bd58dp-1"
+  },
+  "continuous_safety_verified": false,
+  "direction_frames": {
+    "arrival": "Mars-relative TNW",
+    "departure": "Moon-relative TNW"
+  },
+  "dry_mass_kg": 500.0,
+  "epochs": {
+    "arrival_epoch_tdb_s": 1004169273.4122404,
+    "arrival_epoch_utc": "2031-10-27T19:53:24.229781Z",
+    "departure_epoch_tdb_s": 978995455.2304223,
+    "departure_epoch_utc": "2031-01-09T11:09:46.046266Z"
+  },
+  "fixed_target_state_si": [
+    166618731287.60736,
+    -109354766688.84215,
+    -54649434090.925285,
+    15223.562462486618,
+    23670.748593047167,
+    10476.354044428026
+  ],
+  "global_seed_nonregression_both": true,
+  "independent_audit_sha256": "d7faef8bf66441f083f9509c03c6b2905ecad873547d8e548fc10dc979f23cb2",
+  "independent_dynamics_verified": false,
+  "local_progress_passed": false,
+  "measured_final_state_hex": [
+    "0x1.3659d3b047a25p+37",
+    "-0x1.9731119013ddcp+36",
+    "-0x1.96b95b96e5037p+35",
+    "0x1.a3f3f3782c8c0p+13",
+    "0x1.3eaaf983e7502p+14",
+    "0x1.046ee0264d765p+13"
+  ],
+  "measured_final_state_si": [
+    166618363400.95425,
+    -109304682753.24164,
+    -54589578423.15667,
+    13438.493881557486,
+    20394.743667234674,
+    8333.859448056386
+  ],
+  "measured_residual_si": [
+    -367886.65310668945,
+    50083935.60050964,
+    59855667.76861572,
+    -1785.0685809291317,
+    -3276.0049258124927,
+    -2142.49459637164
+  ],
+  "measured_terminal_errors": {
+    "final_mass_kg": 500.4326106030531,
+    "position_m": 78046376.66062681,
+    "velocity_m_s": 4302.204226678428
+  },
+  "method": "native-trf-central-continuation-v1",
+  "model_adopted": false,
+  "result_sha256": "7118ac4549de22d080ab9fa73a602a98c0c493957ca2ea7a3359d8c17e9673f1",
+  "schema": "ariadna-e27-returned-research-command-v1",
+  "scientific_acceptance": false,
+  "selected_row_id": 126,
+  "state_contract": {
+    "mass_unit": "kg",
+    "orientation": "J2000",
+    "origin": "SSB",
+    "position_unit": "m",
+    "time_scale": "TDB seconds since J2000",
+    "velocity_unit": "m/s"
+  },
+  "target_closure": false
+}

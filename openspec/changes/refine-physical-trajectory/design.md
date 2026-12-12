@@ -7,7 +7,7 @@ ending2026-12-12 18:05:31 Europe/Samara. E26 is consumed at its20-J cap in
 Admit exactly final callback251 as a new observation seed; it is not a returned
 or confirmed command. Keep physics, target, spans and all scientific/work/time
 gates; fixed18 normal requests permit genuine return and reserved confirmations.
-E27.2 is qualified:189 targeted/9043 portable/413 live,Ruff and frozen full checks PASS. After qualified push and fresh admission consume E27.3 once. No new
+E27.3 is consumed in [ADR0380](../../../docs/adr/0380-record-confirmed-native-continuation.md):142 complete observations/426 arcs, genuine returned command and exact replays/resources/independent audit PASS. Both paired-seed blocks improve; local progress and closure remain false. No further native continuation this window. No new
 calculation is performed in this design phase; no automatic continuation chain.
 
 ## E27 confirmed native continuation
