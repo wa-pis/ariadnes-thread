@@ -1,4 +1,8 @@
-- [0373 — Test one prospective central-model command pair](0373-test-one-prospective-central-command-pair.md) — E24 fixed h/4 affine SLSQP, independent rounded-command checks and one3-objective nominal trial;305 targeted/8769 portable/413 live qualify the cold path, retained trial pending.
+- [0375 — Generate commands with two interior reserves](0375-generate-commands-with-two-interior-reserves.md) — fixed2xtargets versus exact delivered floors; new E25 policy, unchanged scientific gates.
+
+- [0374 — Record the strict velocity-boundary refusal](0374-record-strict-velocity-boundary-refusal.md) — E24 consumed after one successful solver return with negative exact velocity gain; independent review confirms refusal,0native.
+
+- [0373 — Test one prospective central-model command pair](0373-test-one-prospective-central-command-pair.md) — E24 fixed h/4 affine SLSQP, independent rounded-command checks and one3-objective nominal trial;305 targeted/8769 portable/413 live qualify the cold path, qualified before retained trial; refusal recorded in0374.
 
 - [0372 — Record the fixed central-model response challenge](0372-record-fixed-central-response-result.md) — E23.3 evidence PASS; mixed response defect15.68%→0.81%, conservative cost ratio3.346; prospective trial and closure still open.
 

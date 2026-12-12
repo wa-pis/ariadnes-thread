@@ -1,5 +1,28 @@
 ## ADDED Requirements
 
+### Requirement: Generate a command with fixed interior block reserves
+
+For the explicit `central-slsqp-interior-two-block-v1` method the system SHALL use
+normalized squared-norm gain targets2e-8(position)/2e-5(velocity) in one SLSQP call,
+and enforce exact delivered-word floors1e-8/1e-5 independently. An exactly-zero
+baseline block SHALL require an exactly-zero predicted block. Method identity
+SHALL bind authenticated request/bundle/proposal; unknown/mismatched values SHALL
+refuse while absence preserves legacy E24. Physics/model/box/x0/mass and final
+scientific/replay/clock gates SHALL stay fixed. Qualification SHALL cover both
+methods and the complete cold path before one identified bounded E25 episode.
+
+#### Scenario: An interior solver target leaves delivered-word headroom
+- **WHEN** a new-method returned point rounds to gains below targets but at or above the two delivered floors and all unchanged gates hold
+- **THEN** the independent checker accepts the proposal without clipping or changing any scientific threshold, retaining all four fixed policy literals
+
+#### Scenario: A new-method floor or identity fails
+- **WHEN** either exact delivered gain is below its declared floor or a method identity is unknown/mismatched
+- **THEN** the system retains refusal and dispatches0native objectives, without a second solve or inference from a consumed E24 output
+
+#### Scenario: A physical result is independently judged
+- **WHEN** a qualified and independently admitted E25 command completes its one3-row/9-arc trial
+- **THEN** the auditor applies original actual reductions>0.001/ratios>=0.25/both SI nonregression and separate1000m/0.01m/s closure gates, retaining negative outcomes without model adoption
+
 ### Requirement: Test one prospective fixed central command pair
 
 The system SHALL perform ADR0373's qualified bounded E24 proposal and trial with

@@ -2,7 +2,7 @@
 
 Date: 2026-12-12 (Europe/Samara)
 Decision status: accepted within the user's six-hour campaign
-Implementation: E24.2 qualified;305 targeted/8769 portable/413 live,Ruff PASS; E24.3 not run
+Implementation: E24.2 qualified;305 targeted/8769 portable/413 live,Ruff PASS; E24.3 refused before physical work; see ADR0374
 Scope / milestone: M3; E24 one bounded proposal and prospective nominal trial
 Base revision: `fd5f2379dc64199de4c5fd76be7ff2b49be1a08d`, clean pushed dev
 Related OpenSpec: [design](../../openspec/changes/refine-physical-trajectory/design.md#e24-prospective-command-trial), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-test-one-prospective-fixed-central-command-pair)

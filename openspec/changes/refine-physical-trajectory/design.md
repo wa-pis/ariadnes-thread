@@ -4,6 +4,20 @@
 is the E22 scientific contract. Historical grants remain consumed; E21
 receipts and all prior scientific acceptance rules remain unchanged.
 
+## E25 interior generation policy
+
+[ADR0375](../../../docs/adr/0375-generate-commands-with-two-interior-reserves.md) fixes
+`central-slsqp-interior-two-block-v1`: solver position/velocity gain targets2e-8/2e-5,
+independently enforced delivered floors1e-8/1e-5. Exact-zero blocks require zero.
+Targets provide engineering slack; they are neither scientific tolerances nor
+uncertainty bounds. Optional method identity binds request/bundle/proposal; absent
+preserves legacy E24. Unknown/mismatched identities refuse. Reuse all maintained
+E24 entry/model/box/evaluator/watchdogs and keep1solve/3objectives/9arcs and420s.
+All final actual progress/replay/mass/SI/closure gates remain unchanged. Qualify
+both artificial policies/cold path and full regressions before one fresh E25 run.
+[ADR0374](../../../docs/adr/0374-record-strict-velocity-boundary-refusal.md)'s failed
+E24 output is immutable and never a restart point or an alternative policy source.
+
 ## E24 prospective command trial
 
 [ADR0373](../../../docs/adr/0373-test-one-prospective-central-command-pair.md)

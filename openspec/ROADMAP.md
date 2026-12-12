@@ -13,15 +13,15 @@ complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 
 ## Current diagnostic
 
-[ADR0372](../docs/adr/0372-record-fixed-central-response-result.md): the fixed central
-matrix passes a13-response retained challenge; mixed vector defect0.806245%, cost
-ratio3.346194. This is retrospective only, without physical accuracy/closure claims.
-[ADR0373](../docs/adr/0373-test-one-prospective-central-command-pair.md): E24.2 qualifies
-one bounded prospective command and independent proposal/result checks;305 targeted/
-8769 portable/413 live pass. Next E24.3: one conditional nominal3-objective/9-arc
-trial after qualified push/fresh admission. Physics, target and gates remain fixed.
-The six-hour current-chat budget ends2026-12-12 18:05:31 Europe/Samara; automation
-stays PAUSED. See [active tasks](changes/refine-physical-trajectory/tasks.md).
+[ADR0374](../docs/adr/0374-record-strict-velocity-boundary-refusal.md): E24 consumes
+one solver call but refuses a tiny exact velocity regression before native work.
+Independent Decimal90 review confirms refusal; physical endpoint is unchanged.
+[ADR0375](../docs/adr/0375-generate-commands-with-two-interior-reserves.md) fixes E25:
+explicit two-block interior targets/floors with unchanged final scientific gates,
+model/box/physics and budgets. Next: qualify the same maintained cold path with
+both methods, then one new identified episode. No retry of E24 or microstep chain.
+Six-hour budget ends2026-12-12 18:05:31 Europe/Samara; automation stays PAUSED.
+See [active tasks](changes/refine-physical-trajectory/tasks.md).
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |

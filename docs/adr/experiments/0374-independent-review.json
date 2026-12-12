@@ -1,0 +1,89 @@
+{
+  "arithmetic": "independent Decimal90 from authenticated original12 fitting rows and frozen delivered candidate words",
+  "base_revision": "3f93e2eb2e4439f28934a5d2b70324777c7f819a",
+  "checks": {
+    "caller_episode_pin": true,
+    "caller_finalized_pin": true,
+    "construct_actual_exit0": true,
+    "construct_actual_stdout_equals_receipt": true,
+    "construct_process_success_preserved": true,
+    "construct_receipt_pin": true,
+    "construct_report_pin": true,
+    "episode_refusal_preserved": true,
+    "four_original_capsules_unchanged": true,
+    "no_native_claim_or_result": true,
+    "no_proposal_audit_claim": true,
+    "no_result_audit_claim": true,
+    "no_solver_or_native_import": true,
+    "only_construct_phase": true,
+    "original_directory_unchanged": true,
+    "original_source_map_unchanged": true,
+    "refusal_finalized_inside_original_deadline": true,
+    "request_pin": true
+  },
+  "diagnostic_finished_s": 49969.7834305,
+  "diagnostic_started_s": 49969.700870625,
+  "interpretation": "SLSQP reported success but the delivered actual-word velocity squared norm strictly increases. E24 remains refused before proposal audit or native dispatch; display arithmetic tolerance does not relax that sign gate.",
+  "model_adopted": false,
+  "original_counts": {
+    "native_attempted_arcs": 0,
+    "native_objectives": 0,
+    "nfev": 26,
+    "nit": 26,
+    "njev": 26,
+    "solver_calls": 1,
+    "status": 0,
+    "success": true
+  },
+  "original_output": "/Users/agrudin/Library/Logs/Ariadna/e24-0374",
+  "original_request_deadline_s": 50206.427990625,
+  "prospective_recommendation": {
+    "fixed_generation_velocity_reserve": "0.00000001",
+    "new_identified_campaign_required": true,
+    "rationale": "Use a predeclared inward generation margin for both normalized blocks so solver tolerance and command rounding do not consume the zero velocity slack. Keep exact delivered-word nonregression and all actual-result gates unchanged; do not modify or retry E24.",
+    "same_as_existing_position_generation_reserve": true,
+    "scientific_acceptance_gates_unchanged": true
+  },
+  "recalculated_decimal90": {
+    "position_gain": "0.0113857715013765792760410620887198823756890026990436000328639911124674493117892931531447849",
+    "predicted_reduction": "76121588.920280071809833687248005775077426515354406146418746665911753624062956449006628",
+    "velocity_gain": "-3.51589174362317382083117660966014270815208660541807116256765058086251638744926647796398872E-15"
+  },
+  "recalculated_exact_sign_flags": {
+    "position_nonregression": true,
+    "position_reserve_met": true,
+    "ready": false,
+    "velocity_nonregression": false
+  },
+  "retained_file_sha256": {
+    "caller-finalized.json": "4200efab80edb72d5ed394c8cc9612c9810b5dc233277e74092a66037a18bf5b",
+    "caller-return.json": "23f9446922cabb432c20531746ca6284d922092701ae214fb347958d9ececf94",
+    "episode/construct-claim.json": "56d5b2336a6c5cd80b3bb8cc955bff0afa7864236fc21db8770caf83a3a9e92b",
+    "episode/construct-completion.json": "de368139981d8386c48502d38b8950fe904633e1670cbcbb15614b3b771fa0e1",
+    "episode/construct-parent.json": "a5dbc453b822c17d476847284bb3b00d1dcd2e7894725edd596a8bc162b5d222",
+    "episode/construct.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "episode/construct.stdout.log": "de368139981d8386c48502d38b8950fe904633e1670cbcbb15614b3b771fa0e1",
+    "episode/episode-claim.json": "dcd8ba46e9e100a6485b2111c57346496d7c3b100e6dfca119c9dad226c74158",
+    "episode/episode-completion.json": "db1695de0cd718d663907465f7298bf57c4c82587ecef0f714600bf1b1a32b7c",
+    "episode/proposal.json": "1ba0f22c7933f0391d7b62a500ef6830ed231a38a33202ab9aec40ba1a673862",
+    "preflight.json": "02138e05c9f6dfecba33fde2b65eece8781e429710fe32f54b0bfb029e4bb95b",
+    "request.json": "1c9d6d8a92b32eed4b8dab1b1d47e809217a4baf41cce1739651f7e6d42e6978"
+  },
+  "saved_binary64": {
+    "position_gain": 0.011385771501376579,
+    "predicted_reduction": 76121588.92028007,
+    "velocity_gain": -3.515891743623174e-15
+  },
+  "schema": "ariadna-e24-refusal-independent-review-v1",
+  "scientific_acceptance": false,
+  "scope": {
+    "admission_within_original_deadline": true,
+    "native_calls": 0,
+    "new_candidate_points": 0,
+    "optimizer_calls": 0,
+    "original_status_changed": false,
+    "proposal_audit_dispatched": false,
+    "spice_queries": 0
+  },
+  "status": "confirmed-refusal-saved-candidate-only"
+}

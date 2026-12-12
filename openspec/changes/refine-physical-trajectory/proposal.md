@@ -1,4 +1,6 @@
-# E24 — test one prospective central-model command pair
+# E25 — generate a prospective command with interior reserves
+
+[ADR0374](../../../docs/adr/0374-record-strict-velocity-boundary-refusal.md) consumes E24 at an exact velocity-boundary refusal before native work. [ADR0375](../../../docs/adr/0375-generate-commands-with-two-interior-reserves.md) defines one fixed interior successor using the same maintained path. No E25 solve has run.
 
 E22 comparison and E23 retrospective response checks are complete in ADR0369 and
 [ADR0372](../../../docs/adr/0372-record-fixed-central-response-result.md). The next
