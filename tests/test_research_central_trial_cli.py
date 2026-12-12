@@ -44,7 +44,7 @@ def prepare_trial(inputs, deadline_s):
 '''
 
 
-def _episode_fixture(tmp_path: Path) -> tuple[Path, dict[str, bytes]]:
+def _episode_fixture(tmp_path: Path, generation_method: str | None = None) -> tuple[Path, dict[str, bytes]]:
     old_request_path, _ = _fixtures(tmp_path, history_count=107)
     old_request = _read(old_request_path)
     saved = Path(old_request['output'])
@@ -70,6 +70,8 @@ def _episode_fixture(tmp_path: Path) -> tuple[Path, dict[str, bytes]]:
                'native_factory': {'path': str(factory), 'sha256': cli._digest(factory)},
                'source_sha256': archive._sources(), 'output': str(tmp_path/'trial'),
                'start_s': start, 'deadline_s': start+420}
+    if generation_method is not None:
+        request['generation_method'] = generation_method
     path = tmp_path/'trial-request.json'
     path.write_bytes(cli._bytes(request))
     return path, members
@@ -81,8 +83,9 @@ def _invoke(mode: str, request_path: Path, *, verbose: bool = False) -> subproce
                            mode, str(request_path), request['output']], capture_output=True, text=True, timeout=30)
 
 
-def test_full_cold_three_row_nine_arc_proposal_and_audits(tmp_path: Path) -> None:
-    path, _ = _episode_fixture(tmp_path)
+@pytest.mark.parametrize('method', [None, trial._GENERATION_METHOD])
+def test_full_cold_three_row_nine_arc_proposal_and_audits(tmp_path: Path, method: str | None) -> None:
+    path, _ = _episode_fixture(tmp_path, method)
     request = _read(path)
     before = {k: Path(v['path']).read_bytes() for k,v in request['capsules'].items()}
     actual = _invoke('run', path)
@@ -177,8 +180,9 @@ def test_actual_cold_native_failure_keeps_first_error_without_retry(tmp_path: Pa
         assert raw['objective_evaluations'] == 0 and 'manufactured cold import' in raw['first_error']
 
 
-def test_cold_audit_imports_neither_optimizer_nor_native_factory(tmp_path: Path) -> None:
-    path, _ = _episode_fixture(tmp_path)
+@pytest.mark.parametrize('method', [None, trial._GENERATION_METHOD])
+def test_cold_audit_imports_neither_optimizer_nor_native_factory(tmp_path: Path, method: str | None) -> None:
+    path, _ = _episode_fixture(tmp_path, method)
     assert _invoke('construct', path).returncode == 0
     checked = _invoke('proposal-audit', path, verbose=True)
     assert checked.returncode == 0, checked.stdout+checked.stderr
@@ -270,3 +274,29 @@ def test_factory_import_is_lazy_inside_collect_preparation(tmp_path: Path, monke
     monkeypatch.setattr(native, 'collect', collect)
     assert trial._execute('native', {}, output, {}, time.monotonic()+1) == {'manufactured': True}
     assert order == ['preparation-start', 'import']
+
+
+@pytest.mark.parametrize('unknown', [None, False, 'unrecognized', {'method': 'unrecognized'}])
+def test_unknown_or_null_method_never_falls_back_to_legacy(tmp_path: Path, unknown: Any) -> None:
+    path, _ = _episode_fixture(tmp_path)
+    request = _read(path)
+    request['generation_method'] = unknown
+    path.write_bytes(cli._bytes(request))
+    result = _invoke('run', path)
+    assert result.returncode == 2 and 'unknown generation method' in result.stderr
+    assert not Path(request['output']).exists()
+
+
+def test_authenticated_method_reaches_bundle_and_frozen_proposal(tmp_path: Path) -> None:
+    path, _ = _episode_fixture(tmp_path, trial._GENERATION_METHOD)
+    request = _read(path)
+    assert trial.load_bundle(path)['generation_method'] == trial._GENERATION_METHOD
+    constructed = _invoke('construct', path)
+    assert constructed.returncode == 0, constructed.stdout+constructed.stderr
+    proposal = _read(Path(request['output'])/'proposal.json')
+    assert proposal['generation_method'] == trial._GENERATION_METHOD
+    assert proposal['solver']['position_target'] == '0.00000002'
+    assert proposal['solver']['position_reserve'] == '0.00000001'
+    assert proposal['solver']['velocity_target'] == '0.00002'
+    assert proposal['solver']['velocity_reserve'] == '0.00001'
+    assert proposal['prediction']['velocity_reserve_met'] is True

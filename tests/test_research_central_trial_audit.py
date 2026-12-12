@@ -315,3 +315,242 @@ def test_original_azimuth_domain_is_half_open_without_wrapping() -> None:
         _physical(point, bundle["inputs"])
     point[0] = Decimal.from_float(-math.pi)
     assert _physical(point, bundle["inputs"])[0] == point[0]
+
+
+_INTERIOR_METHOD = "central-slsqp-interior-two-block-v1"
+
+
+def _interior_bundle(*, scale: float = 1.) -> dict[str, Any]:
+    data = _bundle()
+    data["generation_method"] = _INTERIOR_METHOD
+    response = data["response"]
+    rows = [response["baseline"], *response["mixed_baselines"].values(),
+            *response["training"]["plus"], *response["training"]["minus"], *response["challenges"]]
+    for row in {id(row): row for row in rows}.values():
+        row["residual_si"] = [value * scale for value in row["residual_si"]]
+        row["scaled_residual"] = [value / unit for value, unit in zip(row["residual_si"], _SCALES)]
+        row["final_state_si"] = list(row["residual_si"])
+    for key in ("scaled_residual", "residual_si", "final_state_si"):
+        data["inputs"]["nominal_baseline"][key] = list(response["baseline"][key])
+    for row in data["inputs"]["historical_nominal"]:
+        row["final_state_si"] = list(response["baseline"]["final_state_si"])
+    return data
+
+
+def test_legacy_audit_schema_and_proposal_policy_fields_remain_unchanged() -> None:
+    bundle = _bundle()
+    proposal = _proposal(bundle)
+    assert "generation_method" not in proposal
+    assert not {"position_target", "velocity_target", "velocity_reserve"} & set(proposal["solver"])
+    assert "velocity_reserve_met" not in proposal["prediction"]
+    assert audit_proposal(bundle, proposal) == {
+        "schema": "ariadna-e24-proposal-audit-v1", "status": "passed-proposal-evidence-only",
+        "passed": True, "columns_checked": 6, "novelty_controls_checked": 159,
+        "scientific_acceptance": False, "model_adopted": False, "native_authorized": False}
+
+
+def test_interior_auditor_accepts_actual_word_gains_between_targets_and_floors() -> None:
+    bundle = _interior_bundle(scale=10.)
+    z = [-.00003] * 3 + [-.03] * 3
+    proposal = construct(bundle, solver=lambda *args, **kwargs: fit(z))
+    assert proposal["status"] == "ready", proposal
+    assert 1e-8 < proposal["prediction"]["position_gain"] < 2e-8
+    assert 1e-5 < proposal["prediction"]["velocity_gain"] < 2e-5
+    assert proposal["prediction"]["predicted_reduction"] > .001
+    assert proposal["prediction"]["position_reserve_met"] is True
+    assert proposal["prediction"]["velocity_reserve_met"] is True
+    assert proposal["solver"]["position_reserve"] == "0.00000001"
+    assert proposal["solver"]["position_target"] == "0.00000002"
+    assert proposal["solver"]["velocity_target"] == "0.00002"
+    assert proposal["solver"]["velocity_reserve"] == "0.00001"
+    before = deepcopy((bundle, proposal))
+    assert audit_proposal(bundle, proposal)["passed"] is True
+    assert (bundle, proposal) == before
+
+
+@pytest.mark.parametrize("block", ["position", "velocity"])
+def test_interior_below_floor_cannot_be_promoted_by_a_successful_solver(block: str) -> None:
+    bundle = _interior_bundle(scale=10.)
+    z = [-1e-5] * 3 + [-.5] * 3 if block == "position" else [-.5] * 3 + [-.01] * 3
+    proposal = construct(bundle, solver=lambda *args, **kwargs: fit(z))
+    assert proposal["status"] == "refused"
+    assert proposal["solver"]["raw"]["success"] is True
+    assert proposal["prediction"]["predicted_reduction"] > .001
+    assert proposal["prediction"]["position_nonregression"] is True
+    assert proposal["prediction"]["velocity_nonregression"] is True
+    assert proposal["prediction"][block + "_reserve_met"] is False
+    with pytest.raises(ValueError, match="ready successful proposal"):
+        audit_proposal(bundle, proposal)
+    # This is manufactured evidence; changing its label cannot override the words.
+    forged = deepcopy(proposal)
+    forged["status"], forged["first_error"] = "ready", None
+    forged["prediction"][block + "_reserve_met"] = True
+    forged["prediction"]["ready"] = True
+    with pytest.raises(ValueError, match="actual-word prediction gates"):
+        audit_proposal(bundle, forged)
+
+
+@pytest.mark.parametrize(("path", "replacement"), [
+    (("solver", "position_reserve"), "0.00000002"),
+    (("solver", "position_target"), "0.00000001"),
+    (("solver", "velocity_target"), "0.00001"),
+    (("solver", "velocity_reserve"), "0.00002"),
+    (("solver", "velocity_reserve"), 1e-5),
+    (("prediction", "velocity_reserve_met"), False),
+    (("prediction", "velocity_reserve_met"), 1),
+])
+def test_interior_fixed_policy_metadata_and_floor_flag_are_exact(
+        path: tuple[str | int, ...], replacement: Any) -> None:
+    bundle = _interior_bundle()
+    proposal = _proposal(bundle)
+    _set(proposal, path, replacement)
+    with pytest.raises(ValueError):
+        audit_proposal(bundle, proposal)
+
+
+@pytest.mark.parametrize("removed", ["position_target", "velocity_target", "velocity_reserve"])
+def test_interior_fixed_solver_metadata_cannot_be_omitted(removed: str) -> None:
+    bundle = _interior_bundle()
+    proposal = _proposal(bundle)
+    del proposal["solver"][removed]
+    with pytest.raises(ValueError):
+        audit_proposal(bundle, proposal)
+
+
+def test_interior_floor_flag_cannot_be_omitted_or_added_to_legacy() -> None:
+    bundle = _interior_bundle()
+    proposal = _proposal(bundle)
+    del proposal["prediction"]["velocity_reserve_met"]
+    with pytest.raises(ValueError):
+        audit_proposal(bundle, proposal)
+    legacy = _bundle()
+    proposal = _proposal(legacy)
+    proposal["prediction"]["velocity_reserve_met"] = True
+    with pytest.raises(ValueError):
+        audit_proposal(legacy, proposal)
+
+
+@pytest.mark.parametrize("method", [None, False, 1, {}, "central-slsqp-interior-two-block-v2", "legacy"])
+@pytest.mark.parametrize("location", ["bundle", "proposal", "both"])
+def test_interior_unknown_or_null_method_never_joins(method: Any, location: str) -> None:
+    bundle = _interior_bundle()
+    proposal = _proposal(bundle)
+    if location in ("bundle", "both"):
+        bundle["generation_method"] = method
+    if location in ("proposal", "both"):
+        proposal["generation_method"] = method
+    with pytest.raises(ValueError, match="recognized generation method"):
+        audit_proposal(bundle, proposal)
+
+
+@pytest.mark.parametrize("location", ["bundle", "proposal"])
+def test_interior_method_requires_identical_presence(location: str) -> None:
+    bundle = _interior_bundle()
+    proposal = _proposal(bundle)
+    del (bundle if location == "bundle" else proposal)["generation_method"]
+    with pytest.raises(ValueError, match="generation method identity"):
+        audit_proposal(bundle, proposal)
+
+
+@pytest.mark.parametrize("part", [slice(0, 3), slice(3, 6)])
+def test_interior_zero_blocks_pass_only_with_exact_zero_and_null_gain(part: slice) -> None:
+    bundle = _interior_bundle()
+    response = bundle["response"]
+    for row in [response["baseline"], *response["mixed_baselines"].values(),
+                *response["training"]["plus"], *response["training"]["minus"], *response["challenges"]]:
+        for key in ("scaled_residual", "residual_si", "final_state_si"):
+            row[key][part] = [0.] * 3
+    for key in ("scaled_residual", "residual_si", "final_state_si"):
+        bundle["inputs"]["nominal_baseline"][key][part] = [0.] * 3
+    proposal = _proposal(bundle)
+    gain = "position_gain" if part.start == 0 else "velocity_gain"
+    assert proposal["prediction"][gain] is None
+    assert proposal["prediction"]["position_reserve_met"] is True
+    assert proposal["prediction"]["velocity_reserve_met"] is True
+    assert audit_proposal(bundle, proposal)["passed"] is True
+    proposal["prediction"][gain] = 0.
+    with pytest.raises(ValueError):
+        audit_proposal(bundle, proposal)
+
+
+def test_interior_zero_velocity_baseline_does_not_allow_a_tiny_nonzero_prediction() -> None:
+    bundle = _interior_bundle()
+    response = bundle["response"]
+    for row in [response["baseline"], *response["mixed_baselines"].values(), *response["challenges"]]:
+        for key in ("scaled_residual", "residual_si", "final_state_si"):
+            row[key][3:] = [0.] * 3
+    for side, sign in (("plus", 1.), ("minus", -1.)):
+        for row in response["training"][side]:
+            row["residual_si"][3:] = [sign * 1e-200, 0., 0.]
+            row["scaled_residual"][3:] = [value / scale for value, scale in zip(row["residual_si"][3:], _SCALES[3:])]
+            row["final_state_si"][3:] = row["residual_si"][3:]
+    for key in ("scaled_residual", "residual_si", "final_state_si"):
+        bundle["inputs"]["nominal_baseline"][key][3:] = [0.] * 3
+    proposal = construct(bundle, solver=lambda *args, **kwargs: fit())
+    assert proposal["status"] == "refused"
+    assert proposal["prediction"]["velocity_gain"] is None
+    assert proposal["prediction"]["velocity_reserve_met"] is False
+    assert proposal["prediction"]["velocity_nonregression"] is False
+    proposal["status"], proposal["first_error"] = "ready", None
+    with pytest.raises(ValueError, match="actual-word prediction gates"):
+        audit_proposal(bundle, proposal)
+
+
+def test_interior_rank_deficient_useful_matrix_preserves_the_original_no_rank_gate() -> None:
+    bundle = _interior_bundle()
+    x0 = Fraction(float.fromhex(bundle["response"]["x0_hex"][0]))
+    for row in [*bundle["response"]["training"]["plus"], *bundle["response"]["training"]["minus"]]:
+        delta = Fraction(float.fromhex(row["parameters_hex"][0])) - x0
+        row["residual_si"] = [float(Fraction(i + 1) * (1 + delta) * Fraction(scale))
+                              for i, scale in enumerate(_SCALES)]
+        row["scaled_residual"] = [value / scale for value, scale in zip(row["residual_si"], _SCALES)]
+        row["final_state_si"] = list(row["residual_si"])
+    proposal = construct(bundle, solver=lambda *args, **kwargs: fit([-.5, 0., 0., 0., 0., 0.]))
+    assert proposal["status"] == "ready", proposal
+    assert all(row[1:] == [0.] * 5 for row in proposal["model"]["J_chart"])
+    assert audit_proposal(bundle, proposal)["passed"] is True
+
+
+def test_interior_unrounded_model_keeps_the_cancelled_response() -> None:
+    bundle = _interior_bundle()
+    for axis in (0, 1):
+        plus, minus = bundle["response"]["training"]["plus"][axis], bundle["response"]["training"]["minus"][axis]
+        plus["scaled_residual"][0] = math.nextafter(1e12, math.inf) if axis == 0 else 1e12
+        minus["scaled_residual"][0] = -1e12
+        for row in (plus, minus):
+            row["residual_si"][0] = row["scaled_residual"][0] * 1000
+            row["final_state_si"][0] = row["residual_si"][0]
+            row["scaled_residual"][0] = row["residual_si"][0] / 1000
+    proposal = construct(bundle, solver=lambda *args, **kwargs: fit([-.5, .5, -.5, -.5, -.5, -.5]))
+    assert proposal["status"] == "ready", proposal
+    assert proposal["prediction"]["response_scaled"][0] != 0.
+    assert proposal["model"]["J_chart"][0][0] == proposal["model"]["J_chart"][0][1]
+    assert audit_proposal(bundle, proposal)["passed"] is True
+
+
+@pytest.mark.parametrize("gain", [0., .1, 1.])
+def test_interior_result_keeps_evidence_success_and_unchanged_physical_gates(gain: float) -> None:
+    bundle = _interior_bundle()
+    proposal = _proposal(bundle)
+    result = _result(bundle, proposal, gain)
+    checked = audit_result(bundle, proposal, result)
+    assert checked["schema"] == "ariadna-e24-result-audit-v1"
+    assert checked["status"] == "passed-prospective-evidence-only"
+    assert "generation_method" not in checked
+    assert checked["passed"] is True
+    assert checked["progress_passed"] is (gain >= .25)
+    assert checked["closure"] is False
+    assert checked["scientific_acceptance"] is checked["model_adopted"] is False
+
+
+def test_interior_result_hashes_bind_the_method_in_bundle_and_embedded_proposal() -> None:
+    bundle = _interior_bundle()
+    proposal = _proposal(bundle)
+    result = _result(bundle, proposal)
+    del result["proposal"]["generation_method"]
+    with pytest.raises(ValueError):
+        audit_result(bundle, proposal, result)
+    result = _result(bundle, proposal)
+    del bundle["generation_method"]
+    with pytest.raises(ValueError, match="generation method identity"):
+        audit_result(bundle, proposal, result)

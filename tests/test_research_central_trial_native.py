@@ -253,3 +253,68 @@ def test_cold_import_does_not_load_native_or_spice() -> None:
     result = subprocess.run([sys.executable, "-I", "-B", "-c", code], capture_output=True,
                             text=True, timeout=10)
     assert result.returncode == 0, result.stderr
+
+
+def test_known_generation_method_keeps_full_physical_path_and_pins_identity(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    legacy, _ = _collect(monkeypatch)
+    bundle, proposal = _case()
+    method = "central-slsqp-interior-two-block-v1"
+    bundle["generation_method"] = proposal["generation_method"] = method
+    clock, calls = _Clock(), []
+    monkeypatch.setattr(trial, "time", SimpleNamespace(monotonic=clock))
+    result = trial.collect(bundle, proposal, factory=_factory(bundle, clock, calls), deadline_s=280)
+    assert result["status"] == "completed" and result["first_error"] is None
+    assert result["objective_evaluations"] == 3
+    assert result["attempted_arcs"] == result["completed_arcs"] == 9
+    assert result["final_resources_verified"] is True
+    assert result["proposal"]["generation_method"] == method
+    assert result["inputs_sha256"] != legacy["inputs_sha256"]
+    assert result["proposal_sha256"] != legacy["proposal_sha256"]
+    assert result["plan"] == legacy["plan"] and result["rows"] == legacy["rows"]
+    # The new identity alone changes the raw result; legacy output stays intact.
+    normalized = deepcopy(result)
+    normalized["proposal"].pop("generation_method")
+    for key in ("inputs_sha256", "proposal_sha256"):
+        normalized[key] = legacy[key]
+    assert json.dumps(normalized, sort_keys=True, allow_nan=False) == json.dumps(
+        legacy, sort_keys=True, allow_nan=False)
+    assert calls == [("prepare", 160), ("evaluate", 0, "nominal", 220),
+                     ("evaluate", 1, "nominal", 220), ("evaluate", 2, "nominal", 220),
+                     ("finalize", 220)]
+
+
+@pytest.mark.parametrize("bundle_method,proposal_method", [
+    ({}, {"generation_method": "central-slsqp-interior-two-block-v1"}),
+    ({"generation_method": "central-slsqp-interior-two-block-v1"}, {}),
+    ({"generation_method": None}, {"generation_method": None}),
+    ({"generation_method": "unknown"}, {"generation_method": "unknown"}),
+    ({"generation_method": "central-slsqp-interior-two-block-v1"}, {"generation_method": None}),
+    ({"generation_method": "central-slsqp-interior-two-block-v1"}, {"generation_method": "unknown"}),
+    ({"generation_method": None}, {}),
+    ({}, {"generation_method": None}),
+    ({"generation_method": "central-slsqp-interior-two-block-v1"}, {"generation_method": True}),
+])
+def test_generation_method_identity_refuses_before_factory(
+    monkeypatch: pytest.MonkeyPatch, bundle_method: dict[str, Any], proposal_method: dict[str, Any],
+) -> None:
+    bundle, proposal = _case()
+    bundle.update(bundle_method)
+    proposal.update(proposal_method)
+    monkeypatch.setattr(trial, "time", SimpleNamespace(monotonic=lambda: 100.0))
+    result = trial.collect(bundle, proposal, factory=lambda *_: pytest.fail("must refuse"), deadline_s=280)
+    assert result["status"] == "preflight-refused" and result["objective_evaluations"] == 0
+    assert "generation_method" in result["first_error"]
+    assert result["rows"] == [] and result["attempted_arcs"] == 0
+
+
+def test_generation_method_does_not_allow_other_extra_bundle_fields(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    bundle, proposal = _case()
+    bundle["generation_method"] = proposal["generation_method"] = "central-slsqp-interior-two-block-v1"
+    bundle["generation_override"] = "unrecognized"
+    monkeypatch.setattr(trial, "time", SimpleNamespace(monotonic=lambda: 100.0))
+    result = trial.collect(bundle, proposal, factory=lambda *_: pytest.fail("must refuse"), deadline_s=280)
+    assert result["status"] == "preflight-refused" and "input schema differs" in result["first_error"]

@@ -1,0 +1,50 @@
+{
+  "base_revision": "b52cbb534fdb49e9c61648f38bd19f011db50f7b",
+  "checks": {
+    "existing_archive_skips": 42,
+    "frozen_checkout": true,
+    "full_command": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "check"
+    ],
+    "full_elapsed_s": 1098.007398834001,
+    "full_exit_code": 0,
+    "live": 413,
+    "portable": 8854,
+    "ruff": "passed",
+    "targeted": 390
+  },
+  "evidence_sha256": "e4b944c9e1e939ca870258a8cb1ae8a14384c596951b2c5a1549b6d92d12ccd0",
+  "model_adopted": false,
+  "required_result": {
+    "after_sha256": "09e025b24e4bc3136e9963f0cdbecefd623fdebc7ec364643c39a62dbeaa17eb",
+    "base_revision": "b52cbb534fdb49e9c61648f38bd19f011db50f7b",
+    "before_sha256": "09e025b24e4bc3136e9963f0cdbecefd623fdebc7ec364643c39a62dbeaa17eb",
+    "checkout_frozen": true,
+    "command": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "check"
+    ],
+    "elapsed_s": 1098.007398834001,
+    "exit_code": 0,
+    "finished_s": 51862.02905725,
+    "log_sha256": "53d74c2adbc6292f69ddc646386efe6ab1b02a03dcc4921be8b3b73ec0217343",
+    "schema": "ariadna-e25-required-check-v1",
+    "start_s": 50764.021658416
+  },
+  "schema": "ariadna-e25-qualification-v1",
+  "scientific_acceptance": false,
+  "scope": "Artificial E25/legacy qualification and established live regression lane; no retained E25 construction or propagation",
+  "source_and_test_sha256": {
+    "src/space_nav/research_central_trial.py": "54f7e586f8732d90108ec31687c83fe981208ad52fed4fb66a28749383c2d002",
+    "src/space_nav/research_central_trial_audit.py": "a0269f7b48e77237182a78bf69929c18eed38764c842405f8058561193e0703e",
+    "src/space_nav/research_central_trial_cli.py": "8ad4dc99bb1bdd2caccc9421fe45add6cdf4d6c9b1a94dbdfd0d03460f12ca5e",
+    "src/space_nav/research_central_trial_native.py": "f5ab39fcef8ea612cb30191309469089a603c133b70cebb22ce40ccd2dc93cb5",
+    "tests/test_research_central_trial.py": "589d7a292e7b6955a9ee799049eb69be4bb3262359fd9f0d26dc2e3744275ccf",
+    "tests/test_research_central_trial_audit.py": "17b88de1e191db5689857a6b06069dc78263b270ec4f213d5f1c3a126430b5f4",
+    "tests/test_research_central_trial_cli.py": "9e6b442b436c076fa9bb8b8ab7fadadabcf518ec74c13bf4f470ffc1f72861e5",
+    "tests/test_research_central_trial_native.py": "52f6851d2e48542e472813f19be350254769c783aa9140734f3946001512736d"
+  }
+}

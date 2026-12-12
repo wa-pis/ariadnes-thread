@@ -13,13 +13,13 @@ complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 
 ## Current diagnostic
 
-[ADR0374](../docs/adr/0374-record-strict-velocity-boundary-refusal.md): E24 consumes
-one solver call but refuses a tiny exact velocity regression before native work.
-Independent Decimal90 review confirms refusal; physical endpoint is unchanged.
-[ADR0375](../docs/adr/0375-generate-commands-with-two-interior-reserves.md) fixes E25:
-explicit two-block interior targets/floors with unchanged final scientific gates,
-model/box/physics and budgets. Next: qualify the same maintained cold path with
-both methods, then one new identified episode. No retry of E24 or microstep chain.
+[ADR0374](../docs/adr/0374-record-strict-velocity-boundary-refusal.md): E24 consumed
+at exact velocity-boundary refusal; no native work or replay.
+[ADR0375](../docs/adr/0375-generate-commands-with-two-interior-reserves.md): E25.2
+qualifies the fixed interior two-block method in the same maintained cold path;
+390 targeted/8854 portable/413 live pass. Next: one separately identified
+E25.3 after qualified push and fresh admission. Physics/model/box/target/gates
+remain fixed; generation slack is not an uncertainty or convergence guarantee.
 Six-hour budget ends2026-12-12 18:05:31 Europe/Samara; automation stays PAUSED.
 See [active tasks](changes/refine-physical-trajectory/tasks.md).
 

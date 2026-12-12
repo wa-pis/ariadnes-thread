@@ -2,7 +2,7 @@
 
 Date: 2026-12-12 (Europe/Samara)
 Decision status: accepted within the user's six-hour campaign
-Implementation: not started; artificial qualification precedes one new E25 solve
+Implementation: E25.2 qualified;390 targeted/8854 portable/413 live,Ruff PASS; E25.3 not run
 Scope / milestone: M3; stronger fixed generation, unchanged physical admission
 Base revision: `3f93e2eb2e4439f28934a5d2b70324777c7f819a`
 Related OpenSpec: [design](../../openspec/changes/refine-physical-trajectory/design.md#e25-interior-generation-policy), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-generate-a-command-with-fixed-interior-block-reserves)
@@ -82,3 +82,36 @@ independent read-only method reviewers accept the explicit2xtarget/floor design.
 This design uses saved facts/analytic interpretation only: no E25 point, solver,
 SPICE query or propagation. Verify links/facts/diff/strict and push before code.
 Automation stays PAUSED; authorized current-chat work continues to the budget.
+
+## Implementation qualification
+
+The existing maintained constructor, independent auditor, collector and CLI now
+carry the single optional fixed method enum. Legacy absence preserves old JSON
+fields, numerical recipe, schemas and propagation; the protocol's existing E24
+schema names remain backward-compatible container identities, not E25 authorization.
+The authenticated new method is explicit in the request/bundle/proposal and their
+hash joins. Unknown/null/one-sided/mismatched identities refuse before native work.
+No adapter chain or numeric policy configuration is added.
+
+[Qualification record](experiments/0375-qualification.json),
+[closed source/test/check evidence](experiments/0375-qualification-evidence.zip),
+[targeted log](experiments/0375-targeted-tests.log),
+[full log](experiments/0375-required-tests.log) and
+[independent review](experiments/0375-independent-review.json) pin the eightchanged
+source/test files. 390 integrated targeted tests, 8854 portable and413
+established live tests pass;42existing archive checks stay opt-in. The full command
+exits0 in1098.007s with identical before/after HEAD,status,diff and source/
+test hashes. No file mutation or staging occurs during this full qualification.
+
+Manufactured checks include both real cold3-row/9-arc paths, targets above exact
+floors, a delivered point below a target but above its floor, below-floor refusal,
+zero-block/rank/cancellation, wrong policy/metadata and unchanged physical result
+classification. Independent Decimal90 policy arithmetic imports no producer or
+native backend. All original44physical sources and earlier evidence remain fixed.
+The live lane tests established SPICE behavior; it is not E25.3.
+[Implementation document checks](experiments/0375-implementation-verification.json)
+cover links, protected history/source/evidence, diff and strict OpenSpec.
+
+After qualified push and fresh admission, the current six-hour grant authorizes
+one separately identified E25 episode under the same budgets. E24 is not replayed;
+no retained E25 point, solver, new SPICE query or propagation ran in qualification.

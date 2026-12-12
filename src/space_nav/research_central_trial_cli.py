@@ -22,6 +22,7 @@ from . import research_sensitivity_cli as cli
 from .research_sensitivity_lineage import _closed
 
 MODULE = 'space_nav.research_central_trial_cli'
+_GENERATION_METHOD = 'central-slsqp-interior-two-block-v1'
 _PHASES = ('construct', 'proposal-audit', 'native', 'result-audit')
 _CAPS = {'construct': 60., 'proposal-audit': 60., 'native': 180., 'result-audit': 60., 'total': 420.}
 _FILES = dict(zip(_PHASES, ('proposal.json', 'proposal-audit.json', 'result.json', 'result-audit.json')))
@@ -38,8 +39,11 @@ def _sources(request: dict[str, Any]) -> None:
 
 def _request(path: Path, *, verify_sources: bool = True) -> dict[str, Any]:
     value = cli._read(path)
-    _require(set(value) == {'schema', 'capsules', 'native_factory', 'source_sha256', 'output', 'start_s', 'deadline_s'}
-             and value['schema'] == 'ariadna-e24-request-v1', 'E24 request schema')
+    fields = {'schema', 'capsules', 'native_factory', 'source_sha256', 'output', 'start_s', 'deadline_s'}
+    _require(set(value) in (fields, fields | {'generation_method'})
+             and value['schema'] == 'ariadna-e24-request-v1', 'central trial request schema')
+    if 'generation_method' in value:
+        _require(value['generation_method'] == _GENERATION_METHOD, 'unknown generation method')
     _require(set(value['capsules']) == set(response._SCHEMAS) | {'central'}, 'four capsule roles required')
     for role, record in [*value['capsules'].items(), ('native factory', value['native_factory'])]:
         _require(isinstance(record, dict) and set(record) == {'path', 'sha256'}
@@ -143,6 +147,8 @@ def load_bundle(request_path: Path) -> dict[str, Any]:
     observed.extend(row['controls_hex'] for row in raw['inputs']['historical_nominal'])
     result = {'schema': 'ariadna-e24-input-v1', 'response': bundle, 'inputs': raw['inputs'],
               'observed_controls_hex': observed, 'e23_provenance': proof}
+    if 'generation_method' in request:
+        result['generation_method'] = request['generation_method']
     _sources(request)
     cli._check(request['deadline_s'])
     return deepcopy(result)

@@ -102,11 +102,15 @@ def test_actual_pinned_scipy_solve_on_independent_diagonal_toy() -> None:
     assert result['prediction']['position_nonregression'] is result['prediction']['velocity_nonregression'] is True
 
 
-def test_zero_total_stops_before_solver_and_preserves_model() -> None:
+@pytest.mark.parametrize('method', [None, 'central-slsqp-interior-two-block-v1'])
+def test_zero_total_stops_before_solver_and_preserves_model(method: str | None) -> None:
     def forbidden(*args: Any, **kwargs: Any) -> None:
         raise AssertionError('zero total must not dispatch')
 
-    result = trial.construct(bundle(zero=True), solver=forbidden)
+    data = bundle(zero=True)
+    if method is not None:
+        data['generation_method'] = method
+    result = trial.construct(data, solver=forbidden)
     assert result['status'] == 'refused' and 'already-zero' in result['first_error']
     assert result['model'] is not None and result['solver']['calls'] == 0
     assert result['solver']['C0'] == 0
@@ -138,8 +142,11 @@ def test_zero_residual_block_requires_exact_zero_without_epsilon(part: slice) ->
     assert result['prediction']['position_reserve_met'] is True
 
 
-def test_rank_deficient_but_useful_map_is_not_rejected_by_a_new_rank_gate() -> None:
+@pytest.mark.parametrize('method', [None, 'central-slsqp-interior-two-block-v1'])
+def test_rank_deficient_but_useful_map_is_not_rejected_by_a_new_rank_gate(method: str | None) -> None:
     data = bundle()
+    if method is not None:
+        data['generation_method'] = method
     for axis, (plus, minus) in enumerate(zip(data['response']['training']['plus'], data['response']['training']['minus'])):
         for row in (plus, minus):
             x = sensitivity.decode(row['parameters_hex'])
@@ -152,8 +159,11 @@ def test_rank_deficient_but_useful_map_is_not_rejected_by_a_new_rank_gate() -> N
     assert all(row[1:] == [0.]*5 for row in result['model']['J_chart'])
 
 
-def test_unrounded_central_intermediates_survive_cancelling_large_columns() -> None:
+@pytest.mark.parametrize('method', [None, 'central-slsqp-interior-two-block-v1'])
+def test_unrounded_central_intermediates_survive_cancelling_large_columns(method: str | None) -> None:
     data = bundle()
+    if method is not None:
+        data['generation_method'] = method
     for axis in (0, 1):
         plus, minus = data['response']['training']['plus'][axis], data['response']['training']['minus'][axis]
         plus['scaled_residual'][0] = math.nextafter(1e12, math.inf) if axis == 0 else 1e12
@@ -177,8 +187,9 @@ def test_unrounded_central_intermediates_survive_cancelling_large_columns() -> N
     assert rounded == 0
 
 
+@pytest.mark.parametrize('method', [None, 'central-slsqp-interior-two-block-v1'])
 @pytest.mark.parametrize('z', [[math.nextafter(1., math.inf)]*6, [float('nan')]*6, [True]*6, [0.]*5])
-def test_invalid_solver_coordinate_is_retained_and_refused_without_retry(z: list[float]) -> None:
+def test_invalid_solver_coordinate_is_retained_and_refused_without_retry(z: list[float], method: str | None) -> None:
     calls = 0
 
     def solve(*args: Any, **kwargs: Any) -> SimpleNamespace:
@@ -186,7 +197,10 @@ def test_invalid_solver_coordinate_is_retained_and_refused_without_retry(z: list
         calls += 1
         return fit(z)
 
-    result = trial.construct(bundle(), solver=solve)
+    data = bundle()
+    if method is not None:
+        data['generation_method'] = method
+    result = trial.construct(data, solver=solve)
     assert result['status'] == 'refused' and result['first_error']
     assert calls == result['solver']['calls'] == 1
     assert result['solver']['raw']['z'] is not None
@@ -306,3 +320,176 @@ def test_reidentified_history_omission_cannot_hide_a_known_command() -> None:
     result = trial.construct(data, solver=lambda *args, **kwargs: fit())
     assert result['status'] == 'refused' and result['solver']['calls'] == 0
     assert 'observed control schedule' in result['first_error']
+
+
+def interior_bundle(*, scale: float = 4.) -> dict[str, Any]:
+    """Independent larger diagonal toy leaves informative costs at tiny gains."""
+    data = bundle()
+    data['generation_method'] = 'central-slsqp-interior-two-block-v1'
+    response = data['response']
+    rows = [response['baseline'], *response['mixed_baselines'].values(),
+            *response['training']['plus'], *response['training']['minus'], *response['challenges']]
+    for row in {id(row): row for row in rows}.values():
+        row['scaled_residual'] = [value*scale for value in row['scaled_residual']]
+        row['residual_si'] = [value*unit for value, unit in zip(row['scaled_residual'], sensitivity.SCALES)]
+        row['final_state_si'] = list(row['residual_si'])
+    base = response['baseline']
+    for key in ('final_state_si', 'residual_si', 'scaled_residual'):
+        data['inputs']['nominal_baseline'][key] = list(base[key])
+    for row in data['inputs']['historical_nominal']:
+        row['final_state_si'] = list(base['final_state_si'])
+    return data
+
+
+def test_legacy_proposal_fieldsets_and_values_remain_unchanged() -> None:
+    result = trial.construct(bundle(), solver=lambda *args, **kwargs: fit())
+    assert set(result) == {'schema', 'status', 'first_error', 'context', 'provenance', 'model',
+                           'solver', 'candidate', 'prediction', 'scientific_acceptance',
+                           'model_adopted', 'native_authorized'}
+    assert result['solver'] == {'method': 'SLSQP', 'ftol': 1e-10, 'maxiter': 100, 'disp': False,
+        'z0_hex': [0.0.hex()]*6, 'bounds': [[-1., 1.]]*6, 'C0': 91., 'P0': 14., 'V0': 77.,
+        'position_reserve': '0.00000001', 'calls': 1,
+        'raw': {'success': True, 'status': 0, 'message': 'manufactured one return',
+                'nit': 1, 'nfev': 1, 'njev': 1, 'z': [-.5]*6, 'z_hex': [(-.5).hex()]*6}}
+    assert set(result['prediction']) == {'response_scaled', 'predicted_scaled', 'predicted_si',
+        'predicted_reduction', 'position_gain', 'velocity_gain', 'position_nonregression',
+        'velocity_nonregression', 'position_reserve_met', 'ready'}
+
+
+def test_interior_method_uses_fixed_targets_with_unchanged_objective_jacobians_and_bounds() -> None:
+    data = interior_bundle(scale=1.)
+    calls = []
+
+    def solve(fun: Any, x0: list[float], **kwargs: Any) -> SimpleNamespace:
+        calls.append(kwargs)
+        assert x0 == [0.]*6
+        assert kwargs['method'] == 'SLSQP' and kwargs['bounds'] == [(-1., 1.)]*6
+        assert kwargs['options'] == {'ftol': 1e-10, 'maxiter': 100, 'disp': False}
+        assert fun(x0) == 1.
+        expected_gradient = [2.*(index+1)**2/4096/91 for index in range(6)]
+        assert kwargs['jac'](x0) == pytest.approx(expected_gradient, rel=1e-14)
+        position, velocity = kwargs['constraints']
+        assert position['fun'](x0) == -2e-8
+        assert velocity['fun'](x0) == -2e-5
+        assert position['jac'](x0) == pytest.approx([-2.*(i+1)**2/4096/14 if i < 3 else 0. for i in range(6)])
+        assert velocity['jac'](x0) == pytest.approx([-2.*(i+1)**2/4096/77 if i >= 3 else 0. for i in range(6)])
+        return fit()
+
+    result = trial.construct(data, solver=solve)
+    assert result['status'] == 'ready', result
+    assert len(calls) == result['solver']['calls'] == 1
+    assert result['generation_method'] == data['generation_method']
+    assert result['solver']['position_reserve'] == '0.00000001'
+    assert result['solver']['position_target'] == '0.00000002'
+    assert result['solver']['velocity_target'] == '0.00002'
+    assert result['solver']['velocity_reserve'] == '0.00001'
+    assert result['prediction']['velocity_reserve_met'] is True
+    legacy = trial.construct(bundle(), solver=lambda *args, **kwargs: fit())
+    assert result['model'] == legacy['model']
+    assert result['candidate'] == legacy['candidate']
+
+
+def test_near_target_rounded_words_pass_lower_floors_without_target_readmission() -> None:
+    data = interior_bundle()
+    z = [-.000040959999]*3 + [-.0409602]*3
+    calls = 0
+
+    def solve(fun: Any, x0: Any, **kwargs: Any) -> SimpleNamespace:
+        nonlocal calls
+        calls += 1
+        # A successful floating return may sit just below its solver targets.
+        assert all(-1e-10 < constraint['fun'](z) < 0 for constraint in kwargs['constraints'])
+        return fit(z)
+
+    result = trial.construct(data, solver=solve)
+    assert result['status'] == 'ready', result
+    assert calls == result['solver']['calls'] == 1
+    predicted = result['prediction']
+    assert 1e-8 <= predicted['position_gain'] < 2e-8
+    assert 1e-5 <= predicted['velocity_gain'] < 2e-5
+    assert predicted['position_reserve_met'] is predicted['velocity_reserve_met'] is True
+    assert predicted['ready'] is True
+    assert predicted['predicted_reduction'] > .001
+    x0 = [Fraction(float.fromhex(word)) for word in result['model']['x0_hex']]
+    step = [Fraction(float.fromhex(word)) for word in result['model']['s_hex']]
+    assert result['candidate']['parameters_hex'] == [float(a+b*Fraction(c)).hex() for a, b, c in zip(x0, step, z)]
+
+
+@pytest.mark.parametrize('block', ['position', 'velocity'])
+def test_interior_exact_delivered_floor_refusal_is_distinct_from_nonregression(block: str) -> None:
+    z = [-1e-5]*3 + [-.5]*3 if block == 'position' else [-.5]*3 + [-.01]*3
+    result = trial.construct(interior_bundle(), solver=lambda *args, **kwargs: fit(z))
+    assert result['status'] == 'refused' and result['solver']['calls'] == 1
+    predicted = result['prediction']
+    assert predicted['predicted_reduction'] > .001
+    assert predicted['position_nonregression'] is predicted['velocity_nonregression'] is True
+    assert predicted[block+'_reserve_met'] is False
+    assert predicted['ready'] is False
+
+
+@pytest.mark.parametrize('part', [slice(0, 3), slice(3, 6)])
+def test_interior_zero_blocks_require_exact_zero_instead_of_targets_or_epsilon(part: slice) -> None:
+    data = interior_bundle()
+    response = data['response']
+    for row in [response['baseline'], *response['mixed_baselines'].values(),
+                *response['training']['plus'], *response['training']['minus'], *response['challenges']]:
+        for key in ('scaled_residual', 'residual_si', 'final_state_si'):
+            row[key][part] = [0.]*3
+    for key in ('scaled_residual', 'residual_si', 'final_state_si'):
+        data['inputs']['nominal_baseline'][key][part] = [0.]*3
+    for row in data['inputs']['historical_nominal']:
+        row['final_state_si'][part] = [0.]*3
+
+    def solve(fun: Any, x0: Any, **kwargs: Any) -> SimpleNamespace:
+        constraint = kwargs['constraints'][0 if part.start == 0 else 1]
+        assert constraint['fun']([-.5]*6) == 0.
+        assert constraint['jac']([-.5]*6) == [0.]*6
+        return fit()
+
+    result = trial.construct(data, solver=solve)
+    assert result['status'] == 'ready', result
+    assert result['prediction']['position_reserve_met'] is result['prediction']['velocity_reserve_met'] is True
+    gain = 'position_gain' if part.start == 0 else 'velocity_gain'
+    assert result['prediction'][gain] is None
+
+
+@pytest.mark.parametrize('method', [None, False, 1, {}, 'central-slsqp-interior-two-block-v2', 'legacy'])
+def test_explicit_unknown_or_null_generation_method_never_dispatches(method: Any) -> None:
+    data = bundle()
+    data['generation_method'] = method
+
+    def forbidden(*args: Any, **kwargs: Any) -> None:
+        raise AssertionError('unrecognized method dispatched')
+
+    result = trial.construct(data, solver=forbidden)
+    assert result['status'] == 'refused' and 'generation method' in result['first_error']
+    assert result['solver']['calls'] == 0 and result['candidate'] is None
+
+
+def test_numeric_reserve_configuration_is_not_an_input_option() -> None:
+    data = interior_bundle()
+    data['velocity_reserve'] = 1e-7
+    result = trial.construct(data, solver=lambda *args, **kwargs: fit())
+    assert result['status'] == 'refused' and result['solver']['calls'] == 0
+    assert 'input fields' in result['first_error']
+
+
+def test_generation_identity_mutation_during_single_solve_is_retained_and_refused() -> None:
+    data = interior_bundle()
+
+    def solve(*args: Any, **kwargs: Any) -> SimpleNamespace:
+        data.pop('generation_method')
+        return fit()
+
+    result = trial.construct(data, solver=solve)
+    assert result['status'] == 'refused' and 'input changed during solve' in result['first_error']
+    assert result['generation_method'] == 'central-slsqp-interior-two-block-v1'
+    assert result['solver']['calls'] == 1 and result['solver']['raw'] is not None
+    assert result['candidate'] is None
+
+
+def test_actual_pinned_scipy_interior_solve_uses_only_manufactured_data() -> None:
+    result = trial.construct(interior_bundle())
+    assert result['status'] == 'ready', result
+    assert result['solver']['calls'] == 1
+    assert result['prediction']['position_reserve_met'] is result['prediction']['velocity_reserve_met'] is True

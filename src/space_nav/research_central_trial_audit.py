@@ -14,6 +14,7 @@ from typing import Any
 from . import research_central_response_audit as oracle
 
 _SCALES = (1000.0, 1000.0, 1000.0, 0.01, 0.01, 0.01)
+_INTERIOR_METHOD = "central-slsqp-interior-two-block-v1"
 _LOWER = (-3.141592653589793, -1.5707963267948966, 1e-6,
           -3.141592653589793, -1.5707963267948966, 1e-6)
 _UPPER = (3.141592653589793, 1.5707963267948966, 1 - 1e-6,
@@ -74,11 +75,20 @@ def _physical(parameters: list[Decimal], inputs: dict[str, Any]) -> list[Decimal
     return controls
 
 
+def _interior(value: dict[str, Any]) -> bool:
+    if "generation_method" not in value:
+        return False
+    _require(type(value["generation_method"]) is str
+             and value["generation_method"] == _INTERIOR_METHOD, "recognized generation method")
+    return True
+
+
 def _model(bundle: dict[str, Any]) -> tuple[list[Decimal], list[Decimal], list[Decimal],
                                             list[list[Decimal]], dict[str, Any]]:
-    _require(type(bundle) is dict and set(bundle) == {
-        "schema", "response", "inputs", "observed_controls_hex", "e23_provenance"}
-        and bundle["schema"] == "ariadna-e24-input-v1", "bundle schema")
+    required = {"schema", "response", "inputs", "observed_controls_hex", "e23_provenance"}
+    _require(type(bundle) is dict and required <= set(bundle) <= required | {"generation_method"}
+             and bundle["schema"] == "ariadna-e24-input-v1", "bundle schema")
+    _interior(bundle)
     response, inputs = bundle["response"], bundle["inputs"]
     x0, _ = oracle._inputs(response)
     _require(type(inputs) is dict and inputs.get("schema") == "ariadna-e22-input-v1", "original inputs")
@@ -129,7 +139,8 @@ def _model(bundle: dict[str, Any]) -> tuple[list[Decimal], list[Decimal], list[D
     return x0, r0, steps, central, inputs
 
 
-def _prediction(matrix: list[list[Decimal]], delta: list[Decimal], r0: list[Decimal]) -> dict[str, Any]:
+def _prediction(matrix: list[list[Decimal]], delta: list[Decimal], r0: list[Decimal], *,
+                interior: bool = False) -> dict[str, Any]:
     response = [sum((a * b for a, b in zip(row, delta)), Decimal(0)) for row in matrix]
     predicted = [a + b for a, b in zip(r0, response)]
     base_p, base_v = oracle._squared(r0[:3]), oracle._squared(r0[3:])
@@ -139,12 +150,17 @@ def _prediction(matrix: list[list[Decimal]], delta: list[Decimal], r0: list[Deci
     reserve = gain_p >= Decimal("0.00000001") if base_p else pred_p == 0
     nonregress_p, nonregress_v = pred_p <= base_p, pred_v <= base_v
     reduction = (base_p + base_v - pred_p - pred_v) / 2
-    return {"response_scaled": response, "predicted_scaled": predicted,
+    result = {"response_scaled": response, "predicted_scaled": predicted,
             "predicted_si": [value * Decimal.from_float(scale) for value, scale in zip(predicted, _SCALES)],
             "predicted_reduction": reduction, "position_gain": gain_p, "velocity_gain": gain_v,
             "position_nonregression": nonregress_p, "velocity_nonregression": nonregress_v,
             "position_reserve_met": reserve,
             "ready": reduction > Decimal("0.001") and nonregress_p and nonregress_v and reserve}
+    if interior:
+        velocity_reserve = gain_v >= Decimal("0.00001") if base_v else pred_v == 0
+        result["velocity_reserve_met"] = velocity_reserve
+        result["ready"] = result["ready"] and velocity_reserve
+    return result
 
 
 def _proposal(bundle: dict[str, Any], proposal: dict[str, Any]) -> tuple[list[Decimal], dict[str, Any]]:
@@ -152,6 +168,10 @@ def _proposal(bundle: dict[str, Any], proposal: dict[str, Any]) -> tuple[list[De
     _require(type(proposal) is dict and proposal.get("schema") == "ariadna-e24-proposal-v1"
              and proposal.get("status") == "ready" and proposal.get("first_error") is None,
              "ready successful proposal required")
+    interior = _interior(bundle)
+    _require(_interior(proposal) == interior
+             and ("generation_method" in proposal) == ("generation_method" in bundle),
+             "bundle/proposal generation method identity")
     lower = [_round(base - step) for base, step in zip(x0, steps)]
     upper = [_round(base + step) for base, step in zip(x0, steps)]
     _require(all(lo < base < hi for lo, base, hi in zip(lower, x0, upper)), "noncollapsed literal box")
@@ -182,7 +202,7 @@ def _proposal(bundle: dict[str, Any], proposal: dict[str, Any]) -> tuple[list[De
     for name, values in (("parameters", delivered), ("controls", controls), ("actual_delta", delta)):
         _same(candidate[name + "_hex"], _hex(values), name + " words")
         _same(_hex(oracle._vector(candidate[name], name)), candidate[name + "_hex"], name + " numeric words")
-    prediction = _prediction(matrix, delta, r0)
+    prediction = _prediction(matrix, delta, r0, interior=interior)
     _require(prediction["ready"] is True, "actual-word prediction gates")
     h = [step * 4 for step in steps]
     affine = [[value * step for value, step in zip(row, steps)] for row in matrix]
@@ -194,11 +214,16 @@ def _proposal(bundle: dict[str, Any], proposal: dict[str, Any]) -> tuple[list[De
                        "C0": oracle._squared(r0), "P0": oracle._squared(r0[:3]),
                        "V0": oracle._squared(r0[3:]), "position_reserve": "0.00000001",
                        "calls": 1, "raw": raw}
+    if interior:
+        expected_solver.update(position_target="0.00000002", velocity_target="0.00002",
+                               velocity_reserve="0.00001")
     expected = {"schema": "ariadna-e24-proposal-v1", "status": "ready", "first_error": None,
                 "context": bundle["response"]["context"],
                 "provenance": {"response": bundle["response"]["provenance"], "e23": bundle["e23_provenance"]},
                 "model": model, "solver": expected_solver, "candidate": candidate, "prediction": prediction,
                 "scientific_acceptance": False, "model_adopted": False, "native_authorized": False}
+    if interior:
+        expected["generation_method"] = _INTERIOR_METHOD
     oracle._compare(proposal, expected, "proposal")
     return r0, prediction
 

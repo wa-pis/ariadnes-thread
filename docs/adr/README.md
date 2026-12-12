@@ -1,4 +1,4 @@
-- [0375 — Generate commands with two interior reserves](0375-generate-commands-with-two-interior-reserves.md) — fixed2xtargets versus exact delivered floors; new E25 policy, unchanged scientific gates.
+- [0375 — Generate commands with two interior reserves](0375-generate-commands-with-two-interior-reserves.md) — fixed2xtargets versus exact delivered floors; E25 policy qualified390 targeted/8854 portable/413 live; unchanged scientific gates, retained trial pending.
 
 - [0374 — Record the strict velocity-boundary refusal](0374-record-strict-velocity-boundary-refusal.md) — E24 consumed after one successful solver return with negative exact velocity gain; independent review confirms refusal,0native.
 

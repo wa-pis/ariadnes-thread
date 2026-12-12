@@ -18,6 +18,10 @@ from . import research_central_response as response
 from . import research_sensitivity as sensitivity
 
 _RESERVE = Fraction(1, 100000000)
+_INTERIOR_METHOD = 'central-slsqp-interior-two-block-v1'
+_POSITION_TARGET = Fraction(1, 50000000)
+_VELOCITY_TARGET = Fraction(1, 50000)
+_VELOCITY_RESERVE = Fraction(1, 100000)
 _SETTINGS = {'method': 'SLSQP', 'ftol': 1e-10, 'maxiter': 100, 'disp': False}
 
 
@@ -36,9 +40,11 @@ def _squared(values: list[Fraction]) -> Fraction:
 
 
 def _validate(bundle: dict[str, Any]) -> None:
-    _require(isinstance(bundle, dict) and set(bundle) == {
+    _require(isinstance(bundle, dict) and set(bundle) - {'generation_method'} == {
         'schema', 'response', 'inputs', 'observed_controls_hex', 'e23_provenance'}, 'input fields')
     _require(bundle['schema'] == 'ariadna-e24-input-v1', 'input schema')
+    if 'generation_method' in bundle:
+        _require(bundle['generation_method'] == _INTERIOR_METHOD, 'recognized fixed generation method required')
     json.dumps(bundle, sort_keys=True, allow_nan=False)
     data, inputs = bundle['response'], bundle['inputs']
     response._validate(data)
@@ -118,7 +124,7 @@ def _box(model: dict[str, Any], inputs: dict[str, Any]) -> None:
 
 
 def _callbacks(matrix: list[list[float]], residual: list[float], total: float,
-               position: float, velocity: float) -> tuple[Callable[..., Any], ...]:
+               position: float, velocity: float, *, interior: bool = False) -> tuple[Callable[..., Any], ...]:
     def mapped(z: Any) -> list[float]:
         values = [float(value) for value in z]
         _require(len(values) == 6 and all(math.isfinite(value) for value in values), 'finite solver coordinates')
@@ -143,9 +149,9 @@ def _callbacks(matrix: list[list[float]], residual: list[float], total: float,
                 /(cost if cost else 1.) for j in range(6)]
 
     return (objective, gradient,
-            lambda z: block(z, 0, position, float(_RESERVE)),
+            lambda z: block(z, 0, position, float(_POSITION_TARGET if interior else _RESERVE)),
             lambda z: block_gradient(z, 0, position),
-            lambda z: block(z, 3, velocity, 0.),
+            lambda z: block(z, 3, velocity, float(_VELOCITY_TARGET) if interior else 0.),
             lambda z: block_gradient(z, 3, velocity))
 
 
@@ -173,7 +179,8 @@ def _returned(fit: Any) -> tuple[dict[str, Any], list[float]]:
     return raw, values
 
 
-def _prediction(central: list[list[Fraction]], r0: list[Fraction], delta: list[Fraction]) -> dict[str, Any]:
+def _prediction(central: list[list[Fraction]], r0: list[Fraction], delta: list[Fraction], *,
+                interior: bool = False) -> dict[str, Any]:
     change = [sum((value*step for value, step in zip(row, delta)), Fraction()) for row in central]
     predicted = [base+value for base, value in zip(r0, change)]
     before = [_squared(r0[:3]), _squared(r0[3:])]
@@ -182,7 +189,7 @@ def _prediction(central: list[list[Fraction]], r0: list[Fraction], delta: list[F
     nonregression = [a >= b for a, b in zip(before, after)]
     reserve = gains[0] >= _RESERVE if gains[0] is not None else after[0] == 0
     reduction = (_squared(r0)-_squared(predicted))/2
-    return {'response_scaled': [response._float(value) for value in change],
+    result = {'response_scaled': [response._float(value) for value in change],
             'predicted_scaled': [response._float(value) for value in predicted],
             'predicted_si': [response._float(value*Fraction(scale)) for value, scale in zip(predicted, sensitivity.SCALES)],
             'predicted_reduction': response._float(reduction),
@@ -191,6 +198,11 @@ def _prediction(central: list[list[Fraction]], r0: list[Fraction], delta: list[F
             'position_nonregression': nonregression[0], 'velocity_nonregression': nonregression[1],
             'position_reserve_met': reserve,
             'ready': reduction > Fraction(1, 1000) and all(nonregression) and reserve}
+    if interior:
+        velocity_reserve = gains[1] >= _VELOCITY_RESERVE if gains[1] is not None else after[1] == 0
+        result['velocity_reserve_met'] = velocity_reserve
+        result['ready'] = result['ready'] and velocity_reserve
+    return result
 
 
 def construct(bundle: dict[str, Any], *, solver: Callable[..., Any] | None = None) -> dict[str, Any]:
@@ -207,6 +219,11 @@ def construct(bundle: dict[str, Any], *, solver: Callable[..., Any] | None = Non
         'model_adopted': False, 'native_authorized': False}
     try:
         _validate(bundle)
+        interior = 'generation_method' in bundle
+        if interior:
+            result['generation_method'] = _INTERIOR_METHOD
+            result['solver'].update(position_target='0.00000002', velocity_target='0.00002',
+                                    velocity_reserve='0.00001')
         frozen = json.dumps(bundle, sort_keys=True, allow_nan=False)
         result['context'] = deepcopy(bundle['response']['context'])
         result['provenance'] = {'response': deepcopy(bundle['response']['provenance']),
@@ -220,7 +237,7 @@ def construct(bundle: dict[str, Any], *, solver: Callable[..., Any] | None = Non
             result['solver'][key] = response._float(value)
         _require(costs[0] > 0, 'already-zero total residual; no proposal')
         callbacks = _callbacks(model['A'], [response._float(v) for v in r0],
-                               *[result['solver'][key] for key in ('C0', 'P0', 'V0')])
+                               *[result['solver'][key] for key in ('C0', 'P0', 'V0')], interior=interior)
         if solver is None:
             import scipy
             from scipy.optimize import minimize
@@ -263,7 +280,7 @@ def construct(bundle: dict[str, Any], *, solver: Callable[..., Any] | None = Non
                                'controls': commands, 'controls_hex': sensitivity.words(commands),
                                'actual_delta': [response._float(value) for value in delta],
                                'actual_delta_hex': sensitivity.words([response._float(value) for value in delta])}
-        result['prediction'] = _prediction(central, r0, delta)
+        result['prediction'] = _prediction(central, r0, delta, interior=interior)
         _require(any(delta), 'collapsed proposed parameters')
         _require(result['candidate']['controls_hex'] not in bundle['observed_controls_hex'], 'proposal repeats observed controls')
         _require(result['prediction']['ready'], 'actual-word prediction/reserve gates failed')

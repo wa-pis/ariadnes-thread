@@ -43,10 +43,17 @@ def _check(deadline_s: float, label: str) -> float:
 
 
 def _plan(bundle: dict[str, Any], proposal: dict[str, Any]) -> list[dict[str, Any]]:
-    if (type(bundle) is not dict or set(bundle) != {
+    if (type(bundle) is not dict or set(bundle) - {"generation_method"} != {
         "schema", "response", "inputs", "observed_controls_hex", "e23_provenance"
     } or bundle["schema"] != "ariadna-e24-input-v1"):
         raise ValueError("E24 input schema differs")
+    if ("generation_method" in bundle
+            and bundle["generation_method"] != "central-slsqp-interior-two-block-v1"):
+        raise ValueError("E24 unknown generation_method")
+    if ("generation_method" in bundle) != ("generation_method" in proposal):
+        raise ValueError("E24 generation_method presence differs")
+    if "generation_method" in bundle:
+        _same(proposal["generation_method"], bundle["generation_method"], "generation_method")
     inputs, response = bundle["inputs"], bundle["response"]
     x0, _ = sensitivity._validate_inputs(inputs)
     if (proposal.get("schema") != "ariadna-e24-proposal-v1"
