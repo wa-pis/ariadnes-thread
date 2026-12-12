@@ -2,7 +2,7 @@
 
 Date: 2026-12-12 (Europe/Samara)
 Decision status: accepted within the renewed six-hour research authority
-Implementation: not started; E26.2 qualification precedes E26.3 execution
+Implementation: E26.2 qualified; 127 targeted/8981 portable/413 live, Ruff PASS; E26.3 not run
 Scope / milestone: M3, one nonlinear research campaign; no production adoption
 Base revision: `a97730e97209c80edcfc385774a3cddacb19a211`
 Related OpenSpec: [design](../../openspec/changes/refine-physical-trajectory/design.md#e26-native-central-relinearization), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-relinearize-native-targeting-with-fixed-central-probes)
@@ -163,3 +163,38 @@ this documentation-only stage.
 Implementation and E26.3 results remain unverified until their stated checks pass.
 Success would establish one confirmed fixed-model research trajectory; failure
 would identify this bounded method's observed limitation, not settle reachability.
+
+## Implementation qualification
+
+The three maintained modules implement one native solver, separate Decimal90
+trace auditor and actual isolated solve/audit entry. Original E24/E25 and the
+44 pinned physical sources remain unchanged. No archived implementation executes.
+The original0363 and exact seed0376 capsule inventories, actual cold receipts,
+source/factory/SciPy identities and context joins are checked before dispatch.
+
+[Qualification record](experiments/0377-qualification.json),
+[closed source/test/check evidence](experiments/0377-qualification-evidence.zip),
+[targeted log](experiments/0377-targeted-tests.log),
+[full log](experiments/0377-required-tests.log) and
+[independent review](experiments/0377-independent-review.json) pin all six new
+source/test files. 127 targeted, 8981 portable and413 established live
+checks pass;42existing exact-archive checks remain opt-in. The required full
+command exits0 in 1019.304s with identical before/after HEAD,
+status, diff and hashes of every tracked/untracked nonignored checkout file.
+No documents, staging or source files mutate during this full qualification.
+
+Manufactured checks include a real SciPy nonlinear solve with several fresh
+central batches, the actual cold-process entry and independent auditor, full285
+rows/855 arcs/20-batch data, exact asymmetric rounded offsets, zero/cancellation,
+returned-versus-probe joins, both center baselines, exact gate boundaries,
+conditional tighter/four-boundary agreement, failed partial native work,
+unrepresentable event epochs, dry mass, clocks, resources and durable I/O.
+Atomic exclusive fsynced snapshots preserve each attempted/completed work item;
+late source/readback failures retain raw evidence and never promote closure.
+
+The live lane verifies established native/SPICE boundaries, not E26.3. No new
+retained E26 optimizer, physical candidate or scientific propagation was run.
+[Implementation document checks](experiments/0377-implementation-verification.json)
+cover links, source/evidence/history preservation, diff and strict validation.
+After qualified push and fresh resource/window admission, the existing authority
+permits one identified E26.3; its scientific result remains unverified.

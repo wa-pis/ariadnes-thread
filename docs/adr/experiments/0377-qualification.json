@@ -1,0 +1,48 @@
+{
+  "base_revision": "7f09554d2a89c72b9bfb1d207411cfdc7c3eecf0",
+  "checks": {
+    "existing_archive_skips": 42,
+    "frozen_checkout": true,
+    "full_command": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "check"
+    ],
+    "full_elapsed_s": 1019.3041727090022,
+    "full_exit_code": 0,
+    "live": 413,
+    "portable": 8981,
+    "ruff": "passed",
+    "targeted": 127
+  },
+  "evidence_sha256": "a34edec6cd8484c8785e9b61caaf5246318150d758b974b522a82f273b7bc6f5",
+  "model_adopted": false,
+  "required_result": {
+    "after_sha256": "8862eb5ba225318e050f364f064efdf78fe01fd7f2d7b1452565c69643493a6e",
+    "base_revision": "7f09554d2a89c72b9bfb1d207411cfdc7c3eecf0",
+    "before_sha256": "8862eb5ba225318e050f364f064efdf78fe01fd7f2d7b1452565c69643493a6e",
+    "checkout_frozen": true,
+    "command": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "check"
+    ],
+    "elapsed_s": 1019.3041727090022,
+    "exit_code": 0,
+    "finished_s": 56051.103350375,
+    "log_sha256": "a3cc6cb8f7bc12d79a1340c08f0c1ae55c93051a7ed73b67643434093c06fc01",
+    "schema": "ariadna-e26-required-check-v1",
+    "start_s": 55031.799177666
+  },
+  "schema": "ariadna-e26-qualification-v1",
+  "scientific_acceptance": false,
+  "scope": "Artificial E26 method/full cold/complete-volume qualification and established live regression; no retained E26 solve",
+  "source_and_test_sha256": {
+    "src/space_nav/research_native_closure.py": "69c84157deee2ec917af92bcca599ee62c1aaf3c7c369cb31bac9e9872a6698c",
+    "src/space_nav/research_native_closure_audit.py": "fb2bbad1e360090cec296cf57da7b6562d3e89c7f5b6b2957228a434b3dfbc6e",
+    "src/space_nav/research_native_closure_cli.py": "bfb1f1ade6df5e340086300542ae96dfdae23cc2c912998c91fbcab7007d689d",
+    "tests/test_research_native_closure.py": "c9fa1ff32ea0a7cf1161c8ec28ceef9a6d522172e1849305f5bc2fb0e99be2e1",
+    "tests/test_research_native_closure_audit.py": "79d7ed73246446f4e9c646d0bd199e0c4b10903c734562eecf2431055cfb6d16",
+    "tests/test_research_native_closure_cli.py": "dfab80019ff37847bdc8bbef11a5437002536d887d1250930a601990f85f8b5c"
+  }
+}

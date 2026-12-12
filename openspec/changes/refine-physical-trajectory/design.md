@@ -4,7 +4,7 @@ The user resumed five-minute automation after the E25 result in
 [ADR0376](../../../docs/adr/0376-record-first-prospective-central-command-progress.md),
 within the original window ending 2026-12-12 18:05:31 Europe/Samara.
 [ADR0377](../../../docs/adr/0377-relinearize-native-targeting-with-central-jacobians.md)
-fixes E26 below. Qualification precedes its one identified execution; original
+fixes E26 below. Qualification is complete (127 targeted/8981 portable/413 live and frozen full checks); fresh admission precedes its one identified execution. Original
 physical inputs, scientific gates and consumed episodes remain unchanged.
 
 ## E26 native central relinearization

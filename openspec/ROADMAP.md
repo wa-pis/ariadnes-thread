@@ -23,13 +23,13 @@ five-minute automation for the remaining six-hour window, until 2026-12-12
 18:05:31 Europe/Samara. [ADR0377](../docs/adr/0377-relinearize-native-targeting-with-central-jacobians.md)
 fixes one native TRF campaign with fresh measured central Jacobians, addressing
 the historical [TRF failure](../docs/adr/0307-diagnose-saved-xtol-stop.md).
-Next: artificial full-path qualification before one run, capped at285 native
+E26.2 is qualified: 127 targeted/8981 portable/413 live, Ruff and frozen full checks pass. Next: fresh admission before one E26.3 run, capped at285 native
 evaluations/855 arcs and1500s inclusive. No E25 replay, blind old restart,
 production adoption or changed scientific conditions. Ordinary qualified phases
 may proceed autonomously; pause for audited closure, a genuine user decision,
 blocker or the deadline. No defensible target-closure ETA yet.
 [ADR0375](../docs/adr/0375-generate-commands-with-two-interior-reserves.md) qualifies
-the unchanged runtime: 390 targeted/8854 portable/413 live, Ruff pass.
+the unchanged E25 runtime: 390 targeted/8854 portable/413 live, Ruff pass.
 See [active tasks](changes/refine-physical-trajectory/tasks.md).
 
 | Milestone | Status | Exit criterion |
