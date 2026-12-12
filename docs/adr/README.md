@@ -1,3 +1,5 @@
+- [0379 — Return and confirm one native continuation](0379-return-and-confirm-one-native-continuation.md) — final bounded continuation from exact callback251,18 normal requests under unchanged20-J cap; design only, qualification before one run.
+
 - [0378 — Record bounded native central targeting](0378-record-bounded-native-central-targeting.md) —265 complete observations/795 arcs;20-J cap, no optimizer return or selected command; independent partial audit PASS, closure false.
 
 - [0377 — Relinearize native targeting with central Jacobians](0377-relinearize-native-targeting-with-central-jacobians.md) — one E26 nonlinear TRF campaign, fresh full central batches and confirmed endpoint rules; qualified 127 targeted/8981 portable/413 live; one bounded run consumed as partial evidence in ADR0378.

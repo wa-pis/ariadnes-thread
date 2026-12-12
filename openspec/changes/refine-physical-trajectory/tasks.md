@@ -9,6 +9,12 @@ Historical unresolved obligations below remain unresolved; they are not queued
 for replay. M3/task 3.9 is open. E21.9 is complete as a negative observation;
 the original failed E21.3 chain remains incomplete.
 
+## E27 — return and confirm one authenticated continuation
+
+- [x] E27.1: specify ADR0379's single substantive successor from exact final callback251, fresh observation/input admission, fixed18-request TRF under unchanged physics/spans/work/time/scientific gates, independent decisions and final-run stopping rules. Verify facts, independent reviews, links, history/source/evidence preservation, diff and strict; commit/push before new computation.
+- [ ] E27.2: extend the existing three E26 modules with the fixed continuation enum and closed partial-observation admission; preserve legacy behavior. Qualify complete artificial capsule/cold/status0/replay/resource/audit and all refusal paths, targeted and frozen full portable/live/Ruff/strict; retain evidence, commit/push. No retained E27 work before qualified push.
+- [ ] E27.3: after fresh inputs/resources/window admission consume one identified continuation from callback251, with18 requests and all existing285/855/1500s caps; independently audit complete/partial evidence and preserve actual solver return versus observations, paired replays, local/global classifications and conditional numerical closure. Record ADR/OpenSpec/CURRENT, commit/push without retry or another native continuation.
+
 ## E26 — prepare one coherent target-closure campaign
 
 - [x] E26.1: reconcile E25's prospective success with the saved ADR0307 TRF failure; specify one bounded closure question, unchanged physical conditions, six free controls, fresh central-Jacobian TRF, independent evidence checks, measurable confirmation/stop criteria and justified 285-evaluation/1500-second caps in ADR0377 and OpenSpec before new numerical work. Verify independent reviews, source/evidence facts, local links, protected history, diff and strict validation; commit/push. No new point, optimizer, native call or SPICE query.

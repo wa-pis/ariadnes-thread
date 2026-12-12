@@ -1,11 +1,29 @@
-# Active research design — next target-closure campaign
+# Active research design — confirmed native continuation
 
-The user resumed five-minute automation after the E25 result in
-[ADR0376](../../../docs/adr/0376-record-first-prospective-central-command-progress.md),
-within the original window ending 2026-12-12 18:05:31 Europe/Samara.
-[ADR0377](../../../docs/adr/0377-relinearize-native-targeting-with-central-jacobians.md)
-fixes E26 below. Qualification is complete (127 targeted/8981 portable/413 live and frozen full checks); its one execution is consumed in [ADR0378](../../../docs/adr/0378-record-bounded-native-central-targeting.md):20-J cap,265 complete observations/795 arcs, partial audit PASS, no returned command or closure. A successor needs a new bounded question. Original
-physical inputs, scientific gates and consumed episodes remain unchanged.
+[ADR0379](../../../docs/adr/0379-return-and-confirm-one-native-continuation.md)
+defines the final native continuation in the remaining original six-hour window
+ending2026-12-12 18:05:31 Europe/Samara. E26 is consumed at its20-J cap in
+[ADR0378](../../../docs/adr/0378-record-bounded-native-central-targeting.md).
+Admit exactly final callback251 as a new observation seed; it is not a returned
+or confirmed command. Keep physics, target, spans and all scientific/work/time
+gates; fixed18 normal requests permit genuine return and reserved confirmations.
+Qualify/push the maintained path before one identified retained E27.3. No new
+calculation is performed in this design phase; no automatic continuation chain.
+
+## E27 confirmed native continuation
+
+Authenticate the original0363 and complete partial0378 capsules and exact callback/
+row251/receipt/audit identities without promoting failed E26. Use the same solver,
+independent checker and cold entry with one new fixed method enum; absent enum
+preserves E26. Set only max_nfev=18;20J/285native/855arcs/1500s parent remain.
+Fresh original sources/resources/Conda,64 corners,exact seed replay and complete
+central probes precede each solver phase. No saved Jacobian reuse or fallback.
+After genuine returned x, perform existing return/center/seed replay and resources;
+conditional tighter confirmation retains1000m/.01m/s and boundary agreement gates.
+Separate local0.001/.25/both-SI-block decisions from paired global comparison to
+new seed251, solver status, closure and physical accuracy. Detailed admission,
+qualified cold status0/error tests and unchanged limits are binding in ADR0379.
+
 
 ## E26 native central relinearization
 

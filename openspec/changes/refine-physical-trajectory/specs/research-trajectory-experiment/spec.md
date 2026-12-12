@@ -2515,3 +2515,37 @@ ADR0239, with all original independent command-admission gates unchanged.
 - **AND** passing this isolated unit SHALL NOT complete P5 or permit P6, real witness/refusal, adopted target, physical closure or statistical success; the source/runtime/lineage binding and full retained dispatcher qualification SHALL remain required
 - **AND** the 2026-11-24 standing instruction MAY supply conditional execution authority for the single unchanged ADR0243 P6 after full P5 qualification and an agreed objective, without another permission request; it SHALL NOT permit changed scientific contracts, unqualified dispatch or retries
 - **AND** autonomous scheduling after an agreed goal SHALL preserve the one-shot scientific contract, document/test/commit/push each verified stage and set automation `ariadna-m3` to PAUSED on success, required user input or a terminal scientific-contract failure, without automatic retries
+
+
+### Requirement: Return and confirm one authenticated native continuation
+The system SHALL admit only the exact last callback row251 from the closed partial
+E26 capsule under ADR0379, preserve E26 failure and use one fixed continuation
+method with18 normal requests and otherwise unchanged native central/TRF/physical/
+scientific/work/time rules. Only a genuine returned nonprobe command may enter
+existing replay/resource/conditional tighter confirmation and independent auditing.
+Legacy E26 behavior SHALL remain unchanged when the continuation method is absent.
+
+#### Scenario: Admit a partial observation without promoting its episode
+- **WHEN** the original and E26 capsules, receipt/audit/source/context joins and
+  final callback251 complete nominal row authenticate and fresh seed replay agrees
+- **THEN** exactly that observation becomes the new continuation seed, E26 remains
+  failed/consumed and no saved Jacobian, probe or best unreturned point is adopted.
+
+#### Scenario: Stop normally before the central-batch ceiling
+- **WHEN** the fixed continuation reaches18 requests without earlier termination
+- **THEN** the actual pinned SciPy status0 return and matching nonprobe command are
+  retained, existing return/center/seed replays and resource checks run, and solver
+  limit is distinguished from closure and independent physical accuracy.
+
+#### Scenario: Refuse tampered or substituted continuation evidence
+- **WHEN** method/callback words, row type, original identity or audit/receipt pins
+  mismatch, or any native/domain/time/work gate fails
+- **THEN** the first refusal and complete/partial counts remain durable, no fallback
+  command or repeat is permitted, and no scientific tolerance is changed.
+
+#### Scenario: Preserve legacy behavior and independent scientific decisions
+- **WHEN** legacy E26 runs without the continuation enum or a new returned endpoint
+  is independently audited under the continuation enum
+- **THEN** legacy settings remain40 requests, while continuation comparisons use
+  its row251 seed, original local0.001/.25/both-SI-block gates and separate unchanged
+ 1000m/.01m/s numerical/terminal confirmation rules without a false E25/99% claim.

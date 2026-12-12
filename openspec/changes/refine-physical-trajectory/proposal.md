@@ -1,17 +1,14 @@
-# Current goal — close the fixed finite-burn reference trajectory
+# Current goal — return and confirm one fixed-target continuation
 
-The user resumed five-minute automation after
-[ADR0376](../../../docs/adr/0376-record-first-prospective-central-command-progress.md).
-The original six-hour window ends 2026-12-12 18:05:31 Europe/Samara.
-[ADR0377](../../../docs/adr/0377-relinearize-native-targeting-with-central-jacobians.md)
-specifies one nonlinear native TRF campaign with freshly measured central Jacobians
-to address the historical [TRF failure](../../../docs/adr/0307-diagnose-saved-xtol-stop.md).
-Its complete maintained cold path is qualified: 127 targeted/8981 portable/413 live, Ruff and frozen full checks pass. E26.3 is consumed in [ADR0378](../../../docs/adr/0378-record-bounded-native-central-targeting.md):20-J cap,265 complete observations/795 arcs, independent partial audit PASS, no returned/selected command or closure. Specify a substantive successor before new work. Keep the original
-candidate, initial/target states, mass, force model, kernels and scientific gates.
-Ordinary qualified phases may proceed within their prospective design and budgets;
-pause for audited closure, a required user decision, blocker or the deadline.
-This is a new bounded method, not a replay of E25 or the old one-sided recipe;
-no new scientific point has been calculated in design preparation.
+[ADR0379](../../../docs/adr/0379-return-and-confirm-one-native-continuation.md)
+defines the final native continuation in the remaining original six-hour window
+ending2026-12-12 18:05:31 Europe/Samara. E26 is consumed at its20-J cap in
+[ADR0378](../../../docs/adr/0378-record-bounded-native-central-targeting.md).
+Admit exactly final callback251 as a new observation seed; it is not a returned
+or confirmed command. Keep physics, target, spans and all scientific/work/time
+gates; fixed18 normal requests permit genuine return and reserved confirmations.
+Qualify/push the maintained path before one identified retained E27.3. No new
+calculation is performed in this design phase; no automatic continuation chain.
 
 ## E25 — generate a prospective command with interior reserves
 

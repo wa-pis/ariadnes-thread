@@ -19,8 +19,10 @@ Original physical problem and1000m/.01m/s terminal gates remain unchanged.
 
 ## Next step and authority
 Automation ariadna-m3 remains ACTIVE until the original six-hour deadline:
-2026-12-12 18:05:31 Europe/Samara. Specify one evidence-supported successor before
-new calculations; no E26 retry, fallback promotion, blind cap increase or h/4 chain.
+2026-12-12 18:05:31 Europe/Samara. [ADR0379](docs/adr/0379-return-and-confirm-one-native-continuation.md) specifies
+one final continuation from authenticated callback251 with18 normal requests.
+Qualify/push the maintained path before its one E27.3 run. No
+E26 retry, fallback promotion, blind cap increase or h/4 chain.
 Routine qualified phases are authorized. Pause on audited closure, needed user
 choice/access/conflict, fixed-science change or deadline. M3/task3.9 remains open.
 
