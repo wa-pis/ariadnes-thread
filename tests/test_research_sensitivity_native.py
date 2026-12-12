@@ -463,3 +463,57 @@ def test_expired_collection_never_calls_engine(
     with pytest.raises(TimeoutError, match="collection deadline"):
         evaluate({"profile": "nominal"}, time.monotonic() - 1)
     assert not any(isinstance(v, tuple) and v[0] == "compose" for v in calls)
+
+
+def test_trial_final_resource_check_is_explicit_without_fake_index(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    inputs = _inputs(tmp_path)
+    _api(monkeypatch, inputs)
+    checked = []
+    original = native._current_file
+
+    def record(path: Path, pin: str, deadline_s: float) -> None:
+        checked.append((path, deadline_s))
+        original(path, pin, deadline_s)
+
+    monkeypatch.setattr(native, "_current_file", record)
+    evaluate, verify_final = native.prepare_trial(inputs, time.monotonic() + 10)
+    assert len(checked) == 65
+    deadline = time.monotonic() + 10
+    row = {"index": 2, "profile": "nominal", "controls_hex": [float(v).hex() for v in (0, 0, 50, 0, 0, 50)]}
+    evaluate(row, deadline)
+    assert len(checked) == 65
+    verify_final(deadline)
+    assert len(checked) == 130
+    assert all(value == deadline for _, value in checked[65:])
+
+
+def test_trial_finalizer_detects_resource_change_after_last_row(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    inputs = _inputs(tmp_path)
+    _api(monkeypatch, inputs)
+    evaluate, verify_final = native.prepare_trial(inputs, time.monotonic() + 10)
+    row = {"index": 2, "profile": "nominal", "controls_hex": [float(v).hex() for v in (0, 0, 50, 0, 0, 50)]}
+    evaluate(row, time.monotonic() + 10)
+    resource = Path(next(iter(inputs["native"]["preflight"]["resource_sha256"])))
+    resource.write_text("changed after last trial row")
+    with pytest.raises(ValueError, match="pinned file changed"):
+        verify_final(time.monotonic() + 10)
+
+
+def test_original_prepare_keeps_final_index_51_behavior(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    inputs = _inputs(tmp_path)
+    _api(monkeypatch, inputs)
+    evaluate = native.prepare(inputs, time.monotonic() + 10)
+    resource = Path(next(iter(inputs["native"]["preflight"]["resource_sha256"])))
+    resource.write_text("changed after preparation")
+    command = [float(v).hex() for v in (0, 0, 50, 0, 0, 50)]
+    evaluate({"index": 2, "profile": "nominal", "controls_hex": command}, time.monotonic() + 10)
+    row = {"index": 51, "profile": "nominal", "controls_hex": command}
+    with pytest.raises(ValueError, match="pinned file changed"):
+        evaluate(row, time.monotonic() + 10)
+    assert row["control_attempts"] == 1 and row["attempted_arcs"] == 3

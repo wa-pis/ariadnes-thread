@@ -66,7 +66,7 @@ def _row(inputs: dict[str, Any], point: dict[str, Any], variant: str) -> dict[st
     return row
 
 
-def _fixtures(tmp_path: Path, variant: str = 'affine') -> tuple[Path, dict[str, dict[str, bytes]]]:
+def _fixtures(tmp_path: Path, variant: str = 'affine', *, history_count: int = 0) -> tuple[Path, dict[str, dict[str, bytes]]]:
     x0 = [.1, .2, .4, -.2, .1, .5]
     residual = [0.] * 6 if variant in ('zero', 'cancellation') else [1., 2., 3., 4., 5., 6.]
     final = [a*b for a, b in zip(residual, sensitivity.SCALES)]
@@ -87,6 +87,11 @@ def _fixtures(tmp_path: Path, variant: str = 'affine') -> tuple[Path, dict[str, 
                                    'final_mass_kg': 800.},
               'historical_nominal': [], 'settings': {p: {'manufactured': p} for p in sensitivity.PROFILES},
               'provenance': {}}
+    inputs['historical_nominal'] = [
+        {'controls_hex': sensitivity.words([.7+i*.001, .1, 200., .2, .1, 150.]),
+         'final_state_si': list(final), 'final_mass_kg': 650.}
+        for i in range(history_count)
+    ]
     plan = sensitivity.build_plan(inputs)
     rows = [_row(inputs, point, variant) for point in plan]
     physical_context = dict(context, units='SI', scenario={'spacecraft': {'initial_mass_kg': 1000., 'dry_mass_kg': 500.}},

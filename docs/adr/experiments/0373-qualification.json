@@ -1,0 +1,54 @@
+{
+  "base_revision": "4232e9d980b8c063d35258d8e930d5b03316a577",
+  "checks": {
+    "existing_archive_skips": 42,
+    "frozen_checkout": true,
+    "full_command": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "check"
+    ],
+    "full_elapsed_s": 1284.020201374995,
+    "full_exit_code": 0,
+    "live": 413,
+    "portable": 8769,
+    "ruff": "passed",
+    "targeted": 305
+  },
+  "evidence_sha256": "208799e71f3cacdf14f1b3e8345c2958251b4f27bad8dd4070940f6f6ca8a966",
+  "model_adopted": false,
+  "required_result": {
+    "after_sha256": "4b740a0ec77a1b459ecd17b53ee375302cf869569cf7efe6a4586ea35bc2e336",
+    "base_revision": "4232e9d980b8c063d35258d8e930d5b03316a577",
+    "before_sha256": "4b740a0ec77a1b459ecd17b53ee375302cf869569cf7efe6a4586ea35bc2e336",
+    "checkout_frozen": true,
+    "command": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "check"
+    ],
+    "elapsed_s": 1284.020201374995,
+    "exit_code": 0,
+    "finished_s": 49685.912001,
+    "log_sha256": "7aeb71056474c7d6c47c06c9669e0eb6468ec25ccba32310d58375274afa0658",
+    "schema": "ariadna-e24-required-check-v1",
+    "start_s": 48401.891799625
+  },
+  "schema": "ariadna-e24-qualification-v1",
+  "scientific_acceptance": false,
+  "scope": "Artificial E24 cold campaign qualification and established live regression lane; no E24 real constructor or native trial",
+  "source_and_test_sha256": {
+    "src/space_nav/research_central_response_cli.py": "54ea0035e89db478278df5213caef32916cf0026328497548209871efcb57c5b",
+    "src/space_nav/research_central_trial.py": "c64ca27ebad33883fcf24b1fd9bcd70fbca4852d7c21162c73f7672bd2ea488d",
+    "src/space_nav/research_central_trial_audit.py": "37d072035bda9e25ba75fcb6d912d681be76ff259b9db7cd2f35659e066a4209",
+    "src/space_nav/research_central_trial_cli.py": "f89e5117beae62f896ac7f33a53da9fed1e37b203c0fe754804c024f240dcd99",
+    "src/space_nav/research_central_trial_native.py": "137294c1687df308a155f912bdbef0fbd06ec33b1f681d59f3e88e4a699d32ee",
+    "src/space_nav/research_sensitivity_native.py": "3a3c8f2b071383edaf0dc61b4af91980eab03e404187669d56d21d87cab90054",
+    "tests/test_research_central_response_cli.py": "c3992345b6e8e0bff1e48ecc22f6b56a7b818e0765e604d70cbf0bb5e223181d",
+    "tests/test_research_central_trial.py": "a42a48665adbd7bab08a23c7b866e1716f1ba4b86b011a72bf059de048320f8a",
+    "tests/test_research_central_trial_audit.py": "789ea7d2062faab7755e55f6d78a52a1ca757d320a13ef74ba6a9deacde12511",
+    "tests/test_research_central_trial_cli.py": "707e4ccc5e2c5594d413f57dd761bf1bd60a699ca344ace5aff64b565ad2f914",
+    "tests/test_research_central_trial_native.py": "ac72ba8ba2290e44666b90e237856f1015c39395217539a4cbee240a444f1ed9",
+    "tests/test_research_sensitivity_native.py": "8cd82f062c2151256b6896389d2cfc6f06b56566dd1d3f95ac1d42ce416419db"
+  }
+}

@@ -1,10 +1,18 @@
-# Active research tasks — E22
+# Active research tasks — E24
 
-This list is the current schedule. [ADR0361](../../../docs/adr/0361-consolidate-research-and-test-sensitivities.md)
-and [recipe](design.md#e22-campaign-recipe) govern this bounded campaign.
+The E24 section is the current schedule. [ADR0373](../../../docs/adr/0373-test-one-prospective-central-command-pair.md)
+and [recipe](design.md#e24-prospective-command-trial) govern this bounded campaign.
 Historical unresolved obligations below remain unresolved; they are not queued
 for replay. M3/task 3.9 is open. E21.9 is complete as a negative observation;
 the original failed E21.3 chain remains incomplete.
+
+## E24 — one prospective central-model command pair
+
+- [x] E24.1: specify ADR0373's fixed model/h-quarter box, one normalized SLSQP method, actual-word independent proposal gate, nominal3-row trial, strict result gates and60/60/180/60/420s caps. Verify facts/links/diff/strict; commit/push before implementation. No solver or physical launch in design.
+- [x] E24.2: implement maintained proposal/native-trial entry and separate independent audits, reusing existing chart/evaluator/watchdog and adding explicit final resource verification without changing physics. Qualify artificial complete cold3-row/9-arc path, all numerical/domain/rounding/source/receipt/deadline/failure guards and both required full regression lanes/Ruff/strict; record source evidence, commit/push. No retained E24 construction/native campaign before qualification. **Verified ADR0373:**305 targeted/8769 portable/42 existing archive skips/413 live,Ruff; full frozen check and strict pass.
+- [ ] E24.3: after qualified push and fresh admission within the six-hour grant, consume one fixed proposal/audit/conditional nominal-trial/result-audit campaign. Verify exact pre-candidate baseline words, all3 observations/counts/frozen predictions, unchanged gates and inclusive budgets; retain every outcome, update ADR/OpenSpec/CURRENT, commit/push. No retry, second solve or changed scientific conditions.
+
+## Retained E22 tasks
 
 - [x] E22.1: consolidate planning/rules and specify one all-six sensitivity campaign, two spans/two existing profiles, actual-offset analysis, full cold-process qualification, recovery and budgets. Verify exact historical snapshots and anchors, unchanged evidence/runtime/gates, independent design review, local links/diff and strict OpenSpec; commit/push. Documentation only; no scientific arithmetic, tests, SPICE or propagation.
 - [x] E22.2: implement the coherent maintained entry, preflight grid, collector and independent offline analysis together, reusing existing scientific kernels and watchdogs. Qualify the exact cold-process path on manufactured full 52-evaluation/156-arc data, analytic/zero/nonlinear/coupled/rounding cases and import/error/timeout/corruption/recovery cases. Verify focused tests, both full portable/live lanes, Ruff, source review and strict OpenSpec; retain results, commit/push. No E22 campaign or unapproved model/solver adoption.
@@ -17,12 +25,6 @@ the original failed E21.3 chain remains incomplete.
 - [x] E22.6: design ADR0367's separately identified corrected report, immutable original/both-failure provenance, independent observed-row reconstruction, unchanged numeric gates, cold qualification and external60/60/150s budget. Verify source/recorded metadata, capsule inventory/hashes, independent design review, local links/protected history/diff and strict OpenSpec; commit/push. Documentation only; zero real numeric admission/derivation/audit, tests, SPICE or integration.
 - [x] E22.7: after an implementation instruction, implement the maintained derive-archive/audit-derived pair under ADR0367, reuse admission/watchdog and unchanged independent arithmetic, qualify full artificial52 data plus all provenance/classification/failure/deadline cases and both full regression lanes/Ruff/strict. Preserve raw/failures and qualified identity; record evidence, commit/push. No real-data derivation/audit or new experiment. **Verified ADR0368:**208 targeted,8483 portable/42 archive skips,413 live pass; full artificial52 cold pair and all strict admission/deadline cases qualified.
 - [x] E22.8: only after E22.7 qualification/push and a separate explicit real-data instruction, admit pinned capsules/current sources/outer caller and run one bounded derivation plus conditional independent audit under ADR0367. Retain complete/partial evidence and both failures, verify full counts/source/clock/late/cleanup and separate derived acceptance from physical claims; record result, commit/push and pause. No native/SPICE calls, old-audit replay, retry or tolerance change. **Verified ADR0369:**52 rows/24 columns, both phases exit0, outer0.217648s<150s; original failures preserved.
-
-## E24 — one prospective central-model command pair
-
-- [x] E24.1: specify ADR0373's fixed model/h-quarter box, one normalized SLSQP method, actual-word independent proposal gate, nominal3-row trial, strict result gates and60/60/180/60/420s caps. Verify facts/links/diff/strict; commit/push before implementation. No solver or physical launch in design.
-- [ ] E24.2: implement maintained proposal/native-trial entry and separate independent audits, reusing existing chart/evaluator/watchdog and adding explicit final resource verification without changing physics. Qualify artificial complete cold3-row/9-arc path, all numerical/domain/rounding/source/receipt/deadline/failure guards and both required full regression lanes/Ruff/strict; record source evidence, commit/push. No retained E24 construction/native campaign before qualification.
-- [ ] E24.3: after qualified push and fresh admission within the six-hour grant, consume one fixed proposal/audit/conditional nominal-trial/result-audit campaign. Verify exact pre-candidate baseline words, all3 observations/counts/frozen predictions, unchanged gates and inclusive budgets; retain every outcome, update ADR/OpenSpec/CURRENT, commit/push. No retry, second solve or changed scientific conditions.
 
 ## E23 — fixed central-model response challenge
 

@@ -11,14 +11,15 @@ independent agreement for an ideal coast does not validate finite burns.
 complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 0.25); terminal miss remains about 115,634 km and 5,013 m/s. E21 is consumed.
 
-## Current diagnostic outcome and next work unit
+## Current diagnostic
 
-[ADR0372](../docs/adr/0372-record-fixed-central-response-result.md): E23.3 complete,
-all13 excluded responses independently verify. Fixed central mixed response defect
-0.806245% versus old15.684625%; its conservative cost ratio3.346194 passes the
-retrospective gate. This is not an accuracy percentage or physical target closure.
-Next: specify one prospective frozen command trial before native dispatch, using
-unchanged physics/strict gates. Qualified runtime evidence is in [ADR0371](../docs/adr/0371-qualify-fixed-central-response-challenge.md).
+[ADR0372](../docs/adr/0372-record-fixed-central-response-result.md): the fixed central
+matrix passes a13-response retained challenge; mixed vector defect0.806245%, cost
+ratio3.346194. This is retrospective only, without physical accuracy/closure claims.
+[ADR0373](../docs/adr/0373-test-one-prospective-central-command-pair.md): E24.2 qualifies
+one bounded prospective command and independent proposal/result checks;305 targeted/
+8769 portable/413 live pass. Next E24.3: one conditional nominal3-objective/9-arc
+trial after qualified push/fresh admission. Physics, target and gates remain fixed.
 The six-hour current-chat budget ends2026-12-12 18:05:31 Europe/Samara; automation
 stays PAUSED. See [active tasks](changes/refine-physical-trajectory/tasks.md).
 

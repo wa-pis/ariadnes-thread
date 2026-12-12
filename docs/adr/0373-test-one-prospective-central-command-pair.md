@@ -2,7 +2,7 @@
 
 Date: 2026-12-12 (Europe/Samara)
 Decision status: accepted within the user's six-hour campaign
-Implementation: not started; artificial qualification precedes real construction/physics
+Implementation: E24.2 qualified;305 targeted/8769 portable/413 live,Ruff PASS; E24.3 not run
 Scope / milestone: M3; E24 one bounded proposal and prospective nominal trial
 Base revision: `fd5f2379dc64199de4c5fd76be7ff2b49be1a08d`, clean pushed dev
 Related OpenSpec: [design](../../openspec/changes/refine-physical-trajectory/design.md#e24-prospective-command-trial), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-test-one-prospective-fixed-central-command-pair)
@@ -127,3 +127,42 @@ no automatic global model adoption is included. Automation remains PAUSED.
 Design review uses ADR0372 and source/interface facts only; no E24 solver, new
 candidate, SPICE or propagation is run here. Verify links/diff/strict and push
 before implementation; retain qualification and the real result separately.
+
+## Implementation qualification
+
+The maintained [constructor](../../src/space_nav/research_central_trial.py),
+[independent checker](../../src/space_nav/research_central_trial_audit.py),
+[collector](../../src/space_nav/research_central_trial_native.py) and
+[cold entry](../../src/space_nav/research_central_trial_cli.py) implement this fixed
+campaign. E23's authenticated admission is reused through a backwards-compatible
+internal extraction; E22's original index51 finalization remains unchanged while
+`prepare_trial` explicitly returns evaluator and final resource verifier.
+The literal box is checked at all64corners, both independently and by generation.
+
+[Qualification record](experiments/0373-qualification.json),
+[closed source/test/check evidence](experiments/0373-qualification-evidence.zip),
+[targeted log](experiments/0373-targeted-tests.log),
+[full log](experiments/0373-required-tests.log) and
+[independent review](experiments/0373-independent-review.json) pin the exact12
+changed/new source and test files. All305 integrated targeted tests pass;
+8769 portable and413 established live regressions pass with42 existing opt-in
+archive skips. `make check` exits0 in1284.020s with identical before/after
+HEAD,status,diff and source/test hashes. No file mutation or staging occurs during
+that full qualification.
+
+Artificial qualification exercises the actual four cold phases at full3-row/9-arc
+volume through one pinned injected evaluator boundary. It covers finite exact
+bounds, coupled controls, all159observations, rank/zero/cancellation/block reserve,
+independent result classifications, mass/settings/counters, first-baseline mismatch,
+partial failures, failed imports, final resource changes, rehashed capsule/source/
+receipt corruption, consumed paths and active before-read/phase/readback watchdogs.
+Source review found three ordinary integration defects before any scientific run:
+caller stdout was a caller receipt, not the episode object; late vetoes must retain
+returned raw diagnostics; and factory import belongs inside preparation's60s.
+These are fixed under the same contract with artificial regressions.
+
+The full live lane tests existing SPICE behavior; it is not E24.3. No new real-data
+proposal, physics or E24 objective has run. After qualified push and fresh admission,
+the six-hour grant authorizes the single prospective E24.3 campaign; no repeat or
+scientific-condition change is implied. [Implementation document checks](experiments/0373-implementation-verification.json)
+cover links, original44physical sources, immutable history/evidence, diff and strict.

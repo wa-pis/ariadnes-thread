@@ -117,7 +117,11 @@ def _phase_receipt(root: zipfile.Path, phase: str, request_pin: str,
 
 def load_bundle(request_path: Path) -> dict[str, Any]:
     """Authenticate three E23 archives and expose excluded SI/J2000/TDB rows."""
-    request = _request(request_path)
+    return _load_bundle(_request(request_path))
+
+
+def _load_bundle(request: dict[str, Any]) -> dict[str, Any]:
+    """Share authenticated retained-data admission without changing its inputs."""
     with ExitStack() as stack:
         roots = {role: zipfile.Path(stack.enter_context(_closed(Path(record['path']), record['sha256'], _SCHEMAS[role])))
                  for role, record in request['capsules'].items()}

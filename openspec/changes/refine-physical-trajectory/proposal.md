@@ -1,4 +1,17 @@
-# E22 — qualify the response model before more command fitting
+# E24 — test one prospective central-model command pair
+
+E22 comparison and E23 retrospective response checks are complete in ADR0369 and
+[ADR0372](../../../docs/adr/0372-record-fixed-central-response-result.md). The next
+question is whether one genuinely new command delivers independently verified
+physical progress. [ADR0373](../../../docs/adr/0373-test-one-prospective-central-command-pair.md)
+fixes the complete bounded proposal/audit/trial/audit campaign; [active tasks](tasks.md)
+and [design](design.md#e24-prospective-command-trial) define its qualified path.
+Physics, initial/target states, mass, original scientific gates and closure stay fixed.
+No automatic global convergence, physical accuracy or mission-safety claim follows.
+The retained E22 formulation below preserves its old anchors and scope; it is not
+the current work queue.
+
+## E22 — qualify the response model before more command fitting
 
 ## E22 problem and intended change
 

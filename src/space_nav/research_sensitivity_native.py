@@ -292,13 +292,13 @@ def _inventory(env: Any) -> dict[str, Any]:
     }
 
 
-def prepare(
+def prepare_trial(
     inputs: dict[str, Any], deadline_s: float
-) -> Callable[[dict[str, Any], float], None]:
-    """Admit the exact retained data/resources and return the shared native evaluator.
+) -> tuple[Callable[[dict[str, Any], float], None], Callable[[float], None]]:
+    """Admit retained physics and return an evaluator plus explicit resource check.
 
-    The runner supplies its original preparation deadline. Each evaluation gets
-    the original shared collection deadline, never a new per-row time allowance.
+    Both callables receive the original shared collection deadline. The caller
+    must invoke the final check after its last row; trial indices stay literal.
     """
     _positive(deadline_s, "deadline")
     if time.monotonic() >= deadline_s:
@@ -398,12 +398,19 @@ def prepare(
                     tighter=row["profile"] == "tighter",
                     register_control=True,
                 )
+                row.update(
+                    actual_profile=result.profile,
+                    outcome=result.outcome,
+                    reason=result.reason,
+                    settings=json.loads(result.integrator_settings_json),
+                    boundary_masses_kg=list(result.boundary_masses_kg),
+                    boundary_states_si=[
+                        [*state.position_m, *state.velocity_m_s]
+                        for state in result.boundaries
+                    ],
+                )
                 if result.profile != row["profile"]:
                     raise ValueError("E22 result profile differs")
-                row.update(
-                    outcome=result.outcome,
-                    settings=json.loads(result.integrator_settings_json),
-                )
                 _same(
                     row["settings"],
                     inputs["settings"][row["profile"]],
@@ -419,12 +426,8 @@ def prepare(
                     final_mass_kg=result.boundary_masses_kg[-1],
                     residual_si=residual,
                     scaled_residual=[v / s for v, s in zip(residual, _SCALES)],
-                    boundary_masses_kg=list(result.boundary_masses_kg),
                 )
                 budget.check()
-                if row["index"] == 51:
-                    for path, pin in files:
-                        _current_file(path, pin, collection_deadline_s)
         finally:
             row.update(
                 control_attempts=budget.control_attempts,
@@ -432,4 +435,22 @@ def prepare(
                 completed_arcs=budget.completed_arcs,
             )
 
-    return evaluate
+    def verify_final(collection_deadline_s: float) -> None:
+        for path, pin in files:
+            _current_file(path, pin, collection_deadline_s)
+
+    return evaluate, verify_final
+
+
+def prepare(
+    inputs: dict[str, Any], deadline_s: float
+) -> Callable[[dict[str, Any], float], None]:
+    """Preserve E22 evaluation and its implicit resource check at row index 51."""
+    evaluate, verify_final = prepare_trial(inputs, deadline_s)
+
+    def evaluate_e22(row: dict[str, Any], collection_deadline_s: float) -> None:
+        evaluate(row, collection_deadline_s)
+        if row["index"] == 51:
+            verify_final(collection_deadline_s)
+
+    return evaluate_e22
