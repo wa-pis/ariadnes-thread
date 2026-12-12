@@ -320,3 +320,136 @@ def test_negative_or_boolean_verification_ids_cannot_alias_real_replay_rows(key:
     observed["verification"][key] = -1
     with pytest.raises(ValueError, match="verification row identity"):
         audit(data, observed)
+
+
+_CONTINUATION = "native-trf-central-continuation-v1"
+
+
+def continuation_bundle() -> dict[str, Any]:
+    data = bundle()
+    data["method"] = _CONTINUATION
+    return data
+
+
+def test_continuation_normal_status0_return_keeps_eighteen_requests_and_all_replays() -> None:
+    from test_research_native_closure import Toy, fit
+    data = continuation_bundle()
+    before = deepcopy(data)
+
+    def solver(fun: Any, x: Any, **kwargs: Any) -> Any:
+        assert kwargs["max_nfev"] == 18
+        for index in range(18):
+            point = [value-index*.001 for value in x]
+            residual = fun(point)
+            kwargs["jac"](point)
+        return fit(point, residual, nfev=18, njev=18, status=0)
+
+    observed = solve(data, factory=Toy(data), solver=solver, clock=Clock(), deadline_s=1420.)
+    assert observed["status"] == "completed", observed["first_error"]
+    assert observed["method"] == _CONTINUATION and observed["solver_settings"]["max_nfev"] == 18
+    assert observed["objective_requests"] == 18 and len(observed["jacobians"]) == 18
+    assert observed["optimizer"]["status"] == 0 and observed["optimizer"]["success"] is False
+    assert observed["termination"] == "solver-limit"
+    checked = audit(data, observed)
+    assert checked["status"] == "passed-complete-evidence-only"
+    assert checked["confirmed_closure"] is False and checked["nominal_closure"] is False
+    assert checked["final_local"]["quality_ratios"] == pytest.approx([1., 1.], abs=1e-10)
+    for key in ("returned_repeat_id", "center_last_id", "seed_last_id"):
+        assert observed["verification"][key] is not None
+    assert data == before
+
+
+def test_continuation_global_reductions_use_the_new_observation_seed() -> None:
+    from test_research_native_closure import Toy, fit
+    data = continuation_bundle()
+    earlier = result(bundle())
+    data["seed"] = deepcopy(earlier["rows"][earlier["selected_row_id"]])
+    assert data["seed"]["parameters_hex"] != bundle()["seed"]["parameters_hex"]
+
+    def solver(fun: Any, x: Any, **kwargs: Any) -> Any:
+        fun(x)
+        kwargs["jac"](x)
+        point = [value-.001 for value in x]
+        return fit(point, fun(point), nfev=2, njev=1, status=0)
+
+    observed = solve(data, factory=Toy(data), solver=solver, clock=Clock(), deadline_s=1420.)
+    assert observed["status"] == "completed", observed["first_error"]
+    checked = audit(data, observed)
+    repeated = observed["rows"][observed["verification"]["returned_repeat_id"]]
+    expected = float((sum(Fraction(value)**2 for value in data["seed"]["scaled_residual"])
+                      - sum(Fraction(value)**2 for value in repeated["scaled_residual"]))/2)
+    assert checked["global_seed"]["reductions"] == [expected, expected]
+    assert "quality_ratios" not in checked["global_seed"]
+    assert checked["final_local"]["quality_ratios"] == pytest.approx([1., 1.], abs=1e-10)
+
+
+@pytest.mark.parametrize("method", [None, False, 1, {}, "native-trf-central-full-v1", "native-trf-central-continuation-v2"])
+def test_unknown_null_or_explicit_legacy_bundle_method_is_rejected(method: Any) -> None:
+    data = continuation_bundle()
+    observed = result(data)
+    data["method"] = method
+    with pytest.raises(ValueError, match="recognized fixed continuation method"):
+        audit(data, observed)
+
+
+@pytest.mark.parametrize("method", [None, False, {}, "native-trf-central-full-v1", "native-trf-central-continuation-v2"])
+def test_continuation_result_method_must_join_the_input_identity(method: Any) -> None:
+    data = continuation_bundle()
+    observed = result(data)
+    observed["method"] = method
+    with pytest.raises(ValueError, match="result schema/method"):
+        audit(data, observed)
+
+
+def test_continuation_method_cannot_be_inferred_from_a_result_when_absent_in_bundle() -> None:
+    data = continuation_bundle()
+    observed = result(data)
+    del data["method"]
+    with pytest.raises(ValueError, match="result schema/method"):
+        audit(data, observed)
+
+
+@pytest.mark.parametrize(("path", "replacement"), [
+    (("solver_settings", "max_nfev"), 40), (("objective_requests",), 19),
+    (("solver_settings", "ftol"), 1e-7), (("solver_settings", "x_scale", 2), 600.),
+    (("verification", "center_last_id"), None), (("selected_row_id",), 2),
+    (("final_resources_verified",), False), (("rows", 1, "settings"), {"manufactured": "tighter"}),
+    (("rows", 2, "boundary_masses_kg", 2), 999.), (("nominal_closure",), True),
+])
+def test_continuation_tampering_preserves_every_original_guard(
+        path: tuple[str | int, ...], replacement: Any) -> None:
+    data = continuation_bundle()
+    observed = result(data)
+    assert observed["status"] == "completed", observed["first_error"]
+    _set(observed, path, replacement)
+    with pytest.raises(ValueError):
+        audit(data, observed)
+
+
+def test_continuation_nineteenth_request_is_retained_failure_without_fallback() -> None:
+    from test_research_native_closure import Toy
+    data = continuation_bundle()
+
+    def solver(fun: Any, x: Any, **kwargs: Any) -> None:
+        for _ in range(19):
+            fun(x)
+
+    observed = solve(data, factory=Toy(data), solver=solver, clock=Clock(), deadline_s=1420.)
+    checked = audit(data, observed)
+    assert checked["status"] == "passed-partial-evidence-only"
+    assert observed["objective_requests"] == 18 and observed["selected_row_id"] is None
+    assert observed["optimizer"] is None and checked["confirmed_closure"] is False
+    assert all(value is None for value in observed["verification"].values())
+
+
+def test_legacy_absence_keeps_old_method_settings_and_audit_schema() -> None:
+    data = bundle()
+    observed = result(data)
+    assert "method" not in data
+    assert observed["method"] == "native-trf-central-full-v1"
+    assert observed["solver_settings"]["max_nfev"] == 40
+    checked = audit(data, observed)
+    assert checked["schema"] == "ariadna-e26-native-closure-audit-v1"
+    assert "method" not in checked
+    assert checked["status"] == "passed-complete-evidence-only"
+    assert checked["rows_checked"] == 30

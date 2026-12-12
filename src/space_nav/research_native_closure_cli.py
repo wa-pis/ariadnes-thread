@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import argparse
 from copy import deepcopy
+from decimal import Decimal, localcontext
+from hashlib import sha256
 import importlib.metadata
 import importlib.util
 import os
@@ -24,6 +26,7 @@ from .research_sensitivity_lineage import _closed
 
 MODULE = 'space_nav.research_native_closure_cli'
 METHOD = 'native-trf-central-full-v1'
+CONTINUATION_METHOD = 'native-trf-central-continuation-v1'
 _PHASES = ('solve', 'audit')
 _CAPS = {'solve': 1320., 'audit': 60., 'total': 1500.}
 _FILES = {'solve': 'result.json', 'audit': 'audit.json'}
@@ -43,13 +46,18 @@ def _same(left: Any, right: Any, label: str) -> None:
 def _scipy_sources() -> dict[str, str]:
     distribution = importlib.metadata.distribution('scipy')
     _require(distribution.version == '1.17.1', 'pinned SciPy version required')
-    return {str(path.resolve()): cli._digest(path) for name in ('least_squares.py', 'trf.py', 'common.py')
-            for path in [Path(distribution.locate_file('scipy/optimize/_lsq/' + name))]}
+    names = ['scipy/optimize/_lsq/'+name for name in ('least_squares.py','trf.py','common.py')]
+    names.append('scipy/optimize/_differentiable_functions.py')
+    return {str(path.resolve()):cli._digest(path) for name in names
+            for path in [Path(distribution.locate_file(name))]}
 
 
 def _sources(request: dict[str, Any]) -> None:
     _same(request['source_sha256'], archive._sources(), 'current source inventory')
-    _same(request['scipy_source_sha256'], _scipy_sources(), 'installed SciPy source inventory')
+    scipy = _scipy_sources()
+    if request['method'] == METHOD and len(request['scipy_source_sha256']) == 3:
+        scipy = {name:pin for name,pin in scipy.items() if Path(name).name != '_differentiable_functions.py'}
+    _same(request['scipy_source_sha256'], scipy, 'installed SciPy source inventory')
     factory = request['native_factory']
     _same(cli._digest(Path(factory['path'])), factory['sha256'], 'native factory pin')
 
@@ -58,7 +66,7 @@ def _request(path: Path, *, verify_sources: bool = True) -> dict[str, Any]:
     value = cli._read(path)
     _require(set(value) == {'schema', 'method', 'capsules', 'native_factory', 'source_sha256',
                            'scipy_source_sha256', 'output', 'start_s', 'deadline_s'}
-             and value['schema'] == 'ariadna-e26-request-v1' and value['method'] == METHOD,
+             and value['schema'] == 'ariadna-e26-request-v1' and value['method'] in (METHOD,CONTINUATION_METHOD),
              'request schema/method')
     _require(type(value['capsules']) is dict and set(value['capsules']) == {'original', 'seed'},
              'two capsule roles required')
@@ -78,7 +86,11 @@ def _request(path: Path, *, verify_sources: bool = True) -> dict[str, Any]:
     return value
 
 
-def _seed(root: zipfile.Path, request: dict[str, Any], inputs: dict[str, Any]) -> tuple[dict[str, Any], dict[str, str]]:
+def _seed(root: zipfile.Path, request: dict[str, Any], inputs: dict[str, Any], *,
+          original_raw_sha256: str | None = None) -> tuple[dict[str, Any], dict[str, str]]:
+    if request['method'] == CONTINUATION_METHOD:
+        _require(original_raw_sha256 is not None, 'authenticated original raw pin required')
+        return _continuation_seed(root,request,inputs,str(original_raw_sha256))
     directory = root/'episode/episode/'
     _require(not (directory/'episode-veto.json').exists()
              and all(not (directory/f'{phase}-veto.json').exists() for phase in (
@@ -198,18 +210,207 @@ def _seed(root: zipfile.Path, request: dict[str, Any], inputs: dict[str, Any]) -
     }
 
 
+def _continuation_seed(root: zipfile.Path, request: dict[str, Any], inputs: dict[str, Any],
+                       original_raw_sha256: str) -> tuple[dict[str, Any], dict[str, str]]:
+    from .research_native_closure_audit import _row
+    directory = root/'episode/episode/'
+    _require(not (directory/'episode-veto.json').exists()
+             and all(not (directory/f'{phase}-veto.json').exists() for phase in _PHASES),
+             'vetoed continuation evidence')
+    old = cli._read(root/'episode/request.json')
+    manifest = cli._read(root/'evidence-manifest.json')
+    _require(old['schema'] == 'ariadna-e26-request-v1' and old['method'] == METHOD,
+             'original E26 method required')
+    _same(old['capsules']['original']['sha256'], request['capsules']['original']['sha256'],
+          'continuation original capsule')
+    _same(manifest['input_capsule_sha256'], {key:record['sha256'] for key,record in old['capsules'].items()},
+          'continuation manifest inputs')
+    raw, checked = [cli._read(directory/name) for name in ('result.json', 'audit.json')]
+    _require(raw['schema'] == 'ariadna-e26-native-result-v1' and raw['method'] == METHOD
+             and raw['status'] == 'partial-failed' and raw['first_error'] == 'ValueError: E26 twenty central batches'
+             and raw['termination'] == 'failed' and raw['optimizer'] is None and raw['selected_row_id'] is None
+             and raw['final_resources_verified'] is False and raw['closure_candidate'] is False,
+             'exact partial central-cap outcome required')
+    for key, expected in (('solver_calls',1), ('objective_requests',24), ('native_evaluations',265),
+                          ('control_attempts',265), ('attempted_arcs',795), ('completed_arcs',795)):
+        _require(type(raw[key]) is int and raw[key] == expected, 'continuation historical counts')
+    _same(raw['verification'], {key:None for key in (
+        'returned_repeat_id', 'center_last_id', 'seed_last_id', 'returned_tighter_id')},
+        'no historical selection or confirmation')
+    _same([raw[key] for key in ('nominal_closure','tighter_closure','numerical_agreement')], [None]*3,
+          'no historical endpoint confirmation')
+    _same(raw['context'], inputs['context'], 'continuation original context')
+    _same(raw['provenance']['original_capsule_sha256'], request['capsules']['original']['sha256'],
+          'continuation provenance original')
+    _same(raw['provenance']['original_raw_sha256'], original_raw_sha256, 'continuation original raw')
+    _same(raw['provenance']['seed_capsule_sha256'], old['capsules']['seed']['sha256'], 'historical E25 capsule')
+    _same(raw['solver_settings'], {'method':'trf','tr_solver':'exact','loss':'linear',
+          'x_scale':[.25,.25,.1,.25,.25,.1],'ftol':1e-8,'xtol':1e-8,'gtol':1e-8,'max_nfev':40},
+          'historical solver settings')
+    native = inputs.get('native', {})
+    for key, expected in (('source_sha256',native.get('prior', {}).get('source_sha256', {})),
+                          ('resource_sha256',native.get('preflight', {}).get('resource_sha256', {})),
+                          ('conda_record_sha256',native.get('preflight', {}).get('conda_record_sha256', {}))):
+        _same(raw[key], expected, 'continuation original '+key)
+    rows = raw['rows']
+    _require(len(rows) == 265 and len(raw['jacobians']) == 20 and len(raw['callbacks']) == 19,
+             'complete continuation observation volume')
+    for index,row in enumerate(rows):
+        _require(type(row['id']) is int and row['id'] == row['index'] == index
+                 and row['profile'] == 'nominal'
+                 and row['role'] in ('seed-first','objective','probe'), 'historical row order/profile')
+        _same(sensitivity.words(sensitivity.controls(sensitivity.decode(row['parameters_hex']), inputs['maximum_burn_s'])),
+              row['controls_hex'], 'historical mapped control words')
+        with localcontext() as precision:
+            precision.prec = 90
+            _require(_row(row, inputs, Decimal.from_float(raw['collection_started_monotonic_s']),
+                          Decimal.from_float(raw['collection_finished_monotonic_s'])),
+                     'independently complete historical row')
+        _require(all(mass > inputs['dry_mass_kg'] for mass in row['boundary_masses_kg']),
+                 'historical strict boundary dry-mass floor')
+    for index,batch in enumerate(raw['jacobians']):
+        _require(batch['id'] == index and batch['status'] == 'completed' and batch['first_error'] is None
+                 and len(batch['probe_ids']) == 12, 'twenty completed central batches')
+        center = rows[batch['center_id']]
+        _require(center['role'] == 'objective', 'historical nonprobe center')
+        for row_id,point in zip(batch['probe_ids'], batch['probe_plan']):
+            _require(rows[row_id]['role'] == 'probe' and rows[row_id]['parent'] == center['id'],
+                     'historical probe provenance')
+            for key in ('parameters_hex','controls_hex','axis','sign'):
+                _same(rows[row_id][key], point[key], 'historical probe '+key)
+    callback = raw['callbacks'][-1]
+    _require(callback['index'] == 18 and callback['row_id'] == 251 and callback['closed'] is False
+             and callback['stop_requested'] is False, 'exact final callback251 required')
+    seed = rows[251]
+    _require(seed['role'] == 'objective' and seed['profile'] == 'nominal', 'callback is completed nonprobe')
+    _same(callback['parameters_hex'], seed['parameters_hex'], 'callback251 row words')
+    _require(raw['jacobians'][-1]['center_id'] == 251
+             and raw['jacobians'][-1]['probe_ids'] == list(range(252,264)), 'completed callback251 central batch')
+    _require(checked['schema'] == 'ariadna-e26-native-closure-audit-v1'
+             and checked['status'] == 'passed-partial-evidence-only' and checked['passed'] is True
+             and checked['completion_status'] == 'partial-failed' and checked['rows_checked'] == 265
+             and checked['native_evaluations'] == 265 and checked['jacobians_checked'] == 20
+             and checked['timing_passed'] is True and checked['seed_replay_passed'] is True
+             and checked['confirmed_closure'] is False, 'passed partial evidence audit required')
+    _same(checked['result_sha256'], cli._digest(directory/'result.json'), 'historical audited result pin')
+    _same(checked['bundle_sha256'], raw['bundle_sha256'], 'historical audited bundle pin')
+    for record in (raw,checked):
+        _require(all(record[key] is False for key in (
+            'scientific_acceptance','model_adopted','continuous_safety_verified')), 'historical research-only evidence')
+    request_pin = cli._digest(root/'episode/request.json')
+    preflight = cli._read(root/'episode/preflight.json')
+    _require(preflight['schema'] == 'ariadna-e26-preflight-v1' and preflight['status'] == 'passed'
+             and preflight['source_and_inputs_unchanged'] is True and preflight['no_new_scientific_work'] is True,
+             'historical source/input preflight')
+    _same(preflight['request_sha256'], request_pin, 'historical preflight request pin')
+    _same(preflight['provenance'], raw['provenance'], 'historical preflight provenance')
+    _same(preflight['native_factory_sha256'], old['native_factory']['sha256'], 'historical preflight factory pin')
+    end,claim = [cli._read(directory/name) for name in ('episode-completion.json','episode-claim.json')]
+    _require(end['schema'] == 'ariadna-e26-episode-v1' and end['status'] == 'failed' and end['passed'] is False
+             and raw['first_error'] in end['first_error'] and end['request_sha256'] == request_pin
+             and old['start_s'] <= end['start_s'] <= end['finished_s'] < end['deadline_s'] == old['deadline_s']
+             and 0 < old['deadline_s']-old['start_s'] <= 1500, 'retained failed E26 episode')
+    _same(end['source_sha256'], old['source_sha256'], 'historical episode sources')
+    _same(claim, {'schema':'ariadna-e26-episode-claim-v1','request_sha256':request_pin,
+          'output':old['output'],'start_s':end['start_s'],'deadline_s':end['deadline_s']}, 'historical episode claim')
+    parents = []
+    for phase,filename in (('solve','result.json'),('audit','audit.json')):
+        receipt,parent,child = [cli._read(directory/f'{phase}-{name}.json') for name in ('completion','parent','claim')]
+        _require(receipt['schema'] == 'ariadna-e26-phase-v1' and receipt['phase'] == phase
+                 and receipt['passed'] is True and receipt['first_error'] is None
+                 and receipt['request_sha256'] == request_pin
+                 and end['start_s'] <= parent['start_s'] <= receipt['start_s'] <= receipt['finished_s']
+                 <= parent['finished_s'] < parent['deadline_s'] <= old['deadline_s']
+                 and receipt['finished_s'] < receipt['deadline_s'] <= old['deadline_s']
+                 and 0 < receipt['deadline_s']-receipt['start_s'] <= _CAPS[phase]
+                 and type(parent['process']['exit_code']) is int and parent['process']['exit_code'] == 0
+                 and parent['completion_sha256'] == cli._digest(directory/f'{phase}-completion.json')
+                 and parent['report_sha256'] == receipt['report_sha256'] == cli._digest(directory/filename),
+                 'historical successful phase artifact, failed episode')
+        if phase == 'solve':
+            _require(receipt['start_s'] <= raw['started_monotonic_s'] <= raw['finished_monotonic_s']
+                     <= receipt['finished_s'], 'historical raw within solve child clock')
+        _same(child, {'schema':'ariadna-e26-claim-v1','phase':phase,'request_sha256':request_pin,
+              'start_s':receipt['start_s'],'deadline_s':receipt['deadline_s']}, 'historical phase claim')
+        _same(receipt['source_sha256'], old['source_sha256'], 'historical phase sources')
+        _same(receipt['episode_deadline_s'], old['deadline_s'], 'historical original deadline')
+        _same(cli._read(directory/f'{phase}.stdout.log'), receipt, 'historical actual stdout')
+        parents.append(parent)
+    _same(end['phases'], parents, 'historical terminal parents')
+    _require(parents[0]['finished_s'] <= parents[1]['start_s']
+             and parents[1]['finished_s'] <= end['finished_s'], 'historical causal phase and episode order')
+    _same(cli._read(root/'episode/launcher.stdout.log'), end, 'historical actual episode stdout')
+    caller,final = [cli._read(root/'episode'/name) for name in ('caller-return.json','caller-finalized.json')]
+    observation = cli._read(root/'launcher/process-observation.json')
+    _require(caller['schema'] == 'ariadna-e26-caller-v1' and caller['passed'] is False
+             and type(caller['process']['exit_code']) is int and caller['process']['exit_code'] == 2
+             and caller['actual_stdout_matches_episode'] is True and caller['source_and_inputs_unchanged'] is True
+             and caller['within_external_limit'] is True and caller['within_user_window'] is True
+             and final['schema'] == 'ariadna-e26-finalized-v1' and final['passed'] is False
+             and final['within_external_limit'] is True and final['within_user_window'] is True
+             and final['start_s'] == caller['start_s'] == old['start_s']
+             and end['finished_s'] <= caller['returned_s'] <= final['finished_s'] < old['deadline_s']
+             and caller['elapsed_s'] == caller['returned_s']-caller['start_s']
+             and final['elapsed_s'] == final['finished_s']-final['start_s'], 'retained negative caller finalization')
+    _same(caller['episode'], end, 'historical embedded episode')
+    _same(caller['request_sha256'], request_pin, 'historical caller request pin')
+    _same(caller['episode_sha256'], cli._digest(directory/'episode-completion.json'), 'historical caller episode pin')
+    _same(final['caller_return_sha256'], cli._digest(root/'episode/caller-return.json'), 'historical caller final pin')
+    _same(cli._read(root/'launcher/caller.stdout.log'), caller, 'historical actual caller stdout')
+    _require(observation['schema'] == 'ariadna-e26-external-process-observation-v1'
+             and type(observation['observed_exit_code']) is int and observation['observed_exit_code'] == 2
+             and observation['started_s'] <= observation['finished_s']
+             and observation['elapsed_s'] == observation['finished_s']-observation['started_s'],
+             'historical actual negative outer exit')
+    for key,name in (('stdout_sha256','caller.stdout.log'),('stderr_sha256','caller.stderr.log')):
+        _same(observation[key], cli._digest(root/'launcher'/name), 'historical outer stream pin')
+    review = cli._read(root/'review/saved-review.json')
+    _require(review['schema'] == 'ariadna-e26-saved-review-v1' and review['status'] == 'consistent-partial-evidence'
+             and review['first_error'] is None and review['originals_unchanged'] is True
+             and review['source_and_inputs_unchanged'] is True and review['episode_passed'] is False
+             and review['complete_external_success'] is False and review['confirmed_closure'] is False,
+             'independent partial saved review')
+    _same(review['request_sha256'], request_pin, 'saved review request pin')
+    _same(review['result_sha256'], cli._digest(directory/'result.json'), 'saved review raw pin')
+    _same(review['audit_sha256'], cli._digest(directory/'audit.json'), 'saved review audit pin')
+    _same(review['bundle_sha256'], raw['bundle_sha256'], 'saved review bundle pin')
+    _same(review['review_source_sha256'], cli._digest(root/'review/saved-review.py'), 'saved reviewer source pin')
+    _same(review['preflight_sha256'], cli._digest(root/'episode/preflight.json'), 'saved review preflight pin')
+    for suffix,name in (('-caller.stdout.log','caller.stdout.log'), ('-caller.stderr.log','caller.stderr.log'),
+                        ('-process-observation.json','process-observation.json')):
+        matches = [pin for path,pin in review['outer_original_sha256'].items() if path.endswith(suffix)]
+        _require(len(matches) == 1, 'saved review outer stream identity')
+        _same(matches[0], cli._digest(root/'launcher'/name), 'saved review outer stream pin')
+    for name,pin in review['original_sha256'].items():
+        _same(cli._digest(root/'episode'/name), pin, 'saved review original member')
+    return deepcopy(seed), {
+        'seed_request_sha256':request_pin,'seed_result_sha256':cli._digest(directory/'result.json'),
+        'seed_audit_sha256':cli._digest(directory/'audit.json'),
+        'seed_episode_sha256':cli._digest(directory/'episode-completion.json'),
+        'seed_caller_return_sha256':cli._digest(root/'episode/caller-return.json'),
+        'seed_caller_finalized_sha256':cli._digest(root/'episode/caller-finalized.json'),
+        'seed_review_sha256':cli._digest(root/'review/saved-review.json'),
+        'continuation_callback_sha256':sha256(cli._bytes(callback)).hexdigest(),
+        'continuation_row_sha256':sha256(cli._bytes(seed)).hexdigest(),
+    }
+
+
 def load_bundle(request_path: Path) -> dict[str, Any]:
-    """Authenticate original inputs and the exact E25 command without old code execution."""
+    """Authenticate original inputs and the method-specific saved seed without old code execution."""
     request = _request(request_path)
     original, seed = request['capsules']['original'], request['capsules']['seed']
     raw, proof = archive._admit_archive(Path(original['path']), original['sha256'])
     inputs = raw['inputs']
     sensitivity._validate_inputs(inputs)
-    with _closed(Path(seed['path']), seed['sha256'], 'ariadna-e25-closed-trial-evidence-v1') as stream:
-        command, seed_proof = _seed(zipfile.Path(stream), request, inputs)
+    schema = ('ariadna-e26-closed-native-evidence-v1' if request['method'] == CONTINUATION_METHOD
+              else 'ariadna-e25-closed-trial-evidence-v1')
+    with _closed(Path(seed['path']), seed['sha256'], schema) as stream:
+        command, seed_proof = _seed(zipfile.Path(stream), request, inputs, original_raw_sha256=proof['raw_sha256'])
     result = {'schema': 'ariadna-e26-input-v1', 'inputs': deepcopy(inputs), 'seed': command,
               'provenance': {'original_capsule_sha256': original['sha256'], 'seed_capsule_sha256': seed['sha256'],
                              'original_raw_sha256': proof['raw_sha256'], **seed_proof}}
+    if request['method'] == CONTINUATION_METHOD:
+        result['method'] = CONTINUATION_METHOD
     _sources(request)
     cli._check(request['deadline_s'])
     return result

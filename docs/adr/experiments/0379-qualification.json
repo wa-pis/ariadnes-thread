@@ -1,0 +1,49 @@
+{
+  "base_revision": "07468206d499951dddd7af26ef9b0c917109bb45",
+  "checks": {
+    "existing_archive_skips": 42,
+    "frozen_checkout": true,
+    "full_command": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "check"
+    ],
+    "full_elapsed_s": 992.8814582499981,
+    "full_exit_code": 0,
+    "live": 413,
+    "portable": 9043,
+    "ruff": "passed",
+    "targeted": 189
+  },
+  "evidence_sha256": "fb6b2b351feeb64d683f319782943bd1764185f19e1217db8909ded916ffebe3",
+  "model_adopted": false,
+  "required_result": {
+    "after_sha256": "4ca151b19472af25b98562e3d55797c549a6990e9537133b61dc09a9cbaa92c4",
+    "base_revision": "07468206d499951dddd7af26ef9b0c917109bb45",
+    "before_sha256": "4ca151b19472af25b98562e3d55797c549a6990e9537133b61dc09a9cbaa92c4",
+    "checkout_frozen": true,
+    "command": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "check"
+    ],
+    "elapsed_s": 992.8814582499981,
+    "exit_code": 0,
+    "finished_s": 59479.450752541,
+    "log_sha256": "06e10c094bb5d8e038edb3a71e9f14eb9e71926ef511244d53bbdd2f473865fe",
+    "schema": "ariadna-e27-required-check-v1",
+    "start_s": 58486.569294291
+  },
+  "retained_e27_run": false,
+  "schema": "ariadna-e27-qualification-v1",
+  "scientific_acceptance": false,
+  "scope": "New fixed continuation mode and partial callback seed admission; manufactured complete cold/status0/identity/error checks and established live regression.",
+  "source_and_test_sha256": {
+    "src/space_nav/research_native_closure.py": "4b356a5206175a837edd3e629cc02541dc1b41a0a1b770edf69669fd0898d0ce",
+    "src/space_nav/research_native_closure_audit.py": "e4ac867d7513e96e65949be1b1f6029f7630fa5c59129e9b79fd1a92c8834957",
+    "src/space_nav/research_native_closure_cli.py": "fa5c62793709da1ca59ee7ab50726f92df377c6d864c31a0872af3eb2efc4145",
+    "tests/test_research_native_closure.py": "32baf9969ed5fc52594fefdc0785c4444586e4cbcaddfffc7bf296b2bc0a5e11",
+    "tests/test_research_native_closure_audit.py": "fcdd8249d43e329a2260eddb188f31d0dd80157ce0799b2847dd1e80dfe40308",
+    "tests/test_research_native_closure_cli.py": "aedee3c123380257472840e3c1eac9a85667ac29dde60f518499bf920e891aeb"
+  }
+}

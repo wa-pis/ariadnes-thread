@@ -20,6 +20,7 @@ from . import research_central_trial_native as ledger
 from . import research_sensitivity as sensitivity
 
 METHOD = 'native-trf-central-full-v1'
+CONTINUATION_METHOD = 'native-trf-central-continuation-v1'
 _SETTINGS = {'method': 'trf', 'tr_solver': 'exact', 'loss': 'linear',
              'x_scale': [.25, .25, .1, .25, .25, .1],
              'ftol': 1e-8, 'xtol': 1e-8, 'gtol': 1e-8, 'max_nfev': 40}
@@ -29,6 +30,13 @@ _ERRORS = (*ledger._ERRORS, AttributeError, StopIteration)
 def _require(value: bool, label: str) -> None:
     if not value:
         raise ValueError('E26 '+label)
+
+
+def _method(bundle: dict[str, Any]) -> str:
+    if type(bundle) is dict and 'method' in bundle:
+        _require(bundle['method'] == CONTINUATION_METHOD, 'fixed continuation method')
+        return CONTINUATION_METHOD
+    return METHOD
 
 
 def _closed(row: dict[str, Any]) -> bool:
@@ -42,8 +50,9 @@ def _cost(row: dict[str, Any]) -> Fraction:
 
 
 def _validate(bundle: dict[str, Any]) -> tuple[list[float], list[float], list[float], list[float]]:
-    _require(type(bundle) is dict and set(bundle) == {'schema', 'inputs', 'seed', 'provenance'}
+    _require(type(bundle) is dict and set(bundle)-{'method'} == {'schema', 'inputs', 'seed', 'provenance'}
              and bundle['schema'] == 'ariadna-e26-input-v1', 'input schema')
+    _method(bundle)
     ledger._json(bundle)
     inputs, seed = bundle['inputs'], bundle['seed']
     sensitivity._validate_inputs(inputs)
@@ -234,7 +243,9 @@ class _Run:
         return row
 
     def fun(self, x: Any) -> list[float]:
-        _require(self.state['objective_requests'] < 40, 'forty solver residual requests')
+        cap = self.state['solver_settings']['max_nfev']
+        _require(self.state['objective_requests'] < cap,
+                 'eighteen solver residual requests' if cap == 18 else 'forty solver residual requests')
         self.state['objective_requests'] += 1
         self.reserve(1)
         values = sensitivity.vector(list(x))
@@ -333,6 +344,11 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
     try:
         deadline = min(sensitivity.number(deadline_s, 'native deadline'), started+1320.)
         state.update(deadline_s=deadline, preparation_deadline_s=min(deadline, started+120.))
+        method = _method(bundle)
+        settings = deepcopy(_SETTINGS)
+        if method == CONTINUATION_METHOD:
+            settings['max_nfev'] = 18
+        state.update(method=method, solver_settings=settings)
         x, h, lower, upper = _validate(bundle)
         state.update(bundle_sha256=ledger._pin(bundle), context=deepcopy(bundle['inputs']['context']),
             provenance=deepcopy(bundle['provenance']), seed_parameters_hex=sensitivity.words(x),
@@ -369,7 +385,7 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
         state['solver_calls'] = 1
         run.save()
         fit = solver(run.fun, list(x), jac=run.jac, bounds=(list(lower), list(upper)),
-                     callback=run.callback, **deepcopy(_SETTINGS))
+                     callback=run.callback, **deepcopy(state['solver_settings']))
         state['optimizer'] = raw = _optimizer(fit)
         run.save()
         _require(type(raw['status']) is int and raw['status'] in (-2, 0, 1, 2, 3, 4)

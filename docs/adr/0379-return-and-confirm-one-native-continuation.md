@@ -2,7 +2,7 @@
 
 Date: 2026-12-12 (Europe/Samara)
 Decision status: accepted within the existing six-hour authority
-Implementation / verification: E27.1 design only; no new solver/native/SPICE work
+Implementation / verification: E27.2 qualified;189 targeted/9043 portable/413 live,Ruff PASS; no retained E27.3
 Scope / milestone: M3; final identified native continuation in the current window
 Base revision: `c1cefd19ba6be9d8d43d49a3147ec522616af8e0`
 Related OpenSpec: [design](../../openspec/changes/refine-physical-trajectory/design.md#e27-confirmed-native-continuation), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-return-and-confirm-one-authenticated-native-continuation)
@@ -119,3 +119,31 @@ E27.1 uses only retained facts and independent method review; no new numerical
 experiment. [Design checks](experiments/0379-design-verification.json) record local
 links, immutable sources/evidence/history, diff and strict OpenSpec. E26's full
 qualification is retained in ADR0377; E27 implementation must earn its own tests.
+
+## Implementation qualification
+
+The existing three maintained modules now support the fixed continuation enum;
+legacy absence preserves E26. Full closed partial-capsule/callback251 admission
+keeps E26 failed, and binds the prospective row without executing archived code.
+Fresh seed/derivative/return/center/seed/resource and scientific rules are unchanged.
+The pinned source inventory additionally records the installed VectorFunction
+implementation that mediates callable Jacobian caching and dispatch.
+
+[Qualification](experiments/0379-qualification.json),
+[closed source/test/check evidence](experiments/0379-qualification-evidence.zip),
+[targeted log](experiments/0379-targeted-tests-final.log),
+[full log](experiments/0379-required-tests.log) and
+[independent review](experiments/0379-independent-review.json) pin the six source/
+test files. 189 targeted/9043 portable/42 existing archive skips/413 live,
+Ruff PASS; make check exits0 in992.881s. Every tracked/untracked
+nonignored checkout file, Git status/diff and HEAD remain identical throughout
+full testing. No documents/staging change during that check.
+
+Artificial qualification includes actual cold entry and pinned SciPy normal
+max_nfev18/status0 behavior, inherited confirmations/resources/independent auditing,
+legacy/method mismatch, complete partial-seed capsule and tamper/refusal cases.
+This established live regression does not run retained E27.3. No new retained
+candidate propagation or optimizer campaign has occurred. After qualified push,
+fresh input/resource checks and at least1800s before the original deadline, consume
+one E27.3 only. [Implementation checks](experiments/0379-implementation-verification.json)
+cover source/evidence/history, links, diff and strict OpenSpec.

@@ -16,6 +16,7 @@ from . import research_central_response_audit as arithmetic
 from . import research_central_trial_audit as physical
 
 _METHOD = "native-trf-central-full-v1"
+_CONTINUATION = "native-trf-central-continuation-v1"
 _SCALES = (1000., 1000., 1000., .01, .01, .01)
 _SETTINGS = {"method": "trf", "tr_solver": "exact", "loss": "linear",
              "x_scale": [.25, .25, .1, .25, .25, .1], "ftol": 1e-8,
@@ -82,9 +83,19 @@ def _nonregression(row: dict[str, Any], baseline: dict[str, Any]) -> bool:
             and arithmetic._squared(actual[3:]) <= arithmetic._squared(base[3:]))
 
 
+def _method(bundle: dict[str, Any]) -> str:
+    if "method" not in bundle:
+        return _METHOD
+    _require(type(bundle["method"]) is str and bundle["method"] == _CONTINUATION,
+             "recognized fixed continuation method")
+    return _CONTINUATION
+
+
 def _input(bundle: dict[str, Any]) -> tuple[dict[str, Any], list[Decimal], list[Decimal], list[Decimal]]:
-    _require(type(bundle) is dict and set(bundle) == {"schema", "inputs", "seed", "provenance"}
+    fields = {"schema", "inputs", "seed", "provenance"}
+    _require(type(bundle) is dict and fields <= set(bundle) <= fields | {"method"}
              and bundle["schema"] == "ariadna-e26-input-v1", "bundle schema")
+    _method(bundle)
     _bytes(bundle)
     inputs, seed = bundle["inputs"], bundle["seed"]
     _require(type(inputs) is dict and inputs.get("schema") == "ariadna-e22-input-v1", "original input schema")
@@ -276,8 +287,12 @@ def _jacobians(result: dict[str, Any], inputs: dict[str, Any], spans: list[Decim
 
 def _audit(bundle: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
     inputs, spans, lower, upper = _input(bundle)
+    method = _method(bundle)
+    settings = dict(_SETTINGS)
+    if method == _CONTINUATION:
+        settings["max_nfev"] = 18
     _require(type(result) is dict and result.get("schema") == "ariadna-e26-native-result-v1"
-             and result.get("method") == _METHOD, "result schema/method")
+             and result.get("method") == method, "result schema/method")
     _bytes(result)
     complete = result["status"] == "completed"
     _require(result["status"] in ("completed", "partial-failed", "preflight-refused")
@@ -290,7 +305,7 @@ def _audit(bundle: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
     _same(result["seed_controls_hex"], bundle["seed"]["controls_hex"], "E25 seed control identity")
     _same(result["h_hex"], _hex(spans), "fixed full central spans")
     _same(result["bounds"], {"lower_hex": _hex(lower), "upper_hex": _hex(upper)}, "literal broad inset bounds")
-    _same(result["solver_settings"], _SETTINGS, "fixed solver recipe")
+    _same(result["solver_settings"], settings, "fixed solver recipe")
     for key in ("scientific_acceptance", "model_adopted", "continuous_safety_verified"):
         _require(result[key] is False, "research-only " + key)
     native = inputs.get("native", {})
@@ -298,7 +313,7 @@ def _audit(bundle: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
                           ("resource_sha256", native.get("preflight", {}).get("resource_sha256", {})),
                           ("conda_record_sha256", native.get("preflight", {}).get("conda_record_sha256", {}))):
         _same(result[key], expected, "native " + key)
-    for key, cap in (("solver_calls", 1), ("objective_requests", 40), ("native_evaluations", 285),
+    for key, cap in (("solver_calls", 1), ("objective_requests", settings["max_nfev"]), ("native_evaluations", 285),
                      ("control_attempts", 285), ("attempted_arcs", 855), ("completed_arcs", 855)):
         _require(type(result[key]) is int and 0 <= result[key] <= cap, "work cap " + key)
     rows = result["rows"]

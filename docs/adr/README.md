@@ -1,4 +1,4 @@
-- [0379 — Return and confirm one native continuation](0379-return-and-confirm-one-native-continuation.md) — final bounded continuation from exact callback251,18 normal requests under unchanged20-J cap; design only, qualification before one run.
+- [0379 — Return and confirm one native continuation](0379-return-and-confirm-one-native-continuation.md) — final bounded continuation from exact callback251,18 normal requests under unchanged20-J cap; qualified189 targeted/9043 portable/413 live; one E27.3 pending.
 
 - [0378 — Record bounded native central targeting](0378-record-bounded-native-central-targeting.md) —265 complete observations/795 arcs;20-J cap, no optimizer return or selected command; independent partial audit PASS, closure false.
 

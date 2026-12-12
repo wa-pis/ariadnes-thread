@@ -462,3 +462,109 @@ def test_collection_clock_is_shared_across_seed_objective_and_central_probes() -
     assert result['jacobians'][0]['status'] == 'failed'
     assert result['jacobians'][0]['probe_ids'] == [2]
     assert result['final_resources_verified'] is False
+
+
+class RosenbrockToy(Toy):
+    """Two-variable curved valley plus four fixed, unclosed residuals."""
+
+    def evaluate(self, row: dict[str, Any], deadline: float) -> None:
+        super().evaluate(row, deadline)
+        x = sensitivity.decode(row['parameters_hex'])
+        scaled = [10*(x[1]-x[0]**2), 1-x[0], 3., 4., 5., 6.]
+        final = [target+r*unit for target, r, unit in zip(
+            self.data['inputs']['target_state_si'], scaled, sensitivity.SCALES)]
+        residual = [a-b for a, b in zip(final, self.data['inputs']['target_state_si'])]
+        row.update(final_state_si=final, residual_si=residual,
+                   scaled_residual=[v/unit for v, unit in zip(residual, sensitivity.SCALES)])
+        row['boundary_states_si'][-1] = list(final)
+
+
+def continuation_case() -> tuple[dict[str, Any], RosenbrockToy]:
+    """An artificial continuation that exhausts actual pinned TRF's eighteen calls."""
+    data = bundle()
+    data['method'] = closure.CONTINUATION_METHOD
+    x = [-1.2, 1., .5, -.25, -.125, .5]
+    commands = sensitivity.controls(x, data['inputs']['maximum_burn_s'])
+    data['seed'].update(parameters_hex=sensitivity.words(x), controls_hex=sensitivity.words(commands))
+    toy = RosenbrockToy(data)
+    seed = {'profile': 'nominal', 'role': 'seed-first', 'parameters_hex': sensitivity.words(x),
+            'controls_hex': sensitivity.words(commands)}
+    toy.evaluate(seed, 0.)
+    seed.update(id=251, role='objective')
+    data['seed'] = seed
+    toy.roles.clear()
+    return data, toy
+
+
+def test_continuation_actual_pinned_scipy_returns_at_eighteen_and_confirms_endpoint() -> None:
+    data, toy = continuation_case()
+    before = deepcopy(data)
+    result = closure.solve(data, factory=toy, deadline_s=closure.time.monotonic()+30)
+    assert result['status'] == 'completed', result['first_error']
+    assert result['method'] == closure.CONTINUATION_METHOD
+    assert result['solver_settings'] == {**closure._SETTINGS, 'max_nfev': 18}
+    assert result['objective_requests'] == result['optimizer']['nfev'] == 18
+    assert result['optimizer']['status'] == 0 and result['optimizer']['success'] is False
+    assert result['termination'] == 'solver-limit'
+    assert 1 < len(result['jacobians']) == result['optimizer']['njev'] <= 18
+    selected = result['rows'][result['selected_row_id']]
+    assert selected['role'] == 'objective'
+    assert selected['parameters_hex'] == result['optimizer']['x_hex']
+    assert toy.roles[-3:] == ['returned-repeat', 'center-last', 'seed-last']
+    assert toy.final_verified and result['final_resources_verified']
+    assert result['nominal_closure'] is result['closure_candidate'] is False
+    assert result['tighter_closure'] is None
+    assert data == before
+
+
+@pytest.mark.parametrize('method', [None, closure.METHOD, '', 'native-trf-central-continuation-v2', 18, True])
+def test_only_fixed_continuation_identity_is_admitted(method: Any) -> None:
+    data = bundle()
+    data['method'] = method
+    invoked = False
+
+    def forbidden(inputs: Any, deadline: float) -> None:
+        nonlocal invoked
+        invoked = True
+        raise AssertionError('unrecognized method reached preparation')
+
+    result = closure.solve(data, factory=forbidden, solver=one_batch,
+                           deadline_s=closure.time.monotonic()+30)
+    assert result['status'] == 'preflight-refused' and 'fixed continuation method' in result['first_error']
+    assert result['native_evaluations'] == result['solver_calls'] == 0
+    assert invoked is False
+
+
+def test_continuation_eighteenth_call_is_hard_cap_without_fallback() -> None:
+    data = bundle()
+    data['method'] = closure.CONTINUATION_METHOD
+    toy = Toy(data)
+
+    def overrun(fun: Any, x: Any, **kw: Any) -> None:
+        assert kw['max_nfev'] == 18
+        for _ in range(19):
+            fun(x)
+
+    result = closure.solve(data, factory=toy, solver=overrun, deadline_s=closure.time.monotonic()+30)
+    assert result['status'] == 'partial-failed'
+    assert 'eighteen solver residual requests' in result['first_error']
+    assert result['objective_requests'] == 18
+    assert result['optimizer'] is result['selected_row_id'] is None
+    assert result['native_evaluations'] == 19
+    assert 'returned-repeat' not in toy.roles
+
+
+@pytest.mark.parametrize('failure', ['seed', 'native', 'repeat', 'final'])
+def test_continuation_keeps_seed_and_no_fallback_guards(failure: str) -> None:
+    data = bundle()
+    data['method'] = closure.CONTINUATION_METHOD
+    toy = Toy(data, failure=failure)
+    result = closure.solve(data, factory=toy, solver=one_batch,
+                           deadline_s=closure.time.monotonic()+30)
+    assert result['status'] == 'partial-failed' and result['first_error']
+    assert result['method'] == closure.CONTINUATION_METHOD
+    assert result['solver_settings']['max_nfev'] == 18
+    assert result['closure_candidate'] is False
+    if failure in ('seed', 'native'):
+        assert result['solver_calls'] == 0 and result['selected_row_id'] is None
+        assert toy.roles == ['seed-first']

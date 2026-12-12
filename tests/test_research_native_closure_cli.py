@@ -463,3 +463,269 @@ def test_interrupted_snapshot_write_does_not_publish_truncated_json(
     assert _read(first) == {'rows':[]}
     assert not (tmp_path/'000001.json').exists()
     assert (tmp_path/'000001.pending').read_bytes() == b'{"rows":['
+
+_CONTINUATION_FACTORY = _FACTORY.replace(
+    "scaled = [base+1000*(a-b) for base,a,b in zip(SEED['scaled_residual'],x,x0)]",
+    "scaled = [10*(x[1]-x[0]**2),1-x[0],3.,4.,5.,6.]")
+
+
+def _continuation_fixture(tmp_path: Path) -> tuple[Path, dict[str, bytes]]:
+    from types import SimpleNamespace
+    from space_nav import research_native_closure as core
+    from space_nav import research_native_closure_audit as auditor
+    path,_ = _fixture(tmp_path)
+    old = _read(path)
+    bundle = entry.load_bundle(path)
+    factory_path = Path(old['native_factory']['path'])
+    factory_path.write_text(_CONTINUATION_FACTORY.replace('__SEED__',repr(bundle['seed'])).replace('__FAIL__',repr('')))
+    old['native_factory']['sha256'] = cli._digest(factory_path)
+    x = [-1.2,1.,.5,-.25,-.125,.5]
+    def solver(fun: Any, start: Any, **kw: Any) -> None:
+        for i in range(20):
+            fun(x)
+            kw['jac'](x)
+            if i:
+                kw['callback'](SimpleNamespace(x=x))
+            if i == 0:
+                for _ in range(3):
+                    fun(x)
+        fun(x)
+        kw['jac'](x)
+        raise AssertionError('central cap was not applied')
+    raw = core.solve(bundle,factory=entry._factory(old),solver=solver,deadline_s=time.monotonic()+60)
+    assert raw['first_error'] == 'ValueError: E26 twenty central batches'
+    assert len(raw['rows']) == 265 and raw['callbacks'][-1]['row_id'] == 251
+    checked = auditor.audit(bundle,raw)
+    base = raw['started_monotonic_s']-1.
+    old.update(start_s=base,deadline_s=base+1500.)
+    prefix = 'episode/episode/'
+    members: dict[str, bytes] = {}
+    _put(members,'episode/request.json',old)
+    _put(members,prefix+'result.json',raw)
+    _put(members,prefix+'audit.json',checked)
+    _put(members,prefix+'snapshots/000000.json',raw)
+    parents = []
+    at = raw['started_monotonic_s']-.2
+    for phase,filename,limit in (('solve','result.json',1320.),('audit','audit.json',60.)):
+        finished = raw['finished_monotonic_s']+.1 if phase == 'solve' else at+.1
+        receipt = {'schema':'ariadna-e26-phase-v1','phase':phase,'passed':True,'first_error':None,
+                   'request_sha256':_pin(old),'report_sha256':sha256(members[prefix+filename]).hexdigest(),
+                   'start_s':at,'finished_s':finished,'deadline_s':at+limit,
+                   'episode_deadline_s':old['deadline_s'],'source_sha256':old['source_sha256']}
+        claim = {'schema':'ariadna-e26-claim-v1','phase':phase,'request_sha256':_pin(old),
+                 'start_s':at,'deadline_s':at+limit}
+        parent = {'phase':phase,'start_s':at-.1,'finished_s':finished+.1,'deadline_s':at+limit,
+                  'process':{'exit_code':0},'completion_sha256':_pin(receipt),'report_sha256':receipt['report_sha256']}
+        for suffix,value in (('completion.json',receipt),('claim.json',claim),('parent.json',parent)):
+            _put(members,prefix+phase+'-'+suffix,value)
+        _put(members,prefix+phase+'.stdout.log',receipt)
+        members[prefix+phase+'.stderr.log'] = b''
+        parents.append(parent)
+        at = finished+.3
+    end = {'schema':'ariadna-e26-episode-v1','status':'failed','passed':False,
+           'first_error':'ValueError: E26 '+raw['first_error'],'request_sha256':_pin(old),
+           'start_s':base+.1,'finished_s':at,'deadline_s':old['deadline_s'],
+           'source_sha256':old['source_sha256'],'phases':parents,'scientific_acceptance':False,'model_adopted':False}
+    _put(members,prefix+'episode-claim.json',{'schema':'ariadna-e26-episode-claim-v1',
+         'request_sha256':_pin(old),'output':old['output'],'start_s':end['start_s'],'deadline_s':end['deadline_s']})
+    _put(members,prefix+'episode-completion.json',end)
+    _put(members,'episode/launcher.stdout.log',end)
+    members['episode/launcher.stderr.log'] = b''
+    caller = {'schema':'ariadna-e26-caller-v1','passed':False,'process':{'exit_code':2},'episode':end,
+              'actual_stdout_matches_episode':True,'source_and_inputs_unchanged':True,
+              'within_external_limit':True,'within_user_window':True,'request_sha256':_pin(old),
+              'episode_sha256':_pin(end),'start_s':base,'returned_s':at+.1,'elapsed_s':at+.1-base}
+    _put(members,'episode/caller-return.json',caller)
+    _put(members,'launcher/caller.stdout.log',caller)
+    members['launcher/caller.stderr.log'] = b''
+    _put(members,'episode/caller-finalized.json',{'schema':'ariadna-e26-finalized-v1','passed':False,
+         'within_external_limit':True,'within_user_window':True,'start_s':base,'finished_s':at+.2,
+         'elapsed_s':at+.2-base,'caller_return_sha256':_pin(caller)})
+    _put(members,'launcher/process-observation.json',{'schema':'ariadna-e26-external-process-observation-v1',
+         'observed_exit_code':2,'stdout_sha256':_pin(caller),'stderr_sha256':sha256(b'').hexdigest(),
+         'started_s':base-.1,'finished_s':at+.3,'elapsed_s':at+.3-(base-.1),'command':['manufactured-caller']})
+    _put(members,'episode/preflight.json',{'schema':'ariadna-e26-preflight-v1','status':'passed',
+         'source_and_inputs_unchanged':True,'no_new_scientific_work':True,'request_sha256':_pin(old),
+         'provenance':raw['provenance'],'native_factory_sha256':old['native_factory']['sha256']})
+    members['review/saved-review.py'] = b'raise AssertionError("archived reviewer must never execute")\n'
+    _put(members,'review/saved-review.json',{'schema':'ariadna-e26-saved-review-v1',
+         'status':'consistent-partial-evidence','first_error':None,'originals_unchanged':True,
+         'source_and_inputs_unchanged':True,'episode_passed':False,'complete_external_success':False,
+         'confirmed_closure':False,'request_sha256':_pin(old),'result_sha256':_pin(raw),
+         'audit_sha256':_pin(checked),'bundle_sha256':raw['bundle_sha256'],
+         'preflight_sha256':sha256(members['episode/preflight.json']).hexdigest(),
+         'review_source_sha256':sha256(members['review/saved-review.py']).hexdigest(),
+         'outer_original_sha256':{'/manufactured/e26-0378-'+name:sha256(members['launcher/'+name]).hexdigest()
+             for name in ('caller.stdout.log','caller.stderr.log','process-observation.json')},
+         'original_sha256':{name.removeprefix('episode/'):sha256(value).hexdigest()
+                            for name,value in members.items() if name.startswith('episode/')}})
+    seed = tmp_path/'partial-e26.zip'
+    seed_pin = _close(seed,members,'ariadna-e26-closed-native-evidence-v1',
+                      input_capsule_sha256={role:record['sha256'] for role,record in old['capsules'].items()})
+    start = time.monotonic()
+    request = deepcopy(old)
+    request.update(method=entry.CONTINUATION_METHOD,capsules={'original':old['capsules']['original'],
+                   'seed':{'path':str(seed),'sha256':seed_pin}},output=str(tmp_path/'e27'),
+                   start_s=start,deadline_s=start+1500.,source_sha256=archive._sources())
+    path.write_bytes(cli._bytes(request))
+    return path,members
+
+
+def test_continuation_cold_status0_returns_and_replays_new_seed(tmp_path: Path) -> None:
+    path,_ = _continuation_fixture(tmp_path)
+    request = _read(path)
+    before = {role:Path(record['path']).read_bytes() for role,record in request['capsules'].items()}
+    bundle = entry.load_bundle(path)
+    assert bundle['method'] == entry.CONTINUATION_METHOD and bundle['seed']['id'] == 251
+    assert bundle['provenance']['continuation_row_sha256'] == _pin(bundle['seed'])
+    actual = _invoke(path)
+    assert actual.returncode == 0, actual.stdout+actual.stderr
+    output = Path(request['output'])
+    raw,checked = _read(output/'result.json'),_read(output/'audit.json')
+    assert raw['method'] == entry.CONTINUATION_METHOD and raw['solver_settings']['max_nfev'] == 18
+    assert raw['optimizer']['status'] == 0 and raw['optimizer']['nfev'] == raw['objective_requests'] == 18
+    assert raw['termination'] == 'solver-limit' and raw['status'] == 'completed'
+    assert len(raw['jacobians']) <= 18 and raw['final_resources_verified'] is True
+    assert raw['verification']['returned_repeat_id'] is not None
+    assert raw['verification']['center_last_id'] is not None and raw['verification']['seed_last_id'] is not None
+    assert raw['rows'][0]['parameters_hex'] == bundle['seed']['parameters_hex']
+    assert checked['passed'] is True and checked['confirmed_closure'] is False
+    assert checked['global_seed'] is not None and checked['completion_status'] == 'completed'
+    assert all(Path(request['capsules'][role]['path']).read_bytes() == value for role,value in before.items())
+
+
+@pytest.mark.parametrize('damage', ['callback','callback-words','probe','best','raw-status','raw-count','audit',
+                                    'claim','parent','stdout','caller','outer','review','original','settings','mass','preflight','review-source'])
+def test_continuation_refuses_reidentified_partial_or_seed_forgeries(tmp_path: Path, damage: str) -> None:
+    path,members = _continuation_fixture(tmp_path)
+    request = _read(path)
+    rawname = 'episode/episode/result.json'
+    names = {'audit':'episode/episode/audit.json','claim':'episode/episode/solve-claim.json',
+             'parent':'episode/episode/solve-parent.json','stdout':'episode/episode/solve.stdout.log',
+             'caller':'episode/caller-return.json','outer':'launcher/process-observation.json',
+             'review':'review/saved-review.json','original':'episode/request.json',
+             'preflight':'episode/preflight.json','review-source':'review/saved-review.json'}
+    name = names.get(damage,rawname)
+    value = json.loads(members[name])
+    if damage == 'callback':
+        value['callbacks'][-1]['row_id'] = 264
+    elif damage == 'callback-words':
+        value['callbacks'][-1]['parameters_hex'][0] = 0.0.hex()
+    elif damage == 'probe':
+        value['rows'][251]['role'] = 'probe'
+    elif damage == 'best':
+        value['selected_row_id'] = value['best_objective_id']
+    elif damage == 'raw-status':
+        value['status'] = 'completed'
+    elif damage == 'raw-count':
+        value['objective_requests'] = 25
+    elif damage == 'audit':
+        value['passed'] = False
+    elif damage == 'claim':
+        value['request_sha256'] = '0'*64
+    elif damage == 'parent':
+        value['process']['exit_code'] = 2
+    elif damage == 'stdout':
+        value['passed'] = False
+    elif damage == 'caller':
+        value['passed'] = True
+    elif damage == 'outer':
+        value['observed_exit_code'] = 0
+    elif damage == 'review':
+        value['originals_unchanged'] = False
+    elif damage == 'preflight':
+        value['source_and_inputs_unchanged'] = False
+    elif damage == 'review-source':
+        value['review_source_sha256'] = '0'*64
+    elif damage == 'original':
+        value['capsules']['original']['sha256'] = '0'*64
+    elif damage == 'settings':
+        value['rows'][251]['settings'] = {'wrong':True}
+    else:
+        value['rows'][251]['boundary_masses_kg'][1] -= .1
+    _put(members,name,value)
+    old = json.loads(members['episode/request.json'])
+    request['capsules']['seed']['sha256'] = _close(Path(request['capsules']['seed']['path']),members,
+        'ariadna-e26-closed-native-evidence-v1',input_capsule_sha256={role:record['sha256']
+        for role,record in old['capsules'].items()})
+    path.write_bytes(cli._bytes(request))
+    with pytest.raises((ValueError,KeyError)):
+        entry.load_bundle(path)
+    assert not Path(request['output']).exists()
+
+
+def test_scipy_pin_extension_preserves_legacy_three_file_request(tmp_path: Path) -> None:
+    path,_ = _fixture(tmp_path)
+    request = _read(path)
+    request['scipy_source_sha256'] = {name:pin for name,pin in request['scipy_source_sha256'].items()
+                                       if Path(name).name != '_differentiable_functions.py'}
+    path.write_bytes(cli._bytes(request))
+    assert 'method' not in entry.load_bundle(path)
+    other = tmp_path/'continuation'
+    other.mkdir()
+    continuation,_ = _continuation_fixture(other)
+    request = _read(continuation)
+    request['scipy_source_sha256'] = {name:pin for name,pin in request['scipy_source_sha256'].items()
+                                       if Path(name).name != '_differentiable_functions.py'}
+    continuation.write_bytes(cli._bytes(request))
+    with pytest.raises(ValueError,match='SciPy source inventory'):
+        entry.load_bundle(continuation)
+
+
+def test_continuation_cold_admission_does_not_import_producer_core(tmp_path: Path) -> None:
+    path,_ = _continuation_fixture(tmp_path)
+    code = """import importlib.abc
+import sys
+class BlockProducer(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname == 'space_nav.research_native_closure':
+            raise ImportError('manufactured unavailable producer core')
+sys.meta_path.insert(0,BlockProducer())
+from pathlib import Path
+from space_nav.research_native_closure_cli import load_bundle
+bundle = load_bundle(Path(sys.argv[1]))
+assert bundle['method'] == 'native-trf-central-continuation-v1'
+assert bundle['seed']['id'] == 251
+assert 'space_nav.research_native_closure' not in sys.modules
+print('independent admission passed')
+"""
+    actual = subprocess.run([sys.executable,'-I','-B','-c',code,str(path)],
+                            capture_output=True,text=True,timeout=30)
+    assert actual.returncode == 0, actual.stdout+actual.stderr
+    assert actual.stdout.strip() == 'independent admission passed'
+
+
+@pytest.mark.parametrize('damage', ['phase-order','episode-order','raw-clock'])
+def test_continuation_refuses_rejoined_causal_clock_contradictions(tmp_path: Path, damage: str) -> None:
+    path,members = _continuation_fixture(tmp_path)
+    request = _read(path)
+    prefix = 'episode/episode/'
+    end = json.loads(members[prefix+'episode-completion.json'])
+    solve = json.loads(members[prefix+'solve-parent.json'])
+    audit = json.loads(members[prefix+'audit-parent.json'])
+    if damage == 'phase-order':
+        audit['start_s'] = solve['finished_s']-.05
+        _put(members,prefix+'audit-parent.json',audit)
+        end['phases'][1] = audit
+    elif damage == 'episode-order':
+        end['finished_s'] = audit['finished_s']-.05
+    else:
+        raw = json.loads(members[prefix+'result.json'])
+        receipt = json.loads(members[prefix+'solve-completion.json'])
+        claim = json.loads(members[prefix+'solve-claim.json'])
+        receipt['start_s'] = claim['start_s'] = raw['started_monotonic_s']+.000001
+        _put(members,prefix+'solve-completion.json',receipt)
+        _put(members,prefix+'solve.stdout.log',receipt)
+        _put(members,prefix+'solve-claim.json',claim)
+        solve['completion_sha256'] = _pin(receipt)
+        _put(members,prefix+'solve-parent.json',solve)
+        end['phases'][0] = solve
+    _put(members,prefix+'episode-completion.json',end)
+    old = json.loads(members['episode/request.json'])
+    request['capsules']['seed']['sha256'] = _close(Path(request['capsules']['seed']['path']),members,
+        'ariadna-e26-closed-native-evidence-v1',input_capsule_sha256={role:record['sha256']
+        for role,record in old['capsules'].items()})
+    path.write_bytes(cli._bytes(request))
+    message = 'historical raw within solve child clock' if damage == 'raw-clock' else 'historical causal phase and episode order'
+    with pytest.raises(ValueError,match=message):
+        entry.load_bundle(path)
