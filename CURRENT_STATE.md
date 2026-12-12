@@ -27,9 +27,9 @@ Qualified d21775d runtime unchanged for result retention; no repeated full tests
 Exact commands, raw traces,320 snapshots and identities are retained in ADR0380.
 
 ## Authority and stop
-Automation ariadna-m3 remains ACTIVE until the original deadline2026-12-12
-18:05:31 Europe/Samara (14:05:31UTC). E27 is the final native continuation this
-window. Only substantive saved-data interpretation/method design may proceed;
-no new native work or consumed episode replay. Keep the scientific contract fixed.
-Pause on audited closure, actual required user choice/access/conflict, needed
-fixed-contract change or deadline. Token expense is not a stop condition.
+Automation ariadna-m3 is PAUSED: the original six-hour window ended at
+2026-12-12 18:05:31 Europe/Samara (14:05:31UTC). No calculations remain running.
+E27 was the final native continuation; E28.1 is design only (6aa35fc), with
+implementation and retained analysis pending renewed user work authority.
+No fixed scientific condition was relaxed; closure and M3 remain open.
+Keep E25/E26/E27 and prior failures consumed, with no probe/fallback promotion.
