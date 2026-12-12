@@ -13,16 +13,15 @@ complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 
 ## Current diagnostic outcome and next work unit
 
-[ADR0369](../docs/adr/0369-record-derived-sensitivity-result.md): E22.8 complete.
-One corrected report and independent saved-data audit verify52 rows/24 columns,
-with zero new native/SPICE. Largest profile velocity contrast0.02560%; old B
-velocity contrast5.02785%; numerical comparison is not model/trajectory accuracy.
-Both failed historical audits remain failed. Next: specify a fixed central-model
-retrospective response challenge, then a prospective mixed-direction test before
-adoption. User grants a six-hour current-chat campaign through2026-12-12 18:05:31
-Europe/Samara; scientific gates stay fixed and automation remains PAUSED.
-See [active tasks](changes/refine-physical-trajectory/tasks.md) and
-[recipe](changes/refine-physical-trajectory/design.md#e22-analysis-and-decision-boundary).
+[ADR0369](../docs/adr/0369-record-derived-sensitivity-result.md): E22.8 comparison
+complete on52 retained observations. [ADR0370](../docs/adr/0370-validate-a-fixed-central-response-model.md)
+fixes the complete nominal/full central matrix and13 excluded saved responses.
+[ADR0371](../docs/adr/0371-qualify-fixed-central-response-challenge.md): maintained
+cold producer/independent Decimal90 checker qualified;119 targeted/8602 portable/
+413 live pass. Next E23.3: one saved-only retrospective response challenge after
+qualified push/admission, zero native/SPICE/optimizer. Gates remain fixed.
+The six-hour current-chat budget ends2026-12-12 18:05:31 Europe/Samara; automation
+stays PAUSED. See [active tasks](changes/refine-physical-trajectory/tasks.md).
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |

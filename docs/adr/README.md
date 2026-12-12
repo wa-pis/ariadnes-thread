@@ -1,3 +1,5 @@
+- [0371 — Qualify the fixed central response challenge](0371-qualify-fixed-central-response-challenge.md) —119 targeted/8602 portable/413 live pass; maintained cold run and independent Decimal90 checks, no retained E23 prediction.
+
 - [0370 — Validate one fixed central response model before command fitting](0370-validate-a-fixed-central-response-model.md) — E23 fixed nominal/full matrix,13 excluded saved responses, independent arithmetic; six-hour bounded campaign, no automatic model/native adoption.
 
 - [0369 — Record the independently verified sensitivity comparison](0369-record-derived-sensitivity-result.md) — E22.8 one saved-data derivation/audit PASS;52 rows,24 columns,zero new native/SPICE; predictive model and closure still open.

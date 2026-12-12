@@ -3,26 +3,25 @@
 Updated: 2026-12-12 (Europe/Samara). Keep under 60 lines.
 
 ## Current decision
-[ADR0369](docs/adr/0369-record-derived-sensitivity-result.md) completes E22.8:
-one corrected report and independent cold audit of52 saved observations PASS.
-Both original failed audits/raw/diagnostics remain immutable; E22.3/E22.4 stay incomplete.
-No new native/SPICE calls, optimizer or physical propagation.
+[ADR0371](docs/adr/0371-qualify-fixed-central-response-challenge.md) completes E23.2:
+maintained saved-data admission, exact fixed-matrix predictor and independent
+Decimal90 checker qualify on artificial data and the actual cold process path.
+No retained E23 prediction or optimizer/native experiment has run.
 
 ## Next step
-User grants six hours, ending2026-12-12 18:05:31 Europe/Samara.
-[ADR0370](docs/adr/0370-validate-a-fixed-central-response-model.md) fixes the whole
-nominal/full-span matrix and13 excluded saved responses. Qualify maintained pure
-producer/independent Decimal90 checker, then execute one saved-only challenge.
-No automatic native launch/adoption; keep conditions/strict gates fixed.
+User's six-hour budget ends2026-12-12 18:05:31 Europe/Samara.
+After this qualified push, admit the three pinned capsules and canonical fresh
+output, then execute E23.3 once: all13 excluded responses against the fixed
+nominal/full matrix and old B. No further routine permission is needed.
 Automation ariadna-m3 remains PAUSED; current-chat work continues.
 
-## Verified evidence
-52 rows/156 original arcs;24 columns/12 span/12 profile contrasts verified.
-Both baseline replays zero. Maximum B velocity contrast5.02785%; profile contrast
-0.02560%, span contrast0.16801%. Relative contrasts do not establish accuracy.
-External caller0.217648s<150s; both60s phases pass; no late/surviving child.
-Unchanged ADR0368 qualification reused:208 targeted/8483 portable/413 live.
-No runtime tests rerun for this evidence-only stage; links/diff/strict checked.
+## Verified implementation and evidence
+119 targeted;8602 portable/42 existing archive skips;413 live;Ruff PASS.
+Full makecheck ran on a frozen checkout; hashes/logs/review in ADR0371.
+Hard before-read/phase/finalization watchdog and receipt readback qualify under
+unchanged60/60/150s. Existing live SPICE regressions are separate from E23 science.
+[ADR0369](docs/adr/0369-record-derived-sensitivity-result.md): E22 comparison audit PASS,
+52 observations/24 columns; zero new propagation, original failures preserved.
 
 ## Scientific boundary
 [ADR0360](docs/adr/0360-record-retained-physical-result.md): strict progress/closure fail;
