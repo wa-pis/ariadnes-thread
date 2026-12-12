@@ -1,0 +1,93 @@
+{
+  "audit_status": "passed-comparison-evidence-only",
+  "authority": "User six-hour campaign instruction, 2026-12-12; qualified E22.8 is first bounded step",
+  "base_revision": "acc883ac2b52a312df16565106bf7f3e7b2c965f",
+  "campaign_end_utc": "2026-12-12T14:05:31Z",
+  "changed_diagnostic_leaves": 648,
+  "columns_max": {
+    "position": {
+      "axis": 5,
+      "denominator": 86502457.71373738,
+      "factor": "1/2",
+      "profile": "nominal",
+      "reason": null,
+      "value": 0.001194955704320303
+    },
+    "velocity": {
+      "axis": 0,
+      "denominator": 130052195.86909616,
+      "factor": "1",
+      "profile": "nominal",
+      "reason": null,
+      "value": 0.050278471981429096
+    }
+  },
+  "diagnostic_columns": 24,
+  "interpretation": {
+    "limitations": "Two finite spans/profiles do not prove derivative truth, error bounds, model fitness, target closure or physical accuracy.",
+    "next_question": "Test a fixed central model against an unused saved multiaxis command response before adoption.",
+    "observed": "Profile contrasts are much smaller than the largest B velocity contrasts; finite-span effects remain. Investigate predictive model, not an automatic integrator/physics change."
+  },
+  "model_adopted": false,
+  "new_native_calls": 0,
+  "new_spice_queries": 0,
+  "original_arcs": 156,
+  "original_audits_promoted": false,
+  "profile_contrasts": 12,
+  "profile_contrasts_max": {
+    "position": {
+      "axis": 1,
+      "denominator": 298063603.9213984,
+      "factor": "1/2",
+      "reason": null,
+      "value": 0.0002257587445442925
+    },
+    "velocity": {
+      "axis": 1,
+      "denominator": 139824304.94410527,
+      "factor": "1/2",
+      "reason": null,
+      "value": 0.0002559507490003131
+    }
+  },
+  "replay": {
+    "nominal": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    "tighter": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    }
+  },
+  "rows": 52,
+  "runtime_tests_rerun": false,
+  "schema": "ariadna-e228-observation-summary-v1",
+  "scientific_acceptance": false,
+  "source_qualification": "ADR0368, unchanged code",
+  "span_contrasts": 12,
+  "span_contrasts_max": {
+    "position": {
+      "axis": 1,
+      "denominator": 298122046.7029456,
+      "profile": "nominal",
+      "reason": null,
+      "value": 0.00019719739124160026
+    },
+    "velocity": {
+      "axis": 0,
+      "denominator": 135425416.93501952,
+      "profile": "nominal",
+      "reason": null,
+      "value": 0.0016800774746589823
+    }
+  },
+  "status": "passed-derived-comparison-only",
+  "timing_s": {
+    "audit": 0.10900945899629733,
+    "derive": 0.09956941700511379,
+    "outer_caller": 0.21764783300022827
+  }
+}

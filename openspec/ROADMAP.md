@@ -13,17 +13,16 @@ complete observation/audit, but strict progress fails (quality ratio 0.0552188 <
 
 ## Current diagnostic outcome and next work unit
 
-[ADR0367](../docs/adr/0367-design-derived-sensitivity-report.md): design a separately
-identified corrected report from the fixed original52 observations, retaining
-original diagnostics and both failed audits. Independent audit reconstructs the
-original observations and checks only new derived diagnostics; caps60/60/150 s.
-[ADR0368](../docs/adr/0368-qualify-derived-sensitivity-evidence.md): implementation
-and artificial cold qualification complete (208 targeted/8483 portable/413 live).
-E22.8 remains separately reserved; no real report or numerical real audit ran.
-[ADR0366](../docs/adr/0366-round-diagnostic-contrasts-once.md) qualifies artificial
-arithmetic only. E22 numerical verification/M3 remain open; automation stays PAUSED.
+[ADR0369](../docs/adr/0369-record-derived-sensitivity-result.md): E22.8 complete.
+One corrected report and independent saved-data audit verify52 rows/24 columns,
+with zero new native/SPICE. Largest profile velocity contrast0.02560%; old B
+velocity contrast5.02785%; numerical comparison is not model/trajectory accuracy.
+Both failed historical audits remain failed. Next: specify a fixed central-model
+retrospective response challenge, then a prospective mixed-direction test before
+adoption. User grants a six-hour current-chat campaign through2026-12-12 18:05:31
+Europe/Samara; scientific gates stay fixed and automation remains PAUSED.
 See [active tasks](changes/refine-physical-trajectory/tasks.md) and
-[recipe](changes/refine-physical-trajectory/design.md#e22-campaign-recipe).
+[recipe](changes/refine-physical-trajectory/design.md#e22-analysis-and-decision-boundary).
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |

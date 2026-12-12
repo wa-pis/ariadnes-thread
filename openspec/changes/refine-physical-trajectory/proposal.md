@@ -25,14 +25,12 @@ new kernel/stack, public UI, M4–M6, ML or proof of mission feasibility is incl
 [ADR0365](../../../docs/adr/0365-record-saved-sensitivity-arithmetic-refusal.md)
 retain the complete observations and both failed audits. The qualified producer
 arithmetic repair in [ADR0366](../../../docs/adr/0366-round-diagnostic-contrasts-once.md)
-was checked only on artificial data. The next design,
-[ADR0367](../../../docs/adr/0367-design-derived-sensitivity-report.md), specifies a
-separate corrected report and independent check directly against the retained
-observations. Preserve original raw/diagnostics and failures; no native retry,
-scientific gate change or implicit real execution. Design and artificial implementation qualification are complete in
-[ADR0368](../../../docs/adr/0368-qualify-derived-sensitivity-evidence.md); the single
-real-data episode remains separately reserved.
-Automation stays PAUSED.
+led to the distinct report qualified in ADR0368. [ADR0369](../../../docs/adr/0369-record-derived-sensitivity-result.md)
+records the single completed E22.8: corrected comparison and independent audit
+PASS on52 saved observations, without new native/SPICE calls. This does not
+promote either historical audit or establish model fitness/target closure.
+The six-hour user grant permits a separately specified bounded response-model
+successor; scientific conditions and strict gates stay fixed. Automation stays PAUSED.
 
 
 <!-- historical-anchor-index -->

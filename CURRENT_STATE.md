@@ -3,31 +3,27 @@
 Updated: 2026-12-12 (Europe/Samara). Keep under 60 lines.
 
 ## Current decision
-[ADR0368](docs/adr/0368-qualify-derived-sensitivity-evidence.md) completes E22.7:
-ADR0367's maintained derived report and independent cold audit are qualified on
-artificial52 observations. Both old failures/raw/diagnostics stay immutable.
-Canonical grants and phase/episode receipts enforce 60/60/150 s, including reads,
-subprocess cleanup and finalization; no new native/SPICE experiment was run.
+[ADR0369](docs/adr/0369-record-derived-sensitivity-result.md) completes E22.8:
+one corrected report and independent cold audit of52 saved observations PASS.
+Both original failed audits/raw/diagnostics remain immutable; E22.3/E22.4 stay incomplete.
+No new native/SPICE calls, optimizer or physical propagation.
 
 ## Next step
-[Tasks](openspec/changes/refine-physical-trajectory/tasks.md): E22.8 remains unchecked
-and needs a separate explicit real-data instruction after this qualified push,
-pinned canonical grant and fresh input/source/resource admission. No real E22
-numerical admission, derived report or audit was produced by E22.7.
-Automation ariadna-m3 remains PAUSED. E22.3/E22.4 and M3 remain incomplete.
+User grants six hours, ending2026-12-12 18:05:31 Europe/Samara.
+Investigate predictive response: fix a full central matrix, challenge it against
+saved multiaxis commands excluded from fitting, then define a prospective physical
+response test before adoption. Keep conditions/strict gates fixed; stop on needed
+user decision. Automation ariadna-m3 remains PAUSED; current-chat work continues.
 
-## Verified implementation and evidence
-208 targeted;8483 portable/42 existing archive skips;413 live;Ruff/strict pass.
-The final complete check ran on frozen source; exact hashes and logs are in ADR0368.
-Artificial cold pair checks all24 columns/12 span/12 profile contrasts, populated
-history, cancellation, null/reason changes and two retained fake failures. Independent
-review closed watchdog/replay/receipt-type/clock gaps. Existing live regressions
-ran; no E22.8, real-data numerical work, optimizer or new physical campaign ran.
-The private outer caller requires POSIX main thread without an existing real timer.
+## Verified evidence
+52 rows/156 original arcs;24 columns/12 span/12 profile contrasts verified.
+Both baseline replays zero. Maximum B velocity contrast5.02785%; profile contrast
+0.02560%, span contrast0.16801%. Relative contrasts do not establish accuracy.
+External caller0.217648s<150s; both60s phases pass; no late/surviving child.
+Unchanged ADR0368 qualification reused:208 targeted/8483 portable/413 live.
+No runtime tests rerun for this evidence-only stage; links/diff/strict checked.
 
 ## Scientific boundary
-[ADR0365](docs/adr/0365-record-saved-sensitivity-arithmetic-refusal.md) and ADR0363
-retain both real failed audits; ADR0366 arithmetic and ADR0368 are artificial only.
 [ADR0360](docs/adr/0360-record-retained-physical-result.md): strict progress/closure fail;
-quality ratio0.055218845838880794<0.25; miss about115,634km /5013m/s.
+quality ratio0.055218845838880794<0.25; miss about115,634km/5013m/s.
 No B/candidate adoption; M3/task3.9, physical accuracy and mission safety remain open.
