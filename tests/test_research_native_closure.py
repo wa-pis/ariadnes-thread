@@ -568,3 +568,334 @@ def test_continuation_keeps_seed_and_no_fallback_guards(failure: str) -> None:
     if failure in ('seed', 'native'):
         assert result['solver_calls'] == 0 and result['selected_row_id'] is None
         assert toy.roles == ['seed-first']
+
+
+def manufactured_model(*, residual: list[float] | None = None,
+                       matrix: list[list[float]] | None = None,
+                       h: list[float] | None = None) -> dict[str, Any]:
+    """Closed artificial J9 capsule operands; no retained data or evaluation."""
+    data = bundle(zero=True)
+    inputs = data['inputs']
+    if h is not None:
+        inputs['model']['h_hex'] = sensitivity.words(h)
+        inputs['model']['u16_hex'] = h[1].hex()
+    x0 = sensitivity.decode(data['seed']['parameters_hex'])
+    steps = [abs(v) for v in sensitivity.decode(inputs['model']['h_hex'])]
+    steps[1] = abs(float.fromhex(inputs['model']['u16_hex']))
+    r = [.25]*6 if residual is None else residual
+    j = [[float(i == k) for k in range(6)] for i in range(6)] if matrix is None else matrix
+
+    def row(x: list[float], identity: int, role: str, *, axis: int | None = None,
+            sign: str | None = None) -> dict[str, Any]:
+        command = sensitivity.controls(x, inputs['maximum_burn_s'])
+        d = [Fraction(v)-Fraction(base) for v, base in zip(x, x0)]
+        scaled = [float(Fraction(base)+sum((Fraction(a)*b for a, b in zip(values, d)), Fraction()))
+                  for base, values in zip(r, j)]
+        final = [value*unit for value, unit in zip(scaled, sensitivity.SCALES)]
+        first = inputs['initial_mass_kg']-inputs['mass_rate_kg_s']*command[2]
+        last = inputs['initial_mass_kg']-inputs['mass_rate_kg_s']*(command[2]+command[5])
+        return {'id': identity, 'index': identity, 'role': role, 'profile': 'nominal',
+                'parent': 126 if role == 'probe' else None, 'axis': axis, 'sign': sign,
+                'parameters': x, 'parameters_hex': sensitivity.words(x),
+                'controls': command, 'controls_hex': sensitivity.words(command), 'outcome': 'completed',
+                'control_attempts': 1, 'attempted_arcs': 3, 'completed_arcs': 3,
+                'reason': None, 'error': None, 'settings': deepcopy(inputs['settings']['nominal']),
+                'final_state_si': final, 'residual_si': final,
+                'scaled_residual': [v/unit for v, unit in zip(final, sensitivity.SCALES)],
+                'final_mass_kg': last, 'boundary_masses_kg': [inputs['initial_mass_kg'], first, first, last],
+                'boundary_states_si': [[0.]*6, [0.]*6, [0.]*6, final]}
+
+    center = row(x0, 126, 'objective')
+    probes, plans, plus_offsets, minus_offsets = [], [], [], []
+    for axis in range(6):
+        for sign, direction in (('+', 1), ('-', -1)):
+            x = list(x0)
+            x[axis] = float(Fraction(x0[axis])+direction*Fraction(steps[axis]))
+            probe = row(x, 127+len(probes), 'probe', axis=axis, sign=sign)
+            probes.append(probe)
+            plans.append({key: probe[key] for key in ('axis', 'sign', 'parameters_hex', 'controls_hex')})
+            (plus_offsets if direction > 0 else minus_offsets).append(
+                float(Fraction(x[axis])-Fraction(x0[axis])).hex())
+    columns = []
+    for axis in range(6):
+        plus, minus = probes[2*axis:2*axis+2]
+        span = Fraction(plus['parameters'][axis])-Fraction(minus['parameters'][axis])
+        columns.append([float((Fraction(a)-Fraction(b))/span)
+                        for a, b in zip(plus['scaled_residual'], minus['scaled_residual'])])
+    recorded = [list(values) for values in zip(*columns)]
+    lower = [math.nextafter(float(Fraction(lo)+Fraction(step)), math.inf)
+             for lo, step in zip(sensitivity.LOWER, steps)]
+    upper = [math.nextafter(float(Fraction(hi)-Fraction(step)), -math.inf)
+             for hi, step in zip(sensitivity.UPPER, steps)]
+    return {'schema': 'ariadna-e28-model-v1', 'inputs': inputs, 'center': center,
+            'jacobian': {'id': 9, 'center_id': 126, 'status': 'completed', 'first_error': None,
+                         'probe_ids': list(range(127, 139)), 'probe_plan': plans,
+                         'plus_offset_hex': plus_offsets, 'minus_offset_hex': minus_offsets,
+                         'matrix': recorded, 'matrix_hex': [sensitivity.words(values) for values in recorded]},
+            'probes': probes, 'bounds': {'lower_hex': sensitivity.words(lower), 'upper_hex': sensitivity.words(upper)},
+            'h_hex': sensitivity.words(steps), 'provenance': {'manufactured_sha256': '0'*64}, 'history': []}
+
+
+def affine_fit(z: list[float] | None = None, *, status: int = 1, nit: int = 1,
+               **changes: Any) -> SimpleNamespace:
+    fields = {'x': [0.]*6 if z is None else z, 'fun': [0.]*6, 'cost': 0.,
+              'optimality': 0., 'active_mask': [0.]*6, 'status': status,
+              'success': status > 0, 'message': 'manufactured linear return', 'nit': nit,
+              'unbounded_sol': ([0.]*6, [], 0, [0.]*6)}
+    fields.update(changes)
+    return SimpleNamespace(**fields)
+
+
+def test_affine_actual_pinned_scipy_witness_and_immutable_identity() -> None:
+    model = manufactured_model()
+    before = deepcopy(model)
+    result = closure.produce_affine(model, deadline_s=closure.time.monotonic()+30.)
+    assert result['status'] == 'completed', result['first_error']
+    assert result['classification'] == 'affine-witness'
+    assert all(Fraction(v) <= 1 for v in result['certificate']['block_norm_squared'])
+    assert result['optimizer']['nit'] <= 100 and result['optimizer']['status'] > 0
+    assert 'unbounded_sol' in result['optimizer']
+    assert result['model'] == before == model and result['model'] is not model
+    assert result['model_sha256'] == closure.ledger._pin(model)
+    assert result['result_sha256'] == closure.ledger._pin({k: v for k, v in result.items() if k != 'result_sha256'})
+    assert result['solver_calls'] == 1
+    assert result['native_evaluations'] == result['spice_calls'] == result['integration_calls'] == 0
+    assert result['scientific_acceptance'] is result['model_adopted'] is result['physical_target_closure'] is False
+
+
+def test_affine_fixed_preconditioning_and_full_return_diagnostics() -> None:
+    model = manufactured_model()
+    calls = []
+
+    def solve(a: Any, b: Any, **kw: Any) -> SimpleNamespace:
+        calls.append(kw)
+        assert {k: v for k, v in kw.items() if k != 'bounds'} == {
+            'method': 'bvls', 'lsq_solver': 'exact', 'max_iter': 100, 'tol': 1e-10, 'verbose': 0}
+        steps = sensitivity.decode(model['h_hex'])
+        matrix = model['jacobian']['matrix']
+        assert a == [[v*h for v, h in zip(row, steps)] for row in matrix]
+        assert b == [-v for v in model['center']['scaled_residual']]
+        for name, actual in zip(('lower_hex', 'upper_hex'), kw['bounds']):
+            assert actual == [(float.fromhex(v)-base)/h for v, base, h in zip(
+                model['bounds'][name], model['center']['parameters'], steps)]
+        return affine_fit(status=0, nit=100, extra={'actual': [True, 7]})
+
+    result = closure.produce_affine(model, solver=solve, deadline_s=closure.time.monotonic()+30.)
+    assert result['status'] == 'completed' and result['classification'] == 'affine-witness'
+    assert result['optimizer']['status'] == 0 and result['optimizer']['nit'] == 100
+    assert result['optimizer']['extra'] == {'actual': [True, 7]}
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize(('residual', 'expected', 'cost'), [
+    ([2., 0., 0., 0., 0., 0.], 'affine-box-exclusion', Fraction(2)),
+    ([1., 1., 0., 0., 0., 0.], 'inconclusive', Fraction(1)),
+    ([1.25, 0., 0., 0., 0., 0.], 'inconclusive', Fraction(25, 32)),
+    ([0.]*6, 'affine-witness', Fraction(0)),
+])
+def test_affine_analytic_rankzero_strict_and_two_block_gates(
+        residual: list[float], expected: str, cost: Fraction) -> None:
+    model = manufactured_model(residual=residual, matrix=[[0.]*6 for _ in range(6)])
+    result = closure.produce_affine(model, solver=lambda *a, **k: affine_fit(status=-1),
+                                    deadline_s=closure.time.monotonic()+30.)
+    assert result['status'] == 'completed', result['first_error']
+    assert result['classification'] == expected
+    assert Fraction(result['certificate']['cost']) == Fraction(result['certificate']['lower_bound']) == cost
+    assert result['certificate']['gradient'] == ['0']*6
+    if cost and cost <= 1:
+        assert Fraction(result['certificate']['block_norm_squared'][0]) > 1
+    assert result['optimizer']['status'] == -1 and result['optimizer']['success'] is False
+
+
+def test_affine_nonzero_gradient_supporting_bound_has_independent_linear_oracle() -> None:
+    # q0=10+(x0-.125), so q0 is minimized at the original lower x bound.
+    matrix = [[0.]*6 for _ in range(6)]
+    matrix[0][0] = 1.
+    model = manufactured_model(residual=[10., 0., 0., 0., 0., 0.], matrix=matrix)
+    result = closure.produce_affine(model, solver=lambda *a, **k: affine_fit(),
+                                    deadline_s=closure.time.monotonic()+30.)
+    certificate = result['certificate']
+    expected = Fraction(50)+10*(Fraction(float.fromhex(model['bounds']['lower_hex'][0]))-Fraction(.125))
+    assert Fraction(certificate['lower_bound']) == expected > 1
+    assert certificate['gradient'] == ['10', '0', '0', '0', '0', '0']
+    assert result['classification'] == 'affine-box-exclusion'
+    for coordinate in (-1., 0., 1.):
+        value = Fraction(10)+Fraction(coordinate)-Fraction(.125)
+        assert value*value/2 >= expected
+
+
+def test_affine_rounded_offsets_and_delivered_boundary_words_are_used_without_clip() -> None:
+    model = manufactured_model(h=[1e-5]*6)
+    assert model['jacobian']['plus_offset_hex'][0] != (-float.fromhex(
+        model['jacobian']['minus_offset_hex'][0])).hex()
+    x0 = model['center']['parameters']
+    steps = sensitivity.decode(model['h_hex'])
+    z = [0.]*6
+    upper = float.fromhex(model['bounds']['upper_hex'][0])
+    z[0] = (upper-x0[0])/steps[0]
+    result = closure.produce_affine(model, solver=lambda *a, **k: affine_fit(z),
+                                    deadline_s=closure.time.monotonic()+30.)
+    delivered = x0[0]+steps[0]*z[0]
+    assert result['delivered_x_hex'][0] == delivered.hex()
+    assert result['status'] == ('completed' if delivered <= upper else 'partial-failed')
+    z[0] = math.nextafter(z[0], math.inf)
+    result = closure.produce_affine(model, solver=lambda *a, **k: affine_fit(z),
+                                    deadline_s=closure.time.monotonic()+30.)
+    assert float.fromhex(result['delivered_x_hex'][0]) > upper
+    assert result['classification'] == 'refusal' and result['certificate'] is None
+    assert result['optimizer']['x_hex'] == sensitivity.words(z)
+
+
+@pytest.mark.parametrize('damage', ['center', 'batch', 'probe', 'matrix', 'bounds', 'span', 'bool', 'hex'])
+def test_affine_invalid_operand_join_refuses_before_solver(damage: str) -> None:
+    model = manufactured_model()
+    if damage == 'center':
+        model['center']['id'] = 125
+    elif damage == 'batch':
+        model['jacobian']['id'] = 8
+    elif damage == 'probe':
+        model['probes'][4]['parent'] = 125
+    elif damage == 'matrix':
+        model['jacobian']['matrix'][0][0] = 2.
+        model['jacobian']['matrix_hex'][0][0] = (2.).hex()
+    elif damage == 'bounds':
+        model['bounds']['upper_hex'][0] = (1.).hex()
+    elif damage == 'span':
+        model['h_hex'][0] = (.1).hex()
+    elif damage == 'bool':
+        model['center']['scaled_residual'][0] = True
+    else:
+        model['probes'][0]['parameters_hex'][0] = '0x1.000P+0'
+    calls = []
+    result = closure.produce_affine(model, solver=lambda *a, **k: calls.append(1),
+                                    deadline_s=closure.time.monotonic()+30.)
+    assert result['status'] == 'preflight-refused' and result['classification'] == 'refusal'
+    assert result['first_error'] and result['solver_calls'] == 0 and calls == []
+
+
+@pytest.mark.parametrize('failure', ['raise', 'iterations', 'nan', 'status', 'mutation', 'mass', 'coast'])
+def test_affine_first_solver_failure_preserves_actual_return_and_never_retries(failure: str) -> None:
+    model = manufactured_model()
+    calls = []
+
+    def solve(*args: Any, **kwargs: Any) -> SimpleNamespace:
+        calls.append(1)
+        if failure == 'raise':
+            raise RuntimeError('manufactured solver failure')
+        if failure == 'iterations':
+            return affine_fit(nit=101)
+        if failure == 'nan':
+            return affine_fit([float('nan')]*6)
+        if failure == 'status':
+            return affine_fit(status=9)
+        if failure == 'mutation':
+            model['provenance']['changed'] = True
+        if failure == 'mass':
+            model['inputs']['dry_mass_kg'] = 999.
+        if failure == 'coast':
+            model['inputs']['flight_time_s'] = 1.
+        return affine_fit()
+
+    result = closure.produce_affine(model, solver=solve, deadline_s=closure.time.monotonic()+30.)
+    assert result['status'] == 'partial-failed' and result['classification'] == 'refusal'
+    assert result['first_error'] and result['solver_calls'] == len(calls) == 1
+    assert (result['optimizer'] is None) == (failure == 'raise')
+    assert result['certificate'] is None
+    if failure == 'nan':
+        assert result['optimizer']['x'][0] == {'nonfinite': 'nan'}
+
+
+def test_affine_deadlines_and_backward_clock_keep_return_without_retry() -> None:
+    model = manufactured_model()
+    result = closure.produce_affine(model, clock=lambda: 10., deadline_s=10.)
+    assert result['status'] == 'preflight-refused' and result['solver_calls'] == 0
+    observed = [10.]
+
+    def solve(*args: Any, **kwargs: Any) -> SimpleNamespace:
+        observed[0] = 131.
+        return affine_fit(status=0, nit=100)
+
+    result = closure.produce_affine(model, solver=solve, clock=lambda: observed[0], deadline_s=1000.)
+    assert result['status'] == 'partial-failed' and 'deadline' in result['first_error']
+    assert result['optimizer']['status'] == 0 and result['optimizer']['nit'] == 100
+    assert result['elapsed_s'] == 121. and result['certificate'] is None
+    times = iter([10., 9., 10.])
+    result = closure.produce_affine(model, clock=lambda: next(times), deadline_s=100.)
+    assert result['status'] == 'preflight-refused' and 'backwards' in result['first_error']
+
+
+def test_affine_certificate_uses_rounded_matrix_and_actual_delivered_x_chart() -> None:
+    model = manufactured_model(h=[1e-5]*6)
+    z = [12345.6789, 0., 0., 0., 0., 0.]
+    result = closure.produce_affine(model, solver=lambda *a, **k: affine_fit(z),
+                                    deadline_s=closure.time.monotonic()+30.)
+    assert result['status'] == 'completed', result['first_error']
+    plus, minus = model['probes'][:2]
+    unrounded = ((Fraction(plus['scaled_residual'][0])-Fraction(minus['scaled_residual'][0]))
+                 /(Fraction(plus['parameters'][0])-Fraction(minus['parameters'][0])))
+    recorded = Fraction(float.fromhex(model['jacobian']['matrix_hex'][0][0]))
+    assert recorded != unrounded
+    delivered = float.fromhex(result['delivered_x_hex'][0])
+    delta = Fraction(delivered)-Fraction(model['center']['parameters'][0])
+    baseline = Fraction(model['center']['scaled_residual'][0])
+    assert Fraction(result['certificate']['q'][0]) == baseline+recorded*delta
+    assert Fraction(result['certificate']['q'][0]) != baseline+unrounded*delta
+    assert delta != Fraction(float.fromhex(model['h_hex'][0]))*Fraction(z[0])
+
+
+def test_affine_negative_gradient_supports_upper_original_box_face() -> None:
+    matrix = [[0.]*6 for _ in range(6)]
+    matrix[0][0] = 1.
+    model = manufactured_model(residual=[-10., 0., 0., 0., 0., 0.], matrix=matrix)
+    result = closure.produce_affine(model, solver=lambda *a, **k: affine_fit(),
+                                    deadline_s=closure.time.monotonic()+30.)
+    expected = Fraction(50)-10*(Fraction(float.fromhex(model['bounds']['upper_hex'][0]))-Fraction(.125))
+    assert Fraction(result['certificate']['lower_bound']) == expected > 1
+    assert result['certificate']['gradient'] == ['-10', '0', '0', '0', '0', '0']
+    assert result['classification'] == 'affine-box-exclusion'
+
+
+def test_affine_final_budget_readback_cannot_leave_decisive_certificate() -> None:
+    times = iter([10.]*6+[131.])
+    result = closure.produce_affine(manufactured_model(), solver=lambda *a, **k: affine_fit(),
+                                    clock=lambda: next(times), deadline_s=1000.)
+    assert result['status'] == 'partial-failed' and result['classification'] == 'refusal'
+    assert result['certificate'] is None and result['mapping_valid'] is True
+    assert result['optimizer']['status'] == 1 and result['solver_calls'] == 1
+    assert result['elapsed_s'] == 121.
+
+
+
+def test_affine_rounded_clock_cap_stays_within_exact120_second_budget() -> None:
+    from space_nav.research_native_closure_audit import audit_affine
+    model = manufactured_model()
+    started = math.nextafter(128., -math.inf)
+    assert Fraction(started+120.)-Fraction(started) > 120
+    result = closure.produce_affine(model, solver=lambda *a, **k: affine_fit(),
+                                    clock=lambda: started, deadline_s=1000.)
+    assert result['status'] == 'completed', result['first_error']
+    assert result['deadline_s'] == math.nextafter(started+120., -math.inf)
+    assert 0 < Fraction(result['deadline_s'])-Fraction(started) <= 120
+    assert audit_affine(model, result)['classification'] == 'affine-witness'
+
+
+
+@pytest.mark.parametrize('partial', [False, True])
+def test_native_rounded_clock_caps_preserve_exact_limits_and_legacy_audit(partial: bool) -> None:
+    from space_nav.research_native_closure_audit import audit
+    from test_research_native_closure_audit import bundle as audited_bundle
+    data = audited_bundle()
+    started = math.nextafter(128., -math.inf)
+    for duration in (120., 1200., 1320.):
+        assert Fraction(started+duration)-Fraction(started) > Fraction(duration)
+    result = closure.solve(data, factory=Toy(data, failure='seed' if partial else None),
+                           solver=one_batch, clock=lambda: started, deadline_s=10000.)
+    assert result['status'] == ('partial-failed' if partial else 'completed'), result['first_error']
+    for key, base, duration in (('deadline_s', 'started_monotonic_s', 1320),
+                                ('preparation_deadline_s', 'preparation_started_monotonic_s', 120),
+                                ('collection_deadline_s', 'collection_started_monotonic_s', 1200)):
+        assert 0 < Fraction(result[key])-Fraction(result[base]) <= duration
+        assert result[key] == math.nextafter(started+duration, -math.inf)
+    checked = audit(data, result)
+    assert checked['status'] == ('passed-partial-evidence-only' if partial else 'passed-complete-evidence-only')
+    assert checked['timing_passed'] is True

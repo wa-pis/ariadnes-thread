@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-12. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-13. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -40,9 +40,11 @@ only substantive saved-evidence interpretation/method design until the original
 
 [ADR0381](../docs/adr/0381-test-the-saved-affine-command-model.md) selects the next
 methodical question: does saved J9 at returned row126 predict a closing point
-inside the original box? Design only: one bounded linear solve with an independent
-exact affine lower bound, no physical reachability claim. Implementation and
-retained use await renewed authority after the original window; no native retry.
+inside the original box? One bounded linear solve and an independent exact lower
+bound make no physical reachability claim. On2026-12-13 the user authorized E28.2
+implementation/artificial qualification and commit/push. E28.2 is qualified:
+338 targeted/9186 portable/413 live/Ruff and frozen full checks PASS.
+E28.3 retained use is unstarted and separately reserved; automation remains PAUSED.
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |

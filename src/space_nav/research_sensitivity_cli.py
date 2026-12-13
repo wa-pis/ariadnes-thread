@@ -125,14 +125,21 @@ def _watch_worker(command: Sequence[str], output: Path, errors: Path,
             remaining()
         return {"exit_code": process.returncode, "elapsed_s": time.monotonic() - began}
     finally:
+        # Defer an overlapping parent alarm until the killed child is reaped.
+        previous_mask = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGALRM})
         try:
-            os.killpg(process.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            finally:
+                try:
+                    process.wait(timeout=1.0)
+                finally:
+                    process.stdout.close()
+                    process.stderr.close()
         finally:
-            process.wait(timeout=1.0)
-            process.stdout.close()
-            process.stderr.close()
+            signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)
 
 
 def _clock_marker(path: Path, value: dict[str, float]) -> None:

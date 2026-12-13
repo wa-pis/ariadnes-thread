@@ -32,6 +32,13 @@ def _require(value: bool, label: str) -> None:
         raise ValueError('E26 '+label)
 
 
+def _deadline(start: float, duration: float) -> float:
+    cap = start+duration
+    if Fraction(cap)-Fraction(start) > Fraction(duration):
+        cap = math.nextafter(cap, -math.inf)
+    return cap
+
+
 def _method(bundle: dict[str, Any]) -> str:
     if type(bundle) is dict and 'method' in bundle:
         _require(bundle['method'] == CONTINUATION_METHOD, 'fixed continuation method')
@@ -342,8 +349,8 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
         'scientific_acceptance': False, 'model_adopted': False, 'continuous_safety_verified': False}
     run: _Run | None = None
     try:
-        deadline = min(sensitivity.number(deadline_s, 'native deadline'), started+1320.)
-        state.update(deadline_s=deadline, preparation_deadline_s=min(deadline, started+120.))
+        deadline = min(sensitivity.number(deadline_s, 'native deadline'), _deadline(started, 1320.))
+        state.update(deadline_s=deadline, preparation_deadline_s=min(deadline, _deadline(started, 120.)))
         method = _method(bundle)
         settings = deepcopy(_SETTINGS)
         if method == CONTINUATION_METHOD:
@@ -369,7 +376,7 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
         collection_started = run.tick()
         state.update(preparation_finished_monotonic_s=collection_started,
             preparation_elapsed_s=collection_started-started, collection_started_monotonic_s=collection_started,
-            collection_deadline_s=min(deadline, collection_started+1200.), status='partial-failed')
+            collection_deadline_s=min(deadline, _deadline(collection_started, 1200.)), status='partial-failed')
         run.active_deadline = state['collection_deadline_s']
         seed_first = run.row(x, 'seed-first')
         for key in ('final_state_si', 'residual_si', 'scaled_residual'):
@@ -467,4 +474,217 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
             state['first_error'] = state['first_error'] or f'{type(exc).__name__}: {exc}'
             state['status'] = 'partial-failed' if state['rows'] else 'preflight-refused'
             state['closure_candidate'] = False
+    return state
+
+
+AFFINE_METHOD = 'saved-affine-bvls-v1'
+_AFFINE_SETTINGS = {'method': 'bvls', 'lsq_solver': 'exact', 'max_iter': 100,
+                    'tol': 1e-10, 'verbose': 0}
+
+
+def _affine_require(condition: bool, label: str) -> None:
+    if not condition:
+        raise ValueError('E28 '+label)
+
+
+def _affine_model(model: dict[str, Any]) -> tuple[list[float], list[float], list[float], list[float]]:
+    _affine_require(type(model) is dict and set(model) == {
+        'schema', 'inputs', 'center', 'jacobian', 'probes', 'bounds', 'h_hex',
+        'provenance', 'history'} and model['schema'] == 'ariadna-e28-model-v1', 'model schema')
+    ledger._json(model)
+    proof = model['provenance']
+    _affine_require(type(proof) is dict and bool(proof) and all(
+        type(v) is str and len(v) == 64 and all(c in '0123456789abcdef' for c in v)
+        for v in proof.values()), 'model identity pins')
+    _affine_require(type(model['history']) is list and len(model['history']) <= 18, 'saved history cap')
+    center, batch, probes = model['center'], model['jacobian'], model['probes']
+    _affine_require(type(center) is dict and type(center.get('id')) is int and center['id'] == 126
+                    and center.get('role') == 'objective', 'fixed row126 objective')
+    x, h, lower, upper = _validate({'schema': 'ariadna-e26-input-v1', 'inputs': model['inputs'],
+        'seed': center, 'provenance': model['provenance']})
+    ledger._same(model['h_hex'], sensitivity.words(h), 'E28 original spans')
+    _affine_require(type(model['bounds']) is dict and set(model['bounds']) == {'lower_hex', 'upper_hex'},
+                    'original bound fields')
+    ledger._same(model['bounds'], {'lower_hex': sensitivity.words(lower),
+                                  'upper_hex': sensitivity.words(upper)}, 'E28 original bounds')
+    _affine_require(type(batch) is dict and type(batch.get('id')) is int and batch['id'] == 9
+                    and type(batch.get('center_id')) is int and batch['center_id'] == 126
+                    and batch.get('status') == 'completed' and batch.get('first_error') is None,
+                    'fixed completed J9/row126')
+    ledger._same(batch['probe_ids'], list(range(127, 139)), 'E28 twelve fixed probe IDs')
+    _affine_require(type(probes) is list and len(probes) == 12, 'all twelve original probes')
+    _affine_require(type(batch['probe_plan']) is list and len(batch['probe_plan']) == 12,
+                    'all twelve original plans')
+    _affine_require(type(batch['matrix_hex']) is list and len(batch['matrix_hex']) == 6
+                    and type(batch['matrix']) is list and len(batch['matrix']) == 6, 'six matrix rows')
+    matrix = [sensitivity.decode(row, 'J9 words') for row in batch['matrix_hex']]
+    for numbers, words in zip(batch['matrix'], batch['matrix_hex']):
+        ledger._same(sensitivity.words(sensitivity.vector(numbers)), words, 'E28 rounded matrix words')
+    for row in [center, *probes]:
+        _affine_require(type(row) is dict and type(row.get('index')) is int
+                        and row['index'] == row['id'], 'saved row index')
+        ledger._same(sensitivity.words(sensitivity.vector(row['parameters'])), row['parameters_hex'],
+                     'E28 saved parameter words')
+        ledger._same(sensitivity.words(sensitivity.vector(row['controls'])), row['controls_hex'],
+                     'E28 saved control words')
+    for axis in range(6):
+        pair = probes[2*axis:2*axis+2]
+        for offset, (row, sign, direction) in enumerate(zip(pair, ('+', '-'), (1, -1))):
+            index = 2*axis+offset
+            parameters = list(x)
+            parameters[axis] = exact._float(Fraction(x[axis])+direction*Fraction(h[axis]))
+            controls = chart._physical(parameters, model['inputs'])
+            expected = {'axis': axis, 'sign': sign, 'parameters_hex': sensitivity.words(parameters),
+                        'controls_hex': sensitivity.words(controls)}
+            ledger._same(batch['probe_plan'][index], expected, 'E28 original probe plan')
+            _affine_require(type(row['id']) is int and row['id'] == 127+index
+                            and row.get('role') == 'probe' and type(row.get('parent')) is int
+                            and row['parent'] == 126 and type(row.get('axis')) is int
+                            and row['axis'] == axis and row.get('sign') == sign, 'fixed probe row join')
+            _validate_row(model['inputs'], row, {'profile': 'nominal', **expected})
+            actual = Fraction(parameters[axis])-Fraction(x[axis])
+            _affine_require(actual*direction > 0, 'noncollapsed actual probe offset')
+            key = 'plus_offset_hex' if direction == 1 else 'minus_offset_hex'
+            _affine_require(type(batch[key]) is list and len(batch[key]) == 6, 'six actual offsets')
+            ledger._same(batch[key][axis], exact._float(actual).hex(), 'E28 actual offset word')
+        plus, minus = pair
+        span = exact._words(plus['parameters_hex'])[axis]-exact._words(minus['parameters_hex'])[axis]
+        secant = [exact._float((a-b)/span).hex() for a, b in zip(
+            exact._numbers(plus['scaled_residual']), exact._numbers(minus['scaled_residual']))]
+        ledger._same(secant, [row[axis] for row in batch['matrix_hex']], 'E28 single-round actual secant')
+    _affine_require(all(math.isfinite(v*step) for row in matrix for v, step in zip(row, h)),
+                    'finite preconditioned matrix')
+    return x, h, lower, upper
+
+
+def _affine_snapshot(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {str(key): _affine_snapshot(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_affine_snapshot(item) for item in value]
+    if hasattr(value, 'tolist'):
+        return _affine_snapshot(value.tolist())
+    return _snapshot(value)
+
+
+def _affine_optimizer(fit: Any) -> dict[str, Any]:
+    raw = _affine_snapshot(dict(fit) if isinstance(fit, dict) else vars(fit))
+    try:
+        raw['x_hex'] = sensitivity.words(sensitivity.vector(raw.get('x'), 'solver z'))
+    except (ValueError, TypeError):
+        raw['x_hex'] = None
+    return raw
+
+
+def _affine_certificate(model: dict[str, Any], x: list[float]) -> dict[str, Any]:
+    origin = exact._words(model['center']['parameters_hex'])
+    matrix = [exact._words(row) for row in model['jacobian']['matrix_hex']]
+    delta = [Fraction(value)-base for value, base in zip(x, origin)]
+    q = [base+sum((a*b for a, b in zip(row, delta)), Fraction())
+         for base, row in zip(exact._numbers(model['center']['scaled_residual']), matrix)]
+    blocks = [sum((v*v for v in q[start:start+3]), Fraction()) for start in (0, 3)]
+    cost = sum(blocks, Fraction())/2
+    gradient = [sum((row[axis]*v for row, v in zip(matrix, q)), Fraction()) for axis in range(6)]
+    lower, upper = [exact._words(model['bounds'][key]) for key in ('lower_hex', 'upper_hex')]
+    bound = cost+sum((g*((lo if g >= 0 else hi)-Fraction(value))
+                     for g, value, lo, hi in zip(gradient, x, lower, upper)), Fraction())
+    return {'delta': [str(v) for v in delta], 'q': [str(v) for v in q],
+            'block_norm_squared': [str(v) for v in blocks], 'cost': str(cost),
+            'gradient': [str(v) for v in gradient], 'lower_bound': str(bound)}
+
+
+def produce_affine(model: dict[str, Any], *, solver: Callable[..., Any] | None = None,
+                   clock: Callable[[], float] = time.monotonic, deadline_s: float) -> dict[str, Any]:
+    """Diagnose one saved rounded affine box with exact binary64 certificates.
+
+    Residual blocks use 1000 m / 0.01 m/s scales. No native evaluation or physical
+    admission occurs. The numerical BVLS call is attempted once without retry.
+    """
+    state: dict[str, Any] = {'schema': 'ariadna-e28-result-v1', 'method': AFFINE_METHOD,
+        'status': 'preflight-refused', 'classification': 'refusal', 'first_error': None,
+        'model': None, 'model_sha256': None, 'result_sha256': None,
+        'solver_settings': deepcopy(_AFFINE_SETTINGS), 'solver_calls': 0, 'optimizer': None,
+        'delivered_x_hex': None, 'controls_hex': None, 'mapping_valid': False, 'certificate': None,
+        'native_evaluations': 0, 'spice_calls': 0, 'integration_calls': 0,
+        'scientific_acceptance': False, 'model_adopted': False, 'physical_target_closure': False,
+        'started_monotonic_s': None, 'finished_monotonic_s': None, 'elapsed_s': None, 'deadline_s': None}
+    previous: float | None = None
+    frozen: str | None = None
+
+    def tick() -> float:
+        nonlocal previous
+        now = sensitivity.number(clock(), 'E28 monotonic clock')
+        _affine_require(previous is None or now >= previous, 'monotonic clock moved backwards')
+        previous = now
+        if state['deadline_s'] is not None and now >= state['deadline_s']:
+            raise TimeoutError('E28 producer deadline')
+        return now
+
+    try:
+        started = tick()
+        state.update(started_monotonic_s=started,
+                     deadline_s=min(sensitivity.number(deadline_s, 'E28 deadline'), _deadline(started, 120.)))
+        tick()
+        frozen = ledger._json(model)
+        state.update(model=deepcopy(model), model_sha256=ledger._pin(model))
+        x0, h, lower, upper = _affine_model(model)
+        tick()
+        matrix = [sensitivity.decode(row) for row in model['jacobian']['matrix_hex']]
+        a = [[value*step for value, step in zip(row, h)] for row in matrix]
+        b = [-value for value in sensitivity.vector(model['center']['scaled_residual'])]
+        bounds = ([sensitivity.number((lo-base)/step, 'E28 lower z bound')
+                   for lo, base, step in zip(lower, x0, h)],
+                  [sensitivity.number((hi-base)/step, 'E28 upper z bound')
+                   for hi, base, step in zip(upper, x0, h)])
+        if solver is None:
+            import scipy
+            from scipy.optimize import lsq_linear
+            _affine_require(scipy.__version__ == '1.17.1', 'pinned SciPy1.17.1')
+            solver = lsq_linear
+        tick()
+        ledger._same(ledger._json(model), frozen, 'E28 frozen input before solve')
+        state.update(solver_calls=1, status='partial-failed')
+        fit = solver(a, b, bounds=bounds, **deepcopy(_AFFINE_SETTINGS))
+        state['optimizer'] = raw = _affine_optimizer(fit)
+        tick()
+        ledger._same(ledger._json(model), frozen, 'E28 frozen input after solve')
+        _affine_require(type(raw.get('status')) is int and raw['status'] in (-1, 0, 1, 2, 3)
+                        and type(raw.get('success')) is bool and raw['success'] == (raw['status'] > 0)
+                        and type(raw.get('message')) is str, 'actual linear solver status')
+        _affine_require(type(raw.get('nit')) is int and 0 <= raw['nit'] <= 100, 'actual linear iteration cap')
+        z = sensitivity.vector(raw.get('x'), 'E28 solver z')
+        sensitivity.vector(raw.get('fun'), 'E28 solver residual')
+        sensitivity.vector(raw.get('active_mask'), 'E28 active mask')
+        for key in ('cost', 'optimality'):
+            sensitivity.number(raw.get(key), 'E28 solver '+key)
+        x = sensitivity.vector([base+step*value for base, step, value in zip(x0, h, z)],
+                               'E28 delivered parameters')
+        state['delivered_x_hex'] = sensitivity.words(x)
+        _affine_require(all(lo <= value <= hi for value, lo, hi in zip(x, lower, upper)),
+                        'delivered original chart bounds')
+        controls = chart._physical(x, model['inputs'])
+        state.update(controls_hex=sensitivity.words(controls), mapping_valid=True)
+        state['certificate'] = certificate = _affine_certificate(model, x)
+        blocks = [Fraction(value) for value in certificate['block_norm_squared']]
+        state['classification'] = ('affine-witness' if all(value <= 1 for value in blocks) else
+                                   'affine-box-exclusion' if Fraction(certificate['lower_bound']) > 1 else
+                                   'inconclusive')
+        tick()
+        ledger._same(ledger._json(model), frozen, 'E28 final frozen input')
+        state['status'] = 'completed'
+    except _ERRORS as exc:
+        state.update(first_error=f'{type(exc).__name__}: {exc}', classification='refusal', certificate=None,
+                     status='partial-failed' if state['solver_calls'] else 'preflight-refused')
+    finally:
+        try:
+            finished = tick()
+            state['finished_monotonic_s'] = finished
+        except _ERRORS as exc:
+            state['finished_monotonic_s'] = previous
+            state.update(first_error=state['first_error'] or f'{type(exc).__name__}: {exc}',
+                         classification='refusal', certificate=None,
+                         status='partial-failed' if state['solver_calls'] else 'preflight-refused')
+        if state['started_monotonic_s'] is not None and state['finished_monotonic_s'] is not None:
+            state['elapsed_s'] = state['finished_monotonic_s']-state['started_monotonic_s']
+        state['result_sha256'] = ledger._pin({key: value for key, value in state.items() if key != 'result_sha256'})
     return state

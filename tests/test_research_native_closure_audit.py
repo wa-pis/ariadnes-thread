@@ -2,6 +2,8 @@
 from copy import deepcopy
 from decimal import Decimal, localcontext
 from fractions import Fraction
+from hashlib import sha256
+import json
 import math
 import subprocess
 import sys
@@ -453,3 +455,275 @@ def test_legacy_absence_keeps_old_method_settings_and_audit_schema() -> None:
     assert "method" not in checked
     assert checked["status"] == "passed-complete-evidence-only"
     assert checked["rows_checked"] == 30
+
+
+def _affine_pin(value: Any) -> str:
+    return sha256((json.dumps(value, sort_keys=True, allow_nan=False)+"\n").encode()).hexdigest()
+
+
+def _affine_repin(model: dict[str, Any], observed: dict[str, Any]) -> None:
+    observed["model"] = deepcopy(model)
+    observed["model_sha256"] = _affine_pin(model)
+    observed["result_sha256"] = _affine_pin({k: v for k, v in observed.items() if k != "result_sha256"})
+
+
+def _affine_case(*, residual: list[float] | None = None, matrix: list[list[float]] | None = None,
+                 h: list[float] | None = None, z: list[float] | None = None,
+                 status: int = 1) -> tuple[dict[str, Any], dict[str, Any]]:
+    from space_nav.research_native_closure import produce_affine
+    from test_research_native_closure import affine_fit, manufactured_model
+    model = manufactured_model(residual=residual, matrix=matrix, h=h)
+    observed = produce_affine(model, solver=lambda *a, **k: affine_fit(z, status=status),
+                              clock=lambda: 100., deadline_s=130.)
+    assert observed["status"] == "completed", observed["first_error"]
+    return model, observed
+
+
+@pytest.mark.parametrize("status", [-1, 0, 1, 2, 3])
+def test_affine_independent_witness_survives_every_actual_solver_status(status: int) -> None:
+    from space_nav.research_native_closure_audit import audit_affine
+    model, observed = _affine_case(status=status)
+    before = deepcopy((model, observed))
+    checked = audit_affine(model, observed)
+    assert checked["classification"] == "affine-witness"
+    assert checked["certificate"]["block_norm_squared"] == ["3/16", "3/16"]
+    assert checked["certificate"]["cost"] == "3/16"
+    assert checked["physical_target_closure"] is checked["model_adopted"] is False
+    assert (model, observed) == before
+
+
+@pytest.mark.parametrize(("residual", "classification", "cost"), [
+    ([2., 0., 0., 0., 0., 0.], "affine-box-exclusion", "2"),
+    ([1., 1., 0., 0., 0., 0.], "inconclusive", "1"),
+    ([1.25, 0., 0., 0., 0., 0.], "inconclusive", "25/32"),
+    ([0.]*6, "affine-witness", "0"),
+])
+def test_affine_rankzero_exact_zero_equal_bound_and_separate_block_gates(
+        residual: list[float], classification: str, cost: str) -> None:
+    from space_nav.research_native_closure_audit import audit_affine
+    model, observed = _affine_case(residual=residual, matrix=[[0.]*6 for _ in range(6)], status=0)
+    checked = audit_affine(model, observed)
+    certificate = checked["certificate"]
+    assert checked["classification"] == classification
+    assert certificate["gradient"] == ["0"]*6
+    assert certificate["cost"] == certificate["lower_bound"] == cost
+    if 0 < Fraction(cost) <= 1:
+        assert Fraction(certificate["block_norm_squared"][0]) > 1
+
+
+def test_affine_block_boundary_uses_the_exact_saved_binary_word_without_epsilon() -> None:
+    from space_nav.research_native_closure_audit import audit_affine
+    for word, expected in ((1., "affine-witness"), (math.nextafter(1., math.inf), "inconclusive")):
+        model, observed = _affine_case(residual=[word, 0., 0., 0., 0., 0.],
+                                      matrix=[[0.]*6 for _ in range(6)])
+        checked = audit_affine(model, observed)
+        assert checked["classification"] == expected
+        assert Fraction(checked["certificate"]["block_norm_squared"][0]) == Fraction(word)**2
+
+
+@pytest.mark.parametrize("sign", [-1, 1])
+def test_affine_support_uses_correct_original_box_face_and_exact_quadratic_oracle(sign: int) -> None:
+    from space_nav.research_native_closure_audit import audit_affine
+    matrix = [[0.]*6 for _ in range(6)]
+    matrix[0][0] = float(sign)
+    model, observed = _affine_case(residual=[10., 0., 0., 0., 0., 0.], matrix=matrix, status=-1)
+    checked = audit_affine(model, observed)
+    certificate = checked["certificate"]
+    face = Fraction(float.fromhex(model["bounds"]["lower_hex" if sign > 0 else "upper_hex"][0]))
+    center = Fraction(model["center"]["parameters"][0])
+    expected = 50+10*sign*(face-center)
+    assert Fraction(certificate["lower_bound"]) == expected > 1
+    assert checked["classification"] == "affine-box-exclusion"
+    # C(y)-[C(x)+g*(y-x)] is the nonnegative quadratic remainder.
+    for y in (face, Fraction(0), Fraction(1)):
+        q = 10+sign*(y-center)
+        support = 50+10*sign*(y-center)
+        assert q*q/2-support == (y-center)**2/2
+        assert q*q/2 >= expected
+
+
+def test_affine_certificate_uses_actual_binary_x_and_single_rounded_matrix_words() -> None:
+    from space_nav.research_native_closure_audit import audit_affine
+    model, observed = _affine_case(h=[1e-5]*6, z=[.1]*6,
+                                  matrix=[[.1 if i == j else 0. for j in range(6)] for i in range(6)])
+    checked = audit_affine(model, observed)
+    center = [Fraction(v) for v in model["center"]["parameters"]]
+    delta = [Fraction(float.fromhex(v))-base for v, base in zip(observed["delivered_x_hex"], center)]
+    assert checked["certificate"]["delta"] == [str(v) for v in delta]
+    assert delta != [Fraction(float.fromhex(v))*Fraction(.1) for v in model["h_hex"]]
+    raw_differs = False
+    for axis in range(6):
+        plus, minus = model["probes"][2*axis:2*axis+2]
+        raw = ((Fraction(plus["scaled_residual"][axis])-Fraction(minus["scaled_residual"][axis]))
+               /(Fraction(plus["parameters"][axis])-Fraction(minus["parameters"][axis])))
+        word = Fraction(float.fromhex(model["jacobian"]["matrix_hex"][axis][axis]))
+        raw_differs = raw_differs or raw != word
+        expected = Fraction(model["center"]["scaled_residual"][axis])+word*delta[axis]
+        assert Fraction(checked["certificate"]["q"][axis]) == expected
+    assert raw_differs
+
+
+@pytest.mark.parametrize(("path", "replacement"), [
+    (("certificate", "q", 0), "0"), (("certificate", "block_norm_squared", 0), "0"),
+    (("certificate", "cost"), "0"), (("certificate", "gradient", 0), "0"),
+    (("certificate", "lower_bound"), "2"), (("classification",), "affine-box-exclusion"),
+    (("delivered_x_hex", 0), (0.).hex()), (("controls_hex", 0), (0.).hex()),
+    (("mapping_valid",), False), (("optimizer", "x_hex", 0), (1.).hex()),
+    (("optimizer", "status"), True), (("optimizer", "nit"), 101),
+    (("native_evaluations",), True), (("spice_calls",), 1), (("integration_calls",), 1),
+    (("scientific_acceptance",), True), (("physical_target_closure",), True),
+    (("solver_calls",), 2), (("solver_settings", "tol"), 1e-8),
+    (("finished_monotonic_s",), 99.), (("first_error",), "ignored"),
+])
+def test_affine_rehashed_result_tampering_is_rejected(
+        path: tuple[str | int, ...], replacement: Any) -> None:
+    from space_nav.research_native_closure_audit import audit_affine
+    model, observed = _affine_case()
+    _set(observed, path, replacement)
+    _affine_repin(model, observed)
+    with pytest.raises(ValueError):
+        audit_affine(model, observed)
+
+
+@pytest.mark.parametrize(("path", "replacement"), [
+    (("center", "id"), 125), (("jacobian", "id"), 8), (("jacobian", "center_id"), 125),
+    (("jacobian", "probe_ids", 0), 126), (("probes", 0, "parent"), 125),
+    (("probes", 0, "axis"), True), (("probes", 0, "sign"), "-"),
+    (("jacobian", "plus_offset_hex", 0), (.1).hex()),
+    (("jacobian", "matrix_hex", 0, 0), (.1).hex()),
+    (("bounds", "lower_hex", 0), (0.).hex()), (("h_hex", 0), (.1).hex()),
+    (("center", "controls_hex", 0), (0.).hex()),
+    (("center", "boundary_masses_kg", 2), 999.),
+    (("inputs", "context", "orientation"), "ECLIPJ2000"),
+])
+def test_affine_rehashed_source_identity_secant_mapping_and_mass_tampering_is_rejected(
+        path: tuple[str | int, ...], replacement: Any) -> None:
+    from space_nav.research_native_closure_audit import audit_affine
+    model, observed = _affine_case()
+    _set(model, path, replacement)
+    _affine_repin(model, observed)
+    with pytest.raises(ValueError):
+        audit_affine(model, observed)
+
+
+@pytest.mark.parametrize("damage", ["mass", "states-count", "state-dimension", "initial", "final", "profile", "counts"])
+def test_affine_independent_complete_saved_row_invariants_are_required(damage: str) -> None:
+    from space_nav.research_native_closure_audit import audit_affine
+    model, observed = _affine_case()
+    row = model["probes"][0]
+    if damage == "mass":
+        model["inputs"]["dry_mass_kg"] = row["boundary_masses_kg"][1]
+        row["boundary_masses_kg"][1] = model["inputs"]["dry_mass_kg"]
+    elif damage == "states-count":
+        row["boundary_states_si"].pop()
+    elif damage == "state-dimension":
+        row["boundary_states_si"][1] = [0.]*5
+    elif damage == "initial":
+        row["boundary_states_si"][0][0] = 1.
+    elif damage == "final":
+        row["boundary_states_si"][-1] = [1.]*6
+    elif damage == "profile":
+        row["actual_profile"] = "tighter"
+    else:
+        row["completed_arcs"] = True
+    _affine_repin(model, observed)
+    with pytest.raises(ValueError):
+        audit_affine(model, observed)
+
+
+def test_affine_all_saved_boundaries_strictly_exceed_dry_even_within_ledger_tolerance() -> None:
+    from space_nav.research_native_closure_audit import _affine_row
+    model, _ = _affine_case()
+    inputs, row = model["inputs"], model["center"]
+    inputs.update(initial_mass_kg=1000., dry_mass_kg=999.99, mass_rate_kg_s=1.,
+                  maximum_burn_s=1000.-999.99)
+    x = [.125, -.125, .999998, -.25, -.125, .999998]
+    duration = x[2]*inputs["maximum_burn_s"]
+    commands = [x[0], x[1], x[5]*duration, x[3], x[4], (1-x[5])*duration]
+    first, last = 1000.-commands[2], 1000.-(commands[2]+commands[5])
+    row.update(parameters=x, parameters_hex=[v.hex() for v in x], controls=commands,
+               controls_hex=[v.hex() for v in commands], final_mass_kg=last,
+               boundary_masses_kg=[1000., first, first, last])
+    _affine_row(row, inputs, 126, "objective")
+    assert 0 < first-inputs["dry_mass_kg"] < 1e-6
+    row["boundary_masses_kg"][1:3] = [inputs["dry_mass_kg"]]*2
+    with pytest.raises(ValueError, match="original saved mass ledger"):
+        _affine_row(row, inputs, 126, "objective")
+
+
+@pytest.mark.parametrize(("path", "replacement", "label"), [
+    (("inputs", "maximum_burn_s"), 499., "available propellant"),
+    (("inputs", "model", "B_hex", 0, 0), "not-a-hex-word", "hexadecimal"),
+    (("inputs", "settings", "tighter"), [], "profiles/provenance"),
+    (("inputs", "nominal_baseline", "residual_si", 0), 999., "baseline residual"),
+    (("inputs", "historical_nominal", 0, "final_mass_kg"), 0., "observation mass"),
+    (("inputs", "provenance"), [], "profiles/provenance"),
+    (("inputs", "flight_time_s"), 300., "positive coast"),
+])
+def test_affine_original_input_invariants_are_independently_rechecked(
+        path: tuple[str | int, ...], replacement: Any, label: str) -> None:
+    from space_nav.research_native_closure_audit import audit_affine
+    model, observed = _affine_case()
+    _set(model, path, replacement)
+    _affine_repin(model, observed)
+    with pytest.raises(ValueError, match=label):
+        audit_affine(model, observed)
+
+
+def test_affine_partial_failure_retains_invalid_actual_solver_diagnostics_without_promotion() -> None:
+    from space_nav.research_native_closure import produce_affine
+    from space_nav.research_native_closure_audit import audit_affine
+    from test_research_native_closure import affine_fit, manufactured_model
+    model = manufactured_model()
+    observed = produce_affine(model, solver=lambda *a, **k: affine_fit(status=9),
+                              clock=lambda: 100., deadline_s=130.)
+    assert observed["optimizer"]["status"] == 9 and observed["first_error"]
+    checked = audit_affine(model, observed)
+    assert checked["classification"] == "refusal" and checked["certificate"] is None
+    observed.update(solver_calls=0, status="preflight-refused")
+    _affine_repin(model, observed)
+    with pytest.raises(ValueError, match="without a solver call"):
+        audit_affine(model, observed)
+
+
+def test_affine_independent_deadline_and_backwards_clock_fail_without_a_certificate() -> None:
+    from space_nav.research_native_closure_audit import audit_affine
+    model, observed = _affine_case()
+    for values, deadline in (([100., 160.], 160.), ([100., 99.], 130.)):
+        readings = iter(values)
+        with pytest.raises(ValueError, match="monotonic deadline"):
+            audit_affine(model, observed, clock=lambda: next(readings), deadline_s=deadline)
+
+
+def test_affine_just_outside_original_box_refuses_without_clipping_or_a_new_solve() -> None:
+    from space_nav.research_native_closure import produce_affine
+    from space_nav.research_native_closure_audit import audit_affine
+    from test_research_native_closure import affine_fit, manufactured_model
+    model = manufactured_model(h=[1e-5]*6)
+    origin = model["center"]["parameters"][0]
+    h = float.fromhex(model["h_hex"][0])
+    upper = float.fromhex(model["bounds"]["upper_hex"][0])
+    z = [math.nextafter((upper-origin)/h, math.inf)]+[0.]*5
+    observed = produce_affine(model, solver=lambda *a, **k: affine_fit(z),
+                              clock=lambda: 100., deadline_s=130.)
+    assert float.fromhex(observed["delivered_x_hex"][0]) > upper
+    assert observed["solver_calls"] == 1 and observed["certificate"] is None
+    checked = audit_affine(model, observed)
+    assert checked["classification"] == "refusal" and checked["certificate"] is None
+
+
+def test_affine_cold_auditor_rejects_producer_solver_and_native_imports() -> None:
+    code = """
+import importlib.abc
+import sys
+class Forbidden(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname in {'space_nav.research_native_closure', 'space_nav.research_sensitivity_native'} or fullname.startswith(('scipy', 'numpy', 'tudatpy', 'spiceypy')):
+            raise AssertionError('forbidden import: '+fullname)
+sys.meta_path.insert(0, Forbidden())
+from space_nav.research_native_closure_audit import audit_affine, validate_affine_model
+assert callable(audit_affine) and callable(validate_affine_model)
+"""
+    checked = subprocess.run([sys.executable, "-I", "-B", "-c", code], capture_output=True,
+                             text=True, timeout=5, check=False)
+    assert checked.returncode == 0, checked.stderr

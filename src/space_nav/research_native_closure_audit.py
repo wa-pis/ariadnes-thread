@@ -6,10 +6,13 @@ Evidence validity, local model usefulness and confirmed closure are separate.
 from __future__ import annotations
 
 from decimal import Decimal, InvalidOperation, localcontext
+from collections.abc import Callable
+from fractions import Fraction
 from hashlib import sha256
 import itertools
 import json
 import math
+import time
 from typing import Any
 
 from . import research_central_response_audit as arithmetic
@@ -537,3 +540,354 @@ def audit(bundle: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
             return physical._display(checked)
     except (KeyError, TypeError, InvalidOperation, OverflowError, IndexError) as exc:
         raise ValueError(f"E26 audit: malformed trace evidence: {exc}") from exc
+
+
+_AFFINE_SETTINGS = {"method": "bvls", "lsq_solver": "exact", "max_iter": 100,
+                    "tol": 1e-10, "verbose": 0}
+
+
+def _affine_require(condition: bool, label: str) -> None:
+    if not condition:
+        raise ValueError("E28 audit: " + label)
+
+
+def _affine_same(actual: Any, expected: Any, label: str) -> None:
+    _affine_require(_bytes(actual) == _bytes(expected), label)
+
+
+def _affine_number(value: Any, label: str) -> Fraction:
+    _affine_require(type(value) in (float, int) and math.isfinite(value), label)
+    return Fraction(value)
+
+
+def _affine_vector(value: Any, label: str) -> list[Fraction]:
+    _affine_require(type(value) is list and len(value) == 6, label)
+    return [_affine_number(item, label) for item in value]
+
+
+def _affine_words(value: Any, label: str) -> list[Fraction]:
+    _affine_require(type(value) is list and len(value) == 6, label)
+    result = []
+    for word in value:
+        _affine_require(type(word) is str, label)
+        number = float.fromhex(word)
+        _affine_require(math.isfinite(number) and number.hex() == word, label)
+        result.append(Fraction(number))
+    return result
+
+
+def _affine_round(value: Fraction) -> Fraction:
+    number = float(value)
+    _affine_require(math.isfinite(number), "finite single-rounded operand")
+    return Fraction(number)
+
+
+def _affine_inputs(inputs: Any) -> None:
+    fields = {"schema", "model", "maximum_burn_s", "flight_time_s", "initial_mass_kg", "dry_mass_kg",
+              "mass_rate_kg_s", "target_state_si", "nominal_baseline", "historical_nominal", "context",
+              "settings", "provenance"}
+    _affine_require(type(inputs) is dict and fields <= set(inputs) <= fields | {"native"}
+                    and inputs["schema"] == "ariadna-e22-input-v1", "original input schema")
+    original = inputs["model"]
+    _affine_require(type(original) is dict and set(original) == {"x0_hex", "h_hex", "u16_hex", "B_hex"},
+                    "original model fields")
+    _affine_words(original["x0_hex"], "original baseline chart words")
+    _affine_words(original["h_hex"], "original span words")
+    _affine_words([original["u16_hex"]]*6, "original axis1 span word")
+    _affine_require(type(original["B_hex"]) is list and len(original["B_hex"]) == 6, "six original matrix rows")
+    for row in original["B_hex"]:
+        _affine_words(row, "original matrix words")
+    maximum, flight, initial, dry, rate = [_affine_number(inputs[name], name) for name in (
+        "maximum_burn_s", "flight_time_s", "initial_mass_kg", "dry_mass_kg", "mass_rate_kg_s")]
+    _affine_require(maximum > 0 and flight > 0 and initial > dry > 0 and rate > 0, "original physical dimensions")
+    _affine_require(maximum == _affine_round(_affine_round(initial-dry)/rate),
+                    "original available propellant maximum burn")
+    context = inputs["context"]
+    _affine_require(type(context) is dict and all(context.get(k) == v for k, v in (("origin", "SSB"),
+                    ("orientation", "J2000"), ("time_scale", "TDB seconds since J2000"))), "SI/J2000/TDB context")
+    settings = inputs["settings"]
+    _affine_require(type(settings) is dict and set(settings) == {"nominal", "tighter"}
+                    and all(type(v) is dict for v in settings.values()) and type(inputs["provenance"]) is dict,
+                    "original profiles/provenance")
+    target = _affine_vector(inputs["target_state_si"], "original target")
+    baseline = inputs["nominal_baseline"]
+    _affine_require(type(baseline) is dict, "original nominal baseline")
+    final = _affine_vector(baseline["final_state_si"], "original baseline final state")
+    si = [_affine_round(a-b) for a, b in zip(final, target)]
+    _affine_same([float(v).hex() for v in _affine_vector(baseline["residual_si"], "baseline residual")],
+                 [float(v).hex() for v in si], "original baseline residual words")
+    scaled = [float(v/Fraction(unit)).hex() for v, unit in zip(si, _SCALES)]
+    _affine_same([float(v).hex() for v in _affine_vector(baseline["scaled_residual"], "baseline scaled residual")],
+                 scaled, "original baseline scaled words")
+    _affine_require(dry <= _affine_number(baseline["final_mass_kg"], "baseline mass") <= initial,
+                    "original baseline mass")
+    history = inputs["historical_nominal"]
+    _affine_require(type(history) is list, "original observation list")
+    for row in history:
+        _affine_require(type(row) is dict, "original observation object")
+        _affine_words(row["controls_hex"], "original observation controls")
+        _affine_vector(row["final_state_si"], "original observation final state")
+        _affine_require(dry <= _affine_number(row["final_mass_kg"], "original observation mass") <= initial,
+                        "original observation mass bounds")
+
+
+def _affine_mapping(words: list[str], inputs: dict[str, Any]) -> list[str]:
+    point = _affine_words(words, "delivered chart words")
+    lower = (-math.pi, -math.pi/2, 1e-6, -math.pi, -math.pi/2, 1e-6)
+    upper = (math.pi, math.pi/2, 1-1e-6, math.pi, math.pi/2, 1-1e-6)
+    _affine_require(all(Fraction(lo) <= x <= Fraction(hi) for x, lo, hi in zip(point, lower, upper))
+                    and all(point[i] < Fraction(upper[i]) for i in (0, 3)), "original chart domain")
+    maximum, initial, dry, rate, flight = [_affine_number(inputs[name], name) for name in (
+        "maximum_burn_s", "initial_mass_kg", "dry_mass_kg", "mass_rate_kg_s", "flight_time_s")]
+    _affine_require(maximum > 0 and initial > dry > 0 and rate > 0 and flight > 0, "physical dimensions")
+    duration = _affine_round(point[2]*maximum)
+    first = _affine_round(point[5]*duration)
+    last = _affine_round(_affine_round(1-point[5])*duration)
+    _affine_require(first > 0 and last > 0 and initial-rate*(first+last) > dry, "strict dry mass")
+    _affine_require(first+last < flight, "positive coast")
+    candidate = inputs["context"].get("candidate", {})
+    if "departure_epoch_tdb_s" in candidate and "arrival_epoch_tdb_s" in candidate:
+        departure = _affine_number(candidate["departure_epoch_tdb_s"], "departure epoch")
+        arrival = _affine_number(candidate["arrival_epoch_tdb_s"], "arrival epoch")
+        _affine_require(departure < _affine_round(departure+first)
+                        < _affine_round(arrival-last) < arrival, "representable burn/coast epochs")
+    return [words[0], words[1], float(first).hex(), words[3], words[4], float(last).hex()]
+
+
+def _affine_row(row: Any, inputs: dict[str, Any], row_id: int, role: str) -> tuple[list[Fraction], list[Fraction]]:
+    _affine_require(type(row) is dict and type(row["id"]) is int and row["id"] == row_id
+                    and type(row["index"]) is int and row["index"] == row_id
+                    and row["role"] == role and row["profile"] == "nominal"
+                    and row["outcome"] == "completed" and not row.get("error") and not row.get("reason"),
+                    "fixed complete nominal row identity")
+    point = _affine_words(row["parameters_hex"], "saved parameter words")
+    _affine_same([float(v).hex() for v in _affine_vector(row["parameters"], "saved parameters")],
+                 row["parameters_hex"], "numeric parameter words")
+    controls = _affine_mapping(row["parameters_hex"], inputs)
+    _affine_same(row["controls_hex"], controls, "saved row mapping")
+    _affine_same([float(v).hex() for v in _affine_vector(row["controls"], "saved controls")],
+                 controls, "numeric control words")
+    _affine_same(row["settings"], inputs["settings"]["nominal"], "saved nominal settings")
+    if "actual_profile" in row:
+        _affine_same(row["actual_profile"], "nominal", "actual saved profile")
+    _affine_require(all(type(row.get(key)) is int and row[key] == expected for key, expected in (
+        ("control_attempts", 1), ("attempted_arcs", 3), ("completed_arcs", 3))), "complete saved row counts")
+    initial, dry, rate = [_affine_number(inputs[name], name) for name in (
+        "initial_mass_kg", "dry_mass_kg", "mass_rate_kg_s")]
+    command = _affine_words(controls, "mapped control words")
+    first = _affine_round(initial-_affine_round(rate*command[2]))
+    last = _affine_round(initial-_affine_round(rate*_affine_round(command[2]+command[5])))
+    masses = row["boundary_masses_kg"]
+    _affine_require(type(masses) is list and len(masses) == 4, "four saved boundary masses")
+    values = [_affine_number(v, "boundary mass") for v in masses]
+    _affine_require(all(dry < v <= initial and abs(v-wanted) <= Fraction(1e-6)
+                        for v, wanted in zip(values, (initial, first, first, last))), "original saved mass ledger")
+    _affine_require(float(values[1]).hex() == float(values[2]).hex(), "saved coast mass words")
+    final_mass = _affine_number(row["final_mass_kg"], "saved final mass")
+    _affine_require(final_mass > dry and final_mass == values[-1], "strict saved dry mass")
+    residual = _affine_vector(row["scaled_residual"], "stored scaled residual")
+    si = _affine_vector(row["residual_si"], "stored SI residual")
+    final = _affine_vector(row["final_state_si"], "stored final state")
+    states = row["boundary_states_si"]
+    _affine_require(type(states) is list and len(states) == 4, "four saved boundary states")
+    state_words = [[float(v).hex() for v in _affine_vector(state, "saved boundary state")] for state in states]
+    _affine_same(state_words[-1], [float(v).hex() for v in final], "saved final boundary state")
+    initial_state = inputs["context"].get("initial_state")
+    if initial_state is not None:
+        wanted = _affine_vector([*initial_state["position_m"], *initial_state["velocity_m_s"]], "fixed initial state")
+        _affine_same(state_words[0], [float(v).hex() for v in wanted], "saved initial boundary state")
+    target = _affine_vector(inputs["target_state_si"], "fixed target")
+    _affine_same(row["residual_si"], [float(a-b) for a, b in zip(final, target)], "saved target residual")
+    _affine_same(row["scaled_residual"], [float(v/Fraction(s)) for v, s in zip(si, _SCALES)],
+                 "stored scaled residual words")
+    return point, residual
+
+
+def _affine_model(model: dict[str, Any], tick: Callable[[], None]) -> tuple[
+        list[Fraction], list[Fraction], list[list[Fraction]], list[Fraction], list[Fraction], list[Fraction]]:
+    fields = {"schema", "inputs", "center", "jacobian", "probes", "bounds", "h_hex", "provenance", "history"}
+    _affine_require(type(model) is dict and set(model) == fields
+                    and model["schema"] == "ariadna-e28-model-v1", "fixed model schema")
+    _bytes(model)
+    inputs = model["inputs"]
+    _affine_inputs(inputs)
+    proof = model["provenance"]
+    _affine_require(type(proof) is dict and bool(proof) and all(type(v) is str and len(v) == 64
+                    and all(c in "0123456789abcdef" for c in v) for v in proof.values()), "input identity pins")
+    _affine_require(type(model["history"]) is list and len(model["history"]) <= 18, "saved nonprobe history cap")
+    h = _affine_words(model["h_hex"], "fixed span words")
+    original_h = [abs(v) for v in _affine_words(inputs["model"]["h_hex"], "original spans")]
+    original_h[1] = abs(_affine_words([inputs["model"]["u16_hex"]]*6, "axis1 span")[0])
+    _affine_require(h == original_h and all(v > 0 for v in h), "unchanged effective spans")
+    bounds = model["bounds"]
+    _affine_require(type(bounds) is dict and set(bounds) == {"lower_hex", "upper_hex"}, "original bound fields")
+    lower = _affine_words(bounds["lower_hex"], "lower words")
+    upper = _affine_words(bounds["upper_hex"], "upper words")
+    for key, raw, direction in (("lower_hex", (-math.pi, -math.pi/2, 1e-6)*2, math.inf),
+                                ("upper_hex", (math.pi, math.pi/2, 1-1e-6)*2, -math.inf)):
+        signed = h if key == "lower_hex" else [-v for v in h]
+        expected = [math.nextafter(float(Fraction(v)+step), direction).hex() for v, step in zip(raw, signed)]
+        _affine_same(bounds[key], expected, "original inset bounds")
+    for corner in itertools.product(*zip(bounds["lower_hex"], bounds["upper_hex"])):
+        tick()
+        _affine_mapping(list(corner), inputs)
+    x0, residual = _affine_row(model["center"], inputs, 126, "objective")
+    _affine_require(all(lo < v < hi for v, lo, hi in zip(x0, lower, upper)), "center inside original inset box")
+    batch = model["jacobian"]
+    _affine_require(type(batch) is dict and type(batch["id"]) is int and batch["id"] == 9
+                    and type(batch["center_id"]) is int and batch["center_id"] == 126
+                    and batch["status"] == "completed" and batch["first_error"] is None,
+                    "fixed completed J9 at row126")
+    _affine_same(batch["probe_ids"], list(range(127, 139)), "fixed twelve probe IDs")
+    probes = model["probes"]
+    _affine_require(type(probes) is list and len(probes) == 12, "all twelve probes")
+    matrix = [[Fraction(0)]*6 for _ in range(6)]
+    plans, offsets = [], {"+": [], "-": []}
+    for axis in range(6):
+        tick()
+        pair = []
+        for side, sign in (("+", 1), ("-", -1)):
+            index = 2*axis+(side == "-")
+            row = probes[index]
+            point, values = _affine_row(row, inputs, 127+index, "probe")
+            _affine_require(type(row["parent"]) is int and row["parent"] == 126
+                            and type(row["axis"]) is int and row["axis"] == axis and row["sign"] == side,
+                            "probe center/axis/sign join")
+            expected = list(model["center"]["parameters_hex"])
+            expected[axis] = float(x0[axis]+sign*h[axis]).hex()
+            _affine_same(row["parameters_hex"], expected, "actual rounded probe chart")
+            offset = point[axis]-x0[axis]
+            _affine_require(offset*sign > 0, "noncollapsed actual probe offset")
+            offsets[side].append(float(offset).hex())
+            plans.append({"axis": axis, "sign": side, "parameters_hex": expected,
+                          "controls_hex": row["controls_hex"]})
+            pair.append((point[axis], values))
+        denominator = pair[0][0]-pair[1][0]
+        for component in range(6):
+            matrix[component][axis] = _affine_round((pair[0][1][component]-pair[1][1][component])/denominator)
+    _affine_same(batch["probe_plan"], plans, "whole actual probe plan")
+    for side, key in (("+", "plus_offset_hex"), ("-", "minus_offset_hex")):
+        _affine_same(batch[key], offsets[side], "actual secant offsets")
+    _affine_require(type(batch["matrix_hex"]) is list and len(batch["matrix_hex"]) == 6
+                    and type(batch["matrix"]) is list and len(batch["matrix"]) == 6, "six-row recorded matrix")
+    recorded = [_affine_words(row, "recorded matrix words") for row in batch["matrix_hex"]]
+    _affine_same(batch["matrix_hex"], [[float(v).hex() for v in row] for row in matrix],
+                 "single-rounded actual-offset secants")
+    _affine_same([[float(v).hex() for v in _affine_vector(row, "numeric matrix")] for row in batch["matrix"]],
+                 batch["matrix_hex"], "numeric recorded matrix words")
+    return x0, residual, recorded, lower, upper, h
+
+
+def _affine_certificate(x: list[Fraction], x0: list[Fraction], residual: list[Fraction],
+                        matrix: list[list[Fraction]], lower: list[Fraction], upper: list[Fraction]) -> dict[str, Any]:
+    delta = [a-b for a, b in zip(x, x0)]
+    q = [base+sum((j*d for j, d in zip(row, delta)), Fraction()) for row, base in zip(matrix, residual)]
+    blocks = [sum((v*v for v in q[start:start+3]), Fraction()) for start in (0, 3)]
+    cost = sum(blocks, Fraction())/2
+    gradient = [sum((row[i]*v for row, v in zip(matrix, q)), Fraction()) for i in range(6)]
+    bound = cost+sum((g*((lo if g >= 0 else hi)-value)
+                     for g, lo, hi, value in zip(gradient, lower, upper, x)), Fraction())
+    return {"delta": [str(v) for v in delta], "q": [str(v) for v in q],
+            "block_norm_squared": [str(v) for v in blocks], "cost": str(cost),
+            "gradient": [str(v) for v in gradient], "lower_bound": str(bound)}
+
+
+def validate_affine_model(model: dict[str, Any]) -> None:
+    """Validate the fixed saved E28 operands without importing producer arithmetic."""
+    try:
+        _affine_model(model, lambda: None)
+    except (KeyError, TypeError, OverflowError, IndexError, ZeroDivisionError) as exc:
+        raise ValueError(f"E28 audit: malformed saved model: {exc}") from exc
+
+
+def audit_affine(model: dict[str, Any], result: dict[str, Any], *,
+                 clock: Callable[[], float] = time.monotonic, deadline_s: float | None = None) -> dict[str, Any]:
+    """Independently check the saved E28 binary model and exact affine certificate.
+
+    This proves only a statement about rounded stored residuals and J9 on the
+    original x-chart box; it never certifies a physical trajectory or calls a solver.
+    """
+    started = _affine_number(clock(), "audit start clock")
+    deadline = started+60 if deadline_s is None else _affine_number(deadline_s, "audit deadline")
+    _affine_require(started >= 0 and 0 < deadline-started <= 60, "audit deadline within60 seconds")
+    last = started
+
+    def tick() -> None:
+        nonlocal last
+        now = _affine_number(clock(), "audit clock")
+        _affine_require(last <= now < deadline, "audit monotonic deadline")
+        last = now
+
+    try:
+        tick()
+        x0, residual, matrix, lower, upper, h = _affine_model(model, tick)
+        _affine_require(type(result) is dict and result.get("schema") == "ariadna-e28-result-v1"
+                        and result.get("method") == "saved-affine-bvls-v1", "result schema/method")
+        _bytes(result)
+        _affine_same(result["model"], model, "whole saved model join")
+        _affine_same(result["model_sha256"], _pin(model), "whole saved model pin")
+        _affine_same(result["result_sha256"], _pin({k: v for k, v in result.items() if k != "result_sha256"}),
+                     "result self pin")
+        _affine_same(result["solver_settings"], _AFFINE_SETTINGS, "fixed BVLS recipe")
+        for key in ("native_evaluations", "spice_calls", "integration_calls"):
+            _affine_require(type(result[key]) is int and result[key] == 0, "saved-only " + key)
+        for key in ("scientific_acceptance", "model_adopted", "physical_target_closure"):
+            _affine_require(result[key] is False, "affine-only " + key)
+        _affine_require(type(result["solver_calls"]) is int and 0 <= result["solver_calls"] <= 1,
+                        "single linear solver call")
+        _affine_require(result["solver_calls"] != 0 or result["optimizer"] is None,
+                        "no optimizer invented without a solver call")
+        _affine_require(result["optimizer"] is None or type(result["optimizer"]) is dict,
+                        "retained actual optimizer object")
+        began, finished, cap = [_affine_number(result[key], key) for key in (
+            "started_monotonic_s", "finished_monotonic_s", "deadline_s")]
+        _affine_require(0 <= began <= finished and 0 < cap-began <= 120, "producer clock bounds")
+        _affine_same(result["elapsed_s"], float(finished-began), "producer elapsed subtraction")
+        complete = result["status"] == "completed"
+        _affine_require(result["status"] in ("completed", "partial-failed", "preflight-refused")
+                        and (result["first_error"] is None if complete else type(result["first_error"]) is str
+                             and bool(result["first_error"])), "completion/error consistency")
+        certificate = None
+        classification = "refusal"
+        if complete:
+            _affine_require(finished < cap and result["solver_calls"] == 1, "complete timely solver return")
+            optimizer = result["optimizer"]
+            _affine_require(type(optimizer) is dict and type(optimizer["status"]) is int
+                            and optimizer["status"] in (-1, 0, 1, 2, 3)
+                            and optimizer["success"] is (optimizer["status"] > 0)
+                            and type(optimizer["nit"]) is int and 0 <= optimizer["nit"] <= 100,
+                            "actual solver diagnostics")
+            _affine_require(type(optimizer["message"]) is str, "actual solver message")
+            _affine_vector(optimizer["fun"], "actual solver residual")
+            mask = _affine_vector(optimizer["active_mask"], "actual solver active mask")
+            _affine_require(all(v in (-1, 0, 1) for v in mask), "actual solver active mask values")
+            for key in ("cost", "optimality"):
+                _affine_require(_affine_number(optimizer[key], "actual solver " + key) >= 0,
+                                "nonnegative solver " + key)
+            z = _affine_words(optimizer["x_hex"], "returned z words")
+            _affine_same([float(v).hex() for v in _affine_vector(optimizer["x"], "returned z")],
+                         optimizer["x_hex"], "numeric returned z words")
+            delivered = [float(base+_affine_round(step*value)).hex() for base, step, value in zip(x0, h, z)]
+            _affine_same(result["delivered_x_hex"], delivered, "actual binary delivered x without clipping")
+            point = _affine_words(delivered, "actual delivered x")
+            _affine_require(all(lo <= value <= hi for value, lo, hi in zip(point, lower, upper)),
+                            "actual delivered x in original chart box")
+            _affine_same(result["controls_hex"], _affine_mapping(delivered, model["inputs"]), "delivered mapping")
+            _affine_require(result["mapping_valid"] is True, "delivered mapping decision")
+            certificate = _affine_certificate(point, x0, residual, matrix, lower, upper)
+            _affine_same(result["certificate"], certificate, "exact original-chart certificate")
+            blocks = [Fraction(v) for v in certificate["block_norm_squared"]]
+            classification = ("affine-witness" if all(v <= 1 for v in blocks) else
+                              "affine-box-exclusion" if Fraction(certificate["lower_bound"]) > 1 else "inconclusive")
+        else:
+            _affine_require(result["certificate"] is None, "failure cannot invent a certificate")
+        _affine_same(result["classification"], classification, "independent affine classification")
+        tick()
+        return {"schema": "ariadna-e28-audit-v1", "status": "passed-saved-affine-evidence-only",
+                "passed": True, "classification": classification, "model_sha256": _pin(model),
+                "result_sha256": _pin(result), "certificate": certificate, "probes_checked": 12,
+                "jacobians_checked": 1, "native_evaluations": 0, "spice_calls": 0, "integration_calls": 0,
+                "scientific_acceptance": False, "model_adopted": False,
+                "physical_target_closure": False}
+    except (KeyError, TypeError, InvalidOperation, OverflowError, IndexError, ZeroDivisionError) as exc:
+        raise ValueError(f"E28 audit: malformed saved evidence: {exc}") from exc

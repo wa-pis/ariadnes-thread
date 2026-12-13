@@ -1,10 +1,12 @@
-# Current goal — return and confirm one fixed-target continuation
+# Current goal — diagnose the saved affine command model
 
 Current next decision: [ADR0381](../../../docs/adr/0381-test-the-saved-affine-command-model.md)
 specifies a saved-only affine feasibility diagnostic at returned row126/J9, with
-one bounded linear solve and an independent exact supporting bound. Only design
-is completed in this window; implementation/execution await renewed authority.
-No further native continuation, changed physics or automatic window extension.
+one bounded linear solve and an independent exact supporting bound. The user
+authorized E28.2 implementation and artificial qualification on2026-12-13; work
+is qualified:338 targeted/9186 portable/413 live/Ruff and frozen full checks PASS.
+E28.3 retained execution is separately reserved and unstarted.
+Automation stays PAUSED; no native continuation or changed physical contract.
 
 
 [ADR0379](../../../docs/adr/0379-return-and-confirm-one-native-continuation.md)

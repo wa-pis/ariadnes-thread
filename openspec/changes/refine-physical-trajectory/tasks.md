@@ -11,8 +11,8 @@ the original failed E21.3 chain remains incomplete.
 
 ## E28 — diagnose the saved affine model
 
-- [x] E28.1: specify ADR0381's one saved-only J9/row126 affine question, exact supporting certificate, fixed operands/method, independent decisions, qualification and budgets. Verify saved facts, independent design review, sources/links, protected history/evidence, diff and strict; commit/push. No calculations or implementation in this window.
-- [ ] E28.2: after renewed work authority, implement the existing-entry saved-only mode and separate exact checker; qualify artificial analytic witness/exclusion/inconclusive, rounding, identity, cold import and budget paths, E26/E27 compatibility and targeted/frozen portable/live/Ruff/strict. Retain checks and commit/push before retained use.
+- [x] E28.1: specify ADR0381's one saved-only J9/row126 affine question, exact supporting certificate, fixed operands/method, independent decisions, qualification and budgets. Verify saved facts, independent design review, sources/links, protected history/evidence, diff and strict; commit/push. No calculations or implementation during the original window.
+- [x] E28.2: under renewed2026-12-13 work authority, implement the existing-entry saved-only mode and separate exact checker; qualify artificial analytic witness/exclusion/inconclusive, rounding, identity, cold import and budget paths, E26/E27 compatibility and targeted/frozen portable/live/Ruff/strict. Retain checks and commit/push before retained use. **Verified ADR0381:**338 targeted/9186 portable/42 existing archive skips/413 live/Ruff; frozen2078-file full check and strict PASS. Artificial cold/full-volume mode and independent exact checker pass; retained E28.3 remains unstarted.
 - [ ] E28.3: only after renewed authority and qualification, consume one fixed saved-data diagnostic (120/60/240 s, one linear solve, native/SPICE/integration zero), independently classify affine witness/exclusion/inconclusive without physical admission, retain original result/failure, update ADR/OpenSpec/CURRENT and commit/push. No automatic native successor.
 
 ## E27 — return and confirm one authenticated continuation

@@ -2,7 +2,7 @@
 
 Date: 2026-12-12 (Europe/Samara)
 Decision status: accepted as a bounded diagnostic design
-Implementation / verification: not started; design review only
+Implementation / verification: E28.2 qualified2026-12-13; E28.3 retained diagnostic not started
 Scope / milestone: M3; saved-data model diagnosis, no physical command admission
 Base revision: `dbcc34880d87fa1c6ddd44c06f44e52c3103adc3`
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e28--diagnose-the-saved-affine-model), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-diagnose-the-saved-affine-model-without-native-work)
@@ -113,10 +113,11 @@ These are conservative startup/admission bounds for a 6x6 saved model, not an
 assertion of measured runtime; full-volume artificial qualification must enforce
 them. Preserve the first result/failure and all identities, without retry.
 
-Only E28.1 design is authorized for the remaining original six-hour window.
-No E28 implementation or retained solve is started now. Implementation/execution
-requires renewed work authority after the original 18:05:31 Europe/Samara stop;
-no automatic window extension or new native continuation follows this design.
+The original six-hour window authorized only E28.1 design and ended at18:05:31
+Europe/Samara. On2026-12-13 the user renewed authority for E28.2 implementation,
+artificial qualification, documentation and commit/push. E28.3 retained use remains
+separately reserved and unstarted; automation remains PAUSED. No native continuation
+or automatic extension of the original window follows this implementation.
 
 ## Consequences, sources and verification
 
@@ -137,10 +138,55 @@ independent certificate. [JPL methodology, section2.6.5](https://descanso.jpl.na
 describes differential correction and basin dependence; it does not promise
 convergence for Ariadna's fixed transfer. These sources motivate method choice,
 not physical validation. The supporting-bound argument above follows directly
-from the nonnegative quadratic remainder, and will have independent analytic tests.
+from the nonnegative quadratic remainder, and has independent analytic tests.
 
-Design review verifies saved identities / row and matrix lineage, mathematical
+The original design review verified saved identities / row and matrix lineage, mathematical
 argument, source meanings, local links, protected history/source/evidence, diff
-and strict OpenSpec. No implementation, linear solve, native work, SPICE or
-integration is performed. Full tests are not repeated on unchanged runtime;
-ADR0379's 189 targeted / 9043 portable / 413 live / Ruff qualification remains.
+and strict OpenSpec. That design-only stage performed no implementation or
+calculation. E28.2 qualification will be recorded below after the mandatory
+frozen portable/live/Ruff checks; previous qualification remains historical.
+
+
+## Implementation qualification — 2026-12-13
+
+E28.2 extends the maintained native research entry with explicit `affine-run`,
+`affine-solve` and `affine-audit` modes. The fixed BVLS producer and separate
+Fraction checker reconstruct original actual-offset secants and certify the
+recorded rounded J9 on the delivered binary x chart. Witness, strict box exclusion,
+inconclusive and refusal remain distinct; no physical command is admitted.
+The saved history is retained from the corresponding historical audit, without
+refitting J9 backwards. Producer diagnostics, first failures and identities persist.
+
+Artificial qualification exercises the actual cold parent/producer/checker with
+142 rows,10 Jacobians,18 objective requests and348 payload members including320
+unopened snapshots. The manufactured capsule was136897612 bytes; admission opened
+37 distinct members and decompressed1156134 bytes; the cold episode took0.705s,
+inside unchanged120/60/240s caps and the256MiB decompression limit. No archived
+factory or source executes. Independent analytic witness/exclusion/inconclusive,
+exact-zero/rounding/boundary, corruption, deadline and forbidden-import tests pass.
+
+Two compatibility defects exposed during qualification were repaired without
+changing scientific gates: deadline addition can round beyond its exact declared
+budget, so construction rounds inward only when necessary; an overlapping parent
+alarm could interrupt child reaping, so cleanup defers that alarm until the killed
+child is reaped and both pipes close, then restores the original signal mask.
+Artificial old/new mode regressions verify the unchanged strict budgets, complete
+and partial audits, causal receipts and durable timeout refusal. Earlier failing
+development logs remain in the new evidence capsule; no old evidence was rewritten.
+
+[Qualification](experiments/0381-qualification.json),
+[closed source/test/check evidence](experiments/0381-qualification-evidence.zip),
+[targeted log](experiments/0381-targeted-tests.log) and
+[full log](experiments/0381-required-tests.log) bind the eight changed runtime/test
+files to base17718aeb0db91b647ad17aa8da0923b8334398de. Targeted338 tests pass;
+230 core/auditor results are console-reported explicitly,102 cold/legacy and6 shared
+watchdog results have raw logs. Mandatory `make check` exits0 in909.269s:
+9186 portable,42 existing archival skips,413 live and Ruff PASS. Before/after
+snapshots of2078 tracked/untracked nonignored files, Git status/staging and HEAD
+are identical. Only established live regression uses native/SPICE resources;
+no retained E28 solve, new mission propagation or physical qualification occurred.
+
+[Implementation checks](experiments/0381-implementation-verification.json) verify
+strict OpenSpec, local links, protected history and original44 physical source
+pins. E28.2 is qualified; E28.3 remains separately reserved and unstarted.
+Automation stays PAUSED; target closure, physical accuracy, safety and M3 remain open.

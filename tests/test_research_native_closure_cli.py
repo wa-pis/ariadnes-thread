@@ -4,6 +4,7 @@ from __future__ import annotations
 from copy import deepcopy
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import signal
 import subprocess
@@ -58,6 +59,10 @@ def prepare_trial(inputs, deadline_s):
         if time.monotonic() >= deadline_s: raise TimeoutError('final resources')
     return evaluate,verify
 '''
+
+
+def _deadline(start: float, duration: float) -> float:
+    return math.nextafter(start+duration, start)
 
 
 def _put(members: dict[str, bytes], name: str, value: Any) -> None:
@@ -210,7 +215,7 @@ def _fixture(tmp_path: Path, fail: str = '') -> tuple[Path, dict[str, bytes]]:
     request = {'schema':'ariadna-e26-request-v1','method':entry.METHOD,
                'capsules':{'original':original,'seed':seed},'native_factory':{'path':str(factory),'sha256':cli._digest(factory)},
                'source_sha256':archive._sources(),'scipy_source_sha256':entry._scipy_sources(),
-               'output':str(tmp_path/'e26'),'start_s':start,'deadline_s':start+1500}
+               'output':str(tmp_path/'e26'),'start_s':start,'deadline_s':_deadline(start,1500.)}
     path = tmp_path/'request.json'
     path.write_bytes(cli._bytes(request))
     return path,members
@@ -497,7 +502,7 @@ def _continuation_fixture(tmp_path: Path) -> tuple[Path, dict[str, bytes]]:
     assert len(raw['rows']) == 265 and raw['callbacks'][-1]['row_id'] == 251
     checked = auditor.audit(bundle,raw)
     base = raw['started_monotonic_s']-1.
-    old.update(start_s=base,deadline_s=base+1500.)
+    old.update(start_s=base,deadline_s=_deadline(base,1500.))
     prefix = 'episode/episode/'
     members: dict[str, bytes] = {}
     _put(members,'episode/request.json',old)
@@ -510,11 +515,11 @@ def _continuation_fixture(tmp_path: Path) -> tuple[Path, dict[str, bytes]]:
         finished = raw['finished_monotonic_s']+.1 if phase == 'solve' else at+.1
         receipt = {'schema':'ariadna-e26-phase-v1','phase':phase,'passed':True,'first_error':None,
                    'request_sha256':_pin(old),'report_sha256':sha256(members[prefix+filename]).hexdigest(),
-                   'start_s':at,'finished_s':finished,'deadline_s':at+limit,
+                   'start_s':at,'finished_s':finished,'deadline_s':_deadline(at,limit),
                    'episode_deadline_s':old['deadline_s'],'source_sha256':old['source_sha256']}
         claim = {'schema':'ariadna-e26-claim-v1','phase':phase,'request_sha256':_pin(old),
-                 'start_s':at,'deadline_s':at+limit}
-        parent = {'phase':phase,'start_s':at-.1,'finished_s':finished+.1,'deadline_s':at+limit,
+                 'start_s':at,'deadline_s':_deadline(at,limit)}
+        parent = {'phase':phase,'start_s':at-.1,'finished_s':finished+.1,'deadline_s':_deadline(at,limit),
                   'process':{'exit_code':0},'completion_sha256':_pin(receipt),'report_sha256':receipt['report_sha256']}
         for suffix,value in (('completion.json',receipt),('claim.json',claim),('parent.json',parent)):
             _put(members,prefix+phase+'-'+suffix,value)
@@ -566,7 +571,7 @@ def _continuation_fixture(tmp_path: Path) -> tuple[Path, dict[str, bytes]]:
     request = deepcopy(old)
     request.update(method=entry.CONTINUATION_METHOD,capsules={'original':old['capsules']['original'],
                    'seed':{'path':str(seed),'sha256':seed_pin}},output=str(tmp_path/'e27'),
-                   start_s=start,deadline_s=start+1500.,source_sha256=archive._sources())
+                   start_s=start,deadline_s=_deadline(start,1500.),source_sha256=archive._sources())
     path.write_bytes(cli._bytes(request))
     return path,members
 

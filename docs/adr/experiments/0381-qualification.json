@@ -1,0 +1,67 @@
+{
+  "artificial_full_volume": {
+    "admission_decompressed_bytes": 1156134,
+    "cold_parent_producer_checker_s": 0.705,
+    "distinct_opened_members": 37,
+    "jacobians": 10,
+    "objective_requests": 18,
+    "payload_members": 348,
+    "rows": 142,
+    "stored_capsule_bytes": 136897612,
+    "unopened_snapshots": 320
+  },
+  "automation": "PAUSED",
+  "base_revision": "17718aeb0db91b647ad17aa8da0923b8334398de",
+  "checks": {
+    "existing_archive_skips": 42,
+    "frozen_checkout": true,
+    "full_elapsed_s": 909.2689949590003,
+    "full_exit_code": 0,
+    "live": 413,
+    "portable": 9186,
+    "ruff": "passed",
+    "targeted": 338
+  },
+  "established_live_regression_ran": true,
+  "evidence_sha256": "31259815c205778efe5aa47bb74d344c068fa32a4d84ec8aeb91077ab6321a31",
+  "independent_review": {
+    "capsule_process_and_exact_deadline_invariants": "passed",
+    "protected_inputs_and_history": "passed",
+    "rounded_matrix_and_delivered_x_arithmetic": "passed",
+    "strict_two_block_witness_and_supporting_bound": "passed"
+  },
+  "model_adopted": false,
+  "new_retained_optimizer_native_spice_integration_calls": 0,
+  "physical_target_closure": false,
+  "required_result": {
+    "after_sha256": "acaf2bad70a2cb9f36acd37cde1c71c91e0d2808b95dfd4136c8d264d27bf343",
+    "base_revision": "17718aeb0db91b647ad17aa8da0923b8334398de",
+    "before_sha256": "acaf2bad70a2cb9f36acd37cde1c71c91e0d2808b95dfd4136c8d264d27bf343",
+    "checkout_frozen": true,
+    "command": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "check"
+    ],
+    "elapsed_s": 909.2689949590003,
+    "exit_code": 0,
+    "finished_s": 4221.412279375,
+    "log_sha256": "f2a54fdc26a713c29a6a93bbab61b6acb78169d7f2779bda30956e4604d740d8",
+    "schema": "ariadna-e28-required-check-v1",
+    "start_s": 3312.143284416
+  },
+  "retained_e28_run": false,
+  "schema": "ariadna-e28-qualification-v1",
+  "scientific_acceptance": false,
+  "scope": "E28.2 saved affine mode, independent exact checker and manufactured closed-capsule/process qualification; established live regression only.",
+  "source_and_test_sha256": {
+    "src/space_nav/research_native_closure.py": "0484220730efcd5c936e823bb2b64bbaf27d7dfde8856baf7a0efc32fa54a2d9",
+    "src/space_nav/research_native_closure_audit.py": "44deff1bff44d39b1a5ecfac81649109bd35a8fcedd44ee13a71c96fd086c5b2",
+    "src/space_nav/research_native_closure_cli.py": "e1225848a161dd2583140aa3257e894f3e941a4200c59bd60786239f4a5c231a",
+    "src/space_nav/research_sensitivity_cli.py": "d3deac64bed014c93a0d00f293926d4e688f9a4ebc94a59046f48423e4f4e2d8",
+    "tests/test_research_affine_closure_cli.py": "86dc3aa63032fe8db8923341fbb4d2129eb48a4b0c590dd1ec2796eed2fb9b89",
+    "tests/test_research_native_closure.py": "3b8475b09023dbbd5a7e5a6feebb99ca4c14ac7afa2aeb33b5768ec169df10e6",
+    "tests/test_research_native_closure_audit.py": "6b9f0a7b33ab09dc9e5db9a0096ee67cf35eecfd248a3bdfe191a8041b60cfcf",
+    "tests/test_research_native_closure_cli.py": "6a09c395c51cd857f3a4ae8570b1a0c28c4c14c6f4846670b6fa477fd9ba5132"
+  }
+}
