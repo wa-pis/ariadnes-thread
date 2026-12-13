@@ -1,0 +1,190 @@
+{
+  "artifact_sha256": {
+    "caller-finalized.json": "c42625c7c3eb8f61d88e4e70031d3b5e0a625c19321f290a98efde42dc3c7bd4",
+    "caller-return.json": "d91d2647f3286f165ccfa11a7eff94ab5db70ea8daf6a11113b78eed18fe84bb",
+    "caller.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "caller.stdout.log": "8bb4521fdded8896fc55f8d7d26a3b4e16d4e02363ec1da89a2237e72d2cdca4",
+    "episode/affine-audit-claim.json": "6766e0144f414b6bcaf1cad6b3e817383bc62b0748d57fc55c435ec1f1b1a251",
+    "episode/affine-audit-completion.json": "70eff21c3b234a06ac2e811a425afa72d058e65da5b4c0d18e10ca8b082ed4d0",
+    "episode/affine-audit-parent.json": "cdb1db1cfcfe40ab8c182ed7f18efda893658877c2af5c6501cd7634769d6f0a",
+    "episode/affine-audit.json": "b7de4aa50ab3c3581e5019e642546ac9a0ee1e5a44e40b984d8c50122b8ddedb",
+    "episode/affine-audit.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "episode/affine-audit.stdout.log": "70eff21c3b234a06ac2e811a425afa72d058e65da5b4c0d18e10ca8b082ed4d0",
+    "episode/affine-result.json": "88df9a2e4cac2823c534472649071d70544009ad8dd753a23c21ef37db54ac3e",
+    "episode/affine-solve-claim.json": "2d6daa576104d0602e67a697504d9d179d60b09111829332e092e2061a81da6a",
+    "episode/affine-solve-completion.json": "903532ac0fd5eba664f3d810ed195d9ac491e285f2b8b978cda55a05541fbdbb",
+    "episode/affine-solve-parent.json": "061f5352a5e4956db3f5462f17c7a1c397dd693e8cf458acc478c076fb952b7f",
+    "episode/affine-solve.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "episode/affine-solve.stdout.log": "903532ac0fd5eba664f3d810ed195d9ac491e285f2b8b978cda55a05541fbdbb",
+    "episode/episode-claim.json": "14e4658ad7811372c9f4fd385131762e240b26d081b393282daad2dcc0e8db76",
+    "episode/episode-completion.json": "8bb4521fdded8896fc55f8d7d26a3b4e16d4e02363ec1da89a2237e72d2cdca4",
+    "final-write-observation.json": "6193eca087d1ce91acb8c166a81c4a508d633824a8894ecb08a6f6dfb961dbca",
+    "request.json": "938aba0341e26bcbfe65198a9d84245d87538179d7c7919704777218148bf5bf"
+  },
+  "automation": "PAUSED",
+  "campaign": "E28.3",
+  "caps_s": {
+    "checker": 60,
+    "parent": 240,
+    "producer": 120
+  },
+  "center_row": 126,
+  "classification": "affine-box-exclusion",
+  "controls_hex": [
+    "-0x1.6c7331a84e36fp-2",
+    "0x1.717391bcb060cp-1",
+    "0x1.1e21ca6b0b7a5p+12",
+    "-0x1.2333b58f1248ap+1",
+    "-0x1.0c2b6f1dff866p-1",
+    "0x1.fe302b822c99cp+10"
+  ],
+  "date": "2026-12-13",
+  "delivered_x_hex": [
+    "-0x1.6c7331a84e36fp-2",
+    "0x1.717391bcb060cp-1",
+    "0x1.fff3a40772c3ep-1",
+    "-0x1.2333b58f1248ap+1",
+    "-0x1.0c2b6f1dff866p-1",
+    "0x1.6223662f1e971p-1"
+  ],
+  "elapsed_through_final_write_observation_s": 0.5553176249995886,
+  "evidence_sha256": "08e59713fbfa8738b753fca90c823b89ea612185eed958b556733c6da475f9f4",
+  "exact_certificate": {
+    "block_norm_squared": [
+      "225473358683811991514996895896663918458325942979009792596484686385977/25108406941546723055343157692830665664409421777856138051584",
+      "276321150342002068337403077824234498534184590965580081662022571021/1532495540865888858358347027150309183618739122183602176"
+    ],
+    "cost": "4752719085887173879155008922968921942442406281359073850547062489994041/50216813883093446110686315385661331328818843555712276103168",
+    "delta": [
+      "1535669288515/9007199254740992",
+      "-802364116865/9007199254740992",
+      "874209006817/4503599627370496",
+      "239467702408477/2251799813685248",
+      "-4119809481949981/18014398509481984",
+      "-2234644276153/2251799813685248"
+    ],
+    "gradient": [
+      "-35365702060706452187258858006046763553/21267647932558653966460912964485513216",
+      "2431080077888094641291881490097373551/1329227995784915872903807060280344576",
+      "-22026588775134187105767074328785135882218173531951/42535295865117307932921825928971026432",
+      "-66211808424230310840330677565021327817/348449143727040986586495598010130648530944",
+      "-691318405499050235766829442174532342509/1393796574908163946345982392040522594123776",
+      "-20424298886214035526360606028337229723/42535295865117307932921825928971026432"
+    ],
+    "lower_bound": "4752719085377041667430095850392503033131769063451896777236738928629977/50216813883093446110686315385661331328818843555712276103168",
+    "q": [
+      "148041824956406544076583963955307/158456325028528675187087900672",
+      "954916214649290983192973684928131/19807040628566084398385987584",
+      "1615801290062201609513022125716329/19807040628566084398385987584",
+      "-62327686006290168771771699245359/309485009821345068724781056",
+      "-373880655419517115271667892368363/1237940039285380274899124224",
+      "-136362163702670091346951611656983/618970019642690137449562112"
+    ]
+  },
+  "external_process_elapsed_s": 0.5349651249998715,
+  "external_process_exit_code": 0,
+  "finalized_elapsed_s": 0.5550101249991712,
+  "first_error": null,
+  "historical_prior_model_trials_retained": 17,
+  "independent_audit": "passed-saved-affine-evidence-only",
+  "independent_review_sha256": "c925274bf7839fc0716b0e11524f45370ae9b4016f564333f83a290045053142",
+  "integration_calls": 0,
+  "jacobian": 9,
+  "jacobians_checked": 1,
+  "mapping_valid": true,
+  "mission_safety": false,
+  "model_adopted": false,
+  "native_evaluations": 0,
+  "nonlinear_infeasibility_proved": false,
+  "optimizer": {
+    "active_mask": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cost": 94643979145.14598,
+    "fun": [
+      934.2752643651174,
+      48210.94844789824,
+      81577.11797348567,
+      -201391.61519412594,
+      -302018.38825355953,
+      -220304.95722779306
+    ],
+    "message": "The relative change of the cost function is less than `tol`.",
+    "nit": 3,
+    "optimality": 4.7535862343763235e-07,
+    "status": 2,
+    "success": true,
+    "unbounded_sol": [
+      [
+        10.338460319898799,
+        137.04177179529918,
+        3920.1577211472427,
+        4337.443414516273,
+        -8541.954375708881,
+        -3398.6009975989487
+      ],
+      [],
+      6,
+      [
+        16654.942386736573,
+        3429.525786860768,
+        165.25733666567365,
+        94.92798776983248,
+        44.20343322197364,
+        2.591844306305055
+      ]
+    ],
+    "x": [
+      4.778376068038842,
+      -19.780907365323547,
+      2.0806703260996695,
+      426.58497884210715,
+      -8454.991669793439,
+      -13.404514930025513
+    ],
+    "x_hex": [
+      "0x1.31d0e9db0dd14p+2",
+      "-0x1.3c7e98b8b4529p+4",
+      "0x1.0a5367be2d88cp+1",
+      "0x1.aa95c12c63b3cp+8",
+      "-0x1.0837eef0929a0p+13",
+      "-0x1.acf1c94b66818p+3"
+    ]
+  },
+  "phase_process_elapsed_s": {
+    "affine-audit": 0.13936508400001912,
+    "affine-solve": 0.328751832999842
+  },
+  "physical_target_closure": false,
+  "presentation_only_decimal_approximations": {
+    "cost": "94643979145.14599288170889241727790810537",
+    "lower_bound": "94643979134.98739913037056059067300124226",
+    "normalized_position_norm": "94762.83341783409207370222770800842540630",
+    "normalized_velocity_norm": "424626.8522984807799224717241390210004397"
+  },
+  "probes_checked": 12,
+  "producer_compute_elapsed_s": 0.1862878339998133,
+  "reference": {
+    "epoch": "TDB seconds since J2000",
+    "internal_units": "SI",
+    "orientation": "J2000",
+    "origin": "SSB"
+  },
+  "revision": "aa8c7536cd2026cd44aed50c207efc3c3677e301",
+  "scales": {
+    "position_m": 1000.0,
+    "velocity_m_s": 0.01
+  },
+  "schema": "ariadna-e28-outcome-v1",
+  "scientific_acceptance": false,
+  "scope": "Exact exclusion only for the fixed rounded saved J9 affine model over its original chart box; no physical trajectory was evaluated.",
+  "solver_calls": 1,
+  "spice_calls": 0,
+  "status": "completed",
+  "veto": false
+}

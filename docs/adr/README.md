@@ -1,4 +1,6 @@
-- [0381 — Test the saved affine command model](0381-test-the-saved-affine-command-model.md) — bounded saved-only design; E28.2/E28.2a qualified, latest176 targeted/9195 portable/413 live/Ruff with a frozen full check; authorized E28.3 unstarted; no physical reachability claim.
+- [0382 — Record the saved affine box exclusion](0382-record-the-saved-affine-box-exclusion.md) — one saved-only solve, exact L>1 and independent audit PASS; no closing point in the fixed affine box, no nonlinear infeasibility claim.
+
+- [0381 — Test the saved affine command model](0381-test-the-saved-affine-command-model.md) — bounded saved-only design; E28.2/E28.2a qualified, latest176 targeted/9195 portable/413 live/Ruff with a frozen full check; E28.3 consumed in ADR0382; no physical reachability claim.
 
 - [0380 — Record the confirmed native continuation](0380-record-confirmed-native-continuation.md) — actual returned/replayed endpoint,142 complete observations/426 arcs, independent complete audit PASS; both-block seed improvement, local progress/closure false.
 

@@ -1,14 +1,16 @@
 # Active research design — saved affine diagnosis
 
-Current next decision: [ADR0381](../../../docs/adr/0381-test-the-saved-affine-command-model.md)
-specifies a saved-only affine feasibility diagnostic at returned row126/J9, with
-one bounded linear solve and an independent exact supporting bound. The user
-authorized E28.2 implementation and artificial qualification on2026-12-13; work
-is qualified, including E28.2a: 176 targeted/9195 portable/413 live/Ruff and frozen
-full checks PASS. Real receipt binding and timeout ownership are repaired; all
-four failed qualification runs are retained. The user authorized one E28.3 on
-2026-12-13 after qualified push; retained execution is still unstarted.
-Automation stays PAUSED; no native continuation or changed physical contract.
+[ADR0381](../../../docs/adr/0381-test-the-saved-affine-command-model.md) governs
+the now-consumed E28.3 diagnostic. [ADR0382](../../../docs/adr/0382-record-the-saved-affine-box-exclusion.md) records one
+saved-only BVLS call, a separate exact audit and independent review PASS.
+The strict supporting bound L≈94643979134.9874>1 excludes both-block closure only
+in the fixed rounded J9/row126 affine box. No nonlinear infeasibility, physical
+trajectory closure, model adoption or native successor follows. The final write
+was observed0.555317625s after start, within240s; native/SPICE/integration zero.
+E28.2/E28.2a qualification is retained:176 targeted/9195 portable/413 live/Ruff,
+frozen full checks and strict PASS. Automation stays PAUSED. Next is a substantive
+method/formulation decision, not a queued native run. Original scientific gates
+and M3/task3.9 remain open. The campaign descriptions below are retained context.
 
 
 [ADR0379](../../../docs/adr/0379-return-and-confirm-one-native-continuation.md)

@@ -2,7 +2,7 @@
 
 Date: 2026-12-12 (Europe/Samara)
 Decision status: accepted as a bounded diagnostic design
-Implementation / verification: E28.2 qualified2026-12-13; E28.3 retained diagnostic not started
+Implementation / verification: E28.2/E28.2a qualified; E28.3 consumed once in [ADR0382](0382-record-the-saved-affine-box-exclusion.md)
 Scope / milestone: M3; saved-data model diagnosis, no physical command admission
 Base revision: `dbcc34880d87fa1c6ddd44c06f44e52c3103adc3`
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e28--diagnose-the-saved-affine-model), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-diagnose-the-saved-affine-model-without-native-work)
@@ -254,3 +254,8 @@ counts remain zero. [Document checks](experiments/0381-admission-lifecycle-verif
 verify links, strict OpenSpec, old evidence/history and original 44 physical pins.
 E28.2a is qualified. The user authorized the single E28.3 on 2026-12-13;
 commit/push this correction before dispatch. Automation remains PAUSED.
+
+
+E28.3 was consumed once after the qualified correction push. [ADR0382](0382-record-the-saved-affine-box-exclusion.md)
+records an independently verified exact affine-box exclusion; no physical successor
+or nonlinear infeasibility claim follows. Earlier preparation states above are historical.
