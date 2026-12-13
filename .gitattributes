@@ -4,3 +4,6 @@ moon_to_mars.py -text
 *.png binary
 *.jpg binary
 *.pdf binary
+
+# Preserve original warning whitespace in this retained raw diagnostic log.
+docs/adr/experiments/0381-admission-lifecycle-targeted.log whitespace=-blank-at-eol

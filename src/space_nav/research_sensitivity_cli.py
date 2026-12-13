@@ -108,26 +108,46 @@ def _watch_worker(command: Sequence[str], output: Path, errors: Path,
 
     remaining()
     began = time.monotonic()
-    process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                               stderr=subprocess.PIPE, start_new_session=True)
-    assert process.stdout is not None and process.stderr is not None
+    previous_handler = signal.getsignal(signal.SIGALRM)
+    pending_alarm: tuple[int, Any] | None = None
+
+    def defer_alarm(signum: int, frame: Any) -> None:
+        nonlocal pending_alarm
+        pending_alarm = (signum, frame)
+
+    def deliver_alarm() -> None:
+        nonlocal pending_alarm
+        alarm, pending_alarm = pending_alarm, None
+        if alarm is not None:
+            if callable(previous_handler):
+                previous_handler(*alarm)
+            elif previous_handler == signal.SIG_DFL:
+                signal.raise_signal(signal.SIGALRM)
+
+    # Python can deliver a handler via another thread despite this thread's mask.
+    # Defer the handler itself until the child belongs to a cleanup scope.
+    signal.signal(signal.SIGALRM, defer_alarm)
     try:
-        with selectors.DefaultSelector() as selector:
-            selector.register(process.stdout, selectors.EVENT_READ, output)
-            selector.register(process.stderr, selectors.EVENT_READ, errors)
-            while selector.get_map() or process.poll() is None:
-                for key, _ in selector.select(min(0.05, remaining())):
-                    data = os.read(key.fileobj.fileno(), 8192)
-                    if data:
-                        evidence.write(key.data, data)
-                    else:
-                        selector.unregister(key.fileobj)
-            remaining()
-        return {"exit_code": process.returncode, "elapsed_s": time.monotonic() - began}
-    finally:
-        # Defer an overlapping parent alarm until the killed child is reaped.
-        previous_mask = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGALRM})
+        process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE, start_new_session=True)
         try:
+            signal.signal(signal.SIGALRM, previous_handler)
+            deliver_alarm()
+            assert process.stdout is not None and process.stderr is not None
+            with selectors.DefaultSelector() as selector:
+                selector.register(process.stdout, selectors.EVENT_READ, output)
+                selector.register(process.stderr, selectors.EVENT_READ, errors)
+                while selector.get_map() or process.poll() is None:
+                    for key, _ in selector.select(min(0.05, remaining())):
+                        data = os.read(key.fileobj.fileno(), 8192)
+                        if data:
+                            evidence.write(key.data, data)
+                        else:
+                            selector.unregister(key.fileobj)
+                remaining()
+            return {"exit_code": process.returncode, "elapsed_s": time.monotonic() - began}
+        finally:
+            signal.signal(signal.SIGALRM, defer_alarm)
             try:
                 os.killpg(process.pid, signal.SIGKILL)
             except ProcessLookupError:
@@ -138,8 +158,11 @@ def _watch_worker(command: Sequence[str], output: Path, errors: Path,
                 finally:
                     process.stdout.close()
                     process.stderr.close()
-        finally:
-            signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)
+    finally:
+        signal.signal(signal.SIGALRM, previous_handler)
+        # Preserve an existing failure; callers independently retain late vetoes.
+        if sys.exc_info()[0] is None:
+            deliver_alarm()
 
 
 def _clock_marker(path: Path, value: dict[str, float]) -> None:

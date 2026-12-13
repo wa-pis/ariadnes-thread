@@ -856,11 +856,11 @@ def load_affine_model(request_path: Path) -> dict[str, Any]:
         _same(read('episode/launcher.stdout.log'), end, 'E28 original episode stdout')
         caller, final, outer = [read(name) for name in ('episode/caller-return.json',
             'episode/caller-finalized.json', 'launcher/process-observation.json')]
-        _require(caller['schema'] == 'ariadna-e26-caller-v1' and caller['passed'] is True
+        _require(caller['schema'] == 'ariadna-e27-caller-v1' and caller['passed'] is True
                  and type(caller['process']['exit_code']) is int and caller['process']['exit_code'] == 0
                  and all(caller[k] is True for k in ('actual_stdout_matches_episode',
                      'source_and_inputs_unchanged', 'within_external_limit', 'within_user_window'))
-                 and final['schema'] == 'ariadna-e26-finalized-v1' and final['passed'] is True
+                 and final['schema'] == 'ariadna-e27-finalized-v1' and final['passed'] is True
                  and final['within_external_limit'] is True and final['within_user_window'] is True
                  and final['start_s'] == caller['start_s'] == old['start_s']
                  and end['finished_s'] <= caller['returned_s'] <= final['finished_s'] < old['deadline_s']
@@ -871,14 +871,14 @@ def load_affine_model(request_path: Path) -> dict[str, Any]:
         _same(caller['episode_sha256'], digest('episode/episode/episode-completion.json'), 'E28 caller episode pin')
         _same(final['caller_return_sha256'], digest('episode/caller-return.json'), 'E28 final caller pin')
         _same(read('launcher/caller.stdout.log'), caller, 'E28 actual outer stdout')
-        _require(outer['schema'] == 'ariadna-e26-external-process-observation-v1'
+        _require(outer['schema'] == 'ariadna-e27-external-process-observation-v1'
                  and type(outer['observed_exit_code']) is int and outer['observed_exit_code'] == 0
                  and outer['started_s'] <= outer['finished_s']
                  and outer['elapsed_s'] == outer['finished_s']-outer['started_s'], 'E28 observed outer exit')
         _same(outer['stdout_sha256'], digest('launcher/caller.stdout.log'), 'E28 outer stdout pin')
         _same(outer['stderr_sha256'], digest('launcher/caller.stderr.log'), 'E28 outer stderr pin')
         preflight = read('episode/preflight.json')
-        _require(preflight['schema'] == 'ariadna-e26-preflight-v1' and preflight['status'] == 'passed'
+        _require(preflight['schema'] == 'ariadna-e27-preflight-v1' and preflight['status'] == 'passed'
                  and preflight['source_and_inputs_unchanged'] is True and preflight['no_new_scientific_work'] is True,
                  'E28 original preflight')
         _same(preflight['request_sha256'], request_pin, 'E28 preflight request')

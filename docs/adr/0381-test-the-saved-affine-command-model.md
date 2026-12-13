@@ -190,3 +190,67 @@ no retained E28 solve, new mission propagation or physical qualification occurre
 strict OpenSpec, local links, protected history and original44 physical source
 pins. E28.2 is qualified; E28.3 remains separately reserved and unstarted.
 Automation stays PAUSED; target closure, physical accuracy, safety and M3 remain open.
+
+
+## Retained-admission correction — 2026-12-13
+
+After the user authorized E28.3, a read-only comparison with the closed0380
+receipt metadata found that its external caller, finalization, outer-observation
+and preflight schemas are E27, while the artificial fixture and saved admission
+incorrectly required E26. Internal episode/claim/phase schemas really remain E26.
+No retained mode, linear solver, SPICE or integration was executed; E28.3 is not
+consumed. The original qualification proves its artificial paths, not this real
+schema binding. Preserve that qualification and correct only these four external
+schema requirements and manufactured records, adding reidentified wrong-version
+refusal tests. Requalify the cold/legacy path and mandatory frozen portable/live/
+Ruff/strict checks, then commit/push before the single retained diagnostic.
+No new formula, physical operand, scientific gate, budget or retry is introduced.
+
+
+
+Correction qualification exposed two independently reproduced lifecycle problems:
+a timeout can interrupt child creation before cleanup owns its handle, and an
+alarm delivered via another thread bypasses a main-thread signal mask. The shared
+watcher therefore defers the Python alarm handler across creation and cleanup,
+then restores/delivers it after ownership or reaping; an existing first failure
+is preserved. The existing watchdog restores inherited/pending mask state inside
+its protected scope. Deterministic main/worker delivery, inherited-mask and pending
+entry tests verify the whole path. An unsafe process-directed signal in the pending
+test itself killed the second portable run; that oracle now runs in an isolated
+child and targets the blocked main thread, with an unblocked worker present.
+Preserve both failed full runs and isolated reproductions without relabeling them.
+No process/scientific budget is increased and no retained E28 attempt has started.
+
+
+The next full run exposed an artificial negative-test clock oracle error: adding
+1320 s rounded the fabricated end inward, leaving exact elapsed 1320−2^-40 s.
+Acceptance was correct. Only that manufactured timestamp now rounds outward with
+`nextafter`; an independent Fraction postcondition verifies elapsed>=1320 s.
+The production timing predicate and all caps remain unchanged. Preserve this
+third failed full run and its exact artificial reproduction alongside the first two.
+
+The fourth full run passed9195 portable tests but two existing UI Calculate waits
+hit their30s harness cap before the scenario's existing300s search cap. Test-only
+Calculate waits now use that scenario budget plus the existing30s rendering grace;
+ordinary reruns keep30s. All real search/sampling/provenance assertions and candidate
+budgets remain. A subsequent targeted slider timeout did not reproduce in one
+instrumented isolated check (slider0.382s, clocks agree within22µs). Preserve that
+failure too: no causal explanation or permanent UI fix is claimed. One instrumented
+group and the uninstrumented full suite below qualify the current code, not a UI SLA.
+
+[Correction qualification](experiments/0381-admission-lifecycle-qualification.json),
+[closed correction evidence](experiments/0381-admission-lifecycle-qualification.zip),
+[targeted log](experiments/0381-admission-lifecycle-targeted.log) and
+[full log](experiments/0381-admission-lifecycle-required.log) pin twelve runtime/test
+files against base f7921727a14defaa100ff61fa72e6aca2e25abad. All 176 targeted,
+9195 portable, 42 existing archival skips, 413 live and Ruff PASS. Mandatory full
+`make check` exits0 in899.993s with identical before/after
+snapshots of 2083 files, HEAD, status and staging.
+Read-only metadata review verifies 45 joins against the actual pinned E27 capsule;
+independent review accepts the scoped main-thread watchdog route. This is not a
+hard-real-time or arbitrary external-signal guarantee. Established live regressions
+use pinned SPICE/native resources; retained E28 solve/native/SPICE/integration
+counts remain zero. [Document checks](experiments/0381-admission-lifecycle-verification.json)
+verify links, strict OpenSpec, old evidence/history and original 44 physical pins.
+E28.2a is qualified. The user authorized the single E28.3 on 2026-12-13;
+commit/push this correction before dispatch. Automation remains PAUSED.

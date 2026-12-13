@@ -1,0 +1,57 @@
+{
+  "automation": "PAUSED",
+  "base_revision": "f7921727a14defaa100ff61fa72e6aca2e25abad",
+  "checks": {
+    "existing_archive_skips": 42,
+    "frozen_checkout": true,
+    "frozen_files": 2083,
+    "full_elapsed_s": 899.9933402499992,
+    "full_exit_code": 0,
+    "live": 413,
+    "portable": 9195,
+    "ruff": "passed",
+    "targeted": 176
+  },
+  "evidence_sha256": "ef7d08b0389dee5574221bc3c650125b63b993624420362edf66988b20a585d7",
+  "failed_full_runs_retained": 4,
+  "intermittent_ui_slider_timeout_cause": "not reproduced in bounded diagnostic; no causal resolution claimed",
+  "new_retained_optimizer_native_spice_integration_calls": 0,
+  "physical_target_closure": false,
+  "preflight_metadata_checks": 45,
+  "prior_full_failure_retained": true,
+  "required_result": {
+    "after_sha256": "2da8311718c0a220ec5e0cb5d6bd69a110f4240a8d5dc53c636909b1efa8a527",
+    "base_revision": "f7921727a14defaa100ff61fa72e6aca2e25abad",
+    "before_sha256": "2da8311718c0a220ec5e0cb5d6bd69a110f4240a8d5dc53c636909b1efa8a527",
+    "checkout_frozen": true,
+    "command": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "check"
+    ],
+    "elapsed_s": 899.9933402499992,
+    "exit_code": 0,
+    "finished_s": 10104.868771,
+    "log_sha256": "04d04d0b680724850ba2cb357952d1fc595fc5034e2917241950801908690db3",
+    "schema": "ariadna-e28-admission-lifecycle-ui-required-check-v1",
+    "start_s": 9204.87543075
+  },
+  "retained_e28_run": false,
+  "schema": "ariadna-e28-admission-lifecycle-qualification-v1",
+  "scientific_acceptance": false,
+  "scope": "Four exact E27 external receipt schemas; Python-handler deferral across child creation/cleanup and inherited/pending alarm-mask restoration. Artificial late-archive timestamp is rounded outward with an exact oracle. Calculate-button test waits match the existing 300s search budget plus30s render grace. Scientific formulas and gates unchanged.",
+  "source_and_test_sha256": {
+    "src/space_nav/research_native_closure.py": "0484220730efcd5c936e823bb2b64bbaf27d7dfde8856baf7a0efc32fa54a2d9",
+    "src/space_nav/research_native_closure_audit.py": "44deff1bff44d39b1a5ecfac81649109bd35a8fcedd44ee13a71c96fd086c5b2",
+    "src/space_nav/research_native_closure_cli.py": "b0c9e24cd34fd355e624412c588e637464c00b23ac14e97560af6a71c1987917",
+    "src/space_nav/research_sensitivity_cli.py": "226c0b0d20753098a47e5754692da220d540eb574d28472f43bc68e64d4aaf84",
+    "src/space_nav/research_sensitivity_derived.py": "e3f26563f5191d68d7b9d2dc5c0c4548e1e53887d10bb8f3dda7f2cfd7b50be7",
+    "tests/test_explorer_ui.py": "236ff1af6cc25931306d489f75d80e6bf4c871eecfa9d504b7613f5e4d0e12b9",
+    "tests/test_research_affine_closure_cli.py": "81526975d7464bfd24853cdbe46e2815ae6dd915ec131dffdb251c10ec1ec3d3",
+    "tests/test_research_native_closure.py": "3b8475b09023dbbd5a7e5a6feebb99ca4c14ac7afa2aeb33b5768ec169df10e6",
+    "tests/test_research_native_closure_audit.py": "6b9f0a7b33ab09dc9e5db9a0096ee67cf35eecfd248a3bdfe191a8041b60cfcf",
+    "tests/test_research_native_closure_cli.py": "6a09c395c51cd857f3a4ae8570b1a0c28c4c14c6f4846670b6fa477fd9ba5132",
+    "tests/test_research_sensitivity_archive.py": "a3427998f9b1b89918b20ecb1c860dea90404e2bc102e398e535ff43354660fb",
+    "tests/test_research_sensitivity_watchdog.py": "374a4177d2731c255546ea79313165d7dd2f1989d55e9fab514cc927b84cc415"
+  }
+}

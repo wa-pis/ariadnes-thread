@@ -115,7 +115,7 @@ def _closed_e27(tmp_path: Path) -> tuple[dict[str, str], dict[str, bytes], dict[
     _put(members, prefix+'episode-completion.json', end)
     _put(members, 'episode/launcher.stdout.log', end)
     members['episode/launcher.stderr.log'] = b''
-    caller = {'schema': 'ariadna-e26-caller-v1', 'passed': True, 'process': {'exit_code': 0},
+    caller = {'schema': 'ariadna-e27-caller-v1', 'passed': True, 'process': {'exit_code': 0},
               'episode': end, 'actual_stdout_matches_episode': True,
               'source_and_inputs_unchanged': True, 'within_external_limit': True,
               'within_user_window': True, 'request_sha256': _pin(old), 'episode_sha256': _pin(end),
@@ -123,16 +123,16 @@ def _closed_e27(tmp_path: Path) -> tuple[dict[str, str], dict[str, bytes], dict[
     _put(members, 'episode/caller-return.json', caller)
     _put(members, 'launcher/caller.stdout.log', caller)
     members['launcher/caller.stderr.log'] = b''
-    _put(members, 'episode/caller-finalized.json', {'schema': 'ariadna-e26-finalized-v1',
+    _put(members, 'episode/caller-finalized.json', {'schema': 'ariadna-e27-finalized-v1',
          'passed': True, 'within_external_limit': True, 'within_user_window': True,
          'start_s': base, 'finished_s': at+.2, 'elapsed_s': at+.2-base,
          'caller_return_sha256': _pin(caller)})
     _put(members, 'launcher/process-observation.json',
-         {'schema': 'ariadna-e26-external-process-observation-v1', 'observed_exit_code': 0,
+         {'schema': 'ariadna-e27-external-process-observation-v1', 'observed_exit_code': 0,
           'stdout_sha256': _pin(caller), 'stderr_sha256': sha256(b'').hexdigest(),
           'started_s': base-.1, 'finished_s': at+.3, 'elapsed_s': at+.3-(base-.1),
           'command': ['manufactured-caller']})
-    _put(members, 'episode/preflight.json', {'schema': 'ariadna-e26-preflight-v1', 'status': 'passed',
+    _put(members, 'episode/preflight.json', {'schema': 'ariadna-e27-preflight-v1', 'status': 'passed',
          'source_and_inputs_unchanged': True, 'no_new_scientific_work': True,
          'request_sha256': _pin(old), 'provenance': raw['provenance'],
          'native_factory_sha256': old['native_factory']['sha256']})
@@ -369,6 +369,33 @@ def test_closed_e27_receipt_forgery_is_refused(
     _put(members, name, value)
     _reclose(path, members)
     with pytest.raises((ValueError, KeyError)):
+        entry.load_affine_model(path)
+
+
+
+@pytest.mark.parametrize('role', ['caller', 'finalized', 'outer', 'preflight'])
+def test_reidentified_external_e26_schema_is_refused(
+    tmp_path: Path, closed_e27: tuple[dict[str, str], dict[str, bytes], dict[str, str]], role: str,
+) -> None:
+    path = _request_for(tmp_path, closed_e27)
+    members = dict(closed_e27[1])
+    names = {'caller': 'episode/caller-return.json', 'finalized': 'episode/caller-finalized.json',
+             'outer': 'launcher/process-observation.json', 'preflight': 'episode/preflight.json'}
+    name = names[role]
+    value = json.loads(members[name])
+    assert value['schema'].startswith('ariadna-e27-')
+    value['schema'] = value['schema'].replace('ariadna-e27-', 'ariadna-e26-', 1)
+    _put(members, name, value)
+    if role == 'preflight':
+        review = json.loads(members['review/saved-review.json'])
+        review['preflight_sha256'] = sha256(members[name]).hexdigest()
+        _put(members, 'review/saved-review.json', review)
+    _reidentify(members)
+    _reclose(path, members)
+    label = 'E28 original preflight' if role == 'preflight' else 'E28 original actual caller'
+    if role == 'outer':
+        label = 'E28 observed outer exit'
+    with pytest.raises(ValueError, match=label):
         entry.load_affine_model(path)
 
 

@@ -44,7 +44,10 @@ inside the original box? One bounded linear solve and an independent exact lower
 bound make no physical reachability claim. On2026-12-13 the user authorized E28.2
 implementation/artificial qualification and commit/push. E28.2 is qualified:
 338 targeted/9186 portable/413 live/Ruff and frozen full checks PASS.
-E28.3 retained use is unstarted and separately reserved; automation remains PAUSED.
+E28.2a corrects real E27 receipt binding and timeout ownership, qualified176 targeted/
+9195 portable/413 live/Ruff and frozen full checks; all four earlier qualification
+failures are retained. The user authorized one E28.3 on 2026-12-13 after this
+qualification is pushed. Retained use is still unstarted; automation remains PAUSED.
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |

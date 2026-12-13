@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 from hashlib import sha256
+from fractions import Fraction
 import json
+import math
 from pathlib import Path
 import time
 from typing import Any
@@ -131,7 +133,9 @@ def test_archive_rejects_repacked_corruption(
         if damage == 'receipt':
             value['raw_sha256'] = '0' * 64
         else:
-            value['finished_s'] = value['campaign_start_s'] + 1320
+            began = value['campaign_start_s']
+            value['finished_s'] = math.nextafter(began+1320, math.inf)
+            assert Fraction(value['finished_s'])-Fraction(began) >= 1320
         members[EPISODE + 'parent.json'] = cli._bytes(value)
     elif damage == 'false-audit':
         value = _json_member(members, 'audit-completion.json')

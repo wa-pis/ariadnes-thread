@@ -309,8 +309,10 @@ def _episode_watchdog(deadline: float) -> Iterator[None]:
     def expired(signum: int, frame: Any) -> None:
         raise TimeoutError('outer derived phase/episode deadline exhausted')
 
+    previous_mask = signal.pthread_sigmask(signal.SIG_BLOCK, set())
     signal.signal(signal.SIGALRM, expired)
     try:
+        signal.pthread_sigmask(signal.SIG_UNBLOCK, {signal.SIGALRM})
         cli._check(deadline)
         signal.setitimer(signal.ITIMER_REAL, max(1e-9, deadline - time.monotonic()))
         yield
@@ -318,6 +320,7 @@ def _episode_watchdog(deadline: float) -> Iterator[None]:
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, previous)
+        signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)
 
 
 def _run_episode(grant_path: Path, grant_sha256: str, output: Path,

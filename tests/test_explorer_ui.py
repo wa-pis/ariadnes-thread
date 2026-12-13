@@ -15,6 +15,7 @@ from space_nav.transfer import _transfer_model_manifest
 
 
 APP = Path(__file__).resolve().parents[1] / "streamlit_app.py"
+CALCULATION_TIMEOUT_S = load_scenario(APP.parent / "examples/reference_mission.toml").limits.runtime_seconds + 30.
 
 
 def test_example_search_slider_edit_and_invalid_rerun() -> None:
@@ -22,7 +23,7 @@ def test_example_search_slider_edit_and_invalid_rerun() -> None:
     assert not app.exception
     assert not app.number_input
     app.button[0].click().run()
-    app.button[1].click().run()
+    app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
     assert not app.exception
     assert len(app.metric) == 3
     assert app.error  # Reference dry mass fails the ideal budget.
@@ -38,12 +39,12 @@ def test_example_search_slider_edit_and_invalid_rerun() -> None:
     assert app.session_state["sampled_id"] == alternate
     app.number_input(key="field:spacecraft.dry_mass_kg").set_value(500.0).run()
     assert not app.metric
-    app.button[1].click().run()
+    app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
     assert not app.exception
     assert len(app.metric) == 3
     app.text_input(key="field:search.departure_end_utc").set_value("bad-date").run()
     assert not app.metric
-    app.button[1].click().run()
+    app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
     assert not app.exception
     assert any("departure_end_utc" in e.value for e in app.error)
     assert not app.metric and not app.slider
@@ -52,14 +53,14 @@ def test_example_search_slider_edit_and_invalid_rerun() -> None:
 def test_search_failure_clears_previous_result(monkeypatch: pytest.MonkeyPatch) -> None:
     app = AppTest.from_file(str(APP), default_timeout=30).run()
     app.button[0].click().run()
-    app.button[1].click().run()
+    app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
     assert app.metric
 
     def fail(scenario: object) -> None:
         raise TransferSearchError("SPICE unavailable")
 
     monkeypatch.setattr(explorer_ui, "search_impulsive_transfers", fail)
-    app.button[1].click().run()
+    app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
     assert not app.exception
     assert any("SPICE unavailable" in e.value for e in app.error)
     assert not app.metric and not app.slider
@@ -72,7 +73,7 @@ def test_sampling_failure_removes_result(monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setattr(explorer_ui, "sample_transfer", fail)
     app = AppTest.from_file(str(APP), default_timeout=30).run()
     app.button[0].click().run()
-    app.button[1].click().run()
+    app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
     assert not app.exception
     assert any("sampling resource unavailable" in e.value for e in app.error)
     assert not app.metric and not app.slider
@@ -103,7 +104,7 @@ def test_provenance_lifecycle_and_no_repeated_work(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(explorer_ui, "_search_provenance", provenance)
     app = AppTest.from_file(str(APP), default_timeout=30).run()
     app.button[0].click().run()
-    app.button[1].click().run()
+    app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
     assert not app.exception
     assert any(e.label == "О расчёте" for e in app.expander)
     snapshot = app.session_state["provenance"]
@@ -117,7 +118,7 @@ def test_provenance_lifecycle_and_no_repeated_work(monkeypatch: pytest.MonkeyPat
     assert app.session_state["provenance"] == snapshot
     app.number_input(key="field:spacecraft.dry_mass_kg").set_value(500.0).run()
     assert "provenance" not in app.session_state
-    app.button[1].click().run()
+    app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
     assert not app.exception
     assert app.session_state["provenance"]["scenario"]["spacecraft"]["dry_mass_kg"] == 500
     assert snapshot["scenario"]["spacecraft"]["dry_mass_kg"] != 500
@@ -133,7 +134,7 @@ def test_failure_clears_successful_provenance(
 ) -> None:
     app = AppTest.from_file(str(APP), default_timeout=30).run()
     app.button[0].click().run()
-    app.button[1].click().run()
+    app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
     assert "provenance" in app.session_state
     if stage == "validation":
         app.text_input(key="field:search.departure_end_utc").set_value("bad-date").run()
@@ -141,7 +142,7 @@ def test_failure_clears_successful_provenance(
         target = {"search": "search_impulsive_transfers", "provenance": "_search_provenance",
                   "sampling": "sample_transfer"}[stage]
         monkeypatch.setattr(explorer_ui, target, Mock(side_effect=EphemerisError("resource unavailable")))
-    app.button[1].click().run()
+    app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
     assert not app.exception
     assert app.error
     assert "provenance" not in app.session_state
@@ -165,7 +166,7 @@ def test_preferences_filter_help_and_budget(monkeypatch: pytest.MonkeyPatch) -> 
     assert all(w.help for w in (*app.number_input, *app.text_input))
     assert sum(w.key == "field:limits.max_candidates" for w in app.number_input) == 1
     assert any("44 дат старта × 45" in c.value for c in app.caption)
-    app.button[1].click().run()
+    app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
     result = app.session_state["result"]
     snapshot = app.session_state["provenance"]
     chosen = app.selectbox(key="candidate").value
@@ -195,7 +196,7 @@ def test_preferences_filter_help_and_budget(monkeypatch: pytest.MonkeyPatch) -> 
         app.number_input(key="field:limits.max_candidates").set_value(budget).run()
         assert "result" not in app.session_state
         assert any(grid in c.value for c in app.caption)
-        app.button[1].click().run()
+        app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
         assert not app.exception
         assert search.call_args.args[0].limits.max_candidates == budget
 
@@ -203,7 +204,7 @@ def test_preferences_filter_help_and_budget(monkeypatch: pytest.MonkeyPatch) -> 
 def test_elapsed_days_reset_on_candidate_change() -> None:
     app = AppTest.from_file(str(APP), default_timeout=30).run()
     app.button[0].click().run()
-    app.button[1].click().run()
+    app.button[1].click().run(timeout=CALCULATION_TIMEOUT_S)
     slider = app.select_slider[0]
     assert slider.label == "Дней после старта"
     assert len(slider.options) == 121

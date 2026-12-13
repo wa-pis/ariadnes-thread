@@ -1,0 +1,27 @@
+...........E28 artificial cold parent/producer/checker: 0.610s; 348 payload members; 136901786 stored bytes
+............................E28 artificial admission: 1156148 decompressed bytes, 37 distinct members, zero snapshots opened
+....................................................E26 artificial full budget: 617 snapshots, 161096184 bytes, 3.256s including fsync
+........................................................................2026-12-13 19:47:01.768 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 19:47:08.260 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 19:47:10.720 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+..2026-12-13 19:47:12.750 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 19:47:18.494 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 19:47:20.991 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 19:47:23.644 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 19:47:27.028 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 19:47:29.116 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 19:47:42.456 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+...
+=============================== warnings summary ===============================
+../../../../../opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
+  /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning:
+  
+  cache could not write path /Users/agrudin/dev/my/ariadna/.pytest_cache/v/cache/nodeids: [Errno 1] Operation not permitted: '/Users/agrudin/dev/my/ariadna/.pytest_cache/v/cache/nodeids'
+
+../../../../../opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/cacheprovider.py:429
+  /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/cacheprovider.py:429: PytestCacheWarning:
+  
+  cache could not write path /Users/agrudin/dev/my/ariadna/.pytest_cache/v/cache/lastfailed: [Errno 1] Operation not permitted: '/Users/agrudin/dev/my/ariadna/.pytest_cache/v/cache/lastfailed'
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+176 passed, 2 warnings in 79.62s (0:01:19)
