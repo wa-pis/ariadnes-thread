@@ -1,3 +1,5 @@
+- [0383 — Allow arrival on the specified Mars orbit](0383-allow-arrival-on-the-specified-mars-orbit.md) — user-selected boundary; one shared free Mars arrival phase, same orbit and tolerances; original F0 separate, no implementation or calculations.
+
 - [0382 — Record the saved affine box exclusion](0382-record-the-saved-affine-box-exclusion.md) — one saved-only solve, exact L>1 and independent audit PASS; no closing point in the fixed affine box, no nonlinear infeasibility claim.
 
 - [0381 — Test the saved affine command model](0381-test-the-saved-affine-command-model.md) — bounded saved-only design; E28.2/E28.2a qualified, latest176 targeted/9195 portable/413 live/Ruff with a frozen full check; E28.3 consumed in ADR0382; no physical reachability claim.

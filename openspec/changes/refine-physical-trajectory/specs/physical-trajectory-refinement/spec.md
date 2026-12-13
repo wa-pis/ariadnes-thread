@@ -4,6 +4,25 @@ Turn one explicitly selected M2 trade-space candidate into a reproducible, physi
 
 ## ADDED Requirements
 
+### Requirement: Keep the selected research orbit goal explicit
+
+Following the user's2026-12-13 choice and ADR0383, the separately identified
+research boundary `f0-free-mars-phase-v1` SHALL allow choosing arrival true anomaly
+on the configured Mars orbit. This extends research goal semantics without
+changing the default fixed-point scenario or claiming implementation/validation.
+
+#### Scenario: Select orbit membership without changing the orbit or tolerance
+
+- **WHEN** a future qualified research refinement explicitly selects `f0-free-mars-phase-v1`
+- **THEN** only arrival phase SHALL be free; the original target shape, stored eccentricity, plane, apsides, prograde motion, fixed cutoff epoch, lunar initial state, six commands, vehicle and force/resources SHALL remain binding.
+- **AND** the result SHALL identify one delivered target six-state at one common phase; both 1000 m position and 0.01 m/s velocity norm gates SHALL hold against that state before orbit-membership closure is reported.
+
+#### Scenario: Preserve the fixed-point and numerical qualifications
+
+- **WHEN** the original fixed-point mode is used or orbit-goal output is compared with old evidence
+- **THEN** original target words SHALL stay unchanged and separately reported; orbit-membership success SHALL NOT satisfy original-F0 closure or automatically complete M3/task3.9, physical accuracy or continuous safety.
+- **AND** actual unreset nominal/tighter repeats at the same delivered phase SHALL retain the existing four-boundary 10 m / 0.0001 m/s / 1e-6 kg agreement, mass/event/resource and independent evidence requirements.
+
 ### Requirement: Direct SPICE production ephemerides
 Following user approval on 2026-09-09, all eight production body ephemerides SHALL use Tudat direct geometric SPICE in SI/SSB/J2000 with TDB seconds since J2000. No extra time table, circular-orbit approximation or stale-data fallback SHALL be used. Production model identity SHALL end in `cannonball-srp-schwarzschild-direct-spice-v2`; v1 SHALL NOT label a newly produced result. This requirement supersedes historical references below to production interpolation, while retaining their regression tests and unchanged `0.025 m` / `0.0000025 m/s` sampled allocation. Source discontinuities, uniform safety bounds, integration accuracy and full-force runtime remain separate open qualifications.
 

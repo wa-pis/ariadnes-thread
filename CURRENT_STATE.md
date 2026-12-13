@@ -2,31 +2,31 @@
 
 Updated: 2026-12-13 (Europe/Samara). Keep under60 lines.
 
-## Latest result
-[ADR0382](docs/adr/0382-record-the-saved-affine-box-exclusion.md): E28.3 consumed once.
-One saved-only BVLS call/3 iterations; exact Fraction certificate and separate
-audit plus independent review PASS: affine-box-exclusion, L≈94643979134.9874>1.
-No pair meets both gates in this fixed rounded J9/row126 affine box. This does not
-prove nonlinear/physical infeasibility; no trajectory or mission command is adopted.
-Final write observed0.555317625s<240s; native/SPICE/integration zero.
-[Evidence](docs/adr/experiments/0382-outcome.json) preserves all20 episode files,
-fixed sources/inputs, actual receipts/stdout/stderr, preflight and independent review.
+## Accepted next goal — arrival on the same Mars orbit
+[ADR0383](docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md): on2026-12-13
+user selected a chosen arrival point on the same specified orbit.
+New research boundary f0-free-mars-phase-v1 adds only one arrival-phase variable;
+all other inputs/tolerances stay fixed. Old fixed-point F0 stays separate.
+Boundary accepted; implementation/method/trial unselected, no feasibility claim.
+Next: specify ONE coherent bounded method/qualification/trial campaign for that
+selected goal. Do not request the boundary choice again.
+Zero new scientific calculations, native/SPICE/integration or optimizer calls.
 
-## Last confirmed physical endpoint and qualification
-[ADR0380](docs/adr/0380-record-confirmed-native-continuation.md): E27.3 returned126,
-exact replays/resources/independent complete audit PASS;142 observations/426 arcs.
-Miss78046376.661m/4302.204227m/s; final500.432611kg above500kg dry.
-Both paired-seed blocks improve; local progress=false, closure=false; M3/3.9 open.
-[ADR0381](docs/adr/0381-test-the-saved-affine-command-model.md) correction aa8c753:
-176 targeted/9195 portable/42 existing archive skips/413 live/Ruff and frozen
-2083-file full check899.993s PASS; strict/protected history PASS.
-All four failed full checks and the unreproduced slider timeout remain retained.
-Runtime unchanged for this result stage; no repeat of the successful full suite.
+## Latest evidence and qualified runtime
+[ADR0382](docs/adr/0382-record-the-saved-affine-box-exclusion.md): E28.3 consumed once;
+one BVLS call/3 iterations, exact L≈94643979134.9874>1, separate audit/review PASS.
+Closure excluded only in the fixed rounded J9/row126 affine box; no nonlinear
+infeasibility or adopted command. Final write0.555317625s<240s; zero native work.
+[ADR0380](docs/adr/0380-record-confirmed-native-continuation.md) remains last physical:
+miss78046376.661m/4302.204227m/s; mass500.432611kg above500kg dry, closure=false.
+M3/task3.9 and original F0 remain open; all prior episodes stay consumed.
+Qualified correction aa8c753:176 targeted/9195 portable/42 existing archive skips/
+413 live/Ruff, frozen2083-file full check899.993s and strict PASS (ADR0381).
+Four failed full checks and the unexplained slider timeout remain preserved.
+Runtime unchanged; no repeat of the successful full suite for these documents.
 
-## Next decision and authority
-Choose a substantive method/formulation response to the affine result before a
-new native campaign. No automatic successor, relaxed gates, changed physical
-inputs, ML, later milestone or UI expansion is authorized here.
+## Authority and automation
 Automation ariadna-m3 stays PAUSED; no new timed window was requested.
-The original six-hour grant ended2026-12-12 18:05:31 Europe/Samara; the user renewed
-E28 work on2026-12-13. All E25/E26/E27/E28 and earlier episodes remain consumed.
+The old six-hour grant ended2026-12-12 18:05:31 Europe/Samara.
+The arrival-boundary change alone is selected; no automatic native successor,
+relaxed gates, ML, later milestone or UI expansion follows.

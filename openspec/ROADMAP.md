@@ -10,21 +10,22 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next decision
 
-[ADR0380](../docs/adr/0380-record-confirmed-native-continuation.md) retains the
-last confirmed physical endpoint: returned row126, exact replays/resources and
-independent audit PASS, but miss78046376.661m/4302.204227m/s and closure=false.
-
-[ADR0382](../docs/adr/0382-record-the-saved-affine-box-exclusion.md) consumes the saved-only E28.3 diagnostic under
-[ADR0381](../docs/adr/0381-test-the-saved-affine-command-model.md): one BVLS call,
-exact supporting bound L≈94643979134.9874>1 and independent audit/review PASS.
-Both-block closure is excluded in the fixed rounded J9 affine box. This is not
-nonlinear or physical infeasibility. No new trajectory, native/SPICE/integration
-work or command adoption occurred; final write observed0.555317625s<240s.
+[ADR0382](../docs/adr/0382-record-the-saved-affine-box-exclusion.md) retains
+E28's exact saved affine-box exclusion, not nonlinear/physical infeasibility.
+[ADR0380](../docs/adr/0380-record-confirmed-native-continuation.md) remains the
+last physical result: 78046376.661 m / 4302.204227 m/s miss, closure=false.
 Qualified correction aa8c753 has176 targeted/9195 portable/413 live/Ruff,
 frozen full and strict checks PASS; prior failures remain retained.
-Next: select a substantive method/formulation response to the saved-model result.
-No automatic native successor or changed physical contract. Automation ariadna-m3
-remains PAUSED; the original six-hour grant ended2026-12-12 18:05:31 Europe/Samara.
+
+[ADR0383](../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md) records
+the user's2026-12-13 choice: enter the same specified Mars orbit at a chosen point.
+The distinct research boundary adds only one arrival-phase variable; all other
+physical inputs and tolerances stay fixed. Original fixed-point F0 stays separate.
+Boundary accepted; no new solver, feasible command or executable trial claimed.
+Next: specify one coherent bounded method/qualification/trial campaign for this
+goal without asking for the same choice again. No new scientific computation or
+automatic native successor. Automation ariadna-m3 stays PAUSED; the old six-hour
+grant ended2026-12-12 18:05:31 Europe/Samara.
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |

@@ -1,13 +1,14 @@
-# Active research tasks — next target-closure campaign
+# Active research tasks — arrival-boundary choice
 
-E25 is complete with local progress but without target closure in
-[ADR0376](../../../docs/adr/0376-record-first-prospective-central-command-progress.md).
-The user resumed automation within the remaining original six-hour window.
-[ADR0377](../../../docs/adr/0377-relinearize-native-targeting-with-central-jacobians.md)
-fixes the consumed E26 campaign; ADR0378 preserves its partial cap outcome.
-Historical unresolved obligations below remain unresolved; they are not queued
-for replay. M3/task 3.9 is open. E21.9 is complete as a negative observation;
-the original failed E21.3 chain remains incomplete.
+M3/task3.9 remains open. E28.3 is consumed in ADR0382; its exact affine-box
+exclusion does not establish nonlinear infeasibility. The new proposal below
+records the user-selected goal only; all historical unresolved obligations remain unchanged.
+
+## E29 — choose the arrival boundary before more native targeting
+
+- [x] E29.1: review E28/E27 and the original F0 boundary; compare same-local, continuation, multiple-shooting, basin-search and minimal free-arrival-phase alternatives; document a proposed separate orbit-membership boundary in ADR0383/OpenSpec. Verify independent reviews, factual/source/link/diff/strict and immutable runtime/history/evidence; commit/push. Zero scientific calculations or implementation.
+- [x] E29.2: record the user's explicit choice between the original fixed point and the proposed same-orbit free arrival phase. Verify that only the selected problem is active, identities/affected requirements are reconciled, old F0 outcomes stay unchanged and no absent answer or expired grant authorizes computation. No native run in this decision task. **Selected2026-12-13:** arrival at a chosen point on the same orbit; ADR0383 and the physical/research delta requirements distinguish it from original F0. No repeated boundary approval needed.
+- [ ] E29.3: after that choice, specify one coherent method/implementation/qualification/prospective-trial campaign with a known-feasible independent artificial reference, fixed inputs/seed, shared budgets and measured completion/stop criteria. Verify the complete cold qualification plan, unchanged scientific gates and links/strict before implementation or retained use. No executable method or native successor is selected by E29.1.
 
 ## E28 — diagnose the saved affine model
 

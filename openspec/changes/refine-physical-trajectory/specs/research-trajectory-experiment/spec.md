@@ -1,5 +1,43 @@
 ## ADDED Requirements
 
+### Requirement: Preserve the selected arrival boundary and original fixed-point problem
+
+Following the user's2026-12-13 choice, the system SHALL identify free arrival on
+the same specified Mars orbit as `f0-free-mars-phase-v1`. It SHALL preserve the
+original fixed-point F0 identity, inputs and outcomes separately. Boundary
+acceptance SHALL NOT imply implemented behavior or native execution authority.
+
+#### Scenario: Apply exactly the selected extra freedom
+
+- **WHEN** a future campaign is specified for the accepted orbit-arrival goal
+- **THEN** it SHALL add only one arrival true-anomaly variable on the circle to the same six controls; departure state/phase, epochs, vehicle, forces, resources, target shape/plane/apsides and command bounds SHALL stay fixed.
+- **AND** original F0 failures and unresolved M3/task3.9 SHALL remain unchanged; seven variables SHALL NOT be represented as proof of feasibility, and the same boundary decision SHALL NOT require repeated user approval.
+
+#### Scenario: No automatic run follows a boundary decision
+
+- **WHEN** the boundary is accepted but its method/qualification/trial contract is not yet specified and qualified
+- **THEN** this decision unit SHALL perform zero optimizer calls, retained numerical derivations, SPICE queries or integrations, and automation SHALL remain PAUSED.
+- **AND** subsequent retained execution SHALL require the prospective bounded campaign prerequisites rather than reuse an expired grant or a consumed episode.
+
+### Requirement: Use one common phase for selected orbit membership
+
+The accepted research boundary SHALL define a single osculating Mars-relative
+orbit at the unchanged cutoff epoch. Its future implementation SHALL require a
+qualified conversion and a coherent method contract; the default original
+fixed-point target SHALL remain available with its exact historical words.
+
+#### Scenario: Keep position and velocity at the same orbital location
+
+- **WHEN** a future implemented profile assesses a delivered phase and command
+- **THEN** one canonical phase in [0,2*pi) radians SHALL define both target position and velocity; both 1000 m / 0.01 m/s norm gates and nominal/tighter repeats SHALL use that same phase, with no independent nearest-position/nearest-velocity fit or per-profile reoptimization.
+- **AND** original-target misses SHALL remain separately reported; a new-profile pass SHALL NOT be relabeled original-F0 closure, long-term stable capture, safety or M3 completion.
+
+#### Scenario: Qualify the boundary before a physical trial
+
+- **WHEN** the selected goal's method is specified before implementation
+- **THEN** independent artificial conversion tests SHALL check zero-phase recovery, periodic/seam/prograde cases, orbital invariants and mixed-phase refusal at the existing 0.001 m / 1e-6 m/s conversion gates before native use.
+- **AND** the method contract SHALL name the unchanged original inputs, seed, derivatives/globalization, complete cold-path qualification, shared work/time/output caps and independent unreset terminal audit without modifying old evidence, resetting consumed limits or bypassing existing replay/local-progress/scientific gates.
+
 ### Requirement: Diagnose the saved affine model without native work
 
 Under ADR0381 the system SHALL test only the fixed saved row126/J9 affine model,

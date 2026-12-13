@@ -1,27 +1,18 @@
-# Current goal — diagnose the saved affine command model
+# Current goal — reach the specified Mars orbit at a chosen point
 
-[ADR0381](../../../docs/adr/0381-test-the-saved-affine-command-model.md) governs
-the now-consumed E28.3 diagnostic. [ADR0382](../../../docs/adr/0382-record-the-saved-affine-box-exclusion.md) records one
-saved-only BVLS call, a separate exact audit and independent review PASS.
-The strict supporting bound L≈94643979134.9874>1 excludes both-block closure only
-in the fixed rounded J9/row126 affine box. No nonlinear infeasibility, physical
-trajectory closure, model adoption or native successor follows. The final write
-was observed0.555317625s after start, within240s; native/SPICE/integration zero.
-E28.2/E28.2a qualification is retained:176 targeted/9195 portable/413 live/Ruff,
-frozen full checks and strict PASS. Automation stays PAUSED. Next is a substantive
-method/formulation decision, not a queued native run. Original scientific gates
-and M3/task3.9 remain open. The campaign descriptions below are retained context.
+[ADR0383](../../../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md)
+records the user's2026-12-13 choice: free arrival phase on the same Martian orbit.
+The research identity f0-free-mars-phase-v1 adds one shared phase for target
+position and velocity. Lunar state, epochs, six controls, vehicle, force model
+and tolerances stay fixed. Original fixed-point F0 remains separate and open.
+This accepts the goal, not an implementation, feasible command or native run.
+Next: one coherent bounded method/qualification/trial design for the chosen goal.
 
-
-[ADR0379](../../../docs/adr/0379-return-and-confirm-one-native-continuation.md)
-defines the final native continuation in the remaining original six-hour window
-ending2026-12-12 18:05:31 Europe/Samara. E26 is consumed at its20-J cap in
-[ADR0378](../../../docs/adr/0378-record-bounded-native-central-targeting.md).
-Admit exactly final callback251 as a new observation seed; it is not a returned
-or confirmed command. Keep physics, target, spans and all scientific/work/time
-gates; fixed18 normal requests permit genuine return and reserved confirmations.
-E27.3 is consumed in [ADR0380](../../../docs/adr/0380-record-confirmed-native-continuation.md):142 complete observations/426 arcs, genuine returned command and exact replays/resources/independent audit PASS. Both paired-seed blocks improve; local progress and closure remain false. No further native continuation this window. No new
-calculation is performed in this design phase; no automatic continuation chain.
+[ADR0382](../../../docs/adr/0382-record-the-saved-affine-box-exclusion.md) retains
+E28's exact affine-box exclusion, not nonlinear infeasibility. ADR0380 remains
+the last physical endpoint: 78046376.661 m / 4302.204227 m/s miss. No further
+calculation is started. Automation stays PAUSED; the expired six-hour grant is
+not renewed. Earlier campaign descriptions below are retained context.
 
 ## E25 — generate a prospective command with interior reserves
 
