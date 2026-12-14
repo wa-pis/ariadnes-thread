@@ -1,3 +1,5 @@
+- [0384 — Design one free-arrival-phase campaign](0384-design-one-free-arrival-phase-campaign.md) — deterministic bounded initializer, one hybrid7-variable TRF,239/717/1500 limits, independent artificial/cold qualification and same-data E30 diagnostics; design only, no new calculation.
+
 - [0383 — Allow arrival on the specified Mars orbit](0383-allow-arrival-on-the-specified-mars-orbit.md) — user-selected boundary; one shared free Mars arrival phase, same orbit and tolerances; original F0 separate, no implementation or calculations.
 
 - [0382 — Record the saved affine box exclusion](0382-record-the-saved-affine-box-exclusion.md) — one saved-only solve, exact L>1 and independent audit PASS; no closing point in the fixed affine box, no nonlinear infeasibility claim.

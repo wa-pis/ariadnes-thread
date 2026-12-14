@@ -1,18 +1,18 @@
-# Current goal — reach the specified Mars orbit at a chosen point
+# Current goal — one qualified free-arrival-phase campaign
 
 [ADR0383](../../../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md)
-records the user's2026-12-13 choice: free arrival phase on the same Martian orbit.
-The research identity f0-free-mars-phase-v1 adds one shared phase for target
-position and velocity. Lunar state, epochs, six controls, vehicle, force model
-and tolerances stay fixed. Original fixed-point F0 remains separate and open.
-This accepts the goal, not an implementation, feasible command or native run.
-Next: one coherent bounded method/qualification/trial design for the chosen goal.
+retains the user's accepted same-orbit arrival goal. [ADR0384](../../../docs/adr/0384-design-one-free-arrival-phase-campaign.md)
+selects its first coherent method: a deterministic 4096-phase saved-endpoint
+initializer, one 7-variable TRF with 12 native probes plus an analytic phase
+column, and bounded E30 diagnostics from the same observations.
 
-[ADR0382](../../../docs/adr/0382-record-the-saved-affine-box-exclusion.md) retains
-E28's exact affine-box exclusion, not nonlinear infeasibility. ADR0380 remains
-the last physical endpoint: 78046376.661 m / 4302.204227 m/s miss. No further
-calculation is started. Automation stays PAUSED; the expired six-hour grant is
-not renewed. Earlier campaign descriptions below are retained context.
+Implement and qualify the actual cold path on independent known-feasible
+artificial cases and complete 239-evaluation/717-arc volume, then push before one
+separately reserved retained trial. Shared 1500 s cap; original physics, vehicle,
+epochs, chart and 1000 m/0.01 m/s gates stay fixed. Old F0 remains separate.
+No numerical computation or implementation in this design stage; no automatic
+E31–E35 launch or revived time window. Automation stays PAUSED; M3/3.9 remains open.
+The recipes below are retained context, not a replay queue.
 
 ## E25 — generate a prospective command with interior reserves
 

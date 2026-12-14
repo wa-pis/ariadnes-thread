@@ -1,14 +1,16 @@
-# Active research tasks — arrival-boundary choice
+# Active research tasks — free-arrival-phase campaign
 
 M3/task3.9 remains open. E28.3 is consumed in ADR0382; its exact affine-box
-exclusion does not establish nonlinear infeasibility. The new proposal below
-records the user-selected goal only; all historical unresolved obligations remain unchanged.
+exclusion does not establish nonlinear infeasibility. ADR0383 selects the orbit goal; ADR0384 now defines its bounded first method.
+All historical unresolved obligations remain unchanged.
 
 ## E29 — choose the arrival boundary before more native targeting
 
 - [x] E29.1: review E28/E27 and the original F0 boundary; compare same-local, continuation, multiple-shooting, basin-search and minimal free-arrival-phase alternatives; document a proposed separate orbit-membership boundary in ADR0383/OpenSpec. Verify independent reviews, factual/source/link/diff/strict and immutable runtime/history/evidence; commit/push. Zero scientific calculations or implementation.
 - [x] E29.2: record the user's explicit choice between the original fixed point and the proposed same-orbit free arrival phase. Verify that only the selected problem is active, identities/affected requirements are reconciled, old F0 outcomes stay unchanged and no absent answer or expired grant authorizes computation. No native run in this decision task. **Selected2026-12-13:** arrival at a chosen point on the same orbit; ADR0383 and the physical/research delta requirements distinguish it from original F0. No repeated boundary approval needed.
-- [ ] E29.3: after that choice, specify one coherent method/implementation/qualification/prospective-trial campaign with a known-feasible independent artificial reference, fixed inputs/seed, shared budgets and measured completion/stop criteria. Verify the complete cold qualification plan, unchanged scientific gates and links/strict before implementation or retained use. No executable method or native successor is selected by E29.1.
+- [x] E29.3: specify ADR0384's one seven-variable free-arrival-phase campaign, deterministic bounded initializer, analytic phase column, exact saved operand joins, separate progress tracks and same-data E30 diagnostics. Verify independent method/data reviews, known-feasible oracle/full-volume cold qualification plan, fixed 239/717/1500 limits, conditional continuation, source/link/diff/strict and unchanged evidence/gates; commit/push. Design only; zero initializer/optimizer/SVD/native/SPICE/integration work.
+- [ ] E29.4: implement the maintained explicit new-mode entry/producer/separate checker under ADR0384, preserving legacy charts/rows/schemas and physical sources. Qualify independent orbital/derivative and known-feasible finite-burn oracles, real pinned 6x7 TRF, deterministic initializer, both progress tracks/E30 diagnostics and actual full-volume 239/717 cold success/error/deadline paths; run targeted plus frozen mandatory portable/live/Ruff/strict, retain qualification, commit/push. No retained E29 computation during implementation qualification.
+- [ ] E29.5: only after qualified push and explicit execution instruction, admit exact pinned inputs/resources/runtime/source/output/time, consume one bounded E29 initializer/native/independent-audit episode under ADR0384. Verify genuine return and all counts, same-phase nominal/tighter gates, joint versus command progress and saved-only E30 diagnostics. Preserve first complete/partial outcome and every failure, record one result ADR/OpenSpec/CURRENT, commit/push; no retry or automatic E31–E35 launch.
 
 ## E28 — diagnose the saved affine model
 

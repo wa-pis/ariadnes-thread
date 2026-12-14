@@ -1,29 +1,42 @@
-# Active research design — selected arrival-orbit boundary
+# Active research design — free-arrival-phase campaign
 
 ## E29 accepted arrival-orbit membership
 
 [ADR0383](../../../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md)
-records the user's2026-12-13 choice of `f0-free-mars-phase-v1`: enter the specified
-Mars orbit at a chosen point. The old zero phase was an explicit scenario choice,
-not an implementation error. E28 excludes only the saved affine box; nonlinear
-reachability remains unknown. No new method or computation is selected here.
+keeps one common phase for position/velocity on the specified osculating Mars
+orbit, with original fixed-point F0 separate. No additional goal approval needed.
 
-Add only arrival true anomaly phi on the circle to the original six physical
-controls. Initial lunar state/phase, epochs, spacecraft, forces, kernels, control
-bounds, target shape/plane/apsides/prograde direction remain fixed. Use F(x)-T(phi)
-with one common position/velocity phase and the original Mars body state/epoch.
-Both 1000 m / 0.01 m/s gates and nominal/tighter replays use the same delivered phi.
-The result means osculating orbit membership at cutoff, not future stable capture
-or original-F0 closure. Default fixed-point inputs and old results remain intact.
+## E29 free-arrival-phase campaign
 
-The linked ADR specifies the target formula, ledger and independent qualification
-requirements. Next design ONE coherent method/qualification/trial campaign for
-this goal; do not ask the user for the same boundary choice again. No code,
-retained arithmetic, SPICE or integration in this decision stage. No automatic
-native dispatch, looser gate or reset budget follows. Automation stays PAUSED;
-M3/task3.9 remains open. E28 outcome and its qualified runtime remain
-[ADR0382](../../../docs/adr/0382-record-the-saved-affine-box-exclusion.md).
-The recipes below are historical contracts, not a replay queue.
+[ADR0384](../../../docs/adr/0384-design-one-free-arrival-phase-campaign.md) fixes
+one end-to-end implementation/qualification/trial contract. Exact chart order is
+(az_d,el_d,f_total,az_a,el_a,f_split,psi); only the last coordinate is new.
+Bind original 0363 inputs, actual E27 returned 126, R1's actual Mars body endpoint
+and independent 0136 boundary data. Keep native input/old F0 row words unchanged;
+append distinct orbit residuals and provenance rather than mutating the old target.
+
+A 4096-phase grid and at most 32 bounded 100-iteration refinements/8192 analytic
+objective attempts choose the best evaluated initializer, not a certified global
+argmin. Append an unwrapped offset in [-tau,tau], map one canonical target phase
+and retain raw/canonical words. One pinned SciPy 1.17.1 TRF call uses 18 requests,
+original physical central secants and analytic -S^-1*T'(phi), dense 6x7 Jacobian,
+fixed scales and inherited solver tolerances. No 14-probe Jacobian or extra seed.
+
+Joint-boundary and frozen-delivered-phase command progress use the unchanged
+0.001/0.25/both-SI-block rules independently; old-F0 misses stay separate.
+Actual unreset repeat/center/seed replays and conditional tighter confirmation
+keep 1000 m/0.01 m/s and all four boundary/resource/mass gates at one delivered phase.
+E30 adds only properly row/column-scaled SVD and endpoint geometry/headroom
+interpretation from these same data; no counterfactual optimization or native work.
+
+Caps: 239 attempted evaluations/717 arcs,18 batches,4 confirmations reserved,
+120 s preparation including initializer,1200 s shared collection,1320 s native owner,
+60 s saved audit,1500 s inclusive parent,16 MiB extra diagnostic/phase data+logs.
+Qualify independent artificial known-feasible dynamics/orbit/derivative/6x7 and
+full-volume cold/error paths, targeted and frozen portable/live/Ruff/strict,
+then commit/push. No retained run before its explicit instruction and fresh
+admission. This stage is design only. Automation stays PAUSED; M3/3.9 remains open.
+Earlier consumed recipes below cannot be retried under this contract.
 
 ## E27 confirmed native continuation
 

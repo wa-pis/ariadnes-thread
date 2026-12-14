@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-13. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-14. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -14,18 +14,29 @@ independent agreement for an ideal coast does not validate finite burns.
 E28's exact saved affine-box exclusion, not nonlinear/physical infeasibility.
 [ADR0380](../docs/adr/0380-record-confirmed-native-continuation.md) remains the
 last physical result: 78046376.661 m / 4302.204227 m/s miss, closure=false.
-Qualified correction aa8c753 has176 targeted/9195 portable/413 live/Ruff,
+Qualified correction aa8c753 has 176 targeted/9195 portable/413 live/Ruff,
 frozen full and strict checks PASS; prior failures remain retained.
 
-[ADR0383](../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md) records
-the user's2026-12-13 choice: enter the same specified Mars orbit at a chosen point.
-The distinct research boundary adds only one arrival-phase variable; all other
-physical inputs and tolerances stay fixed. Original fixed-point F0 stays separate.
-Boundary accepted; no new solver, feasible command or executable trial claimed.
-Next: specify one coherent bounded method/qualification/trial campaign for this
-goal without asking for the same choice again. No new scientific computation or
-automatic native successor. Automation ariadna-m3 stays PAUSED; the old six-hour
-grant ended2026-12-12 18:05:31 Europe/Samara.
+[ADR0383](../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md) selects
+free arrival phase on the same orbit. [ADR0384](../docs/adr/0384-design-one-free-arrival-phase-campaign.md)
+now fixes its first method: bounded 4096-phase initializer, one hybrid 7-variable
+TRF, independent qualification/audit and saved-only E30 interpretation. Next:
+implement/qualify the complete maintained cold path; only then one separately
+instructed 239-evaluation/717-arc/1500 s trial. No new calculation in this design.
+Original F0, physics and 1000 m/0.01 m/s gates remain fixed. Automation stays PAUSED;
+the old six-hour grant is not renewed. No closure or success forecast is claimed.
+
+## Conditional research direction — not an automatic experiment queue
+
+| Stage | Trigger and deliverable | Authority / limit |
+| --- | --- | --- |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | Fully designed in ADR0384; implementation next, retained execution separately reserved. |
+| E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
+| E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
+| E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |
+| E33 | If the candidate remains unsuitable: screen other existing M2 candidates using declared geometry metrics. | New candidate/epochs/coepoch states/provenance require choice; no blind full-model global search. |
+| E34 | If measured conditioning or comparative qualification supports it: multiple shooting. | Same physical controls plus continuity-constrained nodes; separate bounded design/qualification, unreset replay. |
+| E35 | First confirmed orbit-membership result: stop expanding search and verify independent dynamics, model sensitivity and existing M3 error/safety gates. | No automatic old-F0 or M3/task3.9 completion; shared-profile agreement alone is insufficient. |
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |

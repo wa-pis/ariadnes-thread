@@ -1,5 +1,59 @@
 ## ADDED Requirements
 
+### Requirement: Run one qualified free-arrival-phase targeting campaign
+
+Under ADR0384 the system SHALL extend the maintained research path for the
+selected `f0-free-mars-phase-v1` boundary with one fixed
+`native-trf-free-mars-phase-v1` campaign. Physics, old F0, all consumed episodes
+and scientific tolerances SHALL remain unchanged.
+
+#### Scenario: Authenticate boundary operands without new ephemerides
+
+- **WHEN** a qualified E29 request is admitted for retained use
+- **THEN** original 0363/E27 manifests, actual returned row 126/repeat 139/audit, R1 Mars `endpoints.arrival.body_state`, target orbit/harmonic constants and 0136 Mars boundary SHALL match the fixed hashes, exact scenario/candidate/kernel and coepoch identities in ADR0384 before arithmetic/native dispatch.
+- **AND** missing data or drift SHALL refuse without new SPICE queries, ideal-spacecraft endpoint substitution, use of harmonic normalization radius as shape radius, or overwritten old target/residual words.
+
+#### Scenario: Initialize phase deterministically without claiming global reachability
+
+- **WHEN** the one admitted initializer processes the saved physical endpoint
+- **THEN** it SHALL use 4096 cyclic grid phases, declared plateau/tie rules, at most 32 bounded 100-iteration refinements and 8192 analytical objective attempts, preserve every visit/status and independently select the lowest exact recorded cost among visited points.
+- **AND** over-limit/nonfinite/failed work SHALL refuse before native collection without retry or hidden fallback; a selected initializer SHALL NOT be labeled a global minimum or physical solution.
+
+#### Scenario: Preserve the chart and use a hybrid seven-column Jacobian
+
+- **WHEN** the pinned single 18-request TRF call requests a Jacobian at a valid center
+- **THEN** original chart order (az_d,el_d,f_total,az_a,el_a,f_split) SHALL precede the unwrapped phase offset, all 12 existing physical probes SHALL use one frozen phase and actual-offset secants, and column 7 SHALL be analytic -S^-1*T'(phi) with the same residual scales.
+- **AND** raw offset/canonical phase/target words SHALL be retained; predictions SHALL use unwrapped phase steps, fixed-F0 rows SHALL remain intact and separate orbit residuals SHALL NOT alter the native input bundle or add phase-only native probes.
+
+#### Scenario: Distinguish orbit-goal progress from command improvement and closure
+
+- **WHEN** a returned point changes both commands and arrival phase
+- **THEN** the independent checker SHALL apply the unchanged positive-prediction/reduction>0.001/ratio>=0.25/both-block criteria to joint seven-variable predictions and separately to command-only predictions at one frozen delivered phase, using both paired center baselines.
+- **AND** pure retargeting SHALL NOT count as command progress; original-F0 misses, solver status, cost/progress and same-phase 1000 m/0.01 m/s nominal/tighter closure with all four original boundary/mass/event/resource gates SHALL remain separate statuses.
+
+#### Scenario: Enforce one shared work budget and qualify the actual cold chain
+
+- **WHEN** implementation qualifies the prospective campaign before its separately instructed retained execution
+- **THEN** independent artificial state/phase-derivative/known-feasible finite-burn/real 6x7-solver and full-volume cold success/failure cases SHALL pass, including strict 239 attempted evaluations/717 arcs/18 batches,4 confirmation reserves,8192 initializer slots,120/1200/1320/60/1500 s clocks and 16 MiB extra diagnostic-data+logs guards.
+- **AND** targeted/frozen portable/live/Ruff/strict checks and push SHALL precede retained use; first invalid/timed-out/incomplete work SHALL preserve raw evidence without penalty residuals, retry, gate change or automatic successor.
+
+### Requirement: Interpret saved sensitivity diagnostics without physical reachability claims
+
+E30 diagnostics under ADR0384 SHALL use only E29's admitted observations and
+fixed row/control scales, without additional physical evaluations or optimizers.
+
+#### Scenario: Compare six and seven columns at the same measured center
+
+- **WHEN** a complete E29 Jacobian is reported
+- **THEN** at most 36 full SVD factorizations SHALL compare A6=J6*D6 and A7=J7*D7, with fixed S-normalized residuals, numerical-rank policy, six singular values, full right-null information and explicit zero/undefined cases; independent orthogonality/reconstruction checks SHALL meet 1e-10 normalized error.
+- **AND** full row rank, condition numbers or numerical-rank thresholds SHALL NOT certify derivative uncertainty, nonlinear feasibility, unique controls, required vehicle mass or global infeasibility.
+
+#### Scenario: Keep endpoint geometry and propulsive headroom diagnostic
+
+- **WHEN** seed/returned point geometry and ideal rocket-equation headroom are reported
+- **THEN** body-relative state SHALL use the same authenticated coepoch Mars record, quantities SHALL carry units/degenerate reasons and SHALL NOT be treated as conserved full-model invariants, an extra terminal maneuver requirement, continuous safety or long-term capture proof.
+- **AND** relaxed-bound surrogate solves, changed dry mass/lunar phase/candidate and later E31–E35 work SHALL remain conditional separately specified decisions rather than automatic uses of this campaign's budget.
+
 ### Requirement: Preserve the selected arrival boundary and original fixed-point problem
 
 Following the user's2026-12-13 choice, the system SHALL identify free arrival on
@@ -233,7 +287,7 @@ SHALL NOT require new scientific grants or ADRs unless they change the contract.
 
 #### Scenario: Preserve history when replacing the active plan
 - **WHEN** ADR0361 consolidates the E21 planning history
-- **THEN** the four snapshots are byte-identical to base b11a42e, every pre-existing heading anchor remains addressable, all 37 unresolved task entries remain explicitly retained, M3/task 3.9 stays open and old grants cannot be replayed.
+- **THEN** the four snapshots are byte-identical to base b11a42e, every pre-existing heading anchor remains addressable, all 37 unresolved task entries remain explicitly retained, M3/task3.9 stays open and old grants cannot be replayed.
 
 
 ### Requirement: Check the audited retained proposal in the unchanged nominal physical model
@@ -1486,7 +1540,7 @@ the long-term platform vision, historical evidence and all strict M3 gates.
 - **THEN** one new positive reference SHALL traverse input, calculation, display, export and independent decoding, with all declared numerical/reserve checks and negative/stale-result tests passing
 - **AND** focused tests, the full pinned regression suite, strict OpenSpec validation and immutable legacy checks SHALL pass before implementation completion
 - **AND** the demonstration SHALL retain its declared research/M2 limitations; more private experiment records, passing component-test counts or format compatibility alone SHALL NOT constitute completion
-- **AND** strict M3/task 3.9 SHALL remain open until their original gates pass; M4 estimation, M5 corrections, M6 mission validation, ML, generic backend frameworks and automation restart SHALL remain outside R1
+- **AND** strict M3/task3.9 SHALL remain open until their original gates pass; M4 estimation, M5 corrections, M6 mission validation, ML, generic backend frameworks and automation restart SHALL remain outside R1
 
 ### Requirement: Controlled M2 reference and historical evidence readiness
 
