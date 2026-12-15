@@ -87,6 +87,8 @@ def _sources(request: dict[str, Any]) -> None:
         records.append(request['restart'])
     if 'locality_evidence' in request:
         records.append(request['locality_evidence'])
+    if 'continuation' in request:
+        records.append(request['continuation'])
     for record in records:
         entry._same(cli._digest(Path(record['path'])), record['sha256'], 'E29 saved input unchanged')
     cli._check(request['deadline_s'])
@@ -96,7 +98,7 @@ def _request(path: Path, *, verify_sources: bool = True) -> dict[str, Any]:
     value = cli._read(path)
     fields = {'schema', 'method', 'data_profile', 'capsules', 'references', 'native_factory',
               'source_sha256', 'scipy_source_sha256', 'output', 'start_s', 'deadline_s'}
-    _require(fields <= set(value) <= fields | {'restart', 'locality_evidence'}
+    _require(fields <= set(value) <= fields | {'restart', 'locality_evidence', 'continuation'}
              and value['schema'] == 'ariadna-e29-request-v1' and value['method'] in (METHOD, LOCALITY_METHOD, *SPAN_METHODS),
              'fixed request schema/method')
     if value['method'] in (LOCALITY_METHOD, *SPAN_METHODS):
@@ -109,6 +111,9 @@ def _request(path: Path, *, verify_sources: bool = True) -> dict[str, Any]:
                         'fixed retained locality capsule')
     else:
         _require('locality_evidence' not in value, 'empirical evidence only for span method')
+    if 'continuation' in value:
+        _require(value['method'] == EPOCH_SPAN_METHOD, 'continuation only for epoch-span method')
+        _identity(value['continuation'], 'continuation')
     if 'restart' in value:
         _identity(value['restart'], 'restart')
     _require(value['data_profile'] in ('retained', 'synthetic-qualification'), 'explicit data profile')
@@ -220,7 +225,7 @@ def _goal(inputs: dict[str, Any], reference: dict[str, Any], boundary: dict[str,
 
 
 def _restart_members(record: dict[str, str], deadline_s: float, *,
-                     locality: bool = False) -> dict[str, bytes]:
+                     locality: bool = False, continuation: bool = False) -> dict[str, bytes]:
     """Read a hash-closed, bounded data capsule without extracting or executing it."""
     path = Path(record['path'])
     _require(path.stat().st_size <= SNAPSHOT_BYTES+4*EXTRA_BYTES, 'restart capsule byte ceiling')
@@ -247,7 +252,10 @@ def _restart_members(record: dict[str, str], deadline_s: float, *,
         raise ValueError('E29 malformed restart capsule') from exc
     inventory = json.loads(members.pop('inventory.json'), object_pairs_hook=cli._unique)
     cli._bytes(inventory)
-    schemas = (('ariadna-e29-locality-closed-evidence-v1',) if locality else
+    _require(not (locality and continuation), 'distinct evidence roles')
+    schemas = (('ariadna-e29-epoch-span-fit-closed-evidence-v1',
+                'ariadna-e29-campaign-block-closed-evidence-v1') if continuation else
+               ('ariadna-e29-locality-closed-evidence-v1',) if locality else
                ('ariadna-e29-renewed-closed-evidence-v1', 'ariadna-e29-restart-closed-evidence-v1'))
     _require(inventory['schema'] in schemas, 'restart/locality inventory schema')
     entry._same(inventory['files'], {name: {'bytes': len(payload), 'sha256': sha256(payload).hexdigest()}
@@ -259,7 +267,7 @@ def _restart_members(record: dict[str, str], deadline_s: float, *,
 
 def _restart_process(members: dict[str, bytes], read: Callable[[str], dict[str, Any]],
                      old: dict[str, Any], raw: dict[str, Any], result_pin: str,
-                     bundle_pin: str, *, locality: bool = False) -> bool:
+                     bundle_pin: str, *, locality: bool = False, continuation: bool = False) -> bool:
     """Preserve a successful old process or the specifically diagnosed tail failure."""
     prefix = 'episode/episode/'
     ceiling = 7500 if locality else 1500
@@ -271,6 +279,18 @@ def _restart_process(members: dict[str, bytes], read: Callable[[str], dict[str, 
     admitted = read(prefix+ADMISSION)
     end = read(prefix+'episode-completion.json')
     owner = read('episode/owner-completion.json')
+    campaign_owner = owner.get('schema') == 'ariadna-e29-campaign-block-owner-v1'
+    if continuation:
+        _require(old['method'] == EPOCH_SPAN_METHOD and owner.get('schema') in (
+            'ariadna-e29-epoch-span-owner-v1', 'ariadna-e29-campaign-block-owner-v1'),
+            'continuation epoch process and owner identity')
+        _require(all(owner.get(key) is None for key in (
+            'owner_first_error', 'cleanup_error', 'finalization_error', 'bundle_join_error')),
+            'continuation owner has no outer failure')
+    _require(not campaign_owner or (continuation and 'entry_exit_code' not in owner
+             and owner.get('entry_call_succeeded') is True and 'first_error' in owner
+             and owner['first_error'] is None),
+             'truthful successful campaign entry call')
     before, after = [read('episode/frozen-'+name+'.json') for name in ('before', 'after')]
     entry._same(before, after, 'unchanged saved restart checkout')
     _require(before['status'] == '' and owner['frozen_checkout_unchanged'] is True
@@ -316,7 +336,7 @@ def _restart_process(members: dict[str, bytes], read: Callable[[str], dict[str, 
         entry._same(receipt['qualification_only'], qualification, 'saved process data profile')
     _require(not any(name.endswith('-veto.json') for name in members), 'vetoed restart refused')
     if end['passed'] is False:
-        _require(not locality, 'failed locality process is not empirical admission')
+        _require(not locality and not continuation, 'failed process is not continuation or empirical admission')
         _require(end['status'] == 'failed' and owner['entry_exit_code'] == 2
                  and end['first_error'] == 'ValueError: E26 orbit-native child failure'
                  and len(end['phases']) == 1 and end['phases'][0]['phase'] == 'orbit-native'
@@ -331,7 +351,9 @@ def _restart_process(members: dict[str, bytes], read: Callable[[str], dict[str, 
                  'diagnosed tail-watchdog failure only')
         return False
     _require(end['passed'] is True and end['status'] == 'passed-evidence-only'
-             and end['first_error'] is None and owner['entry_exit_code'] == 0
+             and end['first_error'] is None
+             and (owner.get('entry_call_succeeded') is True if campaign_owner
+                  else owner.get('entry_exit_code') == 0)
              and [phase['phase'] for phase in end['phases']] == list(PHASES), 'complete restart process')
     for parent, phase in zip(end['phases'], PHASES):
         receipt = read(prefix+phase+'-completion.json')
@@ -484,6 +506,89 @@ def _locality_basis(request: dict[str, Any], base: dict[str, Any], deadline_s: f
     return result
 
 
+def _continuation_seed(request: dict[str, Any], base: dict[str, Any], deadline_s: float,
+                       ) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Authenticate a latest closed return without replacing its empirical anchor."""
+    from .research_orbit_audit import audit, check_continuation
+    from .research_orbit_closure import research_continuation
+    members = _restart_members(request['continuation'], deadline_s, continuation=True)
+
+    def read(name: str) -> dict[str, Any]:
+        value = json.loads(members[name], object_pairs_hook=cli._unique)
+        _require(type(value) is dict, 'continuation object required')
+        cli._bytes(value)
+        return value
+
+    prefix = 'episode/episode/'
+    old, bundle, raw, checked = [read(name) for name in (
+        'episode/request.json', 'episode/bundle.json', prefix+'orbit-result.json', prefix+'orbit-audit.json')]
+    _require(old['schema'] == 'ariadna-e29-request-v1' and old['method'] == EPOCH_SPAN_METHOD
+             and old['data_profile'] == request['data_profile'], 'continuation method and data profile')
+    entry._same(old['scipy_source_sha256'], request['scipy_source_sha256'],
+                'continuation pinned solver sources')
+    if request['data_profile'] == 'retained':
+        entry._same(old['native_factory'], request['native_factory'], 'continuation authoritative evaluator')
+    for key in ('capsules', 'references'):
+        entry._same({k: v['sha256'] for k, v in old[key].items()},
+                    {k: v['sha256'] for k, v in request[key].items()}, 'continuation fixed '+key)
+    for key in ('restart', 'locality_evidence'):
+        _identity(old[key], 'historical '+key)
+        entry._same(old[key]['sha256'], request[key]['sha256'], 'continuation immutable '+key)
+    for key in ('schema', 'method', 'inputs', 'goal', 'numerical_policy'):
+        entry._same(bundle[key], base[key], 'continuation unchanged '+key)
+    for key, value in base['provenance'].items():
+        if key not in ('campaign_start_s', 'preparation_deadline_s'):
+            entry._same(bundle['provenance'][key], value, 'continuation anchor provenance '+key)
+    if 'continuation' in old:
+        _identity(old['continuation'], 'historical continuation')
+        previous = bundle['provenance']['continuation_source']
+        entry._same(previous['capsule_sha256'], old['continuation']['sha256'],
+                    'continuation direct-parent capsule')
+        entry._same(previous['anchor_seed'], base['seed'], 'continuation unchanged empirical row')
+        entry._same(previous['seed_row_sha256'], sha256(cli._bytes(bundle['seed'])).hexdigest(),
+                    'continuation previous working seed')
+    else:
+        _require('continuation_source' not in bundle['provenance'], 'no undeclared continuation proof')
+        entry._same(bundle['seed'], base['seed'], 'continuation original empirical seed')
+    _require(raw['status'] == 'completed' and raw['first_error'] is None
+             and raw['final_resources_verified'] is True and raw['optimizer'] is not None,
+             'complete returned continuation evidence')
+    rerun = audit(bundle, raw, deadline_s=deadline_s)
+    ignore = {'started_monotonic_s', 'finished_monotonic_s', 'elapsed_s'}
+    for report in (checked, rerun):
+        _require(report['passed'] is True and report['complete'] is True and report['timely'] is True,
+                 'complete independent continuation audit')
+    entry._same({k: v for k, v in checked.items() if k not in ignore},
+                {k: v for k, v in rerun.items() if k not in ignore}, 'recomputed continuation audit')
+    _require(0 <= checked['started_monotonic_s'] <= checked['finished_monotonic_s']
+             and 0 <= checked['elapsed_s'] < 60
+             and checked['elapsed_s'] == checked['finished_monotonic_s']-checked['started_monotonic_s'],
+             'saved continuation audit clock')
+    bundle_pin = sha256(members['episode/bundle.json']).hexdigest()
+    entry._same(bundle_pin, sha256(cli._bytes(bundle)).hexdigest(), 'canonical continuation bundle')
+    result_pin = sha256(members[prefix+'orbit-result.json']).hexdigest()
+    _require(_restart_process(members, read, old, raw, result_pin, bundle_pin, continuation=True),
+             'successful continuation process')
+    produced, independent = research_continuation(bundle, raw), check_continuation(bundle, raw)
+    entry._same(produced, independent, 'independent research continuation decision')
+    _require(independent['eligible'] is True, 'research continuation ineligible: '+str(independent['reason']))
+    selected, repeat = raw['selected_row_id'], raw['verification']['returned_repeat_id']
+    seed = deepcopy(raw['rows'][repeat])
+    _require(seed['role'] == 'returned-repeat' and seed['parent'] == selected
+             and raw['observations'][selected]['role'] == 'objective', 'genuine continuation returned repeat')
+    phase = raw['observations'][repeat]['phase_hex']
+    cli._check(deadline_s)
+    proof = {'schema': 'ariadna-e29-continuation-source-v1',
+             'capsule_sha256': request['continuation']['sha256'],
+             'request_sha256': sha256(members['episode/request.json']).hexdigest(),
+             'bundle_sha256': bundle_pin, 'result_sha256': result_pin,
+             'audit_sha256': sha256(members[prefix+'orbit-audit.json']).hexdigest(),
+             'seed_row_sha256': sha256(cli._bytes(seed)).hexdigest(), 'seed_row_id': repeat,
+             'selected_row_id': selected, 'phase_hex': phase, 'process_passed': True,
+             'anchor_seed': deepcopy(base['seed']), 'research_eligibility': independent}
+    return seed, proof
+
+
 def load_bundle(request_path: Path, *, audit_deadline_s: float | None = None) -> dict[str, Any]:
     """Authenticate the actual E27 return and one new orbit boundary without propagation."""
     request = _request(request_path)
@@ -517,6 +622,11 @@ def load_bundle(request_path: Path, *, audit_deadline_s: float | None = None) ->
         result.update(schema='ariadna-e29-span-input-v1', method=request['method'],
                       numerical_policy=span_policy(method=request['method']))
         span_source(result)
+        if 'continuation' in request:
+            seed, proof = _continuation_seed(request, result, admission_deadline)
+            result['seed'] = seed
+            result['provenance']['continuation_source'] = proof
+            span_source(result)
     _sources(request)
     cli._check(admission_deadline)
     return result

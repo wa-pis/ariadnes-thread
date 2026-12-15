@@ -1067,12 +1067,15 @@ def run_affine_episode(request_path: Path, output: Path, *,
 def main(argv: list[str] | None = None) -> int:
     """Private cold entry for native or saved-affine work; lazy native imports."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('run', *_PHASES, 'affine-run', *_AFFINE_PHASES, 'orbit-run', 'orbit-native', 'orbit-audit'))
+    parser.add_argument('mode', choices=('run', *_PHASES, 'affine-run', *_AFFINE_PHASES, 'orbit-run', 'orbit-native', 'orbit-audit', 'orbit-campaign'))
     parser.add_argument('request', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.mode.startswith('orbit-'):
+        if args.mode == 'orbit-campaign':
+            from .research_orbit_campaign import run_campaign
+            result = run_campaign(args.request, args.output)
+        elif args.mode.startswith('orbit-'):
             from . import research_orbit_cli as orbit_entry
             result = (orbit_entry.run_episode(args.request, args.output) if args.mode == 'orbit-run'
                       else orbit_entry.run_phase(args.mode, args.request, args.output))

@@ -17,15 +17,18 @@ resource/replay/numerical audit and saved-only13405checks PASS;638.444451s.
 SciPy stopped at18requests (status0/successfalse), not numerical stagnation.
 Nominal closurefalse; tighter/agreement unattempted. Strict last-step progress
 flags remainfalse; both norms improved across the entire block.
-[ADR0398](../docs/adr/0398-continue-audited-targeting-in-serial-blocks.md) accepts a reusable serial campaign:
-E29.18 implementation/qualification next, E29.19 execution pending. Optional latest
-seed stays separate from immutable0391/0393; exact fresh-phase weighted-cost merit
-is research-only, preserving all old progress/closure/precision gates. Same
-18/239/717 block envelopes, no global compute cap or per-block wrapper/ADR chain.
+[ADR0398](../docs/adr/0398-continue-audited-targeting-in-serial-blocks.md) implements and qualifies reusable serial continuation:
+[qualification](../docs/adr/experiments/0398-qualification.json) records58 producer/95 checker/30 cold CLI/6 campaign checks,
+10042 portable/42 existing archive skips/413 live/Ruff and frozen full PASS;832 saved-only guards preceded full.
+E29.18 complete; after qualified push/fresh admission, E29.19 runs from0397
+objective210/repeat223. Latest seed stays separate from immutable0391/0393;
+research-only exact cost merit preserves progress/closure/precision gates. Same
+18/239/717 envelopes and no global compute cap;1500s scientific owner episode
+excludes subsequent capsule compression/readback and manifest publication.
+No retained native campaign was executed during qualification.
 
 [ADR0396](../docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md)
-qualifies current runtime:9853portable/42existing skips/413live/Ruff/strict and
-frozen full PASS; authenticated saved-retained static832 checks preceded full.
+preserves the prior qualified epoch policy and its complete verification history.
 [ADR0395](../docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md) preserves
 the earlier refusal. [ADR0393](../docs/adr/0393-retain-fixed-state-locality-and-profile-disagreement.md)
 profile disagreement remains unresolved. A nominal root requires tighter closure/
@@ -38,7 +41,7 @@ M3/task3.9, reachability, physical accuracy and mission safety remain open.
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0395 real static refusal retained; ADR0397 actual cap-limited return audited; ADR0398 serial continuation design accepted; qualify E29.18 before E29.19 campaign. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0395 real static refusal retained; ADR0397 actual cap-limited return audited; ADR0398 serial continuation implemented/qualified (E29.18); E29.19 campaign pending qualified push/fresh admission. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

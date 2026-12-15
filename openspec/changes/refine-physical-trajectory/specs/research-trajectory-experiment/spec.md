@@ -2769,6 +2769,11 @@ The system SHALL provide ADR0398's optional latest-return continuation in the ma
 - **THEN** its exact source state/mass and F0 identity SHALL replay, its six control words SHALL differ from the predecessor's incoming seed and lie strictly inside the same numerical box, its delivered source phase SHALL remain separate from a freshly initialized phase, and all TRF/Jacobians SHALL be fresh with no clipping, probe adoption or stale solver state.
 - **AND** original physical inputs/h/u16/bounds,44 physical sources,15 resources/four Conda records, vehicle/epochs/forces/goal, effective-span/epoch policy, residual scales, profiles and scientific tolerances SHALL remain unchanged.
 
+#### Scenario: Authenticate prescribed solver startup near bounds
+- **WHEN** the pinned TRF recipe prepares its first objective from an admitted seed, including near a numerical bound
+- **THEN** the producer and separate checker SHALL reconstruct standard rtol1e-10 strict-feasibility operations in binary64, require those exact first-objective parameter words with fresh phase/positive-zero offset, retain the exact unmodified saved seed-first replay separately and record expected first words plus adjustment status.
+- **AND** an adjusted first objective SHALL have its own validated native state/mass; arbitrary first-point or phase substitutions SHALL refuse, while physical bounds, solver settings and scientific gates SHALL remain unchanged.
+
 #### Scenario: Decide research continuation using exact block-wide merit
 - **WHEN** a complete successful frozen native/parent/owner block has a timely independent audit, genuine completed nonprobe optimizer return, exact nominal returned-repeat and genuine18-objective solver-limit termination with SciPy status0/successfalse
 - **THEN** a separately named research-continuation decision SHALL independently reconstruct the original S-normalized binary64 residual component words and exact C=1/2*sum(Fraction(component)**2) at the first completed fresh-phase objective and returned-repeat, bind both row/canonical-phase identities and exact costs, and require strictly positive exact reduction; zero/increased cost or missing/substituted operands SHALL refuse continuation.
@@ -2776,7 +2781,8 @@ The system SHALL provide ADR0398's optional latest-return continuation in the ma
 
 #### Scenario: Close serial checkpoints without a global compute cap
 - **WHEN** a qualified research-eligible block ends without nominal closure
-- **THEN** the reusable campaign SHALL close/audit it before starting a successor, append bounded direct-parent hashes to one campaign manifest, and preserve18 objectives/239 attempted evaluations/717 arcs/four confirmation reserves plus original120s preparation/1200s collection/1320s native/60s audit/1500s parent and byte/log envelopes per block, without imposing a global compute/block-count cap or recursively copying all ancestors.
+- **THEN** the reusable campaign SHALL close/audit it before starting a successor, append bounded direct-parent hashes to one campaign manifest, and preserve18 objectives/239 attempted evaluations/717 arcs/four confirmation reserves plus original120s preparation/1200s collection/1320s native/60s audit/1500s scientific owner episode and byte/log envelopes per block, without imposing a global compute/block-count cap or recursively copying all ancestors.
+- **AND** capsule compression/readback and campaign-manifest publication SHALL occur after owner completion and SHALL be excluded from that scientific-episode clock; the bounded archive byte envelope SHALL remain unchanged.
 
 #### Scenario: Stop and consume only the existing conditional confirmation
 - **WHEN** nominal closure is reached, or a block instead terminates by xtol/ftol/gtol/stationarity, unchanged controls, nondecreasing exact cost, partial work, timeout or domain/mass/event/resource/audit failure

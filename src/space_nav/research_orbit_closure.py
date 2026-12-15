@@ -37,6 +37,86 @@ SETTINGS = {"method": "trf", "tr_solver": "lsmr", "loss": "linear",
             "xtol": 1e-8, "gtol": 1e-8, "max_nfev": 18, "verbose": 0, "workers": None}
 _ERRORS = native._ERRORS
 MAX_BYTES = 16 * 1024 * 1024
+CONTINUATION_REPORT_KEYS = {
+    'schema', 'method', 'bundle_sha256', 'result_sha256', 'baseline_row_id',
+    'selected_row_id', 'returned_repeat_id', 'baseline_phase_hex', 'returned_phase_hex',
+    'baseline_scaled_residual_hex', 'returned_scaled_residual_hex',
+    'baseline_cost_fraction', 'returned_cost_fraction', 'reduction_fraction',
+    'changed_six_controls', 'strict_seed_interior', 'nominal_closure', 'optimizer_status',
+    'optimizer_success', 'objective_requests', 'eligible', 'reason',
+    'baseline_position_miss_m', 'baseline_velocity_miss_m_s', 'returned_position_miss_m',
+    'returned_velocity_miss_m_s', 'nominal_mass_margin_kg', 'scientific_acceptance', 'model_adopted'}
+
+
+def _continuation_source(bundle: dict[str, Any]) -> dict[str, Any]:
+    """Check the bounded direct-parent proof separately from the empirical anchor."""
+    _require(bundle['method'] == EPOCH_SPAN_METHOD, 'continuation requires epoch-span method')
+    source = bundle['provenance']['continuation_source']
+    _require(type(source) is dict and set(source) == {
+        'schema', 'capsule_sha256', 'request_sha256', 'bundle_sha256', 'result_sha256',
+        'audit_sha256', 'seed_row_sha256', 'seed_row_id', 'selected_row_id', 'phase_hex',
+        'process_passed', 'anchor_seed', 'research_eligibility'}, 'continuation source fields')
+    _require(source['schema'] == 'ariadna-e29-continuation-source-v1'
+             and source['process_passed'] is True, 'successful versioned continuation source')
+    for key in ('capsule_sha256', 'request_sha256', 'bundle_sha256', 'result_sha256',
+                'audit_sha256', 'seed_row_sha256'):
+        value = source[key]
+        _require(type(value) is str and len(value) == 64
+                 and all(char in '0123456789abcdef' for char in value), 'continuation pin '+key)
+    seed = bundle['seed']
+    _require(type(source['anchor_seed']) is dict, 'continuation immutable anchor row')
+    _require(type(source['anchor_seed'].get('id')) is int, 'continuation immutable anchor identity type')
+    for key in ('seed_row_id', 'selected_row_id'):
+        _require(type(source[key]) is int and source[key] >= 0, 'continuation identity '+key)
+    _require(type(seed['id']) is int and source['seed_row_id'] == seed['id'], 'continuation seed identity')
+    _require(seed.get('role') == 'returned-repeat' and seed.get('profile') == 'nominal'
+             and type(seed.get('parent')) is int and seed['parent'] == source['selected_row_id']
+             and source['selected_row_id'] < source['seed_row_id'], 'continuation genuine nominal returned repeat')
+    ledger._same(source['seed_row_sha256'], ledger._pin(seed), 'continuation exact working seed')
+    phase = _words([source['phase_hex']], 1)[0]
+    _require(0 <= phase < math.tau and phase.hex() != '-0x0.0p+0', 'canonical continuation phase')
+    report = source['research_eligibility']
+    _require(type(report) is dict and set(report) == CONTINUATION_REPORT_KEYS,
+             'continuation eligibility report fields')
+    for key, wanted in (
+            ('schema', 'ariadna-e29-research-continuation-v1'), ('method', EPOCH_SPAN_METHOD),
+            ('bundle_sha256', source['bundle_sha256']), ('result_sha256', source['result_sha256']),
+            ('selected_row_id', source['selected_row_id']), ('returned_repeat_id', source['seed_row_id']),
+            ('returned_phase_hex', source['phase_hex'])):
+        ledger._same(report[key], wanted, 'continuation research join '+key)
+    for key in ('baseline_row_id', 'selected_row_id', 'returned_repeat_id'):
+        _require(type(report[key]) is int and report[key] >= 0, 'continuation research identity '+key)
+    _require(report['baseline_row_id'] <= report['selected_row_id'] < report['returned_repeat_id'],
+             'continuation genuine objective/repeat ordering')
+    for key in ('eligible', 'changed_six_controls', 'strict_seed_interior'):
+        _require(report[key] is True, 'continuation research prerequisite '+key)
+    for key in ('nominal_closure', 'optimizer_success', 'scientific_acceptance', 'model_adopted'):
+        _require(report[key] is False, 'continuation preserves '+key)
+    _require(report['reason'] is None and type(report['optimizer_status']) is int
+             and report['optimizer_status'] == 0 and type(report['objective_requests']) is int
+             and report['objective_requests'] == 18, 'continuation genuine fixed solver-limit')
+    baseline_phase = _words([report['baseline_phase_hex']], 1)[0]
+    _require(0 <= baseline_phase < math.tau and baseline_phase.hex() != '-0x0.0p+0',
+             'canonical continuation baseline phase')
+    costs = [orbit.exact_cost(_words(report[key], 6))
+             for key in ('baseline_scaled_residual_hex', 'returned_scaled_residual_hex')]
+    for key, value in zip(('baseline_cost_fraction', 'returned_cost_fraction', 'reduction_fraction'),
+                          (costs[0], costs[1], costs[0]-costs[1])):
+        ledger._same(report[key], str(value), 'continuation exact '+key)
+    _require(costs[0] > costs[1], 'continuation positive weighted cost reduction')
+    reconstructed = orbit.residual(orbit.from_record(bundle['goal']), seed['final_state_si'], phase)
+    ledger._same(report['returned_scaled_residual_hex'], sensitivity.words(reconstructed['scaled_residual']),
+                 'continuation exact delivered residual operands')
+    for key in ('baseline_position_miss_m', 'baseline_velocity_miss_m_s',
+                'returned_position_miss_m', 'returned_velocity_miss_m_s'):
+        _require(sensitivity.number(report[key], key) >= 0, 'continuation nonnegative '+key)
+    for key, value in (
+            ('returned_position_miss_m', math.hypot(*reconstructed['residual_si'][:3])),
+            ('returned_velocity_miss_m_s', math.hypot(*reconstructed['residual_si'][3:])),
+            ('nominal_mass_margin_kg', float(Fraction(seed['final_mass_kg'])-Fraction(bundle['inputs']['dry_mass_kg'])))):
+        ledger._same(sensitivity.number(report[key], key).hex(), value.hex(), 'continuation '+key)
+    _require(report['nominal_mass_margin_kg'] > 0, 'continuation strict dry-mass margin')
+    return source['anchor_seed']
 
 
 def span_policy(method: str = SPAN_METHOD) -> dict[str, Any]:
@@ -65,7 +145,8 @@ def span_source(bundle: dict[str, Any]) -> None:
                  and all(letter in '0123456789abcdef' for letter in value), 'empirical locality '+key)
     _require(basis['complete'] is True and basis['profile_agreement_passed'] is False,
              'complete empirical locality with preserved profile disagreement')
-    locality_source({'provenance': proof, 'seed': bundle['seed'], 'phase_hex': basis['phase_hex']})
+    anchor = _continuation_source(bundle) if 'continuation_source' in proof else bundle['seed']
+    locality_source({'provenance': proof, 'seed': anchor, 'phase_hex': basis['phase_hex']})
     for key, source in (('source_capsule_sha256', 'restart_capsule_sha256'),
                         ('source_row_sha256', 'restart_seed_row_sha256'),
                         ('source_row_id', 'restart_seed_row_id')):
@@ -98,6 +179,30 @@ def _words(value: Any, length: int = 7) -> list[float]:
         _require(number.hex() == word, "canonical hex required")
         numbers.append(number)
     return numbers
+
+
+def _initial_point(seed: list[float], lower: list[float], upper: list[float]) -> list[float]:
+    """Reproduce pinned TRF's binary64 initial interior adjustment, not a command clip."""
+    incoming = _vector(seed, 7, 'TRF incoming point')
+    lo = _vector(lower, 7, 'TRF lower bounds')
+    hi = _vector(upper, 7, 'TRF upper bounds')
+    _require(all(a < b and a <= value <= b for value, a, b in zip(incoming, lo, hi)),
+             'TRF finite feasible initial point')
+    adjusted = list(incoming)
+    for index, (value, a, b) in enumerate(zip(incoming, lo, hi)):
+        lower_distance, upper_distance = value-a, b-value
+        lower_threshold = 1e-10*max(1., abs(a))
+        upper_threshold = 1e-10*max(1., abs(b))
+        if lower_distance <= min(upper_distance, lower_threshold):
+            adjusted[index] = a+lower_threshold
+        # The pinned active-mask recipe assigns the upper side second, including
+        # an exact-distance tie; both comparisons use the original point.
+        if upper_distance <= min(lower_distance, upper_threshold):
+            adjusted[index] = b-upper_threshold
+        if adjusted[index] < a or adjusted[index] > b:
+            adjusted[index] = .5*(a+b)
+    _require(all(math.isfinite(value) for value in adjusted), 'TRF finite adjusted initial point')
+    return adjusted
 
 
 def _epoch_lower(inputs: dict[str, Any], h: list[float], lower: list[float], upper: list[float]) -> float:
@@ -136,6 +241,8 @@ def _validate(bundle: dict[str, Any]) -> tuple[orbit.OrbitGoal, list[float], lis
              and bundle["method"] in (SPAN_METHODS if span else (METHOD,)), "input schema/method")
     goal = orbit.from_record(bundle["goal"])
     _require(bundle["provenance"].get("data_profile") in ("retained", "synthetic-qualification"), "data profile")
+    _require('continuation_source' not in bundle['provenance'] or bundle['method'] == EPOCH_SPAN_METHOD,
+             'continuation requires epoch-span method')
     if span:
         # Original inputs stay immutable; the new numerical box is derived once
         # from physical limits, never from the historical already-inset chart.
@@ -179,6 +286,157 @@ def _validate(bundle: dict[str, Any]) -> tuple[orbit.OrbitGoal, list[float], lis
     _require(math.dist(phase_zero[:3], fixed[:3]) <= .001
              and math.dist(phase_zero[3:], fixed[3:]) <= 1e-6, "absolute zero-phase F0 parity")
     return goal, x, h, lower, upper
+
+
+def _research_continuation(bundle: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
+    """Reconstruct the bounded report without calling the independent checker."""
+    _require(type(bundle) is dict and bundle.get('method') == EPOCH_SPAN_METHOD,
+             'research continuation requires epoch-span method')
+    goal, incoming, _, lower, upper = _validate(bundle)
+    _require(type(result) is dict and result.get('schema') == 'ariadna-e29-span-result-v1'
+             and result.get('method') == EPOCH_SPAN_METHOD, 'research result schema/method')
+    _require(result.get('status') == 'completed' and result.get('first_error') is None
+             and result.get('final_resources_verified') is True, 'complete research continuation block')
+    ledger._same(result['bundle_sha256'], ledger._pin(bundle), 'research whole bundle pin')
+    for key in ('provenance', 'goal'):
+        ledger._same(result[key], bundle[key], 'research fixed '+key)
+    ledger._same(result['context'], bundle['inputs']['context'], 'research fixed context')
+    ledger._same(result['numerical_policy'], bundle['numerical_policy'], 'research fixed numerical policy')
+    ledger._same(result['bounds'], {'lower_hex': sensitivity.words(lower)+[(-math.tau).hex()],
+                 'upper_hex': sensitivity.words(upper)+[math.tau.hex()]}, 'research fixed numerical bounds')
+    ledger._same(result['solver_settings'], {**deepcopy(SETTINGS), 'ftol': 1e-12, 'xtol': 1e-12},
+                 'research fixed solver settings')
+    for key in ('scientific_acceptance', 'model_adopted', 'continuous_safety_verified'):
+        _require(result[key] is False, 'research preserves '+key)
+    _require(type(result['solver_calls']) is int and result['solver_calls'] == 1, 'research one solver call')
+    rows, observations = result['rows'], result['observations']
+    _require(type(rows) is list and type(observations) is list and 0 < len(rows) == len(observations) <= 239,
+             'research complete bounded rows/observations')
+    for index, row in enumerate(rows):
+        _require(type(row) is dict and type(row.get('id')) is int and row['id'] == index
+                 and row.get('outcome') == 'completed', 'research contiguous complete native rows')
+        _require(all(type(row.get(key)) is int and row[key] == count for key, count in
+                     (('control_attempts', 1), ('attempted_arcs', 3), ('completed_arcs', 3))),
+                 'research complete native work counts')
+    for key, count in (('native_evaluations', len(rows)), ('control_attempts', len(rows)),
+                       ('attempted_arcs', 3*len(rows)), ('completed_arcs', 3*len(rows))):
+        _require(type(result[key]) is int and result[key] == count, 'research actual '+key)
+    objective_ids = [index for index, row in enumerate(rows) if row['role'] == 'objective']
+    count = result['objective_requests']
+    _require(type(count) is int and count == len(objective_ids) and 0 < count <= 18,
+             'research actual bounded objective count')
+    optimizer, batches = result['optimizer'], result['jacobians']
+    _require(type(optimizer) is dict and type(batches) is list and len(batches) <= 18,
+             'research actual optimizer/batches')
+    status = optimizer['status']
+    _require(type(status) is int and status in (-2, 0, 1, 2, 3, 4)
+             and type(optimizer['success']) is bool and optimizer['success'] == (status > 0),
+             'research genuine optimizer status/success')
+    _require(type(optimizer['nfev']) is int and optimizer['nfev'] == count
+             and type(optimizer['njev']) is int and optimizer['njev'] == len(batches)
+             and all(batch['status'] == 'completed' for batch in batches), 'research actual optimizer counts')
+    ledger._same(result['termination'], {-2: 'callback-stop', 0: 'solver-limit', 1: 'stationary',
+                 2: 'cost-stagnation', 3: 'step-stagnation', 4: 'cost-step-stagnation'}[status],
+                 'research actual termination')
+    selected_id, repeat_id = result['selected_row_id'], result['verification']['returned_repeat_id']
+    _require(type(selected_id) is int and selected_id in objective_ids
+             and type(repeat_id) is int and selected_id < repeat_id < len(rows),
+             'research genuine returned objective and repeat')
+    returned_q = _vector(optimizer['x'], 7, 'research returned parameters')
+    ledger._same(optimizer['x_hex'], sensitivity.words(returned_q), 'research returned parameter words')
+    matches = [index for index in objective_ids
+               if observations[index]['parameters_hex'] == optimizer['x_hex']]
+    _require(bool(matches) and selected_id == matches[-1], 'research actual final nonprobe objective')
+    _require(rows[repeat_id]['role'] == 'returned-repeat' and type(rows[repeat_id]['parent']) is int
+             and rows[repeat_id]['parent'] == selected_id, 'research exact repeat parent')
+    phase0 = sensitivity.number(result['phase0_rad'], 'research initializer phase')
+    ledger._same(result['phase0_hex'], phase0.hex(), 'research initializer phase words')
+
+    def observation(index: int, role: str) -> dict[str, Any]:
+        row, recorded = rows[index], observations[index]
+        _require(type(recorded) is dict and type(recorded.get('id')) is int and recorded['id'] == index
+                 and type(recorded.get('source_row_id')) is int and recorded['source_row_id'] == index
+                 and recorded.get('role') == role and row['role'] == role, 'research observation identity/role')
+        values = _words(recorded['parameters_hex'])
+        ledger._same(sensitivity.words(_vector(recorded['parameters'], 7, 'research observation parameters')),
+                     recorded['parameters_hex'], 'research observation parameter words')
+        ledger._same(recorded['parameters_hex'][:6], row['parameters_hex'], 'research native parameter join')
+        ledger._same(row['controls_hex'], sensitivity.words(chart._physical(values[:6], bundle['inputs'])),
+                     'research actual physical commands')
+        native._validate_row(bundle['inputs'], row, {'profile': 'nominal',
+            'parameters_hex': recorded['parameters_hex'][:6], 'controls_hex': row['controls_hex']})
+        phase = sensitivity.number(recorded['phase_rad'], 'research canonical phase')
+        _require(0 <= phase < math.tau and phase.hex() != '-0x0.0p+0', 'research canonical phase domain')
+        ledger._same(recorded['phase_hex'], phase.hex(), 'research canonical phase word')
+        ledger._same(recorded['phase0_hex'], phase0.hex(), 'research observation initializer phase')
+        ledger._same(recorded['offset_hex'], values[-1].hex(), 'research chart-local offset')
+        ledger._same(recorded['sum_hex'], (phase0+values[-1]).hex(), 'research unwrapped phase sum')
+        ledger._same(phase.hex(), orbit.canonical_phase(phase0, values[-1]).hex(), 'research common phase')
+        reconstructed = orbit.residual(goal, row['final_state_si'], phase)
+        for key, value in reconstructed.items():
+            ledger._same(sensitivity.words(recorded[key]), sensitivity.words(value), 'research reconstructed '+key)
+        return {**reconstructed, 'phase_hex': phase.hex()}
+
+    baseline_id = objective_ids[0]
+    baseline = observation(baseline_id, 'objective')
+    predicted = _initial_point(incoming+[0.], lower+[-math.tau], upper+[math.tau])
+    ledger._same(observations[baseline_id]['parameters_hex'], sensitivity.words(predicted),
+                 'research first pinned TRF objective')
+    ledger._same(observations[baseline_id]['offset_hex'], 0.0.hex(), 'research first fresh-phase offset')
+    ledger._same(observations[baseline_id]['phase_hex'], result['phase0_hex'], 'research baseline fresh phase')
+    observation(0, 'seed-first')
+    for key in ('parameters_hex', 'controls_hex', 'final_state_si', 'final_mass_kg'):
+        ledger._same(rows[0][key], bundle['seed'][key], 'research incoming seed first replay '+key)
+    if sensitivity.words(predicted[:6]) == bundle['seed']['parameters_hex']:
+        for key in ('controls_hex', 'final_state_si', 'final_mass_kg'):
+            ledger._same(rows[baseline_id][key], bundle['seed'][key], 'research incoming seed baseline '+key)
+    selected = observation(selected_id, 'objective')
+    repeated = observation(repeat_id, 'returned-repeat')
+    for key in ('parameters_hex', 'controls_hex', 'final_state_si', 'final_mass_kg',
+                'boundary_states_si', 'boundary_masses_kg', 'settings'):
+        ledger._same(rows[selected_id][key], rows[repeat_id][key], 'research exact returned replay '+key)
+    for key in ('parameters_hex', 'phase_hex', 'phase0_hex', 'offset_hex', 'sum_hex'):
+        ledger._same(observations[selected_id][key], observations[repeat_id][key], 'research repeated observation '+key)
+    ledger._same(sensitivity.words(_vector(optimizer['fun'], 6, 'research returned residual')),
+                 sensitivity.words(selected['scaled_residual']), 'research optimizer residual operands')
+    nominal = _closed(repeated)
+    _require(type(result['nominal_closure']) is bool and result['nominal_closure'] == nominal,
+             'research genuine nominal closure')
+    baseline_cost, returned_cost = [orbit.exact_cost(item['scaled_residual']) for item in (baseline, repeated)]
+    reduction = baseline_cost-returned_cost
+    changed = rows[repeat_id]['controls_hex'] != bundle['seed']['controls_hex']
+    interior = all(lo < value < hi for lo, value, hi in zip(lower, returned_q[:6], upper))
+    reason = ('nominal-closure' if nominal else 'not-solver-limit' if status != 0 or count != 18 else
+              'identical-six-controls' if not changed else 'outside-strict-interior' if not interior else
+              'nonpositive-weighted-cost-reduction' if reduction <= 0 else None)
+    return {'schema': 'ariadna-e29-research-continuation-v1', 'method': EPOCH_SPAN_METHOD,
+        'bundle_sha256': ledger._pin(bundle), 'result_sha256': ledger._pin(result),
+        'baseline_row_id': baseline_id, 'selected_row_id': selected_id, 'returned_repeat_id': repeat_id,
+        'baseline_phase_hex': baseline['phase_hex'], 'returned_phase_hex': repeated['phase_hex'],
+        'baseline_scaled_residual_hex': sensitivity.words(baseline['scaled_residual']),
+        'returned_scaled_residual_hex': sensitivity.words(repeated['scaled_residual']),
+        'baseline_cost_fraction': str(baseline_cost), 'returned_cost_fraction': str(returned_cost),
+        'reduction_fraction': str(reduction), 'changed_six_controls': changed,
+        'strict_seed_interior': interior, 'nominal_closure': nominal, 'optimizer_status': status,
+        'optimizer_success': optimizer['success'], 'objective_requests': count, 'eligible': reason is None,
+        'reason': reason, 'baseline_position_miss_m': math.hypot(*baseline['residual_si'][:3]),
+        'baseline_velocity_miss_m_s': math.hypot(*baseline['residual_si'][3:]),
+        'returned_position_miss_m': math.hypot(*repeated['residual_si'][:3]),
+        'returned_velocity_miss_m_s': math.hypot(*repeated['residual_si'][3:]),
+        'nominal_mass_margin_kg': float(Fraction(rows[repeat_id]['final_mass_kg'])-Fraction(bundle['inputs']['dry_mass_kg'])),
+        'scientific_acceptance': False, 'model_adopted': False}
+
+
+def research_continuation(bundle: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
+    """Reconstruct SI research merit from a complete, separately audited block.
+
+    This pure report grants no process authority or scientific acceptance. The
+    caller must authenticate and independently audit the closed parent capsule.
+    """
+    try:
+        return _research_continuation(bundle, result)
+    except (KeyError, TypeError, IndexError, ArithmeticError) as exc:
+        raise ValueError(f'E29 malformed continuation evidence: {exc}') from exc
 
 
 def _closed(observation: dict[str, Any]) -> bool:

@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted within renewed fixed-problem compute authority
-Implementation / verification: design only; implementation, qualification and campaign pending
+Implementation / verification: implemented and qualified; qualified commit/push precedes retained campaign; E29.19 pending
 Scope / milestone: M3; reusable epoch-span research continuation
 Base revision: `49f6d8eb21ff51faaee79b0bad1a0a0470f5ad9d`
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e29--choose-the-arrival-boundary-before-more-native-targeting), [design](../../openspec/changes/refine-physical-trajectory/design.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
@@ -59,6 +59,14 @@ fresh phase, and builds fresh TRF/Jacobians. Retain the source delivered phase
 separately from the new initialized phase. Do not restore nonexistent SciPy
 internal state, reuse stale Jacobians, clip a seed or adopt a probe.
 
+The first objective uses the unchanged pinned TRF initial strict-feasibility
+preparation (rtol1e-10). Independently reconstruct its binary64 operations and
+authenticate the actual first objective against those words. Preserve the exact
+saved seed-first replay separately; when TRF adjusts its initial point, its new
+observation has its own state/mass. Record the expected first words and whether
+they differ. This makes existing solver startup explicit; it does not clip the
+admitted seed or change the solver recipe, physical bounds or acceptance gates.
+
 ### Admit research continuation without changing acceptance
 
 A complete successful native/parent/owner episode, timely independent audit,
@@ -87,8 +95,11 @@ is an additional observation, not a relabeling of its false last-step flags.
 
 Keep18 objectives/239 attempted evaluations/717 arcs with four confirmation
 reserves per block, original120s preparation,1200s collection,1320s native,
-60s saved audit,1500s inclusive parent and existing byte/log limits. These are
-checkpoint envelopes, not a global compute or block-count cap. Close and audit
+60s saved audit,1500s inclusive scientific owner episode and existing byte/log
+limits. Capsule compression/readback and campaign-manifest publication follow
+owner completion and are outside that scientific-episode clock; the bounded
+archive byte envelope is unchanged. These are checkpoint envelopes, not a
+global compute or block-count cap. Close and audit
 each block before starting its successor; append bounded direct-parent hashes to
 one campaign manifest without recursively copying all ancestors into each block.
 Use one maintained entry/producer/separate checker and reusable campaign owner,
@@ -109,25 +120,41 @@ or fall back silently to an earlier preferred seed.
 
 ## Implementation and verification
 
-E29.17 records this design only. E29.18 implements and qualifies the maintained
-path, then commits/pushes before native work. E29.19 runs one serial campaign from
-0397 objective210/repeat223 while its independently checked research predicate
-holds; preserve immutable blocks and publish a consolidated outcome.
+E29.17 accepted the design before implementation. Its original independent
+scope/method review,909 local-link targets, retained0397 facts/base-revision
+joins, documentation-only diff and strict OpenSpec validation remain preserved.
 
-Qualification must cover two genuinely chained cold artificial epoch blocks with
-the actual0397 archive shape, unchanged anchor and distinct dispatched controls;
-status0/false-old-progress eligibility without scientific promotion; independent
-exact-cost positive/zero/negative and rounding/phase-substitution cases; forged,
-partial, probe, unrepeated, identical or boundary seeds refused before factory;
-fresh-phase/source-phase separation; full239/717 complete/partial/deadline routes,
-original preparation alarm, reserves and once-only confirmation; absent-option
-legacy compatibility. Authenticate retained latest-seed/anchor and832 static
-rounded-domain checks before expensive qualification, without SPICE/propagation.
-Require focused and frozen full portable/live/Ruff/strict checks, source/history
-preservation and a qualified push before the campaign. Design checks are limited
-to independent review, facts, local links, diff and strict OpenSpec validation;
-no implementation tests or scientific calculations are claimed here.
+E29.18 implementation and qualification are complete in the maintained entry,
+producer, independent checker and reusable serial campaign owner. The
+[qualification](experiments/0398-qualification.json) and [immutable evidence](experiments/0398-serial-continuation-qualification-evidence.zip) retain measured results,
+exact sources, requests, cold direct-parent capsules, clocks and first failures.
+The measured base revision is `1b2a59dfab6adf2c73d80efa1b66eac858d645e6`; implementation changes were
+uncommitted during the frozen measurement, as recorded in the qualification.
+Focused final groups passed58 producer,95 independent checker,30 cold CLI and6
+campaign-unit checks. Required `make test` passed 10042 portable/42 existing archive skips/413 live
+in 2521.547167s across 2225 frozen files; checkout identity stayed unchanged. Ruff
+also passed.
+The saved-retained static02 admission preceded full qualification:832 rounded
+physical-domain guards passed, latest genuine210/repeat223 remained distinct
+from the immutable0391/0393 anchor, and the expected first TRF point was unchanged.
+It dispatched zero factories, native evaluations, optimizers or SPICE calls.
 
-Design verification: independent scope/method review clear;909 local link targets,
-retained0397 facts/base-revision joins, documentation-only diff and strict OpenSpec
-validation PASS. E29.17 design is complete; E29.18/E29.19 remain unchecked.
+Earlier failing qualification attempts, including the first cold campaign and
+producer/independent fixture failures, remain in the evidence with their original
+logs and available source context beside corrected passing checks. No failed
+process is promoted, and no consumed retained scientific episode was repeated.
+The qualification archive contains 415 members/32789642 bytes,
+SHA256 `68cfd425acc41d994bbbec1d26b41c8043449f48fdf0cefde7726bc83286a920`.
+
+No new retained native targeting episode or campaign was executed in this stage;
+the actual trajectory remains ADR0397. Historical ADR0393 profile disagreement
+remains unresolved. Exact cost merit grants research continuation only; old false
+progress flags and all closure/precision gates stay literal. A nominal root must
+consume the producer's once-only same-block tighter closure and all four boundary
+comparisons. Numerical closure does not establish physical accuracy, safety,
+model adoption, M3 or task3.9 completion.
+
+E29.18 is checked. A qualified commit/push and fresh source/resource admission
+precede E29.19, which remains pending. Publication verification:915 local-link
+targets/fragments, factual/source/archive joins, diff, Ruff and strict OpenSpec
+validation PASS. Runtime tests were not repeated for these prose changes.
