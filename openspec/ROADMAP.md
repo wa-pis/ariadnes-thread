@@ -23,8 +23,11 @@ retains the qualified actual fixed-state locality measurement:172evaluations/
 PASS. All86 nominal/tighter pairs fail existing numerical agreement; center
 arrival differs211.676922m/0.008577999m/s. Quarter spans initially improve locality,
 but the smallest spans are not uniformly better. No optimizer or span adoption.
-Next: specify/qualify a coherent numerical precision policy, distinguishing
-unchanged physical bounds from any derived numerical inset; preserve all gates.
+[ADR0394](../docs/adr/0394-fit-with-measured-anisotropic-secants.md) specifies
+nonuniform effective h/new numerical inset and ftol/xtol1e-12, same physical
+bounds/inputs/profiles/gates. Next implement/qualify maintained path, then one
+fit/audit; a nominal root must pass tighter closure/all four numerical gates or
+trigger same-candidate integration-precision qualification before more retuning.
 [ADR0392](../docs/adr/0392-measure-jacobian-locality-at-stagnated-return.md) remains
 285 selected/9603portable/413live/Ruff/strict qualified; runtime unchanged here.
 [ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
@@ -35,7 +38,7 @@ Original F0 and M3/task3.9 remain open. No reachability/physical accuracy/safety
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; next qualify numerical precision policy. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0394 numerical fitting policy specified; implement/qualify before fit. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

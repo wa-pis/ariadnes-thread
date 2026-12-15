@@ -1,3 +1,22 @@
+## Current numerical policy — ADR0394
+
+[ADR0394](../../../docs/adr/0394-fit-with-measured-anisotropic-secants.md) specifies
+one new maintained targeting variant after complete ADR0393 locality evidence.
+Use separately retained effective-span factors[1/64,1/16,1/256,1,1,1/256] and derive
+its numerical inset from the unchanged original physical box, not the old inset.
+Original inputs/h/u16,44 physical sources/forces/resources/vehicle/epochs and all
+scientific gates remain fixed. Measure actual-offset endpoint secants; preserve
+analytic phase column, deterministic initializer and qualified TRF+LSMR/inner7.
+Only ftol/xtol become1e-12; work/time blocks remain checkpoint boundaries under
+ADR0388's no-global-cap authority. Legacy methods remain byte-compatible.
+Authenticate genuine ADR0391 return125 and empirical ADR0393 provenance before
+native dispatch, qualify known-feasible/cold/legacy/artificial/full tests first.
+Old profile agreement is false, not fixed by a new derivative policy. If nominal
+closure passes, immediately verify the same command/phase with existing tighter
+numerics/all four strict boundaries; failed agreement then requires explicit
+same-candidate integration-precision qualification, not a false closure claim.
+Implementation and actual fit are not yet qualified/executed.
+
 # Active research design — free-arrival-phase campaign
 
 ## E29 accepted arrival-orbit membership

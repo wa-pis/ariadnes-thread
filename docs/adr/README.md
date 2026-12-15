@@ -1,3 +1,5 @@
+- [0394 — Fit with measured anisotropic secants](0394-fit-with-measured-anisotropic-secants.md) — prospective new numerical method: nonuniform effective h, derived inset and ftol/xtol1e-12; same physics/gates, qualification before fit.
+
 - [0393 — Retain fixed-state locality and profile disagreement](0393-retain-fixed-state-locality-and-profile-disagreement.md) — actual172/516 and independent audits PASS; all86 profile pairs fail numerical agreement, no optimizer or span adoption.
 
 - [0392 — Measure Jacobian locality at the stagnated return](0392-measure-jacobian-locality-at-stagnated-return.md) — fixed center/phase,172rows/516arcs and two-profile quarter-span ladder;285 selected/9603portable/413live qualified; actual outcome in ADR0393.

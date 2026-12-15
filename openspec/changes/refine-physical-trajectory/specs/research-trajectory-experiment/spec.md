@@ -2714,3 +2714,23 @@ The system SHALL provide the explicit ADR0392 locality method under renewed comp
 #### Scenario: Audit empirical secants without promoting derivative accuracy
 - **WHEN** complete or partial locality evidence is retained
 - **THEN** an independent saved-only checker reconstructs every retained planned physical row, profile, offset and source/resource/clock join, verifies high-precision secant/contrast arithmetic and explicit reasons for undefined ratios, reports all four-boundary profile differences without loosening the10m/0.0001m/s/1e-6kg gates, and never declares a new span, target closure, rigorous derivative-error bound or mission safety from those comparisons.
+
+
+### Requirement: Fit with an empirically declared numerical secant policy
+The system SHALL provide the explicit ADR0394 anisotropic-span targeting variant with unchanged physical mission inputs, bounds and scientific tolerances, separately from historical methods and their numerical insets.
+
+#### Scenario: Preserve physical inputs while changing numerical padding
+- **WHEN** the new method admits the complete audited ADR0391 genuine return and exact ADR0393 empirical evidence
+- **THEN** it preserves original input h/u16 and physical LOWER/UPPER, records effective factors[1/64,1/16,1/256,1,1,1/256] separately, derives the new numerical inset directly from original physical bounds/effective h, validates all64 corners and every command/probe/mass guard, measures twelve frozen actual-offset endpoint secants plus analytic phase column, and rejects substituted evidence or policy before native dispatch.
+
+#### Scenario: Distinguish stricter numerical termination from accuracy
+- **WHEN** the new variant performs a qualified fitting block
+- **THEN** it retains TRF+LSMR/inner7, residual scales/x_scale/gtol1e-8 and existing18/239/717/1320/60/1500 operational envelopes, sets only ftol/xtol1e-12, preserves canonical inputs and original nominal/tighter profiles, retains genuine nonprobe returns/exact replays and independently audited complete/partial ledgers, and reports the known profile discrepancy without calling numerical termination or extra runtime physical accuracy.
+
+#### Scenario: Confirm a root or require numerical precision work
+- **WHEN** the new variant's genuine repeated command reaches nominal1000m/0.01m/s closure
+- **THEN** the same commands and delivered phase undergo tighter closure and all four10m/0.0001m/s/1e-6kg boundary agreement gates, a failed agreement stays failed and triggers same-candidate integration-precision qualification before further retuning, and no scientific tolerance, physical bound or historical outcome is relaxed or rewritten.
+
+#### Scenario: Qualify the complete maintained path before real fitting
+- **WHEN** implementation of the numerical variant is assessed
+- **THEN** independent endpoint/inset/unequal-offset oracles, a manufactured feasible6x7 problem requiring the newly admitted numerical strip, full239/717 cold success/partial/limit and legacy routes plus targeted/frozen portable/live/Ruff/strict must pass before actual retained fitting, with all earlier failures preserved and no automatically chosen diagnostic probe used as seed.

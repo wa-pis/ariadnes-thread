@@ -14,11 +14,14 @@ No optimizer/initializer/command/step adoption; owner1700.180606s.
 ## Target remains open; next numerical policy
 [ADR0391](docs/adr/0391-record-orbit-restart-step-stagnation.md): last genuine
 returned111/repeat125 misses16339941.134814m/40.294869m/s, mass500.142390kg.
-Status3 xtol before18cap; closure/strict last-step progress false. No unchanged
-restart chain or merely raised max_nfev. Next: specify and qualify a coherent
-numerical precision policy from complete locality data, distinguishing unchanged
-physical bounds from any derived numerical inset and preserving strict gates.
-Original F0 remains distinct/unsatisfied; reachability and a remedy unproved.
+Status3 xtol before18cap; closure/strict last-step progress false.
+[ADR0394](docs/adr/0394-fit-with-measured-anisotropic-secants.md) now specifies
+nonuniform effective h/new derived numerical inset and ftol/xtol1e-12 under a
+separate method; original physical bounds/inputs/profiles/gates fixed. Next:
+implement/qualify whole maintained path, then one real fit/audit. Old profile
+agreement stays false; a nominal root must pass tighter closure/all four gates.
+If that fails, qualify integration precision at the same candidate before retuning.
+Original F0 distinct/unsatisfied; reachability and a remedy remain unproved.
 
 ## Verified implementation and authority
 [ADR0392](docs/adr/0392-measure-jacobian-locality-at-stagnated-return.md):285 selected
