@@ -1,4 +1,4 @@
-- [0390 — Continue from an audited orbit return](0390-continue-from-an-audited-orbit-return.md) — maintained hash-bound restart admission and watchdog lifetime repair; qualification pending, same science and numerical recipe.
+- [0390 — Continue from an audited orbit return](0390-continue-from-an-audited-orbit-return.md) — maintained hash-bound restart admission/watchdog repair qualified:130targeted/9507portable/413live/Ruff/strict and frozen full; no retained restart at qualification.
 
 - [0389 — Retain the first real free-phase endpoint](0389-retain-first-real-free-phase-endpoint.md) —154 evaluations/462 arcs, genuine return/replays and separate complete saved audit PASS; watchdog process failure preserved, closure false.
 

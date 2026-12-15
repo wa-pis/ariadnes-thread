@@ -14,10 +14,12 @@ from hashlib import sha256
 import importlib.metadata
 import importlib.util
 import math
+import json
 import os
 from pathlib import Path
 import signal
 import time
+import zipfile
 from typing import Any
 from collections.abc import Callable, Iterator
 
@@ -71,17 +73,23 @@ def _sources(request: dict[str, Any]) -> None:
     entry._same(request['scipy_source_sha256'], _scipy_sources(), 'E29 installed solver sources')
     factory = request['native_factory']
     entry._same(cli._digest(Path(factory['path'])), factory['sha256'], 'E29 evaluator source')
-    for record in [*request['capsules'].values(), *request['references'].values()]:
+    records = [*request['capsules'].values(), *request['references'].values()]
+    if 'restart' in request:
+        records.append(request['restart'])
+    for record in records:
         entry._same(cli._digest(Path(record['path'])), record['sha256'], 'E29 saved input unchanged')
     cli._check(request['deadline_s'])
 
 
 def _request(path: Path, *, verify_sources: bool = True) -> dict[str, Any]:
     value = cli._read(path)
-    _require(set(value) == {'schema', 'method', 'data_profile', 'capsules', 'references', 'native_factory',
-                           'source_sha256', 'scipy_source_sha256', 'output', 'start_s', 'deadline_s'}
+    fields = {'schema', 'method', 'data_profile', 'capsules', 'references', 'native_factory',
+              'source_sha256', 'scipy_source_sha256', 'output', 'start_s', 'deadline_s'}
+    _require(fields <= set(value) <= fields | {'restart'}
              and value['schema'] == 'ariadna-e29-request-v1' and value['method'] == METHOD,
              'fixed request schema/method')
+    if 'restart' in value:
+        _identity(value['restart'], 'restart')
     _require(value['data_profile'] in ('retained', 'synthetic-qualification'), 'explicit data profile')
     _require(type(value['capsules']) is dict and set(value['capsules']) == {'original', 'e27'}
              and type(value['references']) is dict and set(value['references']) == {'r1', 'boundary'},
@@ -189,6 +197,195 @@ def _goal(inputs: dict[str, Any], reference: dict[str, Any], boundary: dict[str,
     return goal.to_record()
 
 
+def _restart_members(record: dict[str, str], deadline_s: float) -> dict[str, bytes]:
+    """Read a hash-closed, bounded data capsule without extracting or executing it."""
+    path = Path(record['path'])
+    _require(path.stat().st_size <= SNAPSHOT_BYTES+4*EXTRA_BYTES, 'restart capsule byte ceiling')
+    entry._same(cli._digest(path), record['sha256'], 'restart capsule pin')
+    members: dict[str, bytes] = {}
+    try:
+        with zipfile.ZipFile(path) as capsule:
+            entries = capsule.infolist()
+            names = [item.filename for item in entries]
+            _require(0 < len(entries) <= 5000 and len(set(names)) == len(names)
+                     and 'inventory.json' in names
+                     and sum(item.file_size for item in entries) <= SNAPSHOT_BYTES+4*EXTRA_BYTES,
+                     'bounded closed restart inventory')
+            for item in entries:
+                cli._check(deadline_s)
+                parts = Path(item.filename).parts
+                _require(parts and not Path(item.filename).is_absolute()
+                         and all(part not in ('.', '..') for part in parts)
+                         and not item.is_dir() and not item.flag_bits & 1
+                         and (item.external_attr >> 16) & 0o170000 != 0o120000
+                         and 0 <= item.file_size <= EXTRA_BYTES, 'safe bounded restart member')
+                members[item.filename] = capsule.read(item)
+    except (zipfile.BadZipFile, RuntimeError) as exc:
+        raise ValueError('E29 malformed restart capsule') from exc
+    inventory = json.loads(members.pop('inventory.json'), object_pairs_hook=cli._unique)
+    cli._bytes(inventory)
+    _require(inventory['schema'] in ('ariadna-e29-renewed-closed-evidence-v1',
+                                    'ariadna-e29-restart-closed-evidence-v1'), 'restart inventory schema')
+    entry._same(inventory['files'], {name: {'bytes': len(payload), 'sha256': sha256(payload).hexdigest()}
+                                     for name, payload in members.items()}, 'closed restart member pins')
+    entry._same(cli._digest(path), record['sha256'], 'restart capsule readback pin')
+    cli._check(deadline_s)
+    return members
+
+
+def _restart_process(members: dict[str, bytes], read: Callable[[str], dict[str, Any]],
+                     old: dict[str, Any], raw: dict[str, Any], result_pin: str,
+                     bundle_pin: str) -> bool:
+    """Preserve a successful old process or the specifically diagnosed tail failure."""
+    prefix = 'episode/episode/'
+    pin = sha256(members['episode/request.json']).hexdigest()
+    native = read(prefix+'orbit-native-completion.json')
+    claim = read(prefix+'orbit-native-claim.json')
+    admitted = read(prefix+ADMISSION)
+    end = read(prefix+'episode-completion.json')
+    owner = read('episode/owner-completion.json')
+    before, after = [read('episode/frozen-'+name+'.json') for name in ('before', 'after')]
+    entry._same(before, after, 'unchanged saved restart checkout')
+    _require(before['status'] == '' and owner['frozen_checkout_unchanged'] is True
+             and owner['base_revision'] == before['head'], 'clean frozen restart owner')
+    _require(0 <= old['start_s'] <= raw['started_monotonic_s'] <= raw['finished_monotonic_s']
+             <= native['finished_s'] <= end['finished_s'] <= owner['finished_s'] < old['deadline_s']
+             and 0 < Fraction(old['deadline_s'])-Fraction(old['start_s']) <= 1500
+             and owner['start_s'] == old['start_s'] and owner['deadline_s'] == old['deadline_s']
+             and owner['inclusive_elapsed_s'] == owner['finished_s']-owner['start_s']
+             and owner['within1500s'] is True, 'on-time saved restart owner')
+    for name, digest in old['source_sha256'].items():
+        entry._same(before['files']['src/space_nav/'+Path(name).name], digest, 'saved restart runtime source')
+    if old['data_profile'] == 'retained':
+        for name, digest in raw['source_sha256'].items():
+            entry._same(before['files']['src/space_nav/'+Path(name).name], digest, 'saved physical source')
+    for name, payload in members.items():
+        if name.startswith('measured-source/src/space_nav/'):
+            entry._same(sha256(payload).hexdigest(), before['files'][name.removeprefix('measured-source/')],
+                        'archived measured restart source')
+    _require(native['schema'] == 'ariadna-e29-phase-v1' and native['phase'] == 'orbit-native'
+             and native['passed'] is True and native['first_error'] is None
+             and native['request_sha256'] == pin and native['report_sha256'] == result_pin
+             and old['start_s'] <= native['start_s'] <= raw['preparation_finished_monotonic_s']
+             and native['finished_s'] < native['deadline_s'] == raw['deadline_s'] <= old['deadline_s']
+             and end['schema'] == 'ariadna-e29-episode-v1' and end['request_sha256'] == pin
+             and end['deadline_s'] == old['deadline_s'], 'saved native receipt and owner joins')
+    entry._same(native['source_sha256'], old['source_sha256'], 'saved receipt source pins')
+    entry._same(end['source_sha256'], old['source_sha256'], 'saved episode source pins')
+    entry._same(claim, {'schema': 'ariadna-e29-claim-v1', 'phase': 'orbit-native',
+                       'request_sha256': pin, 'start_s': native['start_s'], 'deadline_s': native['deadline_s']},
+                'saved native claim')
+    _require(admitted['schema'] == 'ariadna-e29-admission-v1' and admitted['request_sha256'] == pin
+             and admitted['bundle_sha256'] == bundle_pin
+             and admitted['finished_s'] <= raw['preparation_finished_monotonic_s']
+             and admitted['finished_s'] < admitted['preparation_deadline_s']
+             and admitted['preparation_deadline_s'] == raw['preparation_deadline_s']
+             and admitted['campaign_start_s'] == old['start_s']
+             and admitted['deadline_s'] == native['deadline_s']
+             and admitted['episode_deadline_s'] == old['deadline_s'], 'saved admitted bundle join')
+    entry._same(admitted['source_sha256'], old['source_sha256'], 'saved admission sources')
+    qualification = old['data_profile'] == 'synthetic-qualification'
+    for receipt in (native, admitted, end):
+        entry._same(receipt['qualification_only'], qualification, 'saved process data profile')
+    _require(not any(name.endswith('-veto.json') for name in members), 'vetoed restart refused')
+    if end['passed'] is False:
+        _require(end['status'] == 'failed' and owner['entry_exit_code'] == 2
+                 and end['first_error'] == 'ValueError: E26 orbit-native child failure'
+                 and len(end['phases']) == 1 and end['phases'][0]['phase'] == 'orbit-native'
+                 and end['phases'][0]['process']['exit_code'] == 2
+                 and native['finished_s'] > admitted['preparation_deadline_s']
+                 and members['episode/entry.stderr.log'] == b'TimeoutError: original phase deadline exhausted\n'
+                 and members[prefix+'orbit-native.stderr.log'].endswith(
+                     b'TimeoutError: original phase deadline exhausted\n')
+                 and members[prefix+'orbit-native.stdout.log'] == b''
+                 and prefix+'orbit-native-parent.json' not in members
+                 and not any(name.startswith(prefix+'orbit-audit') for name in members),
+                 'diagnosed tail-watchdog failure only')
+        return False
+    _require(end['passed'] is True and end['status'] == 'passed-evidence-only'
+             and end['first_error'] is None and owner['entry_exit_code'] == 0
+             and [phase['phase'] for phase in end['phases']] == list(PHASES), 'complete restart process')
+    for parent, phase in zip(end['phases'], PHASES):
+        receipt = read(prefix+phase+'-completion.json')
+        entry._same(parent, read(prefix+phase+'-parent.json'), 'saved successful parent')
+        _require(parent['process']['exit_code'] == 0 and receipt['passed'] is True
+                 and receipt['first_error'] is None and receipt['request_sha256'] == pin
+                 and parent['start_s'] <= receipt['start_s'] <= receipt['finished_s']
+                 <= parent['finished_s'] < parent['deadline_s'] <= old['deadline_s']
+                 and receipt['report_sha256'] == sha256(members[prefix+FILES[phase]]).hexdigest()
+                 and parent['report_sha256'] == receipt['report_sha256']
+                 and parent['completion_sha256'] == sha256(members[prefix+phase+'-completion.json']).hexdigest(),
+                 'successful restart phase joins')
+        entry._same(read(prefix+phase+'.stdout.log'), receipt, 'saved successful child stdout')
+        entry._same(receipt['source_sha256'], old['source_sha256'], 'saved successful child sources')
+    return True
+
+
+def _restart_seed(request: dict[str, Any], base: dict[str, Any], deadline_s: float,
+                  ) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Admit an independently audited genuine returned repeat; perform no native work."""
+    from .research_orbit_audit import audit
+    members = _restart_members(request['restart'], deadline_s)
+
+    def read(name: str) -> dict[str, Any]:
+        value = json.loads(members[name], object_pairs_hook=cli._unique)
+        _require(type(value) is dict, 'restart object required')
+        cli._bytes(value)
+        return value
+
+    old, bundle, raw, checked = [read(name) for name in ('episode/request.json', 'saved-audit/bundle.json',
+                      'episode/episode/orbit-result.json', 'saved-audit/audit.json')]
+    _require(old['schema'] == 'ariadna-e29-request-v1' and old['method'] == METHOD
+             and old['data_profile'] == request['data_profile'], 'restart method and data profile')
+    entry._same(old['scipy_source_sha256'], request['scipy_source_sha256'], 'restart pinned solver sources')
+    if request['data_profile'] == 'retained':
+        entry._same(old['native_factory'], request['native_factory'], 'restart authoritative evaluator')
+    for key in ('capsules', 'references'):
+        entry._same({k: v['sha256'] for k, v in old[key].items()},
+                    {k: v['sha256'] for k, v in request[key].items()}, 'restart original '+key)
+    for key in ('inputs', 'goal'):
+        entry._same(bundle[key], base[key], 'restart fixed '+key)
+    for key, value in base['provenance'].items():
+        if key not in ('campaign_start_s', 'preparation_deadline_s'):
+            entry._same(bundle['provenance'][key], value, 'restart original provenance '+key)
+    if 'restart' not in old:
+        entry._same(bundle['seed'], base['seed'], 'original E27 restart seed')
+    else:
+        _identity(old['restart'], 'saved restart')
+        entry._same(bundle['provenance']['restart_capsule_sha256'], old['restart']['sha256'], 'saved chain capsule')
+        entry._same(bundle['provenance']['restart_seed_row_sha256'],
+                    sha256(cli._bytes(bundle['seed'])).hexdigest(), 'saved chain seed')
+    _require(raw['status'] == 'completed' and raw['first_error'] is None
+             and raw['final_resources_verified'] is True and raw['optimizer'] is not None,
+             'complete returned restart evidence')
+    rerun = audit(bundle, raw, deadline_s=deadline_s)
+    for report in (checked, rerun):
+        _require(report['passed'] is True and report['complete'] is True and report['timely'] is True,
+                 'complete independent restart audit')
+    ignore = {'started_monotonic_s', 'finished_monotonic_s', 'elapsed_s'}
+    entry._same({k: v for k, v in checked.items() if k not in ignore},
+                {k: v for k, v in rerun.items() if k not in ignore}, 'recomputed independent restart audit')
+    _require(0 <= checked['started_monotonic_s'] <= checked['finished_monotonic_s']
+             and 0 <= checked['elapsed_s'] < 60
+             and checked['elapsed_s'] == checked['finished_monotonic_s']-checked['started_monotonic_s'],
+             'saved audit clock')
+    result_pin = sha256(members['episode/episode/orbit-result.json']).hexdigest()
+    bundle_pin = sha256(members['saved-audit/bundle.json']).hexdigest()
+    process_passed = _restart_process(members, read, old, raw, result_pin, bundle_pin)
+    repeat_id = raw['verification']['returned_repeat_id']
+    seed = deepcopy(raw['rows'][repeat_id])
+    _require(seed['role'] == 'returned-repeat' and seed['parent'] == raw['selected_row_id']
+             and raw['observations'][raw['selected_row_id']]['role'] == 'objective', 'returned repeat seed only')
+    _require(seed['parameters_hex'] != bundle['seed']['parameters_hex'],
+             'identical six-control seed replay refused')
+    cli._check(deadline_s)
+    return seed, {'restart_capsule_sha256': request['restart']['sha256'],
+                  'restart_result_sha256': result_pin,
+                  'restart_audit_sha256': sha256(members['saved-audit/audit.json']).hexdigest(),
+                  'restart_seed_row_sha256': sha256(cli._bytes(seed)).hexdigest(),
+                  'restart_seed_row_id': repeat_id, 'restart_process_passed': process_passed}
+
+
 def load_bundle(request_path: Path, *, audit_deadline_s: float | None = None) -> dict[str, Any]:
     """Authenticate the actual E27 return and one new orbit boundary without propagation."""
     request = _request(request_path)
@@ -209,6 +406,10 @@ def load_bundle(request_path: Path, *, audit_deadline_s: float | None = None) ->
                   'campaign_start_s': request['start_s'], 'preparation_deadline_s': preparation_deadline,
                   'r1_sha256': request['references']['r1']['sha256'],
                   'boundary_sha256': request['references']['boundary']['sha256']}}
+    if 'restart' in request:
+        seed, proof = _restart_seed(request, result, admission_deadline)
+        result['seed'] = seed
+        result['provenance'].update(proof)
     _sources(request)
     cli._check(admission_deadline)
     return result
@@ -408,7 +609,11 @@ def run_phase(phase: str, request_path: Path, output: Path) -> dict[str, Any]:
     from .research_sensitivity_derived import _episode_watchdog
     _require(phase in PHASES, 'unknown phase')
     start = time.monotonic()
-    with _episode_watchdog(entry._deadline(start, 120. if phase == 'orbit-native' else CAPS[phase])):
+    with _episode_watchdog(entry._deadline(start, CAPS[phase])):
+        # The context's final check covers the whole phase, while its initial alarm
+        # still guards preparation before even the first request read.
+        if phase == 'orbit-native':
+            signal.setitimer(signal.ITIMER_REAL, max(1e-9, entry._deadline(start, 120.)-time.monotonic()))
         request = _request(request_path, verify_sources=False)
         deadline = min(entry._deadline(start, CAPS[phase]), request['deadline_s'])
         if phase == 'orbit-native':
@@ -522,7 +727,11 @@ def run_episode(request_path: Path, output: Path, *, limits: dict[str, float] | 
         caps[key] = value
     state: dict[str, Any] = {'deadline_s': entry._deadline(start, caps['total']), 'claimed': False}
     try:
-        with _episode_watchdog(min(state['deadline_s'], entry._deadline(start, 120.))):
+        with _episode_watchdog(state['deadline_s']):
+            # Admission may rearm the alarm, but cannot change the whole-episode
+            # post-yield check back into an already-completed preparation check.
+            preparation_deadline = min(state['deadline_s'], entry._deadline(start, 120.))
+            signal.setitimer(signal.ITIMER_REAL, max(1e-9, preparation_deadline-time.monotonic()))
             return entry._run_episode(request_path, output, start, caps, state, orbit=True)
     finally:
         if state['claimed'] and time.monotonic() >= state['deadline_s']:

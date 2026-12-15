@@ -2,8 +2,8 @@
 
 Date: 2026-12-15 (Europe/Samara)
 Decision status: accepted within the user's renewed fixed-problem compute authority
-Implementation: pending; includes the ordinary two-caller watchdog repair
-Verification: artificial, cold-entry and mandatory full qualification pending
+Implementation: complete; optional maintained restart admission and both watchdog lifetimes repaired
+Verification:130targeted/9507portable/413live/Ruff/strict PASS; no retained restart at qualification
 Scope / milestone: M3; same physical problem and qualified TRF+LSMR recipe
 Base revision: `2db726af883c8b4838c9d776398bbc3ad70816c2`; uncommitted watchdog repair separately under test
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e29--choose-the-arrival-boundary-before-more-native-targeting), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-run-one-qualified-free-arrival-phase-targeting-campaign)
@@ -72,3 +72,42 @@ initial reads for both caller lifetimes. No retained restart before qualificatio
 Archive raw checks and source pins, update this record/CURRENT/OpenSpec, commit
 and push the verified implementation, then continue actual calculation without
 another compute-permission question. No new dependency or paid external service.
+
+## Completed qualification — 2026-12-15
+
+The optional request preserves legacy behavior. Closed generic capsules admit the
+actual returned repeat after fresh independent saved-only audit; original inputs,
+goal, source/runtime identity, four-boundary/mass/resource and process evidence
+join before factory dispatch. Known tail-watchdog failure remains process=false;
+unrelated failures and partial/probe/changed/unrepeated/identical seeds refuse.
+No numerical span, solver recipe, physical bounds or science tolerance changed.
+
+130targeted cases PASS:101 legacy CLI and29 restart cases, including two chained
+actual cold artificial blocks, both closed-capsule schemas, known-failure recovery,
+stationary-return refusal and closed-input/source drift. The two initial121s
+watchdog regressions fail before the fix and pass after it; blocked initial reads
+remain protected. The first artificial recovery assertion mixed shifted and old
+clock metadata; raw failure/test source is preserved, and its expectation was
+corrected without changing production acceptance.
+
+Mandatory make test PASS:9507portable/42existing archive skips/413live. All
+2172 files and Git status stay frozen; measured total
+1295.700795750s within the prospective3000s qualification envelope.
+Whole Ruff, unchanged44 physical sources/core solver/checker/goal/educational
+script, links, diff and strict validation pass. No retained restart/optimizer was
+executed in qualification; live tests exercise the required existing SPICE lane.
+
+[Qualification and source pins](experiments/0390-qualification.json),
+[targeted log](experiments/0390-targeted.txt), [full log](experiments/0390-full.txt),
+and [closed evidence](experiments/0390-restart-qualification-evidence.zip) retain
+raw checks, source/test bytes, red/green regressions, original artificial failure,
+80 selected cold artifact members and saved-only E30 diagnostics. The latter
+show slowing and full-span asymmetry, not a derivative-error bound or failure of
+LSMR's augmented solve. One distinct authenticated restart is a useful test of
+reinitialization; unchanged-block repetition is not a convergence remedy.
+
+Implementation qualification is complete. Next execute one fresh actual block
+from ADR0389 repeat151 under ADR0388 authority, inspect the genuine outcome and
+independently audit it. If slowing recurs, qualify derivative locality before
+chaining unchanged blocks. Confirmed closure stops fitting; M3 accuracy/safety
+and original F0 remain separate. No more compute-permission question is required.

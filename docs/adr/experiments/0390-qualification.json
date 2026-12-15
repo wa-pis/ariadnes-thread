@@ -1,0 +1,72 @@
+{
+  "archive_skipped": 42,
+  "evidence": {
+    "bytes": 8580780,
+    "members": 25,
+    "path": "0390-restart-qualification-evidence.zip",
+    "sha256": "64fc1625c9bc5bff6a9cb718bef6bb4ae2380df7d060300bd5cfadef35e21898"
+  },
+  "focused": {
+    "diff_check": "PASS",
+    "focused_tests": 130,
+    "full_suite": "Pending; root owns the frozen mandatory run.",
+    "legacy_cli_cases": 101,
+    "no_retained_spice_or_integration": true,
+    "passed": true,
+    "restart_cases": 29,
+    "ruff": "All checks passed: ruff check --no-cache src tests",
+    "schema": "ariadna-e29-restart-focused-qualification-v1",
+    "selected_artificial_bytes": 8341968,
+    "selected_artificial_members": 80,
+    "selected_artificial_sha256": "5382f1e528fc21c64cd06f0880040a1902fce524c75a67e9f68fd21b24d9a997",
+    "source_and_test_sha256": {
+      "src/space_nav/research_orbit_cli.py": "ef0328cf0e21ecb1c5c67ef3e8ca7c01c21146e9a090b26eb028a5743ba1b944",
+      "tests/test_research_orbit_cli.py": "e0023a0b84e82fe9d617f05f029bd5be7aeb83d013150fb8a4536bfb4b7f51ed",
+      "tests/test_research_orbit_restart.py": "02a6907634b22b9d5f2250ccf09a147fd7774f361ec42f50115e93142576bbfb"
+    }
+  },
+  "full_invocation": {
+    "checkout_frozen": true,
+    "command": [
+      "make",
+      "test",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda"
+    ],
+    "cwd": "/Users/agrudin/dev/my/ariadna",
+    "elapsed_s": 1295.7007957499955,
+    "exit_code": 0,
+    "files_frozen": 2172,
+    "finished_s": 45247.560509541,
+    "method": "native-trf-lsmr-free-mars-phase-v1",
+    "mode": "full",
+    "parent_error": null,
+    "parent_limit_s": 3000.0,
+    "qualification_only": true,
+    "retained_episode_repeated": false,
+    "schema": "ariadna-e29-restart-qualification-invocation-v1",
+    "start_s": 43951.859713958
+  },
+  "installed_scipy_source_sha256": {
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py": "a2bd7ec5b4c1781e02052fbb23220cbfdd5094fae28cb230fc653c03198546e0",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/common.py": "87f56c7cf40cddfcbe316618d966cf0ef7f366cb013ac665df199a116c5fb0c7",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/least_squares.py": "edb25eca998c20b9cc10b3b22faf9b0861f9be5251209481b739f56d857b1b7c",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/trf.py": "0c7c29d5d3fd6915720e9547f051d47e14ca5a821e7872686aa8cf1d1c4e4893",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_optimize.py": "041a1807ccaa68115c93b07bed497d25c294a7d730ce5a7cb1f21fc5a185fa61",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/sparse/linalg/_interface.py": "ee8d1636808bed7e822b2d83c64bd890e5f55ff253026bda4ed3ca7e9fa04300",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/sparse/linalg/_isolve/lsmr.py": "f0c46dbfe1496bb9ce1e527b319e13b108960246709ed0f4af9e52390b91aaf2"
+  },
+  "live_passed": 413,
+  "measured_base_revision": "47aabca695b60743d712cc45d6c97e7c7e9d80a5",
+  "portable_passed": 9507,
+  "protected_physical_source_files_verified": 44,
+  "retained_restart_executed": false,
+  "same_physical_inputs_and_numerical_recipe": true,
+  "schema": "ariadna-e29-restart-qualification-v1",
+  "scientific_acceptance": false,
+  "source_and_test_sha256": {
+    "src/space_nav/research_orbit_cli.py": "ef0328cf0e21ecb1c5c67ef3e8ca7c01c21146e9a090b26eb028a5743ba1b944",
+    "tests/test_research_orbit_cli.py": "e0023a0b84e82fe9d617f05f029bd5be7aeb83d013150fb8a4536bfb4b7f51ed",
+    "tests/test_research_orbit_restart.py": "02a6907634b22b9d5f2250ccf09a147fd7774f361ec42f50115e93142576bbfb"
+  },
+  "targeted_passed": 130
+}

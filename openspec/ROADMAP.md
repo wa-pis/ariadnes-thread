@@ -16,12 +16,12 @@ first real free-phase endpoint:19444239.452m/54.787409m/s, mass500.641445kg,
 saved-only independent complete audit PASS; nominal closure and strict last-step
 progress false. The original process failed after calculation because its fixed
 watchdog still checked the120s preparation deadline. Preserve that failure;
-repair/qualify both caller lifetimes before further native work.
+[ADR0390](../docs/adr/0390-continue-from-an-audited-orbit-return.md) now qualifies both caller lifetimes and authenticated restart admission:130targeted/9507portable/413live/Ruff/strict, frozen mandatory check PASS.
 
 [ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
 removes the global user compute cap and authorizes continued fixed-problem work.
-Next: retain the outcome, qualify the ordinary watchdog repair, then authenticate
-a useful restart from the genuine return rather than replay the same E27 seed.
+Next: execute one useful restart from the genuine return, with fresh phase and
+Jacobian data, then inspect progress/locality rather than replay the E27 seed.
 No changed physical inputs/gates or implied exact physical truth. Automation PAUSED.
 
 [ADR0383](../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md) selects the
@@ -36,7 +36,7 @@ Original F0 and M3/task3.9 remain open. No real-mission closure claim follows.
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; first real endpoint and process failure retained in ADR0389; repair and authenticated restart pending. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; first real endpoint and process failure retained in ADR0389; restart implementation qualified in ADR0390; fresh actual block next. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

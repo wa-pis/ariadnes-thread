@@ -851,3 +851,124 @@ def test_lsmr_admission_refuses_changed_installed_file_without_loading_it(
     with pytest.raises(ValueError, match='installed solver sources'):
         entry._request(path)
     assert not Path(request['output']).exists()
+
+
+def test_admitted_child_can_finish_after_its_preparation_window(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Advance only the monotonic clock after readiness; run the real watchdog."""
+    from space_nav import research_orbit_closure as producer
+    path, request = _preparation_request(tmp_path, remaining_s=120.)
+    output = Path(request['output'])
+    output.mkdir()
+    entry._write_evidence(output/'episode-claim.json', {'schema': 'ariadna-e29-episode-claim-v1',
+        'request_sha256': cli._digest(path), 'output': request['output']})
+    real_clock = time.monotonic
+    advanced_s = [0.]
+    monkeypatch.setattr(time, 'monotonic', lambda: real_clock()+advanced_s[0])
+    monkeypatch.setattr(entry, '_request', lambda *args, **kwargs: request)
+    monkeypatch.setattr(entry, '_sources', lambda request: None)
+    monkeypatch.setattr(entry, 'load_bundle', lambda *args, **kwargs: {'manufactured': True})
+    monkeypatch.setattr(entry, '_factory', lambda request: lambda *args: (lambda *a: None, lambda *a: None))
+
+    def solve(bundle: Any, *, factory: Any, **kwargs: Any) -> dict[str, Any]:
+        factory({}, maintained._deadline(request['start_s'],120.))
+        assert (output/entry.ADMISSION).exists()
+        advanced_s[0] = 121.
+        assert time.monotonic() > request['start_s']+120.
+        assert time.monotonic() < kwargs['deadline_s']
+        return {'qualification_only': True, 'manufactured_protocol_only': True}
+
+    monkeypatch.setattr(producer, 'solve', solve)
+    previous = signal.getsignal(signal.SIGALRM), signal.getitimer(signal.ITIMER_REAL)
+    result = entry.run_phase('orbit-native', path, output)
+    assert result['passed'] is True and result['first_error'] is None
+    assert result['finished_s'] > request['start_s']+120.
+    assert result['finished_s'] < result['deadline_s']
+    assert _read(output/'orbit-native-completion.json') == result
+    assert signal.getsignal(signal.SIGALRM) == previous[0]
+    assert signal.getitimer(signal.ITIMER_REAL) == previous[1]
+
+
+def test_admitted_parent_can_finish_both_phases_after_its_preparation_window(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Exercise the actual parent loop and receipt joins with protocol-only workers."""
+    path, request = _preparation_request(tmp_path, remaining_s=120.)
+    output = Path(request['output'])
+    pin = cli._digest(path)
+    real_clock = time.monotonic
+    advanced_s = [0.]
+    monkeypatch.setattr(time, 'monotonic', lambda: real_clock()+advanced_s[0])
+    monkeypatch.setattr(entry, '_request', lambda *args, **kwargs: request)
+    monkeypatch.setattr(entry, '_sources', lambda request: None)
+
+    def worker(command: Any, stdout: Path, stderr: Path, deadline_s: float,
+               logs: Any, *, deadline_provider: Any = None) -> dict[str, Any]:
+        phase = command[-3]
+        start = time.monotonic()
+        if phase == 'orbit-native':
+            assert deadline_provider() == maintained._deadline(request['start_s'],120.)
+            entry._write_evidence(output/entry.ADMISSION, _admission_record(request, pin, start))
+            assert deadline_provider() == deadline_s
+            advanced_s[0] = 121.
+            assert deadline_provider() == deadline_s
+            raw = {'schema': 'ariadna-e29-native-result-v1', 'status': 'completed',
+                   'first_error': None, 'qualification_only': True}
+        else:
+            assert phase == 'orbit-audit' and deadline_provider is None
+            entry._previous(request, pin, output, start)
+            raw = {'schema': 'ariadna-e29-audit-v1', 'passed': True, 'qualification_only': True}
+        entry._write_evidence(output/entry.FILES[phase], raw)
+        entry._write_evidence(output/(phase+'-claim.json'), {'schema': 'ariadna-e29-claim-v1',
+            'phase': phase, 'request_sha256': pin, 'start_s': start, 'deadline_s': deadline_s})
+        receipt = {'schema': 'ariadna-e29-phase-v1', 'phase': phase, 'passed': True,
+                   'first_error': None, 'request_sha256': pin,
+                   'report_sha256': cli._digest(output/entry.FILES[phase]), 'start_s': start,
+                   'finished_s': time.monotonic(), 'deadline_s': deadline_s,
+                   'episode_deadline_s': request['deadline_s'], 'source_sha256': request['source_sha256'],
+                   'qualification_only': True}
+        entry._write_evidence(output/(phase+'-completion.json'), receipt)
+        stdout.write_bytes(cli._bytes(receipt))
+        return {'exit_code': 0, 'elapsed_s': time.monotonic()-start}
+
+    monkeypatch.setattr(cli, '_watch_worker', worker)
+    previous = signal.getsignal(signal.SIGALRM), signal.getitimer(signal.ITIMER_REAL)
+    result = entry.run_episode(path, output)
+    assert result['passed'] is True and result['first_error'] is None
+    assert [record['phase'] for record in result['phases']] == list(entry.PHASES)
+    assert result['finished_s'] > request['start_s']+120.
+    assert result['finished_s'] < result['deadline_s']
+    assert _read(output/'episode-completion.json') == result
+    assert signal.getsignal(signal.SIGALRM) == previous[0]
+    assert signal.getitimer(signal.ITIMER_REAL) == previous[1]
+
+
+@pytest.mark.parametrize('parent', [False, True])
+def test_preparation_watchdog_precedes_even_a_blocked_request_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, parent: bool,
+) -> None:
+    """Shorten the preparation duration only; no request is successfully read."""
+    original_deadline = maintained._deadline
+    monkeypatch.setattr(maintained, '_deadline',
+                        lambda start, duration: original_deadline(start, .1 if duration == 120. else duration))
+    observed: list[float] = []
+
+    def blocked_request(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        observed.append(signal.getitimer(signal.ITIMER_REAL)[0])
+        time.sleep(2.)
+        pytest.fail('initial preparation alarm must interrupt the first request read')
+
+    monkeypatch.setattr(entry, '_request', blocked_request)
+    previous = signal.getsignal(signal.SIGALRM), signal.getitimer(signal.ITIMER_REAL)
+    started = time.monotonic()
+    with pytest.raises(TimeoutError):
+        if parent:
+            entry.run_episode(tmp_path/'unread', tmp_path/'unused')
+        else:
+            entry.run_phase('orbit-native', tmp_path/'unread', tmp_path/'unused')
+    assert 0 < observed[0] <= .1
+    assert time.monotonic()-started < 1.
+    assert not (tmp_path/'unused').exists()
+    assert signal.getsignal(signal.SIGALRM) == previous[0]
+    assert signal.getitimer(signal.ITIMER_REAL) == previous[1]
