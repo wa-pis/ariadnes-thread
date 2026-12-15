@@ -12,7 +12,9 @@ receipts; skip audit/factory after refusal. Static retained preflight precedes
 costly full qualification and a separately identified fit under existing authority.
 Implementation qualification now PASS in ADR0396:34producer/54checker/
 43cold-supervision and265legacy groups; 9853portable/413live/Ruff/strict
-and frozen full. Actual epoch-span fitting not yet executed.
+and frozen full. Actual fit now retained in ADR0397:226evaluations/678arcs, cap18 termination,
+nominal closurefalse and separate preserved last-step flags. Next qualify distinct
+latest-return continuation without replacing the empirical anchor.
 
 ## Current numerical policy — ADR0394
 

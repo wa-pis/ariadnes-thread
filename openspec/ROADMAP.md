@@ -10,32 +10,32 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-[ADR0396](../docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md)
-qualifies the epoch-aware numerical domain and original-error/profile reporting:
-34producer/54checker/43cold-supervision and265legacy groups PASS;
-9853portable/42existing skips/413live/Ruff/strict and frozen full PASS.
-Authenticated saved-retained static832 checks passed before full using the same
-runtime pins. Next qualified push, fresh admission/static checks, one actual
-fit from genuine0391 repeat125, then independent saved-only audit.
-[ADR0395](../docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md) preserves
-the earlier pre-factory static refusal and independent47-check failure review.
-No retained trajectory was recalculated during this repair qualification.
+[ADR0397](../docs/adr/0397-retain-first-epoch-span-targeting-return.md) retains
+one real epoch-span fit:226evaluations/678arcs,18objectives/17J; genuine210/
+repeat223 misses7806659.142m/23.456978m/s, mass500.002216kg. All process/source/
+resource/replay/numerical audit and saved-only13405checks PASS;638.444451s.
+SciPy stopped at18requests (status0/successfalse), not numerical stagnation.
+Nominal closurefalse; tighter/agreement unattempted. Strict last-step progress
+flags remainfalse; both norms improved across the entire block. Next specify/
+qualify reusable continuation from the latest audited return while keeping the
+0391/0393 empirical anchor fixed; no staleJ, changed physics or relaxed tolerance.
 
-[ADR0391](../docs/adr/0391-record-orbit-restart-step-stagnation.md) remains the
-last actual return:16339941.135m/40.294869m/s miss, mass500.142390kg, xtol stagnation.
-[ADR0393](../docs/adr/0393-retain-fixed-state-locality-and-profile-disagreement.md)
-retains172/516 locality evidence; all86 profiles fail numerical agreement.
-The new numerical method does not establish integration precision. A nominal root
-must pass tighter closure/all four gates or need same-candidate qualification.
+[ADR0396](../docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md)
+qualifies current runtime:9853portable/42existing skips/413live/Ruff/strict and
+frozen full PASS; authenticated saved-retained static832 checks preceded full.
+[ADR0395](../docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md) preserves
+the earlier refusal. [ADR0393](../docs/adr/0393-retain-fixed-state-locality-and-profile-disagreement.md)
+profile disagreement remains unresolved. A nominal root requires tighter closure/
+all four numerical gates before any confirmed result.
 [ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
-continues compute authority without global cap; automation PAUSED. Physical inputs/
-gates, original F0, M3/task3.9, accuracy and mission safety remain open.
+continues compute authority without global cap; automation PAUSED. Original F0,
+M3/task3.9, reachability, physical accuracy and mission safety remain open.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0395 real static refusal retained; ADR0396 epoch-domain repair qualified; next actual fit/audit. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0395 real static refusal retained; ADR0397 actual cap-limited return audited; next qualify reusable latest-return continuation. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

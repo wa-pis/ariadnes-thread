@@ -2,31 +2,31 @@
 
 Updated: 2026-12-16 (Europe/Samara). Keep under60lines.
 
-## Epoch-aware fit qualified; actual run next
-[ADR0396](docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md):
-maintained producer/checker/entry/supervisor qualified.34producer/54checker/
-43cold-supervision and265legacy group PASS; 9853portable/42existing skips/
-413live/Ruff/strict PASS; frozen2212files/2246.986095s.
-Authenticated saved-retained static preflight832PASS before full, same65runtime
-pins; no factory/SPICE/trajectory/optimizer. Lower2=0x1.2e235cf548a4fp-16.
-New method preserves physical box/inputs/h/profiles/gates; original first-error/
-profile survives failed cold receipts without audit or process-success promotion.
-Next commit/push qualified stage, fresh admission/static checks, then one actual
-fit from genuine0391 repeat125 with empirical0393 provenance and separate audit.
+## Actual targeting progressed; more iteration work remains
+[ADR0397](docs/adr/0397-retain-first-epoch-span-targeting-return.md): clean pushed
+b929977 actual fit completed226evaluations/678arcs,18objectives/17J.
+Genuine210/repeat223:7806659.141876509m/23.456978047718575m/s,
+mass500.0022159826649kg; canonical phase0x1.40ceedd6a7f7fp+1rad.
+Owner638.444451s; all process/resource/source/exact replay/numerical audit checks
+and independent saved-only13405checks PASS. SciPystatus0/successfalse from18cap,
+not xtol/ftol stagnation. Nominal closurefalse, tighter/agreement unattempted.
+Last-step joint/command progressfalse (position regressed); preserve both flags.
+Whole block improved both miss norms versus fresh-phase seed16.352626Mm/38.779972m/s.
+Next specify/qualify reusable continuation from genuine210/223, separating the
+immutable0391/0393 empirical anchor from the current returned seed. No staleJ,
+probe adoption, false optimizer-success claim, changed physics or loosened gate.
 
-## Real scientific state remains open
-[ADR0395](docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md): earlier
-entry owner5.143653s/exit2,32/64 collapsed epoch corners before any scientific work.
-Original refusal/secondary errors and independent47-check failure review preserved.
-[ADR0391](docs/adr/0391-record-orbit-restart-step-stagnation.md): last genuine
-returned111/repeat125 misses16339941.134814m/40.294869m/s, mass500.142390kg.
-Status3 xtol before18cap; closure/strict last-step progress false.
+## Qualified method and preserved history
+[ADR0396](docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md):
+epoch-aware fit qualified34producer/54checker/43cold-supervision and265legacy;
+9853portable/42existing skips/413live/Ruff/strict; frozen2212files/2246.986095s.
+Static saved-retained832checks before full; original44 physical sources/inputs/h,
+15resources/four Conda records/environment/moon_to_mars.py unchanged.
+[ADR0395](docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md): original
+pre-factory refusal/secondary masks and independent47-check review preserved.
 [ADR0393](docs/adr/0393-retain-fixed-state-locality-and-profile-disagreement.md):
-172evaluations/516arcs audited; all86 profile pairs fail numerical agreement,
-center211.676922m/0.008577999m/s apart. New spans/domain do not fix that precision.
-A nominal root needs same-command/phase tighter closure/all four agreement gates;
-otherwise qualify integration precision there before more optimizer retuning.
-Original44 physical sources/inputs/h/environment/moon_to_mars.py unchanged.
+all86 historical profile pairs fail numerical agreement; no precision remedy here.
+A nominal root still needs same-command/phase tighter closure/all four gates.
 
 ## Authority and scope
 [ADR0388](docs/adr/0388-renew-calculation-without-a-global-compute-cap.md): continue

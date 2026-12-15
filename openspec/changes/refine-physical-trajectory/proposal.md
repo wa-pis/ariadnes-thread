@@ -3,19 +3,19 @@
 The selected free-arrival-phase goal and original physical inputs/vehicle/epochs/
 forces/gates remain fixed; original fixed-point F0 stays separate. ADR0388 permits
 continued local work without global compute cap; automation stays PAUSED.
-[ADR0395](../../../docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md)
-preserves the earlier static pre-factory refusal, not an actual trajectory.
-[ADR0396](../../../docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md)
-now qualifies the epoch-aware numerical domain and truthful failed receipts:
-34producer/54checker/43cold-supervision and265legacy groups PASS;
-9853portable/42existing skips/413live/Ruff/strict and frozen full PASS.
-Authenticated saved-retained static832 checks passed before full with the same
-runtime. Next qualified push and fresh admission, then one new genuine-return
-fit and independent audit. Last physical return still misses16.34Mm/40.29m/s;
-old numerical profile agreement also fails. A nominal root needs same-command/
-phase tighter closure/four strict boundaries; otherwise qualify integration
-precision before more optimizer retuning. M3/task3.9, reachability, physical
-accuracy and safety remain open. Historical recipes are not a replay queue.
+[ADR0397](../../../docs/adr/0397-retain-first-epoch-span-targeting-return.md)
+retains the first real epoch-span fit from qualified ADR0396 runtime:
+226evaluations/678arcs, genuine210/repeat223 misses7.806659Mm/23.456978m/s.
+All process/resources/replays/independent evidence checks pass; SciPystatus0/
+successfalse follows the18-request cap. Nominal closure and strict last-step
+progress remainfalse; whole-block both-norm improvement is a separate observation.
+Next qualify reusable continuation from this actual return, keeping the historical
+0391/0393 empirical anchor distinct and all physical/scientific gates unchanged.
+A nominal root needs same-command/phase tighter closure/four strict boundaries;
+failed agreement requires same-candidate integration-precision qualification.
+Current runtime9853portable/42existing skips/413live/Ruff/strict qualified; full
+suite not repeated for this result-only stage. M3/task3.9, physical accuracy and
+safety remain open. Historical recipes are not an automatic replay queue.
 
 ## E25 — generate a prospective command with interior reserves
 

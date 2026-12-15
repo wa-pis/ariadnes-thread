@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted within renewed fixed-problem compute authority
-Implementation / verification: artificial, authenticated retained-static and mandatory full qualification PASS; actual epoch-span fit not yet executed
+Implementation / verification: artificial, authenticated retained-static and mandatory full qualification PASS; actual epoch-span fit retained separately in ADR0397
 Scope / milestone: M3; numerical-domain and truthful failure-reporting repair
 Base revision: `ec60517164e6dbe4a1ce5d8cdabdaf8f230ed9be`, qualified runtime unchanged at this design stage
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e29--choose-the-arrival-boundary-before-more-native-targeting), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
