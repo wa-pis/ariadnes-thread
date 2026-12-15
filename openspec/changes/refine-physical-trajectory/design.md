@@ -1,20 +1,65 @@
-## Current next numerical repair — ADR0396
+## Current continuation design — ADR0398
 
-[ADR0395](../../../docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md)
-preserves the static pre-factory epoch refusal; no actual span fit occurred.
-[ADR0396](../../../docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md)
-adds an explicit epoch-aware method with a one-local-ULP numerical lower floor on
-total-burn fraction, unchanged other bounds/effective spans/physical inputs/gates.
-Check64centers and768 signed probes, including actual rounded control/epoch
-operations; independent saved scalar832 checks pass. Preserve truthful declared
-profiles, original errors and raw zero-row refusals through authenticated failed
-receipts; skip audit/factory after refusal. Static retained preflight precedes
-costly full qualification and a separately identified fit under existing authority.
-Implementation qualification now PASS in ADR0396:34producer/54checker/
-43cold-supervision and265legacy groups; 9853portable/413live/Ruff/strict
-and frozen full. Actual fit now retained in ADR0397:226evaluations/678arcs, cap18 termination,
-nominal closurefalse and separate preserved last-step flags. Next qualify distinct
-latest-return continuation without replacing the empirical anchor.
+[ADR0398](../../../docs/adr/0398-continue-audited-targeting-in-serial-blocks.md) specifies one reusable serial
+epoch-span campaign after complete independently audited ADR0397. Implementation
+and campaign remain pending; qualified ADR0396 runtime/history are unchanged.
+
+Keep `restart`=0391 genuine125 and `locality_evidence`=0393 as immutable empirical
+anchor. Add optional hash-bound `continuation` {path,sha256} selecting the latest
+eligible genuine returned-repeat; absence preserves existing seed selection and
+legacy arithmetic. Separate versioned provenance binds parent capsule/request/
+bundle/result/audit, returned objective/repeat/native observation, delivered phase
+and direct-parent lineage. Reconcile historical original-seed clauses only for
+this qualified optional route; never replace the empirical anchor with the latest
+seed or treat an unqualified new route as already admitted.
+
+Authenticate the actual0397 `ariadna-e29-epoch-span-fit-closed-evidence-v1` roles:
+`episode/request.json`, `episode/bundle.json`, `episode/episode/orbit-result.json`,
+`episode/episode/orbit-audit.json` plus owner/process/claim/frozen/source evidence.
+Use a bounded explicit role map and fresh saved-only audit before factory, not the
+old saved-audit bundle assumption or a per-block repackager. Historical/current
+qualified runtimes have distinct pinned identities; physical sources/resources,
+inputs/h/u16/bounds, goal, numerical policy, profiles and gates stay fixed.
+Replay exact source state/mass/F0 identity; require strict numerical interior and
+distinct six-control words. Retain source delivered phase separately, initialize
+a fresh phase and new TRF/Jacobians; no clipping, probe adoption or stale state.
+
+Research continuation requires complete successful native/parent/owner processes,
+frozen resources/sources and independent audit, genuine completed nonprobe return
+and exact nominal repeat, and a real18-objective solver-limit return with SciPy
+status0/successfalse. Reconstruct the original S-normalized binary64 residual words
+independently at each endpoint's common canonical phase. Require strict positive
+exact cost reduction `C(first fresh-phase objective)-C(returned-repeat)`, with
+`C=1/2*sum(Fraction(component)**2)`; bind row/phase IDs and exact operands. Rounded
+misses, optimizer.cost and forecasts are not this predicate. Existing joint/
+command progress flags and thresholds, including false, remain untouched. This
+separate research decision does not satisfy model-adoption/closure/precision/
+physical accuracy/safety gates; it permits ordinary weighted least-squares trades.
+
+Reuse18 objectives/239 evaluations/717 arcs/four confirmation reserves and original
+120s preparation/1200s collection/1320s native/60s audit/1500s parent plus byte/log
+caps per block. No global compute/block-count cap. Close/audit each predecessor
+before the successor; append direct-parent hashes to one campaign manifest, not
+recursive ancestor copies. One maintained entry/producer/separate checker and
+reusable owner implement the campaign, with no new wrapper/ADR per block.
+At nominal closure stop fitting; the producer's existing conditional tighter
+branch runs at most once inside that block. The owner only consumes its saved
+same-command/phase closure/all-four-boundary outcome, never replays confirmation.
+Failed agreement requires same-candidate precision qualification. Stationarity,
+xtol/ftol/gtol, nondecreasing exact cost, unchanged controls or any partial/error/
+timeout/domain/mass/event/resource/audit failure stops for diagnosis with evidence
+preserved; no unchanged retry or silent fallback to an earlier seed.
+
+E29.18 qualifies two chained cold artificial blocks using actual0397 schema/roles,
+exact-cost/phase/false-progress distinctions, source/lineage/probe/partial refusals,
+fresh phases, full239/717 complete/partial/deadline paths, original preparation
+alarm, reserves/once-only confirmation and absent-option legacy behavior. Cheap
+authenticated retained latest-seed/anchor plus832 static guards precede full
+qualification without SPICE/propagation. Focused, frozen full portable/live/Ruff/
+strict, immutable-history/source checks and qualified push precede E29.19. Then
+start from0397 objective210/repeat223 under existing authority and consolidate
+serial audited evidence. No implementation or scientific run in E29.17.
+
 
 ## Current numerical policy — ADR0394
 

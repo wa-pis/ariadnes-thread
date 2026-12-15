@@ -16,9 +16,12 @@ repeat223 misses7806659.142m/23.456978m/s, mass500.002216kg. All process/source/
 resource/replay/numerical audit and saved-only13405checks PASS;638.444451s.
 SciPy stopped at18requests (status0/successfalse), not numerical stagnation.
 Nominal closurefalse; tighter/agreement unattempted. Strict last-step progress
-flags remainfalse; both norms improved across the entire block. Next specify/
-qualify reusable continuation from the latest audited return while keeping the
-0391/0393 empirical anchor fixed; no staleJ, changed physics or relaxed tolerance.
+flags remainfalse; both norms improved across the entire block.
+[ADR0398](../docs/adr/0398-continue-audited-targeting-in-serial-blocks.md) accepts a reusable serial campaign:
+E29.18 implementation/qualification next, E29.19 execution pending. Optional latest
+seed stays separate from immutable0391/0393; exact fresh-phase weighted-cost merit
+is research-only, preserving all old progress/closure/precision gates. Same
+18/239/717 block envelopes, no global compute cap or per-block wrapper/ADR chain.
 
 [ADR0396](../docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md)
 qualifies current runtime:9853portable/42existing skips/413live/Ruff/strict and
@@ -35,7 +38,7 @@ M3/task3.9, reachability, physical accuracy and mission safety remain open.
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0395 real static refusal retained; ADR0397 actual cap-limited return audited; next qualify reusable latest-return continuation. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0395 real static refusal retained; ADR0397 actual cap-limited return audited; ADR0398 serial continuation design accepted; qualify E29.18 before E29.19 campaign. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

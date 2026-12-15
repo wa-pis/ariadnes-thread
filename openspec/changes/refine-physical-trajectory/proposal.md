@@ -4,18 +4,23 @@ The selected free-arrival-phase goal and original physical inputs/vehicle/epochs
 forces/gates remain fixed; original fixed-point F0 stays separate. ADR0388 permits
 continued local work without global compute cap; automation stays PAUSED.
 [ADR0397](../../../docs/adr/0397-retain-first-epoch-span-targeting-return.md)
-retains the first real epoch-span fit from qualified ADR0396 runtime:
-226evaluations/678arcs, genuine210/repeat223 misses7.806659Mm/23.456978m/s.
-All process/resources/replays/independent evidence checks pass; SciPystatus0/
-successfalse follows the18-request cap. Nominal closure and strict last-step
-progress remainfalse; whole-block both-norm improvement is a separate observation.
-Next qualify reusable continuation from this actual return, keeping the historical
-0391/0393 empirical anchor distinct and all physical/scientific gates unchanged.
-A nominal root needs same-command/phase tighter closure/four strict boundaries;
-failed agreement requires same-candidate integration-precision qualification.
-Current runtime9853portable/42existing skips/413live/Ruff/strict qualified; full
-suite not repeated for this result-only stage. M3/task3.9, physical accuracy and
-safety remain open. Historical recipes are not an automatic replay queue.
+retains226 evaluations/678 arcs, genuine210/repeat223 at7.806659Mm/23.456978m/s.
+Process/resources/replays/independent evidence pass; SciPy status0/successfalse
+records the18-objective cap. Nominal closure and strict last-step flags are false;
+both miss norms improved across the block, a separate observation.
+
+[ADR0398](../../../docs/adr/0398-continue-audited-targeting-in-serial-blocks.md) accepts reusable serial
+continuation with unchanged18/239/717 block envelopes. Keep immutable0391/0393
+empirical anchor distinct from an optional latest genuine returned-repeat seed.
+Independently checked strict positive exact weighted cost reduction from each
+block's first fresh-phase objective permits research continuation only; preserve
+all existing false progress/closure flags and physical/scientific gates. E29.18
+implementation/qualification precedes E29.19 campaign; no new run in this design.
+At nominal closure stop fitting and consume the producer's once-only same-block
+tighter/four-boundary outcome. Failed agreement requires same-candidate numerical
+precision qualification. Existing runtime qualification remains9853portable/
+42existing skips/413live/Ruff/strict; design checks do not repeat the full suite.
+M3/task3.9, physical accuracy and safety remain open; consumed work is not replayed.
 
 ## E25 — generate a prospective command with interior reserves
 

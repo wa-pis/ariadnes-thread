@@ -12,9 +12,11 @@ and independent saved-only13405checks PASS. SciPystatus0/successfalse from18cap,
 not xtol/ftol stagnation. Nominal closurefalse, tighter/agreement unattempted.
 Last-step joint/command progressfalse (position regressed); preserve both flags.
 Whole block improved both miss norms versus fresh-phase seed16.352626Mm/38.779972m/s.
-Next specify/qualify reusable continuation from genuine210/223, separating the
-immutable0391/0393 empirical anchor from the current returned seed. No staleJ,
-probe adoption, false optimizer-success claim, changed physics or loosened gate.
+[ADR0398](docs/adr/0398-continue-audited-targeting-in-serial-blocks.md) accepts reusable serial continuation design.
+Next E29.18: implement/qualify optional latest-return seed with immutable0391/0393
+anchor. Separate exact fresh-phase weighted-cost merit permits research only;
+old false progress/closure flags remain false. Same18/239/717 block envelopes,
+no global compute cap; E29.19 campaign pending. No new calculation in this stage.
 
 ## Qualified method and preserved history
 [ADR0396](docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md):

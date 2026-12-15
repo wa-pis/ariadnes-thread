@@ -2720,7 +2720,7 @@ The system SHALL provide the explicit ADR0392 locality method under renewed comp
 The system SHALL provide the explicit ADR0394 anisotropic-span targeting variant with unchanged physical mission inputs, bounds and scientific tolerances, separately from historical methods and their numerical insets.
 
 #### Scenario: Preserve physical inputs while changing numerical padding
-- **WHEN** the new method admits the complete audited ADR0391 genuine return and exact ADR0393 empirical evidence
+- **WHEN** the new method admits the complete audited ADR0391 genuine return and exact ADR0393 empirical evidence as its immutable anchor, with the original working seed or a separately qualified latest seed under ADR0398
 - **THEN** it preserves original input h/u16 and physical LOWER/UPPER, records effective factors[1/64,1/16,1/256,1,1,1/256] separately, derives the new numerical inset directly from original physical bounds/effective h, validates all64 corners and every command/probe/mass guard, measures twelve frozen actual-offset endpoint secants plus analytic phase column, and rejects substituted evidence or policy before native dispatch.
 
 #### Scenario: Distinguish stricter numerical termination from accuracy
@@ -2741,7 +2741,7 @@ The system SHALL provide the explicit ADR0394 anisotropic-span targeting variant
 The system SHALL provide the distinct ADR0396 epoch-aware measured-span method in the maintained path without changing original physical bounds, inputs, effective spans, profiles or scientific gates.
 
 #### Scenario: Explicit conservative numerical floor and actual signed guards
-- **WHEN** the epoch-aware method authenticates the unchanged retained inputs and original genuine seed
+- **WHEN** the epoch-aware method authenticates the unchanged retained inputs and original genuine seed, or an eligible latest genuine seed under ADR0398 while retaining that same empirical anchor
 - **THEN** it SHALL require explicit finite ordered TDB epochs, derive only lower total-burn fraction by ADR0396's exact one-local-ULP floor, preserve all other numerical bounds, and reject collapsed intervals or an excluded seed.
 - **AND** all64 corners and their768 actually rounded single-axis signed probes SHALL pass unchanged physical/mass/epoch guards before factory/initializer/native dispatch; the independent checker SHALL reconstruct the policy and bounds separately without propagation.
 
@@ -2753,3 +2753,36 @@ The system SHALL provide the distinct ADR0396 epoch-aware measured-span method i
 - **WHEN** a valid declared retained or synthetic request fails physical preflight before its first native evaluation
 - **THEN** the original zero-row refusal/report and declared profile SHALL be retained, phase and parent SHALL remain failed, authenticated failed receipt/source/request/claim/stdout/report joins SHALL preserve the child first error, and no ordinary result audit, factory or optimizer SHALL run.
 - **AND** tampered or missing failed receipts SHALL be rejected, with no promotion to process or scientific success and no overwrite of earlier refusals.
+
+
+### Requirement: Continue audited epoch-span research with a separate empirical anchor
+
+The system SHALL provide ADR0398's optional latest-return continuation in the maintained epoch-span path, preserving its immutable0391/0393 empirical anchor, all scientific gates and absent-option legacy behavior.
+
+#### Scenario: Authenticate a distinct latest working seed before factory dispatch
+- **WHEN** an epoch-span request supplies optional hash-bound continuation evidence
+- **THEN** it SHALL authenticate the actual0397 closed-evidence schema and bounded canonical roles including episode/bundle.json, request/result/audit, owner/process/claim/frozen/source joins and a fresh independent saved-only audit before factory dispatch; retain separate immutable restart/locality anchor provenance and versioned latest-return/phase/direct-parent identities; and reject partial, failed, probe, unreturned, unrepeated, substituted or out-of-domain seed evidence.
+- **AND** absence of the optional record SHALL preserve current original-seed admission, legacy arithmetic and schemas without repointing the empirical anchor.
+
+#### Scenario: Reinitialize the next block without changing the physical problem
+- **WHEN** a qualified continuation block admits a genuine returned-repeat seed
+- **THEN** its exact source state/mass and F0 identity SHALL replay, its six control words SHALL differ from the predecessor's incoming seed and lie strictly inside the same numerical box, its delivered source phase SHALL remain separate from a freshly initialized phase, and all TRF/Jacobians SHALL be fresh with no clipping, probe adoption or stale solver state.
+- **AND** original physical inputs/h/u16/bounds,44 physical sources,15 resources/four Conda records, vehicle/epochs/forces/goal, effective-span/epoch policy, residual scales, profiles and scientific tolerances SHALL remain unchanged.
+
+#### Scenario: Decide research continuation using exact block-wide merit
+- **WHEN** a complete successful frozen native/parent/owner block has a timely independent audit, genuine completed nonprobe optimizer return, exact nominal returned-repeat and genuine18-objective solver-limit termination with SciPy status0/successfalse
+- **THEN** a separately named research-continuation decision SHALL independently reconstruct the original S-normalized binary64 residual component words and exact C=1/2*sum(Fraction(component)**2) at the first completed fresh-phase objective and returned-repeat, bind both row/canonical-phase identities and exact costs, and require strictly positive exact reduction; zero/increased cost or missing/substituted operands SHALL refuse continuation.
+- **AND** rounded miss norms, optimizer.cost, forecasts and false optimizer-convergence claims SHALL NOT establish this decision; all old joint/command progress flags and thresholds, including false, SHALL remain literal and separate from research eligibility, model adoption, closure, precision, physical accuracy and safety.
+
+#### Scenario: Close serial checkpoints without a global compute cap
+- **WHEN** a qualified research-eligible block ends without nominal closure
+- **THEN** the reusable campaign SHALL close/audit it before starting a successor, append bounded direct-parent hashes to one campaign manifest, and preserve18 objectives/239 attempted evaluations/717 arcs/four confirmation reserves plus original120s preparation/1200s collection/1320s native/60s audit/1500s parent and byte/log envelopes per block, without imposing a global compute/block-count cap or recursively copying all ancestors.
+
+#### Scenario: Stop and consume only the existing conditional confirmation
+- **WHEN** nominal closure is reached, or a block instead terminates by xtol/ftol/gtol/stationarity, unchanged controls, nondecreasing exact cost, partial work, timeout or domain/mass/event/resource/audit failure
+- **THEN** fitting SHALL stop, the consumed evidence SHALL remain immutable and no unchanged retry or silent earlier-seed fallback SHALL occur; at nominal closure the producer SHALL execute its existing same-command/same-phase conditional tighter branch at most once inside that block's reserved confirmations, and the owner SHALL consume that saved closure/all-four-boundary outcome without a second confirmation replay.
+- **AND** failed agreement SHALL remain failed and require same-candidate integration-precision qualification; numerical closure SHALL NOT complete M3 or establish physical accuracy or mission safety.
+
+#### Scenario: Qualify the reusable path before the campaign
+- **WHEN** optional continuation implementation is prepared for retained execution
+- **THEN** two chained cold artificial epoch blocks using actual0397 schema/roles, distinct dispatched controls/unchanged anchor, independent exact-cost and phase-substitution oracles, false-old-progress/status0 distinctions, invalid-source refusals, fresh-phase checks, full239/717 complete/partial/deadline and legacy routes SHALL pass; cheap authenticated saved-retained latest-seed/anchor plus832 static guards with zero SPICE/propagation SHALL precede focused/frozen full portable/live/Ruff/strict qualification, source/history preservation and qualified push before a native campaign.
