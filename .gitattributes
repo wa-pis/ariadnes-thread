@@ -7,3 +7,7 @@ moon_to_mars.py -text
 
 # Preserve original warning whitespace in this retained raw diagnostic log.
 docs/adr/experiments/0381-admission-lifecycle-targeted.log whitespace=-blank-at-eol
+
+# Preserve byte-exact pytest padding in these retained failure logs.
+docs/adr/experiments/0385-cold-qualification-failure.txt whitespace=-blank-at-eol
+docs/adr/experiments/0385-synthetic-diagnostic-failure.txt whitespace=-blank-at-eol

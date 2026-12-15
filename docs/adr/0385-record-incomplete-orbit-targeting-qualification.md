@@ -48,7 +48,9 @@ continuous safety or mission feasibility. Unavailable native witness/tighter
 records remain labeled unavailable in the audit.
 
 The [qualification checkpoint](experiments/0385-qualification-checkpoint.json)
-retains source hashes and available logs. Root/goal tests: 58 pass. Independent
+retains source hashes and available logs. Raw failure logs keep their original
+pytest padding through narrowly scoped Git whitespace attributes; their pinned
+SHA-256 values and bytes are unchanged. Root/goal tests: 58 pass. Independent
 auditor: 42 unique cases reported passing. All 34 new cold-entry cases were
 covered successfully before the final byte-guard patch; a 108-test correction
 run also covers legacy E26/E27/E28 entry regressions. Seven final byte-guard
