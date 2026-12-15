@@ -1,0 +1,73 @@
+{
+  "automation_status": "PAUSED",
+  "base_revision": "1851ad3e3be5bcc45c4e3f63a6fb9a008ce9343d",
+  "date": "2026-12-15",
+  "defect": "Original preparation cutoff could temporarily reset across child launch/source hashing.",
+  "evidence_sha256": {
+    "0385-preparation-ruff.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "0385-preparation-watchdog-final.txt": "b19c29e1b9065c1432e31dc02e3dc8961064a6ce1676f98515af70ff5f01f322",
+    "0385-preparation-watchdog-initial.txt": "ecb2352ed3c5119b4eed3c40ed811a6c6e849bc8289b69d63980e31ced3d2179"
+  },
+  "final_cold_regression_after_repair": "pending",
+  "independent_read_only_review": {
+    "confirmed_original_defect": true,
+    "patch_review": "No remaining confirmed blocker in the inspected preparation handoff; review did not execute tests."
+  },
+  "jacobian_limit": 18,
+  "mandatory_full_portable_live_suite": "not run; qualification remains blocked",
+  "native_arc_limit": 717,
+  "native_evaluation_limit": 239,
+  "optimizer_or_benchmark_repeated": false,
+  "original_request_limit": 18,
+  "parent_seconds_limit": 1500,
+  "previous_checkpoint_sha256": "01ec0d47dfc7e62a7828f743ae06a6175ef5b0e85c8893c030aada8bde9c2288",
+  "qualification_complete": false,
+  "repair": "Hold the original request-start+120 parent cutoff through startup, hashing, initializer and factory readiness; extend only after a timely atomic source/request/profile-bound readiness receipt.",
+  "retained_e29_5_started": false,
+  "runtime_source_status": "uncommitted local prototype; excluded from evidence-only commit",
+  "saved_artificial_diagnosis": {
+    "final_scaled_jacobian_condition_approx": 71.182,
+    "final_scaled_jacobian_rank": 6,
+    "formula_defect_established": false,
+    "larger_request_cap_proved_sufficient": false,
+    "missing_evidence": "Six final rejected trial states, proposed steps, trust radii and raw physical probe-response states are unavailable in the saved compact record.",
+    "optimality": 382.87929141554883,
+    "optimizer_nfev": 18,
+    "optimizer_njev": 4,
+    "optimizer_status": 0,
+    "optimizer_success": false,
+    "source": "0385-synthetic-diagnostic.json"
+  },
+  "schema": "ariadna-e29-preparation-watchdog-checkpoint-v1",
+  "scientific_gates_changed": false,
+  "spice_or_mission_integration_started": false,
+  "targeted_checks": {
+    "all_src_tests_ruff": "passed; root ran Ruff --no-cache src tests",
+    "final": {
+      "deselected": 33,
+      "passed": 23,
+      "seconds": 2.4
+    },
+    "initial": {
+      "deselected": 40,
+      "passed": 14,
+      "seconds": 2.32
+    },
+    "owned_file_ruff": "passed; raw log retained"
+  },
+  "timezone": "Europe/Samara",
+  "user_method_budget_decision": "pending",
+  "working_source_sha256": {
+    "src/space_nav/research_native_closure_cli.py": "123d533781ee42ca9e6da6e6ea869f1804cfbe79a625b695d0a859bba7b1f9e4",
+    "src/space_nav/research_orbit_audit.py": "a669eee58ddf6e2aa3d7a611d36426c8d3a766bb866452ffe3f78063d5415e78",
+    "src/space_nav/research_orbit_cli.py": "2cc1c126bd5291c34566db8c8317edf979ad8c1162f93cf8a1f37dd830909369",
+    "src/space_nav/research_orbit_closure.py": "4ff87ab187fd3022cd512d4afa64736bd987a256fe6b7a94130bfe71af02300a",
+    "src/space_nav/research_orbit_goal.py": "38483253ade71b84ed28e2cfe2ba7bbc47a2bec5a06bea925d3f516dc6a2b226",
+    "tests/_e29_archives.py": "bf59b59d6d2a7e4889574d9a589a7033c513f0d281e17bff8c7335a26c01fd03",
+    "tests/test_research_orbit_audit.py": "8c7e90bf90a837c49a02fc4c042983666691a1ff55cc99b8a1772a2278db75ed",
+    "tests/test_research_orbit_benchmark.py": "5e58693985bb7fa2a86f00606f1a8fedb4fb410c58e7daa5e22968b06090cf89",
+    "tests/test_research_orbit_cli.py": "71a98d69827c4debd7904fd7e71b82d85e24ff0d4dbbf63675556de7c91bf4a6",
+    "tests/test_research_orbit_closure.py": "97caf7bbf5038520591907ba63eafb45e14d42dd1e3cb49054a76aa7ffe6d881",
+    "tests/test_research_orbit_goal.py": "c973539f55566f6a9b5997d60198636c24456cd8aa8f4916babf5af08073dc69"
+  }
+}

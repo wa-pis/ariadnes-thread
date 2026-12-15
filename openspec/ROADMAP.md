@@ -25,7 +25,8 @@ math/audit/cold full-volume checks pass, but the known-feasible artificial
 position miss0.131044967 m exceeds0.1 m after18 calls. Independent saved-control
 RK4 confirms the failure. No gate or budget has changed; next decision is pending.
 Runtime implementation remains uncommitted, full portable/live and final cold
-regressions pending; retained E29.5 has not started. Automation stays PAUSED.
+regressions pending; original preparation cutoff repaired locally with 23 focused
+checks and independent review. Retained E29.5 has not started. Automation stays PAUSED.
 Original F0 and M3/task3.9 remain open. No real-mission closure claim follows.
 
 ## Conditional research direction — not an automatic experiment queue

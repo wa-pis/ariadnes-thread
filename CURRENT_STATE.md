@@ -8,14 +8,16 @@ Updated: 2026-12-15 (Europe/Samara). Keep under 60 lines.
 artificial checks and the blocking known-feasible benchmark result.
 Implementation is in the working tree, UNCOMMITTED; retained E29.5 has not started.
 58 root/goal cases, 42 auditor cases, 34 cold cases and legacy entry regressions
-pass in targeted runs. Final byte-guard patch has seven passing guard cases.
+pass in targeted runs. Byte guards and the repaired original preparation cutoff
+have 23 passing focused cases; independent patch review and Ruff pass.
 The full frozen portable/live suite and final cold regression remain pending.
-Known-feasible finite-burn case exhausted18 requests/four Jacobians: position
+Known-feasible finite-burn case exhausted 18 requests/four Jacobians: position
 0.131044967 m exceeds0.1 m; velocity4.839827e-6 m/s passes1e-5 m/s.
 Independent saved-control RK4 confirms0.131041446 m, with all event/mesh parity
 checks passing. This is artificial qualification, not a real Mars mission result.
-Next: resolve solver-call allowance versus saved diagnostics without looser gates;
-user decision pending. Keep18/239/717/18J/1500s until an explicit revision.
+Final rejected-trial details are missing; a larger call cap is not proved sufficient.
+Next: resolve solver-call allowance versus diagnostic retention; user decision pending.
+Keep 18/239/717/18J/1500s until an explicit revision.
 Do not repeat the saved-artifact audit, initializer or optimizer by default.
 E29.4 stays open; no retained run before qualified push and its separate instruction.
 

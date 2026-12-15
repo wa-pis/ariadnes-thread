@@ -62,6 +62,29 @@ measurements, not a retained experiment or runtime guarantee. The final strict
 prewrite-lock patch has only targeted guard coverage; its full cold/regression
 qualification and the mandatory frozen portable/live suite are still pending.
 
+A follow-up read-only protocol review found that the original 120 s preparation
+cutoff could temporarily reset across child startup and source hashing. The local
+repair keeps that original cutoff through initialization and callable factory
+readiness; the parent extends only on a timely atomic pinned readiness receipt.
+The [follow-up checkpoint](experiments/0385-preparation-watchdog-checkpoint.json)
+preserves new working-source hashes, 23 passing focused preparation/byte checks
+and the earlier 14-case subset, plus the owned-file Ruff log. The final focused
+command used the pinned Python with `-m pytest -q -p no:cacheprovider
+tests/test_research_orbit_cli.py -k 'preparation or guard'`; 33 other cases
+were deselected. Repository-wide `ruff check --no-cache src tests` also passed.
+An independent read-only patch review
+found no remaining confirmed blocker in this inspected handoff. This repair
+remains uncommitted with the prototype; full cold/regression qualification is pending.
+
+Read-only analysis of the saved artificial matrices found no established sign,
+order or scaling defect. The final analytic phase column and gradient are
+internally consistent; the final scaled Jacobian has rank six and condition
+about 71.182. These facts do not certify derivative accuracy. Six final rejected
+trial states, steps, trust radii and raw probe-response states are unavailable.
+A larger request allowance is therefore not a demonstrated solution. No
+optimizer, benchmark, initializer, SPICE or mission integration was rerun for
+this diagnosis or the protocol repair.
+
 ## Consequences, alternatives and next decision
 
 Do not relax 0.1 m, mission gates or independent replay tolerances to obtain a
