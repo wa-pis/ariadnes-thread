@@ -1,3 +1,5 @@
+- [0390 — Continue from an audited orbit return](0390-continue-from-an-audited-orbit-return.md) — maintained hash-bound restart admission and watchdog lifetime repair; qualification pending, same science and numerical recipe.
+
 - [0389 — Retain the first real free-phase endpoint](0389-retain-first-real-free-phase-endpoint.md) —154 evaluations/462 arcs, genuine return/replays and separate complete saved audit PASS; watchdog process failure preserved, closure false.
 
 - [0388 — Renew calculation without a global compute cap](0388-renew-calculation-without-a-global-compute-cap.md) — user authorizes actual calculation and continuation; start qualified block immediately, preserve scientific gates and failures.

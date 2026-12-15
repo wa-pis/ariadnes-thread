@@ -2695,3 +2695,11 @@ Legacy E26 behavior SHALL remain unchanged when the continuation method is absen
 - **THEN** legacy settings remain40 requests, while continuation comparisons use
   its row251 seed, original local0.001/.25/both-SI-block gates and separate unchanged
  1000m/.01m/s numerical/terminal confirmation rules without a false E25/99% claim.
+
+#### Scenario: Restart only from a complete audited returned command
+- **WHEN** a renewed fixed-problem request supplies a hash-bound saved restart capsule
+- **THEN** the maintained entry authenticates its original bundle, genuine nonprobe optimizer return, exact repeated state/mass and complete independent numerical audit; requires unchanged canonical scientific inputs/goal and valid physical/resource ledgers; rejects partial/probe/changed/unrepeated evidence before native factory dispatch; records old process failure honestly and starts a distinct request with fresh clocks, seed replay, phase initialization and Jacobians, keeping all existing scientific gates.
+
+#### Scenario: Separate preparation alarm from enclosing lifetime
+- **WHEN** preparation is authenticated within120s and a native block completes after120s but within its original full native and parent deadlines
+- **THEN** both callers accept the full enclosing lifetime without a stale preparation post-check, preserve the original shorter alarm before any untrusted read and do not weaken actual deadline or scientific checks.
