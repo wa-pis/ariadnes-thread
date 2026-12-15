@@ -1,3 +1,5 @@
+- [0389 — Retain the first real free-phase endpoint](0389-retain-first-real-free-phase-endpoint.md) —154 evaluations/462 arcs, genuine return/replays and separate complete saved audit PASS; watchdog process failure preserved, closure false.
+
 - [0388 — Renew calculation without a global compute cap](0388-renew-calculation-without-a-global-compute-cap.md) — user authorizes actual calculation and continuation; start qualified block immediately, preserve scientific gates and failures.
 
 - [0387 — Record the retained arrival-phase admission refusal](0387-record-retained-arrival-phase-admission-refusal.md) — consumed before scientific work; routine role-specific identity repair qualified with291targeted/9474portable/413live and frozen full/Ruff/strict; no retained retry.

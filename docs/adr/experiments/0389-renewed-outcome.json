@@ -1,0 +1,431 @@
+{
+  "attempted_arcs": 462,
+  "base_revision": "0adbb455ceaa24f296d40f3411234c0ebde699b8",
+  "baseline_comparisons": {
+    "center_last_vs_center": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    "returned_vs_selected": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    "seed_first_vs_saved": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    "seed_last_vs_first": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    }
+  },
+  "boundary_masses_kg": [
+    2000.0,
+    959.8268412032229,
+    959.8268412032229,
+    500.64144458997504
+  ],
+  "completed_arcs": 462,
+  "endpoint_diagnostics": {
+    "repeat": {
+      "angular_momentum_m2_s": [
+        500750117.954239,
+        -47946840519.647964,
+        13606677368.542074
+      ],
+      "eccentricity_vector": [
+        -0.1209014686103403,
+        0.4510591264097505,
+        1.593879301768971
+      ],
+      "ideal_delta_v_headroom_m_s": 5.657751970523655,
+      "mass_headroom_kg": 0.6414445899750376,
+      "null_reasons": {},
+      "original_f0_miss": {
+        "position_m": 21946309.366791185,
+        "velocity_m_s": 4862.694880811085
+      },
+      "plane_angle_rad": 0.8579909640049759,
+      "plane_miss_m": 16548593.076296344,
+      "radial_velocity_m_s": -244.1690616684156,
+      "relative_state_si": [
+        2176127.353240967,
+        5998248.982650757,
+        21056381.626411438,
+        -2278.302636443206,
+        -27.180901239917148,
+        -11.933701270203528
+      ],
+      "specific_energy_m2_s2": 649200.0889294082,
+      "transverse_velocity_m_s": 2265.375374450391
+    },
+    "seed": {
+      "angular_momentum_m2_s": [
+        -52350628743.0443,
+        -105718809535.39236,
+        91364824745.1632
+      ],
+      "eccentricity_vector": [
+        0.3792640076935766,
+        3.581873777374911,
+        4.361920925520932
+      ],
+      "ideal_delta_v_headroom_m_s": 3.8165638453904243,
+      "mass_headroom_kg": 0.4326106030530923,
+      "null_reasons": {},
+      "original_f0_miss": {
+        "position_m": 78046376.66062681,
+        "velocity_m_s": 4302.204226678428
+      },
+      "plane_angle_rad": 0.5464583794440483,
+      "plane_miss_m": 33081271.992354527,
+      "radial_velocity_m_s": 42.5905326467157,
+      "relative_state_si": [
+        3321613.3468933105,
+        50083935.60050964,
+        59855667.76861572,
+        -1785.0685809291317,
+        590.5458253442011,
+        -339.49237046231246
+      ],
+      "specific_energy_m2_s2": 1276969.4026688626,
+      "transverse_velocity_m_s": 1910.1453679191004
+    },
+    "selected": {
+      "angular_momentum_m2_s": [
+        500750117.954239,
+        -47946840519.647964,
+        13606677368.542074
+      ],
+      "eccentricity_vector": [
+        -0.1209014686103403,
+        0.4510591264097505,
+        1.593879301768971
+      ],
+      "ideal_delta_v_headroom_m_s": 5.657751970523655,
+      "mass_headroom_kg": 0.6414445899750376,
+      "null_reasons": {},
+      "original_f0_miss": {
+        "position_m": 21946309.366791185,
+        "velocity_m_s": 4862.694880811085
+      },
+      "plane_angle_rad": 0.8579909640049759,
+      "plane_miss_m": 16548593.076296344,
+      "radial_velocity_m_s": -244.1690616684156,
+      "relative_state_si": [
+        2176127.353240967,
+        5998248.982650757,
+        21056381.626411438,
+        -2278.302636443206,
+        -27.180901239917148,
+        -11.933701270203528
+      ],
+      "specific_energy_m2_s2": 649200.0889294082,
+      "transverse_velocity_m_s": 2265.375374450391
+    }
+  },
+  "evidence": {
+    "bytes": 8425930,
+    "members": 716,
+    "path": "0389-renewed-native-evidence.zip",
+    "sha256": "f3e345427ef48836baf9f5bd3ef8ef95b594cd566b7e33bf5f3857bbefd76baf"
+  },
+  "failure": "Native saved complete outcome then fixed120-second preparation watchdog post-yield check raised; native and episode processes failed, no maintained orbit-audit dispatch. Separate saved-only numerical audit passes; original failure remains unchanged.",
+  "final_resources_verified": true,
+  "independent_audit_sha256": "21f19549e16420628cab5d018a11cedd4cd0d907fc6d84793a17ced0113bfb5e",
+  "jacobian_batches": 11,
+  "native_evaluations": 154,
+  "nominal_closure": false,
+  "observations": [
+    {
+      "controls_hex": [
+        "-0x1.6c9fe34905ff5p-2",
+        "0x1.717f3ec6bd58dp-1",
+        "0x1.1e7ca52bb0da8p+12",
+        "-0x1.30d06c44779a7p+1",
+        "-0x1.2e27bff092dafp-2",
+        "0x1.fc72842e935adp+10"
+      ],
+      "final_mass_kg": 500.4326106030531,
+      "parameters_hex": [
+        "-0x1.6c9fe34905ff5p-2",
+        "0x1.717f3ec6bd58dp-1",
+        "0x1.ffda32aa1827cp-1",
+        "-0x1.30d06c44779a7p+1",
+        "-0x1.2e27bff092dafp-2",
+        "0x1.62a578fa87855p-1",
+        "0x0.0p+0"
+      ],
+      "phase_rad": 2.1435010253109548,
+      "position_miss_m": 72174102.95291875,
+      "role": "seed-first",
+      "source_row_id": 0,
+      "velocity_miss_m_s": 815.6016750589462
+    },
+    {
+      "controls_hex": [
+        "-0x1.6c3da13788ceep-2",
+        "0x1.71b9e53affff0p-1",
+        "0x1.1ee46bec6cd0ap+12",
+        "-0x1.2edaee6fd9026p+1",
+        "-0x1.018beb0fb4125p-2",
+        "0x1.fa986df556251p+10"
+      ],
+      "final_mass_kg": 500.64144458997504,
+      "parameters_hex": [
+        "-0x1.6c3da13788ceep-2",
+        "0x1.71b9e53affff0p-1",
+        "0x1.ffc7f320a14b5p-1",
+        "-0x1.2edaee6fd9026p+1",
+        "-0x1.018beb0fb4125p-2",
+        "0x1.63329a2603fccp-1",
+        "0x1.51cf87fadb751p-5"
+      ],
+      "phase_rad": 2.1847376791975246,
+      "position_miss_m": 19444239.452019036,
+      "role": "objective",
+      "source_row_id": 136,
+      "velocity_miss_m_s": 54.78740939690912
+    },
+    {
+      "controls_hex": [
+        "-0x1.6c3da13788ceep-2",
+        "0x1.71b9e53affff0p-1",
+        "0x1.1ee46bec6cd0ap+12",
+        "-0x1.2edaee6fd9026p+1",
+        "-0x1.018beb0fb4125p-2",
+        "0x1.fa986df556251p+10"
+      ],
+      "final_mass_kg": 500.64144458997504,
+      "parameters_hex": [
+        "-0x1.6c3da13788ceep-2",
+        "0x1.71b9e53affff0p-1",
+        "0x1.ffc7f320a14b5p-1",
+        "-0x1.2edaee6fd9026p+1",
+        "-0x1.018beb0fb4125p-2",
+        "0x1.63329a2603fccp-1",
+        "0x1.51cf87fadb751p-5"
+      ],
+      "phase_rad": 2.1847376791975246,
+      "position_miss_m": 19444239.452019036,
+      "role": "returned-repeat",
+      "source_row_id": 151,
+      "velocity_miss_m_s": 54.78740939690912
+    },
+    {
+      "controls_hex": [
+        "-0x1.6c3da1a197403p-2",
+        "0x1.71b9dedaabec0p-1",
+        "0x1.1ee468c915cf5p+12",
+        "-0x1.2edaee656937cp+1",
+        "-0x1.018beb2cc29efp-2",
+        "0x1.fa987a8046d2bp+10"
+      ],
+      "final_mass_kg": 500.64144469802756,
+      "parameters_hex": [
+        "-0x1.6c3da1a197403p-2",
+        "0x1.71b9dedaabec0p-1",
+        "0x1.ffc7f31fe1ad3p-1",
+        "-0x1.2edaee656937cp+1",
+        "-0x1.018beb2cc29efp-2",
+        "0x1.63329643ee235p-1",
+        "0x1.51cf97abf5429p-5"
+      ],
+      "phase_rad": 2.18473770842578,
+      "position_miss_m": 19421851.00937032,
+      "role": "center-last",
+      "source_row_id": 152,
+      "velocity_miss_m_s": 55.66482694743348
+    },
+    {
+      "controls_hex": [
+        "-0x1.6c9fe34905ff5p-2",
+        "0x1.717f3ec6bd58dp-1",
+        "0x1.1e7ca52bb0da8p+12",
+        "-0x1.30d06c44779a7p+1",
+        "-0x1.2e27bff092dafp-2",
+        "0x1.fc72842e935adp+10"
+      ],
+      "final_mass_kg": 500.4326106030531,
+      "parameters_hex": [
+        "-0x1.6c9fe34905ff5p-2",
+        "0x1.717f3ec6bd58dp-1",
+        "0x1.ffda32aa1827cp-1",
+        "-0x1.30d06c44779a7p+1",
+        "-0x1.2e27bff092dafp-2",
+        "0x1.62a578fa87855p-1",
+        "0x0.0p+0"
+      ],
+      "phase_rad": 2.1435010253109548,
+      "position_miss_m": 72174102.95291875,
+      "role": "seed-last",
+      "source_row_id": 153,
+      "velocity_miss_m_s": 815.6016750589462
+    }
+  ],
+  "optimizer": {
+    "active_mask": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cost": 204047525.0758494,
+    "fun": [
+      7129.501000823974,
+      -371.31677684020997,
+      18086.204333633425,
+      -5426.514139219398,
+      -709.6424042403669,
+      -256.8155742963427
+    ],
+    "grad": [
+      5704953089.167884,
+      -48614323424.427444,
+      -102887579311.28787,
+      1018277231.9078058,
+      -151103473.49038172,
+      -149029040060.9267,
+      758664623.676853
+    ],
+    "message": "The maximum number of function evaluations is exceeded.",
+    "nfev": 18,
+    "njev": 11,
+    "optimality": 45629641132.283066,
+    "status": 0,
+    "success": false,
+    "x": [
+      -0.35570384885268325,
+      0.7221213945886102,
+      0.9995723702746974,
+      -2.3660562559253036,
+      -0.25151030810686087,
+      0.6937454387098057,
+      0.04123665388656995
+    ],
+    "x_hex": [
+      "-0x1.6c3da13788ceep-2",
+      "0x1.71b9e53affff0p-1",
+      "0x1.ffc7f320a14b5p-1",
+      "-0x1.2edaee6fd9026p+1",
+      "-0x1.018beb0fb4125p-2",
+      "0x1.63329a2603fccp-1",
+      "0x1.51cf87fadb751p-5"
+    ]
+  },
+  "owner": {
+    "automation": "PAUSED",
+    "base_revision": "0adbb455ceaa24f296d40f3411234c0ebde699b8",
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "space_nav.research_native_closure_cli",
+      "orbit-run",
+      "/private/tmp/ariadna-e29-renewed-20261215/request.json",
+      "/private/tmp/ariadna-e29-renewed-20261215/episode"
+    ],
+    "deadline_s": 43525.17520375,
+    "entry_exit_code": 2,
+    "finished_s": 42464.589946166,
+    "finished_utc": "2026-12-15T13:37:20.986919+00:00",
+    "frozen_checkout_unchanged": true,
+    "inclusive_elapsed_s": 439.4147424160037,
+    "schema": "ariadna-e29-renewed-owner-v1",
+    "start_s": 42025.17520375,
+    "started_utc": "2026-12-15T13:30:01.570497+00:00",
+    "user_authorization": "2026-12-15 user explicitly renews actual computation without a global compute cap; ADR0388; distinct new episode, prior refusal preserved",
+    "within1500s": true
+  },
+  "process_success": false,
+  "progress": {
+    "command": {
+      "comparisons": [
+        {
+          "actual_reduction": 49466.66606869555,
+          "baseline_row_id": 122,
+          "nonregression_both": false,
+          "predicted_reduction": 53565.751982377355,
+          "prediction_reason": null,
+          "progress_passed": false,
+          "quality_ratio": 0.9234756208588211,
+          "trial_row_id": 136
+        },
+        {
+          "actual_reduction": 49466.66606869555,
+          "baseline_row_id": 152,
+          "nonregression_both": false,
+          "predicted_reduction": 53565.751982377355,
+          "prediction_reason": null,
+          "progress_passed": false,
+          "quality_ratio": 0.9234756208588211,
+          "trial_row_id": 151
+        }
+      ],
+      "progress_passed": false,
+      "reason": null
+    },
+    "command_progress_passed": false,
+    "joint": {
+      "comparisons": [
+        {
+          "actual_reduction": 49488.03467863732,
+          "baseline_row_id": 122,
+          "nonregression_both": false,
+          "predicted_reduction": 53587.120415221805,
+          "prediction_reason": null,
+          "progress_passed": false,
+          "quality_ratio": 0.9235061390718037,
+          "trial_row_id": 136
+        },
+        {
+          "actual_reduction": 49488.03467863732,
+          "baseline_row_id": 152,
+          "nonregression_both": false,
+          "predicted_reduction": 53587.120415221805,
+          "prediction_reason": null,
+          "progress_passed": false,
+          "quality_ratio": 0.9235061390718037,
+          "trial_row_id": 151
+        }
+      ],
+      "progress_passed": false,
+      "reason": null
+    },
+    "joint_progress_passed": false
+  },
+  "request_sha256": "129535f8955f56bf22d1036750ac58965991a3085e7d44873f47ffb5a6734f8a",
+  "saved_numerical_audit": {
+    "attempted_arcs": 462,
+    "bundle_sha256": "139bb10d315586f65186b78d403c5b50a36b821976bf9115adb970c3b312dee0",
+    "command_progress_passed": false,
+    "complete": true,
+    "confirmed_closure": false,
+    "continuous_safety_verified": false,
+    "elapsed_s": 1.0064520000014454,
+    "finished_monotonic_s": 42618.400355166,
+    "initializer_attempts": 4104,
+    "jacobian_batches": 11,
+    "joint_progress_passed": false,
+    "model_adopted": false,
+    "native_evaluations": 154,
+    "passed": true,
+    "qualification_only": false,
+    "result_sha256": "8707a4233e3673feb14475f7924f6f988e7c690563ee195b64a1936333a33ae5",
+    "schema": "ariadna-e29-audit-v1",
+    "scientific_acceptance": false,
+    "started_monotonic_s": 42617.393903166,
+    "status": "passed-orbit-evidence-only",
+    "timely": true
+  },
+  "schema": "ariadna-e29-renewed-outcome-v1",
+  "tighter_profile_run": false
+}

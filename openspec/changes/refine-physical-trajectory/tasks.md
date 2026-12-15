@@ -16,6 +16,8 @@ All historical unresolved obligations remain unchanged.
 
 - [ ] E29.6: under the user's renewed execution/no-global-compute-cap instruction in ADR0388, perform fresh pinned admission and start the qualified corrected retained entry immediately; retain and independently check the actual endpoint/phase/return/mass/events/resources. Inspect any per-block exhaustion or stagnation and, when needed, specify/qualify longer-run or saved-state continuation under the same authorization without scientific changes or silent replay. Stop fitting at confirmed target closure, preserve every failure, update ADR/OpenSpec/CURRENT and commit/push verified results. No paid external computation or automatic later milestone.
 
+**E29.6 first block retained in [ADR0389](../../../docs/adr/0389-retain-first-real-free-phase-endpoint.md):**154 complete evaluations/462 arcs,18 objectives/11 Jacobians, genuine returned136/repeat151 and final resources verified. Miss19444239.452019036m/54.78740939690912m/s; nominal closure and strict local progress false. Original episode exits2 because of a stale preparation watchdog check; separate unchanged saved-only complete numerical audit PASS. No replay or process-success promotion. Clock repair and authenticated same-problem continuation remain pending under ADR0388.
+
 ## E28 — diagnose the saved affine model
 
 - [x] E28.1: specify ADR0381's one saved-only J9/row126 affine question, exact supporting certificate, fixed operands/method, independent decisions, qualification and budgets. Verify saved facts, independent design review, sources/links, protected history/evidence, diff and strict; commit/push. No calculations or implementation during the original window.

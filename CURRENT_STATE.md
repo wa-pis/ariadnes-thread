@@ -2,38 +2,31 @@
 
 Updated: 2026-12-15 (Europe/Samara). Keep under60lines.
 
-## E29.5a admission repair qualified — no retained retry
-[ADR0387](docs/adr/0387-record-retained-arrival-phase-admission-refusal.md#routine-repair-follow-up--2026-12-15)
-records the routine follow-up on base1c0b437: authenticate R1 fixture and M3
-original-template hashes by their own saved roles across top/provenance/run0.
-All normalized scenario/candidate/kernel/epoch/boundary/parity gates unchanged.
-Artificial TOML comments now yield distinct hashes and identical values;
-32new cases include missing/malformed/swapped and coordinated cold refusals.
-Real artificial cold solver/checker and full239evaluations/717arcs/18batches pass.
-291targeted/9474portable/42existing archive skips/413live/Ruff/strict PASS.
-Mandatory make test: all2158files/Git status frozen,1224.409291s within2400s.
-Independent source review and22saved equality/shape joins pass without formulas.
-Required live tests use SPICE; no retained request/initializer/native retry.
-[ADR0388](docs/adr/0388-renew-calculation-without-a-global-compute-cap.md) records
-new user authority: execute now and continue without a global compute cap.
-Start the qualified corrected block after fresh pinned admission; any longer
-recipe is qualified before use. Preserve prior failures and all scientific gates.
+## First real free-phase endpoint — not closure
+[ADR0389](docs/adr/0389-retain-first-real-free-phase-endpoint.md) records clean
+0adbb45 frozen native run:154 evaluations/462 arcs,18 objectives/11 Jacobians.
+Genuine returned136 repeats exactly in151; center152 and seed153 also exact.
+Miss19444239.452019036m/54.78740939690912m/s; mass500.641444590kg>500dry.
+Nominal closure=false; no tighter run. Last-step joint/command progress=false.
+Shared free Mars phase changes; old fixed-F0 miss is21946309.367m/4862.694881m/s.
+Original process exited2 after complete data: stale120s watchdog post-yield check,
+not1200/1320/1500s compute exhaustion. Original receipt/log/failure preserved.
+Separate unchanged saved-only checker PASS complete evidence; no new propagation.
+This does not promote original process, establish physical accuracy or mission safety.
 
-## Preserved refusal and scientific status
-E29.5 stays consumed/incomplete: original clean2153df1 entry exited2 after
-0.942798334s, before initializer/factory/native/SPICE; no scientific result/audit.
-Its raw receipts and closed evidence remain immutable. The regression above
-repairs a false raw-byte comparison, not a new physical convergence result.
-[ADR0386](docs/adr/0386-qualify-lsmr-for-free-arrival-phase-targeting.md) remains
-the artificial LSMR method qualification:0.025441743203m/8.88909236e-7m/s.
-[ADR0380](docs/adr/0380-record-confirmed-native-continuation.md) remains last physical:
-miss78046376.661m/4302.204227m/s; mass500.432611kg above500kg dry, closure=false.
-Original F0 and M3/task3.9 remain open. Admission/solver qualification is not
-real-force accuracy or mission safety. Preserve all prior failures.
+## Next useful work
+Repair/qualify both E29 watchdog lifetimes, keeping the initial120s alarm before
+untrusted reads and authenticated readiness transition. Then specify/qualify
+same-problem restart from the actual returned/repeated command; unchanged entry
+would replay E27. Use fresh phase initialization/Jacobians; no stale/best-probe seed.
+[ADR0388](docs/adr/0388-renew-calculation-without-a-global-compute-cap.md) authorizes
+continued computation without a global cap; preserve science inputs and all gates.
+Current prior runtime qualification:291targeted/9474portable/42existing skips/
+413live/Ruff/strict (ADR0387). New software repair qualification pending.
+M3/task3.9 stays open;1000m/0.01m/s and all physical/resource checks unchanged.
 
 ## Authority and automation
-Automation ariadna-m3 stays PAUSED; no new timed window was requested.
-The old six-hour grant ended2026-12-12 18:05:31 Europe/Samara.
-E31–E35 remain conditional, not a queue or blanket compute grant.
-No changed vehicle/lunar phase/candidate/dates/physics/gates, ML, later milestone
-or UI expansion is authorized. ADR0388 renews fixed-problem compute authority.
+Automation ariadna-m3 stays PAUSED; no new schedule requested.
+Old six-hour grant ended2026-12-12 18:05:31 Europe/Samara; ADR0388 renews fixed-
+problem computation authority. No paid external computation, physical-input change,
+ML/later milestone or UI expansion is authorized. Preserve every prior failure.

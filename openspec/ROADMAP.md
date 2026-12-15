@@ -10,43 +10,33 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next decision
 
-[ADR0382](../docs/adr/0382-record-the-saved-affine-box-exclusion.md) retains
-E28's exact saved affine-box exclusion, not nonlinear/physical infeasibility.
-[ADR0380](../docs/adr/0380-record-confirmed-native-continuation.md) remains the
-last physical result: 78046376.661 m / 4302.204227 m/s miss, closure=false.
-Qualified correction aa8c753 has 176 targeted/9195 portable/413 live/Ruff,
-frozen full and strict checks PASS; prior failures remain retained.
+[ADR0389](../docs/adr/0389-retain-first-real-free-phase-endpoint.md) retains the
+first real free-phase endpoint:19444239.452m/54.787409m/s, mass500.641445kg,
+154 complete evaluations/462 arcs. Genuine returned136/repeat151 and separate
+saved-only independent complete audit PASS; nominal closure and strict last-step
+progress false. The original process failed after calculation because its fixed
+watchdog still checked the120s preparation deadline. Preserve that failure;
+repair/qualify both caller lifetimes before further native work.
 
-[ADR0383](../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md) selects
-free arrival phase; [ADR0384](../docs/adr/0384-design-one-free-arrival-phase-campaign.md)
-fixes the original campaign. [ADR0385](../docs/adr/0385-record-incomplete-orbit-targeting-qualification.md)
-preserves the failed exact-method benchmark and diagnosed step inflation.
-[ADR0386](../docs/adr/0386-qualify-lsmr-for-free-arrival-phase-targeting.md) amends
-only the numerical recipe to a new TRF+LSMR identity and completes E29.4:
-independent artificial miss0.025441743m/8.889092e-7m/s with3objectives,346targeted/
-9442portable/42existing archive skips/413live/Ruff/strict PASS; frozen2147-file
-required run1178.898656s. Physics, scientific gates and work caps remain fixed.
-The first algebra oracle mismatch is preserved with its justified test-contract
-correction. This is artificial qualification, not real Moon-to-Mars closure.
-[ADR0387](../docs/adr/0387-record-retained-arrival-phase-admission-refusal.md) consumes
-the instructed E29.5 at admission: different raw TOML comment hashes were falsely
-compared despite identical values; zero initializer/native/SPICE calls. Exact
-refusal and separate saved-only forensic review retained; E29.5 incomplete.
-ADR0387's routine E29.5a follow-up now qualifies role-specific identity joins and
-distinct-hash/equal-value cold/refusal cases:291targeted/9474portable/413live/
-Ruff/strict PASS; frozen2158-file required run1224.409291s. The original
-refusal is immutable; no retained retry. A new retained episode needs its own
-instruction and fresh admission after qualified push. [ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
-now records that instruction and continued fixed-problem compute authority: start
-the qualified block immediately, qualify a longer recipe only if needed, retain
-science gates and every outcome. No global user compute cap; automation PAUSED.
+[ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
+removes the global user compute cap and authorizes continued fixed-problem work.
+Next: retain the outcome, qualify the ordinary watchdog repair, then authenticate
+a useful restart from the genuine return rather than replay the same E27 seed.
+No changed physical inputs/gates or implied exact physical truth. Automation PAUSED.
+
+[ADR0383](../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md) selects the
+free common arrival phase. [ADR0386](../docs/adr/0386-qualify-lsmr-for-free-arrival-phase-targeting.md)
+qualifies TRF+LSMR artificially; [ADR0387](../docs/adr/0387-record-retained-arrival-phase-admission-refusal.md)
+preserves the original admission refusal and qualified role-specific correction.
+[ADR0380](../docs/adr/0380-record-confirmed-native-continuation.md) remains the
+last independently checked original-F0 run; its old fixed target is distinct.
 Original F0 and M3/task3.9 remain open. No real-mission closure claim follows.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0384/0386; retained refusal preserved in ADR0387; E29.5a admission repair qualified, no automatic retry. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; first real endpoint and process failure retained in ADR0389; repair and authenticated restart pending. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |
