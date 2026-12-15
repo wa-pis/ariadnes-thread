@@ -10,27 +10,22 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next decision
 
-[ADR0389](../docs/adr/0389-retain-first-real-free-phase-endpoint.md) retains the
-first real free-phase endpoint:19444239.452m/54.787409m/s, mass500.641445kg,
-154 complete evaluations/462 arcs. Genuine returned136/repeat151 and separate
-saved-only independent complete audit PASS; nominal closure and strict last-step
-progress false. The original process failed after calculation because its fixed
-watchdog still checked the120s preparation deadline. Preserve that failure;
-[ADR0390](../docs/adr/0390-continue-from-an-audited-orbit-return.md) now qualifies both caller lifetimes and authenticated restart admission:130targeted/9507portable/413live/Ruff/strict, frozen mandatory check PASS.
+[ADR0391](../docs/adr/0391-record-orbit-restart-step-stagnation.md) records the
+verified actual restart:16339941.135m/40.294869m/s miss, mass500.142390kg.
+128evaluations/384arcs,16objectives/9J; genuine111/repeat125 and all replays,
+resources, native/audit/parent/owner processes PASS. Closure=false; strict last-
+step progress=false. Status3 xtol stops before18 requests, so more outer runtime
+alone does not remove this stop. Original F0 remains distinct and unsatisfied.
 
-[ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
-removes the global user compute cap and authorizes continued fixed-problem work.
-Next: execute one useful restart from the genuine return, with fresh phase and
-Jacobian data, then inspect progress/locality rather than replay the E27 seed.
-No changed physical inputs/gates or implied exact physical truth. Automation PAUSED.
-
-[ADR0383](../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md) selects the
-free common arrival phase. [ADR0386](../docs/adr/0386-qualify-lsmr-for-free-arrival-phase-targeting.md)
-qualifies TRF+LSMR artificially; [ADR0387](../docs/adr/0387-record-retained-arrival-phase-admission-refusal.md)
-preserves the original admission refusal and qualified role-specific correction.
-[ADR0380](../docs/adr/0380-record-confirmed-native-continuation.md) remains the
-last independently checked original-F0 run; its old fixed target is distinct.
-Original F0 and M3/task3.9 remain open. No real-mission closure claim follows.
+Next: fixed-center/fixed-phase two-profile quarter-span locality screening;
+no unchanged restart chain or automatic step adoption. Keep inputs/h/bounds,
+physics and scientific tolerances fixed. [ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
+continues compute authority without a global cap; automation remains PAUSED.
+[ADR0390](../docs/adr/0390-continue-from-an-audited-orbit-return.md) qualifies the
+maintained restart and watchdog repair:130targeted/9507portable/413live/Ruff/strict.
+[ADR0389](../docs/adr/0389-retain-first-real-free-phase-endpoint.md) preserves
+its earlier failed process and independently audited numerical return.
+Original F0 and M3/task3.9 remain open. No physical accuracy/safety claim follows.
 
 ## Conditional research direction — not an automatic experiment queue
 

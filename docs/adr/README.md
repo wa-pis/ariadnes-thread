@@ -1,3 +1,5 @@
+- [0391 — Record orbit restart step stagnation](0391-record-orbit-restart-step-stagnation.md) —128evaluations/384arcs, genuine return/replays and processes/audit PASS;16-request xtol stop,16.340Mm/40.295m/s miss, closure false.
+
 - [0390 — Continue from an audited orbit return](0390-continue-from-an-audited-orbit-return.md) — maintained hash-bound restart admission/watchdog repair qualified:130targeted/9507portable/413live/Ruff/strict and frozen full; no retained restart at qualification.
 
 - [0389 — Retain the first real free-phase endpoint](0389-retain-first-real-free-phase-endpoint.md) —154 evaluations/462 arcs, genuine return/replays and separate complete saved audit PASS; watchdog process failure preserved, closure false.

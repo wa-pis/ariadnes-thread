@@ -22,6 +22,8 @@ All historical unresolved obligations remain unchanged.
 
 **E29.7 verified [ADR0390](../../../docs/adr/0390-continue-from-an-audited-orbit-return.md):**130targeted/9507portable/42existing skips/413live/Ruff/strict PASS; frozen2172-file mandatory run1295.700796s. Two chained cold artificial blocks and all refusal/clock paths pass. Original44 physical sources, solver/checker/goal and moon_to_mars.py unchanged. No retained restart at qualification; E29.6 continues under renewed authority.
 
+**E29.6 actual restart retained in [ADR0391](../../../docs/adr/0391-record-orbit-restart-step-stagnation.md):**128complete evaluations/384arcs,16objectives/9J, genuine111/repeat125 and all replays/resources/processes/independent complete audit PASS. Miss16339941.134813989m/40.29486890388888m/s; status3 xtol step-stagnation before18cap; nominal closure/strict last-step progress false. No unchanged restart chain; next qualify numerical locality at this fixed returned center/phase. Earlier external preflight and reviewer assertion are preserved separately; no extra scientific run.
+
 ## E28 — diagnose the saved affine model
 
 - [x] E28.1: specify ADR0381's one saved-only J9/row126 affine question, exact supporting certificate, fixed operands/method, independent decisions, qualification and budgets. Verify saved facts, independent design review, sources/links, protected history/evidence, diff and strict; commit/push. No calculations or implementation during the original window.

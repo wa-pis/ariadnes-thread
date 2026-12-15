@@ -1,0 +1,431 @@
+{
+  "attempted_arcs": 384,
+  "base_revision": "87250e0b1f127c61435d033b3923f51d40c44fea",
+  "baseline_comparisons": {
+    "center_last_vs_center": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    "returned_vs_selected": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    "seed_first_vs_saved": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    "seed_last_vs_first": {
+      "mass_kg": 0.0,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    }
+  },
+  "boundary_masses_kg": [
+    2000.0,
+    959.783076003088,
+    959.783076003088,
+    500.1423899754011
+  ],
+  "endpoint_diagnostics": {
+    "repeat": {
+      "angular_momentum_m2_s": [
+        3863174627.9547806,
+        -37743514069.58586,
+        9181127135.563066
+      ],
+      "eccentricity_vector": [
+        -0.12647665017041063,
+        0.19588013211045952,
+        0.8584791161098683
+      ],
+      "ideal_delta_v_headroom_m_s": 1.2565528749981023,
+      "mass_headroom_kg": 0.14238997540110176,
+      "null_reasons": {},
+      "original_f0_miss": {
+        "position_m": 19414975.24019853,
+        "velocity_m_s": 4990.785437623216
+      },
+      "plane_angle_rad": 0.899770672007852,
+      "plane_miss_m": 14769778.526857171,
+      "radial_velocity_m_s": -87.25537063037724,
+      "relative_state_si": [
+        -1010348.2878723145,
+        4354706.925979614,
+        18327280.68310547,
+        -2051.4425372754795,
+        -245.1591329579678,
+        -144.6539628268929
+      ],
+      "specific_energy_m2_s2": -125580.67040408961,
+      "transverse_velocity_m_s": 2069.2585032986185
+    },
+    "seed": {
+      "angular_momentum_m2_s": [
+        500750117.954239,
+        -47946840519.647964,
+        13606677368.542074
+      ],
+      "eccentricity_vector": [
+        -0.1209014686103403,
+        0.4510591264097505,
+        1.593879301768971
+      ],
+      "ideal_delta_v_headroom_m_s": 5.657751970523655,
+      "mass_headroom_kg": 0.6414445899750376,
+      "null_reasons": {},
+      "original_f0_miss": {
+        "position_m": 21946309.366791185,
+        "velocity_m_s": 4862.694880811085
+      },
+      "plane_angle_rad": 0.8579909640049759,
+      "plane_miss_m": 16548593.076296344,
+      "radial_velocity_m_s": -244.1690616684156,
+      "relative_state_si": [
+        2176127.353240967,
+        5998248.982650757,
+        21056381.626411438,
+        -2278.302636443206,
+        -27.180901239917148,
+        -11.933701270203528
+      ],
+      "specific_energy_m2_s2": 649200.0889294082,
+      "transverse_velocity_m_s": 2265.375374450391
+    },
+    "selected": {
+      "angular_momentum_m2_s": [
+        3863174627.9547806,
+        -37743514069.58586,
+        9181127135.563066
+      ],
+      "eccentricity_vector": [
+        -0.12647665017041063,
+        0.19588013211045952,
+        0.8584791161098683
+      ],
+      "ideal_delta_v_headroom_m_s": 1.2565528749981023,
+      "mass_headroom_kg": 0.14238997540110176,
+      "null_reasons": {},
+      "original_f0_miss": {
+        "position_m": 19414975.24019853,
+        "velocity_m_s": 4990.785437623216
+      },
+      "plane_angle_rad": 0.899770672007852,
+      "plane_miss_m": 14769778.526857171,
+      "radial_velocity_m_s": -87.25537063037724,
+      "relative_state_si": [
+        -1010348.2878723145,
+        4354706.925979614,
+        18327280.68310547,
+        -2051.4425372754795,
+        -245.1591329579678,
+        -144.6539628268929
+      ],
+      "specific_energy_m2_s2": -125580.67040408961,
+      "transverse_velocity_m_s": 2069.2585032986185
+    }
+  },
+  "evidence": {
+    "bytes": 7734956,
+    "members": 623,
+    "path": "0391-audited-restart-evidence.zip",
+    "sha256": "d11ba62faff1005f270c16c9568873ebc341f03e35407413dd1c65d6cb1df5f4"
+  },
+  "final_resources_verified": true,
+  "independent_numerical_audit": {
+    "attempted_arcs": 384,
+    "bundle_sha256": "d61aeb1e0dce19512e22fb286771fed18dbb3f0e64bd28cfa51bcee862f8fb40",
+    "command_progress_passed": false,
+    "complete": true,
+    "confirmed_closure": false,
+    "continuous_safety_verified": false,
+    "elapsed_s": 1.036967125000956,
+    "finished_monotonic_s": 45961.466614791,
+    "initializer_attempts": 4103,
+    "jacobian_batches": 9,
+    "joint_progress_passed": false,
+    "model_adopted": false,
+    "native_evaluations": 128,
+    "passed": true,
+    "qualification_only": false,
+    "result_sha256": "0b577fb6edff58d3facd4e3ae94a10961a69845557f45640d270fb242a1b736f",
+    "schema": "ariadna-e29-audit-v1",
+    "scientific_acceptance": false,
+    "started_monotonic_s": 45960.429647666,
+    "status": "passed-orbit-evidence-only",
+    "timely": true
+  },
+  "iteration_or_time_cap_reached": false,
+  "jacobian_batches": 9,
+  "native_evaluations": 128,
+  "nominal_closure": false,
+  "observations": [
+    {
+      "controls_hex": [
+        "-0x1.6c3da13788ceep-2",
+        "0x1.71b9e53affff0p-1",
+        "0x1.1ee46bec6cd0ap+12",
+        "-0x1.2edaee6fd9026p+1",
+        "-0x1.018beb0fb4125p-2",
+        "0x1.fa986df556251p+10"
+      ],
+      "final_mass_kg": 500.64144458997504,
+      "parameters_hex": [
+        "-0x1.6c3da13788ceep-2",
+        "0x1.71b9e53affff0p-1",
+        "0x1.ffc7f320a14b5p-1",
+        "-0x1.2edaee6fd9026p+1",
+        "-0x1.018beb0fb4125p-2",
+        "0x1.63329a2603fccp-1",
+        "0x0.0p+0"
+      ],
+      "phase_rad": 2.1747019402317176,
+      "position_miss_m": 19405981.925308183,
+      "role": "seed-first",
+      "source_row_id": 0,
+      "velocity_miss_m_s": 48.87653391657683
+    },
+    {
+      "controls_hex": [
+        "-0x1.6c5077e1753b5p-2",
+        "0x1.71b19ee410444p-1",
+        "0x1.1ee7830192c25p+12",
+        "-0x1.3fde702570860p+1",
+        "-0x1.4b6f564fcc9e2p-3",
+        "0x1.fb19048206084p+10"
+      ],
+      "final_mass_kg": 500.1423899754011,
+      "parameters_hex": [
+        "-0x1.6c5077e1753b5p-2",
+        "0x1.71b19ee410444p-1",
+        "0x1.fff38eca3a05dp-1",
+        "-0x1.3fde702570860p+1",
+        "-0x1.4b6f564fcc9e2p-3",
+        "0x1.63182bc6d7478p-1",
+        "0x1.ebb5f1018ef05p-4"
+      ],
+      "phase_rad": 2.294748499975626,
+      "position_miss_m": 16339941.134813989,
+      "role": "objective",
+      "source_row_id": 111,
+      "velocity_miss_m_s": 40.29486890388888
+    },
+    {
+      "controls_hex": [
+        "-0x1.6c5077e1753b5p-2",
+        "0x1.71b19ee410444p-1",
+        "0x1.1ee7830192c25p+12",
+        "-0x1.3fde702570860p+1",
+        "-0x1.4b6f564fcc9e2p-3",
+        "0x1.fb19048206084p+10"
+      ],
+      "final_mass_kg": 500.1423899754011,
+      "parameters_hex": [
+        "-0x1.6c5077e1753b5p-2",
+        "0x1.71b19ee410444p-1",
+        "0x1.fff38eca3a05dp-1",
+        "-0x1.3fde702570860p+1",
+        "-0x1.4b6f564fcc9e2p-3",
+        "0x1.63182bc6d7478p-1",
+        "0x1.ebb5f1018ef05p-4"
+      ],
+      "phase_rad": 2.294748499975626,
+      "position_miss_m": 16339941.134813989,
+      "role": "returned-repeat",
+      "source_row_id": 125,
+      "velocity_miss_m_s": 40.29486890388888
+    },
+    {
+      "controls_hex": [
+        "-0x1.6c507a7f54068p-2",
+        "0x1.71b19f6f2a67cp-1",
+        "0x1.1ee782fcf264dp+12",
+        "-0x1.3fde70265e342p+1",
+        "-0x1.4b6f565072a0bp-3",
+        "0x1.fb190494877bbp+10"
+      ],
+      "final_mass_kg": 500.14238997540116,
+      "parameters_hex": [
+        "-0x1.6c507a7f54068p-2",
+        "0x1.71b19f6f2a67cp-1",
+        "0x1.fff38eca3a050p-1",
+        "-0x1.3fde70265e342p+1",
+        "-0x1.4b6f565072a0bp-3",
+        "0x1.63182bc11d6c0p-1",
+        "0x1.ebb5f0cd1181bp-4"
+      ],
+      "phase_rad": 2.2947484992117966,
+      "position_miss_m": 16346269.429278364,
+      "role": "center-last",
+      "source_row_id": 126,
+      "velocity_miss_m_s": 40.04186588617496
+    },
+    {
+      "controls_hex": [
+        "-0x1.6c3da13788ceep-2",
+        "0x1.71b9e53affff0p-1",
+        "0x1.1ee46bec6cd0ap+12",
+        "-0x1.2edaee6fd9026p+1",
+        "-0x1.018beb0fb4125p-2",
+        "0x1.fa986df556251p+10"
+      ],
+      "final_mass_kg": 500.64144458997504,
+      "parameters_hex": [
+        "-0x1.6c3da13788ceep-2",
+        "0x1.71b9e53affff0p-1",
+        "0x1.ffc7f320a14b5p-1",
+        "-0x1.2edaee6fd9026p+1",
+        "-0x1.018beb0fb4125p-2",
+        "0x1.63329a2603fccp-1",
+        "0x0.0p+0"
+      ],
+      "phase_rad": 2.1747019402317176,
+      "position_miss_m": 19405981.925308183,
+      "role": "seed-last",
+      "source_row_id": 127,
+      "velocity_miss_m_s": 48.87653391657683
+    }
+  ],
+  "optimizer": {
+    "active_mask": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cost": 141615220.44450107,
+    "fun": [
+      5131.9256648254395,
+      -1941.9647975463868,
+      15391.094437530517,
+      -1294.4501076599408,
+      -1236.488372880558,
+      -3610.0221636890637
+    ],
+    "grad": [
+      -121784651265.7635,
+      45088845478.92112,
+      7366143528.70137,
+      -145993338.8647978,
+      -103141013.8407442,
+      27164326543.78433,
+      -242347759.82109395
+    ],
+    "message": "`xtol` termination condition is satisfied.",
+    "nfev": 16,
+    "njev": 9,
+    "optimality": 425921441464.72156,
+    "status": 3,
+    "success": true,
+    "x": [
+      -0.3557757121428112,
+      0.7220582631490591,
+      0.9999050733431535,
+      -2.4989757712183263,
+      -0.16183345252063847,
+      0.6935437851167441,
+      0.1200465597439085
+    ],
+    "x_hex": [
+      "-0x1.6c5077e1753b5p-2",
+      "0x1.71b19ee410444p-1",
+      "0x1.fff38eca3a05dp-1",
+      "-0x1.3fde702570860p+1",
+      "-0x1.4b6f564fcc9e2p-3",
+      "0x1.63182bc6d7478p-1",
+      "0x1.ebb5f1018ef05p-4"
+    ]
+  },
+  "owner": {
+    "automation": "PAUSED",
+    "base_revision": "87250e0b1f127c61435d033b3923f51d40c44fea",
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "space_nav.research_native_closure_cli",
+      "orbit-run",
+      "/private/tmp/ariadna-e29-restart-02-20261215/request.json",
+      "/private/tmp/ariadna-e29-restart-02-20261215/episode"
+    ],
+    "deadline_s": 47080.889433083,
+    "entry_exit_code": 0,
+    "finished_s": 45962.019702,
+    "finished_utc": "2026-12-15T14:43:07.503139+00:00",
+    "frozen_checkout_unchanged": true,
+    "inclusive_elapsed_s": 381.130268916997,
+    "schema": "ariadna-e29-renewed-owner-v1",
+    "start_s": 45580.889433083,
+    "started_utc": "2026-12-15T14:36:46.370937+00:00",
+    "user_authorization": "ADR0388 renewed no-global-cap compute authority; ADR0390 qualified restart from real E29 returned136 repeated151; fresh phase/Jacobians, distinct episode; prior failure preserved",
+    "within1500s": true
+  },
+  "pre_native_owner_refusal_preserved": true,
+  "process_success": true,
+  "progress": {
+    "command": {
+      "comparisons": [
+        {
+          "actual_reduction": 1796.6222085190786,
+          "baseline_row_id": 94,
+          "nonregression_both": false,
+          "predicted_reduction": 7876.562606961611,
+          "prediction_reason": null,
+          "progress_passed": false,
+          "quality_ratio": 0.2280972421816535,
+          "trial_row_id": 111
+        },
+        {
+          "actual_reduction": 1796.6222085190786,
+          "baseline_row_id": 126,
+          "nonregression_both": false,
+          "predicted_reduction": 7876.562606961611,
+          "prediction_reason": null,
+          "progress_passed": false,
+          "quality_ratio": 0.2280972421816535,
+          "trial_row_id": 125
+        }
+      ],
+      "progress_passed": false,
+      "reason": null
+    },
+    "command_progress_passed": false,
+    "joint": {
+      "comparisons": [
+        {
+          "actual_reduction": 1796.8010112401857,
+          "baseline_row_id": 94,
+          "nonregression_both": false,
+          "predicted_reduction": 7876.741237654541,
+          "prediction_reason": null,
+          "progress_passed": false,
+          "quality_ratio": 0.22811476942401368,
+          "trial_row_id": 111
+        },
+        {
+          "actual_reduction": 1796.8010112401857,
+          "baseline_row_id": 126,
+          "nonregression_both": false,
+          "predicted_reduction": 7876.741237654541,
+          "prediction_reason": null,
+          "progress_passed": false,
+          "quality_ratio": 0.22811476942401368,
+          "trial_row_id": 125
+        }
+      ],
+      "progress_passed": false,
+      "reason": null
+    },
+    "joint_progress_passed": false
+  },
+  "schema": "ariadna-e29-audited-restart-outcome-v1",
+  "scientific_acceptance": false,
+  "termination": "step-stagnation",
+  "tighter_profile_run": false
+}
