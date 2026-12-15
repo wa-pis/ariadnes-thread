@@ -2,7 +2,7 @@
 
 Date: 2026-12-15 (Europe/Samara)
 Decision status: accepted within renewed fixed-problem compute authority
-Implementation / verification: pending; no locality native run by this decision
+Implementation / verification: qualified as recorded below; retained locality measurement not yet executed
 Scope / milestone: M3; empirical numerical locality, not command fitting
 Base revision: `dacda10fbc079c8dfb6d0cebaf848da1531b9e15`, clean dev
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e29--choose-the-arrival-boundary-before-more-native-targeting), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
@@ -115,3 +115,34 @@ ADR/OpenSpec/CURRENT with a verified commit/push. No optimizer, new seed search,
 physical change or automatic span adoption. Inspect consistency/contrasts before
 specifying a separately qualified next numerical policy. Work is authorized now;
 no additional compute-permission question is needed within this contract.
+
+## Implementation and qualification
+
+The maintained producer, independent checker, admission entry and supervisor now
+implement this method. Legacy requests/solver recipe and1320/1500s ceilings remain
+unchanged; optional test reductions cannot enlarge them. Retained locality admission
+binds the exact ADR0391 capsule/result/row125/phase, including direct collector use.
+The complete plan is persisted before evaluator loading; exact actual offsets,
+endpoint secants, high-precision diagnostic norms and exact squared four-boundary
+agreement decisions are independently checked. No initializer or optimizer runs.
+
+[Qualification](experiments/0392-qualification.json) records285 selected cases
+covered green:155 producer/CLI/legacy cases (154 initially passed; one corrected
+legacy read-count assertion passed its focused rerun),51 new checker cases,
+61 legacy checker cases and18 supervisor cases. Frozen required `make test` passed
+9603 portable tests/42 existing archive skips/413 live tests
+in1398.345472s with2184 files and Git status unchanged.
+Whole source/tests Ruff, strict OpenSpec and diff checks pass. The original44
+physical sources, h/bounds, scientific gates, environment and educational model
+remain unchanged. Real SPICE work was only the existing mandatory live lane;
+no retained locality or optimizer campaign was executed during qualification.
+
+[Closed qualification evidence](experiments/0392-locality-qualification-evidence.zip) retains the full frozen
+invocation/logs, full-volume cold172/516 success and partial first-failure paths,
+fixed plan/receipts, artificial source data, source bytes and focused results.
+It is23570221bytes/1562members, SHA256`1dfd28518cce69c181d7d588ea146f441f7616016c9284ebb30cff6b5976a1f4`.
+Earlier artificial fixture assumptions, the legacy read-count failure, an unequal-
+offset oracle's initial symmetric fixture and routine lint failures are preserved;
+their corrections did not relax a physical gate or hide a real campaign failure.
+Independent affine/nonlinear/noise/zero/tiny/unequal-offset oracles and exact
+threshold-edge tests pass. No empirical derivative span is adopted by qualification.

@@ -1,0 +1,36 @@
+........................................................................ [ 46%]
+.......................................................F................ [ 92%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+__ test_preparation_child_installs_original_alarm_before_blocking_source_hash __
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-141/test_preparation_child_install0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7009089ac0>
+
+    def test_preparation_child_installs_original_alarm_before_blocking_source_hash(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        path, request = _preparation_request(tmp_path, remaining_s=.1)
+        calls: list[object] = []
+    
+        def read(path: Path, *, verify_sources: bool = True) -> dict[str, Any]:
+            calls.append(verify_sources)
+            return request
+    
+        def blocking_hash(request: dict[str, Any]) -> None:
+            calls.append(signal.getitimer(signal.ITIMER_REAL)[0])
+            time.sleep(2.)
+    
+        monkeypatch.setattr(entry, '_request', read)
+        monkeypatch.setattr(entry, '_sources', blocking_hash)
+        previous = signal.getsignal(signal.SIGALRM), signal.getitimer(signal.ITIMER_REAL)
+        began = time.monotonic()
+        with pytest.raises(TimeoutError):
+            entry.run_phase('orbit-native', path, Path(request['output']))
+>       assert calls[0] is False and 0 < calls[1] <= .1
+E       assert (False is False and 0 < False)
+
+tests/test_research_orbit_cli.py:585: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_research_orbit_cli.py::test_preparation_child_installs_original_alarm_before_blocking_source_hash
+1 failed, 154 passed in 242.15s (0:04:02)

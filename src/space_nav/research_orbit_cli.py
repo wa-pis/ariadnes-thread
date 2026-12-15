@@ -29,6 +29,7 @@ from . import research_sensitivity_archive as archive
 from . import research_sensitivity_cli as cli
 
 METHOD = 'native-trf-lsmr-free-mars-phase-v1'
+LOCALITY_METHOD = 'native-fixed-center-secant-locality-v1'
 PHASES = ('orbit-native', 'orbit-audit')
 CAPS = {'orbit-native': 1320., 'orbit-audit': 60., 'total': 1500.}
 FILES = {'orbit-native': 'orbit-result.json', 'orbit-audit': 'orbit-audit.json'}
@@ -86,8 +87,10 @@ def _request(path: Path, *, verify_sources: bool = True) -> dict[str, Any]:
     fields = {'schema', 'method', 'data_profile', 'capsules', 'references', 'native_factory',
               'source_sha256', 'scipy_source_sha256', 'output', 'start_s', 'deadline_s'}
     _require(fields <= set(value) <= fields | {'restart'}
-             and value['schema'] == 'ariadna-e29-request-v1' and value['method'] == METHOD,
+             and value['schema'] == 'ariadna-e29-request-v1' and value['method'] in (METHOD, LOCALITY_METHOD),
              'fixed request schema/method')
+    if value['method'] == LOCALITY_METHOD:
+        _require('restart' in value, 'locality requires an authenticated fixed source')
     if 'restart' in value:
         _identity(value['restart'], 'restart')
     _require(value['data_profile'] in ('retained', 'synthetic-qualification'), 'explicit data profile')
@@ -103,7 +106,8 @@ def _request(path: Path, *, verify_sources: bool = True) -> dict[str, Any]:
              and str(Path(value['output']).resolve()) == value['output'], 'canonical output')
     start, deadline = [sensitivity.number(value[key], key) for key in ('start_s', 'deadline_s')]
     _require(0 <= start <= time.monotonic() < deadline
-             and 0 < Fraction(deadline)-Fraction(start) <= 1500, 'original1500-second parent clock')
+             and 0 < Fraction(deadline)-Fraction(start) <= entry._orbit_caps(value['method'])['total'],
+             'original1500-second or selected locality parent clock')
     if value['data_profile'] == 'retained':
         entry._same(value['native_factory']['path'], str(Path(entry.__file__).with_name(
             'research_sensitivity_native.py').resolve()), 'retained authoritative evaluator')
@@ -379,11 +383,17 @@ def _restart_seed(request: dict[str, Any], base: dict[str, Any], deadline_s: flo
     _require(seed['parameters_hex'] != bundle['seed']['parameters_hex'],
              'identical six-control seed replay refused')
     cli._check(deadline_s)
-    return seed, {'restart_capsule_sha256': request['restart']['sha256'],
+    proof = {'restart_capsule_sha256': request['restart']['sha256'],
                   'restart_result_sha256': result_pin,
                   'restart_audit_sha256': sha256(members['saved-audit/audit.json']).hexdigest(),
                   'restart_seed_row_sha256': sha256(cli._bytes(seed)).hexdigest(),
                   'restart_seed_row_id': repeat_id, 'restart_process_passed': process_passed}
+    if request['method'] == LOCALITY_METHOD:
+        proof['restart_phase_hex'] = raw['observations'][repeat_id]['phase_hex']
+        from .research_orbit_closure import locality_source
+        locality_source({'provenance': {**base['provenance'], **proof}, 'seed': seed,
+                         'phase_hex': proof['restart_phase_hex']})
+    return seed, proof
 
 
 def load_bundle(request_path: Path, *, audit_deadline_s: float | None = None) -> dict[str, Any]:
@@ -410,6 +420,9 @@ def load_bundle(request_path: Path, *, audit_deadline_s: float | None = None) ->
         seed, proof = _restart_seed(request, result, admission_deadline)
         result['seed'] = seed
         result['provenance'].update(proof)
+    if request['method'] == LOCALITY_METHOD:
+        result.update(schema='ariadna-e29-locality-input-v1', method=LOCALITY_METHOD,
+                      phase_hex=result['provenance']['restart_phase_hex'])
     _sources(request)
     cli._check(admission_deadline)
     return result
@@ -439,6 +452,8 @@ def _factory(request: dict[str, Any]) -> Any:
 def _checkpoint(value: dict[str, Any], sequence: int) -> dict[str, Any]:
     """Retain each last changed record without duplicating complete histories."""
     histories = ('rows', 'observations', 'orbit_observations', 'observation_plans', 'jacobians', 'callbacks')
+    if 'plan' in value:
+        histories += ('plan',)
     result = {'schema': 'ariadna-e29-checkpoint-v1', 'sequence': sequence,
               'header': {key: deepcopy(item) for key, item in value.items()
                          if key not in (*histories, 'initializer')}}
@@ -559,7 +574,7 @@ def _native_admission_deadline(request: dict[str, Any], pin: str, output: Path,
         digest = receipt['bundle_sha256']
         _require(phase_start_s <= began <= finished < preparation_deadline
                  and finished <= time.monotonic() < preparation_deadline
-                 and finished < cap <= min(entry._deadline(request['start_s'], 1320.), request['deadline_s'])
+                 and finished < cap <= min(entry._deadline(request['start_s'], entry._orbit_caps(request['method'])['orbit-native']), request['deadline_s'])
                  and type(digest) is str and len(digest) == 64
                  and all(c in '0123456789abcdef' for c in digest), 'on-time authenticated native admission')
         cli._check(preparation_deadline)
@@ -590,7 +605,7 @@ def _previous(request: dict[str, Any], pin: str, output: Path, now: float) -> No
              and request['start_s'] <= parent['start_s'] <= receipt['start_s'] <= receipt['finished_s']
              <= parent['finished_s'] < parent['deadline_s'] <= request['deadline_s']
              and parent['finished_s'] <= now and receipt['finished_s'] < receipt['deadline_s']
-             <= entry._deadline(request['start_s'], 1320.)
+             <= entry._deadline(request['start_s'], entry._orbit_caps(request['method'])['orbit-native'])
              and type(parent['process']['exit_code']) is int and parent['process']['exit_code'] == 0
              and parent['completion_sha256'] == cli._digest(output/(phase+'-completion.json'))
              and parent['report_sha256'] == receipt['report_sha256'] == cli._digest(output/FILES[phase])
@@ -609,15 +624,22 @@ def run_phase(phase: str, request_path: Path, output: Path) -> dict[str, Any]:
     from .research_sensitivity_derived import _episode_watchdog
     _require(phase in PHASES, 'unknown phase')
     start = time.monotonic()
-    with _episode_watchdog(entry._deadline(start, CAPS[phase])):
-        # The context's final check covers the whole phase, while its initial alarm
-        # still guards preparation before even the first request read.
+    # Select only a fixed method under the original admission watchdog.
+    with _episode_watchdog(entry._deadline(start, min(120., CAPS[phase]))):
+        selected = _request(request_path, verify_sources=False)
+        selected_pin = cli._digest(request_path)
+        caps = entry._orbit_caps(selected['method'])
+    with _episode_watchdog(entry._deadline(start, caps[phase])):
+        initial = min(entry._deadline(start, caps[phase]), selected['deadline_s'])
         if phase == 'orbit-native':
-            signal.setitimer(signal.ITIMER_REAL, max(1e-9, entry._deadline(start, 120.)-time.monotonic()))
+            initial = min(initial, entry._deadline(selected['start_s'], 120.))
+        signal.setitimer(signal.ITIMER_REAL, max(1e-9, initial-time.monotonic()))
         request = _request(request_path, verify_sources=False)
-        deadline = min(entry._deadline(start, CAPS[phase]), request['deadline_s'])
+        entry._same(request, selected, 'method selection request')
+        entry._same(cli._digest(request_path), selected_pin, 'method selection request pin')
+        deadline = min(entry._deadline(start, caps[phase]), request['deadline_s'])
         if phase == 'orbit-native':
-            deadline = min(deadline, entry._deadline(request['start_s'], 1320.))
+            deadline = min(deadline, entry._deadline(request['start_s'], entry._orbit_caps(request['method'])['orbit-native']))
         admission_deadline = min(deadline, entry._deadline(request['start_s'], 120.)) if phase == 'orbit-native' else deadline
         cli._check(admission_deadline)
         signal.setitimer(signal.ITIMER_REAL, max(1e-9, admission_deadline-time.monotonic()))
@@ -643,9 +665,15 @@ def run_phase(phase: str, request_path: Path, output: Path) -> dict[str, Any]:
                 snapshots = output/'snapshots'
                 snapshots.mkdir(exist_ok=False)
                 sequence = 0
+                plan_published = False
 
                 def persist(value: dict[str, Any]) -> None:
-                    nonlocal sequence
+                    nonlocal sequence, plan_published
+                    if value.get('method') == LOCALITY_METHOD and value.get('plan_sha256') is not None and not plan_published:
+                        _write_evidence(output/'locality-plan.json', {'schema': 'ariadna-e29-locality-plan-v1',
+                            'method': LOCALITY_METHOD, 'bundle_sha256': value['bundle_sha256'],
+                            'phase_hex': value['phase_hex'], 'plan_sha256': value['plan_sha256'], 'plan': value['plan']})
+                        plan_published = True
                     _write_evidence(snapshots/f'{sequence:06d}.json', _checkpoint(value, sequence))
                     sequence += 1
 
@@ -679,12 +707,17 @@ def run_phase(phase: str, request_path: Path, output: Path) -> dict[str, Any]:
                     from scipy.optimize import least_squares
                     return least_squares(*args, **kwargs)
 
-                # Admission, core import, initializer and factory share the original preparation alarm.
-                result = solve(bundle, factory=prepare, deadline_s=deadline, persist=persist,
-                               solver=solver if qualification else None)
+                # The locality method measures a frozen phase; no solver/initializer is invoked.
+                if request['method'] == LOCALITY_METHOD:
+                    from .research_orbit_closure import collect_locality
+                    result = collect_locality(bundle, factory=prepare, deadline_s=deadline, persist=persist)
+                else:
+                    result = solve(bundle, factory=prepare, deadline_s=deadline, persist=persist,
+                                   solver=solver if qualification else None)
             else:
-                from .research_orbit_audit import audit
-                result = audit(bundle, cli._read(output/FILES['orbit-native']), deadline_s=deadline)
+                from .research_orbit_audit import audit, audit_locality
+                check = audit_locality if request['method'] == LOCALITY_METHOD else audit
+                result = check(bundle, cli._read(output/FILES['orbit-native']), deadline_s=deadline)
             entry._same(result['qualification_only'], qualification, 'result data profile')
             _write_evidence(output/FILES[phase], result)
             _data_budget(output)
@@ -717,21 +750,27 @@ def run_phase(phase: str, request_path: Path, output: Path) -> dict[str, Any]:
 
 
 def run_episode(request_path: Path, output: Path, *, limits: dict[str, float] | None = None) -> dict[str, Any]:
-    """Use the maintained process supervisor and smaller-only injected test caps."""
+    """Select a fixed method under admission timing; test injection only reduces caps."""
     from .research_sensitivity_derived import _episode_watchdog
     start = time.monotonic()
-    caps = dict(CAPS)
+    reductions: dict[str, float] = {}
     for key, raw in (limits or {}).items():
         value = sensitivity.number(raw, 'phase cap')
-        _require(key in caps and 0 < value <= caps[key], 'only smaller phase caps permitted')
-        caps[key] = value
-    state: dict[str, Any] = {'deadline_s': entry._deadline(start, caps['total']), 'claimed': False}
+        _require(key in CAPS and 0 < value <= CAPS[key], 'only smaller phase caps permitted')
+        reductions[key] = value
+    state: dict[str, Any] = {'deadline_s': entry._deadline(start, CAPS['total']), 'claimed': False}
     try:
+        first_cap = min(120., reductions.get('total', 120.))
+        with _episode_watchdog(entry._deadline(start, first_cap)):
+            request = _request(request_path, verify_sources=False)
+            pin = cli._digest(request_path)
+            caps = entry._orbit_caps(request['method'])
+            caps.update(reductions)
+        state['deadline_s'] = min(entry._deadline(start, caps['total']), request['deadline_s'])
         with _episode_watchdog(state['deadline_s']):
-            # Admission may rearm the alarm, but cannot change the whole-episode
-            # post-yield check back into an already-completed preparation check.
-            preparation_deadline = min(state['deadline_s'], entry._deadline(start, 120.))
-            signal.setitimer(signal.ITIMER_REAL, max(1e-9, preparation_deadline-time.monotonic()))
+            preparation = min(state['deadline_s'], entry._deadline(request['start_s'], 120.))
+            signal.setitimer(signal.ITIMER_REAL, max(1e-9, preparation-time.monotonic()))
+            entry._same(cli._digest(request_path), pin, 'parent method selection request pin')
             return entry._run_episode(request_path, output, start, caps, state, orbit=True)
     finally:
         if state['claimed'] and time.monotonic() >= state['deadline_s']:

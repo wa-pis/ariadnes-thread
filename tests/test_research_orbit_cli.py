@@ -545,7 +545,7 @@ def test_guard_metadata_has_a_separate_bounded_reserve(tmp_path: Path) -> None:
 def _preparation_request(tmp_path: Path, *, remaining_s: float = 30.) -> tuple[Path, dict[str, Any]]:
     """Protocol-only data: no retained archive, initializer, evaluator or solver."""
     start = time.monotonic()-120.+remaining_s
-    request = {'start_s': start, 'deadline_s': maintained._deadline(start, 1500.),
+    request = {'method': entry.METHOD, 'start_s': start, 'deadline_s': maintained._deadline(start, 1500.),
                'output': str(tmp_path/'e29'), 'source_sha256': {'manufactured-source': 'a'*64},
                'data_profile': 'synthetic-qualification'}
     path = tmp_path/'protocol-request.json'
@@ -582,7 +582,8 @@ def test_preparation_child_installs_original_alarm_before_blocking_source_hash(
     began = time.monotonic()
     with pytest.raises(TimeoutError):
         entry.run_phase('orbit-native', path, Path(request['output']))
-    assert calls[0] is False and 0 < calls[1] <= .1
+    # Guarded method selection is followed by an identity-bound reread.
+    assert calls[:2] == [False, False] and len(calls) == 3 and 0 < calls[2] <= .1
     assert time.monotonic()-began < 1.
     assert not Path(request['output']).exists()
     assert signal.getsignal(signal.SIGALRM) == previous[0]

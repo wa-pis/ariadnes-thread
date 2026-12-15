@@ -17,8 +17,9 @@ resources, native/audit/parent/owner processes PASS. Closure=false; strict last-
 step progress=false. Status3 xtol stops before18 requests, so more outer runtime
 alone does not remove this stop. Original F0 remains distinct and unsatisfied.
 
-Next: implement/qualify [ADR0392](../docs/adr/0392-measure-jacobian-locality-at-stagnated-return.md),
-fixed-center/fixed-phase two-profile quarter-span locality screening;
+Qualified [ADR0392](../docs/adr/0392-measure-jacobian-locality-at-stagnated-return.md),
+fixed-center/fixed-phase two-profile quarter-span locality screening:285 targeted,
+9603portable/413live/Ruff/strict PASS. Next: one actual172/516 measurement;
 no unchanged restart chain or automatic step adoption. Keep inputs/h/bounds,
 physics and scientific tolerances fixed. [ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
 continues compute authority without a global cap; automation remains PAUSED.
@@ -32,7 +33,7 @@ Original F0 and M3/task3.9 remain open. No physical accuracy/safety claim follow
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart retained in ADR0391; fixed-state derivative-locality qualification and measurement specified in ADR0392. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart retained in ADR0391; fixed-state derivative-locality qualified in ADR0392; one actual measurement next. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

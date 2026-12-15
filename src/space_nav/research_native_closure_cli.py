@@ -39,6 +39,15 @@ _ERRORS = (ValueError, TypeError, KeyError, ArithmeticError, OSError, ImportErro
            RuntimeError, zipfile.BadZipFile)
 
 
+def _orbit_caps(method: str) -> dict[str, float]:
+    """Return only a declared fixed orbit-method envelope, never a caller expansion."""
+    if method == 'native-trf-lsmr-free-mars-phase-v1':
+        return {'orbit-native': 1320., 'orbit-audit': 60., 'total': 1500.}
+    if method == 'native-fixed-center-secant-locality-v1':
+        return {'orbit-native': 7200., 'orbit-audit': 60., 'total': 7500.}
+    raise ValueError('unknown fixed orbit supervision method')
+
+
 def _deadline(start: float, duration: float) -> float:
     cap = start+duration
     if Fraction(cap)-Fraction(start) > Fraction(duration):
@@ -576,10 +585,17 @@ def _run_episode(request_path: Path, output: Path, start: float,
         from . import research_orbit_cli as orbit_entry
         read_request, sources = orbit_entry._request, orbit_entry._sources
         phases_order, files = orbit_entry.PHASES, orbit_entry.FILES
-        ceilings, schema = orbit_entry.CAPS, 'ariadna-e29'
+        schema = 'ariadna-e29'
     write = orbit_entry._write_evidence if orbit else cli._write
     request = read_request(request_path, verify_sources=False)
+    if orbit:
+        ceilings = _orbit_caps(request['method'])
+        _require(set(caps) == set(ceilings)
+                 and all(0 < sensitivity.number(caps[key], 'orbit phase cap') <= cap
+                         for key, cap in ceilings.items()), 'only smaller fixed-method orbit caps permitted')
     deadline = min(state['deadline_s'], request['deadline_s'])
+    if orbit:
+        deadline = min(deadline, _deadline(start, caps['total']))
     state['deadline_s'] = deadline
     preparation_deadline = min(_deadline(request['start_s'], 120.), deadline) if orbit else deadline
     if orbit:
@@ -600,7 +616,7 @@ def _run_episode(request_path: Path, output: Path, start: float,
             phase_start = time.monotonic()
             phase_deadline = min(_deadline(phase_start, caps[phase]), deadline)
             if orbit and phase == 'orbit-native':
-                phase_deadline = min(phase_deadline, _deadline(request['start_s'], 1320.))
+                phase_deadline = min(phase_deadline, _deadline(request['start_s'], ceilings[phase]))
             observed: dict[str, Any] = {'phase': phase, 'start_s': phase_start, 'deadline_s': phase_deadline, 'process': None}
             phases.append(observed)
             watch_options: dict[str, Any] = {}
@@ -649,9 +665,12 @@ def _run_episode(request_path: Path, output: Path, start: float,
         raw = cli._read(output/files[phases_order[0]])
         checked = cli._read(output/files[phases_order[1]])
         if orbit:
-            _require(checked['schema'] == 'ariadna-e29-audit-v1' and checked['passed'] is True,
+            locality = request['method'] == 'native-fixed-center-secant-locality-v1'
+            result_schema = 'ariadna-e29-locality-result-v1' if locality else 'ariadna-e29-native-result-v1'
+            audit_schema = 'ariadna-e29-locality-audit-v1' if locality else 'ariadna-e29-audit-v1'
+            _require(checked['schema'] == audit_schema and checked['passed'] is True,
                      'E29 independent complete evidence audit required')
-            _require(raw['schema'] == 'ariadna-e29-native-result-v1'
+            _require(raw['schema'] == result_schema
                      and raw['status'] == 'completed' and raw['first_error'] is None,
                      raw.get('first_error') or 'E29 partial native attempt retained without retry')
             _require(raw['qualification_only'] == checked['qualification_only'] ==

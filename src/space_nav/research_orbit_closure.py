@@ -8,6 +8,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from copy import deepcopy
 from fractions import Fraction
+from decimal import Decimal, localcontext
 import math
 import time
 from typing import Any
@@ -495,4 +496,285 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
             state["first_error"] = state["first_error"] or f"{type(exc).__name__}: {exc}"
             state["status"] = "partial-failed" if state["rows"] else "preflight-refused"
             state["closure_candidate"] = False
+    return state
+
+
+LOCALITY_METHOD = 'native-fixed-center-secant-locality-v1'
+LOCALITY_FACTORS = tuple(4.**-level for level in range(7))
+LOCALITY_COORDINATE_UNITS = ['rad', 'rad', 'dimensionless', 'rad', 'rad', 'dimensionless']
+LOCALITY_SOURCE = {
+    'restart_capsule_sha256': 'd11ba62faff1005f270c16c9568873ebc341f03e35407413dd1c65d6cb1df5f4',
+    'restart_result_sha256': '0b577fb6edff58d3facd4e3ae94a10961a69845557f45640d270fb242a1b736f',
+    'restart_seed_row_sha256': 'e421bb453ddf95088e746331dbe55c22f226f3c89a45a182a5a4d6344771e766',
+    'restart_seed_row_id': 125, 'restart_phase_hex': '0x1.25ba519ff85e1p+1'}
+
+
+def locality_source(bundle: dict[str, Any]) -> None:
+    """Bind a completed, audited source; retained measurement is only ADR0391."""
+    proof, seed = bundle['provenance'], bundle['seed']
+    for key in ('restart_capsule_sha256', 'restart_result_sha256', 'restart_audit_sha256',
+                'restart_seed_row_sha256'):
+        value = proof.get(key)
+        _require(type(value) is str and len(value) == 64
+                 and all(letter in '0123456789abcdef' for letter in value), 'locality source pin '+key)
+    _require(proof.get('restart_process_passed') is True, 'successful locality source process')
+    _require(type(proof.get('restart_seed_row_id')) is int
+             and proof['restart_seed_row_id'] == seed['id'], 'locality source row id')
+    ledger._same(proof['restart_seed_row_sha256'], ledger._pin(seed), 'locality source row pin')
+    ledger._same(proof.get('restart_phase_hex'), bundle['phase_hex'], 'locality source phase')
+    if proof['data_profile'] == 'retained':
+        for key, value in LOCALITY_SOURCE.items():
+            ledger._same(proof[key], value, 'fixed ADR0391 locality source '+key)
+
+
+def locality_plan(bundle: dict[str, Any]) -> list[dict[str, Any]]:
+    """Freeze the172 physical points; original inputs, inset and h remain intact."""
+    _require(set(bundle) == {'schema', 'method', 'inputs', 'seed', 'provenance', 'goal', 'phase_hex'}
+             and bundle['schema'] == 'ariadna-e29-locality-input-v1'
+             and bundle['method'] == LOCALITY_METHOD, 'locality input schema/method')
+    old = {key: value for key, value in bundle.items() if key != 'phase_hex'}
+    old.update(schema='ariadna-e29-input-v1', method=METHOD)
+    _, center, spans, _, _ = _validate(old)
+    locality_source(bundle)
+    phase = _words([bundle['phase_hex']], 1)[0]
+    _require(0 <= phase < math.tau and phase.hex() != '-0x0.0p+0', 'fixed canonical locality phase')
+    _require(bundle['provenance'].get('restart_phase_hex') == bundle['phase_hex'], 'audited delivered locality phase')
+    plan: list[dict[str, Any]] = []
+    for profile in ('nominal', 'tighter'):
+        first = len(plan)
+        def point(role: str, values: list[float], *, axis: int | None = None,
+                  sign: str | None = None, level: int | None = None) -> None:
+            controls = chart._physical(values, bundle['inputs'])
+            offset = None if axis is None else Fraction(values[axis])-Fraction(center[axis])
+            _require(offset is None or offset*(1 if sign == '+' else -1) > 0, 'noncollapsed locality offset')
+            plan.append({'id': len(plan), 'profile': profile, 'role': role,
+                         'parent': None if role == 'locality-center-first' else first,
+                         'axis': axis, 'sign': sign, 'level': level,
+                         'factor_hex': None if level is None else LOCALITY_FACTORS[level].hex(),
+                         'parameters_hex': [value.hex() for value in values],
+                         'controls_hex': sensitivity.words(controls),
+                         'actual_offset_hex': None if offset is None else float(offset).hex(),
+                         'actual_offset_ratio': None if offset is None else [str(offset.numerator), str(offset.denominator)]})
+        point('locality-center-first', list(center))
+        for axis in range(6):
+            for level in range(7):
+                delta = Fraction(spans[axis])/4**level
+                for sign, direction in (('+', 1), ('-', -1)):
+                    values = list(center)
+                    values[axis] = float(Fraction(center[axis])+direction*delta)
+                    point('locality-probe', values, axis=axis, sign=sign, level=level)
+        point('locality-center-last', list(center))
+    _require(len(plan) == 172, 'complete locality plan')
+    return plan
+
+
+def _locality_contrast(a: list[Fraction], b: list[Fraction]) -> dict[str, Any]:
+    differences = [left-right for left, right in zip(a, b)]
+    try:
+        values = [float(value) for value in differences]
+    except OverflowError as exc:
+        raise ValueError('E29 representable locality difference vector') from exc
+    result: dict[str, Any] = {'difference_si': values, 'difference_hex': [value.hex() for value in values]}
+    with localcontext() as context:
+        context.prec = 90
+        def norm(vector: list[Fraction]) -> Decimal:
+            total = sum((Decimal(v.numerator)/Decimal(v.denominator))**2 for v in vector)
+            return total.sqrt()
+
+        def representable(value: Decimal, label: str) -> float:
+            number = float(value)
+            _require(math.isfinite(number) and (value == 0 or number > 0), 'representable locality '+label)
+            return number
+
+        for name, section in (('position', slice(0, 3)), ('velocity', slice(3, 6))):
+            difference = norm(differences[section])
+            reference = max(norm(a[section]), norm(b[section]))
+            result[name] = {'difference_norm': representable(difference, 'difference norm'),
+                            'reference_norm': representable(reference, 'reference norm'),
+                            'relative': representable(difference/reference, 'relative ratio') if reference else None,
+                            'reason': None if reference else 'zero-reference'}
+    return result
+
+
+def _locality_boundaries(first: dict[str, Any], last: dict[str, Any]) -> tuple[list[dict[str, float]], bool]:
+    values = [sensitivity._replay({'final_state_si': a, 'final_mass_kg': mass_a},
+                                  {'final_state_si': b, 'final_mass_kg': mass_b})
+              for a, b, mass_a, mass_b in zip(first['boundary_states_si'], last['boundary_states_si'],
+                                              first['boundary_masses_kg'], last['boundary_masses_kg'])]
+    passed = all(
+        sum((Fraction(a)-Fraction(b))**2 for a, b in zip(left[:3], right[:3])) <= 100
+        and sum((Fraction(a)-Fraction(b))**2 for a, b in zip(left[3:], right[3:])) <= Fraction(.0001)**2
+        and abs(Fraction(mass_a)-Fraction(mass_b)) <= Fraction(1e-6)
+        for left, right, mass_a, mass_b in zip(first['boundary_states_si'], last['boundary_states_si'],
+                                              first['boundary_masses_kg'], last['boundary_masses_kg']))
+    return values, passed
+
+
+def locality_diagnostics(state: dict[str, Any]) -> dict[str, Any]:
+    """Reconstruct empirical secants from valid retained observations, including a partial prefix."""
+    result: dict[str, Any] = {'columns': [], 'profile_contrasts': [], 'center_replays': [],
+                              'profile_boundary_comparisons': []}
+    valid = {item['source_row_id'] for item in state['observations']}
+    rows = state['rows']
+    exact_columns: dict[tuple[str, int, int], list[Fraction]] = {}
+    for profile, first in (('nominal', 0), ('tighter', 86)):
+        if first not in valid:
+            continue
+        center = rows[first]
+        for axis in range(6):
+            for level in range(7):
+                plus_id = first+1+axis*14+level*2
+                minus_id = plus_id+1
+                if plus_id not in valid or minus_id not in valid:
+                    continue
+                plus, minus = rows[plus_id], rows[minus_id]
+                origin = Fraction(float.fromhex(center['parameters_hex'][axis]))
+                p = Fraction(float.fromhex(plus['parameters_hex'][axis]))
+                m = Fraction(float.fromhex(minus['parameters_hex'][axis]))
+                f0, fp, fm = [[Fraction(value) for value in row['final_state_si']]
+                              for row in (center, plus, minus)]
+                vectors = {'forward': [(a-b)/(p-origin) for a, b in zip(fp, f0)],
+                           'backward': [(a-b)/(origin-m) for a, b in zip(f0, fm)],
+                           'central': [(a-b)/(p-m) for a, b in zip(fp, fm)]}
+                column: dict[str, Any] = {'profile': profile, 'axis': axis, 'level': level,
+                    'factor_hex': LOCALITY_FACTORS[level].hex(), 'center_row_id': first,
+                    'plus_row_id': plus_id, 'minus_row_id': minus_id}
+                for name, vector in vectors.items():
+                    values = [float(value) for value in vector]
+                    column[name+'_si'], column[name+'_hex'] = values, [value.hex() for value in values]
+                column['one_sided_difference'] = _locality_contrast(vectors['forward'], vectors['backward'])
+                previous = exact_columns.get((profile, axis, level-1))
+                column['successive_level_difference'] = None if previous is None else _locality_contrast(vectors['central'], previous)
+                exact_columns[profile, axis, level] = vectors['central']
+                result['columns'].append(column)
+        last = first+85
+        if last in valid:
+            boundaries, passed = _locality_boundaries(center, rows[last])
+            result['center_replays'].append({'profile': profile, 'first_row_id': first,
+                'last_row_id': last, 'boundaries': boundaries, 'agreement_passed': passed})
+    for axis in range(6):
+        for level in range(7):
+            nominal, tighter = [exact_columns.get((profile, axis, level)) for profile in ('nominal', 'tighter')]
+            if nominal is not None and tighter is not None:
+                result['profile_contrasts'].append({'axis': axis, 'level': level,
+                    'factor_hex': LOCALITY_FACTORS[level].hex(), 'nominal_plus_row_id': 1+axis*14+level*2,
+                    'tighter_plus_row_id': 87+axis*14+level*2,
+                    'central_difference': _locality_contrast(nominal, tighter)})
+    for first in range(86):
+        if first in valid and first+86 in valid:
+            boundaries, passed = _locality_boundaries(rows[first], rows[first+86])
+            result['profile_boundary_comparisons'].append({'nominal_row_id': first, 'tighter_row_id': first+86,
+                'boundaries': boundaries, 'agreement_passed': passed})
+    ledger._json(result)
+    return result
+
+
+class _LocalityRun(native._Run):
+    def save(self, *, check: bool = True) -> None:
+        _require(len(ledger._json(self.state).encode()) <= MAX_BYTES, 'locality diagnostic byte ceiling')
+        if self.state['plan_sha256'] is not None:
+            ledger._same(ledger._pin(self.state['plan']), self.state['plan_sha256'], 'immutable locality plan')
+        super().save(check=check)
+
+    def totals(self) -> None:
+        super().totals()
+        _require(len(self.state['rows']) <= 172 and self.state['attempted_arcs'] <= 516, '172/516 locality ceiling')
+
+
+def collect_locality(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None,
+                     deadline_s: float, persist: Callable[[dict[str, Any]], None] | None = None,
+                     clock: Callable[[], float] = time.monotonic) -> dict[str, Any]:
+    """Collect one fixed-center, fixed-phase quarter ladder; never optimize or initialize phase."""
+    entered = sensitivity.number(clock(), 'locality entry')
+    started = sensitivity.number(bundle.get('provenance', {}).get('campaign_start_s', entered), 'locality start')
+    state: dict[str, Any] = {'schema': 'ariadna-e29-locality-result-v1', 'method': LOCALITY_METHOD,
+        'status': 'preflight-refused', 'first_error': None, 'bundle_sha256': None,
+        'context': None, 'provenance': None, 'goal': None, 'qualification_only': True,
+        'phase_hex': None, 'phase_rad': None, 'target_state_si': None,
+        'target_phase_column_si_per_rad': None, 'target_phase_column_hex': None,
+        'coordinate_units': list(LOCALITY_COORDINATE_UNITS), 'h_hex': None, 'bounds': None,
+        'plan': [], 'plan_sha256': None, 'rows': [], 'observations': [], 'diagnostics': None,
+        'seed_replay': None, 'solver_calls': 0, 'initializer_calls': 0, 'optimizer': None,
+        'native_evaluations': 0, 'control_attempts': 0, 'attempted_arcs': 0, 'completed_arcs': 0,
+        'final_resources_verified': False, 'closure_candidate': False, 'scientific_acceptance': False,
+        'model_adopted': False, 'continuous_safety_verified': False,
+        'source_sha256': {}, 'resource_sha256': {}, 'conda_record_sha256': {},
+        'started_monotonic_s': started, 'preparation_started_monotonic_s': started,
+        'preparation_finished_monotonic_s': None, 'collection_started_monotonic_s': None,
+        'collection_finished_monotonic_s': None, 'finished_monotonic_s': None,
+        'preparation_elapsed_s': None, 'collection_elapsed_s': None, 'elapsed_s': None,
+        'deadline_s': None, 'preparation_deadline_s': None, 'collection_deadline_s': None}
+    run: _LocalityRun | None = None
+    try:
+        _require(0 <= started <= entered, 'ordered locality original clock')
+        deadline = min(sensitivity.number(deadline_s, 'locality native deadline'), native._deadline(started, 7200.))
+        state.update(deadline_s=deadline, preparation_deadline_s=min(deadline, native._deadline(started, 120.),
+            sensitivity.number(bundle['provenance'].get('preparation_deadline_s', native._deadline(started, 120.)))))
+        plan = locality_plan(bundle)
+        goal = orbit.from_record(bundle['goal'])
+        phase = float.fromhex(bundle['phase_hex'])
+        target, derivative = orbit.target(goal, phase)
+        old = {key: value for key, value in bundle.items() if key != 'phase_hex'}
+        old.update(schema='ariadna-e29-input-v1', method=METHOD)
+        _, _, h, lo, hi = _validate(old)
+        state.update(bundle_sha256=ledger._pin(bundle), context=deepcopy(bundle['inputs']['context']),
+            provenance=deepcopy(bundle['provenance']), goal=deepcopy(bundle['goal']),
+            qualification_only=bundle['provenance']['data_profile'] == 'synthetic-qualification',
+            phase_hex=bundle['phase_hex'], phase_rad=phase, target_state_si=target,
+            target_phase_column_si_per_rad=[-value for value in derivative],
+            target_phase_column_hex=[(-value).hex() for value in derivative],
+            h_hex=sensitivity.words(h), bounds={'lower_hex': sensitivity.words(lo), 'upper_hex': sensitivity.words(hi)},
+            plan=plan, plan_sha256=ledger._pin(plan))
+        originals = bundle['inputs'].get('native', {})
+        for key, parent in (('source_sha256', 'prior'), ('resource_sha256', 'preflight'), ('conda_record_sha256', 'preflight')):
+            state[key] = deepcopy(originals.get(parent, {}).get(key, {}))
+        run = _LocalityRun(bundle, state, clock, persist)
+        run.save()  # The maintained entry durably publishes the whole plan before factory admission.
+        if factory is None:
+            _require(not state['qualification_only'], 'synthetic locality requires explicit evaluator boundary')
+            from .research_sensitivity_native import prepare_trial
+            factory = prepare_trial
+        evaluate, verify = factory(bundle['inputs'], state['preparation_deadline_s'])
+        _require(callable(evaluate) and callable(verify), 'locality evaluator and final verifier')
+        run.evaluate = evaluate
+        collection = run.tick()
+        state.update(preparation_finished_monotonic_s=collection, preparation_elapsed_s=collection-started,
+            collection_started_monotonic_s=collection,
+            collection_deadline_s=min(deadline, native._deadline(collection, 7080.)), status='partial-failed')
+        run.active_deadline = state['collection_deadline_s']
+        for item in plan:
+            run.save()
+            row = run.row(sensitivity.decode(item['parameters_hex']), item['role'], parent=item['parent'],
+                          axis=item['axis'], sign=item['sign'], tighter=item['profile'] == 'tighter')
+            state['observations'].append({'id': row['id'], 'source_row_id': row['id'], 'profile': row['profile'],
+                'phase_rad': phase, 'phase_hex': phase.hex(), **orbit.residual(goal, row['final_state_si'], phase)})
+            if item['id'] == 0:
+                state['seed_replay'] = sensitivity._replay(row, bundle['seed'])
+                sensitivity._check_replay(row, bundle['seed'])
+            run.save()
+        run.tick()
+        verify(state['collection_deadline_s'])
+        run.tick()
+        state.update(final_resources_verified=True, status='completed')
+    except _ERRORS as exc:
+        state['first_error'] = state['first_error'] or f'{type(exc).__name__}: {exc}'
+        state['status'] = 'partial-failed' if state['rows'] else 'preflight-refused'
+    finally:
+        finished = sensitivity.number(clock(), 'locality finish')
+        state['finished_monotonic_s'], state['elapsed_s'] = finished, finished-started
+        if state['collection_started_monotonic_s'] is None:
+            state['preparation_finished_monotonic_s'] = finished
+            state['preparation_elapsed_s'] = finished-started
+        else:
+            state['collection_finished_monotonic_s'] = finished
+            state['collection_elapsed_s'] = finished-state['collection_started_monotonic_s']
+        try:
+            state['diagnostics'] = locality_diagnostics(state)
+            if run is not None:
+                run.save(check=state['first_error'] is None)
+            elif persist is not None:
+                persist(deepcopy(state))
+        except _ERRORS as exc:
+            state['first_error'] = state['first_error'] or f'{type(exc).__name__}: {exc}'
+            state['status'] = 'partial-failed' if state['rows'] else 'preflight-refused'
     return state

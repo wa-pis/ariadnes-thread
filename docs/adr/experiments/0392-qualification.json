@@ -1,0 +1,68 @@
+{
+  "archive_skipped": 42,
+  "evidence": {
+    "bytes": 23570221,
+    "members": 1562,
+    "path": "0392-locality-qualification-evidence.zip",
+    "sha256": "1dfd28518cce69c181d7d588ea146f441f7616016c9284ebb30cff6b5976a1f4"
+  },
+  "focused_combined_initial": {
+    "corrected_case_rerun_passed": 1,
+    "failed_legacy_read_count_expectation": 1,
+    "passed": 154,
+    "production_changed_for_this_assertion_correction": false
+  },
+  "full_invocation": {
+    "checkout_frozen": true,
+    "command": [
+      "make",
+      "test",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda"
+    ],
+    "cwd": "/Users/agrudin/dev/my/ariadna",
+    "elapsed_s": 1398.3454721669987,
+    "exit_code": 0,
+    "files_frozen": 2184,
+    "finished_s": 51533.975039583,
+    "method": "native-fixed-center-secant-locality-v1",
+    "mode": "full",
+    "parent_error": null,
+    "parent_limit_s": 10000.0,
+    "qualification_only": true,
+    "retained_episode_repeated": false,
+    "schema": "ariadna-e29-locality-qualification-invocation-v1",
+    "start_s": 50135.629567541
+  },
+  "installed_scipy_source_sha256": {
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py": "a2bd7ec5b4c1781e02052fbb23220cbfdd5094fae28cb230fc653c03198546e0",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/common.py": "87f56c7cf40cddfcbe316618d966cf0ef7f366cb013ac665df199a116c5fb0c7",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/least_squares.py": "edb25eca998c20b9cc10b3b22faf9b0861f9be5251209481b739f56d857b1b7c",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_lsq/trf.py": "0c7c29d5d3fd6915720e9547f051d47e14ca5a821e7872686aa8cf1d1c4e4893",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/optimize/_optimize.py": "041a1807ccaa68115c93b07bed497d25c294a7d730ce5a7cb1f21fc5a185fa61",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/sparse/linalg/_interface.py": "ee8d1636808bed7e822b2d83c64bd890e5f55ff253026bda4ed3ca7e9fa04300",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/scipy/sparse/linalg/_isolve/lsmr.py": "f0c46dbfe1496bb9ce1e527b319e13b108960246709ed0f4af9e52390b91aaf2"
+  },
+  "legacy_checker_passed": 61,
+  "live_passed": 413,
+  "measured_base_revision": "d9a38218d0f1dd3f97b12a5edb8f0cc773403822",
+  "new_checker_passed": 51,
+  "portable_passed": 9603,
+  "protected_physical_source_files_verified": 44,
+  "retained_locality_executed": false,
+  "same_physical_inputs_h_bounds_and_legacy_solver_recipe": true,
+  "schema": "ariadna-e29-locality-qualification-v1",
+  "scientific_acceptance": false,
+  "selected_cases_covered_green": 285,
+  "source_and_test_sha256": {
+    "src/space_nav/research_native_closure_cli.py": "d84aebee4ae60e08a9d4c562f79c926c14b7d6583be8a52f1aad4058fb76fba2",
+    "src/space_nav/research_orbit_audit.py": "b57f732062a7410d626c7907009077642438be00df375361f1ba98d4785721f5",
+    "src/space_nav/research_orbit_cli.py": "ca5e4f2dc10898b554c3dfd2ec4190aa410047b7cd75c010e0a7b6024f4e5b21",
+    "src/space_nav/research_orbit_closure.py": "b38c0a6cbb53f5d95c3c831363155f151129aea67b8c56b915c0bc6448a92ca2",
+    "tests/test_research_orbit_cli.py": "4e4167df1e2c915d7f5d42d22e3ce6565ec95b5f9d3418ae4dd1f2cfbc7c8d5b",
+    "tests/test_research_orbit_locality.py": "a5b105caef22f0c66f81f44245870728dd34fbf8cdaf2f7526bef8d8bb6e7087",
+    "tests/test_research_orbit_locality_audit.py": "7da8b114bb4e596f20b60fe44e23bb4062eccf65387d9f2691fe31e3e47582ca",
+    "tests/test_research_orbit_locality_cli.py": "70f6be5d200f7a93d08d85bef8f8e21fda7be5bbc4f966f5cfa557d979d7acfb",
+    "tests/test_research_orbit_locality_supervision.py": "ffef52a6b15ea5d79a1c7af96a0c412e1bd903ef6dc7e40fe06d3ffa4b740fc8"
+  },
+  "supervision_passed": 18
+}
