@@ -14,8 +14,10 @@ Real artificial cold solver/checker and full239evaluations/717arcs/18batches pas
 Mandatory make test: all2158files/Git status frozen,1224.409291s within2400s.
 Independent source review and22saved equality/shape joins pass without formulas.
 Required live tests use SPICE; no retained request/initializer/native retry.
-Next: a separately instructed new retained episode after qualified push and
-fresh pinned input/resource/source/output/time admission. No automatic replay.
+[ADR0388](docs/adr/0388-renew-calculation-without-a-global-compute-cap.md) records
+new user authority: execute now and continue without a global compute cap.
+Start the qualified corrected block after fresh pinned admission; any longer
+recipe is qualified before use. Preserve prior failures and all scientific gates.
 
 ## Preserved refusal and scientific status
 E29.5 stays consumed/incomplete: original clean2153df1 entry exited2 after
@@ -34,4 +36,4 @@ Automation ariadna-m3 stays PAUSED; no new timed window was requested.
 The old six-hour grant ended2026-12-12 18:05:31 Europe/Samara.
 E31–E35 remain conditional, not a queue or blanket compute grant.
 No changed vehicle/lunar phase/candidate/dates/physics/gates, ML, later milestone
-or UI expansion is authorized. The consumed one-shot is not a retry grant.
+or UI expansion is authorized. ADR0388 renews fixed-problem compute authority.

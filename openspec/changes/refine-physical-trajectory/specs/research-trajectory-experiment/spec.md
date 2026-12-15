@@ -21,6 +21,13 @@ and scientific tolerances SHALL remain unchanged.
 - **AND** normalized scenario/candidate/kernel/coepoch/target checks SHALL remain unchanged; missing, malformed, swapped or conflicting role identities SHALL refuse before initializer/factory/native dispatch
 - **AND** artificial actual-cold success and refusal tests SHALL represent distinct raw hashes; this repair SHALL NOT rewrite the consumed ADR0387 episode or authorize another retained run
 
+#### Scenario: Continue computation under renewed user authority
+
+- **WHEN** the user explicitly renews retained execution and removes the global resource ceiling under ADR0388
+- **THEN** a fresh identified episode SHALL start through the already-qualified corrected entry with its current executable recipe, preserving all prior outcomes, inputs, physics, scientific gates and independent audits
+- **AND** reaching a per-block numerical limit SHALL NOT revoke the user's continuation authority; any longer executable recipe or saved-state continuation SHALL be specified and qualified before use, retain real counters/checkpoints/failed evidence and SHALL NOT silently reset a consumed block, substitute a best probe or weaken accuracy/closure gates
+- **AND** no new schedule, paid external computation, physical-input change or later milestone SHALL be inferred; extra computation SHALL NOT be labeled proof of exact physical truth or guaranteed reachability
+
 #### Scenario: Initialize phase deterministically without claiming global reachability
 
 - **WHEN** the one admitted initializer processes the saved physical endpoint

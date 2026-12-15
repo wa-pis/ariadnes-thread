@@ -1,3 +1,5 @@
+- [0388 — Renew calculation without a global compute cap](0388-renew-calculation-without-a-global-compute-cap.md) — user authorizes actual calculation and continuation; start qualified block immediately, preserve scientific gates and failures.
+
 - [0387 — Record the retained arrival-phase admission refusal](0387-record-retained-arrival-phase-admission-refusal.md) — consumed before scientific work; routine role-specific identity repair qualified with291targeted/9474portable/413live and frozen full/Ruff/strict; no retained retry.
 
 - [0386 — Qualify LSMR for free-arrival-phase targeting](0386-qualify-lsmr-for-free-arrival-phase-targeting.md) — TRF+LSMR qualified: independent2.54cm artificial closure,346targeted/9442portable/413live; no retained run.

@@ -36,7 +36,10 @@ ADR0387's routine E29.5a follow-up now qualifies role-specific identity joins an
 distinct-hash/equal-value cold/refusal cases:291targeted/9474portable/413live/
 Ruff/strict PASS; frozen2158-file required run1224.409291s. The original
 refusal is immutable; no retained retry. A new retained episode needs its own
-instruction and fresh admission after qualified push. Automation PAUSED.
+instruction and fresh admission after qualified push. [ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
+now records that instruction and continued fixed-problem compute authority: start
+the qualified block immediately, qualify a longer recipe only if needed, retain
+science gates and every outcome. No global user compute cap; automation PAUSED.
 Original F0 and M3/task3.9 remain open. No real-mission closure claim follows.
 
 ## Conditional research direction — not an automatic experiment queue
