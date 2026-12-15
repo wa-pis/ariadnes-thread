@@ -1,0 +1,28 @@
+{
+  "checkout_frozen": true,
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_research_orbit_benchmark.py::test_known_feasible_coupled_finite_burn_with_independent_unreset_replay",
+    "--basetemp",
+    "/private/tmp/ariadna-e29-lsmr-benchmark-20261215/pytest"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_s": 11.231341334001627,
+  "exit_code": 0,
+  "files_frozen": 2138,
+  "finished_s": 28277.462323041,
+  "method": "native-trf-lsmr-free-mars-phase-v1",
+  "mode": "benchmark",
+  "parent_error": null,
+  "parent_limit_s": 300.0,
+  "qualification_only": true,
+  "retained_e29_5_started": false,
+  "schema": "ariadna-e29-lsmr-qualification-invocation-v1",
+  "start_s": 28266.230981791
+}

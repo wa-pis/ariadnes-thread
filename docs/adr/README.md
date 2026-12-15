@@ -1,4 +1,5 @@
-- [0385 — Record incomplete free-arrival-phase artificial qualification](0385-record-incomplete-orbit-targeting-qualification.md) — complete artificial rejection trace and independent audit identify step inflation; strict qualification still fails; implementation remains uncommitted.
+- [0386 — Qualify LSMR for free-arrival-phase targeting](0386-qualify-lsmr-for-free-arrival-phase-targeting.md) — TRF+LSMR qualified: independent2.54cm artificial closure,346targeted/9442portable/413live; no retained run.
+- [0385 — Record incomplete free-arrival-phase artificial qualification](0385-record-incomplete-orbit-targeting-qualification.md) — historical exact-method rejection trace identifies step inflation; its strict failure is preserved; later remedy in0386.
 - [0384 — Design one free-arrival-phase campaign](0384-design-one-free-arrival-phase-campaign.md) — deterministic bounded initializer, one hybrid7-variable TRF,239/717/1500 limits, independent artificial/cold qualification and same-data E30 diagnostics; design only, no new calculation.
 
 - [0383 — Allow arrival on the specified Mars orbit](0383-allow-arrival-on-the-specified-mars-orbit.md) — user-selected boundary; one shared free Mars arrival phase, same orbit and tolerances; original F0 separate, no implementation or calculations.

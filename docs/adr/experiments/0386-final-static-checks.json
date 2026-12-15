@@ -1,0 +1,42 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests"
+      ],
+      "elapsed_s": 0.02595945799839683,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/openspec",
+        "validate",
+        "refine-physical-trajectory",
+        "--strict"
+      ],
+      "elapsed_s": 1.0839130420026777,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Change 'refine-physical-trajectory' is valid\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "elapsed_s": 0.03170220799802337,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "schema": "ariadna-e29-lsmr-final-static-checks-v1"
+}

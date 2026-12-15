@@ -4,7 +4,8 @@
 
 Under ADR0384 the system SHALL extend the maintained research path for the
 selected `f0-free-mars-phase-v1` boundary with one fixed
-`native-trf-free-mars-phase-v1` campaign. Physics, old F0, all consumed episodes
+`native-trf-lsmr-free-mars-phase-v1` campaign under the numerical amendment
+ADR0386. Physics, old F0, all consumed episodes
 and scientific tolerances SHALL remain unchanged.
 
 #### Scenario: Authenticate boundary operands without new ephemerides
@@ -36,6 +37,14 @@ and scientific tolerances SHALL remain unchanged.
 - **WHEN** implementation qualifies the prospective campaign before its separately instructed retained execution
 - **THEN** independent artificial state/phase-derivative/known-feasible finite-burn/real 6x7-solver and full-volume cold success/failure cases SHALL pass, including strict 239 attempted evaluations/717 arcs/18 batches,4 confirmation reserves,8192 initializer slots,120/1200/1320/60/1500 s clocks and 16 MiB extra diagnostic-data+logs guards.
 - **AND** targeted/frozen portable/live/Ruff/strict checks and push SHALL precede retained use; first invalid/timed-out/incomplete work SHALL preserve raw evidence without penalty residuals, retry, gate change or automatic successor.
+
+#### Scenario: Qualify the LSMR recipe without changing the scientific residual
+
+- **WHEN** E29.4 qualifies the ADR0386 remedy for the independently observed exact-TRF rank branch
+- **THEN** the system SHALL use a new method identity with six original residuals, dense6x7 hybrid Jacobian and pinned TRF+LSMR settings, including regularize=true,damp=0,atol=btol=1e-12,conlim=1e8,maxiter=7,show=false, while preserving18/239/717/18-batch/four-reserve and every scientific gate and clock
+- **AND** the bounded manufactured algebra stage SHALL keep <=32 tiny invocations total, with the original3 and one prospectively corrected <=29/60s execution retained separately; it SHALL check direct subproblem optimality and independent residual/gradient/cost/stopping-metric reconstruction to1e-10 normalized error, verify the unchanged gtol criterion and its derived identified-root/active-face error bounds, cover rank deficiency/zero gradient/near-boundary cases, and precede the unchanged0.1m/1e-5m/s finite-burn benchmark and actual cold/full-volume qualification
+- **AND** installed LSMR/LinearOperator sources and the independently hard-coded audit recipe SHALL be pinned; old exact-method results SHALL NOT be reidentified or admitted by the new recipe
+- **AND** targeted, frozen portable/live,Ruff,strict and push SHALL precede retained use; failure SHALL preserve diagnostics without automatic retuning, method fallback, extra retained work or changed gates
 
 #### Scenario: Collect one artificial rejection trace without changing the solver
 

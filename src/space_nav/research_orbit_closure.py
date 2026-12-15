@@ -1,0 +1,498 @@
+"""E29 one seven-variable, fixed-physics orbit-membership targeting campaign.
+
+The native evaluator still receives the original six-control rows and fixed F0
+inputs. Orbit observations are a separate layer; no retained run is implicit.
+"""
+from __future__ import annotations
+
+from collections.abc import Callable
+from copy import deepcopy
+from fractions import Fraction
+import math
+import time
+from typing import Any
+
+from . import research_central_response as exact
+from . import research_central_trial as chart
+from . import research_central_trial_native as ledger
+from . import research_native_closure as native
+from . import research_orbit_goal as orbit
+from . import research_sensitivity as sensitivity
+
+METHOD = orbit.METHOD
+SETTINGS = {"method": "trf", "tr_solver": "lsmr", "loss": "linear",
+            "tr_options": {"regularize": True, "damp": 0., "atol": 1e-12, "btol": 1e-12,
+                           "conlim": 1e8, "maxiter": 7, "show": False},
+            "x_scale": [.25, .25, .1, .25, .25, .1, .25], "ftol": 1e-8,
+            "xtol": 1e-8, "gtol": 1e-8, "max_nfev": 18, "verbose": 0, "workers": None}
+_ERRORS = native._ERRORS
+MAX_BYTES = 16 * 1024 * 1024
+
+
+def _require(condition: bool, label: str) -> None:
+    if not condition:
+        raise ValueError("E29 " + label)
+
+
+def _vector(value: Any, length: int, label: str) -> list[float]:
+    _require(isinstance(value, (list, tuple)) and len(value) == length, label + " length")
+    return [sensitivity.number(item, label) for item in value]
+
+
+def _words(value: Any, length: int = 7) -> list[float]:
+    _require(type(value) is list and len(value) == length, "hex vector length")
+    numbers = []
+    for word in value:
+        _require(type(word) is str, "hex string required")
+        number = sensitivity.number(float.fromhex(word), "hex word")
+        _require(number.hex() == word, "canonical hex required")
+        numbers.append(number)
+    return numbers
+
+
+def _validate(bundle: dict[str, Any]) -> tuple[orbit.OrbitGoal, list[float], list[float], list[float], list[float]]:
+    _require(type(bundle) is dict and set(bundle) == {"schema", "method", "inputs", "seed", "provenance", "goal"}
+             and bundle["schema"] == "ariadna-e29-input-v1" and bundle["method"] == METHOD, "input schema/method")
+    goal = orbit.from_record(bundle["goal"])
+    _require(bundle["provenance"].get("data_profile") in ("retained", "synthetic-qualification"), "data profile")
+    old = {"schema": "ariadna-e26-input-v1", "method": native.CONTINUATION_METHOD,
+           **{key: bundle[key] for key in ("inputs", "seed", "provenance")}}
+    x, h, lower, upper = native._validate(old)
+    phase_zero, _ = orbit.target(goal, 0.)
+    fixed = sensitivity.vector(bundle["inputs"]["target_state_si"])
+    _require(math.dist(phase_zero[:3], fixed[:3]) <= .001
+             and math.dist(phase_zero[3:], fixed[3:]) <= 1e-6, "absolute zero-phase F0 parity")
+    return goal, x, h, lower, upper
+
+
+def _closed(observation: dict[str, Any]) -> bool:
+    values = [Fraction(v) for v in observation["residual_si"]]
+    return (sum(v*v for v in values[:3]) <= Fraction(1000)**2
+            and sum(v*v for v in values[3:]) <= Fraction(.01)**2)
+
+
+def _prediction(center: dict[str, Any], matrix: list[list[float]], point: list[float]) -> dict[str, Any]:
+    delta = [Fraction(a)-Fraction(b) for a, b in zip(point, center["parameters"])]
+    response = [sum((Fraction(a)*b for a, b in zip(row, delta)), Fraction()) for row in matrix]
+    baseline = [Fraction(v) for v in center["scaled_residual"]]
+    predicted = [a+b for a, b in zip(baseline, response)]
+    reduction = (sum(v*v for v in baseline)-sum(v*v for v in predicted))/2
+    return {"center_id": center["source_row_id"], "actual_delta_hex": [float(v).hex() for v in delta],
+            "response_scaled": [float(v) for v in response], "predicted_scaled": [float(v) for v in predicted],
+            "predicted_reduction": float(reduction)}
+
+
+def svd_report(matrix: list[list[float]], residual: list[float], scales: list[float]) -> dict[str, Any]:
+    """Record scaled sensitivity factors; numerical rank is not reachability."""
+    import numpy as np
+    _require(np.__version__ == "1.26.4", "pinned NumPy1.26.4")
+    width = len(scales)
+    _require(width in (6, 7) and len(matrix) == 6, "sensitivity shape")
+    for row in matrix:
+        _vector(row, width, "sensitivity row")
+    _vector(residual, 6, "SVD residual")
+    _require(all(sensitivity.number(s, "control scale") > 0 for s in scales), "positive control scales")
+    a = np.asarray(matrix, dtype=float)*np.asarray(scales, dtype=float)
+    try:
+        u, singular, vh = np.linalg.svd(a, full_matrices=True)
+    except np.linalg.LinAlgError as exc:
+        raise ValueError("E29 SVD factorization failed") from exc
+    for axis in range(6):
+        index = int(np.argmax(np.abs(u[:, axis])))
+        if u[index, axis] < 0:
+            u[:, axis] *= -1
+            vh[axis, :] *= -1
+    if width == 7 and vh[-1, int(np.argmax(np.abs(vh[-1])))] < 0:
+        vh[-1, :] *= -1
+    threshold = float(np.finfo(float).eps*max(a.shape)*singular[0])
+    rank = int(np.count_nonzero(singular > threshold))
+    condition = float(singular[0]/singular[-1]) if rank == 6 else None
+    result = {"matrix_scaled": a.tolist(), "u": u.tolist(), "singular_values": singular.tolist(),
+              "vh": vh.tolist(), "projected_residual": (u.T@np.asarray(residual)).tolist(),
+              "numerical_rank": rank, "rank_threshold": threshold, "condition_number": condition,
+              "condition_reason": None if rank == 6 else "zero matrix" if singular[0] == 0 else "rank deficient",
+              "control_scales": list(scales), "row_scales": list(sensitivity.SCALES)}
+    ledger._json(result)
+    return result
+
+
+def endpoint_diagnostics(goal: orbit.OrbitGoal, row: dict[str, Any], inputs: dict[str, Any]) -> dict[str, Any]:
+    """Pointwise body-relative geometry and ideal fuel headroom, with units."""
+    relative = [a-b for a, b in zip(row["final_state_si"], goal.body_state_si)]
+    r, v = relative[:3], relative[3:]
+    radius, speed = math.hypot(*r), math.hypot(*v)
+    def cross(a: list[float], b: list[float]) -> list[float]:
+        return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
+    angular = cross(r, v)
+    hnorm = math.hypot(*angular)
+    normal = [math.sin(goal.raan_rad)*math.sin(goal.inclination_rad),
+              -math.cos(goal.raan_rad)*math.sin(goal.inclination_rad), math.cos(goal.inclination_rad)]
+    result: dict[str, Any] = {"relative_state_si": relative, "angular_momentum_m2_s": angular,
+        "specific_energy_m2_s2": None, "eccentricity_vector": None, "plane_angle_rad": None,
+        "radial_velocity_m_s": None, "transverse_velocity_m_s": None,
+        "plane_miss_m": abs(math.fsum(a*b for a, b in zip(r, normal))),
+        "mass_headroom_kg": row["final_mass_kg"]-inputs["dry_mass_kg"],
+        "ideal_delta_v_headroom_m_s": None, "null_reasons": {},
+        "original_f0_miss": {"position_m": math.hypot(*row["residual_si"][:3]),
+                             "velocity_m_s": math.hypot(*row["residual_si"][3:])}}
+    if radius > 0:
+        result["specific_energy_m2_s2"] = speed*speed/2-goal.gm_m3_s2/radius
+        vxh = cross(v, angular)
+        result["eccentricity_vector"] = [a/goal.gm_m3_s2-b/radius for a, b in zip(vxh, r)]
+        result["radial_velocity_m_s"] = math.fsum(a*b for a, b in zip(r, v))/radius
+        result["transverse_velocity_m_s"] = hnorm/radius
+    else:
+        for field in ("specific_energy_m2_s2", "eccentricity_vector", "radial_velocity_m_s", "transverse_velocity_m_s"):
+            result["null_reasons"][field] = "zero body-relative radius"
+    if hnorm > 0:
+        sine = math.hypot(*cross([a/hnorm for a in angular], normal))
+        cosine = math.fsum(a*b/hnorm for a, b in zip(angular, normal))
+        result["plane_angle_rad"] = math.atan2(sine, cosine)
+    else:
+        result["null_reasons"]["plane_angle_rad"] = "zero angular momentum"
+    vehicle = inputs.get("native", {}).get("prior", {}).get("scenario", {}).get("spacecraft", {})
+    if "isp_s" in vehicle:
+        isp = sensitivity.number(vehicle["isp_s"], "Isp seconds")
+        _require(isp > 0, "positive Isp")
+        result["ideal_delta_v_headroom_m_s"] = 9.80665*isp*math.log(row["final_mass_kg"]/inputs["dry_mass_kg"])
+    else:
+        result["null_reasons"]["ideal_delta_v_headroom_m_s"] = "missing spacecraft Isp"
+    ledger._json(result)
+    return result
+
+
+class _OrbitRun(native._Run):
+    def __init__(self, bundle: dict[str, Any], state: dict[str, Any], clock: Callable[[], float],
+                 persist: Callable[[dict[str, Any]], None] | None, goal: orbit.OrbitGoal) -> None:
+        super().__init__(bundle, state, clock, persist)
+        self.goal = goal
+        self.orbit_center: dict[str, Any] | None = None
+
+    def save(self, *, check: bool = True) -> None:
+        _require(len(ledger._json(self.state).encode()) <= MAX_BYTES, "diagnostic JSON byte ceiling")
+        super().save(check=check)
+
+    def reserve(self, count: int) -> None:
+        self.tick()
+        _require(len(self.state["rows"])+count+4 <= 239, "native budget reserves four confirmations")
+
+    def totals(self) -> None:
+        super().totals()
+        _require(len(self.state["rows"]) <= 239 and self.state["attempted_arcs"] <= 717, "239/717 work ceiling")
+
+    def prediction(self, x: list[float]) -> None:
+        # Original native rows retain their fixed six-coordinate schema. The new
+        # seven-coordinate prediction is frozen separately before dispatch.
+        return None
+
+    def row7(self, q: list[float], role: str, *, parent: int | None = None,
+             axis: int | None = None, sign: str | None = None, tighter: bool = False) -> dict[str, Any]:
+        self.tick()
+        q = _vector(q, 7, "orbit chart")
+        _require(len(self.state["rows"]) < 239, "native evaluation ceiling")
+        _require(-math.tau <= q[-1] <= math.tau, "unwrapped offset bounds")
+        phi0 = self.state["phase0_rad"]
+        phase = orbit.canonical_phase(phi0, q[-1])
+        prediction = None
+        batches = [b for b in self.state["jacobians"] if b["status"] == "completed"]
+        if role == "objective" and batches:
+            batch = batches[-1]
+            center = self.state["observations"][batch["center_id"]]
+            prediction = {"jacobian_id": batch["id"], **_prediction(center, batch["matrix"], q)}
+            parent = center["source_row_id"]
+        plan = {"source_row_id": len(self.state["rows"]), "role": role,
+                "parameters": list(q), "parameters_hex": [v.hex() for v in q],
+                "phase0_hex": phi0.hex(), "offset_hex": q[-1].hex(), "sum_hex": (phi0+q[-1]).hex(),
+                "phase_rad": phase, "phase_hex": phase.hex(), "prediction": prediction}
+        self.state["observation_plans"].append(deepcopy(plan))
+        self.save()
+        row = super().row(q[:6], role, parent=parent, axis=axis, sign=sign, tighter=tighter)
+        observation = {"id": row["id"], **plan, **orbit.residual(self.goal, row["final_state_si"], phase)}
+        _require(len(self.state["observations"]) == row["id"], "one-to-one completed observations")
+        self.state["observations"].append(observation)
+        for selected_role, key in (("objective", "best_objective_id"), ("probe", "best_probe_id")):
+            completed = [o for o in self.state["observations"] if o["role"] == selected_role]
+            self.state[key] = min(completed, key=lambda o: orbit.exact_cost(o["scaled_residual"]))["id"] if completed else None
+            physical = [r for r in self.state["rows"] if r["role"] == selected_role and r["outcome"] == "completed"]
+            self.state["original_f0_"+key] = min(physical, key=native._cost)["id"] if physical else None
+        self.save()
+        return observation
+
+    def fun(self, x: Any) -> list[float]:
+        _require(self.state["objective_requests"] < 18, "eighteen ordinary objectives")
+        self.state["objective_requests"] += 1
+        self.reserve(1)
+        q = _vector(list(x), 7, "solver point")
+        lo, hi = [_words(self.state["bounds"][key]) for key in ("lower_hex", "upper_hex")]
+        _require(all(a <= v <= b for a, v, b in zip(lo, q, hi)), "solver inset bounds")
+        self.orbit_center = self.row7(q, "objective")
+        return list(self.orbit_center["scaled_residual"])
+
+    def jac(self, x: Any) -> list[list[float]]:
+        q = _vector(list(x), 7, "Jacobian point")
+        center = self.orbit_center
+        _require(center is not None and center["parameters_hex"] == [v.hex() for v in q], "Jacobian matching objective")
+        _require(len(self.state["jacobians"]) < 18, "eighteen central batches")
+        self.reserve(12)
+        h = exact._words(self.state["h_hex"])
+        plans, plus_offsets, minus_offsets = [], [], []
+        for axis in range(6):
+            for sign, direction in (("+", 1), ("-", -1)):
+                point = list(q)
+                point[axis] = float(Fraction(q[axis])+direction*h[axis])
+                offset = Fraction(point[axis])-Fraction(q[axis])
+                _require(offset*direction > 0, "noncollapsed actual probe")
+                controls = chart._physical(point[:6], self.inputs)
+                plans.append({"axis": axis, "sign": sign, "parameters_hex": [v.hex() for v in point[:6]],
+                              "controls_hex": sensitivity.words(controls)})
+                (plus_offsets if direction == 1 else minus_offsets).append(float(offset).hex())
+        batch = {"id": len(self.state["jacobians"]), "center_id": center["source_row_id"],
+                 "center_observation_id": center["id"], "status": "planned", "probe_plan": plans,
+                 "probe_ids": [], "plus_offset_hex": plus_offsets, "minus_offset_hex": minus_offsets,
+                 "matrix": None, "matrix_hex": None, "diagnostics": None, "first_error": None}
+        self.state["jacobians"].append(batch)
+        self.save()
+        try:
+            for plan in plans:
+                point = sensitivity.decode(plan["parameters_hex"])+[q[-1]]
+                self.row7(point, "probe", parent=center["source_row_id"], axis=plan["axis"], sign=plan["sign"])
+            columns = []
+            for axis in range(6):
+                plus, minus = [self.state["observations"][i] for i in batch["probe_ids"][2*axis:2*axis+2]]
+                span = Fraction(plus["parameters"][axis])-Fraction(minus["parameters"][axis])
+                columns.append([float((Fraction(a)-Fraction(b))/span)
+                                for a, b in zip(plus["scaled_residual"], minus["scaled_residual"])])
+            columns.append([-v/s for v, s in zip(center["derivative_si_per_rad"], sensitivity.SCALES)])
+            matrix = [list(row) for row in zip(*columns)]
+            diagnostics = {"six": svd_report([row[:6] for row in matrix], center["scaled_residual"], SETTINGS["x_scale"][:6]),
+                           "seven": svd_report(matrix, center["scaled_residual"], SETTINGS["x_scale"])}
+            batch.update(status="completed", matrix=matrix, matrix_hex=[[v.hex() for v in row] for row in matrix],
+                         diagnostics=diagnostics)
+            self.save()
+            return deepcopy(matrix)
+        except _ERRORS as exc:
+            batch.update(status="failed", first_error=f"{type(exc).__name__}: {exc}")
+            self.save(check=False)
+            raise
+
+    def callback(self, intermediate_result: Any) -> None:
+        q = _vector(list(getattr(intermediate_result, "x", intermediate_result)), 7, "callback point")
+        words = [v.hex() for v in q]
+        matches = [o for o in self.state["observations"] if o["role"] == "objective" and o["parameters_hex"] == words]
+        _require(bool(matches), "callback matching nonprobe")
+        chosen = matches[-1]
+        closed = _closed(chosen)
+        self.state["callbacks"].append({"index": len(self.state["callbacks"]), "parameters_hex": words,
+            "row_id": chosen["source_row_id"], "closed": closed, "stop_requested": closed})
+        self.save()
+        if closed:
+            raise StopIteration
+
+
+def _track(baselines: list[dict[str, Any]], trials: list[dict[str, Any]], matrix: list[list[float]],
+           delta: list[Fraction]) -> dict[str, Any]:
+    comparisons = []
+    for base, trial in zip(baselines, trials):
+        r0, r1 = [[Fraction(v) for v in o["scaled_residual"]] for o in (base, trial)]
+        response = [sum((Fraction(v)*d for v, d in zip(row, delta)), Fraction()) for row in matrix]
+        predicted = [a+b for a, b in zip(r0, response)]
+        def cost(r: list[Fraction]) -> Fraction:
+            return sum((v*v for v in r), Fraction())/2
+        reduction, actual = cost(r0)-cost(predicted), cost(r0)-cost(r1)
+        nonregress = all(sum(Fraction(v)**2 for v in trial["residual_si"][start:start+3])
+                         <= sum(Fraction(v)**2 for v in base["residual_si"][start:start+3]) for start in (0, 3))
+        ratio = actual/reduction if reduction > 0 else None
+        passed = bool(nonregress and actual > Fraction(1, 1000) and ratio is not None and ratio >= Fraction(1, 4))
+        comparisons.append({"baseline_row_id": base["source_row_id"], "trial_row_id": trial["source_row_id"],
+            "predicted_reduction": float(reduction), "actual_reduction": float(actual),
+            "quality_ratio": float(ratio) if ratio is not None else None, "nonregression_both": nonregress,
+            "progress_passed": passed, "prediction_reason": None if reduction > 0 else "nonpositive predicted reduction"})
+    return {"comparisons": comparisons, "progress_passed": len(comparisons) == 2 and all(c["progress_passed"] for c in comparisons),
+            "reason": None}
+
+
+def _progress(state: dict[str, Any], goal: orbit.OrbitGoal) -> dict[str, Any]:
+    selected = state["observations"][state["selected_row_id"]]
+    prediction = selected["prediction"]
+    center_last = state["verification"]["center_last_id"]
+    if prediction is None or center_last is None:
+        empty = {"comparisons": [], "progress_passed": False, "reason": "no completed prediction baseline"}
+        return {"joint": deepcopy(empty), "command": deepcopy(empty), "joint_progress_passed": False, "command_progress_passed": False}
+    center = state["observations"][prediction["center_id"]]
+    batch = state["jacobians"][prediction["jacobian_id"]]
+    bases = [center, state["observations"][center_last]]
+    trials = [selected, state["observations"][state["verification"]["returned_repeat_id"]]]
+    delta = [Fraction(a)-Fraction(b) for a, b in zip(selected["parameters"], center["parameters"])]
+    joint = _track(bases, trials, batch["matrix"], delta)
+    delivered = selected["phase_rad"]
+    fixed_bases = [{**base, **orbit.residual(goal, state["rows"][base["source_row_id"]]["final_state_si"], delivered)} for base in bases]
+    command = _track(fixed_bases, trials, [row[:6] for row in batch["matrix"]], delta[:6])
+    return {"joint": joint, "command": command, "joint_progress_passed": joint["progress_passed"],
+            "command_progress_passed": joint["progress_passed"] and command["progress_passed"]}
+
+
+def _optimizer(fit: Any) -> dict[str, Any]:
+    result = native._optimizer(fit)
+    result["x_hex"] = [v.hex() for v in _vector(result["x"], 7, "returned parameters")]
+    return result
+
+
+def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, deadline_s: float,
+          persist: Callable[[dict[str, Any]], None] | None = None, solver: Callable[..., Any] | None = None,
+          clock: Callable[[], float] = time.monotonic) -> dict[str, Any]:
+    """Execute one E29 campaign; injected artificial boundaries use identical ledgers."""
+    entered = sensitivity.number(clock(), "entry monotonic time")
+    started = entered
+    if type(bundle) is dict and type(bundle.get("provenance")) is dict:
+        started = sensitivity.number(bundle["provenance"].get("campaign_start_s", entered), "original campaign start")
+    state: dict[str, Any] = {"schema": "ariadna-e29-native-result-v1", "method": METHOD,
+        "status": "preflight-refused", "first_error": None, "bundle_sha256": None, "context": None,
+        "provenance": None, "goal": None, "qualification_only": True,
+        "seed_parameters_hex": None, "seed_controls_hex": None, "h_hex": None, "bounds": None,
+        "solver_settings": deepcopy(SETTINGS), "solver_calls": 0, "objective_requests": 0,
+        "native_evaluations": 0, "control_attempts": 0, "attempted_arcs": 0, "completed_arcs": 0,
+        "rows": [], "observations": [], "observation_plans": [], "jacobians": [], "callbacks": [],
+        "initializer": {}, "phase0_rad": None, "phase0_hex": None, "optimizer": None,
+        "selected_row_id": None, "best_objective_id": None, "best_probe_id": None,
+        "original_f0_best_objective_id": None, "original_f0_best_probe_id": None,
+        "verification": {key: None for key in ("returned_repeat_id", "center_last_id", "seed_last_id", "returned_tighter_id")},
+        "baseline_comparisons": {}, "boundary_agreement": None, "nominal_closure": None,
+        "tighter_closure": None, "numerical_agreement": None, "closure_candidate": False,
+        "progress": None, "endpoint_diagnostics": None, "final_resources_verified": False, "termination": None,
+        "source_sha256": {}, "resource_sha256": {}, "conda_record_sha256": {},
+        "started_monotonic_s": started, "preparation_started_monotonic_s": started,
+        "preparation_finished_monotonic_s": None, "collection_started_monotonic_s": None,
+        "collection_finished_monotonic_s": None, "finished_monotonic_s": None,
+        "preparation_elapsed_s": None, "collection_elapsed_s": None, "elapsed_s": None,
+        "deadline_s": None, "preparation_deadline_s": None, "collection_deadline_s": None,
+        "scientific_acceptance": False, "model_adopted": False, "continuous_safety_verified": False}
+    run: _OrbitRun | None = None
+    try:
+        _require(0 <= started <= entered, "ordered original campaign clock")
+        deadline = min(sensitivity.number(deadline_s, "native deadline"), native._deadline(started, 1320.))
+        prep_cap = native._deadline(started, 120.)
+        requested_prep = bundle.get("provenance", {}).get("preparation_deadline_s", prep_cap)
+        state.update(deadline_s=deadline, preparation_deadline_s=min(deadline, prep_cap, sensitivity.number(requested_prep)))
+        goal, x, h, lo, hi = _validate(bundle)
+        q = x+[0.]
+        state.update(bundle_sha256=ledger._pin(bundle), context=deepcopy(bundle["inputs"]["context"]),
+            provenance=deepcopy(bundle["provenance"]), goal=goal.to_record(),
+            qualification_only=bundle["provenance"]["data_profile"] == "synthetic-qualification",
+            seed_parameters_hex=[v.hex() for v in q], seed_controls_hex=list(bundle["seed"]["controls_hex"]),
+            h_hex=sensitivity.words(h), bounds={"lower_hex": [v.hex() for v in lo+[-math.tau]],
+                                               "upper_hex": [v.hex() for v in hi+[math.tau]]})
+        originals = bundle["inputs"].get("native", {})
+        state.update(source_sha256=deepcopy(originals.get("prior", {}).get("source_sha256", {})),
+            resource_sha256=deepcopy(originals.get("preflight", {}).get("resource_sha256", {})),
+            conda_record_sha256=deepcopy(originals.get("preflight", {}).get("conda_record_sha256", {})))
+        run = _OrbitRun(bundle, state, clock, persist, goal)
+        run.save()
+        orbit.initialize(goal, bundle["seed"]["final_state_si"], tick=run.tick, trace=state["initializer"],
+                         persist=lambda value: run.save())
+        state.update(phase0_rad=state["initializer"]["selected_phase_rad"], phase0_hex=state["initializer"]["selected_phase_hex"])
+        run.save()
+        if factory is None:
+            _require(not state["qualification_only"], "synthetic qualification requires explicit evaluator boundary")
+            from .research_sensitivity_native import prepare_trial
+            factory = prepare_trial
+        evaluate, verify = factory(bundle["inputs"], state["preparation_deadline_s"])
+        _require(callable(evaluate) and callable(verify), "evaluator and final verifier")
+        run.evaluate = evaluate
+        collection_started = run.tick()
+        state.update(preparation_finished_monotonic_s=collection_started, preparation_elapsed_s=collection_started-started,
+            collection_started_monotonic_s=collection_started,
+            collection_deadline_s=min(deadline, native._deadline(collection_started, 1200.)), status="partial-failed")
+        run.active_deadline = state["collection_deadline_s"]
+        run.row7(q, "seed-first")
+        first = state["rows"][0]
+        for key in ("final_state_si", "residual_si", "scaled_residual"):
+            ledger._same(sensitivity.words(first[key]), sensitivity.words(bundle["seed"][key]), "exact saved seed "+key)
+        ledger._same(float(first["final_mass_kg"]).hex(), float(bundle["seed"]["final_mass_kg"]).hex(), "exact saved seed mass")
+        run.replay("seed_first_vs_saved", first, bundle["seed"])
+        if solver is None:
+            import scipy
+            from scipy.optimize import least_squares
+            _require(scipy.__version__ == "1.17.1", "pinned SciPy1.17.1")
+            solver = least_squares
+        state["solver_calls"] = 1
+        run.save()
+        fit = solver(run.fun, q, jac=run.jac, bounds=(lo+[-math.tau], hi+[math.tau]), callback=run.callback, **deepcopy(SETTINGS))
+        state["optimizer"] = raw = _optimizer(fit)
+        run.save()
+        _require(type(raw["status"]) is int and raw["status"] in (-2, 0, 1, 2, 3, 4)
+                 and type(raw["success"]) is bool and raw["success"] == (raw["status"] > 0)
+                 and type(raw["message"]) is str, "genuine optimizer status")
+        _require(type(raw["nfev"]) is int and raw["nfev"] == state["objective_requests"]
+                 and type(raw["njev"]) is int and raw["njev"] == len(state["jacobians"]), "actual optimizer counts")
+        q_final = _vector(raw["x"], 7, "returned parameters")
+        _vector(raw["fun"], 6, "returned residual")
+        _vector(raw["grad"], 7, "returned gradient")
+        _vector(raw["active_mask"], 7, "returned active mask")
+        for key in ("cost", "optimality"):
+            sensitivity.number(raw[key], "returned "+key)
+        _require(all(a <= v <= b for a, v, b in zip(lo+[-math.tau], q_final, hi+[math.tau])), "returned inset bounds")
+        stops = [item for item in state["callbacks"] if item["stop_requested"]]
+        _require((raw["status"] == -2) == bool(stops), "callback status")
+        if stops:
+            _require(len(stops) == 1 and raw["x_hex"] == stops[0]["parameters_hex"], "actual callback command")
+        matches = [o for o in state["observations"] if o["role"] == "objective" and o["parameters_hex"] == raw["x_hex"]]
+        _require(bool(matches), "returned completed nonprobe point")
+        selected = matches[-1]
+        ledger._same(sensitivity.words(raw["fun"]), sensitivity.words(selected["scaled_residual"]), "returned orbit residual")
+        state.update(selected_row_id=selected["source_row_id"], termination={-2:"callback-stop", 0:"solver-limit", 1:"stationary",
+                     2:"cost-stagnation", 3:"step-stagnation", 4:"cost-step-stagnation"}[raw["status"]])
+        repeated = run.row7(q_final, "returned-repeat", parent=selected["source_row_id"])
+        state["verification"]["returned_repeat_id"] = repeated["source_row_id"]
+        run.replay("returned_vs_selected", state["rows"][repeated["source_row_id"]], state["rows"][selected["source_row_id"]])
+        if selected["prediction"] is not None:
+            center = state["observations"][selected["prediction"]["center_id"]]
+            center_last = run.row7(center["parameters"], "center-last", parent=center["source_row_id"])
+            state["verification"]["center_last_id"] = center_last["source_row_id"]
+            run.replay("center_last_vs_center", state["rows"][center_last["source_row_id"]], state["rows"][center["source_row_id"]])
+        last_seed = run.row7(q, "seed-last", parent=0)
+        state["verification"]["seed_last_id"] = last_seed["source_row_id"]
+        run.replay("seed_last_vs_first", state["rows"][last_seed["source_row_id"]], first)
+        state["nominal_closure"] = _closed(repeated)
+        if state["nominal_closure"]:
+            tighter = run.row7(q_final, "returned-tighter", parent=repeated["source_row_id"], tighter=True)
+            state["verification"]["returned_tighter_id"] = tighter["source_row_id"]
+            state["tighter_closure"] = _closed(tighter)
+            nominal_row, tight_row = [state["rows"][o["source_row_id"]] for o in (repeated, tighter)]
+            agreements = [sensitivity._replay({"final_state_si": nominal_row["boundary_states_si"][i], "final_mass_kg": nominal_row["boundary_masses_kg"][i]},
+                {"final_state_si": tight_row["boundary_states_si"][i], "final_mass_kg": tight_row["boundary_masses_kg"][i]}) for i in range(4)]
+            state["boundary_agreement"] = agreements
+            state["numerical_agreement"] = all(a["position_m"] <= 10 and a["velocity_m_s"] <= .0001 and a["mass_kg"] <= 1e-6 for a in agreements)
+        state["progress"] = _progress(state, goal)
+        state["endpoint_diagnostics"] = {key: endpoint_diagnostics(goal, state["rows"][index], bundle["inputs"])
+            for key, index in (("seed", 0), ("selected", selected["source_row_id"]), ("repeat", repeated["source_row_id"]))}
+        run.save()
+        run.tick()
+        verify(state["collection_deadline_s"])
+        run.tick()
+        state["final_resources_verified"] = True
+        state["closure_candidate"] = bool(state["nominal_closure"] and state["tighter_closure"] and state["numerical_agreement"])
+        state["status"] = "completed"
+    except _ERRORS as exc:
+        state["first_error"] = state["first_error"] or f"{type(exc).__name__}: {exc}"
+        state["status"] = "partial-failed" if state["rows"] else "preflight-refused"
+        state["termination"] = "failed"
+        state["closure_candidate"] = False
+    finally:
+        finished = sensitivity.number(clock(), "campaign finish")
+        state["finished_monotonic_s"], state["elapsed_s"] = finished, finished-started
+        if state["collection_started_monotonic_s"] is None:
+            state["preparation_finished_monotonic_s"] = finished
+            state["preparation_elapsed_s"] = finished-started
+        else:
+            state["collection_finished_monotonic_s"] = finished
+            state["collection_elapsed_s"] = finished-state["collection_started_monotonic_s"]
+        try:
+            if run is not None:
+                run.save(check=state["first_error"] is None)
+            elif persist is not None:
+                persist(deepcopy(state))
+        except _ERRORS as exc:
+            state["first_error"] = state["first_error"] or f"{type(exc).__name__}: {exc}"
+            state["status"] = "partial-failed" if state["rows"] else "preflight-refused"
+            state["closure_candidate"] = False
+    return state

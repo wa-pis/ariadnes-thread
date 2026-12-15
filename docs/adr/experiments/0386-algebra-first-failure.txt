@@ -1,0 +1,85 @@
+.case=interior status=1 nfev=4 njev=4 optimality=8.4410283470731468e-10
+FADR0386 algebra invocations=3 exact=2 lsmr=1 elapsed_s=0.178719
+
+=================================== FAILURES ===================================
+_______________ test_pinned_lsmr_known_root_or_box_kkt[interior] _______________
+
+case = 'interior'
+budget = _Budget(started_s=27759.9060395, calls=3, exact_calls=2, lsmr_calls=1)
+
+    @pytest.mark.parametrize('case', ['interior', 'exterior', 'rank-deficient', 'zero-gradient', 'near-boundary'])
+    def test_pinned_lsmr_known_root_or_box_kkt(case: str, budget: _Budget) -> None:
+        from scipy.optimize import least_squares
+        matrix = [[float(i == j) for j in range(7)] for i in range(6)]
+        target = [.125, -.0625, .03125, -.125, .0625, -.03125]
+        initial = [0.]*6+[.2]
+        lower, upper = [-2.]*7, [2.]*7
+        expected = target+[initial[-1]]
+        identified = list(range(6))
+        if case == 'exterior':
+            target = [2.]+[0.]*5
+            upper[0] = .25
+            expected = [.25]+[0.]*5+[initial[-1]]
+        elif case == 'rank-deficient':
+            matrix[3:] = [[0.]*7 for _ in range(3)]
+            target[3:] = [0.]*3
+            expected = target+[initial[-1]]
+            identified = list(range(3))
+        elif case == 'zero-gradient':
+            initial = target+[.2]
+        elif case == 'near-boundary':
+            upper[0] = 1.
+            target = [1.-1e-6]+[0.]*5
+            initial = [1.-.5e-6]+[0.]*5+[.2]
+            expected = target+[initial[-1]]
+        array = np.array(matrix)
+        destination = np.array(target)
+        calls = {'fun': 0, 'jac': 0}
+        callbacks: list[dict[str, Any]] = []
+    
+        def residual(point: Any) -> Any:
+            budget.check()
+            calls['fun'] += 1
+            assert calls['fun'] <= 18
+            assert np.all(np.isfinite(point)) and np.all(np.array(lower) <= point) and np.all(point <= np.array(upper))
+            return array@point-destination
+    
+        def jacobian(point: Any) -> Any:
+            budget.check()
+            calls['jac'] += 1
+            return array.copy()
+    
+        def callback(intermediate_result: Any) -> None:
+            callbacks.append({'x': intermediate_result.x.copy(), 'fun': intermediate_result.fun.copy(),
+                              'nfev': intermediate_result.nfev, 'nit': intermediate_result.nit})
+    
+        result = budget.invoke('lsmr', least_squares, residual, np.array(initial),
+                               jac=jacobian, bounds=(np.array(lower), np.array(upper)),
+                               callback=callback, **deepcopy(_RECIPE))
+        print(f'case={case} status={result.status} nfev={result.nfev} njev={result.njev} optimality={result.optimality:.17g}')
+        assert result.nfev == calls['fun'] <= 18 and result.njev == calls['jac']
+        assert result.success is True and result.status in (1, 2, 3, 4)
+        assert all(math.isfinite(float(v)) for v in [*result.x, *result.fun, *result.grad, result.cost, result.optimality])
+        assert len(result.x) == 7 and len(result.fun) == 6 and result.jac.shape == (6, 7)
+        assert all(a <= v <= b for a, v, b in zip(lower, result.x, upper))
+        assert [entry['nit'] for entry in callbacks] == list(range(1, len(callbacks)+1))
+        assert all(1 <= entry['nfev'] <= result.nfev for entry in callbacks)
+        if callbacks:
+            assert np.array_equal(callbacks[-1]['x'], result.x)
+            assert np.array_equal(callbacks[-1]['fun'], result.fun)
+        actual = [float(v) for v in result.x]
+        oracle_residual = [a-Fraction(b) for a, b in zip(_matvec(matrix, actual), target)]
+        expected_residual = [a-Fraction(b) for a, b in zip(_matvec(matrix, expected), target)]
+        oracle_cost = sum(v*v for v in oracle_residual)/2
+        optimum_cost = sum(v*v for v in expected_residual)/2
+        scale = max(1., math.hypot(*(expected[i] for i in identified)))
+        normalized_root_error = math.hypot(*(actual[i]-expected[i] for i in identified))/scale
+>       assert normalized_root_error <= 1e-10, f'{case}: normalized root/active-face error {normalized_root_error}'
+E       AssertionError: interior: normalized root/active-face error 6.366651972203098e-10
+E       assert 6.366651972203098e-10 <= 1e-10
+
+tests/test_research_orbit_lsmr.py:173: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_research_orbit_lsmr.py::test_pinned_lsmr_known_root_or_box_kkt[interior]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1 passed in 0.25s

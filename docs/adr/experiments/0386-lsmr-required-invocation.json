@@ -1,0 +1,21 @@
+{
+  "checkout_frozen": true,
+  "command": [
+    "make",
+    "test",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_s": 1178.8986561249985,
+  "exit_code": 0,
+  "files_frozen": 2147,
+  "finished_s": 29917.428366708,
+  "method": "native-trf-lsmr-free-mars-phase-v1",
+  "mode": "full",
+  "parent_error": null,
+  "parent_limit_s": 2400.0,
+  "qualification_only": true,
+  "retained_e29_5_started": false,
+  "schema": "ariadna-e29-lsmr-qualification-invocation-v1",
+  "start_s": 28738.529710708
+}

@@ -20,7 +20,9 @@ objective attempts choose the best evaluated initializer, not a certified global
 argmin. Append an unwrapped offset in [-tau,tau], map one canonical target phase
 and retain raw/canonical words. One pinned SciPy 1.17.1 TRF call uses 18 requests,
 original physical central secants and analytic -S^-1*T'(phi), dense 6x7 Jacobian,
-fixed scales and inherited solver tolerances. No 14-probe Jacobian or extra seed.
+fixed scales and inherited solver tolerances. [ADR0386](../../../docs/adr/0386-qualify-lsmr-for-free-arrival-phase-targeting.md)
+amends only its numerical recipe to TRF+LSMR under a new method identity, explicit
+seven-iteration inner cap and independently pinned audit/source contract. No 14-probe Jacobian or extra seed.
 
 Joint-boundary and frozen-delivered-phase command progress use the unchanged
 0.001/0.25/both-SI-block rules independently; old-F0 misses stay separate.
@@ -35,7 +37,9 @@ Caps: 239 attempted evaluations/717 arcs,18 batches,4 confirmations reserved,
 Qualify independent artificial known-feasible dynamics/orbit/derivative/6x7 and
 full-volume cold/error paths, targeted and frozen portable/live/Ruff/strict,
 then commit/push. No retained run before its explicit instruction and fresh
-admission. This stage is design only. Automation stays PAUSED; M3/3.9 remains open.
+admission. ADR0386 now records completed artificial/cold/portable/live qualification
+of the LSMR amendment; retained E29.5 remains unstarted. Automation stays PAUSED;
+M3/3.9 remains open.
 Earlier consumed recipes below cannot be retried under this contract.
 
 ## E27 confirmed native continuation

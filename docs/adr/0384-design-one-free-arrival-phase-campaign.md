@@ -1,13 +1,14 @@
 # 0384 — Design one free-arrival-phase campaign with saved diagnostics
 
 Date: 2026-12-14 (Europe/Samara)
-Decision status: accepted method/qualification design for the selected research boundary
+Decision status: numerical recipe superseded by [ADR0386](0386-qualify-lsmr-for-free-arrival-phase-targeting.md); all other campaign clauses remain accepted
 Implementation: not started; no initializer, optimizer, SVD or physical experiment run
 Verification: documentation/source/identity review only; numerical qualification pending
 Scope / milestone: M3; E29 implementation and one prospectively reserved trial; E30 diagnostics
 Base revision: `841edff2d48308edecf33ef591384582dceba5d8`, clean dev
 Related OpenSpec: [design](../../openspec/changes/refine-physical-trajectory/design.md#e29-free-arrival-phase-campaign), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-run-one-qualified-free-arrival-phase-targeting-campaign), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e29--choose-the-arrival-boundary-before-more-native-targeting)
-Supersedes / Superseded by: none; implements the boundary choice in [ADR0383](0383-allow-arrival-on-the-specified-mars-orbit.md), preserves all earlier episodes
+Supersedes: none; implements the boundary choice in [ADR0383](0383-allow-arrival-on-the-specified-mars-orbit.md), preserves all earlier episodes
+Superseded by: [ADR0386](0386-qualify-lsmr-for-free-arrival-phase-targeting.md) for the numerical solver recipe only; remaining campaign clauses are binding
 
 ## Context, question and alternatives
 

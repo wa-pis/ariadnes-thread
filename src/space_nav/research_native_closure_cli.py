@@ -564,22 +564,32 @@ def run_episode(request_path: Path, output: Path, *, limits: dict[str, float] | 
 
 
 def _run_episode(request_path: Path, output: Path, start: float,
-                 caps: dict[str, float], state: dict[str, Any], *, affine: bool = False) -> dict[str, Any]:
+                 caps: dict[str, float], state: dict[str, Any], *, affine: bool = False,
+                 orbit: bool = False) -> dict[str, Any]:
     read_request = _affine_request if affine else _request
     sources = _affine_sources if affine else _sources
     phases_order = _AFFINE_PHASES if affine else _PHASES
     files = _AFFINE_FILES if affine else _FILES
     ceilings = _AFFINE_CAPS if affine else _CAPS
     schema = 'ariadna-e28' if affine else 'ariadna-e26'
+    if orbit:
+        from . import research_orbit_cli as orbit_entry
+        read_request, sources = orbit_entry._request, orbit_entry._sources
+        phases_order, files = orbit_entry.PHASES, orbit_entry.FILES
+        ceilings, schema = orbit_entry.CAPS, 'ariadna-e29'
+    write = orbit_entry._write_evidence if orbit else cli._write
     request = read_request(request_path, verify_sources=False)
     deadline = min(state['deadline_s'], request['deadline_s'])
     state['deadline_s'] = deadline
-    signal.setitimer(signal.ITIMER_REAL, max(1e-9, deadline-time.monotonic()))
+    preparation_deadline = min(_deadline(request['start_s'], 120.), deadline) if orbit else deadline
+    if orbit:
+        cli._check(preparation_deadline)
+    signal.setitimer(signal.ITIMER_REAL, max(1e-9, preparation_deadline-time.monotonic()))
     pin = cli._digest(request_path)
     _same(str(output.resolve()), request['output'], 'canonical output')
     _require(not output.exists() or output.is_dir() and not any(output.iterdir()), 'fresh exclusive episode required')
     output.mkdir(parents=False, exist_ok=True)
-    cli._write(output/'episode-claim.json', {'schema': schema+'-episode-claim-v1',
+    write(output/'episode-claim.json', {'schema': schema+'-episode-claim-v1',
                'request_sha256': pin, 'output': request['output'], 'start_s': start, 'deadline_s': deadline})
     state['claimed'] = True
     phases: list[dict[str, Any]] = []
@@ -589,15 +599,24 @@ def _run_episode(request_path: Path, output: Path, start: float,
         for phase in phases_order:
             phase_start = time.monotonic()
             phase_deadline = min(_deadline(phase_start, caps[phase]), deadline)
+            if orbit and phase == 'orbit-native':
+                phase_deadline = min(phase_deadline, _deadline(request['start_s'], 1320.))
             observed: dict[str, Any] = {'phase': phase, 'start_s': phase_start, 'deadline_s': phase_deadline, 'process': None}
             phases.append(observed)
-            signal.setitimer(signal.ITIMER_REAL, max(1e-9, phase_deadline-time.monotonic()))
+            watch_options: dict[str, Any] = {}
+            watch_deadline = phase_deadline
+            if orbit and phase == 'orbit-native':
+                watch_deadline = min(preparation_deadline, phase_deadline)
+                watch_options['deadline_provider'] = orbit_entry._native_admission_deadline(
+                    request, pin, output, phase_start, phase_deadline)
+            signal.setitimer(signal.ITIMER_REAL, max(1e-9, watch_deadline-time.monotonic()))
             try:
                 stdout, stderr = (output/f'{phase}.{stream}.log' for stream in ('stdout', 'stderr'))
                 stdout.touch(exist_ok=False)
                 stderr.touch(exist_ok=False)
                 command = [sys.executable, '-I', '-B', '-m', MODULE, phase, str(request_path.resolve()), str(output.resolve())]
-                observed['process'] = cli._watch_worker(command, stdout, stderr, phase_deadline, cli._Logs())
+                logs = orbit_entry._Logs(output) if orbit else cli._Logs()
+                observed['process'] = cli._watch_worker(command, stdout, stderr, phase_deadline, logs, **watch_options)
                 cli._check(phase_deadline)
                 _require(type(observed['process']['exit_code']) is int and observed['process']['exit_code'] == 0,
                          phase + ' child failure')
@@ -618,7 +637,7 @@ def _run_episode(request_path: Path, output: Path, start: float,
                 _same(cli._digest(request_path), pin, 'episode request pin')
                 observed.update(finished_s=time.monotonic(), completion_sha256=cli._digest(output/f'{phase}-completion.json'),
                                 report_sha256=receipt['report_sha256'])
-                cli._write(output/f'{phase}-parent.json', observed)
+                write(output/f'{phase}-parent.json', observed)
                 _same(cli._read(output/f'{phase}-parent.json'), observed, 'parent receipt readback')
                 cli._check(phase_deadline)
             finally:
@@ -626,10 +645,18 @@ def _run_episode(request_path: Path, output: Path, start: float,
                 if time.monotonic() >= phase_deadline:
                     marker = output/f'{phase}-veto.json'
                     if not marker.exists():
-                        cli._write(marker, {'first_error': 'parent phase deadline exhausted', 'observed_s': time.monotonic()})
+                        write(marker, {'first_error': 'parent phase deadline exhausted', 'observed_s': time.monotonic()})
         raw = cli._read(output/files[phases_order[0]])
         checked = cli._read(output/files[phases_order[1]])
-        if affine:
+        if orbit:
+            _require(checked['schema'] == 'ariadna-e29-audit-v1' and checked['passed'] is True,
+                     'E29 independent complete evidence audit required')
+            _require(raw['schema'] == 'ariadna-e29-native-result-v1'
+                     and raw['status'] == 'completed' and raw['first_error'] is None,
+                     raw.get('first_error') or 'E29 partial native attempt retained without retry')
+            _require(raw['qualification_only'] == checked['qualification_only'] ==
+                     (request['data_profile'] == 'synthetic-qualification'), 'E29 data profile join')
+        elif affine:
             _require(checked['schema'] == 'ariadna-e28-audit-v1'
                      and checked['status'] == 'passed-saved-affine-evidence-only' and checked['passed'] is True
                      and raw['schema'] == 'ariadna-e28-result-v1'
@@ -650,14 +677,17 @@ def _run_episode(request_path: Path, output: Path, start: float,
               'passed': first_error is None, 'first_error': first_error, 'request_sha256': pin,
               'phases': phases, 'start_s': start, 'finished_s': time.monotonic(), 'deadline_s': deadline,
               'source_sha256': request['source_sha256'], 'scientific_acceptance': False, 'model_adopted': False}
-    cli._write(output/'episode-completion.json', result)
+    if orbit:
+        result['qualification_only'] = request['data_profile'] == 'synthetic-qualification'
+        orbit_entry._data_budget(output)
+    write(output/'episode-completion.json', result)
     try:
         _same(cli._read(output/'episode-completion.json'), result, 'episode readback')
         sources(request)
         _same(cli._digest(request_path), pin, 'request after final receipt')
         cli._check(deadline)
     except _ERRORS as exc:
-        cli._write(output/'episode-veto.json', {'first_error': f'{type(exc).__name__}: {exc}', 'finished_s': time.monotonic()})
+        write(output/'episode-veto.json', {'first_error': f'{type(exc).__name__}: {exc}', 'finished_s': time.monotonic()})
         raise
     return result
 
@@ -748,6 +778,13 @@ def _affine_capsule(record: dict[str, Any], schema: str, budget: list[int],
 def load_affine_model(request_path: Path) -> dict[str, Any]:
     """Admit only saved final-point operands, never snapshots or native factories."""
     request = _affine_request(request_path)
+    model = _saved_e27_model(request)
+    _affine_sources(request)
+    return model
+
+
+def _saved_e27_model(request: dict[str, Any]) -> dict[str, Any]:
+    """Authenticate the fixed E27 operands for E28 and E29 without executing history."""
     budget = [0]
     original, episode = (request['capsules'][name] for name in ('original', 'e27'))
     with _affine_capsule(original, 'ariadna-e223-closed-evidence-v1', budget,
@@ -912,7 +949,6 @@ def load_affine_model(request_path: Path) -> dict[str, Any]:
                  'history':deepcopy(checked['local_trials'])}
     from .research_native_closure_audit import validate_affine_model
     validate_affine_model(model)
-    _affine_sources(request)
     return model
 
 
@@ -998,12 +1034,16 @@ def run_affine_episode(request_path: Path, output: Path, *,
 def main(argv: list[str] | None = None) -> int:
     """Private cold entry for native or saved-affine work; lazy native imports."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('run', *_PHASES, 'affine-run', *_AFFINE_PHASES))
+    parser.add_argument('mode', choices=('run', *_PHASES, 'affine-run', *_AFFINE_PHASES, 'orbit-run', 'orbit-native', 'orbit-audit'))
     parser.add_argument('request', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.mode == 'affine-run':
+        if args.mode.startswith('orbit-'):
+            from . import research_orbit_cli as orbit_entry
+            result = (orbit_entry.run_episode(args.request, args.output) if args.mode == 'orbit-run'
+                      else orbit_entry.run_phase(args.mode, args.request, args.output))
+        elif args.mode == 'affine-run':
             result = run_affine_episode(args.request, args.output)
         elif args.mode in _AFFINE_PHASES:
             result = run_affine_phase(args.mode, args.request, args.output)

@@ -8,6 +8,7 @@ Scope / milestone: M3; E29.4 remains open; retained E29.5 has not started
 Base revision: `c94e341708835c013cd7d65090cb88a9c779d7db`; diagnostic collection on `3a4a5b8bf4da409fafc197ab4ba4a7519e55079c`, each with explicitly uncommitted source hashes
 Related: [ADR0384](0384-design-one-free-arrival-phase-campaign.md), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e29--choose-the-arrival-boundary-before-more-native-targeting)
 Supersedes / Superseded by: none; records partial qualification, preserves the design
+Follow-up: [ADR0386](0386-qualify-lsmr-for-free-arrival-phase-targeting.md) records the later LSMR remedy and qualification; this record preserves the earlier exact-method status and failures.
 
 ## Context and decision
 

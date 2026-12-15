@@ -5,13 +5,15 @@ retains the user's accepted same-orbit arrival goal. [ADR0384](../../../docs/adr
 selects its first coherent method: a deterministic 4096-phase saved-endpoint
 initializer, one 7-variable TRF with 12 native probes plus an analytic phase
 column, and bounded E30 diagnostics from the same observations.
+[ADR0386](../../../docs/adr/0386-qualify-lsmr-for-free-arrival-phase-targeting.md)
+amends the numerical recipe to TRF+LSMR, now qualified on artificial/cold/CI tests.
 
 Implement and qualify the actual cold path on independent known-feasible
 artificial cases and complete 239-evaluation/717-arc volume, then push before one
 separately reserved retained trial. Shared 1500 s cap; original physics, vehicle,
 epochs, chart and 1000 m/0.01 m/s gates stay fixed. Old F0 remains separate.
-No numerical computation or implementation in this design stage; no automatic
-E31–E35 launch or revived time window. Automation stays PAUSED; M3/3.9 remains open.
+Implementation qualification is complete in ADR0386; retained E29.5 still needs
+its separate execution instruction. No automatic E31–E35 launch or revived window. Automation stays PAUSED; M3/3.9 remains open.
 The recipes below are retained context, not a replay queue.
 
 ## E25 — generate a prospective command with interior reserves

@@ -19,26 +19,24 @@ frozen full and strict checks PASS; prior failures remain retained.
 
 [ADR0383](../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md) selects
 free arrival phase; [ADR0384](../docs/adr/0384-design-one-free-arrival-phase-campaign.md)
-fixes the first method. [ADR0385](../docs/adr/0385-record-incomplete-orbit-targeting-qualification.md)
-records the working-tree prototype and incomplete E29.4 qualification: targeted
-math/audit/cold full-volume checks pass, but the known-feasible artificial
-position miss0.131044967 m exceeds0.1 m after18 calls. Independent saved-control
-RK4 confirms the failure. One unchanged diagnostic replay is consumed; 55 new
-observer/auditor checks and the separate saved-trace audit pass. Its six final
-trials worsen cost as already predicted: bounded/exact TRF chooses the m6<n7
-branch despite a full-rank augmented matrix, then inflates a step7436x to the
-trust radius. Physics, gates and budgets are unchanged. Next is a bounded
-algebraic reproduction and solver-side remedy design/qualification, not more
-retained trials. No remedy is selected or qualified. Runtime and test helpers
-remain uncommitted; full portable/live and final cold regressions are pending.
-Retained E29.5 has not started. Automation stays PAUSED.
+fixes the original campaign. [ADR0385](../docs/adr/0385-record-incomplete-orbit-targeting-qualification.md)
+preserves the failed exact-method benchmark and diagnosed step inflation.
+[ADR0386](../docs/adr/0386-qualify-lsmr-for-free-arrival-phase-targeting.md) amends
+only the numerical recipe to a new TRF+LSMR identity and completes E29.4:
+independent artificial miss0.025441743m/8.889092e-7m/s with3objectives,346targeted/
+9442portable/42existing archive skips/413live/Ruff/strict PASS; frozen2147-file
+required run1178.898656s. Physics, scientific gates and work caps remain fixed.
+The first algebra oracle mismatch is preserved with its justified test-contract
+correction. This is artificial qualification, not real Moon-to-Mars closure.
+Retained E29.5 remains unstarted and requires its separate instruction after
+qualified push. Automation stays PAUSED.
 Original F0 and M3/task3.9 remain open. No real-mission closure claim follows.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | Fully designed in ADR0384; implementation next, retained execution separately reserved. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | Designed in ADR0384/amended and qualified in ADR0386; retained execution separately reserved. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |
