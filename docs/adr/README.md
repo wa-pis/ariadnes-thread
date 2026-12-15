@@ -1,4 +1,6 @@
-- [0392 — Measure Jacobian locality at the stagnated return](0392-measure-jacobian-locality-at-stagnated-return.md) — fixed center/phase,172rows/516arcs, two profiles and quarter-span ladder; design only, no optimizer or span adoption.
+- [0393 — Retain fixed-state locality and profile disagreement](0393-retain-fixed-state-locality-and-profile-disagreement.md) — actual172/516 and independent audits PASS; all86 profile pairs fail numerical agreement, no optimizer or span adoption.
+
+- [0392 — Measure Jacobian locality at the stagnated return](0392-measure-jacobian-locality-at-stagnated-return.md) — fixed center/phase,172rows/516arcs and two-profile quarter-span ladder;285 selected/9603portable/413live qualified; actual outcome in ADR0393.
 
 - [0391 — Record orbit restart step stagnation](0391-record-orbit-restart-step-stagnation.md) —128evaluations/384arcs, genuine return/replays and processes/audit PASS;16-request xtol stop,16.340Mm/40.295m/s miss, closure false.
 

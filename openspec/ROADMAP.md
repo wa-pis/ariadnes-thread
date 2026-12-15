@@ -17,23 +17,25 @@ resources, native/audit/parent/owner processes PASS. Closure=false; strict last-
 step progress=false. Status3 xtol stops before18 requests, so more outer runtime
 alone does not remove this stop. Original F0 remains distinct and unsatisfied.
 
-Qualified [ADR0392](../docs/adr/0392-measure-jacobian-locality-at-stagnated-return.md),
-fixed-center/fixed-phase two-profile quarter-span locality screening:285 targeted,
-9603portable/413live/Ruff/strict PASS. Next: one actual172/516 measurement;
-no unchanged restart chain or automatic step adoption. Keep inputs/h/bounds,
-physics and scientific tolerances fixed. [ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
+[ADR0393](../docs/adr/0393-retain-fixed-state-locality-and-profile-disagreement.md)
+retains the qualified actual fixed-state locality measurement:172evaluations/
+516arcs, exact source/center replays, native/process/saved-only independent audits
+PASS. All86 nominal/tighter pairs fail existing numerical agreement; center
+arrival differs211.676922m/0.008577999m/s. Quarter spans initially improve locality,
+but the smallest spans are not uniformly better. No optimizer or span adoption.
+Next: specify/qualify a coherent numerical precision policy, distinguishing
+unchanged physical bounds from any derived numerical inset; preserve all gates.
+[ADR0392](../docs/adr/0392-measure-jacobian-locality-at-stagnated-return.md) remains
+285 selected/9603portable/413live/Ruff/strict qualified; runtime unchanged here.
+[ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
 continues compute authority without a global cap; automation remains PAUSED.
-[ADR0390](../docs/adr/0390-continue-from-an-audited-orbit-return.md) qualifies the
-maintained restart and watchdog repair:130targeted/9507portable/413live/Ruff/strict.
-[ADR0389](../docs/adr/0389-retain-first-real-free-phase-endpoint.md) preserves
-its earlier failed process and independently audited numerical return.
-Original F0 and M3/task3.9 remain open. No physical accuracy/safety claim follows.
+Original F0 and M3/task3.9 remain open. No reachability/physical accuracy/safety claim.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart retained in ADR0391; fixed-state derivative-locality qualified in ADR0392; one actual measurement next. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; next qualify numerical precision policy. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

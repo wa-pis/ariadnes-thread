@@ -2,7 +2,7 @@
 
 Date: 2026-12-15 (Europe/Samara)
 Decision status: accepted within renewed fixed-problem compute authority
-Implementation / verification: qualified as recorded below; retained locality measurement not yet executed
+Implementation / verification: qualified as recorded below; actual measurement completed in [ADR0393](0393-retain-fixed-state-locality-and-profile-disagreement.md), empirical profile disagreement retained
 Scope / milestone: M3; empirical numerical locality, not command fitting
 Base revision: `dacda10fbc079c8dfb6d0cebaf848da1531b9e15`, clean dev
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e29--choose-the-arrival-boundary-before-more-native-targeting), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
