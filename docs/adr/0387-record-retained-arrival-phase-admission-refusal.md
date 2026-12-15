@@ -108,3 +108,48 @@ Do not repeat the successful ADR0386 suite for an evidence/documentation-only
 stage. New checks cover JSON/ZIP/member hashes, factual/source/identity claims,
 local links, immutable-history/runtime diff and strict OpenSpec validation.
 Passing forensic review does not turn the failed episode into a success.
+
+## Routine repair follow-up — 2026-12-15
+
+The user's subsequent “делай” instructed the identified admission repair and
+qualification, not a repeat of the consumed retained episode. Measured base is
+`1c0b4375ed621358af04559f02d27b443653974d` plus this scoped runtime/test/spec patch.
+The original observed result, receipts and evidence above remain unchanged.
+This is a routine provenance fix, not a new scientific method or campaign ADR.
+
+Authenticate the two exact relative file roles in the top-level R1 identity;
+require canonical lowercase SHA256, join each selected provenance/run0 pair to
+those roles, bind each manifest to its own R1-fixture hash and the original
+M3-template hash to the prior. Preserve every normalized scenario, candidate,
+kernel, epoch, boundary and target-parity check. Do not require the two raw
+hashes to differ; only the qualification fixture deliberately differs.
+
+The fixture now parses two artificial TOML texts differing only in a comment.
+Its values stay unchanged and it records both raw identities, mirroring the
+retained data structure. The before-fix regression reproduces the original error;
+it is retained, not counted as a passing qualification. Added32cases cover that
+success plus27missing/malformed/damaged/swapped identity cases across three
+snapshots, two independently reidentified manifest-role refusals and two actual
+cold-process coordinated-identity refusals. Factory import sentinels, absent
+admission/snapshot/result/audit artifacts and original child errors establish
+that damaged records refuse before scientific work.
+
+The complete artificial cold success uses the real pinned seven-variable solver
+and separate checker;31evaluations/93arcs pass. The separate maximum-volume cold
+case and checker pass239/717/18batches. Both use distinct raw hashes; physics,
+method, scientific tolerances and all work/time/byte caps are unchanged.
+Independent read-only review found no patch blocker and checked22remaining
+saved equality/shape joins without executing formulas or retained admission.
+
+[Repair qualification](experiments/0387-admission-repair-qualification.json) and
+[its closed evidence](experiments/0387-admission-repair-evidence.zip) retain the
+before-fix regression, targeted/full logs, source pins, frozen inventories and
+selected artificial requests/results/receipts/checkers (snapshots are omitted).
+**291targeted/9474portable/42existing archive skips/413live PASS**.
+The required make test owner observed1224.409291s within2400s; all2158files
+and Git status stayed frozen. Required live tests used TudatPy/SPICE; there was
+no new retained initializer/optimizer/search/propagation or retry.
+Ruff, strict OpenSpec, local links, archive hashes and protected-history checks
+complete the repair verification. E29.5a is qualified; original E29.5 and M3
+remain incomplete. Any new retained episode needs a fresh instruction and
+input/resource/source/time admission; automation stays PAUSED.

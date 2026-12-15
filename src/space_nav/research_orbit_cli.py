@@ -131,8 +131,22 @@ def _goal(inputs: dict[str, Any], reference: dict[str, Any], boundary: dict[str,
         entry._same(value, prior['scenario'], 'R1 original scenario')
     entry._same(run['selected'], candidate, 'R1 original candidate')
     entry._same(inputs['context']['candidate'], candidate, 'original context candidate')
-    for manifest in (reference['provenance']['manifest'], run['provenance']['manifest']):
-        entry._same(manifest['scenario_sha256'], prior['scenario_sha256'], 'R1 scenario digest')
+    fixture_role, template_role = ('examples/r1_m2_reserve_reference.toml',
+                                   'examples/m3_feasible_mission.toml')
+    identity = reference['identity']['file_sha256']
+    _require(type(identity) is dict, 'R1 scenario identity map')
+    for role in (fixture_role, template_role):
+        pin = identity[role]
+        _require(type(pin) is str and len(pin) == 64
+                 and all(c in '0123456789abcdef' for c in pin), 'R1 scenario role SHA256')
+    entry._same(identity[template_role], prior['scenario_sha256'], 'R1 original template digest')
+    for provenance in (reference['provenance'], run['provenance']):
+        manifest, files = provenance['manifest'], provenance['identity']['file_sha256']
+        _require(type(files) is dict, 'R1 provenance identity map')
+        for role in (fixture_role, template_role):
+            entry._same(files[role], identity[role], 'R1 scenario role identity')
+        # R1 copies the template values, but its comments have a separate byte identity.
+        entry._same(manifest['scenario_sha256'], files[fixture_role], 'R1 fixture scenario digest')
         entry._same(manifest['spice'], prior['runtime']['spice'], 'R1 kernel inventory')
     body = run['endpoints']['arrival']['body_state']
     _require(body['body'] == 'Mars' and body['origin'] == 'SSB' and body['orientation'] == 'J2000',

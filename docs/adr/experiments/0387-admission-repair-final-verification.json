@@ -1,0 +1,35 @@
+{
+  "base_revision": "1c0b4375ed621358af04559f02d27b443653974d",
+  "capsule_sha256": "57aa308163e2dcd085a16b4856aa48c0d8d17666f6c9f415a5257d1dd2ae8043",
+  "checked_changed_file_sha256": {
+    "CURRENT_STATE.md": "559c0ee75d98bbdf2299439dc2aae76ed9007bdf84fe3cd502e7a5e91bff9a8c",
+    "docs/adr/0387-record-retained-arrival-phase-admission-refusal.md": "7999b7e21696b1052d5431c2f5bbf160337761d2dd0f5af7b9482001308c3175",
+    "docs/adr/README.md": "623829fa4441e1f16922b0e56ea16fe7e7cc335b7ace31fe07a437b02bfd49c1",
+    "openspec/ROADMAP.md": "e1d5577073c1e05ad90a6e9c39435ff834319cd8a3b08d0d86106943d162bd97",
+    "openspec/changes/refine-physical-trajectory/design.md": "fbe5345dfa4f6e373fa5170d827e6e1393cb854f7ae33b85f0dbf4bfb385d2b6",
+    "openspec/changes/refine-physical-trajectory/proposal.md": "d50c9f7e9abed8604028c3793f3f676f6cf71ce9690466b0a6e607e6a6be7d50",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "37cb137c058a811f138ac5a2d146a8ea279d5a910f0f9b7b9c0295761a0b30e0",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "c1160575e304d4942d5998b6e074288d84a2846df93e3f8ef1d2b98f339f165a",
+    "src/space_nav/research_orbit_cli.py": "9949121d26752900ca898d8eaddcda55b5687bf6af17fe97ae8e860372914555",
+    "tests/_e29_archives.py": "2f1a06b5f7f91044fc25d1e08b54bfeef89b1a0620daadae92f3a22bd6f425bb",
+    "tests/test_research_orbit_cli.py": "d1a127d4c2450683283faacc1fdb02ad3ffadcac25560e6eb73010c8d47121d2"
+  },
+  "checks": {
+    "diff": "",
+    "ruff": "All checks passed!",
+    "strict": "Change 'refine-physical-trajectory' is valid"
+  },
+  "frozen_run_files": 2158,
+  "local_anchors_checked": 525,
+  "local_links_checked": 894,
+  "original_ADR0387_text_preserved_as_prefix": true,
+  "original_E29_5_complete": false,
+  "passed": true,
+  "previous_evidence_and_examples_unchanged": true,
+  "qualification_sha256": "b94e64df6642524c7131bca1524421a8b7f09c8fab23945513567adccd0ac681",
+  "retained_episode_repeated": false,
+  "runtime_and_tests_identical_to_frozen_full": true,
+  "schema": "ariadna-e29-admission-repair-final-verification-v1",
+  "zip_member_hashes_verified": 80,
+  "zip_members": 81
+}

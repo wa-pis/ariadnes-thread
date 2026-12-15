@@ -32,15 +32,18 @@ correction. This is artificial qualification, not real Moon-to-Mars closure.
 the instructed E29.5 at admission: different raw TOML comment hashes were falsely
 compared despite identical values; zero initializer/native/SPICE calls. Exact
 refusal and separate saved-only forensic review retained; E29.5 incomplete.
-Repair role-specific identity joins and representative cold tests, then requalify
-before a separately instructed new retained episode. No retry; automation PAUSED.
+ADR0387's routine E29.5a follow-up now qualifies role-specific identity joins and
+distinct-hash/equal-value cold/refusal cases:291targeted/9474portable/413live/
+Ruff/strict PASS; frozen2158-file required run1224.409291s. The original
+refusal is immutable; no retained retry. A new retained episode needs its own
+instruction and fresh admission after qualified push. Automation PAUSED.
 Original F0 and M3/task3.9 remain open. No real-mission closure claim follows.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0384/0386; retained admission refused in ADR0387 before science; repair/requalification required, no automatic retry. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0384/0386; retained refusal preserved in ADR0387; E29.5a admission repair qualified, no automatic retry. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

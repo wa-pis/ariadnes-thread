@@ -10,6 +10,7 @@ import signal
 import subprocess
 import sys
 import time
+import tomllib
 from typing import Any
 
 import pytest
@@ -17,7 +18,7 @@ from space_nav import research_native_closure_cli as maintained
 from space_nav import research_orbit_cli as entry
 from space_nav import research_sensitivity_cli as cli
 
-from _e29_archives import closed_evidence, request_for
+from _e29_archives import _ORIGINAL_TOML, _R1_TOML, closed_evidence, metadata, request_for
 
 
 @pytest.fixture(scope='module')
@@ -47,6 +48,116 @@ def _failure(actual: subprocess.CompletedProcess[str], output: Path) -> str:
         errors.append(path.name+': '+str(value.get('first_error')))
     errors.extend(path.read_text()[-2000:] for path in output.glob('*.stderr.log'))
     return '\n'.join(errors)
+
+
+
+def test_distinct_scenario_bytes_preserve_the_same_artificial_mission(
+    tmp_path: Path, evidence: Any,
+) -> None:
+    path = request_for(tmp_path, evidence)
+    reference = _read(Path(_read(path)['references']['r1']['path']))
+    prior = metadata()[0]
+    assert _ORIGINAL_TOML != _R1_TOML
+    assert _ORIGINAL_TOML.splitlines()[1:] == _R1_TOML.splitlines()[1:]
+    assert tomllib.loads(_ORIGINAL_TOML) == tomllib.loads(_R1_TOML) == prior['scenario']
+    assert sha256(_ORIGINAL_TOML.encode()).hexdigest() == prior['scenario_sha256']
+    assert sha256(_R1_TOML.encode()).hexdigest() == reference['provenance']['manifest']['scenario_sha256']
+    assert reference['provenance']['manifest']['scenario_sha256'] != prior['scenario_sha256']
+    assert entry.load_bundle(path)['goal']['semi_major_axis_m'] == 1000.
+
+
+
+@pytest.mark.parametrize('snapshot', ['top', 'provenance', 'run'])
+@pytest.mark.parametrize('damage', ['missing-identity', 'missing-map', 'non-map', 'missing-fixture',
+                                    'missing-template', 'malformed', 'fixture', 'template', 'swapped'])
+def test_reidentified_scenario_identity_damage_refuses_before_factory(
+    tmp_path: Path, evidence: Any, snapshot: str, damage: str,
+) -> None:
+    path = request_for(tmp_path, evidence)
+    request = _read(path)
+    record = request['references']['r1']
+    source = Path(record['path'])
+    reference = _read(source)
+    selected = {'top': reference, 'provenance': reference['provenance'],
+                'run': reference['runs'][0]['provenance']}[snapshot]
+    files = selected['identity']['file_sha256']
+    fixture, template = 'examples/r1_m2_reserve_reference.toml', 'examples/m3_feasible_mission.toml'
+    if damage == 'missing-identity':
+        selected.pop('identity')
+    elif damage == 'missing-map':
+        selected['identity'].pop('file_sha256')
+    elif damage == 'non-map':
+        selected['identity']['file_sha256'] = []
+    elif damage == 'missing-fixture':
+        files.pop(fixture)
+    elif damage == 'missing-template':
+        files.pop(template)
+    elif damage == 'malformed':
+        files[fixture] = 'Z'*64
+    elif damage == 'fixture':
+        files[fixture] = '0'*64
+    elif damage == 'template':
+        files[template] = '0'*64
+    elif damage == 'swapped':
+        files[fixture], files[template] = files[template], files[fixture]
+    _update(source, reference)
+    record['sha256'] = cli._digest(source)
+    factory = Path(request['native_factory']['path'])
+    factory.write_text('raise AssertionError("identity refusal must precede factory import")\n')
+    request['native_factory']['sha256'] = cli._digest(factory)
+    _update(path, request)
+    with pytest.raises((ValueError, KeyError)):
+        entry.load_bundle(path)
+    assert not Path(request['output']).exists()
+
+
+@pytest.mark.parametrize('snapshot', ['provenance', 'run'])
+def test_cold_role_refusal_preserves_first_error_before_scientific_work(
+    tmp_path: Path, evidence: Any, snapshot: str,
+) -> None:
+    path = request_for(tmp_path, evidence)
+    request = _read(path)
+    record = request['references']['r1']
+    reference = _read(Path(record['path']))
+    selected = reference['provenance'] if snapshot == 'provenance' else reference['runs'][0]['provenance']
+    # Matching damage in a manifest and its own identity must still fail the top-level join.
+    selected['manifest']['scenario_sha256'] = '0'*64
+    selected['identity']['file_sha256']['examples/r1_m2_reserve_reference.toml'] = '0'*64
+    _update(Path(record['path']), reference)
+    record['sha256'] = cli._digest(Path(record['path']))
+    sentinel = tmp_path/'factory-imported'
+    factory = Path(request['native_factory']['path'])
+    factory.write_text('from pathlib import Path\nPath('+repr(str(sentinel))+').touch()\n')
+    request['native_factory']['sha256'] = cli._digest(factory)
+    _update(path, request)
+    actual = _invoke(path)
+    output = Path(request['output'])
+    assert actual.returncode == 2, _failure(actual, output)
+    child = _read(output/'orbit-native-completion.json')
+    assert child['first_error'] == 'ValueError: E26 R1 scenario role identity differs'
+    assert child['passed'] is False and child['report_sha256'] is None
+    assert json.loads(actual.stdout)['passed'] is False
+    assert not sentinel.exists()
+    assert not any((output/name).exists() for name in (
+        'snapshots', entry.ADMISSION, entry.FILES['orbit-native'],
+        'orbit-audit-claim.json', entry.FILES['orbit-audit']))
+
+
+@pytest.mark.parametrize('snapshot', ['provenance', 'run'])
+def test_reidentified_manifest_cannot_use_template_instead_of_fixture(
+    tmp_path: Path, evidence: Any, snapshot: str,
+) -> None:
+    path = request_for(tmp_path, evidence)
+    request = _read(path)
+    record = request['references']['r1']
+    reference = _read(Path(record['path']))
+    selected = reference['provenance'] if snapshot == 'provenance' else reference['runs'][0]['provenance']
+    selected['manifest']['scenario_sha256'] = metadata()[0]['scenario_sha256']
+    _update(Path(record['path']), reference)
+    record['sha256'] = cli._digest(Path(record['path']))
+    _update(path, request)
+    with pytest.raises(ValueError, match='R1 fixture scenario digest'):
+        entry.load_bundle(path)
 
 
 def test_actual_closed_admission_binds_goal_without_importing_evaluator(
@@ -95,6 +206,8 @@ def test_real_cold_entry_uses_actual_seven_variable_solver_and_independent_audit
 ) -> None:
     path = request_for(tmp_path, evidence)
     request = _read(path)
+    reference = _read(Path(request['references']['r1']['path']))
+    assert reference['provenance']['manifest']['scenario_sha256'] != metadata()[0]['scenario_sha256']
     actual = _invoke(path)
     output = Path(request['output'])
     assert actual.returncode == 0, _failure(actual, output)
@@ -305,6 +418,8 @@ def test_actual_cold_maximum239_evaluations717_arcs_and18_batches(
 def test_actual_native_failure_retains_first_error_and_partial_arcs(tmp_path: Path, evidence: Any) -> None:
     path = request_for(tmp_path, evidence, fail='native')
     request = _read(path)
+    reference = _read(Path(request['references']['r1']['path']))
+    assert reference['provenance']['manifest']['scenario_sha256'] != metadata()[0]['scenario_sha256']
     actual = _invoke(path)
     output = Path(request['output'])
     assert actual.returncode == 2

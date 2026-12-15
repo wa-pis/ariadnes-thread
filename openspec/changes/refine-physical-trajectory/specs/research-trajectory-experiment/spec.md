@@ -14,6 +14,13 @@ and scientific tolerances SHALL remain unchanged.
 - **THEN** original 0363/E27 manifests, actual returned row 126/repeat 139/audit, R1 Mars `endpoints.arrival.body_state`, target orbit/harmonic constants and 0136 Mars boundary SHALL match the fixed hashes, exact scenario/candidate/kernel and coepoch identities in ADR0384 before arithmetic/native dispatch.
 - **AND** missing data or drift SHALL refuse without new SPICE queries, ideal-spacecraft endpoint substitution, use of harmonic normalization radius as shape radius, or overwritten old target/residual words.
 
+#### Scenario: Authenticate separate raw scenario files by their saved roles
+
+- **WHEN** an R1 reference has equal normalized mission parameters but different raw TOML bytes from the original M3 template, including a comments-only change
+- **THEN** each top-level/run manifest scenario hash SHALL match its own `examples/r1_m2_reserve_reference.toml` saved identity; all selected R1 fixture identities SHALL agree, and each separately recorded `examples/m3_feasible_mission.toml` identity SHALL match the original prior hash
+- **AND** normalized scenario/candidate/kernel/coepoch/target checks SHALL remain unchanged; missing, malformed, swapped or conflicting role identities SHALL refuse before initializer/factory/native dispatch
+- **AND** artificial actual-cold success and refusal tests SHALL represent distinct raw hashes; this repair SHALL NOT rewrite the consumed ADR0387 episode or authorize another retained run
+
 #### Scenario: Initialize phase deterministically without claiming global reachability
 
 - **WHEN** the one admitted initializer processes the saved physical endpoint

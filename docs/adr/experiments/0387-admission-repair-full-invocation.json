@@ -1,0 +1,28 @@
+{
+  "checkout_frozen": true,
+  "command": [
+    "make",
+    "test",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_s": 1224.4092908749953,
+  "exit_code": 0,
+  "files_frozen": 2158,
+  "finished_s": 41492.704576583,
+  "method": "native-trf-lsmr-free-mars-phase-v1",
+  "mode": "full",
+  "parent_error": null,
+  "parent_limit_s": 2400.0,
+  "pytest_counts": {
+    "archive_skipped": 42,
+    "live_elapsed_s": 625.48,
+    "live_passed": 413,
+    "portable_elapsed_s": 593.41,
+    "portable_passed": 9474
+  },
+  "qualification_only": true,
+  "retained_episode_repeated": false,
+  "schema": "ariadna-e29-identity-repair-qualification-invocation-v1",
+  "start_s": 40268.295285833
+}

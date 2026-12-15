@@ -1,4 +1,4 @@
-- [0387 — Record the retained arrival-phase admission refusal](0387-record-retained-arrival-phase-admission-refusal.md) — consumed before scientific work: distinct TOML comment hashes falsely compared; zero initializer/native/SPICE; repair/requalification pending.
+- [0387 — Record the retained arrival-phase admission refusal](0387-record-retained-arrival-phase-admission-refusal.md) — consumed before scientific work; routine role-specific identity repair qualified with291targeted/9474portable/413live and frozen full/Ruff/strict; no retained retry.
 
 - [0386 — Qualify LSMR for free-arrival-phase targeting](0386-qualify-lsmr-for-free-arrival-phase-targeting.md) — TRF+LSMR qualified: independent2.54cm artificial closure,346targeted/9442portable/413live; no retained run.
 - [0385 — Record incomplete free-arrival-phase artificial qualification](0385-record-incomplete-orbit-targeting-qualification.md) — historical exact-method rejection trace identifies step inflation; its strict failure is preserved; later remedy in0386.

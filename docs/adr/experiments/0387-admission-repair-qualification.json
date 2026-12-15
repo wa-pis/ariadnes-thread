@@ -1,0 +1,141 @@
+{
+  "E29_5_complete": false,
+  "M3_complete": false,
+  "automation_status": "PAUSED",
+  "base_revision": "1c0b4375ed621358af04559f02d27b443653974d",
+  "capsule_bytes": 7941425,
+  "capsule_members": 81,
+  "capsule_sha256": "57aa308163e2dcd085a16b4856aa48c0d8d17666f6c9f415a5257d1dd2ae8043",
+  "date": "2026-12-15",
+  "expected_regression_before_fix": "1 failed with original E26 R1 scenario digest differs; retained in capsule",
+  "implementation_qualified": true,
+  "original44physical_files_unchanged": true,
+  "physical_model_changed": false,
+  "prior_evidence_and_examples_unchanged": true,
+  "repair": "Role-specific raw scenario identity joins; no physical/method/gate change",
+  "required": {
+    "checkout_frozen": true,
+    "command": [
+      "make",
+      "test",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda"
+    ],
+    "cwd": "/Users/agrudin/dev/my/ariadna",
+    "elapsed_s": 1224.4092908749953,
+    "exit_code": 0,
+    "files_frozen": 2158,
+    "finished_s": 41492.704576583,
+    "method": "native-trf-lsmr-free-mars-phase-v1",
+    "mode": "full",
+    "parent_error": null,
+    "parent_limit_s": 2400.0,
+    "pytest_counts": {
+      "archive_skipped": 42,
+      "live_elapsed_s": 625.48,
+      "live_passed": 413,
+      "portable_elapsed_s": 593.41,
+      "portable_passed": 9474
+    },
+    "qualification_only": true,
+    "retained_episode_repeated": false,
+    "schema": "ariadna-e29-identity-repair-qualification-invocation-v1",
+    "start_s": 40268.295285833
+  },
+  "required_live_spice_tests_ran": true,
+  "retained_episode_repeated": false,
+  "retained_initializer_or_optimizer_executed": false,
+  "saved_equality_shape_checks_reviewed_without_evaluation": 22,
+  "schema": "ariadna-e29-admission-repair-qualification-v1",
+  "scientific_gates_changed": false,
+  "selected_artificial_cold_cases": [
+    {
+      "attempted_arcs": 93,
+      "fixture_hash": "76de1797b271dd3d9e1f20c6b40d743f3ff4e2673bc69cbdb273e0a6261eb103",
+      "independent_audit_passed": true,
+      "jacobian_batches": 2,
+      "name": "test_real_cold_entry_uses_actu0",
+      "native_evaluations": 31,
+      "passed": true,
+      "request_sha256": "73a8a39c741117ba595234f286382ad7b35af5b3d959ed267cf2de2fd9d553c7",
+      "status": "passed-evidence-only",
+      "template_hash": "1473bd92e0a36320a30435a5e38671c95db62bdc0562efadfcfc2eb20b02f3f8"
+    },
+    {
+      "attempted_arcs": 717,
+      "fixture_hash": "76de1797b271dd3d9e1f20c6b40d743f3ff4e2673bc69cbdb273e0a6261eb103",
+      "independent_audit_passed": true,
+      "jacobian_batches": 18,
+      "name": "test_actual_cold_maximum239_ev0",
+      "native_evaluations": 239,
+      "passed": true,
+      "request_sha256": "f1aaec5efd3e73725b77df5bc0faa6ab20910f82c5cf6ad7b68611a3b68d9650",
+      "status": "passed-evidence-only",
+      "template_hash": "1473bd92e0a36320a30435a5e38671c95db62bdc0562efadfcfc2eb20b02f3f8"
+    },
+    {
+      "factory_imported": false,
+      "first_error": "ValueError: E26 R1 scenario role identity differs",
+      "fixture_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "name": "test_cold_role_refusal_preserv0",
+      "passed": false,
+      "request_sha256": "82d24bb50c7b2e17794c3656891ddf6746a8a850cac6e4641f1b2e04a7f9f444",
+      "status": "failed",
+      "template_hash": "1473bd92e0a36320a30435a5e38671c95db62bdc0562efadfcfc2eb20b02f3f8"
+    },
+    {
+      "factory_imported": false,
+      "first_error": "ValueError: E26 R1 scenario role identity differs",
+      "fixture_hash": "76de1797b271dd3d9e1f20c6b40d743f3ff4e2673bc69cbdb273e0a6261eb103",
+      "name": "test_cold_role_refusal_preserv1",
+      "passed": false,
+      "request_sha256": "417d9e8a6dae6836ab22a23ea267630b79f58a2275d567b4bb35f6f65fc93ab4",
+      "status": "failed",
+      "template_hash": "1473bd92e0a36320a30435a5e38671c95db62bdc0562efadfcfc2eb20b02f3f8"
+    }
+  ],
+  "separate_source_review_passed": true,
+  "source_and_test_sha256": {
+    "src/space_nav/research_orbit_cli.py": "9949121d26752900ca898d8eaddcda55b5687bf6af17fe97ae8e860372914555",
+    "tests/_e29_archives.py": "2f1a06b5f7f91044fc25d1e08b54bfeef89b1a0620daadae92f3a22bd6f425bb",
+    "tests/test_research_orbit_cli.py": "d1a127d4c2450683283faacc1fdb02ad3ffadcac25560e6eb73010c8d47121d2"
+  },
+  "targeted": {
+    "checkout_frozen": true,
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_research_orbit_cli.py",
+      "tests/test_research_orbit_closure.py",
+      "tests/test_research_orbit_audit.py",
+      "tests/test_research_native_closure_cli.py",
+      "tests/test_research_affine_closure_cli.py",
+      "--basetemp",
+      "/private/tmp/ariadna-e29-identity-repair-targeted-20261215/pytest"
+    ],
+    "cwd": "/Users/agrudin/dev/my/ariadna",
+    "elapsed_s": 277.8598034579991,
+    "exit_code": 0,
+    "files_frozen": 2158,
+    "finished_s": 40249.906670625,
+    "method": "native-trf-lsmr-free-mars-phase-v1",
+    "mode": "targeted",
+    "parent_error": null,
+    "parent_limit_s": 600.0,
+    "pytest_counts": {
+      "passed": 291,
+      "pytest_elapsed_s": 276.79
+    },
+    "qualification_only": true,
+    "retained_episode_repeated": false,
+    "schema": "ariadna-e29-identity-repair-qualification-invocation-v1",
+    "start_s": 39972.04686725
+  },
+  "task": "E29.5a",
+  "timezone": "Europe/Samara"
+}

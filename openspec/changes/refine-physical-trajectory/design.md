@@ -42,10 +42,13 @@ of the LSMR amendment. [ADR0387](../../../docs/adr/0387-record-retained-arrival-
 retains the instructed E29.5 admission-only failure: the R1 fixture and original
 TOML differ in two comments, but their raw hashes were compared across roles.
 No initializer/native/SPICE work occurred; no result/audit was created.
-The consumed episode remains incomplete. Repair must authenticate each raw
-identity in its own role, retain normalized scenario/candidate/kernel joins and
-qualify representative distinct-hash cold/refusal cases before separately
-instructed retained use. No retry or gate changes. Automation PAUSED; M3/3.9 open.
+The consumed episode remains incomplete. E29.5a now authenticates top-level R1
+fixture/template roles and both selected provenance pairs, each manifest against
+its own fixture and the original template against the prior. Existing normalized
+scenario/candidate/kernel/coepoch/boundary/parity gates are unchanged. Artificial
+distinct-comment-byte/equal-value cold success/full239/717/18 and identity refusals
+pass targeted/frozen portable/live/Ruff/strict qualification in ADR0387's follow-up.
+No retained replay; separately instructed use still requires fresh admission. No retry or gate changes. Automation PAUSED; M3/3.9 open.
 Earlier consumed recipes below cannot be retried under this contract.
 
 ## E27 confirmed native continuation

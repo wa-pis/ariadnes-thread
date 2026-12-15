@@ -2,30 +2,32 @@
 
 Updated: 2026-12-15 (Europe/Samara). Keep under60lines.
 
-## E29.5 consumed at admission — no new scientific result
-[ADR0387](docs/adr/0387-record-retained-arrival-phase-admission-refusal.md) retains
-one instructed orbit-run on clean2153df1. Exit2 after0.942798334s;2154tracked
-files/Git status frozen. Child: “E26 R1 scenario digest differs”. Parent refusal
-and all original receipts/stdout/stderr preserved; no retry or scientific audit.
-Initializer/optimizer/SVD/native/SPICE calls zero by code order: failure before
-solve/factory; no admission marker, snapshot, result or audit claim.
-Cause: raw hashes of two different TOML files compared, despite identical values.
-They differ only in two comment lines; R1 identity maps correctly bind both.
-Synthetic fixture invented equal hashes and missed this retained-data case.
-Separate saved-only forensic review confirms the cause, not physical accuracy.
-E29.5 remains incomplete and consumed. Next: repair role-specific authentication
-and representative distinct-hash cold/refusal tests; requalify before a separately
-instructed new retained episode. Do not silently repeat this request.
+## E29.5a admission repair qualified — no retained retry
+[ADR0387](docs/adr/0387-record-retained-arrival-phase-admission-refusal.md#routine-repair-follow-up--2026-12-15)
+records the routine follow-up on base1c0b437: authenticate R1 fixture and M3
+original-template hashes by their own saved roles across top/provenance/run0.
+All normalized scenario/candidate/kernel/epoch/boundary/parity gates unchanged.
+Artificial TOML comments now yield distinct hashes and identical values;
+32new cases include missing/malformed/swapped and coordinated cold refusals.
+Real artificial cold solver/checker and full239evaluations/717arcs/18batches pass.
+291targeted/9474portable/42existing archive skips/413live/Ruff/strict PASS.
+Mandatory make test: all2158files/Git status frozen,1224.409291s within2400s.
+Independent source review and22saved equality/shape joins pass without formulas.
+Required live tests use SPICE; no retained request/initializer/native retry.
+Next: a separately instructed new retained episode after qualified push and
+fresh pinned input/resource/source/output/time admission. No automatic replay.
 
-## Qualification and latest physical evidence
+## Preserved refusal and scientific status
+E29.5 stays consumed/incomplete: original clean2153df1 entry exited2 after
+0.942798334s, before initializer/factory/native/SPICE; no scientific result/audit.
+Its raw receipts and closed evidence remain immutable. The regression above
+repairs a false raw-byte comparison, not a new physical convergence result.
 [ADR0386](docs/adr/0386-qualify-lsmr-for-free-arrival-phase-targeting.md) remains
-artificial LSMR qualification:0.025441743203m/8.88909236e-7m/s;3objectives/3J,
-346targeted/9442portable/42existing skips/413live/Ruff/strict PASS. No code change
-or full-suite replay for the ADR0387 evidence/documentation stage.
+the artificial LSMR method qualification:0.025441743203m/8.88909236e-7m/s.
 [ADR0380](docs/adr/0380-record-confirmed-native-continuation.md) remains last physical:
 miss78046376.661m/4302.204227m/s; mass500.432611kg above500kg dry, closure=false.
-Original F0 and M3/task3.9 remain open. Artificial closure and admission checks
-are not real-force accuracy or mission safety. Preserve all prior failures.
+Original F0 and M3/task3.9 remain open. Admission/solver qualification is not
+real-force accuracy or mission safety. Preserve all prior failures.
 
 ## Authority and automation
 Automation ariadna-m3 stays PAUSED; no new timed window was requested.

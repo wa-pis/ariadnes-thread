@@ -1,0 +1,37 @@
+{
+  "checkout_frozen": true,
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-ra",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_research_orbit_cli.py",
+    "tests/test_research_orbit_closure.py",
+    "tests/test_research_orbit_audit.py",
+    "tests/test_research_native_closure_cli.py",
+    "tests/test_research_affine_closure_cli.py",
+    "--basetemp",
+    "/private/tmp/ariadna-e29-identity-repair-targeted-20261215/pytest"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_s": 277.8598034579991,
+  "exit_code": 0,
+  "files_frozen": 2158,
+  "finished_s": 40249.906670625,
+  "method": "native-trf-lsmr-free-mars-phase-v1",
+  "mode": "targeted",
+  "parent_error": null,
+  "parent_limit_s": 600.0,
+  "pytest_counts": {
+    "passed": 291,
+    "pytest_elapsed_s": 276.79
+  },
+  "qualification_only": true,
+  "retained_episode_repeated": false,
+  "schema": "ariadna-e29-identity-repair-qualification-invocation-v1",
+  "start_s": 39972.04686725
+}

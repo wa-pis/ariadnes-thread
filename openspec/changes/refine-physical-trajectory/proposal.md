@@ -15,9 +15,11 @@ epochs, chart and 1000 m/0.01 m/s gates stay fixed. Old F0 remains separate.
 ADR0386 records artificial implementation qualification. [ADR0387](../../../docs/adr/0387-record-retained-arrival-phase-admission-refusal.md)
 retains the instructed E29.5 admission refusal: two different TOML raw hashes
 were compared despite equal parameters; no initializer/native/SPICE work.
-E29.5 is consumed and incomplete; repair identity roles/representative cold tests
-and requalify before a separately instructed new retained episode. No automatic
-retry, E31–E35 launch or revived window. Automation PAUSED; M3/3.9 remains open.
+E29.5 is consumed and incomplete. The ADR0387 routine E29.5a repair now qualifies
+role-specific joins and distinct-comment-byte/equal-value cold/refusal tests,
+with targeted/frozen portable/live/Ruff/strict checks. No new retained work;
+a separately instructed episode still needs fresh admission after qualified push.
+No automatic retry, E31–E35 launch or revived window. Automation PAUSED; M3/3.9 remains open.
 The recipes below are retained context, not a replay queue.
 
 ## E25 — generate a prospective command with interior reserves

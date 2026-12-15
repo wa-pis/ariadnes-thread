@@ -6,6 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 import json
 import time
+import tomllib
 from typing import Any
 
 import pytest
@@ -21,14 +22,29 @@ import test_research_native_closure_cli as native_fixtures
 from test_research_native_closure_cli import _close, _continuation_fixture, _deadline, _fill, _pin, _put, _read
 
 
+_ORIGINAL_TOML = """# Original synthetic M3 template
+[departure_orbit]
+[target_orbit]
+central_body = "Mars"
+periapsis_altitude_m = 0.0
+apoapsis_altitude_m = 0.0
+eccentricity = 0.0
+inclination_rad = 0.0
+raan_rad = 0.0
+argument_of_periapsis_rad = 0.0
+true_anomaly_rad = 0.0
+[search]
+[spacecraft]
+[tracking]
+[limits]
+"""
+_R1_TOML = _ORIGINAL_TOML.replace('# Original synthetic M3 template', '# Separate synthetic R1 copy')
+
+
 def metadata() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    orbit = {'central_body': 'Mars', 'periapsis_altitude_m': 0., 'apoapsis_altitude_m': 0.,
-             'eccentricity': 0., 'inclination_rad': 0., 'raan_rad': 0.,
-             'argument_of_periapsis_rad': 0., 'true_anomaly_rad': 0.}
-    scenario = {'departure_orbit': {}, 'target_orbit': orbit, 'search': {},
-                'spacecraft': {}, 'tracking': {}, 'limits': {}}
+    scenario = tomllib.loads(_ORIGINAL_TOML)
     candidate = {'candidate_id': 'synthetic-only', 'arrival_epoch_tdb_s': 1000.}
-    prior = {'scenario': scenario, 'candidate': candidate, 'scenario_sha256': 'd'*64,
+    prior = {'scenario': scenario, 'candidate': candidate, 'scenario_sha256': sha256(_ORIGINAL_TOML.encode()).hexdigest(),
              'runtime': {'spice': {'kernel_source': 'synthetic', 'kernels': []}},
              'environment': {'final_epoch_tdb_s': 1000., 'harmonic_fields': [{
                  'body': 'Mars', 'orbit_shape_radius_m': 1000., 'normalization_radius_m': 900.,
@@ -184,10 +200,14 @@ def request_for(tmp_path: Path, evidence: tuple[dict[str, str], dict[str, bytes]
     capsule, members, original = evidence
     raw = json.loads(members['episode/episode/result.json'])
     prior, body, endpoint = metadata()
-    manifest = {'scenario_sha256': prior['scenario_sha256'], 'spice': prior['runtime']['spice']}
-    provenance = {'normalized_scenario': prior['scenario'], 'manifest': manifest}
+    manifest = {'scenario_sha256': sha256(_R1_TOML.encode()).hexdigest(), 'spice': prior['runtime']['spice']}
+    provenance = {'normalized_scenario': prior['scenario'], 'manifest': manifest,
+                  'identity': {'file_sha256': {
+                      'examples/r1_m2_reserve_reference.toml': manifest['scenario_sha256'],
+                      'examples/m3_feasible_mission.toml': prior['scenario_sha256']}}}
     r1 = {'reference_id': 'r1-m2-reserve-reference', 'status': 'passed',
-          'normalized_scenario': prior['scenario'], 'provenance': provenance,
+          'normalized_scenario': prior['scenario'], 'identity': deepcopy(provenance['identity']),
+          'provenance': provenance,
           'runs': [{'selected': prior['candidate'], 'provenance': provenance,
                     'endpoints': {'arrival': {'body_state': body}}}]}
     boundary = {'status': 'passed', 'rows': [{'body': 'Moon'}, {'body': 'Mars',
