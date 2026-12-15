@@ -87,6 +87,11 @@
 
 ## Verification
 
+- Before expensive qualification of an epoch-dependent numerical domain, run its
+  cheap static checks against authenticated saved retained inputs as well as
+  independent artificial cases. Do not invoke SPICE, propagation or an optimizer
+  for this static check; synthetic success alone cannot establish retained-domain validity.
+
 - Freeze checkout mutations throughout the full test suite, including docs,
   generated evidence, staging and commits: provenance tests include Git status.
   Save live logs outside the repository and update artifacts after tests exit.

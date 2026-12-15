@@ -1,0 +1,51 @@
+{
+  "actual_split_probe_hi": 0.9999989999999999,
+  "actual_split_probe_lo": 1.0000000000000002e-06,
+  "center_split_hi": 0.9999987108071491,
+  "center_split_lo": 1.2891928508070437e-06,
+  "dominant_term_index": 1,
+  "effective_h_hex": [
+    "0x1.2b4eb3f052000p-21",
+    "0x1.2e36ee6a20000p-22",
+    "0x1.874d53bf54000p-22",
+    "0x1.056750b35e000p-12",
+    "0x1.c5ccb089dc000p-16",
+    "0x1.3684b9bc88000p-22"
+  ],
+  "epoch_ulps_s": [
+    1.1920928955078125e-07,
+    1.1920928955078125e-07
+  ],
+  "floor_terms_rounded": [
+    1.3644284411645842e-06,
+    1.8008836339631407e-05,
+    1.4333507100232351e-05
+  ],
+  "independent_scalar_center_probe_checks": 832,
+  "input_bundle_sha256": "7500b390186b8a96c60933bf0896b529227f43dfb365a19f3187c7a0218f9892",
+  "min_burn_duration_s": 1.192092895507813e-07,
+  "minimum_center_split": 1.2891928508070437e-06,
+  "minimum_epoch_increment_s": 1.1920928955078125e-07,
+  "minimum_mass_kg": 500.0015000000003,
+  "minimum_probe_split": 1.0000000000000002e-06,
+  "old_lower2": 1.3644284411645842e-06,
+  "old_lower2_hex": "0x1.6e42cefb33d8ep-20",
+  "old_method_preserved": "native-trf-lsmr-locality-span-v1",
+  "old_span_bounds_other_than_lower2_unchanged": true,
+  "proposed_lower2": 1.800883633963141e-05,
+  "proposed_lower2_hex": "0x1.2e235cf548a4fp-16",
+  "proposed_method": "native-trf-lsmr-epoch-span-v1",
+  "review": [
+    "No mathematical blocker found for the proposed fixed-input epoch floor, provided every actual rounded corner and signed-probe control is rechecked with the unchanged guard and any failure refuses admission.",
+    "Use exact rational operations for each floor term, including safe/(M*split), addition of h2, and only the explicitly specified final rounding/outward nextafter. Split probe endpoints must match the eventual fresh plan arithmetic.",
+    "The first reciprocal term covers split-axis probes at the smallest center total; the second reciprocal-plus-h2 term covers total-axis minus probes at the smallest center split. Unshifted other-axis probes are bounded by these cases.",
+    "The rational formula alone is not a proof that every twice-rounded burn is at least safe_duration. Full-ULP slack plus the actual unchanged epoch checks avoid relying on that claim.",
+    "Monotonicity establishes the endpoint representability extrema for nonnegative controls. Do not extend that to a universal exact floating-point mass/coast proof: the coupled split burns and their rounded sum need their unchanged per-command guards.",
+    "This saved-scalar check is a prospective static oracle, not maintained method qualification, SPICE coverage, a native trajectory or an adopted implementation. No optimizer, initializer or integrator was run."
+  ],
+  "safe_duration_hex": "0x1.0000000000001p-23",
+  "safe_duration_s": 1.1920928955078128e-07,
+  "scalar_guard_failures": [],
+  "schema": "ariadna-e29-epoch-domain-prospective-saved-scalar-review-v1",
+  "source_seed_strictly_inside": true
+}

@@ -1,3 +1,5 @@
+- [0396 — Keep burn epochs distinct in the numerical domain](0396-keep-burn-epochs-distinct-in-the-numerical-domain.md) — prospective full-ULP numerical floor,832 static guards and truthful failed receipts; same physics/gates, implementation pending.
+- [0395 — Retain the real epoch-domain preflight refusal](0395-retain-real-epoch-domain-preflight-refusal.md) — cleanec60517,5.143653s, zero scientific work; original refusal/reporting mask retained,47 independent failure checks PASS.
 - [0394 — Fit with measured anisotropic secants](0394-fit-with-measured-anisotropic-secants.md) — measured-span method qualified:209 selected/9722portable/413live/Ruff/strict and frozen full; first artificial failure retained, no real span fit yet.
 
 - [0393 — Retain fixed-state locality and profile disagreement](0393-retain-fixed-state-locality-and-profile-disagreement.md) — actual172/516 and independent audits PASS; all86 profile pairs fail numerical agreement, no optimizer or span adoption.

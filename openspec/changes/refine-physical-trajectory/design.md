@@ -1,3 +1,17 @@
+## Current next numerical repair — ADR0396
+
+[ADR0395](../../../docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md)
+preserves the static pre-factory epoch refusal; no actual span fit occurred.
+[ADR0396](../../../docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md)
+adds an explicit epoch-aware method with a one-local-ULP numerical lower floor on
+total-burn fraction, unchanged other bounds/effective spans/physical inputs/gates.
+Check64centers and768 signed probes, including actual rounded control/epoch
+operations; independent saved scalar832 checks pass. Preserve truthful declared
+profiles, original errors and raw zero-row refusals through authenticated failed
+receipts; skip audit/factory after refusal. Static retained preflight precedes
+costly full qualification and a separately identified fit under existing authority.
+Implementation/qualification/actual fitting under this variant not yet completed.
+
 ## Current numerical policy — ADR0394
 
 [ADR0394](../../../docs/adr/0394-fit-with-measured-anisotropic-secants.md) specifies

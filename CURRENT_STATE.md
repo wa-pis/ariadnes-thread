@@ -1,37 +1,40 @@
 # Current State
 
-Updated: 2026-12-15 (Europe/Samara). Keep under60lines.
+Updated: 2026-12-16 (Europe/Samara). Keep under60lines.
 
-## Maintained measured-span fit qualified; actual run next
-[ADR0394](docs/adr/0394-fit-with-measured-anisotropic-secants.md):
-nonuniform effective h/new derived numerical inset and ftol/xtol1e-12 are qualified
-in the producer/separate checker/cold entry. 9722portable/
-42existing archive skips/413live/Ruff/strict PASS;209 selected cases covered green.
-Frozen2196-file required run1872.362244s. First artificial
-cold refusal preserved; corrected failed partial tighter-tail handling regressed
-across both modes. Actual SciPy known-feasible near-bound root passes; synthetic
-success is not real mission feasibility. Original44 physical sources/inputs/h,
-environment/moon_to_mars.py and strict scientific gates unchanged.
-Next: commit/push qualified stage, fresh admission, then one real span fit from
-authenticated ADR0391 genuine return with ADR0393 empirical provenance and audit.
+## First measured-span actual entry refused before science
+[ADR0395](docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md): clean pushed
+ec60517, owner5.143653s/entry2, frozen checkout. Original first checkpoint:
+E24 representable burn/coast epochs.32/64 numerical corners have a burn about
+11.64ns versus119.21ns absolute-epoch spacing. No factory/SPICE/integration,
+initializer/optimizer/evaluations/arcs. Later profile-mask/parent errors retained.
+Independent saved-only failure review47/47 PASS; no ordinary result audit exists.
 
-## Real target and precision remain open
+## Next repair already specified; implement and qualify
+[ADR0396](docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md): new
+epoch-aware measured-span method raises only numerical lower total-burn fraction,
+keeps physical box/effectiveh/physics/gates, verifies64centers+768signed probes.
+Independent saved-scalar832checks pass, lower2=1.800883633963141e-5; seed unchanged.
+Also preserve declared profile/original error/report through failed cold receipts.
+Next implement independent oracles/cold failures; static saved-retained preflight
+before full qualification; then qualified push and one new fit/audit.
+
+## Last physical return and verified code
 [ADR0391](docs/adr/0391-record-orbit-restart-step-stagnation.md): last genuine
 returned111/repeat125 misses16339941.134814m/40.294869m/s, mass500.142390kg.
 Status3 xtol before18cap; closure/strict last-step progress false.
 [ADR0393](docs/adr/0393-retain-fixed-state-locality-and-profile-disagreement.md):
-172evaluations/516arcs and all process/source/exact replay/saved independent audits
-PASS. All86 nominal/tighter pairs fail10m/0.0001m/s/1e-6kg agreement; center arrival
-211.676922m/0.008577999m/s apart, maxima297.231412m/0.012134101m/s.
-New spans are empirical, not an integrator-accuracy remedy. A nominal root must
-pass same-command/phase tighter closure/all four gates; otherwise qualify numerical
-integration precision at that same candidate before another optimizer retune.
-Original F0 distinct/unsatisfied; reachability and a remedy remain unproved.
+172evaluations/516arcs audited; all86 profile pairs fail numerical agreement,
+center211.676922m/0.008577999m/s apart. No integrator precision remedy claimed.
+[ADR0394](docs/adr/0394-fit-with-measured-anisotropic-secants.md): runtime ec60517
+qualified209selected/9722portable/42existing skips/413live/Ruff/strict; frozen2196
+files1872.362244s. Evidence/design-only stage; full tests not repeated unchanged.
+Original44 physical sources/inputs/h/environment/moon_to_mars.py unchanged.
 
 ## Authority and scope
-[ADR0388](docs/adr/0388-renew-calculation-without-a-global-compute-cap.md) authorizes
-continued fixed-problem computation without a global cap. Automation ariadna-m3
-stays PAUSED; no new schedule requested. No paid external computation or changed
-physical inputs/gates, ML/later milestone or UI expansion is authorized.
-M3/task3.9 remains open;1000m/0.01m/s and physical/resource checks unchanged.
-Numerical evidence/process success does not establish physical accuracy/safety.
+[ADR0388](docs/adr/0388-renew-calculation-without-a-global-compute-cap.md): continue
+fixed-problem local computation without global cap. Automation ariadna-m3 PAUSED;
+no new schedule requested. No paid external computation or physical input/gate
+change, ML/later milestone/UI expansion. A nominal root needs same-command/phase
+tighter closure/all four agreement gates; otherwise qualify precision there.
+M3/task3.9 remains open. Numerical/process success is not physical accuracy/safety.

@@ -1,28 +1,21 @@
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 
-[ADR0383](../../../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md)
-retains the user's selected free-arrival-phase goal on the same osculating orbit;
-the original fixed-point F0 stays separate. Original physical inputs/vehicle/
-epochs/forces and1000m/0.01m/s plus all mass/event/resource gates remain fixed.
-[ADR0388](../../../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
-authorizes continued fixed-problem work without a global compute cap; block
-envelopes preserve evidence/checkpoints, not an overall research deadline.
-
-The last real targeting return in [ADR0391](../../../docs/adr/0391-record-orbit-restart-step-stagnation.md)
-misses16.34Mm/40.29m/s. [ADR0393](../../../docs/adr/0393-retain-fixed-state-locality-and-profile-disagreement.md)
-completed172 fixed-state/profile/span measurements; all86 profile pairs fail
-the existing numerical-agreement gate. No integrator precision remedy is claimed.
-[ADR0394](../../../docs/adr/0394-fit-with-measured-anisotropic-secants.md) now
-qualifies one measured-span TRF+LSMR variant with a directly derived numerical
-inset, endpoint secants and ftol/xtol1e-12.209 selected cases covered green and
-9722portable/413live/Ruff/strict/frozen full PASS; first artificial
-cold failure is retained. Next fresh admission and one genuine-return fit/audit
-after qualified push. A nominal root needs same-command/phase tighter closure
-and all four strict boundary agreements; failure leads to same-candidate
-integration-precision qualification before more optimizer retuning.
-
-Automation remains PAUSED; M3/task3.9, physical accuracy and mission safety remain
-open. The recipes below preserve history and are not an automatic replay queue.
+The selected free-arrival-phase goal and original physical inputs/vehicle/epochs/
+forces/gates remain fixed; original fixed-point F0 stays separate. ADR0388 permits
+continued local work without global compute cap; automation stays PAUSED.
+[ADR0395](../../../docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md)
+preserves the first ADR0394 actual entry: static epoch-domain refusal before any
+factory/SPICE/integration/initializer/optimizer, with later reporting mask retained.
+[ADR0396](../../../docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md)
+specifies an epoch-aware numerical-domain repair and truthful failure
+receipts in the existing path. Qualify against832 actual saved-scalar static
+checks before the full suite, then one new identified fit after qualified push.
+Existing runtime qualification is209selected/9722portable/413live/Ruff/strict.
+Last physical return still misses16.34Mm/40.29m/s; old numerical profile agreement
+also fails. A nominal root needs same-command/phase tighter closure/four strict
+boundaries; otherwise qualify integration precision before more optimizer retuning.
+M3/task3.9, reachability, physical accuracy and mission safety remain open.
+The recipes below preserve history and are not an automatic replay queue.
 
 ## E25 — generate a prospective command with interior reserves
 

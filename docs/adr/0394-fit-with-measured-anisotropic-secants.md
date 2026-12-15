@@ -1,7 +1,7 @@
 # 0394 — Fit with measured anisotropic secants
 
 Date: 2026-12-15 (Europe/Samara)
-Decision status: accepted within renewed fixed-problem compute authority
+Decision status: superseded for the next actual fit by ADR0396; qualified historical method retained
 Implementation / verification: artificial and mandatory full qualification PASS; actual span fit not yet executed
 Scope / milestone: M3; numerical targeting policy, unchanged physical mission
 Base revision: `98e02d1f3ca8ddc1cdd6f3c5d57fc287971f7c1d`, clean dev
@@ -193,3 +193,12 @@ Archive CRC/inventories, source/input preservation, links/diff and strict OpenSp
 checks accompany publication. Actual fit follows only after this qualified stage
 is committed/pushed and fresh input/resource/process admission succeeds.
 ADR0393's old profile disagreement remains false/unresolved; M3/task3.9 stays open.
+
+
+## Actual retained entry follow-up
+
+[ADR0395](0395-retain-real-epoch-domain-preflight-refusal.md) preserves the first
+retained attempt: static epoch-domain refusal before factory/native/SPICE/solver,
+not a trajectory result. [ADR0396](0396-keep-burn-epochs-distinct-in-the-numerical-domain.md)
+specifies an explicit epoch-aware numerical variant and first-error repair.
+The qualified historical method and all evidence above remain unchanged.

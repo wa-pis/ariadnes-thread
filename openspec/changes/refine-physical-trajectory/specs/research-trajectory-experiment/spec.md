@@ -2734,3 +2734,22 @@ The system SHALL provide the explicit ADR0394 anisotropic-span targeting variant
 #### Scenario: Qualify the complete maintained path before real fitting
 - **WHEN** implementation of the numerical variant is assessed
 - **THEN** independent endpoint/inset/unequal-offset oracles, a manufactured feasible6x7 problem requiring the newly admitted numerical strip, full239/717 cold success/partial/limit and legacy routes plus targeted/frozen portable/live/Ruff/strict must pass before actual retained fitting, with all earlier failures preserved and no automatically chosen diagnostic probe used as seed.
+
+
+### Requirement: Keep the epoch-aware numerical burn domain representable
+
+The system SHALL provide the distinct ADR0396 epoch-aware measured-span method in the maintained path without changing original physical bounds, inputs, effective spans, profiles or scientific gates.
+
+#### Scenario: Explicit conservative numerical floor and actual signed guards
+- **WHEN** the epoch-aware method authenticates the unchanged retained inputs and original genuine seed
+- **THEN** it SHALL require explicit finite ordered TDB epochs, derive only lower total-burn fraction by ADR0396's exact one-local-ULP floor, preserve all other numerical bounds, and reject collapsed intervals or an excluded seed.
+- **AND** all64 corners and their768 actually rounded single-axis signed probes SHALL pass unchanged physical/mass/epoch guards before factory/initializer/native dispatch; the independent checker SHALL reconstruct the policy and bounds separately without propagation.
+
+#### Scenario: Cheap retained static check precedes expensive qualification
+- **WHEN** an epoch-dependent numerical-domain change is prepared for the required full qualification
+- **THEN** an authenticated saved-retained832-point static record SHALL verify the same bounds/guards first, with zero SPICE, factory, integration, initializer or optimizer calls; synthetic success alone SHALL NOT establish retained-domain validity.
+
+#### Scenario: First physical-domain refusal survives reporting and parent handling
+- **WHEN** a valid declared retained or synthetic request fails physical preflight before its first native evaluation
+- **THEN** the original zero-row refusal/report and declared profile SHALL be retained, phase and parent SHALL remain failed, authenticated failed receipt/source/request/claim/stdout/report joins SHALL preserve the child first error, and no ordinary result audit, factory or optimizer SHALL run.
+- **AND** tampered or missing failed receipts SHALL be rejected, with no promotion to process or scientific success and no overwrite of earlier refusals.

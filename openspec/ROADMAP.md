@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-15. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-16. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -8,38 +8,35 @@ Deliver one physically consistent Moon-to-Mars finite-burn example. M3 remains
 open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
 
-## Current result and next decision
+## Current result and next step
 
-[ADR0391](../docs/adr/0391-record-orbit-restart-step-stagnation.md) records the
-verified actual restart:16339941.135m/40.294869m/s miss, mass500.142390kg.
-128evaluations/384arcs,16objectives/9J; genuine111/repeat125 and all replays,
-resources, native/audit/parent/owner processes PASS. Closure=false; strict last-
-step progress=false. Status3 xtol stops before18 requests, so more outer runtime
-alone does not remove this stop. Original F0 remains distinct and unsatisfied.
+[ADR0395](../docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md) retains
+the first qualified measured-span entry at cleanec60517: owner5.143653s, static
+epoch-domain refusal before factory/SPICE/integration/initializer/optimizer.
+32/64 corners contain unrepresentably short burns. Secondary profile-reporting
+mask preserved; independent47-check failure review PASS, no trajectory result.
+[ADR0396](../docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md)
+specifies the numerical-domain/profile-error repair, independent832 saved-scalar
+checks and retained static preflight before full qualification. Next implement/
+qualify, push, then one new genuine-return fit/audit. Physical inputs/gates fixed.
 
+[ADR0391](../docs/adr/0391-record-orbit-restart-step-stagnation.md) remains the
+last actual return:16339941.135m/40.294869m/s miss, mass500.142390kg, xtol stagnation.
 [ADR0393](../docs/adr/0393-retain-fixed-state-locality-and-profile-disagreement.md)
-retains the qualified actual fixed-state locality measurement:172evaluations/
-516arcs, exact source/center replays, native/process/saved-only independent audits
-PASS. All86 nominal/tighter pairs fail existing numerical agreement; center
-arrival differs211.676922m/0.008577999m/s. Quarter spans initially improve locality,
-but the smallest spans are not uniformly better. No optimizer or span adoption.
-[ADR0394](../docs/adr/0394-fit-with-measured-anisotropic-secants.md) specifies
-nonuniform effective h/new numerical inset and ftol/xtol1e-12, same physical
-bounds/inputs/profiles/gates. Maintained path now qualified:209 selected/
-9722portable/413live/Ruff/strict and frozen full PASS. Next one real
-fit/audit; a nominal root must pass tighter closure/all four numerical gates or
-trigger same-candidate integration-precision qualification before more retuning.
-[ADR0392](../docs/adr/0392-measure-jacobian-locality-at-stagnated-return.md) remains
-the preceding qualified locality implementation; its actual negative precision result stays unchanged.
+retains172/516 locality evidence; all86 profiles fail numerical agreement.
+[ADR0394](../docs/adr/0394-fit-with-measured-anisotropic-secants.md) qualifies
+current runtime:209selected/9722portable/413live/Ruff/strict and frozen full PASS;
+no runtime change in this evidence/design stage. A nominal root must pass tighter
+closure/all four numerical gates or require same-candidate precision qualification.
 [ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
-continues compute authority without a global cap; automation remains PAUSED.
-Original F0 and M3/task3.9 remain open. No reachability/physical accuracy/safety claim.
+continues compute authority without global cap; automation PAUSED. Original F0,
+M3/task3.9, reachability, physical accuracy and mission safety remain open.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0394 measured-span fitting implementation qualified; next real fit/audit. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0395 real static refusal retained; ADR0396 epoch-domain repair specified; implement/qualify before new fit. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |
