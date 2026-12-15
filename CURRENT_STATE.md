@@ -13,8 +13,9 @@ Original F0 miss19414975.240m/4990.785438m/s; phase is freely selected only on
 same fixed Mars orbit. Old failures, external preflight refusal and independent
 reviewer clock-assumption correction preserved in distinct closed evidence.
 
-## Next useful work
-Specify/qualify fixed-center and fixed-delivered-phase derivative locality using
+## Locality design accepted — implementation next
+[ADR0392](docs/adr/0392-measure-jacobian-locality-at-stagnated-return.md) fixes
+next implementation/qualification: fixed-center/fixed-phase derivative locality using
 both numerical profiles and seven quarter levels1..1/4096 (172eval/516arcs).
 Latest rejected displacement is0.00039485h; accepted0.00359591h; full-span velocity
 asymmetry46.6–52.9% on axes0/2/5. These justify screening, not an adopted step,

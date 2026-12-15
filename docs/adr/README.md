@@ -1,3 +1,5 @@
+- [0392 — Measure Jacobian locality at the stagnated return](0392-measure-jacobian-locality-at-stagnated-return.md) — fixed center/phase,172rows/516arcs, two profiles and quarter-span ladder; design only, no optimizer or span adoption.
+
 - [0391 — Record orbit restart step stagnation](0391-record-orbit-restart-step-stagnation.md) —128evaluations/384arcs, genuine return/replays and processes/audit PASS;16-request xtol stop,16.340Mm/40.295m/s miss, closure false.
 
 - [0390 — Continue from an audited orbit return](0390-continue-from-an-audited-orbit-return.md) — maintained hash-bound restart admission/watchdog repair qualified:130targeted/9507portable/413live/Ruff/strict and frozen full; no retained restart at qualification.

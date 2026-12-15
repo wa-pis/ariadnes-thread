@@ -2703,3 +2703,14 @@ Legacy E26 behavior SHALL remain unchanged when the continuation method is absen
 #### Scenario: Separate preparation alarm from enclosing lifetime
 - **WHEN** preparation is authenticated within120s and a native block completes after120s but within its original full native and parent deadlines
 - **THEN** both callers accept the full enclosing lifetime without a stale preparation post-check, preserve the original shorter alarm before any untrusted read and do not weaken actual deadline or scientific checks.
+
+### Requirement: Measure numerical locality at an authenticated returned state
+The system SHALL provide the explicit ADR0392 locality method under renewed compute authority without changing mission physics, original inputs/h/bounds or scientific tolerances.
+
+#### Scenario: Freeze a two-profile actual-offset plan before native dispatch
+- **WHEN** an authenticated complete targeting return and its exact repeated state and delivered phase are supplied for locality screening
+- **THEN** the maintained entry freezes172 rows/516 arcs across nominal/tighter profiles, first/last centers and six signed physical axes at factors1 through1/4096 by quartering; preserves actual offsets/control words and the fixed phase; uses the declared120/7080/7200/60/7500s envelopes and existing byte ceilings; invokes neither initializer nor optimizer and rejects changed/collapsed/out-of-domain plans before native dispatch.
+
+#### Scenario: Audit empirical secants without promoting derivative accuracy
+- **WHEN** complete or partial locality evidence is retained
+- **THEN** an independent saved-only checker reconstructs every retained planned physical row, profile, offset and source/resource/clock join, verifies high-precision secant/contrast arithmetic and explicit reasons for undefined ratios, reports all four-boundary profile differences without loosening the10m/0.0001m/s/1e-6kg gates, and never declares a new span, target closure, rigorous derivative-error bound or mission safety from those comparisons.
