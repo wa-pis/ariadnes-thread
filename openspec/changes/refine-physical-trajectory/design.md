@@ -15,7 +15,10 @@ Old profile agreement is false, not fixed by a new derivative policy. If nominal
 closure passes, immediately verify the same command/phase with existing tighter
 numerics/all four strict boundaries; failed agreement then requires explicit
 same-candidate integration-precision qualification, not a false closure claim.
-Implementation and actual fit are not yet qualified/executed.
+Implementation now qualified in ADR0394:209 selected cases covered green,
+9722portable/413live/Ruff/strict and frozen full PASS. First artificial
+cold failure stays preserved with its narrow failed-partial evidence repair.
+Actual fitting remains unexecuted at this qualification stage.
 
 # Active research design — free-arrival-phase campaign
 

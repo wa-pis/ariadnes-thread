@@ -41,7 +41,7 @@ _ERRORS = (ValueError, TypeError, KeyError, ArithmeticError, OSError, ImportErro
 
 def _orbit_caps(method: str) -> dict[str, float]:
     """Return only a declared fixed orbit-method envelope, never a caller expansion."""
-    if method == 'native-trf-lsmr-free-mars-phase-v1':
+    if method in ('native-trf-lsmr-free-mars-phase-v1', 'native-trf-lsmr-locality-span-v1'):
         return {'orbit-native': 1320., 'orbit-audit': 60., 'total': 1500.}
     if method == 'native-fixed-center-secant-locality-v1':
         return {'orbit-native': 7200., 'orbit-audit': 60., 'total': 7500.}
@@ -668,6 +668,8 @@ def _run_episode(request_path: Path, output: Path, start: float,
             locality = request['method'] == 'native-fixed-center-secant-locality-v1'
             result_schema = 'ariadna-e29-locality-result-v1' if locality else 'ariadna-e29-native-result-v1'
             audit_schema = 'ariadna-e29-locality-audit-v1' if locality else 'ariadna-e29-audit-v1'
+            if request['method'] == 'native-trf-lsmr-locality-span-v1':
+                result_schema, audit_schema = 'ariadna-e29-span-result-v1', 'ariadna-e29-span-audit-v1'
             _require(checked['schema'] == audit_schema and checked['passed'] is True,
                      'E29 independent complete evidence audit required')
             _require(raw['schema'] == result_schema

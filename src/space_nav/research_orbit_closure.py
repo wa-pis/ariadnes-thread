@@ -10,6 +10,7 @@ from copy import deepcopy
 from fractions import Fraction
 from decimal import Decimal, localcontext
 import math
+import itertools
 import time
 from typing import Any
 
@@ -21,6 +22,12 @@ from . import research_orbit_goal as orbit
 from . import research_sensitivity as sensitivity
 
 METHOD = orbit.METHOD
+SPAN_METHOD = 'native-trf-lsmr-locality-span-v1'
+SPAN_FACTORS = (1/64, 1/16, 1/256, 1., 1., 1/256)
+SPAN_EMPIRICAL = {
+    'capsule_sha256': 'e5f13f772f61c3a426bcc086b7dec3cd421580d112ba14b06301eba5f96b8d66',
+    'result_sha256': '31c46068496e61a96fcd761232c47188d43b721bea90456c9523c9b900a1ad95',
+    'bundle_sha256': '5865e2da682199028d4ddb0390bfc45b436338baac64490ab2943dd820375ad2'}
 SETTINGS = {"method": "trf", "tr_solver": "lsmr", "loss": "linear",
             "tr_options": {"regularize": True, "damp": 0., "atol": 1e-12, "btol": 1e-12,
                            "conlim": 1e8, "maxiter": 7, "show": False},
@@ -28,6 +35,42 @@ SETTINGS = {"method": "trf", "tr_solver": "lsmr", "loss": "linear",
             "xtol": 1e-8, "gtol": 1e-8, "max_nfev": 18, "verbose": 0, "workers": None}
 _ERRORS = native._ERRORS
 MAX_BYTES = 16 * 1024 * 1024
+
+
+def span_policy() -> dict[str, Any]:
+    """The fixed ADR0394 empirical policy; no mutable solver/input defaults."""
+    return {'schema': 'ariadna-e29-anisotropic-policy-v1',
+            'factors_hex': [float(value).hex() for value in SPAN_FACTORS],
+            'ftol_hex': (1e-12).hex(), 'xtol_hex': (1e-12).hex()}
+
+
+def span_source(bundle: dict[str, Any]) -> None:
+    """Bind the empirical ladder to the genuine restart without adopting a probe."""
+    ledger._same(bundle['numerical_policy'], span_policy(), 'fixed anisotropic policy')
+    proof = bundle['provenance']
+    basis = proof['locality_basis']
+    _require(type(basis) is dict and set(basis) == {
+        'capsule_sha256', 'result_sha256', 'bundle_sha256', 'source_capsule_sha256',
+        'source_row_id', 'source_row_sha256', 'phase_hex', 'complete', 'profile_agreement_passed'},
+        'empirical locality basis schema')
+    for key in ('capsule_sha256', 'result_sha256', 'bundle_sha256'):
+        value = basis[key]
+        _require(type(value) is str and len(value) == 64
+                 and all(letter in '0123456789abcdef' for letter in value), 'empirical locality '+key)
+    _require(basis['complete'] is True and basis['profile_agreement_passed'] is False,
+             'complete empirical locality with preserved profile disagreement')
+    locality_source({'provenance': proof, 'seed': bundle['seed'], 'phase_hex': basis['phase_hex']})
+    for key, source in (('source_capsule_sha256', 'restart_capsule_sha256'),
+                        ('source_row_sha256', 'restart_seed_row_sha256'),
+                        ('source_row_id', 'restart_seed_row_id')):
+        _require(type(basis[key]) is type(proof[source]), 'empirical source join type')
+        ledger._same(basis[key], proof[source], 'empirical source '+key)
+    phase = _words([basis['phase_hex']], 1)[0]
+    _require(0 <= phase < math.tau and phase.hex() != '-0x0.0p+0', 'canonical empirical source phase')
+    if proof['data_profile'] == 'retained':
+        for key, pin in SPAN_EMPIRICAL.items():
+            ledger._same(basis[key], pin, 'fixed ADR0393 empirical '+key)
+
 
 
 def _require(condition: bool, label: str) -> None:
@@ -52,13 +95,40 @@ def _words(value: Any, length: int = 7) -> list[float]:
 
 
 def _validate(bundle: dict[str, Any]) -> tuple[orbit.OrbitGoal, list[float], list[float], list[float], list[float]]:
-    _require(type(bundle) is dict and set(bundle) == {"schema", "method", "inputs", "seed", "provenance", "goal"}
-             and bundle["schema"] == "ariadna-e29-input-v1" and bundle["method"] == METHOD, "input schema/method")
+    span = type(bundle) is dict and bundle.get('method') == SPAN_METHOD
+    fields = {"schema", "method", "inputs", "seed", "provenance", "goal"}
+    _require(type(bundle) is dict and set(bundle) == fields | ({'numerical_policy'} if span else set())
+             and bundle["schema"] == ('ariadna-e29-span-input-v1' if span else 'ariadna-e29-input-v1')
+             and bundle["method"] == (SPAN_METHOD if span else METHOD), "input schema/method")
     goal = orbit.from_record(bundle["goal"])
     _require(bundle["provenance"].get("data_profile") in ("retained", "synthetic-qualification"), "data profile")
-    old = {"schema": "ariadna-e26-input-v1", "method": native.CONTINUATION_METHOD,
-           **{key: bundle[key] for key in ("inputs", "seed", "provenance")}}
-    x, h, lower, upper = native._validate(old)
+    if span:
+        # Original inputs stay immutable; the new numerical box is derived once
+        # from physical limits, never from the historical already-inset chart.
+        ledger._json(bundle)
+        span_source(bundle)
+        inputs, seed = bundle['inputs'], bundle['seed']
+        sensitivity._validate_inputs(inputs)
+        x = sensitivity.decode(seed['parameters_hex'], 'seed parameters')
+        controls = chart._physical(x, inputs)
+        ledger._same(sensitivity.words(controls), seed['controls_hex'], 'seed controls')
+        native._validate_row(inputs, seed, {'profile': 'nominal', 'parameters_hex': seed['parameters_hex'],
+                                          'controls_hex': seed['controls_hex']})
+        base = [abs(v) for v in sensitivity.decode(inputs['model']['h_hex'])]
+        base[1] = abs(float.fromhex(inputs['model']['u16_hex']))
+        h = [float(Fraction(value)*Fraction(factor)) for value, factor in zip(base, SPAN_FACTORS)]
+        _require(all(math.isfinite(value) and value > 0 for value in h), 'positive effective spans')
+        lower = [math.nextafter(exact._float(Fraction(lo)+Fraction(step)), math.inf)
+                 for lo, step in zip(sensitivity.LOWER, h)]
+        upper = [math.nextafter(exact._float(Fraction(hi)-Fraction(step)), -math.inf)
+                 for hi, step in zip(sensitivity.UPPER, h)]
+        _require(all(lo < value < hi for lo, value, hi in zip(lower, x, upper)), 'seed strictly within new inset chart')
+        for corner in itertools.product(*zip(lower, upper)):
+            chart._physical(list(corner), inputs)
+    else:
+        old = {"schema": "ariadna-e26-input-v1", "method": native.CONTINUATION_METHOD,
+               **{key: bundle[key] for key in ("inputs", "seed", "provenance")}}
+        x, h, lower, upper = native._validate(old)
     phase_zero, _ = orbit.target(goal, 0.)
     fixed = sensitivity.vector(bundle["inputs"]["target_state_si"])
     _require(math.dist(phase_zero[:3], fixed[:3]) <= .001
@@ -261,12 +331,17 @@ class _OrbitRun(native._Run):
             for axis in range(6):
                 plus, minus = [self.state["observations"][i] for i in batch["probe_ids"][2*axis:2*axis+2]]
                 span = Fraction(plus["parameters"][axis])-Fraction(minus["parameters"][axis])
-                columns.append([float((Fraction(a)-Fraction(b))/span)
-                                for a, b in zip(plus["scaled_residual"], minus["scaled_residual"])])
+                if self.state['method'] == SPAN_METHOD:
+                    p, m = [self.state['rows'][item['source_row_id']]['final_state_si'] for item in (plus, minus)]
+                    columns.append([float((Fraction(a)-Fraction(b))/(span*Fraction(scale)))
+                                    for a, b, scale in zip(p, m, sensitivity.SCALES)])
+                else:
+                    columns.append([float((Fraction(a)-Fraction(b))/span)
+                                    for a, b in zip(plus["scaled_residual"], minus["scaled_residual"])])
             columns.append([-v/s for v, s in zip(center["derivative_si_per_rad"], sensitivity.SCALES)])
             matrix = [list(row) for row in zip(*columns)]
-            diagnostics = {"six": svd_report([row[:6] for row in matrix], center["scaled_residual"], SETTINGS["x_scale"][:6]),
-                           "seven": svd_report(matrix, center["scaled_residual"], SETTINGS["x_scale"])}
+            diagnostics = {"six": svd_report([row[:6] for row in matrix], center["scaled_residual"], self.state["solver_settings"]["x_scale"][:6]),
+                           "seven": svd_report(matrix, center["scaled_residual"], self.state["solver_settings"]["x_scale"])}
             batch.update(status="completed", matrix=matrix, matrix_hex=[[v.hex() for v in row] for row in matrix],
                          diagnostics=diagnostics)
             self.save()
@@ -346,7 +421,9 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
     started = entered
     if type(bundle) is dict and type(bundle.get("provenance")) is dict:
         started = sensitivity.number(bundle["provenance"].get("campaign_start_s", entered), "original campaign start")
-    state: dict[str, Any] = {"schema": "ariadna-e29-native-result-v1", "method": METHOD,
+    span_mode = type(bundle) is dict and bundle.get('method') == SPAN_METHOD
+    state: dict[str, Any] = {"schema": "ariadna-e29-span-result-v1" if span_mode else "ariadna-e29-native-result-v1",
+        "method": SPAN_METHOD if span_mode else METHOD,
         "status": "preflight-refused", "first_error": None, "bundle_sha256": None, "context": None,
         "provenance": None, "goal": None, "qualification_only": True,
         "seed_parameters_hex": None, "seed_controls_hex": None, "h_hex": None, "bounds": None,
@@ -367,6 +444,10 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
         "preparation_elapsed_s": None, "collection_elapsed_s": None, "elapsed_s": None,
         "deadline_s": None, "preparation_deadline_s": None, "collection_deadline_s": None,
         "scientific_acceptance": False, "model_adopted": False, "continuous_safety_verified": False}
+    if span_mode:
+        state.update(numerical_policy=None, original_h_hex=None, base_h_hex=None,
+                     coordinate_units=['rad', 'rad', 'dimensionless', 'rad', 'rad', 'dimensionless'])
+        state['solver_settings'].update(ftol=1e-12, xtol=1e-12)
     run: _OrbitRun | None = None
     try:
         _require(0 <= started <= entered, "ordered original campaign clock")
@@ -382,6 +463,12 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
             seed_parameters_hex=[v.hex() for v in q], seed_controls_hex=list(bundle["seed"]["controls_hex"]),
             h_hex=sensitivity.words(h), bounds={"lower_hex": [v.hex() for v in lo+[-math.tau]],
                                                "upper_hex": [v.hex() for v in hi+[math.tau]]})
+        if span_mode:
+            raw_h = bundle['inputs']['model']['h_hex']
+            base_h = [abs(value) for value in sensitivity.decode(raw_h)]
+            base_h[1] = abs(float.fromhex(bundle['inputs']['model']['u16_hex']))
+            state.update(numerical_policy=deepcopy(bundle['numerical_policy']),
+                         original_h_hex=list(raw_h), base_h_hex=sensitivity.words(base_h))
         originals = bundle["inputs"].get("native", {})
         state.update(source_sha256=deepcopy(originals.get("prior", {}).get("source_sha256", {})),
             resource_sha256=deepcopy(originals.get("preflight", {}).get("resource_sha256", {})),
@@ -417,7 +504,7 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
             solver = least_squares
         state["solver_calls"] = 1
         run.save()
-        fit = solver(run.fun, q, jac=run.jac, bounds=(lo+[-math.tau], hi+[math.tau]), callback=run.callback, **deepcopy(SETTINGS))
+        fit = solver(run.fun, q, jac=run.jac, bounds=(lo+[-math.tau], hi+[math.tau]), callback=run.callback, **deepcopy(state['solver_settings']))
         state["optimizer"] = raw = _optimizer(fit)
         run.save()
         _require(type(raw["status"]) is int and raw["status"] in (-2, 0, 1, 2, 3, 4)
@@ -462,7 +549,8 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
             agreements = [sensitivity._replay({"final_state_si": nominal_row["boundary_states_si"][i], "final_mass_kg": nominal_row["boundary_masses_kg"][i]},
                 {"final_state_si": tight_row["boundary_states_si"][i], "final_mass_kg": tight_row["boundary_masses_kg"][i]}) for i in range(4)]
             state["boundary_agreement"] = agreements
-            state["numerical_agreement"] = all(a["position_m"] <= 10 and a["velocity_m_s"] <= .0001 and a["mass_kg"] <= 1e-6 for a in agreements)
+            state["numerical_agreement"] = (_locality_boundaries(nominal_row, tight_row)[1] if span_mode else
+                all(a["position_m"] <= 10 and a["velocity_m_s"] <= .0001 and a["mass_kg"] <= 1e-6 for a in agreements))
         state["progress"] = _progress(state, goal)
         state["endpoint_diagnostics"] = {key: endpoint_diagnostics(goal, state["rows"][index], bundle["inputs"])
             for key, index in (("seed", 0), ("selected", selected["source_row_id"]), ("repeat", repeated["source_row_id"]))}

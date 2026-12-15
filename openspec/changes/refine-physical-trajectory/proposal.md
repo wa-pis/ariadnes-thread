@@ -1,26 +1,28 @@
-# Current goal — one qualified free-arrival-phase campaign
+# Current goal — one verified finite-burn arrival on the specified Mars orbit
 
 [ADR0383](../../../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md)
-retains the user's accepted same-orbit arrival goal. [ADR0384](../../../docs/adr/0384-design-one-free-arrival-phase-campaign.md)
-selects its first coherent method: a deterministic 4096-phase saved-endpoint
-initializer, one 7-variable TRF with 12 native probes plus an analytic phase
-column, and bounded E30 diagnostics from the same observations.
-[ADR0386](../../../docs/adr/0386-qualify-lsmr-for-free-arrival-phase-targeting.md)
-amends the numerical recipe to TRF+LSMR, now qualified on artificial/cold/CI tests.
+retains the user's selected free-arrival-phase goal on the same osculating orbit;
+the original fixed-point F0 stays separate. Original physical inputs/vehicle/
+epochs/forces and1000m/0.01m/s plus all mass/event/resource gates remain fixed.
+[ADR0388](../../../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
+authorizes continued fixed-problem work without a global compute cap; block
+envelopes preserve evidence/checkpoints, not an overall research deadline.
 
-Implement and qualify the actual cold path on independent known-feasible
-artificial cases and complete 239-evaluation/717-arc volume, then push before one
-separately reserved retained trial. Shared 1500 s cap; original physics, vehicle,
-epochs, chart and 1000 m/0.01 m/s gates stay fixed. Old F0 remains separate.
-ADR0386 records artificial implementation qualification. [ADR0387](../../../docs/adr/0387-record-retained-arrival-phase-admission-refusal.md)
-retains the instructed E29.5 admission refusal: two different TOML raw hashes
-were compared despite equal parameters; no initializer/native/SPICE work.
-E29.5 is consumed and incomplete. The ADR0387 routine E29.5a repair now qualifies
-role-specific joins and distinct-comment-byte/equal-value cold/refusal tests,
-with targeted/frozen portable/live/Ruff/strict checks. No new retained work;
-a separately instructed episode still needs fresh admission after qualified push.
-No automatic retry, E31–E35 launch or revived window. Automation PAUSED; M3/3.9 remains open.
-The recipes below are retained context, not a replay queue.
+The last real targeting return in [ADR0391](../../../docs/adr/0391-record-orbit-restart-step-stagnation.md)
+misses16.34Mm/40.29m/s. [ADR0393](../../../docs/adr/0393-retain-fixed-state-locality-and-profile-disagreement.md)
+completed172 fixed-state/profile/span measurements; all86 profile pairs fail
+the existing numerical-agreement gate. No integrator precision remedy is claimed.
+[ADR0394](../../../docs/adr/0394-fit-with-measured-anisotropic-secants.md) now
+qualifies one measured-span TRF+LSMR variant with a directly derived numerical
+inset, endpoint secants and ftol/xtol1e-12.209 selected cases covered green and
+9722portable/413live/Ruff/strict/frozen full PASS; first artificial
+cold failure is retained. Next fresh admission and one genuine-return fit/audit
+after qualified push. A nominal root needs same-command/phase tighter closure
+and all four strict boundary agreements; failure leads to same-candidate
+integration-precision qualification before more optimizer retuning.
+
+Automation remains PAUSED; M3/task3.9, physical accuracy and mission safety remain
+open. The recipes below preserve history and are not an automatic replay queue.
 
 ## E25 — generate a prospective command with interior reserves
 

@@ -11,6 +11,7 @@ from decimal import Decimal, localcontext
 from fractions import Fraction
 from hashlib import sha256
 import json
+import itertools
 import math
 import time
 from typing import Any
@@ -41,10 +42,10 @@ def _same(value: Any, expected: Any, label: str) -> None:
     _require(_bytes(value) == _bytes(expected), label)
 
 
-def check_solver_recipe(settings: dict[str, Any]) -> None:
+def check_solver_recipe(settings: dict[str, Any], *, span: bool = False) -> None:
     """Independently pin ADR0386's LSMR recipe, including option types."""
     expected = {'method': 'trf', 'tr_solver': 'lsmr', 'loss': 'linear', 'x_scale': list(_XSCALES),
-                'ftol': 1e-8, 'xtol': 1e-8, 'gtol': 1e-8, 'max_nfev': 18,
+                'ftol': 1e-12 if span else 1e-8, 'xtol': 1e-12 if span else 1e-8, 'gtol': 1e-8, 'max_nfev': 18,
                 'verbose': 0, 'workers': None,
                 'tr_options': {'regularize': True, 'damp': 0.0, 'atol': 1e-12, 'btol': 1e-12,
                                'conlim': 1e8, 'maxiter': 7, 'show': False}}
@@ -515,22 +516,119 @@ def check_progress(result: dict[str, Any], goal: dict[str, Any], observations: d
     _same(result['progress'], expected, 'independent joint and frozen-phase command progress')
 
 
+_SPAN_METHOD = 'native-trf-lsmr-locality-span-v1'
+_SPAN_FACTORS = (Fraction(1, 64), Fraction(1, 16), Fraction(1, 256), Fraction(1), Fraction(1), Fraction(1, 256))
+
+
+def _span_source(bundle: dict[str, Any]) -> None:
+    proof, seed = bundle['provenance'], bundle['seed']
+    _require(proof.get('data_profile') in ('retained', 'synthetic-qualification'), 'span data profile')
+    basis = proof['locality_basis']
+    _require(type(basis) is dict and set(basis) == {'capsule_sha256', 'result_sha256', 'bundle_sha256',
+        'source_capsule_sha256', 'source_row_id', 'source_row_sha256', 'phase_hex', 'complete',
+        'profile_agreement_passed'}, 'span empirical basis fields')
+    for key in ('capsule_sha256', 'result_sha256', 'bundle_sha256', 'source_capsule_sha256', 'source_row_sha256'):
+        value = basis[key]
+        _require(type(value) is str and len(value) == 64 and all(char in '0123456789abcdef' for char in value),
+                 'span empirical pin '+key)
+    for key in ('restart_capsule_sha256', 'restart_result_sha256', 'restart_audit_sha256', 'restart_seed_row_sha256'):
+        value = proof[key]
+        _require(type(value) is str and len(value) == 64 and all(char in '0123456789abcdef' for char in value),
+                 'span source pin '+key)
+    _require(basis['complete'] is True and basis['profile_agreement_passed'] is False,
+             'span complete empirical evidence preserves profile disagreement')
+    _require(proof['restart_process_passed'] is True and type(seed['id']) is int and
+             type(proof['restart_seed_row_id']) is int and type(basis['source_row_id']) is int,
+             'span genuine source process/row types')
+    for field, expected in (
+        ('source_capsule_sha256', proof['restart_capsule_sha256']),
+        ('source_row_id', proof['restart_seed_row_id']), ('source_row_sha256', proof['restart_seed_row_sha256']),
+        ('phase_hex', proof['restart_phase_hex'])):
+        _same(basis[field], expected, 'span empirical/source join '+field)
+    _same(basis['source_row_id'], seed['id'], 'span genuine source row identity')
+    _same(basis['source_row_sha256'], _pin(seed), 'span genuine source row hash')
+    phase = _words([basis['phase_hex']], 1)[0]
+    _require(0 <= phase < math.tau and phase.hex() != '-0x0.0p+0', 'span canonical empirical phase')
+    if proof['data_profile'] == 'retained':
+        for key, expected in (
+            ('capsule_sha256', 'e5f13f772f61c3a426bcc086b7dec3cd421580d112ba14b06301eba5f96b8d66'),
+            ('result_sha256', '31c46068496e61a96fcd761232c47188d43b721bea90456c9523c9b900a1ad95'),
+            ('bundle_sha256', '5865e2da682199028d4ddb0390bfc45b436338baac64490ab2943dd820375ad2'),
+            ('source_capsule_sha256', 'd11ba62faff1005f270c16c9568873ebc341f03e35407413dd1c65d6cb1df5f4'),
+            ('source_row_id', 125),
+            ('source_row_sha256', 'e421bb453ddf95088e746331dbe55c22f226f3c89a45a182a5a4d6344771e766'),
+            ('phase_hex', '0x1.25ba519ff85e1p+1')):
+            _same(basis[key], expected, 'span fixed retained basis '+key)
+        _same(proof['restart_result_sha256'],
+              '0b577fb6edff58d3facd4e3ae94a10961a69845557f45640d270fb242a1b736f', 'span retained restart result')
+
+
+def _span_input(bundle: dict[str, Any]) -> tuple[dict[str, Any], list[float], list[float], list[float]]:
+    """Independently derive effective spans and a fresh physical-box inset."""
+    _span_source(bundle)
+    _same(bundle['numerical_policy'], {'schema': 'ariadna-e29-anisotropic-policy-v1',
+        'factors_hex': [float(value).hex() for value in _SPAN_FACTORS],
+        'ftol_hex': (1e-12).hex(), 'xtol_hex': (1e-12).hex()}, 'span fixed numerical policy')
+    inputs, seed = bundle['inputs'], bundle['seed']
+    _require(type(inputs) is dict and inputs['schema'] == 'ariadna-e22-input-v1', 'span original input schema')
+    _require(all(inputs['context'].get(key) == value for key, value in (
+        ('origin', 'SSB'), ('orientation', 'J2000'), ('time_scale', 'TDB seconds since J2000'))), 'span SI/J2000/TDB context')
+    _vector(inputs['target_state_si'])
+    _require(set(inputs['settings']) == {'nominal', 'tighter'}, 'span original profiles')
+    native.arithmetic._row(seed, 'span saved source')
+    _require(seed.get('outcome') == 'completed' and not seed.get('error') and not seed.get('reason') and
+             seed.get('profile') == 'nominal', 'span complete nominal source')
+    center = _words(seed['parameters_hex'])
+    _same(seed['controls_hex'], [float(value).hex() for value in
+        physical._physical([Decimal.from_float(value) for value in center], inputs)], 'span source physical mapping')
+    base = [abs(value) for value in _words(inputs['model']['h_hex'])]
+    base[1] = abs(_words([inputs['model']['u16_hex']], 1)[0])
+    _require(all(value > 0 for value in base), 'span positive original base spans')
+    spans = [float(Fraction(value)*factor) for value, factor in zip(base, _SPAN_FACTORS)]
+    _require(all(math.isfinite(value) and value > 0 for value in spans), 'span positive finite effective spans')
+    lower = [math.nextafter(float(Fraction(bound)+Fraction(step)), math.inf)
+             for bound, step in zip(physical._LOWER, spans)]
+    upper = [math.nextafter(float(Fraction(bound)-Fraction(step)), -math.inf)
+             for bound, step in zip(physical._UPPER, spans)]
+    _require(all(lo < value < hi for value, lo, hi in zip(center, lower, upper)), 'span source in new inset')
+    for corner in itertools.product(*zip(lower, upper)):
+        physical._physical([Decimal.from_float(value) for value in corner], inputs)
+    return inputs, spans, lower, upper
+
+
 def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], None]) -> dict[str, Any]:
-    _require(type(bundle) is dict and set(bundle) == {'schema', 'method', 'inputs', 'seed', 'provenance', 'goal'} and bundle['schema'] == 'ariadna-e29-input-v1' and
-             bundle['method'] == _METHOD, 'bundle schema/method')
+    span_method = type(bundle) is dict and bundle.get('method') == _SPAN_METHOD
+    fields = {'schema', 'method', 'inputs', 'seed', 'provenance', 'goal'}
+    _require(type(bundle) is dict and set(bundle) == fields | ({'numerical_policy'} if span_method else set())
+             and bundle['schema'] == ('ariadna-e29-span-input-v1' if span_method else 'ariadna-e29-input-v1')
+             and bundle['method'] == (_SPAN_METHOD if span_method else _METHOD), 'bundle schema/method')
     _bytes(bundle)
     goal = _goal(bundle['goal'])
     _require(bundle['provenance'].get('data_profile') in ('retained', 'synthetic-qualification'), 'declared retained or qualification profile')
     zero_state, _ = _binary_target(goal, 0.)
     fixed_target = _vector(bundle['inputs']['target_state_si'])
     _require(math.dist(zero_state[:3], fixed_target[:3]) <= .001 and math.dist(zero_state[3:], fixed_target[3:]) <= 1e-6, 'absolute zero phase preserves old F0 target')
-    inputs, spans_d, lower_d, upper_d = native._input(_base_bundle(bundle))
-    spans = [float(value) for value in spans_d]
-    lower, upper = [float(value) for value in lower_d]+[-math.tau], [float(value) for value in upper_d]+[math.tau]
-    _require(type(result) is dict and result['schema'] == 'ariadna-e29-native-result-v1' and
-             result['method'] == _METHOD, 'result schema/method')
+    if span_method:
+        inputs, spans, lower, upper = _span_input(bundle)
+        lower, upper = lower+[-math.tau], upper+[math.tau]
+    else:
+        inputs, spans_d, lower_d, upper_d = native._input(_base_bundle(bundle))
+        spans = [float(value) for value in spans_d]
+        lower, upper = [float(value) for value in lower_d]+[-math.tau], [float(value) for value in upper_d]+[math.tau]
+    _require(type(result) is dict and result['schema'] == ('ariadna-e29-span-result-v1' if span_method else 'ariadna-e29-native-result-v1') and
+             result['method'] == (_SPAN_METHOD if span_method else _METHOD), 'result schema/method')
     _bytes(result)
-    check_solver_recipe(result['solver_settings'])
+    check_solver_recipe(result['solver_settings'], span=span_method)
+    if span_method:
+        _same(result['numerical_policy'], bundle['numerical_policy'], 'span result numerical policy')
+        _same(result['original_h_hex'], inputs['model']['h_hex'], 'span untouched original h words')
+        base = [abs(value) for value in _words(inputs['model']['h_hex'])]
+        base[1] = abs(_words([inputs['model']['u16_hex']], 1)[0])
+        _same(result['base_h_hex'], _hex(base), 'span original abs/u16 base words')
+        _same(result['h_hex'], _hex(spans), 'span effective span words')
+        _same(result['coordinate_units'], ['rad', 'rad', 'dimensionless', 'rad', 'rad', 'dimensionless'],
+              'span derivative coordinate units')
+        _same(result['bounds'], {'lower_hex': _hex(lower), 'upper_hex': _hex(upper)}, 'span direct physical-box inset')
     complete = result['status'] == 'completed'
     _require(result['status'] in ('completed', 'partial-failed', 'preflight-refused') and
              (result['first_error'] is None if complete else type(result['first_error']) is str and bool(result['first_error'])),
@@ -553,7 +651,8 @@ def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], No
                  result['closure_candidate'] is False and result['final_resources_verified'] is False,
                  'failed initializer cannot dispatch or promote native work')
         _, _, timely = native._clocks(result, False)
-        return {'schema': 'ariadna-e29-audit-v1', 'status': 'passed-partial-orbit-evidence-only',
+        return {'schema': 'ariadna-e29-span-audit-v1' if span_method else 'ariadna-e29-audit-v1', 'status': 'passed-partial-orbit-evidence-only',
+                **({'method': _SPAN_METHOD} if span_method else {}),
                 'passed': True, 'complete': False, 'qualification_only': result['qualification_only'], 'bundle_sha256': _pin(bundle), 'result_sha256': _pin(result),
                 'native_evaluations': 0, 'attempted_arcs': 0,
                 'initializer_attempts': result['initializer']['attempts'], 'jacobian_batches': 0,
@@ -683,8 +782,14 @@ def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], No
         for axis in range(6):
             plus, minus = [observations[row_id] for row_id in ids[2*axis:2*axis+2]]
             span = Fraction(_words(plus['parameters_hex'], 7)[axis])-Fraction(_words(minus['parameters_hex'], 7)[axis])
-            for component, (a, b) in enumerate(zip(plus['scaled_residual'], minus['scaled_residual'])):
-                matrix[component][axis] = float((Fraction(a)-Fraction(b))/span)
+            if span_method:
+                final_plus = _vector(rows[plus['source_row_id']]['final_state_si'])
+                final_minus = _vector(rows[minus['source_row_id']]['final_state_si'])
+                for component, (a, b, scale) in enumerate(zip(final_plus, final_minus, _SCALES)):
+                    matrix[component][axis] = float((Fraction(a)-Fraction(b))/(span*Fraction(scale)))
+            else:
+                for component, (a, b) in enumerate(zip(plus['scaled_residual'], minus['scaled_residual'])):
+                    matrix[component][axis] = float((Fraction(a)-Fraction(b))/span)
         for component, (derivative, scale) in enumerate(zip(center['derivative_si_per_rad'], _SCALES)):
             matrix[component][6] = -float(derivative)/float(scale)
         _same(batch['matrix_hex'], [_hex(row) for row in matrix], 'seven-column rounded matrix words')
@@ -770,8 +875,9 @@ def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], No
                                         'final_mass_kg': rows[repeat_id]['boundary_masses_kg'][i]},
                                        {'final_state_si': rows[tighter_id]['boundary_states_si'][i],
                                         'final_mass_kg': rows[tighter_id]['boundary_masses_kg'][i]}) for i in range(4)]
-            numerical = all(row['position_m'] <= 10 and row['velocity_m_s'] <= Decimal.from_float(.0001) and
-                            row['mass_kg'] <= Decimal.from_float(1e-6) for row in agreement)
+            numerical = (_locality_boundaries(rows[repeat_id], rows[tighter_id])[1] if span_method else
+                         all(row['position_m'] <= 10 and row['velocity_m_s'] <= Decimal.from_float(.0001) and
+                             row['mass_kg'] <= Decimal.from_float(1e-6) for row in agreement))
             tighter_closed = _closed(observations[tighter_id])
             _same(result['tighter_closure'], tighter_closed, 'same-phase tighter closure')
             _same(result['numerical_agreement'], numerical, 'four-boundary numerical gates')
@@ -782,6 +888,25 @@ def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], No
             confirmed = bool(nominal and tighter_closed and numerical)
         else:
             _require(not complete or not nominal, 'closed nominal requires tighter confirmation')
+            if rows and rows[-1]['role'] == 'returned-tighter':
+                attempted_id = len(rows)-1
+                attempted = rows[attempted_id]
+                _require(not complete and nominal is True and not completed[attempted_id]
+                         and attempted_id not in observations and len(plans) == len(rows)
+                         and type(attempted.get('error')) is str and bool(attempted['error'])
+                         and sum(row['role'] == 'returned-tighter' for row in rows) == 1,
+                         'single final uncompleted conditional tighter attempt')
+                _same(result['first_error'], attempted['error'], 'failed tighter first error preserved')
+                _same(attempted['parent'], repeat_id, 'failed tighter repeat parent')
+                _same(attempted['parameters_hex'], chosen['parameters_hex'][:6], 'failed tighter physical command')
+                frozen = {key: chosen[key] for key in ('parameters', 'parameters_hex', 'phase0_hex',
+                          'offset_hex', 'sum_hex', 'phase_rad', 'phase_hex')}
+                _same(plans[attempted_id], {'source_row_id': attempted_id, 'role': 'returned-tighter',
+                      **frozen, 'prediction': None}, 'failed tighter frozen command and phase plan')
+                _require(all(result[key] is None for key in
+                             ('tighter_closure', 'numerical_agreement', 'boundary_agreement')),
+                         'failed tighter has no completion or agreement claims')
+                expected_roles.append('returned-tighter')
         _same([rows[index]['role'] for index in verification_ids], expected_roles[:len(verification_ids)], 'fixed conditional confirmation order')
         _same(result['closure_candidate'], confirmed if complete else False, 'confirmed orbit membership classification')
         if result['progress'] is not None:
@@ -804,7 +929,8 @@ def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], No
         stops = [item for item in result['callbacks'] if item['stop_requested']]
         _require((optimizer['status'] == -2) == bool(stops), 'actual callback stop status')
     _require(not complete or result['final_resources_verified'] is True, 'successful final resource verification')
-    return {'schema': 'ariadna-e29-audit-v1', 'status': 'passed-orbit-evidence-only' if complete else 'passed-partial-orbit-evidence-only',
+    return {'schema': 'ariadna-e29-span-audit-v1' if span_method else 'ariadna-e29-audit-v1', 'status': 'passed-orbit-evidence-only' if complete else 'passed-partial-orbit-evidence-only',
+            **({'method': _SPAN_METHOD} if span_method else {}),
             'passed': True, 'complete': complete, 'qualification_only': result['qualification_only'], 'bundle_sha256': _pin(bundle), 'result_sha256': _pin(result),
             'native_evaluations': len(rows), 'attempted_arcs': result['attempted_arcs'],
             'initializer_attempts': result['initializer']['attempts'], 'jacobian_batches': len(batches),
@@ -1170,12 +1296,10 @@ def audit_locality(bundle: dict[str, Any], result: dict[str, Any], *, deadline_s
         raise ValueError(f'E29 locality audit: malformed evidence: {exc}') from exc
 
 
-def audit(bundle: dict[str, Any], result: dict[str, Any], *, deadline_s: float,
+def _audit_trace(bundle: dict[str, Any], result: dict[str, Any], *, deadline_s: float,
           clock: Callable[[], float] = time.monotonic,
           persist: Callable[[dict[str, Any]], None] | None = None) -> dict[str, Any]:
     """Audit one saved E29 trace under a shared <=60 s monotonic budget."""
-    if type(bundle) is dict and bundle.get("method") == _LOCALITY_METHOD:
-        return audit_locality(bundle, result, deadline_s=deadline_s, clock=clock, persist=persist)
     started = _float(clock(), 'audit start')
     deadline = min(_float(deadline_s, 'audit deadline'), started+60.)
     last = started
@@ -1200,3 +1324,23 @@ def audit(bundle: dict[str, Any], result: dict[str, Any], *, deadline_s: float,
         return checked
     except (KeyError, TypeError, IndexError, ArithmeticError, OverflowError) as exc:
         raise ValueError(f'E29 audit: malformed evidence: {exc}') from exc
+
+
+def audit_span(bundle: dict[str, Any], result: dict[str, Any], *, deadline_s: float,
+               clock: Callable[[], float] = time.monotonic,
+               persist: Callable[[dict[str, Any]], None] | None = None) -> dict[str, Any]:
+    """Independently audit ADR0394 endpoint secants in SI/TDB/J2000."""
+    _require(type(bundle) is dict and bundle.get('method') == _SPAN_METHOD, 'explicit span method')
+    return _audit_trace(bundle, result, deadline_s=deadline_s, clock=clock, persist=persist)
+
+
+def audit(bundle: dict[str, Any], result: dict[str, Any], *, deadline_s: float,
+          clock: Callable[[], float] = time.monotonic,
+          persist: Callable[[dict[str, Any]], None] | None = None) -> dict[str, Any]:
+    """Dispatch saved-only E29 checks by explicit method, under a60s budget."""
+    method = bundle.get('method') if type(bundle) is dict else None
+    if method == _LOCALITY_METHOD:
+        return audit_locality(bundle, result, deadline_s=deadline_s, clock=clock, persist=persist)
+    if method == _SPAN_METHOD:
+        return audit_span(bundle, result, deadline_s=deadline_s, clock=clock, persist=persist)
+    return _audit_trace(bundle, result, deadline_s=deadline_s, clock=clock, persist=persist)

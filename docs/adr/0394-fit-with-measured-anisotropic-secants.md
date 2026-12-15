@@ -2,7 +2,7 @@
 
 Date: 2026-12-15 (Europe/Samara)
 Decision status: accepted within renewed fixed-problem compute authority
-Implementation / verification: not started; qualification and execution remain separate
+Implementation / verification: artificial and mandatory full qualification PASS; actual span fit not yet executed
 Scope / milestone: M3; numerical targeting policy, unchanged physical mission
 Base revision: `98e02d1f3ca8ddc1cdd6f3c5d57fc287971f7c1d`, clean dev
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e29--choose-the-arrival-boundary-before-more-native-targeting), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
@@ -146,4 +146,50 @@ This design records two independent read-only reviews of the measured data and
 contract; a rejected direct exact-TRF suggestion was corrected against ADR0385.
 Design-only checks: factual/source/evidence identity, links, diff and strict
 OpenSpec. No new native work or calculations in this design stage; observed data
-are in ADR0393. Method implementation/qualification/execution remain unverified.
+are in ADR0393. The implementation qualification below supersedes only the unverified implementation status; actual fitting remains unexecuted at this qualification stage.
+
+
+## Implementation qualification
+
+Measured base revision: `e37276c4945e544051af75ee2d7f589b45f6d509` with the eight changed
+runtime/test files bound by [qualification](experiments/0394-qualification.json).
+The maintained producer, independent checker, admission entry and supervisor now
+implement this explicit method. Legacy successful arithmetic and scientific
+gates, original44 physical sources/inputs/h/environment and moon_to_mars.py are
+unchanged. A narrow shared checker repair admits one correctly accounted final
+errored/unobserved tighter-confirmation row as **failed partial evidence**;
+it cannot turn that row into a completed observation or scientific acceptance.
+
+209 selected cases covered green; 9722 portable / 42 existing archive skips / 413 live / Ruff / strict PASS. The required full checkout stayed
+frozen across 2196 files for 1872.362244s.
+Selected coverage:30 producer,61 checker,28 cold/supervision and90 legacy cases;
+the existing61 legacy checker cases were also repeated after the partial-tail fix.
+These are unique covered cases, not a sum of every test execution.
+
+The genuine pinned SciPy6x7 synthetic near-bound solve required8 objectives/8
+Jacobians and passed nominal/repeat/tighter closure. An independent analytic
+phase-invariant lower bound of96511.8408203125m excludes closure anywhere in the
+old numerical inset for that artificial case. This qualifies the new numerical
+strip; it does not prove a real Moon-to-Mars solution exists.
+
+The first cold group produced27 passes/1 failure: an injected interruption after
+physical row completion but before orbit readback exposed the checker's missing
+partial-tail case. Preserve its original refusal and source bytes in the separate
+[first-failure archive](experiments/0394-first-cold-qualification-evidence.zip).
+After the narrow repair,24 new two-mode regressions and the failed cold case
+passed; the required full run then exercised the final source, full239/717 cold
+volume, actual isolated import path and deadline/partial cases. No retained
+scientific episode was repeated or executed during implementation qualification.
+
+Evidence: [qualification and exact source/test pins](experiments/0394-qualification.json),
+[full log](experiments/0394-full.txt),
+[focused corrected cold log](experiments/0394-focused.txt),
+[complete qualification archive](experiments/0394-span-qualification-evidence.zip).
+Primary archive SHA256 `bb2c323f0263c0aa80c366eb6243bc7e02c56290f2eee599e26a4669ef595735`;
+27622836bytes/3391members.
+First failure archive SHA256 `8926a8e18936f361c7443e2fd58628259e79cd2a7c36ccbfad1ea40312f4d32f`;
+28073004bytes/4254members.
+Archive CRC/inventories, source/input preservation, links/diff and strict OpenSpec
+checks accompany publication. Actual fit follows only after this qualified stage
+is committed/pushed and fresh input/resource/process admission succeeds.
+ADR0393's old profile disagreement remains false/unresolved; M3/task3.9 stays open.

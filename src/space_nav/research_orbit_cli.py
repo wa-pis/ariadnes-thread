@@ -30,6 +30,12 @@ from . import research_sensitivity_cli as cli
 
 METHOD = 'native-trf-lsmr-free-mars-phase-v1'
 LOCALITY_METHOD = 'native-fixed-center-secant-locality-v1'
+SPAN_METHOD = 'native-trf-lsmr-locality-span-v1'
+LOCALITY_PINS = {
+    'capsule_sha256': 'e5f13f772f61c3a426bcc086b7dec3cd421580d112ba14b06301eba5f96b8d66',
+    'result_sha256': '31c46068496e61a96fcd761232c47188d43b721bea90456c9523c9b900a1ad95',
+    'bundle_sha256': '5865e2da682199028d4ddb0390bfc45b436338baac64490ab2943dd820375ad2',
+}
 PHASES = ('orbit-native', 'orbit-audit')
 CAPS = {'orbit-native': 1320., 'orbit-audit': 60., 'total': 1500.}
 FILES = {'orbit-native': 'orbit-result.json', 'orbit-audit': 'orbit-audit.json'}
@@ -77,6 +83,8 @@ def _sources(request: dict[str, Any]) -> None:
     records = [*request['capsules'].values(), *request['references'].values()]
     if 'restart' in request:
         records.append(request['restart'])
+    if 'locality_evidence' in request:
+        records.append(request['locality_evidence'])
     for record in records:
         entry._same(cli._digest(Path(record['path'])), record['sha256'], 'E29 saved input unchanged')
     cli._check(request['deadline_s'])
@@ -86,11 +94,19 @@ def _request(path: Path, *, verify_sources: bool = True) -> dict[str, Any]:
     value = cli._read(path)
     fields = {'schema', 'method', 'data_profile', 'capsules', 'references', 'native_factory',
               'source_sha256', 'scipy_source_sha256', 'output', 'start_s', 'deadline_s'}
-    _require(fields <= set(value) <= fields | {'restart'}
-             and value['schema'] == 'ariadna-e29-request-v1' and value['method'] in (METHOD, LOCALITY_METHOD),
+    _require(fields <= set(value) <= fields | {'restart', 'locality_evidence'}
+             and value['schema'] == 'ariadna-e29-request-v1' and value['method'] in (METHOD, LOCALITY_METHOD, SPAN_METHOD),
              'fixed request schema/method')
-    if value['method'] == LOCALITY_METHOD:
-        _require('restart' in value, 'locality requires an authenticated fixed source')
+    if value['method'] in (LOCALITY_METHOD, SPAN_METHOD):
+        _require('restart' in value, 'locality/span requires an authenticated fixed source')
+    if value['method'] == SPAN_METHOD:
+        _require('locality_evidence' in value, 'span requires authenticated empirical evidence')
+        _identity(value['locality_evidence'], 'locality evidence')
+        if value['data_profile'] == 'retained':
+            entry._same(value['locality_evidence']['sha256'], LOCALITY_PINS['capsule_sha256'],
+                        'fixed retained locality capsule')
+    else:
+        _require('locality_evidence' not in value, 'empirical evidence only for span method')
     if 'restart' in value:
         _identity(value['restart'], 'restart')
     _require(value['data_profile'] in ('retained', 'synthetic-qualification'), 'explicit data profile')
@@ -201,7 +217,8 @@ def _goal(inputs: dict[str, Any], reference: dict[str, Any], boundary: dict[str,
     return goal.to_record()
 
 
-def _restart_members(record: dict[str, str], deadline_s: float) -> dict[str, bytes]:
+def _restart_members(record: dict[str, str], deadline_s: float, *,
+                     locality: bool = False) -> dict[str, bytes]:
     """Read a hash-closed, bounded data capsule without extracting or executing it."""
     path = Path(record['path'])
     _require(path.stat().st_size <= SNAPSHOT_BYTES+4*EXTRA_BYTES, 'restart capsule byte ceiling')
@@ -228,8 +245,9 @@ def _restart_members(record: dict[str, str], deadline_s: float) -> dict[str, byt
         raise ValueError('E29 malformed restart capsule') from exc
     inventory = json.loads(members.pop('inventory.json'), object_pairs_hook=cli._unique)
     cli._bytes(inventory)
-    _require(inventory['schema'] in ('ariadna-e29-renewed-closed-evidence-v1',
-                                    'ariadna-e29-restart-closed-evidence-v1'), 'restart inventory schema')
+    schemas = (('ariadna-e29-locality-closed-evidence-v1',) if locality else
+               ('ariadna-e29-renewed-closed-evidence-v1', 'ariadna-e29-restart-closed-evidence-v1'))
+    _require(inventory['schema'] in schemas, 'restart/locality inventory schema')
     entry._same(inventory['files'], {name: {'bytes': len(payload), 'sha256': sha256(payload).hexdigest()}
                                      for name, payload in members.items()}, 'closed restart member pins')
     entry._same(cli._digest(path), record['sha256'], 'restart capsule readback pin')
@@ -239,9 +257,12 @@ def _restart_members(record: dict[str, str], deadline_s: float) -> dict[str, byt
 
 def _restart_process(members: dict[str, bytes], read: Callable[[str], dict[str, Any]],
                      old: dict[str, Any], raw: dict[str, Any], result_pin: str,
-                     bundle_pin: str) -> bool:
+                     bundle_pin: str, *, locality: bool = False) -> bool:
     """Preserve a successful old process or the specifically diagnosed tail failure."""
     prefix = 'episode/episode/'
+    ceiling = 7500 if locality else 1500
+    if locality:
+        _require(old['method'] == LOCALITY_METHOD, 'historical locality process method')
     pin = sha256(members['episode/request.json']).hexdigest()
     native = read(prefix+'orbit-native-completion.json')
     claim = read(prefix+'orbit-native-claim.json')
@@ -254,10 +275,10 @@ def _restart_process(members: dict[str, bytes], read: Callable[[str], dict[str, 
              and owner['base_revision'] == before['head'], 'clean frozen restart owner')
     _require(0 <= old['start_s'] <= raw['started_monotonic_s'] <= raw['finished_monotonic_s']
              <= native['finished_s'] <= end['finished_s'] <= owner['finished_s'] < old['deadline_s']
-             and 0 < Fraction(old['deadline_s'])-Fraction(old['start_s']) <= 1500
+             and 0 < Fraction(old['deadline_s'])-Fraction(old['start_s']) <= ceiling
              and owner['start_s'] == old['start_s'] and owner['deadline_s'] == old['deadline_s']
              and owner['inclusive_elapsed_s'] == owner['finished_s']-owner['start_s']
-             and owner['within1500s'] is True, 'on-time saved restart owner')
+             and owner['within7500s' if locality else 'within1500s'] is True, 'on-time saved restart owner')
     for name, digest in old['source_sha256'].items():
         entry._same(before['files']['src/space_nav/'+Path(name).name], digest, 'saved restart runtime source')
     if old['data_profile'] == 'retained':
@@ -293,6 +314,7 @@ def _restart_process(members: dict[str, bytes], read: Callable[[str], dict[str, 
         entry._same(receipt['qualification_only'], qualification, 'saved process data profile')
     _require(not any(name.endswith('-veto.json') for name in members), 'vetoed restart refused')
     if end['passed'] is False:
+        _require(not locality, 'failed locality process is not empirical admission')
         _require(end['status'] == 'failed' and owner['entry_exit_code'] == 2
                  and end['first_error'] == 'ValueError: E26 orbit-native child failure'
                  and len(end['phases']) == 1 and end['phases'][0]['phase'] == 'orbit-native'
@@ -388,12 +410,76 @@ def _restart_seed(request: dict[str, Any], base: dict[str, Any], deadline_s: flo
                   'restart_audit_sha256': sha256(members['saved-audit/audit.json']).hexdigest(),
                   'restart_seed_row_sha256': sha256(cli._bytes(seed)).hexdigest(),
                   'restart_seed_row_id': repeat_id, 'restart_process_passed': process_passed}
-    if request['method'] == LOCALITY_METHOD:
+    if request['method'] in (LOCALITY_METHOD, SPAN_METHOD):
         proof['restart_phase_hex'] = raw['observations'][repeat_id]['phase_hex']
         from .research_orbit_closure import locality_source
         locality_source({'provenance': {**base['provenance'], **proof}, 'seed': seed,
                          'phase_hex': proof['restart_phase_hex']})
     return seed, proof
+
+
+
+def _locality_basis(request: dict[str, Any], base: dict[str, Any], deadline_s: float) -> dict[str, Any]:
+    """Authenticate historical locality evidence under a fresh saved-only audit clock."""
+    from .research_orbit_audit import audit_locality
+    members = _restart_members(request['locality_evidence'], deadline_s, locality=True)
+
+    def read(name: str) -> dict[str, Any]:
+        value = json.loads(members[name], object_pairs_hook=cli._unique)
+        _require(type(value) is dict, 'locality object required')
+        cli._bytes(value)
+        return value
+
+    old, bundle, raw, checked = [read(name) for name in ('episode/request.json', 'saved-audit/bundle.json',
+                      'episode/episode/orbit-result.json', 'saved-audit/audit.json')]
+    _require(old['schema'] == 'ariadna-e29-request-v1' and old['method'] == LOCALITY_METHOD
+             and old['data_profile'] == request['data_profile'], 'empirical locality method/profile')
+    entry._same(old['scipy_source_sha256'], request['scipy_source_sha256'], 'locality installed solver sources')
+    if request['data_profile'] == 'retained':
+        entry._same(old['native_factory'], request['native_factory'], 'locality authoritative evaluator')
+    for key in ('capsules', 'references'):
+        entry._same({k: v['sha256'] for k, v in old[key].items()},
+                    {k: v['sha256'] for k, v in request[key].items()}, 'locality original '+key)
+    for key in ('inputs', 'goal', 'seed'):
+        entry._same(bundle[key], base[key], 'locality fixed '+key)
+    entry._same(old['restart']['sha256'], request['restart']['sha256'], 'same genuine source capsule')
+    for key in ('restart_capsule_sha256', 'restart_result_sha256', 'restart_audit_sha256',
+                'restart_seed_row_sha256', 'restart_seed_row_id', 'restart_process_passed', 'restart_phase_hex'):
+        entry._same(bundle['provenance'][key], base['provenance'][key], 'locality source '+key)
+    _require(raw['status'] == 'completed' and raw['first_error'] is None
+             and raw['final_resources_verified'] is True and raw['native_evaluations'] == 172
+             and raw['attempted_arcs'] == raw['completed_arcs'] == 516
+             and raw['solver_calls'] == raw['initializer_calls'] == 0 and raw['optimizer'] is None,
+             'complete fixed-state empirical measurement')
+    rerun = audit_locality(bundle, raw, deadline_s=deadline_s)
+    ignore = {'started_monotonic_s', 'finished_monotonic_s', 'elapsed_s'}
+    for report in (checked, rerun):
+        _require(report['passed'] is True and report['complete'] is True and report['timely'] is True,
+                 'complete independent empirical audit')
+    entry._same({k: v for k, v in checked.items() if k not in ignore},
+                {k: v for k, v in rerun.items() if k not in ignore}, 'recomputed empirical audit')
+    _require(0 <= checked['started_monotonic_s'] <= checked['finished_monotonic_s']
+             and 0 <= checked['elapsed_s'] < 60
+             and checked['elapsed_s'] == checked['finished_monotonic_s']-checked['started_monotonic_s'],
+             'saved empirical audit clock')
+    result_pin = sha256(members['episode/episode/orbit-result.json']).hexdigest()
+    bundle_pin = sha256(members['saved-audit/bundle.json']).hexdigest()
+    _require(_restart_process(members, read, old, raw, result_pin, bundle_pin, locality=True),
+             'successful empirical process')
+    pairs = raw['diagnostics']['profile_boundary_comparisons']
+    _require(len(pairs) == 86 and all(pair['agreement_passed'] is False for pair in pairs),
+             'preserved empirical profile disagreement')
+    result = {'capsule_sha256': request['locality_evidence']['sha256'], 'result_sha256': result_pin,
+              'bundle_sha256': bundle_pin, 'source_capsule_sha256': request['restart']['sha256'],
+              'source_row_id': base['provenance']['restart_seed_row_id'],
+              'source_row_sha256': base['provenance']['restart_seed_row_sha256'],
+              'phase_hex': raw['phase_hex'], 'complete': True, 'profile_agreement_passed': False}
+    entry._same(result['phase_hex'], base['provenance']['restart_phase_hex'], 'empirical delivered phase')
+    if request['data_profile'] == 'retained':
+        for key, pin in LOCALITY_PINS.items():
+            entry._same(result[key], pin, 'fixed retained empirical '+key)
+    cli._check(deadline_s)
+    return result
 
 
 def load_bundle(request_path: Path, *, audit_deadline_s: float | None = None) -> dict[str, Any]:
@@ -423,6 +509,11 @@ def load_bundle(request_path: Path, *, audit_deadline_s: float | None = None) ->
     if request['method'] == LOCALITY_METHOD:
         result.update(schema='ariadna-e29-locality-input-v1', method=LOCALITY_METHOD,
                       phase_hex=result['provenance']['restart_phase_hex'])
+    elif request['method'] == SPAN_METHOD:
+        from .research_orbit_closure import span_policy, span_source
+        result['provenance']['locality_basis'] = _locality_basis(request, result, admission_deadline)
+        result.update(schema='ariadna-e29-span-input-v1', method=SPAN_METHOD, numerical_policy=span_policy())
+        span_source(result)
     _sources(request)
     cli._check(admission_deadline)
     return result
