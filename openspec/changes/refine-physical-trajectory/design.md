@@ -38,8 +38,14 @@ Qualify independent artificial known-feasible dynamics/orbit/derivative/6x7 and
 full-volume cold/error paths, targeted and frozen portable/live/Ruff/strict,
 then commit/push. No retained run before its explicit instruction and fresh
 admission. ADR0386 now records completed artificial/cold/portable/live qualification
-of the LSMR amendment; retained E29.5 remains unstarted. Automation stays PAUSED;
-M3/3.9 remains open.
+of the LSMR amendment. [ADR0387](../../../docs/adr/0387-record-retained-arrival-phase-admission-refusal.md)
+retains the instructed E29.5 admission-only failure: the R1 fixture and original
+TOML differ in two comments, but their raw hashes were compared across roles.
+No initializer/native/SPICE work occurred; no result/audit was created.
+The consumed episode remains incomplete. Repair must authenticate each raw
+identity in its own role, retain normalized scenario/candidate/kernel joins and
+qualify representative distinct-hash cold/refusal cases before separately
+instructed retained use. No retry or gate changes. Automation PAUSED; M3/3.9 open.
 Earlier consumed recipes below cannot be retried under this contract.
 
 ## E27 confirmed native continuation

@@ -28,15 +28,19 @@ independent artificial miss0.025441743m/8.889092e-7m/s with3objectives,346target
 required run1178.898656s. Physics, scientific gates and work caps remain fixed.
 The first algebra oracle mismatch is preserved with its justified test-contract
 correction. This is artificial qualification, not real Moon-to-Mars closure.
-Retained E29.5 remains unstarted and requires its separate instruction after
-qualified push. Automation stays PAUSED.
+[ADR0387](../docs/adr/0387-record-retained-arrival-phase-admission-refusal.md) consumes
+the instructed E29.5 at admission: different raw TOML comment hashes were falsely
+compared despite identical values; zero initializer/native/SPICE calls. Exact
+refusal and separate saved-only forensic review retained; E29.5 incomplete.
+Repair role-specific identity joins and representative cold tests, then requalify
+before a separately instructed new retained episode. No retry; automation PAUSED.
 Original F0 and M3/task3.9 remain open. No real-mission closure claim follows.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | Designed in ADR0384/amended and qualified in ADR0386; retained execution separately reserved. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0384/0386; retained admission refused in ADR0387 before science; repair/requalification required, no automatic retry. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |
