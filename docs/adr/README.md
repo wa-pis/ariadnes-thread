@@ -1,3 +1,4 @@
+- [0385 — Record incomplete free-arrival-phase artificial qualification](0385-record-incomplete-orbit-targeting-qualification.md) — targeted process checks pass; strict artificial position gate fails; implementation remains uncommitted.
 - [0384 — Design one free-arrival-phase campaign](0384-design-one-free-arrival-phase-campaign.md) — deterministic bounded initializer, one hybrid7-variable TRF,239/717/1500 limits, independent artificial/cold qualification and same-data E30 diagnostics; design only, no new calculation.
 
 - [0383 — Allow arrival on the specified Mars orbit](0383-allow-arrival-on-the-specified-mars-orbit.md) — user-selected boundary; one shared free Mars arrival phase, same orbit and tolerances; original F0 separate, no implementation or calculations.

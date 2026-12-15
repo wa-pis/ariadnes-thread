@@ -1,0 +1,368 @@
+{
+  "deadline_monotonic_s": 18856.139658541,
+  "elapsed_s": 0.6348259590013186,
+  "event_gates": {
+    "epoch_s": 1e-06,
+    "mass_kg": 1e-09,
+    "position_m": 0.001,
+    "velocity_m_s": 1e-06
+  },
+  "finished_monotonic_s": 18796.7744845,
+  "first_error": null,
+  "input_file": "/private/tmp/ariadna-e29-benchmark-qualified-diagnostics/test_known_feasible_coupled_fi0/e29-synthetic-diagnostic.json",
+  "input_sha256": "85f2563c1d375285754e04c799f444a82a3652679d552d88cfe3cb14d7f10083",
+  "limits": {
+    "meshes_steps_per_arc": [
+      4096,
+      8192
+    ],
+    "planned_rhs_attempts": 294912,
+    "rhs_attempts": 300000,
+    "seconds": 60,
+    "synthetic_arc_attempts": 12
+  },
+  "mission_feasibility_established": false,
+  "new_native_propagations": 0,
+  "new_optimizer_calls": 0,
+  "new_spice_queries": 0,
+  "numerical_event_and_mesh_parity": true,
+  "production_target_gates": {
+    "position_m": 1000.0,
+    "velocity_m_s": 0.01
+  },
+  "production_target_passed": true,
+  "python_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+  "python_version": "3.12.14 (main, Sep  3 2026, 03:46:19) [Clang 21.1.8 ]",
+  "qualification_passed": false,
+  "real_archive_reads": 0,
+  "recovered_target": {
+    "phase_hex": "0x1.66423aa5de1e8p-1",
+    "phase_rad": 0.6997240378832972,
+    "position_decimal_m": "0.1310414463725750868680262937624751009657808658728203616210116149518446780459796230941186903632005323",
+    "position_m": 0.1310414463725751,
+    "same_phase_target_state_si": [
+      10002133.911790526,
+      20329979.902064748,
+      -375.69338931363285,
+      0.15521266452681634,
+      3134.4990387188113,
+      0.148347177145312
+    ],
+    "velocity_decimal_m_s": "0.000004839045477917823038782757035656831845150141262462773340198848026731886289430107820443181512047846657",
+    "velocity_m_s": 4.839045477917823e-06
+  },
+  "replays": {
+    "saved_recovered": {
+      "controls": [
+        -0.00035502227750117664,
+        -7.68038395083963e-05,
+        999.7134738078547,
+        0.0001930967348657722,
+        0.0003125484730802532,
+        1001.092153867319
+      ],
+      "epochs_s": [
+        0.0,
+        999.7134738078547,
+        8998.90784613268,
+        10000.0
+      ],
+      "event_and_mesh_passed": true,
+      "mesh_4096_vs_8192_event_errors": [
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 0.0,
+          "position_m": 0.0,
+          "velocity_m_s": 0.0
+        },
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 0.0,
+          "position_m": 9.454759072777567e-09,
+          "velocity_m_s": 2.7284841077187115e-12
+        },
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 0.0,
+          "position_m": 8.162156313689437e-06,
+          "velocity_m_s": 4.883986548520759e-10
+        },
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 0.0,
+          "position_m": 8.356841065975135e-06,
+          "velocity_m_s": 5.129550119036518e-10
+        }
+      ],
+      "saved_or_analytic_vs_8192_event_errors": [
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 0.0,
+          "position_m": 0.0,
+          "velocity_m_s": 0.0
+        },
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 2.2737367544323206e-13,
+          "position_m": 5.217952381598317e-08,
+          "velocity_m_s": 2.955857821061238e-12
+        },
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 2.2737367544323206e-13,
+          "position_m": 6.656497784070296e-06,
+          "velocity_m_s": 8.785718819127842e-10
+        },
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 4.547473508864641e-13,
+          "position_m": 7.148738173393688e-06,
+          "velocity_m_s": 9.040377337171434e-10
+        }
+      ],
+      "states_4096": [
+        [
+          10000000.0,
+          0.0,
+          0.0,
+          0.0,
+          1000.0,
+          0.0,
+          2000.0
+        ],
+        [
+          10000106.063623218,
+          1309548.8322367202,
+          -22.94527125078471,
+          0.22908298951043773,
+          1630.474743495781,
+          -0.04955860227833703,
+          1773.4613249834767
+        ],
+        [
+          10001938.542985706,
+          17551388.75493824,
+          -419.3741636959048,
+          0.22908298951043773,
+          2430.3941807286537,
+          -0.04955860227833703,
+          1773.4613249834767
+        ],
+        [
+          10002133.991409332,
+          20329979.899592847,
+          -375.5893324496511,
+          0.15521492576710777,
+          3134.4990345350593,
+          0.14834807361897207,
+          1546.6102360982545
+        ]
+      ],
+      "states_8192": [
+        [
+          10000000.0,
+          0.0,
+          0.0,
+          0.0,
+          1000.0,
+          0.0,
+          2000.0
+        ],
+        [
+          10000106.063623209,
+          1309548.8322367219,
+          -22.945271250784764,
+          0.2290829895104377,
+          1630.4747434957837,
+          -0.04955860227833714,
+          1773.4613249834767
+        ],
+        [
+          10001938.542978067,
+          17551388.754941117,
+          -419.3741636959636,
+          0.2290829895104377,
+          2430.394180729142,
+          -0.04955860227833714,
+          1773.4613249834767
+        ],
+        [
+          10002133.991401682,
+          20329979.89959621,
+          -375.58933244970683,
+          0.15521492576709764,
+          3134.4990345355723,
+          0.14834807361897012,
+          1546.6102360982545
+        ]
+      ]
+    },
+    "witness": {
+      "controls": [
+        0.0,
+        0.0,
+        1000.0,
+        0.0,
+        0.0,
+        1000.0
+      ],
+      "epochs_s": [
+        0.0,
+        1000.0,
+        9000.0,
+        10000.0
+      ],
+      "event_and_mesh_passed": true,
+      "mesh_4096_vs_8192_event_errors": [
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 0.0,
+          "position_m": 0.0,
+          "velocity_m_s": 0.0
+        },
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 0.0,
+          "position_m": 4.6566128730773926e-09,
+          "velocity_m_s": 8.185452315956354e-12
+        },
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 0.0,
+          "position_m": 2.1979212760925293e-06,
+          "velocity_m_s": 8.185452315956354e-12
+        },
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 0.0,
+          "position_m": 2.0600855350494385e-06,
+          "velocity_m_s": 7.275957614183426e-12
+        }
+      ],
+      "saved_or_analytic_vs_8192_event_errors": [
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 0.0,
+          "position_m": 0.0,
+          "velocity_m_s": 0.0
+        },
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 2.2737367544323206e-13,
+          "position_m": 5.587935447692871e-09,
+          "velocity_m_s": 1.1823431123048067e-11
+        },
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 2.2737367544323206e-13,
+          "position_m": 1.560896635055542e-06,
+          "velocity_m_s": 1.1823431123048067e-11
+        },
+        {
+          "epoch_s": 0.0,
+          "mass_kg": 2.2737367544323206e-13,
+          "position_m": 1.3783574104309082e-06,
+          "velocity_m_s": 2.2737367544323206e-12
+        }
+      ],
+      "states_4096": [
+        [
+          10000000.0,
+          0.0,
+          0.0,
+          0.0,
+          1000.0,
+          0.0,
+          2000.0
+        ],
+        [
+          10000000.0,
+          1310016.0560431816,
+          0.0,
+          0.0,
+          1630.665014558148,
+          0.0,
+          1773.3963971160158
+        ],
+        [
+          10000000.0,
+          17555336.1725077,
+          0.0,
+          0.0,
+          2430.665014558148,
+          0.0,
+          1773.3963971160158
+        ],
+        [
+          10000000.0,
+          20330786.553146284,
+          0.0,
+          0.0,
+          3133.97825563904,
+          0.0,
+          1546.7927942320316
+        ]
+      ],
+      "states_8192": [
+        [
+          10000000.0,
+          0.0,
+          0.0,
+          0.0,
+          1000.0,
+          0.0,
+          2000.0
+        ],
+        [
+          10000000.0,
+          1310016.0560431862,
+          0.0,
+          0.0,
+          1630.6650145581561,
+          0.0,
+          1773.3963971160158
+        ],
+        [
+          10000000.0,
+          17555336.172509898,
+          0.0,
+          0.0,
+          2430.665014558156,
+          0.0,
+          1773.3963971160158
+        ],
+        [
+          10000000.0,
+          20330786.553148344,
+          0.0,
+          0.0,
+          3133.978255639033,
+          0.0,
+          1546.7927942320316
+        ]
+      ]
+    }
+  },
+  "rhs_attempts": 294912,
+  "saved_native_target": {
+    "position_m": 0.13104496716811806,
+    "velocity_m_s": 4.839827020615671e-06
+  },
+  "schema": "ariadna-e29-saved-synthetic-rk4-audit-v1",
+  "source_sha256": {
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/_coupled_benchmark_oracle.py": "0118227170ddfe2c816266a948cc618c6f665d8dfbe74fe8e59315b15a919f45",
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/research_orbit_audit.py": "a669eee58ddf6e2aa3d7a611d36426c8d3a766bb866452ffe3f78063d5415e78",
+    "/private/tmp/ariadna_e29_saved_synthetic_rk4_audit.py": "7babfb816e3c6dbe3081d134e9c6ebd80e4ac000fa249ec87f100c2d2754dec5"
+  },
+  "started_monotonic_s": 18796.139658541,
+  "status": "completed",
+  "strict_artificial_target_gates": {
+    "position_m": 0.1,
+    "velocity_m_s": 1e-05
+  },
+  "strict_artificial_target_passed": false,
+  "synthetic_arc_attempts": 12,
+  "target_scope": "Strict artificial qualification remains separate from production closure; no parameter/gate changes.",
+  "tighter_native_profile_states_available": false,
+  "witness_native_states_available": false
+}

@@ -1,0 +1,90 @@
+{
+  "automation_reactivated": false,
+  "base_revision": "c94e341708835c013cd7d65090cb88a9c779d7db",
+  "date": "2026-12-15",
+  "decision_pending": "18 ordinary solver calls versus stricter artificial benchmark; no automatic budget or method revision",
+  "evidence_sha256": {
+    "0385-byte-guards.txt": "349ceab8b093a2b1c9d20a72303fd3eda76a2285214abb1a618940b280d66a50",
+    "0385-cold-full-volume.json": "52d3099acd01bf449947814357756cc56958ac6f1a27827a21fb8b708c9d1944",
+    "0385-cold-qualification-correction.txt": "de3a4d791a9a594ae8098bf81c4de6e4de2faf4d10e67267ae7e03c538954703",
+    "0385-cold-qualification-failure.txt": "633fe384743b84e4b783ea3d82cf8396b4e10588b6fe06d5df1b27f8596cdf0a",
+    "0385-root-targeted.txt": "1fef529f0929c47f1442ae914e9b86879a7fb6e7f6b36d8fb45412fc35114c0a",
+    "0385-synthetic-diagnostic-failure.txt": "f1064913fe52a126ad0e78f5a0281741597b8e1145b1d0cf2873ee574ffc5d50",
+    "0385-synthetic-diagnostic.json": "85f2563c1d375285754e04c799f444a82a3652679d552d88cfe3cb14d7f10083",
+    "0385-synthetic-rk4-audit.json": "1cf2c2103030c7d7334381ae8e2ece00e715d62549e6186e62e83d6fa9f22bf6",
+    "0385-synthetic-rk4-finalization.json": "53275c5a853c581fd357f62db46eab0fc8b373ecd3e953cf8586807eafedb96c"
+  },
+  "independent_saved_artifact_audit": "0385-synthetic-rk4-audit.json",
+  "initial_attempts_without_full_diagnostics": [
+    {
+      "production_callback_position_m": 487.4126956610854,
+      "raw_diagnostics_available": false
+    },
+    {
+      "raw_diagnostics_available": false,
+      "synthetic_filtered_callback_position_m": 0.13104496716811806
+    }
+  ],
+  "instrumented_attempt": "0385-synthetic-diagnostic.json",
+  "mandatory_full_portable_live_suite": "not run; qualification blocked before completion",
+  "objective_limit_changed": false,
+  "original_f0_and_m3_3_9_closed": false,
+  "qualification_complete": false,
+  "retained_inputs_or_native_experiment_started": false,
+  "runtime_source_status": "uncommitted implementation; excluded from evidence-only commit",
+  "schema": "ariadna-e29-incomplete-qualification-v1",
+  "scientific_gates_changed": false,
+  "strict_synthetic_target": {
+    "independent_position_m": 0.1310414463725751,
+    "independent_velocity_m_s": 4.839045477917823e-06,
+    "optimizer_message": "The maximum number of function evaluations is exceeded.",
+    "optimizer_nfev": 18,
+    "optimizer_njev": 4,
+    "optimizer_status": 0,
+    "position_gate_m": 0.1,
+    "position_passed": false,
+    "producer_position_m": 0.13104496716811806,
+    "producer_velocity_m_s": 4.839827020615671e-06,
+    "velocity_gate_m_s": 1e-05,
+    "velocity_passed": true
+  },
+  "targeted_checks": {
+    "cold_corrections_and_legacy_regressions_before_final_byte_patch": {
+      "passed": 108,
+      "raw_log": "0385-cold-qualification-correction.txt",
+      "seconds": 147.33
+    },
+    "cold_new_cases_before_final_byte_patch": {
+      "passed_unique_cases": 34,
+      "prior_raw_failure": "0385-cold-qualification-failure.txt"
+    },
+    "final_byte_guards": {
+      "passed": 7,
+      "raw_log": "0385-byte-guards.txt",
+      "seconds": 0.08
+    },
+    "independent_audit": {
+      "passed_unique_cases": 42,
+      "report_source": "independent implementation worker; raw logs unavailable"
+    },
+    "root_and_goal": {
+      "passed": 58,
+      "raw_log": "0385-root-targeted.txt",
+      "seconds": 100.62
+    }
+  },
+  "timezone": "Europe/Samara",
+  "working_source_sha256": {
+    "src/space_nav/research_native_closure_cli.py": "1eebdeeccbf8139256d06c3d74aa4fe17b0ce343a1ea515fa1eb49343f253eba",
+    "src/space_nav/research_orbit_audit.py": "a669eee58ddf6e2aa3d7a611d36426c8d3a766bb866452ffe3f78063d5415e78",
+    "src/space_nav/research_orbit_cli.py": "65bff0315d2930afae8ad0b86f29250d091699fa39eec6c65765d1627d7a8902",
+    "src/space_nav/research_orbit_closure.py": "4ff87ab187fd3022cd512d4afa64736bd987a256fe6b7a94130bfe71af02300a",
+    "src/space_nav/research_orbit_goal.py": "38483253ade71b84ed28e2cfe2ba7bbc47a2bec5a06bea925d3f516dc6a2b226",
+    "tests/_e29_archives.py": "bf59b59d6d2a7e4889574d9a589a7033c513f0d281e17bff8c7335a26c01fd03",
+    "tests/test_research_orbit_audit.py": "8c7e90bf90a837c49a02fc4c042983666691a1ff55cc99b8a1772a2278db75ed",
+    "tests/test_research_orbit_benchmark.py": "5e58693985bb7fa2a86f00606f1a8fedb4fb410c58e7daa5e22968b06090cf89",
+    "tests/test_research_orbit_cli.py": "55bbcdc7ca3c4afed448ec965d6c650b9770f489f79b0c72a43e0729c7e18dad",
+    "tests/test_research_orbit_closure.py": "97caf7bbf5038520591907ba63eafb45e14d42dd1e3cb49054a76aa7ffe6d881",
+    "tests/test_research_orbit_goal.py": "c973539f55566f6a9b5997d60198636c24456cd8aa8f4916babf5af08073dc69"
+  }
+}

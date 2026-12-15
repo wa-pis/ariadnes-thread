@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-14. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-15. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -18,13 +18,15 @@ Qualified correction aa8c753 has 176 targeted/9195 portable/413 live/Ruff,
 frozen full and strict checks PASS; prior failures remain retained.
 
 [ADR0383](../docs/adr/0383-allow-arrival-on-the-specified-mars-orbit.md) selects
-free arrival phase on the same orbit. [ADR0384](../docs/adr/0384-design-one-free-arrival-phase-campaign.md)
-now fixes its first method: bounded 4096-phase initializer, one hybrid 7-variable
-TRF, independent qualification/audit and saved-only E30 interpretation. Next:
-implement/qualify the complete maintained cold path; only then one separately
-instructed 239-evaluation/717-arc/1500 s trial. No new calculation in this design.
-Original F0, physics and 1000 m/0.01 m/s gates remain fixed. Automation stays PAUSED;
-the old six-hour grant is not renewed. No closure or success forecast is claimed.
+free arrival phase; [ADR0384](../docs/adr/0384-design-one-free-arrival-phase-campaign.md)
+fixes the first method. [ADR0385](../docs/adr/0385-record-incomplete-orbit-targeting-qualification.md)
+records the working-tree prototype and incomplete E29.4 qualification: targeted
+math/audit/cold full-volume checks pass, but the known-feasible artificial
+position miss0.131044967 m exceeds0.1 m after18 calls. Independent saved-control
+RK4 confirms the failure. No gate or budget has changed; next decision is pending.
+Runtime implementation remains uncommitted, full portable/live and final cold
+regressions pending; retained E29.5 has not started. Automation stays PAUSED.
+Original F0 and M3/task3.9 remain open. No real-mission closure claim follows.
 
 ## Conditional research direction — not an automatic experiment queue
 
