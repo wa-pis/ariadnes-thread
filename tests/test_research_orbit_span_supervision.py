@@ -64,12 +64,12 @@ def _protocol(
             assert deadline_provider() == deadline_s
             advanced_s[0] = elapsed_s
             schema = 'ariadna-e29-span-result-v1'
-            raw = {'schema': 'ariadna-e29-native-result-v1' if wrong_schema == 'result' else schema,
+            raw = {'schema': 'ariadna-e29-native-result-v1' if wrong_schema == 'result' else schema, 'method': _SPAN,
                    'status': 'completed', 'first_error': None, 'qualification_only': True}
         else:
             assert deadline_provider is None
             schema = 'ariadna-e29-span-audit-v1'
-            raw = {'schema': 'ariadna-e29-audit-v1' if wrong_schema == 'audit' else schema,
+            raw = {'schema': 'ariadna-e29-audit-v1' if wrong_schema == 'audit' else schema, 'method': _SPAN,
                    'passed': True, 'qualification_only': True}
         orbit._write_evidence(output / orbit.FILES[phase], raw)
         orbit._write_evidence(output / (phase + '-claim.json'), {

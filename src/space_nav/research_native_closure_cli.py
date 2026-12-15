@@ -41,7 +41,8 @@ _ERRORS = (ValueError, TypeError, KeyError, ArithmeticError, OSError, ImportErro
 
 def _orbit_caps(method: str) -> dict[str, float]:
     """Return only a declared fixed orbit-method envelope, never a caller expansion."""
-    if method in ('native-trf-lsmr-free-mars-phase-v1', 'native-trf-lsmr-locality-span-v1'):
+    if method in ('native-trf-lsmr-free-mars-phase-v1', 'native-trf-lsmr-locality-span-v1',
+                  'native-trf-lsmr-epoch-span-v1'):
         return {'orbit-native': 1320., 'orbit-audit': 60., 'total': 1500.}
     if method == 'native-fixed-center-secant-locality-v1':
         return {'orbit-native': 7200., 'orbit-audit': 60., 'total': 7500.}
@@ -634,6 +635,15 @@ def _run_episode(request_path: Path, output: Path, start: float,
                 logs = orbit_entry._Logs(output) if orbit else cli._Logs()
                 observed['process'] = cli._watch_worker(command, stdout, stderr, phase_deadline, logs, **watch_options)
                 cli._check(phase_deadline)
+                if orbit and phase == 'orbit-native' and observed['process']['exit_code'] != 0:
+                    refusal = orbit_entry._preflight_failure(request_path, request, pin, output, phase_start,
+                                                            phase_deadline, observed['process'])
+                    observed.update(finished_s=time.monotonic(),
+                                    completion_sha256=cli._digest(output/f'{phase}-completion.json'),
+                                    report_sha256=cli._digest(output/files[phase]))
+                    write(output/f'{phase}-parent.json', observed)
+                    first_error = refusal
+                    raise ValueError('authenticated native preflight refusal retained')
                 _require(type(observed['process']['exit_code']) is int and observed['process']['exit_code'] == 0,
                          phase + ' child failure')
                 receipt = cli._read(output/f'{phase}-completion.json')
@@ -668,8 +678,10 @@ def _run_episode(request_path: Path, output: Path, start: float,
             locality = request['method'] == 'native-fixed-center-secant-locality-v1'
             result_schema = 'ariadna-e29-locality-result-v1' if locality else 'ariadna-e29-native-result-v1'
             audit_schema = 'ariadna-e29-locality-audit-v1' if locality else 'ariadna-e29-audit-v1'
-            if request['method'] == 'native-trf-lsmr-locality-span-v1':
+            if request['method'] in ('native-trf-lsmr-locality-span-v1', 'native-trf-lsmr-epoch-span-v1'):
                 result_schema, audit_schema = 'ariadna-e29-span-result-v1', 'ariadna-e29-span-audit-v1'
+                _require(raw['method'] == checked['method'] == request['method'],
+                         'E29 span method join')
             _require(checked['schema'] == audit_schema and checked['passed'] is True,
                      'E29 independent complete evidence audit required')
             _require(raw['schema'] == result_schema
@@ -693,7 +705,7 @@ def _run_episode(request_path: Path, output: Path, start: float,
                      raw.get('first_error') or 'partial native attempt retained without retry')
         cli._check(deadline)
     except _ERRORS as exc:
-        first_error = f'{type(exc).__name__}: {exc}'
+        first_error = first_error or f'{type(exc).__name__}: {exc}'
     result = {'schema': schema+'-episode-v1', 'status': 'passed-evidence-only' if first_error is None else 'failed',
               'passed': first_error is None, 'first_error': first_error, 'request_sha256': pin,
               'phases': phases, 'start_s': start, 'finished_s': time.monotonic(), 'deadline_s': deadline,

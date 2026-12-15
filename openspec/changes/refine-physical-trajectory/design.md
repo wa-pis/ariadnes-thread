@@ -10,7 +10,9 @@ operations; independent saved scalar832 checks pass. Preserve truthful declared
 profiles, original errors and raw zero-row refusals through authenticated failed
 receipts; skip audit/factory after refusal. Static retained preflight precedes
 costly full qualification and a separately identified fit under existing authority.
-Implementation/qualification/actual fitting under this variant not yet completed.
+Implementation qualification now PASS in ADR0396:34producer/54checker/
+43cold-supervision and265legacy groups; 9853portable/413live/Ruff/strict
+and frozen full. Actual epoch-span fitting not yet executed.
 
 ## Current numerical policy — ADR0394
 

@@ -31,6 +31,8 @@ from . import research_sensitivity_cli as cli
 METHOD = 'native-trf-lsmr-free-mars-phase-v1'
 LOCALITY_METHOD = 'native-fixed-center-secant-locality-v1'
 SPAN_METHOD = 'native-trf-lsmr-locality-span-v1'
+EPOCH_SPAN_METHOD = 'native-trf-lsmr-epoch-span-v1'
+SPAN_METHODS = (SPAN_METHOD, EPOCH_SPAN_METHOD)
 LOCALITY_PINS = {
     'capsule_sha256': 'e5f13f772f61c3a426bcc086b7dec3cd421580d112ba14b06301eba5f96b8d66',
     'result_sha256': '31c46068496e61a96fcd761232c47188d43b721bea90456c9523c9b900a1ad95',
@@ -95,11 +97,11 @@ def _request(path: Path, *, verify_sources: bool = True) -> dict[str, Any]:
     fields = {'schema', 'method', 'data_profile', 'capsules', 'references', 'native_factory',
               'source_sha256', 'scipy_source_sha256', 'output', 'start_s', 'deadline_s'}
     _require(fields <= set(value) <= fields | {'restart', 'locality_evidence'}
-             and value['schema'] == 'ariadna-e29-request-v1' and value['method'] in (METHOD, LOCALITY_METHOD, SPAN_METHOD),
+             and value['schema'] == 'ariadna-e29-request-v1' and value['method'] in (METHOD, LOCALITY_METHOD, *SPAN_METHODS),
              'fixed request schema/method')
-    if value['method'] in (LOCALITY_METHOD, SPAN_METHOD):
+    if value['method'] in (LOCALITY_METHOD, *SPAN_METHODS):
         _require('restart' in value, 'locality/span requires an authenticated fixed source')
-    if value['method'] == SPAN_METHOD:
+    if value['method'] in SPAN_METHODS:
         _require('locality_evidence' in value, 'span requires authenticated empirical evidence')
         _identity(value['locality_evidence'], 'locality evidence')
         if value['data_profile'] == 'retained':
@@ -410,7 +412,7 @@ def _restart_seed(request: dict[str, Any], base: dict[str, Any], deadline_s: flo
                   'restart_audit_sha256': sha256(members['saved-audit/audit.json']).hexdigest(),
                   'restart_seed_row_sha256': sha256(cli._bytes(seed)).hexdigest(),
                   'restart_seed_row_id': repeat_id, 'restart_process_passed': process_passed}
-    if request['method'] in (LOCALITY_METHOD, SPAN_METHOD):
+    if request['method'] in (LOCALITY_METHOD, *SPAN_METHODS):
         proof['restart_phase_hex'] = raw['observations'][repeat_id]['phase_hex']
         from .research_orbit_closure import locality_source
         locality_source({'provenance': {**base['provenance'], **proof}, 'seed': seed,
@@ -509,10 +511,11 @@ def load_bundle(request_path: Path, *, audit_deadline_s: float | None = None) ->
     if request['method'] == LOCALITY_METHOD:
         result.update(schema='ariadna-e29-locality-input-v1', method=LOCALITY_METHOD,
                       phase_hex=result['provenance']['restart_phase_hex'])
-    elif request['method'] == SPAN_METHOD:
+    elif request['method'] in SPAN_METHODS:
         from .research_orbit_closure import span_policy, span_source
         result['provenance']['locality_basis'] = _locality_basis(request, result, admission_deadline)
-        result.update(schema='ariadna-e29-span-input-v1', method=SPAN_METHOD, numerical_policy=span_policy())
+        result.update(schema='ariadna-e29-span-input-v1', method=request['method'],
+                      numerical_policy=span_policy(method=request['method']))
         span_source(result)
     _sources(request)
     cli._check(admission_deadline)
@@ -747,6 +750,8 @@ def run_phase(phase: str, request_path: Path, output: Path) -> dict[str, Any]:
                      and claim['output'] == request['output'], 'episode identity')
         _write_evidence(output/(phase+'-claim.json'), {'schema': 'ariadna-e29-claim-v1', 'phase': phase,
                    'request_sha256': pin, 'start_s': start, 'deadline_s': deadline})
+        preflight_error: str | None = None
+        published_report: str | None = None
         try:
             if phase == 'orbit-audit':
                 _previous(request, pin, output, start)
@@ -809,24 +814,38 @@ def run_phase(phase: str, request_path: Path, output: Path) -> dict[str, Any]:
                 from .research_orbit_audit import audit, audit_locality
                 check = audit_locality if request['method'] == LOCALITY_METHOD else audit
                 result = check(bundle, cli._read(output/FILES['orbit-native']), deadline_s=deadline)
+            if phase == 'orbit-native' and result.get('status') == 'preflight-refused':
+                # Refusal evidence precedes administrative checks. It is never
+                # promoted to successful/auditable trajectory evidence.
+                _write_evidence(output/FILES[phase], result)
+                published_report = cli._digest(output/FILES[phase])
+                _require(type(result.get('first_error')) is str and bool(result['first_error']),
+                         'preflight refusal first error')
+                preflight_error = result['first_error']
             entry._same(result['qualification_only'], qualification, 'result data profile')
-            _write_evidence(output/FILES[phase], result)
+            if published_report is None:
+                _write_evidence(output/FILES[phase], result)
+                published_report = cli._digest(output/FILES[phase])
             _data_budget(output)
             _sources(request)
             entry._same(cli._digest(request_path), pin, 'phase request pin')
             entry._same(cli._read(output/FILES[phase]), result, 'phase result readback')
             cli._check(deadline)
-            completion = {'schema': 'ariadna-e29-phase-v1', 'phase': phase, 'passed': True, 'first_error': None,
-                          'request_sha256': pin, 'report_sha256': cli._digest(output/FILES[phase]),
+            completion = {'schema': 'ariadna-e29-phase-v1', 'phase': phase,
+                          'passed': preflight_error is None, 'first_error': preflight_error,
+                          'request_sha256': pin, 'report_sha256': published_report,
                           'start_s': start, 'finished_s': time.monotonic(), 'deadline_s': deadline,
                           'episode_deadline_s': request['deadline_s'], 'source_sha256': request['source_sha256'],
                           'qualification_only': qualification}
         except entry._ERRORS as exc:
             completion = {'schema': 'ariadna-e29-phase-v1', 'phase': phase, 'passed': False,
-                          'first_error': f'{type(exc).__name__}: {exc}', 'request_sha256': pin, 'report_sha256': None,
+                          'first_error': preflight_error or f'{type(exc).__name__}: {exc}',
+                          'request_sha256': pin, 'report_sha256': published_report,
                           'start_s': start, 'finished_s': time.monotonic(), 'deadline_s': deadline,
                           'episode_deadline_s': request['deadline_s'], 'source_sha256': request['source_sha256'],
                           'qualification_only': qualification}
+            if preflight_error is not None:
+                completion['administrative_error'] = f'{type(exc).__name__}: {exc}'
         _write_evidence(output/(phase+'-completion.json'), completion)
         try:
             _sources(request)
@@ -838,6 +857,65 @@ def run_phase(phase: str, request_path: Path, output: Path) -> dict[str, Any]:
                                                   'finished_s': time.monotonic()})
             raise
         return completion
+
+
+
+def _preflight_failure(request_path: Path, request: dict[str, Any], pin: str, output: Path,
+                       phase_start_s: float, phase_deadline_s: float,
+                       process: dict[str, Any]) -> str:
+    """Authenticate a failed native refusal; this can never admit trajectory success."""
+    _require(type(process.get('exit_code')) is int and process['exit_code'] == 2,
+             'handled preflight child exit')
+    phase = 'orbit-native'
+    receipt_path, report_path = output/(phase+'-completion.json'), output/FILES[phase]
+    for path, cap in ((receipt_path, META_BYTES), (report_path, EXTRA_BYTES)):
+        _require(path.is_file() and not path.is_symlink() and path.stat().st_size <= cap,
+                 'bounded preflight refusal evidence')
+    receipt, raw = cli._read(receipt_path), cli._read(report_path)
+    fields = {'schema', 'phase', 'passed', 'first_error', 'request_sha256', 'report_sha256',
+              'start_s', 'finished_s', 'deadline_s', 'episode_deadline_s', 'source_sha256', 'qualification_only'}
+    _require(set(receipt) == fields and receipt['schema'] == 'ariadna-e29-phase-v1'
+             and receipt['phase'] == phase and receipt['passed'] is False
+             and type(receipt['first_error']) is str and bool(receipt['first_error']),
+             'failed preflight receipt schema/classification')
+    began, finished, cap = [sensitivity.number(receipt[key], key)
+                            for key in ('start_s', 'finished_s', 'deadline_s')]
+    preparation = min(entry._deadline(request['start_s'], 120.), request['deadline_s'])
+    _require(phase_start_s <= began <= finished < min(preparation, phase_deadline_s)
+             and finished < cap <= request['deadline_s']
+             and cap-began <= entry._orbit_caps(request['method'])[phase]
+             and receipt['episode_deadline_s'] == request['deadline_s']
+             and not any((output/name).exists() for name in (ADMISSION, phase+'-veto.json', 'episode-veto.json')),
+             'on-time pre-factory failed receipt')
+    entry._same(receipt['request_sha256'], pin, 'failed preflight request pin')
+    entry._same(receipt['source_sha256'], request['source_sha256'], 'failed preflight source pins')
+    qualification = request['data_profile'] == 'synthetic-qualification'
+    entry._same(receipt['qualification_only'], qualification, 'failed receipt data profile')
+    entry._same(receipt['report_sha256'], cli._digest(report_path), 'failed preflight report hash')
+    entry._same(cli._read(output/(phase+'-claim.json')), {'schema': 'ariadna-e29-claim-v1',
+                'phase': phase, 'request_sha256': pin, 'start_s': began, 'deadline_s': cap},
+                'failed preflight claim join')
+    entry._same(cli._read(output/(phase+'.stdout.log')), receipt, 'failed preflight actual stdout')
+    _require((output/(phase+'.stderr.log')).read_bytes() == b'', 'handled preflight stderr')
+    schema = ('ariadna-e29-locality-result-v1' if request['method'] == LOCALITY_METHOD else
+              'ariadna-e29-span-result-v1' if request['method'] in SPAN_METHODS else
+              'ariadna-e29-native-result-v1')
+    _require(raw['schema'] == schema and raw['method'] == request['method']
+             and raw['status'] == 'preflight-refused' and raw['first_error'] == receipt['first_error']
+             and raw['qualification_only'] is qualification and raw['rows'] == []
+             and raw.get('initializer', {}) == {} and raw.get('optimizer') is None
+             and all(type(raw.get(key, 0)) is int and raw.get(key, 0) == 0 for key in
+                     ('solver_calls', 'initializer_calls', 'objective_requests', 'native_evaluations',
+                      'control_attempts', 'attempted_arcs', 'completed_arcs'))
+             and all(raw.get(key) is False for key in
+                     ('scientific_acceptance', 'model_adopted', 'continuous_safety_verified')),
+             'zero-science preflight refusal report')
+    bundle = load_bundle(request_path)
+    entry._same(raw['bundle_sha256'], sha256(cli._bytes(bundle)).hexdigest(), 'failed preflight admitted bundle')
+    _sources(request)
+    entry._same(cli._digest(request_path), pin, 'failed preflight request readback')
+    cli._check(preparation)
+    return raw['first_error']
 
 
 def run_episode(request_path: Path, output: Path, *, limits: dict[str, float] | None = None) -> dict[str, Any]:

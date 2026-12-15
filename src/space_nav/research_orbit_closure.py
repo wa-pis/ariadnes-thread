@@ -23,6 +23,8 @@ from . import research_sensitivity as sensitivity
 
 METHOD = orbit.METHOD
 SPAN_METHOD = 'native-trf-lsmr-locality-span-v1'
+EPOCH_SPAN_METHOD = 'native-trf-lsmr-epoch-span-v1'
+SPAN_METHODS = (SPAN_METHOD, EPOCH_SPAN_METHOD)
 SPAN_FACTORS = (1/64, 1/16, 1/256, 1., 1., 1/256)
 SPAN_EMPIRICAL = {
     'capsule_sha256': 'e5f13f772f61c3a426bcc086b7dec3cd421580d112ba14b06301eba5f96b8d66',
@@ -37,16 +39,20 @@ _ERRORS = native._ERRORS
 MAX_BYTES = 16 * 1024 * 1024
 
 
-def span_policy() -> dict[str, Any]:
-    """The fixed ADR0394 empirical policy; no mutable solver/input defaults."""
-    return {'schema': 'ariadna-e29-anisotropic-policy-v1',
-            'factors_hex': [float(value).hex() for value in SPAN_FACTORS],
-            'ftol_hex': (1e-12).hex(), 'xtol_hex': (1e-12).hex()}
+def span_policy(method: str = SPAN_METHOD) -> dict[str, Any]:
+    """Return the declared fixed numerical policy without changing physical inputs."""
+    _require(method in SPAN_METHODS, 'known measured-span method')
+    record = {'schema': 'ariadna-e29-anisotropic-policy-v1',
+              'factors_hex': [float(value).hex() for value in SPAN_FACTORS],
+              'ftol_hex': (1e-12).hex(), 'xtol_hex': (1e-12).hex()}
+    if method == EPOCH_SPAN_METHOD:
+        record.update(schema='ariadna-e29-epoch-span-policy-v1', epoch_guard_ulps_hex=(1.).hex())
+    return record
 
 
 def span_source(bundle: dict[str, Any]) -> None:
     """Bind the empirical ladder to the genuine restart without adopting a probe."""
-    ledger._same(bundle['numerical_policy'], span_policy(), 'fixed anisotropic policy')
+    ledger._same(bundle['numerical_policy'], span_policy(bundle['method']), 'fixed anisotropic policy')
     proof = bundle['provenance']
     basis = proof['locality_basis']
     _require(type(basis) is dict and set(basis) == {
@@ -94,12 +100,40 @@ def _words(value: Any, length: int = 7) -> list[float]:
     return numbers
 
 
+def _epoch_lower(inputs: dict[str, Any], h: list[float], lower: list[float], upper: list[float]) -> float:
+    """Conservative full-ULP numerical floor; actual rounded guards remain decisive."""
+    candidate = inputs['context'].get('candidate')
+    _require(type(candidate) is dict, 'explicit epoch candidate')
+    departure = sensitivity.number(candidate['departure_epoch_tdb_s'], 'departure TDB epoch')
+    arrival = sensitivity.number(candidate['arrival_epoch_tdb_s'], 'arrival TDB epoch')
+    _require(departure < arrival, 'ordered explicit TDB epochs')
+    seconds = Fraction(sensitivity.number(math.nextafter(max(math.ulp(departure), math.ulp(arrival)), math.inf),
+                                          'full-ULP epoch margin'))
+    split_lower = float(Fraction(lower[5])-Fraction(h[5]))
+    split_upper = float(Fraction(upper[5])+Fraction(h[5]))
+    probe_fraction = min(Fraction(split_lower), 1-Fraction(split_upper))
+    center_fraction = min(Fraction(lower[5]), 1-Fraction(upper[5]))
+    _require(probe_fraction > 0 and center_fraction > 0, 'positive epoch split fractions')
+    maximum = Fraction(inputs['maximum_burn_s'])
+    floor = max(Fraction(lower[2]), seconds/(maximum*probe_fraction),
+                seconds/(maximum*center_fraction)+Fraction(h[2]))
+    return sensitivity.number(math.nextafter(exact._float(floor), math.inf), 'finite epoch floor')
+
+
+def _identity(state: dict[str, Any], bundle: dict[str, Any]) -> None:
+    """Retain an honest declared profile and canonical identity before domain checks."""
+    _require(type(bundle) is dict and type(bundle.get('provenance')) is dict, 'declared provenance')
+    profile = bundle['provenance'].get('data_profile')
+    _require(profile in ('retained', 'synthetic-qualification'), 'data profile')
+    state.update(bundle_sha256=ledger._pin(bundle), qualification_only=profile == 'synthetic-qualification')
+
+
 def _validate(bundle: dict[str, Any]) -> tuple[orbit.OrbitGoal, list[float], list[float], list[float], list[float]]:
-    span = type(bundle) is dict and bundle.get('method') == SPAN_METHOD
+    span = type(bundle) is dict and bundle.get('method') in SPAN_METHODS
     fields = {"schema", "method", "inputs", "seed", "provenance", "goal"}
     _require(type(bundle) is dict and set(bundle) == fields | ({'numerical_policy'} if span else set())
              and bundle["schema"] == ('ariadna-e29-span-input-v1' if span else 'ariadna-e29-input-v1')
-             and bundle["method"] == (SPAN_METHOD if span else METHOD), "input schema/method")
+             and bundle["method"] in (SPAN_METHODS if span else (METHOD,)), "input schema/method")
     goal = orbit.from_record(bundle["goal"])
     _require(bundle["provenance"].get("data_profile") in ("retained", "synthetic-qualification"), "data profile")
     if span:
@@ -122,9 +156,20 @@ def _validate(bundle: dict[str, Any]) -> tuple[orbit.OrbitGoal, list[float], lis
                  for lo, step in zip(sensitivity.LOWER, h)]
         upper = [math.nextafter(exact._float(Fraction(hi)-Fraction(step)), -math.inf)
                  for hi, step in zip(sensitivity.UPPER, h)]
+        epoch_span = bundle['method'] == EPOCH_SPAN_METHOD
+        if epoch_span:
+            lower[2] = _epoch_lower(inputs, h, lower, upper)
         _require(all(lo < value < hi for lo, value, hi in zip(lower, x, upper)), 'seed strictly within new inset chart')
         for corner in itertools.product(*zip(lower, upper)):
             chart._physical(list(corner), inputs)
+            if epoch_span:
+                for axis in range(6):
+                    for sign in (1, -1):
+                        point = list(corner)
+                        point[axis] = float(Fraction(point[axis])+sign*Fraction(h[axis]))
+                        _require(sign*(Fraction(point[axis])-Fraction(corner[axis])) > 0,
+                                 'noncollapsed epoch-domain probe')
+                        chart._physical(point, inputs)
     else:
         old = {"schema": "ariadna-e26-input-v1", "method": native.CONTINUATION_METHOD,
                **{key: bundle[key] for key in ("inputs", "seed", "provenance")}}
@@ -331,7 +376,7 @@ class _OrbitRun(native._Run):
             for axis in range(6):
                 plus, minus = [self.state["observations"][i] for i in batch["probe_ids"][2*axis:2*axis+2]]
                 span = Fraction(plus["parameters"][axis])-Fraction(minus["parameters"][axis])
-                if self.state['method'] == SPAN_METHOD:
+                if self.state['method'] in SPAN_METHODS:
                     p, m = [self.state['rows'][item['source_row_id']]['final_state_si'] for item in (plus, minus)]
                     columns.append([float((Fraction(a)-Fraction(b))/(span*Fraction(scale)))
                                     for a, b, scale in zip(p, m, sensitivity.SCALES)])
@@ -421,9 +466,9 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
     started = entered
     if type(bundle) is dict and type(bundle.get("provenance")) is dict:
         started = sensitivity.number(bundle["provenance"].get("campaign_start_s", entered), "original campaign start")
-    span_mode = type(bundle) is dict and bundle.get('method') == SPAN_METHOD
+    span_mode = type(bundle) is dict and bundle.get('method') in SPAN_METHODS
     state: dict[str, Any] = {"schema": "ariadna-e29-span-result-v1" if span_mode else "ariadna-e29-native-result-v1",
-        "method": SPAN_METHOD if span_mode else METHOD,
+        "method": bundle["method"] if span_mode else METHOD,
         "status": "preflight-refused", "first_error": None, "bundle_sha256": None, "context": None,
         "provenance": None, "goal": None, "qualification_only": True,
         "seed_parameters_hex": None, "seed_controls_hex": None, "h_hex": None, "bounds": None,
@@ -450,6 +495,7 @@ def solve(bundle: dict[str, Any], *, factory: Callable[..., Any] | None = None, 
         state['solver_settings'].update(ftol=1e-12, xtol=1e-12)
     run: _OrbitRun | None = None
     try:
+        _identity(state, bundle)
         _require(0 <= started <= entered, "ordered original campaign clock")
         deadline = min(sensitivity.number(deadline_s, "native deadline"), native._deadline(started, 1320.))
         prep_cap = native._deadline(started, 120.)
@@ -794,6 +840,7 @@ def collect_locality(bundle: dict[str, Any], *, factory: Callable[..., Any] | No
         'deadline_s': None, 'preparation_deadline_s': None, 'collection_deadline_s': None}
     run: _LocalityRun | None = None
     try:
+        _identity(state, bundle)
         _require(0 <= started <= entered, 'ordered locality original clock')
         deadline = min(sensitivity.number(deadline_s, 'locality native deadline'), native._deadline(started, 7200.))
         state.update(deadline_s=deadline, preparation_deadline_s=min(deadline, native._deadline(started, 120.),

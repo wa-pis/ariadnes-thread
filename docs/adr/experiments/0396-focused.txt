@@ -1,0 +1,27 @@
+=== producer-focused.log ===
+..................................                                       [100%]
+34 passed in 46.60s
+
+=== checker-focused.log ===
+......................................................                   [100%]
+54 passed in 69.69s (0:01:09)
+
+=== cli-focused.log ===
+...........................................                              [100%]
+43 passed in 359.94s (0:05:59)
+
+=== legacy-focused.log ===
+........................................................................ [ 27%]
+........................................................................ [ 54%]
+........................................................................ [ 81%]
+.................................................                        [100%]
+265 passed in 325.88s (0:05:25)
+
+=== final-source-checks.log ===
+['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff', 'check', '--no-cache', 'src', 'tests']
+All checks passed!
+['/opt/homebrew/bin/openspec', 'validate', 'refine-physical-trajectory', '--strict']
+Change 'refine-physical-trajectory' is valid
+['git', 'diff', '--check']
+exit_codes=[0, 0, 0]
+

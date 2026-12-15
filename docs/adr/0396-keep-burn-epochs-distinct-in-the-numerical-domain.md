@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted within renewed fixed-problem compute authority
-Implementation / verification: not started; independent saved-scalar design review PASS
+Implementation / verification: artificial, authenticated retained-static and mandatory full qualification PASS; actual epoch-span fit not yet executed
 Scope / milestone: M3; numerical-domain and truthful failure-reporting repair
 Base revision: `ec60517164e6dbe4a1ce5d8cdabdaf8f230ed9be`, qualified runtime unchanged at this design stage
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e29--choose-the-arrival-boundary-before-more-native-targeting), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
@@ -105,5 +105,51 @@ and [its frozen manifest](experiments/0396-epoch-domain-design-review-manifest.j
 use saved scalars only; [closed design evidence](experiments/0396-epoch-domain-design-evidence.zip)
 also preserves the independent scalar oracle. ADR0395 retains the actual first refusal and the distinct
 earlier half-ULP proposal. Design/source/factual/link/diff/strict checks accompany
-this commit. No implementation, new SPICE/integration/optimizer or actual fit has
-occurred under the new method. Full runtime tests are not repeated for design.
+this commit. At the design stage no implementation, new SPICE/integration/optimizer or actual
+fit had occurred. The implementation qualification below supersedes that status;
+it does not establish a real trajectory solution.
+
+
+## Implementation qualification
+
+Measured base revision: `fdcbc03a6de76065ed603578b8f3e0d68631170f` with nine changed runtime/
+test files bound by [qualification](experiments/0396-qualification.json).
+The maintained producer/separate checker/cold entry/supervisor implement the new
+explicit method and preserve legacy successful arithmetic and scientific gates.
+The failed-receipt repair authenticates the original first error/profile/request;
+it leaves an early refusal failed and never dispatches an ordinary trajectory audit.
+Original44 physical source files,15 resources/four Conda records, physical inputs/
+bounds/h/profiles, environment, goal and moon_to_mars.py remain unchanged.
+
+Focused groups:34 producer,54 independent checker and43 CLI/supervision PASS;
+a separate265-case legacy group PASS. These are group counts, not a claim that
+all396 executions are distinct cases. The checker preserves its first three Ruff
+style errors and the corrected green result; no focused pytest failure occurred.
+Independent exact/Decimal oracles cover actual rounded domain checks, unequal/
+negative/power-of-two epochs, malformed domains and tampered failed receipts.
+The actual pinned SciPy manufactured near-bound root and full239-evaluation/
+717-arc cold success/partial/deadline routes pass. Synthetic root success is not
+proof of real mission feasibility.
+
+Before the costly full suite, authenticated saved-retained static admission and
+all832 corner/probe physical guards PASS in1.551285209s. Numerical lower2 is
+`0x1.2e235cf548a4fp-16`; genuine0391 repeat125 stays strictly inside. This record
+uses the same65 runtime hashes as the frozen full checkout, no SPICE/factory/
+initializer/propagation/optimizer, and does not repeat the refused0395 episode.
+The archive includes the exact request, scalar evidence and source/provenance joins.
+
+Required full result: 9853 portable / 42 existing archive skips / 413 live,
+Ruff / strict OpenSpec / diff PASS. Checkout frozen across2212 files for
+2246.986095s. Live qualification exercises existing SPICE/TudatPy parity tests;
+no retained epoch-span search is represented as a test result.
+
+Evidence: [qualification and pins](experiments/0396-qualification.json),
+[full log](experiments/0396-full.txt), [focused logs](experiments/0396-focused.txt),
+[closed qualification archive](experiments/0396-epoch-span-qualification-evidence.zip).
+Archive SHA256 `4f4f21193bf93cffb2ae843048dc841f1bade4513ec1da7c5974c09fb8b87f89`;
+32833834bytes/3356members. The earlier real
+preflight refusal remains immutable in ADR0395. CRC/inventories/source/input/
+resource/link/diff/strict checks accompany publication. Next qualified push,
+fresh input/resource/process/static admission, then one new fit and saved-only
+audit under the existing compute authority. Actual closure and numerical profile
+agreement remain unverified; M3/task3.9, physical accuracy and safety stay open.

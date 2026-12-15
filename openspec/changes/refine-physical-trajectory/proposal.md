@@ -4,18 +4,18 @@ The selected free-arrival-phase goal and original physical inputs/vehicle/epochs
 forces/gates remain fixed; original fixed-point F0 stays separate. ADR0388 permits
 continued local work without global compute cap; automation stays PAUSED.
 [ADR0395](../../../docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md)
-preserves the first ADR0394 actual entry: static epoch-domain refusal before any
-factory/SPICE/integration/initializer/optimizer, with later reporting mask retained.
+preserves the earlier static pre-factory refusal, not an actual trajectory.
 [ADR0396](../../../docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md)
-specifies an epoch-aware numerical-domain repair and truthful failure
-receipts in the existing path. Qualify against832 actual saved-scalar static
-checks before the full suite, then one new identified fit after qualified push.
-Existing runtime qualification is209selected/9722portable/413live/Ruff/strict.
-Last physical return still misses16.34Mm/40.29m/s; old numerical profile agreement
-also fails. A nominal root needs same-command/phase tighter closure/four strict
-boundaries; otherwise qualify integration precision before more optimizer retuning.
-M3/task3.9, reachability, physical accuracy and mission safety remain open.
-The recipes below preserve history and are not an automatic replay queue.
+now qualifies the epoch-aware numerical domain and truthful failed receipts:
+34producer/54checker/43cold-supervision and265legacy groups PASS;
+9853portable/42existing skips/413live/Ruff/strict and frozen full PASS.
+Authenticated saved-retained static832 checks passed before full with the same
+runtime. Next qualified push and fresh admission, then one new genuine-return
+fit and independent audit. Last physical return still misses16.34Mm/40.29m/s;
+old numerical profile agreement also fails. A nominal root needs same-command/
+phase tighter closure/four strict boundaries; otherwise qualify integration
+precision before more optimizer retuning. M3/task3.9, reachability, physical
+accuracy and safety remain open. Historical recipes are not a replay queue.
 
 ## E25 — generate a prospective command with interior reserves
 

@@ -517,6 +517,8 @@ def check_progress(result: dict[str, Any], goal: dict[str, Any], observations: d
 
 
 _SPAN_METHOD = 'native-trf-lsmr-locality-span-v1'
+_EPOCH_SPAN_METHOD = 'native-trf-lsmr-epoch-span-v1'
+_SPAN_METHODS = (_SPAN_METHOD, _EPOCH_SPAN_METHOD)
 _SPAN_FACTORS = (Fraction(1, 64), Fraction(1, 16), Fraction(1, 256), Fraction(1), Fraction(1), Fraction(1, 256))
 
 
@@ -563,12 +565,44 @@ def _span_source(bundle: dict[str, Any]) -> None:
               '0b577fb6edff58d3facd4e3ae94a10961a69845557f45640d270fb242a1b736f', 'span retained restart result')
 
 
+def _epoch_span_lower(inputs: dict[str, Any], spans: list[float], lower: list[float],
+                      upper: list[float]) -> list[float]:
+    """Derive ADR0396's numerical floor from exact binary64 operand fractions."""
+    candidate = inputs['context'].get('candidate')
+    _require(type(candidate) is dict, 'epoch span explicit candidate epochs')
+    departure = _float(candidate['departure_epoch_tdb_s'], 'departure TDB epoch')
+    arrival = _float(candidate['arrival_epoch_tdb_s'], 'arrival TDB epoch')
+    _require(departure < arrival, 'epoch span ordered TDB epochs')
+    margin = math.nextafter(max(math.ulp(departure), math.ulp(arrival)), math.inf)
+    _require(math.isfinite(margin) and margin > 0, 'epoch span finite full-ULP margin')
+    maximum = _float(inputs['maximum_burn_s'], 'maximum burn seconds')
+    _require(maximum > 0, 'epoch span positive maximum burn')
+    split_low = float(Fraction(lower[5])-Fraction(spans[5]))
+    split_high = float(Fraction(upper[5])+Fraction(spans[5]))
+    _require(split_low < lower[5] < upper[5] < split_high, 'epoch span distinct rounded split probes')
+    probe_split = min(Fraction(split_low), 1-Fraction(split_high))
+    center_split = min(Fraction(lower[5]), 1-Fraction(upper[5]))
+    _require(probe_split > 0 and center_split > 0, 'epoch span positive split extrema')
+    required = max(Fraction(lower[2]), Fraction(margin)/(Fraction(maximum)*probe_split),
+                   Fraction(margin)/(Fraction(maximum)*center_split)+Fraction(spans[2]))
+    result = list(lower)
+    result[2] = math.nextafter(float(required), math.inf)
+    _require(all(math.isfinite(lo) and math.isfinite(hi) and lo < hi for lo, hi in zip(result, upper)),
+             'epoch span finite nonempty numerical box')
+    return result
+
+
 def _span_input(bundle: dict[str, Any]) -> tuple[dict[str, Any], list[float], list[float], list[float]]:
     """Independently derive effective spans and a fresh physical-box inset."""
+    _require(bundle.get('method') in _SPAN_METHODS, 'explicit span method')
     _span_source(bundle)
-    _same(bundle['numerical_policy'], {'schema': 'ariadna-e29-anisotropic-policy-v1',
-        'factors_hex': [float(value).hex() for value in _SPAN_FACTORS],
-        'ftol_hex': (1e-12).hex(), 'xtol_hex': (1e-12).hex()}, 'span fixed numerical policy')
+    epoch = bundle['method'] == _EPOCH_SPAN_METHOD
+    policy = {'schema': 'ariadna-e29-epoch-span-policy-v1' if epoch else 'ariadna-e29-anisotropic-policy-v1',
+              'factors_hex': [float(value).hex() for value in _SPAN_FACTORS],
+              'ftol_hex': (1e-12).hex(), 'xtol_hex': (1e-12).hex()}
+    if epoch:
+        policy['epoch_guard_ulps_hex'] = (1.).hex()
+    _same(bundle['numerical_policy'], policy, 'span fixed numerical policy')
     inputs, seed = bundle['inputs'], bundle['seed']
     _require(type(inputs) is dict and inputs['schema'] == 'ariadna-e22-input-v1', 'span original input schema')
     _require(all(inputs['context'].get(key) == value for key, value in (
@@ -590,18 +624,36 @@ def _span_input(bundle: dict[str, Any]) -> tuple[dict[str, Any], list[float], li
              for bound, step in zip(physical._LOWER, spans)]
     upper = [math.nextafter(float(Fraction(bound)-Fraction(step)), -math.inf)
              for bound, step in zip(physical._UPPER, spans)]
+    if epoch:
+        lower = _epoch_span_lower(inputs, spans, lower, upper)
     _require(all(lo < value < hi for value, lo, hi in zip(center, lower, upper)), 'span source in new inset')
-    for corner in itertools.product(*zip(lower, upper)):
-        physical._physical([Decimal.from_float(value) for value in corner], inputs)
+    if epoch:
+        # Check the actual rounded commands; the rational floor is not a
+        # replacement for the unchanged physical, mass and epoch predicates.
+        with localcontext() as context:
+            context.prec = 90
+            for corner in itertools.product(*zip(lower, upper)):
+                physical._physical([Decimal.from_float(value) for value in corner], inputs)
+                for axis in range(6):
+                    for sign in (-1, 1):
+                        point = list(corner)
+                        point[axis] = float(Fraction(corner[axis])+sign*Fraction(spans[axis]))
+                        _require(sign*(Fraction(point[axis])-Fraction(corner[axis])) > 0,
+                                 'epoch span distinct signed rounded probe')
+                        physical._physical([Decimal.from_float(value) for value in point], inputs)
+    else:
+        for corner in itertools.product(*zip(lower, upper)):
+            physical._physical([Decimal.from_float(value) for value in corner], inputs)
     return inputs, spans, lower, upper
 
 
 def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], None]) -> dict[str, Any]:
-    span_method = type(bundle) is dict and bundle.get('method') == _SPAN_METHOD
+    method = bundle.get('method') if type(bundle) is dict else None
+    span_method = method in _SPAN_METHODS
     fields = {'schema', 'method', 'inputs', 'seed', 'provenance', 'goal'}
     _require(type(bundle) is dict and set(bundle) == fields | ({'numerical_policy'} if span_method else set())
              and bundle['schema'] == ('ariadna-e29-span-input-v1' if span_method else 'ariadna-e29-input-v1')
-             and bundle['method'] == (_SPAN_METHOD if span_method else _METHOD), 'bundle schema/method')
+             and bundle['method'] == (method if span_method else _METHOD), 'bundle schema/method')
     _bytes(bundle)
     goal = _goal(bundle['goal'])
     _require(bundle['provenance'].get('data_profile') in ('retained', 'synthetic-qualification'), 'declared retained or qualification profile')
@@ -616,7 +668,7 @@ def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], No
         spans = [float(value) for value in spans_d]
         lower, upper = [float(value) for value in lower_d]+[-math.tau], [float(value) for value in upper_d]+[math.tau]
     _require(type(result) is dict and result['schema'] == ('ariadna-e29-span-result-v1' if span_method else 'ariadna-e29-native-result-v1') and
-             result['method'] == (_SPAN_METHOD if span_method else _METHOD), 'result schema/method')
+             result['method'] == (method if span_method else _METHOD), 'result schema/method')
     _bytes(result)
     check_solver_recipe(result['solver_settings'], span=span_method)
     if span_method:
@@ -652,7 +704,7 @@ def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], No
                  'failed initializer cannot dispatch or promote native work')
         _, _, timely = native._clocks(result, False)
         return {'schema': 'ariadna-e29-span-audit-v1' if span_method else 'ariadna-e29-audit-v1', 'status': 'passed-partial-orbit-evidence-only',
-                **({'method': _SPAN_METHOD} if span_method else {}),
+                **({'method': method} if span_method else {}),
                 'passed': True, 'complete': False, 'qualification_only': result['qualification_only'], 'bundle_sha256': _pin(bundle), 'result_sha256': _pin(result),
                 'native_evaluations': 0, 'attempted_arcs': 0,
                 'initializer_attempts': result['initializer']['attempts'], 'jacobian_batches': 0,
@@ -930,7 +982,7 @@ def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], No
         _require((optimizer['status'] == -2) == bool(stops), 'actual callback stop status')
     _require(not complete or result['final_resources_verified'] is True, 'successful final resource verification')
     return {'schema': 'ariadna-e29-span-audit-v1' if span_method else 'ariadna-e29-audit-v1', 'status': 'passed-orbit-evidence-only' if complete else 'passed-partial-orbit-evidence-only',
-            **({'method': _SPAN_METHOD} if span_method else {}),
+            **({'method': method} if span_method else {}),
             'passed': True, 'complete': complete, 'qualification_only': result['qualification_only'], 'bundle_sha256': _pin(bundle), 'result_sha256': _pin(result),
             'native_evaluations': len(rows), 'attempted_arcs': result['attempted_arcs'],
             'initializer_attempts': result['initializer']['attempts'], 'jacobian_batches': len(batches),
@@ -1329,8 +1381,8 @@ def _audit_trace(bundle: dict[str, Any], result: dict[str, Any], *, deadline_s: 
 def audit_span(bundle: dict[str, Any], result: dict[str, Any], *, deadline_s: float,
                clock: Callable[[], float] = time.monotonic,
                persist: Callable[[dict[str, Any]], None] | None = None) -> dict[str, Any]:
-    """Independently audit ADR0394 endpoint secants in SI/TDB/J2000."""
-    _require(type(bundle) is dict and bundle.get('method') == _SPAN_METHOD, 'explicit span method')
+    """Independently audit measured-span endpoint secants in SI/TDB/J2000."""
+    _require(type(bundle) is dict and bundle.get('method') in _SPAN_METHODS, 'explicit span method')
     return _audit_trace(bundle, result, deadline_s=deadline_s, clock=clock, persist=persist)
 
 
@@ -1341,6 +1393,6 @@ def audit(bundle: dict[str, Any], result: dict[str, Any], *, deadline_s: float,
     method = bundle.get('method') if type(bundle) is dict else None
     if method == _LOCALITY_METHOD:
         return audit_locality(bundle, result, deadline_s=deadline_s, clock=clock, persist=persist)
-    if method == _SPAN_METHOD:
+    if method in _SPAN_METHODS:
         return audit_span(bundle, result, deadline_s=deadline_s, clock=clock, persist=persist)
     return _audit_trace(bundle, result, deadline_s=deadline_s, clock=clock, persist=persist)
