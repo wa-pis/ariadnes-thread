@@ -15,10 +15,14 @@ Known-feasible finite-burn case exhausted 18 requests/four Jacobians: position
 0.131044967 m exceeds0.1 m; velocity4.839827e-6 m/s passes1e-5 m/s.
 Independent saved-control RK4 confirms0.131041446 m, with all event/mesh parity
 checks passing. This is artificial qualification, not a real Mars mission result.
-Final rejected-trial details are missing; a larger call cap is not proved sufficient.
-Next: resolve solver-call allowance versus diagnostic retention; user decision pending.
-Keep 18/239/717/18J/1500s until an explicit revision.
-Do not repeat the saved-artifact audit, initializer or optimizer by default.
+One unchanged artificial diagnostic replay is consumed; 55 observer/auditor tests
+pass. Its complete 61-event trace and independent saved-only audit identify
+six rejected steps that both models already predicted would worsen the result.
+After row48, bounded/exact TRF takes the m6<n7 rank branch despite a full-rank
+augmented matrix, then inflates the first step7436x to its trust radius.
+Same returned words, same strict failure; all budgets/physics/gates unchanged.
+Next: design an algebraic reproduction and qualify a solver-side remedy;
+no remedy is selected or proved sufficient. No repeat or retained E29.5.
 E29.4 stays open; no retained run before qualified push and its separate instruction.
 
 ## Latest evidence and qualified runtime
@@ -31,7 +35,8 @@ M3/task3.9 and original F0 remain open; all prior episodes stay consumed.
 Qualified correction aa8c753:176 targeted/9195 portable/42 existing archive skips/
 413 live/Ruff, frozen 2083-file full check 899.993 s and strict PASS (ADR0381).
 Four failed full checks and the unexplained slider timeout remain preserved.
-Runtime unchanged; no repeat of the successful full suite for these documents.
+Last qualified runtime remains the reference; current prototype is unqualified.
+No repeat of its successful full suite for this evidence-only checkpoint.
 
 ## Authority and automation
 Automation ariadna-m3 stays PAUSED; no new timed window was requested.

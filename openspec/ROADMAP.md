@@ -23,10 +23,15 @@ fixes the first method. [ADR0385](../docs/adr/0385-record-incomplete-orbit-targe
 records the working-tree prototype and incomplete E29.4 qualification: targeted
 math/audit/cold full-volume checks pass, but the known-feasible artificial
 position miss0.131044967 m exceeds0.1 m after18 calls. Independent saved-control
-RK4 confirms the failure. No gate or budget has changed; next decision is pending.
-Runtime implementation remains uncommitted, full portable/live and final cold
-regressions pending; original preparation cutoff repaired locally with 23 focused
-checks and independent review. Retained E29.5 has not started. Automation stays PAUSED.
+RK4 confirms the failure. One unchanged diagnostic replay is consumed; 55 new
+observer/auditor checks and the separate saved-trace audit pass. Its six final
+trials worsen cost as already predicted: bounded/exact TRF chooses the m6<n7
+branch despite a full-rank augmented matrix, then inflates a step7436x to the
+trust radius. Physics, gates and budgets are unchanged. Next is a bounded
+algebraic reproduction and solver-side remedy design/qualification, not more
+retained trials. No remedy is selected or qualified. Runtime and test helpers
+remain uncommitted; full portable/live and final cold regressions are pending.
+Retained E29.5 has not started. Automation stays PAUSED.
 Original F0 and M3/task3.9 remain open. No real-mission closure claim follows.
 
 ## Conditional research direction — not an automatic experiment queue

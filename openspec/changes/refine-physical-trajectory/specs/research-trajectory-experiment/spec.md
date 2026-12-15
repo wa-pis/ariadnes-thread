@@ -37,6 +37,14 @@ and scientific tolerances SHALL remain unchanged.
 - **THEN** independent artificial state/phase-derivative/known-feasible finite-burn/real 6x7-solver and full-volume cold success/failure cases SHALL pass, including strict 239 attempted evaluations/717 arcs/18 batches,4 confirmation reserves,8192 initializer slots,120/1200/1320/60/1500 s clocks and 16 MiB extra diagnostic-data+logs guards.
 - **AND** targeted/frozen portable/live/Ruff/strict checks and push SHALL precede retained use; first invalid/timed-out/incomplete work SHALL preserve raw evidence without penalty residuals, retry, gate change or automatic successor.
 
+#### Scenario: Collect one artificial rejection trace without changing the solver
+
+- **WHEN** the user authorizes the ADR0385 artificial diagnostic replay after missing rejected-trial data prevented diagnosis
+- **THEN** the implementation SHALL preserve the same seed, model, phase boundary, solver settings, 18-request limit and 0.1 m / 1e-5 m/s qualification gates, retaining every native row/probe response and ordered unfiltered objective/Jacobian/callback/return observation before strict assertions
+- **AND** a test-only observer SHALL copy at most 256 actual pinned-function trust-step/radius events without replacing computations or outputs, pin its source, restore the previous profiler on exit and mark any observation error incomplete without an automatic retry
+- **AND** collection SHALL remain within the existing artificial 210/60/30 s phases, 300 s inclusive clock, 400 residual callbacks, 1206 arc attempts, 1000000 producer/300000 auditor RHS and 2 MiB evidence caps; no retained E29.5, SPICE or real mission propagation SHALL follow
+- **AND** an independent saved-only audit SHALL verify objective/probe/Jacobian/return joins and distinguish actual solver reductions/radii from a plain-Jacobian prediction, without treating trace completeness, budget exhaustion or a rank diagnostic as target closure or proof that extra iterations suffice
+
 ### Requirement: Interpret saved sensitivity diagnostics without physical reachability claims
 
 E30 diagnostics under ADR0384 SHALL use only E29's admitted observations and

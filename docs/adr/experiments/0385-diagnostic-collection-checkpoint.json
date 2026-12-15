@@ -1,0 +1,101 @@
+{
+  "aggregate_archived_payload_bytes_before_checkpoint": 505521,
+  "authority": "User selected collection of rejected-step diagnostics; one unchanged artificial repeat only.",
+  "automation_status": "PAUSED",
+  "base_revision": "3a4a5b8bf4da409fafc197ab4ba4a7519e55079c",
+  "collection_complete": true,
+  "date": "2026-12-15",
+  "evidence_sha256": {
+    "0385-diagnostic-observers-targeted.txt": "21e6806a9cebe177ecbd3a8f42e34f4125c121a8cc97a6b2ce44361e17f525a2",
+    "0385-diagnostic-trials.csv": "c2b017a149299fbbc309a1126393d6abcac4a2a75422c083926f412e0569a702",
+    "0385-synthetic-full-trace-audit.json": "6a015bc7dc32b5d10e4f5bf3617887fe4051e00e258f468978a6c52e81c341a1",
+    "0385-synthetic-full-trace-invocation.json": "566b7b9a6cd697f2eda0b4cad9077351be7e64914b641363b5781ccae5345cd8",
+    "0385-synthetic-full-trace-pytest.txt": "4ab17dd2887e4db910780a2a521b58b21f78414cf3b465869386dbd144d2b2a3",
+    "0385-synthetic-full-trace.json": "0063601d364eafbe16eafdd992e919ebe4f25ed1203685ab3e4978631912cb61"
+  },
+  "finding": {
+    "all17_original_m6_n7_and_false_rank_branch": true,
+    "all_last6_predicted_and_actual_cost_changes_worsen": true,
+    "first_post_center48_step_inflation": 7436.32776239257,
+    "last6_relative_model_error_first": 0.0005147102173310201,
+    "last6_relative_model_error_last": 6.190993662377851e-07,
+    "last_post_center48_step_inflation": 7.262030601980194,
+    "negative_alpha_count": 15,
+    "post_center48_rejected_trials": 6
+  },
+  "independent_saved_trace_audit_passed": true,
+  "limitations": [
+    "Local saved-step evidence does not prove true derivative accuracy or nonlinear physical feasibility.",
+    "No replacement solver or padded-residual method has been implemented or qualified.",
+    "Preliminary Ruff E731 test-only lambda correction reported; its raw failed output was not retained."
+  ],
+  "limits_changed": false,
+  "next_direction": "Design a small algebraic reproduction and qualify a solver-side remedy for the augmented-rank branch, preserving physics, gates and work caps; no automatic replay.",
+  "observed_work": {
+    "arcs_in_native_ledger": 213,
+    "audit_compute_elapsed_s": 0.05877270800192491,
+    "evaluations_in_native_ledger": 71,
+    "events": 61,
+    "fixture_arc_attempts": 219,
+    "fixture_residual_calls_including_witness_and_seed": 73,
+    "jacobians": 4,
+    "objective_requests": 18,
+    "parent_and_audit_finalization_deadline_assertions_passed": true,
+    "parent_elapsed_s": 16.049452250001195,
+    "producer_rhs": 94632
+  },
+  "one_artificial_replay_consumed": true,
+  "optimizer_or_model_changed": false,
+  "prior_diagnostic_sha256": "85f2563c1d375285754e04c799f444a82a3652679d552d88cfe3cb14d7f10083",
+  "prior_preparation_checkpoint_sha256": "886d3da2a074b09c347f2177a45af0e59e95822343b7af8ecf7a5288cbe54de8",
+  "qualification_complete": false,
+  "replay_equivalence": {
+    "goal_model_seed_settings_identical": true,
+    "production_source_files_unchanged_from_previous_checkpoint": true,
+    "returned_residual_words_identical": true,
+    "returned_x_words_identical": true
+  },
+  "retained_e29_5_started": false,
+  "runtime_source_status": "uncommitted E29 prototype and test helpers; excluded from evidence-only commit",
+  "schema": "ariadna-e29-artificial-diagnostic-collection-checkpoint-v1",
+  "scientific_gates_changed": false,
+  "serialization_preflight": {
+    "compact_bytes_with_239_row_18_batch_surrogate": 1663455,
+    "not_a_runtime_guarantee": true,
+    "shape_only": true
+  },
+  "spice_or_real_mission_integration_started": false,
+  "strict_benchmark": {
+    "passed": false,
+    "position_gate_m": 0.1,
+    "position_m": 0.13104496716811806,
+    "pytest_exit_code": 1,
+    "velocity_gate_m_s": 1e-05,
+    "velocity_m_s": 4.839827020615671e-06
+  },
+  "targeted_checks": {
+    "full_portable_live_suite": "not run; E29.4 qualification remains incomplete",
+    "log": "0385-diagnostic-observers-targeted.txt",
+    "passed": 55,
+    "ruff": "passed for all src/tests",
+    "strict_openspec": "passed"
+  },
+  "timezone": "Europe/Samara",
+  "working_source_sha256": {
+    "src/space_nav/research_native_closure_cli.py": "123d533781ee42ca9e6da6e6ea869f1804cfbe79a625b695d0a859bba7b1f9e4",
+    "src/space_nav/research_orbit_audit.py": "a669eee58ddf6e2aa3d7a611d36426c8d3a766bb866452ffe3f78063d5415e78",
+    "src/space_nav/research_orbit_cli.py": "2cc1c126bd5291c34566db8c8317edf979ad8c1162f93cf8a1f37dd830909369",
+    "src/space_nav/research_orbit_closure.py": "4ff87ab187fd3022cd512d4afa64736bd987a256fe6b7a94130bfe71af02300a",
+    "src/space_nav/research_orbit_goal.py": "38483253ade71b84ed28e2cfe2ba7bbc47a2bec5a06bea925d3f516dc6a2b226",
+    "tests/_e29_archives.py": "bf59b59d6d2a7e4889574d9a589a7033c513f0d281e17bff8c7335a26c01fd03",
+    "tests/_e29_solver_trace.py": "7daad0120b685d7ad7055071b912dc83ddef550bd296d21eb83837b7e2a6c129",
+    "tests/_e29_trace_audit.py": "978b1de815b47b08b3a0f5abc6271d68910ca97f92196a7306aa83f8c5f45d42",
+    "tests/test_e29_solver_trace.py": "df99ee789d6b089de433329cfd3e27cda15e8f6ba9ad2de7d6499724e1e67ff8",
+    "tests/test_e29_trace_audit.py": "7a05747ee2d680a6fcae614e84a0130ef54613d0aa89652d7a2250cb87a5ab4b",
+    "tests/test_research_orbit_audit.py": "8c7e90bf90a837c49a02fc4c042983666691a1ff55cc99b8a1772a2278db75ed",
+    "tests/test_research_orbit_benchmark.py": "65c54b7bc827b3ecf4246c21f078e6a50d4bb1109b832deee2949556c9396b75",
+    "tests/test_research_orbit_cli.py": "71a98d69827c4debd7904fd7e71b82d85e24ff0d4dbbf63675556de7c91bf4a6",
+    "tests/test_research_orbit_closure.py": "97caf7bbf5038520591907ba63eafb45e14d42dd1e3cb49054a76aa7ffe6d881",
+    "tests/test_research_orbit_goal.py": "c973539f55566f6a9b5997d60198636c24456cd8aa8f4916babf5af08073dc69"
+  }
+}

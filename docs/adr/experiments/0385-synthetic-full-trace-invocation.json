@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_research_orbit_benchmark.py::test_known_feasible_coupled_finite_burn_with_independent_unreset_replay",
+    "--basetemp",
+    "/private/tmp/ariadna-e29-full-trace-20261215/pytest"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "diagnostics": [
+    "pytest/test_known_feasible_coupled_fi0/e29-synthetic-diagnostic.json"
+  ],
+  "elapsed_s": 16.049452250001195,
+  "finished_s": 25224.647011583,
+  "finished_within_parent_limit": true,
+  "inclusive_parent_limit_s": 300.0,
+  "parent_error": null,
+  "pytest_exit_code": 1,
+  "retained_e29_5_started": false,
+  "schema": "ariadna-e29-artificial-diagnostic-invocation-v1",
+  "start_s": 25208.597559333
+}

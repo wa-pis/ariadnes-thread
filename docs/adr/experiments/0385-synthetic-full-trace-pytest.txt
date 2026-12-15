@@ -1,0 +1,97 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_known_feasible_coupled_finite_burn_with_independent_unreset_replay ____
+
+tmp_path = PosixPath('/private/tmp/ariadna-e29-full-trace-20261215/pytest/test_known_feasible_coupled_fi0')
+
+    def test_known_feasible_coupled_finite_burn_with_independent_unreset_replay(tmp_path: Path) -> None:
+        started = time.monotonic()
+        data, boundary, witness, reference = coupled_fixture(started)
+        iterations: list[dict[str, float]] = []
+        trace = SolverTrace()
+        sources_before = _diagnostic_sources()
+    
+        def pinned_solver(fun: Any, x0: list[float], **settings: Any) -> Any:
+            """Use the real solver seam, filtering only synthetic termination.
+    
+            Production's 1000 m/.01 m/s callback initially stopped this fixed fixture
+            at 487.4126956610854 m, short of its independent 0.1 m/1e-5 m/s qualification
+            gate. Keep that failure as evidence. Forward the unchanged callback only
+            when this stricter artificial gate is met; there are no extra solves,
+            function calls, iterations, changed weights, seeds, bounds or tolerances.
+            This test does not claim production termination automatically meets the
+            stricter benchmark; production callback behavior is qualified separately.
+            """
+            callback = settings.pop("callback")
+    
+            def filtered(intermediate_result: Any) -> None:
+                residual = [float(value) * scale for value, scale in zip(
+                    intermediate_result.fun, sensitivity.SCALES)]
+                position, velocity = math.hypot(*residual[:3]), math.hypot(*residual[3:])
+                iterations.append({"position_m": position, "velocity_m_s": velocity})
+                if position <= .1 and velocity <= 1e-5:
+                    callback(intermediate_result)
+    
+            def will_forward(intermediate_result: Any) -> bool:
+                residual = [float(value) * scale for value, scale in zip(
+                    intermediate_result.fun, sensitivity.SCALES)]
+                return math.hypot(*residual[:3]) <= .1 and math.hypot(*residual[3:]) <= 1e-5
+    
+            return trace.run(fun, x0, callback=filtered, callback_will_forward=will_forward, **settings)
+    
+        result = closure.solve(data, factory=boundary, solver=pinned_solver, deadline_s=started + 210.)
+        selected_id = result["selected_row_id"]
+        selected_observation = None if selected_id is None else result["observations"][selected_id]
+        diagnostic = {
+            "schema": "ariadna-e29-synthetic-benchmark-diagnostic-v2",
+            "status": result["status"], "first_error": result["first_error"],
+            "goal": data["goal"], "seed": data["seed"], "model": data["inputs"]["model"],
+            "solver_settings": result["solver_settings"], "optimizer": result["optimizer"],
+            "selected_row": None if selected_id is None else result["rows"][selected_id],
+            "selected_observation": selected_observation, "iterations": iterations,
+            "jacobians": result["jacobians"], "verification": result["verification"],
+            "rows": result["rows"], "observations": result["observations"],
+            "observation_plans": result["observation_plans"], "callbacks": result["callbacks"],
+            "bounds": result["bounds"], "h_hex": result["h_hex"],
+            "inputs": data["inputs"], "solver_trace": trace.record,
+            "source_sha256_before": sources_before, "source_sha256_after": _diagnostic_sources(),
+            "qualification_only": result["qualification_only"],
+            "progress": result["progress"], "producer_counts": boundary.budget.snapshot(),
+            "native_evaluations": result["native_evaluations"],
+            "attempted_arcs": result["attempted_arcs"],
+            "objective_requests": result["objective_requests"], "elapsed_s": time.monotonic() - started,
+            "initializer": {key: result["initializer"].get(key) for key in (
+                "status", "attempts", "selected_visit", "selected_phase_rad", "selected_phase_hex", "first_error")},
+        }
+        encoded = json.dumps(diagnostic, sort_keys=True, separators=(",", ":"), allow_nan=False).encode() + b"\n"
+        assert len(encoded) <= 2 * 1024 * 1024
+        destination = tmp_path / "e29-synthetic-diagnostic.json"
+        with destination.open("xb") as stream:
+            stream.write(encoded)
+            stream.flush()
+            os.fsync(stream.fileno())
+        assert destination.read_bytes() == encoded
+        assert diagnostic["source_sha256_before"] == diagnostic["source_sha256_after"], str(destination)
+        assert trace.record["first_error"] is None, str(destination)
+        assert trace.record["complete"] is True, str(destination)
+        assert result["status"] == "completed", str(destination) + ": " + str(result["first_error"])
+        assert result["qualification_only"] is True
+        assert result["solver_calls"] == 1 and result["objective_requests"] <= 18
+        assert result["closure_candidate"] is True and boundary.final_verified
+        assert any(.1 < row["position_m"] <= 1000 and row["velocity_m_s"] <= .01 for row in iterations)
+        selected = result["rows"][result["selected_row_id"]]
+        observation = result["observations"][result["selected_row_id"]]
+        controls = sensitivity.decode(selected["controls_hex"])
+        recovered = {"epochs_s": [0., controls[2], 10000. - controls[5], 10000.],
+                     "states": [state + [mass] for state, mass in zip(
+                         selected["boundary_states_si"], selected["boundary_masses_kg"])]}
+>       assert math.hypot(*observation["residual_si"][:3]) <= .1, str(destination)
+E       AssertionError: /private/tmp/ariadna-e29-full-trace-20261215/pytest/test_known_feasible_coupled_fi0/e29-synthetic-diagnostic.json
+E       assert 0.13104496716811806 <= 0.1
+E        +  where 0.13104496716811806 = <built-in function hypot>(*[0.07961681485176086, -0.0024729035794734955, 0.10405686407364101])
+E        +    where <built-in function hypot> = math.hypot
+
+tests/test_research_orbit_benchmark.py:204: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_research_orbit_benchmark.py::test_known_feasible_coupled_finite_burn_with_independent_unreset_replay
+1 failed in 15.87s

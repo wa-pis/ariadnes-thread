@@ -11,3 +11,6 @@ docs/adr/experiments/0381-admission-lifecycle-targeted.log whitespace=-blank-at-
 # Preserve byte-exact pytest padding in these retained failure logs.
 docs/adr/experiments/0385-cold-qualification-failure.txt whitespace=-blank-at-eol
 docs/adr/experiments/0385-synthetic-diagnostic-failure.txt whitespace=-blank-at-eol
+
+# Preserve original pytest padding in the diagnostic replay failure.
+docs/adr/experiments/0385-synthetic-full-trace-pytest.txt whitespace=-blank-at-eol
