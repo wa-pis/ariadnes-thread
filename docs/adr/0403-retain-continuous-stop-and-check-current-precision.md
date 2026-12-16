@@ -31,7 +31,10 @@ The2,509,106-byte/401-member ZIP SHA256 is
 One solver performed45 objective requests,5 Jacobians and107 complete native
 evaluations/321 arcs; producer256.057085209s, owner260.595309041s. Startup Delta=1,
 not the former~316227. Five callbacks reference four distinct accepted points.
-Genuine returned row77/record200 is repeated exactly by row105/record281.
+Genuine returned row77/record200 is repeated exactly by row106/record281
+(parent77). Factual correction: earlier prose named row105; archived record281
+has row.id=index106. This corrects prose only; immutable capsule bytes and
+record hashes remain unchanged.
 Position miss7353676.863056161m, velocity miss20.456855496040404m/s,
 mass500.00204677163845kg: no nominal closure, no tighter attempt or agreement
 claim. Original1000m/0.01m/s closure and10m/0.0001m/s/1e-6kg all-four gates stand.

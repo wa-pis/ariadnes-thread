@@ -21,6 +21,7 @@ from .research import (
     _ResearchBudget,
     _canonical_object,
 )
+from .research_precision_profiles import ExplicitIntegrationProfile
 
 
 _ARCS = ("departure-burn", "coast", "arrival-burn")
@@ -171,20 +172,26 @@ def _compose_research_run(
     *,
     tighter: bool,
     register_control: bool,
+    explicit_profile: ExplicitIntegrationProfile | None = None,
 ) -> ResearchRun:
     """Shared three-arc engine; caller enforces study ordering and budget policy."""
+    if not isinstance(tighter, bool) or not isinstance(register_control, bool):
+        raise ValueError("tighter and register_control must be boolean")
+    if explicit_profile is not None and (
+        type(explicit_profile) is not ExplicitIntegrationProfile or tighter
+    ):
+        raise ValueError("registered explicit profile requires tighter=False")
     expected = budget.native_arc_propagations
-    profile = "tighter" if tighter else "nominal"
-    settings_json = json.dumps(
-        {
-            arc: physical._arc_integrator_profile(
-                budget.candidate_id,
-                arc,
-                tighter=tighter,
-            )
-            for arc in _ARCS
-        }
+    profile = explicit_profile.profile_id if explicit_profile is not None else (
+        "tighter" if tighter else "nominal"
     )
+    settings = explicit_profile.settings() if explicit_profile is not None else {
+        arc: physical._arc_integrator_profile(
+            budget.candidate_id, arc, tighter=tighter,
+        )
+        for arc in _ARCS
+    }
+    settings_json = json.dumps(settings)
     checked = 0
     arc = "preflight"
     epoch = initial_state.epoch_tdb_s
@@ -299,6 +306,11 @@ def _compose_research_run(
                 physical._raise_refinement_error(
                     budget.candidate_id, "research-termination", str(exc), exc
                 )
+            integrator = physical._build_arc_integrator(
+                budget.candidate_id, arc, tighter=tighter
+            ) if explicit_profile is None else physical._build_integrator_from_profile(
+                budget.candidate_id, arc, json.loads(settings_json)[arc]
+            )
             coupled = physical._build_coupled_arc_settings(
                 budget.candidate_id,
                 environment.bodies,
@@ -306,9 +318,7 @@ def _compose_research_run(
                 state,
                 mass,
                 epoch,
-                physical._build_arc_integrator(
-                    budget.candidate_id, arc, tighter=tighter
-                ),
+                integrator,
                 termination,
                 thrust_enabled=burn_id is not None,
             )

@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted within unchanged-problem numerical authority
-Implementation / verification: existing-profile comparison verified; explicit-profile campaign pending
+Implementation / verification: explicit-profile implementation qualified; retained convergence ladder pending
 Scope / milestone: M3; exact continuous returned commands and delivered phase
 Measured result revision: `fcee0a243df74075604b917d0f0bda670dde7196`, clean frozen dev
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
@@ -120,6 +120,38 @@ admission. Collect once through the maintained precision entry, independently
 audit saved boundaries/settings/sources/epochs/mass/events/counters/contraction,
 publish complete/partial outcome and continue justified same-problem work.
 
+## Verified implementation qualification
+
+[Qualification receipt](experiments/0404-precision-qualification.json) and
+[exact evidence](experiments/0404-precision-qualification-evidence.zip) retain
+E29.28: 10349 portable / 42 existing skips / 434 live, frozen full exit0/first_error null,
+Ruff/strict/cold/native-oracle/retained-static checks PASS. Measurement used a
+frozen working tree based on `29f0bdfda53474007adb3e85be24b5766f00d00b` with implementation
+changes not yet committed; the exact72 runtime hashes bind the qualified code.
+The qualified stage is committed/pushed before fresh retained admission.
+
+The literal old69/original44 source maps are preserved:42 original sources are
+unchanged, `research.py`/`research_propagation.py` are the two numerical extensions,
+and `research_sensitivity_native.py` is the separate factory extension among
+old69. Three explicit new modules produce72 runtime identities. Seven SciPy,
+15 physical resources and four Conda records remain unchanged. The final
+2261-check static report imports no science and performs no SPICE,
+propagation or optimizer calls; source pins bind it to the full qualified snapshot.
+
+All 21 corrected synthetic native checks pass. P0/P1/P2 are qualified;
+P3 is registered but unqualified. Its actual retained-scale synthetic native
+minimum-step refusals and unavailable tolerance-matrix/no-clamp readback are
+preserved, as are earlier failed oracle attempts. Constructor argument capture
+and artificial conditional-P3 orchestration do not establish native P3 eligibility.
+No profile setting, physical value, historical capsule or scientific gate changed
+to make qualification pass.
+
+No actual retained precision ladder ran during qualification. E29.29 remains open:
+after qualified commit/push and fresh exact receipt/source admission, collect
+P0 parity/P1repeat/P2repeat once and independently audit its complete/partial
+result. P3 must not run while unqualified. Qualification is not a fixed-point
+convergence result, target closure, physical accuracy, feasibility or safety.
+
 ## Consequences, sources and limitations
 
 Numerical consistency at one command is the intended result. It does not certify
@@ -138,6 +170,6 @@ The profile bundle changes tolerances and step settings together and does not
 identify one uniquely responsible setting. No accuracy or feasibility claim
 comes from a source hash, exact repeat, optimizer success or smaller tolerance.
 
-Evidence-only result/design checks cover exact artifact hashes, scientific review,
-local links/diff/strict and unchanged current runtime. Full runtime tests are not
-rerun for this documentation record; implementation qualification remains pending.
+The earlier result/design record used evidence-only checks without repeating
+unchanged runtime tests. The later E29.28 implementation qualification above
+supersedes that readiness status; the failed scientific comparison is unchanged.

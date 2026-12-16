@@ -10,30 +10,30 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-[ADR0404](../docs/adr/0404-qualify-fixed-point-integration-precision.md) verifies same-command profile inconsistency:
-coast294.952m/0.01364015m/s,arrival315.317m/0.007320817m/s; tighter repeats
-bitwise,357 independent saved checks and frozenfcee0a2/69runtime/44physical/
-sevenSciPy/15resources/fourConda identities pass. Actual2controls/6arcs30.524s,
-no root. First failing sampled boundary does not isolate a causal arc.
-The prior uncapped continuous solve is consumed in
-[ADR0403](../docs/adr/0403-retain-continuous-stop-and-check-current-precision.md).
+[ADR0404](../docs/adr/0404-qualify-fixed-point-integration-precision.md) E29.28
+is implemented and qualified: 10349 portable / 42 existing skips / 434 live, frozen full/Ruff/strict,
+2261 authenticated saved-input checks and 21 synthetic native checks.
+The [receipt](../docs/adr/experiments/0404-precision-qualification.json) binds all72
+runtime sources, original42+2 numerical ancestry, the separate factory extension,
+seven SciPy/15 resources/four Conda identities. P0-P2 are qualified; P3 is not.
+No retained explicit-profile ladder ran during qualification.
 
-Next one coherent explicit-profile integration-precision campaign through the
-single shared engine: P0parity/P1/P2 exact repeats and conditionally qualifiedP3.
-Two declared numerical source/type extensions require honest42+2 ancestry;
-never rewrite old44 pins or mislabel custom settings as legacy tighter.
-Qualify cold/native/oracle/source paths and frozen full portable/live/Ruff/strict,
-commit/push, then measure all-four fixed gates, repeats and contraction.
-No fitting before reliable forward response, duplicate dynamics, physical/gate
-change or automatic failed retry. No research quotas; automation PAUSED.
+Next E29.29: qualified commit/push and fresh receipt-bound admission, then the same
+exact returned q/controls/phase through P0 saved-tighter parity/P1repeat/P2repeat.
+Preserve the first complete/partial outcome, all-four fixed gates, repeats,
+contraction and independent saved-only review. No optimizer or initializer.
+The earlier comparison remains failed at coast294.952m/0.01364015m/s and
+arrival315.317m/0.007320817m/s, with exact tighter repeat; the consumed continuous
+stop and affine-only certificates remain in [ADR0403](../docs/adr/0403-retain-continuous-stop-and-check-current-precision.md).
+No physical/gate change, automatic failed retry or research quotas; automation PAUSED.
 Numerical consistency is not physical accuracy, target closure or safety.
-M3/task3.9 remain open; unchanged full tests not repeated for this result/design.
+M3/task3.9 remain open.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0395 real static refusal retained; ADR0397 actual cap-limited return audited; ADR0398 serial continuation implemented/qualified (E29.18); ADR0399 retains six audited eligible blocks plus operator-interrupted7; E29.19 partial, ADR0400 padded dense TRF qualified in E29.21 (10139portable/413live/Ruff/strict,832static); E29.22 completed in ADR0401: two blocks, second exact zero improvement/ineligible; ADR0402 E29.24 qualified continuous centered execution without research quotas (10218portable/413live/frozen/Ruff/strict); E29.25 completed in ADR0403: actual continuous xtol/no root; E29.26 completed357-check negative existing-profile result; ADR0404 E29.28 implementation/qualification andE29.29 fixed-return explicit-profile convergence next. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0403 retains the consumed continuous stop and affine-only evidence. ADR0404 preserves the negative existing-profile comparison; E29.28 shared-profile/factory/checker implementation is qualified (10349portable/434live,72runtime,42+2 original ancestry,P0-P2 only/P3 unqualified). E29.29 fixed-return explicit-profile convergence remains next; no retained ladder ran during qualification. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

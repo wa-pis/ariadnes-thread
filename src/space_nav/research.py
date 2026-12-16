@@ -20,6 +20,7 @@ from .models import (
     TrajectoryBoundaryDifference,
     TrajectoryBoundaryState,
 )
+from .research_precision_profiles import EXPLICIT_PROFILE_IDS, ExplicitProfileId
 from .trajectory import _RefinementBudget, _direction_tnw_from_angles
 
 
@@ -70,7 +71,7 @@ class ResearchRun:
     Metadata strings are immutable finite JSON objects, not live mappings.
     """
 
-    profile: Literal["nominal", "tighter"]
+    profile: Literal["nominal", "tighter"] | ExplicitProfileId
     outcome: Literal["completed", "aborted", "unavailable"]
     reason: str | None
     progress: ResearchProgress
@@ -84,8 +85,10 @@ class ResearchRun:
     continuous_safety_verified: bool = field(default=False, init=False)
 
     def __post_init__(self) -> None:
-        if self.profile not in ("nominal", "tighter"):
-            raise ValueError("profile must be nominal or tighter")
+        if not isinstance(self.profile, str) or self.profile not in (
+            "nominal", "tighter", *EXPLICIT_PROFILE_IDS,
+        ):
+            raise ValueError("profile must be nominal, tighter or registered precision")
         if self.outcome not in ("completed", "aborted", "unavailable"):
             raise ValueError("outcome must be completed, aborted or unavailable")
         if not isinstance(self.progress, ResearchProgress):

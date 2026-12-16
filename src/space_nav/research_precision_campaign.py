@@ -1,0 +1,544 @@
+"""One fixed-command integration-precision campaign; SI/SSB/J2000, TDB J2000.
+
+The CLI authenticates saved completed evidence and qualified source transitions
+before entering the maintained native factory. It never fits or initializes phase.
+"""
+from __future__ import annotations
+
+import argparse
+from copy import deepcopy
+from fractions import Fraction
+from hashlib import sha256
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path, PurePosixPath
+import subprocess
+import sys
+import time
+import traceback
+from typing import Any, Callable
+import zipfile
+
+from . import research_precision_profiles as profiles
+from . import research_sensitivity_native as native
+
+METHOD = 'fixed-command-explicit-integration-precision-v1'
+SCHEMA = 'ariadna-precision-campaign-'
+DEADLINE = sys.float_info.max
+_NEW = {'research_precision_profiles.py', 'research_precision_campaign.py', 'research_precision_audit.py'}
+_NUMERICAL = {'research.py', 'research_propagation.py'}
+_CHANGED = _NUMERICAL | {'research_sensitivity_native.py'}
+_GLOBAL = ('scientific_acceptance', 'model_adopted', 'continuous_safety_verified')
+_RETAINED_SOURCES = {
+    'continuous_source': '8f4cb7467eab4c9773c6cd3d2974beacbca9706375437e8300102cf6d0421df3',
+    'paired_source': 'fca46087d2af1b003c9e34146b16cc89a2330257fa7d3bdf03ad718f3d46afa2',
+}
+
+
+def _require(condition: bool, label: str) -> None:
+    if not condition:
+        raise ValueError('precision campaign '+label)
+
+
+def _bytes(value: Any) -> bytes:
+    return (json.dumps(value, sort_keys=True, allow_nan=False)+'\n').encode()
+
+
+def _json(raw: bytes) -> dict[str, Any]:
+    value = native._json(raw)
+    _bytes(value)
+    return value
+
+
+def _read(path: Path) -> dict[str, Any]:
+    _require(path.is_file() and not path.is_symlink(), 'regular input '+str(path))
+    return _json(path.read_bytes())
+
+
+def _pin(path: Path) -> str:
+    _require(path.is_file() and not path.is_symlink(), 'regular hashed input '+str(path))
+    before = path.stat()
+    digest = sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024*1024), b''):
+            digest.update(chunk)
+    after = path.stat()
+    _require((before.st_size, before.st_mtime_ns, before.st_ctime_ns) ==
+             (after.st_size, after.st_mtime_ns, after.st_ctime_ns), 'stable hashed input '+str(path))
+    return digest.hexdigest()
+
+
+def _write(path: Path, value: dict[str, Any]) -> dict[str, str]:
+    raw = _bytes(value)
+    with path.open('xb') as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    return {'path': path.name, 'sha256': sha256(raw).hexdigest()}
+
+
+def _reference(base: Path, value: dict[str, Any]) -> Path:
+    _require(type(value) is dict and set(value) == {'path', 'sha256'}, 'exact file reference')
+    path = Path(value['path']) if Path(value['path']).is_absolute() else base/value['path']
+    _require(_pin(path) == value['sha256'], 'file reference '+str(path))
+    return path
+
+
+def _capsule(reference: dict[str, Any], pins: dict[str, str]) -> dict[str, bytes]:
+    path = _reference(Path('/'), reference)
+    pins[str(path)] = reference['sha256']
+    with zipfile.ZipFile(path) as archive:
+        names = archive.namelist()
+        _require(len(set(names)) == len(names) and all(not PurePosixPath(name).is_absolute()
+                 and '..' not in PurePosixPath(name).parts for name in names), 'unique safe archive members')
+        members = {name: archive.read(name) for name in names}
+    manifest = _json(members['manifest.json'])['member_manifest']
+    _require(set(manifest) == set(members)-{'manifest.json'}, 'complete archive manifest')
+    for name, value in manifest.items():
+        _require(len(members[name]) == value['bytes'] and sha256(members[name]).hexdigest() == value['sha256'],
+                 'archive member '+name)
+    return members
+
+
+def _member(members: dict[str, bytes], name: str) -> dict[str, Any]:
+    return _json(members[name])
+
+
+def _member_ref(members: dict[str, bytes], prefix: str, ref: dict[str, Any]) -> dict[str, Any]:
+    raw = members[prefix+ref['path']]
+    _require(sha256(raw).hexdigest() == ref['sha256'], 'saved member reference')
+    if 'bytes' in ref:
+        _require(len(raw) == ref['bytes'], 'saved member size')
+    return _json(raw)
+
+
+def _runtime_sources(repo: Path) -> dict[str, str]:
+    return {str(path.resolve()): _pin(path) for path in sorted((repo/'src/space_nav').glob('*.py'))}
+
+
+def _freeze(repo: Path) -> dict[str, Any]:
+    names = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'], cwd=repo)
+    return {'head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(),
+            'status': subprocess.check_output(['git', 'status', '--porcelain=v1'], cwd=repo, text=True),
+            'files': {os.fsdecode(name): _pin(repo/os.fsdecode(name))
+                      for name in sorted(set(names.split(b'\0'))) if name}}
+
+
+def _qualification(value: dict[str, Any], path: Path, pins: dict[str, str]) -> None:
+    _require(value['schema'] == SCHEMA+'qualification-v1'
+             and value['status'] == 'qualified-for-retained-calculation'
+             and value['qualification_only'] is True and value['retained_campaign_executed'] is False,
+             'completed qualification identity')
+    full = value['required_full']
+    _require(type(full['exit_code']) is int and full['exit_code'] == 0 and full['first_error'] is None
+             and full['checkout_frozen'] is True
+             and full['runtime_source_sha256'] == value['runtime_source_sha256'],
+             'frozen full qualification bound to current sources')
+    lanes = value['lane_counts']
+    _require(type(lanes['portable']) is int and lanes['portable'] >= 10218
+             and type(lanes['live']) is int and lanes['live'] >= 434, 'both required qualification lanes')
+    _require(all(value['checks'][name] is True for name in
+                 ('ruff', 'strict', 'cold', 'native_oracles', 'retained_static')),
+             'complete qualification checks')
+    proof = value['native_qualification']
+    _require(proof['qualified_profile_ids'] == value['qualified_profile_ids']
+             and proof['p3_qualified'] is value['p3_qualified'], 'native profile qualification identity')
+    evidence = value['evidence']
+    source = Path(evidence['path'])
+    source = source if source.is_absolute() else path.parent/source
+    _require(_pin(source) == evidence['sha256'] and source.stat().st_size == evidence['bytes'],
+             'qualification exact evidence capsule')
+    with zipfile.ZipFile(source) as archive:
+        _require(len(archive.namelist()) == evidence['members'], 'qualification evidence inventory')
+    pins[str(source)] = evidence['sha256']
+
+
+def _source_inventory(request: dict[str, Any], bundle: dict[str, Any], old: dict[str, str],
+                      qualification: dict[str, Any], pins: dict[str, str]) -> dict[str, Any]:
+    repo = Path(request['repository'])
+    _require(repo == Path(__file__).resolve().parents[2], 'executing qualified repository identity')
+    current = qualification['runtime_source_sha256']
+    scipy = qualification['qualified_scipy_source_sha256']
+    _require(len(old) == 69 and qualification['ancestral_runtime_source_sha256'] == old,
+             'literal old69 runtime ancestry')
+    _require(_runtime_sources(repo) == current, 'current qualified runtime inventory')
+    _require(set(old) <= set(current) and {Path(name).name for name in set(current)-set(old)} == _NEW
+             and set(qualification['new_runtime_modules']) == _NEW, 'explicit new runtime inventory')
+    _require(all(current[name] == digest or Path(name).name in _CHANGED for name, digest in old.items()),
+             'only declared numerical/factory changes to original69')
+    prior = bundle['inputs']['native']['prior']
+    physical = {str(repo/'src/space_nav'/name): digest for name, digest in prior['source_sha256'].items()}
+    _require(len(physical) == 44 and all(old.get(name) == digest for name, digest in physical.items()),
+             'literal original44 physical ancestry')
+    numerical = qualification['numerical_source_sha256']
+    _require(set(numerical) == {str(repo/'src/space_nav'/name) for name in _NUMERICAL}
+             and all(current[name] == digest for name, digest in numerical.items()), 'qualified exact two numerical extensions')
+    unchanged = {name: digest for name, digest in physical.items() if Path(name).name not in _NUMERICAL}
+    _require(len(unchanged) == 42 and all(current[name] == digest for name, digest in unchanged.items()),
+             '42 unchanged physical sources')
+    preflight = bundle['inputs']['native']['preflight']
+    resources, conda = preflight['resource_sha256'], preflight['conda_record_sha256']
+    _require(len(resources) == 15 and len(conda) == 4 and len(scipy) == 7, 'original15/four and pinned seven SciPy')
+    for mapping in (current, scipy, resources, conda):
+        for name, digest in mapping.items():
+            _require(_pin(Path(name)) == digest, 'qualified protected bytes '+name)
+            pins[name] = digest
+    _require(type(qualification['p3_qualified']) is bool, 'literal P3 qualification decision')
+    ids = list(profiles.EXPLICIT_PROFILE_IDS)
+    expected = ids if qualification['p3_qualified'] else ids[:3]
+    _require(qualification['qualified_profile_ids'] == expected, 'qualified profile inventory')
+    return {'current_runtime_source_sha256': current, 'current_scipy_source_sha256': scipy,
+            'original_runtime_source_sha256': old, 'original_physical_source_sha256': physical,
+            'unchanged_original_source_sha256': unchanged,
+            'qualified_numerical_extensions': numerical,
+            'resource_sha256': resources, 'conda_record_sha256': conda}
+
+
+def admit(request: dict[str, Any]) -> tuple[dict[str, Any], dict[str, str]]:
+    """Authenticate saved paired/continuous sources and new qualification, without science."""
+    _require(request['schema'] == SCHEMA+'request-v1'
+             and request['data_profile'] in ('retained', 'synthetic-qualification'), 'request identity/data profile')
+    retained = request['data_profile'] == 'retained'
+    _require(('synthetic_factory' not in request) if retained else ('synthetic_factory' in request),
+             'explicit synthetic evaluator boundary')
+    if retained:
+        _require(all(request[key]['sha256'] == digest for key, digest in _RETAINED_SOURCES.items()),
+                 'fixed published retained0403/0404 source identities')
+    pins: dict[str, str] = {}
+    continuous = _capsule(request['continuous_source'], pins)
+    paired = _capsule(request['paired_source'], pins)
+    qualification_path = _reference(Path('/'), request['qualification'])
+    pins[str(qualification_path)] = request['qualification']['sha256']
+    qualification = _read(qualification_path)
+    _qualification(qualification, qualification_path, pins)
+    owner = _member(continuous, 'run/owner-completion.json')
+    worker = _member_ref(continuous, 'run/', owner['worker_completion'])
+    audit = _member_ref(continuous, 'run/', worker['independent_audit'])
+    result = _member_ref(continuous, 'run/science/', worker['producer_result'])
+    _require(owner['passed'] is True and owner['child_exit_code'] == 0 and owner['first_error'] is None
+             and worker['passed'] is True and worker['first_error'] is None
+             and worker['pid'] == owner['child_pid'] and worker['parent_pid'] == owner['pid'], 'complete source owner/worker')
+    _require(audit['passed'] is True and audit['complete'] is True and audit['first_error'] is None
+             and result['status'] == 'completed' and result['first_error'] is None
+             and result['qualification_only'] is (not retained), 'complete continuous saved audit/profile')
+    bundle = _member(continuous, 'run/science/input.json')
+    cplan = _member(continuous, 'run/science/plan.json')
+    for key, name in [('input_sha256', 'input.json'), ('plan_sha256', 'plan.json'), ('result_sha256', 'result.json')]:
+        _require(audit[key] == sha256(continuous['run/science/'+name]).hexdigest(), 'saved audit '+key)
+    records = sorted(name for name in continuous if name.startswith('run/science/records/'))
+    previous: str | None = None
+    for index, name in enumerate(records):
+        record = _member(continuous, name)
+        _require(name.endswith(f'{index:012d}.json') and record['sequence'] == index
+                 and record['previous_sha256'] == previous, 'continuous source immutable chain')
+        previous = sha256(continuous[name]).hexdigest()
+    _require(len(records) == result['records'] == audit['records'] and previous == result['last_record_sha256'],
+             'complete continuous source chain')
+    selected = _member_ref(continuous, 'run/science/', result['selected'])['payload']
+    returned = _member_ref(continuous, 'run/science/', result['optimizer'])['payload']
+    _require(selected['row']['role'] == 'objective' and returned['selected'] == result['selected']
+             and selected['observation']['raw_z_hex'] == returned['raw_z_hex'] == returned['optimizer']['x_hex']
+             and selected['observation']['q_hex'] == returned['q_hex'], 'genuine returned command identity')
+    q = [float(Fraction(float.fromhex(c))+Fraction(float.fromhex(z)))
+         for c, z in zip(cplan['center_q_hex'], returned['raw_z_hex'])]
+    from .research_central_trial import _physical
+    from .research_orbit_goal import canonical_phase
+    _require([value.hex() for value in q] == returned['q_hex']
+             and selected['row']['parameters_hex'] == returned['q_hex'][:6]
+             and [value.hex() for value in _physical(q[:6], bundle['inputs'])] == selected['row']['controls_hex']
+             and canonical_phase(float.fromhex(selected['observation']['phase0_hex']), q[-1]).hex()
+             == selected['observation']['phase_hex'], 'exact q/controls/frozen phase proof')
+    pair = _member(paired, 'run/result.json')
+    _require(pair['process_passed'] is True and pair['first_error'] is None
+             and pair['qualification_only'] is (not retained) and pair['tighter_repeat_exact'] is True
+             and pair['checkout_unchanged'] is True and pair['pinned_bytes_verified_after'] is True
+             and pair['final_native_resources_verified'] is True, 'complete paired source')
+    _require(pair['parent_owner_sha256'] == sha256(continuous['run/owner-completion.json']).hexdigest(),
+             'paired source exact continuous parent')
+    first, repeat = [_member_ref(paired, 'run/', ref) for ref in pair['rows']]
+    _require(_exact(first, repeat) and first['settings'] == native.expected_settings()['tighter'], 'saved tighter exact repeat/settings')
+    for key in ('parameters_hex', 'controls_hex'):
+        _require(first[key] == selected['row'][key] == repeat[key], 'paired same-command '+key)
+    _require(first['phase_hex'] == repeat['phase_hex'] == selected['observation']['phase_hex'], 'paired delivered phase')
+    source_admission = _member(continuous, 'run/admission-request.json')
+    _require(source_admission['scipy_source_sha256'] == qualification['qualified_scipy_source_sha256'],
+             'unchanged installed SciPy sources')
+    sources = _source_inventory(request, bundle, source_admission['source_sha256'], qualification, pins)
+    _require(Path(bundle['inputs']['native']['repository']) == Path(request['repository']), 'fixed physical repository')
+    if not retained:
+        factory_path = _reference(Path('/'), request['synthetic_factory'])
+        pins[str(factory_path)] = request['synthetic_factory']['sha256']
+    return {'schema': SCHEMA+'input-v1', 'request': request, 'bundle': bundle,
+            'saved_p0': first, 'selected': selected, 'qualification': qualification, 'sources': sources}, pins
+
+
+def _exact(first: dict[str, Any], second: dict[str, Any], *, epochs: bool = False) -> bool:
+    keys = ['boundary_states_si', 'boundary_masses_kg', 'final_state_si', 'final_mass_kg']
+    if epochs:
+        keys += ['boundary_epochs_tdb_s', 'boundary_labels']
+    return _bytes({key: first[key] for key in keys}) == _bytes({key: second[key] for key in keys})
+
+
+def differences(first: dict[str, Any], second: dict[str, Any]) -> list[dict[str, Any]]:
+    """All-four boundary differences, with exact binary-rational gate comparisons."""
+    result = []
+    for index in range(4):
+        delta = [Fraction(a)-Fraction(b) for a, b in zip(first['boundary_states_si'][index], second['boundary_states_si'][index])]
+        squares = [sum((value*value for value in delta[part]), Fraction()) for part in (slice(0, 3), slice(3, 6))]
+        mass = abs(Fraction(first['boundary_masses_kg'][index])-Fraction(second['boundary_masses_kg'][index]))
+        result.append({'boundary_index': index, 'position_m': math.sqrt(float(squares[0])),
+                       'velocity_m_s': math.sqrt(float(squares[1])), 'mass_kg': float(mass),
+                       'position_squared_fraction': str(squares[0]),
+                       'velocity_squared_fraction': str(squares[1]), 'mass_fraction': str(mass),
+                       'passed': squares[0] <= Fraction(10)**2 and squares[1] <= Fraction(.0001)**2 and mass <= Fraction(1e-6)})
+    return result
+
+
+def contracting(previous: list[dict[str, Any]], current: list[dict[str, Any]]) -> bool:
+    """Previously unresolved groups decrease; resolved groups stay within their gates."""
+    keys = ('position_squared_fraction', 'velocity_squared_fraction', 'mass_fraction')
+    gates = (Fraction(10)**2, Fraction(.0001)**2, Fraction(1e-6))
+    return all((Fraction(new[key]) < Fraction(old[key]) if Fraction(old[key]) > gate
+                else Fraction(new[key]) <= gate)
+               for old, new in zip(previous, current) for key, gate in zip(keys, gates))
+
+
+class _Journal:
+    def __init__(self, directory: Path, state: dict[str, Any]) -> None:
+        self.directory, self.state = directory, state
+        (directory/'records').mkdir()
+
+    def append(self, kind: str, payload: dict[str, Any]) -> dict[str, str]:
+        index = self.state['records']
+        path = self.directory/'records'/f'{index:012d}.json'
+        ref = _write(path, {'schema': SCHEMA+'record-v1', 'sequence': index, 'kind': kind,
+                            'previous_sha256': self.state['last_record_sha256'], 'payload': payload})
+        ref['path'] = 'records/'+path.name
+        self.state.update(records=index+1, last_record_sha256=ref['sha256'])
+        return ref
+
+
+def _validate_row(inputs: dict[str, Any], row: dict[str, Any], point: dict[str, Any]) -> None:
+    from .research_native_closure import _validate_row as validate
+    # A validation view adds the explicit profile without mutating retained inputs.
+    settings = profiles.get_profile(point['profile']).settings()
+    validate({**inputs, 'settings': {point['profile']: settings}}, row, point)
+    candidate = inputs['context']['candidate']
+    controls = row['controls']
+    expected = [candidate['departure_epoch_tdb_s'], candidate['departure_epoch_tdb_s']+controls[2],
+                candidate['arrival_epoch_tdb_s']-controls[5], candidate['arrival_epoch_tdb_s']]
+    _require(row['boundary_epochs_tdb_s'] == expected and all(a < b for a, b in zip(expected, expected[1:])),
+             'exact boundary epochs and forward progress')
+    _require(row['boundary_labels'] == ['departure-ignition', 'departure-cutoff', 'arrival-ignition', 'arrival-cutoff'],
+             'unchanged four boundary labels')
+    _require(type(row['checked_state_count']) is int and row['checked_state_count'] >= 4
+             and type(row['check_coverage']) is str and 'No RK minor-stage or continuous-interval' in row['check_coverage']
+             and row['progress'] == {'attempted_arcs': 3, 'completed_arcs': 3, 'continuous_safety_verified': False},
+             'actual sampled state checks and budget-origin progress')
+    _require(row['checked_arc_count'] == 3 and row['environment_inventory'] == inputs['context']['environment']
+             and row['event_coverage'] == {'checked_arc_count': 3, 'complete': True,
+                 'coverage_interval_tdb_s': [expected[0], expected[-1]], 'source': 'existing-three-arc-composer'},
+             'actual completed arc/coverage/environment inventory')
+
+
+def _snapshot(value: Any) -> Any:
+    if value is None or type(value) in (str, bool, int):
+        return value
+    if type(value) is float:
+        return value if math.isfinite(value) else {'nonfinite': value.hex()}
+    if type(value) is list:
+        return [_snapshot(item) for item in value]
+    if type(value) is dict:
+        return {str(key): _snapshot(item) for key, item in value.items()}
+    return {'unsupported_type': type(value).__name__}
+
+
+def run(request_path: Path, directory: Path) -> int:
+    """Cold CLI owner; retain complete/partial evidence and never retry a failed row."""
+    _require(not directory.exists() and not directory.is_symlink(), 'fresh output directory')
+    directory.mkdir(parents=True)
+    stdout, stderr = [(directory/name).open('xb', buffering=0) for name in ('stdout.log', 'stderr.log')]
+    os.dup2(stdout.fileno(), 1)
+    os.dup2(stderr.fileno(), 2)
+    started = time.monotonic()
+    state: dict[str, Any] = {'schema': SCHEMA+'result-v1', 'method': METHOD, 'status': 'failed',
+        'termination': 'failed', 'first_error': None, 'secondary_errors': [], 'qualification_only': True,
+        'input_sha256': None, 'plan_sha256': None, 'records': 0, 'last_record_sha256': None,
+        'rows': [], 'decisions': [], 'counters': {key: 0 for key in ('evaluations_attempted', 'control_attempts', 'attempted_arcs', 'completed_arcs')},
+        'p0_parity': False, 'repeats_exact': {}, 'p3_qualified': False,
+        'point_consistency_established': False, 'final_resources_verified': False,
+        'frozen_before': None, 'frozen_after': None, 'checkout_unchanged': False,
+        'started_monotonic_s': started, **{key: False for key in _GLOBAL}}
+    journal = _Journal(directory, state)
+    pins: dict[str, str] = {str(request_path): _pin(request_path)}
+    before: dict[str, Any] | None = None
+    verify: Callable[[float], None] | None = None
+    frozen_inputs: bytes | None = None
+    inputs: dict[str, Any] | None = None
+    try:
+        request = _read(request_path)
+        _write(directory/'request.json', request)
+        before = _freeze(Path(request['repository']))
+        state['frozen_before'] = _write(directory/'frozen-before.json', before)
+        _require(request['data_profile'] == 'synthetic-qualification' or before['status'] == '', 'clean retained checkout')
+        data, admitted_pins = admit(request)
+        pins.update(admitted_pins)
+        state['qualification_only'] = request['data_profile'] == 'synthetic-qualification'
+        state['input_sha256'] = _write(directory/'input.json', data)['sha256']
+        inputs = data['bundle']['inputs']
+        frozen_inputs = _bytes(inputs)
+        selected = data['selected']
+        qualification = data['qualification']
+        state['p3_qualified'] = qualification['p3_qualified']
+        ids = list(profiles.EXPLICIT_PROFILE_IDS)
+        plan = {'schema': SCHEMA+'plan-v1', 'profile_ids': qualification['qualified_profile_ids'],
+            'settings': {profile_id: profiles.get_profile(profile_id).settings() for profile_id in qualification['qualified_profile_ids']},
+            **{key: selected['observation'][key] for key in ('q_hex', 'raw_z_hex', 'phase_hex', 'target_state_si')},
+            'controls_hex': selected['row']['controls_hex'], 'p3_qualified': state['p3_qualified'],
+            'deadline_adapter': {'value': DEADLINE, 'meaning': 'finite-platform-adapter-not-research-timeout'},
+            'units': {'origin': 'SSB', 'orientation': 'J2000', 'time_scale': 'TDB seconds since J2000',
+                      'position': 'm', 'velocity': 'm/s', 'mass': 'kg'}}
+        state['plan_sha256'] = _write(directory/'plan.json', plan)['sha256']
+        _write(directory/'pinned-before.json', pins)
+        factory = native.prepare_precision_trial
+        if state['qualification_only']:
+            path = Path(request['synthetic_factory']['path'])
+            spec = importlib.util.spec_from_file_location('_precision_qualification_factory', path)
+            _require(spec is not None and spec.loader is not None, 'synthetic factory specification')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            _require(getattr(module, 'qualification_only', None) is True, 'qualification-only injected evaluator')
+            factory = module.prepare_precision_trial
+        evaluate, verify = factory(inputs, DEADLINE, numerical_source_sha256=qualification['numerical_source_sha256'])
+        _require(callable(evaluate) and callable(verify), 'prepared evaluator/final verifier')
+        collected: dict[str, list[dict[str, Any]]] = {}
+        previous_d: list[dict[str, Any]] | None = None
+        for profile_index, profile_id in enumerate(ids):
+            if profile_index == 3 and not state['p3_qualified']:
+                state['termination'] = 'qualified-floor'
+                break
+            collected[profile_id] = []
+            for repeat_index in range(1 if profile_index == 0 else 2):
+                index = state['counters']['evaluations_attempted']
+                point = {key: deepcopy(selected['row'][key]) for key in ('parameters', 'parameters_hex', 'controls', 'controls_hex')}
+                point.update(id=index, index=index, role='precision', profile=profile_id, parent=selected['row']['id'],
+                             axis=None, sign=None, phase_hex=selected['observation']['phase_hex'])
+                attempt = journal.append('attempt', {'profile_id': profile_id, 'repeat_index': repeat_index, 'point': point})
+                row = {**deepcopy(point), 'outcome': 'attempted', 'control_attempts': 0, 'attempted_arcs': 0,
+                       'completed_arcs': 0, 'started_monotonic_s': time.monotonic()}
+                state['counters']['evaluations_attempted'] += 1
+                error = None
+                try:
+                    evaluate(row, DEADLINE)
+                    _require(_bytes(inputs) == frozen_inputs, 'immutable evaluated inputs')
+                    _validate_row(inputs, row, point)
+                except BaseException as exc:
+                    error = f'{type(exc).__name__}: {exc}'
+                    state['first_error'] = state['first_error'] or error
+                    raise
+                finally:
+                    row['finished_monotonic_s'] = time.monotonic()
+                    row['elapsed_s'] = row['finished_monotonic_s']-row['started_monotonic_s']
+                    ref = journal.append('row', {'attempt': attempt, 'row': _snapshot(row), 'error': error})
+                    state['rows'].append(ref)
+                    for key in ('control_attempts', 'attempted_arcs', 'completed_arcs'):
+                        value = row.get(key)
+                        if type(value) is not int or value < 0 or state['counters'][key] is None:
+                            state['counters'][key] = None
+                        else:
+                            state['counters'][key] += value
+                collected[profile_id].append(row)
+            if profile_index == 0:
+                _require(_exact(collected[profile_id][0], data['saved_p0'])
+                         and collected[profile_id][0]['settings'] == data['saved_p0']['settings'], 'P0 literal saved tighter parity')
+                state['p0_parity'] = True
+                journal.append('parity', {'passed': True, 'row': state['rows'][-1]})
+                continue
+            state['repeats_exact'][profile_id] = _exact(*collected[profile_id], epochs=True)
+            _require(state['repeats_exact'][profile_id], 'exact per-profile state/mass/epoch repeat')
+            current_d = differences(collected[ids[profile_index-1]][0], collected[profile_id][0])
+            if profile_index == 1:
+                previous_d = current_d
+                continue
+            _require(previous_d is not None, 'previous precision differences')
+            shrinks = contracting(previous_d, current_d)
+            passed = shrinks and all(item['passed'] for item in current_d)
+            stop = 'point-consistency' if passed else 'noncontraction' if not shrinks else 'qualified-floor' if profile_index == 3 or not state['p3_qualified'] else 'continue'
+            decision = journal.append('decision', {'pair_index': profile_index-1, 'd_k': current_d,
+                'previous_d_k': previous_d, 'contracting': shrinks, 'repeats_exact': True, 'passed': passed, 'stop_reason': stop})
+            state['decisions'].append(decision)
+            previous_d = current_d
+            if stop != 'continue':
+                state['termination'] = stop
+                state['point_consistency_established'] = passed
+                break
+        state['status'] = 'completed'
+    except BaseException as exc:
+        state['first_error'] = state['first_error'] or f'{type(exc).__name__}: {exc}'
+        state['termination'] = 'interrupted' if isinstance(exc, KeyboardInterrupt) else 'failed'
+        journal.append('failure', {'error': state['first_error'], 'exception_type': type(exc).__name__})
+        traceback.print_exc()
+    finally:
+        if verify is not None:
+            try:
+                verify(DEADLINE)
+                state['final_resources_verified'] = True
+            except BaseException as exc:
+                error = f'{type(exc).__name__}: {exc}'
+                state['first_error'] = state['first_error'] or error
+                state['secondary_errors'].append(error)
+                state['status'], state['termination'] = 'failed', 'failed'
+                journal.append('failure', {'error': error, 'exception_type': type(exc).__name__})
+                traceback.print_exc()
+        try:
+            _require(inputs is None or _bytes(inputs) == frozen_inputs, 'final immutable inputs')
+            after_pins = {name: _pin(Path(name)) for name in pins}
+            _write(directory/'pinned-after.json', after_pins)
+            _require(after_pins == pins, 'unchanged protected bytes')
+            if before is not None:
+                after = _freeze(Path(request['repository']))
+                state['frozen_after'] = _write(directory/'frozen-after.json', after)
+                state['checkout_unchanged'] = after == before
+                _require(state['checkout_unchanged'], 'frozen checkout/Git')
+        except BaseException as exc:
+            error = f'{type(exc).__name__}: {exc}'
+            state['first_error'] = state['first_error'] or error
+            state['secondary_errors'].append(error)
+            state['status'], state['termination'] = 'failed', 'failed'
+            journal.append('failure', {'error': error, 'exception_type': type(exc).__name__})
+            traceback.print_exc()
+        if state['first_error'] is not None:
+            state['status'] = 'failed'
+            state['point_consistency_established'] = False
+        state['finished_monotonic_s'] = time.monotonic()
+        state['elapsed_s'] = state['finished_monotonic_s']-started
+        _write(directory/'result.json', state)
+    checked = None
+    error = state['first_error']
+    try:
+        from .research_precision_audit import audit
+        checked = audit(directory)
+        _write(directory/'audit.json', checked)
+    except (ValueError, KeyError, TypeError, ArithmeticError, ImportError, OSError) as exc:
+        error = error or f'{type(exc).__name__}: {exc}'
+        traceback.print_exc()
+    passed = state['status'] == 'completed' and checked is not None and checked['passed'] is True and checked['complete'] is True
+    _write(directory/'completion.json', {'method': METHOD, 'pid': os.getpid(), 'passed': passed,
+        'first_error': error, 'result_sha256': _pin(directory/'result.json'),
+        'audit_sha256': _pin(directory/'audit.json') if checked is not None else None,
+        **{key: False for key in _GLOBAL}})
+    return 0 if passed else 2
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('request', type=Path)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args(argv)
+    return run(args.request.resolve(), args.output.resolve())
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

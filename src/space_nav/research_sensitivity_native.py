@@ -292,8 +292,9 @@ def _inventory(env: Any) -> dict[str, Any]:
     }
 
 
-def prepare_trial(
-    inputs: dict[str, Any], deadline_s: float
+def _prepare_trial(
+    inputs: dict[str, Any], deadline_s: float, *,
+    numerical_source_sha256: dict[str, str] | None = None,
 ) -> tuple[Callable[[dict[str, Any], float], None], Callable[[float], None]]:
     """Admit retained physics and return an evaluator plus explicit resource check.
 
@@ -319,11 +320,23 @@ def prepare_trial(
         raise ValueError(
             "E22 requires original 44 sources, 15 resources and 4 Conda records"
         )
+    overrides = numerical_source_sha256
+    if overrides is not None:
+        expected = {str(repo / "src/space_nav" / name)
+                    for name in ("research.py", "research_propagation.py")}
+        if (type(overrides) is not dict or set(overrides) != expected
+                or not all(type(pin) is str and len(pin) == 64
+                           and all(char in "0123456789abcdef" for char in pin)
+                           for pin in overrides.values())):
+            raise ValueError("precision exact two numerical source overrides required")
+        if not {"research.py", "research_propagation.py"} <= set(sources):
+            raise ValueError("precision literal original44 numerical ancestry required")
     files: list[tuple[Path, str]] = []
     for name, pin in sources.items():
         if Path(name).name != name or not name.endswith(".py"):
             raise ValueError("invalid physical source name")
-        files.append((repo / "src/space_nav" / name, pin))
+        path = repo / "src/space_nav" / name
+        files.append((path, overrides.get(str(path), pin) if overrides is not None else pin))
     scenario_path = repo / "examples/m3_feasible_mission.toml"
     reference_path = repo / "docs/adr/experiments/0079-research-reference.json"
     files.extend(
@@ -371,8 +384,15 @@ def prepare_trial(
         raise TimeoutError("E22 preparation deadline after coverage")
 
     def evaluate(row: dict[str, Any], collection_deadline_s: float) -> None:
-        if row["profile"] not in ("nominal", "tighter"):
-            raise ValueError("unknown E22 profile")
+        explicit_profile = None
+        if overrides is None:
+            if row["profile"] not in ("nominal", "tighter"):
+                raise ValueError("unknown E22 profile")
+            expected_profile_settings = inputs["settings"][row["profile"]]
+        else:
+            from .research_precision_profiles import get_profile
+            explicit_profile = get_profile(row["profile"])
+            expected_profile_settings = explicit_profile.settings()
         remaining = collection_deadline_s - time.monotonic()
         if remaining <= 0:
             raise TimeoutError("E22 shared collection deadline")
@@ -388,6 +408,8 @@ def prepare_trial(
                 )
                 _same(_inventory(env), prior["environment"], "physical environment")
                 controls = tuple(float.fromhex(word) for word in row["controls_hex"])
+                options = ({"explicit_profile": explicit_profile}
+                           if explicit_profile is not None else {})
                 result = api.compose(
                     budget,
                     scenario,
@@ -397,6 +419,7 @@ def prepare_trial(
                     controls,
                     tighter=row["profile"] == "tighter",
                     register_control=True,
+                    **options,
                 )
                 row.update(
                     actual_profile=result.profile,
@@ -409,11 +432,20 @@ def prepare_trial(
                         for state in result.boundaries
                     ],
                 )
+                if explicit_profile is not None:
+                    row.update(
+                        boundary_epochs_tdb_s=[state.epoch_tdb_s for state in result.boundaries],
+                        boundary_labels=[state.label for state in result.boundaries],
+                        environment_inventory=_inventory(env),
+                        checked_state_count=result.checked_state_count,
+                        check_coverage=result.check_coverage,
+                        progress=asdict(result.progress),
+                    )
                 if result.profile != row["profile"]:
                     raise ValueError("E22 result profile differs")
                 _same(
                     row["settings"],
-                    inputs["settings"][row["profile"]],
+                    expected_profile_settings,
                     "integrator settings",
                 )
                 if result.outcome != "completed":
@@ -434,12 +466,43 @@ def prepare_trial(
                 attempted_arcs=budget.native_arc_propagations,
                 completed_arcs=budget.completed_arcs,
             )
+            if explicit_profile is not None:
+                row.update(checked_arc_count=budget.completed_arcs,
+                    event_coverage={
+                        "checked_arc_count": budget.completed_arcs,
+                        "complete": row.get("outcome") == "completed" and budget.completed_arcs == 3,
+                        "coverage_interval_tdb_s": [candidate.departure_epoch_tdb_s,
+                                                    candidate.arrival_epoch_tdb_s],
+                        "source": "existing-three-arc-composer",
+                    })
 
     def verify_final(collection_deadline_s: float) -> None:
         for path, pin in files:
             _current_file(path, pin, collection_deadline_s)
 
     return evaluate, verify_final
+
+
+def prepare_trial(
+    inputs: dict[str, Any], deadline_s: float
+) -> tuple[Callable[[dict[str, Any], float], None], Callable[[float], None]]:
+    """Preserve literal original44 admission and nominal/tighter SI semantics."""
+    return _prepare_trial(inputs, deadline_s)
+
+
+def prepare_precision_trial(
+    inputs: dict[str, Any], deadline_s: float, *,
+    numerical_source_sha256: dict[str, str],
+) -> tuple[Callable[[dict[str, Any], float], None], Callable[[float], None]]:
+    """Use explicit profiles with42 original and two qualified numerical sources.
+
+    The historical input/source map stays literal. Resources, physical data,
+    SSB/J2000, SI and TDB epochs use the existing native three-arc boundary.
+    """
+    if numerical_source_sha256 is None:
+        raise ValueError("precision two numerical source overrides required")
+    return _prepare_trial(inputs, deadline_s,
+                          numerical_source_sha256=numerical_source_sha256)
 
 
 def prepare(

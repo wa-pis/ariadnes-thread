@@ -1,36 +1,40 @@
 # Current State
 
-Updated: 2026-12-16 (Europe/Samara). Keep under60lines.
+Updated: 2026-12-16 (Europe/Samara). Keep under 60 lines.
 
-## Next immediately: one integration-precision campaign
-[ADR0404](docs/adr/0404-qualify-fixed-point-integration-precision.md) covers implementation/qualification/execution
-at the same exact continuous returned q/controls/phase. E29.28: immutable explicit
-profiles, shared3arc engine/API and honest42+2numerical-source transition,
-separate factory/campaign/checker. No duplicate dynamics, monkeypatch, rewritten
-old44pins or physical/gate change. Qualify retained static/native analytic/cold
-paths and frozen full portable/live/Ruff/strict, commit/push, then E29.29 actual
-P0parity/P1repeat/P2repeat and only qualified eligibleP3repeat. No fitting now.
+## Next: E29.29 fixed-point integration precision
+[ADR0404](docs/adr/0404-qualify-fixed-point-integration-precision.md) E29.28 is
+implemented and qualified. After the qualified commit/push, fresh receipt-bound
+admission must run the same exact returned q/controls/phase once: P0 saved-tighter
+parity, P1 repeat, then P2 repeat. P3 is unqualified and must not be dispatched.
+No retained explicit-profile ladder was executed during qualification; E29.29 is open.
+No optimizer, initializer, physical/gate change or unchanged failed replay.
 
-## Latest verified result
-[Outcome](docs/adr/experiments/0404-profile-comparison-outcome.json): frozenfcee0a2,
-actualexit0/30.523770958s/2tighter evaluations/6arcs; exact repeat, first_errornull.
-357 independent saved checks pass; all401pins/2266checkout members and69runtime/
-sevenSciPy/original44physical/15resources/fourConda records exact.
-Scientific comparison FAIL: departure0.007434805m/2.899e-6m/s passes, coast
-294.952100930m/0.013640152321m/s andarrival315.317236198m/0.007320816586m/s fail.
-Tighter miss7353543.993m/20.461626405m/s; no closure or truth established.
-First sampled failure iscoastend; amplified departure error remains possible.
-Do not repeat consumed point comparison or refit the inconsistent nominal map.
+## Verified implementation qualification
+[Receipt](docs/adr/experiments/0404-precision-qualification.json) and
+[evidence](docs/adr/experiments/0404-precision-qualification-evidence.zip):
+10349 portable / 42 existing skips / 434 live; frozen full exit0/first_error null;
+Ruff, strict OpenSpec, cold paths, native oracles and retained static checks PASS.
+Measured frozen working tree based on `29f0bdf`; exact 72 runtime pins are
+in the receipt, including 42 unchanged original sources plus two numerical
+extensions, a separate factory extension and three new modules. Old44/69 maps
+remain literal; seven SciPy/15 resources/four Conda records are unchanged.
+2261 static checks used zero science imports/SPICE/propagation/optimizer;
+21 synthetic native checks qualify P0-P2 only. P3 no-clamp readback is
+unavailable and its native minimum-step refusals remain preserved.
 
-## Qualification and authority
-Current runtime unchanged from [ADR0402](docs/adr/0402-run-one-continuous-centered-shooting-solve.md):
-10218portable/42existing skips/413live/Ruff/strict PASS; full not repeated for
-0404documentation. New explicit-profile implementation is not qualified yet.
-P0=existing tighter1e-13;P1=3e-14;P2=1e-14;P3=1e-15 conditionalonqualifiednative
-behavior andmeasuredcontraction. Full settings/acceptance/stops inADR0404.
-All-four10m/0.0001m/s/1e-6kg gates unchanged, plus1000m/0.01m/s target closure.
-Agreement/repeats/contraction would mean fixed-point consistency only, not
-derivatives/physicalaccuracy/feasibility/safety. All science/model/safetyflagsfalse.
-M3/task3.9 open. User removesresearchquotas; automation ariadna-m3 PAUSED.
-No paid compute/physicalchange/newcandidate/ML/latermilestone/UIexpansion.
-No pendinguserpermission; commit/push verified stages and continue here.
+## Retained scientific result
+[Existing-profile outcome](docs/adr/experiments/0404-profile-comparison-outcome.json)
+remains negative: coast294.952m/0.01364015m/s and arrival315.317m/0.007320817m/s
+exceed the original agreement gates; the tighter observation repeats exactly.
+No target closure or truth is established. The continuous solve is consumed;
+[ADR0403](docs/adr/0403-retain-continuous-stop-and-check-current-precision.md)
+corrects returned-repeat prose to row106/record281, parent77; evidence is unchanged.
+
+## Gates and authority
+All-four10m/0.0001m/s/1e-6kg agreement and1000m/0.01m/s closure gates are unchanged.
+Point consistency would not establish derivatives, physical accuracy, feasibility
+or continuous safety. All science/model/safety flags remain false; M3/task3.9 open.
+User removes research quotas; automation ariadna-m3 remains PAUSED. No paid compute,
+new candidate, physical change, ML, later-milestone or UI expansion.
+No pending user permission; commit/push verified stages and continue here.

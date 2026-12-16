@@ -1,0 +1,606 @@
+"""Independent standard-library saved-evidence checker for fixed-point precision.
+
+This module imports no producer, profile registry, optimizer, native library,
+or project scientific helper. Agreement is numerical consistency, never truth.
+"""
+from __future__ import annotations
+
+from fractions import Fraction
+from hashlib import sha256
+import json
+import math
+import zipfile
+from pathlib import Path
+from typing import Any
+
+_IDS = tuple(f"precision-rkdp87-r{i}-v1" for i in range(4))
+_ARCS = ("departure-burn", "coast", "arrival-burn")
+_GATES = (Fraction(10)**2, Fraction(0.0001)**2, Fraction(1e-6)**2)
+_LABELS = ("departure-ignition", "departure-cutoff", "arrival-ignition", "arrival-cutoff")
+_COVERAGE = (
+    "Checks count repeated evaluations, not unique epochs: pre-arc states, "
+    "custom full-step termination evaluations within the arc, and saved native "
+    "history including endpoints. No RK minor-stage or continuous-interval "
+    "guarantee; between-check impacts, small bodies and debris are not excluded."
+)
+
+
+class PrecisionAuditError(ValueError):
+    """Saved precision evidence is malformed or internally inconsistent."""
+
+
+def _require(condition: bool, label: str) -> None:
+    if not condition:
+        raise PrecisionAuditError(label)
+
+
+def _unique(items: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in items:
+        _require(key not in result, "duplicate JSON key "+key)
+        result[key] = value
+    return result
+
+
+def _finite(value: Any) -> None:
+    if type(value) is float:
+        _require(math.isfinite(value), "nonfinite JSON value")
+    elif type(value) is list:
+        for item in value:
+            _finite(item)
+    elif type(value) is dict:
+        for item in value.values():
+            _finite(item)
+
+
+def _read(path: Path) -> dict[str, Any]:
+    _require(path.is_file() and not path.is_symlink(), "regular saved file "+str(path))
+    value = json.loads(path.read_bytes(), object_pairs_hook=_unique,
+                       parse_constant=lambda value: (_ for _ in ()).throw(
+                           PrecisionAuditError("nonfinite JSON "+value)))
+    _require(type(value) is dict, "saved JSON object")
+    _finite(value)
+    return value
+
+
+def _pin(path: Path) -> str:
+    _require(path.is_file() and not path.is_symlink(), "regular pinned file "+str(path))
+    before = path.stat()
+    digest = sha256()
+    with path.open("rb") as stream:
+        while block := stream.read(1024*1024):
+            digest.update(block)
+    after = path.stat()
+    _require((before.st_size, before.st_mtime_ns, before.st_ctime_ns) ==
+             (after.st_size, after.st_mtime_ns, after.st_ctime_ns), "file changed during hash")
+    return digest.hexdigest()
+
+
+def _ref(directory: Path, item: dict[str, Any]) -> Path:
+    path = directory/item["path"]
+    _require(not Path(item["path"]).is_absolute() and path.resolve().is_relative_to(directory.resolve()),
+             "reference escapes evidence directory")
+    _require(_pin(path) == item["sha256"], "saved reference SHA256")
+    return path
+
+
+def _words(value: Any) -> Any:
+    if type(value) is float:
+        return value.hex()
+    if type(value) is list:
+        return [_words(item) for item in value]
+    if type(value) is dict:
+        return {key: _words(item) for key, item in value.items()}
+    return value
+
+
+def _same(first: Any, second: Any) -> bool:
+    return _words(first) == _words(second)
+
+
+def _vector(value: Any, size: int) -> list[float]:
+    _require(type(value) is list and len(value) == size, "vector dimension")
+    _require(all(type(v) in (int, float) and math.isfinite(v) for v in value), "finite numeric vector")
+    return [float(v) for v in value]
+
+
+def _decode(words: Any, size: int) -> list[float]:
+    _require(type(words) is list and len(words) == size and all(type(v) is str for v in words),
+             "hex vector dimension")
+    values = [float.fromhex(v) for v in words]
+    _require(all(math.isfinite(v) and v.hex() == word for v, word in zip(values, words)),
+             "canonical binary64 words")
+    return values
+
+
+def _settings(index: int) -> dict[str, Any]:
+    """Literal independent ADR0404 recipe, deliberately no registry import."""
+    relative = (1e-13, 3e-14, 1e-14, 1e-15)[index]
+    absolute = ((1e-5, 1e-8, 1e-11), (3e-6, 3e-9, 3e-12),
+                (1e-6, 1e-9, 1e-12), (1e-7, 1e-10, 1e-13))[index]
+    result: dict[str, Any] = {}
+    for arc in _ARCS:
+        coast = arc == "coast"
+        result[arc] = {
+            "coefficient_set": "rkdp_87", "relative_tolerance": relative,
+            "absolute_tolerances_si": [absolute[0]]*3+[absolute[1]]*3+[absolute[2]],
+            "initial_step_s": (75.0 if coast else .25)/2**index,
+            "maximum_step_s": (21600.0 if coast else 7.5)/2**index,
+            "minimum_step_s": 1e-5 if coast else 1e-8,
+            "minimum_step_handling": "throw_exception_below_minimum",
+            "accept_infinity_step": False, "accept_nan_step": False,
+            "assess_termination_on_minor_steps": False,
+        }
+    return result
+
+
+def _differences(first: dict[str, Any], second: dict[str, Any]) -> tuple[list[dict[str, Any]], list[list[Fraction]]]:
+    shown: list[dict[str, Any]] = []
+    exact: list[list[Fraction]] = []
+    for boundary in range(4):
+        delta = [Fraction(a)-Fraction(b) for a, b in zip(
+            first["boundary_states_si"][boundary], second["boundary_states_si"][boundary])]
+        mass = Fraction(first["boundary_masses_kg"][boundary])-Fraction(second["boundary_masses_kg"][boundary])
+        squared = [sum((v*v for v in delta[:3]), Fraction()),
+                   sum((v*v for v in delta[3:]), Fraction()), mass*mass]
+        exact.append(squared)
+        shown.append({"boundary_index": boundary, "position_m": math.sqrt(float(squared[0])),
+                      "velocity_m_s": math.sqrt(float(squared[1])), "mass_kg": float(abs(mass)),
+                      "position_squared_fraction": str(squared[0]),
+                      "velocity_squared_fraction": str(squared[1]), "mass_fraction": str(abs(mass)),
+                      "passed": all(v <= gate for v, gate in zip(squared, _GATES))})
+    return shown, exact
+
+
+def _contracts(previous: list[list[Fraction]], current: list[list[Fraction]]) -> bool:
+    return all(new < old if old > gate else new <= gate
+               for before, after in zip(previous, current)
+               for old, new, gate in zip(before, after, _GATES))
+
+
+def _external(item: dict[str, Any]) -> Path:
+    path = Path(item["path"])
+    _require(path.is_absolute() and _pin(path) == item["sha256"], "external pinned reference")
+    return path
+
+
+def _json_bytes(raw: bytes) -> dict[str, Any]:
+    value = json.loads(raw, object_pairs_hook=_unique)
+    _require(type(value) is dict, "archive JSON object")
+    _finite(value)
+    return value
+
+
+def _capsule(item: dict[str, Any]) -> dict[str, bytes]:
+    with zipfile.ZipFile(_external(item)) as archive:
+        names = archive.namelist()
+        _require(len(set(names)) == len(names) and all(not Path(n).is_absolute()
+                 and ".." not in Path(n).parts for n in names), "safe unique archive names")
+        members = {name: archive.read(name) for name in names}
+    manifest = _json_bytes(members["manifest.json"])["member_manifest"]
+    _require(set(manifest) == set(members)-{"manifest.json"}, "complete archive manifest")
+    for name, metadata in manifest.items():
+        _require(len(members[name]) == metadata["bytes"] and
+                 sha256(members[name]).hexdigest() == metadata["sha256"], "archive member hash")
+    return members
+
+
+def _archived(members: dict[str, bytes], prefix: str, ref: dict[str, Any]) -> dict[str, Any]:
+    raw = members[prefix+ref["path"]]
+    _require(sha256(raw).hexdigest() == ref["sha256"], "archived referenced hash")
+    return _json_bytes(raw)
+
+
+def _anchors(data: dict[str, Any]) -> None:
+    request, sources = data["request"], data["sources"]
+    retained = request["data_profile"] == "retained"
+    _require(retained or request["data_profile"] == "synthetic-qualification", "explicit data profile")
+    if retained:
+        _require(request["continuous_source"]["sha256"] ==
+                 "8f4cb7467eab4c9773c6cd3d2974beacbca9706375437e8300102cf6d0421df3"
+                 and request["paired_source"]["sha256"] ==
+                 "fca46087d2af1b003c9e34146b16cc89a2330257fa7d3bdf03ad718f3d46afa2",
+                 "published retained source capsule identities")
+    continuous, paired = [_capsule(request[name]) for name in ("continuous_source", "paired_source")]
+    qualification = _read(_external(request["qualification"]))
+    _require(_same(qualification, data["qualification"]), "literal pinned qualification metadata")
+    _require(qualification["schema"] == "ariadna-precision-campaign-qualification-v1"
+             and qualification["status"] == "qualified-for-retained-calculation"
+             and qualification["qualification_only"] is True
+             and qualification["retained_campaign_executed"] is False, "qualified metadata identity")
+    full = qualification["required_full"]
+    _require(full["exit_code"] == 0 and full["first_error"] is None and full["checkout_frozen"] is True
+             and full["runtime_source_sha256"] == sources["current_runtime_source_sha256"], "full qualification evidence")
+    _require(qualification["lane_counts"]["portable"] >= 10218
+             and qualification["lane_counts"]["live"] >= 434
+             and all(qualification["checks"][k] is True for k in
+                     ("ruff", "strict", "cold", "native_oracles", "retained_static")), "required qualification lanes")
+    evidence = qualification["evidence"]
+    evidence_path = Path(evidence["path"])
+    if not evidence_path.is_absolute():
+        evidence_path = _external(request["qualification"]).parent/evidence_path
+    evidence_path = _external({**evidence, "path": str(evidence_path)})
+    with zipfile.ZipFile(evidence_path) as archive:
+        _require(len(archive.namelist()) == evidence["members"]
+                 and evidence_path.stat().st_size == evidence["bytes"], "full qualification archive identity")
+    _require(qualification["runtime_source_sha256"] == sources["current_runtime_source_sha256"]
+             and qualification["qualified_scipy_source_sha256"] == sources["current_scipy_source_sha256"]
+             and qualification["ancestral_runtime_source_sha256"] == sources["original_runtime_source_sha256"]
+             and qualification["numerical_source_sha256"] == sources["qualified_numerical_extensions"],
+             "independent qualification/source joins")
+    _require(set(qualification["new_runtime_modules"]) == {
+        "research_precision_profiles.py", "research_precision_campaign.py", "research_precision_audit.py"},
+        "qualified new runtime inventory")
+    ids = list(_IDS if qualification["p3_qualified"] else _IDS[:3])
+    _require(type(qualification["p3_qualified"]) is bool and qualification["qualified_profile_ids"] == ids
+             and qualification["native_qualification"] == {
+                 "qualified_profile_ids": ids, "p3_qualified": qualification["p3_qualified"]}, "native qualification floor")
+    cresult = _json_bytes(continuous["run/science/result.json"])
+    bundle = _json_bytes(continuous["run/science/input.json"])
+    cplan = _json_bytes(continuous["run/science/plan.json"])
+    selected = _archived(continuous, "run/science/", cresult["selected"])["payload"]
+    returned = _archived(continuous, "run/science/", cresult["optimizer"])["payload"]
+    _require(_same(bundle, data["bundle"]) and _same(selected, data["selected"]), "literal archived bundle and selected objective")
+    _require(returned["selected"] == cresult["selected"] and returned["q_hex"] == selected["observation"]["q_hex"]
+             and returned["raw_z_hex"] == selected["observation"]["raw_z_hex"] == returned["optimizer"]["x_hex"],
+             "genuine archived returned point")
+    mapped = [float(Fraction(float.fromhex(c))+Fraction(float.fromhex(z)))
+              for c, z in zip(cplan["center_q_hex"], returned["raw_z_hex"])]
+    _require([v.hex() for v in mapped] == returned["q_hex"], "exact archived centered mapping")
+    admission = _json_bytes(continuous["run/admission-request.json"])
+    _require(admission["source_sha256"] == sources["original_runtime_source_sha256"]
+             and admission["scipy_source_sha256"] == sources["current_scipy_source_sha256"], "literal archived69/seven ancestry")
+    repo = Path(request["repository"])
+    prior = bundle["inputs"]["native"]["prior"]["source_sha256"]
+    physical = {str(repo/"src/space_nav"/name): digest for name, digest in prior.items()}
+    preflight = bundle["inputs"]["native"]["preflight"]
+    _require(physical == sources["original_physical_source_sha256"]
+             and preflight["physical_source_sha256"] == physical
+             and preflight["resource_sha256"] == sources["resource_sha256"]
+             and preflight["conda_record_sha256"] == sources["conda_record_sha256"], "literal archived44/15/four protection")
+    pair = _json_bytes(paired["run/result.json"])
+    archived_rows = [_archived(paired, "run/", item) for item in pair["rows"]]
+    _require(pair["process_passed"] is True and pair["tighter_repeat_exact"] is True
+             and pair["first_error"] is None and pair["qualification_only"] is (not retained), "complete archived existing pair")
+    _require(_same(archived_rows[0], data["saved_p0"]) and all(_same(archived_rows[0][k], archived_rows[1][k])
+             for k in ("boundary_states_si", "boundary_masses_kg", "final_state_si", "final_mass_kg", "settings")),
+             "literal archived existing tighter and exact repeat")
+    for row in archived_rows:
+        _require(row["controls_hex"] == selected["row"]["controls_hex"]
+                 and row["parameters_hex"] == selected["row"]["parameters_hex"]
+                 and row["phase_hex"] == selected["observation"]["phase_hex"], "archived paired same delivered point")
+
+
+def _sources(value: dict[str, Any]) -> dict[str, int]:
+    counts = {"original_runtime_source_sha256": 69, "original_physical_source_sha256": 44,
+              "unchanged_original_source_sha256": 42, "qualified_numerical_extensions": 2,
+              "current_scipy_source_sha256": 7, "resource_sha256": 15, "conda_record_sha256": 4}
+    for name, count in counts.items():
+        _require(type(value[name]) is dict and len(value[name]) == count, "source inventory "+name)
+    original = value["original_runtime_source_sha256"]
+    current = value["current_runtime_source_sha256"]
+    new = {str(Path(path).name) for path in set(current)-set(original)}
+    _require(new == {"research_precision_profiles.py", "research_precision_campaign.py", "research_precision_audit.py"}
+             and len(current) == 72 and set(original) <= set(current), "qualified runtime extension allowlist")
+    changed = {Path(path).name for path in original if original[path] != current[path]}
+    _require(changed <= {"research.py", "research_propagation.py", "research_sensitivity_native.py"},
+             "original runtime source transition")
+    old_physical = value["original_physical_source_sha256"]
+    unchanged = value["unchanged_original_source_sha256"]
+    extensions = value["qualified_numerical_extensions"]
+    _require({Path(p).name for p in extensions} == {"research.py", "research_propagation.py"},
+             "two qualified numerical extensions")
+    _require(set(unchanged) == set(old_physical)-set(extensions), "42 plus two physical ancestry")
+    _require(all(unchanged[p] == old_physical[p] == current[p] for p in unchanged),
+             "42 original physical bytes unchanged")
+    _require(all(current[p] == h for p, h in extensions.items()), "qualified extension current identity")
+    _require(all(original.get(p) == h for p, h in old_physical.items()), "literal historical44 ancestry")
+    for name in ("current_runtime_source_sha256", "current_scipy_source_sha256", "resource_sha256", "conda_record_sha256"):
+        for path, digest in value[name].items():
+            _require(_pin(Path(path)) == digest, "current pinned bytes "+path)
+    return {name: len(mapping) for name, mapping in value.items() if isinstance(mapping, dict)}
+
+
+def _row(row: dict[str, Any], point: dict[str, Any], index: int,
+         inputs: dict[str, Any], plan: dict[str, Any]) -> None:
+    for key, value in point.items():
+        _require(_same(row.get(key), value), "frozen native point "+key)
+    _require(row["profile"] == row["actual_profile"] == _IDS[index], "actual explicit profile")
+    _require(row["outcome"] == "completed" and not row.get("error") and not row.get("reason"),
+             "complete native row")
+    for key, expected in (("control_attempts", 1), ("attempted_arcs", 3), ("completed_arcs", 3)):
+        _require(type(row[key]) is int and row[key] == expected, "native budget-origin "+key)
+    _require(_same(row["settings"], _settings(index)), "independent explicit settings")
+    _require([v.hex() for v in _vector(row["parameters"], 6)] == row["parameters_hex"]
+             and [v.hex() for v in _vector(row["controls"], 6)] == row["controls_hex"], "numeric physical words")
+    _require(row["parameters_hex"] == plan["q_hex"][:6] and row["controls_hex"] == plan["controls_hex"]
+             and row["phase_hex"] == plan["phase_hex"], "same delivered physical point")
+    states = row["boundary_states_si"]
+    _require(type(states) is list and len(states) == 4, "four boundary states")
+    for state in states:
+        _vector(state, 6)
+    masses = _vector(row["boundary_masses_kg"], 4)
+    _require(_same(masses[0], inputs["initial_mass_kg"]), "exact initial mass operand")
+    _require(_same(states[-1], row["final_state_si"]) and _same(masses[-1], row["final_mass_kg"]),
+             "exact final boundary identity")
+    context = inputs["context"]
+    initial = context["initial_state"]
+    _require(_same(states[0], initial["position_m"]+initial["velocity_m_s"]), "fixed initial state")
+    controls = _decode(plan["controls_hex"], 6)
+    candidate = context["candidate"]
+    first, last = candidate["departure_epoch_tdb_s"], candidate["arrival_epoch_tdb_s"]
+    epochs = [first, first+controls[2], last-controls[5], last]
+    _require(all(a < b for a, b in zip(epochs, epochs[1:])), "representable epoch progress")
+    _require(_same(row["boundary_epochs_tdb_s"], epochs), "exact boundary epochs")
+    _require(tuple(row["boundary_labels"]) == _LABELS, "boundary labels")
+    _require(type(row["checked_state_count"]) is int and row["checked_state_count"] >= 4
+             and row["check_coverage"] == _COVERAGE
+             and row["progress"] == {"attempted_arcs": 3, "completed_arcs": 3, "continuous_safety_verified": False},
+             "actual sampled checks and native progress")
+    native_target = inputs["target_state_si"]
+    residual = [a-b for a, b in zip(row["final_state_si"], native_target)]
+    scaled = [v/unit for v, unit in zip(residual, [1000.]*3+[.01]*3)]
+    _require(_same(row["residual_si"], residual) and _same(row["scaled_residual"], scaled),
+             "native fixed-target residual semantics")
+    _require(row["checked_arc_count"] == 3 and type(row["checked_arc_count"]) is int,
+             "three checked arcs")
+    coverage = row["event_coverage"]
+    _require(coverage["complete"] is True and row["progress"]["continuous_safety_verified"] is False
+             and coverage == {"checked_arc_count": 3, "complete": True,
+                         "coverage_interval_tdb_s": [first, last],
+                         "source": "existing-three-arc-composer"}, "declared event coverage")
+    _require(_same(row["environment_inventory"], context["environment"]), "fresh physical environment inventory")
+    rate, initial_mass = Fraction(inputs["mass_rate_kg_s"]), Fraction(inputs["initial_mass_kg"])
+    expected = [initial_mass, initial_mass-rate*Fraction(controls[2]),
+                initial_mass-rate*Fraction(controls[2]),
+                initial_mass-rate*(Fraction(controls[2])+Fraction(controls[5]))]
+    _require(all(inputs["dry_mass_kg"] < mass <= initial_mass and abs(Fraction(mass)-wanted) <= Fraction(1e-6)
+                 for mass, wanted in zip(masses, expected)), "constant-rate mass ledger")
+    _require(masses[1].hex() == masses[2].hex(), "exact coast mass handoff")
+
+
+def _refusal(directory: Path, result: dict[str, Any]) -> dict[str, Any]:
+    _require(result["schema"] == "ariadna-precision-campaign-result-v1" and result["status"] == "failed"
+             and type(result["first_error"]) is str and bool(result["first_error"]), "honest preflight refusal")
+    _require(result["input_sha256"] is None and result["plan_sha256"] is None and not result["rows"]
+             and all(type(v) is int and v == 0 for v in result["counters"].values()), "zero native work on refusal")
+    _require(result["point_consistency_established"] is False and all(result[name] is False for name in (
+        "scientific_acceptance", "model_adopted", "continuous_safety_verified")), "refusal cannot claim science")
+    previous: str | None = None
+    first_saved_error: str | None = None
+    paths = sorted((directory/"records").iterdir())
+    for index, path in enumerate(paths):
+        record = _read(path)
+        _require(path.name == f"{index:012d}.json" and record["sequence"] == index
+                 and record["previous_sha256"] == previous and record["kind"] == "failure"
+                 and bool(record["payload"]["error"]), "retained preflight failure chain")
+        if index == 0:
+            first_saved_error = record["payload"]["error"]
+        previous = _pin(path)
+    _require(result["first_error"] == first_saved_error, "preflight original first error retained")
+    _require(result["p0_parity"] is False and not result["repeats_exact"] and not result["decisions"],
+             "preflight refusal cannot claim observations")
+    _require(bool(paths) and len(paths) == result["records"] and previous == result["last_record_sha256"],
+             "complete refusal chain")
+    for key in ("frozen_before", "frozen_after"):
+        if result[key] is not None:
+            _ref(directory, result[key])
+    return {"schema": "ariadna-precision-campaign-audit-v1", "passed": True, "complete": False,
+            "first_error": None, "records": len(paths), "refusal_error": result["first_error"],
+            "point_consistency_established": False, "scientific_acceptance": False,
+            "model_adopted": False, "continuous_safety_verified": False}
+
+
+def _audit(directory: Path) -> dict[str, Any]:
+    result = _read(directory/"result.json")
+    if not (directory/"input.json").exists():
+        return _refusal(directory, result)
+    data, plan = [_read(directory/name) for name in ("input.json", "plan.json")]
+    for value, name in ((data, "input"), (plan, "plan"), (result, "result")):
+        _require(value["schema"] == f"ariadna-precision-campaign-{name}-v1", name+" schema")
+    _require(result["input_sha256"] == _pin(directory/"input.json") and
+             result["plan_sha256"] == _pin(directory/"plan.json"), "input/plan hashes")
+    _anchors(data)
+    _require(_same(data["request"], _read(directory/"request.json")), "literal saved request")
+    source_counts = _sources(data["sources"])
+    inputs, selected = data["bundle"]["inputs"], data["selected"]
+    obs = selected["observation"]
+    _require(plan["q_hex"] == obs["q_hex"] and plan["raw_z_hex"] == obs["raw_z_hex"]
+             and plan["controls_hex"] == selected["row"]["controls_hex"]
+             and plan["phase_hex"] == obs["phase_hex"]
+             and _same(plan["target_state_si"], obs["target_state_si"]), "frozen selected point and target")
+    q = _decode(plan["q_hex"], 7)
+    maximum = inputs["maximum_burn_s"]
+    total = q[2]*maximum
+    control = [q[0], q[1], q[5]*total, q[3], q[4], (1-q[5])*total]
+    _require([v.hex() for v in control] == plan["controls_hex"], "independent physical command mapping")
+    phase = (float.fromhex(obs["phase0_hex"])+q[6]) % math.tau
+    phase = 0.0 if phase in (0, math.tau) else phase
+    _require(phase.hex() == plan["phase_hex"], "independent canonical phase")
+    _require(type(plan["p3_qualified"]) is bool and result["p3_qualified"] == plan["p3_qualified"]
+             == data["qualification"]["p3_qualified"]
+             and plan["profile_ids"] == data["qualification"]["qualified_profile_ids"],
+             "P3 qualification identity")
+    _require(plan["units"] == {"origin": "SSB", "orientation": "J2000", "time_scale": "TDB seconds since J2000",
+                                "position": "m", "velocity": "m/s", "mass": "kg"}, "scientific coordinate units")
+    _require(result["qualification_only"] is (data["request"]["data_profile"] == "synthetic-qualification"),
+             "qualification outcome label")
+    allowed = list(_IDS if plan["p3_qualified"] else _IDS[:3])
+    _require(plan["profile_ids"] == allowed, "qualified ladder only")
+    _require(set(plan["settings"]) == set(allowed) and all(
+        _same(plan["settings"][name], _settings(i)) for i, name in enumerate(allowed)), "literal profile recipe")
+    records: list[dict[str, Any]] = []
+    previous: str | None = None
+    paths = sorted((directory/"records").iterdir())
+    for sequence, path in enumerate(paths):
+        record = _read(path)
+        _require(path.name == f"{sequence:012d}.json" and record["sequence"] == sequence
+                 and record["schema"] == "ariadna-precision-campaign-record-v1"
+                 and record["previous_sha256"] == previous, "immutable record hash chain")
+        previous = _pin(path)
+        records.append(record)
+    _require(len(records) == result["records"] and previous == result["last_record_sha256"],
+             "complete record count and chain tip")
+    schedule = [(0, 0), (1, 0), (1, 1), (2, 0), (2, 1), (3, 0), (3, 1)]
+    completed: dict[tuple[int, int], dict[str, Any]] = {}
+    attempts: list[dict[str, Any]] = []
+    row_refs: list[dict[str, str]] = []
+    decisions: list[dict[str, Any]] = []
+    decision_refs: list[dict[str, str]] = []
+    pending: dict[str, Any] | None = None
+    failures = 0
+    retained_errors: list[str] = []
+    parity_records = 0
+    for record in records:
+        payload = record["payload"]
+        if record["kind"] == "attempt":
+            _require(pending is None and not failures and len(attempts) < len(schedule), "no retry or overlapping attempt")
+            index, repeat = schedule[len(attempts)]
+            _require(index < len(allowed) and payload["profile_id"] == _IDS[index]
+                     and payload["repeat_index"] == repeat, "exact ladder schedule")
+            if index >= 1:
+                _require(parity_records == 1, "P0 parity precedes continuation")
+            if index >= 2 and repeat == 0:
+                previous_first, previous_repeat = completed[index-1, 0], completed[index-1, 1]
+                _require(all(_same(previous_first[key], previous_repeat[key]) for key in (
+                    "boundary_states_si", "boundary_masses_kg", "boundary_epochs_tdb_s", "boundary_labels")),
+                    "no continuation after failed exact repeat")
+            _require(not decisions or decisions[-1]["stop_reason"] == "continue", "no continuation after scientific stop")
+            if index == 3:
+                _require(decisions and decisions[-1]["contracting"] and not decisions[-1]["passed"],
+                         "conditional P3 requires contracting failed higher pair")
+            pending = record
+            attempts.append(record)
+        elif record["kind"] == "row":
+            _require(pending is not None, "row without attempt")
+            expected_path = f"records/{pending['sequence']:012d}.json"
+            _require(payload["attempt"]["path"] == expected_path and
+                     _ref(directory, payload["attempt"]) == directory/expected_path, "row joins exact attempt")
+            point = pending["payload"]
+            index = _IDS.index(point["profile_id"])
+            repeat = point["repeat_index"]
+            if payload["error"] is None:
+                _row(payload["row"], point["point"], index, inputs, plan)
+                completed[index, repeat] = payload["row"]
+            else:
+                _require(type(payload["error"]) is str and bool(payload["error"]), "failed native row error")
+                failures += 1
+                retained_errors.append(payload["error"])
+            row_refs.append({"path": f"records/{record['sequence']:012d}.json",
+                             "sha256": _pin(directory/f"records/{record['sequence']:012d}.json")})
+            pending = None
+        elif record["kind"] == "failure":
+            _require(type(payload["error"]) is str and bool(payload["error"]), "retained failure evidence")
+            failures += 1
+            retained_errors.append(payload["error"])
+        elif record["kind"] == "parity":
+            _require(parity_records == 0 and pending is None and len(attempts) == 1 and (0, 0) in completed,
+                     "single P0 parity at exact lifecycle point")
+            _require(payload["passed"] is True and payload["row"] == row_refs[0] and
+                     all(_same(completed[0, 0][key], data["saved_p0"][key]) for key in (
+                         "boundary_states_si", "boundary_masses_kg", "final_state_si", "final_mass_kg", "settings")),
+                     "honest P0 parity record")
+            parity_records += 1
+        elif record["kind"] == "decision":
+            expected_pair = len(decisions)+1
+            _require(pending is None and not failures and payload["pair_index"] == expected_pair
+                     and len(attempts) == 3+2*expected_pair and expected_pair <= 2,
+                     "single ordered decision immediately after complete higher repeat")
+            decisions.append(payload)
+            decision_refs.append({"path": f"records/{record['sequence']:012d}.json",
+                                  "sha256": _pin(directory/f"records/{record['sequence']:012d}.json")})
+        else:
+            raise PrecisionAuditError("unknown record kind")
+    _require(row_refs == result["rows"] and decision_refs == result["decisions"], "complete ordered row/decision references")
+    parity = False
+    if (0, 0) in completed:
+        p0, archived = completed[0, 0], data["saved_p0"]
+        parity = all(_same(p0[key], archived[key]) for key in (
+            "boundary_states_si", "boundary_masses_kg", "final_state_si", "final_mass_kg", "settings"))
+        _require(parity == result["p0_parity"], "explicit P0 parity truth")
+        _require(parity or len(attempts) == 1, "no continuation after failed P0 parity")
+    _require(parity == result["p0_parity"], "P0 parity summary identity")
+    repeats = {_IDS[i]: all(_same(completed[i, 0][key], completed[i, 1][key]) for key in (
+        "boundary_states_si", "boundary_masses_kg", "boundary_epochs_tdb_s", "boundary_labels",
+        "final_state_si", "final_mass_kg", "settings", "environment_inventory",
+        "check_coverage", "event_coverage", "progress"))
+        for i in range(1, 4) if (i, 1) in completed}
+    _require(result["repeats_exact"] == repeats, "exact repeated state/mass/epoch identities")
+    derived: list[dict[str, Any]] = []
+    for decision in decisions:
+        k = decision["pair_index"]
+        _require(type(k) is int and k in (1, 2) and (k+1, 1) in completed, "decision has completed higher repeats")
+        current, current_exact = _differences(completed[k, 0], completed[k+1, 0])
+        before, before_exact = _differences(completed[k-1, 0], completed[k, 0])
+        contracting = _contracts(before_exact, current_exact)
+        repeated = repeats[_IDS[k]] and repeats[_IDS[k+1]]
+        accepted = contracting and repeated and all(row["passed"] for row in current)
+        _require(_same(decision["d_k"], current) and _same(decision["previous_d_k"], before)
+                 and decision["contracting"] is contracting and decision["repeats_exact"] is repeated
+                 and decision["passed"] is accepted, "independent exact contraction decision")
+        expected_stop = ("point-consistency" if accepted else "noncontraction" if not contracting
+                         else "qualified-floor" if k == 2 or not plan["p3_qualified"] else "continue")
+        _require(decision["stop_reason"] == expected_stop, "scientific stop reason")
+        derived.append({"pair_index": k, "d_k": current, "previous_d_k": before,
+                        "contracting": contracting, "repeats_exact": repeated, "passed": accepted})
+    point_consistency = bool(derived and derived[-1]["passed"] and parity and result["status"] == "completed")
+    _require(result["point_consistency_established"] is point_consistency, "point consistency separate from execution")
+    counters = result["counters"]
+    _require(counters["evaluations_attempted"] == len(attempts), "attempt count")
+    for key in ("control_attempts", "attempted_arcs", "completed_arcs"):
+        values = [r["payload"]["row"].get(key) for r in records if r["kind"] == "row"]
+        known = all(type(value) is int and value >= 0 for value in values)
+        if known:
+            _require(type(counters[key]) is int and counters[key] == sum(values), "actual native total "+key)
+        else:
+            _require(result["status"] == "failed" and counters[key] is None,
+                     "unknown failed native counter cannot become an invented zero")
+    before_path, after_path = [_ref(directory, result[key]) for key in ("frozen_before", "frozen_after")]
+    frozen_before, frozen_after = _read(before_path), _read(after_path)
+    frozen_equal = before_path.read_bytes() == after_path.read_bytes()
+    pins_before, pins_after = [_read(directory/name) for name in ("pinned-before.json", "pinned-after.json")]
+    _require(pins_before == pins_after and all(_pin(Path(path)) == digest for path, digest in pins_after.items()),
+             "saved and current protected bytes frozen")
+    for mapping_name in ("current_runtime_source_sha256", "current_scipy_source_sha256", "resource_sha256", "conda_record_sha256"):
+        _require(all(pins_before.get(path) == digest for path, digest in data["sources"][mapping_name].items()),
+                 "frozen protected inventory joins")
+    repo = Path(data["request"]["repository"])
+    _require(all(not Path(name).is_absolute() and (repo/name).resolve().is_relative_to(repo.resolve())
+                 and _pin(repo/name) == digest for name, digest in frozen_after["files"].items()),
+             "current frozen checkout members")
+    _require(result["checkout_unchanged"] is frozen_equal, "frozen checkout truth")
+    _require(all(result[name] is False for name in (
+        "scientific_acceptance", "model_adopted", "continuous_safety_verified")), "scientific and safety flags remain false")
+    _require(result["status"] in ("completed", "failed"), "campaign process status")
+    if result["status"] == "completed":
+        _require(result["first_error"] is None and not failures and pending is None
+                 and result["final_resources_verified"] is True and frozen_equal,
+                 "complete process evidence")
+        _require(len(attempts) in (5, 7) and len(decisions) == (len(attempts)-3)//2
+                 and decisions[-1]["stop_reason"] != "continue"
+                 and result["termination"] == decisions[-1]["stop_reason"], "complete scientific lifecycle")
+    else:
+        _require(type(result["first_error"]) is str and bool(result["first_error"])
+                 and retained_errors and result["first_error"] == retained_errors[0], "failed process retains first error")
+    return {"schema": "ariadna-precision-campaign-audit-v1", "passed": True,
+            "complete": result["status"] == "completed", "first_error": None,
+            "records": len(records), "source_counts": source_counts,
+            "input_sha256": _pin(directory/"input.json"), "plan_sha256": _pin(directory/"plan.json"),
+            "result_sha256": _pin(directory/"result.json"), "p0_parity": parity,
+            "repeats_exact": repeats, "decisions": derived,
+            "point_consistency_established": point_consistency,
+            "scientific_acceptance": False, "model_adopted": False,
+            "continuous_safety_verified": False,
+            "frozen_head": frozen_before.get("head"),
+            "frozen_snapshot_equal": frozen_before == frozen_after}
+
+
+def audit(directory: Path) -> dict[str, Any]:
+    """Authenticate and independently classify complete or partial saved evidence."""
+    try:
+        return _audit(Path(directory))
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, zipfile.BadZipFile) as exc:
+        return {"schema": "ariadna-precision-campaign-audit-v1", "passed": False,
+                "complete": False, "first_error": f"{type(exc).__name__}: {exc}",
+                "point_consistency_established": False, "scientific_acceptance": False,
+                "model_adopted": False, "continuous_safety_verified": False}
