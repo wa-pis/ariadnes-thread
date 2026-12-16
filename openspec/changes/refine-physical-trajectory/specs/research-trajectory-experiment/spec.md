@@ -2895,3 +2895,33 @@ The system SHALL preserve ADR0405's failed invocation and reuse its authenticate
 - **WHEN** observer qualification and fresh source-bound admission pass
 - **THEN** only P1/P1repeat/P2/P2repeat SHALL execute through unchanged prepare_precision_trial in fresh environments at the identical returned commands/phase, with P3 unavailable and no optimizer, initializer, P0 replay, physical/gate change or automatic failed retry.
 - **AND** independent saved-only review SHALL verify four-boundary10m/0.0001m/s/1e-6kg d1(P1,P2) gates, exact per-profile state/mass/epoch repeats, d1 versus imported-P0-based d0 contraction under ADR0404, all source/resource/frozen/epoch/mass/event/counter records and distinct imported/fresh work; every partial/failure SHALL remain visible and no accuracy/closure/feasibility/safety claim SHALL follow from consistency alone.
+
+### Requirement: Test fixed inertial origins without changing the SSB equation
+
+The system SHALL test ADR0406's constant-per-arc inertial translation through the shared Cowell engine at the unchanged returned command, preserving the original SSB forces, public frame, physical inputs and scientific gates.
+
+#### Scenario: Preserve the physical equation and output frame
+- **WHEN** the constant-origin mode constructs one of the existing three arcs
+- **THEN** its auxiliary origin SHALL have constant ephemeris `[R_x,R_y,R_z,0,0,0]` in explicit SSB/J2000, with R derived from the canonical incoming SSB position, no physical force role, and unchanged acceleration assembly created with centralSSB; Cowell SHALL integrate `[r-R,v]` without a moving-origin acceleration term.
+- **AND** every saved history/boundary/terminal/handoff/target/public state SHALL be restored to SSB before existing guards or use, while global native body-state callbacks SHALL avoid a second offset; mass, exact native epochs, force selections and counters SHALL remain unchanged.
+
+#### Scenario: Bind translated identity and honest ancestry
+- **WHEN** the new method is admitted
+- **THEN** distinct immutable T0/T1/T2 identities SHALL inherit P0/P1/P2 integrator settings exactly and specify the constant-origin prescription; unsupported or mixed identities SHALL fail before native preparation, and legacy omission/report pairing/source admission SHALL remain strict.
+- **AND** literal original44 ancestry SHALL be preserved as41 unchanged plus trajectory.py/research.py/research_propagation.py numerical extensions, with the separate native-factory extension, exact72-runtime inventory/diffs,15resources/fourConda/sevenSciPy and unchanged physical input pins; old42+2 receipts SHALL NOT be rewritten or mislabelled.
+
+#### Scenario: Qualify before consuming retained observations
+- **WHEN** implementation readiness is declared
+- **THEN** cheap authenticated actual saved-domain/source/add-back checks with zero science imports/SPICE/integration/optimizer SHALL precede native construction/translation/state-dependent-RHS/time/mass/global-callback/force/history/guard oracles, actual cold artificial identity/tamper/repeat/partial/failure cases and an independent checker, followed by frozen full required portable/live/Ruff/strict qualification and qualified commit/push.
+- **AND** no retained T0/T1/T2 observation SHALL be consumed during qualification or replayed afterward; oracle failures SHALL remain retained and no bound/profile SHALL be relaxed to obtain a pass.
+
+#### Scenario: Measure the three translated levels independently
+- **WHEN** fresh qualified retained admission succeeds
+- **THEN** T0/repeat,T1/repeat,T2/repeat SHALL supply exactly six new observations if complete, with identical commands/phase/physical inputs and exact same-profile state/mass/epoch/origin-word repeats; no new SSB observation or P3 SHALL run.
+- **AND** d0=T0 versus T1 and d1=T1 versus T2 SHALL be checked at all four canonical SSB boundaries: d1 SHALL satisfy10m/0.0001m/s/1e-6kg, above-gate d0 groups SHALL strictly decrease and within-gate groups SHALL stay within gate; cross-mode differences to saved SSB P0/P1/P2 SHALL remain diagnostics rather than a substituted truth reference or convergence trend.
+- **AND** native/integrity/repeat failure, noncontraction or qualified-ladder exhaustion SHALL preserve the first complete/partial outcome without automatic retry, fitting, physical/gate change or research quotas; numerical consistency SHALL NOT establish accuracy, derivatives, closure, nonlinear feasibility or continuous safety.
+
+#### Scenario: Preserve continuity at computational checkpoints
+- **WHEN** an existing arc hands its completed state to the next arc
+- **THEN** position, velocity, epoch and mass SHALL be carried from that actual terminal state without an artificial correction or fuel reset; exact handoff reconstruction and whole-route gates SHALL remain checked.
+- **AND** extra coast subdivisions or multiple-shooting node variables SHALL require a prospective numerical design; computational nodes SHALL NOT silently add physical correction maneuvers or erase inherited integration error.

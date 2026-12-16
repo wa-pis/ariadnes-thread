@@ -1,0 +1,186 @@
+# 0406 — Test constant inertial origins for precision
+
+Date: 2026-12-16 (Europe/Samara)
+Decision status: accepted within unchanged-problem numerical authority
+Implementation / verification: not implemented or qualified; no translated retained observation
+Scope / milestone: M3; exact continuous returned commands and delivered phase
+Measured inputs: initial P0 on `d77acc637575b443b10c2354e1c92467f0ea7f3f`; remaining P1/P2 on `c14833641e73e5ca1c30e398ec9510226121066b`
+Implementation base: `3bbc97f417c68d1a8c8ea4ceaba97dcf0dc86ffa`
+Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
+Follows: [ADR0405](0405-retain-partial-precision-and-complete-observations.md); no historical outcome or scientific gate is superseded
+
+## Question and evidence
+
+Does a constant inertial translation at each existing arc start give a convergent
+forward response at the unchanged fixed command, while preserving the original
+SSB equation, outputs and scientific gates?
+
+[Remaining-observation outcome](experiments/0405-remaining-precision-outcome.json)
+and [evidence](experiments/0405-remaining-precision-evidence.zip) retain four
+completed P1/P2 observations with exact repeats, about303.84s fresh work, and
+noncontracting coast/arrival differences. At coast d1 is178.480096m/0.008374748m/s
+versus d0=75.990121m/0.003548832m/s; at arrival191.922975m/0.004949547m/s versus
+81.520270m/0.001969709m/s. Both remain above the original gates. Departure
+differences remain within gate. Tightening qualified tolerances did not establish
+convergence; these observations do not uniquely identify roundoff or a causal arc.
+The failed original consumer and imported P0 history remain unchanged in ADR0405.
+P3 stays unqualified. Further fitting waits for a qualified forward response.
+
+## Options and decision
+
+Retain current SSB propagation as the comparison evidence, not a truth baseline.
+Select one constant-origin Cowell experiment through the existing shared engine.
+A moving Moon/Sun/Mars origin would require origin-acceleration equivalence work;
+Encke requires a central GM/reference orbit. Neither is needed for this question.
+No extra step-cap recipe, mesh/control branch or coast segmentation is selected.
+
+Keep global bodies and physical force assembly SSB/J2000. At each of the existing
+three arc starts derive R from that run's canonical incoming SSB position. Keep
+R constant until that arc ends and integrate rho=r-R, with unchanged SSB velocity
+and mass. Then rho''=F_SSB(t,rho+R,m); no origin acceleration or force is added.
+Offsets follow one immutable rule, are recorded, and are not new free variables.
+
+## Minimal shared-engine and API change
+
+Extend existing composer/factory/profile/campaign/checker modules, without a new
+wrapper chain or duplicate dynamics. The omitted origin option preserves the
+legacy SSB path, labels/settings and strict report pairing. The new method is
+`fixed-command-constant-inertial-origin-precision-v1`; reject unsupported modes
+or mixed identities before native preparation.
+
+Use a validated origin-mode keyword in `_compose_research_run` and the common
+native API. Add an optional integration-origin name to
+`trajectory._build_coupled_arc_settings`, defaultSSB. Keep
+`_build_arc_force_models`, its selected forces and centralSSB argument unchanged.
+For each arc create an auxiliary empty body with no gravity/radiation/collision/
+occultation role. The pinned direct native ephemeris constructor is:
+
+```python
+bodies.create_empty_body(origin_name, process_body=True)
+bodies.get(origin_name).ephemeris = environment.ConstantEphemeris(
+    np.array([R[0], R[1], R[2], 0.0, 0.0, 0.0]),
+    reference_frame_origin="SSB",
+    reference_frame_orientation="J2000",
+)
+```
+
+This is `tudatpy.dynamics.environment.ConstantEphemeris`. Its default orientation
+is ECLIPJ2000, so both frames must be explicit. Supply `[r-R,v]` to Cowell with
+the auxiliary integration origin. Native global environment updates add `[R,0]`
+while the prebuilt acceleration map remains unchanged.
+
+Processed state history is still in the propagation frame. Add R to position
+only before every SSB history guard, boundary record, terminal handoff, target
+residual and public output; preserve velocity/mass/epochs and native-Time terminal
+checks. Verify the initial local row `[0,0,0,v,m]` and exact reconstructed SSB
+handoff. Native termination/TNW callbacks already read global `body.state` and
+must not receive a second offset. Record actual origin words in immutable run/
+row metadata. Normalize tuple/list JSON containers losslessly at the observation
+boundary and retain partial failures without altering the historical snapshot.
+
+## Distinct translated recipes and unchanged acceptance
+
+| Recipe ID | Inherited integrator | rtol | atol m / m/s / kg | burn initial/max s | coast initial/max s |
+| --- | --- | ---: | --- | --- | --- |
+| precision-fixed-origin-rkdp87-t0-v1 | P0 |1e-13|1e-5 /1e-8 /1e-11|0.25 /7.5|75 /21600|
+| precision-fixed-origin-rkdp87-t1-v1 | P1 |3e-14|3e-6 /3e-9 /3e-12|0.125 /3.75|37.5 /10800|
+| precision-fixed-origin-rkdp87-t2-v1 | P2 |1e-14|1e-6 /1e-9 /1e-12|0.0625 /1.875|18.75 /5400|
+
+All use RKDP87 and the original burn1e-8s/coast1e-5s minimum steps, seven SI
+component tolerances, throw-below-minimum, no accepted NaN/infinity, full-step
+termination and exact final epochs. Integrator settings inherit P0/P1/P2 exactly;
+complete T identities also specify the new coordinate prescription and never
+alias an old complete SSB recipe. T0 is a new translated observation, not replay
+of the consumed unchanged SSB-P0 invocation.
+
+After qualification, collect T0/repeat, T1/repeat, T2/repeat in fresh environments:
+six new evaluations/eighteen arcs if complete. Same-profile state/mass/epoch and
+origin words must repeat exactly. Define d0(B)=T0 versus T1 and d1(B)=T1 versus
+T2 in the same coordinate prescription. Require d1 at all four boundaries to
+pass10m/0.0001m/s/1e-6kg; every above-gate d0 group must strictly decrease and
+every within-gate group stay within gate. Do not mix an SSB-P0 difference into
+this trend. Independently record T0/T1/T2 versus existing saved SSB P0/P1/P2 at
+all four canonical SSB boundaries without new SSB observations. Cross-mode
+agreement is diagnostic; the nonconvergent old map is not an accuracy reference.
+
+## Source ancestry, qualification and execution
+
+Preserve literal historical44-source pins. The new trajectory builder seam means
+**41 unchanged originals plus three numerical extensions**: trajectory.py,
+research.py and research_propagation.py. Treat research_sensitivity_native.py as
+the separate factory extension. Do not relabel this41+3 transition as old42+2.
+Retain72 runtime identities and extend existing versioned source admission; bind
+prior qualified72 maps and explicit diffs. Original15 resources/four Conda records,
+seven SciPy sources, physical inputs, candidate, forces, phase and gates stay fixed.
+
+Before retained propagation, authenticate the actual saved q/control/phase,
+settings/epochs/states/masses, offset/add-back words and source transition without
+science imports or SPICE/integration/optimizer. Qualify actual native construction,
+analytic translation/RHS/time/mass behavior at retained SSB magnitude/epochs,
+state-dependent global callback inputs, force/frame parity, history/terminal
+conversion, sampled guards and legacy omission. Analytic constant-force alone
+must not be the only state-frame oracle: include a known state-dependent RHS.
+Use native-Time differences in time/mass oracles rather than rounded absolute
+float-epoch subtraction. Never loosen a profile or oracle bound to pass.
+
+Qualification uses the unchanged analytic bounds0.01m/1e-6m/s/1e-8kg
+at both zero and retained TDB epochs, including SSB positions of order1e11m.
+Include a known state-dependent RHS and observe native global `body.state`;
+identical global state/epoch/mass and force inputs must give identical forces.
+The zero-local incoming reconstruction must be bitwise exact; generic static
+subtract/add-back round trips must stay within1e-4m with exact velocity/mass.
+Do not use a rounded absolute epoch difference as the native-Time oracle.
+The immutable ledger records mode, rule, SSB/J2000, and ordered attempted arcs:
+actual origin name/three position words, initial epoch/seven local-state words,
+and completed terminal epoch/seven local-state words or explicit partial absence.
+
+Actual cold artificial cases must cover T identities, origin/frame/source/phase/
+settings substitutions, exact repeats, tuple preservation, partial counters and
+first failures with an independent saved-only checker. Freeze the checkout for
+required full portable/live/Ruff/strict qualification, retain failures, publish
+qualified source identities, commit/push, then use fresh pinned admission for the
+six retained observations. Native analytic qualification does not consume those
+retained observations; do not execute them once as tests and again as science.
+
+Stop on native/integrity/repeat failure, noncontraction or qualified-ladder
+exhaustion; preserve the first complete/partial outcome with no automatic failed
+retry. The finite profile/repeat schedule defines the question, not a resource
+quota. Publish the outcome and independent saved-only review in this same ADR,
+with new immutable artifacts and separate process/scientific classifications.
+
+## Consequences and limits
+
+This can reduce integrated burn-position scale and change relative error control;
+it does not remove global reconstruction or force-evaluation rounding and may
+not help a long coast. Convergence is measured, not assumed from the name.
+No P3, moving origin, Encke, optimizer, initializer, physical/gate change or
+unchanged SSB-P0 replay is authorized. Consistency at this command would not prove
+physical accuracy, local derivative adequacy, target closure, nonlinear feasibility
+or continuous safety. Original1000m/0.01m/s closure gates and all science/model/
+safety flags remain unchanged/false; M3/task3.9 remain open and automation PAUSED.
+
+## Checkpoints and revisit conditions
+
+The user's2026-12-16 checkpoint suggestion distinguishes sequential integration
+from multiple shooting. Current propagation already carries state/velocity/mass
+through three arcs and uses adaptive internal steps. This experiment adds a
+constant inertial rebase at those existing boundaries, without correcting a
+state, resetting mass or adding a maneuver. Its small departure disagreement
+and larger coast/arrival differences do not isolate which integration contributes
+the latter. The numerical disagreement also does not explain the much larger
+7353km target miss.
+
+If this isolated representation test still fails, consider a prospective fixed
+coast subdivision with exact state/time/mass carry and reorigining at each node.
+Compare refinement levels and final endpoints: local segment accuracy alone
+cannot establish whole-route accuracy. A later multiple-shooting solve can make
+node states auxiliary unknowns with zero continuity defects; it does not add
+physical maneuvers or permit endpoint state jumps. Real correction burns would
+change the current two-command physical problem and require a distinct choice.
+No extra segment, optimizer, dependency or control is added by this decision.
+
+Reference concepts were checked against [ESA's multiple-shooting explanation](https://esa.github.io/pykep/notebooks/leg_zoh_ms.html)
+and [Tudat's propagation setup](https://docs.tudat.space/en/stable/user-guide/state-propagation/propagation-setup.html).
+They support the distinction; installed pinned native source/API reviews govern
+this implementation. Pinned-source review and exact design/qualification evidence
+will be retained with the implementation result, without replacing earlier files.

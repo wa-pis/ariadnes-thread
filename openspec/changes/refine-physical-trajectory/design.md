@@ -1,16 +1,16 @@
-## Current — precision observations complete, numerical representation next
+## Current — qualify constant inertial origins before more fitting
 
-[ADR0405](../../../docs/adr/0405-retain-partial-precision-and-complete-observations.md)
-retains the original failed P0 and completes only the four remaining P1/P2
-observations. Process/audits/repeats pass; d1 fails original all-four gates and
-noncontraction ends this campaign. No P0 replay or old failure rewrite occurs.
-P2 still misses the delivered-phase target by7353487.598m/20.463657264m/s.
-Next design/qualify a constant per-arc inertial translation through the shared
-engine, preserving SSB force assembly/global outputs and the unchanged physical
-problem. It remains a numerical hypothesis; no new optimizer, tolerance replay,
-P3, physical/gate change or research quota. Numerical agreement is not truth,
-closure, feasibility or continuous safety. Runtime72 unchanged; full not repeated
-for this saved-result record; M3 remains open.
+[ADR0406](../../../docs/adr/0406-test-constant-inertial-origins-for-precision.md)
+selects one shared-engine T0/T1/T2 representation campaign after ADR0405's
+fixed-point noncontraction. Keep the three existing arcs, exact state/time/mass
+handoffs, SSB force assembly/global outputs and original physics/gates. Distinct
+T identities inherit P0/P1/P2 integrator settings; record actual constant origins
+and restore every saved SSB state before guards. Source ancestry becomes honest
+41+3, with old pins unchanged. Qualify artificial/native/cold/static and frozen
+required full checks before six retained observations; no readiness claim yet.
+Checkpoints are computational boundaries, not free physical corrections. If
+needed, design coast subdivision after this isolated test; no new optimizer,
+P3, unchanged SSB replay, vehicle/goal change or resource quota. M3 remains open.
 
 ## Retained numerical comparison — ADR0400
 

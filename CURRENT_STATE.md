@@ -2,12 +2,15 @@
 
 Updated: 2026-12-16 (Europe/Samara). Keep under60 lines.
 
-## Next: a better numerical representation, before fitting
-The ADR0404/0405 fixed-point precision question is complete with noncontraction.
-Design/qualify a constant inertial origin per arc through the same shared engine,
-keeping force models/global environment/public states SSB/J2000 and all physics
-unchanged. This is a numerical hypothesis, not a proved cause or ready method.
-No unchanged P0/P1/P2 replay, P3 tightening or optimizer. No user decision pending.
+## Next: qualify constant inertial origins, then measure
+[ADR0406](docs/adr/0406-test-constant-inertial-origins-for-precision.md) accepts
+one shared-engine T0/T1/T2 campaign at the unchanged fixed command. Keep the
+three existing arcs and exact state/time/mass carry; new constant origins reduce
+integrated coordinate scale without changing SSB forces/outputs. Preserve41+3
+source ancestry honestly. Implement and qualify native/artificial/cold/static/
+frozen-full before six retained observations. No translated result or readiness yet.
+Checkpoint subdivision is a possible numerical follow-up, not state correction
+or an extra physical burn. No P3/SSB replay/fitting; no user decision pending.
 
 ## Latest actual result
 [ADR0405](docs/adr/0405-retain-partial-precision-and-complete-observations.md),

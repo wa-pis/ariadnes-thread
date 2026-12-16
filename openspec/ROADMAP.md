@@ -22,13 +22,14 @@ P1-P2 arrival191.922975m/0.004949547m/s; coast178.480096m/0.008374748m/s.
 P2 still misses the actual delivered-phase target by7353487.598m/20.463657264m/s.
 This proves noncontraction for these recipes, not physical truth or infeasibility.
 
-Next design/qualify constant inertial per-arc translation through the shared
-engine while preserving SSB force assembly/global state/output and all physical
-data. Source-backed equation equivalence is a hypothesis requiring native
-translation/force/history oracles, not an adopted method. No new fitting or
-unchanged tolerance replay. Runtime72 remains full-qualified10349portable/
-434live/Ruff/strict; unchanged full not repeated for this result record.
-Original gates stand; no research quotas, automation PAUSED, M3/task3.9 open.
+[ADR0406](../docs/adr/0406-test-constant-inertial-origins-for-precision.md)
+accepts constant inertial per-arc translation through the same shared engine.
+Qualify T0/T1/T2, actual offset/add-back/force/history oracles, honest41+3source
+transition and frozen mandatory checks before six retained observations. Keep
+three arcs/exact handoffs and original science gates. Extra computational coast
+checkpoints may follow if justified; they cannot correct state or reset fuel.
+No implementation readiness yet, new fitting, unchanged SSB replay or P3.
+No research quotas, automation PAUSED; M3/task3.9 remain open.
 
 ## Conditional research direction — not an automatic experiment queue
 
