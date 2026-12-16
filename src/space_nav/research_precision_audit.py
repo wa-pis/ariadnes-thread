@@ -180,9 +180,16 @@ def _capsule(item: dict[str, Any]) -> dict[str, bytes]:
         _require(len(set(names)) == len(names) and all(not Path(n).is_absolute()
                  and ".." not in Path(n).parts for n in names), "safe unique archive names")
         members = {name: archive.read(name) for name in names}
-    manifest = _json_bytes(members["manifest.json"])["member_manifest"]
+    document = _json_bytes(members["manifest.json"])
+    keys = [key for key in ("member_manifest", "members") if key in document]
+    _require(len(keys) == 1 and type(document[keys[0]]) is dict,
+             "exactly one archive manifest mapping")
+    manifest = document[keys[0]]
     _require(set(manifest) == set(members)-{"manifest.json"}, "complete archive manifest")
     for name, metadata in manifest.items():
+        _require(type(metadata) is dict and set(metadata) == {"bytes", "sha256"}
+                 and type(metadata["bytes"]) is int and metadata["bytes"] >= 0
+                 and type(metadata["sha256"]) is str, "archive member metadata")
         _require(len(members[name]) == metadata["bytes"] and
                  sha256(members[name]).hexdigest() == metadata["sha256"], "archive member hash")
     return members

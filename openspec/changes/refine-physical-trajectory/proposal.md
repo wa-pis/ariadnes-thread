@@ -7,7 +7,8 @@ handoffs, SSB force assembly/global outputs and original physics/gates. Distinct
 T identities inherit P0/P1/P2 integrator settings; record actual constant origins
 and restore every saved SSB state before guards. Source ancestry becomes honest
 40+3+1 (three numerical and one separate Darwin cleanup fix), with old pins unchanged. Artificial/native/cold/static and frozen
-required full qualification passed10412portable/462live; see [qualification](../../../docs/adr/experiments/0406-fixed-origin-qualification.json).
+corrected full qualification passed10435portable/462live; see [qualification02](../../../docs/adr/experiments/0406-fixed-origin-qualification-02.json).
+Actual saved-domain joins and2450static checks pass; the original manifest-admission refusal remains preserved.
 Six retained observations remain pending; no numerical consistency claim yet.
 Checkpoints are computational boundaries, not free physical corrections. If
 needed, design coast subdivision after this isolated test; no new optimizer,

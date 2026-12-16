@@ -2930,3 +2930,8 @@ The system SHALL test ADR0406's constant-per-arc inertial translation through th
 - **WHEN** an owned worker group SIGKILL raises PermissionError on Darwin
 - **THEN** cleanup SHALL wait/reap its leader under the existing1s wait and retry SIGKILL on the same group; only ProcessLookupError SHALL be ignored, while a live-leader timeout or repeated permission denial SHALL remain a failure.
 - **AND** translated qualification SHALL pin the exact-one engineering map separately from numerical3, prove disjoint40+3+1 coverage and preserve historical44/42+2 admission and all failed attempts; recovery, denial, timeout, exited-leader descendants and a fresh frozen full qualification SHALL pass before retained observations.
+
+#### Scenario: Admit the authenticated saved SSB archive before retained translated work
+- **WHEN** the translated campaign reads the0405remaining capsule with its declared `members` manifest or a prior capsule with declared `member_manifest`
+- **THEN** both maintained producer and independent auditor SHALL validate the correct declared shape, exact archive/member hashes and complete inventory, rejecting missing, conflicting, mixed or malformed manifests before native work.
+- **AND** qualification SHALL cover actual0405-shaped fixtures and cheap complete saved-domain joins on authenticated retained archives before a fresh frozen full run; the first saved-admission failure and original qualification SHALL remain immutable, with zero consumed translated observations.

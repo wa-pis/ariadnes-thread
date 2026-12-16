@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted within unchanged-problem numerical authority
-Implementation / verification: implemented and qualified; retained observations pending
+Implementation / verification: corrected archive readers qualified; retained observations pending
 Scope / milestone: M3; exact continuous returned commands and delivered phase
 Measured inputs: initial P0 on `d77acc637575b443b10c2354e1c92467f0ea7f3f`; remaining P1/P2 on `c14833641e73e5ca1c30e398ec9510226121066b`
 Implementation base: `3bbc97f417c68d1a8c8ea4ceaba97dcf0dc86ffa`
@@ -239,3 +239,52 @@ change any scientific gate or replace a consumed observation.
 Only T0/T1/T2 numerical recipes are ready for their declared once-only campaign.
 No convergence, derivative adequacy, target closure, physical accuracy, model
 adoption or continuous safety is asserted by software qualification.
+
+## Saved-admission refusal and prospective reader correction
+
+After verified pushd250579, the first fresh saved admission stopped before
+prepare_precision_trial: _capsule expected `member_manifest`, while the
+authenticated0405remaining capsule uses `members`. Native evaluations/SPICE/
+integration and retained T observations remain zero. Preserve the published
+qualification, first request and traceback; this is not a failed propagation
+or permission to retry a consumed scientific observation.
+
+The synthetic capsule fixture repeated the older manifest shape. Correct only
+the maintained producer/independent checker readers to accept the two declared
+historical shapes with unchanged schema/hash/member/inventory validation, and
+use fixtures matching the actual0405 structure. Before another expensive full
+run, exercise the entire saved-domain joins on the authenticated real archives
+without scientific imports or calls, separately from current-source admission
+readiness. No new wrapper/observer chain or rewritten source archive. Qualify
+focused/cold/refusal/source checks and a fresh frozen required full portable/live
+run before new qualification/push/fresh admission and the unconsumed T campaign.
+Original40+3+1/source counts, physical inputs, commands, gates and six-observation
+prescription remain unchanged. Publish a new qualification version; never
+overwrite the first qualification or its successful/failed evidence.
+
+## Corrected archive-reader qualification
+
+The two maintained readers now require exactly one `member_manifest` or `members`
+mapping, complete member inventory, exact size/hash metadata and original byte
+pins. Both historical shapes pass; missing, mixed, ambiguous, malformed, missing
+or extra members and changed sizes/hashes fail. Artificial translated fixtures
+use the actual0405 schema and records2/4/6/8 payload structure. A separate unit
+joins all actual authenticated saved operands through producer and independent
+auditor without native preparation; oldQ1 is not relabelled for new source bytes.
+
+[Qualification02](experiments/0406-fixed-origin-qualification-02.json) and its
+[immutable evidence](experiments/0406-fixed-origin-qualification-evidence-02.zip)
+retain105 pure/44 campaign cases,2450 static checks, standard globalRuff/strict/
+diff PASS and full03:10435portable/42existing historical skips/462live,
+2292files frozen,3783.862235s,exit0/nullerror. Only the two readers differ from
+Q1's runtime72; all70 other runtime files, numerical3/engineering1, native
+factory,15resources/fourConda/sevenSciPy and physical point remain unchanged.
+The original qualification, request01, saved-admission failure and all earlier
+full/diagnostic/Ruff failures remain immutable in the versioned evidence.
+The duplicate full02 generated tree was archived and byte-verified before
+removal; full02 logs/freezes and publishedQ1 evidence remain intact.
+
+This completes software readiness, not numerical consistency or target closure.
+Fresh request02 must pin qualification02 after verified commit/push and pass actual
+saved admission before the still-unconsumed T0/repeat,T1/repeat,T2/repeat campaign.
+No physical commands, force model, tolerances, scientific gates or quotas changed.

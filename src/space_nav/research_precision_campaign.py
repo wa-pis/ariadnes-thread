@@ -97,9 +97,16 @@ def _capsule(reference: dict[str, Any], pins: dict[str, str]) -> dict[str, bytes
         _require(len(set(names)) == len(names) and all(not PurePosixPath(name).is_absolute()
                  and '..' not in PurePosixPath(name).parts for name in names), 'unique safe archive members')
         members = {name: archive.read(name) for name in names}
-    manifest = _json(members['manifest.json'])['member_manifest']
+    document = _json(members['manifest.json'])
+    keys = [key for key in ('member_manifest', 'members') if key in document]
+    _require(len(keys) == 1 and type(document[keys[0]]) is dict,
+             'exactly one archive manifest mapping')
+    manifest = document[keys[0]]
     _require(set(manifest) == set(members)-{'manifest.json'}, 'complete archive manifest')
     for name, value in manifest.items():
+        _require(type(value) is dict and set(value) == {'bytes', 'sha256'}
+                 and type(value['bytes']) is int and value['bytes'] >= 0
+                 and type(value['sha256']) is str, 'archive member metadata '+name)
         _require(len(members[name]) == value['bytes'] and sha256(members[name]).hexdigest() == value['sha256'],
                  'archive member '+name)
     return members

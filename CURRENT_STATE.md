@@ -2,22 +2,25 @@
 
 Updated: 2026-12-16 (Europe/Samara). Keep under60 lines.
 
-## Next: measure the qualified constant-origin map
+## Next: collect the qualified fixed-origin precision observations
 [ADR0406](docs/adr/0406-test-constant-inertial-origins-for-precision.md) implements
 one shared-engine T0/T1/T2 campaign at unchanged q/commands/phase/physics.
 Three existing arcs carry exact canonical SSB state/time/mass; constant origins
 change integrated coordinate scale, preserving SSB forces/outputs/guards.
-[Qualification](docs/adr/experiments/0406-fixed-origin-qualification.json):
-10412portable/42existing skips/462live PASS;2290files frozen,3797.348198s,
-ownerexit0/nullerror. GlobalRuff/strict/diff PASS;179core pure/43native,83admission
-pure/43cold,199owner and2434saved-domain checks PASS. Exact72-runtime, original
-40+3numerical+1engineering, old69diff5/prior72diff8;15resources/fourConda/sevenSciPy.
-The first full01 failed on Darwin zombie-group cleanup; its original evidence,
-trace/probes and initial Ruff cache error remain retained. Narrow correction
-reaps then retries the same group; persistent denial/timeout stays a failure.
+[Corrected qualification02](docs/adr/experiments/0406-fixed-origin-qualification-02.json):
+10435portable/42existing skips/462live PASS;2292files frozen,3783.862235s,
+ownerexit0/nullerror. GlobalRuff/strict/diff PASS;105pure/44campaign and2450static
+checks cover both manifest shapes and complete actual retained-domain joins.
+Only two readers differ from Q1; other70runtime sources and physical inputs match.
+Exact72-runtime, original40+3numerical+1engineering, old69diff5/prior72diff8;
+15resources/fourConda/sevenSciPy unchanged. Native oracles remain179pure/43live.
 
-After qualified commit/push and fresh pinned admission, collect only
-T0/repeat,T1/repeat,T2/repeat once. No translated retained observation yet.
+The first Q1 actual admission after pushd250579 refused0405's members manifest
+before native work. Q1/request01/failure, full01/Darwin cleanup/Ruff attempts
+remain immutable. Both readers now validate both historical shapes with complete
+inventory/size/hash checks; oldQ1 never qualifies changed reader bytes.
+After corrected qualified commit/push and fresh pinned request02 admission,
+collect only T0/repeat,T1/repeat,T2/repeat once. No translated retained observation yet.
 Verify four-boundary10m/0.0001m/s/1e-6kg, exact repeats/epochs/origins and trend;
 compare saved SSB P0/P1/P2 diagnostically with zero new SSB calls.
 Checkpoint subdivision is a possible follow-up, not state correction or extra

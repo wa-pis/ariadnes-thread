@@ -24,8 +24,9 @@ This proves noncontraction for these recipes, not physical truth or infeasibilit
 
 [ADR0406](../docs/adr/0406-test-constant-inertial-origins-for-precision.md)
 accepts constant inertial per-arc translation through the same shared engine.
-T0/T1/T2 qualification passed10412portable/462live, actual offset/add-back/force/history
-oracles and2434saved-domain checks with honest40+3+1source transition; [evidence](../docs/adr/experiments/0406-fixed-origin-qualification.json).
+Corrected T0/T1/T2 qualification passed10435portable/462live, actual offset/add-back/force/history
+oracles and2450saved-domain checks with honest40+3+1source transition; [evidence02](../docs/adr/experiments/0406-fixed-origin-qualification-02.json).
+Both saved manifest shapes are covered; the first admission refusal and Q1 stay immutable.
 Collect the declared six retained observations after qualified push/fresh admission. Keep
 three arcs/exact handoffs and original science gates. Extra computational coast
 checkpoints may follow if justified; they cannot correct state or reset fuel.

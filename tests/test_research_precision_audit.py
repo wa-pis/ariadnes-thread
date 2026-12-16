@@ -27,13 +27,17 @@ def _put(path: Path, value: Any) -> dict[str, str]:
     return {"path": path.name, "sha256": sha256(path.read_bytes()).hexdigest()}
 
 
-def _zip(path: Path, members: dict[str, Any]) -> dict[str, str]:
+def _zip(path: Path, members: dict[str, Any], *, manifest_key: str = "member_manifest",
+         manifest_schema: str | None = None) -> dict[str, str]:
     data = {name: _raw(value) for name, value in members.items()}
     manifest = {name: {"bytes": len(raw), "sha256": sha256(raw).hexdigest()} for name, raw in data.items()}
     with zipfile.ZipFile(path, "w") as archive:
         for name, raw in data.items():
             archive.writestr(name, raw)
-        archive.writestr("manifest.json", _raw({"member_manifest": manifest}))
+        packet = {manifest_key: manifest}
+        if manifest_schema is not None:
+            packet["schema"] = manifest_schema
+        archive.writestr("manifest.json", _raw(packet))
     return {"path": str(path), "sha256": sha256(path.read_bytes()).hexdigest()}
 
 
@@ -392,3 +396,57 @@ def test_initial_mass_operand_is_exact_even_inside_mass_ledger_gate(tmp_path: Pa
     checked = audit(directory)
     assert checked["passed"] is False
     assert "exact initial mass operand" in checked["first_error"]
+
+
+@pytest.mark.parametrize('manifest_key', ['member_manifest', 'members'])
+def test_capsule_manifest_versions_preserve_member_integrity(tmp_path: Path, manifest_key: str) -> None:
+    from space_nav import research_precision_audit as independent
+    from space_nav import research_precision_campaign as producer
+    reference = _zip(tmp_path/'version.zip', {'data.json': {'saved': True}}, manifest_key=manifest_key,
+        manifest_schema='ariadna-0405-remaining-precision-evidence-v1' if manifest_key == 'members' else None)
+    expected = _raw({'saved': True})
+    assert producer._capsule(reference, {})['data.json'] == expected
+    assert independent._capsule(reference)['data.json'] == expected
+
+
+@pytest.mark.parametrize('manifest_key', ['member_manifest', 'members'])
+@pytest.mark.parametrize('fault', ['missing', 'both', 'nondict', 'entry-nondict', 'entry-fields',
+    'boolean-size', 'wrong-size', 'wrong-hash', 'missing-entry', 'extra-entry'])
+def test_capsule_manifest_versions_refuse_ambiguous_or_malformed_maps(tmp_path: Path, manifest_key: str, fault: str) -> None:
+    from space_nav import research_precision_audit as independent
+    from space_nav import research_precision_campaign as producer
+    path = tmp_path/'invalid.zip'
+    reference = _zip(path, {'data.json': {'saved': True}}, manifest_key=manifest_key)
+    with zipfile.ZipFile(path) as archive:
+        members = {name: archive.read(name) for name in archive.namelist()}
+    document = json.loads(members['manifest.json'])
+    manifest = document[manifest_key]
+    if fault == 'missing':
+        document.pop(manifest_key)
+    elif fault == 'both':
+        document['members' if manifest_key == 'member_manifest' else 'member_manifest'] = deepcopy(manifest)
+    elif fault == 'nondict':
+        document[manifest_key] = []
+    elif fault == 'entry-nondict':
+        manifest['data.json'] = []
+    elif fault == 'entry-fields':
+        manifest['data.json'].pop('sha256')
+    elif fault == 'boolean-size':
+        manifest['data.json']['bytes'] = True
+    elif fault == 'wrong-size':
+        manifest['data.json']['bytes'] += 1
+    elif fault == 'wrong-hash':
+        manifest['data.json']['sha256'] = '0'*64
+    elif fault == 'missing-entry':
+        manifest.clear()
+    else:
+        manifest['absent.json'] = deepcopy(manifest['data.json'])
+    members['manifest.json'] = _raw(document)
+    with zipfile.ZipFile(path, 'w') as archive:
+        for name, raw in members.items():
+            archive.writestr(name, raw)
+    reference['sha256'] = sha256(path.read_bytes()).hexdigest()
+    with pytest.raises(ValueError):
+        producer._capsule(reference, {})
+    with pytest.raises(ValueError):
+        independent._capsule(reference)

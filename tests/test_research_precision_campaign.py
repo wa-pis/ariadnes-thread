@@ -186,8 +186,8 @@ def artificial_request(tmp_path: Path, *, case: str = 'success', p3: bool = Fals
     members = {}
     refs = []
     for i, row in enumerate(saved_rows):
-        name = f'rows/{i}.json'
-        members['run/science/'+name] = {'payload': {'row': row}}
+        name = f'records/{2*i+2:012d}.json'
+        members['run/science/'+name] = {'payload': {'attempt': {}, 'error': None, 'row': row}}
         refs.append({'path': name, 'sha256': sha256(_raw(members['run/science/'+name])).hexdigest()})
     saved_result = {'status': 'completed', 'first_error': None, 'rows': refs}
     result_sha = sha256(_raw(saved_result)).hexdigest()
@@ -201,7 +201,9 @@ def artificial_request(tmp_path: Path, *, case: str = 'success', p3: bool = Fals
         'run/science/plan.json': {'imported_p0_fields': ssb[0], 'q_hex': [*ssb[0]['parameters_hex'], ssb[0]['phase_hex']],
             'phase_hex': ssb[0]['phase_hex'], 'controls_hex': ssb[0]['controls_hex']}})
     request.update(method=campaign.TRANSLATED_METHOD, origin_mode=campaign.ORIGIN_MODE,
-                   ssb_source=_zip(tmp_path/'ssb-source.zip', members), qualification=_reference(qpath))
+                   ssb_source=_zip(tmp_path/'ssb-source.zip', members, manifest_key='members',
+                       manifest_schema='ariadna-0405-remaining-precision-evidence-v1'),
+                   qualification=_reference(qpath))
     rows = deepcopy(ssb)
     for i, row in enumerate(rows):
         row['profile'] = row['actual_profile'] = FIXED_ORIGIN_PROFILE_IDS[i]
@@ -515,3 +517,46 @@ def test_independent_engineering_source_inventory_is_not_self_asserted(tmp_path:
         source['original_physical_source_sha256'][owner] = engineering[owner]
     with pytest.raises((ValueError, KeyError)):
         (_anchors(data) if change == 'qualification-join' else _sources(source, translated=True))
+
+
+def test_actual_published_ssb_unit_domain_joins_without_current_qualification(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Saved-domain joins only: old Q1 is immutable and is not qualified for new source bytes."""
+    from space_nav import research_precision_audit as independent
+    attempted = []
+    def forbidden(*args: Any, **kwargs: Any) -> None:
+        attempted.append(True)
+        raise AssertionError('saved-domain unit must not prepare native science')
+    monkeypatch.setattr(campaign.native, '_dependencies', forbidden)
+    monkeypatch.setattr(campaign.native, 'prepare_precision_trial', forbidden)
+    exp = REPO/'docs/adr/experiments'
+    request = {'repository': str(REPO), 'data_profile': 'retained',
+        'method': campaign.TRANSLATED_METHOD, 'origin_mode': campaign.ORIGIN_MODE,
+        'ssb_source': {'path': str(exp/'0405-remaining-precision-evidence.zip'),
+            'sha256': '7402727780d0418cca58881a3927a5f394f8b336d32170fce4223a33e25e8a4b'}}
+    continuous_ref = {'path': str(exp/'0403-continuous-retained-evidence.zip'),
+        'sha256': '8f4cb7467eab4c9773c6cd3d2974beacbca9706375437e8300102cf6d0421df3'}
+    paired_ref = {'path': str(exp/'0404-profile-comparison-evidence.zip'),
+        'sha256': 'fca46087d2af1b003c9e34146b16cc89a2330257fa7d3bdf03ad718f3d46afa2'}
+    pins = {}
+    continuous = campaign._capsule(continuous_ref, pins)
+    result = campaign._member(continuous, 'run/science/result.json')
+    selected = campaign._member_ref(continuous, 'run/science/', result['selected'])['payload']
+    paired = campaign._capsule(paired_ref, pins)
+    pair = campaign._member(paired, 'run/result.json')
+    archived = campaign._member_ref(paired, 'run/', pair['rows'][0])
+    qpath = exp/'0406-fixed-origin-qualification.json'
+    assert sha256(qpath.read_bytes()).hexdigest() == '7e05fce2be93f135e6e6bf97906d5538dbce071a4b03d6f8b9308dbefb1e6152'
+    qualification = json.loads(qpath.read_bytes())
+    values = campaign._saved_ssb(request, selected, archived, pins)
+    data = {'request': request, 'selected': selected, 'saved_p0': archived, 'ssb_profiles': values}
+    independent._translated_anchors(data, qualification)
+    members = campaign._capsule(request['ssb_source'], pins)
+    manifest = campaign._member(members, 'manifest.json')
+    assert set(manifest) == {'schema', 'members'}
+    assert manifest['schema'] == 'ariadna-0405-remaining-precision-evidence-v1'
+    saved_result = campaign._member(members, 'run/science/result.json')
+    assert [ref['path'] for ref in saved_result['rows']] == [f'records/{i:012d}.json' for i in (2, 4, 6, 8)]
+    assert list(values) == list(campaign.profiles.FIXED_ORIGIN_PROFILE_IDS)
+    assert all(len(row['boundary_states_si']) == len(row['boundary_masses_kg']) == 4
+        and row['phase_hex'] == selected['observation']['phase_hex'] for row in values.values())
+    assert not attempted
