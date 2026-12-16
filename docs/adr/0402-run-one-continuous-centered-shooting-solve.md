@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted under the user's no-resource-cap instruction
-Implementation / verification: not yet implemented; qualification precedes execution
+Implementation / verification: implemented and qualified; retained continuous execution is next
 Scope / milestone: M3; same selected finite-burn Moon-to-Mars problem
 Base revision: `613edd8b8c56998c1b67e0f4fc889640d86ed8b9`
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
@@ -148,3 +148,41 @@ Design uses only ADR0401 saved observations and installed pinned SciPy source;
 no new propagation, SPICE or optimizer during this decision. Independent review,
 facts/local links/diff and strict validation precede implementation. Record
 qualification and actual outcomes separately from design acceptance.
+
+### Qualification result — E29.24
+
+[Metadata](experiments/0402-qualification.json) and
+[exact evidence](experiments/0402-continuous-qualification-evidence.zip) retain
+the measured9c4cc1c checkout plus six then-uncommitted implementation/test files.
+All2257 files/Git stayed unchanged through required make test:10218portable,
+42existing opt-in historical-environment skips,413live,3627.400678583s total;
+portable3037.52s/live585.39s. Ruff and strict OpenSpec pass. No retained continuous
+optimizer or trajectory was executed during this qualification.
+
+Saved block1 genuine99/repeat115 and832 domain guards pass before full with zero
+factory/SPICE/native/optimizer calls. The original66 runtime hashes remain
+unchanged;69 current runtime/seven installed SciPy sources are pinned alongside
+original44 physical sources/15 resources/four Conda records. The exact centered
+domain and pinned initial physical command agree with the independent static oracle.
+
+Producer17 initial cases plus its startup-order regression pass; the independent
+checker49 final focused cases pass, including actual pinned known-root callback
+semantics, nonroot termination and rechained forgeries. Actual cold qualification
+performs21 objectives/21 Jacobians/275 native rows/825 arcs/one solver call.
+Original cold10pass/3fail from the newline boundary, the minimal repair and three
+repaired passes are retained; all13 cold cases pass at final sources in full.
+Earlier producer bytes are exact hash-matched post-hoc reconstructions, explicitly
+labelled as such. No failure was converted into a successful historical receipt.
+
+The61,517,936-byte evidence ZIP contains8212 exact members, including current
+full-cold shared input capsules and frozen/actual-exit receipts; SHA256
+532eb11514784de9718e46b6bc24b071a8e5ef8656009bf43c6ae9133e33845e.
+Numerical callback optimality preserves pinned SciPy's previous-outer diagnostic;
+current gradient and genuine raw return remain independently checked. This is
+qualification, not target closure, physical accuracy or mission safety. Proceed
+to the already authorized actual continuous calculation immediately after push.
+
+Independent [publication review](experiments/0402-publication-review.json) and
+[review source](experiments/0402-publication-review-evidence.zip) pass8448 saved-byte
+checks, including all8212 members, final cold shared inputs, current source pins
+and full receipts. This adds no SPICE, propagation or optimizer execution.

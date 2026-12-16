@@ -1,15 +1,23 @@
-## Next — continuous centered solve under ADR0402
+## Current — continuous centered execution qualified (ADR0402)
 
 [ADR0402](../../../docs/adr/0402-run-one-continuous-centered-shooting-solve.md)
-selects one maintained continuous optimizer, translated command coordinates and
-append-only evidence. The latest user removes research count/time/global archive
-quotas: no18-request/239-row restart in this mode. Keep original physics,
-inputs/derivatives/gates; authenticate eligible0401 block1 under its original
-identity. Qualify artificial/cold/static/full portable/live/Ruff/strict before
-actual calculation; preserve all failures and verify any root with once-only
-tighter/all-four gates. This is a new numerical recipe, not qualified yet.
+implements one maintained continuous optimizer, translated command coordinates
+and append-only evidence without research time/count/archive quotas. Original
+physics, inputs, derivatives and scientific gates remain fixed. Authenticate
+eligible0401 block1 under its original padded admission identity; execute the
+distinct native-continuous-centered-exact-v1 method, not an unchanged block2 replay.
 
-## Current numerical comparison — ADR0400
+[Qualification](../../../docs/adr/experiments/0402-qualification.json) records
+10218portable/42existing archive skips/413live,832 saved-only guards and69 runtime
+pins;2257 files/Git stayed frozen throughout the full3627.401s check. Actual cold
+qualification crosses21 objectives/275 evaluations/825 arcs in one solver call.
+The original newline-guard10pass/3fail and repaired3pass are preserved; the final
+full suite passes all13 cold cases. Independent auditor49 focused cases pass.
+Next immediately execute E29.25 after qualified commit/push and fresh admission.
+Any nominal root requires the unchanged once-only same-command/phase tighter
+closure and all-four agreement. Qualification is not a retained target result.
+
+## Retained numerical comparison — ADR0400
 
 [ADR0400](../../../docs/adr/0400-qualify-padded-dense-trf-on-the-fixed-problem.md)
 selects `native-trf-padded-exact-epoch-span-v1` after the six audited pilot blocks
