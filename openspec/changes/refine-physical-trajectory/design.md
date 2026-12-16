@@ -1,18 +1,20 @@
-## Current — qualify constant inertial origins before more fitting
+## Current — contracting constant-origin result, velocity consistency still open
 
-[ADR0406](../../../docs/adr/0406-test-constant-inertial-origins-for-precision.md)
-selects one shared-engine T0/T1/T2 representation campaign after ADR0405's
-fixed-point noncontraction. Keep the three existing arcs, exact state/time/mass
-handoffs, SSB force assembly/global outputs and original physics/gates. Distinct
-T identities inherit P0/P1/P2 integrator settings; record actual constant origins
-and restore every saved SSB state before guards. Source ancestry becomes honest
-40+3+1 (three numerical plus one separate Darwin cleanup fix), with old pins unchanged. Artificial/native/cold/static and frozen
-corrected full qualification passed10435portable/462live; see [qualification02](../../../docs/adr/experiments/0406-fixed-origin-qualification-02.json).
-Actual saved-domain joins and2450static checks pass; the original manifest-admission refusal remains preserved.
-Six retained observations remain pending; no numerical consistency claim yet.
-Checkpoints are computational boundaries, not free physical corrections. If
-needed, design coast subdivision after this isolated test; no new optimizer,
-P3, unchanged SSB replay, vehicle/goal change or resource quota. M3 remains open.
+[ADR0407](../../../docs/adr/0407-retain-contracting-constant-origin-observations.md)
+completes ADR0406's same-command T0/T1/T2 campaign: six evaluations/eighteen arcs,
+exact repeats, protected inputs and frozen checkout. Qualified independent audit
+and separate saved-row arithmetic review pass. Differences contract; T1–T2 coast
+and arrival positions differ by5.274429m/5.671821m, while velocities differ by
+0.000247731/0.000143216m/s and fail the unchanged0.0001m/s gate. The qualified
+ladder is exhausted; no numerical consistency or arithmetic-floor claim follows.
+Actual delivered-target miss remains7353563.766m/20.460915m/s.
+
+Next: prospectively design/qualify one further supported precision level before
+more fitting. Preserve the six consumed observations and original inputs/gates.
+Before coast subdivision, isolate local versus inherited departure error using
+one fixed incoming state/time/mass. Computational checkpoints cannot correct a
+state or fuel for free; multiple shooting/physical corrections are not implemented.
+M3/task3.9 stay open, automation PAUSED, no resource quotas or automatic T3/P3.
 
 ## Retained numerical comparison — ADR0400
 

@@ -1,0 +1,318 @@
+{
+  "base_revision": "632f7bf74d4835a8f7f20b360eae529f7b17a397",
+  "checkout_unchanged": true,
+  "continuous_safety_verified": false,
+  "contracting": true,
+  "counters": {
+    "attempted_arcs": 18,
+    "completed_arcs": 18,
+    "control_attempts": 6,
+    "evaluations_attempted": 6
+  },
+  "date": "2026-12-16",
+  "decision": {
+    "contracting": true,
+    "d_k": [
+      {
+        "boundary_index": 0,
+        "mass_fraction": "0",
+        "mass_kg": 0.0,
+        "passed": true,
+        "position_m": 0.0,
+        "position_squared_fraction": "0",
+        "velocity_m_s": 0.0,
+        "velocity_squared_fraction": "0"
+      },
+      {
+        "boundary_index": 1,
+        "mass_fraction": "23/1099511627776",
+        "mass_kg": 2.091837814077735e-11,
+        "passed": true,
+        "position_m": 0.00024651328157659165,
+        "position_squared_fraction": "261/4294967296",
+        "velocity_m_s": 1.1667493542455048e-07,
+        "velocity_squared_fraction": "4114289053/302231454903657293676544"
+      },
+      {
+        "boundary_index": 2,
+        "mass_fraction": "23/1099511627776",
+        "mass_kg": 2.091837814077735e-11,
+        "passed": false,
+        "position_m": 5.274428735706265,
+        "position_squared_fraction": "59742132847/2147483648",
+        "velocity_m_s": 0.00024773114226941175,
+        "velocity_squared_fraction": "74192646586205209/1208925819614629174706176"
+      },
+      {
+        "boundary_index": 3,
+        "mass_fraction": "411/17592186044416",
+        "mass_kg": 2.3362645151792094e-11,
+        "passed": false,
+        "position_m": 5.671821101161171,
+        "position_squared_fraction": "552668739797/17179869184",
+        "velocity_m_s": 0.00014321644406910882,
+        "velocity_squared_fraction": "6199054215165521/302231454903657293676544"
+      }
+    ],
+    "pair_index": 1,
+    "passed": false,
+    "previous_d_k": [
+      {
+        "boundary_index": 0,
+        "mass_fraction": "0",
+        "mass_kg": 0.0,
+        "passed": true,
+        "position_m": 0.0,
+        "position_squared_fraction": "0",
+        "velocity_m_s": 0.0,
+        "velocity_squared_fraction": "0"
+      },
+      {
+        "boundary_index": 1,
+        "mass_fraction": "915/8796093022208",
+        "mass_kg": 1.0402345651527867e-10,
+        "passed": true,
+        "position_m": 0.001145553017234088,
+        "position_squared_fraction": "22545/17179869184",
+        "velocity_m_s": 8.162718291708803e-07,
+        "velocity_squared_fraction": "805506909841/1208925819614629174706176"
+      },
+      {
+        "boundary_index": 2,
+        "mass_fraction": "915/8796093022208",
+        "mass_kg": 1.0402345651527867e-10,
+        "passed": false,
+        "position_m": 33.66975264604161,
+        "position_squared_fraction": "4868999309777/4294967296",
+        "velocity_m_s": 0.0016000955111431716,
+        "velocity_squared_fraction": "3095219600080260501/1208925819614629174706176"
+      },
+      {
+        "boundary_index": 3,
+        "mass_fraction": "265/17592186044416",
+        "mass_kg": 1.5063505998114124e-11,
+        "passed": false,
+        "position_m": 36.363614893107965,
+        "position_squared_fraction": "22717155565829/17179869184",
+        "velocity_m_s": 0.0009473796112184722,
+        "velocity_squared_fraction": "271261231867582673/302231454903657293676544"
+      }
+    ],
+    "repeats_exact": true,
+    "stop_reason": "qualified-floor"
+  },
+  "delivered_phase_target_misses": [
+    {
+      "dry_mass_margin_kg": 0.0020467715045242585,
+      "final_mass_kg": 500.0020467715045,
+      "position_m": 7353585.216726476,
+      "position_squared_fraction": "929005129067931301576865/17179869184",
+      "profile": "precision-fixed-origin-rkdp87-t0-v1",
+      "velocity_m_s": 20.460143870393313,
+      "velocity_squared_fraction": "31629843050930197053339189/75557863725914323419136"
+    },
+    {
+      "dry_mass_margin_kg": 0.0020467714894607525,
+      "final_mass_kg": 500.00204677148946,
+      "position_m": 7353566.481561896,
+      "position_squared_fraction": "232250098827796137725469/4294967296",
+      "profile": "precision-fixed-origin-rkdp87-t1-v1",
+      "velocity_m_s": 20.460817566077743,
+      "velocity_squared_fraction": "126527704203620248880406237/302231454903657293676544"
+    },
+    {
+      "dry_mass_margin_kg": 0.0020467714660981073,
+      "final_mass_kg": 500.0020467714661,
+      "position_m": 7353563.765909195,
+      "position_squared_fraction": "928999709156521094002289/17179869184",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "velocity_m_s": 20.460915293766792,
+      "velocity_squared_fraction": "63264456441769801557470211/151115727451828646838272"
+    }
+  ],
+  "evidence": {
+    "bytes": 1052551,
+    "members": 118,
+    "path": "0407-fixed-origin-precision-evidence.zip",
+    "sha256": "b92641831f6c3a41e946eb291786c5cf31f6ea5f2f6cfd0ba25eb9cad5cec28f"
+  },
+  "final_resources_verified": true,
+  "first_error": null,
+  "frozen_checkout_files": 2294,
+  "independent_saved_review": {
+    "archive_member": "verification/ariadna0407_saved_row_review_20261216.json",
+    "sha256": "bc48c452d369eb2cc0746d9c9e49f48c3bc7cf8c7b3341164ffb52979ee594a4"
+  },
+  "independent_saved_row_review_passed": true,
+  "limitations": [
+    "Same-command numerical contraction and repeatability are observed, not absolute physical accuracy or independent propagation.",
+    "The unchanged velocity gate still fails after coast and arrival; qualified-floor is the end of the qualified ladder, not proof of an arithmetic floor.",
+    "The first failing coast boundary does not isolate local integration error from inherited departure state discrepancy.",
+    "The delivered-phase target is used for reported miss; native residual fields retain the older fixed target.",
+    "No optimizer, new SSB replay, T3/P3, changed physics/gates, extra physical corrections or automatic mission completion."
+  ],
+  "method": "fixed-command-constant-inertial-origin-precision-v1",
+  "model_adopted": false,
+  "origin_mode": "arc-start-constant-inertial",
+  "owner_elapsed_s": 327.92709033300343,
+  "point_consistency_established": false,
+  "primary_audit_passed": true,
+  "process_passed": true,
+  "protected_paths": 105,
+  "publication_source_sha256": "690d1d4aa8ea3358e6e4fff5370a519e4ed8033c7b101db82249309b37de5c20",
+  "qualification": {
+    "path": "0406-fixed-origin-qualification-02.json",
+    "sha256": "ea15062424bf4548547e8c7c34fda1d40405abd0e504f8628a36fc28f1310c93"
+  },
+  "records": 13,
+  "repeats_exact": {
+    "precision-fixed-origin-rkdp87-t0-v1": true,
+    "precision-fixed-origin-rkdp87-t1-v1": true,
+    "precision-fixed-origin-rkdp87-t2-v1": true
+  },
+  "request_sha256": "2fce5c1eb859481c72cd188d158866a7e1e71d7a463329fe06ddeba9b413c7d8",
+  "schema": "ariadna-0407-fixed-origin-precision-outcome-v1",
+  "science_elapsed_s": 325.87098058300035,
+  "scientific_acceptance": false,
+  "source_counts": {
+    "conda_record_sha256": 4,
+    "current_runtime_source_sha256": 72,
+    "current_scipy_source_sha256": 7,
+    "original_physical_source_sha256": 44,
+    "original_runtime_source_sha256": 69,
+    "qualified_engineering_extensions": 1,
+    "qualified_numerical_extensions": 3,
+    "resource_sha256": 15,
+    "unchanged_original_source_sha256": 40
+  },
+  "ssb_comparisons": {
+    "precision-fixed-origin-rkdp87-t0-v1": [
+      {
+        "boundary_index": 0,
+        "mass_fraction": "0",
+        "mass_kg": 0.0,
+        "passed": true,
+        "position_m": 0.0,
+        "position_squared_fraction": "0",
+        "velocity_m_s": 0.0,
+        "velocity_squared_fraction": "0"
+      },
+      {
+        "boundary_index": 1,
+        "mass_fraction": "95/4398046511104",
+        "mass_kg": 2.1600499167107046e-11,
+        "passed": true,
+        "position_m": 0.0023219069235148647,
+        "position_squared_fraction": "92621/17179869184",
+        "velocity_m_s": 1.5236373071034225e-06,
+        "velocity_squared_fraction": "11225943202089/4835703278458516698824704"
+      },
+      {
+        "boundary_index": 2,
+        "mass_fraction": "95/4398046511104",
+        "mass_kg": 2.1600499167107046e-11,
+        "passed": false,
+        "position_m": 78.64747301805353,
+        "position_squared_fraction": "106264792555757/17179869184",
+        "velocity_m_s": 0.003710292000180598,
+        "velocity_squared_fraction": "1040149705343344497/75557863725914323419136"
+      },
+      {
+        "boundary_index": 3,
+        "mass_fraction": "385/17592186044416",
+        "mass_kg": 2.1884716261411086e-11,
+        "passed": false,
+        "position_m": 84.69214836899735,
+        "position_squared_fraction": "123227078408449/17179869184",
+        "velocity_m_s": 0.0021349021589770877,
+        "velocity_squared_fraction": "688756354905629075/151115727451828646838272"
+      }
+    ],
+    "precision-fixed-origin-rkdp87-t1-v1": [
+      {
+        "boundary_index": 0,
+        "mass_fraction": "0",
+        "mass_kg": 0.0,
+        "passed": true,
+        "position_m": 0.0,
+        "position_squared_fraction": "0",
+        "velocity_m_s": 0.0,
+        "velocity_squared_fraction": "0"
+      },
+      {
+        "boundary_index": 1,
+        "mass_fraction": "219/8796093022208",
+        "mass_kg": 2.489741746103391e-11,
+        "passed": true,
+        "position_m": 0.0009800134718830208,
+        "position_squared_fraction": "4125/4294967296",
+        "velocity_m_s": 3.522234232733559e-07,
+        "velocity_squared_fraction": "4686904907/37778931862957161709568"
+      },
+      {
+        "boundary_index": 2,
+        "mass_fraction": "219/8796093022208",
+        "mass_kg": 2.489741746103391e-11,
+        "passed": false,
+        "position_m": 30.985049503497,
+        "position_squared_fraction": "16493933576225/17179869184",
+        "velocity_m_s": 0.0014383463794031674,
+        "velocity_squared_fraction": "2501074463963665161/1208925819614629174706176"
+      },
+      {
+        "boundary_index": 3,
+        "mass_fraction": "109/4398046511104",
+        "mass_kg": 2.4783730623312294e-11,
+        "passed": false,
+        "position_m": 33.16781218064744,
+        "position_squared_fraction": "18899638768961/17179869184",
+        "velocity_m_s": 0.0007818159252795796,
+        "velocity_squared_fraction": "184734788190402873/302231454903657293676544"
+      }
+    ],
+    "precision-fixed-origin-rkdp87-t2-v1": [
+      {
+        "boundary_index": 0,
+        "mass_fraction": "0",
+        "mass_kg": 0.0,
+        "passed": true,
+        "position_m": 0.0,
+        "position_squared_fraction": "0",
+        "velocity_m_s": 0.0,
+        "velocity_squared_fraction": "0"
+      },
+      {
+        "boundary_index": 1,
+        "mass_fraction": "91/8796093022208",
+        "mass_kg": 1.0345502232667059e-11,
+        "passed": true,
+        "position_m": 0.011426451757107735,
+        "position_squared_fraction": "2243069/17179869184",
+        "velocity_m_s": 4.80746582356319e-06,
+        "velocity_squared_fraction": "27940364285613/1208925819614629174706176"
+      },
+      {
+        "boundary_index": 2,
+        "mass_fraction": "91/8796093022208",
+        "mass_kg": 1.0345502232667059e-11,
+        "passed": false,
+        "position_m": 142.32427341660252,
+        "position_squared_fraction": "86999711402581/4294967296",
+        "velocity_m_s": 0.0066903164612753035,
+        "velocity_squared_fraction": "54111923892730100309/1208925819614629174706176"
+      },
+      {
+        "boundary_index": 3,
+        "mass_fraction": "195/17592186044416",
+        "mass_kg": 1.1084466677857563e-11,
+        "passed": false,
+        "position_m": 153.17512421694866,
+        "position_squared_fraction": "403084719617193/17179869184",
+        "velocity_m_s": 0.00402499143196578,
+        "velocity_squared_fraction": "1224079404602173453/75557863725914323419136"
+      }
+    ]
+  },
+  "target_closure_established": false,
+  "termination": "qualified-floor"
+}

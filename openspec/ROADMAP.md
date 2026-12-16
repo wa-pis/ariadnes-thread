@@ -10,35 +10,35 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
+[ADR0407](../docs/adr/0407-retain-contracting-constant-origin-observations.md)
+completes the fixed-command constant-origin precision campaign on clean632f7bf:
+6evaluations/18arcs/327.927090s owner, exact repeats,105protected paths and2294
+checkout files unchanged, qualified independent audit and separate saved review PASS.
+T0–T1 to T1–T2 differences contract. Arrival position disagreement improves from
+36.363615m to5.671821m, velocity from0.000947380m/s to0.000143216m/s. Coast
+velocity0.000247731m/s and arrival velocity still fail0.0001m/s; all position/mass
+gates pass. No numerical consistency, arithmetic floor or target closure claim.
+Actual delivered-target miss remains7353563.766m/20.460915m/s.
+
+[ADR0406](../docs/adr/0406-test-constant-inertial-origins-for-precision.md) retains
+qualification02:10435portable/42existing skips/462live,2450static checks and exact
+40+3+1source transition. FirstQ1/admission failure/software attempts stay immutable.
 [ADR0405](../docs/adr/0405-retain-partial-precision-and-complete-observations.md)
-completes the fixed-point precision question with a negative scientific result:
-freshP1/P1repeat/P2/P2repeat on frozenc148336,4evaluations/12arcs/303.840508s,
-zero new native work for importedP0. Both repeats exact; qualified independent
-audit and separate8996 saved checks PASS, all sources/resources/checkout frozen.
-Original P0 process failure and two lost metadata fields remain unchanged.
+preserves the older noncontracting SSB ladder; it is not replayed or a truth reference.
 
-Numerical convergence FAILS: d0 arrival81.520270m/0.001969709m/s becomes
-P1-P2 arrival191.922975m/0.004949547m/s; coast178.480096m/0.008374748m/s.
-P2 still misses the actual delivered-phase target by7353487.598m/20.463657264m/s.
-This proves noncontraction for these recipes, not physical truth or infeasibility.
-
-[ADR0406](../docs/adr/0406-test-constant-inertial-origins-for-precision.md)
-accepts constant inertial per-arc translation through the same shared engine.
-Corrected T0/T1/T2 qualification passed10435portable/462live, actual offset/add-back/force/history
-oracles and2450saved-domain checks with honest40+3+1source transition; [evidence02](../docs/adr/experiments/0406-fixed-origin-qualification-02.json).
-Both saved manifest shapes are covered; the first admission refusal and Q1 stay immutable.
-Collect the declared six retained observations after qualified push/fresh admission. Keep
-three arcs/exact handoffs and original science gates. Extra computational coast
-checkpoints may follow if justified; they cannot correct state or reset fuel.
-Software qualification is complete; retained consistency is unmeasured. No new
-fitting, unchanged SSB replay or P3.
-No research quotas, automation PAUSED; M3/task3.9 remain open.
+Next smallest question: prospectively qualify one further supported precision
+level at unchanged commands/three arcs/gates. No automatic T3/P3. If tighter
+qualification fails or contraction is lost, isolate the coast using one fixed
+incoming state/time/mass before choosing segmentation. Short computational arcs
+must carry actual endpoints and qualify whole-route convergence; multiple shooting
+and real course corrections remain deferred. No research quotas, automation PAUSED;
+M3/task3.9 remain open.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0405 completes the fixed-point precision observations: exact repeats but noncontraction191.923m/0.00494955m/s at arrival;4fresh evaluations/12arcs, importedP0 zero new calls. E29.29 resolved by E29.32 without rewriting original failed process. Qualify a better numerical representation before fitting; no unchanged replay or physical/gate change. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0407 completes translated precision observations:6evaluations/18arcs, exact repeats and contraction, but speed gate still fails at coast/arrival. Next requires prospective supported-precision qualification; no consumed replay, fitting, physical/gate change or automatic T3/P3. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted within unchanged-problem numerical authority
-Implementation / verification: corrected archive readers qualified; retained observations pending
+Implementation / verification: corrected archive readers qualified; completed observations in ADR0407, numerical speed gates still fail
 Scope / milestone: M3; exact continuous returned commands and delivered phase
 Measured inputs: initial P0 on `d77acc637575b443b10c2354e1c92467f0ea7f3f`; remaining P1/P2 on `c14833641e73e5ca1c30e398ec9510226121066b`
 Implementation base: `3bbc97f417c68d1a8c8ea4ceaba97dcf0dc86ffa`
@@ -288,3 +288,13 @@ This completes software readiness, not numerical consistency or target closure.
 Fresh request02 must pin qualification02 after verified commit/push and pass actual
 saved admission before the still-unconsumed T0/repeat,T1/repeat,T2/repeat campaign.
 No physical commands, force model, tolerances, scientific gates or quotas changed.
+
+## Completed retained observations
+
+[ADR0407](0407-retain-contracting-constant-origin-observations.md) retains the
+once-only six evaluations / eighteen arcs on clean632f7bf after qualification02,
+verified push and fresh admission. Exact repeats/resources/freeze and both saved
+audits pass; contraction holds, but d1 coast/arrival velocity exceeds0.0001m/s.
+Position disagreements are5.274429m/5.671821m; velocity0.000247731/0.000143216m/s.
+The qualified ladder is exhausted, not a proven arithmetic floor. T2 actual target
+miss remains7353563.766m/20.460915m/s. No numerical adoption or mission closure.

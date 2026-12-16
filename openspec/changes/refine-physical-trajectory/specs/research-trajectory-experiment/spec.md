@@ -2935,3 +2935,16 @@ The system SHALL test ADR0406's constant-per-arc inertial translation through th
 - **WHEN** the translated campaign reads the0405remaining capsule with its declared `members` manifest or a prior capsule with declared `member_manifest`
 - **THEN** both maintained producer and independent auditor SHALL validate the correct declared shape, exact archive/member hashes and complete inventory, rejecting missing, conflicting, mixed or malformed manifests before native work.
 - **AND** qualification SHALL cover actual0405-shaped fixtures and cheap complete saved-domain joins on authenticated retained archives before a fresh frozen full run; the first saved-admission failure and original qualification SHALL remain immutable, with zero consumed translated observations.
+
+**Retained ADR0407 observation outcome**
+
+The declared six observations completed once on632f7bf after corrected qualification02,
+verified push and fresh pinned admission. Exact repeats, complete independent audit,
+105protected paths/2294checkout files and separate saved-row Fraction review pass.
+T0–T1 to T1–T2 differences contract, but velocity differences after coast and arrival
+are0.000247731142/0.000143216444m/s and fail the unchanged0.0001m/s gate; position
+and mass gates pass. Termination qualified-floor denotes the end of the qualified
+ladder, not a demonstrated arithmetic floor. Numerical consistency/target closure/
+physical accuracy/mission safety remain unestablished. Actual T2 delivered-target
+miss is7353563.765909195m/20.460915293766792m/s. No consumed replay, T3/P3 or new
+physical correction is implied; a successor requires prospective qualification.
