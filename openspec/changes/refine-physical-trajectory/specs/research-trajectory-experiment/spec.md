@@ -2821,7 +2821,7 @@ The system SHALL provide the explicit ADR0402 native-continuous-centered-exact-v
 #### Scenario: Authenticate source and preserve actual solver coordinates
 - **WHEN** this new method is admitted after qualification
 - **THEN** it SHALL authenticate the eligible0401 block1 genuine99/repeat115 and immutable0391/0393 anchor through the existing parent admission under its own original method, preserve original inputs/h/u16/effective spans/numerical epoch bounds, and reject ineligible block2/probes/partial or substituted source evidence before native dispatch.
-- **AND** solver z SHALL map by one exact-rational-plus-binary64 rounding to q=center+z, with inward translated bounds, original x_scale and no clipping; raw z and mapped q SHALL both be recorded, including ULP aliases and actual SciPy startup adjustment.
+- **AND** solver z SHALL map by one exact-rational-plus-binary64 rounding to q=center+z, where center is the original pinned physical-chart TRF initial-interior adjustment of the incoming seed, retaining a separate exact incoming replay, with inward translated bounds, original x_scale and no clipping; raw z and mapped q SHALL both be recorded, including ULP aliases and actual SciPy startup adjustment.
 
 #### Scenario: Continue one solver instead of resetting at a quota
 - **WHEN** the continuous optimizer evaluates more than18 objectives or239 native rows or exceeds a historical block duration

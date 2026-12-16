@@ -47,8 +47,15 @@ admission. Preserve that input bundle's original padded epoch method as the
 admission geometry/source identity; do not relabel old records as new results.
 Keep the0391/0393 immutable anchor and all original source/replay checks.
 
-The new solver uses z0=seven positive zeros, center=incoming six parameter words
-plus zero phase offset, and q=RN_exact(center+z) componentwise. Use exact binary
+The new solver uses z0=seven positive zeros. Derive center by the original
+pinned physical-chart TRF initial-interior adjustment of the incoming six
+parameter words plus zero phase offset, then use q=RN_exact(center+z) componentwise.
+Keep the exact incoming seed replay separate from this standard numerical start.
+Saved-only selected-source geometry has upper q2 distance5.809797087863444e-13
+before adjustment and1.000000082740371e-10 afterward. At that adjusted center the
+translated z0 stays zero, preserving the historical first physical command while
+avoiding an additional source-specific startup nudge. This is static geometry,
+not a new native evaluation or evidence that the whole search will converge. Use exact binary
 rationals followed by one binary64 rounding, unchanged physical coordinate units
 and x_scale=[.25,.25,.1,.25,.25,.1,.25]. Translation only: no h-based rescaling.
 Translate numerical q bounds with inward rounding and prove mapped endpoints
