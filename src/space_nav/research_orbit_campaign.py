@@ -193,7 +193,7 @@ def run_campaign(request_path: Path, output: Path) -> dict[str, Any]:
         entry._same(template, json.loads(template_payload, object_pairs_hook=cli._unique),
                     'campaign source template semantics')
         orbit._require(request_path.read_bytes() == template_payload, 'campaign source template unchanged')
-        orbit._require(template['method'] == orbit.EPOCH_SPAN_METHOD and 'continuation' in template,
+        orbit._require(template['method'] in orbit.EPOCH_SPAN_METHODS and 'continuation' in template,
                        'campaign requires an explicit epoch continuation source')
         orbit._require(output.is_absolute() and output == output.resolve(), 'canonical campaign output')
         entry._same(template['output'], str(output/'block-000001'/'episode'), 'first campaign block output')

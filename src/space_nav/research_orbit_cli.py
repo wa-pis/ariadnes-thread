@@ -32,7 +32,12 @@ METHOD = 'native-trf-lsmr-free-mars-phase-v1'
 LOCALITY_METHOD = 'native-fixed-center-secant-locality-v1'
 SPAN_METHOD = 'native-trf-lsmr-locality-span-v1'
 EPOCH_SPAN_METHOD = 'native-trf-lsmr-epoch-span-v1'
-SPAN_METHODS = (SPAN_METHOD, EPOCH_SPAN_METHOD)
+PADDED_EXACT_EPOCH_SPAN_METHOD = 'native-trf-padded-exact-epoch-span-v1'
+EPOCH_SPAN_METHODS = (EPOCH_SPAN_METHOD, PADDED_EXACT_EPOCH_SPAN_METHOD)
+SPAN_METHODS = (SPAN_METHOD, *EPOCH_SPAN_METHODS)
+CONTINUATION_METHOD_PAIRS = ((EPOCH_SPAN_METHOD, EPOCH_SPAN_METHOD),
+                             (EPOCH_SPAN_METHOD, PADDED_EXACT_EPOCH_SPAN_METHOD),
+                             (PADDED_EXACT_EPOCH_SPAN_METHOD, PADDED_EXACT_EPOCH_SPAN_METHOD))
 LOCALITY_PINS = {
     'capsule_sha256': 'e5f13f772f61c3a426bcc086b7dec3cd421580d112ba14b06301eba5f96b8d66',
     'result_sha256': '31c46068496e61a96fcd761232c47188d43b721bea90456c9523c9b900a1ad95',
@@ -111,8 +116,10 @@ def _request(path: Path, *, verify_sources: bool = True) -> dict[str, Any]:
                         'fixed retained locality capsule')
     else:
         _require('locality_evidence' not in value, 'empirical evidence only for span method')
+    if value['method'] == PADDED_EXACT_EPOCH_SPAN_METHOD:
+        _require('continuation' in value, 'padded exact requires explicit continuation')
     if 'continuation' in value:
-        _require(value['method'] == EPOCH_SPAN_METHOD, 'continuation only for epoch-span method')
+        _require(value['method'] in EPOCH_SPAN_METHODS, 'continuation only for epoch-span method')
         _identity(value['continuation'], 'continuation')
     if 'restart' in value:
         _identity(value['restart'], 'restart')
@@ -281,7 +288,7 @@ def _restart_process(members: dict[str, bytes], read: Callable[[str], dict[str, 
     owner = read('episode/owner-completion.json')
     campaign_owner = owner.get('schema') == 'ariadna-e29-campaign-block-owner-v1'
     if continuation:
-        _require(old['method'] == EPOCH_SPAN_METHOD and owner.get('schema') in (
+        _require(old['method'] in EPOCH_SPAN_METHODS and owner.get('schema') in (
             'ariadna-e29-epoch-span-owner-v1', 'ariadna-e29-campaign-block-owner-v1'),
             'continuation epoch process and owner identity')
         _require(all(owner.get(key) is None for key in (
@@ -522,8 +529,11 @@ def _continuation_seed(request: dict[str, Any], base: dict[str, Any], deadline_s
     prefix = 'episode/episode/'
     old, bundle, raw, checked = [read(name) for name in (
         'episode/request.json', 'episode/bundle.json', prefix+'orbit-result.json', prefix+'orbit-audit.json')]
-    _require(old['schema'] == 'ariadna-e29-request-v1' and old['method'] == EPOCH_SPAN_METHOD
+    _require(old['schema'] == 'ariadna-e29-request-v1'
+             and (old['method'], request['method']) in CONTINUATION_METHOD_PAIRS
              and old['data_profile'] == request['data_profile'], 'continuation method and data profile')
+    _require(bundle['method'] == raw['method'] == checked['method'] == old['method']
+             and base['method'] == request['method'], 'continuation original source method joins')
     entry._same(old['scipy_source_sha256'], request['scipy_source_sha256'],
                 'continuation pinned solver sources')
     if request['data_profile'] == 'retained':
@@ -534,7 +544,7 @@ def _continuation_seed(request: dict[str, Any], base: dict[str, Any], deadline_s
     for key in ('restart', 'locality_evidence'):
         _identity(old[key], 'historical '+key)
         entry._same(old[key]['sha256'], request[key]['sha256'], 'continuation immutable '+key)
-    for key in ('schema', 'method', 'inputs', 'goal', 'numerical_policy'):
+    for key in ('schema', 'inputs', 'goal', 'numerical_policy'):
         entry._same(bundle[key], base[key], 'continuation unchanged '+key)
     for key, value in base['provenance'].items():
         if key not in ('campaign_start_s', 'preparation_deadline_s'):

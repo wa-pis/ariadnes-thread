@@ -42,14 +42,20 @@ def _same(value: Any, expected: Any, label: str) -> None:
     _require(_bytes(value) == _bytes(expected), label)
 
 
-def check_solver_recipe(settings: dict[str, Any], *, span: bool = False) -> None:
-    """Independently pin ADR0386's LSMR recipe, including option types."""
+def check_solver_recipe(settings: dict[str, Any], *, span: bool = False,
+                        method: str | None = None) -> None:
+    """Independently pin the declared solver recipe, including option types."""
+    _require(method is None or method in (_METHOD, *_SPAN_METHODS), 'known solver recipe method')
+    padded = method == _PADDED_EXACT_EPOCH_SPAN_METHOD
+    _require(not padded or span, 'padded exact requires epoch span recipe')
     expected = {'method': 'trf', 'tr_solver': 'lsmr', 'loss': 'linear', 'x_scale': list(_XSCALES),
                 'ftol': 1e-12 if span else 1e-8, 'xtol': 1e-12 if span else 1e-8, 'gtol': 1e-8, 'max_nfev': 18,
                 'verbose': 0, 'workers': None,
                 'tr_options': {'regularize': True, 'damp': 0.0, 'atol': 1e-12, 'btol': 1e-12,
                                'conlim': 1e8, 'maxiter': 7, 'show': False}}
-    _same(settings, expected, 'pinned TRF+LSMR recipe')
+    if padded:
+        expected.update(tr_solver='exact', tr_options={})
+    _same(settings, expected, 'pinned padded exact TRF recipe' if padded else 'pinned TRF+LSMR recipe')
 
 
 def _pin(value: Any) -> str:
@@ -518,7 +524,9 @@ def check_progress(result: dict[str, Any], goal: dict[str, Any], observations: d
 
 _SPAN_METHOD = 'native-trf-lsmr-locality-span-v1'
 _EPOCH_SPAN_METHOD = 'native-trf-lsmr-epoch-span-v1'
-_SPAN_METHODS = (_SPAN_METHOD, _EPOCH_SPAN_METHOD)
+_PADDED_EXACT_EPOCH_SPAN_METHOD = 'native-trf-padded-exact-epoch-span-v1'
+_EPOCH_SPAN_METHODS = (_EPOCH_SPAN_METHOD, _PADDED_EXACT_EPOCH_SPAN_METHOD)
+_SPAN_METHODS = (_SPAN_METHOD, *_EPOCH_SPAN_METHODS)
 _SPAN_FACTORS = (Fraction(1, 64), Fraction(1, 16), Fraction(1, 256), Fraction(1), Fraction(1), Fraction(1, 256))
 
 
@@ -526,7 +534,7 @@ def _span_source(bundle: dict[str, Any]) -> None:
     proof, seed = bundle['provenance'], bundle['seed']
     continuation = proof.get('continuation_source')
     if 'continuation_source' in proof:
-        _require(bundle['method'] == _EPOCH_SPAN_METHOD and type(continuation) is dict,
+        _require(bundle['method'] in _EPOCH_SPAN_METHODS and type(continuation) is dict,
                  'continuation requires epoch method and explicit proof')
         _require(type(continuation.get('anchor_seed')) is dict, 'continuation explicit immutable anchor')
         seed = continuation['anchor_seed']
@@ -609,7 +617,7 @@ def _continuation_report(value: Any) -> None:
     """Check a bounded research report's types and exact recorded operands."""
     _require(type(value) is dict and set(value) == _CONTINUATION_REPORT_FIELDS, 'continuation report fields')
     _require(value['schema'] == 'ariadna-e29-research-continuation-v1'
-             and value['method'] == _EPOCH_SPAN_METHOD, 'continuation report identity')
+             and value['method'] in _EPOCH_SPAN_METHODS, 'continuation report identity')
     for key in ('bundle_sha256', 'result_sha256'):
         _continuation_pin(value[key], 'continuation report '+key)
     for key in ('baseline_row_id', 'selected_row_id', 'returned_repeat_id'):
@@ -666,6 +674,11 @@ def _continuation_source(bundle: dict[str, Any], source: dict[str, Any]) -> None
     _same(_pin(seed), source['seed_row_sha256'], 'continuation working seed pin')
     report = source['research_eligibility']
     _continuation_report(report)
+    _require((report['method'], bundle['method']) in (
+        (_EPOCH_SPAN_METHOD, _EPOCH_SPAN_METHOD),
+        (_EPOCH_SPAN_METHOD, _PADDED_EXACT_EPOCH_SPAN_METHOD),
+        (_PADDED_EXACT_EPOCH_SPAN_METHOD, _PADDED_EXACT_EPOCH_SPAN_METHOD)),
+        'explicit source-to-child numerical method transition')
     _require(report['eligible'] is True, 'continuation source is research eligible')
     for key, expected in (
             ('bundle_sha256', source['bundle_sha256']), ('result_sha256', source['result_sha256']),
@@ -716,7 +729,7 @@ def _span_input(bundle: dict[str, Any]) -> tuple[dict[str, Any], list[float], li
     """Independently derive effective spans and a fresh physical-box inset."""
     _require(bundle.get('method') in _SPAN_METHODS, 'explicit span method')
     _span_source(bundle)
-    epoch = bundle['method'] == _EPOCH_SPAN_METHOD
+    epoch = bundle['method'] in _EPOCH_SPAN_METHODS
     policy = {'schema': 'ariadna-e29-epoch-span-policy-v1' if epoch else 'ariadna-e29-anisotropic-policy-v1',
               'factors_hex': [float(value).hex() for value in _SPAN_FACTORS],
               'ftol_hex': (1e-12).hex(), 'xtol_hex': (1e-12).hex()}
@@ -786,11 +799,22 @@ def _continuation_start(point: list[float], lower: list[float], upper: list[floa
     return prepared
 
 
+def _optimizer_residual(value: Any, physical_values: Any, method: str, label: str) -> None:
+    """Check genuine solver words without replacing its optional seventh zero."""
+    padded = method == _PADDED_EXACT_EPOCH_SPAN_METHOD
+    words = _vector(value, 7 if padded else 6, label)
+    if padded:
+        _require(type(value[-1]) is float and words[-1].hex() == 0.0.hex(),
+                 'optimizer padded residual positive zero')
+    _same(_hex(words[:6]), _hex(_vector(physical_values)), label)
+
+
 def _check_continuation(bundle: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
+    method = bundle.get('method') if type(bundle) is dict else None
     _require(type(bundle) is dict and bundle.get('schema') == 'ariadna-e29-span-input-v1'
-             and bundle.get('method') == _EPOCH_SPAN_METHOD, 'continuation epoch bundle')
+             and method in _EPOCH_SPAN_METHODS, 'continuation epoch bundle')
     _require(type(result) is dict and result.get('schema') == 'ariadna-e29-span-result-v1'
-             and result.get('method') == _EPOCH_SPAN_METHOD and result.get('status') == 'completed'
+             and result.get('method') == method and result.get('status') == 'completed'
              and result.get('first_error') is None, 'continuation complete source result')
     _same(result['bundle_sha256'], _pin(bundle), 'continuation whole source bundle pin')
     for key in ('goal', 'provenance'):
@@ -803,7 +827,7 @@ def _check_continuation(bundle: dict[str, Any], result: dict[str, Any]) -> dict[
     goal = _goal(bundle['goal'])
     _same(result['bounds'], {'lower_hex': _hex(lower)+[(-math.tau).hex()],
                              'upper_hex': _hex(upper)+[math.tau.hex()]}, 'continuation original numerical bounds')
-    check_solver_recipe(result['solver_settings'], span=True)
+    check_solver_recipe(result['solver_settings'], span=True, method=method)
     rows, supplied = result['rows'], result['observations']
     _require(type(rows) is list and type(supplied) is list and 1 <= len(rows) <= 239,
              'continuation bounded retained rows')
@@ -850,7 +874,7 @@ def _check_continuation(bundle: dict[str, Any], result: dict[str, Any]) -> dict[
     matches = [index for index in objectives if observations[index]['parameters_hex'] == optimizer['x_hex']]
     _require(matches and selected_id == matches[-1], 'continuation latest genuinely returned objective')
     chosen, repeated, baseline = [observations[index] for index in (selected_id, repeat_id, objectives[0])]
-    _same(_hex(_vector(optimizer['fun'])), _hex(_vector(chosen['scaled_residual'])), 'continuation optimizer residual')
+    _optimizer_residual(optimizer['fun'], chosen['scaled_residual'], method, 'continuation optimizer residual')
     phase0 = _continuation_phase(result['phase0_hex'], 'continuation fresh phase origin')
     _same(phase0.hex(), _float(result['phase0_rad']).hex(), 'continuation fresh phase numeric value')
     _same(result['initializer']['selected_phase_hex'], phase0.hex(), 'continuation initializer phase used')
@@ -918,7 +942,7 @@ def _check_continuation(bundle: dict[str, Any], result: dict[str, Any]) -> dict[
               'identical-six-controls' if not changed else
               'outside-strict-interior' if not interior else
               'nonpositive-weighted-cost-reduction' if before <= after else None)
-    report = {'schema': 'ariadna-e29-research-continuation-v1', 'method': _EPOCH_SPAN_METHOD,
+    report = {'schema': 'ariadna-e29-research-continuation-v1', 'method': method,
         'bundle_sha256': _pin(bundle), 'result_sha256': _pin(result), 'baseline_row_id': objectives[0],
         'selected_row_id': selected_id, 'returned_repeat_id': repeat_id,
         'baseline_phase_hex': baseline['phase_hex'], 'returned_phase_hex': repeated['phase_hex'],
@@ -954,7 +978,7 @@ def check_continuation(bundle: dict[str, Any], result: dict[str, Any]) -> dict[s
 def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], None]) -> dict[str, Any]:
     method = bundle.get('method') if type(bundle) is dict else None
     _require(type(bundle) is dict and (type(bundle.get('provenance')) is not dict
-             or 'continuation_source' not in bundle['provenance'] or method == _EPOCH_SPAN_METHOD),
+             or 'continuation_source' not in bundle['provenance'] or method in _EPOCH_SPAN_METHODS),
              'continuation source requires epoch method')
     span_method = method in _SPAN_METHODS
     fields = {'schema', 'method', 'inputs', 'seed', 'provenance', 'goal'}
@@ -977,7 +1001,7 @@ def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], No
     _require(type(result) is dict and result['schema'] == ('ariadna-e29-span-result-v1' if span_method else 'ariadna-e29-native-result-v1') and
              result['method'] == (method if span_method else _METHOD), 'result schema/method')
     _bytes(result)
-    check_solver_recipe(result['solver_settings'], span=span_method)
+    check_solver_recipe(result['solver_settings'], span=span_method, method=method)
     if span_method:
         _same(result['numerical_policy'], bundle['numerical_policy'], 'span result numerical policy')
         _same(result['original_h_hex'], inputs['model']['h_hex'], 'span untouched original h words')
@@ -1186,7 +1210,7 @@ def _audit(bundle: dict[str, Any], result: dict[str, Any], tick: Callable[[], No
         matches = [index for index in objectives if index in observations and observations[index]['parameters_hex'] == optimizer['x_hex']]
         _require(matches and type(selected_id) is int and selected_id == matches[-1], 'actual latest matching nonprobe return')
         chosen = observations[selected_id]
-        _same(_hex(_vector(optimizer['fun'])), _hex(chosen['scaled_residual']), 'optimizer final new-goal residual')
+        _optimizer_residual(optimizer['fun'], chosen['scaled_residual'], method, 'optimizer final new-goal residual')
         _vector(optimizer['grad'], 7)
         _require(type(optimizer['active_mask']) is list and len(optimizer['active_mask']) == 7 and
                  all(type(value) is int and value in (-1, 0, 1) for value in optimizer['active_mask']), 'seven-variable active mask')

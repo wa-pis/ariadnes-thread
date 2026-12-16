@@ -19,7 +19,8 @@ Block7 was deliberately operator-interrupted for a numerical-method comparison:
 native−15/parent2, failed owner/no decision or scientific audit; snapshots retained.
 E29.19 remains partial/operator-interrupted; no numerical-stagnation/infeasibility
 finding. [ADR0400](../docs/adr/0400-qualify-padded-dense-trf-on-the-fixed-problem.md) selects
-explicit padded dense TRF: E29.21 implementation/qualification then E29.22 actual
+explicit padded dense TRF: E29.21 qualified10139portable/413live/Ruff/strict
+with832 saved-only guards and retained failures; E29.22 next actual
 campaign from successful block6; same physics/gates, no global compute cap;
 never reuse failed7 as a seed or replay its consumed method unchanged.
 
@@ -38,7 +39,7 @@ physical accuracy and mission safety remain open.
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0395 real static refusal retained; ADR0397 actual cap-limited return audited; ADR0398 serial continuation implemented/qualified (E29.18); ADR0399 retains six audited eligible blocks plus operator-interrupted7; E29.19 partial, ADR0400 padded dense TRF design accepted; E29.21 qualify then E29.22 actual campaign from successful6. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0395 real static refusal retained; ADR0397 actual cap-limited return audited; ADR0398 serial continuation implemented/qualified (E29.18); ADR0399 retains six audited eligible blocks plus operator-interrupted7; E29.19 partial, ADR0400 padded dense TRF qualified in E29.21 (10139portable/413live/Ruff/strict,832static); E29.22 actual campaign next from successful6. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

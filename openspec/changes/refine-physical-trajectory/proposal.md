@@ -2,25 +2,30 @@
 
 The selected free-arrival-phase goal and original physical inputs/vehicle/epochs/
 forces/gates remain fixed; original fixed-point F0 stays separate. ADR0388 permits
-continued local work without global compute cap; automation stays PAUSED.
-[ADR0397](../../../docs/adr/0397-retain-first-epoch-span-targeting-return.md)
-retains226 evaluations/678 arcs, genuine210/repeat223 at7.806659Mm/23.456978m/s.
-Process/resources/replays/independent evidence pass; SciPy status0/successfalse
-records the18-objective cap. Nominal closure and strict last-step flags are false;
-both miss norms improved across the block, a separate observation.
+continued local work without a global compute/block-count cap; automation is PAUSED.
 
-[ADR0398](../../../docs/adr/0398-continue-audited-targeting-in-serial-blocks.md) accepts reusable serial
-continuation with unchanged18/239/717 block envelopes. Keep immutable0391/0393
-empirical anchor distinct from an optional latest genuine returned-repeat seed.
-Independently checked strict positive exact weighted cost reduction from each
-block's first fresh-phase objective permits research continuation only; preserve
-all existing false progress/closure flags and physical/scientific gates. E29.18
-implementation/qualification precedes E29.19 campaign; no new run in this design.
-At nominal closure stop fitting and consume the producer's once-only same-block
-tighter/four-boundary outcome. Failed agreement requires same-candidate numerical
-precision qualification. Existing runtime qualification remains9853portable/
-42existing skips/413live/Ruff/strict; design checks do not repeat the full suite.
-M3/task3.9, physical accuracy and safety remain open; consumed work is not replayed.
+[ADR0399](../../../docs/adr/0399-retain-serial-targeting-pilot-and-operator-stop.md)
+retains six independently audited LSMR epoch-span blocks: latest genuine222/
+repeat235 misses7355896.116m/20.474517m/s. All are cap returns, not convergence.
+Operator-interrupted7 is failed/consumed and cannot supply a new seed.
+[ADR0400](../../../docs/adr/0400-qualify-padded-dense-trf-on-the-fixed-problem.md)
+adds an explicit padded dense numerical variant, preserving six physical
+residuals, all original inputs and scientific gates. E29.21 is qualified:
+10139portable/42existing archive skips/413live/Ruff/strict;832 authenticated
+saved-only static guards preceded the frozen2242-file full run. Failures and
+qualified runtime hashes are retained in the qualification evidence.
+
+Next E29.22 starts one fresh identified padded campaign from successful6 after
+qualified push/admission. Authenticate each parent using its own numerical
+identity; keep immutable0391/0393 anchor distinct from the latest seed. Audit
+every block before continuation, preserve all false strict/scientific flags,
+and stop fitting at nominal closure for the once-only same-command/phase tighter
+closure and all four boundary checks. Failed agreement remains failed and
+requires numerical-precision qualification; physical inputs/gates stay fixed.
+M3/task3.9, physical accuracy and mission safety remain open.
+
+The sections below retain earlier proposal context; they do not replace the
+current E29 tasks or queue consumed experiments for replay.
 
 ## E25 — generate a prospective command with interior reserves
 

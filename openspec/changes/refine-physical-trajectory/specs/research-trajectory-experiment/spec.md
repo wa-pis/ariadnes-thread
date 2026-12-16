@@ -2806,7 +2806,7 @@ The maintained epoch-span research path SHALL support ADR0400's separately named
 #### Scenario: Authenticate source and child numerical identities separately
 - **WHEN** a padded request supplies a successful eligible direct-parent capsule
 - **THEN** the only permitted transitions SHALL be LSMR-epoch→LSMR-epoch, LSMR-epoch→padded-exact-epoch and padded-exact-epoch→padded-exact-epoch; parent request/bundle/raw/audit/recipe/report SHALL retain their original numerical method, immutable0391/0393 anchor and fixed physical inputs/goal/epoch domain SHALL match, and all source/process/frozen/replay/research-merit gates SHALL pass before factory dispatch.
-- **AND** the first retained padded source SHALL be ADR0399 published block6 genuine222/repeat235; operator-interrupted7, probes, partial/failed processes, rewritten source identity, reverse/unknown transitions and replaced anchors SHALL refuse without new scientific dispatch.
+- **AND** the separately pinned fresh-admission request for the first retained padded campaign SHALL select ADR0399 published block6 genuine222/repeat235; the generic loader SHALL authenticate the declared eligible parent rather than hardcode that archive for every transition. Operator-interrupted7, probes, partial/failed processes, rewritten source identity, reverse/unknown transitions and replaced anchors SHALL refuse without new scientific dispatch.
 
 #### Scenario: Qualify and continue the fixed problem without a global compute cap
 - **WHEN** padded implementation is ready for retained execution

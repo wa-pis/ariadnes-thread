@@ -112,7 +112,7 @@ def test_exact_decimal_floor_all832_actual_commands_and_unequal_epoch_spacing(
 def test_epoch_variant_leaves_old_policy_and_all_other_bounds_unchanged() -> None:
     data = bundle()
     spans,lo,hi = bounds_oracle(data)
-    assert producer.SPAN_METHODS == (producer.SPAN_METHOD,producer.EPOCH_SPAN_METHOD)
+    assert producer.SPAN_METHODS == (producer.SPAN_METHOD, *producer.EPOCH_SPAN_METHODS)
     assert producer.span_policy() == span_bundle()['numerical_policy']
     assert producer.span_policy(producer.EPOCH_SPAN_METHOD) == data['numerical_policy']
     old_lo = [math.nextafter(float(Fraction(a)+Fraction(b)),math.inf) for a,b in zip(sensitivity.LOWER,spans)]

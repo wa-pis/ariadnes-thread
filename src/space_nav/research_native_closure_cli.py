@@ -42,7 +42,7 @@ _ERRORS = (ValueError, TypeError, KeyError, ArithmeticError, OSError, ImportErro
 def _orbit_caps(method: str) -> dict[str, float]:
     """Return only a declared fixed orbit-method envelope, never a caller expansion."""
     if method in ('native-trf-lsmr-free-mars-phase-v1', 'native-trf-lsmr-locality-span-v1',
-                  'native-trf-lsmr-epoch-span-v1'):
+                  'native-trf-lsmr-epoch-span-v1', 'native-trf-padded-exact-epoch-span-v1'):
         return {'orbit-native': 1320., 'orbit-audit': 60., 'total': 1500.}
     if method == 'native-fixed-center-secant-locality-v1':
         return {'orbit-native': 7200., 'orbit-audit': 60., 'total': 7500.}
@@ -678,7 +678,7 @@ def _run_episode(request_path: Path, output: Path, start: float,
             locality = request['method'] == 'native-fixed-center-secant-locality-v1'
             result_schema = 'ariadna-e29-locality-result-v1' if locality else 'ariadna-e29-native-result-v1'
             audit_schema = 'ariadna-e29-locality-audit-v1' if locality else 'ariadna-e29-audit-v1'
-            if request['method'] in ('native-trf-lsmr-locality-span-v1', 'native-trf-lsmr-epoch-span-v1'):
+            if request['method'] in orbit_entry.SPAN_METHODS:
                 result_schema, audit_schema = 'ariadna-e29-span-result-v1', 'ariadna-e29-span-audit-v1'
                 _require(raw['method'] == checked['method'] == request['method'],
                          'E29 span method join')
