@@ -1,22 +1,16 @@
-## Current — complete the interrupted precision observations (ADR0405)
+## Current — precision observations complete, numerical representation next
 
 [ADR0405](../../../docs/adr/0405-retain-partial-precision-and-complete-observations.md)
-retains the failed first ADR0404 invocation: native P0 completes one evaluation/
-three arcs, then consumer tuple/list inventory equality fails; failure snapshot
-loses two tuple-valued fields. P1/P2 never execute. Preserve the failed parent,
-its false parity/consistency flags, counters and immutable source evidence.
-Use a thin externally qualified observer over the unchanged published native API:
-canonical JSON before the existing row validator, saved P0 numeric import with
-zero new native calls, then only P1/P1repeat/P2/P2repeat. Keep incomplete metadata
-honest and imported/fresh work separate. Qualify actual cold orchestration and
-independent saved-only review before fresh observations; no production resume
-protocol, source change or P0 replay is introduced.
-The existing full-qualified runtime remains exact; P3 remains unqualified.
-All physical inputs/profiles/gates and original refusal/contraction rules stay
-fixed. No optimizer, initializer, automatic failed retry or research quota.
-Observer qualification passes19 cold/static cases and Ruff with unchanged72
-runtime sources; full suite is not repeated. The four remaining observations
-are next after qualified push and fresh source-bound admission.
+retains the original failed P0 and completes only the four remaining P1/P2
+observations. Process/audits/repeats pass; d1 fails original all-four gates and
+noncontraction ends this campaign. No P0 replay or old failure rewrite occurs.
+P2 still misses the delivered-phase target by7353487.598m/20.463657264m/s.
+Next design/qualify a constant per-arc inertial translation through the shared
+engine, preserving SSB force assembly/global outputs and the unchanged physical
+problem. It remains a numerical hypothesis; no new optimizer, tolerance replay,
+P3, physical/gate change or research quota. Numerical agreement is not truth,
+closure, feasibility or continuous safety. Runtime72 unchanged; full not repeated
+for this saved-result record; M3 remains open.
 
 ## Retained numerical comparison — ADR0400
 
