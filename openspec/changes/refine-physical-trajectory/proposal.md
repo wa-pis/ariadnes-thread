@@ -14,7 +14,9 @@ protocol, source change or P0 replay is introduced.
 The existing full-qualified runtime remains exact; P3 remains unqualified.
 All physical inputs/profiles/gates and original refusal/contraction rules stay
 fixed. No optimizer, initializer, automatic failed retry or research quota.
-Observer qualification and the four remaining observations are pending.
+Observer qualification passes19 cold/static cases and Ruff with unchanged72
+runtime sources; full suite is not repeated. The four remaining observations
+are next after qualified push and fresh source-bound admission.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 

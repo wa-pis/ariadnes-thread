@@ -17,8 +17,8 @@ fails; its snapshot loses two tuple fields. Childexit2, owner18.461293s/producer
 16.819627s. Maintained partial audit passes integrity with complete=false;
 P1/P2 never execute and no convergence/parity result is promoted.
 
-Next qualify a thin external observer over the unchanged qualified native API,
-then import authenticated saved P0 numerical operands with zero new native calls
+Next use the qualified thin external observer over the unchanged native API:
+import authenticated saved P0 numerical operands with zero new native calls
 and collect only four remaining P1/P2 observations. Preserve lossy metadata,
 old failure and imported-versus-fresh work separately; no P0 replay or runtime
 resume protocol. The existing72-runtime full qualification remains10349portable/
@@ -27,7 +27,9 @@ No optimizer, initializer, physics/gate change, automatic failed retry or quotas
 Independent saved-only review applies the original all-four gates/repeats/trend.
 The old nominal/tighter failure, consumed continuous stop and affine-only caveats
 remain; numerical consistency would not establish accuracy, closure or safety.
-M3/task3.9 open; automation PAUSED. Observer qualification/execution pending.
+M3/task3.9 open; automation PAUSED. Observer qualification passes19 cold/static
+cases and Ruff; published72 runtime unchanged, full suite not repeated. The four
+remaining observations are next after qualified push and fresh admission.
 
 ## Conditional research direction — not an automatic experiment queue
 

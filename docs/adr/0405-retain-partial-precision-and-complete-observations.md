@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted within unchanged-problem recovery authority
-Implementation / verification: failed invocation retained; thin-observer qualification and remaining observations pending
+Implementation / verification: failed invocation retained; external observer qualified; four remaining observations pending
 Scope / milestone: M3; continuation of the single ADR0404 fixed-return precision question
 Measured source revision: `d77acc637575b443b10c2354e1c92467f0ea7f3f`, clean frozen dev
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
@@ -121,6 +121,23 @@ first complete/partial continuation outcome in this same ADR with new immutable
 artifacts. Do not start a new ADR per wrapper or observation. The completion
 criterion is the original fixed-point consistency question or an honest partial/
 scientific stop, not successful process exit alone.
+
+## Verified external observation qualification
+
+[Qualification](experiments/0405-observer-qualification.json) and
+[exact evidence](experiments/0405-observer-qualification-evidence.zip) retain
+19 actual cold/static cases PASS14.79s and Ruff PASS. This covers nested tuple
+canonicalization, numerical import with zero new native calls, four remaining
+roles, independent Fraction decisions, scientific stops, failed/refused/tampered
+and partial outcomes. Saved retained P0 admission/import uses no scientific
+imports or native propagation. Observer/reviewer/tests are pinned individually;
+the earlier38 Ruff formatting diagnostics and preformat reviewer are preserved.
+
+All72 production runtime sources remain identical to ADR0404 qualification.
+The successful10349portable/434live full suite is not rerun for this external
+orchestration/evidence stage. There is no new production qualification, P3
+eligibility or scientific convergence claim. E29.31 is complete; E29.32's four
+remaining observations follow qualified commit/push and fresh pinned admission.
 
 ## Consequences and limitations
 

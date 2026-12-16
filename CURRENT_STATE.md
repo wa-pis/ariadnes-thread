@@ -5,12 +5,14 @@ Updated: 2026-12-16 (Europe/Samara). Keep under60 lines.
 ## Next: complete the same precision question through the qualified native API
 [ADR0405](docs/adr/0405-retain-partial-precision-and-complete-observations.md)
 retains the failed first invocation and selects a thin external observer.
-Qualify its actual cold orchestration and independent saved-only checker, then
+The [observer qualification](docs/adr/experiments/0405-observer-qualification.json)
+passes19 cold/static cases and Ruff at exact source pins. After qualified push,
 collect only P1/P1repeat/P2/P2repeat at the exact same returned q/controls/phase.
 Import authenticated saved P0 numerical operands with zero new native calls;
 keep its lossy metadata markers and failed parent untouched. No P0 replay,
 production source change, optimizer, initializer or new physical input.
-Observer qualification and all remaining observations are pending.
+Observer is qualified; the four remaining observations are pending.
+No production source changed; the successful full suite is not repeated.
 
 ## Latest actual result: partial, not convergence
 [Outcome](docs/adr/experiments/0405-partial-precision-outcome.json): clean frozen
