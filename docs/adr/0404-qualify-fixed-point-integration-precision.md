@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted within unchanged-problem numerical authority
-Implementation / verification: explicit-profile implementation qualified; retained convergence ladder pending
+Implementation / verification: native API qualified; first ladder invocation partial/failed in ADR0405; remaining observations pending
 Scope / milestone: M3; exact continuous returned commands and delivered phase
 Measured result revision: `fcee0a243df74075604b917d0f0bda670dde7196`, clean frozen dev
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)

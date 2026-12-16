@@ -2875,3 +2875,23 @@ The system SHALL test numerical convergence at the unchanged continuous return u
 - **WHEN** implementation or a numerical-consistency result is declared
 - **THEN** cheap authenticated saved-domain/source checks SHALL precede focused/artificial cold/native analytic builder/time/mass/profile oracles and frozen full required portable/live/Ruff/strict qualification, followed by qualified commit/push/fresh admission before actual collection; complete/partial rows and first failures SHALL survive.
 - **AND** a qualifying adjacent higher-profile pair/repeats/contraction SHALL establish consistency only at this fixed point, never true physical accuracy, derivative adequacy, target closure, nonlinear feasibility or mission safety; the historical nominal/tighter failure and original scientific gates SHALL remain unchanged.
+
+
+### Requirement: Complete interrupted fixed-point observations without replay
+
+The system SHALL preserve ADR0405's failed invocation and reuse its authenticated completed P0 numerical observation, while qualifying a thin external observer over the unchanged published native API to collect only the remaining P1/P2 observations under the original ADR0404 scientific contract.
+
+#### Scenario: Import completed numerical work without inventing metadata
+- **WHEN** the completed P0 row from the failed fixed-point invocation is considered for continuation
+- **THEN** saved-only admission SHALL authenticate request/qualification/runtime/resource/owner/child/partial-audit/input/plan/journal references and the exact q/control/phase/settings/four-boundary numerical operands, establish saved P0 versus archived existing-tighter numerical parity, and label import as zero new native calls with original1evaluation/3arcs separate from fresh work.
+- **AND** the original failed status, first error, false producer parity flag and tuple-loss markers SHALL remain immutable; missing inventory values SHALL NOT be fabricated or labelled newly observed, and any failed import prerequisite SHALL stop before native work without P0 replay.
+
+#### Scenario: Qualify canonical observation through the existing native API
+- **WHEN** the thin external observer is prepared
+- **THEN** actual cold artificial qualification and an independent saved-only checker SHALL cover native-shaped nested tuples, lossless finite canonical JSON before the unchanged maintained validator, saved P0 import, four remaining profile/repeat roles, source/settings/phase tampering, complete/partial counters and first failures, with exact observer/checker source identity.
+- **AND** published full-qualified72 runtime/native API source and original resources SHALL remain byte-for-byte unchanged; external orchestration qualification SHALL NOT claim new production implementation qualification, native P3 eligibility or scientific success.
+
+#### Scenario: Collect only the unperformed observations
+- **WHEN** observer qualification and fresh source-bound admission pass
+- **THEN** only P1/P1repeat/P2/P2repeat SHALL execute through unchanged prepare_precision_trial in fresh environments at the identical returned commands/phase, with P3 unavailable and no optimizer, initializer, P0 replay, physical/gate change or automatic failed retry.
+- **AND** independent saved-only review SHALL verify four-boundary10m/0.0001m/s/1e-6kg d1(P1,P2) gates, exact per-profile state/mass/epoch repeats, d1 versus imported-P0-based d0 contraction under ADR0404, all source/resource/frozen/epoch/mass/event/counter records and distinct imported/fresh work; every partial/failure SHALL remain visible and no accuracy/closure/feasibility/safety claim SHALL follow from consistency alone.

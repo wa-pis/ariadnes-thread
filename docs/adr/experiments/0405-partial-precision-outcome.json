@@ -1,0 +1,60 @@
+{
+  "actual_delivered_phase_target_miss": {
+    "closure_1000m_0_01m_s": false,
+    "position_m": 7353543.992673177,
+    "position_squared_fraction": "232248678282091142830017/4294967296",
+    "residual_si": [
+      -5068969.759887695,
+      5294434.424499512,
+      -590862.8861236572,
+      -10.709702377216672,
+      -10.815481155510497,
+      -13.67500630775794
+    ],
+    "velocity_m_s": 20.461626405322296,
+    "velocity_squared_fraction": "63268853983830308128037947/151115727451828646838272"
+  },
+  "checkout_frozen": true,
+  "consumer_process_passed": false,
+  "continuous_safety_verified": false,
+  "counters": {
+    "attempted_arcs": 3,
+    "completed_arcs": 3,
+    "control_attempts": 1,
+    "evaluations_attempted": 1
+  },
+  "date": "2026-12-16",
+  "evidence": {
+    "bytes": 1008539,
+    "members": 107,
+    "path": "0405-partial-precision-evidence.zip",
+    "sha256": "f7e2b7d7f4a93fd65239440fedbf69cf5a0eec16780661434897b90562572353"
+  },
+  "head": "d77acc637575b443b10c2354e1c92467f0ea7f3f",
+  "importable_numeric_p0": true,
+  "independent_review": {
+    "path": "independent/ariadna-0404-partial-p0-independent-review-20261216.json",
+    "sha256": "0b499eaf04516cc04b2a62506e48e98a0db369d362ac3ff6ad3fd40789ec1f67"
+  },
+  "independent_saved_checks": 16621,
+  "limitations": [
+    "Consumer failed after completed P0. No scientific convergence failure is inferred.",
+    "The two lost inventory tuple snapshots remain lost markers; no reconstructed metadata is relabelled observed.",
+    "The process failure and original p0_parity=false are immutable. Independent parity only supports numerical-operand reuse."
+  ],
+  "maintained_audit_complete": false,
+  "maintained_audit_passed": true,
+  "model_adopted": false,
+  "original_first_error": "ValueError: precision campaign actual completed arc/coverage/environment inventory",
+  "original_p0_parity": false,
+  "owner_elapsed_s": 18.461293041997124,
+  "p1_p2_executed": false,
+  "point_consistency_established": false,
+  "producer_elapsed_s": 16.819626791999326,
+  "qualification": {
+    "path": "0404-precision-qualification.json",
+    "sha256": "d4ed8c06bffa1aa11fbe86bac3885b5aeeddb774a9a8839db7218f29476efcc4"
+  },
+  "schema": "ariadna-0405-partial-precision-outcome-v1",
+  "scientific_acceptance": false
+}

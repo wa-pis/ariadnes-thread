@@ -1,15 +1,20 @@
-## Current — qualify fixed-point integration precision (ADR0404)
+## Current — complete the interrupted precision observations (ADR0405)
 
-[ADR0404](../../../docs/adr/0404-qualify-fixed-point-integration-precision.md) records the exact-command existing-profile
-failure:315.317m/0.007320817m/s at arrival; tighter repeats bitwise, independent
-357 saved checks pass. No target closure or accurate profile is established.
-Further fitting pauses for one coherent explicit-profile convergence campaign:
-shared three-arc engine, immutable versioned profiles P0/P1/P2 and conditionally
-qualified P3,42 unchanged originals plus two declared numerical extensions.
-No duplicate dynamics, rewritten historical pins, physical change or relaxed gate.
-Qualify the native API/profile identity and cold paths, frozen full tests, commit/
-push, then execute the same exact returned point and independently check all four
-boundaries/repeats/contraction. No research resource quotas or automatic retries.
+[ADR0405](../../../docs/adr/0405-retain-partial-precision-and-complete-observations.md)
+retains the failed first ADR0404 invocation: native P0 completes one evaluation/
+three arcs, then consumer tuple/list inventory equality fails; failure snapshot
+loses two tuple-valued fields. P1/P2 never execute. Preserve the failed parent,
+its false parity/consistency flags, counters and immutable source evidence.
+Use a thin externally qualified observer over the unchanged published native API:
+canonical JSON before the existing row validator, saved P0 numeric import with
+zero new native calls, then only P1/P1repeat/P2/P2repeat. Keep incomplete metadata
+honest and imported/fresh work separate. Qualify actual cold orchestration and
+independent saved-only review before fresh observations; no production resume
+protocol, source change or P0 replay is introduced.
+The existing full-qualified runtime remains exact; P3 remains unqualified.
+All physical inputs/profiles/gates and original refusal/contraction rules stay
+fixed. No optimizer, initializer, automatic failed retry or research quota.
+Observer qualification and the four remaining observations are pending.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 
@@ -25,7 +30,8 @@ All source/process/replays and2935 saved integrity checks pass. No nominal root
 or tighter attempt. Original66 runtime sources remain unchanged; ADR0402
 qualifies three new continuous modules under the same inputs, target/gates and
 immutable0391/0393 anchor. That continuous calculation is now consumed in
-ADR0403; its returned-point existing-profile comparison is next.
+ADR0403; ADR0404 retains its failed returned-point existing-profile comparison
+and ADR0405 defines completion of the partial explicit-profile observations.
 Eligible block1 may supply a new recipe; ineligible block2 cannot be continued
 unchanged. Numerical profile disagreement, physical accuracy and mission safety
 remain unresolved; M3/task3.9 stays open.

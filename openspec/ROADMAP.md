@@ -10,30 +10,30 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-[ADR0404](../docs/adr/0404-qualify-fixed-point-integration-precision.md) E29.28
-is implemented and qualified: 10349 portable / 42 existing skips / 434 live, frozen full/Ruff/strict,
-2261 authenticated saved-input checks and 21 synthetic native checks.
-The [receipt](../docs/adr/experiments/0404-precision-qualification.json) binds all72
-runtime sources, original42+2 numerical ancestry, the separate factory extension,
-seven SciPy/15 resources/four Conda identities. P0-P2 are qualified; P3 is not.
-No retained explicit-profile ladder ran during qualification.
+[ADR0405](../docs/adr/0405-retain-partial-precision-and-complete-observations.md)
+retains the failed first explicit-profile invocation on frozend77acc6: native P0
+completes one evaluation/three arcs, then consumer tuple/list inventory comparison
+fails; its snapshot loses two tuple fields. Childexit2, owner18.461293s/producer
+16.819627s. Maintained partial audit passes integrity with complete=false;
+P1/P2 never execute and no convergence/parity result is promoted.
 
-Next E29.29: qualified commit/push and fresh receipt-bound admission, then the same
-exact returned q/controls/phase through P0 saved-tighter parity/P1repeat/P2repeat.
-Preserve the first complete/partial outcome, all-four fixed gates, repeats,
-contraction and independent saved-only review. No optimizer or initializer.
-The earlier comparison remains failed at coast294.952m/0.01364015m/s and
-arrival315.317m/0.007320817m/s, with exact tighter repeat; the consumed continuous
-stop and affine-only certificates remain in [ADR0403](../docs/adr/0403-retain-continuous-stop-and-check-current-precision.md).
-No physical/gate change, automatic failed retry or research quotas; automation PAUSED.
-Numerical consistency is not physical accuracy, target closure or safety.
-M3/task3.9 remain open.
+Next qualify a thin external observer over the unchanged qualified native API,
+then import authenticated saved P0 numerical operands with zero new native calls
+and collect only four remaining P1/P2 observations. Preserve lossy metadata,
+old failure and imported-versus-fresh work separately; no P0 replay or runtime
+resume protocol. The existing72-runtime full qualification remains10349portable/
+42skips/434live/Ruff/strict; P0-P2 recipes qualified, P3 unqualified.
+No optimizer, initializer, physics/gate change, automatic failed retry or quotas.
+Independent saved-only review applies the original all-four gates/repeats/trend.
+The old nominal/tighter failure, consumed continuous stop and affine-only caveats
+remain; numerical consistency would not establish accuracy, closure or safety.
+M3/task3.9 open; automation PAUSED. Observer qualification/execution pending.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0403 retains the consumed continuous stop and affine-only evidence. ADR0404 preserves the negative existing-profile comparison; E29.28 shared-profile/factory/checker implementation is qualified (10349portable/434live,72runtime,42+2 original ancestry,P0-P2 only/P3 unqualified). E29.29 fixed-return explicit-profile convergence remains next; no retained ladder ran during qualification. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0404 qualifies the unchanged72-runtime explicit-profile native API (10349portable/434live,P0-P2 only). ADR0405 retains the consumed partial invocation: native P0 complete, consumer failed, no P1/P2. E29.30 records recovery; E29.31 qualifies a thin observer and saved-only P0 import; E29.32 collects only four remaining observations. No P0 replay or scientific promotion. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |
