@@ -21,7 +21,8 @@ from .models import (
     TrajectoryBoundaryState,
 )
 from .research_precision_profiles import (
-    EXPLICIT_PROFILE_IDS, FIXED_ORIGIN_PROFILE_IDS, IntegrationProfileId, OriginMode,
+    EXPLICIT_PROFILE_IDS, FIXED_ORIGIN_PROFILE_IDS, STEP_REFINEMENT_PROFILE_ID,
+    IntegrationProfileId, OriginMode,
 )
 from .trajectory import _RefinementBudget, _direction_tnw_from_angles
 
@@ -74,6 +75,40 @@ class ResearchProgress:
             raise ValueError("arc counts must satisfy 0 <= completed <= attempted <= 6")
 
 
+def _validate_accepted_steps(
+    trace: dict[str, Any], settings: dict[str, Any], attempted: int, completed: int,
+    finished: bool,
+) -> None:
+    """Validate saved full-step diagnostics without inventing minor-stage coverage."""
+    if (set(trace) != {"schema", "arcs"}
+            or trace["schema"] != "ariadna-native-accepted-step-trace-v1"
+            or type(trace["arcs"]) is not list
+            or not completed <= len(trace["arcs"]) <= attempted
+            or (finished and len(trace["arcs"]) != 3)):
+        raise ValueError("accepted step trace schema or completed-arc coverage differs")
+    fields = {"arc", "initial_epoch_tdb_s_hex", "terminal_epoch_tdb_s_hex",
+              "save_frequency_in_steps", "intervals_s_hex", "interval_count",
+              "minimum_interval_s_hex", "maximum_interval_s_hex",
+              "native_start_error_s_hex", "native_final_error_s_hex", "native_span_s_hex"}
+    for index, item in enumerate(trace["arcs"]):
+        arc = ("departure-burn", "coast", "arrival-burn")[index]
+        if (type(item) is not dict or set(item) != fields or item["arc"] != arc
+                or type(item["save_frequency_in_steps"]) is not int
+                or item["save_frequency_in_steps"] != 1
+                or type(item["interval_count"]) is not int or item["interval_count"] <= 0):
+            raise ValueError("accepted step trace arc identity or save frequency differs")
+        intervals = _origin_words(item["intervals_s_hex"], item["interval_count"])
+        extrema = _origin_words([item["minimum_interval_s_hex"], item["maximum_interval_s_hex"]], 2)
+        errors = _origin_words([item["native_start_error_s_hex"], item["native_final_error_s_hex"]], 2)
+        epochs = _origin_words([item["initial_epoch_tdb_s_hex"], item["terminal_epoch_tdb_s_hex"]], 2)
+        span = _origin_words([item["native_span_s_hex"]], 1)[0]
+        if (any(not 0 < value <= settings[arc]["maximum_step_s"] for value in intervals)
+                or extrema != (min(intervals), max(intervals))
+                or any(abs(value) > 1e-6 for value in errors)
+                or epochs[1] <= epochs[0] or span <= 0):
+            raise ValueError("accepted step trace progress, ceiling or native epoch differs")
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class ResearchRun:
     """One integration profile: diagnostics, or four completed SI boundaries.
@@ -92,6 +127,7 @@ class ResearchRun:
     integrator_settings_json: str | None = None
     origin_mode: OriginMode = "ssb"
     origin_ledger_json: str | None = None
+    accepted_step_trace_json: str | None = None
     boundaries: tuple[TrajectoryBoundaryState, ...] = ()
     boundary_masses_kg: tuple[float, ...] = ()
     burns: tuple[FiniteBurnRecord, ...] = ()
@@ -101,13 +137,14 @@ class ResearchRun:
     def __post_init__(self) -> None:
         if not isinstance(self.profile, str) or self.profile not in (
             "nominal", "tighter", *EXPLICIT_PROFILE_IDS, *FIXED_ORIGIN_PROFILE_IDS,
+            STEP_REFINEMENT_PROFILE_ID,
         ):
             raise ValueError("profile must be nominal, tighter or registered precision")
         if self.outcome not in ("completed", "aborted", "unavailable"):
             raise ValueError("outcome must be completed, aborted or unavailable")
         if not isinstance(self.progress, ResearchProgress):
             raise ValueError("progress must be ResearchProgress")
-        translated = self.profile in FIXED_ORIGIN_PROFILE_IDS
+        translated = self.profile in (*FIXED_ORIGIN_PROFILE_IDS, STEP_REFINEMENT_PROFILE_ID)
         if self.origin_mode != ("arc-start-constant-inertial" if translated else "ssb"):
             raise ValueError("origin mode must match the complete profile identity")
         if translated:
@@ -180,6 +217,17 @@ class ResearchRun:
                     _origin_words([item["terminal_epoch_tdb_s_hex"]], 1)
                 elif index < completed:
                     raise ValueError("completed arc requires terminal origin metadata")
+        if self.profile == STEP_REFINEMENT_PROFILE_ID:
+            object.__setattr__(self, "accepted_step_trace_json", _canonical_object(
+                "accepted_step_trace_json", self.accepted_step_trace_json,
+            ))
+            _validate_accepted_steps(
+                json.loads(self.accepted_step_trace_json),
+                json.loads(self.integrator_settings_json) if self.integrator_settings_json is not None else {},
+                attempted, completed, self.outcome == "completed",
+            )
+        elif self.accepted_step_trace_json is not None:
+            raise ValueError("accepted step trace belongs only to step-refinement T3")
         if self.outcome != "completed":
             _nonempty_text("reason", self.reason)
             if (
@@ -499,6 +547,7 @@ class ResearchReport:
             # Legacy public report shape remains byte-for-byte compatible.
             item.pop("origin_mode")
             item.pop("origin_ledger_json")
+            item.pop("accepted_step_trace_json")
             item["integrator_settings"] = (
                 None if settings is None else json.loads(settings)
             )

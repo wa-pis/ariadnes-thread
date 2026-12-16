@@ -2,8 +2,8 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted
-Implementation: not started; native qualification and retained execution not started
-Verification: documentation and saved metadata only; no new scientific calculation
+Implementation: E29.37 implemented and software-qualified; E29.38 retained execution unstarted
+Verification: artificial cold/native, authenticated saved static and frozen required portable/live qualification PASS; no retained scientific run
 Scope / milestone: M3, E29.36–E29.38; unchanged returned commands and delivered phase
 Base revision: `3eaeb7c5442795d910df7d00cc354b239ddf184f`, clean before design edits
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
@@ -13,7 +13,7 @@ Supersedes / Superseded by: none; follows [ADR0407](0407-retain-contracting-cons
 
 Does one smaller-step profile, at the exact same commands and **unchanged T2
 integrator tolerances**, preserve contraction and satisfy the existing four-boundary
-numerical gates? The request is a design, not an instruction to run this campaign.
+numerical gates? The original E29.36 request was a design, not an instruction to run this campaign. The later E29.37 request authorizes implementation and qualification only, explicitly excluding E29.38.
 
 ADR0407 retains contracting T0/T1/T2 differences with exact repeats. T1–T2
 arrival disagreement is 5.671821101 m / 0.000143216444 m/s; coast velocity
@@ -213,7 +213,7 @@ stays PAUSED. This record neither reactivates scheduling nor launches a calculat
   lines 444–450 exposes validation fields; simulator/expose_simulator.cpp lines
   140–149 exposes native-Time history; propagator/expose_propagator.cpp line 508
   exposes results-save frequency (all under dynamics/propagation_setup except
-  dynamics/simulator). These interfaces still require the future native tests.
+  dynamics/simulator). At the design checkpoint these interfaces still required native tests; E29.37 qualification below exercises them.
 - This design checks saved file hashes/manifest/member shapes, pinned local source
   facts, independent scientific/design review, local links, diff and strict OpenSpec
   validation. No runtime source, historical artifact or moon_to_mars.py changes.
@@ -224,4 +224,108 @@ Design-stage checks: baseline hashes/118-member shape and unchanged 72-runtime
 map PASS; two independent read-only reviews PASS after clarifying native-Time
 coverage, retained eligibility and repeat-before-decision. Local links, diff and
 `openspec validate refine-physical-trajectory --strict` PASS. E29.36 is complete;
-E29.37 implementation/qualification and E29.38 retained execution remain unstarted.
+At that design checkpoint E29.37 implementation/qualification and E29.38 retained execution were unstarted.
+
+
+## E29.37 implementation and qualification — 2026-12-16
+
+The existing registry/composer/native factory/campaign/independent checker and
+CLI now implement `precision-fixed-origin-rkdp87-t3-v1` and
+`fixed-command-constant-inertial-step-refinement-v1`. Dispatch is by explicit
+identity, preserving the original three-profile tuple and unqualified P3 behavior.
+T3 changes only initial/maximum steps relative to T2; all relative/component
+absolute tolerances, physical inputs, origin rules, termination and 1e-6 s native
+time guard remain unchanged. No dependency or runtime module was added.
+
+The collector authenticates all six saved ADR0407 rows, imports only the four
+T1/T2/repeat rows with their original references, and records zero new work for
+import. Saved source work (six evaluations/eighteen arcs), imported historical
+work (four/twelve) and prospective fresh work are distinct. The independent
+checker derives the exact recipe separately, authenticates the literal original
+ADR0404/Q2 ancestry, and checks saved d1 plus the four-boundary d2 gates and trend.
+Historical admission and original receipts are not rewritten.
+
+Fresh T3 rows retain native-Time accepted-step interval words, count/extrema,
+save-every-step setting and endpoint/span evidence. The checker verifies progress,
+coverage and ceilings without subtracting rounded absolute epochs or imposing
+an exact sum of rounded interval words. `audit.json` separately reports step-cap
+activity and the actual final miss against `plan.target_state_si`; it does not
+substitute the old fixed-target residual or infer that a ceiling caused improvement.
+No retained T3 telemetry, numerical agreement or physical accuracy is invented.
+
+### Verification and source proof
+
+Measured base `da5cb552f87024466b9a97e62f62ea72f783b664` with uncommitted implementation; the frozen
+snapshots preserve literal checkout status and exact measured source bytes.
+
+- [Qualification](experiments/0408-step-refinement-qualification.json),
+  [evidence capsule](experiments/0408-step-refinement-qualification-evidence.zip)
+  and [final static admission](experiments/0408-step-refinement-static-admission.json)
+  preserve exact sources, logs, receipts, failed attempts and member hashes.
+- Cheap authenticated actual ADR0407/Q2 joins preceded costly full qualification.
+  The final published qualification also passes producer and independent static
+  admission against those actual saved parents, without scientific imports,
+  native calls, SPICE or propagation in that static check.
+- Artificial evaluator-boundary cold tests cover both manifest shapes, exact
+  nested tuple/finite-word handling, four-row zero-call import, two fresh roles,
+  complete/partial/first-error accounting, repeats, tampering and refusal.
+  The final independent-auditor/cold focused set passes 121 cases; earlier combined
+  focused checks pass 295 cases, and focused profile/composer checks pass 191.
+- Real native artificial oracles pass 73 cases, including exact T3 builders and
+  exposed minimum/maximum/handling readback, frame/state/mass/time/force checks.
+  The 21600.25 s constant-state zero-RHS coast at epochs 0 and
+  1004169273.4122404 s attains the T2/T3 5400/2700 s ceilings with positive
+  native-Time steps. Original 0.01 m / 1e-6 m/s / 1e-8 kg analytic bounds,
+  1e-4 m generic static add-back and native-time guard are unchanged.
+  The binding still exposes no component controller-matrix getter; no new
+  no-clamping or below-T2-tolerance claim is made.
+- Required full `make test` succeeds: **10521 portable / 42 existing historical skips / 486 live**;
+  **2302 checkout files frozen; 3963.623824 s**. Both portable and live lanes ran on the frozen checkout.
+  Existing live qualification includes real SPICE parity; the new artificial
+  T3 native oracles do not load retained mission ephemerides.
+- Global Ruff and strict OpenSpec pass. Exact 72-runtime and current-to-Q2 maps,
+  original 40+3 numerical+1 engineering ancestry, 15 resources, four Conda records
+  and seven SciPy source pins are preserved in qualification. `moon_to_mars.py`
+  and previous retained evidence remain unchanged.
+
+### Interrupted attempts and recovery
+
+The first cold synthetic campaign fixture used the wrong archived Q2 name;
+its failures/log/original test source are retained, then corrected to the canonical
+fixture name. Its old raw pytest-264 files had already been removed by pytest
+retention, so this record does not claim that those raw fixtures were archived.
+The first native scoped Ruff attempt reported twelve E402/E701 diagnostics;
+those logs remain, and the corrected focused native/profile checks pass.
+
+Required full01 was deliberately stopped after 5514 passing tests when final
+review found missing derived target-miss/cap-activity reports. Its frozen snapshot,
+pre-fix auditor source, interruption receipt and log remain. The reports and their
+artificial tests were added; the final focused 121-case check passes. This was an
+incomplete software qualification, not a consumed scientific observation.
+
+Required full02 was interrupted after filesystem exhaustion: test output showed
+failures/setup errors, and creating a temporary publication script failed with
+`ENOSPC`. The log has no detailed pytest failure summary, so no individual test
+or scientific root cause is asserted. The checkout remained frozen. Logs and
+post-interruption/source receipts remain separately identified.
+Only our generated temporary fixtures from interrupted full01/full02 were removed,
+with inventories. The focused final synthetic fixtures were first archived and
+verified byte-for-byte. To make room for a fresh required run, the completed
+ADR0406 temporary `pytest-temp` tree was also removed after an independent check
+of the canonical archive, five full-run receipts, 11909 archived new-test members
+and 553 archived new-input members. Parent logs/receipts and all immutable repo
+artifacts remain. Successful legacy temporary fixture copies were discarded;
+they are not claimed to be archived in full. Full03 above is a distinct successful
+qualification; neither interrupted attempt is relabeled successful.
+
+### Outcome and remaining authority
+
+E29.37 is implemented and software-qualified. Explicit T3 eligibility is separate
+from `p3_qualified=false`. E29.38 remains **unstarted**: no retained T3 or replay
+of retained T0/T1/T2, new mission optimization, initializer or propagation occurred.
+Fresh retained admission/execution still requires the qualified push and explicit
+user authorization. This qualification does not resolve ADR0407's failed numerical
+speed gates, prove an accuracy order or arithmetic floor, reduce the delivered
+miss, close the target, establish feasibility, adopt the model or certify safety.
+M3/task 3.9 stay open, original gates/physical inputs remain fixed and automation
+ariadna-m3 remains PAUSED. No T4/P3, new search or automatic retry is authorized.

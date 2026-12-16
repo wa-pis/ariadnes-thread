@@ -1,19 +1,22 @@
-## Current — step-only precision successor designed, not implemented
+## Current — step-only precision successor qualified, retained use unstarted
 
 [ADR0407](../../../docs/adr/0407-retain-contracting-constant-origin-observations.md)
 retains contracting T0/T1/T2 observations; coast/arrival speed disagreement
 0.000247731/0.000143216 m/s still fails the original 0.0001 m/s gate.
 Actual delivered-target miss remains 7353563.766 m / 20.460915 m/s.
 
-[ADR0408](../../../docs/adr/0408-design-step-only-precision-continuation.md)
-defines a distinct T3/method: half T2 initial/max steps with identical T2
-relative/component tolerances, origin rule, physical inputs and scientific gates.
-Import four authenticated saved T1/T2 rows with zero calls. Qualify explicit
-recipe dispatch, native-Time accepted-step ceilings, actual-domain/cold/native
-and frozen full checks before two fresh T3/repeat observations; no old replay.
-E29.36 is design only; E29.37 and E29.38 remain unstarted. Smaller steps may not
-improve an adaptive path. No fitting, physical correction, quota or automatic T4/P3.
-M3/task3.9 remain open and automation PAUSED.
+[ADR0408](../../../docs/adr/0408-design-step-only-precision-continuation.md), E29.37,
+implements explicit T3/method dispatch: half T2 initial/max steps with identical
+T2 tolerances, origins, physical inputs and scientific gates. Authenticated saved
+T1/T2 import needs zero native calls; existing old admission/P3 remain unchanged.
+Artificial cold/native and actual saved-domain static checks PASS;
+10521 portable / 42 existing historical skips / 486 live PASS on a frozen checkout,
+with global Ruff / strict OpenSpec / diff and exact source/resource qualification.
+Native-Time accepted-step coverage/ceilings, cap activity and delivered-target
+miss reporting are qualified; actual retained T3 behavior is still unknown.
+E29.38 remains unstarted and separately authorized after qualified push/fresh admission.
+No retained T3 or T0/T1/T2 replay, fitting, physical correction, quota or automatic T4/P3.
+M3/task 3.9 remain open and automation PAUSED.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 

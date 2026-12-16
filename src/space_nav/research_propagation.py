@@ -22,7 +22,9 @@ from .research import (
     _ResearchBudget,
     _canonical_object,
 )
-from .research_precision_profiles import ExplicitIntegrationProfile, OriginMode
+from .research_precision_profiles import (
+    ExplicitIntegrationProfile, OriginMode, STEP_REFINEMENT_PROFILE_ID,
+)
 
 
 _ARCS = ("departure-burn", "coast", "arrival-burn")
@@ -201,6 +203,10 @@ def _compose_research_run(
         "mode": origin_mode, "origin_rule": "incoming-canonical-ssb-position-v1",
         "global_origin": "SSB", "orientation": "J2000", "arcs": [],
     }
+    step_trace: dict[str, Any] | None = (
+        {"schema": "ariadna-native-accepted-step-trace-v1", "arcs": []}
+        if profile == STEP_REFINEMENT_PROFILE_ID else None
+    )
     checked = 0
     arc = "preflight"
     epoch = initial_state.epoch_tdb_s
@@ -408,6 +414,11 @@ def _compose_research_run(
                 simulator,
                 end,
             )
+            if step_trace is not None:
+                step_trace["arcs"].append(_accepted_step_trace(
+                    budget.candidate_id, arc, simulator, coupled, epoch, end,
+                    settings[arc]["maximum_step_s"],
+                ))
             if origin_entry is not None:
                 origin_entry["terminal_local_state_si_hex"] = [v.hex() for v in (*next_state, next_mass)]
                 origin_entry["terminal_epoch_tdb_s_hex"] = float(samples[-1][0]).hex()
@@ -464,6 +475,7 @@ def _compose_research_run(
             integrator_settings_json=settings_json,
             origin_mode=origin_mode,
             origin_ledger_json=json.dumps(ledger) if origin_mode != "ssb" else None,
+            accepted_step_trace_json=json.dumps(step_trace) if step_trace is not None else None,
             boundaries=tuple(states),
             boundary_masses_kg=tuple(masses),
             burns=tuple(burns),
@@ -485,6 +497,7 @@ def _compose_research_run(
             integrator_settings_json=settings_json,
             origin_mode=origin_mode,
             origin_ledger_json=json.dumps(ledger) if origin_mode != "ssb" else None,
+            accepted_step_trace_json=json.dumps(step_trace) if step_trace is not None else None,
         )
 
 
@@ -513,3 +526,41 @@ def _install_constant_arc_origin(
     except Exception as exc:
         physical._raise_refinement_error(candidate_id, "research-origin", str(exc), exc)
     return name
+
+
+def _accepted_step_trace(
+    candidate_id: object, arc: str, simulator: Any, coupled: Any,
+    start_epoch_tdb_s: float, final_epoch_tdb_s: float, maximum_step_s: float,
+) -> dict[str, object]:
+    """Record native-Time accepted full steps; absolute float labels are not durations."""
+    try:
+        frequency = coupled.processing_settings.results_save_frequency_in_steps
+        if type(frequency) is not int or frequency != 1:
+            raise ValueError("accepted step trace requires saving every full step")
+        times = sorted(simulator.state_history_time_object)
+        if len(times) < 2:
+            raise ValueError("accepted step trace requires native initial/final epochs")
+        intervals = [(right-left).to_float() for left, right in zip(times, times[1:])]
+        start_error = (times[0]-start_epoch_tdb_s).to_float()
+        final_error = (times[-1]-final_epoch_tdb_s).to_float()
+        span = (times[-1]-times[0]).to_float()
+        values = [*intervals, start_error, final_error, span]
+        if (any(not math.isfinite(value) for value in values)
+                or any(not 0 < value <= maximum_step_s for value in intervals)
+                or abs(start_error) > 1e-6 or abs(final_error) > 1e-6 or span <= 0):
+            raise ValueError("accepted step trace progress, ceiling or native epoch differs")
+        return {
+            "arc": arc,
+            "initial_epoch_tdb_s_hex": float(times[0].to_float()).hex(),
+            "terminal_epoch_tdb_s_hex": float(times[-1].to_float()).hex(),
+            "save_frequency_in_steps": frequency,
+            "intervals_s_hex": [float(value).hex() for value in intervals],
+            "interval_count": len(intervals),
+            "minimum_interval_s_hex": float(min(intervals)).hex(),
+            "maximum_interval_s_hex": float(max(intervals)).hex(),
+            "native_start_error_s_hex": float(start_error).hex(),
+            "native_final_error_s_hex": float(final_error).hex(),
+            "native_span_s_hex": float(span).hex(),
+        }
+    except Exception as exc:
+        physical._raise_refinement_error(candidate_id, "research-accepted-steps", str(exc), exc)

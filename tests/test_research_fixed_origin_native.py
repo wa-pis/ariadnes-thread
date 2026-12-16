@@ -13,8 +13,13 @@ import pytest
 from space_nav import research_propagation as composer
 from space_nav import trajectory
 from space_nav.research import ResearchProgress, _ResearchBudget
-from space_nav.research_precision_profiles import FIXED_ORIGIN_PROFILE_IDS, get_profile
+from space_nav.research_precision_profiles import (
+    FIXED_ORIGIN_PROFILE_IDS, STEP_REFINEMENT_PROFILE_ID, get_profile,
+)
+
 from test_research_report import _report
+
+_NATIVE_PROFILES = (*FIXED_ORIGIN_PROFILE_IDS, STEP_REFINEMENT_PROFILE_ID)
 
 LARGE = (1.666e11, -1.093e11, -5.464e10, 30000., 20000., -5000.)
 EPOCHS = (0., 1004169273.4122404)
@@ -51,7 +56,7 @@ def test_actual_constant_origin_is_explicit_ssb_j2000_and_time_independent() -> 
 
 
 @pytest.mark.live
-@pytest.mark.parametrize("profile_id",FIXED_ORIGIN_PROFILE_IDS)
+@pytest.mark.parametrize("profile_id",_NATIVE_PROFILES)
 @pytest.mark.parametrize("epoch",EPOCHS)
 @pytest.mark.parametrize("mode",["translated-large","translated-zero","legacy-large"])
 def test_native_state_dependent_global_rhs_and_guidance_frame(
@@ -145,7 +150,7 @@ def _analytic(t: float,initial: tuple[float,...],duration: float) -> tuple[float
 
 
 @pytest.mark.live
-@pytest.mark.parametrize("profile_id",FIXED_ORIGIN_PROFILE_IDS)
+@pytest.mark.parametrize("profile_id",_NATIVE_PROFILES)
 @pytest.mark.parametrize("epoch",EPOCHS)
 def test_actual_three_arc_translation_history_guards_and_mass(
     monkeypatch: pytest.MonkeyPatch,profile_id: str,epoch: float,
@@ -218,7 +223,7 @@ def test_actual_three_arc_translation_history_guards_and_mass(
 
 
 @pytest.mark.live
-@pytest.mark.parametrize("profile_id",FIXED_ORIGIN_PROFILE_IDS)
+@pytest.mark.parametrize("profile_id",_NATIVE_PROFILES)
 def test_same_prebuilt_force_map_has_exact_global_input_and_force_parity(profile_id: str) -> None:
     """Use identical native force objects at identical SSB state/epoch/mass."""
     import numpy as np

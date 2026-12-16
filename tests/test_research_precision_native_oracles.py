@@ -11,11 +11,15 @@ import pytest
 
 from space_nav import trajectory
 from space_nav.errors import TrajectoryRefinementError
-from space_nav.research_precision_profiles import EXPLICIT_PROFILE_IDS, get_profile
+from space_nav.research_precision_profiles import (
+    EXPLICIT_PROFILE_IDS, STEP_REFINEMENT_PROFILE_ID, get_profile,
+)
+
+_NATIVE_PROFILES = (*EXPLICIT_PROFILE_IDS, STEP_REFINEMENT_PROFILE_ID)
 
 
 @pytest.mark.live
-@pytest.mark.parametrize("profile_id", EXPLICIT_PROFILE_IDS)
+@pytest.mark.parametrize("profile_id", _NATIVE_PROFILES)
 @pytest.mark.parametrize("arc", ["departure-burn", "coast", "arrival-burn"])
 def test_native_profile_constructor_receives_exact_requested_matrices(
     profile_id: str, arc: str, monkeypatch: pytest.MonkeyPatch,
@@ -67,7 +71,7 @@ def _reference(duration_s: float, initial: tuple[float, ...]) -> tuple[float, ..
 
 
 @pytest.mark.live
-@pytest.mark.parametrize("profile_id", EXPLICIT_PROFILE_IDS)
+@pytest.mark.parametrize("profile_id", _NATIVE_PROFILES)
 @pytest.mark.parametrize("epoch_tdb_s", [0.0, 1004169273.4122404])
 def test_native_constant_thrust_mass_at_retained_ssb_and_tdb_scale(
     profile_id: str, epoch_tdb_s: float,

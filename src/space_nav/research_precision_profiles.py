@@ -28,7 +28,9 @@ FIXED_ORIGIN_PROFILE_IDS: tuple[FixedOriginProfileId, ...] = (
     "precision-fixed-origin-rkdp87-t1-v1",
     "precision-fixed-origin-rkdp87-t2-v1",
 )
-IntegrationProfileId = ExplicitProfileId | FixedOriginProfileId
+StepRefinementProfileId = Literal["precision-fixed-origin-rkdp87-t3-v1"]
+STEP_REFINEMENT_PROFILE_ID: StepRefinementProfileId = "precision-fixed-origin-rkdp87-t3-v1"
+IntegrationProfileId = ExplicitProfileId | FixedOriginProfileId | StepRefinementProfileId
 OriginMode = Literal["ssb", "arc-start-constant-inertial"]
 _ARCS = ("departure-burn", "coast", "arrival-burn")
 # rtol, SI position/velocity/mass atols, burn initial/max and coast initial/max.
@@ -43,6 +45,8 @@ _RECIPES: tuple[tuple[float, ...], ...] = (
 def _profile_index(profile_id: str) -> int:
     if not isinstance(profile_id, str):
         raise ValueError("profile_id must name a registered precision profile")
+    if profile_id == STEP_REFINEMENT_PROFILE_ID:
+        return 2
     if profile_id in EXPLICIT_PROFILE_IDS:
         return EXPLICIT_PROFILE_IDS.index(profile_id)
     if profile_id in FIXED_ORIGIN_PROFILE_IDS:
@@ -66,7 +70,7 @@ class ExplicitIntegrationProfile:
     @property
     def origin_mode(self) -> OriginMode:
         """Return the coordinate prescription belonging to this complete identity."""
-        return ("arc-start-constant-inertial" if self.profile_id in FIXED_ORIGIN_PROFILE_IDS
+        return ("arc-start-constant-inertial" if self.profile_id in (*FIXED_ORIGIN_PROFILE_IDS, STEP_REFINEMENT_PROFILE_ID)
                 else "ssb")
 
     def settings_for(self, arc: str) -> dict[str, object]:
@@ -77,6 +81,9 @@ class ExplicitIntegrationProfile:
             relative, position, velocity, mass, burn_initial, burn_max,
             coast_initial, coast_max,
         ) = _RECIPES[_profile_index(self.profile_id)]
+        # T3 keeps T2 tolerances; ordinal 3 would accidentally select old P3.
+        if self.profile_id == STEP_REFINEMENT_PROFILE_ID:
+            burn_initial, burn_max, coast_initial, coast_max = 0.03125, 0.9375, 9.375, 2700.0
         coast = arc == "coast"
         return {
             "coefficient_set": "rkdp_87",

@@ -18,6 +18,8 @@ from types import SimpleNamespace
 from typing import Any
 import zipfile
 
+from .research_precision_profiles import STEP_REFINEMENT_PROFILE_ID
+
 _ARCS = ("departure-burn", "coast", "arrival-burn")
 _SCALES = (1000.0, 1000.0, 1000.0, 0.01, 0.01, 0.01)
 _MEMBERS = {
@@ -475,6 +477,8 @@ def _prepare_trial(
                                origin_ledger=_json(result.origin_ledger_json.encode()))
                     if result.origin_mode != origin_mode:
                         raise ValueError("precision result origin mode differs")
+                if row["profile"] == STEP_REFINEMENT_PROFILE_ID:
+                    row["accepted_step_trace"] = _json(result.accepted_step_trace_json.encode())
                 if result.profile != row["profile"]:
                     raise ValueError("E22 result profile differs")
                 _same(

@@ -26,6 +26,10 @@ from . import research_sensitivity_native as native
 
 METHOD = 'fixed-command-explicit-integration-precision-v1'
 TRANSLATED_METHOD = 'fixed-command-constant-inertial-origin-precision-v1'
+STEP_METHOD = 'fixed-command-constant-inertial-step-refinement-v1'
+_BASELINE_SHA = 'b92641831f6c3a41e946eb291786c5cf31f6ea5f2f6cfd0ba25eb9cad5cec28f'
+_OUTCOME_SHA = '27ad69f3d8769a7df2fd2f99dc7dba3515ab55b5cad9355bd3cc28ab502fd1da'
+_BASELINE_QUALIFICATION_SHA = 'ea15062424bf4548547e8c7c34fda1d40405abd0e504f8628a36fc28f1310c93'
 ORIGIN_MODE = 'arc-start-constant-inertial'
 SCHEMA = 'ariadna-precision-campaign-'
 DEADLINE = sys.float_info.max
@@ -225,8 +229,14 @@ def _source_inventory(request: dict[str, Any], bundle: dict[str, Any], old: dict
                  and set(prior_map) == set(current), 'literal prior qualified72 identity')
         _require(all(prior_map[name] == digest or Path(name).name in changed_names | _NEW
                      for name, digest in current.items()), 'only eight declared current runtime changes')
-    ids = list(profiles.FIXED_ORIGIN_PROFILE_IDS if translated else profiles.EXPLICIT_PROFILE_IDS)
-    expected = ids if qualification['p3_qualified'] else ids[:3]
+    step = request.get('method') == STEP_METHOD
+    ids = ([profiles.STEP_REFINEMENT_PROFILE_ID] if step else
+           list(profiles.FIXED_ORIGIN_PROFILE_IDS if translated else profiles.EXPLICIT_PROFILE_IDS))
+    expected = ids if step or qualification['p3_qualified'] else ids[:3]
+    if step:
+        _require(qualification.get('step_refinement_qualified') is True
+                 and qualification['native_qualification'].get('step_refinement_qualified') is True,
+                 'separate native step-refinement qualification')
     _require(not translated or qualification['p3_qualified'] is False, 'no translated P3')
     _require(qualification['qualified_profile_ids'] == expected, 'qualified profile inventory')
     inventory = {'current_runtime_source_sha256': current, 'current_scipy_source_sha256': scipy,
@@ -319,7 +329,9 @@ def admit(request: dict[str, Any]) -> tuple[dict[str, Any], dict[str, str]]:
         pins[str(factory_path)] = request['synthetic_factory']['sha256']
     data = {'schema': SCHEMA+'input-v1', 'request': request, 'bundle': bundle,
             'saved_p0': first, 'selected': selected, 'qualification': qualification, 'sources': sources}
-    if translated:
+    if request.get('method') == STEP_METHOD:
+        _baseline(data, pins)
+    elif translated:
         data['ssb_profiles'] = _saved_ssb(request, selected, first, pins)
     return data, pins
 
@@ -327,8 +339,8 @@ def admit(request: dict[str, Any]) -> tuple[dict[str, Any], dict[str, str]]:
 
 def _translated(request: dict[str, Any]) -> bool:
     method = request.get('method', METHOD)
-    _require(method in (METHOD, TRANSLATED_METHOD), 'supported precision method')
-    translated = method == TRANSLATED_METHOD
+    _require(method in (METHOD, TRANSLATED_METHOD, STEP_METHOD), 'supported precision method')
+    translated = method in (TRANSLATED_METHOD, STEP_METHOD)
     _require(request.get('origin_mode', 'ssb') == (ORIGIN_MODE if translated else 'ssb'),
              'method and origin prescription')
     return translated
@@ -365,6 +377,157 @@ def _saved_ssb(request: dict[str, Any], selected: dict[str, Any], archived: dict
             and row['parameters_hex'] == selected['row']['parameters_hex']
             and row['phase_hex'] == selected['observation']['phase_hex'], 'saved SSB profile/settings/point identity')
     return dict(zip(profiles.FIXED_ORIGIN_PROFILE_IDS, values))
+
+
+def _baseline(data: dict[str, Any], pins: dict[str, str]) -> None:
+    """Authenticate saved translated observations; never prepare a native evaluator."""
+    request, qualification = data['request'], data['qualification']
+    if request['data_profile'] == 'retained':
+        _require(request['baseline_source']['sha256'] == _BASELINE_SHA
+                 and request['baseline_outcome']['sha256'] == _OUTCOME_SHA
+                 and qualification['baseline_qualification']['sha256'] == _BASELINE_QUALIFICATION_SHA,
+                 'published0407 baseline and qualification02')
+    members = _capsule(request['baseline_source'], pins)
+    _require(_member(members, 'manifest.json')['schema'] ==
+             'ariadna-0407-fixed-origin-precision-evidence-v1', 'baseline capsule schema')
+    outcome_path = _reference(Path('/'), request['baseline_outcome'])
+    pins[str(outcome_path)] = request['baseline_outcome']['sha256']
+    outcome = _read(outcome_path)
+    evidence = outcome['evidence']
+    _require(outcome['schema'] == 'ariadna-0407-fixed-origin-precision-outcome-v1'
+             and evidence['sha256'] == request['baseline_source']['sha256']
+             and evidence['bytes'] == Path(request['baseline_source']['path']).stat().st_size
+             and evidence['members'] == len(members), 'baseline outcome/capsule join')
+    owner, completion, result, audit, plan, saved = [_member(members, name) for name in (
+        'run/owner-completion.json', 'run/science/completion.json', 'run/science/result.json',
+        'run/science/audit.json', 'run/science/plan.json', 'run/science/input.json')]
+    _require(owner['passed'] is True and owner['child_exit_code'] == 0 and owner['first_error'] is None
+             and owner['completion_sha256'] == sha256(members['run/science/completion.json']).hexdigest()
+             and completion['passed'] is True and completion['first_error'] is None
+             and completion['result_sha256'] == audit['result_sha256'] == sha256(members['run/science/result.json']).hexdigest()
+             and completion['audit_sha256'] == sha256(members['run/science/audit.json']).hexdigest()
+             and audit['passed'] is True and audit['complete'] is True and audit['first_error'] is None
+             and audit['input_sha256'] == result['input_sha256'] == sha256(members['run/science/input.json']).hexdigest()
+             and audit['plan_sha256'] == result['plan_sha256'] == sha256(members['run/science/plan.json']).hexdigest(),
+             'baseline complete owner/worker/audit and input hashes')
+    expected_counts = dict(evaluations_attempted=6, control_attempts=6, attempted_arcs=18, completed_arcs=18)
+    _require(result['status'] == 'completed' and result['first_error'] is None
+             and result['counters'] == outcome['counters'] == expected_counts
+             and result['checkout_unchanged'] is outcome['checkout_unchanged'] is True
+             and result['final_resources_verified'] is outcome['final_resources_verified'] is True
+             and result['qualification_only'] is (request['data_profile'] != 'retained')
+             and outcome['process_passed'] is outcome['primary_audit_passed'] is True
+             and outcome['independent_saved_row_review_passed'] is True
+             and all(result[key] is outcome[key] is False for key in _GLOBAL), 'baseline completed six-observation accounting')
+    for doc in (result, plan, completion, audit, outcome):
+        _require(doc['method'] == TRANSLATED_METHOD and doc['origin_mode'] == ORIGIN_MODE,
+                 'baseline original method/origin')
+    _require(_bytes(saved['bundle']) == _bytes(data['bundle'])
+             and _bytes(saved['selected']) == _bytes(data['selected']), 'baseline literal physical inputs and selected return')
+    for key in ('q_hex', 'raw_z_hex', 'phase_hex', 'target_state_si'):
+        _require(_bytes(plan[key]) == _bytes(data['selected']['observation'][key]), 'baseline selected '+key)
+    _require(plan['controls_hex'] == data['selected']['row']['controls_hex'], 'baseline physical controls')
+    previous: str | None = None
+    names = sorted(name for name in members if name.startswith('run/science/records/'))
+    for i, name in enumerate(names):
+        record = _member(members, name)
+        _require(name == f'run/science/records/{i:012d}.json' and record['sequence'] == i
+                 and record['previous_sha256'] == previous, 'baseline full immutable chain')
+        previous = sha256(members[name]).hexdigest()
+    _require(len(names) == result['records'] == audit['records'] == 13
+             and previous == result['last_record_sha256'], 'baseline complete record inventory')
+    refs = result['rows']
+    _require([ref['path'] for ref in refs] == [f'records/{i:012d}.json' for i in (1, 3, 5, 7, 9, 11)],
+             'baseline original row roles')
+    rows = [_member_ref(members, 'run/science/', ref)['payload']['row'] for ref in refs]
+    ids = list(profiles.FIXED_ORIGIN_PROFILE_IDS)
+    _require(plan['profile_ids'] == ids and plan['p3_qualified'] is result['p3_qualified'] is False,
+             'baseline only qualified translated profiles')
+    for i, profile_id in enumerate(ids):
+        _require(result['repeats_exact'][profile_id] is outcome['repeats_exact'][profile_id] is True
+                 and _exact(rows[2*i], rows[2*i+1], epochs=True), 'baseline exact repeats')
+        for row in rows[2*i:2*i+2]:
+            point = {key: row[key] for key in ('id', 'index', 'role', 'parent', 'axis', 'sign', 'profile')}
+            point.update({key: data['selected']['row'][key] for key in ('parameters', 'parameters_hex', 'controls', 'controls_hex')})
+            _require(row['profile'] == profile_id and row['phase_hex'] == plan['phase_hex']
+                     and row['settings'] == plan['settings'][profile_id] == profiles.get_profile(profile_id).settings(),
+                     'baseline original settings/phase/roles')
+            _validate_row(data['bundle']['inputs'], row, point)
+    _require(len(result['decisions']) == 1, 'baseline one decision')
+    decision = _member_ref(members, 'run/science/', result['decisions'][0])['payload']
+    d0, d1 = differences(rows[0], rows[2]), differences(rows[2], rows[4])
+    _require(decision['pair_index'] == 1 and _bytes(decision['d_k']) == _bytes(d1)
+             and _bytes(decision['previous_d_k']) == _bytes(d0) and contracting(d0, d1)
+             and decision['contracting'] is outcome['contracting'] is True
+             and decision['passed'] is False and not all(item['passed'] for item in d1)
+             and result['point_consistency_established'] is outcome['point_consistency_established'] is False
+             and result['termination'] == outcome['termination'] == decision['stop_reason'] == 'qualified-floor',
+             'baseline contracting unresolved original gates')
+    qref = qualification['baseline_qualification']
+    qpath = _reference(Path('/'), qref)
+    pins[str(qpath)] = qref['sha256']
+    prior = _read(qpath)
+    _qualification(prior, qpath, pins)
+    qmember = 'qualification/'+Path(outcome['qualification']['path']).name
+    _require(qref['sha256'] == outcome['qualification']['sha256'] == sha256(members[qmember]).hexdigest()
+             and _bytes(prior) == _bytes(saved['qualification'])
+             and prior['method'] == TRANSLATED_METHOD and prior['p3_qualified'] is False
+             and prior['qualified_profile_ids'] == ids, 'baseline exact qualification02')
+    oldmap = qualification['baseline_qualified_runtime_source_sha256']
+    _require(len(oldmap) == 72 and oldmap == prior['runtime_source_sha256']
+             == saved['sources']['current_runtime_source_sha256'], 'baseline archived72 sources')
+    current = qualification['runtime_source_sha256']
+    changed = _NEW | _NUMERICAL | {'trajectory.py', 'research_sensitivity_native.py'}
+    _require(set(current) == set(oldmap) and all(current[name] == value or Path(name).name in changed
+                 for name, value in oldmap.items()), 'only declared changes from qualification02')
+    for name, digest in oldmap.items():
+        _require(sha256(members['runtime/'+Path(name).name]).hexdigest() == digest, 'archived runtime bytes '+name)
+    _require(all(qualification[key] == prior[key] for key in
+                 ('prior_qualification', 'ancestral_runtime_source_sha256', 'qualified_scipy_source_sha256',
+                  'engineering_source_sha256')), 'historical ancestry/resources and engineering unchanged')
+    frozen_before, frozen_after = [_member_ref(members, 'run/science/', result[key]) for key in ('frozen_before', 'frozen_after')]
+    _require(_bytes(frozen_before) == _bytes(frozen_after), 'baseline frozen checkout')
+    before, after = [_member(members, 'run/science/'+name) for name in ('pinned-before.json', 'pinned-after.json')]
+    _require(before == after, 'baseline protected-byte receipts')
+    for key in ('current_runtime_source_sha256', 'current_scipy_source_sha256', 'resource_sha256', 'conda_record_sha256'):
+        _require(all(before.get(name) == digest for name, digest in saved['sources'][key].items()),
+                 'baseline source/resource pins '+key)
+    data['baseline_rows'] = {ids[i]: rows[2*i:2*i+2] for i in (1, 2)}
+    data['baseline_source_refs'] = {ids[i]: refs[2*i:2*i+2] for i in (1, 2)}
+
+
+def _validate_step_trace(row: dict[str, Any]) -> None:
+    """Check accepted full-step telemetry independently of sampled-guard counts."""
+    trace = row['accepted_step_trace']
+    _require(type(trace) is dict and set(trace) == {'schema', 'arcs'}
+             and trace['schema'] == 'ariadna-native-accepted-step-trace-v1'
+             and type(trace['arcs']) is list and len(trace['arcs']) == 3,
+             'complete native accepted-step trace')
+    for i, (arc, record) in enumerate(zip(('departure-burn', 'coast', 'arrival-burn'), trace['arcs'])):
+        names = {'arc', 'initial_epoch_tdb_s_hex', 'terminal_epoch_tdb_s_hex', 'save_frequency_in_steps',
+                 'intervals_s_hex', 'interval_count', 'minimum_interval_s_hex', 'maximum_interval_s_hex',
+                 'native_start_error_s_hex', 'native_final_error_s_hex', 'native_span_s_hex'}
+        _require(type(record) is dict and set(record) == names
+                 and type(record['intervals_s_hex']) is list, 'exact accepted-step arc schema')
+        words = [*record['intervals_s_hex'], *(record[key] for key in names if key.endswith('_hex') and key != 'intervals_s_hex')]
+        _require(all(type(value) is str and math.isfinite(float.fromhex(value))
+                     and float.fromhex(value).hex() == value for value in words), 'canonical accepted-step words')
+        intervals = [float.fromhex(value) for value in record['intervals_s_hex']]
+        _require(record['arc'] == arc and record['save_frequency_in_steps'] == 1
+                 and type(record['save_frequency_in_steps']) is int
+                 and type(record['interval_count']) is int and record['interval_count'] == len(intervals) > 0
+                 and all(math.isfinite(v) and 0 < v <= row['settings'][arc]['maximum_step_s'] for v in intervals)
+                 and record['minimum_interval_s_hex'] == min(intervals).hex()
+                 and record['maximum_interval_s_hex'] == max(intervals).hex(), 'native accepted-step progression/ceiling')
+        _require(record['initial_epoch_tdb_s_hex'] == row['boundary_epochs_tdb_s'][i].hex()
+                 and record['terminal_epoch_tdb_s_hex'] == row['boundary_epochs_tdb_s'][i+1].hex(),
+                 'native trace endpoint identity')
+        errors = [float.fromhex(record[key]) for key in ('native_start_error_s_hex', 'native_final_error_s_hex')]
+        span = float.fromhex(record['native_span_s_hex'])
+        _require(all(math.isfinite(v) and abs(v) <= 1e-6 for v in errors)
+                 and math.isfinite(span) and span > 0
+                 and abs(span-(row['boundary_epochs_tdb_s'][i+1]-row['boundary_epochs_tdb_s'][i])) <= 1e-6,
+                 'native trace coverage under unchanged time guard')
 
 
 def _exact(first: dict[str, Any], second: dict[str, Any], *, epochs: bool = False) -> bool:
@@ -417,6 +580,9 @@ class _Journal:
 
 def _validate_row(inputs: dict[str, Any], row: dict[str, Any], point: dict[str, Any]) -> None:
     from .research_native_closure import _validate_row as validate
+    # Canonicalize T3 tuples losslessly at the native observation boundary.
+    if point['profile'] == profiles.STEP_REFINEMENT_PROFILE_ID:
+        row = _json(_bytes(row))
     # A validation view adds the explicit profile without mutating retained inputs.
     settings = profiles.get_profile(point['profile']).settings()
     validate({**inputs, 'settings': {point['profile']: settings}}, row, point)
@@ -434,6 +600,8 @@ def _validate_row(inputs: dict[str, Any], row: dict[str, Any], point: dict[str, 
              'actual sampled state checks and budget-origin progress')
     if profiles.get_profile(point['profile']).origin_mode != 'ssb':
         _validate_origin(row)
+    if point['profile'] == profiles.STEP_REFINEMENT_PROFILE_ID:
+        _validate_step_trace(row)
     _require(row['checked_arc_count'] == 3 and row['environment_inventory'] == inputs['context']['environment']
              and row['event_coverage'] == {'checked_arc_count': 3, 'complete': True,
                  'coverage_interval_tdb_s': [expected[0], expected[-1]], 'source': 'existing-three-arc-composer'},
@@ -523,7 +691,9 @@ def run(request_path: Path, directory: Path) -> int:
         selected = data['selected']
         qualification = data['qualification']
         state['p3_qualified'] = qualification['p3_qualified']
-        ids = list(profiles.FIXED_ORIGIN_PROFILE_IDS if translated else profiles.EXPLICIT_PROFILE_IDS)
+        step = request.get('method') == STEP_METHOD
+        ids = ([profiles.STEP_REFINEMENT_PROFILE_ID] if step else
+               list(profiles.FIXED_ORIGIN_PROFILE_IDS if translated else profiles.EXPLICIT_PROFILE_IDS))
         plan = {'schema': SCHEMA+'plan-v1', 'method': state['method'], 'origin_mode': state['origin_mode'], 'profile_ids': qualification['qualified_profile_ids'],
             'settings': {profile_id: profiles.get_profile(profile_id).settings() for profile_id in qualification['qualified_profile_ids']},
             **{key: selected['observation'][key] for key in ('q_hex', 'raw_z_hex', 'phase_hex', 'target_state_si')},
@@ -531,6 +701,11 @@ def run(request_path: Path, directory: Path) -> int:
             'deadline_adapter': {'value': DEADLINE, 'meaning': 'finite-platform-adapter-not-research-timeout'},
             'units': {'origin': 'SSB', 'orientation': 'J2000', 'time_scale': 'TDB seconds since J2000',
                       'position': 'm', 'velocity': 'm/s', 'mass': 'kg'}}
+        if step:
+            state.update(step_refinement_qualified=True, imported_work={
+                'rows': 4, 'evaluations_attempted': 0, 'attempted_arcs': 0, 'completed_arcs': 0,
+                'historical_evaluations': 4, 'historical_arcs': 12, 'source_evaluations': 6, 'source_arcs': 18})
+            plan.update(step_refinement_qualified=True, baseline_profile_ids=list(profiles.FIXED_ORIGIN_PROFILE_IDS[1:]))
         state['plan_sha256'] = _write(directory/'plan.json', plan)['sha256']
         _write(directory/'pinned-before.json', pins)
         factory = native.prepare_precision_trial
@@ -583,6 +758,20 @@ def run(request_path: Path, directory: Path) -> int:
                         else:
                             state['counters'][key] += value
                 collected[profile_id].append(row)
+            if step:
+                state['repeats_exact'][profile_id] = _exact(*collected[profile_id], epochs=True)
+                _require(state['repeats_exact'][profile_id], 'exact step-refinement state/mass/epoch/origin repeat')
+                baseline = data['baseline_rows']
+                t1, t2 = [baseline[key][0] for key in profiles.FIXED_ORIGIN_PROFILE_IDS[1:]]
+                previous_d, current_d = differences(t1, t2), differences(t2, collected[profile_id][0])
+                shrinks = contracting(previous_d, current_d)
+                passed = shrinks and all(item['passed'] for item in current_d)
+                stop = 'point-consistency' if passed else 'noncontraction' if not shrinks else 'qualified-floor'
+                state['decisions'].append(journal.append('decision', {'pair_index': 2, 'd_k': current_d,
+                    'previous_d_k': previous_d, 'contracting': shrinks, 'repeats_exact': True,
+                    'passed': passed, 'stop_reason': stop}))
+                state.update(termination=stop, point_consistency_established=passed)
+                break
             if translated:
                 state['ssb_comparisons'][profile_id] = differences(data['ssb_profiles'][profile_id], collected[profile_id][0])
                 state['repeats_exact'][profile_id] = _exact(*collected[profile_id], epochs=True)
