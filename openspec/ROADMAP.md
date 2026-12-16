@@ -10,36 +10,32 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-[ADR0399](../docs/adr/0399-retain-serial-targeting-pilot-and-operator-stop.md)
-retains six actual audited eligible LSMR epoch-span blocks on clean9686e97.
-Latest miss7355896.116m/20.474517m/s;18-cap status0/successfalse, not convergence.
-Nominal closurefalse; tighter/agreement unattempted. Observed returned costs
-reduce, ordinary norm trades and old false strict flags remain explicit.
-Block7 was deliberately operator-interrupted for a numerical-method comparison:
-native−15/parent2, failed owner/no decision or scientific audit; snapshots retained.
-E29.19 remains partial/operator-interrupted; no numerical-stagnation/infeasibility
-finding. [ADR0400](../docs/adr/0400-qualify-padded-dense-trf-on-the-fixed-problem.md) selects
-explicit padded dense TRF: E29.21 qualified10139portable/413live/Ruff/strict
-with832 saved-only guards and retained failures; E29.22 next actual
-campaign from successful block6; same physics/gates, no global compute cap;
-never reuse failed7 as a seed or replay its consumed method unchanged.
+[ADR0401](../docs/adr/0401-retain-padded-targeting-and-numerical-stop.md) retains
+two complete padded-exact blocks on frozen6069729. First weighted-cost gain0.0684%,
+returned miss7353658.298m/20.457522m/s. Second returns its first objective with
+exact zero improvement; all17 proposals worsen cost. It correctly stops as
+ineligible. Both18-cap/status0/successfalse, nominalfalse; tighter unattempted.
+Process/frozen/source/replays and2935 saved integrity checks pass; process
+passed=true is not target success. Extra review clock assumption/repair retained.
 
-[ADR0398](../docs/adr/0398-continue-audited-targeting-in-serial-blocks.md) remains
-qualified:10042 portable/413 live/Ruff/frozen full; separate immutable0391/0393
-anchor/latest seed and research-only merit. No global compute/block-count cap;
-per-block checkpoints retain actual counters/evidence and all scientific gates.
+Saved evidence identifies a very large startup trust radius and small-step model
+discrepancies. Next separate numerical globalization from precision under the
+same problem/gates; no unchanged restart, physical infeasibility or fuel claim.
+Successful block1 remains eligible, block2 does not. [ADR0400](../docs/adr/0400-qualify-padded-dense-trf-on-the-fixed-problem.md)
+qualification10139portable/413live/frozen/Ruff/strict and66runtime pins remain;
+no repeated full tests for the evidence-only result.
 [ADR0393](../docs/adr/0393-retain-fixed-state-locality-and-profile-disagreement.md)
-profile disagreement remains unresolved. A nominal root requires same-command
+profile disagreement remains unresolved. A nominal root requires same-command/
 phase tighter closure/all four numerical gates before any confirmed result.
 [ADR0388](../docs/adr/0388-renew-calculation-without-a-global-compute-cap.md)
-continues compute authority; automation PAUSED. M3/task3.9, reachability,
+continues compute authority without global cap; automation PAUSED. M3/task3.9,
 physical accuracy and mission safety remain open.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0395 real static refusal retained; ADR0397 actual cap-limited return audited; ADR0398 serial continuation implemented/qualified (E29.18); ADR0399 retains six audited eligible blocks plus operator-interrupted7; E29.19 partial, ADR0400 padded dense TRF qualified in E29.21 (10139portable/413live/Ruff/strict,832static); E29.22 actual campaign next from successful6. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0388 continued compute authority; actual restart in ADR0391; fixed-state locality/profile disagreement verified in ADR0393; ADR0395 real static refusal retained; ADR0397 actual cap-limited return audited; ADR0398 serial continuation implemented/qualified (E29.18); ADR0399 retains six audited eligible blocks plus operator-interrupted7; E29.19 partial, ADR0400 padded dense TRF qualified in E29.21 (10139portable/413live/Ruff/strict,832static); E29.22 completed in ADR0401: two blocks, second exact zero improvement/ineligible; next qualify numerical globalization/precision. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

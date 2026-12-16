@@ -33,8 +33,10 @@ LSMR→paddedExact→paddedExact actual cold chain, legacy/failed7/partial/limit
 Cheap authenticated published-block6/anchor832 static checks precede frozen
 mandatory portable/live/Ruff/strict. [Qualification](../../../docs/adr/experiments/0400-qualification.json)
 records10139portable/413live, all failures and frozen2242-file full verification.
-Qualified commit/push and fresh admission precede E29.22 real serial calculation
-under existing no-global-cap authority.
+E29.22 completed on qualified6069729 in [ADR0401](../../../docs/adr/0401-retain-padded-targeting-and-numerical-stop.md):
+two complete blocks, second exact zero improvement/ineligible stop. No nominal
+root/tighter attempt;2935 saved integrity checks pass. Next distinguish numerical
+globalization from precision; do not restart the consumed stop unchanged.
 Retain all outcomes; a nominal root still needs same-command/phase tighter
 closure/all four boundary gates. Historical0393 disagreements remain unresolved.
 

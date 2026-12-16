@@ -4,25 +4,17 @@ The selected free-arrival-phase goal and original physical inputs/vehicle/epochs
 forces/gates remain fixed; original fixed-point F0 stays separate. ADR0388 permits
 continued local work without a global compute/block-count cap; automation is PAUSED.
 
-[ADR0399](../../../docs/adr/0399-retain-serial-targeting-pilot-and-operator-stop.md)
-retains six independently audited LSMR epoch-span blocks: latest genuine222/
-repeat235 misses7355896.116m/20.474517m/s. All are cap returns, not convergence.
-Operator-interrupted7 is failed/consumed and cannot supply a new seed.
-[ADR0400](../../../docs/adr/0400-qualify-padded-dense-trf-on-the-fixed-problem.md)
-adds an explicit padded dense numerical variant, preserving six physical
-residuals, all original inputs and scientific gates. E29.21 is qualified:
-10139portable/42existing archive skips/413live/Ruff/strict;832 authenticated
-saved-only static guards preceded the frozen2242-file full run. Failures and
-qualified runtime hashes are retained in the qualification evidence.
-
-Next E29.22 starts one fresh identified padded campaign from successful6 after
-qualified push/admission. Authenticate each parent using its own numerical
-identity; keep immutable0391/0393 anchor distinct from the latest seed. Audit
-every block before continuation, preserve all false strict/scientific flags,
-and stop fitting at nominal closure for the once-only same-command/phase tighter
-closure and all four boundary checks. Failed agreement remains failed and
-requires numerical-precision qualification; physical inputs/gates stay fixed.
-M3/task3.9, physical accuracy and mission safety remain open.
+[ADR0401](../../../docs/adr/0401-retain-padded-targeting-and-numerical-stop.md)
+retains two complete padded-exact blocks: first gain0.0684%,7353658.298m/
+20.457522m/s miss; second exact zero improvement and all17 trials rejected.
+Its natural ineligible stop is consumed; process success is not convergence.
+All source/process/replays and2935 saved integrity checks pass. No nominal root
+or tighter attempt. ADR0400's10139portable/413live qualification remains valid;
+runtime unchanged. Next separately qualify a numerical globalization/precision
+remedy, preserving original inputs, target/gates and immutable0391/0393 anchor.
+Eligible block1 may supply a new recipe; ineligible block2 cannot be continued
+unchanged. Numerical profile disagreement, physical accuracy and mission safety
+remain unresolved; M3/task3.9 stays open.
 
 The sections below retain earlier proposal context; they do not replace the
 current E29 tasks or queue consumed experiments for replay.
