@@ -1,20 +1,19 @@
-## Current — contracting constant-origin result, velocity consistency still open
+## Current — step-only precision successor designed, not implemented
 
 [ADR0407](../../../docs/adr/0407-retain-contracting-constant-origin-observations.md)
-completes ADR0406's same-command T0/T1/T2 campaign: six evaluations/eighteen arcs,
-exact repeats, protected inputs and frozen checkout. Qualified independent audit
-and separate saved-row arithmetic review pass. Differences contract; T1–T2 coast
-and arrival positions differ by5.274429m/5.671821m, while velocities differ by
-0.000247731/0.000143216m/s and fail the unchanged0.0001m/s gate. The qualified
-ladder is exhausted; no numerical consistency or arithmetic-floor claim follows.
-Actual delivered-target miss remains7353563.766m/20.460915m/s.
+retains contracting T0/T1/T2 observations; coast/arrival speed disagreement
+0.000247731/0.000143216 m/s still fails the original 0.0001 m/s gate.
+Actual delivered-target miss remains 7353563.766 m / 20.460915 m/s.
 
-Next: prospectively design/qualify one further supported precision level before
-more fitting. Preserve the six consumed observations and original inputs/gates.
-Before coast subdivision, isolate local versus inherited departure error using
-one fixed incoming state/time/mass. Computational checkpoints cannot correct a
-state or fuel for free; multiple shooting/physical corrections are not implemented.
-M3/task3.9 stay open, automation PAUSED, no resource quotas or automatic T3/P3.
+[ADR0408](../../../docs/adr/0408-design-step-only-precision-continuation.md)
+defines a distinct T3/method: half T2 initial/max steps with identical T2
+relative/component tolerances, origin rule, physical inputs and scientific gates.
+Import four authenticated saved T1/T2 rows with zero calls. Qualify explicit
+recipe dispatch, native-Time accepted-step ceilings, actual-domain/cold/native
+and frozen full checks before two fresh T3/repeat observations; no old replay.
+E29.36 is design only; E29.37 and E29.38 remain unstarted. Smaller steps may not
+improve an adaptive path. No fitting, physical correction, quota or automatic T4/P3.
+M3/task3.9 remain open and automation PAUSED.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 

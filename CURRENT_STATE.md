@@ -15,16 +15,17 @@ Qualified-floor ends the qualified ladder; it is not an arithmetic-floor proof.
 T2 actual delivered-target miss7353563.766m/20.460915m/s;
 final mass500.0020467714661kg (about2.047g above dry mass).
 
-## Next: prospectively qualify one further supported precision level
-Contraction supports one further unchanged-command/three-arc precision question,
-not an automatic unqualified T3/P3 or repeat of the consumed observations.
-Define/qualify that successor before fitting or new native work. If unsupported
-or contraction is lost, isolate coast integration using one identical saved
-incoming state/epoch/mass before choosing short-segment refinement.
-Current whole-route comparisons inherit different departure endpoints;
-the first failing coast boundary alone cannot isolate local versus inherited error.
-Computational checkpoints carry actual state/time/mass; they are not free route
-corrections. Multiple shooting/physical TCM are not implemented by this campaign.
+## Next: implement and qualify the step-only successor; no run yet
+[ADR0408](docs/adr/0408-design-step-only-precision-continuation.md), E29.36,
+fixes T3 at half T2 initial/max steps, identical T2 tolerances and original gates.
+Import authenticated saved T1/T2/repeats with zero calls; future fresh T3/repeat
+is two evaluations/six arcs, after exact-source/native/cold/full qualification.
+Explicit ID dispatch prevents aliasing unqualified P3. Native-Time accepted-step
+evidence must establish ceiling enforcement; actual ceiling activity is unknown.
+Design checks: baseline hashes/runtime72, independent reviews, links/diff/strict PASS.
+E29.37 implementation/qualification and E29.38 retained use unstarted; no new tests/runs.
+If unsupported/noncontracting/still failing, diagnose a fixed-entry coast before
+subdivision. Computational nodes carry actual state/time/mass, never free burns.
 
 ## Software qualification and preserved history
 [ADR0406](docs/adr/0406-test-constant-inertial-origins-for-precision.md):

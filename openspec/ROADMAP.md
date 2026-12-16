@@ -26,19 +26,21 @@ qualification02:10435portable/42existing skips/462live,2450static checks and exa
 [ADR0405](../docs/adr/0405-retain-partial-precision-and-complete-observations.md)
 preserves the older noncontracting SSB ladder; it is not replayed or a truth reference.
 
-Next smallest question: prospectively qualify one further supported precision
-level at unchanged commands/three arcs/gates. No automatic T3/P3. If tighter
-qualification fails or contraction is lost, isolate the coast using one fixed
-incoming state/time/mass before choosing segmentation. Short computational arcs
-must carry actual endpoints and qualify whole-route convergence; multiple shooting
-and real course corrections remain deferred. No research quotas, automation PAUSED;
-M3/task3.9 remain open.
+[ADR0408](../docs/adr/0408-design-step-only-precision-continuation.md) accepts
+one step-only successor design: halve T2 initial/max steps while preserving all
+T2 tolerances, physical inputs and gates. Import saved T1/T2/repeats without
+replay; qualify explicit T3 dispatch, native-Time accepted-step ceilings, actual
+saved-domain/cold/native/full paths before two fresh T3/repeat evaluations.
+E29.36 is design only; E29.37 qualification and E29.38 actual use remain unstarted.
+If unsupported/noncontracting/still failing, isolate one fixed-entry coast before
+segmentation. No fitting, free state corrections, quotas or automatic T4/P3.
+Automation PAUSED; M3/task3.9 remain open.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0407 completes translated precision observations:6evaluations/18arcs, exact repeats and contraction, but speed gate still fails at coast/arrival. Next requires prospective supported-precision qualification; no consumed replay, fitting, physical/gate change or automatic T3/P3. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0407 completes translated precision observations:6evaluations/18arcs, exact repeats and contraction, but speed gate still fails at coast/arrival. ADR0408 specifies step-only T3; implementation/qualification and retained use remain unstarted. No consumed replay, fitting or physical/gate change. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

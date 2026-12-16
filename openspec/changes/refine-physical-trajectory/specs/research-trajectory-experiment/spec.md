@@ -2948,3 +2948,35 @@ ladder, not a demonstrated arithmetic floor. Numerical consistency/target closur
 physical accuracy/mission safety remain unestablished. Actual T2 delivered-target
 miss is7353563.765909195m/20.460915293766792m/s. No consumed replay, T3/P3 or new
 physical correction is implied; a successor requires prospective qualification.
+
+
+### Requirement: Qualify one step-only successor without replaying the baseline
+
+The system SHALL implement [ADR0408](../../../../../docs/adr/0408-design-step-only-precision-continuation.md)'s separately qualified unchanged-command successor through the existing three-arc engine, changing only initial and maximum integration steps and preserving literal T2 tolerances, physical inputs and all scientific gates.
+
+#### Scenario: Bind the exact step-only identity
+- **WHEN** `precision-fixed-origin-rkdp87-t3-v1` is selected under `fixed-command-constant-inertial-step-refinement-v1`
+- **THEN** burn initial/max steps SHALL be 0.03125/0.9375 s and coast initial/max steps 9.375/2700 s, with T2 rtol 1e-14, seven atols `[1e-6,1e-6,1e-6,1e-9,1e-9,1e-9,1e-12]` SI, burn/coast minima 1e-8/1e-5 s, RKDP87, throw-below-minimum, rejected NaN/infinity, full-step termination and unchanged native final-epoch/1e-6 s checks.
+- **AND** full-ID dispatch SHALL prevent the current ordinal-3 P3-tolerance alias; old methods/profiles/admission SHALL remain literal, `p3_qualified` SHALL remain false, and T3 SHALL require separate exact-profile/settings qualification with `step_refinement_qualified=true` before retained native execution.
+
+#### Scenario: Import exact authenticated operands without scientific replay
+- **WHEN** the successor admits `baseline_source`
+- **THEN** the ADR0408-pinned 0407 capsule/outcome and qualification02, all member hashes, owner/child/audit/frozen/resource proofs, current72-source map and explicit changes from archived72 SHALL authenticate, with original40 physical files, engineering pin,15resources/fourConda/sevenSciPy unchanged and historical44/prior-qualification joins preserved.
+- **AND** records5/7 SHALL supply saved T1/repeat and9/11 saved T2/repeat through their original `payload.row`/IDs/refs/settings/origin/q/control/phase/target/epoch/state/mass data, with zero new native calls; source6evaluations/18arcs, imported4rows/12historicalarcs and fresh work SHALL be reported separately, without replaying T0/T1/T2 or requiring a saved SSB-T3 row.
+
+#### Scenario: Qualify actual-domain admission and native step enforcement first
+- **WHEN** successor implementation readiness is declared
+- **THEN** cheap authenticated actual saved-domain/source/shape/identity checks with zero science SHALL precede artificial actual-cold CLI/evaluator-boundary and independent-checker tests for full-ID settings, both manifest shapes, nested tuples/lossless JSON, import/no-call accounting, two fresh roles, tamper/refusal/repeat/partial/first-error paths.
+- **AND** native constructor arguments and minimum/maximum/handling readback, existing state-dependent global-RHS/frame/force/time/mass/add-back/guard oracles and a constant-state zero-RHS 21600.25 s artificial coast at zero and retained epoch SHALL pass with unchanged 0.01m/1e-6m/s/1e-8kg and static-add-back1e-4m bounds; artificial T2/T3 SHALL each attain its5400/2700s ceiling while every native-Time accepted interval remains positive and at most that ceiling, with every full step saved.
+- **AND** qualification SHALL preserve the native matrix-getter limitation without claiming new no-clamping or below-T2-tolerance support; focused tests, frozen required full portable/live/Ruff/strict and exact-source/resource proof SHALL pass and be committed/pushed before retained admission, with no bound relaxation or retained observation consumed during qualification.
+
+#### Scenario: Check one fresh level using saved comparisons and real step evidence
+- **WHEN** qualified implementation, explicit retained-run authorization and fresh pinned admission permit collection
+- **THEN** only T3 and its exact fresh-environment repeat SHALL execute (two evaluations/six arcs if complete), at unchanged q/commands/phase/target/model/epochs with actual state/time/mass carries across the same three constant-origin arcs; no optimizer, initializer, extra node/burn, SSB replay, research quota or old-profile replay SHALL occur.
+- **AND** per-arc accepted-step traces SHALL use native-Time differences before float conversion, exact interval words/count/extrema/endpoint coverage and save-every-step evidence for independent progress/ceiling checks; coverage SHALL use native start/final epoch checks and the unchanged1e-6s guard rather than exact summation of rounded interval words against rounded absolute labels; old0407 guard counts SHALL NOT be reclassified as accepted steps or invented T2 telemetry, and actual cap activity SHALL be reported separately from agreement.
+- **AND** independent saved-only exact Fraction decisions SHALL recompute d1=T1/T2 and d2=T2/T3 from original operands at all four canonical SSB boundaries, require d2<=10m/0.0001m/s/1e-6kg, strict decrease of every previously above-gate group and continued acceptance of every within-gate group, plus exact same-profile state/mass/epoch/settings/origin repeats.
+
+#### Scenario: Preserve the first result and its scientific limits
+- **WHEN** a native/integrity failure occurs during collection, or the completed exact T3 repeat permits an agreement/contraction decision at the end of the one-level schedule
+- **THEN** repeat failure, noncontraction and unsatisfied gates SHALL remain negative outcomes, and the first complete/partial rows, counters, stderr/error and source/resource/frozen receipts SHALL be retained with no automatic retry, T4, P3 or fitting; process success, repeatability, contraction, agreement, cap activity and delivered-target miss SHALL remain separate decisions.
+- **AND** inactive ceilings or unchanged adaptive paths SHALL NOT establish causal improvement/new accuracy order; even contracting agreement SHALL NOT establish a physical truth/error bound, arithmetic floor, derivative adequacy, target closure, nonlinear feasibility or safety. Original1000m/0.01m/s closure gates and false science/model/safety adoption flags SHALL remain, with M3/task3.9 open and automation PAUSED.
