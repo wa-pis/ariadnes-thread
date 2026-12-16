@@ -1,19 +1,15 @@
-## Current — continuous stop retained; check current-point precision (ADR0403)
+## Current — qualify fixed-point integration precision (ADR0404)
 
-[ADR0403](../../../docs/adr/0403-retain-continuous-stop-and-check-current-precision.md)
-retains the actual continuous run on0abb9c2:45 objectives/5J/107 evaluations/
-321arcs, genuine xtol termination, no target closure. Miss7353676.863m/
-20.4568555m/s, mass margin0.002046772kg. Process/frozen/maintained audit and
-separate5403 saved checks pass; five callbacks refer to four distinct points.
-Removing quotas did not resolve the local model/forward-map problem.
-
-Saved affine certificates obstruct only the local models, not the nonlinear
-mission. Next E29.26 compares this exact returned command/phase with the existing
-tighter profile and one exact tighter repeat through the qualified native API.
-No new profiles, optimizer, phase initializer, physical inputs or relaxed gates.
-Qualify invocation orchestration artificially, preserve all failures and freeze
-the checkout during actual collection. This is diagnostic consistency, not truth
-or closure; continue useful authorized numerical work, no unchanged restart.
+[ADR0404](../../../docs/adr/0404-qualify-fixed-point-integration-precision.md) records the exact-command existing-profile
+failure:315.317m/0.007320817m/s at arrival; tighter repeats bitwise, independent
+357 saved checks pass. No target closure or accurate profile is established.
+Further fitting pauses for one coherent explicit-profile convergence campaign:
+shared three-arc engine, immutable versioned profiles P0/P1/P2 and conditionally
+qualified P3,42 unchanged originals plus two declared numerical extensions.
+No duplicate dynamics, rewritten historical pins, physical change or relaxed gate.
+Qualify the native API/profile identity and cold paths, frozen full tests, commit/
+push, then execute the same exact returned point and independently check all four
+boundaries/repeats/contraction. No research resource quotas or automatic retries.
 
 ## Retained numerical comparison — ADR0400
 

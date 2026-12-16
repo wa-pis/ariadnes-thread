@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted within the user's fixed-problem compute authority
-Implementation / verification: continuous calculation and saved-only diagnosis complete; fixed-point comparison pending
+Implementation / verification: continuous calculation/diagnosis complete; fixed-point result retained in [ADR0404](0404-qualify-fixed-point-integration-precision.md)
 Scope / milestone: M3; unchanged finite-burn Moon-to-Mars problem
 Measured revision: `0abb9c205cbe2dc2baca333c1a085fd6a4d10c19`, clean frozen dev
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)

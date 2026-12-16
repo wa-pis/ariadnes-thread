@@ -1,0 +1,83 @@
+{
+  "actual_exit_code": 0,
+  "archive": {
+    "bytes": 297325,
+    "members": 19,
+    "path": "0404-profile-comparison-evidence.zip",
+    "sha256": "fca46087d2af1b003c9e34146b16cc89a2330257fa7d3bdf03ad718f3d46afa2"
+  },
+  "attempted_arcs": 6,
+  "boundaries": [
+    {
+      "boundary_index": 0,
+      "mass_kg": 0.0,
+      "passed": true,
+      "position_m": 0.0,
+      "velocity_m_s": 0.0
+    },
+    {
+      "boundary_index": 1,
+      "mass_kg": 1.7143975128419697e-10,
+      "passed": true,
+      "position_m": 0.007434804846790882,
+      "velocity_m_s": 2.8992271914835027e-06
+    },
+    {
+      "boundary_index": 2,
+      "mass_kg": 1.7143975128419697e-10,
+      "passed": false,
+      "position_m": 294.9521009296449,
+      "velocity_m_s": 0.0136401523204871
+    },
+    {
+      "boundary_index": 3,
+      "mass_kg": 1.5580781109747477e-10,
+      "passed": false,
+      "position_m": 315.3172361981475,
+      "velocity_m_s": 0.007320816585526388
+    }
+  ],
+  "comparison_passed": false,
+  "completed_arcs": 6,
+  "conclusion": "same-command-numerical-inconsistency; neither-profile-established-as-truth",
+  "continuous_safety_verified": false,
+  "controls": 2,
+  "elapsed_s": 30.52377095799602,
+  "evaluations": 2,
+  "independent_checks": 357,
+  "measured_revision": "fcee0a243df74075604b917d0f0bda670dde7196",
+  "model_adopted": false,
+  "nominal_closure": {
+    "closed": false,
+    "position_miss_m": 7353676.863056161,
+    "residual_si": [
+      -5068890.01184082,
+      5294709.934143066,
+      -590731.8912963867,
+      -10.711285872406734,
+      -10.80920121580857,
+      -13.671593207143815
+    ],
+    "velocity_miss_m_s": 20.456855496040404
+  },
+  "process_passed": true,
+  "profile_agreement": false,
+  "review_json_sha256": "ea4ff8d2cf284933bcdbcc04072dc3eda18c900c5eb835c20963348750d9c293",
+  "schema": "ariadna-current-point-profile-outcome-v1",
+  "scientific_acceptance": false,
+  "source_sha256": "1cf04e22b6b62e3282bae0b26a6e6ccf10f7cc31332981f54f1adb0dcded3184",
+  "tighter_closure": {
+    "closed": false,
+    "position_miss_m": 7353543.992673177,
+    "residual_si": [
+      -5068969.759887695,
+      5294434.424499512,
+      -590862.8861236572,
+      -10.709702377216672,
+      -10.815481155510497,
+      -13.67500630775794
+    ],
+    "velocity_miss_m_s": 20.461626405322296
+  },
+  "tighter_repeat_exact": true
+}

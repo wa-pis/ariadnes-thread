@@ -2855,3 +2855,23 @@ The system SHALL use its qualified native API to test existing-profile consisten
 #### Scenario: Retain a diagnostic failure without replaying it
 - **WHEN** collection, integrity or native execution fails or is interrupted
 - **THEN** attempted/completed rows, counters, stderr, first failure and frozen/resource receipts SHALL remain immutable, with no automatic unchanged retry or successful science promotion; artificial invocation checks SHALL precede the actual call and no production implementation qualification SHALL be inferred from orchestration checks alone.
+
+
+### Requirement: Qualify explicit fixed-point integration precision
+
+The system SHALL test numerical convergence at the unchanged continuous return using the single shared three-arc engine with explicit immutable versioned integration profiles and separately authenticated numerical source extensions, without research resource quotas.
+
+#### Scenario: Preserve legacy behavior and honest source ancestry
+- **WHEN** an explicit ADR0404 profile is selected
+- **THEN** validated immutable P0/P1/P2/conditionalP3 settings and distinct result IDs SHALL drive the actual existing integrator builder and saved settings; absent explicit input SHALL preserve the legacy boolean route, settings, labels and report pairing, while invalid/ambiguous profiles fail before science.
+- **AND** a separately versioned factory SHALL authenticate42 unchanged original files plus qualified research.py/research_propagation.py numerical extensions/diffs, all current runtime and original15resource/fourConda identities, without rewriting the literal historical44-source ancestry or silently accepting it through old source admission; shared forces/guards/epochs/handoffs/mass behavior SHALL remain unchanged.
+
+#### Scenario: Measure rather than assume convergence
+- **WHEN** qualified fixed-return precision collection begins
+- **THEN** one explicitP0 SHALL match the saved existing-tighter boundaries/masses/settings exactly, P1 andP2 SHALL each receive an exact fresh-environment repeat, and an independent saved-only checker SHALL verify words/settings/epochs/source/resources/mass/events/counters/frozen identities and d_k(B) as each position-norm/velocity-norm/absolute-mass difference P_k versus P_(k+1) at boundary B; acceptance SHALL apply all-four10m/0.0001m/s/1e-6kg gates to d1(P1,P2), or conditional d2(P2,P3), with trend comparing d1 to d0 (or d2 to d1): previously above-gate groups strictly contract and within-gate groups remain within gate, without requiring agreement to old nominal/P0.
+- **AND** P3 SHALL run only after pinned native/oracle/roundoff/epoch-progress qualification at retained-scale SSB states and approximately1e9s TDB epochs with no silent native tolerance clamping, and observed contractingP0/P1/P2 with unresolved gates; no clipping, below-qualified-floor tightening, unchanged failed replay, optimizer or initializer SHALL occur, and native/integrity/repeat/noncontraction/qualified-ladder exhaustion SHALL remain scientific refusal outcomes rather than be hidden by resource or success flags.
+
+#### Scenario: Qualify and interpret the complete numerical campaign
+- **WHEN** implementation or a numerical-consistency result is declared
+- **THEN** cheap authenticated saved-domain/source checks SHALL precede focused/artificial cold/native analytic builder/time/mass/profile oracles and frozen full required portable/live/Ruff/strict qualification, followed by qualified commit/push/fresh admission before actual collection; complete/partial rows and first failures SHALL survive.
+- **AND** a qualifying adjacent higher-profile pair/repeats/contraction SHALL establish consistency only at this fixed point, never true physical accuracy, derivative adequacy, target closure, nonlinear feasibility or mission safety; the historical nominal/tighter failure and original scientific gates SHALL remain unchanged.
