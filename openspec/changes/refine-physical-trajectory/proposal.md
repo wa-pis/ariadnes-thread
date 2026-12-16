@@ -1,3 +1,14 @@
+## Next — continuous centered solve under ADR0402
+
+[ADR0402](../../../docs/adr/0402-run-one-continuous-centered-shooting-solve.md)
+selects one maintained continuous optimizer, translated command coordinates and
+append-only evidence. The latest user removes research count/time/global archive
+quotas: no18-request/239-row restart in this mode. Keep original physics,
+inputs/derivatives/gates; authenticate eligible0401 block1 under its original
+identity. Qualify artificial/cold/static/full portable/live/Ruff/strict before
+actual calculation; preserve all failures and verify any root with once-only
+tighter/all-four gates. This is a new numerical recipe, not qualified yet.
+
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 
 The selected free-arrival-phase goal and original physical inputs/vehicle/epochs/

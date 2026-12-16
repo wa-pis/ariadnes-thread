@@ -2812,3 +2812,27 @@ The maintained epoch-span research path SHALL support ADR0400's separately named
 - **WHEN** padded implementation is ready for retained execution
 - **THEN** the actual cold LSMR→padded→padded chain, full239/717 complete/partial/limits and legacy/refusal cases SHALL pass, authenticated saved-block6/anchor832 static domain guards with zero factory/SPICE/propagation/optimizer SHALL precede frozen mandatory portable/live/Ruff/strict qualification, and qualified commit/push plus fresh pinned admission SHALL precede one identified retained serial campaign.
 - **AND** existing18/239/717 per-block counters/clocks/reserves, exact research-only merit, all literal old progress/scientific flags and once-only same-block conditional tighter/four-boundary checks SHALL stay fixed; no global compute/block-count ceiling, failed-block replay, unsupported stationary restart, physical change or relaxed scientific tolerance SHALL be introduced.
+
+
+### Requirement: Run continuous centered shooting without research resource quotas
+
+The system SHALL provide the explicit ADR0402 native-continuous-centered-exact-v1 method under the latest no-resource-cap authority, preserving the fixed physical problem, original dynamics and all scientific tolerances.
+
+#### Scenario: Authenticate source and preserve actual solver coordinates
+- **WHEN** this new method is admitted after qualification
+- **THEN** it SHALL authenticate the eligible0401 block1 genuine99/repeat115 and immutable0391/0393 anchor through the existing parent admission under its own original method, preserve original inputs/h/u16/effective spans/numerical epoch bounds, and reject ineligible block2/probes/partial or substituted source evidence before native dispatch.
+- **AND** solver z SHALL map by one exact-rational-plus-binary64 rounding to q=center+z, with inward translated bounds, original x_scale and no clipping; raw z and mapped q SHALL both be recorded, including ULP aliases and actual SciPy startup adjustment.
+
+#### Scenario: Continue one solver instead of resetting at a quota
+- **WHEN** the continuous optimizer evaluates more than18 objectives or239 native rows or exceeds a historical block duration
+- **THEN** it SHALL retain the same solver/trust state and append-only evidence without an imposed research count/time/global archive quota; sys.maxsize SHALL be recorded only as the API counter ceiling, and legacy bounded methods SHALL remain unchanged.
+- **AND** its six native central columns, analytic phase column, positive-zero7x7 solver seam, pinned TRF/exact/linear recipe and genuine raw return SHALL be independently checked; false success, probe adoption and overwritten failures SHALL be rejected.
+
+#### Scenario: Stop and verify scientific outcome independently
+- **WHEN** numerical termination, failure, interruption or nominal closure ends a continuous attempt
+- **THEN** complete or partial immutable observations/Jacobians/process/source/resource/frozen records and first error SHALL survive, without an unchanged automatic restart or feasibility claim.
+- **AND** nominal closure SHALL trigger only the once-only same-return nominal replay/tighter evaluation with unchanged1000m/0.01m/s closure and all-four10m/0.0001m/s/1e-6kg numerical gates; precision failure SHALL stay failed, while physical accuracy/safety remain separate.
+
+#### Scenario: Qualify the actual continuous entry before real computation
+- **WHEN** implementation is declared ready
+- **THEN** independent exact-map/translated-bound/alias/startup/chain-rule oracles, pinned SciPy known-root/nonroot cases, actual cold execution beyond18 objectives/239 rows, integrity/partial/interruption/legacy refusals and authenticated saved-retained static checks SHALL pass, followed by frozen full portable/live/Ruff/strict qualification and a qualified commit/push before fresh actual execution.

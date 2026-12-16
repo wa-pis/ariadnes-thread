@@ -12,7 +12,10 @@ Owners341.061/104.783s and2935 independent saved integrity checks pass; literal
 campaign passed=true is process success. No nominal closure/tighter attempt.
 Reviewer's false parent/child clock assumption, repair and negative result kept.
 
-## Next numerical question
+## Next: continuous centered solve (ADR0402)
+[ADR0402](docs/adr/0402-run-one-continuous-centered-shooting-solve.md) selects one
+continuous optimizer without18/239/time research quotas, translated coordinates
+and append-only records. Qualify implementation before actual launch.
 Saved SciPy startup radius~316227 produces grossly nonlocal first steps; final
 tiny steps also disagree with the model. Separate globalization from precision;
 do not infer fuel infeasibility. No unchanged restart of consumed block2.
