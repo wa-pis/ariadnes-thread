@@ -1,0 +1,21 @@
+{
+  "archive": {
+    "bytes": 3252356,
+    "members": 156,
+    "path": "0403-profile-pair-invocation-evidence.zip",
+    "sha256": "1964b7d14043a1816632543dc367760a3ccaa227d52df5253180ca5cb945ee83"
+  },
+  "assertions": 152,
+  "cold_cases": 13,
+  "full_runtime_qualification": "0402-qualification.json",
+  "harness_sha256": "1cf04e22b6b62e3282bae0b26a6e6ccf10f7cc31332981f54f1adb0dcded3184",
+  "limitations": [
+    "Experiment invocation checks do not qualify a new dynamics implementation.",
+    "The retained branch has not executed; actual unchanged native API remains qualified in ADR0402.",
+    "No evidence establishes target closure, physical accuracy or feasibility."
+  ],
+  "passed": true,
+  "production_runtime_changed": false,
+  "retained_evaluations": 0,
+  "schema": "ariadna-profile-pair-invocation-qualification-v1"
+}

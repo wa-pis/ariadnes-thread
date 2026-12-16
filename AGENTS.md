@@ -6,8 +6,10 @@
   active requirements and code. Do not repeatedly load historical logs.
 - Prioritize one working end-to-end example. Add complexity only for a named
   requirement with measurable benefit; reuse existing code, tools and checks.
-- Bound research before starting: question, completion criterion and time/compute
-  budget. Defer investigation that does not unblock the current goal.
+- Define the research question and completion criterion before starting. Respect
+  the user's resource policy: do not reintroduce research quotas after the user
+  removes them. Otherwise state a prospective time/compute budget. Defer work
+  that does not unblock the current goal.
 - Keep summaries short and detailed evidence in artifacts. Distinguish empirical
   observations, mathematical bounds and assumptions; preserve scientific caveats.
 - Update `CURRENT_STATE.md` after a completed unit or material blocker with the
@@ -42,9 +44,10 @@
 - Use one decision ADR for a consequential campaign/method and one result record for
   its completed or partial evidence. Ordinary import/wrapper fixes use tests and commit
   rationale unless they change scientific scope, acceptance or recovery semantics.
-- Retain explicit resource caps and all failed attempts. Size budgets from measured
-  workloads; explain prospective changes before execution. Never loosen scientific
-  tolerances to obtain a successful status.
+- Preserve resource accounting and all failed attempts. Honor declared budgets
+  unless the user changes that policy; record a distinct executable recipe when
+  research quotas are removed instead of silently patching old receipts. Integrity
+  checks and scientific tolerances remain mandatory regardless of resource policy.
 
 ## Scientific contract
 

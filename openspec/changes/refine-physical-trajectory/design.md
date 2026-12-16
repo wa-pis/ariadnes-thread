@@ -1,21 +1,19 @@
-## Current — continuous centered execution qualified (ADR0402)
+## Current — continuous stop retained; check current-point precision (ADR0403)
 
-[ADR0402](../../../docs/adr/0402-run-one-continuous-centered-shooting-solve.md)
-implements one maintained continuous optimizer, translated command coordinates
-and append-only evidence without research time/count/archive quotas. Original
-physics, inputs, derivatives and scientific gates remain fixed. Authenticate
-eligible0401 block1 under its original padded admission identity; execute the
-distinct native-continuous-centered-exact-v1 method, not an unchanged block2 replay.
+[ADR0403](../../../docs/adr/0403-retain-continuous-stop-and-check-current-precision.md)
+retains the actual continuous run on0abb9c2:45 objectives/5J/107 evaluations/
+321arcs, genuine xtol termination, no target closure. Miss7353676.863m/
+20.4568555m/s, mass margin0.002046772kg. Process/frozen/maintained audit and
+separate5403 saved checks pass; five callbacks refer to four distinct points.
+Removing quotas did not resolve the local model/forward-map problem.
 
-[Qualification](../../../docs/adr/experiments/0402-qualification.json) records
-10218portable/42existing archive skips/413live,832 saved-only guards and69 runtime
-pins;2257 files/Git stayed frozen throughout the full3627.401s check. Actual cold
-qualification crosses21 objectives/275 evaluations/825 arcs in one solver call.
-The original newline-guard10pass/3fail and repaired3pass are preserved; the final
-full suite passes all13 cold cases. Independent auditor49 focused cases pass.
-Next immediately execute E29.25 after qualified commit/push and fresh admission.
-Any nominal root requires the unchanged once-only same-command/phase tighter
-closure and all-four agreement. Qualification is not a retained target result.
+Saved affine certificates obstruct only the local models, not the nonlinear
+mission. Next E29.26 compares this exact returned command/phase with the existing
+tighter profile and one exact tighter repeat through the qualified native API.
+No new profiles, optimizer, phase initializer, physical inputs or relaxed gates.
+Qualify invocation orchestration artificially, preserve all failures and freeze
+the checkout during actual collection. This is diagnostic consistency, not truth
+or closure; continue useful authorized numerical work, no unchanged restart.
 
 ## Retained numerical comparison — ADR0400
 

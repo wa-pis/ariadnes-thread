@@ -1,0 +1,198 @@
+{
+  "archive": {
+    "bytes": 2509106,
+    "members": 401,
+    "path": "0403-continuous-retained-evidence.zip",
+    "sha256": "8f4cb7467eab4c9773c6cd3d2974beacbca9706375437e8300102cf6d0421df3"
+  },
+  "audit_complete": true,
+  "audit_passed": true,
+  "caveats": [
+    "Process, byte integrity and saved arithmetic pass do not establish target closure, physical accuracy, feasibility, stationarity or mission safety.",
+    "Five callback records are not asserted to mean five distinct accepted physical updates; raw-z/q distinct counts are reported.",
+    "The producer kept row.residual_si against the fixed historical target and observation.residual_si against the current orbital phase; final target miss uses the orbital observation.",
+    "No tighter evaluation ran because nominal closure failed; historical0393 profile disagreement remains unresolved.",
+    "Saved completed arc/event outcomes are inspected as recorded; continuous collision clearance or independent physical dynamics accuracy is not established by this review.",
+    "Incoming seed comparison uses its freshly frozen phase initializer; old0401 reported miss used a slightly different saved phase.",
+    "Saved affine certificates apply only to exact stored local models, not the nonlinear physical map.",
+    "No unchanged restart or tolerance/profile/input substitution is authorized by this completed outcome.",
+    "Fixed-point existing-tighter/repeat comparison is a separate prospective question, not performed here."
+  ],
+  "comparisons": {
+    "first_adjusted_optimizer_center": {
+      "cost_reduction": 0.06625839803033944,
+      "exact_cost_reduction_fraction": "10252990482583095928670453/154742504910672534362390528",
+      "position_miss_reduction_m": -17.11311476677656,
+      "relative_cost_reduction": 2.2745215905336605e-09,
+      "velocity_miss_reduction_m_s": 0.0006154833229921053
+    },
+    "incoming_seed_new_phase": {
+      "cost_reduction": -0.13207660980441405,
+      "exact_cost_reduction_fraction": "-319341647519445661782917/2417851639229258349412352",
+      "position_miss_reduction_m": -19.07719627674669,
+      "relative_cost_reduction": -4.533932476188267e-09,
+      "velocity_miss_reduction_m_s": 0.0006851147353259535
+    }
+  },
+  "confirmed_closure": false,
+  "continuous_safety_verified": false,
+  "counters": {
+    "attempted_arcs": 321,
+    "callbacks": 5,
+    "completed_arcs": 321,
+    "control_attempts": 107,
+    "jacobians": 5,
+    "native_evaluations": 107,
+    "objective_requests": 45,
+    "solver_calls": 1
+  },
+  "first_error": null,
+  "frozen_checkout_unchanged": true,
+  "independent_review_checks": 5327,
+  "independent_review_supplement": {
+    "archive_member": "independent-review/supplement.json",
+    "checks": 76,
+    "passed": true,
+    "sha256": "c5cb09e15229ca3c7c7a116337a02b584b4d7e876d6b33d34770f8c0d6244a51"
+  },
+  "measured_revision": "0abb9c205cbe2dc2baca333c1a085fd6a4d10c19",
+  "method": "native-continuous-centered-exact-v1",
+  "metrics": {
+    "first_adjusted_optimizer_center": {
+      "controls_hex": [
+        "-0x1.6cdc03a9a465ap-2",
+        "0x1.718a4ca6c0fbbp-1",
+        "0x1.1f2143b7d0696p+12",
+        "-0x1.73a1f41953d13p+1",
+        "0x1.116e3d923bd21p-2",
+        "0x1.fa59a4d1da90bp+10"
+      ],
+      "cost_float": 29130696.453311548,
+      "exact_cost_fraction": "4507756938977872990415109811098137/154742504910672534362390528",
+      "mass_kg": 500.00204677163833,
+      "mass_margin_kg": 0.0020467716383336665,
+      "phase_hex": "0x1.4c3cec0ed1e00p+1",
+      "position_miss_m": 7353659.749941395,
+      "q_hex": [
+        "-0x1.6cdc03a9a465ap-2",
+        "0x1.718a4ca6c0fbbp-1",
+        "0x1.ffffd236ca398p-1",
+        "-0x1.73a1f41953d13p+1",
+        "0x1.116e3d923bd21p-2",
+        "0x1.63572368042afp-1",
+        "0x0.0p+0"
+      ],
+      "raw_z_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "row_id": 1,
+      "velocity_miss_m_s": 20.457470979363396
+    },
+    "incoming_seed_new_phase": {
+      "controls_hex": [
+        "-0x1.6cdc03a9a465ap-2",
+        "0x1.718a4ca6c0fbbp-1",
+        "0x1.1f2143b84b044p+12",
+        "-0x1.73a1f41953d13p+1",
+        "0x1.116e3d923bd21p-2",
+        "0x1.fa59a4d2b2c72p+10"
+      ],
+      "cost_float": 29130696.254976537,
+      "exact_cost_fraction": "1126939227071754266646872882080249/38685626227668133590597632",
+      "mass_kg": 500.00204666358525,
+      "mass_margin_kg": 0.002046663585247188,
+      "phase_hex": "0x1.4c3cec0ed1e00p+1",
+      "position_miss_m": 7353657.785859885,
+      "q_hex": [
+        "-0x1.6cdc03a9a465ap-2",
+        "0x1.718a4ca6c0fbbp-1",
+        "0x1.ffffd237a4d97p-1",
+        "-0x1.73a1f41953d13p+1",
+        "0x1.116e3d923bd21p-2",
+        "0x1.63572368042afp-1",
+        "0x0.0p+0"
+      ],
+      "raw_z_hex": null,
+      "row_id": 0,
+      "velocity_miss_m_s": 20.45754061077573
+    },
+    "selected_return": {
+      "controls_hex": [
+        "-0x1.6cdc03a997549p-2",
+        "0x1.718a4ca79c583p-1",
+        "0x1.1f2143b7b57efp+12",
+        "-0x1.73a1f41953dd7p+1",
+        "0x1.116e3d923bdfep-2",
+        "0x1.fa59a4d2463aap+10"
+      ],
+      "cost_float": 29130696.387053147,
+      "exact_cost_fraction": "1126939232181220626958003470606921/38685626227668133590597632",
+      "mass_kg": 500.00204677163845,
+      "mass_margin_kg": 0.0020467716384473533,
+      "phase_hex": "0x1.4c3cec0ed1b89p+1",
+      "position_miss_m": 7353676.863056161,
+      "q_hex": [
+        "-0x1.6cdc03a997549p-2",
+        "0x1.718a4ca79c583p-1",
+        "0x1.ffffd236ca398p-1",
+        "-0x1.73a1f41953dd7p+1",
+        "0x1.116e3d923bdfep-2",
+        "0x1.63572367e2db9p-1",
+        "-0x1.3b9c72ca55387p-42"
+      ],
+      "raw_z_hex": [
+        "0x1.a22249ad36a57p-39",
+        "0x1.b6b90aa3372d1p-34",
+        "0x1.2ef472d9cef15p-62",
+        "-0x1.8822f2bdecc46p-44",
+        "0x1.baa6102007e2bp-47",
+        "-0x1.0a7ac52576badp-36",
+        "-0x1.3b9c72ca55387p-42"
+      ],
+      "row_id": 77,
+      "velocity_miss_m_s": 20.456855496040404
+    }
+  },
+  "model_adopted": false,
+  "nominal_closure": false,
+  "numerical_agreement": null,
+  "optimizer": {
+    "callbacks": 5,
+    "confirmed_closure": false,
+    "global_scientific_safety_flags": false,
+    "nfev": 45,
+    "njev": 5,
+    "nominal_closure": false,
+    "optimality": 55776849.8603842,
+    "optimizer_cost": 29130696.387053154,
+    "optimizer_status": 3,
+    "optimizer_success": true,
+    "termination": "step-stagnation",
+    "tighter_evaluation_performed": false,
+    "unique_callback_q": 4,
+    "unique_callback_raw_z": 4
+  },
+  "owner_elapsed_s": 260.59530904100393,
+  "producer_elapsed_s": 256.05708520900225,
+  "qualification_identity": {
+    "all_current_bytes_rehashed": true,
+    "all_qualified_maps_equal": true,
+    "conda_records": 4,
+    "physical_sources": 44,
+    "resources": 15,
+    "runtime_sources": 69,
+    "scipy_sources": 7
+  },
+  "research_evaluation_quota": null,
+  "research_time_quota_s": null,
+  "schema": "ariadna-continuous-retained-outcome-v1",
+  "scientific_acceptance": false,
+  "status": "completed-without-target-closure",
+  "tighter_closure": null
+}

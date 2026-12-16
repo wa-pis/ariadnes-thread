@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted under the user's no-resource-cap instruction
-Implementation / verification: implemented and qualified; retained continuous execution is next
+Implementation / verification: implemented and qualified; actual nonroot execution retained in [ADR0403](0403-retain-continuous-stop-and-check-current-precision.md)
 Scope / milestone: M3; same selected finite-burn Moon-to-Mars problem
 Base revision: `613edd8b8c56998c1b67e0f4fc889640d86ed8b9`
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)

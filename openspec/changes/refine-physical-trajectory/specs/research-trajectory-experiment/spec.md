@@ -2836,3 +2836,22 @@ The system SHALL provide the explicit ADR0402 native-continuous-centered-exact-v
 #### Scenario: Qualify the actual continuous entry before real computation
 - **WHEN** implementation is declared ready
 - **THEN** independent exact-map/translated-bound/alias/startup/chain-rule oracles, pinned SciPy known-root/nonroot cases, actual cold execution beyond18 objectives/239 rows, integrity/partial/interruption/legacy refusals and authenticated saved-retained static checks SHALL pass, followed by frozen full portable/live/Ruff/strict qualification and a qualified commit/push before fresh actual execution.
+
+
+### Requirement: Diagnose current returned-point profile consistency
+
+The system SHALL use its qualified native API to test existing-profile consistency at the exact completed continuous return before further command fitting, preserving all original physical inputs and scientific gates.
+
+#### Scenario: Preserve the genuine fixed-point identity
+- **WHEN** ADR0403's E29.26 diagnostic is admitted
+- **THEN** completed continuous source/audit, record200/genuine77 and its exact q/control/phase words, qualification69runtime/sevenSciPy maps and original44physical/15resource/fourConda identities SHALL authenticate before science; the literal input bundle and existing nominal/tighter settings SHALL remain unchanged.
+- **AND** one existing tighter evaluation and one exact tighter repeat in fresh native environments SHALL use the already-qualified maintained evaluator/validator, without an optimizer, phase initializer, new profile or nominal replay; no research wall-time/count/archive quota SHALL be allocated, and any finite-platform deadline adapter SHALL be explicit.
+
+#### Scenario: Interpret consistency separately from physical accuracy
+- **WHEN** the fixed-point observations finish
+- **THEN** an independent saved-only review SHALL verify command/phase/settings/source/resource/frozen/attempt/arc/mass/event identities, compare all four nominal/tighter boundaries against10m/0.0001m/s/1e-6kg and check the tighter repeat's exact words; disagreement SHALL remain visible without tolerance relaxation.
+- **AND** agreement/repeatability SHALL NOT establish local derivative accuracy, true physical accuracy, target closure, nonlinear feasibility or mission safety; failed agreement SHALL prioritize integration-precision qualification before further fitting.
+
+#### Scenario: Retain a diagnostic failure without replaying it
+- **WHEN** collection, integrity or native execution fails or is interrupted
+- **THEN** attempted/completed rows, counters, stderr, first failure and frozen/resource receipts SHALL remain immutable, with no automatic unchanged retry or successful science promotion; artificial invocation checks SHALL precede the actual call and no production implementation qualification SHALL be inferred from orchestration checks alone.
