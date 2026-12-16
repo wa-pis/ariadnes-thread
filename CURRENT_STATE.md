@@ -1,43 +1,38 @@
 # Current State
 
-Updated: 2026-12-16 (Europe/Samara). Keep under 60 lines.
+Updated: 2026-12-17 (Europe/Samara). Keep under 60 lines.
 
-## Latest software result: step-only successor qualified, not run
-[ADR0408](docs/adr/0408-design-step-only-precision-continuation.md), E29.37,
-implements explicit T3 dispatch through the existing shared engine and CLI.
-T3 halves T2 initial/max steps with identical T2 tolerances, physical inputs and gates.
-Authenticated T1/T2 import needs zero native calls; future fresh T3/repeat is
-only two evaluations/six arcs. Legacy recipes/admission and unqualified P3 stay separate.
-Native-Time accepted-step evidence, cap activity and actual delivered-target misses
-are independently checked; actual retained T3 behavior remains unknown.
+## Latest result: step-only comparison does not contract
+[ADR0409](docs/adr/0409-retain-step-only-precision-observations.md) completes E29.38 on clean `b9f0f36`.
+Two fresh T3 evaluations / six arcs, five records, 227.582980 s owner;
+four authenticated saved T1/T2/repeat rows imported with zero new native calls.
+Exact T3 repeat, primary audit and 65216 independent saved-row Fraction checks PASS.
+All 108 protected paths / 2305 checkout files unchanged; final resources verified.
 
-[Qualification](docs/adr/experiments/0408-step-refinement-qualification.json):
-10521 portable / 42 existing historical skips / 486 live PASS;
-2302 checkout files frozen; 3963.623824 s. Global Ruff / strict OpenSpec / diff PASS.
-Measured base `da5cb55`; exact implementation bytes pinned in qualification.
-Artificial native oracles: 73 PASS; focused portable: 191 PASS;
-final auditor/cold campaign: 121 PASS. Ceiling oracle uses a 21600.25 s
-zero-RHS coast at epoch zero and retained-scale epoch, with T2/T3 caps 5400/2700 s.
-Original analytic/time bounds, 72 runtime sources, 40+3+1 ancestry and input pins verified.
-[Static admission](docs/adr/experiments/0408-step-refinement-static-admission.json)
-checks the final qualification against actual saved parents without science.
-Earlier interrupted qualifications and cleanup inventories remain in the
-[evidence capsule](docs/adr/experiments/0408-step-refinement-qualification-evidence.zip).
+T2–T3 coast disagreement 20.617568826 m / 0.000978752813306 m/s;
+arrival 22.255485185 m / 0.000574279304411 m/s.
+Both position and velocity fail original 10 m / 0.0001 m/s gates there;
+all mass gates pass. Previous T1–T2 arrival was 5.671821101 m / 0.000143216444 m/s.
+Termination `noncontraction`; point consistency remains false.
+T3 reaches all three step ceilings in both repeats (0.9375 / 2700 / 0.9375 s).
+This does not prove that the ceilings caused the disagreement or establish an error floor.
+Actual delivered-target miss 7353552.439346024 m / 20.4613225004 m/s;
+final mass 500.00204677135 kg, about 2.047 g above dry mass. Target closure is false.
 
-## Scientific result remains ADR0407
-[ADR0407](docs/adr/0407-retain-contracting-constant-origin-observations.md):
-T0/T1/T2 exact repeats and contraction, but T1–T2 coast/arrival speed disagreement
-0.000247731/0.000143216 m/s still fails the original 0.0001 m/s numerical gate.
-T2 actual delivered-target miss remains 7353563.766 m / 20.460915 m/s;
-final mass 500.0020467714661 kg (about 2.047 g above dry mass).
-No retained T3, replay of retained T0/T1/T2 or new mission optimization/calculation.
-Required live qualification includes existing real SPICE parity tests.
+## Evidence and retained qualification
+[Outcome](docs/adr/experiments/0409-step-refinement-outcome.json) and
+[exact evidence](docs/adr/experiments/0409-step-refinement-evidence.zip) retain the run and saved-only review.
+[ADR0408](docs/adr/0408-design-step-only-precision-continuation.md) software
+qualification remains 10521 portable / 42 historical skips / 486 live PASS; runtime/tests unchanged.
+Evidence-only facts, exact bytes, links, diff and strict validation checked;
+pytest not repeated for unchanged runtime. No optimizer, old-profile replay,
+new candidate/physics, tolerance relaxation or automatic T4/P3.
 
-## Next and authority
-E29.38 remains unstarted and requires explicit retained-run authorization,
-fresh pinned admission and the qualified push. No automatic T4/P3 or failed retry.
-If unsupported/noncontracting/still failing, diagnose a fixed-entry coast before subdivision.
-Original 1000 m / 0.01 m/s closure gates remain; model/science/safety flags false.
-M3/task 3.9 open. Numerical consistency is not physical accuracy or feasibility.
+## Next: design a fixed-entry coast diagnosis, no calculation queued
+Compare a coast from one identical saved incoming state, native epoch and mass.
+Whole-route T2/T3 comparisons inherit different departure endpoints and cannot
+isolate local coast error. Define that question before segmentation; no state reset,
+extra physical burn or new calculation is authorized by this result.
+M3/task 3.9 stay open; original 1000 m / 0.01 m/s closure gates remain.
+Scientific/model/safety adoption flags false; no accuracy order or infeasibility claim.
 User removes research quotas; automation ariadna-m3 PAUSED; continue here.
-No physical/new-candidate, ML/later-milestone/UI expansion. Commit/push verified stages.

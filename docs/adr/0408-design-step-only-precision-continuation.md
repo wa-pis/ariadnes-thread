@@ -2,8 +2,8 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted
-Implementation: E29.37 implemented and software-qualified; E29.38 retained execution unstarted
-Verification: artificial cold/native, authenticated saved static and frozen required portable/live qualification PASS; no retained scientific run
+Implementation: E29.37 implemented and software-qualified; E29.38 result retained in [ADR0409](0409-retain-step-only-precision-observations.md)
+Verification: E29.37 artificial cold/native, saved static and frozen portable/live qualification PASS; separate E29.38 verification in [ADR0409](0409-retain-step-only-precision-observations.md)
 Scope / milestone: M3, E29.36–E29.38; unchanged returned commands and delivered phase
 Base revision: `3eaeb7c5442795d910df7d00cc354b239ddf184f`, clean before design edits
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)

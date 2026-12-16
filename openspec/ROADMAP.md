@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-16. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-17. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -10,34 +10,33 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-[ADR0408](../docs/adr/0408-design-step-only-precision-continuation.md), E29.37,
-qualifies explicit step-only T3 through the existing engine/campaign/independent
-checker/CLI. Initial and maximum steps are half T2; all T2 tolerances, physical
-inputs, gates and legacy admission remain unchanged. Authenticated saved T1/T2
-rows import without native calls. Artificial native-Time histories verify accepted
-step coverage and ceilings; reports separate cap activity and delivered-target misses.
-[Qualification](../docs/adr/experiments/0408-step-refinement-qualification.json):
-10521 portable / 42 existing historical skips / 486 live PASS; 2302 checkout files frozen; 3963.623824 s.
-Global Ruff / strict OpenSpec / diff, artificial cold/native and actual saved-domain
-static admission PASS. All prior attempts/evidence remain identifiable.
+[ADR0409](../docs/adr/0409-retain-step-only-precision-observations.md), E29.38, retains one complete
+step-only T3/repeat comparison on clean `b9f0f36`: two evaluations/six arcs,
+four saved T1/T2 rows imported with zero new calls, exact repeat, complete primary
+and separate saved-row Fraction audits PASS. 108 protected paths and 2305 checkout
+files unchanged; final resources verified. Owner 227.582980 s.
+T2–T3 coast 20.617568826 m / 0.000978752813306 m/s;
+arrival 22.255485185 m / 0.000574279304411 m/s.
+Position and velocity gates fail at coast/arrival; all mass gates pass.
+Compared with saved T1–T2, contraction is lost; termination `noncontraction`.
+All three T3 step ceilings are attained in both repeats; causality is not isolated.
+Actual target miss 7353552.439346024 m / 20.4613225004 m/s; no target closure.
 
-The scientific result is still [ADR0407](../docs/adr/0407-retain-contracting-constant-origin-observations.md):
-T0/T1/T2 exact repeats and contraction, but coast/arrival speed disagreement
-0.000247731/0.000143216 m/s fails 0.0001 m/s. Actual delivered-target miss
-7353563.766 m / 20.460915 m/s remains. No accuracy, arithmetic-floor or closure claim.
-E29.38 is unstarted: after the qualified push, explicit authorization and fresh
-pinned admission, its only future fresh work is T3/repeat, two evaluations/six arcs.
-No retained T3 or T0/T1/T2 replay, fitting or physical/gate change in qualification.
-Required live tests include existing real SPICE parity; this is software eligibility.
-If unsupported/noncontracting/still failing, isolate one fixed-entry coast before
-segmentation. No free state corrections, quotas or automatic T4/P3.
-Automation PAUSED; M3/task 3.9 remain open.
+[ADR0408](../docs/adr/0408-design-step-only-precision-continuation.md) qualification
+remains 10521 portable / 42 historical skips / 486 live PASS. Runtime/tests are unchanged;
+this evidence-only stage checks facts/bytes/links/diff/strict, without repeating pytest.
+No old-profile replay, optimizer, automatic T4/P3, changed physics or weakened gates.
+Next is only a prospective fixed-entry coast design: identical saved incoming
+state, native epoch and mass, separating inherited burn discrepancy from local
+coast error before segmentation. No next calculation is queued by this result.
+Automation PAUSED; M3/task 3.9 remain open. No accuracy order, arithmetic floor,
+physical accuracy, infeasibility or safety claim.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0407 retains contracting T0/T1/T2 observations; speed gates still fail. ADR0408/E29.37 implements and qualifies step-only T3 with unchanged T2 tolerances; E29.38 retained use remains unstarted and requires explicit authorization. No consumed replay, fitting or physical/gate change. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0409 completes step-only T3/repeat: exact repeat and integrity PASS, but T2–T3 loses contraction and coast/arrival position/velocity gates fail. Next only a fixed-entry coast design; no automatic replay/T4/P3, fitting or physical/gate change. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

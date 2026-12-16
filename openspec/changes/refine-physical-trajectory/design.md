@@ -1,22 +1,21 @@
-## Current — step-only precision successor qualified, retained use unstarted
+## Current — step-only comparison consumed; numerical gates fail
 
-[ADR0407](../../../docs/adr/0407-retain-contracting-constant-origin-observations.md)
-retains contracting T0/T1/T2 observations; coast/arrival speed disagreement
-0.000247731/0.000143216 m/s still fails the original 0.0001 m/s gate.
-Actual delivered-target miss remains 7353563.766 m / 20.460915 m/s.
+[ADR0409](../../../docs/adr/0409-retain-step-only-precision-observations.md), E29.38, retains two fresh
+T3/repeat evaluations/six arcs at the same commands and delivered phase.
+Four saved T1/T2/repeat rows import with zero new calls; exact T3 repeat,
+primary audit and separate saved-row Fraction review PASS on clean `b9f0f36`.
+T2–T3 coast 20.617568826 m / 0.000978752813306 m/s;
+arrival 22.255485185 m / 0.000574279304411 m/s.
+Position/velocity gates fail there; mass gates pass. Termination `noncontraction`.
+All three ceilings are attained in both repeats; no causal accuracy claim follows.
+Actual delivered-target miss 7353552.439346024 m / 20.4613225004 m/s; closure false.
 
-[ADR0408](../../../docs/adr/0408-design-step-only-precision-continuation.md), E29.37,
-implements explicit T3/method dispatch: half T2 initial/max steps with identical
-T2 tolerances, origins, physical inputs and scientific gates. Authenticated saved
-T1/T2 import needs zero native calls; existing old admission/P3 remain unchanged.
-Artificial cold/native and actual saved-domain static checks PASS;
-10521 portable / 42 existing historical skips / 486 live PASS on a frozen checkout,
-with global Ruff / strict OpenSpec / diff and exact source/resource qualification.
-Native-Time accepted-step coverage/ceilings, cap activity and delivered-target
-miss reporting are qualified; actual retained T3 behavior is still unknown.
-E29.38 remains unstarted and separately authorized after qualified push/fresh admission.
-No retained T3 or T0/T1/T2 replay, fitting, physical correction, quota or automatic T4/P3.
-M3/task 3.9 remain open and automation PAUSED.
+[ADR0408](../../../docs/adr/0408-design-step-only-precision-continuation.md)
+qualification remains 10521 portable / 42 historical skips / 486 live PASS; runtime/tests unchanged.
+No old-profile replay, optimizer, changed physical inputs/tolerances/gates or T4/P3.
+Next only design a fixed-entry coast comparison with identical saved state/native
+epoch/mass; inherited departure differences prevent isolating local coast error.
+This result queues no new calculation. M3/task 3.9 remain open; automation PAUSED.
 
 ## Retained numerical comparison — ADR0400
 

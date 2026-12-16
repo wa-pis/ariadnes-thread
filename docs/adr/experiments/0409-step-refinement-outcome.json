@@ -1,0 +1,246 @@
+{
+  "base_revision": "b9f0f367c8d2c3aabfa0e48af649ffd599f12337",
+  "checkout_unchanged": true,
+  "continuous_safety_verified": false,
+  "contracting": false,
+  "counters": {
+    "attempted_arcs": 6,
+    "completed_arcs": 6,
+    "control_attempts": 2,
+    "evaluations_attempted": 2
+  },
+  "date": "2026-12-17",
+  "decision": {
+    "contracting": false,
+    "d_k": [
+      {
+        "boundary_index": 0,
+        "mass_fraction": "0",
+        "mass_kg": 0.0,
+        "passed": true,
+        "position_m": 0.0,
+        "position_squared_fraction": "0",
+        "velocity_m_s": 0.0,
+        "velocity_squared_fraction": "0"
+      },
+      {
+        "boundary_index": 1,
+        "mass_fraction": "63/549755813888",
+        "mass_kg": 1.1459633242338896e-10,
+        "passed": true,
+        "position_m": 0.0006117328273132659,
+        "position_squared_fraction": "6429/17179869184",
+        "velocity_m_s": 4.5973392814443427e-07,
+        "velocity_squared_fraction": "1022051443081/4835703278458516698824704"
+      },
+      {
+        "boundary_index": 2,
+        "mass_fraction": "63/549755813888",
+        "mass_kg": 1.1459633242338896e-10,
+        "passed": false,
+        "position_m": 20.61756882622296,
+        "position_squared_fraction": "912861248917/2147483648",
+        "velocity_m_s": 0.0009787528133057561,
+        "velocity_squared_fraction": "1158099035466115933/1208925819614629174706176"
+      },
+      {
+        "boundary_index": 3,
+        "mass_fraction": "1021/8796093022208",
+        "mass_kg": 1.1607426131376997e-10,
+        "passed": false,
+        "position_m": 22.255485184603145,
+        "position_squared_fraction": "8509302951349/17179869184",
+        "velocity_m_s": 0.0005742793044108101,
+        "velocity_squared_fraction": "49837471174625375/151115727451828646838272"
+      }
+    ],
+    "pair_index": 2,
+    "passed": false,
+    "previous_d_k": [
+      {
+        "boundary_index": 0,
+        "mass_fraction": "0",
+        "mass_kg": 0.0,
+        "passed": true,
+        "position_m": 0.0,
+        "position_squared_fraction": "0",
+        "velocity_m_s": 0.0,
+        "velocity_squared_fraction": "0"
+      },
+      {
+        "boundary_index": 1,
+        "mass_fraction": "23/1099511627776",
+        "mass_kg": 2.091837814077735e-11,
+        "passed": true,
+        "position_m": 0.00024651328157659165,
+        "position_squared_fraction": "261/4294967296",
+        "velocity_m_s": 1.1667493542455048e-07,
+        "velocity_squared_fraction": "4114289053/302231454903657293676544"
+      },
+      {
+        "boundary_index": 2,
+        "mass_fraction": "23/1099511627776",
+        "mass_kg": 2.091837814077735e-11,
+        "passed": false,
+        "position_m": 5.274428735706265,
+        "position_squared_fraction": "59742132847/2147483648",
+        "velocity_m_s": 0.00024773114226941175,
+        "velocity_squared_fraction": "74192646586205209/1208925819614629174706176"
+      },
+      {
+        "boundary_index": 3,
+        "mass_fraction": "411/17592186044416",
+        "mass_kg": 2.3362645151792094e-11,
+        "passed": false,
+        "position_m": 5.671821101161171,
+        "position_squared_fraction": "552668739797/17179869184",
+        "velocity_m_s": 0.00014321644406910882,
+        "velocity_squared_fraction": "6199054215165521/302231454903657293676544"
+      }
+    ],
+    "repeats_exact": true,
+    "stop_reason": "noncontraction"
+  },
+  "delivered_phase_target_misses": [
+    {
+      "position_m": 7353552.439346024,
+      "position_squared_fraction": "116124605914418131255757/2147483648",
+      "profile_id": "precision-fixed-origin-rkdp87-t3-v1",
+      "repeat_index": 0,
+      "target_source": "plan.target_state_si",
+      "velocity_m_s": 20.46132250040211,
+      "velocity_squared_fraction": "3954185912815671579542389/9444732965739290427392"
+    },
+    {
+      "position_m": 7353552.439346024,
+      "position_squared_fraction": "116124605914418131255757/2147483648",
+      "profile_id": "precision-fixed-origin-rkdp87-t3-v1",
+      "repeat_index": 1,
+      "target_source": "plan.target_state_si",
+      "velocity_m_s": 20.46132250040211,
+      "velocity_squared_fraction": "3954185912815671579542389/9444732965739290427392"
+    }
+  ],
+  "dry_mass_kg": 500.0,
+  "dry_mass_margin_kg": 0.002046771350023846,
+  "evidence": {
+    "bytes": 1281383,
+    "members": 105,
+    "path": "0409-step-refinement-evidence.zip",
+    "run_files": 24,
+    "sha256": "4c708d711c0d161a4547536a0a3b30fcdc1b996e62011695f31d59e82791c6dc"
+  },
+  "final_mass_kg": 500.00204677135,
+  "final_resources_verified": true,
+  "first_error": null,
+  "frozen_checkout_files": 2305,
+  "imported_work": {
+    "attempted_arcs": 0,
+    "completed_arcs": 0,
+    "evaluations_attempted": 0,
+    "historical_arcs": 12,
+    "historical_evaluations": 4,
+    "rows": 4,
+    "source_arcs": 18,
+    "source_evaluations": 6
+  },
+  "independent_saved_review": {
+    "archive_member": "verification/independent-saved-review.json",
+    "sha256": "28ed32fb3224a8c515f4de14697d7e75182c6818ae6539e7261c8e314485be81"
+  },
+  "independent_saved_row_review_passed": true,
+  "limitations": [
+    "T3 repeats exactly, but T2/T3 disagreement fails unchanged position and velocity gates after coast and at arrival, with noncontraction.",
+    "All three T3 step ceilings are reached in both repeats; no T2 accepted-step history exists, and no causal separation of initial-step and maximum-step changes is established.",
+    "Whole-route profiles enter the coast from different departure endpoints; this observation does not isolate local coast error from inherited state error.",
+    "No physical truth/error bound, new accuracy order, arithmetic floor, derivative adequacy, target closure, nonlinear infeasibility or safety is established.",
+    "No retained T0/T1/T2 or SSB replay, optimizer, initializer, extra node/burn, model/gate change, automatic retry or T4/P3.",
+    "The original 1000m/0.01m/s target closure gates remain and M3/task3.9 stays open. Automation remains PAUSED."
+  ],
+  "method": "fixed-command-constant-inertial-step-refinement-v1",
+  "model_adopted": false,
+  "origin_mode": "arc-start-constant-inertial",
+  "owner_elapsed_s": 227.58298029200523,
+  "point_consistency_established": false,
+  "primary_audit_passed": true,
+  "process_passed": true,
+  "protected_paths": 108,
+  "publication_source_sha256": "7ff63407486a4f637ee39f2832df7fe4bcee6a8d9016e68014aad14f213ccbae",
+  "qualification": {
+    "path": "0408-step-refinement-qualification.json",
+    "sha256": "f2fd56b87ddac9640fb374fb4db5173043adeef18565781468ce50be472e95f1"
+  },
+  "records": 5,
+  "repeats_exact": {
+    "precision-fixed-origin-rkdp87-t3-v1": true
+  },
+  "request_sha256": "52b0aa60e5f6c78c92b42bbccf1b43bcec07b628adb3154483d3143112ae2576",
+  "schema": "ariadna-0409-step-refinement-outcome-v1",
+  "science_elapsed_s": 225.73544824999408,
+  "scientific_acceptance": false,
+  "source_counts": {
+    "conda_record_sha256": 4,
+    "current_runtime_source_sha256": 72,
+    "current_scipy_source_sha256": 7,
+    "original_physical_source_sha256": 44,
+    "original_runtime_source_sha256": 69,
+    "qualified_engineering_extensions": 1,
+    "qualified_numerical_extensions": 3,
+    "resource_sha256": 15,
+    "unchanged_original_source_sha256": 40
+  },
+  "ssb_comparisons": {},
+  "step_cap_activity": [
+    {
+      "arcs": [
+        {
+          "arc": "departure-burn",
+          "ceiling_attained": true,
+          "maximum_step_s": 0.9375,
+          "observed_maximum_interval_s": 0.9375
+        },
+        {
+          "arc": "coast",
+          "ceiling_attained": true,
+          "maximum_step_s": 2700.0,
+          "observed_maximum_interval_s": 2700.0
+        },
+        {
+          "arc": "arrival-burn",
+          "ceiling_attained": true,
+          "maximum_step_s": 0.9375,
+          "observed_maximum_interval_s": 0.9375
+        }
+      ],
+      "profile_id": "precision-fixed-origin-rkdp87-t3-v1",
+      "repeat_index": 0
+    },
+    {
+      "arcs": [
+        {
+          "arc": "departure-burn",
+          "ceiling_attained": true,
+          "maximum_step_s": 0.9375,
+          "observed_maximum_interval_s": 0.9375
+        },
+        {
+          "arc": "coast",
+          "ceiling_attained": true,
+          "maximum_step_s": 2700.0,
+          "observed_maximum_interval_s": 2700.0
+        },
+        {
+          "arc": "arrival-burn",
+          "ceiling_attained": true,
+          "maximum_step_s": 0.9375,
+          "observed_maximum_interval_s": 0.9375
+        }
+      ],
+      "profile_id": "precision-fixed-origin-rkdp87-t3-v1",
+      "repeat_index": 1
+    }
+  ],
+  "target_closure_established": false,
+  "termination": "noncontraction",
+  "verification_scope": "Evidence-only stage; qualified runtime/test sources unchanged, no pytest or Ruff replay. Saved input/source/resource proofs, independent exact arithmetic, archive bytes/links/diff/strict checked."
+}
