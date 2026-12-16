@@ -2,7 +2,7 @@
 
 [ADR0398](../../../docs/adr/0398-continue-audited-targeting-in-serial-blocks.md) specifies one reusable serial
 epoch-span campaign after complete independently audited ADR0397. E29.18 implementation
-is qualified in [qualification](../../../docs/adr/experiments/0398-qualification.json); E29.19 retained execution remains pending,
+is qualified in [qualification](../../../docs/adr/experiments/0398-qualification.json); [ADR0399](../../../docs/adr/0399-retain-serial-targeting-pilot-and-operator-stop.md) retains six audited blocks plus operator-interrupted7; E29.19 remains partial,
 and prior ADR0396 verification/history remain preserved.
 
 Keep `restart`=0391 genuine125 and `locality_evidence`=0393 as immutable empirical
@@ -67,9 +67,9 @@ alarm, reserves/once-only confirmation and absent-option legacy behavior. Cheap
 authenticated retained latest-seed/anchor plus832 static guards precede full
 qualification without SPICE/propagation. Focused, frozen full portable/live/Ruff/
 strict and immutable-history/source checks are retained in the qualification;
-a qualified push and fresh admission precede pending E29.19. Then
-start from0397 objective210/repeat223 under existing authority and consolidate
-serial audited evidence. No implementation or scientific run in E29.17.
+qualified push/fresh admission preceded the partial E29.19 pilot.
+The next numerical comparison must use successful block6, never operator-aborted7;
+ADR0399 retains the original frozen measured evidence and status. No implementation or scientific run in E29.17.
 
 
 ## Current numerical policy — ADR0394
