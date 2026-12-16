@@ -8,6 +8,7 @@ leaders; no native run is authorized by importing this module.
 from __future__ import annotations
 
 from collections.abc import Sequence
+import errno
 import importlib.abc
 import json
 import math
@@ -145,18 +146,36 @@ def _watch_worker(command: Sequence[str], output: Path, errors: Path,
             last = _check(deadline_s, last)
         return {"exit_code": code, "elapsed_s": last - began}
     finally:
+        waited_for_darwin_denial = False
         try:
             if inherited_group:
                 if process.poll() is None:
                     process.kill()
             else:
-                os.killpg(process.pid, signal.SIGKILL)
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except PermissionError as denied:
+                    if sys.platform != "darwin" or denied.errno != errno.EPERM:
+                        raise
+                    # Darwin can deny a group containing only an unreaped zombie.
+                    waited_for_darwin_denial = True
+                    try:
+                        process.wait(timeout=1.0)
+                    except subprocess.TimeoutExpired as exc:
+                        raise denied from exc
+                    # The group may still contain descendants after its leader exits.
+                    os.killpg(process.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
         finally:
-            process.wait(timeout=1.0)
-            process.stdout.close()
-            process.stderr.close()
+            try:
+                if not waited_for_darwin_denial:
+                    process.wait(timeout=1.0)
+            finally:
+                try:
+                    process.stdout.close()
+                finally:
+                    process.stderr.close()
 
 
 def _worker_command(kind: str, source: Path, started_s: float, deadline_s: float) -> list[str]:

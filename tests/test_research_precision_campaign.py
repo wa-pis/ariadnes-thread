@@ -24,7 +24,7 @@ def _reference(path: Path) -> dict[str, str]:
     return {'path': str(path), 'sha256': sha256(path.read_bytes()).hexdigest()}
 
 
-def artificial_request(tmp_path: Path, *, case: str = 'success', p3: bool = False) -> Path:
+def _legacy_artificial_request(tmp_path: Path, *, case: str = 'success', p3: bool = False) -> Path:
     """Use independently authored checker row data and real source bytes, never dynamics."""
     directory, records, _ = _campaign(tmp_path/'independent')
     data = json.loads((directory/'input.json').read_bytes())
@@ -158,6 +158,131 @@ def prepare_precision_trial(inputs, deadline_s, *, numerical_source_sha256):
     return path
 
 
+
+def artificial_request(tmp_path: Path, *, case: str = 'success', p3: bool = False) -> Path:
+    import ast
+    from space_nav.research_precision_profiles import FIXED_ORIGIN_PROFILE_IDS
+    path = _legacy_artificial_request(tmp_path, case=case, p3=False)
+    request = json.loads(path.read_bytes())
+    factory = Path(request['synthetic_factory']['path'])
+    parsed = ast.parse(factory.read_text())
+    ssb = next(ast.literal_eval(node.value) for node in parsed.body if isinstance(node, ast.Assign)
+               and any(isinstance(target, ast.Name) and target.id == 'ROWS' for target in node.targets))
+    current = campaign._runtime_sources(REPO)
+    prior_path = REPO/'docs/adr/experiments/0404-precision-qualification.json'
+    prior = json.loads(prior_path.read_bytes())
+    qpath = Path(request['qualification']['path'])
+    qualification = json.loads(qpath.read_bytes())
+    qualification.update(method=campaign.TRANSLATED_METHOD, origin_mode=campaign.ORIGIN_MODE,
+        prior_qualification=_reference(prior_path), prior_qualified_runtime_source_sha256=prior['runtime_source_sha256'],
+        numerical_source_sha256={name: digest for name, digest in current.items()
+            if Path(name).name in ('trajectory.py', 'research.py', 'research_propagation.py')},
+        engineering_source_sha256={name: digest for name, digest in current.items()
+            if Path(name).name == '_owner_endpoint_run.py'},
+        qualified_profile_ids=list(FIXED_ORIGIN_PROFILE_IDS), p3_qualified=p3)
+    qualification['native_qualification'] = {'p3_qualified': p3, 'qualified_profile_ids': list(FIXED_ORIGIN_PROFILE_IDS)}
+    _put(qpath, qualification)
+    saved_rows = [deepcopy(ssb[1]), deepcopy(ssb[1]), deepcopy(ssb[2]), deepcopy(ssb[2])]
+    members = {}
+    refs = []
+    for i, row in enumerate(saved_rows):
+        name = f'rows/{i}.json'
+        members['run/science/'+name] = {'payload': {'row': row}}
+        refs.append({'path': name, 'sha256': sha256(_raw(members['run/science/'+name])).hexdigest()})
+    saved_result = {'status': 'completed', 'first_error': None, 'rows': refs}
+    result_sha = sha256(_raw(saved_result)).hexdigest()
+    saved_audit = {'passed': True, 'complete': True, 'result_sha256': result_sha}
+    saved_completion = {'passed': True, 'first_error': None, 'result_sha256': result_sha,
+                        'audit_sha256': sha256(_raw(saved_audit)).hexdigest()}
+    members.update({'run/owner-completion.json': {'passed': True, 'child_exit_code': 0, 'first_error': None,
+            'completion_sha256': sha256(_raw(saved_completion)).hexdigest()},
+        'run/science/completion.json': saved_completion, 'run/science/audit.json': saved_audit,
+        'run/science/result.json': saved_result,
+        'run/science/plan.json': {'imported_p0_fields': ssb[0], 'q_hex': [*ssb[0]['parameters_hex'], ssb[0]['phase_hex']],
+            'phase_hex': ssb[0]['phase_hex'], 'controls_hex': ssb[0]['controls_hex']}})
+    request.update(method=campaign.TRANSLATED_METHOD, origin_mode=campaign.ORIGIN_MODE,
+                   ssb_source=_zip(tmp_path/'ssb-source.zip', members), qualification=_reference(qpath))
+    rows = deepcopy(ssb)
+    for i, row in enumerate(rows):
+        row['profile'] = row['actual_profile'] = FIXED_ORIGIN_PROFILE_IDS[i]
+        row['origin_mode'] = campaign.ORIGIN_MODE
+        arcs = []
+        for j, arc in enumerate(('departure-burn', 'coast', 'arrival-burn')):
+            incoming, outgoing = row['boundary_states_si'][j:j+2]
+            arcs.append({'arc': arc, 'origin_name': f'AriadnaResearchOrigin{j}',
+                'origin_position_m_hex': [v.hex() for v in incoming[:3]],
+                'initial_epoch_tdb_s_hex': row['boundary_epochs_tdb_s'][j].hex(),
+                'initial_local_state_si_hex': [v.hex() for v in [0., 0., 0., *incoming[3:], row['boundary_masses_kg'][j]]],
+                'terminal_local_state_si_hex': [v.hex() for v in [*[outgoing[k]-incoming[k] for k in range(3)], *outgoing[3:], row['boundary_masses_kg'][j+1]]],
+                'terminal_epoch_tdb_s_hex': row['boundary_epochs_tdb_s'][j+1].hex()})
+        row['origin_ledger'] = {'mode': campaign.ORIGIN_MODE, 'origin_rule': 'incoming-canonical-ssb-position-v1',
+                              'global_origin': 'SSB', 'orientation': 'J2000', 'arcs': arcs}
+    factory.write_text("""from copy import deepcopy
+import sys
+qualification_only = True
+ROWS = """+repr(rows)+"""
+CASE = """+repr(case)+"""
+def prepare_precision_trial(inputs, deadline_s, *, numerical_source_sha256, engineering_source_sha256, origin_mode):
+    assert origin_mode == 'arc-start-constant-inertial' and deadline_s == sys.float_info.max
+    assert len(numerical_source_sha256) == 3 and len(engineering_source_sha256) == 1
+    assert next(iter(engineering_source_sha256)).endswith('/_owner_endpoint_run.py')
+    assert not any(name.startswith(('tudatpy','spiceypy','scipy','numpy')) for name in sys.modules)
+    print('artificial prepare', file=sys.stderr, flush=True)
+    if CASE == 'prepare-fail':
+        raise RuntimeError('artificial preparation failure')
+    calls = 0
+    def evaluate(row, deadline):
+        nonlocal calls
+        index = calls
+        calls += 1
+        if CASE in ('eval-fail','interrupt','bad-counter') and index == 1:
+            row.update(control_attempts=1, attempted_arcs='malformed' if CASE == 'bad-counter' else 2, completed_arcs=1)
+            if CASE == 'interrupt':
+                raise KeyboardInterrupt('artificial interruption')
+            raise RuntimeError('original artificial evaluator failure')
+        profile_index = int(row['profile'].rsplit('-t', 1)[1].split('-')[0])
+        row.update(deepcopy(ROWS[profile_index]))
+        if CASE.startswith('partial-') and index == 0:
+            row['partial_tuple_evidence'] = (1.0, {'nested': ('Moon', 'Mars')})
+            attempted = 1 if CASE == 'partial-first' else 2
+            accepted = 0 if attempted == 1 else 1
+            row.update(outcome='aborted', reason='artificial native failure', attempted_arcs=attempted,
+                completed_arcs=accepted, checked_arc_count=accepted, boundary_states_si=[], boundary_masses_kg=[])
+            row['progress'] = {'attempted_arcs': attempted, 'completed_arcs': accepted, 'continuous_safety_verified': False}
+            row['event_coverage']['checked_arc_count'] = accepted
+            row['event_coverage']['complete'] = False
+            for field in ('final_state_si', 'final_mass_kg', 'residual_si', 'scaled_residual'):
+                row.pop(field, None)
+            row['origin_ledger']['arcs'] = row['origin_ledger']['arcs'][:attempted]
+            if CASE != 'partial-terminal':
+                row['origin_ledger']['arcs'][-1]['terminal_local_state_si_hex'] = None
+                row['origin_ledger']['arcs'][-1].pop('terminal_epoch_tdb_s_hex')
+            raise RuntimeError('original artificial partial failure')
+        if CASE == 'p0-mismatch' and index == 0:
+            row['boundary_masses_kg'][-1] += 1e-7
+            row['final_mass_kg'] = row['boundary_masses_kg'][-1]
+        if CASE == 'repeat-mismatch' and index == 1:
+            row['boundary_states_si'][1][0] += 1.
+        if CASE == 'origin' and index == 0:
+            row['origin_ledger']['arcs'][0]['origin_position_m_hex'][0] = 0.0.hex()
+        if CASE == 'frame' and index == 0:
+            row['origin_ledger']['orientation'] = 'ECLIPJ2000'
+        if CASE == 'missing-ledger' and index == 0:
+            row.pop('origin_ledger')
+        if CASE == 'phase' and index == 0:
+            row['phase_hex'] = 1.0.hex()
+        if CASE == 'settings' and index == 0:
+            row['settings']['coast']['relative_tolerance'] = 1e-8
+    def verify(deadline):
+        print('artificial verify', file=sys.stderr, flush=True)
+        if CASE == 'verify-fail':
+            raise RuntimeError('artificial verification failure')
+    return evaluate, verify
+""")
+    request['synthetic_factory'] = _reference(factory)
+    _put(path, request)
+    return path
+
 def cold(tmp_path: Path, *, case: str = 'success', p3: bool = False) -> tuple[subprocess.CompletedProcess[bytes], Path]:
     request = artificial_request(tmp_path, case=case, p3=p3)
     output = tmp_path/'actual-cold-output'
@@ -166,8 +291,8 @@ def cold(tmp_path: Path, *, case: str = 'success', p3: bool = False) -> tuple[su
     return process, output
 
 
-@pytest.mark.parametrize('case,termination,rows', [('success','point-consistency',5), ('floor','qualified-floor',5),
-    ('noncontraction','noncontraction',5), ('p3','point-consistency',7)])
+@pytest.mark.parametrize('case,termination,rows', [('success','point-consistency',6), ('floor','qualified-floor',6),
+    ('noncontraction','noncontraction',6)])
 def test_actual_cold_entry_scientific_stops(tmp_path: Path, case: str, termination: str, rows: int) -> None:
     process, output = cold(tmp_path, case=case, p3=case == 'p3')
     result = json.loads((output/'result.json').read_bytes())
@@ -175,15 +300,24 @@ def test_actual_cold_entry_scientific_stops(tmp_path: Path, case: str, terminati
     audit = json.loads((output/'audit.json').read_bytes())
     assert audit['passed'] and audit['complete'], audit
     assert result['status'] == 'completed' and result['termination'] == termination
+    assert result['method'] == audit['method'] == json.loads((output/'completion.json').read_bytes())['method'] == campaign.TRANSLATED_METHOD
+    assert set(result['repeats_exact']) == set(campaign.profiles.FIXED_ORIGIN_PROFILE_IDS)
+    assert len(result['ssb_comparisons']) == 3 and not result['p0_parity']
     assert result['counters']['evaluations_attempted'] == rows
     assert result['counters']['completed_arcs'] == 3*rows
+    sources = json.loads((output/'input.json').read_bytes())['sources']
+    assert len(sources['unchanged_original_source_sha256']) == 40
+    assert len(sources['qualified_numerical_extensions']) == 3
+    assert len(sources['qualified_engineering_extensions']) == 1
     assert result['point_consistency_established'] is (termination == 'point-consistency')
     assert result['qualification_only'] and result['final_resources_verified'] and result['checkout_unchanged']
     assert all(result[key] is False for key in ('scientific_acceptance','model_adopted','continuous_safety_verified'))
 
 
 @pytest.mark.parametrize('case,count', [('prepare-fail',0),('eval-fail',2),('interrupt',2),('bad-counter',2),
-    ('verify-fail',5),('p0-mismatch',1),('repeat-mismatch',3)])
+    ('verify-fail',6),('p0-mismatch',1),('repeat-mismatch',2),
+    ('partial-first',1),('partial-second',1),('partial-terminal',1),
+    ('origin',1),('frame',1),('missing-ledger',1),('phase',1),('settings',1)])
 def test_actual_cold_failures_preserve_first_tail(tmp_path: Path, case: str, count: int) -> None:
     process, output = cold(tmp_path, case=case)
     result = json.loads((output/'result.json').read_bytes())
@@ -197,6 +331,10 @@ def test_actual_cold_failures_preserve_first_tail(tmp_path: Path, case: str, cou
         assert tail['row']['attempted_arcs'] == 'malformed'
         assert 'original artificial evaluator failure' in result['first_error']
         assert result['counters']['attempted_arcs'] is None
+    if case.startswith('partial-'):
+        partial = json.loads((output/result['rows'][-1]['path']).read_bytes())['payload']['row']
+        assert partial['boundary_states_si'] == partial['boundary_masses_kg'] == []
+        assert partial['partial_tuple_evidence'] == [1.0, {'nested': ['Moon', 'Mars']}]
     assert 'Traceback' in (output/'stderr.log').read_text()
 
 
@@ -264,3 +402,116 @@ def test_actual_cold_bad_qualification_stops_before_factory(tmp_path: Path) -> N
     assert 'artificial prepare' not in (output/'stderr.log').read_text()
     checked = json.loads((output/'audit.json').read_bytes())
     assert checked['passed'] and not checked['complete'], checked
+
+
+def test_old_two_extension_current_trajectory_refuses_before_factory(tmp_path: Path) -> None:
+    request = _legacy_artificial_request(tmp_path)
+    output = tmp_path/'old-refusal'
+    process = subprocess.run([sys.executable, '-I', '-B', '-m', 'space_nav.research_precision_campaign',
+        str(request), '--output', str(output)], capture_output=True, timeout=30)
+    result = json.loads((output/'result.json').read_bytes())
+    assert process.returncode == 2 and result['counters']['evaluations_attempted'] == 0
+    assert 'source' in result['first_error'] or 'changes' in result['first_error']
+    assert 'artificial prepare' not in (output/'stderr.log').read_text()
+
+
+def test_rehashed_translated_ledger_only_repeat_cannot_continue(tmp_path: Path) -> None:
+    import math
+    from space_nav.research_precision_audit import audit
+    process, output = cold(tmp_path)
+    assert process.returncode == 0
+    result = json.loads((output/'result.json').read_bytes())
+    previous = None
+    for index, path in enumerate(sorted((output/'records').iterdir())):
+        record = json.loads(path.read_bytes())
+        if index == 3:
+            record['payload']['row']['origin_ledger']['arcs'][0]['terminal_epoch_tdb_s_hex'] = math.nextafter(.1, math.inf).hex()
+        record['previous_sha256'] = previous
+        if record['kind'] == 'row':
+            record['payload']['attempt']['sha256'] = sha256((output/record['payload']['attempt']['path']).read_bytes()).hexdigest()
+        _put(path, record)
+        previous = sha256(path.read_bytes()).hexdigest()
+        for ref in result['rows']+result['decisions']:
+            if ref['path'] == 'records/'+path.name:
+                ref['sha256'] = previous
+    result['last_record_sha256'] = previous
+    result['repeats_exact'][campaign.profiles.FIXED_ORIGIN_PROFILE_IDS[0]] = False
+    result['point_consistency_established'] = False
+    _put(output/'result.json', result)
+    assert not audit(output)['passed']
+
+
+@pytest.mark.parametrize('field,value', [('method', 'unsupported-method'), ('origin_mode', 'moving-origin')])
+def test_unsupported_method_and_origin_retains_exact_preflight_request(tmp_path: Path, field: str, value: str) -> None:
+    path = artificial_request(tmp_path)
+    request = json.loads(path.read_bytes())
+    request[field] = value
+    _put(path, request)
+    output = tmp_path/'unsupported-output'
+    process = subprocess.run([sys.executable, '-I', '-B', '-m', 'space_nav.research_precision_campaign',
+        str(path), '--output', str(output)], capture_output=True, timeout=30)
+    result = json.loads((output/'result.json').read_bytes())
+    assert process.returncode == 2 and result['counters']['evaluations_attempted'] == 0
+    assert json.loads((output/'request.json').read_bytes()) == request
+    assert 'artificial prepare' not in (output/'stderr.log').read_text()
+    checked = json.loads((output/'audit.json').read_bytes())
+    assert checked['passed'] and not checked['complete']
+
+
+@pytest.mark.parametrize('change', ['missing', 'extra', 'wrong', 'numerical'])
+def test_cold_engineering_qualification_refused_before_factory(tmp_path: Path, change: str) -> None:
+    path = artificial_request(tmp_path)
+    request = json.loads(path.read_bytes())
+    qpath = Path(request['qualification']['path'])
+    qualification = json.loads(qpath.read_bytes())
+    engineering = qualification['engineering_source_sha256']
+    if change == 'missing':
+        qualification.pop('engineering_source_sha256')
+    elif change == 'extra':
+        engineering['not-allowed.py'] = '0'*64
+    elif change == 'wrong':
+        engineering[next(iter(engineering))] = '0'*64
+    else:
+        qualification['numerical_source_sha256'].update(engineering)
+        engineering.clear()
+    _put(qpath, qualification)
+    request['qualification'] = _reference(qpath)
+    _put(path, request)
+    output = tmp_path/'engineering-refusal'
+    process = subprocess.run([sys.executable, '-I', '-B', '-m', 'space_nav.research_precision_campaign',
+        str(path), '--output', str(output)], capture_output=True, timeout=30)
+    result = json.loads((output/'result.json').read_bytes())
+    assert process.returncode == 2 and result['counters']['evaluations_attempted'] == 0
+    assert 'artificial prepare' not in (output/'stderr.log').read_text()
+    checked = json.loads((output/'audit.json').read_bytes())
+    assert checked['passed'] and not checked['complete'], checked
+
+
+@pytest.mark.parametrize('change', ['none', 'extra', 'wrong', 'numerical', 'overlap', 'historical', 'qualification-join'])
+def test_independent_engineering_source_inventory_is_not_self_asserted(tmp_path: Path, change: str) -> None:
+    from space_nav.research_precision_audit import _anchors, _sources
+    path = artificial_request(tmp_path)
+    data, _ = campaign.admit(json.loads(path.read_bytes()))
+    source = data['sources']
+    counts = _sources(source, translated=True)
+    assert counts['unchanged_original_source_sha256'] == 40
+    assert counts['qualified_numerical_extensions'] == 3
+    assert counts['qualified_engineering_extensions'] == 1
+    engineering = source['qualified_engineering_extensions']
+    owner = next(iter(engineering))
+    if change == 'none':
+        source.pop('qualified_engineering_extensions')
+    elif change == 'extra':
+        engineering['not-allowed.py'] = '0'*64
+    elif change in ('wrong', 'qualification-join'):
+        engineering[owner] = '0'*64
+    elif change == 'numerical':
+        engineering.clear()
+        engineering[next(iter(source['qualified_numerical_extensions']))] = '0'*64
+    elif change == 'overlap':
+        source['unchanged_original_source_sha256'].pop(next(iter(source['unchanged_original_source_sha256'])))
+        source['unchanged_original_source_sha256'][owner] = source['original_physical_source_sha256'][owner]
+    else:
+        source['original_physical_source_sha256'][owner] = engineering[owner]
+    with pytest.raises((ValueError, KeyError)):
+        (_anchors(data) if change == 'qualification-join' else _sources(source, translated=True))

@@ -2908,7 +2908,7 @@ The system SHALL test ADR0406's constant-per-arc inertial translation through th
 #### Scenario: Bind translated identity and honest ancestry
 - **WHEN** the new method is admitted
 - **THEN** distinct immutable T0/T1/T2 identities SHALL inherit P0/P1/P2 integrator settings exactly and specify the constant-origin prescription; unsupported or mixed identities SHALL fail before native preparation, and legacy omission/report pairing/source admission SHALL remain strict.
-- **AND** literal original44 ancestry SHALL be preserved as41 unchanged plus trajectory.py/research.py/research_propagation.py numerical extensions, with the separate native-factory extension, exact72-runtime inventory/diffs,15resources/fourConda/sevenSciPy and unchanged physical input pins; old42+2 receipts SHALL NOT be rewritten or mislabelled.
+- **AND** literal original44 ancestry SHALL be preserved as40 unchanged plus trajectory.py/research.py/research_propagation.py numerical extensions and a distinct exact-one _owner_endpoint_run.py engineering extension, with the separate native-factory extension, exact72-runtime inventory/diffs,15resources/fourConda/sevenSciPy and unchanged physical input pins; old42+2 receipts SHALL NOT be rewritten or mislabelled.
 
 #### Scenario: Qualify before consuming retained observations
 - **WHEN** implementation readiness is declared
@@ -2925,3 +2925,8 @@ The system SHALL test ADR0406's constant-per-arc inertial translation through th
 - **WHEN** an existing arc hands its completed state to the next arc
 - **THEN** position, velocity, epoch and mass SHALL be carried from that actual terminal state without an artificial correction or fuel reset; exact handoff reconstruction and whole-route gates SHALL remain checked.
 - **AND** extra coast subdivisions or multiple-shooting node variables SHALL require a prospective numerical design; computational nodes SHALL NOT silently add physical correction maneuvers or erase inherited integration error.
+
+#### Scenario: Preserve process failure and descendant cleanup after a Darwin zombie-group refusal
+- **WHEN** an owned worker group SIGKILL raises PermissionError on Darwin
+- **THEN** cleanup SHALL wait/reap its leader under the existing1s wait and retry SIGKILL on the same group; only ProcessLookupError SHALL be ignored, while a live-leader timeout or repeated permission denial SHALL remain a failure.
+- **AND** translated qualification SHALL pin the exact-one engineering map separately from numerical3, prove disjoint40+3+1 coverage and preserve historical44/42+2 admission and all failed attempts; recovery, denial, timeout, exited-leader descendants and a fresh frozen full qualification SHALL pass before retained observations.

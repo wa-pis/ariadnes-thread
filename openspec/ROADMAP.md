@@ -24,11 +24,13 @@ This proves noncontraction for these recipes, not physical truth or infeasibilit
 
 [ADR0406](../docs/adr/0406-test-constant-inertial-origins-for-precision.md)
 accepts constant inertial per-arc translation through the same shared engine.
-Qualify T0/T1/T2, actual offset/add-back/force/history oracles, honest41+3source
-transition and frozen mandatory checks before six retained observations. Keep
+T0/T1/T2 qualification passed10412portable/462live, actual offset/add-back/force/history
+oracles and2434saved-domain checks with honest40+3+1source transition; [evidence](../docs/adr/experiments/0406-fixed-origin-qualification.json).
+Collect the declared six retained observations after qualified push/fresh admission. Keep
 three arcs/exact handoffs and original science gates. Extra computational coast
 checkpoints may follow if justified; they cannot correct state or reset fuel.
-No implementation readiness yet, new fitting, unchanged SSB replay or P3.
+Software qualification is complete; retained consistency is unmeasured. No new
+fitting, unchanged SSB replay or P3.
 No research quotas, automation PAUSED; M3/task3.9 remain open.
 
 ## Conditional research direction — not an automatic experiment queue

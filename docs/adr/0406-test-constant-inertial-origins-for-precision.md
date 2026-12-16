@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (Europe/Samara)
 Decision status: accepted within unchanged-problem numerical authority
-Implementation / verification: not implemented or qualified; no translated retained observation
+Implementation / verification: implemented and qualified; retained observations pending
 Scope / milestone: M3; exact continuous returned commands and delivered phase
 Measured inputs: initial P0 on `d77acc637575b443b10c2354e1c92467f0ea7f3f`; remaining P1/P2 on `c14833641e73e5ca1c30e398ec9510226121066b`
 Implementation base: `3bbc97f417c68d1a8c8ea4ceaba97dcf0dc86ffa`
@@ -106,12 +106,35 @@ agreement is diagnostic; the nonconvergent old map is not an accuracy reference.
 ## Source ancestry, qualification and execution
 
 Preserve literal historical44-source pins. The new trajectory builder seam means
-**41 unchanged originals plus three numerical extensions**: trajectory.py,
-research.py and research_propagation.py. Treat research_sensitivity_native.py as
-the separate factory extension. Do not relabel this41+3 transition as old42+2.
+**40 unchanged originals plus three numerical extensions and one engineering fix**:
+trajectory.py, research.py and research_propagation.py are the numerical changes;
+_owner_endpoint_run.py is a separately pinned process-cleanup correction. Treat
+research_sensitivity_native.py as the separate factory extension. The initial
+41+3 design was amended after full qualification exposed the cleanup race;
+do not relabel this40+3+1 transition as old42+2 or rewrite old receipts.
 Retain72 runtime identities and extend existing versioned source admission; bind
 prior qualified72 maps and explicit diffs. Original15 resources/four Conda records,
 seven SciPy sources, physical inputs, candidate, forces, phase and gates stay fixed.
+
+The first required full attempt was stopped after an unrelated historical
+stream-cap test failed (5480passed/1failed/14skipped/462deselected; live not
+started). An unmodified focused run reproduced it. An isolated live-child trace
+succeeded, while a deterministic Darwin zombie-group probe returned EPERM before
+reaping and ESRCH after reaping. Preserve all attempts. Apple XNU
+[killpg1](https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-12377.121.6/bsd/kern/kern_sig.c)
+filters zombies from process-group delivery. Prospectively correct only Darwin
+own-group EPERM: wait for/reap the leader under the existing1s cleanup wait,
+then retry the same group SIGKILL. Ignore only ESRCH; a live-leader timeout or
+continued permission denial remains a failure. Never skip descendants merely
+because the leader exited. Qualify deterministic recovery/denial/timeout cases
+and existing descendant-cleanup tests before a fresh frozen full attempt.
+
+The translated profile alone requires an explicit exact-one
+`engineering_source_sha256` map for this file, distinct from the numerical3.
+The consumer and independent checker must prove40+3+1 disjoint coverage,
+old69 changed5/prior72 changed8 identities and current bytes. Historical SSB
+admission remains44/42+2 and refuses this current checkout. No numerical or
+physical formula, tolerance, input, or scientific gate changes.
 
 Before retained propagation, authenticate the actual saved q/control/phase,
 settings/epochs/states/masses, offset/add-back words and source transition without
@@ -184,3 +207,35 @@ and [Tudat's propagation setup](https://docs.tudat.space/en/stable/user-guide/st
 They support the distinction; installed pinned native source/API reviews govern
 this implementation. Pinned-source review and exact design/qualification evidence
 will be retained with the implementation result, without replacing earlier files.
+
+## Implementation qualification (2026-12-16)
+
+[Qualification](experiments/0406-fixed-origin-qualification.json) and
+[exact evidence](experiments/0406-fixed-origin-qualification-evidence.zip) bind
+all72 runtime sources, separate numerical3/engineering1 pins, original40
+unchanged sources, old69diff5/prior72diff8,15resources/fourConda/sevenSciPy.
+The full02 snapshot on78806a0 plus recorded working-tree source bytes remained
+unchanged across2290 files:10412portable PASS/42existing historical skips and
+462live PASS, ownerexit0/3797.348198s/nullerror. Global Ruff, diff and strict
+OpenSpec validation passed. No retained translated observation was collected.
+
+Focused evidence includes179core portable/43native cases (42new artificial
+native arcs plus6legacy control arcs),83admission pure/43cold cases,199owner
+tests and2434independent saved-domain checks with zero science imports/calls.
+State-dependent global callbacks, force parity, exact origin/add-back, native
+time/mass, tuple preservation, partial counters, first errors and strict legacy
+refusals are covered. The original full01/cap failure, successful trace, two
+zombie-probe attempts and initial Ruff cache-permission error remain retained.
+Its exact failing fixture and full generated-file manifest are in the canonical
+archive; unrelated passing generated fixtures are preserved in a separately
+byte-verified local capsule before removing their duplicate temporary tree.
+
+A duplicate secondary archive-reader proposal was not executed: independent
+review caught phase-offset/phase and manifest-shape assumptions before use.
+Keep the already-qualified maintained independent auditor and a small separate
+saved-row arithmetic/state/ledger review for the actual result. This does not
+change any scientific gate or replace a consumed observation.
+
+Only T0/T1/T2 numerical recipes are ready for their declared once-only campaign.
+No convergence, derivative adequacy, target closure, physical accuracy, model
+adoption or continuous safety is asserted by software qualification.

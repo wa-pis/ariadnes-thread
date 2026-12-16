@@ -20,7 +20,9 @@ from .models import (
     TrajectoryBoundaryDifference,
     TrajectoryBoundaryState,
 )
-from .research_precision_profiles import EXPLICIT_PROFILE_IDS, ExplicitProfileId
+from .research_precision_profiles import (
+    EXPLICIT_PROFILE_IDS, FIXED_ORIGIN_PROFILE_IDS, IntegrationProfileId, OriginMode,
+)
 from .trajectory import _RefinementBudget, _direction_tnw_from_angles
 
 
@@ -39,6 +41,16 @@ def _canonical_object(name: str, value: str) -> str:
     if not isinstance(parsed, dict) or not parsed:
         raise ValueError(f"{name} must contain a nonempty object")
     return json.dumps(parsed, sort_keys=True, allow_nan=False)
+
+
+def _origin_words(value: object, size: int) -> tuple[float, ...]:
+    """Decode finite canonical binary64 diagnostic words without changing them."""
+    if type(value) is not list or len(value) != size or any(type(v) is not str for v in value):
+        raise ValueError("origin ledger requires canonical binary64 words")
+    numbers = tuple(float.fromhex(v) for v in value)
+    if any(not math.isfinite(number) or number.hex() != word for number, word in zip(numbers, value)):
+        raise ValueError("origin ledger requires finite canonical binary64 words")
+    return numbers
 
 
 @dataclass(frozen=True, slots=True)
@@ -71,13 +83,15 @@ class ResearchRun:
     Metadata strings are immutable finite JSON objects, not live mappings.
     """
 
-    profile: Literal["nominal", "tighter"] | ExplicitProfileId
+    profile: Literal["nominal", "tighter"] | IntegrationProfileId
     outcome: Literal["completed", "aborted", "unavailable"]
     reason: str | None
     progress: ResearchProgress
     checked_state_count: int
     check_coverage: str
     integrator_settings_json: str | None = None
+    origin_mode: OriginMode = "ssb"
+    origin_ledger_json: str | None = None
     boundaries: tuple[TrajectoryBoundaryState, ...] = ()
     boundary_masses_kg: tuple[float, ...] = ()
     burns: tuple[FiniteBurnRecord, ...] = ()
@@ -86,13 +100,22 @@ class ResearchRun:
 
     def __post_init__(self) -> None:
         if not isinstance(self.profile, str) or self.profile not in (
-            "nominal", "tighter", *EXPLICIT_PROFILE_IDS,
+            "nominal", "tighter", *EXPLICIT_PROFILE_IDS, *FIXED_ORIGIN_PROFILE_IDS,
         ):
             raise ValueError("profile must be nominal, tighter or registered precision")
         if self.outcome not in ("completed", "aborted", "unavailable"):
             raise ValueError("outcome must be completed, aborted or unavailable")
         if not isinstance(self.progress, ResearchProgress):
             raise ValueError("progress must be ResearchProgress")
+        translated = self.profile in FIXED_ORIGIN_PROFILE_IDS
+        if self.origin_mode != ("arc-start-constant-inertial" if translated else "ssb"):
+            raise ValueError("origin mode must match the complete profile identity")
+        if translated:
+            object.__setattr__(self, "origin_ledger_json", _canonical_object(
+                "origin_ledger_json", self.origin_ledger_json,
+            ))
+        elif self.origin_ledger_json is not None:
+            raise ValueError("SSB profiles cannot contain a translated origin ledger")
         attempted, completed = (
             self.progress.attempted_arcs,
             self.progress.completed_arcs,
@@ -128,6 +151,35 @@ class ResearchRun:
                 raise ValueError(f"{name} must be a tuple of {item_type.__name__}")
         if not isinstance(self.boundary_masses_kg, tuple):
             raise ValueError("boundary_masses_kg must be a tuple")
+        ledger = None
+        if translated:
+            ledger = json.loads(self.origin_ledger_json)
+            if (set(ledger) != {"mode", "origin_rule", "global_origin", "orientation", "arcs"}
+                    or ledger["mode"] != self.origin_mode
+                    or ledger["origin_rule"] != "incoming-canonical-ssb-position-v1"
+                    or ledger["global_origin"] != "SSB" or ledger["orientation"] != "J2000"
+                    or type(ledger["arcs"]) is not list or len(ledger["arcs"]) != attempted):
+                raise ValueError("origin ledger must describe the actual attempted arcs")
+            for index, item in enumerate(ledger["arcs"]):
+                required = {"arc", "origin_name", "origin_position_m_hex", "initial_epoch_tdb_s_hex",
+                            "initial_local_state_si_hex", "terminal_local_state_si_hex"}
+                if type(item) is not dict:
+                    raise ValueError("origin ledger arc must be an object")
+                terminal = item.get("terminal_local_state_si_hex")
+                if (set(item) != required | ({"terminal_epoch_tdb_s_hex"} if terminal is not None else set())
+                        or item["arc"] != ("departure-burn", "coast", "arrival-burn")[index]
+                        or item["origin_name"] != f"AriadnaResearchOrigin{index}"):
+                    raise ValueError("origin ledger arc identity or terminal metadata differs")
+                _origin_words(item["origin_position_m_hex"], 3)
+                initial = _origin_words(item["initial_local_state_si_hex"], 7)
+                _origin_words([item["initial_epoch_tdb_s_hex"]], 1)
+                if any(value.hex() != "0x0.0p+0" for value in initial[:3]):
+                    raise ValueError("translated initial position must be exact positive zero")
+                if terminal is not None:
+                    _origin_words(terminal, 7)
+                    _origin_words([item["terminal_epoch_tdb_s_hex"]], 1)
+                elif index < completed:
+                    raise ValueError("completed arc requires terminal origin metadata")
         if self.outcome != "completed":
             _nonempty_text("reason", self.reason)
             if (
@@ -165,6 +217,21 @@ class ResearchRun:
                 raise ValueError("boundary mass must be positive")
         if tuple(b.burn_id for b in self.burns) != ("departure", "arrival"):
             raise ValueError("two burns required in departure/arrival order")
+        if ledger is not None:
+            for index, item in enumerate(ledger["arcs"]):
+                offset = _origin_words(item["origin_position_m_hex"], 3)
+                terminal = _origin_words(item["terminal_local_state_si_hex"], 7)
+                incoming, outgoing = self.boundaries[index:index+2]
+                initial_words = [v.hex() for v in (*incoming.velocity_m_s, self.boundary_masses_kg[index])]
+                restored = (*tuple(a+b for a, b in zip(terminal[:3], offset)), *terminal[3:])
+                outgoing_words = [v.hex() for v in (*outgoing.position_m, *outgoing.velocity_m_s,
+                                                   self.boundary_masses_kg[index+1])]
+                if (item["origin_position_m_hex"] != [v.hex() for v in incoming.position_m]
+                        or item["initial_local_state_si_hex"] != ["0x0.0p+0"]*3+initial_words
+                        or item["initial_epoch_tdb_s_hex"] != incoming.epoch_tdb_s.hex()
+                        or [v.hex() for v in restored] != outgoing_words
+                        or abs(float.fromhex(item["terminal_epoch_tdb_s_hex"])-outgoing.epoch_tdb_s) > 1e-6):
+                    raise ValueError("origin ledger must reconstruct canonical SSB handoffs")
         departure, arrival = self.burns
         if epochs != (
             departure.start_epoch_tdb_s,
@@ -429,6 +496,9 @@ class ResearchReport:
         for run in (self.nominal, self.tighter):
             item = data[run.profile]
             settings = item.pop("integrator_settings_json")
+            # Legacy public report shape remains byte-for-byte compatible.
+            item.pop("origin_mode")
+            item.pop("origin_ledger_json")
             item["integrator_settings"] = (
                 None if settings is None else json.loads(settings)
             )

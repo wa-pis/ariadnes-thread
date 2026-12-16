@@ -1697,8 +1697,9 @@ def _build_coupled_arc_settings(
     termination: Any,
     *,
     thrust_enabled: bool,
+    integration_origin_name: str = "SSB",
 ) -> Any:
-    """Couple SI/SSB/J2000 translation and mass without resetting handoff mass.
+    """Couple SI/J2000 translation and mass without resetting handoff mass.
 
     The caller supplies matching engine/force and safety-termination settings.
     This constructs settings only; it neither runs nor certifies a safe arc.
@@ -1709,6 +1710,9 @@ def _build_coupled_arc_settings(
         epoch_tdb_s = _finite_float("initial_epoch_tdb_s", initial_epoch_tdb_s)
         if not isinstance(thrust_enabled, bool):
             raise ValueError("thrust_enabled must be boolean")
+        if (not isinstance(integration_origin_name, str) or not integration_origin_name.strip()
+                or integration_origin_name == SPACECRAFT_BODY_NAME):
+            raise ValueError("integration_origin_name must name an inertial origin")
         propagation_setup = _import_tudat_propagation_setup()
     except (TypeError, ValueError, RuntimeError) as exc:
         _raise_refinement_error(candidate_id, "arc-construction", str(exc), exc)
@@ -1730,7 +1734,7 @@ def _build_coupled_arc_settings(
             bodies, {SPACECRAFT_BODY_NAME: [mass_rate]}, accelerations,
         )
         translation = propagation_setup.propagator.translational(
-            ["SSB"], accelerations, [SPACECRAFT_BODY_NAME], state,
+            [integration_origin_name], accelerations, [SPACECRAFT_BODY_NAME], state,
             epoch_tdb_s, integrator, termination,
         )
         mass = propagation_setup.propagator.mass(
@@ -1824,7 +1828,7 @@ def _read_completed_arc_state(
     simulator: Any,
     expected_epoch_tdb_s: object,
 ) -> tuple[Cartesian6, float]:
-    """Read completed SI/SSB/J2000 translation and mass, never a partial result.
+    """Read completed SI/J2000 propagation-frame state and mass, never partial data.
 
     Call only after classifying safety termination; impact/dry-mass trials must
     be rejected before this completion check. Discard simulator history on error.

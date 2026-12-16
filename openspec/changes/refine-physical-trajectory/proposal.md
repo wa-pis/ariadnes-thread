@@ -6,8 +6,9 @@ fixed-point noncontraction. Keep the three existing arcs, exact state/time/mass
 handoffs, SSB force assembly/global outputs and original physics/gates. Distinct
 T identities inherit P0/P1/P2 integrator settings; record actual constant origins
 and restore every saved SSB state before guards. Source ancestry becomes honest
-41+3, with old pins unchanged. Qualify artificial/native/cold/static and frozen
-required full checks before six retained observations; no readiness claim yet.
+40+3+1 (three numerical and one separate Darwin cleanup fix), with old pins unchanged. Artificial/native/cold/static and frozen
+required full qualification passed10412portable/462live; see [qualification](../../../docs/adr/experiments/0406-fixed-origin-qualification.json).
+Six retained observations remain pending; no numerical consistency claim yet.
 Checkpoints are computational boundaries, not free physical corrections. If
 needed, design coast subdivision after this isolated test; no new optimizer,
 P3, unchanged SSB replay, vehicle/goal change or resource quota. M3 remains open.

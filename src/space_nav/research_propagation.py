@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 import json
 import math
+from typing import Any
 
 from . import ephemeris, trajectory as physical
 from .errors import EphemerisError, TrajectoryRefinementError
@@ -21,7 +22,7 @@ from .research import (
     _ResearchBudget,
     _canonical_object,
 )
-from .research_precision_profiles import ExplicitIntegrationProfile
+from .research_precision_profiles import ExplicitIntegrationProfile, OriginMode
 
 
 _ARCS = ("departure-burn", "coast", "arrival-burn")
@@ -173,6 +174,7 @@ def _compose_research_run(
     tighter: bool,
     register_control: bool,
     explicit_profile: ExplicitIntegrationProfile | None = None,
+    origin_mode: OriginMode = "ssb",
 ) -> ResearchRun:
     """Shared three-arc engine; caller enforces study ordering and budget policy."""
     if not isinstance(tighter, bool) or not isinstance(register_control, bool):
@@ -181,6 +183,9 @@ def _compose_research_run(
         type(explicit_profile) is not ExplicitIntegrationProfile or tighter
     ):
         raise ValueError("registered explicit profile requires tighter=False")
+    if (origin_mode not in ("ssb", "arc-start-constant-inertial")
+            or origin_mode != (explicit_profile.origin_mode if explicit_profile is not None else "ssb")):
+        raise ValueError("origin mode must match the complete profile identity")
     expected = budget.native_arc_propagations
     profile = explicit_profile.profile_id if explicit_profile is not None else (
         "tighter" if tighter else "nominal"
@@ -192,6 +197,10 @@ def _compose_research_run(
         for arc in _ARCS
     }
     settings_json = json.dumps(settings)
+    ledger: dict[str, Any] = {
+        "mode": origin_mode, "origin_rule": "incoming-canonical-ssb-position-v1",
+        "global_origin": "SSB", "orientation": "J2000", "arcs": [],
+    }
     checked = 0
     arc = "preflight"
     epoch = initial_state.epoch_tdb_s
@@ -311,20 +320,38 @@ def _compose_research_run(
             ) if explicit_profile is None else physical._build_integrator_from_profile(
                 budget.candidate_id, arc, json.loads(settings_json)[arc]
             )
+            origin = state[:3] if origin_mode != "ssb" else None
+            local_state = state if origin is None else (0.0, 0.0, 0.0, *state[3:])
+            origin_name = "SSB" if origin is None else _install_constant_arc_origin(
+                budget.candidate_id, environment.bodies, index, origin,
+            )
+            origin_entry = None if origin is None else {
+                "arc": arc, "origin_name": origin_name,
+                "origin_position_m_hex": [v.hex() for v in origin],
+                "initial_epoch_tdb_s_hex": epoch.hex(),
+                "initial_local_state_si_hex": [v.hex() for v in (*local_state, mass)],
+                "terminal_local_state_si_hex": None,
+            }
             coupled = physical._build_coupled_arc_settings(
                 budget.candidate_id,
                 environment.bodies,
                 accelerations,
-                state,
+                local_state,
                 mass,
                 epoch,
                 integrator,
                 termination,
                 thrust_enabled=burn_id is not None,
+                **({"integration_origin_name": origin_name} if origin is not None else {}),
             )
-            simulator = physical._run_native_arc(
-                budget, environment.bodies, coupled, first_in_evaluation=index == 0
-            )
+            prior_attempts = budget.native_arc_propagations
+            try:
+                simulator = physical._run_native_arc(
+                    budget, environment.bodies, coupled, first_in_evaluation=index == 0
+                )
+            finally:
+                if origin_entry is not None and budget.native_arc_propagations > prior_attempts:
+                    ledger["arcs"].append(origin_entry)
             try:
                 succeeded = simulator.integration_completed_successfully
             except Exception as exc:
@@ -356,7 +383,7 @@ def _compose_research_run(
                     physical._raise_refinement_error(
                         budget.candidate_id, "research-history", str(exc), exc
                     )
-                check_state(at, values[:6], values[6])
+                check_state(at, _restore_ssb(values[:6], origin), values[6])
                 if burn_id is None and values[6] != mass:
                     raise ValueError("coast mass changed in saved history")
             if not samples or samples[0][0] != epoch:
@@ -364,7 +391,14 @@ def _compose_research_run(
             first = samples[0][1]
             flatten = getattr(first, "reshape", None)
             first = tuple(flatten(-1) if callable(flatten) else first)
-            if first != (*state, mass):
+            initial_matches = first == (*local_state, mass)
+            if origin is not None:
+                initial_matches = (
+                    [float(v).hex() for v in first] == [v.hex() for v in (*local_state, mass)]
+                    and [float(v).hex() for v in (*_restore_ssb(first[:6], origin), first[6])]
+                    == [v.hex() for v in (*state, mass)]
+                )
+            if not initial_matches:
                 raise ValueError(
                     "native initial state/mass differs from supplied handoff"
                 )
@@ -374,6 +408,10 @@ def _compose_research_run(
                 simulator,
                 end,
             )
+            if origin_entry is not None:
+                origin_entry["terminal_local_state_si_hex"] = [v.hex() for v in (*next_state, next_mass)]
+                origin_entry["terminal_epoch_tdb_s_hex"] = float(samples[-1][0]).hex()
+            next_state = _restore_ssb(next_state, origin)
             if burn_id is None:
                 if next_mass != mass:
                     raise ValueError("coast mass changed")
@@ -424,6 +462,8 @@ def _compose_research_run(
             checked_state_count=checked,
             check_coverage=_COVERAGE,
             integrator_settings_json=settings_json,
+            origin_mode=origin_mode,
+            origin_ledger_json=json.dumps(ledger) if origin_mode != "ssb" else None,
             boundaries=tuple(states),
             boundary_masses_kg=tuple(masses),
             burns=tuple(burns),
@@ -443,4 +483,33 @@ def _compose_research_run(
             checked_state_count=checked,
             check_coverage=_COVERAGE,
             integrator_settings_json=settings_json,
+            origin_mode=origin_mode,
+            origin_ledger_json=json.dumps(ledger) if origin_mode != "ssb" else None,
         )
+
+
+def _restore_ssb(state: object, origin: tuple[float, ...] | None) -> physical.Cartesian6:
+    """Add the constant origin to position only, once at a history/output boundary."""
+    values = physical._finite_cartesian_values(state, "propagation-frame state")
+    if origin is None:
+        return values
+    return (values[0]+origin[0], values[1]+origin[1], values[2]+origin[2], *values[3:])
+
+
+def _install_constant_arc_origin(
+    candidate_id: object, bodies: Any, index: int, origin: tuple[float, ...],
+) -> str:
+    """Install an empty constant SSB/J2000 origin; never a source of force."""
+    name = f"AriadnaResearchOrigin{index}"
+    try:
+        import numpy as np
+        from tudatpy.dynamics import environment
+
+        bodies.create_empty_body(name, process_body=True)
+        bodies.get(name).ephemeris = environment.ConstantEphemeris(
+            np.asarray([*origin, 0.0, 0.0, 0.0]),
+            reference_frame_origin="SSB", reference_frame_orientation="J2000",
+        )
+    except Exception as exc:
+        physical._raise_refinement_error(candidate_id, "research-origin", str(exc), exc)
+    return name

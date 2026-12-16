@@ -14,6 +14,9 @@ from pathlib import Path
 from typing import Any
 
 _IDS = tuple(f"precision-rkdp87-r{i}-v1" for i in range(4))
+_TIDS = tuple(f"precision-fixed-origin-rkdp87-t{i}-v1" for i in range(3))
+_TMETHOD = "fixed-command-constant-inertial-origin-precision-v1"
+_MODE = "arc-start-constant-inertial"
 _ARCS = ("departure-burn", "coast", "arrival-burn")
 _GATES = (Fraction(10)**2, Fraction(0.0001)**2, Fraction(1e-6)**2)
 _LABELS = ("departure-ignition", "departure-cutoff", "arrival-ignition", "arrival-cutoff")
@@ -193,6 +196,7 @@ def _archived(members: dict[str, bytes], prefix: str, ref: dict[str, Any]) -> di
 
 def _anchors(data: dict[str, Any]) -> None:
     request, sources = data["request"], data["sources"]
+    translated = request.get("method") == _TMETHOD
     retained = request["data_profile"] == "retained"
     _require(retained or request["data_profile"] == "synthetic-qualification", "explicit data profile")
     if retained:
@@ -228,10 +232,19 @@ def _anchors(data: dict[str, Any]) -> None:
              and qualification["ancestral_runtime_source_sha256"] == sources["original_runtime_source_sha256"]
              and qualification["numerical_source_sha256"] == sources["qualified_numerical_extensions"],
              "independent qualification/source joins")
+    if translated:
+        _require(qualification["engineering_source_sha256"] == sources["qualified_engineering_extensions"],
+                 "independent qualification/engineering source join")
+    else:
+        _require("engineering_source_sha256" not in qualification, "engineering extension is translated-only")
     _require(set(qualification["new_runtime_modules"]) == {
         "research_precision_profiles.py", "research_precision_campaign.py", "research_precision_audit.py"},
         "qualified new runtime inventory")
-    ids = list(_IDS if qualification["p3_qualified"] else _IDS[:3])
+    ids = list(_TIDS if translated else _IDS if qualification["p3_qualified"] else _IDS[:3])
+    _require(qualification.get("method", "fixed-command-explicit-integration-precision-v1") == request.get("method", "fixed-command-explicit-integration-precision-v1")
+             and qualification.get("origin_mode", "ssb") == request.get("origin_mode", "ssb"), "qualified method/origin identity")
+    if translated:
+        _translated_anchors(data, qualification)
     _require(type(qualification["p3_qualified"]) is bool and qualification["qualified_profile_ids"] == ids
              and qualification["native_qualification"] == {
                  "qualified_profile_ids": ids, "p3_qualified": qualification["p3_qualified"]}, "native qualification floor")
@@ -271,10 +284,106 @@ def _anchors(data: dict[str, Any]) -> None:
                  and row["phase_hex"] == selected["observation"]["phase_hex"], "archived paired same delivered point")
 
 
-def _sources(value: dict[str, Any]) -> dict[str, int]:
+
+def _translated_anchors(data: dict[str, Any], qualification: dict[str, Any]) -> None:
+    request = data['request']
+    _require(request['origin_mode'] == _MODE and qualification['p3_qualified'] is False, 'translated prescription without P3')
+    prior_ref = qualification['prior_qualification']
+    if request['data_profile'] == 'retained':
+        _require(prior_ref['sha256'] == 'd4ed8c06bffa1aa11fbe86bac3885b5aeeddb774a9a8839db7218f29476efcc4'
+            and request['ssb_source']['sha256'] == '7402727780d0418cca58881a3927a5f394f8b336d32170fce4223a33e25e8a4b', 'published prior72 and completed SSB anchors')
+    prior = _read(_external(prior_ref))
+    old = qualification['prior_qualified_runtime_source_sha256']
+    current = qualification['runtime_source_sha256']
+    _require(prior['runtime_source_sha256'] == old and len(old) == 72 and set(old) == set(current)
+        and prior['status'] == 'qualified-for-retained-calculation'
+        and prior['ancestral_runtime_source_sha256'] == qualification['ancestral_runtime_source_sha256']
+        and prior['qualified_scipy_source_sha256'] == qualification['qualified_scipy_source_sha256'], 'literal prior qualified72 source/ancestry identity')
+    allowed = {'trajectory.py', 'research.py', 'research_propagation.py', 'research_sensitivity_native.py', '_owner_endpoint_run.py',
+               'research_precision_profiles.py', 'research_precision_campaign.py', 'research_precision_audit.py'}
+    _require(all(old[name] == digest or Path(name).name in allowed for name, digest in current.items()), 'only eight declared qualified runtime changes')
+    members = _capsule(request['ssb_source'])
+    owner, result, audit, completion, plan = [_json_bytes(members[name]) for name in (
+        'run/owner-completion.json', 'run/science/result.json', 'run/science/audit.json', 'run/science/completion.json', 'run/science/plan.json')]
+    _require(owner['passed'] is True and owner['child_exit_code'] == 0 and owner['first_error'] is None
+        and owner['completion_sha256'] == sha256(members['run/science/completion.json']).hexdigest()
+        and completion['passed'] is True and completion['first_error'] is None
+        and completion['result_sha256'] == audit['result_sha256'] == sha256(members['run/science/result.json']).hexdigest()
+        and completion['audit_sha256'] == sha256(members['run/science/audit.json']).hexdigest()
+        and result['status'] == 'completed' and result['first_error'] is None
+        and audit['passed'] is True and audit['complete'] is True, 'completed authenticated SSB source')
+    selected = data['selected']
+    _require(plan['q_hex'] == selected['observation']['q_hex'] and plan['phase_hex'] == selected['observation']['phase_hex']
+        and plan['controls_hex'] == selected['row']['controls_hex'], 'same delivered SSB comparison point')
+    rows = [_archived(members, 'run/science/', item)['payload']['row'] for item in result['rows']]
+    _require(len(rows) == 4, 'four archived higher SSB observations')
+    values = [plan['imported_p0_fields'], rows[0], rows[2]]
+    for i, row in enumerate(values):
+        _require(_same(row['settings'], _settings(i)) and row['controls_hex'] == selected['row']['controls_hex']
+            and row['parameters_hex'] == selected['row']['parameters_hex'] and row['phase_hex'] == selected['observation']['phase_hex'], 'literal SSB integrator/physical point')
+    _require(all(_same(values[0][key], data['saved_p0'][key]) for key in ('boundary_states_si', 'boundary_masses_kg', 'final_state_si', 'final_mass_kg', 'settings')),
+        'saved SSB P0 archive parity')
+    for first, second in ((rows[0], rows[1]), (rows[2], rows[3])):
+        _require(all(_same(first[key], second[key]) for key in ('boundary_states_si', 'boundary_masses_kg', 'boundary_epochs_tdb_s', 'boundary_labels', 'settings')), 'saved exact SSB repeats')
+    _require(_same(data['ssb_profiles'], dict(zip(_TIDS, values))), 'literal archived SSB diagnostic operands')
+
+
+def _origin_ledger(row: dict[str, Any], inputs: dict[str, Any], *, complete: bool) -> None:
+    ledger = row['origin_ledger']
+    _require(row['origin_mode'] == _MODE and set(ledger) == {'mode', 'origin_rule', 'global_origin', 'orientation', 'arcs'}
+        and ledger['mode'] == _MODE and ledger['origin_rule'] == 'incoming-canonical-ssb-position-v1'
+        and ledger['global_origin'] == 'SSB' and ledger['orientation'] == 'J2000', 'actual constant inertial ledger identity')
+    arcs = ledger['arcs']
+    attempted = row.get('attempted_arcs')
+    _require(type(arcs) is list and len(arcs) <= 3 and (not complete or len(arcs) == 3)
+        and (type(attempted) is not int or len(arcs) == attempted), 'only actually attempted arc origin entries')
+    states, masses = row.get('boundary_states_si', []), row.get('boundary_masses_kg', [])
+    controls = _decode(row['controls_hex'], 6)
+    candidate = inputs['context']['candidate']
+    epochs = [candidate['departure_epoch_tdb_s'], candidate['departure_epoch_tdb_s']+controls[2],
+              candidate['arrival_epoch_tdb_s']-controls[5], candidate['arrival_epoch_tdb_s']]
+    initial = inputs['context']['initial_state']
+    incoming = [*initial['position_m'], *initial['velocity_m_s']]
+    incoming_mass = inputs['initial_mass_kg']
+    terminals = 0
+    for i, arc in enumerate(arcs):
+        base_keys = {'arc', 'origin_name', 'origin_position_m_hex', 'initial_epoch_tdb_s_hex', 'initial_local_state_si_hex', 'terminal_local_state_si_hex'}
+        terminal = arc['terminal_local_state_si_hex']
+        _require(set(arc) == base_keys | ({'terminal_epoch_tdb_s_hex'} if terminal is not None else set())
+            and arc['arc'] == _ARCS[i] and arc['origin_name'] == f'AriadnaResearchOrigin{i}', 'deterministic auxiliary origin and partial terminal schema')
+        _require(arc['origin_name'] not in json.dumps(inputs['context']['environment']), 'auxiliary body absent from physical force/resource inventory')
+        offset = _decode(arc['origin_position_m_hex'], 3)
+        local = _decode(arc['initial_local_state_si_hex'], 7)
+        _require(_same(offset, incoming[:3]) and _same(local, [0., 0., 0., *incoming[3:], incoming_mass])
+            and _decode([arc['initial_epoch_tdb_s_hex']], 1)[0].hex() == float(epochs[i]).hex(), 'exact incoming canonical offset/local state/epoch')
+        if complete:
+            _require(i < len(states) and i < len(masses) and _same(incoming, states[i]) and _same(incoming_mass, masses[i]), 'accepted incoming boundary matches origin ledger')
+        if terminal is not None:
+            terminals += 1
+            end = _decode(terminal, 7)
+            actual_epoch = _decode([arc['terminal_epoch_tdb_s_hex']], 1)[0]
+            _require(abs(actual_epoch-epochs[i+1]) <= 1e-6, 'actual native terminal epoch label')
+            incoming = [end[j]+offset[j] for j in range(3)]+end[3:6]
+            incoming_mass = end[6]
+            if complete:
+                _require(i+1 < len(states) and _same(incoming, states[i+1]) and _same(incoming_mass, masses[i+1]), 'exact position-only SSB addback')
+        else:
+            _require(not complete and i == len(arcs)-1, 'only final failed attempt lacks completed terminal')
+    accepted = row.get('completed_arcs')
+    if type(accepted) is int:
+        _require(terminals == accepted if complete else accepted <= terminals <= min(accepted+1, len(arcs)),
+            'native endpoints distinct from conservatively accepted completed arcs')
+
+
+
+def _sources(value: dict[str, Any], *, translated: bool = False) -> dict[str, int]:
     counts = {"original_runtime_source_sha256": 69, "original_physical_source_sha256": 44,
-              "unchanged_original_source_sha256": 42, "qualified_numerical_extensions": 2,
+              "unchanged_original_source_sha256": 40 if translated else 42, "qualified_numerical_extensions": 3 if translated else 2,
               "current_scipy_source_sha256": 7, "resource_sha256": 15, "conda_record_sha256": 4}
+    if translated:
+        counts["qualified_engineering_extensions"] = 1
+    else:
+        _require("qualified_engineering_extensions" not in value, "engineering extension is translated-only")
     for name, count in counts.items():
         _require(type(value[name]) is dict and len(value[name]) == count, "source inventory "+name)
     original = value["original_runtime_source_sha256"]
@@ -283,17 +392,24 @@ def _sources(value: dict[str, Any]) -> dict[str, int]:
     _require(new == {"research_precision_profiles.py", "research_precision_campaign.py", "research_precision_audit.py"}
              and len(current) == 72 and set(original) <= set(current), "qualified runtime extension allowlist")
     changed = {Path(path).name for path in original if original[path] != current[path]}
-    _require(changed <= {"research.py", "research_propagation.py", "research_sensitivity_native.py"},
+    _require(changed <= {"research.py", "research_propagation.py", "research_sensitivity_native.py"} | ({"trajectory.py", "_owner_endpoint_run.py"} if translated else set()),
              "original runtime source transition")
     old_physical = value["original_physical_source_sha256"]
     unchanged = value["unchanged_original_source_sha256"]
     extensions = value["qualified_numerical_extensions"]
-    _require({Path(p).name for p in extensions} == {"research.py", "research_propagation.py"},
-             "two qualified numerical extensions")
-    _require(set(unchanged) == set(old_physical)-set(extensions), "42 plus two physical ancestry")
+    _require({Path(p).name for p in extensions} == {"research.py", "research_propagation.py"} | ({"trajectory.py"} if translated else set()),
+             "exact qualified numerical extensions")
+    engineering = value["qualified_engineering_extensions"] if translated else {}
+    _require(not translated or {Path(p).name for p in engineering} == {"_owner_endpoint_run.py"},
+             "exact qualified engineering extension")
+    _require(not set(extensions) & set(engineering)
+             and set(extensions) | set(engineering) <= set(old_physical)
+             and set(unchanged) == set(old_physical)-set(extensions)-set(engineering),
+             "disjoint literal original44 ancestry")
     _require(all(unchanged[p] == old_physical[p] == current[p] for p in unchanged),
-             "42 original physical bytes unchanged")
-    _require(all(current[p] == h for p, h in extensions.items()), "qualified extension current identity")
+             "original physical bytes unchanged")
+    _require(all(current[p] == h for mapping in (extensions, engineering) for p, h in mapping.items()),
+             "qualified extension current identity")
     _require(all(original.get(p) == h for p, h in old_physical.items()), "literal historical44 ancestry")
     for name in ("current_runtime_source_sha256", "current_scipy_source_sha256", "resource_sha256", "conda_record_sha256"):
         for path, digest in value[name].items():
@@ -305,7 +421,11 @@ def _row(row: dict[str, Any], point: dict[str, Any], index: int,
          inputs: dict[str, Any], plan: dict[str, Any]) -> None:
     for key, value in point.items():
         _require(_same(row.get(key), value), "frozen native point "+key)
-    _require(row["profile"] == row["actual_profile"] == _IDS[index], "actual explicit profile")
+    translated = plan.get("origin_mode") == _MODE
+    ids = _TIDS if translated else _IDS
+    _require(row["profile"] == row["actual_profile"] == ids[index], "actual explicit profile")
+    if translated:
+        _origin_ledger(row, inputs, complete=True)
     _require(row["outcome"] == "completed" and not row.get("error") and not row.get("reason"),
              "complete native row")
     for key, expected in (("control_attempts", 1), ("attempted_arcs", 3), ("completed_arcs", 3)):
@@ -402,7 +522,10 @@ def _audit(directory: Path) -> dict[str, Any]:
              result["plan_sha256"] == _pin(directory/"plan.json"), "input/plan hashes")
     _anchors(data)
     _require(_same(data["request"], _read(directory/"request.json")), "literal saved request")
-    source_counts = _sources(data["sources"])
+    _require(data["request"].get("method", "fixed-command-explicit-integration-precision-v1") in ("fixed-command-explicit-integration-precision-v1", _TMETHOD), "supported maintained method")
+    translated = data["request"].get("method") == _TMETHOD
+    ids = _TIDS if translated else _IDS
+    source_counts = _sources(data["sources"], translated=translated)
     inputs, selected = data["bundle"]["inputs"], data["selected"]
     obs = selected["observation"]
     _require(plan["q_hex"] == obs["q_hex"] and plan["raw_z_hex"] == obs["raw_z_hex"]
@@ -425,7 +548,11 @@ def _audit(directory: Path) -> dict[str, Any]:
                                 "position": "m", "velocity": "m/s", "mass": "kg"}, "scientific coordinate units")
     _require(result["qualification_only"] is (data["request"]["data_profile"] == "synthetic-qualification"),
              "qualification outcome label")
-    allowed = list(_IDS if plan["p3_qualified"] else _IDS[:3])
+    allowed = list(ids if translated or plan["p3_qualified"] else ids[:3])
+    _require(plan.get("method", "fixed-command-explicit-integration-precision-v1") == data["request"].get("method", "fixed-command-explicit-integration-precision-v1")
+        and plan.get("origin_mode", "ssb") == data["request"].get("origin_mode", "ssb"), "plan method/origin identity")
+    _require(result.get('method', 'fixed-command-explicit-integration-precision-v1') == plan.get('method', 'fixed-command-explicit-integration-precision-v1')
+        and result.get('origin_mode', 'ssb') == plan.get('origin_mode', 'ssb'), 'result method/origin identity')
     _require(plan["profile_ids"] == allowed, "qualified ladder only")
     _require(set(plan["settings"]) == set(allowed) and all(
         _same(plan["settings"][name], _settings(i)) for i, name in enumerate(allowed)), "literal profile recipe")
@@ -441,7 +568,8 @@ def _audit(directory: Path) -> dict[str, Any]:
         records.append(record)
     _require(len(records) == result["records"] and previous == result["last_record_sha256"],
              "complete record count and chain tip")
-    schedule = [(0, 0), (1, 0), (1, 1), (2, 0), (2, 1), (3, 0), (3, 1)]
+    schedule = ([(i, repeat) for i in range(3) for repeat in (0, 1)] if translated else
+                [(0, 0), (1, 0), (1, 1), (2, 0), (2, 1), (3, 0), (3, 1)])
     completed: dict[tuple[int, int], dict[str, Any]] = {}
     attempts: list[dict[str, Any]] = []
     row_refs: list[dict[str, str]] = []
@@ -456,14 +584,15 @@ def _audit(directory: Path) -> dict[str, Any]:
         if record["kind"] == "attempt":
             _require(pending is None and not failures and len(attempts) < len(schedule), "no retry or overlapping attempt")
             index, repeat = schedule[len(attempts)]
-            _require(index < len(allowed) and payload["profile_id"] == _IDS[index]
+            _require(index < len(allowed) and payload["profile_id"] == ids[index]
                      and payload["repeat_index"] == repeat, "exact ladder schedule")
-            if index >= 1:
+            if index >= 1 and not translated:
                 _require(parity_records == 1, "P0 parity precedes continuation")
-            if index >= 2 and repeat == 0:
+            if index >= (1 if translated else 2) and repeat == 0:
                 previous_first, previous_repeat = completed[index-1, 0], completed[index-1, 1]
                 _require(all(_same(previous_first[key], previous_repeat[key]) for key in (
-                    "boundary_states_si", "boundary_masses_kg", "boundary_epochs_tdb_s", "boundary_labels")),
+                    "boundary_states_si", "boundary_masses_kg", "boundary_epochs_tdb_s", "boundary_labels",
+                    *(["origin_mode", "origin_ledger"] if translated else []))),
                     "no continuation after failed exact repeat")
             _require(not decisions or decisions[-1]["stop_reason"] == "continue", "no continuation after scientific stop")
             if index == 3:
@@ -477,13 +606,15 @@ def _audit(directory: Path) -> dict[str, Any]:
             _require(payload["attempt"]["path"] == expected_path and
                      _ref(directory, payload["attempt"]) == directory/expected_path, "row joins exact attempt")
             point = pending["payload"]
-            index = _IDS.index(point["profile_id"])
+            index = ids.index(point["profile_id"])
             repeat = point["repeat_index"]
             if payload["error"] is None:
                 _row(payload["row"], point["point"], index, inputs, plan)
                 completed[index, repeat] = payload["row"]
             else:
                 _require(type(payload["error"]) is str and bool(payload["error"]), "failed native row error")
+                if translated and "origin_ledger" in payload["row"] and payload["row"].get("outcome") != "completed":
+                    _origin_ledger(payload["row"], inputs, complete=False)
                 failures += 1
                 retained_errors.append(payload["error"])
             row_refs.append({"path": f"records/{record['sequence']:012d}.json",
@@ -494,6 +625,7 @@ def _audit(directory: Path) -> dict[str, Any]:
             failures += 1
             retained_errors.append(payload["error"])
         elif record["kind"] == "parity":
+            _require(not translated, "translated observations have no SSB parity gate")
             _require(parity_records == 0 and pending is None and len(attempts) == 1 and (0, 0) in completed,
                      "single P0 parity at exact lifecycle point")
             _require(payload["passed"] is True and payload["row"] == row_refs[0] and
@@ -504,7 +636,7 @@ def _audit(directory: Path) -> dict[str, Any]:
         elif record["kind"] == "decision":
             expected_pair = len(decisions)+1
             _require(pending is None and not failures and payload["pair_index"] == expected_pair
-                     and len(attempts) == 3+2*expected_pair and expected_pair <= 2,
+                     and len(attempts) == (4 if translated else 3)+2*expected_pair and expected_pair <= (1 if translated else 2),
                      "single ordered decision immediately after complete higher repeat")
             decisions.append(payload)
             decision_refs.append({"path": f"records/{record['sequence']:012d}.json",
@@ -513,19 +645,21 @@ def _audit(directory: Path) -> dict[str, Any]:
             raise PrecisionAuditError("unknown record kind")
     _require(row_refs == result["rows"] and decision_refs == result["decisions"], "complete ordered row/decision references")
     parity = False
-    if (0, 0) in completed:
+    if (0, 0) in completed and not translated:
         p0, archived = completed[0, 0], data["saved_p0"]
         parity = all(_same(p0[key], archived[key]) for key in (
             "boundary_states_si", "boundary_masses_kg", "final_state_si", "final_mass_kg", "settings"))
         _require(parity == result["p0_parity"], "explicit P0 parity truth")
         _require(parity or len(attempts) == 1, "no continuation after failed P0 parity")
     _require(parity == result["p0_parity"], "P0 parity summary identity")
-    repeats = {_IDS[i]: all(_same(completed[i, 0][key], completed[i, 1][key]) for key in (
+    repeats = {ids[i]: all(_same(completed[i, 0][key], completed[i, 1][key]) for key in (
         "boundary_states_si", "boundary_masses_kg", "boundary_epochs_tdb_s", "boundary_labels",
         "final_state_si", "final_mass_kg", "settings", "environment_inventory",
-        "check_coverage", "event_coverage", "progress"))
-        for i in range(1, 4) if (i, 1) in completed}
+        "check_coverage", "event_coverage", "progress", *(["origin_mode", "origin_ledger"] if translated else [])))
+        for i in (range(3) if translated else range(1, 4)) if (i, 1) in completed}
     _require(result["repeats_exact"] == repeats, "exact repeated state/mass/epoch identities")
+    if translated and (decisions or result["status"] == "completed"):
+        _require(set(repeats) == set(ids) and all(repeats.values()), "all translated origin/state repeats precede scientific decision")
     derived: list[dict[str, Any]] = []
     for decision in decisions:
         k = decision["pair_index"]
@@ -533,7 +667,7 @@ def _audit(directory: Path) -> dict[str, Any]:
         current, current_exact = _differences(completed[k, 0], completed[k+1, 0])
         before, before_exact = _differences(completed[k-1, 0], completed[k, 0])
         contracting = _contracts(before_exact, current_exact)
-        repeated = repeats[_IDS[k]] and repeats[_IDS[k+1]]
+        repeated = repeats[ids[k]] and repeats[ids[k+1]]
         accepted = contracting and repeated and all(row["passed"] for row in current)
         _require(_same(decision["d_k"], current) and _same(decision["previous_d_k"], before)
                  and decision["contracting"] is contracting and decision["repeats_exact"] is repeated
@@ -543,8 +677,12 @@ def _audit(directory: Path) -> dict[str, Any]:
         _require(decision["stop_reason"] == expected_stop, "scientific stop reason")
         derived.append({"pair_index": k, "d_k": current, "previous_d_k": before,
                         "contracting": contracting, "repeats_exact": repeated, "passed": accepted})
-    point_consistency = bool(derived and derived[-1]["passed"] and parity and result["status"] == "completed")
+    point_consistency = bool(derived and derived[-1]["passed"] and (repeats.get(ids[0], False) if translated else parity) and result["status"] == "completed")
     _require(result["point_consistency_established"] is point_consistency, "point consistency separate from execution")
+    if translated:
+        comparisons = {ids[i]: _differences(data["ssb_profiles"][ids[i]], completed[i, 0])[0]
+                       for i in range(3) if (i, 1) in completed}
+        _require(_same(result["ssb_comparisons"], comparisons), "independent cross-mode diagnostics without accuracy gate")
     counters = result["counters"]
     _require(counters["evaluations_attempted"] == len(attempts), "attempt count")
     for key in ("control_attempts", "attempted_arcs", "completed_arcs"):
@@ -576,13 +714,15 @@ def _audit(directory: Path) -> dict[str, Any]:
         _require(result["first_error"] is None and not failures and pending is None
                  and result["final_resources_verified"] is True and frozen_equal,
                  "complete process evidence")
-        _require(len(attempts) in (5, 7) and len(decisions) == (len(attempts)-3)//2
+        _require(len(attempts) in ((6,) if translated else (5, 7)) and len(decisions) == (1 if translated else (len(attempts)-3)//2)
                  and decisions[-1]["stop_reason"] != "continue"
                  and result["termination"] == decisions[-1]["stop_reason"], "complete scientific lifecycle")
     else:
         _require(type(result["first_error"]) is str and bool(result["first_error"])
                  and retained_errors and result["first_error"] == retained_errors[0], "failed process retains first error")
     return {"schema": "ariadna-precision-campaign-audit-v1", "passed": True,
+            "method": result.get("method", "fixed-command-explicit-integration-precision-v1"),
+            "origin_mode": result.get("origin_mode", "ssb"),
             "complete": result["status"] == "completed", "first_error": None,
             "records": len(records), "source_counts": source_counts,
             "input_sha256": _pin(directory/"input.json"), "plan_sha256": _pin(directory/"plan.json"),

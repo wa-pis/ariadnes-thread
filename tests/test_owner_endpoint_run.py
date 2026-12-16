@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import errno
+import io
 import json
 import os
 from pathlib import Path
@@ -338,3 +340,66 @@ def test_outer_watchdog_stops_actual_cold_parent_and_live_inherited_descendants(
         first = heartbeat.read_bytes()
         time.sleep(.05)
         assert heartbeat.read_bytes() == first
+
+
+@pytest.mark.parametrize("case", ["reaped-esrch", "reaped-success", "retry-denied",
+                                  "wait-timeout", "non-darwin"])
+def test_group_cleanup_recovers_only_a_verified_darwin_zombie_denial(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, case: str) -> None:
+    import subprocess
+
+    cap = runner.RunError("structured evidence byte cap")
+    denied = PermissionError(errno.EPERM, "first group denial")
+    retry_denied = PermissionError(errno.EPERM, "retry group denial")
+    timeout = subprocess.TimeoutExpired(["fake-worker"], 1.0)
+    group_calls: list[tuple[int, int]] = []
+    wait_calls: list[float] = []
+
+    class Process:
+        pid = 12345
+
+        def __init__(self) -> None:
+            self.stdout = io.BytesIO()
+            self.stderr = io.BytesIO()
+
+        def wait(self, *, timeout: float) -> int:
+            wait_calls.append(timeout)
+            if case == "wait-timeout":
+                raise timeout_error
+            return 0
+
+    class CapSelector:
+        def __enter__(self) -> None:
+            raise cap
+
+        def __exit__(self, kind: object, value: object, trace: object) -> None:
+            pass
+
+    def killpg(pgid: int, sig: int) -> None:
+        group_calls.append((pgid, sig))
+        if len(group_calls) == 1:
+            raise denied
+        if case == "reaped-esrch":
+            raise ProcessLookupError(errno.ESRCH, "group gone after reap")
+        if case == "retry-denied":
+            raise retry_denied
+
+    timeout_error = timeout
+    process = Process()
+    monkeypatch.setattr(runner.sys, "platform", "linux" if case == "non-darwin" else "darwin")
+    monkeypatch.setattr(runner.subprocess, "Popen", lambda *args, **kwargs: process)
+    monkeypatch.setattr(runner.selectors, "DefaultSelector", CapSelector)
+    monkeypatch.setattr(runner.os, "killpg", killpg)
+    expected = (cap if case in ("reaped-esrch", "reaped-success") else
+                retry_denied if case == "retry-denied" else denied)
+    with pytest.raises(type(expected)) as caught:
+        runner._watch_worker(["fake-worker"], tmp_path / "producer.json",
+                             tmp_path / "producer.stderr.log", time.monotonic() + 10,
+                             runner._Evidence(tmp_path))
+    assert caught.value is expected
+    assert group_calls == [(process.pid, signal.SIGKILL)] * (
+        1 if case in ("wait-timeout", "non-darwin") else 2)
+    assert wait_calls == [1.0]
+    assert process.stdout.closed and process.stderr.closed
+    if case == "wait-timeout":
+        assert caught.value.__cause__ is timeout

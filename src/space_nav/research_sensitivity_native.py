@@ -295,12 +295,22 @@ def _inventory(env: Any) -> dict[str, Any]:
 def _prepare_trial(
     inputs: dict[str, Any], deadline_s: float, *,
     numerical_source_sha256: dict[str, str] | None = None,
+    engineering_source_sha256: dict[str, str] | None = None,
+    origin_mode: str = "ssb",
 ) -> tuple[Callable[[dict[str, Any], float], None], Callable[[float], None]]:
     """Admit retained physics and return an evaluator plus explicit resource check.
 
     Both callables receive the original shared collection deadline. The caller
     must invoke the final check after its last row; trial indices stay literal.
     """
+    if origin_mode not in ("ssb", "arc-start-constant-inertial"):
+        raise ValueError("unsupported precision origin mode")
+    if origin_mode != "ssb" and numerical_source_sha256 is None:
+        raise ValueError("translated mode requires three numerical overrides")
+    if origin_mode != "ssb" and engineering_source_sha256 is None:
+        raise ValueError("translated mode requires one engineering override")
+    if origin_mode == "ssb" and engineering_source_sha256 is not None:
+        raise ValueError("engineering source override is translated-only")
     _positive(deadline_s, "deadline")
     if time.monotonic() >= deadline_s:
         raise TimeoutError("E22 preparation deadline")
@@ -321,22 +331,37 @@ def _prepare_trial(
             "E22 requires original 44 sources, 15 resources and 4 Conda records"
         )
     overrides = numerical_source_sha256
+    numerical_names = {"research.py", "research_propagation.py"}
+    if origin_mode != "ssb":
+        numerical_names.add("trajectory.py")
     if overrides is not None:
         expected = {str(repo / "src/space_nav" / name)
-                    for name in ("research.py", "research_propagation.py")}
+                    for name in numerical_names}
         if (type(overrides) is not dict or set(overrides) != expected
                 or not all(type(pin) is str and len(pin) == 64
                            and all(char in "0123456789abcdef" for char in pin)
                            for pin in overrides.values())):
-            raise ValueError("precision exact two numerical source overrides required")
-        if not {"research.py", "research_propagation.py"} <= set(sources):
+            raise ValueError("precision exact numerical source overrides required")
+        if not numerical_names <= set(sources):
             raise ValueError("precision literal original44 numerical ancestry required")
+    if engineering_source_sha256 is not None:
+        engineering_name = "_owner_endpoint_run.py"
+        expected = {str(repo / "src/space_nav" / engineering_name)}
+        if (type(engineering_source_sha256) is not dict
+                or set(engineering_source_sha256) != expected
+                or not all(type(pin) is str and len(pin) == 64
+                           and all(char in "0123456789abcdef" for char in pin)
+                           for pin in engineering_source_sha256.values())):
+            raise ValueError("precision exact engineering source override required")
+        if engineering_name not in sources:
+            raise ValueError("precision literal original44 engineering ancestry required")
+    source_overrides = {**(overrides or {}), **(engineering_source_sha256 or {})}
     files: list[tuple[Path, str]] = []
     for name, pin in sources.items():
         if Path(name).name != name or not name.endswith(".py"):
             raise ValueError("invalid physical source name")
         path = repo / "src/space_nav" / name
-        files.append((path, overrides.get(str(path), pin) if overrides is not None else pin))
+        files.append((path, source_overrides.get(str(path), pin)))
     scenario_path = repo / "examples/m3_feasible_mission.toml"
     reference_path = repo / "docs/adr/experiments/0079-research-reference.json"
     files.extend(
@@ -392,6 +417,8 @@ def _prepare_trial(
         else:
             from .research_precision_profiles import get_profile
             explicit_profile = get_profile(row["profile"])
+            if explicit_profile.origin_mode != origin_mode:
+                raise ValueError("precision profile and origin mode differ")
             expected_profile_settings = explicit_profile.settings()
         remaining = collection_deadline_s - time.monotonic()
         if remaining <= 0:
@@ -410,6 +437,8 @@ def _prepare_trial(
                 controls = tuple(float.fromhex(word) for word in row["controls_hex"])
                 options = ({"explicit_profile": explicit_profile}
                            if explicit_profile is not None else {})
+                if origin_mode != "ssb":
+                    options["origin_mode"] = origin_mode
                 result = api.compose(
                     budget,
                     scenario,
@@ -436,11 +465,16 @@ def _prepare_trial(
                     row.update(
                         boundary_epochs_tdb_s=[state.epoch_tdb_s for state in result.boundaries],
                         boundary_labels=[state.label for state in result.boundaries],
-                        environment_inventory=_inventory(env),
+                        environment_inventory=json.loads(json.dumps(_inventory(env), allow_nan=False)),
                         checked_state_count=result.checked_state_count,
                         check_coverage=result.check_coverage,
                         progress=asdict(result.progress),
                     )
+                if origin_mode != "ssb":
+                    row.update(origin_mode=result.origin_mode,
+                               origin_ledger=_json(result.origin_ledger_json.encode()))
+                    if result.origin_mode != origin_mode:
+                        raise ValueError("precision result origin mode differs")
                 if result.profile != row["profile"]:
                     raise ValueError("E22 result profile differs")
                 _same(
@@ -493,16 +527,20 @@ def prepare_trial(
 def prepare_precision_trial(
     inputs: dict[str, Any], deadline_s: float, *,
     numerical_source_sha256: dict[str, str],
+    engineering_source_sha256: dict[str, str] | None = None,
+    origin_mode: str = "ssb",
 ) -> tuple[Callable[[dict[str, Any], float], None], Callable[[float], None]]:
-    """Use explicit profiles with42 original and two qualified numerical sources.
+    """Use explicit profiles with42+2 SSB or40+3+1 translated source admission.
 
     The historical input/source map stays literal. Resources, physical data,
     SSB/J2000, SI and TDB epochs use the existing native three-arc boundary.
     """
     if numerical_source_sha256 is None:
-        raise ValueError("precision two numerical source overrides required")
+        raise ValueError("precision numerical source overrides required")
     return _prepare_trial(inputs, deadline_s,
-                          numerical_source_sha256=numerical_source_sha256)
+                          numerical_source_sha256=numerical_source_sha256,
+                          engineering_source_sha256=engineering_source_sha256,
+                          origin_mode=origin_mode)
 
 
 def prepare(

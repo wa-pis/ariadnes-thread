@@ -18,6 +18,18 @@ EXPLICIT_PROFILE_IDS: tuple[ExplicitProfileId, ...] = (
     "precision-rkdp87-r2-v1",
     "precision-rkdp87-r3-v1",
 )
+FixedOriginProfileId = Literal[
+    "precision-fixed-origin-rkdp87-t0-v1",
+    "precision-fixed-origin-rkdp87-t1-v1",
+    "precision-fixed-origin-rkdp87-t2-v1",
+]
+FIXED_ORIGIN_PROFILE_IDS: tuple[FixedOriginProfileId, ...] = (
+    "precision-fixed-origin-rkdp87-t0-v1",
+    "precision-fixed-origin-rkdp87-t1-v1",
+    "precision-fixed-origin-rkdp87-t2-v1",
+)
+IntegrationProfileId = ExplicitProfileId | FixedOriginProfileId
+OriginMode = Literal["ssb", "arc-start-constant-inertial"]
 _ARCS = ("departure-burn", "coast", "arrival-burn")
 # rtol, SI position/velocity/mass atols, burn initial/max and coast initial/max.
 _RECIPES: tuple[tuple[float, ...], ...] = (
@@ -29,9 +41,13 @@ _RECIPES: tuple[tuple[float, ...], ...] = (
 
 
 def _profile_index(profile_id: str) -> int:
-    if not isinstance(profile_id, str) or profile_id not in EXPLICIT_PROFILE_IDS:
+    if not isinstance(profile_id, str):
         raise ValueError("profile_id must name a registered precision profile")
-    return EXPLICIT_PROFILE_IDS.index(profile_id)
+    if profile_id in EXPLICIT_PROFILE_IDS:
+        return EXPLICIT_PROFILE_IDS.index(profile_id)
+    if profile_id in FIXED_ORIGIN_PROFILE_IDS:
+        return FIXED_ORIGIN_PROFILE_IDS.index(profile_id)
+    raise ValueError("profile_id must name a registered precision profile")
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,10 +58,16 @@ class ExplicitIntegrationProfile:
     P3 registration alone does not establish its separate native qualification.
     """
 
-    profile_id: ExplicitProfileId
+    profile_id: IntegrationProfileId
 
     def __post_init__(self) -> None:
         _profile_index(self.profile_id)
+
+    @property
+    def origin_mode(self) -> OriginMode:
+        """Return the coordinate prescription belonging to this complete identity."""
+        return ("arc-start-constant-inertial" if self.profile_id in FIXED_ORIGIN_PROFILE_IDS
+                else "ssb")
 
     def settings_for(self, arc: str) -> dict[str, object]:
         """Return a fresh exact arc recipe, including seven SI absolute tolerances."""
@@ -76,4 +98,5 @@ class ExplicitIntegrationProfile:
 
 def get_profile(profile_id: str) -> ExplicitIntegrationProfile:
     """Resolve one exact registered recipe; unknown or untyped IDs fail closed."""
-    return ExplicitIntegrationProfile(EXPLICIT_PROFILE_IDS[_profile_index(profile_id)])
+    _profile_index(profile_id)
+    return ExplicitIntegrationProfile(profile_id)

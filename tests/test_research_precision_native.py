@@ -128,3 +128,98 @@ def test_precision_unknown_profile_refused_before_budget(tmp_path: Path, monkeyp
     with pytest.raises(ValueError):
         evaluate({'profile': 'tighter'}, time.monotonic()+10)
     assert not calls
+
+
+def translated_case(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[dict[str, Any], dict[str, str], dict[str, str], list[object]]:
+    inputs, overrides, calls = precision_case(tmp_path, monkeypatch)
+    repo = Path(inputs['native']['repository'])
+    sources = inputs['native']['prior']['source_sha256']
+    engineering = {}
+    for index, name in ((2, 'trajectory.py'), (3, '_owner_endpoint_run.py')):
+        old = sources.pop(f'physical_{index}.py')
+        path = repo/'src/space_nav'/name
+        path.write_text(f'# artificial {index}\n')
+        assert _sha(path.read_bytes()) == old
+        sources[name] = old
+        path.write_text(f'# qualified extension {name}\n')
+        (overrides if index == 2 else engineering)[str(path)] = _sha(path.read_bytes())
+    return inputs, overrides, engineering, calls
+
+
+def test_translated_exact_three_sources_one_engineering_and_ledger(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    inputs, overrides, engineering, _ = translated_case(tmp_path, monkeypatch)
+    original = deepcopy(inputs)
+    api = native._dependencies()
+    compose = api.compose
+    def translated(*args: Any, origin_mode: str, **kwargs: Any) -> Any:
+        assert origin_mode == 'arc-start-constant-inertial'
+        result = compose(*args, **kwargs)
+        result.origin_mode = origin_mode
+        result.origin_ledger_json = json.dumps({'mode': origin_mode, 'arcs': []})
+        return result
+    api.compose = translated
+    profile = 'precision-fixed-origin-rkdp87-t1-v1'
+    evaluate, verify = native.prepare_precision_trial(inputs, time.monotonic()+10,
+        numerical_source_sha256=overrides, engineering_source_sha256=engineering,
+        origin_mode='arc-start-constant-inertial')
+    row = {'index': 0, 'profile': profile, 'controls_hex': [float(v).hex() for v in (0, 0, 50, 0, 0, 50)]}
+    evaluate(row, time.monotonic()+10)
+    verify(time.monotonic()+10)
+    assert inputs == original
+    assert row['actual_profile'] == profile and row['origin_ledger']['mode'] == row['origin_mode']
+    for bad in ('nominal', 'tighter', EXPLICIT_PROFILE_IDS[0]):
+        with pytest.raises(ValueError):
+            evaluate({**row, 'profile': bad}, time.monotonic()+10)
+
+
+def test_observation_boundary_normalizes_nested_tuples_losslessly(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    inputs, overrides, _ = precision_case(tmp_path, monkeypatch)
+    extra = {'values': [1., {'deep': ['Earth', 'Moon']}]}
+    for key in ('prior',):
+        inputs['native'][key]['environment'].update(extra)
+    inputs['context']['environment'].update(extra)
+    original = native._inventory
+    monkeypatch.setattr(native, '_inventory', lambda env: {**original(env), 'values': (1., {'deep': ('Earth', 'Moon')})})
+    evaluate, _ = native.prepare_precision_trial(inputs, time.monotonic()+10, numerical_source_sha256=overrides)
+    row = {'index': 0, 'profile': EXPLICIT_PROFILE_IDS[0], 'controls_hex': [float(v).hex() for v in (0, 0, 50, 0, 0, 50)]}
+    evaluate(row, time.monotonic()+10)
+    assert row['environment_inventory']['values'] == extra['values']
+
+
+@pytest.mark.parametrize('change', ['none', 'missing', 'extra', 'wrong', 'malformed', 'basename', 'numerical', 'not-original', 'ssb'])
+def test_engineering_override_is_exact_one_and_translated_only(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, change: str) -> None:
+    inputs, numerical, engineering, calls = translated_case(tmp_path, monkeypatch)
+    altered: Any = dict(engineering)
+    mode = 'arc-start-constant-inertial'
+    if change == 'none':
+        altered = None
+    elif change == 'missing':
+        altered.clear()
+    elif change == 'extra':
+        altered['not-allowed.py'] = '0'*64
+    elif change in ('wrong', 'malformed'):
+        altered[next(iter(altered))] = ('0' if change == 'wrong' else 'z')*64
+    elif change == 'basename':
+        altered = {Path(key).name: value for key, value in altered.items()}
+    elif change == 'numerical':
+        altered = {next(iter(numerical)): next(iter(engineering.values()))}
+    elif change == 'not-original':
+        inputs['native']['prior']['source_sha256'].pop('_owner_endpoint_run.py')
+        inputs['native']['prior']['source_sha256']['physical_3.py'] = '0'*64
+    else:
+        mode = 'ssb'
+    with pytest.raises(ValueError):
+        native.prepare_precision_trial(inputs, time.monotonic()+10,
+            numerical_source_sha256=numerical, engineering_source_sha256=altered, origin_mode=mode)
+    assert not calls
+
+
+def test_ssb_keeps_original_engineering_file_pin_literal(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    inputs, numerical, _, calls = translated_case(tmp_path, monkeypatch)
+    repo = Path(inputs['native']['repository'])
+    path = repo/'src/space_nav/trajectory.py'
+    path.write_text('# artificial 2\n')
+    numerical.pop(str(path))
+    with pytest.raises(ValueError, match='pinned file changed'):
+        native.prepare_precision_trial(inputs, time.monotonic()+10, numerical_source_sha256=numerical)
+    assert not calls
