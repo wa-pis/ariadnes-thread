@@ -22,7 +22,7 @@ remains active; automation ariadna-m3 remains PAUSED with no new schedule.
 
 ## Observed complete results
 
-Each completed block has actual successful native/audit/owner processes,
+Each completed block has successful native/audit child processes and owner call,
 frozen qualified sources/resources, genuine optimizer return and exact nominal
 returned repeat, independent saved-only audit and matching exact-cost research
 decisions. Every return is a real18-objective cap return, status0/successfalse,
@@ -31,7 +31,7 @@ tighter/agreement unattempted and scientific acceptance/model adoptionfalse.
 The original strict joint/command flags are retained literally in the evidence;
 research eligibility does not override them or require both norms to improve.
 
-| Block | Returned position miss (m) | Velocity miss (m/s) | Scientific owner elapsed (s) |
+| Block | Returned position miss (m) | Velocity miss (m/s) | Whole-block owner elapsed (s) |
 | --- | ---: | ---: | ---: |
 | 1 | 7402156.053091529 | 22.545247282492 | 685.227037 |
 | 2 | 7403049.198339327 | 20.657608461703 | 682.501790 |

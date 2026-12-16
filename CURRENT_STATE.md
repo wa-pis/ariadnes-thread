@@ -15,7 +15,11 @@ Block7 was deliberately SIGTERM'd for method comparison: native−15/parent2,
 ownerfalse/decisionnull, no final raw/scientific audit;190 snapshots retained.
 No surviving owned workers. E29.19 partial/operator-interrupted, not target success.
 Latest admissible source is closed block6; consumed failed7 cannot supply a seed.
-Next: specify/qualify a distinct numerical method before continuing actual work.
+[ADR0400](docs/adr/0400-qualify-padded-dense-trf-on-the-fixed-problem.md) selects
+a padded dense TRF variant: same physical objective, explicit seventh zero row
+only at SciPy seam, genuine seven-word return retained. Unpadded known-bad exact
+is excluded. Next E29.21: implement/artificially qualify/static832/frozen full;
+then E29.22 fresh actual campaign from published block6, no global compute cap.
 No unchanged failed-block replay or physical/gate change.
 
 ## Qualified runtime and scientific limitations

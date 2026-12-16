@@ -2792,3 +2792,23 @@ The system SHALL provide ADR0398's optional latest-return continuation in the ma
 #### Scenario: Qualify the reusable path before the campaign
 - **WHEN** optional continuation implementation is prepared for retained execution
 - **THEN** two chained cold artificial epoch blocks using actual0397 schema/roles, distinct dispatched controls/unchanged anchor, independent exact-cost and phase-substitution oracles, false-old-progress/status0 distinctions, invalid-source refusals, fresh-phase checks, full239/717 complete/partial/deadline and legacy routes SHALL pass; cheap authenticated saved-retained latest-seed/anchor plus832 static guards with zero SPICE/propagation SHALL precede focused/frozen full portable/live/Ruff/strict qualification, source/history preservation and qualified push before a native campaign.
+
+
+### Requirement: Compare an explicitly padded dense solver without changing the physical objective
+
+The maintained epoch-span research path SHALL support ADR0400's separately named `native-trf-padded-exact-epoch-span-v1`, preserving physical inputs and all scientific gates. Unadapted m6/n7 exact and silent solver fallback SHALL NOT be admitted as this method.
+
+#### Scenario: Preserve physical residuals while correcting solver dimension bookkeeping
+- **WHEN** the padded method dispatches pinned SciPy1.17.1 bounded TRF
+- **THEN** it SHALL use tr_solver=exact, empty tr_options and unchanged outer tolerances/x_scale, append exactly one positive-zero residual and a seven-positive-zero Jacobian row only at the solver seam, preserve the original six physical observations/6x7 derivative ledger/native work and callback checks, and retain the genuine seven-word optimizer.fun with independently required positive-zero tail and six physical words matched to the selected completed observation.
+- **AND** artificial independent normal-equation/gradient/cost oracles, the retained nonoptimal-radius-step/negative-alpha regression corrected at m7, actual pinned near-bound feasible root/KKT cases and nonzero/signed-zero/missing-tail tampering SHALL be checked before qualification; padding SHALL NOT be described as exact arithmetic, a universal rank-deficient fix or new physical accuracy.
+
+#### Scenario: Authenticate source and child numerical identities separately
+- **WHEN** a padded request supplies a successful eligible direct-parent capsule
+- **THEN** the only permitted transitions SHALL be LSMR-epoch→LSMR-epoch, LSMR-epoch→padded-exact-epoch and padded-exact-epoch→padded-exact-epoch; parent request/bundle/raw/audit/recipe/report SHALL retain their original numerical method, immutable0391/0393 anchor and fixed physical inputs/goal/epoch domain SHALL match, and all source/process/frozen/replay/research-merit gates SHALL pass before factory dispatch.
+- **AND** the first retained padded source SHALL be ADR0399 published block6 genuine222/repeat235; operator-interrupted7, probes, partial/failed processes, rewritten source identity, reverse/unknown transitions and replaced anchors SHALL refuse without new scientific dispatch.
+
+#### Scenario: Qualify and continue the fixed problem without a global compute cap
+- **WHEN** padded implementation is ready for retained execution
+- **THEN** the actual cold LSMR→padded→padded chain, full239/717 complete/partial/limits and legacy/refusal cases SHALL pass, authenticated saved-block6/anchor832 static domain guards with zero factory/SPICE/propagation/optimizer SHALL precede frozen mandatory portable/live/Ruff/strict qualification, and qualified commit/push plus fresh pinned admission SHALL precede one identified retained serial campaign.
+- **AND** existing18/239/717 per-block counters/clocks/reserves, exact research-only merit, all literal old progress/scientific flags and once-only same-block conditional tighter/four-boundary checks SHALL stay fixed; no global compute/block-count ceiling, failed-block replay, unsupported stationary restart, physical change or relaxed scientific tolerance SHALL be introduced.

@@ -1,3 +1,38 @@
+## Current numerical comparison — ADR0400
+
+[ADR0400](../../../docs/adr/0400-qualify-padded-dense-trf-on-the-fixed-problem.md)
+selects `native-trf-padded-exact-epoch-span-v1` after the six audited pilot blocks
+and deliberately operator-interrupted7 retained in ADR0399. Use successful block6
+actual222/repeat235 as first direct parent; never use failed7 or rewrite its error.
+This changes the numerical algorithm, not physical inputs, candidate, goal or gates.
+
+Use pinned bounded TRF/exact, empty tr_options and original outer tolerances,
+x_scale, h/u16/effective spans/epoch inset/residual normalizers and all profiles.
+Only at the SciPy seam append one positive-zero residual and7-positive-zero J
+row: mathematical objective/gradient/normal equations unchanged; original6
+physical observations/6x7 derivative ledger/native work/callback gates unchanged.
+Keep genuine optimizer.fun seven words; require final positive zero independently
+and match first6 to selected physical residual. Old methods stay unpadded.
+This addresses the known unadapted m6/n7 negative-alpha/nonoptimal-radius-step
+regression; it is not exact arithmetic or a universal rank-deficient solver fix.
+
+Permit only oldLSMR→oldLSMR, oldLSMR→paddedExact, paddedExact→paddedExact;
+parent proof/request/bundle/result/audit/recipe retain their own method identity.
+Keep original0391/0393 anchor distinct from latest seed; fresh phase/TRF/J and
+exact replay, standard bound startup and research-only merit remain as0398.
+No global compute/block-count cap; existing per-block18/239/717/checkpoint
+clocks/reserves preserve complete auditable work. Stop and diagnose non-cap or
+ineligible/failure, consume only existing same-block conditional tighter branch.
+
+E29.21 first qualifies analytic normal-equation/padded-dimension regression,
+actual pinned near-bound root/KKT cases, seven-word/+zero tamper refusal,
+LSMR→paddedExact→paddedExact actual cold chain, legacy/failed7/partial/limits.
+Cheap authenticated published-block6/anchor832 static checks precede frozen
+mandatory portable/live/Ruff/strict. Qualified commit/push and fresh admission
+precede E29.22 real serial calculation under existing no-global-cap authority.
+Retain all outcomes; a nominal root still needs same-command/phase tighter
+closure/all four boundary gates. Historical0393 disagreements remain unresolved.
+
 ## Current continuation design — ADR0398
 
 [ADR0398](../../../docs/adr/0398-continue-audited-targeting-in-serial-blocks.md) specifies one reusable serial
