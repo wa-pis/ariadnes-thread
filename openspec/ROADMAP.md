@@ -26,9 +26,11 @@ Actual target miss 7353552.439346024 m / 20.4613225004 m/s; no target closure.
 remains 10521 portable / 42 historical skips / 486 live PASS. Runtime/tests are unchanged;
 this evidence-only stage checks facts/bytes/links/diff/strict, without repeating pytest.
 No old-profile replay, optimizer, automatic T4/P3, changed physics or weakened gates.
-Next is only a prospective fixed-entry coast design: identical saved incoming
-state, native epoch and mass, separating inherited burn discrepancy from local
-coast error before segmentation. No next calculation is queued by this result.
+[ADR0410](../docs/adr/0410-design-common-entry-t2-t3-coast.md) now defines
+one T2 restart control and one T3 coast from the identical saved T2 handoff,
+with a common native time check and unchanged numerical gates.
+E29.40 implementation/qualification is pending; E29.41 requires separate
+retained-run authorization. No calculation is queued.
 Automation PAUSED; M3/task 3.9 remain open. No accuracy order, arithmetic floor,
 physical accuracy, infeasibility or safety claim.
 
@@ -36,7 +38,7 @@ physical accuracy, infeasibility or safety claim.
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0409 completes step-only T3/repeat: exact repeat and integrity PASS, but T2–T3 loses contraction and coast/arrival position/velocity gates fail. Next only a fixed-entry coast design; no automatic replay/T4/P3, fitting or physical/gate change. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0409 completes step-only T3/repeat: exact repeat and integrity PASS, but T2–T3 loses contraction and coast/arrival position/velocity gates fail. ADR0410 designs the fixed-entry coast; qualification and execution pending. No automatic replay/T4/P3, fitting or physical/gate change. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

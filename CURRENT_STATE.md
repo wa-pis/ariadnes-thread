@@ -28,11 +28,13 @@ Evidence-only facts, exact bytes, links, diff and strict validation checked;
 pytest not repeated for unchanged runtime. No optimizer, old-profile replay,
 new candidate/physics, tolerance relaxation or automatic T4/P3.
 
-## Next: design a fixed-entry coast diagnosis, no calculation queued
-Compare a coast from one identical saved incoming state, native epoch and mass.
-Whole-route T2/T3 comparisons inherit different departure endpoints and cannot
-isolate local coast error. Define that question before segmentation; no state reset,
-extra physical burn or new calculation is authorized by this result.
-M3/task 3.9 stay open; original 1000 m / 0.01 m/s closure gates remain.
-Scientific/model/safety adoption flags false; no accuracy order or infeasibility claim.
-User removes research quotas; automation ariadna-m3 PAUSED; continue here.
+## Next: qualify the designed common-entry coast comparison
+[ADR0410](docs/adr/0410-design-common-entry-t2-t3-coast.md), E29.39, fixes both
+inputs to the exact archived T2 cutoff constructor words. One T2 coast is
+the restart control; one T3 coast changes only the initial/max steps.
+Require equal fresh native terminal epochs and preserve all current gates.
+Static archive/source, links, diff and strict checks pass; no code or science.
+E29.40 implementation/qualification pending; E29.41 requires separate
+retained authorization. No run queued. M3/task 3.9 remain open;
+closure gates 1000 m / 0.01 m/s and science/model/safety flags unchanged.
+Research quotas removed by user; automation ariadna-m3 PAUSED.

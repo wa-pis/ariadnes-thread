@@ -1,21 +1,28 @@
-## Current — step-only comparison consumed; numerical gates fail
+## Current — one common-entry coast comparison designed
 
-[ADR0409](../../../docs/adr/0409-retain-step-only-precision-observations.md), E29.38, retains two fresh
-T3/repeat evaluations/six arcs at the same commands and delivered phase.
-Four saved T1/T2/repeat rows import with zero new calls; exact T3 repeat,
-primary audit and separate saved-row Fraction review PASS on clean `b9f0f36`.
-T2–T3 coast 20.617568826 m / 0.000978752813306 m/s;
-arrival 22.255485185 m / 0.000574279304411 m/s.
-Position/velocity gates fail there; mass gates pass. Termination `noncontraction`.
-All three ceilings are attained in both repeats; no causal accuracy claim follows.
-Actual delivered-target miss 7353552.439346024 m / 20.4613225004 m/s; closure false.
+[ADR0410](../../../docs/adr/0410-design-common-entry-t2-t3-coast.md) (E29.39)
+isolates the coast from the departure burn. Reuse the archived T2 cutoff
+constructor words: identical local state, origin, mass and TDB start for
+both recipes, to the same scheduled arrival-ignition epoch. Run T2 first
+as a restart control and T3 second, one unpowered arc each. For numerical
+agreement require equal fresh native end epochs and the unchanged
+10 m / 0.0001 m/s / 1e-6 kg gates; compare restart drift separately.
 
+[ADR0409](../../../docs/adr/0409-retain-step-only-precision-observations.md)
+remains the latest measured result: exact repeats, but coast disagreement
+20.617568826 m / 0.000978752813306 m/s and loss of contraction.
 [ADR0408](../../../docs/adr/0408-design-step-only-precision-continuation.md)
-qualification remains 10521 portable / 42 historical skips / 486 live PASS; runtime/tests unchanged.
-No old-profile replay, optimizer, changed physical inputs/tolerances/gates or T4/P3.
-Next only design a fixed-entry coast comparison with identical saved state/native
-epoch/mass; inherited departure differences prevent isolating local coast error.
-This result queues no new calculation. M3/task 3.9 remain open; automation PAUSED.
+qualifies the existing whole-route recipes, not this new isolated entry.
+E29.40 implementation/qualification and separately authorized E29.41
+execution are pending. Design only; no SPICE, integration or queued run.
+M3/task 3.9 remain open and automation PAUSED.
+
+Re-use the shared force, origin, coupled-state, guard and history path.
+The independent audit compares signed canonical endpoint differences,
+with native receipt checks and exact gate arithmetic. The archive stores
+T2's constructor epoch words, not its raw historical native Time.
+Admit the original archived entry and verify joined resource/source
+identity before constructing either fresh environment.
 
 ## Retained numerical comparison — ADR0400
 

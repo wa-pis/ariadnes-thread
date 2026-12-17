@@ -2980,3 +2980,31 @@ The system SHALL implement [ADR0408](../../../../../docs/adr/0408-design-step-on
 - **WHEN** a native/integrity failure occurs during collection, or the completed exact T3 repeat permits an agreement/contraction decision at the end of the one-level schedule
 - **THEN** repeat failure, noncontraction and unsatisfied gates SHALL remain negative outcomes, and the first complete/partial rows, counters, stderr/error and source/resource/frozen receipts SHALL be retained with no automatic retry, T4, P3 or fitting; process success, repeatability, contraction, agreement, cap activity and delivered-target miss SHALL remain separate decisions.
 - **AND** inactive ceilings or unchanged adaptive paths SHALL NOT establish causal improvement/new accuracy order; even contracting agreement SHALL NOT establish a physical truth/error bound, arithmetic floor, derivative adequacy, target closure, nonlinear feasibility or safety. Original1000m/0.01m/s closure gates and false science/model/safety adoption flags SHALL remain, with M3/task3.9 open and automation PAUSED.
+
+
+### Requirement: Compare T2 and T3 on one common-entry coast
+
+The research-only [ADR0410](../../../../../docs/adr/0410-design-common-entry-t2-t3-coast.md)
+method SHALL compare two existing coast recipes at one authenticated T2
+departure-cutoff handoff. It SHALL preserve the force model, native guard,
+profile tolerances and legacy method contracts.
+
+#### Scenario: Admit a single saved constructor input
+- **WHEN** common-entry admission reads the designated ADR0407/ADR0409 outcomes and capsules
+- **THEN** it SHALL authenticate exact archive/member hashes, successful source receipts and designated T2 9/11 and T3 1/3 rows, verify repeats, source/resource ancestry and matching candidate/commands/phase/model, and decode the same record-9 T2 coast origin, seven local SI state/mass words and start epoch for both recipes.
+- **AND** it SHALL bind the saved scheduled arrival-ignition end, cross-check the SSB/J2000 handoff and TDB epoch words, and reject tampering or mismatch before native work. Historical epoch labels SHALL NOT be treated as raw native Time; the saved T3 endpoint is a comparator only.
+
+#### Scenario: Collect only two comparable coasts
+- **WHEN** a pushed qualification, separate retained-run authorization and fresh pinned admission are present
+- **THEN** the method SHALL attempt only one T2 coast followed by one T3 coast, with fresh matching full-span environments, the same constant origin and exact common native start/state/mass, no thrust, unchanged per-profile settings (initial/max 18.75/5400 s vs 9.375/2700 s) and no research time quota, burns, repeats or retries.
+- **AND** it SHALL preserve sampled guards, constant mass, the native 1e-6 s completion guard and every accepted full-step native interval for each fresh coast; it SHALL check equality of the two native terminal epochs before float conversion. Invalid T2 collection SHALL prevent T3; a coepoch failure SHALL retain both valid endpoints without issuing an agreement verdict.
+
+#### Scenario: Audit local disagreement separately from restart drift
+- **WHEN** both fresh coasts complete and have identical native terminal epochs
+- **THEN** the independent saved-only audit SHALL validate the common-entry evidence, guard/time/trace receipts and counters, and recompute the signed restart, same-entry and archival remainder differences and their vector identity from original words. It SHALL apply inclusive 10 m / 0.0001 m/s / 1e-6 kg gates to the same-entry comparison and separately report T2 restart drift and exact endpoint-word match status.
+- **AND** a projected fresh/archive epoch-label mismatch SHALL make the archival differences bookkeeping only, with no restart gate verdict. Restart mismatch SHALL limit archival interpretation without invalidating a valid same-entry comparison; neither agreement nor disagreement SHALL establish accuracy, pure inherited-error attribution, target closure, repeatability or continuous safety. First failure and completed/partial artifacts SHALL remain immutable; M3/task 3.9 stay open.
+
+#### Scenario: Qualify the actual coast path before retained collection
+- **WHEN** the common-entry method is declared eligible for retained collection
+- **THEN** verified offline admission on the actual archives SHALL perform zero native work; real cold artificial tests and independent audit SHALL cover success, tamper, restart drift, abort/partial work, gate boundaries and a native-time mismatch hidden by float rounding.
+- **AND** both native artificial coast recipes, force/guard/time/mass/step invariants, frozen required portable/live tests, Ruff and strict OpenSpec SHALL pass; qualification SHALL pin the exact runtime and be committed/pushed before fresh retained admission.
