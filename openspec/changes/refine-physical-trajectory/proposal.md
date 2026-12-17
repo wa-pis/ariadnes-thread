@@ -1,21 +1,18 @@
-## Current — one common-entry coast comparison designed
+## Current — one common-entry coast comparison software-qualified
 
-[ADR0410](../../../docs/adr/0410-design-common-entry-t2-t3-coast.md) (E29.39)
-isolates the coast from the departure burn. Reuse the archived T2 cutoff
-constructor words: identical local state, origin, mass and TDB start for
-both recipes, to the same scheduled arrival-ignition epoch. Run T2 first
-as a restart control and T3 second, one unpowered arc each. For numerical
-agreement require equal fresh native end epochs and the unchanged
-10 m / 0.0001 m/s / 1e-6 kg gates; compare restart drift separately.
+[ADR0410](../../../docs/adr/0410-design-common-entry-t2-t3-coast.md) implements and
+[qualifies](../../../docs/adr/experiments/0410-common-entry-coast-qualification.json) `fixed-command-common-entry-coast-v1` (E29.40).
+Both future coasts start from the exact archived T2 cutoff, with the same
+local state, origin, mass and TDB start. T2 is the restart control.
+T3 changes only the initial and maximum integration steps. Numerical
+agreement requires equal fresh native end epochs and the unchanged
+10 m / 0.0001 m/s / 1e-6 kg gates.
 
-[ADR0409](../../../docs/adr/0409-retain-step-only-precision-observations.md)
-remains the latest measured result: exact repeats, but coast disagreement
+[ADR0409](../../../docs/adr/0409-retain-step-only-precision-observations.md) remains the latest
+measured result: exact repeats, but coast disagreement
 20.617568826 m / 0.000978752813306 m/s and loss of contraction.
-[ADR0408](../../../docs/adr/0408-design-step-only-precision-continuation.md)
-qualifies the existing whole-route recipes, not this new isolated entry.
-E29.40 implementation/qualification and separately authorized E29.41
-execution are pending. Design only; no SPICE, integration or queued run.
-M3/task 3.9 remain open and automation PAUSED.
+E29.41 was not run; it needs separate authorization and fresh preflight.
+No calculation is queued; automation PAUSED and M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 

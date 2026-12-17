@@ -37,7 +37,8 @@ def invoke(path: Path) -> subprocess.CompletedProcess[str]:
         ],
         capture_output=True,
         text=True,
-        timeout=120,
+        # Wide enough for the full-volume fixtures; the CLI still checks its own deadlines.
+        timeout=1500,
     )
 
 

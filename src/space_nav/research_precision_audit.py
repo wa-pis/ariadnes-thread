@@ -19,6 +19,22 @@ _TMETHOD = "fixed-command-constant-inertial-origin-precision-v1"
 _STEP_METHOD = "fixed-command-constant-inertial-step-refinement-v1"
 _STEP_ID = "precision-fixed-origin-rkdp87-t3-v1"
 _MODE = "arc-start-constant-inertial"
+_COAST_METHOD = "fixed-command-common-entry-coast-v1"
+_COAST_IDS = (_TIDS[2], _STEP_ID)
+_ARCHIVE_CLIP = "run/science/"
+_COAST_ANCHORS = {
+    "baseline_source": "b92641831f6c3a41e946eb291786c5cf31f6ea5f2f6cfd0ba25eb9cad5cec28f",
+    "baseline_outcome": "27ad69f3d8769a7df2fd2f99dc7dba3515ab55b5cad9355bd3cc28ab502fd1da",
+    "t3_source": "4c708d711c0d161a4547536a0a3b30fcdc1b996e62011695f31d59e82791c6dc",
+    "t3_outcome": "1b538ac02c9bc814d53c6298e1650ca412f7109b90cad5b58aac911e41a33aee",
+}
+_COAST_ARCHIVE_ROWS = {
+    9: "c9c958172e101140c75083bd04008ef104006e5b8ee0c2e37a9360114d8fbac9",
+    11: "6d155fc3040fb56defb8d3d82fa8fe2b0f562245261de8045ddedcba2425961a",
+    1: "5ee434f1ade03f4e2a6e44562c800132eec736e27ff8d46b622bff365d2186c6",
+    3: "09a4246ec21ebe67cf1f80f21b67d69222596cccf88bd60ea8ba60419c408e0c",
+}
+
 _ARCS = ("departure-burn", "coast", "arrival-burn")
 _GATES = (Fraction(10)**2, Fraction(0.0001)**2, Fraction(1e-6)**2)
 _LABELS = ("departure-ignition", "departure-cutoff", "arrival-ignition", "arrival-cutoff")
@@ -724,6 +740,395 @@ def _refusal(directory: Path, result: dict[str, Any]) -> dict[str, Any]:
             "model_adopted": False, "continuous_safety_verified": False}
 
 
+def _coast_parent(request: dict[str, Any], *, step: bool) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Independently verify one immutable parent and select its assigned coast row."""
+    prefix = "t3" if step else "baseline"
+    profile = _COAST_IDS[int(step)]
+    method = _STEP_METHOD if step else _TMETHOD
+    design = "0409-step-refinement" if step else "0407-fixed-origin-precision"
+    indices = (1, 3) if step else (9, 11)
+    selected_ids = (0, 1) if step else (4, 5)
+    retained = request["data_profile"] == "retained"
+    members = _capsule(request[prefix+"_source"])
+    outcome = _read(_external(request[prefix+"_outcome"]))
+    _require(_json_bytes(members["manifest.json"])["schema"] == f"ariadna-{design}-evidence-v1"
+             and outcome["schema"] == f"ariadna-{design}-outcome-v1", "coast parent archive/outcome schemas")
+    joined = ["input", "plan", "result", "audit", "completion", "request"]
+    data, plan, result, audit, completion, saved_request = [
+        _json_bytes(members[_ARCHIVE_CLIP+name+".json"]) for name in joined]
+    digests = {name: sha256(members[_ARCHIVE_CLIP+name+".json"]).hexdigest() for name in joined}
+    owner = _json_bytes(members["run/owner-completion.json"])
+    _require(owner["passed"] is True and owner["first_error"] is None and owner["child_exit_code"] == 0
+             and owner["completion_sha256"] == digests["completion"]
+             and completion["passed"] is True and completion["first_error"] is None
+             and completion["audit_sha256"] == digests["audit"]
+             and completion["result_sha256"] == audit["result_sha256"] == digests["result"]
+             and audit["passed"] is True and audit["complete"] is True and audit["first_error"] is None
+             and result["status"] == "completed" and result["first_error"] is None
+             and result["checkout_unchanged"] is True and result["final_resources_verified"] is True,
+             "coast parent successful process, independent audit and verified protection")
+    _require(all(artifact["method"] == method and artifact["origin_mode"] == _MODE
+                 for artifact in (saved_request, plan, result, completion, outcome))
+             and _same(data["request"], saved_request)
+             and all(audit[name+"_sha256"] == result[name+"_sha256"] == digests[name]
+                     for name in ("input", "plan")), "coast parent method, origin and receipts")
+    outcome_evidence = outcome["evidence"]
+    _require(outcome_evidence["sha256"] == request[prefix+"_source"]["sha256"]
+             and outcome_evidence["members"] == len(members)
+             and outcome_evidence["bytes"] == Path(request[prefix+"_source"]["path"]).stat().st_size
+             and all(outcome[k] is True for k in ("process_passed", "primary_audit_passed",
+                     "independent_saved_row_review_passed", "checkout_unchanged", "final_resources_verified"))
+             and outcome["first_error"] is None and outcome["counters"] == result["counters"]
+             and outcome["repeats_exact"] == result["repeats_exact"] and result["repeats_exact"][profile] is True,
+             "coast parent published outcome and repeat joins")
+    qname = "0408-step-refinement-qualification.json" if step else "0406-fixed-origin-qualification-02.json"
+    raw_q = members["qualification/"+qname]
+    _require(sha256(raw_q).hexdigest() == outcome["qualification"]["sha256"]
+             and _same(_json_bytes(raw_q), data["qualification"]), "coast parent literal archived qualification")
+    old = data["sources"]["current_runtime_source_sha256"]
+    _require(old == data["qualification"]["runtime_source_sha256"] and len(old) == 72
+             and all(sha256(members["runtime/"+Path(name).name]).hexdigest() == digest for name, digest in old.items()),
+             "coast parent archived runtime bytes")
+    before = _archived(members, _ARCHIVE_CLIP, result["frozen_before"])
+    after = _archived(members, _ARCHIVE_CLIP, result["frozen_after"])
+    _require(_same(before, after) and (not retained or before["head"] == outcome["base_revision"]), "coast parent frozen checkout")
+    records = sorted(name for name in members if name.startswith(_ARCHIVE_CLIP+"records/"))
+    previous: str | None = None
+    for index, name in enumerate(records):
+        record = _json_bytes(members[name])
+        _require(name == _ARCHIVE_CLIP+f"records/{index:012d}.json" and record["sequence"] == index
+                 and record["previous_sha256"] == previous, "coast parent immutable journal")
+        previous = sha256(members[name]).hexdigest()
+    count = 2 if step else 6
+    _require(len(records) == result["records"] == audit["records"] == 2*count+1
+             and previous == result["last_record_sha256"]
+             and result["counters"] == {"evaluations_attempted": count, "control_attempts": count,
+                                       "attempted_arcs": count*3, "completed_arcs": count*3},
+             "coast parent complete archived-only work")
+    rows = []
+    for index, row_id in zip(indices, selected_ids, strict=True):
+        note = result["rows"][row_id]
+        _require(note["path"] == f"records/{index:012d}.json" and (not retained or note["sha256"] == _COAST_ARCHIVE_ROWS[index]),
+                 "coast parent exact assigned journal row")
+        record = _archived(members, _ARCHIVE_CLIP, note)
+        row = record["payload"]["row"]
+        _require(record["kind"] == "row" and record["payload"]["error"] is None
+                 and row["role"] == "precision" and row["id"] == row["index"] == row_id,
+                 "coast parent assigned precision observation")
+        _row(row, {}, 3 if step else 2, data["bundle"]["inputs"], plan)
+        rows.append(row)
+    differing = {"id", "index", "started_monotonic_s", "finished_monotonic_s", "elapsed_s"}
+    _require(_same(*({k: v for k, v in row.items() if k not in differing} for row in rows)),
+             "archived exact same-profile coast repeat")
+    if step:
+        _require(data["baseline_source_refs"][_COAST_IDS[0]][0]["path"] == f"records/{9:012d}.json"
+                 and data["baseline_source_refs"][_COAST_IDS[0]][1]["path"] == f"records/{11:012d}.json",
+                 "T3 parent imported literal T2 roles")
+        if retained:
+            _require(all(data["baseline_source_refs"][_COAST_IDS[0]][j]["sha256"] == _COAST_ARCHIVE_ROWS[i]
+                         for j, i in enumerate((9, 11))), "T3 parent imported archived T2 row hashes")
+    return data, rows[0]
+
+
+def _common_entry_anchors(data: dict[str, Any], *, static: bool = False) -> None:
+    """Authenticate saved coast operands without importing the producer or native science."""
+    request, sources = data["request"], data["sources"]
+    retained = request["data_profile"] == "retained"
+    _require(request["method"] == _COAST_METHOD and request["origin_mode"] == _MODE
+             and (retained or request["data_profile"] == "synthetic-qualification"), "common-entry request identity")
+    _require(("synthetic_factory" not in request) if retained else ("synthetic_factory" in request),
+             "common-entry synthetic evaluator boundary")
+    if retained:
+        _require(all(request[k]["sha256"] == h for k, h in _COAST_ANCHORS.items()), "literal ADR0410 source pins")
+    a2, r2 = _coast_parent(request, step=False)
+    a3, r3 = _coast_parent(request, step=True)
+    for key in ("bundle", "selected"):
+        _require(_same(a2[key], a3[key]) and _same(a3[key], data[key]), "exact common-entry physical point "+key)
+    _require(_same(a3["baseline_rows"][_COAST_IDS[0]][0], r2), "0409 literal imported T2 comparison row")
+    _require(a3["request"]["baseline_source"]["sha256"] == request["baseline_source"]["sha256"]
+             and a3["request"]["baseline_outcome"]["sha256"] == request["baseline_outcome"]["sha256"],
+             "0409 lineage to the 0407 capsule and outcome")
+    for key in ("original_runtime_source_sha256", "current_scipy_source_sha256", "original_physical_source_sha256",
+                "unchanged_original_source_sha256", "qualified_engineering_extensions", "resource_sha256", "conda_record_sha256"):
+        _require(a2["sources"][key] == a3["sources"][key] == sources[key], "unchanged common-entry protection "+key)
+    _require(_same(r2["boundary_epochs_tdb_s"], r3["boundary_epochs_tdb_s"])
+             and r2["controls_hex"] == r3["controls_hex"] == data["selected"]["row"]["controls_hex"]
+             and r2["parameters_hex"] == r3["parameters_hex"] == data["selected"]["observation"]["q_hex"][:6]
+             and r2["phase_hex"] == r3["phase_hex"] == data["selected"]["observation"]["phase_hex"],
+             "coast parent same scheduled boundaries, commands and phase")
+    arc = r2["origin_ledger"]["arcs"][1]
+    entry = {k: arc[k] for k in ("origin_name", "origin_position_m_hex", "initial_local_state_si_hex", "initial_epoch_tdb_s_hex")}
+    end_word = float(r2["boundary_epochs_tdb_s"][2]).hex()
+    _require(r2["origin_ledger"]["arcs"][2]["initial_epoch_tdb_s_hex"] == end_word, "literal archived arrival-ignition constructor word")
+    entry["scheduled_end_epoch_tdb_s_hex"] = end_word
+    _require(_same(data["coast_entry"], entry), "literal T2 supplied coast entry")
+    baselines: dict[str, Any] = {}
+    for row in (r2, r3):
+        arc = row["origin_ledger"]["arcs"][1]
+        baselines[row["profile"]] = {"end_si_hex": [v.hex() for v in _vector([*row["boundary_states_si"][2], row["boundary_masses_kg"][2]], 7)],
+                                     "local_end_si_hex": arc["terminal_local_state_si_hex"],
+                                     "terminal_epoch_tdb_s_hex": arc["terminal_epoch_tdb_s_hex"]}
+    _require(_same(data["coast_baselines"], baselines), "literal pair of archived coast endpoint operands")
+    allowed = {"research_propagation.py", "research_sensitivity_native.py", "research_precision_campaign.py", "research_precision_audit.py"}
+    current, old = sources["current_runtime_source_sha256"], a3["sources"]["current_runtime_source_sha256"]
+    _require(set(current) == set(old) and all(old[p] == h or Path(p).name in allowed for p, h in current.items()),
+             "common-entry exact runtime ancestry from qualified 0409 bytes")
+    _sources(sources, translated=True)
+    if not static:
+        _coast_qualification(data)
+
+
+def _coast_qualification(data: dict[str, Any]) -> None:
+    request, sources = data["request"], data["sources"]
+    qpath = _external(request["qualification"])
+    q = _read(qpath)
+    ids = list(_COAST_IDS)
+    _require(_same(q, data["qualification"]) and q["schema"] == "ariadna-precision-campaign-qualification-v1"
+             and q["status"] == "qualified-for-retained-calculation" and q["method"] == _COAST_METHOD
+             and q["origin_mode"] == _MODE and q["p3_qualified"] is False and q["qualification_only"] is True
+             and q["retained_campaign_executed"] is False and q["common_entry_qualified"] is True
+             and q["qualified_profile_ids"] == ids and q["native_qualification"] == {
+                 "qualified_profile_ids": ids, "p3_qualified": False, "common_entry_qualified": True},
+             "explicit qualified common-entry identity")
+    full = q["required_full"]
+    _require(type(full["exit_code"]) is int and full["exit_code"] == 0 and full["first_error"] is None
+             and full["checkout_frozen"] is True and full["runtime_source_sha256"] == q["runtime_source_sha256"]
+             and all(type(q["lane_counts"][k]) is int and q["lane_counts"][k] >= n
+                     for k, n in (("portable", 10218), ("live", 434)))
+             and all(q["checks"][k] is True for k in ("ruff", "strict", "cold", "native_oracles", "retained_static")),
+             "qualified full portable/live and scoped lanes")
+    for key, source in (("runtime_source_sha256", "current_runtime_source_sha256"),
+                        ("qualified_scipy_source_sha256", "current_scipy_source_sha256"),
+                        ("ancestral_runtime_source_sha256", "original_runtime_source_sha256"),
+                        ("numerical_source_sha256", "qualified_numerical_extensions"),
+                        ("engineering_source_sha256", "qualified_engineering_extensions")):
+        _require(q[key] == sources[source], "qualified common-entry source join "+key)
+    evidence = q["evidence"]
+    evidence_path = _external({**evidence, "path": str(qpath.parent/evidence["path"])})
+    with zipfile.ZipFile(evidence_path) as archive:
+        _require(evidence_path.stat().st_size == evidence["bytes"] and len(archive.namelist()) == evidence["members"],
+                 "qualified common-entry evidence capsule")
+
+def _coast_delta(left: list[Fraction], right: list[Fraction]) -> list[Fraction]:
+    return [a-b for a, b in zip(left, right, strict=True)]
+
+
+def _coast_measures(delta: list[Fraction], *, comparable: bool) -> dict[str, Any]:
+    squared = [sum((v*v for v in group), Fraction()) for group in (delta[:3], delta[3:6], delta[6:])]
+    return {"position_delta_m": [float(v) for v in delta[:3]],
+            "velocity_delta_m_s": [float(v) for v in delta[3:6]], "mass_delta_kg": float(delta[6]),
+            "position_norm_m": math.sqrt(float(squared[0])),
+            "velocity_norm_m_s": math.sqrt(float(squared[1])), "mass_abs_kg": float(abs(delta[6])),
+            "signed_delta_fraction": [str(v) for v in delta],
+            "passed": all(v <= gate for v, gate in zip(squared, _GATES, strict=True)) if comparable else None}
+
+
+def _coast_exact_comparison(saved: list[list[float]], fresh: list[list[float]], *,
+                            coeval: bool, archive_epoch_matches: bool) -> dict[str, Any]:
+    """Independently verify and classify the three signed endpoint differences."""
+    s2, s3, c2, c3 = [[Fraction(v) for v in _vector(state, 7)] for state in saved+fresh]
+    restart = _coast_delta(c2, s2)
+    common = _coast_delta(c3, c2)
+    remainder = _coast_delta(s3, c3)
+    _require([r+d+h for r, d, h in zip(restart, common, remainder, strict=True)] == _coast_delta(s3, s2),
+             "signed coast decomposition of archived gap")
+    return {"restart": _coast_measures(restart, comparable=archive_epoch_matches),
+            "common_entry": _coast_measures(common, comparable=coeval),
+            "archival_remainder": _coast_measures(remainder, comparable=False)}
+
+
+def _coast_row(row: dict[str, Any], profile: str, data: dict[str, Any], settings: dict[str, Any]) -> dict[str, Any]:
+    """Verify native coast receipts and derive cap telemetry without science."""
+    entry = data["coast_entry"]
+    _require(row["outcome"] == "completed" and row["actual_profile"] == profile
+             and row["thrust_enabled"] is False
+             and _same(row["entry"], entry) and _same(row["settings"], settings)
+             and _same(row["environment_inventory"], data["bundle"]["inputs"]["context"]["environment"]),
+             "native coast profile/entry/recipe/fresh environment identity")
+    _require(all(type(row[name]) is int and row[name] == value for name, value in
+                 (("control_attempts", 0), ("attempted_arcs", 1), ("completed_arcs", 1))), "one completed coast and no burn/command attempt")
+    origin = _decode(entry["origin_position_m_hex"], 3)
+    start, end = _decode([entry["initial_epoch_tdb_s_hex"], entry["scheduled_end_epoch_tdb_s_hex"]], 2)
+    local = _decode(row["local_end_si_hex"], 7)
+    _decode(row["end_si_hex"], 7)
+    _require(row["end_si_hex"] == [v.hex() for v in [*(a+b for a, b in zip(origin, local[:3], strict=True)), *local[3:]]]
+             and row["local_end_si_hex"][6] == entry["initial_local_state_si_hex"][6],
+             "position-only exact SSB add-back and constant coast mass")
+    trace = row["step_trace"]
+    _require(set(trace) == {"arc", "initial_epoch_tdb_s_hex", "terminal_epoch_tdb_s_hex", "save_frequency_in_steps",
+                          "intervals_s_hex", "interval_count", "minimum_interval_s_hex", "maximum_interval_s_hex",
+                          "native_start_error_s_hex", "native_final_error_s_hex", "native_span_s_hex"}
+             and trace["arc"] == "coast" and type(trace["save_frequency_in_steps"]) is int
+             and trace["save_frequency_in_steps"] == 1, "single accepted full-step native trace")
+    label = _decode([trace["terminal_epoch_tdb_s_hex"]], 1)[0]
+    start_error, offset, span = _decode([trace["native_start_error_s_hex"], trace["native_final_error_s_hex"],
+                                         trace["native_span_s_hex"]], 3)
+    _require(start_error == 0.0 and trace["initial_epoch_tdb_s_hex"] == start.hex()
+             and abs(label-end) <= 1e-6 and abs(offset) <= 1e-6
+             and span > 0 and abs(Fraction(span)-(Fraction(end)-Fraction(start))) <= Fraction(1e-6),
+             "exact common start and unchanged native completion/coverage guards")
+    # The native subtraction and float labels are separate projections. At an
+    # exact rounding midpoint the adjacent label can be valid if the offset rounded to the tie.
+    centre = Fraction(end) + Fraction(offset)
+    _require(abs(Fraction(label)-centre) <= (Fraction(math.ulp(label))+Fraction(math.ulp(offset)))/2,
+             "native final offset corroborates projected epoch label")
+    words = trace["intervals_s_hex"]
+    _require(type(words) is list and bool(words), "nonempty native accepted steps")
+    intervals = _decode(words, len(words))
+    cap = settings["maximum_step_s"]
+    _require(type(trace["interval_count"]) is int and trace["interval_count"] == len(intervals)
+             and all(0 < interval <= cap for interval in intervals)
+             and trace["minimum_interval_s_hex"] == min(intervals).hex()
+             and trace["maximum_interval_s_hex"] == max(intervals).hex(), "accepted full-step count/progress/ceiling/extrema")
+    _require(type(row["checked_state_count"]) is int and row["checked_state_count"] >= len(intervals)+2
+             and row["check_coverage"] == _COVERAGE, "sampled guard coverage, separate from accepted steps")
+    return {"profile_id": profile, "maximum_step_s": cap, "interval_count": len(intervals),
+            "observed_maximum_interval_s": max(intervals), "ceiling_attained": max(intervals) == cap}
+
+
+def _coast_time(time: dict[str, Any], rows: list[dict[str, Any]]) -> bool:
+    _require(set(time) == {"equal", "delta_s_hex"} and type(time["equal"]) is bool,
+             "direct native time pair receipt")
+    delta = _decode([time["delta_s_hex"]], 1)[0]
+    offsets = _decode([r["step_trace"]["native_final_error_s_hex"] for r in rows], 2)
+    rounding = sum((Fraction(math.ulp(v))/2 for v in [delta, *offsets]), Fraction())
+    _require(time["equal"] is (delta == 0.0)
+             and abs(Fraction(delta)-(Fraction(offsets[1])-Fraction(offsets[0]))) <= rounding,
+             "native pair comparison disagrees with independently audited time receipts")
+    _require(not time["equal"] or rows[0]["step_trace"]["terminal_epoch_tdb_s_hex"] == rows[1]["step_trace"]["terminal_epoch_tdb_s_hex"],
+             "coeval native endpoints cannot have different terminal labels")
+    return time["equal"]
+
+
+def _coast_journal(directory: Path, result: dict[str, Any], plan: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]:
+    paths = sorted((directory/"records").iterdir())
+    previous: str | None = None
+    pending: dict[str, str] | None = None
+    first_error: str | None = None
+    decision: dict[str, Any] | None = None
+    attempts = 0
+    rows: list[dict[str, Any]] = []
+    row_refs: list[dict[str, str]] = []
+    decision_refs: list[dict[str, str]] = []
+    cap_activity: list[dict[str, Any]] = []
+    counters = {"control_attempts": 0, "attempted_arcs": 0, "completed_arcs": 0}
+    for index, path in enumerate(paths):
+        record = _read(path)
+        digest = _pin(path)
+        ref = {"path": "records/"+path.name, "sha256": digest}
+        _require(path.name == f"{index:012d}.json" and record["sequence"] == index
+                 and record["schema"] == "ariadna-precision-campaign-record-v1" and record["previous_sha256"] == previous,
+                 "immutable common-entry journal chain")
+        previous = digest
+        payload = record["payload"]
+        kind = record["kind"]
+        if kind == "attempt":
+            _require(pending is None and first_error is None and decision is None and attempts < 2,
+                     "no overlap, no continuation after failure, and no retry")
+            profile = _COAST_IDS[attempts]
+            point = {"id": attempts, "index": attempts, "role": "coast", "profile": profile}
+            _require(_same(payload, {"profile_id": profile, "repeat_index": 0, "point": point}), "exact T2/T3 coast schedule")
+            pending = ref
+            attempts += 1
+        elif kind == "row":
+            _require(pending is not None and payload["attempt"] == pending and first_error is None, "row retains its live attempted role")
+            row, error = payload["row"], payload["error"]
+            _require(error is None or (type(error) is str and bool(error)), "honest contextual coast error")
+            profile = _COAST_IDS[attempts-1]
+            for k, expected in (("id", attempts-1), ("index", attempts-1), ("role", "coast"), ("profile", profile)):
+                _require(type(row[k]) is type(expected) and row[k] == expected, "frozen coast row point "+k)
+            for k in counters:
+                _require(type(row[k]) is int and row[k] in (0, 1), "bounded single-coast counter "+k)
+                counters[k] += row[k]
+            _require(row["control_attempts"] == 0 and row["completed_arcs"] <= row["attempted_arcs"],
+                     "no controls and no invented successful work")
+            if error is None:
+                cap_activity.append(_coast_row(row, profile, data, plan["settings"][profile]))
+                rows.append(row)
+            else:
+                first_error = error
+            row_refs.append(ref)
+            pending = None
+        elif kind == "decision":
+            _require(decision is None and first_error is None and pending is None and len(rows) == 2
+                     and set(payload) == {"time"}, "pair decision only after two valid fresh coasts")
+            decision = payload["time"]
+            decision_refs.append(ref)
+        elif kind == "failure":
+            error = payload["error"]
+            _require(pending is None and type(error) is str and bool(error), "durable contextual failure")
+            first_error = first_error or error
+        else:
+            _require(False, "unexpected common-entry journal record "+str(kind))
+    _require(pending is None and len(paths) == result["records"] and previous == result["last_record_sha256"]
+             and row_refs == result["rows"] and decision_refs == result["decisions"], "complete common-entry record joins")
+    _require(all(type(result["counters"][k]) is int and result["counters"][k] == v for k, v in
+                 {"evaluations_attempted": attempts, **counters}.items()), "actual common-entry counters")
+    complete = result["status"] == "completed"
+    _require((complete and first_error is None and result["first_error"] is None and decision is not None)
+             or (result["status"] == "failed" and first_error is not None and result["first_error"] == first_error),
+             "first failure preserved and no partial completion claim")
+    coeval = _coast_time(decision, rows) if decision is not None else None
+    if complete:
+        _require(result["termination"] == ("coast-compared" if coeval else "epoch-mismatch"), "terminal outcome matches native epoch comparison")
+    info: dict[str, Any] = {"coeval": coeval, "archive_epoch_matches": None, "restart_words_match": None,
+                           "comparisons": None, "step_cap_activity": cap_activity}
+    if complete:
+        saved = [data["coast_baselines"][profile] for profile in _COAST_IDS]
+        label_matches = all(r["step_trace"]["terminal_epoch_tdb_s_hex"] == s["terminal_epoch_tdb_s_hex"]
+                            for r, s in zip(rows, saved, strict=True))
+        exact = all(rows[0][k] == saved[0][k] for k in ("end_si_hex", "local_end_si_hex"))
+        info.update(archive_epoch_matches=label_matches, restart_words_match=exact if label_matches else None,
+                    comparisons=_coast_exact_comparison(
+                        [_decode(r["end_si_hex"], 7) for r in saved], [_decode(r["end_si_hex"], 7) for r in rows],
+                        coeval=coeval is True, archive_epoch_matches=label_matches))
+    return info
+
+
+def _audit_coast(directory: Path, data: dict[str, Any], plan: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
+    """Saved-only E29.40 audit. Invalid or incomplete work never yields a gate verdict."""
+    _common_entry_anchors(data)
+    request = data["request"]
+    _require(_same(request, _read(directory/"request.json")), "literal saved coast request")
+    _require(all(a["method"] == _COAST_METHOD and a["origin_mode"] == _MODE for a in (plan, result))
+             and plan["p3_qualified"] is False and result["p3_qualified"] is False
+             and plan["profile_ids"] == list(_COAST_IDS) and _same(plan["coast_entry"], data["coast_entry"])
+             and _same(plan["settings"], {_COAST_IDS[0]: _settings(2)["coast"], _COAST_IDS[1]: _step_settings()["coast"]}),
+             "distinct common-entry method and literal T2/T3 coast plan")
+    _require(result["qualification_only"] is (request["data_profile"] == "synthetic-qualification")
+             and all(result[k] is False for k in ("scientific_acceptance", "model_adopted", "continuous_safety_verified",
+                                                 "point_consistency_established", "p0_parity"))
+             and not result["repeats_exact"] and not result["ssb_comparisons"], "coast result cannot claim full-route or physical success")
+    obs = data["selected"]["observation"]
+    _require(all(_same(plan[k], obs[k]) for k in ("q_hex", "raw_z_hex", "phase_hex", "target_state_si"))
+             and plan["controls_hex"] == data["selected"]["row"]["controls_hex"]
+             and plan["units"] == {"origin": "SSB", "orientation": "J2000", "time_scale": "TDB seconds since J2000",
+                                     "position": "m", "velocity": "m/s", "mass": "kg"}, "coast mission identity and coordinate labels")
+    metrics = _coast_journal(directory, result, plan, data)
+    before, after = [_ref(directory, result[k]) for k in ("frozen_before", "frozen_after")]
+    _require(before.read_bytes() == after.read_bytes() and result["checkout_unchanged"] is True,
+             "frozen common-entry checkout")
+    snapshot = _read(after)
+    repo = Path(request["repository"])
+    _require(all(not Path(name).is_absolute() and (repo/name).resolve().is_relative_to(repo.resolve())
+                 and _pin(repo/name) == digest for name, digest in snapshot["files"].items()), "current frozen coast checkout members")
+    pins_before, pins_after = [_read(directory/name) for name in ("pinned-before.json", "pinned-after.json")]
+    _require(pins_before == pins_after and all(_pin(Path(name)) == digest for name, digest in pins_after.items()),
+             "unchanged coast protected bytes")
+    for mapping_name in ("current_runtime_source_sha256", "current_scipy_source_sha256", "resource_sha256", "conda_record_sha256"):
+        _require(all(pins_before.get(p) == h for p, h in data["sources"][mapping_name].items()), "coast protected inventory "+mapping_name)
+    for key in (*_COAST_ANCHORS, "qualification", *(("synthetic_factory",) if "synthetic_factory" in request else ())):
+        _require(pins_before.get(request[key]["path"]) == request[key]["sha256"], "coast protected request reference "+key)
+    complete = result["status"] == "completed"
+    _require(not complete or result["final_resources_verified"] is True, "final coast native resources verified before complete")
+    return {"schema": "ariadna-precision-campaign-audit-v1", "method": _COAST_METHOD, "origin_mode": _MODE,
+            "passed": True, "complete": complete, "first_error": None, "records": result["records"],
+            "input_sha256": _pin(directory/"input.json"), "plan_sha256": _pin(directory/"plan.json"),
+            "result_sha256": _pin(directory/"result.json"), "frozen_head": snapshot["head"], "frozen_snapshot_equal": True,
+            "point_consistency_established": False, "scientific_acceptance": False, "model_adopted": False,
+            "continuous_safety_verified": False, **metrics}
+
+
 def _audit(directory: Path) -> dict[str, Any]:
     result = _read(directory/"result.json")
     if not (directory/"input.json").exists():
@@ -733,6 +1138,8 @@ def _audit(directory: Path) -> dict[str, Any]:
         _require(value["schema"] == f"ariadna-precision-campaign-{name}-v1", name+" schema")
     _require(result["input_sha256"] == _pin(directory/"input.json") and
              result["plan_sha256"] == _pin(directory/"plan.json"), "input/plan hashes")
+    if data["request"].get("method") == _COAST_METHOD:
+        return _audit_coast(directory, data, plan, result)
     _anchors(data)
     _require(_same(data["request"], _read(directory/"request.json")), "literal saved request")
     _require(data["request"].get("method", "fixed-command-explicit-integration-precision-v1") in ("fixed-command-explicit-integration-precision-v1", _TMETHOD, _STEP_METHOD), "supported maintained method")
@@ -969,7 +1376,7 @@ def audit(directory: Path) -> dict[str, Any]:
     """Authenticate and independently classify complete or partial saved evidence."""
     try:
         return _audit(Path(directory))
-    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, zipfile.BadZipFile) as exc:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, ArithmeticError, zipfile.BadZipFile) as exc:
         return {"schema": "ariadna-precision-campaign-audit-v1", "passed": False,
                 "complete": False, "first_error": f"{type(exc).__name__}: {exc}",
                 "point_consistency_established": False, "scientific_acceptance": False,

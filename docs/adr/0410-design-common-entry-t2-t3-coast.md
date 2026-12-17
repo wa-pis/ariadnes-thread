@@ -1,8 +1,8 @@
 # 0410 — Compare T2 and T3 on a common-entry coast
 
 Date: 2026-12-17 (Europe/Samara)
-Decision status: accepted — design only
-Implementation: not started; archive and source checks complete, native qualification and retained comparison pending
+Decision status: accepted — implemented and software-qualified
+Implementation: E29.40 software qualification complete; E29.41 retained comparison unrun
 Scope / milestone: M3, E29.39–E29.41, one unpowered coast at the retained fixed-command point
 Base revision: `2f32b5554f3849aadc8d381f60b8441d9739ce1c`, clean before design
 Related OpenSpec: [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-compare-t2-and-t3-on-one-common-entry-coast), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md)
@@ -150,5 +150,41 @@ false adoption flags and paused automation remain unchanged.
   against [shared composer and telemetry](../../src/space_nav/research_propagation.py),
   [native setup and completion](../../src/space_nav/trajectory.py), and the
   [profile registry](../../src/space_nav/research_precision_profiles.py).
-- Local links, diff and strict OpenSpec verified. No code change, scientific
-  execution, SPICE or integration. Runtime tests were not repeated.
+- At the design checkpoint, local links, diff and strict OpenSpec passed.
+  No code or scientific execution was needed at that checkpoint.
+
+### E29.40 implementation qualification — 2026-12-18
+
+- Implemented `fixed-command-common-entry-coast-v1` using the shared force, frame, history and
+  sampled-state guard machinery. The campaign binds both retained parents
+  and schedules T2 then T3 from the same exact T2 entry, with thrust off.
+  The independent saved-only audit verifies native time receipts before
+  judging numerical agreement and reports restart drift, common-entry
+  disagreement and archival remainder separately.
+- The producer and independent auditor admitted the actual archived inputs:
+  102 protected paths; zero heavy imports,
+  scientific calls or retained evaluations. The producer and auditor also admitted the final qualification without scientific calls.
+- 21 cold/artificial and saved-audit cases, 4 live common-entry cases, and 165 focused native regression cases passed. Coverage includes cold start,
+  tampered evidence, partial failure, restart drift, exact native epoch
+  discrimination, and unchanged gates; native artificial oracles cover
+  frame, force, mass, maximum step and sampled guards.
+- The first frozen attempt exposed a legacy T3 trace callback incompatibility
+  and a timeout in a synthetic padded-episode test wrapper. The legacy call
+  shape was restored, and the test wrapper now has the same 1500 s outer wait
+  as the existing full-volume harness. No propagation deadline or gate changed.
+  The evidence archive preserves that attempt and the new required runs.
+- Required lanes on design base `1650387`: 10544 portable passed / 42 historical skips / 490 live passed;
+  all 2312 checkout files frozen throughout the required
+  run (3883.314 s). The live lane includes existing SPICE/TudatPy
+  tests. Ruff and strict OpenSpec passed.
+  After the frozen run, a trailing blank line was removed from the native
+  test file. Its syntax tree and compiled code were identical.
+- [Qualification receipt](experiments/0410-common-entry-coast-qualification.json) and
+  [qualification evidence](experiments/0410-common-entry-coast-qualification-evidence.zip) retain the
+  exact-source, required-lane and focused verification records.
+
+This qualifies software only. E29.41 was not run and remains subject to
+separate retained authorization. No prior retained evidence, physical model
+or numerical gate was changed. No point-consistency, target-closure or
+mission-safety conclusion was promoted. M3/task 3.9 remain open;
+automation stays PAUSED.

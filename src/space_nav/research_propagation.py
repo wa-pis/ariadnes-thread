@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import replace
 import json
 import math
@@ -23,7 +24,8 @@ from .research import (
     _canonical_object,
 )
 from .research_precision_profiles import (
-    ExplicitIntegrationProfile, OriginMode, STEP_REFINEMENT_PROFILE_ID,
+    ExplicitIntegrationProfile, FIXED_ORIGIN_PROFILE_IDS, OriginMode,
+    STEP_REFINEMENT_PROFILE_ID, get_profile,
 )
 
 
@@ -282,147 +284,26 @@ def _compose_research_run(
                 environment,
                 burn_id=burn_id,
             )
-            detected: TrajectoryRefinementError | None = None
 
-            def stop(at: float) -> bool:
-                nonlocal detected
-                budget.check()
-                if detected is not None:
-                    return True
-                # Exact time termination can evaluate a trial past the arc end.
-                # It is outside this requested arc, not counted as checked.
-                if at > end:
-                    return False
-                try:
-                    body = environment.bodies.get(physical.SPACECRAFT_BODY_NAME)
-                    sample, sample_mass = body.state, body.mass
-                except Exception as exc:
-                    physical._raise_refinement_error(
-                        budget.candidate_id, "research-guard", str(exc), exc
-                    )
-                try:
-                    check_state(at, sample, sample_mass)
-                except TrajectoryRefinementError as exc:
-                    detected = exc
-                    return True
-                return False
+            def build_integrator() -> Any:
+                if explicit_profile is None:
+                    return physical._build_arc_integrator(budget.candidate_id, arc, tighter=tighter)
+                return physical._build_integrator_from_profile(
+                    budget.candidate_id, arc, json.loads(settings_json)[arc],
+                )
 
-            try:
-                termination = propagation_setup.propagator.hybrid_termination(
-                    [
-                        propagation_setup.propagator.custom_termination(stop),
-                        propagation_setup.propagator.time_termination(
-                            end, terminate_exactly_on_final_condition=True
-                        ),
-                    ],
-                    fulfill_single_condition=True,
-                )
-            except Exception as exc:
-                physical._raise_refinement_error(
-                    budget.candidate_id, "research-termination", str(exc), exc
-                )
-            integrator = physical._build_arc_integrator(
-                budget.candidate_id, arc, tighter=tighter
-            ) if explicit_profile is None else physical._build_integrator_from_profile(
-                budget.candidate_id, arc, json.loads(settings_json)[arc]
-            )
             origin = state[:3] if origin_mode != "ssb" else None
             local_state = state if origin is None else (0.0, 0.0, 0.0, *state[3:])
-            origin_name = "SSB" if origin is None else _install_constant_arc_origin(
-                budget.candidate_id, environment.bodies, index, origin,
-            )
-            origin_entry = None if origin is None else {
-                "arc": arc, "origin_name": origin_name,
-                "origin_position_m_hex": [v.hex() for v in origin],
-                "initial_epoch_tdb_s_hex": epoch.hex(),
-                "initial_local_state_si_hex": [v.hex() for v in (*local_state, mass)],
-                "terminal_local_state_si_hex": None,
-            }
-            coupled = physical._build_coupled_arc_settings(
-                budget.candidate_id,
-                environment.bodies,
-                accelerations,
-                local_state,
-                mass,
-                epoch,
-                integrator,
-                termination,
-                thrust_enabled=burn_id is not None,
-                **({"integration_origin_name": origin_name} if origin is not None else {}),
-            )
-            prior_attempts = budget.native_arc_propagations
-            try:
-                simulator = physical._run_native_arc(
-                    budget, environment.bodies, coupled, first_in_evaluation=index == 0
-                )
-            finally:
-                if origin_entry is not None and budget.native_arc_propagations > prior_attempts:
-                    ledger["arcs"].append(origin_entry)
-            try:
-                succeeded = simulator.integration_completed_successfully
-            except Exception as exc:
-                physical._raise_refinement_error(
-                    budget.candidate_id, "research-completion", str(exc), exc
-                )
-            if succeeded is not True:
-                raise TrajectoryRefinementError(
-                    f"native integration failed; detected event: {detected}"
-                )
-            if detected is not None:
-                raise detected  # Known event before final-epoch mismatch.
-            try:
-                history = simulator.state_history
-                samples = sorted(history.items())
-            except Exception as exc:
-                physical._raise_refinement_error(
-                    budget.candidate_id, "research-history", str(exc), exc
-                )
-            for at, raw in samples:
-                budget.check()
-                try:
-                    flatten = getattr(raw, "reshape", None)
-                    values = tuple(flatten(-1) if callable(flatten) else raw)
-                    if len(values) != 7:
-                        raise ValueError("saved state must have seven components")
-                    at = physical._finite_float("history epoch", at)
-                except (TypeError, ValueError) as exc:
-                    physical._raise_refinement_error(
-                        budget.candidate_id, "research-history", str(exc), exc
-                    )
-                check_state(at, _restore_ssb(values[:6], origin), values[6])
-                if burn_id is None and values[6] != mass:
-                    raise ValueError("coast mass changed in saved history")
-            if not samples or samples[0][0] != epoch:
-                raise ValueError("native history must begin at the supplied epoch")
-            first = samples[0][1]
-            flatten = getattr(first, "reshape", None)
-            first = tuple(flatten(-1) if callable(flatten) else first)
-            initial_matches = first == (*local_state, mass)
-            if origin is not None:
-                initial_matches = (
-                    [float(v).hex() for v in first] == [v.hex() for v in (*local_state, mass)]
-                    and [float(v).hex() for v in (*_restore_ssb(first[:6], origin), first[6])]
-                    == [v.hex() for v in (*state, mass)]
-                )
-            if not initial_matches:
-                raise ValueError(
-                    "native initial state/mass differs from supplied handoff"
-                )
-            next_state, next_mass = physical._read_completed_arc_state(
-                budget.candidate_id,
-                arc,
-                simulator,
-                end,
+            next_state, next_mass, _, trace, _ = _run_sampled_arc(
+                budget, environment, propagation_setup, arc,
+                index=index, epoch=epoch, end=end, state=state, local_state=local_state,
+                mass=mass, origin=origin, burn_id=burn_id, accelerations=accelerations,
+                check_state=check_state, build_integrator=build_integrator,
+                first_in_evaluation=index == 0, origin_rows=ledger["arcs"],
+                trace_maximum_step_s=settings[arc]["maximum_step_s"] if step_trace is not None else None,
             )
             if step_trace is not None:
-                step_trace["arcs"].append(_accepted_step_trace(
-                    budget.candidate_id, arc, simulator, coupled, epoch, end,
-                    settings[arc]["maximum_step_s"],
-                ))
-            if origin_entry is not None:
-                origin_entry["terminal_local_state_si_hex"] = [v.hex() for v in (*next_state, next_mass)]
-                origin_entry["terminal_epoch_tdb_s_hex"] = float(samples[-1][0]).hex()
-            next_state = _restore_ssb(next_state, origin)
+                step_trace["arcs"].append(trace)
             if burn_id is None:
                 if next_mass != mass:
                     raise ValueError("coast mass changed")
@@ -501,6 +382,281 @@ def _compose_research_run(
         )
 
 
+def _run_sampled_arc(
+    budget: physical._RefinementBudget,
+    environment: physical._PhysicalEnvironment,
+    propagation_setup: Any,
+    arc: str,
+    *,
+    index: int,
+    epoch: float,
+    end: float,
+    state: tuple[float, ...],
+    local_state: tuple[float, ...],
+    mass: float,
+    origin: tuple[float, ...] | None,
+    burn_id: str | None,
+    accelerations: Any,
+    check_state: Callable[[float, object, object], None],
+    build_integrator: Callable[[], Any],
+    first_in_evaluation: bool,
+    origin_rows: list[dict[str, Any]] | None = None,
+    trace_maximum_step_s: float | None = None,
+    exact_native_start: bool = False,
+) -> tuple[physical.Cartesian6, float, physical.Cartesian6, dict[str, object] | None, Any]:
+    """Apply the shared research guard and coupled/native history contract."""
+    detected: TrajectoryRefinementError | None = None
+
+    def stop(at: float) -> bool:
+        nonlocal detected
+        budget.check()
+        if detected is not None:
+            return True
+        # Exact time termination can evaluate a trial past the arc end.
+        # It is outside this requested arc, not counted as checked.
+        if at > end:
+            return False
+        try:
+            body = environment.bodies.get(physical.SPACECRAFT_BODY_NAME)
+            sample, sample_mass = body.state, body.mass
+        except Exception as exc:
+            physical._raise_refinement_error(
+                budget.candidate_id, "research-guard", str(exc), exc
+            )
+        try:
+            check_state(at, sample, sample_mass)
+        except TrajectoryRefinementError as exc:
+            detected = exc
+            return True
+        return False
+
+    try:
+        termination = propagation_setup.propagator.hybrid_termination(
+            [
+                propagation_setup.propagator.custom_termination(stop),
+                propagation_setup.propagator.time_termination(
+                    end, terminate_exactly_on_final_condition=True
+                ),
+            ],
+            fulfill_single_condition=True,
+        )
+    except Exception as exc:
+        physical._raise_refinement_error(
+            budget.candidate_id, "research-termination", str(exc), exc
+        )
+    integrator = build_integrator()
+    origin_name = "SSB" if origin is None else _install_constant_arc_origin(
+        budget.candidate_id, environment.bodies, index, origin,
+    )
+    origin_entry = None if origin is None else {
+        "arc": arc, "origin_name": origin_name,
+        "origin_position_m_hex": [v.hex() for v in origin],
+        "initial_epoch_tdb_s_hex": epoch.hex(),
+        "initial_local_state_si_hex": [v.hex() for v in (*local_state, mass)],
+        "terminal_local_state_si_hex": None,
+    }
+    coupled = physical._build_coupled_arc_settings(
+        budget.candidate_id,
+        environment.bodies,
+        accelerations,
+        local_state,
+        mass,
+        epoch,
+        integrator,
+        termination,
+        thrust_enabled=burn_id is not None,
+        **({"integration_origin_name": origin_name} if origin is not None else {}),
+    )
+    prior_attempts = budget.native_arc_propagations
+    try:
+        simulator = physical._run_native_arc(
+            budget, environment.bodies, coupled, first_in_evaluation=first_in_evaluation
+        )
+    finally:
+        if (origin_entry is not None and origin_rows is not None
+                and budget.native_arc_propagations > prior_attempts):
+            origin_rows.append(origin_entry)
+    try:
+        succeeded = simulator.integration_completed_successfully
+    except Exception as exc:
+        physical._raise_refinement_error(
+            budget.candidate_id, "research-completion", str(exc), exc
+        )
+    if succeeded is not True:
+        raise TrajectoryRefinementError(
+            f"native integration failed; detected event: {detected}"
+        )
+    if detected is not None:
+        raise detected  # Known event before final-epoch mismatch.
+    native_times = None
+    try:
+        if exact_native_start:
+            from tudatpy.astro.time_representation import Time
+
+            # An epoch can round to the same float label as its neighbor.
+            # Guard every saved native state, even in that case.
+            native_history = simulator.state_history_time_object
+            native_times = sorted(native_history)
+            if not native_times or native_times[0] != Time(epoch):
+                raise ValueError("native coast start differs from the common constructor epoch")
+            samples = [(at.to_float(), native_history[at]) for at in native_times]
+        else:
+            samples = sorted(simulator.state_history.items())
+    except Exception as exc:
+        physical._raise_refinement_error(
+            budget.candidate_id, "research-history", str(exc), exc
+        )
+    for at, raw in samples:
+        budget.check()
+        try:
+            flatten = getattr(raw, "reshape", None)
+            values = tuple(flatten(-1) if callable(flatten) else raw)
+            if len(values) != 7:
+                raise ValueError("saved state must have seven components")
+            at = physical._finite_float("history epoch", at)
+        except (TypeError, ValueError) as exc:
+            physical._raise_refinement_error(
+                budget.candidate_id, "research-history", str(exc), exc
+            )
+        check_state(at, _restore_ssb(values[:6], origin), values[6])
+        if burn_id is None and values[6] != mass:
+            raise ValueError("coast mass changed in saved history")
+    if not samples or samples[0][0] != epoch:
+        raise ValueError("native history must begin at the supplied epoch")
+    first = samples[0][1]
+    flatten = getattr(first, "reshape", None)
+    first = tuple(flatten(-1) if callable(flatten) else first)
+    initial_matches = first == (*local_state, mass)
+    if origin is not None:
+        initial_matches = (
+            [float(v).hex() for v in first] == [v.hex() for v in (*local_state, mass)]
+            and [float(v).hex() for v in (*_restore_ssb(first[:6], origin), first[6])]
+            == [v.hex() for v in (*state, mass)]
+        )
+    if not initial_matches:
+        raise ValueError(
+            "native initial state/mass differs from supplied handoff"
+        )
+    next_state, next_mass = physical._read_completed_arc_state(
+        budget.candidate_id,
+        arc,
+        simulator,
+        end,
+    )
+    if native_times is not None:
+        raw = samples[-1][1]
+        flatten = getattr(raw, "reshape", None)
+        last = tuple(flatten(-1) if callable(flatten) else raw)
+        if [float(v).hex() for v in last] != [v.hex() for v in (*next_state, next_mass)]:
+            raise ValueError("native and projected terminal coast state words differ")
+    trace = None
+    if trace_maximum_step_s is not None:
+        trace = _accepted_step_trace(
+            budget.candidate_id, arc, simulator, coupled, epoch, end,
+            trace_maximum_step_s,
+            **({"native_times": native_times} if native_times is not None else {}),
+        )
+    if origin_entry is not None:
+        origin_entry["terminal_local_state_si_hex"] = [v.hex() for v in (*next_state, next_mass)]
+        origin_entry["terminal_epoch_tdb_s_hex"] = float(samples[-1][0]).hex()
+    return (
+        _restore_ssb(next_state, origin), next_mass, next_state, trace,
+        native_times[-1] if native_times else None,
+    )
+
+
+def _propagate_common_entry_coast(
+    budget: physical._RefinementBudget,
+    scenario: Scenario,
+    environment: physical._PhysicalEnvironment,
+    entry: dict[str, Any],
+    profile_id: str,
+    row: dict[str, Any],
+) -> Any:
+    """Collect just the coast; retain its native Time key outside the JSON row."""
+    if profile_id not in (FIXED_ORIGIN_PROFILE_IDS[2], STEP_REFINEMENT_PROFILE_ID):
+        raise ValueError("common-entry qualification accepts T2 and T3 only")
+    if budget.control_attempts != 0 or budget.native_arc_propagations != 0:
+        raise ValueError("common-entry coast requires an unused budget; no retry")
+    if (
+        environment.model_id != physical.PHYSICAL_MODEL_IDENTIFIER
+        or (environment.origin, environment.orientation) != ("SSB", "J2000")
+    ):
+        raise ValueError("common-entry environment must match the pinned model and frame")
+    origin = tuple(map(float.fromhex, entry["origin_position_m_hex"]))
+    local = tuple(map(float.fromhex, entry["initial_local_state_si_hex"]))
+    epoch = float.fromhex(entry["initial_epoch_tdb_s_hex"])
+    end = float.fromhex(entry["scheduled_end_epoch_tdb_s_hex"])
+    if (
+        entry.get("origin_name") != "AriadnaResearchOrigin1"
+        or len(origin) != 3 or len(local) != 7
+        or [v.hex() for v in local[:3]] != ["0x0.0p+0"] * 3
+        or not all(math.isfinite(value) for value in (*origin, *local, epoch, end))
+        or not environment.initial_epoch_tdb_s <= epoch < end <= environment.final_epoch_tdb_s
+    ):
+        raise ValueError("invalid common-entry coast input or environment interval")
+    local_state, mass = local[:6], local[6]
+    state = _restore_ssb(local_state, origin)
+    settings = get_profile(profile_id).settings_for("coast")
+    checked = 0
+    origin_rows: list[dict[str, Any]] = []
+
+    def check_state(at: float, sampled: object, sampled_mass: object) -> None:
+        nonlocal checked
+        rejection = physical._classify_environment_trial_state(
+            budget, environment, at, sampled, sampled_mass, scenario.spacecraft.dry_mass_kg,
+        )
+        checked += 1
+        if sampled_mass == scenario.spacecraft.dry_mass_kg:
+            rejection = "rejected-dry-mass"
+        if rejection is not None:
+            raise TrajectoryRefinementError(f"coast at {at} TDB s: {rejection}")
+
+    def build_integrator() -> Any:
+        return physical._build_integrator_from_profile(budget.candidate_id, "coast", settings)
+
+    try:
+        budget.check()
+        check_state(epoch, state, mass)
+        propagation_setup = physical._import_tudat_propagation_setup()
+        accelerations = physical._build_arc_force_models(
+            budget.candidate_id, environment, burn_id=None,
+        )
+        ssb_end, final_mass, local_end, trace, native_end = _run_sampled_arc(
+            budget, environment, propagation_setup, "coast",
+            index=1, epoch=epoch, end=end, state=state, local_state=local_state,
+            mass=mass, origin=origin, burn_id=None, accelerations=accelerations,
+            check_state=check_state, build_integrator=build_integrator,
+            first_in_evaluation=True, origin_rows=origin_rows,
+            trace_maximum_step_s=settings["maximum_step_s"],
+            exact_native_start=True,
+        )
+        if final_mass != mass or trace is None or native_end is None or len(origin_rows) != 1:
+            raise ValueError("common-entry coast must retain its handoff, constant mass and native steps")
+        readback = {
+            key: origin_rows[0][key]
+            for key in ("origin_name", "origin_position_m_hex", "initial_local_state_si_hex",
+                        "initial_epoch_tdb_s_hex")
+        }
+        readback["scheduled_end_epoch_tdb_s_hex"] = end.hex()
+        if readback != entry:
+            raise ValueError("native common-entry constructor words changed")
+        budget.check()
+        row.update(
+            outcome="completed", actual_profile=profile_id, settings=settings, thrust_enabled=False,
+            entry=readback,
+            local_end_si_hex=[v.hex() for v in (*local_end, final_mass)],
+            end_si_hex=[v.hex() for v in (*ssb_end, final_mass)],
+            step_trace=trace, completed_arcs=1,
+        )
+        return native_end
+    finally:
+        row.update(
+            attempted_arcs=budget.native_arc_propagations,
+            control_attempts=budget.control_attempts,
+            checked_state_count=checked, check_coverage=_COVERAGE,
+        )
+
 def _restore_ssb(state: object, origin: tuple[float, ...] | None) -> physical.Cartesian6:
     """Add the constant origin to position only, once at a history/output boundary."""
     values = physical._finite_cartesian_values(state, "propagation-frame state")
@@ -531,13 +687,14 @@ def _install_constant_arc_origin(
 def _accepted_step_trace(
     candidate_id: object, arc: str, simulator: Any, coupled: Any,
     start_epoch_tdb_s: float, final_epoch_tdb_s: float, maximum_step_s: float,
+    *, native_times: list[Any] | None = None,
 ) -> dict[str, object]:
     """Record native-Time accepted full steps; absolute float labels are not durations."""
     try:
         frequency = coupled.processing_settings.results_save_frequency_in_steps
         if type(frequency) is not int or frequency != 1:
             raise ValueError("accepted step trace requires saving every full step")
-        times = sorted(simulator.state_history_time_object)
+        times = sorted(simulator.state_history_time_object) if native_times is None else native_times
         if len(times) < 2:
             raise ValueError("accepted step trace requires native initial/final epochs")
         intervals = [(right-left).to_float() for left, right in zip(times, times[1:])]

@@ -18,7 +18,7 @@ from types import SimpleNamespace
 from typing import Any
 import zipfile
 
-from .research_precision_profiles import STEP_REFINEMENT_PROFILE_ID
+from .research_precision_profiles import FIXED_ORIGIN_PROFILE_IDS, STEP_REFINEMENT_PROFILE_ID
 
 _ARCS = ("departure-burn", "coast", "arrival-burn")
 _SCALES = (1000.0, 1000.0, 1000.0, 0.01, 0.01, 0.01)
@@ -262,7 +262,7 @@ def _dependencies() -> SimpleNamespace:
     from space_nav.explorer import SCIENCE_LOCK
     from space_nav.models import ImpulsiveTransferCandidate, TrajectoryBoundaryState
     from space_nav.research import _ResearchBudget
-    from space_nav.research_propagation import _compose_research_run
+    from space_nav.research_propagation import _compose_research_run, _propagate_common_entry_coast
     from space_nav.scenario import load_scenario
 
     return SimpleNamespace(
@@ -275,6 +275,8 @@ def _dependencies() -> SimpleNamespace:
         boundary=TrajectoryBoundaryState,
         budget=_ResearchBudget,
         compose=_compose_research_run,
+        coast_budget=trajectory._RefinementBudget,
+        coast=_propagate_common_entry_coast,
         scenario=load_scenario,
     )
 
@@ -299,7 +301,8 @@ def _prepare_trial(
     numerical_source_sha256: dict[str, str] | None = None,
     engineering_source_sha256: dict[str, str] | None = None,
     origin_mode: str = "ssb",
-) -> tuple[Callable[[dict[str, Any], float], None], Callable[[float], None]]:
+    common_entry: dict[str, Any] | None = None,
+) -> tuple[Callable[[dict[str, Any], float], Any], Callable[[float], None]]:
     """Admit retained physics and return an evaluator plus explicit resource check.
 
     Both callables receive the original shared collection deadline. The caller
@@ -410,7 +413,37 @@ def _prepare_trial(
     if time.monotonic() >= deadline_s:
         raise TimeoutError("E22 preparation deadline after coverage")
 
-    def evaluate(row: dict[str, Any], collection_deadline_s: float) -> None:
+    coast_profiles = (FIXED_ORIGIN_PROFILE_IDS[2], STEP_REFINEMENT_PROFILE_ID)
+    coast_attempts = 0
+    coast_completed = 0
+
+    def evaluate_coast(row: dict[str, Any], collection_deadline_s: float) -> Any:
+        nonlocal coast_attempts, coast_completed
+        if (
+            coast_attempts >= len(coast_profiles)
+            or coast_attempts != coast_completed
+            or row["profile"] != coast_profiles[coast_attempts]
+        ):
+            raise ValueError("common-entry coast allows one T2 followed by one T3; no retry")
+        coast_attempts += 1
+        remaining = collection_deadline_s - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("common-entry platform deadline")
+        budget = api.coast_budget(candidate.candidate_id, remaining, max_arcs_per_evaluation=1)
+        budget.deadline_monotonic_s = collection_deadline_s
+        with api.lock:
+            budget.check()
+            env = api.physical._build_physical_environment(candidate, scenario.spacecraft, budget=budget)
+            inventory = _inventory(env)
+            _same(inventory, prior["environment"], "physical environment")
+            row["environment_inventory"] = _json(json.dumps(inventory, allow_nan=False).encode())
+            native_end = api.coast(budget, scenario, env, common_entry, row["profile"], row)
+            coast_completed += 1
+            return native_end
+
+    def evaluate(row: dict[str, Any], collection_deadline_s: float) -> Any:
+        if common_entry is not None:
+            return evaluate_coast(row, collection_deadline_s)
         explicit_profile = None
         if overrides is None:
             if row["profile"] not in ("nominal", "tighter"):
@@ -545,6 +578,32 @@ def prepare_precision_trial(
                           numerical_source_sha256=numerical_source_sha256,
                           engineering_source_sha256=engineering_source_sha256,
                           origin_mode=origin_mode)
+
+
+def prepare_common_entry_coast(
+    inputs: dict[str, Any], deadline_s: float, *,
+    numerical_source_sha256: dict[str, str],
+    engineering_source_sha256: dict[str, str],
+    entry: dict[str, Any],
+) -> tuple[Callable[[dict[str, Any], float], Any], Callable[[float], None]]:
+    """Reuse qualification and fresh physical setup for exactly one coast per recipe."""
+    return _prepare_trial(
+        inputs, deadline_s, numerical_source_sha256=numerical_source_sha256,
+        engineering_source_sha256=engineering_source_sha256,
+        origin_mode="arc-start-constant-inertial",
+        common_entry=_json(json.dumps(entry, allow_nan=False).encode()),
+    )
+
+
+def compare_common_entry_times(first: Any, second: Any) -> dict[str, bool | str]:
+    """Compare native Time keys before using a float offset for the receipt."""
+    if first is None or second is None:
+        raise ValueError("both common-entry runs must return a native terminal epoch")
+    comparison = first == second
+    delta = (second - first).to_float()
+    if type(comparison) is not bool or not math.isfinite(delta) or comparison != (delta == 0.0):
+        raise ValueError("inconsistent signed native terminal epoch difference")
+    return {"equal": comparison, "delta_s_hex": float(delta).hex()}
 
 
 def prepare(
