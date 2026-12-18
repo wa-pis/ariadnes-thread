@@ -3155,3 +3155,9 @@ of 20 µm, and chronological bracket rule SHALL remain unchanged.
 - **WHEN** qualification and separate authorization permit one saved-only execution
 - **THEN** have a separate cold auditor derive the norms, rounding, subset property, strict labels and all preserved labels from the immutable inputs without importing the producer, and apply the first three consecutive interior `above` and last prior `below` within 4 s to the full 4594-label sequence.
 - **AND** if the first trio lacks that anchor, do not substitute a later trio; preserve the original endpoint bracket and the refusal reason. Retain earlier unknowns and isolated above-level points, either of which prevents a first-grid-crossing claim. No continuous, physical or safety claim. Record and stop after the first result.
+
+**E29.52 restricted verification.** The
+[receipt](../../../../../docs/adr/experiments/0418-directional-screen-qualification.json) binds the cold
+artificial producer and independent audit, frozen portable coverage and
+retained static admission. The scientific live prerequisite remains
+open. The admitted ADR0417 evidence was not refined.

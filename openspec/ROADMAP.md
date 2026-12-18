@@ -20,8 +20,10 @@ independent audit of 4594 interior samples. The 88 s anchor gap exceeds 4 s;
 keep the original endpoint bracket. The sampled signal does not locate onset.
 [ADR0418](../docs/adr/0418-design-directional-screen-for-saved-departure-gap.md) designs a saved-box refinement for precisely
 the 87 overlaps at 2611–2697 s, followed by the unchanged global bracket
-rule. Implementation and retained use are pending. No new calculation or
-relaxed gate. M3/task 3.9 remain open; automation PAUSED.
+rule. E29.52 is implemented with verified artificial and portable checks
+([restricted qualification](../docs/adr/experiments/0418-directional-screen-qualification.json)); full-live
+qualification and E29.53 remain pending. No retained refinement or relaxed
+gate. M3/task 3.9 remain open; automation PAUSED.
 
 ## Conditional research direction — not an automatic experiment queue
 

@@ -1,4 +1,4 @@
-- [0418 — Refine the saved departure gap using directional position bounds](0418-design-directional-screen-for-saved-departure-gap.md) — E29.51 design only; 87 saved overlaps, unchanged allowances and gates, no retained refinement.
+- [0418 — Refine the saved departure gap using directional position bounds](0418-design-directional-screen-for-saved-departure-gap.md) — E29.52 implemented and artificial/portable verified ([restricted qualification](experiments/0418-directional-screen-qualification.json)); full-live gate pending, no E29.53.
 - [0417 — Retain the single saved powered-departure grid evaluation](0417-retain-powered-departure-common-grid.md) — E29.50 audited; 4594 interior samples, no qualifying narrow bracket ([outcome](experiments/0417-powered-departure-grid-outcome.json)).
 - [0416 — Compare saved powered departures on a common time grid](0416-design-powered-departure-common-time-grid.md) — E29.49 qualified ([full live](experiments/0416-powered-departure-grid-full-qualification.json), [restricted checkpoint](experiments/0416-powered-departure-grid-qualification.json)); E29.50 retained in [ADR0417](0417-retain-powered-departure-common-grid.md).
 

@@ -2,7 +2,7 @@
 
 Date: 2026-12-18 (Europe/Samara)
 Decision status: accepted — design for a separate saved-only diagnostic
-Implementation: E29.51 design verified against retained records; E29.52 and E29.53 unstarted
+Implementation: E29.52 implemented and portable/artificial checks passed; full-live gate pending, E29.53 unstarted
 Scope / milestone: M3, E29; 87 saved interior epochs after lunar ignition
 Base revision: `003bb85af496ecd0b677020dcd351a3d18c0ac4b`, clean
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [directional-screen requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-refine-the-saved-departure-gap-with-directional-position-bounds)
@@ -148,3 +148,40 @@ experiment is authorized. Automation remains paused.
   result or refusal with all exact bounds, merged classifications and
   process receipts. A valid unresolved result passes the experiment
   recording gate but does not narrow the accepted interval.
+
+## E29.52 implementation and restricted verification
+
+The separate `space_nav.research_departure_refinement` cold entry checks
+the immutable E29.50 capsule and separates `check`, `refine` and
+`audit`. It leaves the qualified E29.50 source inventory intact.
+Static admission authenticated all 4594 saved labels, the 87 target
+operands and both native endpoints without calculating a new retained
+interval. The refinement output binds the old nominal positions and
+empirical operands by digest to the immutable parent witness; it records
+the original screen, original B and E, outward directional bound and
+intersection for each replacement.
+
+The independent auditor does not import the producer. It clamps the
+origin to the difference box and enumerates its corners for the extrema,
+verifies both rounded bounds by exact square comparisons and checks the
+intersection, strict labels and first eligible bracket on the full
+sequence. Four full-size artificial cases cover the 4 s acceptance
+(`[2694, 2698] s`), 5 s refusal, a first unanchored run that a later
+run cannot replace, and an earlier eligible run. All keep the 4507
+untargeted labels unchanged. Unit and cold cases also cover transverse
+improvement, zero crossing in a component, equality at the threshold,
+empirical overlap, pinned-input corruption and a changed audit receipt.
+
+[Restricted qualification](experiments/0418-directional-screen-qualification.json) and its
+[immutable evidence capsule](experiments/0418-directional-screen-qualification-evidence.zip) record 33
+focused passes and the frozen portable lane: 10641 passed,
+42 existing historical skips, exact selected case coverage.
+Ruff, local links, diff and strict OpenSpec passed.
+
+The full scientific live suite needs SPICE/integration and was excluded
+from this stage. The receipt is deliberately not retained-ready, and
+`refine` and `audit` on retained inputs still require complete E29.52
+qualification plus separate E29.53 authorization. The requested push
+skips auto-CI for this commit because it would start SPICE; the workflow
+configuration is unchanged. No SPICE, integration, or E29.53 ran.
+The original endpoint bracket and automation PAUSED stay in force.
