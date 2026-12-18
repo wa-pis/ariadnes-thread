@@ -167,9 +167,16 @@ OpenSpec passed. At this checkpoint the full live suite was excluded.
 **E29.52 full qualification:** 508 live passed with exact selected case
 coverage on a frozen checkout ([full qualification](../../../docs/adr/experiments/0418-directional-screen-full-qualification.json)),
 bound to the unchanged portable checks. SPICE and integration ran only
-in the full live suite. E29.53 remains unstarted.
+in the full live suite. E29.53 was unstarted at qualification.
 
-- [ ] E29.53: after qualification and separate authorization only, refine the 87 pinned rows once and independently audit all replacements and the full merged classification sequence. Keep the original endpoint bracket unless the unchanged rule passes. Verify immutable evidence, links, diff and strict OpenSpec before commit/push. No interpolation, SPICE, integration, retuning or retry.
+- [x] E29.53: after qualification and separate authorization only, refine the 87 pinned rows once and independently audit all replacements and the full merged classification sequence. Keep the original endpoint bracket unless the unchanged rule passes. Verify immutable evidence, links, diff and strict OpenSpec before commit/push. No interpolation, SPICE, integration, retuning or retry.
+
+**E29.53 retained [ADR0419](../../../docs/adr/0419-retain-directional-screen-result.md) / [outcome](../../../docs/adr/experiments/0419-directional-screen-outcome.json):**
+one offline refinement and one independent audit, 87 screens and 4594
+labels verified. All 87 narrowed by 0.180403–0.506492 µm; all still overlap.
+Last below 2610 s to first above run 2698–2700 s gives 88 s (>4 s).
+Retain the original endpoint bracket. Frozen sources and inputs, evidence,
+links, diff and strict OpenSpec verified; pytest not repeated.
 
 ## E28 — diagnose the saved affine model
 

@@ -1,0 +1,251 @@
+{
+  "audit_sha256": "61c8cd0016e5b6e729c0b9f3975c2f4e1ef521db84c92cf4b1ede410ab118dfc",
+  "automation": "PAUSED",
+  "empirical_upper_limit_m": "1/50000",
+  "evidence": {
+    "bytes": 362096,
+    "members": 36,
+    "path": "0419-directional-screen-evidence.zip",
+    "sha256": "0759056d3ea8e999797116a568a797a102d43b47f1940afeb4107c9a6314ae96"
+  },
+  "experiment": "E29.53",
+  "independent_audit": {
+    "checked_labels": 4594,
+    "checked_samples": 87,
+    "localization_status": "unresolved",
+    "passed": true
+  },
+  "localization": {
+    "bracket_elapsed_s": [
+      "0",
+      "19268964063/4194304"
+    ],
+    "earlier_unresolved_elapsed_s": [
+      2592,
+      2597,
+      2598,
+      2599,
+      2600,
+      2601,
+      2602,
+      2603,
+      2604,
+      2605,
+      2606,
+      2607,
+      2608,
+      2611,
+      2612,
+      2613,
+      2614,
+      2615,
+      2616,
+      2617,
+      2618,
+      2619,
+      2620,
+      2621,
+      2622,
+      2623,
+      2624,
+      2625,
+      2626,
+      2627,
+      2628,
+      2629,
+      2630,
+      2631,
+      2632,
+      2633,
+      2634,
+      2635,
+      2636,
+      2637,
+      2638,
+      2639,
+      2640,
+      2641,
+      2642,
+      2643,
+      2644,
+      2645,
+      2646,
+      2647,
+      2648,
+      2649,
+      2650,
+      2651,
+      2652,
+      2653,
+      2654,
+      2655,
+      2656,
+      2657,
+      2658,
+      2659,
+      2660,
+      2661,
+      2662,
+      2663,
+      2664,
+      2665,
+      2666,
+      2667,
+      2668,
+      2669,
+      2670,
+      2671,
+      2672,
+      2673,
+      2674,
+      2675,
+      2676,
+      2677,
+      2678,
+      2679,
+      2680,
+      2681,
+      2682,
+      2683,
+      2684,
+      2685,
+      2686,
+      2687,
+      2688,
+      2689,
+      2690,
+      2691,
+      2692,
+      2693,
+      2694,
+      2695,
+      2696,
+      2697
+    ],
+    "first_above_run_elapsed_s": [
+      2698,
+      2699,
+      2700
+    ],
+    "first_grid_crossing_claim": false,
+    "reason": "no-recent-interior-below",
+    "status": "unresolved"
+  },
+  "measured_revision": "c077cdd546338c1653e7e526aad1fc1c14a1e66d",
+  "model_or_tolerance_changes": false,
+  "offline_admission": {
+    "comparison_sha256": "ad87e86274c968d290f2ee409571c9d726919e1bd4351af5ee3d67cc363967df",
+    "data_profile": "retained",
+    "grid_labels": 4594,
+    "integrations": 0,
+    "native_endpoint_words": [
+      "0x1.d2d247f9d7e7ap+29",
+      "0x1.d2d2d78a79c38p+29"
+    ],
+    "native_interior_equality_claimed": false,
+    "parent_sha256": [
+      "e1f142eb990484df32c8a86da4c39f373fcdc324c9c5a8a7ce12789edee5c475",
+      "cab3e86991665745abd4b6430ba7e233af9248e7790745d5c0bcce14e74ca11f"
+    ],
+    "physical_acceptance": false,
+    "position": "m",
+    "prior_audit_sha256": "28bba9b36790f81d4ddde5aa27c9bee7a72f989595fd3e4de991348ad36597f4",
+    "query_time": "elapsed TDB seconds since ignition",
+    "scientific_calls": 0,
+    "span_elapsed_s": "19268964063/4194304",
+    "spice_queries": 0,
+    "state_frame": "AriadnaResearchOrigin0/J2000",
+    "target_count": 87,
+    "target_elapsed_s": [
+      2611,
+      2697
+    ]
+  },
+  "pinned_inputs_sha256": {
+    "docs/adr/experiments/0417-powered-departure-grid-evidence.zip": "cab3e86991665745abd4b6430ba7e233af9248e7790745d5c0bcce14e74ca11f",
+    "docs/adr/experiments/0417-powered-departure-grid-outcome.json": "e1f142eb990484df32c8a86da4c39f373fcdc324c9c5a8a7ce12789edee5c475",
+    "docs/adr/experiments/0418-directional-screen-full-qualification-evidence.zip": "e0052a73b80a7d7681f20902df804c734f8a807443b0d03fc497adbf5720006a",
+    "docs/adr/experiments/0418-directional-screen-full-qualification.json": "2c36edb1092f877c0a22d811804ba0294a9d0038aa1f96774551caf6713638f2",
+    "docs/adr/experiments/0418-directional-screen-qualification-evidence.zip": "06d7c1b09fd5f155f96d5f1b69111910f2c2c3bdd8b416239b184e6b8f11514e",
+    "docs/adr/experiments/0418-directional-screen-qualification.json": "7a523d045931954901cdb5b6c433a5d38172e149789c541fc3d48177fa46aff3"
+  },
+  "preflight_cli_refusal": {
+    "exit_code": 2,
+    "reason": "launcher dropped command before parsing; no retained refinement or audit attempted"
+  },
+  "processes": {
+    "audit": {
+      "elapsed_s": 0.1811103749787435,
+      "exit_code": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "check": {
+      "elapsed_s": 0.1638184579787776,
+      "exit_code": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualify": {
+      "elapsed_s": 0.04282087495084852,
+      "exit_code": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "578bb291c005ccfe436e817f05e52620cd3e2ebfd8b9acda357166bd5271acb7"
+    },
+    "refine": {
+      "elapsed_s": 0.17430683301063254,
+      "exit_code": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "refinement_sha256": "10fa64ba0466c6f14331ed3e38c3c77f98d742bee05d20a8550c92387b12b1a1",
+  "remote_ci": "One-commit skip: existing CI executes SPICE and integration outside this saved-only scope.",
+  "rerun": false,
+  "run_counters": {
+    "audit_attempts": 1,
+    "audit_exit_code": 0,
+    "audit_passed": true,
+    "checkout_unchanged": true,
+    "first_failure": null,
+    "refinement_attempts": 1,
+    "refinement_exit_code": 0,
+    "retained_inputs_unchanged": true
+  },
+  "runtime_sha256": {
+    "__init__.py": "b990501077b95b1801c8cdad052331a1f712fed18037bb45f62ee169892d8a0f",
+    "__main__.py": "328136cdf86746651d8174043e4d461f62d0d6fc10c37b9b574e9028cd13a9f3",
+    "auditor.py": "fc45839497064a6f212bdaa5fab1089a20d86d7ca4032e15ac5fba2c0f3d16e1",
+    "evidence.py": "92d1923f4e430cd8a36cc3b8fecda29a873cef86f0c4e04afcb7792a430e95f4",
+    "producer.py": "d083c3d138d583c34546900fb80b8fc7c439e29f7b241c058d64af45b54d67f3"
+  },
+  "schema": "ariadna-powered-departure-directional-retained-outcome-v1",
+  "status": "audited-unresolved",
+  "summary": {
+    "accepted_endpoint_bracket_changed": false,
+    "anchor_gap_limit_s": 4,
+    "anchor_gap_s": 88,
+    "anchor_s": 2610,
+    "merged_classifications": {
+      "above": 1889,
+      "below": 2597,
+      "unresolved": 108
+    },
+    "narrowed_count": 87,
+    "remaining_overlaps": 87,
+    "target_count": 87,
+    "target_elapsed_s": [
+      2611,
+      2697
+    ],
+    "untargeted_labels_unchanged": 4507,
+    "width_reduction_max_m": "126623/250000000000",
+    "width_reduction_min_m": "180403/1000000000000",
+    "width_reduction_um": [
+      "0.180403",
+      "0.506492"
+    ]
+  },
+  "threshold_m": "1/10000",
+  "timing_upper_limit_m": "1/100000"
+}

@@ -2,7 +2,7 @@
 
 Date: 2026-12-18 (Europe/Samara)
 Decision status: accepted — design for a separate saved-only diagnostic
-Implementation: E29.52 fully qualified; E29.53 unstarted and requires separate authorization
+Implementation: E29.52 fully qualified; E29.53 consumed once and audited, localization unresolved ([ADR0419](0419-retain-directional-screen-result.md))
 Scope / milestone: M3, E29; 87 saved interior epochs after lunar ignition
 Base revision: `003bb85af496ecd0b677020dcd351a3d18c0ac4b`, clean
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [directional-screen requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-refine-the-saved-departure-gap-with-directional-position-bounds)
@@ -203,3 +203,9 @@ its separate SPICE smoke check is outside that authorization. The
 E29.52 qualification gate is satisfied; separate E29.53 authorization
 is still required. No retained refinement or audit ran, and the original
 endpoint bracket and paused automation remain in force.
+
+## E29.53 retained outcome
+
+[ADR0419](0419-retain-directional-screen-result.md) records the single saved-only run and independent audit.
+All 87 intervals narrowed and all still overlap the threshold. The 88 s
+gap fails the 4 s rule. The original endpoint bracket stays in force.

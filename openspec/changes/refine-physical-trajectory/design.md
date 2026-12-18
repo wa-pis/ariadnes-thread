@@ -17,7 +17,8 @@ boxes for 2611–2697 s. Expand by the same empirical allowance and intersect
 with each old screen. Keep all other classifications and apply the original
 first-run rule to the entire grid. The separate cold paths passed artificial
 checks and the full live prerequisite passed ([full qualification](../../../docs/adr/experiments/0418-directional-screen-full-qualification.json)).
-No retained calculation ran.
+[ADR0419](../../../docs/adr/0419-retain-directional-screen-result.md) records the single retained refinement and audit. All 87 screens
+narrowed and still overlap; the original bracket rule did not pass.
 
 ## Retained numerical comparison — ADR0400
 

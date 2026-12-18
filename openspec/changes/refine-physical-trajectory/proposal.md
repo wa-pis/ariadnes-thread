@@ -14,8 +14,9 @@ native endpoint bracket stands. No SPICE or integration in E29.50.
 threshold overlaps while retaining the empirical allowance and the same
 anchor rule. Artificial refinement, its independent audit and the full
 live suite passed ([full qualification](../../../docs/adr/experiments/0418-directional-screen-full-qualification.json)).
-No retained refinement has run.
-Automation PAUSED; M3/task 3.9 remain open.
+[ADR0419](../../../docs/adr/0419-retain-directional-screen-result.md) retains the one-shot audit: all 87 screens narrowed, but none
+resolved. Keep the original endpoint bracket. Automation PAUSED; M3/task
+3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 

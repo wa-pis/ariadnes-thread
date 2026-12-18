@@ -3162,4 +3162,11 @@ artificial producer and independent audit, frozen portable coverage and
 retained static admission. The
 [full qualification](../../../../../docs/adr/experiments/0418-directional-screen-full-qualification.json)
 binds the subsequent 508 full live passes to the same implementation.
-The admitted ADR0417 evidence was not refined.
+The admitted ADR0417 evidence was not refined at qualification.
+
+**E29.53 retained verification.** The
+[outcome](../../../../../docs/adr/experiments/0419-directional-screen-outcome.json) records
+one refinement and one independent audit of 87 updated screens and 4594
+labels. Every target width decreased and every target still contains the
+level. The first sustained above-level run lacks an anchor within 4 s;
+the original endpoint bracket remains in force.
