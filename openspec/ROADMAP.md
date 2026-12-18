@@ -45,9 +45,35 @@ is queued. M3/task 3.9 open; automation PAUSED.
 | M1 | Archived | Reproducible environment, scenario/time/frame/SPICE contract. |
 | M2 | Archived | Impulsive search and Pareto selection; simplified UI delivered. |
 | M3 | Open | Original physical refinement, numerical and end-to-end gates, including task 3.9. |
-| M4 | Deferred | Estimation and covariance after M3 archival. |
+| M3.5 | Planned | [Payload load planning](#m35-payload-load-planning) after M3 archival. Verify placement, resource accounting and trajectory comparison for one carrier and one probe. |
+| M4 | Deferred | Estimation and covariance after M3.5 archival. |
 | M5 | Deferred | Measurement-aware corrections after M4 archival. |
 | M6 | Deferred | Monte Carlo and independent mission comparison after M5 archival. |
+
+## M3.5 Payload load planning
+
+Close task 3.9 and archive M3 before opening a separate OpenSpec change for
+the [payload requirements](deferred/payload-load-planning/spec.md). Use the
+verified M3 trajectory as a baseline for comparing load plans. The first
+release covers one carrier, one probe, instrument packages and a separate
+propellant module. Keep fleet logistics and general supply networks out of scope.
+
+| Step | Deliverable | Verification |
+| --- | --- | --- |
+| M3.5.1 | Material catalogue with density, state and storage conditions | Reject missing or inconsistent properties. |
+| M3.5.2 | Nested cargo, tanks, containers and mounts | Count each mass and external envelope once. |
+| M3.5.3 | Mass, density and volume accounting | Reproduce the [reference loads](deferred/payload-load-planning/spec.md#reference-case) of 95 kg for A and 100 kg each for B and C. |
+| M3.5.4 | 3D placement within the usable bay | Check orientations, clearances and overlaps. Reject the 1.2 m item constrained to a 1.0 m axis. |
+| M3.5.5 | Center of mass and configuration limits | Identify the failing phase, mount, compatibility rule or balance limit. |
+| M3.5.6 | Transfer and consumption by mission phase | Conserve mass and distinguish carried propellant from the reserve available to the probe. |
+| M3.5.7 | Multi-objective load optimization | Respect mandatory cargo and reserves, reproduce the reference rankings and explain infeasible requests and search limits. |
+| M3.5.8 | Trajectory comparison and 3D visualization | Trace a selected placement and phase inventory to a new scenario. Compare its trajectory result with the unchanged baseline. |
+
+**Exit criterion.** Pass all 14 business acceptance scenarios and demonstrate
+one reproducible end-to-end comparison of load alternatives. Show placement
+and mass margins, usable probe reserves and the trajectory outcome separately.
+Record failed trajectory checks even when the cargo fits. Archive the change
+before starting M4.
 
 ## Scope and history
 
@@ -57,12 +83,6 @@ Keep scientific gates and failed outcomes; use a bounded research campaign rathe
 than an ADR per wrapper or row. Replace the current summary when status changes.
 [Exact previous roadmap](ROADMAP.history-through-e21.md) retains all earlier
 research, extensions, milestone details and unresolved limitations.
-
-## Deferred business requirements
-
-[Payload load planning](deferred/payload-load-planning/spec.md) covers 3D
-placement, mass and volume limits, and the trade-off between instruments and
-propellant delivered to a probe. No milestone is assigned.
 
 <!-- historical-anchor-index -->
 

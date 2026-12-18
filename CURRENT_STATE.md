@@ -13,8 +13,9 @@ allowance contributions and strict above-side headroom. No new
 computation, implementation or retained run. Original endpoint
 bracket unchanged. Automation PAUSED; M3/task 3.9 open.
 
-## Deferred business requirements
+## Planned after M3
 
-[Payload load planning](openspec/deferred/payload-load-planning/spec.md) covers
-cargo placement and probe reserves. The draft and active change pass strict
-validation against `e00a067`. Scheduling requires a separate roadmap decision.
+[Payload load planning](openspec/deferred/payload-load-planning/spec.md) is
+scheduled for [M3.5](openspec/ROADMAP.md#m35-payload-load-planning). Open a
+separate change after M3 archival. M4 follows M3.5 archival. Strict validation
+of the draft and active change covers the planning update based on `a025f06`.

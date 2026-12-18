@@ -1,8 +1,10 @@
-# Payload load planning — deferred business requirements
+# Payload load planning — M3.5 business requirements
 
-Draft requested on 2026-12-15. This entry is outside the active
-[roadmap milestone](../../ROADMAP.md). Promotion requires a separate OpenSpec
-proposal, specification, design and verified tasks.
+Draft requested on 2026-12-15. Assigned on 2026-12-18 to
+[M3.5](../../ROADMAP.md#m35-payload-load-planning), after M3 archival and
+before M4. The requirements remain in the deferred area until M3 is archived.
+Implementation requires a separate OpenSpec proposal, specification, design
+and tasks with verification criteria.
 
 ## Purpose
 
