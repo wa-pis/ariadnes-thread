@@ -23,8 +23,10 @@ the 87 overlaps at 2611–2697 s, followed by the unchanged global bracket
 rule. E29.52 is fully qualified ([full qualification](../docs/adr/experiments/0418-directional-screen-full-qualification.json));
 all 508 live tests passed. [ADR0419](../docs/adr/0419-retain-directional-screen-result.md)
 retains the single audited E29.53 result: all 87 screens narrowed but still
-overlap. The 88 s gap fails the unchanged 4 s rule; retain the endpoint
-bracket. No successor queued. M3/task 3.9 open; automation PAUSED.
+overlap. The 88 s gap fails the unchanged 4 s rule. [ADR0420](../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)
+designs a four-row audit of the saved empirical allowance: allowance-only
+refinement cannot supply a below anchor. Keep the endpoint bracket; no run
+is queued. M3/task 3.9 open; automation PAUSED.
 
 ## Conditional research direction — not an automatic experiment queue
 

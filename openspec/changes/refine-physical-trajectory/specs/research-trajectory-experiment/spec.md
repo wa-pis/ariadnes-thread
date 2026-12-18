@@ -3170,3 +3170,25 @@ one refinement and one independent audit of 87 updated screens and 4594
 labels. Every target width decreased and every target still contains the
 level. The first sustained above-level run lacks an anchor within 4 s;
 the original endpoint bracket remains in force.
+
+### Requirement: Attribute the saved departure empirical allowance
+
+The [ADR0420](../../../../../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md) diagnostic SHALL
+attribute the retained empirical allowance at exactly 2694–2697 elapsed
+TDB seconds in local J2000 metres. It SHALL preserve the accepted
+allowance, labels, endpoint bracket and all eligibility rules.
+
+#### Scenario: Bind both audited archives to the fixed window
+
+- **WHEN** the pinned ADR0417 and ADR0419 manifests and audit receipts present the same ordered four rows and common evidence lineage
+- **THEN** bind the exact L/U, B, E, old/refined screens and 32 wider/withheld residual bounds in T2/T3 and left/right role order; refuse missing, changed, nonfinite, reversed or misidentified input before producing a report.
+
+#### Scenario: Explain the saved sign without substituting an allowance
+
+- **WHEN** the cold report consumes admitted operands
+- **THEN** identify each profile maximum and every exact tied role, verify their sum equals E, and report exact signed headroom L minus the level and the signed excess of E over headroom. With the old lower bound at or below the level, equality does not certify above. Certify no below anchor from an allowance-only change when the saved old upper and directional upper are both at or above the level. Report lack of this certificate separately from invalid input.
+
+#### Scenario: Independently audit attribution without moving the bracket
+
+- **WHEN** a separately authorized and qualified saved-only report completes
+- **THEN** a separate cold auditor SHALL verify all four rows and the exact maximum, tie, sum, headroom and upper-bound certificates without importing the producer, and bind the report digest. Retain the first result or refusal. No replacement allowance or label, reinterpolation, SPICE, integration or rerun.

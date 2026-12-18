@@ -19,6 +19,9 @@ first-run rule to the entire grid. The separate cold paths passed artificial
 checks and the full live prerequisite passed ([full qualification](../../../docs/adr/experiments/0418-directional-screen-full-qualification.json)).
 [ADR0419](../../../docs/adr/0419-retain-directional-screen-result.md) records the single retained refinement and audit. All 87 screens
 narrowed and still overlap; the original bracket rule did not pass.
+[ADR0420](../../../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md) defines a saved-only four-row attribution: trace both profile
+maxima, report exact above-side headroom, and verify the structural
+no-below result independently. No replacement allowance or labels.
 
 ## Retained numerical comparison — ADR0400
 

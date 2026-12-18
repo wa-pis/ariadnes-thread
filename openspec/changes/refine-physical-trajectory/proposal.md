@@ -15,8 +15,9 @@ threshold overlaps while retaining the empirical allowance and the same
 anchor rule. Artificial refinement, its independent audit and the full
 live suite passed ([full qualification](../../../docs/adr/experiments/0418-directional-screen-full-qualification.json)).
 [ADR0419](../../../docs/adr/0419-retain-directional-screen-result.md) retains the one-shot audit: all 87 screens narrowed, but none
-resolved. Keep the original endpoint bracket. Automation PAUSED; M3/task
-3.9 remain open.
+resolved. [ADR0420](../../../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md) designs attribution of the empirical allowance at
+2694–2697 s. It cannot supply a below anchor with the saved directional
+bounds. Keep the endpoint bracket. Automation PAUSED; M3/task 3.9 open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 
