@@ -10,7 +10,8 @@ and rounding separately. Preserve native match receipts and only compare
 interior samples with identical native keys. Without informative
 interior pairs, retain the endpoint bracket. Authenticate the archives
 and verify cold and native artificial execution ([qualification](../../../docs/adr/experiments/0414-powered-departure-qualification.json)).
-E29.47 requires separate authorization. No coast, arrival or retry. Prior cutoff switch
+E29.47 was run once under explicit authorization and retained in [ADR0415](../../../docs/adr/0415-retain-powered-departure-comparison.md).
+No coast, arrival or retry. Prior cutoff switch
 result: [ADR0413](../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md).
 
 ## Retained numerical comparison — ADR0400

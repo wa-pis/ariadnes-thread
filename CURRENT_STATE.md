@@ -2,16 +2,14 @@
 
 Updated: 2026-12-18 (Europe/Samara). Keep under 60 lines.
 
-## Current: powered departure check qualified
+## Current: powered departure outcome retained
 
-[ADR0414](docs/adr/0414-design-common-entry-powered-departure-check.md) completes E29.46.
-The departure-only campaign and separate saved audit passed 10571 portable
-and 501 live tests (42 historical skips), Ruff and strict OpenSpec.
-[Qualification](docs/adr/experiments/0414-powered-departure-qualification.json) binds the measured runtime.
-Actual archives passed offline admission; powered execution and native key
-collisions were tested only on artificial states for this method.
+[ADR0415](docs/adr/0415-retain-powered-departure-comparison.md) consumes E29.47:
+2 attempted / 2 completed, zero retries; offline evidence verified.
+At the same scheduled native cutoff, T3 − T2 is 0.607257409 mm locally, 0.611732827 mm in SSB, and 0.459733928 µm/s. The canonical comparison passes all gates.
+Both historical cutoffs replayed bitwise. This reproduces the saved difference at a common scheduled epoch; it does not supply raw historical native keys.
+No shared interior keys; only the endpoint bracket is supported.
 
-Archived T2/T3 still match at ignition and differ by 0.607257409 mm locally
-at cutoff. E29.47 has not run. Next, only with separate authorization: a
-single T2 replay and, if exact, a single T3 departure. Neither model nor
-tolerances changed. M3/task 3.9 remain open. Automation PAUSED.
+[Outcome](docs/adr/experiments/0415-powered-departure-outcome.json) retains the two audit receipts.
+No physical model, tolerances or mission gates changed. M3/task 3.9 remain open.
+Automation PAUSED. No automatic successor.

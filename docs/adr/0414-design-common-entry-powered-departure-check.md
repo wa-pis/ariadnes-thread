@@ -2,7 +2,7 @@
 
 Date: 2026-12-18 (Europe/Samara)
 Decision status: accepted design; no native execution authorized by this record
-Implementation: E29.46 software-qualified; E29.47 retained collection pending
+Implementation: E29.46 software-qualified; E29.47 consumed in [ADR0415](0415-retain-powered-departure-comparison.md)
 Scope / milestone: M3, E29; departure ignition through scheduled departure cutoff
 Base revision: `91c9ad823b854ad4396b46c43685a3b886cb13cd`
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [powered departure requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-compare-the-powered-departure-from-one-ignition)
@@ -171,3 +171,5 @@ scheduled native cutoff agreement from historical replay and local gates.
 sources, test logs and cases, static receipts and artificial result records.
 No physical model, tolerances or mission gates changed. E29.47 was not run;
 it still requires separate explicit authorization and fresh pinned admission.
+
+The later authorized E29.47 result is recorded in [ADR0415](0415-retain-powered-departure-comparison.md).

@@ -1,13 +1,9 @@
-## Current — locate the departure discrepancy at equal native times
+## Current — one powered-departure comparison retained
 
-[ADR0414](../../../docs/adr/0414-design-common-entry-powered-departure-check.md) records identical
-saved T2/T3 ignition and a 0.607257409 mm local cutoff difference after
-4594.079 s. There is no paired interior state history, so the first
-observed difference is at cutoff and the time of onset remains unresolved.
-[ADR0413](../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md)
-shows why cutoff matters for the coast. The departure-only pair is software-qualified
-([qualification](../../../docs/adr/experiments/0414-powered-departure-qualification.json)). E29.47 has not tested whether the same recipes reproduce
-the historical states at the same native cutoff. No tolerance change. Automation PAUSED; M3/task 3.9 remain open.
+[ADR0415](../../../docs/adr/0415-retain-powered-departure-comparison.md) records E29.47; 2 attempted / 2 completed without retry.
+At the same scheduled native cutoff, T3 − T2 is 0.607257409 mm locally, 0.611732827 mm in SSB, and 0.459733928 µm/s. The canonical comparison passes all gates.
+No shared interior keys; only the endpoint bracket is supported.
+Automation PAUSED; M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 

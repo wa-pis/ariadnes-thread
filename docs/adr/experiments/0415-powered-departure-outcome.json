@@ -1,0 +1,372 @@
+{
+  "archive_replay": {
+    "departure-t2": true,
+    "departure-t3": true
+  },
+  "artifact_audit_passed": true,
+  "audit_complete": true,
+  "audit_error": null,
+  "campaign_seconds": 168.50507320900215,
+  "checkout_unchanged": true,
+  "coeval": true,
+  "comparisons": {
+    "add_back_rounding": {
+      "mass_abs_kg": 0.0,
+      "mass_delta_kg": 0.0,
+      "passed": null,
+      "position_delta_m": [
+        -3.933906555175781e-06,
+        4.060566425323486e-06,
+        -4.3157488107681274e-06
+      ],
+      "position_norm_m": 7.112630194025684e-06,
+      "signed_delta_fraction": [
+        "-33/8388608",
+        "545/134217728",
+        "-2317/536870912",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "velocity_delta_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity_norm_m_s": 0.0
+    },
+    "cutoff": {
+      "mass_abs_kg": 1.1459633242338896e-10,
+      "mass_delta_kg": -1.1459633242338896e-10,
+      "passed": true,
+      "position_delta_m": [
+        -0.00040435791015625,
+        -0.0001678466796875,
+        -0.00042724609375
+      ],
+      "position_norm_m": 0.0006117328273132659,
+      "signed_delta_fraction": [
+        "-53/131072",
+        "-11/65536",
+        "-7/16384",
+        "-42027/274877906944",
+        "-139721/549755813888",
+        "-772437/2199023255552",
+        "-63/549755813888"
+      ],
+      "velocity_delta_m_s": [
+        -1.5289333532564342e-07,
+        -2.541510184528306e-07,
+        -3.512636794766877e-07
+      ],
+      "velocity_norm_m_s": 4.5973392814443427e-07
+    },
+    "cutoff_local": {
+      "mass_abs_kg": 1.1459633242338896e-10,
+      "mass_delta_kg": -1.1459633242338896e-10,
+      "passed": null,
+      "position_delta_m": [
+        -0.0004004240036010742,
+        -0.00017190724611282349,
+        -0.00042293034493923187
+      ],
+      "position_norm_m": 0.0006072574088444089,
+      "signed_delta_fraction": [
+        "-3359/8388608",
+        "-23073/134217728",
+        "-227059/536870912",
+        "-42027/274877906944",
+        "-139721/549755813888",
+        "-772437/2199023255552",
+        "-63/549755813888"
+      ],
+      "velocity_delta_m_s": [
+        -1.5289333532564342e-07,
+        -2.541510184528306e-07,
+        -3.512636794766877e-07
+      ],
+      "velocity_norm_m_s": 4.5973392814443427e-07
+    }
+  },
+  "continuous_safety_verified": false,
+  "counters": {
+    "attempted_arcs": 2,
+    "completed_arcs": 2,
+    "control_attempts": 0,
+    "evaluations_attempted": 2
+  },
+  "date": "2026-12-18",
+  "entry": {
+    "initial_epoch_tdb_s_hex": "0x1.d2d247f9d7e7ap+29",
+    "initial_local_state_si_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "-0x1.ce5b0a032500fp+14",
+      "-0x1.1f11654359c77p+13",
+      "-0x1.2ce7ef7952694p+11",
+      "0x1.f400000000000p+10"
+    ],
+    "origin_name": "AriadnaResearchOrigin0",
+    "origin_position_m_hex": [
+      "-0x1.5f1b1bd2574cap+35",
+      "0x1.de99b0c2bd4dfp+36",
+      "0x1.9ec6db47fcc37p+35"
+    ],
+    "scheduled_end_epoch_tdb_s_hex": "0x1.d2d2d78a79c38p+29"
+  },
+  "evidence": {
+    "bytes": 3471558,
+    "members": 31,
+    "path": "0415-powered-departure-evidence.zip",
+    "sha256": "0bfee13238d42538243db190907f3b79109d6c7ffee6eae2876d23bae3e35459"
+  },
+  "experiment": "E29.47",
+  "final_resources_verified": true,
+  "first_error": null,
+  "frozen_checkout_files": 2331,
+  "gates_si": {
+    "mass_kg": 1e-06,
+    "position_m": 10.0,
+    "velocity_m_s": 0.0001
+  },
+  "historical_cutoff_reproduced": true,
+  "history_matching": {
+    "bracket_samples": {
+      "first_nonzero": [
+        {
+          "epoch_tdb_s_hex": "0x1.d2d2d78a79c38p+29",
+          "local_si_hex": [
+            "-0x1.0ec9cbbc75906p+27",
+            "-0x1.637a0d23e308ep+25",
+            "-0x1.9af6edbde2225p+23",
+            "-0x1.e306397bb1de0p+14",
+            "-0x1.615b996f877a7p+13",
+            "-0x1.3c08a8362743ap+11",
+            "0x1.df7b89aef6cfcp+9"
+          ]
+        },
+        {
+          "epoch_tdb_s_hex": "0x1.d2d2d78a79c38p+29",
+          "local_si_hex": [
+            "-0x1.0ec9cbbc78d82p+27",
+            "-0x1.637a0d23e8aafp+25",
+            "-0x1.9af6edbe19918p+23",
+            "-0x1.e306397bbc20bp+14",
+            "-0x1.615b996fa9970p+13",
+            "-0x1.3c08a836e3d8fp+11",
+            "0x1.df7b89aef690cp+9"
+          ]
+        }
+      ],
+      "preceding_equal": [
+        {
+          "epoch_tdb_s_hex": "0x1.d2d247f9d7e7ap+29",
+          "local_si_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "-0x1.ce5b0a032500fp+14",
+            "-0x1.1f11654359c77p+13",
+            "-0x1.2ce7ef7952694p+11",
+            "0x1.f400000000000p+10"
+          ]
+        },
+        {
+          "epoch_tdb_s_hex": "0x1.d2d247f9d7e7ap+29",
+          "local_si_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "-0x1.ce5b0a032500fp+14",
+            "-0x1.1f11654359c77p+13",
+            "-0x1.2ce7ef7952694p+11",
+            "0x1.f400000000000p+10"
+          ]
+        }
+      ]
+    },
+    "merge_receipts": 41331,
+    "total_paired": 2
+  },
+  "independent_review": {
+    "passed": true,
+    "report_sha256": "86a9cd178ae40430964795eae8c51314a04747335737ed304a64a946f4361d95"
+  },
+  "method": "fixed-command-common-entry-departure-v1",
+  "model_adopted": false,
+  "native_time_comparison": {
+    "end": {
+      "delta_s_hex": "0x0.0p+0",
+      "equal": true
+    },
+    "start": {
+      "delta_s_hex": "0x0.0p+0",
+      "equal": true
+    }
+  },
+  "observation_bracket": {
+    "first_nonzero": [
+      21969,
+      19362
+    ],
+    "paired_interior_count": 0,
+    "preceding_equal": [
+      0,
+      0
+    ]
+  },
+  "origin_mode": "arc-start-constant-inertial",
+  "owner_seconds": 170.6032274159952,
+  "parents": {
+    "baseline_outcome": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0407-fixed-origin-precision-outcome.json",
+      "sha256": "27ad69f3d8769a7df2fd2f99dc7dba3515ab55b5cad9355bd3cc28ab502fd1da"
+    },
+    "baseline_source": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0407-fixed-origin-precision-evidence.zip",
+      "sha256": "b92641831f6c3a41e946eb291786c5cf31f6ea5f2f6cfd0ba25eb9cad5cec28f"
+    },
+    "cutoff_outcome": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0413-cutoff-state-coast-outcome.json",
+      "sha256": "14cd6e817a1cac35404e07356265324ab921c8658b367f148dc537411f29716c"
+    },
+    "cutoff_source": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0413-cutoff-state-coast-evidence.zip",
+      "sha256": "e189d97f566a4a8cfbe8cbcb0d70dc931d6479bfcaee06aed2f6b116a6d74707"
+    },
+    "t3_outcome": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0409-step-refinement-outcome.json",
+      "sha256": "1b538ac02c9bc814d53c6298e1650ca412f7109b90cad5b58aac911e41a33aee"
+    },
+    "t3_source": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0409-step-refinement-evidence.zip",
+      "sha256": "4c708d711c0d161a4547536a0a3b30fcdc1b996e62011695f31d59e82791c6dc"
+    }
+  },
+  "point_consistency_established": false,
+  "process_passed": true,
+  "protected_paths": 107,
+  "qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0414-powered-departure-qualification.json",
+    "sha256": "66f36227f2c98e29c7842168b563627129c5855dfcb64b5640bacb677d04a665"
+  },
+  "receipt_sha256": {
+    "cold-audit.json": "58455b93fc8235ea232584f6680929814970e23f8e2445fee4fe59c7b27bb00c",
+    "independent.json": "86a9cd178ae40430964795eae8c51314a04747335737ed304a64a946f4361d95",
+    "run/audit.json": "3a32aef6cab11db2de9dcaddbd2619bdadae684330ccf7e908ca654ddd7f3f90",
+    "run/completion.json": "f0c44025b82112e247c2c4fcb1e727de47a177c5954679130026e0ccf4aa7bf6",
+    "run/result.json": "b8ac319c7c548dafc1e7ca75215d11620aa5c6eb09f28d2e40d6df4378d1ac73"
+  },
+  "records": 5,
+  "revision": "aece5d0b2d7dd421167560fee283e31da1948ee0",
+  "row_receipts": [
+    {
+      "accepted_states": 21970,
+      "elapsed_s": 88.10861629096325,
+      "end_si_hex": [
+        "-0x1.6029e59e13c23p+35",
+        "0x1.de6d418118d19p+36",
+        "0x1.9ead2bd920e55p+35",
+        "-0x1.e306397bb1de0p+14",
+        "-0x1.615b996f877a7p+13",
+        "-0x1.3c08a8362743ap+11",
+        "0x1.df7b89aef6cfcp+9"
+      ],
+      "local_end_si_hex": [
+        "-0x1.0ec9cbbc75906p+27",
+        "-0x1.637a0d23e308ep+25",
+        "-0x1.9af6edbde2225p+23",
+        "-0x1.e306397bb1de0p+14",
+        "-0x1.615b996f877a7p+13",
+        "-0x1.3c08a8362743ap+11",
+        "0x1.df7b89aef6cfcp+9"
+      ],
+      "outcome": "completed",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "role": "departure-t2",
+      "scheduled_cutoff_time": {
+        "delta_s_hex": "0x0.0p+0",
+        "equal": true
+      },
+      "step_summary": {
+        "arc": "departure-burn",
+        "initial_epoch_tdb_s_hex": "0x1.d2d247f9d7e7ap+29",
+        "interval_count": 21969,
+        "maximum_interval_s_hex": "0x1.758bdcc63d800p+0",
+        "minimum_interval_s_hex": "0x1.02b2c05d20000p-5",
+        "native_final_error_s_hex": "0x0.0p+0",
+        "native_span_s_hex": "0x1.1f2143b7c0000p+12",
+        "native_start_error_s_hex": "0x0.0p+0",
+        "save_frequency_in_steps": 1,
+        "terminal_epoch_tdb_s_hex": "0x1.d2d2d78a79c38p+29"
+      }
+    },
+    {
+      "accepted_states": 19363,
+      "elapsed_s": 76.58918791700853,
+      "end_si_hex": [
+        "-0x1.6029e59e13c58p+35",
+        "0x1.de6d418118d0ep+36",
+        "0x1.9ead2bd920e1dp+35",
+        "-0x1.e306397bbc20bp+14",
+        "-0x1.615b996fa9970p+13",
+        "-0x1.3c08a836e3d8fp+11",
+        "0x1.df7b89aef690cp+9"
+      ],
+      "local_end_si_hex": [
+        "-0x1.0ec9cbbc78d82p+27",
+        "-0x1.637a0d23e8aafp+25",
+        "-0x1.9af6edbe19918p+23",
+        "-0x1.e306397bbc20bp+14",
+        "-0x1.615b996fa9970p+13",
+        "-0x1.3c08a836e3d8fp+11",
+        "0x1.df7b89aef690cp+9"
+      ],
+      "outcome": "completed",
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "role": "departure-t3",
+      "scheduled_cutoff_time": {
+        "delta_s_hex": "0x0.0p+0",
+        "equal": true
+      },
+      "step_summary": {
+        "arc": "departure-burn",
+        "initial_epoch_tdb_s_hex": "0x1.d2d247f9d7e7ap+29",
+        "interval_count": 19362,
+        "maximum_interval_s_hex": "0x1.e000000000000p-1",
+        "minimum_interval_s_hex": "0x1.0000000000000p-5",
+        "native_final_error_s_hex": "0x0.0p+0",
+        "native_span_s_hex": "0x1.1f2143b7c0000p+12",
+        "native_start_error_s_hex": "0x0.0p+0",
+        "save_frequency_in_steps": 1,
+        "terminal_epoch_tdb_s_hex": "0x1.d2d2d78a79c38p+29"
+      }
+    }
+  ],
+  "runtime_pins": 108,
+  "schema": "ariadna-0415-powered-departure-outcome-v1",
+  "scientific_acceptance": false,
+  "secondary_errors": [],
+  "status": "completed",
+  "step_cap_activity": [
+    {
+      "ceiling_attained": false,
+      "interval_count": 21969,
+      "maximum_step_s": 1.875,
+      "observed_maximum_interval_s": 1.4591653808579395,
+      "profile_id": "precision-fixed-origin-rkdp87-t2-v1",
+      "role": "departure-t2"
+    },
+    {
+      "ceiling_attained": true,
+      "interval_count": 19362,
+      "maximum_step_s": 0.9375,
+      "observed_maximum_interval_s": 0.9375,
+      "profile_id": "precision-fixed-origin-rkdp87-t3-v1",
+      "role": "departure-t3"
+    }
+  ],
+  "termination": "departure-compared"
+}

@@ -10,19 +10,10 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-[ADR0414](../docs/adr/0414-design-common-entry-powered-departure-check.md) completes E29.45. T2/T3
-agree at ignition and differ by 0.607257409 mm in the common local origin
-at cutoff. The archive has no paired interior states; the first nonzero
-observation is at cutoff, before reorigining for the coast. [ADR0413](../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md)
-remains the coast result: switching the cutoff state at fixed T3 left
-6.46 cm to archived T3 at arrival ignition.
-
-E29.46 qualified the powered departure pair, direct native-time checks and
-accepted-step receipts ([qualification](../docs/adr/experiments/0414-powered-departure-qualification.json)).
-E29.47 remains unstarted and requires separate authorization before at
-most two departures.
-The model, gates and target status are unchanged; M3/task 3.9 remain open.
-Automation PAUSED.
+[ADR0415](../docs/adr/0415-retain-powered-departure-comparison.md) retains E29.47; 2 departure arcs
+attempted, 2 completed, no retries. At the same scheduled native cutoff, T3 − T2 is 0.607257409 mm locally, 0.611732827 mm in SSB, and 0.459733928 µm/s. The canonical comparison passes all gates.
+No shared interior keys; only the endpoint bracket is supported.
+M3/task 3.9 remain open. No automatic successor; automation PAUSED.
 
 ## Conditional research direction — not an automatic experiment queue
 

@@ -3086,3 +3086,9 @@ review did not query SPICE or integrate either profile.
 actual offline admission, frozen portable/live checks and artificial case
 coverage, including native-key projection collisions and independent
 saved-only cutoff/receipt validation. E29.47 has not run.
+
+**E29.47 retained result.** [ADR0415](../../../../../docs/adr/0415-retain-powered-departure-comparison.md)
+records 2 attempted / 2 completed departures and zero retries.
+At the same scheduled native cutoff, T3 − T2 is 0.607257409 mm locally, 0.611732827 mm in SSB, and 0.459733928 µm/s. The canonical comparison passes all gates.
+No shared interior keys; only the endpoint bracket is supported.
+No physical acceptance or safety claim follows from these receipts.
