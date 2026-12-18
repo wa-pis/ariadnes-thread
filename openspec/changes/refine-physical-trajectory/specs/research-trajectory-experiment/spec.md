@@ -3008,3 +3008,31 @@ profile tolerances and legacy method contracts.
 - **WHEN** the common-entry method is declared eligible for retained collection
 - **THEN** verified offline admission on the actual archives SHALL perform zero native work; real cold artificial tests and independent audit SHALL cover success, tamper, restart drift, abort/partial work, gate boundaries and a native-time mismatch hidden by float rounding.
 - **AND** both native artificial coast recipes, force/guard/time/mass/step invariants, frozen required portable/live tests, Ruff and strict OpenSpec SHALL pass; qualification SHALL pin the exact runtime and be committed/pushed before fresh retained admission.
+
+
+### Requirement: Isolate the departure-cutoff state at one fixed origin
+
+The research-only [ADR0412](../../../../../docs/adr/0412-design-fixed-origin-cutoff-state-coast.md)
+method `fixed-profile-cutoff-state-coast-v1` SHALL measure the endpoint
+effect of replacing the saved T2 cutoff with the saved T3 cutoff, holding
+the T3 coast recipe, origin, environment and schedule fixed.
+
+#### Scenario: Bind both handoffs and the saved control before native preparation
+- **WHEN** admission receives the ADR0407, ADR0409 and ADR0411 inputs
+- **THEN** it SHALL authenticate the pinned outcomes, capsule inventories, selected row/repeat and native-time receipt hashes, and join candidate, commands, phase, resources, source ancestry, cutoff/endpoint words and literal schedule.
+- **AND** A SHALL keep the exact saved T2 entry and fixed O2; B SHALL use the same O2, the exact ADR0412 nonzero local position and unchanged T3 velocity and mass words. Verify exact translation, zero conversion residual and canonical add-back against the archived handoff; reject mismatch before native work and preserve the existing E29.41 positive-zero entry rule.
+
+#### Scenario: Use one valid replay and one switched-entry coast at most
+- **WHEN** a pushed qualification, separate retained authorization and fresh pinned admission permit collection
+- **THEN** both roles SHALL use identical fresh full-span environments, the same fixed O2, T3 RKDP87 initial/max steps 9.375/2700 s, unchanged tolerances, no thrust, unchanged native completion and sampled guards, and exact native entry readback. Save every accepted full-step native interval, exact local and canonical endpoints, constant mass and time offsets.
+- **AND** A SHALL run once, and only its valid bitwise replay of C3 endpoint/mass and time receipt words SHALL permit one B. Compare the fresh native start and terminal keys directly before float conversion; a mismatch SHALL suppress the fresh numerical verdict. Preserve the first complete, partial or failed outcome. No burn, retry, optimizer, profile change, retained replay of T2 or new time quota.
+
+#### Scenario: Recompute the cutoff effect and archival residual independently
+- **WHEN** the saved-only auditor receives cutoff coast records
+- **THEN** it SHALL check pins, entry/readback, replay, guards, telemetry, coepoch receipts and work counts independently; from the original SI words it SHALL recompute signed K = A − C3, P = B − A and J = S3 − B, report P in local and canonical coordinates, and verify H = K + P + J and S3 − S2 = R + D + K + P + J component by component.
+- **AND** apply unchanged inclusive 10 m / 0.0001 m/s / 1e-6 kg gates to P only for a valid native coepoch pair and to J only if P is eligible and archived/fresh projected endpoint labels match. Report J as bookkeeping otherwise. An eligible passing J reproduces the archived endpoint within those gates in this setup; a failing J leaves a discrepancy beyond the cutoff change. Neither shall establish sole causation, global accuracy, target closure or safety.
+
+#### Scenario: Qualify the actual path before retained collection
+- **WHEN** implementation is declared ready for retained collection
+- **THEN** actual-archive static admission SHALL perform zero native work. Cold artificial and independent audit tests SHALL cover tamper, exact nonzero translation, replay refusal before B, partial work, inclusive gate edges and unequal native times with equal float labels. Native artificial oracles SHALL check the nonzero entry, same fixed origin, forces, guards, mass, time and step invariants.
+- **AND** required frozen portable and live tests, Ruff, strict OpenSpec and pinned source/resource proofs SHALL pass and be committed and pushed before retained authorization. M3/task 3.9 remain open.

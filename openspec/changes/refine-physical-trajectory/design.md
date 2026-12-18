@@ -1,25 +1,20 @@
-## Current — one common-entry coast comparison retained
+## Current — fixed-origin cutoff state comparison
 
-[ADR0411](../../../docs/adr/0411-retain-common-entry-t2-t3-coast-result.md) records one retained T2 and one T3 coast from the
-exact archived T2 cutoff. [Outcome](../../../docs/adr/experiments/0411-common-entry-coast-outcome.json) retains the comparison.
+[ADR0412](../../../docs/adr/0412-design-fixed-origin-cutoff-state-coast.md) uses the shared single-arc machinery. A replays the saved 0411 T3
+coast from the T2 cutoff. B changes only the seven cutoff state/mass words:
+express the archived T3 position exactly in the same fixed O2 and carry
+its velocity and mass words unchanged. Admit both from authenticated
+archives before native setup. Use the same T3 recipe, no thrust and
+identically configured fresh environments. An invalid or non-reproducing
+A stops the experiment before B. This does not change the legacy
+common-entry constructor.
 
-The two fresh coasts ended at the same native epoch. On the common T2
-entry, T3 − T2 was 0.127734865835 m / 6.10216014072e-06 m/s / 0 kg; all local gates passed.
-T2 reproduced the archived local and SSB endpoint words, including mass.
-T2 and T3 reached their 5400 s and 2700 s caps in 5214 and 9880 accepted steps.
-
-This comparison establishes local agreement for the isolated coast at one
-saved handoff. It does not validate the whole route, bound physical error,
-or demonstrate target closure. No additional run is queued.
-Automation PAUSED and M3/task 3.9 remain open.
-
-The campaign uses the shared single-arc force, origin, coupled-state,
-guard and history path, with thrust disabled. Archive member, source and
-resource joins precede native construction. The archive stores T2's
-constructor epoch words, not its raw historical native Time. The
-independent saved-only audit uses exact signed endpoint arithmetic
-and distinguishes restart drift (R), common-entry disagreement (D)
-and archival remainder (H); H is not a pure initial-state sensitivity.
+Check fresh native coepochs before any response verdict. Independently
+audit the signed vectors: H = (A − C3) + (B − A) + (S3 − B), where H is the
+archival remainder from ADR0411. Keep the fresh cutoff effect separate from
+the residual against projected historical epoch labels. Existing gates and
+resources stay fixed. No retained run before qualification and separate
+authorization; automation PAUSED, M3/task 3.9 open.
 
 ## Retained numerical comparison — ADR0400
 

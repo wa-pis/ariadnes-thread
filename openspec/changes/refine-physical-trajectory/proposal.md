@@ -1,17 +1,15 @@
-## Current — one common-entry coast comparison retained
+## Current — isolate the saved departure-cutoff state
 
-[ADR0411](../../../docs/adr/0411-retain-common-entry-t2-t3-coast-result.md) records one retained T2 and one T3 coast from the
-exact archived T2 cutoff. [Outcome](../../../docs/adr/experiments/0411-common-entry-coast-outcome.json) retains the comparison.
+[ADR0412](../../../docs/adr/0412-design-fixed-origin-cutoff-state-coast.md) records the offline decomposition of the old 20.6 m arrival-ignition
+gap. The [common-entry result](../../../docs/adr/0411-retain-common-entry-t2-t3-coast-result.md)
+gives 0.128 m of local T2/T3 disagreement from the same cutoff, but the
+comparison to archival T3 still mixes cutoff state, origin and run history.
 
-The two fresh coasts ended at the same native epoch. On the common T2
-entry, T3 − T2 was 0.127734865835 m / 6.10216014072e-06 m/s / 0 kg; all local gates passed.
-T2 reproduced the archived local and SSB endpoint words, including mass.
-T2 and T3 reached their 5400 s and 2700 s caps in 5214 and 9880 accepted steps.
-
-This comparison establishes local agreement for the isolated coast at one
-saved handoff. It does not validate the whole route, bound physical error,
-or demonstrate target closure. No additional run is queued.
-Automation PAUSED and M3/task 3.9 remain open.
+Qualify a controlled T3 pair: fixed origin, schedule, force model and
+recipe, with only the saved cutoff state and mass switched. The result
+will test whether the switch reproduces the archival endpoint within the
+existing numerical gates. This design does not queue a run or qualify the
+whole route. Automation PAUSED; M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 
