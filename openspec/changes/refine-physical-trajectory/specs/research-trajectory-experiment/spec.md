@@ -3130,3 +3130,28 @@ agree on all 4594 interior epochs. The first above-level run had no recent
 below-level anchor (88 s > 4 s), so retain the original native
 endpoint bracket. The saved-only evaluation used no SPICE or integration;
 no earliest sampled crossing or continuous onset is established.
+
+### Requirement: Refine the saved departure gap with directional position bounds
+
+The separate [ADR0418](../../../../../docs/adr/0418-design-directional-screen-for-saved-departure-gap.md) saved-only
+diagnostic SHALL retain ADR0417's original result and derive any tighter
+screen from its audited per-axis position boxes without reinterpolating.
+The threshold of 0.10 mm, timing/arithmetic limit of 10 µm, empirical limit
+of 20 µm, and chronological bracket rule SHALL remain unchanged.
+
+#### Scenario: Admit the exact retained window without recomputing states
+
+- **WHEN** the pinned ADR0417 outcome and capsule present the authenticated 4594 classifications, native endpoints and passing audit of the comparison
+- **THEN** admit exactly the 87 ordered `unresolved / overlaps-level` rows at 2611–2697 elapsed TDB seconds with their original support, local J2000 SI position boxes and screen operands, and carry the other classifications and reasons unchanged.
+- **AND** reject missing, reordered, changed or unauthenticated evidence before any refinement. No SPICE queries, dynamics, interpolation, new epochs or integration.
+
+#### Scenario: Enclose the norm without reducing the empirical allowance
+
+- **WHEN** a target row passes the original support and timing/empirical gates
+- **THEN** enclose the norm over the saved Cartesian T3 minus T2 difference box using exact extrema and outward `10^-12 m` square-root bounds; expand by the original full empirical radius and intersect with the old screen. Retain the original nominal, timing bound, all four residual bounds per profile and their combined empirical allowance. Admit `below` only for upper < 0.10 mm and `above` only for lower > 0.10 mm; otherwise retain `unresolved`. Refuse incompatible bounds or an empty intersection.
+
+#### Scenario: Apply the original bracket rule to the independently audited sequence
+
+- **WHEN** qualification and separate authorization permit one saved-only execution
+- **THEN** have a separate cold auditor derive the norms, rounding, subset property, strict labels and all preserved labels from the immutable inputs without importing the producer, and apply the first three consecutive interior `above` and last prior `below` within 4 s to the full 4594-label sequence.
+- **AND** if the first trio lacks that anchor, do not substitute a later trio; preserve the original endpoint bracket and the refusal reason. Retain earlier unknowns and isolated above-level points, either of which prevents a first-grid-crossing claim. No continuous, physical or safety claim. Record and stop after the first result.

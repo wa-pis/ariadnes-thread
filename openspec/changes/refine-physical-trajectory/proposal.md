@@ -10,7 +10,10 @@ E29.49 is qualified ([full qualification](../../../docs/adr/experiments/0416-pow
 sustained above-level run lacks a below-level anchor within 4 s. The
 independent audit confirmed the unresolved localization; only the
 native endpoint bracket stands. No SPICE or integration in E29.50.
-Automation PAUSED; M3/task 3.9 remain open.
+[ADR0418](../../../docs/adr/0418-design-directional-screen-for-saved-departure-gap.md) designs a saved-only refinement of the 87
+threshold overlaps while retaining the empirical allowance and the same
+anchor rule. No refinement has been performed. Automation PAUSED;
+M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 

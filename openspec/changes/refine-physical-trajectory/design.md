@@ -11,8 +11,11 @@ no modified steps, new integration, native interior equality claim or
 change to mission gates. E29.49 passed the artificial, portable, constructed
 `Time` and full live gates ([full qualification](../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)).
 [ADR0417](../../../docs/adr/0417-retain-powered-departure-common-grid.md) verified the one-shot retained grid: 4594 interior
-samples audited, with no qualifying narrow bracket. The localization rule
-and physical model are unchanged.
+samples audited, with no qualifying narrow bracket. [ADR0418](../../../docs/adr/0418-design-directional-screen-for-saved-departure-gap.md)
+proposes enclosing the separation norm directly from the saved component
+boxes for 2611–2697 s. Expand by the same empirical allowance and intersect
+with each old screen. Keep all other classifications and apply the original
+first-run rule to the entire grid. No interpolation or recalculation in design.
 
 ## Retained numerical comparison — ADR0400
 
