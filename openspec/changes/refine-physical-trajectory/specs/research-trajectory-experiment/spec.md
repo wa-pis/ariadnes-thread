@@ -3192,3 +3192,9 @@ allowance, labels, endpoint bracket and all eligibility rules.
 
 - **WHEN** a separately authorized and qualified saved-only report completes
 - **THEN** a separate cold auditor SHALL verify all four rows and the exact maximum, tie, sum, headroom and upper-bound certificates without importing the producer, and bind the report digest. Retain the first result or refusal. No replacement allowance or label, reinterpolation, SPICE, integration or rerun.
+
+**E29.55 restricted verification.** The
+[receipt](../../../../../docs/adr/experiments/0420-empirical-allowance-qualification.json)
+binds the synthetic cold report and independent audit, frozen portable
+coverage and retained static admission. Full live qualification
+remains open; no retained attribution was produced.

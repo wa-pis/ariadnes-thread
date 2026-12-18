@@ -1,0 +1,206 @@
+{
+  "artificial_cold_audits_archived": 2,
+  "artificial_only": true,
+  "base_revision": "c77abc294da6a0973b6d6334fbe167bd6afef911",
+  "e29_56_authorized": false,
+  "evidence": {
+    "bytes": 1446108,
+    "members": 78,
+    "path": "0420-empirical-allowance-qualification-evidence.zip",
+    "sha256": "d850d06874b09dc824c9b183c1fddebce85f83465d9325f1dddcb3cec99a0e47"
+  },
+  "experiment": "E29.55",
+  "focused_passed": 23,
+  "initial_portable_attempt": {
+    "changed_paths": [
+      "CURRENT_STATE.md",
+      "openspec/ROADMAP.md",
+      "openspec/deferred/payload-load-planning/spec.md"
+    ],
+    "checkout_frozen": false,
+    "ended_at_revision": "c77abc294da6a0973b6d6334fbe167bd6afef911",
+    "passed": 10664,
+    "skipped": 42,
+    "started_at_revision": "a025f062e97ec4c7fa547fa637fdb7b5d2132589",
+    "wrapper_exit_code": 2
+  },
+  "isolated_portable_attempt": {
+    "error": "ValueError: precision campaign explicit new runtime inventory",
+    "portable_qualification_passed": false,
+    "scientific_execution": false,
+    "status": "interrupted-after-reproducing-legacy-checkout-path-dependency"
+  },
+  "portable_environment": "Pinned installed Conda environment at the canonical checkout path.",
+  "portable_passed": true,
+  "remote_ci": "One-commit skip; automated CI uses SPICE outside the permitted scope.",
+  "required_checks": {
+    "checkout_files": 2376,
+    "checkout_frozen": true,
+    "elapsed_s": 779.8036870419746,
+    "excluded_scope": "User excluded SPICE and integration; no live lane executed.",
+    "exit_code": 0,
+    "first_failed_lane": null,
+    "lanes": {
+      "portable-0": {
+        "case_ids_match": true,
+        "exit_code": 0,
+        "expected": 50,
+        "first_error": null,
+        "log_sha256": "91327f86b355755c9a3a951ed49da7df561b37c2a54654e15c04a08b355b56f7",
+        "observed": 50,
+        "passed": 50,
+        "skipped": 0,
+        "summary": "50 passed in 9.99s"
+      },
+      "portable-1": {
+        "case_ids_match": true,
+        "exit_code": 0,
+        "expected": 1413,
+        "first_error": null,
+        "log_sha256": "6e92a7bfc769cc65413184900572094959803f9d202f4965f93095f476df096e",
+        "observed": 1413,
+        "passed": 1402,
+        "skipped": 11,
+        "summary": "1402 passed, 11 skipped, 33 deselected in 761.42s (0:12:41)"
+      },
+      "portable-2": {
+        "case_ids_match": true,
+        "exit_code": 0,
+        "expected": 2243,
+        "first_error": null,
+        "log_sha256": "928353d1e08bc87ba12d696deb5b5c379694d718302129efd0e2efa75d9a4d67",
+        "observed": 2243,
+        "passed": 2243,
+        "skipped": 0,
+        "summary": "2243 passed, 78 deselected in 645.01s (0:10:45)"
+      },
+      "portable-3": {
+        "case_ids_match": true,
+        "exit_code": 0,
+        "expected": 1098,
+        "first_error": null,
+        "log_sha256": "02d326e7233afe28359fdb94af09caa8bbb475280a7f3da8756ddab5993fb959",
+        "observed": 1098,
+        "passed": 1097,
+        "skipped": 1,
+        "summary": "1097 passed, 1 skipped, 34 deselected in 639.93s (0:10:39)"
+      },
+      "portable-4": {
+        "case_ids_match": true,
+        "exit_code": 0,
+        "expected": 1246,
+        "first_error": null,
+        "log_sha256": "a583828ea298440f697d29345355030546c43ca84cace3789ad1a54224b6f5fc",
+        "observed": 1246,
+        "passed": 1246,
+        "skipped": 0,
+        "summary": "1246 passed, 68 deselected in 524.20s (0:08:44)"
+      },
+      "portable-5": {
+        "case_ids_match": true,
+        "exit_code": 0,
+        "expected": 1299,
+        "first_error": null,
+        "log_sha256": "0fde06d57cc010b292ea191030c0f5a2bb59f805edcfd81e9bc251e5dcab0d04",
+        "observed": 1299,
+        "passed": 1299,
+        "skipped": 0,
+        "summary": "1299 passed, 14 deselected in 649.33s (0:10:49)"
+      },
+      "portable-6": {
+        "case_ids_match": true,
+        "exit_code": 0,
+        "expected": 1938,
+        "first_error": null,
+        "log_sha256": "632dd2db42c78db2b3fce0dd1ef8097961c709042690d48f55420fc71517da45",
+        "observed": 1938,
+        "passed": 1908,
+        "skipped": 30,
+        "summary": "1908 passed, 30 skipped, 85 deselected in 641.51s (0:10:41)"
+      },
+      "portable-7": {
+        "case_ids_match": true,
+        "exit_code": 0,
+        "expected": 1419,
+        "first_error": null,
+        "log_sha256": "de8cc404ddde9b0c7bf53fb805db117c35c309c0d939ba025290389781cf78ab",
+        "observed": 1419,
+        "passed": 1419,
+        "skipped": 0,
+        "summary": "1419 passed, 25 deselected in 646.17s (0:10:46)"
+      }
+    },
+    "portable_cases": 10706,
+    "portable_cases_match_collection": true,
+    "portable_passed": 10664,
+    "portable_skipped": 42,
+    "required_live_passed": false,
+    "runtime_sha256": {
+      "src/space_nav/research_departure_allowance/__init__.py": "9411e0a3a72965b0676911ae9822234be4daaa04f1119b211452aeb5b598baad",
+      "src/space_nav/research_departure_allowance/__main__.py": "333bec0ee17ac803c5d94e2d81819d38117d6a7ef60cd4cea484f721ba51da5a",
+      "src/space_nav/research_departure_allowance/auditor.py": "2a8982746e3c82a55d331e794eb2b5cba84f521c3fe7b20df3e06c6665362323",
+      "src/space_nav/research_departure_allowance/evidence.py": "ff1652ea580b83160706a5d0ea9af401eb461b78c7aafbdbf58ea9ee70976f75",
+      "src/space_nav/research_departure_allowance/producer.py": "e228d70ee0e724b1d74db9f92a01c4c73c12cfb8b9e651b3af38c0592a400295"
+    }
+  },
+  "required_live_passed": false,
+  "retained_executed": false,
+  "retained_input_pins": [
+    "e1f142eb990484df32c8a86da4c39f373fcdc324c9c5a8a7ce12789edee5c475",
+    "cab3e86991665745abd4b6430ba7e233af9248e7790745d5c0bcce14e74ca11f",
+    "acbdb0525dedc7864f52c84facee658e83315ab7e30094b43f505fa9ccdbee69",
+    "0759056d3ea8e999797116a568a797a102d43b47f1940afeb4107c9a6314ae96"
+  ],
+  "retained_ready": false,
+  "retained_static_check": {
+    "admission": {
+      "bracket_elapsed_s": [
+        "0",
+        "19268964063/4194304"
+      ],
+      "comparison_audit_sha256": "28bba9b36790f81d4ddde5aa27c9bee7a72f989595fd3e4de991348ad36597f4",
+      "comparison_sha256": "ad87e86274c968d290f2ee409571c9d726919e1bd4351af5ee3d67cc363967df",
+      "data_profile": "retained",
+      "input_sha256": [
+        "e1f142eb990484df32c8a86da4c39f373fcdc324c9c5a8a7ce12789edee5c475",
+        "cab3e86991665745abd4b6430ba7e233af9248e7790745d5c0bcce14e74ca11f",
+        "acbdb0525dedc7864f52c84facee658e83315ab7e30094b43f505fa9ccdbee69",
+        "0759056d3ea8e999797116a568a797a102d43b47f1940afeb4107c9a6314ae96"
+      ],
+      "integrations": 0,
+      "native_endpoint_words": [
+        "0x1.d2d247f9d7e7ap+29",
+        "0x1.d2d2d78a79c38p+29"
+      ],
+      "native_interior_equality_claimed": false,
+      "operand_count": 32,
+      "physical_acceptance": false,
+      "position": "m",
+      "query_time": "elapsed TDB seconds since ignition",
+      "refinement_audit_sha256": "61c8cd0016e5b6e729c0b9f3975c2f4e1ef521db84c92cf4b1ede410ab118dfc",
+      "refinement_sha256": "10fa64ba0466c6f14331ed3e38c3c77f98d742bee05d20a8550c92387b12b1a1",
+      "scientific_calls": 0,
+      "spice_queries": 0,
+      "state_frame": "AriadnaResearchOrigin0/J2000",
+      "target_count": 4,
+      "target_elapsed_s": [
+        2694,
+        2695,
+        2696,
+        2697
+      ]
+    },
+    "reported": false,
+    "schema": "ariadna-powered-departure-allowance-admission-v1"
+  },
+  "runtime_sha256": {
+    "research_departure_allowance/__init__.py": "9411e0a3a72965b0676911ae9822234be4daaa04f1119b211452aeb5b598baad",
+    "research_departure_allowance/__main__.py": "333bec0ee17ac803c5d94e2d81819d38117d6a7ef60cd4cea484f721ba51da5a",
+    "research_departure_allowance/auditor.py": "2a8982746e3c82a55d331e794eb2b5cba84f521c3fe7b20df3e06c6665362323",
+    "research_departure_allowance/evidence.py": "ff1652ea580b83160706a5d0ea9af401eb461b78c7aafbdbf58ea9ee70976f75",
+    "research_departure_allowance/producer.py": "e228d70ee0e724b1d74db9f92a01c4c73c12cfb8b9e651b3af38c0592a400295",
+    "research_departure_refinement/evidence.py": "92d1923f4e430cd8a36cc3b8fecda29a873cef86f0c4e04afcb7792a430e95f4"
+  },
+  "schema": "ariadna-powered-departure-allowance-qualification-v1",
+  "status": "implementation-verified-live-gate-pending"
+}

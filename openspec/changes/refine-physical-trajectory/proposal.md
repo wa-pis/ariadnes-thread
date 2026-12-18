@@ -17,7 +17,9 @@ live suite passed ([full qualification](../../../docs/adr/experiments/0418-direc
 [ADR0419](../../../docs/adr/0419-retain-directional-screen-result.md) retains the one-shot audit: all 87 screens narrowed, but none
 resolved. [ADR0420](../../../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md) designs attribution of the empirical allowance at
 2694–2697 s. It cannot supply a below anchor with the saved directional
-bounds. Keep the endpoint bracket. Automation PAUSED; M3/task 3.9 open.
+bounds. Artificial report and audit passed ([restricted qualification](../../../docs/adr/experiments/0420-empirical-allowance-qualification.json));
+full-live qualification and E29.56 remain open. Keep the endpoint bracket.
+Automation PAUSED; M3/task 3.9 open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 

@@ -25,8 +25,10 @@ all 508 live tests passed. [ADR0419](../docs/adr/0419-retain-directional-screen-
 retains the single audited E29.53 result: all 87 screens narrowed but still
 overlap. The 88 s gap fails the unchanged 4 s rule. [ADR0420](../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)
 designs a four-row audit of the saved empirical allowance: allowance-only
-refinement cannot supply a below anchor. Keep the endpoint bracket; no run
-is queued. M3/task 3.9 open; automation PAUSED.
+refinement cannot supply a below anchor. E29.55 passed artificial and
+portable checks ([restricted qualification](../docs/adr/experiments/0420-empirical-allowance-qualification.json));
+full-live and E29.56 remain pending. Keep the endpoint bracket. M3/task
+3.9 open; automation PAUSED.
 
 ## Conditional research direction — not an automatic experiment queue
 

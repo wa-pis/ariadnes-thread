@@ -2,7 +2,7 @@
 
 Date: 2026-12-18 (Europe/Samara)
 Decision status: accepted — design for retrospective attribution only
-Implementation: E29.54 design verified against saved operands; E29.55 and E29.56 unstarted
+Implementation: E29.55 verified on artificial and portable cases; full-live gate pending, E29.56 unstarted
 Scope / milestone: M3, E29; four saved T2/T3 comparisons at 2694–2697 s elapsed TDB
 Base revision: `ef819a88e814f736cee9521515f11f0d09a1b364`, clean
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [allowance diagnostic](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-attribute-the-saved-departure-empirical-allowance)
@@ -129,4 +129,41 @@ and separately authorized full live checks, Ruff and strict OpenSpec
 before any retained use. E29.56 would consume one report and one
 independent audit only after qualification and separate authorization;
 retain exact operands, first result or refusal, and zero scientific
-calls. Neither phase is started here.
+calls. Neither phase had started at design acceptance.
+
+## E29.55 implementation and restricted verification
+
+The separate `space_nav.research_departure_allowance` cold entry
+authenticates ADR0417 and ADR0419 and exposes static admission, report
+and audit. The report retains the four rows and all 32 exact operands,
+records tied maxima, and reports signed above-side headroom and the
+structural no-below certificate. The independent audit proves maximum
+dominance and attainment, validates the ties and sum, and checks the
+stored sign and bound certificates without importing the producer.
+Neither path emits replacement allowances or labels.
+
+Artificial cold cases verified the strict sign boundary, zero
+headroom, tied and hidden-node maxima, certificate unavailability and
+refusals for malformed evidence and altered reports. The actual
+archives passed only static admission with both evaluators blocked.
+[Restricted qualification](experiments/0420-empirical-allowance-qualification.json) and its
+[immutable evidence capsule](experiments/0420-empirical-allowance-qualification-evidence.zip) record 23
+focused passes and the frozen portable lane: 10664 passed,
+42 existing historical skips, exact selected case coverage.
+Ruff, evidence, local links, diff and strict OpenSpec passed.
+
+The initial portable attempt also passed every selected non-skipped
+case, but did not satisfy the checkout freeze: unrelated documentation
+advanced from `a025f06` to `c77abc2`. An isolated repeat was stopped after legacy fixtures
+rejected the relocated absolute ancestry paths. The final portable
+run used the canonical checkout path with matching start and end
+snapshots. The capsule preserves both earlier attempts and the final
+verification.
+
+The full scientific live suite was excluded because this stage does
+not authorize SPICE or integration. The receipt is deliberately not
+retained-ready. E29.56 still requires full E29.55 qualification and
+separate authorization. No retained report or audit ran, and all prior
+runtime and evidence bytes remain unchanged. Auto-CI was skipped
+because the workflow loads SPICE. The endpoint bracket and paused
+automation remain in force.

@@ -21,7 +21,8 @@ checks and the full live prerequisite passed ([full qualification](../../../docs
 narrowed and still overlap; the original bracket rule did not pass.
 [ADR0420](../../../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md) defines a saved-only four-row attribution: trace both profile
 maxima, report exact above-side headroom, and verify the structural
-no-below result independently. No replacement allowance or labels.
+no-below result independently. The cold report and audit passed
+artificial checks ([restricted qualification](../../../docs/adr/experiments/0420-empirical-allowance-qualification.json)). No replacement allowance or labels.
 
 ## Retained numerical comparison — ADR0400
 

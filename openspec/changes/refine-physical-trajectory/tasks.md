@@ -180,6 +180,13 @@ links, diff and strict OpenSpec verified; pytest not repeated.
 
 - [x] E29.54: inspect the four archived anchor candidates and design attribution of the empirical allowance in [ADR0420](../../../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md). Verify saved facts, pins, unchanged criteria, links, diff and strict OpenSpec. No new numerical evaluation, code, SPICE or integration.
 - [ ] E29.55: if selected, implement the saved-only report and independent cold audit. Verify exact ties and strict boundaries, unchanged allowances and labels, role and provenance refusals, four-row artificial cases, required portable and separately authorized full live checks, Ruff and strict OpenSpec. No retained diagnostic at qualification.
+**E29.55 restricted implementation:** 23 focused and 10664 portable
+passed, 42 historical skips. The artificial cold report and
+independent audit verified the four-row contract; actual archives only
+passed static admission ([restricted qualification](../../../docs/adr/experiments/0420-empirical-allowance-qualification.json)).
+Ruff, diff and strict OpenSpec passed. The full scientific live
+prerequisite remains open; no SPICE, integration or E29.56.
+
 - [ ] E29.56: only after qualification and separate authorization, produce one attribution report and one independent audit on the four pinned rows. Retain the first result or refusal, exact operands and no-below certificates. Check evidence, unchanged inputs, links, diff and strict OpenSpec. No new interpolation, changed allowance or labels, SPICE, integration or retry.
 
 ## E28 — diagnose the saved affine model

@@ -2,16 +2,16 @@
 
 Updated: 2026-12-18 (Europe/Samara). Keep under 60 lines.
 
-## Current: empirical allowance attribution designed; endpoint bracket unchanged
+## Current: empirical attribution implemented; full-live gate pending
 
-[ADR0419](docs/adr/0419-retain-directional-screen-result.md) retained the
-audited E29.53 overlaps and the 88 s gap. [ADR0420](docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)
-reads 2694–2697 s: all four directional intervals lie above 0.10 mm
-before the empirical expansion, so the allowance alone cannot give a
-below-level anchor. E29.54 designs a four-row check of the saved
-allowance contributions and strict above-side headroom. No new
-computation, implementation or retained run. Original endpoint
-bracket unchanged. Automation PAUSED; M3/task 3.9 open.
+[ADR0420](docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md) /
+[restricted qualification](docs/adr/experiments/0420-empirical-allowance-qualification.json):
+E29.55 cold artificial report and independent audit verified; 23
+focused, 10664 portable passed and 42 historical skips.
+The real archives passed static admission only. No SPICE, integration
+or E29.56 ran. Full live checks and separate E29.56 authorization
+remain required. The endpoint bracket is unchanged. Automation PAUSED;
+M3/task 3.9 open.
 
 ## Planned after M3
 
