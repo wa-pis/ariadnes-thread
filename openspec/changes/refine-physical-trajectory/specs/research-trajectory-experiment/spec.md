@@ -3117,5 +3117,10 @@ steps. The estimate SHALL remain distinct from the native-key comparison.
 **E29.49 restricted verification.** The
 [receipt](../../../../../docs/adr/experiments/0416-powered-departure-grid-qualification.json) binds the pinned
 clock and source hashes, artificial comparison and audit, and the complete
-portable and `Time`-only lanes. The full scientific live prerequisite
-remains open; static admission did not execute E29.50.
+portable and `Time`-only lanes. Static admission did not execute E29.50.
+
+**E29.49 full verification.** The
+[full qualification](../../../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)
+binds the unchanged sources and full live lane. SPICE and integration were
+permitted only in that regression suite. No retained diagnostic ran;
+E29.50 still requires separate authorization.

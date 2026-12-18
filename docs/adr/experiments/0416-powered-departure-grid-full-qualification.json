@@ -1,0 +1,127 @@
+{
+  "artificial_only": true,
+  "artificial_only_applies_to": "Departure-grid evaluation input; full live regression is distinct.",
+  "authorization_note": "Technical qualification only; E29.50 requires separate explicit authorization.",
+  "base_revision": "13a1d0a56d4a636ae237f90271189027fe7fb125",
+  "clock": {
+    "build": "py312h2196d89_3",
+    "floor_header_sha256": "453747db3b4a758ee74917ffbea2edf4e20261636a32256409da35e72f9851f3",
+    "kernel_sha256": "4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12",
+    "long_double_mantissa_bits": 53,
+    "long_double_max_exponent": 1024,
+    "maximum_absolute_epoch_s": 4398046511104,
+    "modulo_header_sha256": "68b0d86c0a5d0c2eeadba6ed90b88db7098e7d5cc0eda0a7013b0cd2bc8f685d",
+    "package_sha256": "fd5a9c1a98723cbf7af202352990e189c296b46d4b0adabe29344e7565925e01",
+    "period_s": 3600,
+    "rollover_radius_s": "1/68719476736",
+    "same_period_radius_s": "1/562949953421312",
+    "subdir": "osx-arm64",
+    "time_header_sha256": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+    "tudatpy": "1.0.0"
+  },
+  "continuity": {
+    "conda_meta_inventory_sha256": "0c37bb2c4db1eea92355dd34906b0497988a48c845370f699aae7a8681aa638e",
+    "environment_yml_sha256": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7",
+    "frozen_checkout_sha256": "762715573fea7ee40144bcb6aba08720b1cb9f90737854d4b81af7d7ecd83457",
+    "live_selection_sha256": "eec055c43e9ce14e37d2b2b737c81ca47bf512e81bed3b5fe34a87bfaa36ed59",
+    "matched_files": 437,
+    "prior_runtimes_tests_and_environment_unchanged": true,
+    "scoped_inventory_sha256": "bb16224e957b95e77163721a3c09068d1e1f4aac6395c4cedc726e123a5e4145"
+  },
+  "diagnostic_integrations": 0,
+  "diagnostic_spice_queries": 0,
+  "e29_50_authorized": false,
+  "e29_50_grid_evaluations": 0,
+  "evidence": {
+    "bytes": 276170,
+    "members": 15,
+    "path": "0416-powered-departure-grid-full-qualification-evidence.zip",
+    "sha256": "6cd70fe3fa62370a99938e5cd7d10862e525cac729d651189ccf01bfd087a4a9"
+  },
+  "experiment": "E29.49",
+  "lane_counts": {
+    "live": 508,
+    "portable": 10608,
+    "portable_skipped": 42,
+    "time_only": 7
+  },
+  "portable_passed": true,
+  "qualified_revision": "b7b1e66faa36a4130fee1067258260c5584fa40a",
+  "remote_ci": "No CI pass claimed; skip this documentation push workflow because its separate runtime smoke step loads SPICE outside pytest.",
+  "required_live": {
+    "checkout_files": 2347,
+    "checkout_frozen": true,
+    "collection_count": 508,
+    "command": [
+      "make",
+      "test-live",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda"
+    ],
+    "elapsed_s": 610.0736969159916,
+    "exit_code": 0,
+    "failures_or_errors": [],
+    "input_scope": "SPICE and integration permitted only within full live pytest",
+    "junit_count": 508,
+    "junit_matches_selection": true,
+    "measured_revision": "b7b1e66faa36a4130fee1067258260c5584fa40a",
+    "passed": 508,
+    "pytest_addopts": "-p no:cacheprovider --basetemp=/private/tmp/ariadna-e29-49-live-b7b1e66.gdb71r/fixtures --junitxml=/private/tmp/ariadna-e29-49-live-b7b1e66.gdb71r/live.xml",
+    "retained_evaluation": false,
+    "skips": [],
+    "summary": "508 passed, 10650 deselected in 604.21s (0:10:04)"
+  },
+  "required_live_passed": true,
+  "restricted_evidence": {
+    "path": "docs/adr/experiments/0416-powered-departure-grid-qualification-evidence.zip",
+    "sha256": "64ad6336561e39257171ea81b1aec269e4bb7b3e6eb8b6f6220da913608bb02c"
+  },
+  "restricted_qualification": {
+    "path": "docs/adr/experiments/0416-powered-departure-grid-qualification.json",
+    "sha256": "ad0186db159b53397b7cb9915143df627b4e1c7bded784c2f7c0e572936f91cb"
+  },
+  "retained_executed": false,
+  "retained_ready": true,
+  "runtime_sha256": {
+    "__init__.py": "ba8a69f7d8f8031e07f75a0149b149286979726a21e8adaaeb68210f238cacaa",
+    "__main__.py": "6410562cc19ca84b1bc0975d6ccf4ebb5df9122327855948a7f9c287389b8d63",
+    "audit.py": "150a92d32f0915fff80463b15138dba4d06cc3a60101fc83d5814ec9f1670cac",
+    "entry.py": "3a4174d4446196600cff3eb6d9e460809d05d290cbc728dd25c6b90d82d0c0cd",
+    "math.py": "20d2c6fabe3da3289980a19938c05bd5e92afbffc17606056e26415919f3655d",
+    "time.py": "f3f3abc6ce720f88b8ca896f7b9f21b618ecac2588be1f56f4f3ec8adbb437b5"
+  },
+  "schema": "ariadna-powered-departure-grid-qualification-v1",
+  "static_archive_admission": {
+    "admitted": true,
+    "archive_members": 31,
+    "data_profile": "retained",
+    "evaluated_grid": false,
+    "integrations": 0,
+    "native_endpoint_words": [
+      "0x1.d2d247f9d7e7ap+29",
+      "0x1.d2d2d78a79c38p+29"
+    ],
+    "native_interior_equality_claimed": false,
+    "origin_position_m_hex": [
+      "-0x1.5f1b1bd2574cap+35",
+      "0x1.de99b0c2bd4dfp+36",
+      "0x1.9ec6db47fcc37p+35"
+    ],
+    "parent_sha256": [
+      "3c338e857bd6e7f0bdfe0a1a55cb0c9e53c01f6f49143c667e58c10fdc673297",
+      "0bfee13238d42538243db190907f3b79109d6c7ffee6eae2876d23bae3e35459"
+    ],
+    "physical_acceptance": false,
+    "position": "m",
+    "query_time": "elapsed TDB seconds since ignition",
+    "schema": "ariadna-powered-departure-grid-admission-v1",
+    "scientific_calls": 0,
+    "spice_queries": 0,
+    "state_frame": "AriadnaResearchOrigin0/J2000",
+    "states": [
+      21970,
+      19363
+    ]
+  },
+  "status": "qualified-awaiting-separate-retained-authorization",
+  "time_only_passed": true
+}

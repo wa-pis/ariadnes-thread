@@ -13,9 +13,9 @@ independent agreement for an ideal coast does not validate finite burns.
 [ADR0415](../docs/adr/0415-retain-powered-departure-comparison.md) retains
 exact T2/T3 cutoff replays, 0.607257409 mm apart locally. The only shared
 native keys are ignition and cutoff. [ADR0416](../docs/adr/0416-design-powered-departure-common-time-grid.md)
-implements the saved-only common grid. Portable and `Time`-only checks
-passed ([restricted qualification](../docs/adr/experiments/0416-powered-departure-grid-qualification.json)); full scientific
-live checks remain required before any separately authorized E29.50 evaluation.
+implements the saved-only common grid. E29.49 is qualified with the
+portable, `Time`-only and full live gates ([full qualification](../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)).
+E29.50 remains unstarted and requires separate authorization.
 No reruns, model changes or relaxed gates. M3/task 3.9 remain open;
 automation PAUSED.
 

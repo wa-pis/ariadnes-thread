@@ -138,12 +138,15 @@ All historical unresolved obligations remain unchanged.
 **E29.47 retained [ADR0415](../../../docs/adr/0415-retain-powered-departure-comparison.md) / [outcome](../../../docs/adr/experiments/0415-powered-departure-outcome.json):** 2 attempted / 2 completed, no retries. At the same scheduled native cutoff, T3 − T2 is 0.607257409 mm locally, 0.611732827 mm in SSB, and 0.459733928 µm/s. The canonical comparison passes all gates. No shared interior keys; only the endpoint bracket is supported. Independent saved-only evidence checks, diff, links and strict OpenSpec passed. No source change; pytest not repeated. No physical acceptance.
 
 - [x] E29.48: design a common interior query grid over the immutable ADR0415 accepted histories; distinguish reconstructed-time and interpolation uncertainty from native key equality. In [ADR0416](../../../docs/adr/0416-design-powered-departure-common-time-grid.md), fix inputs, thresholds, audit and stop rule. Verify source evidence, references, diff and strict OpenSpec. No implementation, SPICE, integration or retained interpolation.
-- [ ] E29.49: implement the offline timing admission, Hermite comparison and independent audit under ADR0416. Prove the pinned time arithmetic enclosure; verify constructed native `Time` and artificial timing/stencil/threshold/bracket cases, required frozen portable/live tests, Ruff and strict OpenSpec. No retained interpolation or integration.
-**E29.49 implementation verified within scope:** 10608 portable passed,
+- [x] E29.49: implement the offline timing admission, Hermite comparison and independent audit under ADR0416. Prove the pinned time arithmetic enclosure; verify constructed native `Time` and artificial timing/stencil/threshold/bracket cases, required frozen portable/live tests, Ruff and strict OpenSpec. Only the full live regression suite may use SPICE or integration; no retained grid evaluation.
+**E29.49 restricted checkpoint:** 10608 portable passed,
 42 historical skips, 7 constructed `Time` checks passed. Actual
 archive admitted without scientific calls; artificial comparison and independent
-audit, Ruff, diff and strict OpenSpec verified ([qualification](../../../docs/adr/experiments/0416-powered-departure-grid-qualification.json)). Full scientific
-live tests are outstanding because they use SPICE/integration. No E29.50.
+audit, Ruff, diff and strict OpenSpec verified ([restricted qualification](../../../docs/adr/experiments/0416-powered-departure-grid-qualification.json)).
+
+**E29.49 full qualification:** 508 live passed with exact selected case
+coverage on `b7b1e66`; portable, constructed `Time` and source/runtime
+proofs retained on unchanged bytes ([full qualification](../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)). No E29.50.
 
 - [ ] E29.50: after qualification and separate authorization, evaluate the fixed saved grid once and audit it independently. Retain the first useful sampled bracket or unresolved result, unchanged source hashes and zero scientific calls. Check facts, links, diff and strict OpenSpec before commit/push. No SPICE, integration, retuning or rerun.
 

@@ -8,8 +8,8 @@ one-second query grid with cubics constrained by saved position/velocity.
 Carry clock uncertainty and screen against wider stencils and hidden
 accepted nodes. Report a bracket only for an eligible sampled signal;
 no modified steps, new integration, native interior equality claim or
-change to mission gates. Implementation verified against artificial data
-and `Time` only ([qualification](../../../docs/adr/experiments/0416-powered-departure-grid-qualification.json)); the full-live gate remains open.
+change to mission gates. E29.49 passed the artificial, portable, constructed
+`Time` and full live gates ([full qualification](../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)). Retained evaluation awaits separate authorization.
 
 ## Retained numerical comparison — ADR0400
 

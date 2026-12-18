@@ -2,7 +2,7 @@
 
 Date: 2026-12-18 (Europe/Samara)
 Decision status: accepted — design for an offline diagnostic
-Implementation: E29.49 implemented and restricted checks passed; full-live gate pending, E29.50 unstarted
+Implementation: E29.49 qualified; E29.50 unstarted and requires separate authorization
 Scope / milestone: M3, E29; interpolation inside the fixed lunar departure burn
 Base revision: `cd1158d20d941d8c779a556aa5a8f39e37a080d0`, clean
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [common-grid requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-localize-saved-powered-disagreement-on-a-common-time-grid)
@@ -223,12 +223,41 @@ binds the reviewed runtime and both artificial success and refusal.
   unchanged. A portable rerun was stopped before adding the same retained
   authorization gate to the independent audit, which also recomputes all
   samples. The capsule retains the first failure and the interruption record.
-- **Still required:** the full scientific live lane uses SPICE and
+- **Deferred in this restricted run:** the full scientific live lane uses SPICE and
   propagation and was excluded by this work's scope. The requested push
   uses a one-commit [GitHub Actions skip instruction](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs)
   for the same reason. No CI configuration change or full-live pass is
   claimed. `retained_ready=false`; E29.49's full-live gate remains open
-  and E29.50 requires additional qualification and separate authorization.
+  and E29.50 required additional qualification and separate authorization at this checkpoint.
 - [Restricted qualification receipt](experiments/0416-powered-departure-grid-qualification.json) and
   [immutable evidence capsule](experiments/0416-powered-departure-grid-qualification-evidence.zip) record these results.
   No SPICE, integration, or E29.50 interpolation was executed for this work.
+
+## E29.49 full qualification
+
+The full pinned Conda `make test-live` gate completed on `b7b1e66faa36a4130fee1067258260c5584fa40a`:
+508 passed, zero failures or skips. Its JUnit case identities match all
+508 selected tests. The before/after checkout inventory
+is unchanged (2347 files). The existing full live suite
+was the only scope allowed to use SPICE and integration. No separate
+runtime smoke or scientific study ran.
+
+The earlier restricted receipt remains immutable. Its 10608
+portable passes, 42 historical skips and
+7 constructed `Time` passes cover the same bytes:
+437 source, test, input and configuration entries match the live checkout.
+The pinned clock and all six diagnostic source hashes match. No portable
+rerun was needed because no relevant bytes changed.
+
+[Full qualification receipt](experiments/0416-powered-departure-grid-full-qualification.json) and
+[immutable live evidence](experiments/0416-powered-departure-grid-full-qualification-evidence.zip) bind the command, selected
+test IDs, JUnit, checkout hashes and the earlier restricted evidence.
+Ruff, local links, diff and strict OpenSpec were checked. No remote CI pass
+is claimed; this documentation push skips the existing workflow because
+its separate smoke step loads SPICE outside the live tests.
+
+`retained_ready=true` records technical qualification only.
+`retained_executed=false` and `e29_50_authorized=false`: no saved-grid
+comparison or audit ran on ADR0415. The diagnostic made zero SPICE calls
+and performed zero integrations. E29.50 still requires explicit separate
+authorization, and automation remains paused.
