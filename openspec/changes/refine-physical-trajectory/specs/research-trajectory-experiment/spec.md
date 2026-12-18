@@ -3092,3 +3092,24 @@ records 2 attempted / 2 completed departures and zero retries.
 At the same scheduled native cutoff, T3 − T2 is 0.607257409 mm locally, 0.611732827 mm in SSB, and 0.459733928 µm/s. The canonical comparison passes all gates.
 No shared interior keys; only the endpoint bracket is supported.
 No physical acceptance or safety claim follows from these receipts.
+
+### Requirement: Localize saved powered disagreement on a common time grid
+
+The saved-only [ADR0416](../../../../../docs/adr/0416-design-powered-departure-common-time-grid.md) diagnostic
+SHALL estimate a detectable position separation between the two E29.47
+histories at common interior query epochs without adding integration
+steps. The estimate SHALL remain distinct from the native-key comparison.
+
+#### Scenario: Authenticate and enclose both elapsed time axes
+- **WHEN** the pinned ADR0415 outcome and capsule present complete audited T2/T3 histories with common native endpoints
+- **THEN** the diagnostic SHALL authenticate both rows and manifest, use exact ignition/cutoff anchors, and intersect forward and backward enclosures of saved short differences with qualified absolute-label bins. It SHALL preserve the exact endpoint state words and query each integer second strictly inside the scheduled burn (4594 interior queries for these inputs).
+- **AND** if the pinned precision/rollover/projection contract is unqualified or the time evidence contradicts the anchors, it SHALL return an unresolved time result without interpolating. Equal projected labels SHALL NOT establish native equality.
+
+#### Scenario: Screen the interpolated position contrast
+- **WHEN** an interior query has unambiguous in-burn adjacent and wider supports in both profiles
+- **THEN** the diagnostic SHALL reconstruct the local positions with position/velocity cubic Hermite interpolation, retain the support indices and timing enclosures, and compute the timing/arithmetic bound and empirical screen from both one-neighbor-wider cubics and both hidden-node residuals per profile. It SHALL classify an eligible position contrast below or above 0.10 mm only if its screened interval is strictly on that side, with at most 10 µm timing/arithmetic contribution and at most 20 µm combined empirical contribution. Otherwise the sample SHALL be unresolved. No extrapolation or mission gate change.
+
+#### Scenario: Report a sampled bracket or preserve the endpoint bracket
+- **WHEN** the fixed grid has been evaluated and independently audited from saved evidence
+- **THEN** use the first three consecutive interior `above` samples and the last interior `below` sample up to 4 s before the run. Retain a narrower sampled bracket only if that anchor exists; otherwise keep the original endpoint bracket and reason. Retain earlier unresolved samples and make no claim of earliest crossing where they prevent it. Neither the bracket nor empirical screen SHALL be reported as a rigorous continuous error, onset, mission closure or safety result.
+- **AND** static admission, artificial qualification and any separately authorized saved-grid evaluation SHALL perform no SPICE query, dynamics evaluation or integration for this diagnostic. The independent audit SHALL recompute admission, timing, interpolation screens and the reported bracket or refusal from immutable inputs.

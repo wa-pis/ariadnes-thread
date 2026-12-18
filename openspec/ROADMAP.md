@@ -10,10 +10,13 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-[ADR0415](../docs/adr/0415-retain-powered-departure-comparison.md) retains E29.47; 2 departure arcs
-attempted, 2 completed, no retries. At the same scheduled native cutoff, T3 − T2 is 0.607257409 mm locally, 0.611732827 mm in SSB, and 0.459733928 µm/s. The canonical comparison passes all gates.
-No shared interior keys; only the endpoint bracket is supported.
-M3/task 3.9 remain open. No automatic successor; automation PAUSED.
+[ADR0415](../docs/adr/0415-retain-powered-departure-comparison.md) retains
+exact T2/T3 cutoff replays, 0.607257409 mm apart locally. The only shared
+native keys are ignition and cutoff. [ADR0416](../docs/adr/0416-design-powered-departure-common-time-grid.md)
+designs a saved-only one-second grid with time and interpolation checks.
+E29.49 qualification precedes any separately authorized E29.50 evaluation.
+No reruns, model changes or relaxed gates. M3/task 3.9 remain open;
+automation PAUSED.
 
 ## Conditional research direction — not an automatic experiment queue
 

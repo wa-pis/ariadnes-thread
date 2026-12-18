@@ -1,8 +1,11 @@
-## Current — one powered-departure comparison retained
+## Current — locate the saved powered-departure separation on a common grid
 
-[ADR0415](../../../docs/adr/0415-retain-powered-departure-comparison.md) records E29.47; 2 attempted / 2 completed without retry.
-At the same scheduled native cutoff, T3 − T2 is 0.607257409 mm locally, 0.611732827 mm in SSB, and 0.459733928 µm/s. The canonical comparison passes all gates.
-No shared interior keys; only the endpoint bracket is supported.
+[ADR0415](../../../docs/adr/0415-retain-powered-departure-comparison.md)
+retained both exact cutoff replays, with no shared interior native keys.
+[ADR0416](../../../docs/adr/0416-design-powered-departure-common-time-grid.md) designs an offline comparison on fixed common query times from
+unchanged accepted steps. Estimate a threshold crossing only where time and
+interpolation checks allow it; retain an unresolved result otherwise.
+No implementation, retained analysis, SPICE or integration in E29.48.
 Automation PAUSED; M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit

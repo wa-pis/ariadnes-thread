@@ -1,3 +1,5 @@
+- [0416 — Compare saved powered departures on a common time grid](0416-design-powered-departure-common-time-grid.md) — E29.48 design; one-second offline grid, enclosed clocks and hidden-node screens. No implementation or retained evaluation.
+
 - [0415 — Retain the single T2/T3 powered-departure comparison](0415-retain-powered-departure-comparison.md) — E29.47 consumed; 2 attempted / 2 completed; At the same scheduled native cutoff, T3 − T2 is 0.607257409 mm locally, 0.611732827 mm in SSB, and 0.459733928 µm/s. The canonical comparison passes all gates. ([outcome](experiments/0415-powered-departure-outcome.json)).
 
 - [0414 — Locate departure-burn disagreement and design a common-entry check](0414-design-common-entry-powered-departure-check.md) — identical archived ignition, 0.607257 mm local cutoff difference and no paired interior states; departure-only T2/T3 check qualified ([review](experiments/0414-departure-cutoff-archive-review.json), [qualification](experiments/0414-powered-departure-qualification.json)); retained result in [ADR0415](0415-retain-powered-departure-comparison.md).

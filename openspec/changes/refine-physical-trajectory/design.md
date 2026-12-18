@@ -1,18 +1,14 @@
-## Current — compare powered departure at a common ignition
+## Current — common-time interpolation of saved powered departures
 
-[ADR0414](../../../docs/adr/0414-design-common-entry-powered-departure-check.md) reuses the shared
-native single-arc path with thrust enabled, the pinned ignition words,
-fixed departure origin and original schedule/model. Preserve both T2/T3
-RKDP87 departure recipes; T2 must reproduce its archive before T3.
-Capture all accepted full-step native states, compare fresh native
-start/cutoff keys directly, and check signed local/canonical differences
-and rounding separately. Preserve native match receipts and only compare
-interior samples with identical native keys. Without informative
-interior pairs, retain the endpoint bracket. Authenticate the archives
-and verify cold and native artificial execution ([qualification](../../../docs/adr/experiments/0414-powered-departure-qualification.json)).
-E29.47 was run once under explicit authorization and retained in [ADR0415](../../../docs/adr/0415-retain-powered-departure-comparison.md).
-No coast, arrival or retry. Prior cutoff switch
-result: [ADR0413](../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md).
+[ADR0416](../../../docs/adr/0416-design-powered-departure-common-time-grid.md) uses the pinned [ADR0415](../../../docs/adr/0415-retain-powered-departure-comparison.md)
+histories, with unchanged native ignition and cutoff receipts. Enclose
+elapsed time using adjacent native-derived differences, both endpoint
+anchors and corroborating labels. Compare local positions on the same
+one-second query grid with cubics constrained by saved position/velocity.
+Carry clock uncertainty and screen against wider stencils and hidden
+accepted nodes. Report a bracket only for an eligible sampled signal;
+no modified steps, new integration, native interior equality claim or
+change to mission gates.
 
 ## Retained numerical comparison — ADR0400
 

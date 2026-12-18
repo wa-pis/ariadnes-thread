@@ -2,14 +2,16 @@
 
 Updated: 2026-12-18 (Europe/Samara). Keep under 60 lines.
 
-## Current: powered departure outcome retained
+## Current: common-time departure diagnostic designed
 
-[ADR0415](docs/adr/0415-retain-powered-departure-comparison.md) consumes E29.47:
-2 attempted / 2 completed, zero retries; offline evidence verified.
-At the same scheduled native cutoff, T3 − T2 is 0.607257409 mm locally, 0.611732827 mm in SSB, and 0.459733928 µm/s. The canonical comparison passes all gates.
-Both historical cutoffs replayed bitwise. This reproduces the saved difference at a common scheduled epoch; it does not supply raw historical native keys.
-No shared interior keys; only the endpoint bracket is supported.
+[ADR0415](docs/adr/0415-retain-powered-departure-comparison.md) retained both
+exact cutoff replays: T3 − T2 is 0.607257409 mm locally, with no shared
+interior native keys. [ADR0416](docs/adr/0416-design-powered-departure-common-time-grid.md) designs E29.48's
+successor check on a common one-second grid. Use the same saved steps with
+time enclosures, local Hermite interpolation and hidden-node checks.
+Diagnostic result can remain unresolved; the onset is not yet localized.
 
-[Outcome](docs/adr/experiments/0415-powered-departure-outcome.json) retains the two audit receipts.
-No physical model, tolerances or mission gates changed. M3/task 3.9 remain open.
-Automation PAUSED. No automatic successor.
+E29.48 is design only. No interpolation on retained data, SPICE or
+integration ran. Next: E29.49 implementation and artificial qualification;
+E29.50 retained offline work requires separate authorization. M3/task 3.9
+remain open; model and gates unchanged; automation PAUSED.
