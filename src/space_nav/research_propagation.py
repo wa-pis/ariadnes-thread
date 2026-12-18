@@ -403,8 +403,9 @@ def _run_sampled_arc(
     origin_rows: list[dict[str, Any]] | None = None,
     trace_maximum_step_s: float | None = None,
     exact_native_start: bool = False,
+    retained_history: list[dict[str, object]] | None = None,
 ) -> tuple[
-    physical.Cartesian6, float, physical.Cartesian6, dict[str, object] | None, tuple[Any, Any] | None,
+    physical.Cartesian6, float, physical.Cartesian6, dict[str, object] | None, tuple[Any, ...] | None,
 ]:
     """Apply the shared research guard and coupled/native history contract."""
     detected: TrajectoryRefinementError | None = None
@@ -492,7 +493,7 @@ def _run_sampled_arc(
         raise detected  # Known event before final-epoch mismatch.
     native_times = None
     try:
-        if exact_native_start:
+        if exact_native_start or retained_history is not None:
             from tudatpy.astro.time_representation import Time
 
             # An epoch can round to the same float label as its neighbor.
@@ -500,7 +501,7 @@ def _run_sampled_arc(
             native_history = simulator.state_history_time_object
             native_times = sorted(native_history)
             if not native_times or native_times[0] != Time(epoch):
-                raise ValueError("native coast start differs from the common constructor epoch")
+                raise ValueError(f"native {arc} start differs from the common constructor epoch")
             samples = [(at.to_float(), native_history[at]) for at in native_times]
         else:
             samples = sorted(simulator.state_history.items())
@@ -523,6 +524,9 @@ def _run_sampled_arc(
         check_state(at, _restore_ssb(values[:6], origin), values[6])
         if burn_id is None and values[6] != mass:
             raise ValueError("coast mass changed in saved history")
+        if retained_history is not None:
+            retained_history.append({"epoch_tdb_s_hex": at.hex(),
+                                     "local_si_hex": [float(v).hex() for v in values]})
     if not samples or samples[0][0] != epoch:
         raise ValueError("native history must begin at the supplied epoch")
     first = samples[0][1]
@@ -539,18 +543,30 @@ def _run_sampled_arc(
         raise ValueError(
             "native initial state/mass differs from supplied handoff"
         )
-    next_state, next_mass = physical._read_completed_arc_state(
-        budget.candidate_id,
-        arc,
-        simulator,
-        end,
-    )
-    if native_times is not None:
-        raw = samples[-1][1]
-        flatten = getattr(raw, "reshape", None)
-        last = tuple(flatten(-1) if callable(flatten) else raw)
-        if [float(v).hex() for v in last] != [v.hex() for v in (*next_state, next_mass)]:
-            raise ValueError("native and projected terminal coast state words differ")
+    if retained_history is not None:
+        # The float-keyed view can collapse a penultimate key into the terminal
+        # label. Read the actual final native state while preserving both guards.
+        if not native_times:
+            raise ValueError("retained powered history requires native keys")
+        cutoff_sample = samples[-1][1]
+        flatten = getattr(cutoff_sample, "reshape", None)
+        last = tuple(flatten(-1) if callable(flatten) else cutoff_sample)
+        offset_s = (native_times[-1] - end).to_float()
+        if (abs(samples[-1][0] - end) > physical._TIME_TOLERANCE_S
+                or not math.isfinite(offset_s) or abs(offset_s) > physical._TIME_TOLERANCE_S):
+            raise ValueError(f"{arc} final epoch mismatch: native offset {offset_s} s")
+        next_state = physical._finite_cartesian_values(last[:6], "terminal state")
+        next_mass = physical._positive_finite("terminal mass_kg", last[6])
+    else:
+        next_state, next_mass = physical._read_completed_arc_state(
+            budget.candidate_id, arc, simulator, end,
+        )
+        if native_times is not None:
+            raw = samples[-1][1]
+            flatten = getattr(raw, "reshape", None)
+            last = tuple(flatten(-1) if callable(flatten) else raw)
+            if [float(v).hex() for v in last] != [v.hex() for v in (*next_state, next_mass)]:
+                raise ValueError("native and projected terminal coast state words differ")
     trace = None
     if trace_maximum_step_s is not None:
         trace = _accepted_step_trace(
@@ -563,7 +579,8 @@ def _run_sampled_arc(
         origin_entry["terminal_epoch_tdb_s_hex"] = float(samples[-1][0]).hex()
     return (
         _restore_ssb(next_state, origin), next_mass, next_state, trace,
-        (native_times[0], native_times[-1]) if native_times else None,
+        (tuple(native_times) if retained_history is not None else
+         (native_times[0], native_times[-1])) if native_times else None,
     )
 
 
@@ -690,6 +707,110 @@ def _propagate_isolated_coast(
             control_attempts=budget.control_attempts,
             checked_state_count=checked, check_coverage=_COVERAGE,
         )
+
+def _propagate_powered_departure(
+    budget: physical._RefinementBudget,
+    scenario: Scenario,
+    environment: physical._PhysicalEnvironment,
+    entry: dict[str, Any],
+    controls: tuple[float, ...],
+    row: dict[str, Any],
+) -> tuple[Any, ...]:
+    """Use the original powered departure setup with native accepted-state receipts."""
+    profile_id = row["profile"]
+    profile_ids = {"departure-t2": FIXED_ORIGIN_PROFILE_IDS[2], "departure-t3": STEP_REFINEMENT_PROFILE_ID}
+    if profile_id != profile_ids.get(row.get("role")):
+        raise ValueError("powered departure requires the matching T2 or T3 role")
+    if budget.control_attempts != 0 or budget.native_arc_propagations != 0:
+        raise ValueError("powered departure requires an unused budget; no retry")
+    origin = tuple(map(float.fromhex, entry["origin_position_m_hex"]))
+    local = tuple(map(float.fromhex, entry["initial_local_state_si_hex"]))
+    epoch = float.fromhex(entry["initial_epoch_tdb_s_hex"])
+    end = float.fromhex(entry["scheduled_end_epoch_tdb_s_hex"])
+    if (
+        environment.model_id != physical.PHYSICAL_MODEL_IDENTIFIER
+        or (environment.origin, environment.orientation) != ("SSB", "J2000")
+        or entry.get("origin_name") != "AriadnaResearchOrigin0"
+        or len(origin) != 3 or len(local) != 7
+        or [v.hex() for v in local[:3]] != [0.0.hex()] * 3
+        or not all(math.isfinite(v) for v in (*origin, *local, epoch, end))
+        or not environment.initial_epoch_tdb_s <= epoch < end <= environment.final_epoch_tdb_s
+    ):
+        raise ValueError("invalid powered departure ignition or environment")
+    prepared = physical._prepare_burn_controls(
+        budget.candidate_id, scenario.spacecraft, epoch, environment.final_epoch_tdb_s, controls,
+    )
+    if isinstance(prepared, str):
+        raise TrajectoryRefinementError(prepared)
+    if prepared != controls or (epoch + controls[2]).hex() != end.hex():
+        raise ValueError("powered departure must preserve the admitted controls and cutoff")
+    arc = "departure-burn"
+    local_state, mass = local[:6], local[6]
+    state = _restore_ssb(local_state, origin)
+    settings = get_profile(profile_id).settings_for(arc)
+    checked = 0
+    origin_rows: list[dict[str, Any]] = []
+    history: list[dict[str, object]] = []
+    row["history"] = history
+
+    def check_state(at: float, sampled: object, sampled_mass: object) -> None:
+        nonlocal checked
+        rejection = physical._classify_environment_trial_state(
+            budget, environment, at, sampled, sampled_mass, scenario.spacecraft.dry_mass_kg,
+        )
+        checked += 1
+        if sampled_mass == scenario.spacecraft.dry_mass_kg:
+            rejection = "rejected-dry-mass"
+        if rejection is not None:
+            raise TrajectoryRefinementError(f"{arc} at {at} TDB s: {rejection}")
+
+    def build_integrator() -> Any:
+        return physical._build_integrator_from_profile(budget.candidate_id, arc, settings)
+
+    try:
+        budget.check()
+        check_state(epoch, state, mass)
+        if mass != scenario.spacecraft.initial_mass_kg:
+            raise ValueError("powered departure ignition mass differs from the scenario")
+        physical._install_tnw_engine(
+            budget.candidate_id, environment.bodies, scenario.spacecraft, "departure", *controls[:2],
+        )
+        accelerations = physical._build_arc_force_models(budget.candidate_id, environment, burn_id="departure")
+        ssb_end, final_mass, local_end, trace, native_keys = _run_sampled_arc(
+            budget, environment, physical._import_tudat_propagation_setup(), arc,
+            index=0, epoch=epoch, end=end, state=state, local_state=local_state,
+            mass=mass, origin=origin, burn_id="departure", accelerations=accelerations,
+            check_state=check_state, build_integrator=build_integrator, first_in_evaluation=True,
+            origin_rows=origin_rows, trace_maximum_step_s=settings["maximum_step_s"], retained_history=history,
+        )
+        if trace is None or native_keys is None or len(history) != len(native_keys) or len(origin_rows) != 1:
+            raise ValueError("powered departure must retain its complete native history")
+        readback = {key: origin_rows[0][key] for key in entry if key != "scheduled_end_epoch_tdb_s_hex"}
+        readback["scheduled_end_epoch_tdb_s_hex"] = end.hex()
+        if readback != entry or not scenario.spacecraft.dry_mass_kg < final_mass < mass:
+            raise ValueError("powered departure constructor or mass consumption differs")
+        from tudatpy.astro.time_representation import Time
+
+        cutoff = Time(end)
+        end_key = native_keys[-1]
+        at_cutoff = end_key == cutoff
+        delta_s = (end_key - cutoff).to_float()
+        if at_cutoff != (delta_s == 0.0) or delta_s.hex() != trace["native_final_error_s_hex"]:
+            raise ValueError("powered departure native cutoff receipt differs")
+        budget.check()
+        row.update(
+            outcome="completed", actual_profile=profile_id, settings=settings, thrust_enabled=True,
+            entry=readback, local_end_si_hex=[v.hex() for v in (*local_end, final_mass)],
+            end_si_hex=[v.hex() for v in (*ssb_end, final_mass)], step_trace=trace, completed_arcs=1,
+            scheduled_cutoff_time={"equal": at_cutoff, "delta_s_hex": delta_s.hex()},
+        )
+        return native_keys
+    finally:
+        row.update(
+            attempted_arcs=budget.native_arc_propagations, control_attempts=budget.control_attempts,
+            checked_state_count=checked, check_coverage=_COVERAGE,
+        )
+
 
 def _restore_ssb(state: object, origin: tuple[float, ...] | None) -> physical.Cartesian6:
     """Add the constant origin to position only, once at a history/output boundary."""

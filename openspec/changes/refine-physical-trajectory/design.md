@@ -9,8 +9,8 @@ start/cutoff keys directly, and check signed local/canonical differences
 and rounding separately. Preserve native match receipts and only compare
 interior samples with identical native keys. Without informative
 interior pairs, retain the endpoint bracket. Authenticate the archives
-and qualify the cold path and independent audit before a separately
-authorized retained run. No coast, arrival or retry. Prior cutoff switch
+and verify cold and native artificial execution ([qualification](../../../docs/adr/experiments/0414-powered-departure-qualification.json)).
+E29.47 requires separate authorization. No coast, arrival or retry. Prior cutoff switch
 result: [ADR0413](../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md).
 
 ## Retained numerical comparison — ADR0400

@@ -264,6 +264,7 @@ def _dependencies() -> SimpleNamespace:
     from space_nav.research import _ResearchBudget
     from space_nav.research_propagation import (
         _compose_research_run, _propagate_common_entry_coast, _propagate_cutoff_state_coast,
+        _propagate_powered_departure,
     )
     from space_nav.scenario import load_scenario
 
@@ -280,6 +281,7 @@ def _dependencies() -> SimpleNamespace:
         coast_budget=trajectory._RefinementBudget,
         coast=_propagate_common_entry_coast,
         cutoff_coast=_propagate_cutoff_state_coast,
+        powered_departure=_propagate_powered_departure,
         scenario=load_scenario,
     )
 
@@ -306,6 +308,7 @@ def _prepare_trial(
     origin_mode: str = "ssb",
     common_entry: dict[str, Any] | None = None,
     cutoff_entries: tuple[dict[str, Any], dict[str, Any]] | None = None,
+    departure: tuple[dict[str, Any], tuple[str, ...]] | None = None,
 ) -> tuple[Callable[[dict[str, Any], float], Any], Callable[[float], None]]:
     """Admit retained physics and return an evaluator plus explicit resource check.
 
@@ -404,6 +407,24 @@ def _prepare_trial(
             raw[key] = tuple(raw[key])
         boundaries.append(api.boundary(**raw))
     initial, target = boundaries
+    departure_controls: tuple[float, ...] = ()
+    if departure is not None:
+        entry, command = departure
+        departure_controls = tuple(map(float.fromhex, command))
+        if (
+            len(departure_controls) != 6
+            or not all(math.isfinite(v) and v.hex() == word for v, word in zip(departure_controls, command))
+            or entry != {
+                "origin_name": "AriadnaResearchOrigin0",
+                "origin_position_m_hex": [v.hex() for v in initial.position_m],
+                "initial_local_state_si_hex": [v.hex() for v in (
+                    0.0, 0.0, 0.0, *initial.velocity_m_s, scenario.spacecraft.initial_mass_kg,
+                )],
+                "initial_epoch_tdb_s_hex": initial.epoch_tdb_s.hex(),
+                "scheduled_end_epoch_tdb_s_hex": (initial.epoch_tdb_s + departure_controls[2]).hex(),
+            }
+        ):
+            raise ValueError("powered departure ignition or command does not match the retained bundle")
     with api.lock:
         api.ephemeris._ensure_standard_kernels()
         api.physical._validate_direct_spice_coverage(
@@ -420,17 +441,22 @@ def _prepare_trial(
     coast_profiles = ((FIXED_ORIGIN_PROFILE_IDS[2], STEP_REFINEMENT_PROFILE_ID)
                       if cutoff_entries is None else (STEP_REFINEMENT_PROFILE_ID,) * 2)
     cutoff_roles = ("replay-control", "switched-cutoff")
+    departure_roles = ("departure-t2", "departure-t3")
     coast_attempts = 0
     coast_completed = 0
 
-    def evaluate_coast(row: dict[str, Any], collection_deadline_s: float) -> Any:
+    def evaluate_isolated(row: dict[str, Any], collection_deadline_s: float) -> Any:
         nonlocal coast_attempts, coast_completed
         if (
             coast_attempts >= len(coast_profiles)
             or coast_attempts != coast_completed
             or row["profile"] != coast_profiles[coast_attempts]
             or (cutoff_entries is not None and row.get("role") != cutoff_roles[coast_attempts])
+            or (departure is not None and (row.get("role") != departure_roles[coast_attempts]
+                or row.get("controls_hex") != list(departure[1])))
         ):
+            if departure is not None:
+                raise ValueError("powered departure allows only the admitted T2 and T3 roles; no retry")
             if cutoff_entries is not None:
                 raise ValueError("fixed-origin coast allows one replay-control then one switched-cutoff; no retry")
             raise ValueError("common-entry coast allows one T2 followed by one T3; no retry")
@@ -446,15 +472,18 @@ def _prepare_trial(
             inventory = _inventory(env)
             _same(inventory, prior["environment"], "physical environment")
             row["environment_inventory"] = _json(json.dumps(inventory, allow_nan=False).encode())
-            keys = (api.coast(budget, scenario, env, common_entry, row["profile"], row)
-                    if cutoff_entries is None else
-                    api.cutoff_coast(budget, scenario, env, cutoff_entries[coast_attempts - 1], row))
+            if departure is not None:
+                keys = api.powered_departure(budget, scenario, env, departure[0], departure_controls, row)
+            elif cutoff_entries is not None:
+                keys = api.cutoff_coast(budget, scenario, env, cutoff_entries[coast_attempts - 1], row)
+            else:
+                keys = api.coast(budget, scenario, env, common_entry, row["profile"], row)
             coast_completed += 1
             return keys
 
     def evaluate(row: dict[str, Any], collection_deadline_s: float) -> Any:
-        if common_entry is not None or cutoff_entries is not None:
-            return evaluate_coast(row, collection_deadline_s)
+        if common_entry is not None or cutoff_entries is not None or departure is not None:
+            return evaluate_isolated(row, collection_deadline_s)
         explicit_profile = None
         if overrides is None:
             if row["profile"] not in ("nominal", "tighter"):
@@ -625,6 +654,47 @@ def prepare_cutoff_state_coast(
         engineering_source_sha256=engineering_source_sha256,
         origin_mode="arc-start-constant-inertial", cutoff_entries=(a, b),
     )
+
+
+def prepare_powered_departure(
+    inputs: dict[str, Any], deadline_s: float, *,
+    numerical_source_sha256: dict[str, str],
+    engineering_source_sha256: dict[str, str],
+    entry: dict[str, Any],
+    controls_hex: list[str],
+) -> tuple[Callable[[dict[str, Any], float], tuple[Any, ...]], Callable[[float], None]]:
+    """Prepare one original powered departure per admitted role, without a coast."""
+    return _prepare_trial(
+        inputs, deadline_s, numerical_source_sha256=numerical_source_sha256,
+        engineering_source_sha256=engineering_source_sha256,
+        origin_mode="arc-start-constant-inertial",
+        departure=(_json(json.dumps(entry, allow_nan=False).encode()), tuple(controls_hex)),
+    )
+
+
+def compare_departure_times(first: tuple[Any, ...], second: tuple[Any, ...]) -> dict[str, Any]:
+    """Merge ordered native Time histories without using projected absolute labels."""
+    for keys in (first, second):
+        if len(keys) < 2 or any(not left < right for left, right in zip(keys, keys[1:])):
+            raise ValueError("powered departure needs two distinct endpoints and ordered native keys")
+    merge: list[list[int | str | None]] = []
+    i = j = 0
+    while i < len(first) or j < len(second):
+        if j == len(second) or (i < len(first) and first[i] < second[j]):
+            merge.append([i, None, None])
+            i += 1
+        elif i == len(first) or second[j] < first[i]:
+            merge.append([None, j, None])
+            j += 1
+        else:
+            receipt = compare_common_entry_times(first[i], second[j])
+            if not receipt["equal"]:
+                raise ValueError("inconsistent native equality and ordering at departure")
+            merge.append([i, j, receipt["delta_s_hex"]])
+            i += 1
+            j += 1
+    return {"start": compare_common_entry_times(first[0], second[0]),
+            "end": compare_common_entry_times(first[-1], second[-1]), "merge": merge}
 
 
 def compare_cutoff_state_times(

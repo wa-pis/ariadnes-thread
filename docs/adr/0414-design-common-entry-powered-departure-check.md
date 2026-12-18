@@ -2,7 +2,7 @@
 
 Date: 2026-12-18 (Europe/Samara)
 Decision status: accepted design; no native execution authorized by this record
-Implementation: E29.45 saved-only review complete; E29.46 qualification and E29.47 collection pending
+Implementation: E29.46 software-qualified; E29.47 retained collection pending
 Scope / milestone: M3, E29; departure ignition through scheduled departure cutoff
 Base revision: `91c9ad823b854ad4396b46c43685a3b886cb13cd`
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [powered departure requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-compare-the-powered-departure-from-one-ignition)
@@ -139,3 +139,35 @@ physical reference. M3/task 3.9 remain open and automation remains paused.
   `-I -B`; it prints the report to stdout. No SPICE or integration ran.
 - Checked facts, report reproducibility, links, diff and strict OpenSpec.
   No runtime changes; pytest was not repeated for this design.
+
+## E29.46 implementation and verification
+
+The shared campaign now admits the unchanged archived ignition and the
+cutoffs that entered E29.44. Native departure collection saves every
+accepted state and merges original `Time` keys, including when two distinct
+keys have an identical float projection. The T2 archive replay gates T3.
+The saved-only auditor verifies the ordered native receipts, exact
+local/canonical differences and add-back correction, and distinguishes
+scheduled native cutoff agreement from historical replay and local gates.
+
+- **Actual inputs:** producer and independent auditor admitted 104
+  protected paths before tests and 107 with the completed source
+  qualification. Both checks performed zero scientific imports, calls or
+  retained evaluations.
+- **Artificial verification:** 13 cold campaign/audit cases, 2
+  portable factory cases and 8 live native artificial cases cover
+  changed and coinciding time keys, no informative overlap, analytic
+  powered state/mass, replay refusal before T3, partial records, T3 drift,
+  exact rounding and inclusive numerical gates.
+- **Required suite:** 10571 portable passed / 42 existing
+  historical skips / 501 live passed. JUnit case identities match the
+  complete portable collection. 2329 checkout files
+  remained frozen; runtime source hashes, Ruff, diff and strict OpenSpec
+  passed. The existing time-sensitive E28 timeout tests ran separately
+  before the parallel shards, with their original limits.
+
+[Qualification](experiments/0414-powered-departure-qualification.json) and
+[immutable evidence capsule](experiments/0414-powered-departure-qualification-evidence.zip) bind the exact measured
+sources, test logs and cases, static receipts and artificial result records.
+No physical model, tolerances or mission gates changed. E29.47 was not run;
+it still requires separate explicit authorization and fresh pinned admission.

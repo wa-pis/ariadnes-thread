@@ -5,10 +5,9 @@ saved T2/T3 ignition and a 0.607257409 mm local cutoff difference after
 4594.079 s. There is no paired interior state history, so the first
 observed difference is at cutoff and the time of onset remains unresolved.
 [ADR0413](../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md)
-shows why cutoff matters for the coast. Next, qualify a departure-only
-pair to test whether the same recipes reproduce the historical cutoff
-words at the same native cutoff. No retained run or tolerance change
-under this design step. Automation PAUSED; M3/task 3.9 remain open.
+shows why cutoff matters for the coast. The departure-only pair is software-qualified
+([qualification](../../../docs/adr/experiments/0414-powered-departure-qualification.json)). E29.47 has not tested whether the same recipes reproduce
+the historical states at the same native cutoff. No tolerance change. Automation PAUSED; M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 

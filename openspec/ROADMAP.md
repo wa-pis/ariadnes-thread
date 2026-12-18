@@ -17,9 +17,10 @@ observation is at cutoff, before reorigining for the coast. [ADR0413](../docs/ad
 remains the coast result: switching the cutoff state at fixed T3 left
 6.46 cm to archived T3 at arrival ignition.
 
-Next: qualify one powered departure T2/T3 pair with direct native-time
-checks and accepted-step state receipts (E29.46). E29.47 would collect at
-most two departures after qualification and separate authorization.
+E29.46 qualified the powered departure pair, direct native-time checks and
+accepted-step receipts ([qualification](../docs/adr/experiments/0414-powered-departure-qualification.json)).
+E29.47 remains unstarted and requires separate authorization before at
+most two departures.
 The model, gates and target status are unchanged; M3/task 3.9 remain open.
 Automation PAUSED.
 

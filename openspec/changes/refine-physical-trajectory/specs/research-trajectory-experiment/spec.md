@@ -3080,3 +3080,9 @@ ignition, independently of the coast and arrival burn.
 SSB, with 0.459733928 µm/s velocity difference. No archived paired interior
 states or historical native cutoff coepoch evidence are available. This
 review did not query SPICE or integrate either profile.
+
+**E29.46 software qualification.** The
+[qualification](../../../../../docs/adr/experiments/0414-powered-departure-qualification.json) records
+actual offline admission, frozen portable/live checks and artificial case
+coverage, including native-key projection collisions and independent
+saved-only cutoff/receipt validation. E29.47 has not run.
