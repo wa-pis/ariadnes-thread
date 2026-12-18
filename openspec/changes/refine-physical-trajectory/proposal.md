@@ -5,8 +5,11 @@ retained both exact cutoff replays, with no shared interior native keys.
 [ADR0416](../../../docs/adr/0416-design-powered-departure-common-time-grid.md) designs an offline comparison on fixed common query times from
 unchanged accepted steps. Estimate a threshold crossing only where time and
 interpolation checks allow it; retain an unresolved result otherwise.
-E29.49 is qualified ([full qualification](../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)). Only the full live suite was permitted
-to use SPICE or integration. The retained diagnostic awaits separate authorization and did not run.
+E29.49 is qualified ([full qualification](../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)).
+[ADR0417](../../../docs/adr/0417-retain-powered-departure-common-grid.md) retains the one-shot E29.50 result: the first
+sustained above-level run lacks a below-level anchor within 4 s. The
+independent audit confirmed the unresolved localization; only the
+native endpoint bracket stands. No SPICE or integration in E29.50.
 Automation PAUSED; M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit

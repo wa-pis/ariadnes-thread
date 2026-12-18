@@ -9,7 +9,10 @@ Carry clock uncertainty and screen against wider stencils and hidden
 accepted nodes. Report a bracket only for an eligible sampled signal;
 no modified steps, new integration, native interior equality claim or
 change to mission gates. E29.49 passed the artificial, portable, constructed
-`Time` and full live gates ([full qualification](../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)). Retained evaluation awaits separate authorization.
+`Time` and full live gates ([full qualification](../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)).
+[ADR0417](../../../docs/adr/0417-retain-powered-departure-common-grid.md) verified the one-shot retained grid: 4594 interior
+samples audited, with no qualifying narrow bracket. The localization rule
+and physical model are unchanged.
 
 ## Retained numerical comparison — ADR0400
 

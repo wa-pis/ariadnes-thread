@@ -2,7 +2,7 @@
 
 Date: 2026-12-18 (Europe/Samara)
 Decision status: accepted — design for an offline diagnostic
-Implementation: E29.49 qualified; E29.50 unstarted and requires separate authorization
+Implementation: E29.49 qualified; E29.50 consumed and audited, localization unresolved ([ADR0417](0417-retain-powered-departure-common-grid.md))
 Scope / milestone: M3, E29; interpolation inside the fixed lunar departure burn
 Base revision: `cd1158d20d941d8c779a556aa5a8f39e37a080d0`, clean
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [common-grid requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-localize-saved-powered-disagreement-on-a-common-time-grid)
@@ -259,5 +259,5 @@ its separate smoke step loads SPICE outside the live tests.
 `retained_ready=true` records technical qualification only.
 `retained_executed=false` and `e29_50_authorized=false`: no saved-grid
 comparison or audit ran on ADR0415. The diagnostic made zero SPICE calls
-and performed zero integrations. E29.50 still requires explicit separate
-authorization, and automation remains paused.
+and performed zero integrations in this qualification. The separately
+authorized E29.50 outcome is retained by [ADR0417](0417-retain-powered-departure-common-grid.md).

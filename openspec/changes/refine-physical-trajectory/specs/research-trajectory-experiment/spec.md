@@ -3122,5 +3122,11 @@ portable and `Time`-only lanes. Static admission did not execute E29.50.
 **E29.49 full verification.** The
 [full qualification](../../../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)
 binds the unchanged sources and full live lane. SPICE and integration were
-permitted only in that regression suite. No retained diagnostic ran;
-E29.50 still requires separate authorization.
+permitted only in that regression suite. No retained diagnostic ran in E29.49.
+
+**E29.50 retained verification.** The
+[outcome](../../../../../docs/adr/experiments/0417-powered-departure-grid-outcome.json) and independent audit
+agree on all 4594 interior epochs. The first above-level run had no recent
+below-level anchor (88 s > 4 s), so retain the original native
+endpoint bracket. The saved-only evaluation used no SPICE or integration;
+no earliest sampled crossing or continuous onset is established.

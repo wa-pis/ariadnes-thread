@@ -148,7 +148,14 @@ audit, Ruff, diff and strict OpenSpec verified ([restricted qualification](../..
 coverage on `b7b1e66`; portable, constructed `Time` and source/runtime
 proofs retained on unchanged bytes ([full qualification](../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)). No E29.50.
 
-- [ ] E29.50: after qualification and separate authorization, evaluate the fixed saved grid once and audit it independently. Retain the first useful sampled bracket or unresolved result, unchanged source hashes and zero scientific calls. Check facts, links, diff and strict OpenSpec before commit/push. No SPICE, integration, retuning or rerun.
+- [x] E29.50: after qualification and separate authorization, evaluate the fixed saved grid once and audit it independently. Retain the first useful sampled bracket or unresolved result, unchanged source hashes and zero scientific calls. Check facts, links, diff and strict OpenSpec before commit/push. No SPICE, integration, retuning or rerun.
+
+**E29.50 retained [ADR0417](../../../docs/adr/0417-retain-powered-departure-common-grid.md) / [outcome](../../../docs/adr/experiments/0417-powered-departure-grid-outcome.json):**
+one comparison, one independent audit, 4594 interior samples verified. First
+sustained above-level run 2698–2700 s from ignition; prior below at
+2610 s gives 88 s (>4 s). Localization unresolved, original endpoint
+bracket retained. Source/input hashes unchanged. No SPICE, integration or
+retry. Facts, links, diff and strict OpenSpec passed; pytest not repeated.
 
 ## E28 — diagnose the saved affine model
 
