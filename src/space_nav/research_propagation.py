@@ -167,6 +167,22 @@ def _propagate_research_run(
     )
 
 
+def _exact_native_epoch_receipt(actual: Any, scheduled: float) -> dict[str, str]:
+    """Bind a native Time to a lossless binary64 constructor word or refuse."""
+    # The input is a native Time from the guarded history; construct the
+    # expected key in the same representation, without rounding actual first.
+    expected = type(actual)(scheduled)
+    equal = actual == expected
+    offset = (actual - expected).to_float()
+    projected = actual.to_float()
+    if (equal is not True or offset != 0.0 or type(projected) is not float
+            or projected.hex() != scheduled.hex()):
+        raise ValueError("actual native boundary differs from the scheduled constructor")
+    # Exact Time equality is checked before projection, so this constructor
+    # word denotes the complete actual key, not just its rounded label.
+    return {"actual": projected.hex(), "scheduled": scheduled.hex()}
+
+
 def _compose_research_run(
     budget: _ResearchBudget,
     scenario: Scenario,
@@ -179,6 +195,7 @@ def _compose_research_run(
     register_control: bool,
     explicit_profile: ExplicitIntegrationProfile | None = None,
     origin_mode: OriginMode = "ssb",
+    native_epoch_receipts: list[dict[str, str]] | None = None,
 ) -> ResearchRun:
     """Shared three-arc engine; caller enforces study ordering and budget policy."""
     if not isinstance(tighter, bool) or not isinstance(register_control, bool):
@@ -200,6 +217,11 @@ def _compose_research_run(
         )
         for arc in _ARCS
     }
+    if native_epoch_receipts is not None and (
+        type(native_epoch_receipts) is not list or native_epoch_receipts
+        or profile not in (FIXED_ORIGIN_PROFILE_IDS[2], STEP_REFINEMENT_PROFILE_ID)
+    ):
+        raise ValueError("exact native epoch receipts require a fresh T2/T3 sink")
     settings_json = json.dumps(settings)
     ledger: dict[str, Any] = {
         "mode": origin_mode, "origin_rule": "incoming-canonical-ssb-position-v1",
@@ -294,14 +316,25 @@ def _compose_research_run(
 
             origin = state[:3] if origin_mode != "ssb" else None
             local_state = state if origin is None else (0.0, 0.0, 0.0, *state[3:])
-            next_state, next_mass, _, trace, _ = _run_sampled_arc(
+            next_state, next_mass, _, trace, native_keys = _run_sampled_arc(
                 budget, environment, propagation_setup, arc,
                 index=index, epoch=epoch, end=end, state=state, local_state=local_state,
                 mass=mass, origin=origin, burn_id=burn_id, accelerations=accelerations,
                 check_state=check_state, build_integrator=build_integrator,
                 first_in_evaluation=index == 0, origin_rows=ledger["arcs"],
                 trace_maximum_step_s=settings[arc]["maximum_step_s"] if step_trace is not None else None,
+                **({"exact_native_start": True} if native_epoch_receipts is not None else {}),
             )
+            if native_epoch_receipts is not None:
+                if native_keys is None or len(native_keys) != 2:
+                    raise ValueError("exact native start and terminal keys required")
+                start_receipt = _exact_native_epoch_receipt(native_keys[0], epoch)
+                end_receipt = _exact_native_epoch_receipt(native_keys[1], end)
+                if index == 0:
+                    native_epoch_receipts.append(start_receipt)
+                elif native_epoch_receipts[-1] != start_receipt:
+                    raise ValueError("exact native epoch handoff differs")
+                native_epoch_receipts.append(end_receipt)
             if step_trace is not None:
                 step_trace["arcs"].append(trace)
             if burn_id is None:

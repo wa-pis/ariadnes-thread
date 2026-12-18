@@ -2,7 +2,7 @@
 
 Date: 2026-12-18 (Europe/Samara)
 Decision status: accepted — separate research scenario and prospective protocol only
-Implementation: E31.1 design only; E31.2 and E31.3 unstarted
+Implementation: E31.2 software qualified; E31.3 unstarted and requires a separate instruction
 Scope / milestone: M3, E31; one fuel-availability probe and at most one fit
 Base revision: `86e4899f6aea829cf69b9dbbbc41d14752630e8b`, clean dev
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e31--test-one-lower-dry-mass-scenario), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-test-one-separate-450-kg-vehicle-variant)
@@ -183,3 +183,37 @@ checker on injected arithmetic, oracle and failure cases, do saved-input
 static admission, and pass the frozen required portable/live tests, Ruff and
 strict OpenSpec before publishing qualification. No retained E31 use during
 qualification. CI for this design commit is skipped because it loads SPICE.
+
+## E31.2 software qualification
+
+The maintained entry is `python -m space_nav.research_e31`. Its cold
+`check` authenticates the saved seed and independently pinned scenario
+roles before science imports. The input and geometry receipts bind the
+new maximum burn time, exact lifted seed and fuel-only probe. The
+`exercise` route injects artificial evaluator data at the same run
+boundary; `audit` independently reads the resulting saved hash chain.
+The retained entry requires explicit authority, a fresh output directory,
+a clean pushed `dev`, and the committed qualification, runtime and source
+pins before preparing the native evaluator.
+
+The test oracle covers successful and unresolved response, profile and
+epoch refusal, a genuine centered SciPy solve on artificial dynamics,
+miss without confirmation, exact T2 replay, T3 agreement, first failure and
+independent artifact tamper refusal. Actual saved inputs passed static
+admission with the original four angle and two burn words unchanged.
+The probe fraction is `0x1.efd042adebab9p-1`; its mapped additional
+propellant is approximately 1 kg.
+
+[Qualification](experiments/0421-e31-450-kg-qualification.json)
+and its [evidence capsule](experiments/0421-e31-450-kg-qualification-evidence.zip) record the
+tested source inventory based on `91f280e`: 32 focused tests,
+10696 portable passes / 42
+historical skips, 508 live passes, unchanged checkout in
+both required lanes, Ruff and strict OpenSpec. The first live attempt
+retained 507 passes and a 330-second Streamlit test harness timeout before
+the injected provenance failure. One complete retry ran with macOS idle
+sleep inhibited; code, test selection and all timeout settings remained
+unchanged. Both live attempts are retained. SPICE and integration were
+used only by the required live regression lane. No E31.3 propagation,
+fit, closure or safety claim. The user-enabled qualification heartbeat
+ends at the separate retained-execution decision.

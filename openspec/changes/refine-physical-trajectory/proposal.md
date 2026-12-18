@@ -7,7 +7,8 @@ designs one 450 kg dry-mass variant of the selected Mars orbit problem at
 scientific gate. Preserve the seed burns in physical seconds. One fixed
 two-profile probe tests whether the response is distinguishable before
 an exploratory fit; one result separates closure from profile agreement.
-This selects design only. E29's 500 kg evidence stays immutable, including
+E31.2 is software qualified; one separately instructed retained trial is next.
+E29's 500 kg evidence stays immutable, including
 the [unresolved endpoint bracket](../../../docs/adr/0419-retain-directional-screen-result.md)
 and the deferred [allowance audit](../../../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md).
 

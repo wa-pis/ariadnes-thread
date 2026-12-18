@@ -7,7 +7,7 @@ All historical unresolved obligations remain unchanged.
 ## E31 — test one lower dry mass scenario
 
 - [x] E31.1: design the separate 450 kg variant in [ADR0421](../../../docs/adr/0421-design-450-kg-vehicle-variant.md), with unchanged model, finite burns, goal and gates. Verify saved identities, pure seed-chart round trip, decisions, links, diff and strict OpenSpec. Design only; no implementation, SPICE, integration or solver.
-- [ ] E31.2: qualify the maintained cold path and independent checker, including exact seed remap, changed-denominator domain, allowed scenario delta, ordered probe, resolved and unresolved response, conditional T2/T3 confirmation and first-failure evidence. Run cold artificial and independent oracle checks, actual saved-input static admission without science, targeted/frozen portable/live, Ruff and strict OpenSpec; publish qualification before any retained use. No retained E31 execution.
+- [x] E31.2: qualified the maintained cold path and independent checker on artificial data and saved-input static admission ([receipt](../../../docs/adr/experiments/0421-e31-450-kg-qualification.json)). 32 focused / 10696 portable / 508 live passed; 42 historical skips; frozen checkout, Ruff and strict OpenSpec passed. No retained E31 execution.
 - [ ] E31.3: after qualification and separate execution instruction, admit the new pinned scenario, collect its one two-profile seed/probe comparison and allow at most one fit if the independent signal check passes. Retain and independently audit the outcome/first failure and any exact replay/confirmation; verify frozen sources and resources, evidence, links, diff and strict OpenSpec. No automatic repeat, mass grid, E32 or E35.
 
 ## E29 — choose the arrival boundary before more native targeting

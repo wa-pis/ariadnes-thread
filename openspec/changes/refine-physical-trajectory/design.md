@@ -10,8 +10,8 @@ noise comparators before one centered T2 fit. Report absolute agreement
 separately. A T2 closure requires exact T2 replay and a same-phase T3
 confirmation on the unchanged all-four and terminal gates. Reuse the
 maintained native boundary and independent saved-only audit; no second
-dynamics path, retries or new mass grid. No executable scenario or
-integration in design.
+dynamics path, retries or new mass grid. E31.2 qualifies the cold entry
+and independent audit; no E31 propagation or fit has run.
 
 The 500 kg saved comparison remains governed by
 [ADR0419](../../../docs/adr/0419-retain-directional-screen-result.md) and

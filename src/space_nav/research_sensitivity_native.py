@@ -7,7 +7,7 @@ must be explicitly admitted by the maintained runner before calling ``prepare``.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import hashlib
 import io
 import json
@@ -18,10 +18,14 @@ from types import SimpleNamespace
 from typing import Any
 import zipfile
 
-from .research_precision_profiles import FIXED_ORIGIN_PROFILE_IDS, STEP_REFINEMENT_PROFILE_ID
+from .research_precision_profiles import (
+    FIXED_ORIGIN_PROFILE_IDS, STEP_REFINEMENT_PROFILE_ID, get_profile,
+)
 
 _ARCS = ("departure-burn", "coast", "arrival-burn")
 _SCALES = (1000.0, 1000.0, 1000.0, 0.01, 0.01, 0.01)
+_E31_PROFILES = {"nominal": FIXED_ORIGIN_PROFILE_IDS[2], "tighter": STEP_REFINEMENT_PROFILE_ID}
+_E31_DRY_MASS_KG = 450.0
 _MEMBERS = {
     "proposal": "episode/workbook/proposal.json",
     "result": "episode/workbook/episode/result.json",
@@ -309,6 +313,7 @@ def _prepare_trial(
     common_entry: dict[str, Any] | None = None,
     cutoff_entries: tuple[dict[str, Any], dict[str, Any]] | None = None,
     departure: tuple[dict[str, Any], tuple[str, ...]] | None = None,
+    e31: bool = False,
 ) -> tuple[Callable[[dict[str, Any], float], Any], Callable[[float], None]]:
     """Admit retained physics and return an evaluator plus explicit resource check.
 
@@ -331,7 +336,21 @@ def _prepare_trial(
     retained = load_retained_inputs(
         Path(native["capsule_path"]), native["capsule_sha256"], repo
     )
-    _same(inputs, retained, "input bundle")
+    if e31:
+        if (origin_mode != "arc-start-constant-inertial"
+                or any(variant is not None for variant in (common_entry, cutoff_entries, departure))
+                or retained["initial_mass_kg"] != 2000.0 or retained["dry_mass_kg"] != 500.0
+                or retained["context"]["candidate"]["candidate_id"] != "d0001-t0035"):
+            raise ValueError("E31 requires the original vehicle, candidate and shared T2/T3 arcs")
+        expected = {
+            **retained,
+            "dry_mass_kg": _E31_DRY_MASS_KG,
+            "maximum_burn_s": (retained["initial_mass_kg"] - _E31_DRY_MASS_KG) / retained["mass_rate_kg_s"],
+            "settings": {alias: get_profile(pid).settings() for alias, pid in _E31_PROFILES.items()},
+        }
+        _same(inputs, expected, "E31 variant input bundle")
+    else:
+        _same(inputs, retained, "input bundle")
     prior, preflight = native["prior"], native["preflight"]
     sources = prior["source_sha256"]
     if (
@@ -382,6 +401,8 @@ def _prepare_trial(
             (reference_path, prior["reference_sha256"]),
         )
     )
+    if e31:
+        files.append((Path(native["capsule_path"]), native["capsule_sha256"]))
     for group in ("resource_sha256", "conda_record_sha256"):
         for path, pin in preflight[group].items():
             files.append((Path(path), pin))
@@ -407,6 +428,15 @@ def _prepare_trial(
             raw[key] = tuple(raw[key])
         boundaries.append(api.boundary(**raw))
     initial, target = boundaries
+    if e31:
+        # Keep ADR0079 and its validation on the original scenario. The
+        # new scenario is derived only after authenticating the parent.
+        spacecraft = replace(scenario.spacecraft, dry_mass_kg=_E31_DRY_MASS_KG)
+        scenario = replace(scenario, spacecraft=spacecraft)
+        expected_scenario = {**prior["scenario"], "spacecraft": {
+            **prior["scenario"]["spacecraft"], "dry_mass_kg": _E31_DRY_MASS_KG,
+        }}
+        _same(scenario.to_dict(), expected_scenario, "E31 normalized scenario")
     departure_controls: tuple[float, ...] = ()
     if departure is not None:
         entry, command = departure
@@ -485,13 +515,17 @@ def _prepare_trial(
         if common_entry is not None or cutoff_entries is not None or departure is not None:
             return evaluate_isolated(row, collection_deadline_s)
         explicit_profile = None
+        profile_id = row["profile"]
+        if e31:
+            if row.get("e31_profile") != _E31_PROFILES.get(profile_id) or profile_id not in _E31_PROFILES:
+                raise ValueError("E31 native row profile alias differs from the declared T2/T3 profile")
+            profile_id = _E31_PROFILES[profile_id]
         if overrides is None:
             if row["profile"] not in ("nominal", "tighter"):
                 raise ValueError("unknown E22 profile")
             expected_profile_settings = inputs["settings"][row["profile"]]
         else:
-            from .research_precision_profiles import get_profile
-            explicit_profile = get_profile(row["profile"])
+            explicit_profile = get_profile(profile_id)
             if explicit_profile.origin_mode != origin_mode:
                 raise ValueError("precision profile and origin mode differ")
             expected_profile_settings = explicit_profile.settings()
@@ -514,6 +548,10 @@ def _prepare_trial(
                            if explicit_profile is not None else {})
                 if origin_mode != "ssb":
                     options["origin_mode"] = origin_mode
+                if e31:
+                    receipts: list[dict[str, str]] = []
+                    row["e31_native_epochs"] = receipts
+                    options["native_epoch_receipts"] = receipts
                 result = api.compose(
                     budget,
                     scenario,
@@ -521,12 +559,12 @@ def _prepare_trial(
                     initial,
                     target,
                     controls,
-                    tighter=row["profile"] == "tighter",
+                    tighter=not e31 and row["profile"] == "tighter",
                     register_control=True,
                     **options,
                 )
                 row.update(
-                    actual_profile=result.profile,
+                    actual_profile=row["profile"] if e31 else result.profile,
                     outcome=result.outcome,
                     reason=result.reason,
                     settings=json.loads(result.integrator_settings_json),
@@ -550,10 +588,14 @@ def _prepare_trial(
                                origin_ledger=_json(result.origin_ledger_json.encode()))
                     if result.origin_mode != origin_mode:
                         raise ValueError("precision result origin mode differs")
-                if row["profile"] == STEP_REFINEMENT_PROFILE_ID:
+                if profile_id == STEP_REFINEMENT_PROFILE_ID and (not e31 or result.outcome == "completed"):
                     row["accepted_step_trace"] = _json(result.accepted_step_trace_json.encode())
-                if result.profile != row["profile"]:
+                if result.profile != profile_id:
                     raise ValueError("E22 result profile differs")
+                if e31:
+                    row["e31_actual_profile"] = result.profile
+                    if result.outcome == "completed" and len(receipts) != 4:
+                        raise ValueError("E31 completed row requires four exact native epochs")
                 _same(
                     row["settings"],
                     expected_profile_settings,
@@ -618,6 +660,19 @@ def prepare_precision_trial(
                           numerical_source_sha256=numerical_source_sha256,
                           engineering_source_sha256=engineering_source_sha256,
                           origin_mode=origin_mode)
+
+
+def prepare_e31_trial(
+    inputs: dict[str, Any], deadline_s: float, *,
+    numerical_source_sha256: dict[str, str],
+    engineering_source_sha256: dict[str, str],
+) -> tuple[Callable[[dict[str, Any], float], None], Callable[[float], None]]:
+    """Bind the one authenticated 450 kg E31 variant to the shared T2/T3 engine."""
+    return _prepare_trial(
+        inputs, deadline_s, numerical_source_sha256=numerical_source_sha256,
+        engineering_source_sha256=engineering_source_sha256,
+        origin_mode="arc-start-constant-inertial", e31=True,
+    )
 
 
 def prepare_common_entry_coast(
