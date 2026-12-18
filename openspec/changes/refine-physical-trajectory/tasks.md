@@ -4,6 +4,12 @@ M3/task3.9 remains open. E28.3 is consumed in ADR0382; its exact affine-box
 exclusion does not establish nonlinear infeasibility. ADR0383 selects the orbit goal; ADR0384 now defines its bounded first method.
 All historical unresolved obligations remain unchanged.
 
+## E31 — test one lower dry mass scenario
+
+- [x] E31.1: design the separate 450 kg variant in [ADR0421](../../../docs/adr/0421-design-450-kg-vehicle-variant.md), with unchanged model, finite burns, goal and gates. Verify saved identities, pure seed-chart round trip, decisions, links, diff and strict OpenSpec. Design only; no implementation, SPICE, integration or solver.
+- [ ] E31.2: qualify the maintained cold path and independent checker, including exact seed remap, changed-denominator domain, allowed scenario delta, ordered probe, resolved and unresolved response, conditional T2/T3 confirmation and first-failure evidence. Run cold artificial and independent oracle checks, actual saved-input static admission without science, targeted/frozen portable/live, Ruff and strict OpenSpec; publish qualification before any retained use. No retained E31 execution.
+- [ ] E31.3: after qualification and separate execution instruction, admit the new pinned scenario, collect its one two-profile seed/probe comparison and allow at most one fit if the independent signal check passes. Retain and independently audit the outcome/first failure and any exact replay/confirmation; verify frozen sources and resources, evidence, links, diff and strict OpenSpec. No automatic repeat, mass grid, E32 or E35.
+
 ## E29 — choose the arrival boundary before more native targeting
 
 - [x] E29.1: review E28/E27 and the original F0 boundary; compare same-local, continuation, multiple-shooting, basin-search and minimal free-arrival-phase alternatives; document a proposed separate orbit-membership boundary in ADR0383/OpenSpec. Verify independent reviews, factual/source/link/diff/strict and immutable runtime/history/evidence; commit/push. Zero scientific calculations or implementation.

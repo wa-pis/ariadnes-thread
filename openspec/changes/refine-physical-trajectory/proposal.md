@@ -1,29 +1,19 @@
-## Current — locate the saved powered-departure separation on a common grid
 
-[ADR0415](../../../docs/adr/0415-retain-powered-departure-comparison.md)
-retained both exact cutoff replays, with no shared interior native keys.
-[ADR0416](../../../docs/adr/0416-design-powered-departure-common-time-grid.md) designs an offline comparison on fixed common query times from
-unchanged accepted steps. Estimate a threshold crossing only where time and
-interpolation checks allow it; retain an unresolved result otherwise.
-E29.49 is qualified ([full qualification](../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)).
-[ADR0417](../../../docs/adr/0417-retain-powered-departure-common-grid.md) retains the one-shot E29.50 result: the first
-sustained above-level run lacks a below-level anchor within 4 s. The
-independent audit confirmed the unresolved localization; only the
-native endpoint bracket stands. No SPICE or integration in E29.50.
-[ADR0418](../../../docs/adr/0418-design-directional-screen-for-saved-departure-gap.md) designs a saved-only refinement of the 87
-threshold overlaps while retaining the empirical allowance and the same
-anchor rule. Artificial refinement, its independent audit and the full
-live suite passed ([full qualification](../../../docs/adr/experiments/0418-directional-screen-full-qualification.json)).
-[ADR0419](../../../docs/adr/0419-retain-directional-screen-result.md) retains the one-shot audit: all 87 screens narrowed, but none
-resolved. [ADR0420](../../../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md) designs attribution of the empirical allowance at
-2694–2697 s. It cannot supply a below anchor with the saved directional
-bounds. Artificial report and audit passed ([restricted qualification](../../../docs/adr/experiments/0420-empirical-allowance-qualification.json));
-full-live qualification and E29.56 remain open. Keep the endpoint bracket.
-Automation PAUSED; M3/task 3.9 open.
+## Current — test the fuel hypothesis in a separate vehicle scenario
+
+[ADR0421](../../../docs/adr/0421-design-450-kg-vehicle-variant.md)
+designs one 450 kg dry-mass variant of the selected Mars orbit problem at
+2,000 kg initial mass. Keep geometry, force and engine models and every
+scientific gate. Preserve the seed burns in physical seconds. One fixed
+two-profile probe tests whether the response is distinguishable before
+an exploratory fit; one result separates closure from profile agreement.
+This selects design only. E29's 500 kg evidence stays immutable, including
+the [unresolved endpoint bracket](../../../docs/adr/0419-retain-directional-screen-result.md)
+and the deferred [allowance audit](../../../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md).
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 
-The selected free-arrival-phase goal and original physical inputs/vehicle/epochs/
+For the original 500 kg scenario, the selected free-arrival-phase goal and physical inputs/vehicle/epochs/
 forces/gates remain fixed; original fixed-point F0 stays separate. ADR0388 permits
 continued local work without a global compute/block-count cap; automation is PAUSED.
 
@@ -42,7 +32,7 @@ unchanged. Numerical profile disagreement, physical accuracy and mission safety
 remain unresolved; M3/task3.9 stays open.
 
 The sections below retain earlier proposal context; they do not replace the
-current E29 tasks or queue consumed experiments for replay.
+current E31 design, close E29 gates or queue consumed experiments for replay.
 
 ## E25 — generate a prospective command with interior reserves
 

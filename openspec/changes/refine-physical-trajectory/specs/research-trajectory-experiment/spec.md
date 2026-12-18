@@ -94,7 +94,7 @@ acceptance SHALL NOT imply implemented behavior or native execution authority.
 
 #### Scenario: Apply exactly the selected extra freedom
 
-- **WHEN** a future campaign is specified for the accepted orbit-arrival goal
+- **WHEN** a future campaign is specified for the accepted orbit-arrival goal of the original 500 kg scenario
 - **THEN** it SHALL add only one arrival true-anomaly variable on the circle to the same six controls; departure state/phase, epochs, vehicle, forces, resources, target shape/plane/apsides and command bounds SHALL stay fixed.
 - **AND** original F0 failures and unresolved M3/task3.9 SHALL remain unchanged; seven variables SHALL NOT be represented as proof of feasibility, and the same boundary decision SHALL NOT require repeated user approval.
 
@@ -3198,3 +3198,35 @@ allowance, labels, endpoint bracket and all eligibility rules.
 binds the synthetic cold report and independent audit, frozen portable
 coverage and retained static admission. Full live qualification
 remains open; no retained attribution was produced.
+
+### Requirement: Test one separate 450 kg vehicle variant
+
+The selected E31 scenario SHALL keep the E29 mission geometry, dynamics,
+numerical profile settings and acceptance gates while changing only the dry
+mass from 500 to 450 kg at 2,000 kg initial mass. [ADR0421](../../../../../docs/adr/0421-design-450-kg-vehicle-variant.md)
+defines admission and a single prospective experiment. It does not change the
+original F0 or 500 kg inputs, criteria or evidence.
+
+#### Scenario: Preserve physical commands under the changed fuel denominator
+
+- **WHEN** a qualified E31 request names the 450 kg variant
+- **THEN** the system SHALL independently bind the new scenario and its authenticated 500 kg parent, verify the sole normalized input change, and derive the 1,550 kg allowance, maximum burn and coupled epoch/mass domain. The ADR0403 actual return/repeat SHALL supply the same six physical seed words and delivered phase; the new chart SHALL reproduce every command word exactly before native preparation.
+- **AND** an unrelated input change, probe substituted for genuine return, resource or hash drift, dry-mass equality, invalid event/coast geometry or nonrepresentable/aliased command SHALL refuse without clipping, fallback or modifying old evidence.
+
+#### Scenario: Require a distinguishable response before fitting
+
+- **WHEN** one retained E31 experiment is separately instructed after cold qualification and fresh admission
+- **THEN** it SHALL collect at most four evaluations / twelve arcs: T2 and T3 on the seed and on one declared 1 kg fuel-only probe, preserving seed split, angles and phase. It SHALL retain the physical command/time/state words, coepoch evidence, actual mass increment and profile settings.
+- **AND** only if an independent check finds both terminal response norms strictly greater than the ADR0421 comparison floors SHALL one centered T2 fit be permitted. Equality, incomplete evidence or unresolved response SHALL stop before any fit. Failure of seed or probe absolute agreement SHALL NOT block an otherwise resolved exploratory response and SHALL NOT be reclassified as a pass. Absolute four-boundary agreement and change in target misses SHALL remain distinct from that response gate; no retry or multi-mass sweep SHALL follow.
+
+#### Scenario: Report exploratory closure and agreement separately
+
+- **WHEN** the fit terminates or fails
+- **THEN** the system SHALL retain its genuine return or first refusal, with target closure, replay, numerical agreement, masses/events, resources and audit separately reported. Returned nominal closure SHALL require one exact T2 replay and one same-command/same-phase T3 confirmation for a numerically accepted 450 kg result.
+- **AND** both profiles SHALL meet inclusive 1,000 m / 0.01 m/s target gates and the pair SHALL meet inclusive 10 m / 0.0001 m/s / 1e-6 kg at all four coepoch boundaries. A miss or failed agreement SHALL NOT imply global infeasibility or a mass bound. Even a pass SHALL NOT close the 500 kg scenario, F0, continuous safety or M3/task 3.9.
+
+#### Scenario: Keep design, qualification and execution distinct
+
+- **WHEN** the E31 design is recorded
+- **THEN** no retained run, native optimizer, SPICE or integration SHALL occur and automation SHALL remain paused; E29.55/E29.56 SHALL keep their independent gates.
+- **AND** only published cold artificial and independent audit qualification, saved static admission and the existing required frozen test gates plus explicit retained execution instruction SHALL permit an E31 run. Earlier E29 authority SHALL NOT transfer.

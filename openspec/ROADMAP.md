@@ -8,27 +8,20 @@ Deliver one physically consistent Moon-to-Mars finite-burn example. M3 remains
 open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
 
+
 ## Current result and next step
 
-[ADR0415](../docs/adr/0415-retain-powered-departure-comparison.md) retains
-exact T2/T3 cutoff replays, 0.607257409 mm apart locally. The only shared
-native keys are ignition and cutoff. [ADR0416](../docs/adr/0416-design-powered-departure-common-time-grid.md)
-implements the saved-only common grid. E29.49 is qualified with the
-portable, `Time`-only and full live gates ([full qualification](../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)).
-[ADR0417](../docs/adr/0417-retain-powered-departure-common-grid.md) records the single E29.50 comparison and
-independent audit of 4594 interior samples. The 88 s anchor gap exceeds 4 s;
-keep the original endpoint bracket. The sampled signal does not locate onset.
-[ADR0418](../docs/adr/0418-design-directional-screen-for-saved-departure-gap.md) designs a saved-box refinement for precisely
-the 87 overlaps at 2611–2697 s, followed by the unchanged global bracket
-rule. E29.52 is fully qualified ([full qualification](../docs/adr/experiments/0418-directional-screen-full-qualification.json));
-all 508 live tests passed. [ADR0419](../docs/adr/0419-retain-directional-screen-result.md)
-retains the single audited E29.53 result: all 87 screens narrowed but still
-overlap. The 88 s gap fails the unchanged 4 s rule. [ADR0420](../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)
-designs a four-row audit of the saved empirical allowance: allowance-only
-refinement cannot supply a below anchor. E29.55 passed artificial and
-portable checks ([restricted qualification](../docs/adr/experiments/0420-empirical-allowance-qualification.json));
-full-live and E29.56 remain pending. Keep the endpoint bracket. M3/task
-3.9 open; automation PAUSED.
+[ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
+separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics
+and scientific gates. First resolve a same-command T2/T3 fuel response;
+only then consider one exploratory fit. Design only; implementation
+qualification and a separately authorized retained trial are unstarted.
+
+[ADR0419](../docs/adr/0419-retain-directional-screen-result.md) retains the
+E29 endpoint bracket (88 s gap, 4 s rule). [ADR0420](../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)
+cannot supply a below anchor through allowance alone. E29.55 passed
+artificial and portable checks; its full live gate and E29.56 are deferred
+with their criteria intact. M3/task 3.9 open; automation PAUSED.
 
 ## Conditional research direction — not an automatic experiment queue
 
@@ -36,7 +29,7 @@ full-live and E29.56 remain pending. Keep the endpoint bracket. M3/task
 | --- | --- | --- |
 | E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0409 retains noncontraction; ADR0411 retains local common-entry agreement; ADR0414 designs the powered departure check. No automatic execution, new profile, fitting or physical/gate change. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
-| E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
+| E31 | Selected design: one distinct 450 kg scenario, one fixed fuel probe and at most one fit. | E31.2 qualification and explicit authority precede retained use. No automatic mass continuation or global inference. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |
 | E33 | If the candidate remains unsuitable: screen other existing M2 candidates using declared geometry metrics. | New candidate/epochs/coepoch states/provenance require choice; no blind full-model global search. |
 | E34 | If measured conditioning or comparative qualification supports it: multiple shooting. | Same physical controls plus continuity-constrained nodes; separate bounded design/qualification, unreset replay. |

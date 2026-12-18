@@ -1,28 +1,22 @@
-## Current — common-time interpolation of saved powered departures
 
-[ADR0416](../../../docs/adr/0416-design-powered-departure-common-time-grid.md) uses the pinned [ADR0415](../../../docs/adr/0415-retain-powered-departure-comparison.md)
-histories, with unchanged native ignition and cutoff receipts. Enclose
-elapsed time using adjacent native-derived differences, both endpoint
-anchors and corroborating labels. Compare local positions on the same
-one-second query grid with cubics constrained by saved position/velocity.
-Carry clock uncertainty and screen against wider stencils and hidden
-accepted nodes. Report a bracket only for an eligible sampled signal;
-no modified steps, new integration, native interior equality claim or
-change to mission gates. E29.49 passed the artificial, portable, constructed
-`Time` and full live gates ([full qualification](../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json)).
-[ADR0417](../../../docs/adr/0417-retain-powered-departure-common-grid.md) verified the one-shot retained grid: 4594 interior
-samples audited, with no qualifying narrow bracket. [ADR0418](../../../docs/adr/0418-design-directional-screen-for-saved-departure-gap.md)
-proposes enclosing the separation norm directly from the saved component
-boxes for 2611–2697 s. Expand by the same empirical allowance and intersect
-with each old screen. Keep all other classifications and apply the original
-first-run rule to the entire grid. The separate cold paths passed artificial
-checks and the full live prerequisite passed ([full qualification](../../../docs/adr/experiments/0418-directional-screen-full-qualification.json)).
-[ADR0419](../../../docs/adr/0419-retain-directional-screen-result.md) records the single retained refinement and audit. All 87 screens
-narrowed and still overlap; the original bracket rule did not pass.
-[ADR0420](../../../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md) defines a saved-only four-row attribution: trace both profile
-maxima, report exact above-side headroom, and verify the structural
-no-below result independently. The cold report and audit passed
-artificial checks ([restricted qualification](../../../docs/adr/experiments/0420-empirical-allowance-qualification.json)). No replacement allowance or labels.
+## Current — one lower dry mass, same dynamics and gates
+
+[ADR0421](../../../docs/adr/0421-design-450-kg-vehicle-variant.md)
+defines a separately pinned 450 kg scenario, a bitwise round trip of
+the original ADR0403 physical seed, and one 1 kg fuel-only probe at the
+archived phase. Compare both commands in T2 and T3 using unchanged
+settings. Require the two terminal-block responses to exceed the stated
+noise comparators before one centered T2 fit. Report absolute agreement
+separately. A T2 closure requires exact T2 replay and a same-phase T3
+confirmation on the unchanged all-four and terminal gates. Reuse the
+maintained native boundary and independent saved-only audit; no second
+dynamics path, retries or new mass grid. No executable scenario or
+integration in design.
+
+The 500 kg saved comparison remains governed by
+[ADR0419](../../../docs/adr/0419-retain-directional-screen-result.md) and
+[ADR0420](../../../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md);
+its original bracket stands and E29.56 is deferred.
 
 ## Retained numerical comparison — ADR0400
 
