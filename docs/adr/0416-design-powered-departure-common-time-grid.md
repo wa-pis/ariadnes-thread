@@ -2,7 +2,7 @@
 
 Date: 2026-12-18 (Europe/Samara)
 Decision status: accepted — design for an offline diagnostic
-Implementation: E29.48 design only; E29.49 implementation and E29.50 retained evaluation pending
+Implementation: E29.49 implemented and restricted checks passed; full-live gate pending, E29.50 unstarted
 Scope / milestone: M3, E29; interpolation inside the fixed lunar departure burn
 Base revision: `cd1158d20d941d8c779a556aa5a8f39e37a080d0`, clean
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [common-grid requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-localize-saved-powered-disagreement-on-a-common-time-grid)
@@ -176,3 +176,59 @@ experiment would require its own design and evidence.
   shall reproduce stencil admissions, bounds/screens, classifications
   and bracket/reason on artificial data and on any later retained result.
   No implementation, qualification or retained comparison ran in E29.48.
+
+## E29.49 implementation and restricted verification
+
+The cold `research_departure_grid` entry separates immutable archive
+admission, comparison and independent audit. It verifies the 31 retained
+members, original row/decision links and both native endpoint receipts
+without making a retained interpolation call. The artificial cold test
+finds the known sampled bracket `[3, 4] s`; a rehashed edit to its reported
+bracket is rejected. Contradictory time constraints return an audited
+`unresolved-time-contract` without evaluating a polynomial.
+
+The implemented clock enclosure is specific to the pinned osx-arm64
+binary, headers, package metadata and Python ABI. Compile-time assertions
+and constructed `Time` tests check binary64 `long double`, same-hour and
+rollover differences, and projected labels that collide. For proven
+same-hour short steps, subtraction is exact when the residues are within
+factor two; otherwise their magnitudes are under 4 s, so binary64
+subtraction rounds by at most `2^-52 s`. At rollover the subtraction near
+−3600 s may round by `2^-42 s`; normalization corrects an exact period
+multiple, and cancelling a residue near −3600 s against 3600 s introduces
+no further rounding under the qualified arithmetic. The declared radii
+`2^-49 s` and `2^-36 s` leave margin for these cases. Absolute projection
+is a single rounded addition of an exactly representable hour multiple
+within the admitted epoch domain, enclosed by closed adjacent midpoints.
+The archived projection bins separately bound each true step below 2 s
+before relying on the short-step argument. Ambiguous periods use the
+rollover radius, and an unsupported ABI or inconsistent axis fails
+closed. These are bounds on archived time, not on the missing trajectory.
+
+The interpolator carries exact rational interval arithmetic, with outward
+norm conversion to `10^-12 m`; the independent auditor separately
+reconstructs both axes and checks Hermite evaluation, support, timing and
+empirical screens, every sample's classification and the first bracket.
+It does not load the producer in the cold audit. The measured evidence
+binds the reviewed runtime and both artificial success and refusal.
+
+- **Verified:** 10608 portable passed and 42 existing historical
+  skips with complete collected case coverage on 2345
+  frozen files; all 7 constructed `Time` cases passed. The portable
+  count includes 37 new artificial cases. Ruff, link/diff checks, saved
+  admission and strict OpenSpec passed.
+- **Compatibility:** the first portable run refused the expanded
+  historical top-level source inventory. The implementation now lives in
+  a nested package; the previous 72 source files and their bytes remain
+  unchanged. A portable rerun was stopped before adding the same retained
+  authorization gate to the independent audit, which also recomputes all
+  samples. The capsule retains the first failure and the interruption record.
+- **Still required:** the full scientific live lane uses SPICE and
+  propagation and was excluded by this work's scope. The requested push
+  uses a one-commit [GitHub Actions skip instruction](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs)
+  for the same reason. No CI configuration change or full-live pass is
+  claimed. `retained_ready=false`; E29.49's full-live gate remains open
+  and E29.50 requires additional qualification and separate authorization.
+- [Restricted qualification receipt](experiments/0416-powered-departure-grid-qualification.json) and
+  [immutable evidence capsule](experiments/0416-powered-departure-grid-qualification-evidence.zip) record these results.
+  No SPICE, integration, or E29.50 interpolation was executed for this work.

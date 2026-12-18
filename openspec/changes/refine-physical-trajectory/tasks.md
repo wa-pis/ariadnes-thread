@@ -139,6 +139,12 @@ All historical unresolved obligations remain unchanged.
 
 - [x] E29.48: design a common interior query grid over the immutable ADR0415 accepted histories; distinguish reconstructed-time and interpolation uncertainty from native key equality. In [ADR0416](../../../docs/adr/0416-design-powered-departure-common-time-grid.md), fix inputs, thresholds, audit and stop rule. Verify source evidence, references, diff and strict OpenSpec. No implementation, SPICE, integration or retained interpolation.
 - [ ] E29.49: implement the offline timing admission, Hermite comparison and independent audit under ADR0416. Prove the pinned time arithmetic enclosure; verify constructed native `Time` and artificial timing/stencil/threshold/bracket cases, required frozen portable/live tests, Ruff and strict OpenSpec. No retained interpolation or integration.
+**E29.49 implementation verified within scope:** 10608 portable passed,
+42 historical skips, 7 constructed `Time` checks passed. Actual
+archive admitted without scientific calls; artificial comparison and independent
+audit, Ruff, diff and strict OpenSpec verified ([qualification](../../../docs/adr/experiments/0416-powered-departure-grid-qualification.json)). Full scientific
+live tests are outstanding because they use SPICE/integration. No E29.50.
+
 - [ ] E29.50: after qualification and separate authorization, evaluate the fixed saved grid once and audit it independently. Retain the first useful sampled bracket or unresolved result, unchanged source hashes and zero scientific calls. Check facts, links, diff and strict OpenSpec before commit/push. No SPICE, integration, retuning or rerun.
 
 ## E28 — diagnose the saved affine model

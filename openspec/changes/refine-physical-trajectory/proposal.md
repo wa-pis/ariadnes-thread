@@ -5,7 +5,8 @@ retained both exact cutoff replays, with no shared interior native keys.
 [ADR0416](../../../docs/adr/0416-design-powered-departure-common-time-grid.md) designs an offline comparison on fixed common query times from
 unchanged accepted steps. Estimate a threshold crossing only where time and
 interpolation checks allow it; retain an unresolved result otherwise.
-No implementation, retained analysis, SPICE or integration in E29.48.
+E29.49 is implemented and passed restricted checks ([qualification](../../../docs/adr/experiments/0416-powered-departure-grid-qualification.json)); full
+scientific live checks remain pending. No retained analysis, SPICE or integration ran.
 Automation PAUSED; M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit

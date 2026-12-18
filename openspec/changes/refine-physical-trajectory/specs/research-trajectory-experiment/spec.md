@@ -3113,3 +3113,9 @@ steps. The estimate SHALL remain distinct from the native-key comparison.
 - **WHEN** the fixed grid has been evaluated and independently audited from saved evidence
 - **THEN** use the first three consecutive interior `above` samples and the last interior `below` sample up to 4 s before the run. Retain a narrower sampled bracket only if that anchor exists; otherwise keep the original endpoint bracket and reason. Retain earlier unresolved samples and make no claim of earliest crossing where they prevent it. Neither the bracket nor empirical screen SHALL be reported as a rigorous continuous error, onset, mission closure or safety result.
 - **AND** static admission, artificial qualification and any separately authorized saved-grid evaluation SHALL perform no SPICE query, dynamics evaluation or integration for this diagnostic. The independent audit SHALL recompute admission, timing, interpolation screens and the reported bracket or refusal from immutable inputs.
+
+**E29.49 restricted verification.** The
+[receipt](../../../../../docs/adr/experiments/0416-powered-departure-grid-qualification.json) binds the pinned
+clock and source hashes, artificial comparison and audit, and the complete
+portable and `Time`-only lanes. The full scientific live prerequisite
+remains open; static admission did not execute E29.50.
