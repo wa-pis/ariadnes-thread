@@ -1,18 +1,17 @@
-## Current — one common-entry coast comparison software-qualified
+## Current — one common-entry coast comparison retained
 
-[ADR0410](../../../docs/adr/0410-design-common-entry-t2-t3-coast.md) implements and
-[qualifies](../../../docs/adr/experiments/0410-common-entry-coast-qualification.json) `fixed-command-common-entry-coast-v1` (E29.40).
-Both future coasts start from the exact archived T2 cutoff, with the same
-local state, origin, mass and TDB start. T2 is the restart control.
-T3 changes only the initial and maximum integration steps. Numerical
-agreement requires equal fresh native end epochs and the unchanged
-10 m / 0.0001 m/s / 1e-6 kg gates.
+[ADR0411](../../../docs/adr/0411-retain-common-entry-t2-t3-coast-result.md) records one retained T2 and one T3 coast from the
+exact archived T2 cutoff. [Outcome](../../../docs/adr/experiments/0411-common-entry-coast-outcome.json) retains the comparison.
 
-[ADR0409](../../../docs/adr/0409-retain-step-only-precision-observations.md) remains the latest
-measured result: exact repeats, but coast disagreement
-20.617568826 m / 0.000978752813306 m/s and loss of contraction.
-E29.41 was not run; it needs separate authorization and fresh preflight.
-No calculation is queued; automation PAUSED and M3/task 3.9 remain open.
+The two fresh coasts ended at the same native epoch. On the common T2
+entry, T3 − T2 was 0.127734865835 m / 6.10216014072e-06 m/s / 0 kg; all local gates passed.
+T2 reproduced the archived local and SSB endpoint words, including mass.
+T2 and T3 reached their 5400 s and 2700 s caps in 5214 and 9880 accepted steps.
+
+This comparison establishes local agreement for the isolated coast at one
+saved handoff. It does not validate the whole route, bound physical error,
+or demonstrate target closure. No additional run is queued.
+Automation PAUSED and M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 

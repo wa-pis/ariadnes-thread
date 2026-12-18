@@ -2,31 +2,24 @@
 
 Updated: 2026-12-18 (Europe/Samara). Keep under 60 lines.
 
-## Software qualification complete: common-entry coast
+## Latest result: two coasts agree from the same entry
 
-[ADR0410](docs/adr/0410-design-common-entry-t2-t3-coast.md), E29.40, qualifies one T2 restart control
-and one T3 coast from the exact same archived T2 cutoff. One unpowered
-arc per profile; the auditor requires equal fresh native end epochs before
-applying the unchanged 10 m / 0.0001 m/s / 1e-6 kg gates. Restart drift,
-common-entry disagreement and archival remainder are reported separately.
+[ADR0411](docs/adr/0411-retain-common-entry-t2-t3-coast-result.md) records the one authorized E29.41 run on `3265c25`:
+two unpowered arcs, no retries. [Outcome](docs/adr/experiments/0411-common-entry-coast-outcome.json) and
+[evidence](docs/adr/experiments/0411-common-entry-coast-evidence.zip) retain the successful process and independent audits.
 
-[Qualification](docs/adr/experiments/0410-common-entry-coast-qualification.json) and
-[evidence](docs/adr/experiments/0410-common-entry-coast-qualification-evidence.zip): 10544 portable passed / 42 historical skips / 490 live passed;
-2312 checkout files frozen, Ruff and strict OpenSpec PASS.
-21 cold/artificial and saved-audit cases, 4 live common-entry cases, and 165 focused native regression cases passed. Actual archive admission required
-zero scientific calls. E29.41 remains unrun.
+The two fresh coasts ended at the same native epoch. On the common T2
+entry, T3 − T2 was 0.127734865835 m / 6.10216014072e-06 m/s / 0 kg; all local gates passed.
+T2 reproduced the archived local and SSB endpoint words, including mass.
+T2 and T3 reached their 5400 s and 2700 s caps in 5214 and 9880 accepted steps.
 
-## Latest measured result: step-only comparison does not contract
+[ADR0409](docs/adr/0409-retain-step-only-precision-observations.md) remains the
+whole-route observation: coast disagreement 20.617568826 m /
+0.000978752813306 m/s, no contraction or target closure. The newer comparison
+uses identical incoming state, mass and origin. The remainder to the old
+T3 endpoint can include handoff, origin or propagation-history effects.
 
-[ADR0409](docs/adr/0409-retain-step-only-precision-observations.md), E29.38, remains the latest retained result.
-T2–T3 coast disagreement: 20.617568826 m / 0.000978752813306 m/s;
-arrival: 22.255485185 m / 0.000574279304411 m/s. Position and velocity
-failed at both boundaries; mass gates passed. T3 repeats were exact.
-Step-cap activity does not establish a cause or an error floor.
-Target miss: 7353552.439346024 m / 20.4613225004 m/s; target closure false.
-
-## Next: retained E29.41 needs separate authorization
-
-Automation PAUSED. No retained run queued. No old profile replay,
-new tolerance/profile, fitting or physical model change.
-M3/task 3.9 remain open; the numerical and mission claims are unchanged.
+This comparison establishes local agreement for the isolated coast at one
+saved handoff. It does not validate the whole route, bound physical error,
+or demonstrate target closure. No additional run is queued.
+Automation PAUSED. M3/task 3.9 remain open. No changed resources, physics or gates.

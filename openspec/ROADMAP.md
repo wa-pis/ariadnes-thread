@@ -10,29 +10,30 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-[ADR0410](../docs/adr/0410-design-common-entry-t2-t3-coast.md), E29.40, implements and software-qualifies
-the fixed common-entry T2/T3 coast with an independent saved-only audit.
-[Qualification](../docs/adr/experiments/0410-common-entry-coast-qualification.json): 10544 portable passed / 42 historical skips / 490 live passed;
-frozen checkout, Ruff and strict OpenSpec PASS. Static admission with the
-actual retained archives passed with zero scientific calls. The qualification
-did not propagate the retained trajectory.
+[ADR0411](../docs/adr/0411-retain-common-entry-t2-t3-coast-result.md) completes E29.41 with one retained T2/T3
+common-entry coast pair, no burns or retries, and independent saved-only
+verification. [Outcome](../docs/adr/experiments/0411-common-entry-coast-outcome.json) records local agreement.
 
-[ADR0409](../docs/adr/0409-retain-step-only-precision-observations.md), E29.38, remains the latest measured result.
-T2–T3 disagreement at the coast was 20.617568826 m / 0.000978752813306 m/s,
-and at arrival 22.255485185 m / 0.000574279304411 m/s. Exact repeats and
-mass gates passed; coast and arrival position/velocity gates failed.
-Contraction was lost. Actual target miss was 7353552.439346024 m /
-20.4613225004 m/s, with no target closure.
+The two fresh coasts ended at the same native epoch. On the common T2
+entry, T3 − T2 was 0.127734865835 m / 6.10216014072e-06 m/s / 0 kg; all local gates passed.
+T2 reproduced the archived local and SSB endpoint words, including mass.
+T2 and T3 reached their 5400 s and 2700 s caps in 5214 and 9880 accepted steps.
 
-E29.41 is unrun and needs separate retained authorization and fresh preflight.
-Automation PAUSED; M3/task 3.9 remain open. No numerical, physical-model
-or closure criteria were changed.
+[ADR0409](../docs/adr/0409-retain-step-only-precision-observations.md) remains the
+whole-route result: coast disagreement 20.617568826 m / 0.000978752813306 m/s,
+noncontraction and no target closure. The old gap is not reproduced by both
+coasts from the same input; the archival remainder does not isolate a cause.
+
+This comparison establishes local agreement for the isolated coast at one
+saved handoff. It does not validate the whole route, bound physical error,
+or demonstrate target closure. No additional run is queued.
+Automation PAUSED; M3/task 3.9 remain open. No model or gate changes.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0409 completes step-only T3/repeat: exact repeat and integrity PASS, but T2–T3 loses contraction and coast/arrival position/velocity gates fail. ADR0410 software-qualifies the fixed-entry coast; E29.41 retained execution not yet authorized. No automatic replay/T4/P3, fitting or physical/gate change. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0409 completes step-only T3/repeat: exact repeat and integrity PASS, but T2–T3 loses contraction and coast/arrival position/velocity gates fail. ADR0411 retains local agreement on the common entry with an exact T2 restart; whole-route disagreement remains. No automatic replay/T4/P3, fitting or physical/gate change. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |
