@@ -58,6 +58,11 @@ than an ADR per wrapper or row. Replace the current summary when status changes.
 [Exact previous roadmap](ROADMAP.history-through-e21.md) retains all earlier
 research, extensions, milestone details and unresolved limitations.
 
+## Deferred business requirements
+
+[Payload load planning](deferred/payload-load-planning/spec.md) covers 3D
+placement, mass and volume limits, and the trade-off between instruments and
+propellant delivered to a probe. No milestone is assigned.
 
 <!-- historical-anchor-index -->
 

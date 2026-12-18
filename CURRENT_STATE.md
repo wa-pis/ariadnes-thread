@@ -12,3 +12,9 @@ below-level anchor. E29.54 designs a four-row check of the saved
 allowance contributions and strict above-side headroom. No new
 computation, implementation or retained run. Original endpoint
 bracket unchanged. Automation PAUSED; M3/task 3.9 open.
+
+## Deferred business requirements
+
+[Payload load planning](openspec/deferred/payload-load-planning/spec.md) covers
+cargo placement and probe reserves. The draft and active change pass strict
+validation against `e00a067`. Scheduling requires a separate roadmap decision.
