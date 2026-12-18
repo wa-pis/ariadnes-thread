@@ -3050,3 +3050,33 @@ P exceeds the unchanged position and velocity gates (20.681552020 m /
 all three gates (0.0645835399 m / 0.00000294035628 m/s / 0 kg). Both saved-only
 audits agree; these measurements do not revise the requirement or establish
 physical accuracy, target closure or mission safety.
+
+
+### Requirement: Compare the powered departure from one ignition
+
+The research-only [ADR0414](../../../../../docs/adr/0414-design-common-entry-powered-departure-check.md)
+check SHALL measure the T2/T3 departure cutoff disagreement from one fixed
+ignition, independently of the coast and arrival burn.
+
+#### Scenario: Bind both archived cutoffs before native preparation
+- **WHEN** offline admission receives the ADR0407/0409 inputs and the ADR0413 cutoff receipts
+- **THEN** it SHALL authenticate both literal original/repeat selectors, archive hashes, shared ignition and origin words, candidate, controls, phase, resources, constructor epochs and both local/canonical cutoffs, including exact joins to the E29.44 coast entries. It SHALL retain the label-only limitation of the historical epochs and reject tampering before native work.
+
+#### Scenario: Collect only one powered departure per profile
+- **WHEN** a pushed qualification, separate retained authorization and fresh pinned admission permit collection
+- **THEN** the campaign SHALL run the T2 departure first and SHALL attempt T3 only if T2 completes at the scheduled native cutoff and bitwise replays the archived T2 local/canonical cutoff and projected epoch words. Both SHALL use the identical native ignition, fixed common departure origin, full-span fresh environment, thrust/mass model, commands, schedule and guards. Keep the registered departure initial/max steps 0.0625/1.875 s and 0.03125/0.9375 s, and all existing tolerances. Retain every accepted full-step local SI state, native interval and ordered receipt, with first failure or partial results. No retry, coast or arrival burn.
+
+#### Scenario: Measure and audit only equal-time comparisons
+- **WHEN** the two fresh roles complete
+- **THEN** the collector SHALL compare native ignition and cutoff keys directly before projection and require both cutoff keys to equal the scheduled native cutoff before reporting the cutoff verdict. The independent saved-only audit SHALL validate receipts and compute signed T3 − T2 from original words in local and canonical coordinates, the add-back correction and archive replay status separately. It SHALL apply the unchanged inclusive 10 m / 0.0001 m/s / 1e-6 kg gates only to the eligible fresh cutoff comparison, and withhold the relevant verdict for timing mismatch or historical attribution for archival drift.
+- **AND** the collector SHALL merge the histories using native keys and preserve ordered paired/unpaired indices. The auditor SHALL compare interior states only for receipt-confirmed equal keys, report the earliest observed nonzero difference and preceding observed agreement, and retain only the endpoint bracket if no interior match is informative. Equal rounded labels, nearest neighbors and interpolation SHALL NOT establish coepoch evidence. An observed bracket does not establish a continuous onset, convergence, target closure or safety.
+
+#### Scenario: Qualify the actual powered path before retained collection
+- **WHEN** implementation is declared ready for retained collection
+- **THEN** offline actual-archive admission SHALL perform zero native work. Cold and native artificial checks SHALL demonstrate replay refusal, partial and archive drift outcomes, unchanged powered force/mass/guard/step semantics, direct native epoch comparison even when projected labels collide, no informative overlap, exact add-back and gate boundaries. Required frozen portable/live tests, Ruff, source/resource pins and strict OpenSpec SHALL pass and be committed and pushed before retained authorization. M3/task 3.9 remain open.
+
+**E29.45 archived observation.** The first saved difference is at cutoff:
+0.607257409 mm in the shared local origin and 0.611732827 mm in canonical
+SSB, with 0.459733928 µm/s velocity difference. No archived paired interior
+states or historical native cutoff coepoch evidence are available. This
+review did not query SPICE or integrate either profile.

@@ -1,29 +1,17 @@
-## Current — fixed-origin cutoff state comparison
+## Current — compare powered departure at a common ignition
 
-[ADR0412](../../../docs/adr/0412-design-fixed-origin-cutoff-state-coast.md) uses the shared single-arc machinery. A replays the saved 0411 T3
-coast from the T2 cutoff. B changes only the seven cutoff state/mass words:
-express the archived T3 position exactly in the same fixed O2 and carry
-its velocity and mass words unchanged. Admit both from authenticated
-archives before native setup. Use the same T3 recipe, no thrust and
-identically configured fresh environments. An invalid or non-reproducing
-A stops the experiment before B. This does not change the legacy
-common-entry constructor.
-
-Check fresh native coepochs before any response verdict. Independently
-audit the signed vectors: H = (A − C3) + (B − A) + (S3 − B), where H is the
-archival remainder from ADR0411. Keep the fresh cutoff effect separate from
-the residual against projected historical epoch labels. Existing gates and
-resources stay fixed. No retained run before qualification and separate
-authorization; automation PAUSED, M3/task 3.9 open.
-
-E29.43 qualified the actual launch path and independent audit in cold and
-native artificial tests. The [qualification](../../../docs/adr/experiments/0412-cutoff-state-coast-qualification.json) binds the measured runtime and the
-offline archived input checks. [ADR0413](../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md)
-records E29.44's single bitwise replay A, single switched cutoff B and both
-saved-only audits. Native start/terminal equality and archived label agreement
-made both comparisons eligible: P exceeded the position/velocity gates;
-J passed all three gates (0.0645835399 m / 0.00000294035628 m/s / 0 kg).
-This does not revise the model, recipe, scientific gates or target status.
+[ADR0414](../../../docs/adr/0414-design-common-entry-powered-departure-check.md) reuses the shared
+native single-arc path with thrust enabled, the pinned ignition words,
+fixed departure origin and original schedule/model. Preserve both T2/T3
+RKDP87 departure recipes; T2 must reproduce its archive before T3.
+Capture all accepted full-step native states, compare fresh native
+start/cutoff keys directly, and check signed local/canonical differences
+and rounding separately. Preserve native match receipts and only compare
+interior samples with identical native keys. Without informative
+interior pairs, retain the endpoint bracket. Authenticate the archives
+and qualify the cold path and independent audit before a separately
+authorized retained run. No coast, arrival or retry. Prior cutoff switch
+result: [ADR0413](../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md).
 
 ## Retained numerical comparison — ADR0400
 

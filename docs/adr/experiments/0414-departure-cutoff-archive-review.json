@@ -1,0 +1,104 @@
+{
+  "archived_native_coepoch_certificate": false,
+  "commanded_duration_s": 4594.0790326204,
+  "cutoff_add_back_rounding_difference": {
+    "mass_delta_kg": 0.0,
+    "position_norm_m": 7.112630194025684e-06,
+    "signed_delta_fraction_si": [
+      "-33/8388608",
+      "545/134217728",
+      "-2317/536870912",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "velocity_norm_m_s": 0.0
+  },
+  "cutoff_canonical": {
+    "mass_delta_kg": -1.1459633242338896e-10,
+    "position_norm_m": 0.0006117328273132659,
+    "signed_delta_fraction_si": [
+      "-53/131072",
+      "-11/65536",
+      "-7/16384",
+      "-42027/274877906944",
+      "-139721/549755813888",
+      "-772437/2199023255552",
+      "-63/549755813888"
+    ],
+    "velocity_norm_m_s": 4.5973392814443427e-07
+  },
+  "cutoff_local": {
+    "mass_delta_kg": -1.1459633242338896e-10,
+    "position_norm_m": 0.0006072574088444089,
+    "signed_delta_fraction_si": [
+      "-3359/8388608",
+      "-23073/134217728",
+      "-227059/536870912",
+      "-42027/274877906944",
+      "-139721/549755813888",
+      "-772437/2199023255552",
+      "-63/549755813888"
+    ],
+    "velocity_norm_m_s": 4.5973392814443427e-07
+  },
+  "cutoff_tdb_s_hex": "0x1.d2d2d78a79c38p+29",
+  "departure_origin_m_hex": [
+    "-0x1.5f1b1bd2574cap+35",
+    "0x1.de99b0c2bd4dfp+36",
+    "0x1.9ec6db47fcc37p+35"
+  ],
+  "ignition_canonical": {
+    "mass_delta_kg": 0.0,
+    "position_norm_m": 0.0,
+    "signed_delta_fraction_si": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "velocity_norm_m_s": 0.0
+  },
+  "initial_tdb_s_hex": "0x1.d2d247f9d7e7ap+29",
+  "integrations": 0,
+  "joined_E29_44_cutoffs": true,
+  "members_verified_including_manifests": 254,
+  "one_label_ulp_times_t2_cutoff_speed_m": 0.003935529144029391,
+  "paired_interior_states_available": false,
+  "pinned_outcome_and_zip_sha256": {
+    "0407-fixed-origin-precision": [
+      "27ad69f3d8769a7df2fd2f99dc7dba3515ab55b5cad9355bd3cc28ab502fd1da",
+      "b92641831f6c3a41e946eb291786c5cf31f6ea5f2f6cfd0ba25eb9cad5cec28f"
+    ],
+    "0409-step-refinement": [
+      "1b538ac02c9bc814d53c6298e1650ca412f7109b90cad5b58aac911e41a33aee",
+      "4c708d711c0d161a4547536a0a3b30fcdc1b996e62011695f31d59e82791c6dc"
+    ],
+    "0413-cutoff-state-coast": [
+      "14cd6e817a1cac35404e07356265324ab921c8658b367f148dc537411f29716c",
+      "e189d97f566a4a8cfbe8cbcb0d70dc931d6479bfcaee06aed2f6b116a6d74707"
+    ]
+  },
+  "schema": "ariadna-0414-departure-cutoff-archive-review-v1",
+  "selected_and_repeat_ids": {
+    "T2": [
+      4,
+      5
+    ],
+    "T3": [
+      0,
+      1
+    ]
+  },
+  "span_s": 4594.079032659531,
+  "span_s_fraction": "19268964063/4194304",
+  "spice_queries": 0,
+  "t3_departure_interval_count": 19362,
+  "t3_first_accepted_step_s": 0.03125,
+  "t3_largest_accepted_step_s": 0.9375,
+  "terminal_projected_ulp_s": 1.1920928955078125e-07
+}

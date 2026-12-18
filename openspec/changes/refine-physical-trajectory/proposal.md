@@ -1,14 +1,14 @@
-## Current — measured departure-cutoff sensitivity
+## Current — locate the departure discrepancy at equal native times
 
-[ADR0413](../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md) completes the
-[ADR0412](../../../docs/adr/0412-design-fixed-origin-cutoff-state-coast.md)
-comparison. A replayed archived C3 exactly; B changed only the cutoff state
-and mass. The resulting 20.681552020 m shift at arrival ignition left
-0.0645835399 m to archived T3. The archival residual met the unchanged
-local gates, with exact fresh native coepochs and matching historical epoch
-labels. The pair identifies cutoff sensitivity in one configuration;
-physical accuracy and target closure remain open.
-Automation PAUSED; M3/task 3.9 remain open.
+[ADR0414](../../../docs/adr/0414-design-common-entry-powered-departure-check.md) records identical
+saved T2/T3 ignition and a 0.607257409 mm local cutoff difference after
+4594.079 s. There is no paired interior state history, so the first
+observed difference is at cutoff and the time of onset remains unresolved.
+[ADR0413](../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md)
+shows why cutoff matters for the coast. Next, qualify a departure-only
+pair to test whether the same recipes reproduce the historical cutoff
+words at the same native cutoff. No retained run or tolerance change
+under this design step. Automation PAUSED; M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 

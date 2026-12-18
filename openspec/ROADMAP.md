@@ -10,21 +10,24 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-[ADR0413](../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md) completes E29.44. The
-single T3 replay A matched archived C3 bit for bit; one T3 coast B then
-switched to the archived T3 cutoff at unchanged origin. At arrival ignition
-the switch moved the state by 20.681552020 m / 0.000981917095233 m/s and
-left 0.0645835399 m / 0.00000294035628 m/s to archived T3. The response
-exceeded both local state gates; the archival residual passed all three.
-Two independent saved-only audits passed. The result isolates a cutoff
-sensitivity in this setup; physical accuracy and target closure remain open.
-Automation PAUSED; M3/task 3.9 remain open. No model or gate changes.
+[ADR0414](../docs/adr/0414-design-common-entry-powered-departure-check.md) completes E29.45. T2/T3
+agree at ignition and differ by 0.607257409 mm in the common local origin
+at cutoff. The archive has no paired interior states; the first nonzero
+observation is at cutoff, before reorigining for the coast. [ADR0413](../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md)
+remains the coast result: switching the cutoff state at fixed T3 left
+6.46 cm to archived T3 at arrival ignition.
+
+Next: qualify one powered departure T2/T3 pair with direct native-time
+checks and accepted-step state receipts (E29.46). E29.47 would collect at
+most two departures after qualification and separate authorization.
+The model, gates and target status are unchanged; M3/task 3.9 remain open.
+Automation PAUSED.
 
 ## Conditional research direction — not an automatic experiment queue
 
 | Stage | Trigger and deliverable | Authority / limit |
 | --- | --- | --- |
-| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0409 retains noncontraction; ADR0411 retains local common-entry agreement; ADR0413 retains the fixed-origin cutoff result. No automatic execution, new profile, fitting or physical/gate change. |
+| E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0409 retains noncontraction; ADR0411 retains local common-entry agreement; ADR0414 designs the powered departure check. No automatic execution, new profile, fitting or physical/gate change. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | If evidence justifies an energy/branch question: separate vehicle-parameter continuation. | Different dry mass requires user choice/new identity/budget; branch loss is not a global mass bound. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |

@@ -2,17 +2,18 @@
 
 Updated: 2026-12-18 (Europe/Samara). Keep under 60 lines.
 
-## Current: fixed-origin cutoff comparison complete
+## Current: powered departure check designed from saved evidence
 
-[ADR0413](docs/adr/0413-retain-fixed-origin-cutoff-state-result.md) retains the one
-E29.44 run. A matched archived C3 bit for bit before B started. At fixed T3
-recipe and origin the cutoff switch moved the arrival-ignition state by
-20.681552020 m / 0.000981917095233 m/s. Against archived T3 the residual was
-0.0645835399 m / 0.00000294035628 m/s, within all unchanged local gates.
-Both saved-only audits passed; 108 pins and 2321 checkout files unchanged.
-[Outcome](docs/adr/experiments/0413-cutoff-state-coast-outcome.json).
+[ADR0414](docs/adr/0414-design-common-entry-powered-departure-check.md) completes E29.45.
+T2/T3 ignition words and origin match. At the saved cutoff after 4594.079 s,
+T3 − T2 is 0.607257409 mm locally, 0.611732827 mm in SSB, and 0.459733928 µm/s.
+No paired interior states or historical native coepoch proof exist; cutoff
+is the first saved difference. [Saved review](docs/adr/experiments/0414-departure-cutoff-archive-review.json)
+was offline, with no SPICE or integration.
 
-The result reproduces nearly all of the archival remainder in this held
-setup. The origin of the cutoff difference, physical accuracy and Mars
-orbit closure are still open. No model or tolerance changes. M3/task 3.9
-remain open. Automation PAUSED; no repeat or automatic successor.
+[ADR0413](docs/adr/0413-retain-fixed-origin-cutoff-state-result.md) remains the
+retained coast result: switching the cutoff left 6.46 cm to archived T3.
+Next: qualify the departure-only pair (E29.46). The retained E29.47 pair
+requires separate authorization; T3 is conditional on exact T2 replay.
+Model, tolerances and target status are unchanged. M3/task 3.9 remain
+open and automation PAUSED.
