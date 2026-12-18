@@ -403,7 +403,9 @@ def _run_sampled_arc(
     origin_rows: list[dict[str, Any]] | None = None,
     trace_maximum_step_s: float | None = None,
     exact_native_start: bool = False,
-) -> tuple[physical.Cartesian6, float, physical.Cartesian6, dict[str, object] | None, Any]:
+) -> tuple[
+    physical.Cartesian6, float, physical.Cartesian6, dict[str, object] | None, tuple[Any, Any] | None,
+]:
     """Apply the shared research guard and coupled/native history contract."""
     detected: TrajectoryRefinementError | None = None
 
@@ -561,7 +563,7 @@ def _run_sampled_arc(
         origin_entry["terminal_epoch_tdb_s_hex"] = float(samples[-1][0]).hex()
     return (
         _restore_ssb(next_state, origin), next_mass, next_state, trace,
-        native_times[-1] if native_times else None,
+        (native_times[0], native_times[-1]) if native_times else None,
     )
 
 
@@ -573,9 +575,40 @@ def _propagate_common_entry_coast(
     profile_id: str,
     row: dict[str, Any],
 ) -> Any:
-    """Collect just the coast; retain its native Time key outside the JSON row."""
+    """Collect one legacy common-entry coast and return its native terminal key."""
     if profile_id not in (FIXED_ORIGIN_PROFILE_IDS[2], STEP_REFINEMENT_PROFILE_ID):
         raise ValueError("common-entry qualification accepts T2 and T3 only")
+    return _propagate_isolated_coast(budget, scenario, environment, entry, profile_id, row)[1]
+
+
+def _propagate_cutoff_state_coast(
+    budget: physical._RefinementBudget,
+    scenario: Scenario,
+    environment: physical._PhysicalEnvironment,
+    entry: dict[str, Any],
+    row: dict[str, Any],
+) -> tuple[Any, Any]:
+    """Collect one admitted fixed-origin T3 role, retaining both native keys."""
+    role = row.get("role")
+    if role not in ("replay-control", "switched-cutoff") or row.get("profile") != STEP_REFINEMENT_PROFILE_ID:
+        raise ValueError("fixed-origin cutoff coast requires a declared T3 role")
+    return _propagate_isolated_coast(
+        budget, scenario, environment, entry, STEP_REFINEMENT_PROFILE_ID, row,
+        switched_cutoff=role == "switched-cutoff",
+    )
+
+
+def _propagate_isolated_coast(
+    budget: physical._RefinementBudget,
+    scenario: Scenario,
+    environment: physical._PhysicalEnvironment,
+    entry: dict[str, Any],
+    profile_id: str,
+    row: dict[str, Any],
+    *,
+    switched_cutoff: bool = False,
+) -> tuple[Any, Any]:
+    """Run the same guard, sampling and force path for either coast experiment."""
     if budget.control_attempts != 0 or budget.native_arc_propagations != 0:
         raise ValueError("common-entry coast requires an unused budget; no retry")
     if (
@@ -590,7 +623,8 @@ def _propagate_common_entry_coast(
     if (
         entry.get("origin_name") != "AriadnaResearchOrigin1"
         or len(origin) != 3 or len(local) != 7
-        or [v.hex() for v in local[:3]] != ["0x0.0p+0"] * 3
+        or (not switched_cutoff and [v.hex() for v in local[:3]] != ["0x0.0p+0"] * 3)
+        or (switched_cutoff and not any(local[:3]))
         or not all(math.isfinite(value) for value in (*origin, *local, epoch, end))
         or not environment.initial_epoch_tdb_s <= epoch < end <= environment.final_epoch_tdb_s
     ):
@@ -622,7 +656,7 @@ def _propagate_common_entry_coast(
         accelerations = physical._build_arc_force_models(
             budget.candidate_id, environment, burn_id=None,
         )
-        ssb_end, final_mass, local_end, trace, native_end = _run_sampled_arc(
+        ssb_end, final_mass, local_end, trace, native_keys = _run_sampled_arc(
             budget, environment, propagation_setup, "coast",
             index=1, epoch=epoch, end=end, state=state, local_state=local_state,
             mass=mass, origin=origin, burn_id=None, accelerations=accelerations,
@@ -631,7 +665,7 @@ def _propagate_common_entry_coast(
             trace_maximum_step_s=settings["maximum_step_s"],
             exact_native_start=True,
         )
-        if final_mass != mass or trace is None or native_end is None or len(origin_rows) != 1:
+        if final_mass != mass or trace is None or native_keys is None or len(origin_rows) != 1:
             raise ValueError("common-entry coast must retain its handoff, constant mass and native steps")
         readback = {
             key: origin_rows[0][key]
@@ -649,7 +683,7 @@ def _propagate_common_entry_coast(
             end_si_hex=[v.hex() for v in (*ssb_end, final_mass)],
             step_trace=trace, completed_arcs=1,
         )
-        return native_end
+        return native_keys
     finally:
         row.update(
             attempted_arcs=budget.native_arc_propagations,

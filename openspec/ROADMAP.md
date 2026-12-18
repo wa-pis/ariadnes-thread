@@ -21,9 +21,10 @@ the E29.41 common-entry pair with exact T2 replay and local gate agreement:
 still leaves 20.744876434 m from fresh common-entry T3 to archived T3; this
 does not isolate cutoff state, origin or execution-history effects.
 
-E29.43 qualifies a T3 replay control and a switched cutoff at the same
-fixed origin. Only after qualification and separate authorization may
-E29.44 run at most those two coasts. Current changes are design only.
+E29.43 qualified the fixed-origin T3 replay and switched cutoff in artificial
+checks ([qualification](../docs/adr/experiments/0412-cutoff-state-coast-qualification.json)).
+E29.44 did not run; a fresh preflight and separate authorization must precede
+at most those two retained coasts.
 Automation PAUSED; M3/task 3.9 remain open. No model or gate changes.
 
 ## Conditional research direction — not an automatic experiment queue

@@ -2,7 +2,7 @@
 
 Date: 2026-12-18 (Europe/Samara)
 Decision status: accepted design; no retained run authorized
-Implementation: E29.42 design complete; E29.43 qualification and E29.44 observation pending
+Implementation: E29.43 software-qualified; E29.44 observation pending
 Scope / milestone: M3, E29; numerical sensitivity of one unpowered coast
 Base revision: `301eaaf4b5c5341a561dd81194d2ff772e5aace9`
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [fixed-origin cutoff requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-isolate-the-departure-cutoff-state-at-one-fixed-origin)
@@ -168,3 +168,53 @@ No SPICE, integration, or runtime changes were made. M3/task 3.9 remain
 open, automation stays paused, and the original 1000 m / 0.01 m/s closure
 gates and non-adoption flags are unchanged. The pair does not establish
 global convergence, a physical truth bound, target closure or mission safety.
+
+## E29.43 implementation and verification
+
+The shared coast machinery now returns the native start and terminal keys
+for both fixed-origin T3 roles. The legacy E29.41 path still requires a
+zero local starting position and returns only its terminal key. The
+existing campaign authenticates all three parent archives, stops before B
+on a non-exact A replay, and preserves both endpoints but withholds a gate
+verdict if the native epochs disagree. The independent saved-only audit
+reconstructs the switch from the original ledgers and reports the cutoff
+response and archival residual separately. No dependency, model or gate
+changed.
+
+- **Actual archive admission:** the campaign and independent checker passed
+  over 104 pinned paths, with no scientific imports, calls or retained
+  evaluations. The translated position is exact with zero round-trip
+  residual. Both checks also admitted the final qualification capsule
+  without native work.
+- **Artificial verification:** 134 focused portable tests passed. The full
+  lanes include eleven cold cutoff/audit tests, an artificial ordered fresh
+  environment check, and three live native artificial cases. They cover
+  exact A replay, movement of B, legacy guards, a wrong replay stopping
+  before B, a failed B preserving A, exact gate edges, and a forged
+  coepoch receipt rejected by independently checking native-time offsets.
+- **Required suite:** 10556 portable passed, 42 existing historical
+  skips, 493 live passed. The portable shards cover the exact unsharded
+  collection; 2319 checkout files, 72 runtime modules and 104 static protected paths stayed pinned. Required execution time was
+  852.650 s including any serial retry. Ruff, link/diff checks, and strict
+  OpenSpec passed.
+
+The first portable attempt stopped in pytest setup because the requested temporary
+parent directory did not exist. Its log is retained; the focused rerun created
+that directory and passed without changing test code.
+
+In the initial grouped suite the legacy E28 timeout test exhausted its
+0.1 s launch allowance before spawning its worker under contention.
+Its original failure, lane report and process receipt are retained. The
+same test passed in isolation on the same frozen checkout. The final
+counts use that one retry, with the original complete case inventory and
+no changed timeout, test, model or scientific tolerance.
+
+[Qualification receipt](experiments/0412-cutoff-state-coast-qualification.json) and
+[immutable evidence capsule](experiments/0412-cutoff-state-coast-qualification-evidence.zip) bind the measured
+sources, run records, logs and frozen receipts to base
+`b0d5253edf8a33634b3746ee228eda7576807ebf` plus the measured implementation changes.
+
+E29.44 was not started. The tests qualify the method, with no new
+retained cutoff effect or archival residual measured. Separate explicit
+authorization and fresh pinned admission remain required. M3/task 3.9
+and the mission verdict remain open; automation is paused.

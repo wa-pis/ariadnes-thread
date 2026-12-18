@@ -16,6 +16,10 @@ the residual against projected historical epoch labels. Existing gates and
 resources stay fixed. No retained run before qualification and separate
 authorization; automation PAUSED, M3/task 3.9 open.
 
+E29.43 qualified the actual launch path and independent audit in cold and
+native artificial tests. The [qualification](../../../docs/adr/experiments/0412-cutoff-state-coast-qualification.json) binds the measured runtime and the
+offline archived input checks. The retained experiment is still unstarted.
+
 ## Retained numerical comparison — ADR0400
 
 [ADR0400](../../../docs/adr/0400-qualify-padded-dense-trf-on-the-fixed-problem.md)

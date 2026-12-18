@@ -3036,3 +3036,9 @@ the T3 coast recipe, origin, environment and schedule fixed.
 - **WHEN** implementation is declared ready for retained collection
 - **THEN** actual-archive static admission SHALL perform zero native work. Cold artificial and independent audit tests SHALL cover tamper, exact nonzero translation, replay refusal before B, partial work, inclusive gate edges and unequal native times with equal float labels. Native artificial oracles SHALL check the nonzero entry, same fixed origin, forces, guards, mass, time and step invariants.
 - **AND** required frozen portable and live tests, Ruff, strict OpenSpec and pinned source/resource proofs SHALL pass and be committed and pushed before retained authorization. M3/task 3.9 remain open.
+
+**E29.43 software qualification.** The
+[qualification](../../../../../docs/adr/experiments/0412-cutoff-state-coast-qualification.json) records
+successful frozen portable/live checks, offline admission of the saved
+inputs and artificial tests for both roles and their independent audit.
+No retained E29.44 coast or new numerical verdict is implied.

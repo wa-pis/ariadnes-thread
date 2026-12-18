@@ -262,7 +262,9 @@ def _dependencies() -> SimpleNamespace:
     from space_nav.explorer import SCIENCE_LOCK
     from space_nav.models import ImpulsiveTransferCandidate, TrajectoryBoundaryState
     from space_nav.research import _ResearchBudget
-    from space_nav.research_propagation import _compose_research_run, _propagate_common_entry_coast
+    from space_nav.research_propagation import (
+        _compose_research_run, _propagate_common_entry_coast, _propagate_cutoff_state_coast,
+    )
     from space_nav.scenario import load_scenario
 
     return SimpleNamespace(
@@ -277,6 +279,7 @@ def _dependencies() -> SimpleNamespace:
         compose=_compose_research_run,
         coast_budget=trajectory._RefinementBudget,
         coast=_propagate_common_entry_coast,
+        cutoff_coast=_propagate_cutoff_state_coast,
         scenario=load_scenario,
     )
 
@@ -302,6 +305,7 @@ def _prepare_trial(
     engineering_source_sha256: dict[str, str] | None = None,
     origin_mode: str = "ssb",
     common_entry: dict[str, Any] | None = None,
+    cutoff_entries: tuple[dict[str, Any], dict[str, Any]] | None = None,
 ) -> tuple[Callable[[dict[str, Any], float], Any], Callable[[float], None]]:
     """Admit retained physics and return an evaluator plus explicit resource check.
 
@@ -413,7 +417,9 @@ def _prepare_trial(
     if time.monotonic() >= deadline_s:
         raise TimeoutError("E22 preparation deadline after coverage")
 
-    coast_profiles = (FIXED_ORIGIN_PROFILE_IDS[2], STEP_REFINEMENT_PROFILE_ID)
+    coast_profiles = ((FIXED_ORIGIN_PROFILE_IDS[2], STEP_REFINEMENT_PROFILE_ID)
+                      if cutoff_entries is None else (STEP_REFINEMENT_PROFILE_ID,) * 2)
+    cutoff_roles = ("replay-control", "switched-cutoff")
     coast_attempts = 0
     coast_completed = 0
 
@@ -423,7 +429,10 @@ def _prepare_trial(
             coast_attempts >= len(coast_profiles)
             or coast_attempts != coast_completed
             or row["profile"] != coast_profiles[coast_attempts]
+            or (cutoff_entries is not None and row.get("role") != cutoff_roles[coast_attempts])
         ):
+            if cutoff_entries is not None:
+                raise ValueError("fixed-origin coast allows one replay-control then one switched-cutoff; no retry")
             raise ValueError("common-entry coast allows one T2 followed by one T3; no retry")
         coast_attempts += 1
         remaining = collection_deadline_s - time.monotonic()
@@ -437,12 +446,14 @@ def _prepare_trial(
             inventory = _inventory(env)
             _same(inventory, prior["environment"], "physical environment")
             row["environment_inventory"] = _json(json.dumps(inventory, allow_nan=False).encode())
-            native_end = api.coast(budget, scenario, env, common_entry, row["profile"], row)
+            keys = (api.coast(budget, scenario, env, common_entry, row["profile"], row)
+                    if cutoff_entries is None else
+                    api.cutoff_coast(budget, scenario, env, cutoff_entries[coast_attempts - 1], row))
             coast_completed += 1
-            return native_end
+            return keys
 
     def evaluate(row: dict[str, Any], collection_deadline_s: float) -> Any:
-        if common_entry is not None:
+        if common_entry is not None or cutoff_entries is not None:
             return evaluate_coast(row, collection_deadline_s)
         explicit_profile = None
         if overrides is None:
@@ -593,6 +604,35 @@ def prepare_common_entry_coast(
         origin_mode="arc-start-constant-inertial",
         common_entry=_json(json.dumps(entry, allow_nan=False).encode()),
     )
+
+
+def prepare_cutoff_state_coast(
+    inputs: dict[str, Any], deadline_s: float, *,
+    numerical_source_sha256: dict[str, str],
+    engineering_source_sha256: dict[str, str],
+    entries: tuple[dict[str, Any], dict[str, Any]],
+) -> tuple[Callable[[dict[str, Any], float], tuple[Any, Any]], Callable[[float], None]]:
+    """Bind the two admitted T3 inputs to one origin and two fresh environments."""
+    a, b = tuple(_json(json.dumps(entry, allow_nan=False).encode()) for entry in entries)
+    shared = {
+        "origin_name", "origin_position_m_hex", "initial_epoch_tdb_s_hex", "scheduled_end_epoch_tdb_s_hex",
+    }
+    fields = shared | {"initial_local_state_si_hex"}
+    if set(a) != fields or set(b) != fields or any(a[key] != b[key] for key in shared):
+        raise ValueError("fixed-origin cutoff coast requires one origin and schedule")
+    return _prepare_trial(
+        inputs, deadline_s, numerical_source_sha256=numerical_source_sha256,
+        engineering_source_sha256=engineering_source_sha256,
+        origin_mode="arc-start-constant-inertial", cutoff_entries=(a, b),
+    )
+
+
+def compare_cutoff_state_times(
+    first: tuple[Any, Any], second: tuple[Any, Any],
+) -> dict[str, dict[str, bool | str]]:
+    """Compare actual native start and terminal keys before projecting either."""
+    return {"start": compare_common_entry_times(first[0], second[0]),
+            "end": compare_common_entry_times(first[1], second[1])}
 
 
 def compare_common_entry_times(first: Any, second: Any) -> dict[str, bool | str]:

@@ -21,6 +21,19 @@ _STEP_ID = "precision-fixed-origin-rkdp87-t3-v1"
 _MODE = "arc-start-constant-inertial"
 _COAST_METHOD = "fixed-command-common-entry-coast-v1"
 _COAST_IDS = (_TIDS[2], _STEP_ID)
+_CUTOFF_METHOD = "fixed-profile-cutoff-state-coast-v1"
+_CUTOFF_ROLES = ("replay-control", "switched-cutoff")
+_COAST_CHANGES = {"research_propagation.py", "research_sensitivity_native.py",
+                  "research_precision_campaign.py", "research_precision_audit.py"}
+_CUTOFF_ANCHORS = {
+    "common_entry_source": "84241362d4472b6bd9157ac2df1627c2eff582483acedda68fefb4918e69193a",
+    "common_entry_outcome": "166c070086ba6739bcfc2786337752170245ee74d0de61f655c54a8173677cef",
+}
+_CUTOFF_ARCHIVE_ROWS = {
+    1: "0fdc8b48257baedd298cec001d641e1c3961f13f6d61f156efd691139bcd3ce2",
+    3: "6d0e9bd1d2ec69a7d968cd00fb89d2ec4615bf1347e52fa7f0799036d31b7bd9",
+    4: "0aa1b336ef42f48086be5af3d8f07cc653625fa62367b88c56119cf7db906954",
+}
 _ARCHIVE_CLIP = "run/science/"
 _COAST_ANCHORS = {
     "baseline_source": "b92641831f6c3a41e946eb291786c5cf31f6ea5f2f6cfd0ba25eb9cad5cec28f",
@@ -830,11 +843,11 @@ def _coast_parent(request: dict[str, Any], *, step: bool) -> tuple[dict[str, Any
     return data, rows[0]
 
 
-def _common_entry_anchors(data: dict[str, Any], *, static: bool = False) -> None:
+def _common_entry_anchors(data: dict[str, Any], *, static: bool = False) -> tuple[dict[str, Any], dict[str, Any]]:
     """Authenticate saved coast operands without importing the producer or native science."""
     request, sources = data["request"], data["sources"]
     retained = request["data_profile"] == "retained"
-    _require(request["method"] == _COAST_METHOD and request["origin_mode"] == _MODE
+    _require(request["method"] in (_COAST_METHOD, _CUTOFF_METHOD) and request["origin_mode"] == _MODE
              and (retained or request["data_profile"] == "synthetic-qualification"), "common-entry request identity")
     _require(("synthetic_factory" not in request) if retained else ("synthetic_factory" in request),
              "common-entry synthetic evaluator boundary")
@@ -869,27 +882,194 @@ def _common_entry_anchors(data: dict[str, Any], *, static: bool = False) -> None
                                      "local_end_si_hex": arc["terminal_local_state_si_hex"],
                                      "terminal_epoch_tdb_s_hex": arc["terminal_epoch_tdb_s_hex"]}
     _require(_same(data["coast_baselines"], baselines), "literal pair of archived coast endpoint operands")
-    allowed = {"research_propagation.py", "research_sensitivity_native.py", "research_precision_campaign.py", "research_precision_audit.py"}
     current, old = sources["current_runtime_source_sha256"], a3["sources"]["current_runtime_source_sha256"]
-    _require(set(current) == set(old) and all(old[p] == h or Path(p).name in allowed for p, h in current.items()),
+    _require(set(current) == set(old) and all(old[p] == h or Path(p).name in _COAST_CHANGES for p, h in current.items()),
              "common-entry exact runtime ancestry from qualified 0409 bytes")
     _sources(sources, translated=True)
     if not static:
         _coast_qualification(data)
+    return r2, r3
 
 
-def _coast_qualification(data: dict[str, Any]) -> None:
+def _cutoff_inputs(data: dict[str, Any], rows: tuple[dict[str, Any], dict[str, Any]]) -> None:
+    """Independently recover the switched handoff from the two validated ledgers."""
+    t2, t3 = rows
+    a = data["coast_entry"]
+    fields = ("origin_name", "origin_position_m_hex", "initial_local_state_si_hex", "initial_epoch_tdb_s_hex")
+    ledger = t3["origin_ledger"]["arcs"]
+    coast = ledger[1]
+    b_source = {key: coast[key] for key in fields}
+    initial = _decode(b_source["initial_local_state_si_hex"], 7)
+    o3 = _decode(b_source["origin_position_m_hex"], 3)
+    o2 = _decode(a["origin_position_m_hex"], 3)
+    start, stop = [_decode([a[key]], 1)[0] for key in ("initial_epoch_tdb_s_hex", "scheduled_end_epoch_tdb_s_hex")]
+    _require(b_source["origin_name"] == a["origin_name"] == "AriadnaResearchOrigin1"
+             and a["initial_local_state_si_hex"][:3] == b_source["initial_local_state_si_hex"][:3] == ["0x0.0p+0"]*3
+             and b_source["initial_epoch_tdb_s_hex"] == a["initial_epoch_tdb_s_hex"]
+             and ledger[2]["initial_epoch_tdb_s_hex"] == stop.hex() and start < stop,
+             "matching historical cutoff constructor and end schedule")
+    for row in (t2, t3):
+        departure = row["origin_ledger"]["arcs"][0]
+        origin = _decode(departure["origin_position_m_hex"], 3)
+        terminal = _decode(departure["terminal_local_state_si_hex"], 7)
+        _require(departure["terminal_epoch_tdb_s_hex"] == start.hex()
+                 and [v.hex() for v in [*(a+b for a, b in zip(origin, terminal[:3], strict=True)), *terminal[3:]]]
+                 == [v.hex() for v in _vector([*row["boundary_states_si"][1], row["boundary_masses_kg"][1]], 7)],
+                 "actual departure terminal and cutoff SSB handoff")
+    exact = [Fraction(x) + Fraction(y) - Fraction(z) for x, y, z in zip(o3, initial[:3], o2, strict=True)]
+    decoded = [float(v) for v in exact]
+    residual = [Fraction(word)-v for word, v in zip(decoded, exact, strict=True)]
+    words = [v.hex() for v in decoded]
+    canonical = [v.hex() for v in [*(x+y for x, y in zip(o2, decoded, strict=True)), *initial[3:]]]
+    expected = [v.hex() for v in _vector([*t3["boundary_states_si"][1], t3["boundary_masses_kg"][1]], 7)]
+    _require(not any(residual) and any(exact) and canonical == expected,
+             "exact nonzero fixed-origin cutoff translation and canonical round trip")
+    if data["request"]["data_profile"] == "retained":
+        _require(words == ["-0x1.a800000000000p-12", "-0x1.6000000000000p-13", "-0x1.c000000000000p-12"]
+                 and start.hex() == "0x1.d2d2d78a79c38p+29" and stop.hex() == "0x1.ded3028017aa6p+29",
+                 "literal ADR0412 local input and schedule")
+    _require(_same(data["cutoff_entries"], {
+        _CUTOFF_ROLES[0]: a, _CUTOFF_ROLES[1]: {**a, "initial_local_state_si_hex": words + b_source["initial_local_state_si_hex"][3:]}
+    }) and data["cutoff_translation"] == {
+        "exact_position_m_fraction": list(map(str, exact)), "rounding_residual_m_fraction": list(map(str, residual)),
+        "canonical_state_si_hex": canonical,
+    }, "independently verified cutoff input and translation receipts")
+
+
+def _cutoff_parent(data: dict[str, Any]) -> dict[str, str]:
+    """Authenticate and check the previous common-entry control apart from the producer."""
+    request = data["request"]
+    retained = request["data_profile"] == "retained"
+    for key, digest in _CUTOFF_ANCHORS.items():
+        _require(not retained or request[key]["sha256"] == digest, "literal ADR0412 common-entry pin "+key)
+    members = _capsule(request["common_entry_source"])
+    outcome = _read(_external(request["common_entry_outcome"]))
+    _require(_json_bytes(members["manifest.json"])["schema"] == "ariadna-0411-common-entry-coast-evidence-v1"
+             and outcome["schema"] == "ariadna-0411-common-entry-coast-outcome-v1", "0411 archive and outcome schemas")
+    e = outcome["evidence"]
+    _require(e["members"] == len(members) and e["sha256"] == request["common_entry_source"]["sha256"]
+             and e["bytes"] == Path(request["common_entry_source"]["path"]).stat().st_size,
+             "0411 outcome binds whole capsule")
+    names = ("request", "input", "plan", "result", "audit", "completion")
+    raw = {name: members[f"run/{name}.json"] for name in names}
+    digests = {name: sha256(value).hexdigest() for name, value in raw.items()}
+    saved_request, saved, plan, result, audit, completion = map(_json_bytes, (raw[name] for name in names))
+    _require(all(v["method"] == _COAST_METHOD and v["origin_mode"] == _MODE
+                 for v in (saved_request, plan, result, audit, completion, outcome))
+             and _same(saved["request"], saved_request)
+             and all(request[k]["sha256"] == saved_request[k]["sha256"] for k in _COAST_ANCHORS)
+             and all(_same(data[k], saved[k]) for k in ("bundle", "selected", "coast_entry", "coast_baselines")),
+             "0411 identical archived campaign inputs and T2 entry")
+    _require(outcome["first_error"] is None and outcome["process_passed"] is True
+             and all(v["status"] == "completed" for v in (result, outcome))
+             and all(v["first_error"] is None for v in (result, audit, completion))
+             and audit["passed"] is audit["complete"] is completion["passed"] is True
+             and completion["result_sha256"] == audit["result_sha256"] == digests["result"]
+             and completion["audit_sha256"] == digests["audit"]
+             and all(result[name+"_sha256"] == audit[name+"_sha256"] == digests[name] for name in ("input", "plan"))
+             and result["checkout_unchanged"] is result["final_resources_verified"] is True,
+             "0411 successful provenance and audit receipts")
+    _require(_same(plan["coast_entry"], saved["coast_entry"]) and _same(outcome["entry"], saved["coast_entry"])
+             and plan["profile_ids"] == list(_COAST_IDS)
+             and _same(plan["settings"], {_COAST_IDS[0]: _settings(2)["coast"], _COAST_IDS[1]: _step_settings()["coast"]}),
+             "0411 plan and outcome controls")
+    _require(result["records"] == audit["records"] == 5 and result["termination"] == "coast-compared"
+             and result["counters"] == outcome["counters"] == {
+                 "attempted_arcs": 2, "completed_arcs": 2, "control_attempts": 0, "evaluations_attempted": 2},
+             "0411 completed pair counters")
+    paths = sorted(name for name in members if name.startswith("run/records/"))
+    expected_kinds = ("attempt", "row", "attempt", "row", "decision")
+    record_refs = []
+    records = []
+    previous: str | None = None
+    for i, (path, kind) in enumerate(zip(paths, expected_kinds, strict=True)):
+        record = _json_bytes(members[path])
+        digest = sha256(members[path]).hexdigest()
+        _require(path == f"run/records/{i:012d}.json" and record["kind"] == kind
+                 and record["sequence"] == i and record["previous_sha256"] == previous
+                 and (not retained or i not in _CUTOFF_ARCHIVE_ROWS or digest == _CUTOFF_ARCHIVE_ROWS[i]),
+                 "0411 exact ordered record chain and pins")
+        record_refs.append({"path": path.removeprefix("run/"), "sha256": digest})
+        records.append(record["payload"])
+        previous = digest
+    _require(result["last_record_sha256"] == previous and result["rows"] == [record_refs[j] for j in (1, 3)]
+             and result["decisions"] == [record_refs[4]], "0411 row and decision references")
+    rows = []
+    for i, profile in enumerate(_COAST_IDS):
+        point = {"id": i, "index": i, "role": "coast", "profile": profile}
+        attempt, payload = records[2*i:2*i+2]
+        row = payload["row"]
+        _require(_same(attempt, {"profile_id": profile, "repeat_index": 0, "point": point})
+                 and payload["attempt"] == record_refs[2*i] and payload["error"] is None
+                 and all(type(row[k]) is type(v) and row[k] == v for k, v in point.items()), "0411 exact replay operands")
+        _coast_row(row, profile, saved, plan["settings"][profile])
+        rows.append(row)
+    baseline = data["coast_baselines"][_COAST_IDS[0]]
+    _require(_same(data["common_entry_rows"], rows) and _coast_time(records[4]["time"], rows)
+             and _same(outcome["native_time_comparison"], records[4]["time"]) and audit["coeval"] is True
+             and audit["restart_words_match"] is outcome["t2_restart_words_match"] is True
+             and all(rows[0][key] == baseline[key] for key in ("end_si_hex", "local_end_si_hex"))
+             and rows[0]["step_trace"]["terminal_epoch_tdb_s_hex"] == baseline["terminal_epoch_tdb_s_hex"],
+             "0411 literal coeval common-entry rows and exact T2 replay")
+    if retained:
+        independent, owner, cold = map(lambda k: _json_bytes(members[k]),
+                                      ("independent.json", "owner-completion.json", "cold-audit.json"))
+        _require(_same(independent, outcome["independent_review"]) and independent["review_passed"] is True
+                 and independent["verification_error"] is None and owner["first_error"] is None
+                 and owner["child_exit_code"] == 0 and cold["agrees_with_original"] is True
+                 and cold["scientific_calls"] == 0 and _same(cold["audit"], audit)
+                 and all(owner["outputs"][name+".json"] == digests[name] for name in ("result", "completion", "audit"))
+                 and owner["claim_sha256"] == sha256(members["owner-claim.json"]).hexdigest()
+                 and outcome["receipt_sha256"] == {
+                     name: sha256(members[name]).hexdigest()
+                     for name in ("independent.json", "cold-audit.json", "run/result.json", "run/audit.json", "run/completion.json")}
+                 and all(outcome["parents"][key]["sha256"] == request[key]["sha256"] for key in _COAST_ANCHORS)
+                 and _same(outcome["qualification"], saved_request["qualification"]) and outcome["records"] == 5,
+                 "0411 successful owner and separate saved-only reviews")
+    before = _archived(members, "run/", result["frozen_before"])
+    after = _archived(members, "run/", result["frozen_after"])
+    _require(_same(before, after), "0411 frozen evidence")
+    sources = data["sources"]
+    old = saved["sources"]["current_runtime_source_sha256"]
+    _require(old == saved["qualification"]["runtime_source_sha256"] == data["common_entry_runtime_source_sha256"]
+             and saved["qualification"]["common_entry_qualified"] is True
+             and set(old) == set(sources["current_runtime_source_sha256"])
+             and all(v == sources["current_runtime_source_sha256"][k] or Path(k).name in _COAST_CHANGES for k, v in old.items())
+             and all(saved["sources"][k] == sources[k] for k in sources if k not in (
+                 "current_runtime_source_sha256", "qualified_numerical_extensions")), "0411 runtime and resource ancestry")
+    return old
+
+
+def _cutoff_anchors(data: dict[str, Any], *, static: bool = False) -> None:
+    """Verify inputs and exact arithmetic without any native or producer imports."""
+    _require(data["request"]["method"] == _CUTOFF_METHOD, "fixed-origin cutoff method")
+    historical = _common_entry_anchors(data, static=True)
+    _cutoff_inputs(data, historical)
+    previous = _cutoff_parent(data)
+    if not static:
+        _coast_qualification(data, previous=previous)
+
+
+def _coast_qualification(data: dict[str, Any], *, previous: dict[str, str] | None = None) -> None:
     request, sources = data["request"], data["sources"]
     qpath = _external(request["qualification"])
     q = _read(qpath)
-    ids = list(_COAST_IDS)
+    cutoff = previous is not None
+    ids = [_STEP_ID] if cutoff else list(_COAST_IDS)
+    flag = "cutoff_state_qualified" if cutoff else "common_entry_qualified"
     _require(_same(q, data["qualification"]) and q["schema"] == "ariadna-precision-campaign-qualification-v1"
-             and q["status"] == "qualified-for-retained-calculation" and q["method"] == _COAST_METHOD
+             and q["status"] == "qualified-for-retained-calculation"
+             and q["method"] == (_CUTOFF_METHOD if cutoff else _COAST_METHOD)
              and q["origin_mode"] == _MODE and q["p3_qualified"] is False and q["qualification_only"] is True
-             and q["retained_campaign_executed"] is False and q["common_entry_qualified"] is True
+             and q["retained_campaign_executed"] is False and q[flag] is True
              and q["qualified_profile_ids"] == ids and q["native_qualification"] == {
-                 "qualified_profile_ids": ids, "p3_qualified": False, "common_entry_qualified": True},
-             "explicit qualified common-entry identity")
+                 "qualified_profile_ids": ids, "p3_qualified": False, flag: True},
+             "explicit qualified coast identity")
+    if previous is not None:
+        current = sources["current_runtime_source_sha256"]
+        changes = {Path(path).name: digest for path, digest in current.items() if previous[path] != digest}
+        _require(q["common_entry_qualified_runtime_source_sha256"] == previous
+                 and q["source_transition_from_0411"] == changes, "cutoff exact transition from 0411")
     full = q["required_full"]
     _require(type(full["exit_code"]) is int and full["exit_code"] == 0 and full["first_error"] is None
              and full["checkout_frozen"] is True and full["runtime_source_sha256"] == q["runtime_source_sha256"]
@@ -937,9 +1117,10 @@ def _coast_exact_comparison(saved: list[list[float]], fresh: list[list[float]], 
             "archival_remainder": _coast_measures(remainder, comparable=False)}
 
 
-def _coast_row(row: dict[str, Any], profile: str, data: dict[str, Any], settings: dict[str, Any]) -> dict[str, Any]:
+def _coast_row(row: dict[str, Any], profile: str, data: dict[str, Any], settings: dict[str, Any],
+               *, cutoff_role: str | None = None) -> dict[str, Any]:
     """Verify native coast receipts and derive cap telemetry without science."""
-    entry = data["coast_entry"]
+    entry = data["coast_entry"] if cutoff_role is None else data["cutoff_entries"][cutoff_role]
     _require(row["outcome"] == "completed" and row["actual_profile"] == profile
              and row["thrust_enabled"] is False
              and _same(row["entry"], entry) and _same(row["settings"], settings)
@@ -986,21 +1167,59 @@ def _coast_row(row: dict[str, Any], profile: str, data: dict[str, Any], settings
             "observed_maximum_interval_s": max(intervals), "ceiling_attained": max(intervals) == cap}
 
 
-def _coast_time(time: dict[str, Any], rows: list[dict[str, Any]]) -> bool:
+def _coast_time(time: dict[str, Any], rows: list[dict[str, Any]], *, start: bool = False) -> bool:
     _require(set(time) == {"equal", "delta_s_hex"} and type(time["equal"]) is bool,
              "direct native time pair receipt")
     delta = _decode([time["delta_s_hex"]], 1)[0]
-    offsets = _decode([r["step_trace"]["native_final_error_s_hex"] for r in rows], 2)
+    offset_key, label_key = (("native_start_error_s_hex", "initial_epoch_tdb_s_hex") if start
+                             else ("native_final_error_s_hex", "terminal_epoch_tdb_s_hex"))
+    offsets = _decode([r["step_trace"][offset_key] for r in rows], 2)
     rounding = sum((Fraction(math.ulp(v))/2 for v in [delta, *offsets]), Fraction())
     _require(time["equal"] is (delta == 0.0)
              and abs(Fraction(delta)-(Fraction(offsets[1])-Fraction(offsets[0]))) <= rounding,
              "native pair comparison disagrees with independently audited time receipts")
-    _require(not time["equal"] or rows[0]["step_trace"]["terminal_epoch_tdb_s_hex"] == rows[1]["step_trace"]["terminal_epoch_tdb_s_hex"],
-             "coeval native endpoints cannot have different terminal labels")
+    _require(not time["equal"] or rows[0]["step_trace"][label_key] == rows[1]["step_trace"][label_key],
+             "coeval native epochs cannot have different labels")
     return time["equal"]
 
 
+def _cutoff_replay(row: dict[str, Any], saved: dict[str, Any]) -> bool:
+    fields = ("initial_epoch_tdb_s_hex", "terminal_epoch_tdb_s_hex",
+              "native_start_error_s_hex", "native_final_error_s_hex")
+    return all(row[k] == saved[k] for k in ("end_si_hex", "local_end_si_hex")) and all(
+        row["step_trace"][k] == saved["step_trace"][k] for k in fields)
+
+
+def _cutoff_differences(data: dict[str, Any], rows: list[dict[str, Any]],
+                        *, coeval: bool | None, archive_epoch_matches: bool | None) -> dict[str, Any]:
+    def vector(words: list[str]) -> list[Fraction]:
+        return [Fraction(v) for v in _decode(words, 7)]
+
+    c2, c3 = (vector(row["end_si_hex"]) for row in data["common_entry_rows"])
+    a = vector(rows[0]["end_si_hex"])
+    replay = _coast_delta(a, c3)
+    metrics = {"replay_drift": _coast_measures(replay, comparable=False)}
+    if len(rows) < 2:
+        return metrics
+    b = vector(rows[1]["end_si_hex"])
+    s2, s3 = (vector(data["coast_baselines"][profile]["end_si_hex"]) for profile in _COAST_IDS)
+    response = _coast_delta(b, a)
+    response_local = _coast_delta(vector(rows[1]["local_end_si_hex"]), vector(rows[0]["local_end_si_hex"]))
+    residual = _coast_delta(s3, b)
+    _require([k+p+j for k, p, j in zip(replay, response, residual, strict=True)] == _coast_delta(s3, c3)
+             and [sum(parts) for parts in zip(_coast_delta(c2, s2), _coast_delta(c3, c2),
+                                              replay, response, residual, strict=True)] == _coast_delta(s3, s2),
+             "exact signed cutoff and total archival decomposition")
+    return {**metrics, "cutoff_response": _coast_measures(response, comparable=coeval is True),
+            "cutoff_response_local": _coast_measures(response_local, comparable=False),
+            "archival_residual": _coast_measures(residual, comparable=coeval is True and archive_epoch_matches is True)}
+
+
 def _coast_journal(directory: Path, result: dict[str, Any], plan: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]:
+    cutoff = data["request"]["method"] == _CUTOFF_METHOD
+    profiles = (_STEP_ID, _STEP_ID) if cutoff else _COAST_IDS
+    roles = _CUTOFF_ROLES if cutoff else ("coast", "coast")
+    replay: bool | None = None
     paths = sorted((directory/"records").iterdir())
     previous: str | None = None
     pending: dict[str, str] | None = None
@@ -1025,17 +1244,18 @@ def _coast_journal(directory: Path, result: dict[str, Any], plan: dict[str, Any]
         if kind == "attempt":
             _require(pending is None and first_error is None and decision is None and attempts < 2,
                      "no overlap, no continuation after failure, and no retry")
-            profile = _COAST_IDS[attempts]
-            point = {"id": attempts, "index": attempts, "role": "coast", "profile": profile}
-            _require(_same(payload, {"profile_id": profile, "repeat_index": 0, "point": point}), "exact T2/T3 coast schedule")
+            profile = profiles[attempts]
+            point = {"id": attempts, "index": attempts, "role": roles[attempts], "profile": profile}
+            _require(not cutoff or attempts == 0 or replay is True, "switched cutoff requires verified A replay")
+            _require(_same(payload, {"profile_id": profile, "repeat_index": 0, "point": point}), "exact coast schedule")
             pending = ref
             attempts += 1
         elif kind == "row":
             _require(pending is not None and payload["attempt"] == pending and first_error is None, "row retains its live attempted role")
             row, error = payload["row"], payload["error"]
             _require(error is None or (type(error) is str and bool(error)), "honest contextual coast error")
-            profile = _COAST_IDS[attempts-1]
-            for k, expected in (("id", attempts-1), ("index", attempts-1), ("role", "coast"), ("profile", profile)):
+            profile, role = profiles[attempts-1], roles[attempts-1]
+            for k, expected in (("id", attempts-1), ("index", attempts-1), ("role", role), ("profile", profile)):
                 _require(type(row[k]) is type(expected) and row[k] == expected, "frozen coast row point "+k)
             for k in counters:
                 _require(type(row[k]) is int and row[k] in (0, 1), "bounded single-coast counter "+k)
@@ -1043,8 +1263,11 @@ def _coast_journal(directory: Path, result: dict[str, Any], plan: dict[str, Any]
             _require(row["control_attempts"] == 0 and row["completed_arcs"] <= row["attempted_arcs"],
                      "no controls and no invented successful work")
             if error is None:
-                cap_activity.append(_coast_row(row, profile, data, plan["settings"][profile]))
+                telemetry = _coast_row(row, profile, data, plan["settings"][profile], cutoff_role=role if cutoff else None)
+                cap_activity.append({**telemetry, "role": role} if cutoff else telemetry)
                 rows.append(row)
+                if cutoff and attempts == 1:
+                    replay = _cutoff_replay(row, data["common_entry_rows"][1])
             else:
                 first_error = error
             row_refs.append(ref)
@@ -1068,12 +1291,28 @@ def _coast_journal(directory: Path, result: dict[str, Any], plan: dict[str, Any]
     _require((complete and first_error is None and result["first_error"] is None and decision is not None)
              or (result["status"] == "failed" and first_error is not None and result["first_error"] == first_error),
              "first failure preserved and no partial completion claim")
-    coeval = _coast_time(decision, rows) if decision is not None else None
+    coeval = None
+    if decision is not None:
+        if cutoff:
+            _require(set(decision) == {"start", "end"}, "fresh native cutoff start and end receipts")
+            start = _coast_time(decision["start"], rows, start=True)
+            end = _coast_time(decision["end"], rows)
+            coeval = start and end
+        else:
+            coeval = _coast_time(decision, rows)
     if complete:
-        _require(result["termination"] == ("coast-compared" if coeval else "epoch-mismatch"), "terminal outcome matches native epoch comparison")
+        compared = "cutoff-compared" if cutoff else "coast-compared"
+        _require(result["termination"] == (compared if coeval else "epoch-mismatch"), "terminal outcome matches native epoch comparison")
     info: dict[str, Any] = {"coeval": coeval, "archive_epoch_matches": None, "restart_words_match": None,
                            "comparisons": None, "step_cap_activity": cap_activity}
-    if complete:
+    if cutoff:
+        entry_label = data["coast_baselines"][_STEP_ID]["terminal_epoch_tdb_s_hex"]
+        label_match = rows[1]["step_trace"]["terminal_epoch_tdb_s_hex"] == entry_label if complete else None
+        info.update(archive_epoch_matches=label_match, restart_words_match=replay)
+        if rows:
+            info["comparisons"] = _cutoff_differences(data, rows, coeval=coeval if complete else None,
+                                                       archive_epoch_matches=label_match)
+    elif complete:
         saved = [data["coast_baselines"][profile] for profile in _COAST_IDS]
         label_matches = all(r["step_trace"]["terminal_epoch_tdb_s_hex"] == s["terminal_epoch_tdb_s_hex"]
                             for r, s in zip(rows, saved, strict=True))
@@ -1086,15 +1325,23 @@ def _coast_journal(directory: Path, result: dict[str, Any], plan: dict[str, Any]
 
 
 def _audit_coast(directory: Path, data: dict[str, Any], plan: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
-    """Saved-only E29.40 audit. Invalid or incomplete work never yields a gate verdict."""
-    _common_entry_anchors(data)
+    """Audit saved coast evidence without giving invalid or partial work a gate verdict."""
     request = data["request"]
+    method = request["method"]
+    cutoff = method == _CUTOFF_METHOD
+    if cutoff:
+        _cutoff_anchors(data)
+        ids, fields = [_STEP_ID], ("cutoff_entries", "cutoff_translation")
+        settings = {_STEP_ID: _step_settings()["coast"]}
+    else:
+        _common_entry_anchors(data)
+        ids, fields = list(_COAST_IDS), ("coast_entry",)
+        settings = {_COAST_IDS[0]: _settings(2)["coast"], _STEP_ID: _step_settings()["coast"]}
     _require(_same(request, _read(directory/"request.json")), "literal saved coast request")
-    _require(all(a["method"] == _COAST_METHOD and a["origin_mode"] == _MODE for a in (plan, result))
+    _require(all(a["method"] == method and a["origin_mode"] == _MODE for a in (plan, result))
              and plan["p3_qualified"] is False and result["p3_qualified"] is False
-             and plan["profile_ids"] == list(_COAST_IDS) and _same(plan["coast_entry"], data["coast_entry"])
-             and _same(plan["settings"], {_COAST_IDS[0]: _settings(2)["coast"], _COAST_IDS[1]: _step_settings()["coast"]}),
-             "distinct common-entry method and literal T2/T3 coast plan")
+             and plan["profile_ids"] == ids and all(_same(plan[k], data[k]) for k in fields)
+             and _same(plan["settings"], settings), "distinct method and literal coast plan")
     _require(result["qualification_only"] is (request["data_profile"] == "synthetic-qualification")
              and all(result[k] is False for k in ("scientific_acceptance", "model_adopted", "continuous_safety_verified",
                                                  "point_consistency_established", "p0_parity"))
@@ -1117,11 +1364,13 @@ def _audit_coast(directory: Path, data: dict[str, Any], plan: dict[str, Any], re
              "unchanged coast protected bytes")
     for mapping_name in ("current_runtime_source_sha256", "current_scipy_source_sha256", "resource_sha256", "conda_record_sha256"):
         _require(all(pins_before.get(p) == h for p, h in data["sources"][mapping_name].items()), "coast protected inventory "+mapping_name)
-    for key in (*_COAST_ANCHORS, "qualification", *(("synthetic_factory",) if "synthetic_factory" in request else ())):
+    anchors = (*_COAST_ANCHORS, *_CUTOFF_ANCHORS) if cutoff else tuple(_COAST_ANCHORS)
+    factory = ("synthetic_factory",) if "synthetic_factory" in request else ()
+    for key in (*anchors, "qualification", *factory):
         _require(pins_before.get(request[key]["path"]) == request[key]["sha256"], "coast protected request reference "+key)
     complete = result["status"] == "completed"
     _require(not complete or result["final_resources_verified"] is True, "final coast native resources verified before complete")
-    return {"schema": "ariadna-precision-campaign-audit-v1", "method": _COAST_METHOD, "origin_mode": _MODE,
+    return {"schema": "ariadna-precision-campaign-audit-v1", "method": method, "origin_mode": _MODE,
             "passed": True, "complete": complete, "first_error": None, "records": result["records"],
             "input_sha256": _pin(directory/"input.json"), "plan_sha256": _pin(directory/"plan.json"),
             "result_sha256": _pin(directory/"result.json"), "frozen_head": snapshot["head"], "frozen_snapshot_equal": True,
@@ -1138,7 +1387,7 @@ def _audit(directory: Path) -> dict[str, Any]:
         _require(value["schema"] == f"ariadna-precision-campaign-{name}-v1", name+" schema")
     _require(result["input_sha256"] == _pin(directory/"input.json") and
              result["plan_sha256"] == _pin(directory/"plan.json"), "input/plan hashes")
-    if data["request"].get("method") == _COAST_METHOD:
+    if data["request"].get("method") in (_COAST_METHOD, _CUTOFF_METHOD):
         return _audit_coast(directory, data, plan, result)
     _anchors(data)
     _require(_same(data["request"], _read(directory/"request.json")), "literal saved request")

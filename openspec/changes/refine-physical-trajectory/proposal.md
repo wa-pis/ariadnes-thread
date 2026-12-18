@@ -5,11 +5,11 @@ gap. The [common-entry result](../../../docs/adr/0411-retain-common-entry-t2-t3-
 gives 0.128 m of local T2/T3 disagreement from the same cutoff, but the
 comparison to archival T3 still mixes cutoff state, origin and run history.
 
-Qualify a controlled T3 pair: fixed origin, schedule, force model and
-recipe, with only the saved cutoff state and mass switched. The result
-will test whether the switch reproduces the archival endpoint within the
-existing numerical gates. This design does not queue a run or qualify the
-whole route. Automation PAUSED; M3/task 3.9 remain open.
+E29.43 qualified a controlled T3 pair on artificial inputs: fixed origin,
+schedule, force model and recipe, with only the cutoff state and mass
+switched. [The qualification](../../../docs/adr/experiments/0412-cutoff-state-coast-qualification.json) records the frozen checks. E29.44 has
+not run; the cutoff contribution to the archival gap remains unmeasured.
+Automation PAUSED; M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit
 
