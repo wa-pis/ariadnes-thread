@@ -3159,5 +3159,7 @@ of 20 µm, and chronological bracket rule SHALL remain unchanged.
 **E29.52 restricted verification.** The
 [receipt](../../../../../docs/adr/experiments/0418-directional-screen-qualification.json) binds the cold
 artificial producer and independent audit, frozen portable coverage and
-retained static admission. The scientific live prerequisite remains
-open. The admitted ADR0417 evidence was not refined.
+retained static admission. The
+[full qualification](../../../../../docs/adr/experiments/0418-directional-screen-full-qualification.json)
+binds the subsequent 508 full live passes to the same implementation.
+The admitted ADR0417 evidence was not refined.

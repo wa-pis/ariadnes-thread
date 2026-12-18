@@ -12,8 +12,9 @@ independent audit confirmed the unresolved localization; only the
 native endpoint bracket stands. No SPICE or integration in E29.50.
 [ADR0418](../../../docs/adr/0418-design-directional-screen-for-saved-departure-gap.md) designs a saved-only refinement of the 87
 threshold overlaps while retaining the empirical allowance and the same
-anchor rule. Artificial refinement and independent audit verified ([restricted qualification](../../../docs/adr/experiments/0418-directional-screen-qualification.json));
-the full-live gate remains open and no retained refinement has run.
+anchor rule. Artificial refinement, its independent audit and the full
+live suite passed ([full qualification](../../../docs/adr/experiments/0418-directional-screen-full-qualification.json)).
+No retained refinement has run.
 Automation PAUSED; M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit

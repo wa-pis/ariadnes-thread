@@ -158,12 +158,16 @@ bracket retained. Source/input hashes unchanged. No SPICE, integration or
 retry. Facts, links, diff and strict OpenSpec passed; pytest not repeated.
 
 - [x] E29.51: inspect the 87 saved overlap receipts and design the bounded directional-box screen in [ADR0418](../../../docs/adr/0418-design-directional-screen-for-saved-departure-gap.md). Verify the archived facts, pins, unchanged scientific gates, links, diff and strict OpenSpec. No new arithmetic evaluation, code, SPICE or integration.
-- [ ] E29.52: implement and independently audit the directional screen on artificial data; verify the exact extrema and rounding, unchanged empirical radius and other rows, failure modes, and original chronological rule. Qualify the cold paths with targeted, required frozen portable/live tests, Ruff and strict OpenSpec; live remains separately authorized when excluded. No retained refinement.
+- [x] E29.52: implement and independently audit the directional screen on artificial data; verify the exact extrema and rounding, unchanged empirical radius and other rows, failure modes, and original chronological rule. Qualify the cold paths with targeted, required frozen portable/live tests, Ruff and strict OpenSpec; live remains separately authorized when excluded. No retained refinement.
 **E29.52 restricted implementation:** 33 focused and 10641 portable
 passed, 42 historical skips. Full-size artificial audit verified,
 and the actual archive was only admitted ([restricted qualification](../../../docs/adr/experiments/0418-directional-screen-qualification.json)). Ruff, diff and strict
-OpenSpec passed. The full scientific live requirement is outstanding
-because SPICE/integration were excluded; no E29.53.
+OpenSpec passed. At this checkpoint the full live suite was excluded.
+
+**E29.52 full qualification:** 508 live passed with exact selected case
+coverage on a frozen checkout ([full qualification](../../../docs/adr/experiments/0418-directional-screen-full-qualification.json)),
+bound to the unchanged portable checks. SPICE and integration ran only
+in the full live suite. E29.53 remains unstarted.
 
 - [ ] E29.53: after qualification and separate authorization only, refine the 87 pinned rows once and independently audit all replacements and the full merged classification sequence. Keep the original endpoint bracket unless the unchanged rule passes. Verify immutable evidence, links, diff and strict OpenSpec before commit/push. No interpolation, SPICE, integration, retuning or retry.
 

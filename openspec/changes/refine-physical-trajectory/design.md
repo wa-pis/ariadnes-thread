@@ -16,7 +16,8 @@ proposes enclosing the separation norm directly from the saved component
 boxes for 2611–2697 s. Expand by the same empirical allowance and intersect
 with each old screen. Keep all other classifications and apply the original
 first-run rule to the entire grid. The separate cold paths passed artificial
-checks ([restricted qualification](../../../docs/adr/experiments/0418-directional-screen-qualification.json)); no retained calculation or full-live gate pass.
+checks and the full live prerequisite passed ([full qualification](../../../docs/adr/experiments/0418-directional-screen-full-qualification.json)).
+No retained calculation ran.
 
 ## Retained numerical comparison — ADR0400
 

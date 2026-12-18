@@ -1,0 +1,69 @@
+{
+  "artificial_only": true,
+  "command": [
+    "make",
+    "test-live",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda"
+  ],
+  "e29_53_authorized": false,
+  "evidence": {
+    "bytes": 256847,
+    "members": 13,
+    "path": "0418-directional-screen-full-qualification-evidence.zip",
+    "sha256": "e0052a73b80a7d7681f20902df804c734f8a807443b0d03fc497adbf5720006a"
+  },
+  "experiment": "E29.52",
+  "focused_passed": 33,
+  "live_checks": {
+    "checkout_files": 2363,
+    "checkout_frozen": true,
+    "e29_53_attempts": 0,
+    "elapsed_s": 614.1296781250276,
+    "exit_code": 0,
+    "first_error": null,
+    "live_cases_match_collection": true,
+    "live_cases_observed": 508,
+    "live_cases_selected": 508,
+    "live_junit_sha256": "e1ee2621de5e79ac4082d858d38447041a447de70dee72ad4148731e92561bbf",
+    "live_log_sha256": "d120e8f5a2f373ccd76acde5fe18f99910c6ca41aba7d3da2ed1e47f80ee1326",
+    "live_passed": 508,
+    "live_skipped": 0,
+    "pytest_exit_code": 0,
+    "required_live_passed": true,
+    "retained_audit_attempts": 0,
+    "retained_refinement_attempts": 0,
+    "spice_and_integration_scope": "full make test-live only; no separate native probe or retained execution"
+  },
+  "measured_revision": "e5a3e71a030da1212182b58fa443955875094bb1",
+  "portable_checks": {
+    "checkout_frozen": true,
+    "portable_cases": 10683,
+    "portable_cases_match_collection": true,
+    "portable_passed": 10641,
+    "portable_skipped": 42
+  },
+  "portable_passed": true,
+  "remote_ci": "One-commit skip: existing CI executes a separate SPICE smoke check outside the allowed full live suite.",
+  "required_live_passed": true,
+  "restricted_qualification": {
+    "evidence_path": "0418-directional-screen-qualification-evidence.zip",
+    "evidence_sha256": "06d7c1b09fd5f155f96d5f1b69111910f2c2c3bdd8b416239b184e6b8f11514e",
+    "path": "0418-directional-screen-qualification.json",
+    "sha256": "7a523d045931954901cdb5b6c433a5d38172e149789c541fc3d48177fa46aff3"
+  },
+  "retained_executed": false,
+  "retained_input_pins": [
+    "e1f142eb990484df32c8a86da4c39f373fcdc324c9c5a8a7ce12789edee5c475",
+    "cab3e86991665745abd4b6430ba7e233af9248e7790745d5c0bcce14e74ca11f"
+  ],
+  "retained_ready": true,
+  "runtime_sha256": {
+    "__init__.py": "b990501077b95b1801c8cdad052331a1f712fed18037bb45f62ee169892d8a0f",
+    "__main__.py": "328136cdf86746651d8174043e4d461f62d0d6fc10c37b9b574e9028cd13a9f3",
+    "auditor.py": "fc45839497064a6f212bdaa5fab1089a20d86d7ca4032e15ac5fba2c0f3d16e1",
+    "evidence.py": "92d1923f4e430cd8a36cc3b8fecda29a873cef86f0c4e04afcb7792a430e95f4",
+    "producer.py": "d083c3d138d583c34546900fb80b8fc7c439e29f7b241c058d64af45b54d67f3"
+  },
+  "schema": "ariadna-powered-departure-directional-qualification-v1",
+  "status": "qualified-retained-execution-not-authorized"
+}

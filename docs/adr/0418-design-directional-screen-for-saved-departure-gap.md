@@ -2,7 +2,7 @@
 
 Date: 2026-12-18 (Europe/Samara)
 Decision status: accepted — design for a separate saved-only diagnostic
-Implementation: E29.52 implemented and portable/artificial checks passed; full-live gate pending, E29.53 unstarted
+Implementation: E29.52 fully qualified; E29.53 unstarted and requires separate authorization
 Scope / milestone: M3, E29; 87 saved interior epochs after lunar ignition
 Base revision: `003bb85af496ecd0b677020dcd351a3d18c0ac4b`, clean
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [directional-screen requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-refine-the-saved-departure-gap-with-directional-position-bounds)
@@ -185,3 +185,21 @@ qualification plus separate E29.53 authorization. The requested push
 skips auto-CI for this commit because it would start SPICE; the workflow
 configuration is unchanged. No SPICE, integration, or E29.53 ran.
 The original endpoint bracket and automation PAUSED stay in force.
+
+## E29.52 full live qualification
+
+The [full qualification](experiments/0418-directional-screen-full-qualification.json) and
+[immutable live evidence](experiments/0418-directional-screen-full-qualification-evidence.zip) record all 508
+selected live regression tests passing without skips on frozen
+`e5a3e71`. The executed case IDs match the full
+live collection. Production code, tests, environment definition and
+build recipe match the restricted checkpoint, which is independently
+pinned and retains 33 focused passes and 10641 portable passes with
+42 historical skips. No portable or directional comparison was rerun.
+
+SPICE and integration were confined to the authorized full
+`make test-live` run. CI was skipped for this evidence commit because
+its separate SPICE smoke check is outside that authorization. The
+E29.52 qualification gate is satisfied; separate E29.53 authorization
+is still required. No retained refinement or audit ran, and the original
+endpoint bracket and paused automation remain in force.
