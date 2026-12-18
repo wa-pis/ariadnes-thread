@@ -18,7 +18,12 @@ authorization; automation PAUSED, M3/task 3.9 open.
 
 E29.43 qualified the actual launch path and independent audit in cold and
 native artificial tests. The [qualification](../../../docs/adr/experiments/0412-cutoff-state-coast-qualification.json) binds the measured runtime and the
-offline archived input checks. The retained experiment is still unstarted.
+offline archived input checks. [ADR0413](../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md)
+records E29.44's single bitwise replay A, single switched cutoff B and both
+saved-only audits. Native start/terminal equality and archived label agreement
+made both comparisons eligible: P exceeded the position/velocity gates;
+J passed all three gates (0.0645835399 m / 0.00000294035628 m/s / 0 kg).
+This does not revise the model, recipe, scientific gates or target status.
 
 ## Retained numerical comparison — ADR0400
 

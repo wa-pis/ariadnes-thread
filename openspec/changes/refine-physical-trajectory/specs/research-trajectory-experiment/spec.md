@@ -3042,3 +3042,11 @@ the T3 coast recipe, origin, environment and schedule fixed.
 successful frozen portable/live checks, offline admission of the saved
 inputs and artificial tests for both roles and their independent audit.
 No retained E29.44 coast or new numerical verdict is implied.
+
+**E29.44 retained outcome.** [ADR0413](../../../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md)
+records exact A replay before one B and exact fresh native start/end equality.
+P exceeds the unchanged position and velocity gates (20.681552020 m /
+0.000981917095233 m/s). Projected archival epoch labels match and J passes
+all three gates (0.0645835399 m / 0.00000294035628 m/s / 0 kg). Both saved-only
+audits agree; these measurements do not revise the requirement or establish
+physical accuracy, target closure or mission safety.

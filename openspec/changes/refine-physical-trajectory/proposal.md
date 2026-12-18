@@ -1,14 +1,13 @@
-## Current — isolate the saved departure-cutoff state
+## Current — measured departure-cutoff sensitivity
 
-[ADR0412](../../../docs/adr/0412-design-fixed-origin-cutoff-state-coast.md) records the offline decomposition of the old 20.6 m arrival-ignition
-gap. The [common-entry result](../../../docs/adr/0411-retain-common-entry-t2-t3-coast-result.md)
-gives 0.128 m of local T2/T3 disagreement from the same cutoff, but the
-comparison to archival T3 still mixes cutoff state, origin and run history.
-
-E29.43 qualified a controlled T3 pair on artificial inputs: fixed origin,
-schedule, force model and recipe, with only the cutoff state and mass
-switched. [The qualification](../../../docs/adr/experiments/0412-cutoff-state-coast-qualification.json) records the frozen checks. E29.44 has
-not run; the cutoff contribution to the archival gap remains unmeasured.
+[ADR0413](../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md) completes the
+[ADR0412](../../../docs/adr/0412-design-fixed-origin-cutoff-state-coast.md)
+comparison. A replayed archived C3 exactly; B changed only the cutoff state
+and mass. The resulting 20.681552020 m shift at arrival ignition left
+0.0645835399 m to archived T3. The archival residual met the unchanged
+local gates, with exact fresh native coepochs and matching historical epoch
+labels. The pair identifies cutoff sensitivity in one configuration;
+physical accuracy and target closure remain open.
 Automation PAUSED; M3/task 3.9 remain open.
 
 # Current goal — one verified finite-burn arrival on the specified Mars orbit

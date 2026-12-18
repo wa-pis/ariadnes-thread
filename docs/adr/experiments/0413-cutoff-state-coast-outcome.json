@@ -1,0 +1,276 @@
+{
+  "archived_epoch_labels_match": true,
+  "campaign_seconds": 63.69334887500736,
+  "comparisons": {
+    "archival_residual": {
+      "mass_abs_kg": 0.0,
+      "mass_delta_kg": 0.0,
+      "passed": true,
+      "position_delta_m": [
+        -0.022430419921875,
+        -0.0523834228515625,
+        -0.0303955078125
+      ],
+      "position_norm_m": 0.06458353987431315,
+      "signed_delta_fraction": [
+        "-735/32768",
+        "-3433/65536",
+        "-249/8192",
+        "208515/274877906944",
+        "-341663/137438953472",
+        "-1511753/1099511627776",
+        "0"
+      ],
+      "velocity_delta_m_s": [
+        7.585731509607285e-07,
+        -2.485925506334752e-06,
+        -1.3749313438893296e-06
+      ],
+      "velocity_norm_m_s": 2.940356279231056e-06
+    },
+    "cutoff_response": {
+      "mass_abs_kg": 1.1459633242338896e-10,
+      "mass_delta_kg": -1.1459633242338896e-10,
+      "passed": false,
+      "position_delta_m": [
+        -3.809814453125,
+        -18.568267822265625,
+        -8.272323608398438
+      ],
+      "position_norm_m": 20.681552020307645,
+      "signed_delta_fraction": [
+        "-15605/4096",
+        "-608445/32768",
+        "-542135/65536",
+        "99565597/549755813888",
+        "-223835929/274877906944",
+        "-569478485/1099511627776",
+        "-63/549755813888"
+      ],
+      "velocity_delta_m_s": [
+        0.00018110876590071712,
+        -0.0008143103659676854,
+        -0.000517937664881174
+      ],
+      "velocity_norm_m_s": 0.000981917095233131
+    },
+    "cutoff_response_local": {
+      "mass_abs_kg": 1.1459633242338896e-10,
+      "mass_delta_kg": -1.1459633242338896e-10,
+      "passed": null,
+      "position_delta_m": [
+        -3.809814453125,
+        -18.568267822265625,
+        -8.272323608398438
+      ],
+      "position_norm_m": 20.681552020307645,
+      "signed_delta_fraction": [
+        "-15605/4096",
+        "-608445/32768",
+        "-542135/65536",
+        "99565597/549755813888",
+        "-223835929/274877906944",
+        "-569478485/1099511627776",
+        "-63/549755813888"
+      ],
+      "velocity_delta_m_s": [
+        0.00018110876590071712,
+        -0.0008143103659676854,
+        -0.000517937664881174
+      ],
+      "velocity_norm_m_s": 0.000981917095233131
+    },
+    "replay_drift": {
+      "mass_abs_kg": 0.0,
+      "mass_delta_kg": 0.0,
+      "passed": null,
+      "position_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "position_norm_m": 0.0,
+      "signed_delta_fraction": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "velocity_delta_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity_norm_m_s": 0.0
+    }
+  },
+  "continuous_safety_verified": false,
+  "counters": {
+    "attempted_arcs": 2,
+    "completed_arcs": 2,
+    "control_attempts": 0,
+    "evaluations_attempted": 2
+  },
+  "date": "2026-12-18",
+  "entries": {
+    "replay-control": {
+      "initial_epoch_tdb_s_hex": "0x1.d2d2d78a79c38p+29",
+      "initial_local_state_si_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.e306397bb1de0p+14",
+        "-0x1.615b996f877a7p+13",
+        "-0x1.3c08a8362743ap+11",
+        "0x1.df7b89aef6cfcp+9"
+      ],
+      "origin_name": "AriadnaResearchOrigin1",
+      "origin_position_m_hex": [
+        "-0x1.6029e59e13c23p+35",
+        "0x1.de6d418118d19p+36",
+        "0x1.9ead2bd920e55p+35"
+      ],
+      "scheduled_end_epoch_tdb_s_hex": "0x1.ded3028017aa6p+29"
+    },
+    "switched-cutoff": {
+      "initial_epoch_tdb_s_hex": "0x1.d2d2d78a79c38p+29",
+      "initial_local_state_si_hex": [
+        "-0x1.a800000000000p-12",
+        "-0x1.6000000000000p-13",
+        "-0x1.c000000000000p-12",
+        "-0x1.e306397bbc20bp+14",
+        "-0x1.615b996fa9970p+13",
+        "-0x1.3c08a836e3d8fp+11",
+        "0x1.df7b89aef690cp+9"
+      ],
+      "origin_name": "AriadnaResearchOrigin1",
+      "origin_position_m_hex": [
+        "-0x1.6029e59e13c23p+35",
+        "0x1.de6d418118d19p+36",
+        "0x1.9ead2bd920e55p+35"
+      ],
+      "scheduled_end_epoch_tdb_s_hex": "0x1.ded3028017aa6p+29"
+    }
+  },
+  "evidence": {
+    "bytes": 377063,
+    "members": 31,
+    "path": "0413-cutoff-state-coast-evidence.zip",
+    "sha256": "e189d97f566a4a8cfbe8cbcb0d70dc931d6479bfcaee06aed2f6b116a6d74707"
+  },
+  "experiment": "E29.44",
+  "first_error": null,
+  "frozen_checkout_files": 2321,
+  "gates_si": {
+    "mass_kg": 1e-06,
+    "position_m": 10.0,
+    "velocity_m_s": 0.0001
+  },
+  "independent_review": {
+    "checks": 55285,
+    "passed": true
+  },
+  "method": "fixed-profile-cutoff-state-coast-v1",
+  "model_adopted": false,
+  "native_time_comparison": {
+    "end": {
+      "delta_s_hex": "0x0.0p+0",
+      "equal": true
+    },
+    "start": {
+      "delta_s_hex": "0x0.0p+0",
+      "equal": true
+    }
+  },
+  "origin_mode": "arc-start-constant-inertial",
+  "owner_seconds": 65.16461508299108,
+  "parents": {
+    "baseline_outcome": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0407-fixed-origin-precision-outcome.json",
+      "sha256": "27ad69f3d8769a7df2fd2f99dc7dba3515ab55b5cad9355bd3cc28ab502fd1da"
+    },
+    "baseline_source": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0407-fixed-origin-precision-evidence.zip",
+      "sha256": "b92641831f6c3a41e946eb291786c5cf31f6ea5f2f6cfd0ba25eb9cad5cec28f"
+    },
+    "common_entry_outcome": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0411-common-entry-coast-outcome.json",
+      "sha256": "166c070086ba6739bcfc2786337752170245ee74d0de61f655c54a8173677cef"
+    },
+    "common_entry_source": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0411-common-entry-coast-evidence.zip",
+      "sha256": "84241362d4472b6bd9157ac2df1627c2eff582483acedda68fefb4918e69193a"
+    },
+    "t3_outcome": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0409-step-refinement-outcome.json",
+      "sha256": "1b538ac02c9bc814d53c6298e1650ca412f7109b90cad5b58aac911e41a33aee"
+    },
+    "t3_source": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0409-step-refinement-evidence.zip",
+      "sha256": "4c708d711c0d161a4547536a0a3b30fcdc1b996e62011695f31d59e82791c6dc"
+    }
+  },
+  "pinned_paths": 108,
+  "point_consistency_established": false,
+  "process_passed": true,
+  "qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0412-cutoff-state-coast-qualification.json",
+    "sha256": "0b3d6df8c7446c215caec2c48a6ae3fb878b80dec5c4c06f0909f18b1521e408"
+  },
+  "receipt_sha256": {
+    "cold-audit.json": "c15889533c022532473211ebee9ac1036a602bc448aba4635ef0444bf5d896eb",
+    "independent.json": "a81400c1262cda16e57272360bbb103fd1d95fa0f05a1bd1dbac9b9323773941",
+    "run/audit.json": "ad31719b8803dd0819c911353550599efaa796d7e84ccf850f541939aa74f0b4",
+    "run/completion.json": "da7c335c6f01721c390531c14cba696fb6c5e8aface2b838630e276d81afe285",
+    "run/result.json": "4fc880d1323d2a4cec1825a5887d1133979510fa447435a9917d883fa74aaa74"
+  },
+  "records": 5,
+  "replay_words_match": true,
+  "revision": "beb0486845d58bb8ae2818cacc180985bb653254",
+  "schema": "ariadna-0413-cutoff-state-coast-outcome-v1",
+  "scientific_acceptance": false,
+  "status": "completed",
+  "step_cap_activity": [
+    {
+      "ceiling_attained": true,
+      "interval_count": 9880,
+      "maximum_step_s": 2700.0,
+      "observed_maximum_interval_s": 2700.0,
+      "profile_id": "precision-fixed-origin-rkdp87-t3-v1",
+      "role": "replay-control"
+    },
+    {
+      "ceiling_attained": true,
+      "interval_count": 9858,
+      "maximum_step_s": 2700.0,
+      "observed_maximum_interval_s": 2700.0,
+      "profile_id": "precision-fixed-origin-rkdp87-t3-v1",
+      "role": "switched-cutoff"
+    }
+  ],
+  "termination": "cutoff-compared",
+  "translation": {
+    "canonical_state_si_hex": [
+      "-0x1.6029e59e13c58p+35",
+      "0x1.de6d418118d0ep+36",
+      "0x1.9ead2bd920e1dp+35",
+      "-0x1.e306397bbc20bp+14",
+      "-0x1.615b996fa9970p+13",
+      "-0x1.3c08a836e3d8fp+11",
+      "0x1.df7b89aef690cp+9"
+    ],
+    "exact_position_m_fraction": [
+      "-53/131072",
+      "-11/65536",
+      "-7/16384"
+    ],
+    "rounding_residual_m_fraction": [
+      "0",
+      "0",
+      "0"
+    ]
+  }
+}

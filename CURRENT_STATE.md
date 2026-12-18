@@ -2,21 +2,17 @@
 
 Updated: 2026-12-18 (Europe/Samara). Keep under 60 lines.
 
-## Current: fixed-origin cutoff test qualified
+## Current: fixed-origin cutoff comparison complete
 
-[ADR0412](docs/adr/0412-design-fixed-origin-cutoff-state-coast.md) implements E29.43 on the
-existing campaign and independent saved-only audit. 10556 portable passed /
-42 historical skips / 493 live passed; Ruff and strict OpenSpec
-passed. [Qualification](docs/adr/experiments/0412-cutoff-state-coast-qualification.json) binds the exact
-inputs, runtime and checks. Actual archive admission was offline;
-A/B collection and failure cases were tested only on artificial states.
+[ADR0413](docs/adr/0413-retain-fixed-origin-cutoff-state-result.md) retains the one
+E29.44 run. A matched archived C3 bit for bit before B started. At fixed T3
+recipe and origin the cutoff switch moved the arrival-ignition state by
+20.681552020 m / 0.000981917095233 m/s. Against archived T3 the residual was
+0.0645835399 m / 0.00000294035628 m/s, within all unchanged local gates.
+Both saved-only audits passed; 108 pins and 2321 checkout files unchanged.
+[Outcome](docs/adr/experiments/0413-cutoff-state-coast-outcome.json).
 
-[ADR0411](docs/adr/0411-retain-common-entry-t2-t3-coast-result.md) remains the
-latest retained result: 0.127734865835 m of same-entry T2/T3 disagreement.
-The old T2/T3 arrival-ignition gap was 20.617568826 m. E29.43 supplied no
-new retained endpoint or explanation of that gap.
-
-Next only with separate authorization: E29.44 performs a single T3 replay
-control A and, if exact, a single T3 coast B with the switched archived
-cutoff at unchanged O2. E29.44 did not run. Automation PAUSED.
-M3/task 3.9 remain open. No changed resources, physics or gates.
+The result reproduces nearly all of the archival remainder in this held
+setup. The origin of the cutoff difference, physical accuracy and Mars
+orbit closure are still open. No model or tolerance changes. M3/task 3.9
+remain open. Automation PAUSED; no repeat or automatic successor.
