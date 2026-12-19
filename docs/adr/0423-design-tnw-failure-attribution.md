@@ -2,7 +2,7 @@
 
 Date: 2026-12-19 (Europe/Samara)
 Decision status: accepted — use a saved-only operand diagnostic
-Implementation: E31.5 saved-only checker and cold audit verified offline; full live gate pending
+Implementation: E31.5 saved-only checker and cold audit qualified offline and through the full live suite
 Scope / milestone: M3, E31; TNW guidance diagnosis, no trajectory reconstruction
 Base revision: `6c5419f19a83993736f0c0793cbdd86b5b4106d6`; E31.3 measured on `65cb205`
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [TNW requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-attribute-tnw-guidance-refusal-from-same-callback-operands)
@@ -183,6 +183,24 @@ gap between the declared profile and integration origin. The final run
 qualified the corrected contract on one frozen checkout.
 38 focused tests passed. The full portable suite reported 10,734 passes and 42 skips on a frozen checkout. Ruff and strict OpenSpec passed.
 No SPICE, trajectory integration for the diagnostic, new live capture or
-E31.3 repeat. The required live qualification and retained use remain open;
-the E31.5 task is not marked complete. Guidance, science tolerances and
-M3/task 3.9 are unchanged.
+E31.3 repeat took place during offline verification. At that stage, E31.5
+remained open pending full live qualification. Guidance, scientific
+tolerances and M3/task 3.9 were unchanged.
+
+### E31.5 full live qualification
+
+The [live qualification receipt](experiments/0423-e31-5-live-qualification.json)
+binds the run to the clean E31.5 revision
+`73aaa625f0b4f7eed544d4f19bf50dc2c99e6348` and the unchanged source hashes
+from the offline receipt. The pinned `make test-live` suite passed all
+508 collected tests. The executed test identities match the full
+live collection and the checkout remained unchanged. It includes both
+direct TudatPy TNW basis checks, with absolute tolerance `1e-12` on
+direction cosines. Ruff and strict
+OpenSpec validation passed.
+
+SPICE and trajectory integration were used only within the live test suite.
+No new callback capture, retained run or E31.3 repeat occurred. The original
+E31.3 refusal remains `insufficient-evidence`; this qualification establishes
+neither its cause nor physical arrival closure. No new retained run is
+authorized, and M3/task 3.9 remains open.

@@ -1,0 +1,73 @@
+{
+  "checkout_snapshot_sha256": "4140227f0f569b2110f12fa3c1341319bcc47666d09ebc2f5ee7362b2c82bea5",
+  "e31_3_failure_attribution": "insufficient-evidence",
+  "live": {
+    "checkout_files": 2403,
+    "checkout_frozen": true,
+    "collection_sha256": "2bfc479fce477f6a741e9a103613f61985e9467c4b6057f7f08f768caa762283",
+    "command": [
+      "make",
+      "test-live",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda"
+    ],
+    "elapsed_s": 616.937,
+    "exit_code": 0,
+    "failed": [],
+    "first_error": null,
+    "historical_live_selection_matches": true,
+    "live_cases_match_collection": true,
+    "live_cases_recorded": 508,
+    "live_cases_selected": 508,
+    "live_junit_sha256": "c5b6ea561e88d4b4b257249089d0df072ebf006cf59ac702ad37e7f7813a813b",
+    "live_log_sha256": "9b569e5632549fd9dc3fe4384a9cb963f6a2c357baa44fa9d23f7d1e1c45092e",
+    "live_passed": 508,
+    "new_callback_capture": false,
+    "offline_qualification": {
+      "path": "docs/adr/experiments/0423-e31-5-qualification.json",
+      "sha256": "3e893b8635647ce54e5bbee393d2472d90725bf5fbdd66b4f999457891527e6b"
+    },
+    "pytest_exit_code": 0,
+    "pytest_selection": "-m live (unsharded, no subset)",
+    "required_live_passed": true,
+    "retained_e31_3_repeated": false,
+    "retained_inputs": {
+      "capsule": {
+        "bytes": 201900,
+        "members": 24,
+        "path": "docs/adr/experiments/0422-e31-450-kg-evidence.zip",
+        "sha256": "14a335a85baad7097e1988d0161583049bf466234c4c73bb7c6d8efe27ab3b7e"
+      },
+      "outcome": {
+        "bytes": 2504,
+        "path": "docs/adr/experiments/0422-e31-450-kg-outcome.json",
+        "sha256": "15ffa7a238537a6395da679b3791529486678078ff26a0130288c8e94d380f59"
+      }
+    },
+    "revision": "73aaa625f0b4f7eed544d4f19bf50dc2c99e6348",
+    "skipped": 0,
+    "tested_sha256": {
+      "src/space_nav/research_e31/tnw.py": "6bfeba3c797dee42e5c837a12f2eaa066e156cb00f5320af375fb74e5443e97b",
+      "src/space_nav/research_e31/tnw_archive.py": "e44bfc1abc8697b0770ea9869ff21a0fa9ce1de24e8fc2cae5d6cc181a2d4378",
+      "src/space_nav/research_e31/tnw_audit_math.py": "2ebda0fba6c609e0462e89222bf5671b967ad6c49a5c0c46e326bad7345d80f9",
+      "src/space_nav/research_e31/tnw_diagnostic.py": "5dd03e13d38795050b724b04056beceb8baa58ca55aee1c1e5fbe2413b97fe55",
+      "tests/test_research_e31_tnw.py": "72e128fec6d23199f2ee52821fc33f438e702235efefb18c255856de9f2ecb9e"
+    }
+  },
+  "new_callback_capture": false,
+  "new_retained_run_authorized": false,
+  "python": "CPython 3.12.14 (pinned space-nav Conda environment)",
+  "retained_e31_3_repeated": false,
+  "schema": "ariadna-e31-tnw-live-qualification-v1",
+  "spice_and_trajectory_integration_scope": "full-live-pytest-suite-only",
+  "stage": "E31.5",
+  "status": "qualified",
+  "tnw_native_reference_checks": {
+    "absolute_tolerance_direction_cosines": 1e-12,
+    "passed": 2,
+    "relative_tolerance": 0.0,
+    "test_node_ids": [
+      "tests/test_trajectory_guidance.py::test_tnw_basis_matches_direct_tudat_rotation[state0]",
+      "tests/test_trajectory_guidance.py::test_tnw_basis_matches_direct_tudat_rotation[state1]"
+    ]
+  }
+}

@@ -1,13 +1,13 @@
 
 ## Current — isolate the TNW guard failure on same-callback operands
 
-[ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md) separates exact geometry on getter-word differences from rounded
-relative vectors, built axes and guard evaluation. Report missing
-operands or replay disagreement explicitly. Cutoff pairs are separately identified
-controls, never substitutes for the failing callback. E31.5 is verified
-offline on artificial cases and both saved cutoff controls. Its cold
-auditor checks the report with independent arithmetic. Full live
-qualification is separate; no guidance change or retained replay.
+[ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md) separates
+exact geometry on getter-word differences from rounded relative vectors,
+built axes and guard evaluation. Report missing operands or replay
+disagreement explicitly. Cutoff pairs are separately identified controls,
+never substitutes for the failing callback. The cold auditor uses
+independent arithmetic. E31.5 completed offline and full live qualification
+without a guidance change, capture or retained replay.
 
 ### Retained 450 kg trial with the same dynamics and gates
 
