@@ -1,0 +1,208 @@
+{
+  "controls": [
+    {
+      "burn": "arrival",
+      "candidate_id": "d0001-t0035",
+      "central_body": "Mars",
+      "central_record": {
+        "bytes": 196058,
+        "path": "run/input.json",
+        "sha256": "ffb3450189c4876b5c79a1059d1d4aa96866e8101ac9bb8614515a241a1992f5"
+      },
+      "central_si_hex": [
+        "0x1.36583e37dcdbep+37",
+        "-0x1.9760d5160d797p+36",
+        "-0x1.972b85fd5d9bfp+35",
+        "0x1.dbbc7fec550a0p+13",
+        "0x1.3570ca9710857p+14",
+        "0x1.0f0ad0863a3f8p+13"
+      ],
+      "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+      "evidence_role": "archived-cutoff-control",
+      "getter_geometry": {
+        "d": "22919714168709511641898444489964409567883727291230539801466734786112027104405799874842802397444676583725488375/31828687130226345097944463881396533766429193651030253916189694521162207808802136034115584",
+        "dot_sign": 1,
+        "sine_squared": "103859800882173100475635065342880768847336508567689553/126943913672078128143543695991470896623101172389379553",
+        "verdict": "above"
+      },
+      "ideal_rays": {
+        "N": [
+          "3252957376201510622855800576914806921677/154742504910672534362390528",
+          "-46089508957981701050632956167668328794619/1237940039285380274899124224",
+          "-184853683886754839208203920159494888991615/19807040628566084398385987584"
+        ],
+        "T": [
+          "-782617323679795/549755813888",
+          "-49322443495305/68719476736",
+          "-368634247327/1073741824"
+        ],
+        "W": [
+          "-10301615804958837267301537/4503599627370496",
+          "-277750226797329283759974469/36028797018963968",
+          "57649301038194224624325145/2251799813685248"
+        ]
+      },
+      "orientation": "J2000",
+      "origin": "SSB",
+      "position_unit": "m",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "record": {
+        "bytes": 12388,
+        "path": "run/records/000000000001.json",
+        "sha256": "1fabe319fac17c3d27aaa28369f02f20c219cdcad6a983348769bf314526ef55"
+      },
+      "relative_si_hex": [
+        "-0x1.bfdf2cd898000p+23",
+        "0x1.4304af8620000p+23",
+        "0x1.ca02b75a70000p+20",
+        "-0x1.63e4a5c958198p+10",
+        "-0x1.66de35cabc480p+9",
+        "-0x1.575140e27c000p+8"
+      ],
+      "role": "seed-t2-cutoff",
+      "rounded_geometry": {
+        "d": "22919714168709511641898444489964409567883727291230539801466734786112027104405799874842802397444676583725488375/31828687130226345097944463881396533766429193651030253916189694521162207808802136034115584",
+        "dot_sign": 1,
+        "sine_squared": "103859800882173100475635065342880768847336508567689553/126943913672078128143543695991470896623101172389379553",
+        "verdict": "above"
+      },
+      "spacecraft_si_hex": [
+        "0x1.36513ebb29798p+37",
+        "-0x1.9756bcf091487p+36",
+        "-0x1.9727f1f7eee71p+35",
+        "0x1.af3feb332a06dp+13",
+        "0x1.2a39d8e8baa33p+14",
+        "0x1.0450467f265f8p+13"
+      ],
+      "status": "archive-control",
+      "time_scale": "TDB",
+      "velocity_unit": "m/s"
+    },
+    {
+      "burn": "arrival",
+      "candidate_id": "d0001-t0035",
+      "central_body": "Mars",
+      "central_record": {
+        "bytes": 196058,
+        "path": "run/input.json",
+        "sha256": "ffb3450189c4876b5c79a1059d1d4aa96866e8101ac9bb8614515a241a1992f5"
+      },
+      "central_si_hex": [
+        "0x1.36583e37dcdbep+37",
+        "-0x1.9760d5160d797p+36",
+        "-0x1.972b85fd5d9bfp+35",
+        "0x1.dbbc7fec550a0p+13",
+        "0x1.3570ca9710857p+14",
+        "0x1.0f0ad0863a3f8p+13"
+      ],
+      "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+      "evidence_role": "archived-cutoff-control",
+      "getter_geometry": {
+        "d": "91678714977862696700929193756247350781011409615642092825575818335630801505549856592905726244554621880341887359/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336",
+        "dot_sign": 1,
+        "sine_squared": "3738947052908816914861990394837846583284698236988009024/4569977144562796214142709512305407724847716813444048225",
+        "verdict": "above"
+      },
+      "ideal_rays": {
+        "N": [
+          "26023656772944336837782597765046642104805/1237940039285380274899124224",
+          "-184357894809302879126145598083379895689447/4951760157141521099596496896",
+          "-23106675427265376569112215649377499048603/2475880078570760549798248448"
+        ],
+        "T": [
+          "-195654320697135/137438953472",
+          "-197289911524737/274877906944",
+          "-188740884063587/549755813888"
+        ],
+        "W": [
+          "-20603246004179759696993021/9007199254740992",
+          "-17359371308372969959037901/2251799813685248",
+          "57649257150591342310867407/2251799813685248"
+        ]
+      },
+      "orientation": "J2000",
+      "origin": "SSB",
+      "position_unit": "m",
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "record": {
+        "bytes": 776791,
+        "path": "run/records/000000000003.json",
+        "sha256": "92ed7c2216342229fd051e6b6f95eb183807e9821e88976b7fc9417a70c20b14"
+      },
+      "relative_si_hex": [
+        "-0x1.bfdf33ae74000p+23",
+        "0x1.4304877c22000p+23",
+        "0x1.ca0225b8f8000p+20",
+        "-0x1.63e4a4915e5e0p+10",
+        "-0x1.66de46303b020p+9",
+        "-0x1.575152b2cac60p+8"
+      ],
+      "role": "seed-t3-cutoff",
+      "rounded_geometry": {
+        "d": "91678714977862696700929193756247350781011409615642092825575818335630801505549856592905726244554621880341887359/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336",
+        "dot_sign": 1,
+        "sine_squared": "3738947052908816914861990394837846583284698236988009024/4569977144562796214142709512305407724847716813444048225",
+        "verdict": "above"
+      },
+      "spacecraft_si_hex": [
+        "0x1.36513ebb0e221p+37",
+        "-0x1.9756bcf1d1986p+36",
+        "-0x1.9727f1f9122a0p+35",
+        "0x1.af3feb5a293e4p+13",
+        "0x1.2a39d8658ead6p+14",
+        "0x1.045045f0a3e95p+13"
+      ],
+      "status": "archive-control",
+      "time_scale": "TDB",
+      "velocity_unit": "m/s"
+    }
+  ],
+  "historical_failure": {
+    "burn": "arrival",
+    "callback_epoch_tdb_s_hex": "0x1.ded33c350e19dp+29",
+    "candidate_id": "d0001-t0035",
+    "central_body": "Mars",
+    "epoch_provenance": "printed-labels-only",
+    "first_error": "RuntimeError: arrival-burn from 1004167246.6612865 TDB s: native integration failed; detected event: None",
+    "guard_error": "TrajectoryRefinementError: Candidate 'd0001-t0035' failed during finite-burn-guidance: arrival burn relative to Mars at TDB epoch 1004169094.6318852: TNW basis axes must be mutually orthogonal",
+    "missing_operands": [
+      "callback-ordinal",
+      "callback-native-epoch-key",
+      "spacecraft-getter-state",
+      "mars-getter-state",
+      "relative-state",
+      "constructed-axes",
+      "failing-axis-pair-and-dot"
+    ],
+    "profile": "precision-fixed-origin-rkdp87-t2-v1",
+    "reason": "same-callback-operands-absent",
+    "record": {
+      "bytes": 10233,
+      "path": "run/records/000000000005.json",
+      "sha256": "76e3deeda507792f2b02b2743efbb0b21f79b609f573867778b52342a9bfc01a"
+    },
+    "role": "probe-t2",
+    "status": "insufficient-evidence",
+    "stderr": {
+      "bytes": 1771,
+      "path": "run.stderr.log",
+      "sha256": "7e0a66ebd1d54a0e0d70e1ce13529a1af81e744079f2de9ef07574ec96ea20db"
+    },
+    "termination_epoch_tdb_s_hex": "0x1.ded33c350e158p+29"
+  },
+  "kind": "retained-cutoff-controls",
+  "schema": "ariadna-tnw-diagnostic-v1",
+  "source": {
+    "capsule": {
+      "bytes": 201900,
+      "members": 24,
+      "path": "docs/adr/experiments/0422-e31-450-kg-evidence.zip",
+      "sha256": "14a335a85baad7097e1988d0161583049bf466234c4c73bb7c6d8efe27ab3b7e"
+    },
+    "outcome": {
+      "bytes": 2504,
+      "path": "docs/adr/experiments/0422-e31-450-kg-outcome.json",
+      "sha256": "15ffa7a238537a6395da679b3791529486678078ff26a0130288c8e94d380f59"
+    }
+  }
+}

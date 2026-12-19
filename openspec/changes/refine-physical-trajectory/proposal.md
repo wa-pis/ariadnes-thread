@@ -2,8 +2,10 @@
 ## Current — diagnose the retained TNW guidance refusal
 
 [ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md) selects a saved-only check of represented geometry and rounded
-arithmetic. The failing callback cannot be recovered from ADR0422.
-Keep the 450 kg experiment consumed and all existing gates unchanged.
+arithmetic. E31.5 passed offline checks on artificial cases and the
+two saved cutoff controls. The failing callback cannot be recovered from
+ADR0422. Keep the 450 kg experiment consumed and all existing gates unchanged;
+full live qualification is separately scoped.
 
 ### Retained 450 kg fuel hypothesis trial
 

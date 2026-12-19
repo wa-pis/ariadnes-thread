@@ -3233,7 +3233,7 @@ original F0 or 500 kg inputs, criteria or evidence.
 
 ### Requirement: Attribute TNW guidance refusal from same-callback operands
 
-The planned diagnostic SHALL distinguish geometry of represented vectors,
+The saved-only diagnostic SHALL distinguish geometry of represented vectors,
 subtraction, axis construction and guard evaluation from one authenticated
 callback without changing the existing TNW or trajectory gates.
 [ADR0423](../../../../../docs/adr/0423-design-tnw-failure-attribution.md)

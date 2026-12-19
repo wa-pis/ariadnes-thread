@@ -1,0 +1,19 @@
+{
+  "report_sha256": "22bb2ad30e6f9ba11a276cf7f83d3cae246545854ece7d7424b12ea092e30394",
+  "schema": "ariadna-tnw-audit-v1",
+  "source": {
+    "capsule": {
+      "bytes": 201900,
+      "members": 24,
+      "path": "docs/adr/experiments/0422-e31-450-kg-evidence.zip",
+      "sha256": "14a335a85baad7097e1988d0161583049bf466234c4c73bb7c6d8efe27ab3b7e"
+    },
+    "outcome": {
+      "bytes": 2504,
+      "path": "docs/adr/experiments/0422-e31-450-kg-outcome.json",
+      "sha256": "15ffa7a238537a6395da679b3791529486678078ff26a0130288c8e94d380f59"
+    }
+  },
+  "status": "verified",
+  "verified_kind": "retained-cutoff-controls"
+}

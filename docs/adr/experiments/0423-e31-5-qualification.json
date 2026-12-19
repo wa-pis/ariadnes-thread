@@ -1,0 +1,100 @@
+{
+  "base_revision": "65252f75c04cb9620b9ef46bf2d535def037a11b",
+  "controls": [
+    {
+      "cutoff_epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+      "exactly_representable_component_differences": 6,
+      "normalized_separation": 0.9045192232027688,
+      "role": "seed-t2-cutoff",
+      "same_geometry_verdict": "above"
+    },
+    {
+      "cutoff_epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+      "exactly_representable_component_differences": 6,
+      "normalized_separation": 0.9045188950765805,
+      "role": "seed-t3-cutoff",
+      "same_geometry_verdict": "above"
+    }
+  ],
+  "focused": {
+    "command": "python -m pytest -q -ra --offline -p no:cacheprovider tests/test_research_e31_tnw.py",
+    "junit_sha256": "bd02335819d7627441fd2bc959d231c183c0a16aa83846b4d4f91a6c2d75a65c",
+    "passed": 38
+  },
+  "full_live_qualifying_gate_passed": false,
+  "historical_failure": {
+    "cause_attributed": false,
+    "reason": "same-callback-operands-absent",
+    "status": "insufficient-evidence"
+  },
+  "integrated_trajectory": false,
+  "new_callback_capture": false,
+  "offline_evidence": [
+    {
+      "bytes": 8049,
+      "path": "0423-e31-5-controls.json",
+      "sha256": "22bb2ad30e6f9ba11a276cf7f83d3cae246545854ece7d7424b12ea092e30394"
+    },
+    {
+      "bytes": 628,
+      "path": "0423-e31-5-controls-audit.json",
+      "sha256": "21aebf9e01dab0cde0d143b177df61bc72fb80898631c477abf2530cdbc87de7"
+    }
+  ],
+  "portable": {
+    "all_node_ids_match": true,
+    "collected": 10776,
+    "command": "make test-unit with --offline, sharded only by collected node ID",
+    "elapsed_seconds": 814.973,
+    "frozen_checkout": true,
+    "junit_sha256": "5fcfc66402bb8517b7de931ae83169989b8d5a6821d373c56f5e8d1435bda333",
+    "logs_sha256": {
+      "portable-0": "c53c47496296ac9512d0a8959ed07c3a2796d70632590d8eb69e2735575ec9b2",
+      "portable-1": "e0b37aab5d1c6367d0798445e176ae01be8703a2fe180a5e41a2949c5cdf4ef5",
+      "portable-2": "989f359ff5cdcd780fa1f7c2bae5ecd7e52fe97938f14f62f5c9a6250c359051",
+      "portable-3": "f48e56b19f2e12c5cbcad86a89c948cf989aa908d650f29523689dfaa4603b75",
+      "portable-4": "913d3c69c444d898289e68b75e96cdb9f38fe132aa464ef7560ed485481ac4e2",
+      "portable-5": "ad328182964795678c792c312be93a32e5056af2c2bc1ed067c5c3f578774af7",
+      "portable-6": "5edd4c8096cc9645a0e70f80db70f7c3e22992e2c85ad67787b812113b67b9dd",
+      "portable-7": "5cc9ed50309d54bb18610cd6e508c59e4f86ced7d31a477b57f921bbbde3f930"
+    },
+    "passed": 10734,
+    "skipped": 42
+  },
+  "previous_portable_attempt": {
+    "attributed_to_test_failure": false,
+    "reason": "Review identified a missing E31 role/profile/fixed-origin cross-check.",
+    "status": "stopped-before-completion"
+  },
+  "python": "CPython 3.12.14 (pinned space-nav Conda environment)",
+  "retained_e31_3_repeated": false,
+  "retained_inputs": {
+    "capsule": {
+      "bytes": 201900,
+      "members": 24,
+      "path": "docs/adr/experiments/0422-e31-450-kg-evidence.zip",
+      "sha256": "14a335a85baad7097e1988d0161583049bf466234c4c73bb7c6d8efe27ab3b7e"
+    },
+    "outcome": {
+      "bytes": 2504,
+      "path": "docs/adr/experiments/0422-e31-450-kg-outcome.json",
+      "sha256": "15ffa7a238537a6395da679b3791529486678078ff26a0130288c8e94d380f59"
+    }
+  },
+  "retained_use_approved": false,
+  "schema": "ariadna-e31-tnw-offline-qualification-v1",
+  "spice_called": false,
+  "stage": "E31.5",
+  "status": "verified-offline-only",
+  "tested_sha256": {
+    "src/space_nav/research_e31/tnw.py": "6bfeba3c797dee42e5c837a12f2eaa066e156cb00f5320af375fb74e5443e97b",
+    "src/space_nav/research_e31/tnw_archive.py": "e44bfc1abc8697b0770ea9869ff21a0fa9ce1de24e8fc2cae5d6cc181a2d4378",
+    "src/space_nav/research_e31/tnw_audit_math.py": "2ebda0fba6c609e0462e89222bf5671b967ad6c49a5c0c46e326bad7345d80f9",
+    "src/space_nav/research_e31/tnw_diagnostic.py": "5dd03e13d38795050b724b04056beceb8baa58ca55aee1c1e5fbe2413b97fe55",
+    "tests/test_research_e31_tnw.py": "72e128fec6d23199f2ee52821fc33f438e702235efefb18c255856de9f2ecb9e"
+  },
+  "unchanged_sha256": {
+    "moon_to_mars.py": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+    "src/space_nav/trajectory.py": "18fa8f16c9783979395596442740bb25c8713826da2516da83dddb8f0c8b4093"
+  }
+}

@@ -2,7 +2,7 @@
 
 Date: 2026-12-19 (Europe/Samara)
 Decision status: accepted — use a saved-only operand diagnostic
-Implementation: E31.4 archive review and design; E31.5 unstarted
+Implementation: E31.5 saved-only checker and cold audit verified offline; full live gate pending
 Scope / milestone: M3, E31; TNW guidance diagnosis, no trajectory reconstruction
 Base revision: `6c5419f19a83993736f0c0793cbdd86b5b4106d6`; E31.3 measured on `65cb205`
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [TNW requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-attribute-tnw-guidance-refusal-from-same-callback-operands)
@@ -124,9 +124,65 @@ Automation remains paused.
 
 ## Evidence and verification
 
-Authenticated 23 data members against the capsule manifest and the ZIP
+E31.4 authenticated 23 data members against the capsule manifest and the ZIP
 against its outcome. Reviewed the pinned guidance guard order, record 5
 and the two archived cutoff controls with standard-library arithmetic.
 Checked facts, links, diff and strict OpenSpec. No source or test change,
 SPICE, integration, or E31.3 repeat. Pytest was not rerun and CI is
 skipped for this design commit because the workflow loads SPICE.
+
+### E31.5 offline verification
+
+Implementation base: `65252f75c04cb9620b9ef46bf2d535def037a11b`.
+The [qualification receipt](experiments/0423-e31-5-qualification.json)
+binds the tested source hashes and test results. The actual cold entry is
+`python -m space_nav.research_e31.tnw` in the pinned CPython 3.12.14 environment.
+
+```sh
+python -m space_nav.research_e31.tnw diagnose --repository . --report /tmp/tnw-controls.json
+python -m space_nav.research_e31.tnw audit --repository . --report /tmp/tnw-controls.json --receipt /tmp/tnw-audit.json
+```
+
+On an already saved callback, substitute `--capture FILE --capture-sha256 DIGEST`
+for `--repository .`. The digest must come from the trusted evidence source;
+the tool cannot authenticate who recorded a callback. The versioned JSON
+envelope binds the guidance source, getter roles, duplicated callback
+identity, common observed SSB/J2000 SI frame, distinct integration origin
+and add-back role, six signed subtraction words and the reached trace.
+Non-artificial input must use a supported E31 role and its registered
+T2/T3 profile, with the fixed integration origin for the declared burn.
+An incomplete trace can yield insufficient evidence; mismatched words or
+guard order yield no attribution. Files are created exclusively without
+overwriting evidence. The cold auditor recomputes binary64 subtraction by
+rounding the exact integer ratio, independently checks the exact geometry,
+replays the guard arithmetic and validates the whole report. It shares the
+input/archive contract, but imports neither the diagnostic arithmetic nor
+the native trajectory path.
+
+The artificial cases covered a strict exact tie at `D = 0`, signed frames,
+zero/parallel/antiparallel geometry, a subtraction-side change, both
+directions of separator disagreement, and missing, mixed and inconsistent
+evidence. Here `D` has units m⁴/s²; the squared sine and axis dots are
+dimensionless. The two artificial T/W refusals were reproduced by the
+unchanged guidance helper: on one the exact dot was over the threshold; on
+the other only the computed dot was over it. The tests also check that the
+auditor refuses a modified report in a fresh process.
+
+The [cutoff report](experiments/0423-e31-5-controls.json) and
+[independent audit receipt](experiments/0423-e31-5-controls-audit.json)
+retain the two authenticated controls. T2 and T3 both pass exact separation
+before and after subtraction; the sine values are 0.9045192232027688 and
+0.9045188950765805 respectively. All six differences in each control were
+exactly representable. These values use canonical endpoint words. Neither
+control contains callback getter reads or observed guards. The historical
+probe remains `insufficient-evidence`; the original refusal and both
+printed epoch labels are preserved without attribution.
+
+The initial portable run was stopped when review identified an admission
+gap between the declared profile and integration origin. The final run
+qualified the corrected contract on one frozen checkout.
+38 focused tests passed. The full portable suite reported 10,734 passes and 42 skips on a frozen checkout. Ruff and strict OpenSpec passed.
+No SPICE, trajectory integration for the diagnostic, new live capture or
+E31.3 repeat. The required live qualification and retained use remain open;
+the E31.5 task is not marked complete. Guidance, science tolerances and
+M3/task 3.9 are unchanged.

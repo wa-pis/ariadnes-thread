@@ -3,14 +3,15 @@
 Updated: 2026-12-19 (Europe/Samara). Keep under 60 lines.
 
 
-## Current: TNW diagnostic designed; E31.3 cause unassigned
+## Current: TNW diagnostic verified offline; E31.3 cause unassigned
 
-[ADR0422](docs/adr/0422-retain-e31-450-kg-result.md) retains the partial
-450 kg trial. The failing callback has no operands in the archive.
-[ADR0423](docs/adr/0423-design-tnw-failure-attribution.md) separates exact represented geometry,
-subtraction, axis construction and the rounded guard. Two seed-cutoff
-pairs are controls only. E31.5 is unstarted; the next step is a pure
-offline checker and independent audit. E31.3 will not be replayed.
+[ADR0423](docs/adr/0423-design-tnw-failure-attribution.md) records E31.5:
+artificial data and both saved cutoff controls passed independent offline
+checks. The [qualification receipt](docs/adr/experiments/0423-e31-5-qualification.json)
+binds the tested source and offline checks. The [ADR0422](docs/adr/0422-retain-e31-450-kg-result.md)
+failure has no same-callback operands and remains unattributed. Cutoff
+controls cannot substitute for them. Full live qualification is separately
+scoped and pending. No new capture or repeat of E31.3.
 
 [ADR0419](docs/adr/0419-retain-directional-screen-result.md) keeps the
 E29 endpoint bracket. [ADR0420](docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)
