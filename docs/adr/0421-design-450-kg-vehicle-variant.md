@@ -2,7 +2,7 @@
 
 Date: 2026-12-18 (Europe/Samara)
 Decision status: accepted — separate research scenario and prospective protocol only
-Implementation: E31.2 software qualified; E31.3 unstarted and requires a separate instruction
+Implementation: E31.2 software qualified; E31.3 consumed with an audited partial result in [ADR0422](0422-retain-e31-450-kg-result.md)
 Scope / milestone: M3, E31; one fuel-availability probe and at most one fit
 Base revision: `86e4899f6aea829cf69b9dbbbc41d14752630e8b`, clean dev
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e31--test-one-lower-dry-mass-scenario), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-test-one-separate-450-kg-vehicle-variant)

@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-18. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-19. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -15,7 +15,8 @@ independent agreement for an ideal coast does not validate finite burns.
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics
 and scientific gates. First resolve a same-command T2/T3 fuel response;
 only then consider one exploratory fit. [E31.2 qualification](../docs/adr/experiments/0421-e31-450-kg-qualification.json) passed.
-The separately authorized E31.3 retained trial is unstarted.
+[ADR0422](../docs/adr/0422-retain-e31-450-kg-result.md) retains the E31.3 partial run. The T2 probe
+failed during arrival guidance; response and fit were not reached.
 
 [ADR0419](../docs/adr/0419-retain-directional-screen-result.md) retains the
 E29 endpoint bracket (88 s gap, 4 s rule). [ADR0420](../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)
@@ -29,7 +30,7 @@ with their criteria intact. M3/task 3.9 open; automation PAUSED.
 | --- | --- | --- |
 | E29 | Selected goal: one qualified seven-variable local trial and honest result. | ADR0409 retains noncontraction; ADR0411 retains local common-entry agreement; ADR0414 designs the powered departure check. No automatic execution, new profile, fitting or physical/gate change. |
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
-| E31 | Selected design: one distinct 450 kg scenario, one fixed fuel probe and at most one fit. | E31.2 passed. Explicit E31.3 authority precedes retained use. No automatic mass continuation or global inference. |
+| E31 | Selected design: one distinct 450 kg scenario, one fixed fuel probe and at most one fit. | E31.3 consumed once; audit verified only the partial record. No automatic mass continuation or global inference. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |
 | E33 | If the candidate remains unsuitable: screen other existing M2 candidates using declared geometry metrics. | New candidate/epochs/coepoch states/provenance require choice; no blind full-model global search. |
 | E34 | If measured conditioning or comparative qualification supports it: multiple shooting. | Same physical controls plus continuity-constrained nodes; separate bounded design/qualification, unreset replay. |

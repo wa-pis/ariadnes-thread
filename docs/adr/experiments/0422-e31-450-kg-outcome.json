@@ -1,0 +1,79 @@
+{
+  "audit": {
+    "checked_records": 7,
+    "checked_rows": 2,
+    "complete_process": false,
+    "confirmed_closure": false,
+    "first_error": "RuntimeError: arrival-burn from 1004167246.6612865 TDB s: native integration failed; detected event: None",
+    "passed": true,
+    "schema": "ariadna-e31-audit-v1"
+  },
+  "audit_exit": 0,
+  "base_revision": "65cb20579510d120157054d0cdf854319357aa5b",
+  "confirmation": null,
+  "confirmed_closure": null,
+  "counters": {
+    "attempted_arcs": 9,
+    "callbacks": 0,
+    "completed_arcs": 8,
+    "control_attempts": 3,
+    "jacobians": 0,
+    "native_evaluations": 3,
+    "objective_requests": 0,
+    "solver_calls": 0
+  },
+  "elapsed_s": 352.0552195420023,
+  "evidence": {
+    "bytes": 201900,
+    "members": 24,
+    "path": "0422-e31-450-kg-evidence.zip",
+    "sha256": "14a335a85baad7097e1988d0161583049bf466234c4c73bb7c6d8efe27ab3b7e"
+  },
+  "evidence_validation_errors": [],
+  "final_resources_verified": true,
+  "first_error": "RuntimeError: arrival-burn from 1004167246.6612865 TDB s: native integration failed; detected event: None",
+  "independent_audit_passed": true,
+  "independent_audit_report_passed": true,
+  "journal": {
+    "completed_prefit_roles": [
+      "seed-t2",
+      "seed-t3"
+    ],
+    "kind_counts": {
+      "e31-failure": 1,
+      "native-attempt": 3,
+      "native-completed": 2,
+      "native-failed": 1
+    },
+    "last_record_sha256": "54bce8f4f79fb635f4ac80ad686c0e97c049aa012410f37c7f83a8a8a9b4bf2c",
+    "records": 7
+  },
+  "optimizer_record": null,
+  "owner": {
+    "checkout_frozen": true,
+    "elapsed_s": 352.43991129199276,
+    "finished_utc": "2026-12-19T08:26:59.112259+00:00",
+    "max_rss_bytes": 1145044992,
+    "native_launches": 1,
+    "process_id": 51704,
+    "run_code": 2,
+    "schema": "ariadna-e31-owner-exit-v1",
+    "stderr_sha256": "7e0a66ebd1d54a0e0d70e1ce13529a1af81e744079f2de9ef07574ec96ea20db",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "system_cpu_s": 4.430364,
+    "user_cpu_s": 345.684096
+  },
+  "process_completed": false,
+  "qualification_sha256": "c7f86eb16311066b0320412d0aa032c1af1b7c888ea9d2d20f23de121be0f0cb",
+  "resource_error": null,
+  "response_record": null,
+  "response_resolved": null,
+  "retained_invocations": 1,
+  "run_exit": 2,
+  "scenario": "e31-dry450-fixed-geometry-v1",
+  "schema": "ariadna-e31-retained-outcome-v1",
+  "selected_record": null,
+  "stage": "E31.3",
+  "status": "partial-failed",
+  "termination": "failed"
+}

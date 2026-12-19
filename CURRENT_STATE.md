@@ -1,18 +1,16 @@
 # Current State
 
-Updated: 2026-12-18 (Europe/Samara). Keep under 60 lines.
+Updated: 2026-12-19 (Europe/Samara). Keep under 60 lines.
 
 
-## Current: 450 kg E31 software qualified
+## Current: E31.3 retained once; probe arrival guidance refused
 
-[ADR0421](docs/adr/0421-design-450-kg-vehicle-variant.md) defines one
-separate 450 kg dry-mass scenario at 2,000 kg initial mass. The
-[E31.2 receipt](docs/adr/experiments/0421-e31-450-kg-qualification.json) binds sources,
-runtime, saved static admission and 32 focused / 10696 portable /
-508 live passes (42 historical skips). Ruff and strict
-OpenSpec passed. SPICE and integration ran only in live regressions.
-E31.3 awaits separate execution instruction. The qualification contains
-no evidence of target closure under the new mass.
+[ADR0422](docs/adr/0422-retain-e31-450-kg-result.md) preserves the 450 kg real-ephemeris
+trial. Both seed observations completed. On the T2 probe, Mars-relative
+TNW axes failed the orthogonality guard during the arrival burn.
+Independent saved-only audit passed for the partial record (7 records,
+2 completed observations). No T3 probe, response verdict or optimizer.
+E31.3 is consumed and incomplete; no replay is queued.
 
 [ADR0419](docs/adr/0419-retain-directional-screen-result.md) keeps the
 E29 endpoint bracket. [ADR0420](docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)

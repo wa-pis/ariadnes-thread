@@ -11,7 +11,8 @@ separately. A T2 closure requires exact T2 replay and a same-phase T3
 confirmation on the unchanged all-four and terminal gates. Reuse the
 maintained native boundary and independent saved-only audit; no second
 dynamics path, retries or new mass grid. E31.2 qualifies the cold entry
-and independent audit; no E31 propagation or fit has run.
+and independent audit. [ADR0422](../../../docs/adr/0422-retain-e31-450-kg-result.md) retains the partial attempt;
+the response and fit gates remain unchanged.
 
 The 500 kg saved comparison remains governed by
 [ADR0419](../../../docs/adr/0419-retain-directional-screen-result.md) and
