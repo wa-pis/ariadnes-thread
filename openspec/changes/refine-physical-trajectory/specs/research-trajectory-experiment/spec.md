@@ -3257,3 +3257,33 @@ remains consumed; this requirement grants no live capture or repeat.
 - **WHEN** the pinned operation order reproduces the captured orthogonality refusal on vectors with `D > 0`
 - **THEN** compare an independent algebraic right-handed TNW reference and the captured axis words, and report the first failing pair. Exact dot magnitude above the unchanged tolerance attributes failure to constructed axes; exact magnitude at/below tolerance with computed magnitude above attributes it to guard evaluation. Report joint effects separately and refuse causal attribution on replay mismatch. No new or lowered guard SHALL be used.
 - **AND** a separate cold auditor SHALL verify observations, comparisons, thresholds and classifications without importing the producer, SPICE or dynamics. Neither path SHALL generate substitute states, axes or thrust commands for propagation.
+
+### Requirement: Screen TNW arithmetic stability on artificial operands
+
+The project SHALL evaluate one research-only TNW construction on a
+preregistered set of artificial binary64 states, separately from the saved
+callback diagnostic. [ADR0424](../../../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md)
+defines the fixtures, operation order, and pass criteria. This screen SHALL NOT
+change a production predicate, tolerance, or fallback.
+
+#### Scenario: Preserve the geometry and baseline gates
+
+- **WHEN** a frozen artificial case is replayed with the pinned baseline
+- **THEN** the record SHALL preserve its signed subtraction words, reached guards, and first verdict. The shadow SHALL receive those same rounded relative vectors only for a preregistered construction case and only if the baseline input norms are finite and nonzero, its rounded separator strictly passes, and the exact `D` on both the unrounded getter differences and the rounded relative words is strictly positive.
+- **AND** the frozen signed frame, cyclic permutation and positive exact scales, zero/radial controls, subtraction flip, both separator disagreements, and exact scalar tie controls SHALL be reported without changing their declared roles. An exact or rounded separation tie or geometry refusal SHALL yield no shadow frame.
+
+#### Scenario: Change only the normal construction
+
+- **WHEN** a preregistered construction case passes all shadow admission checks
+- **THEN** the shadow SHALL replace only the construction of `W`: form exact `C = r × v`, divide by `max(|C_i|)`, round each ratio once to binary64, and normalize. It SHALL preserve the baseline `T` words, recompute `N` in the same operation order, and apply the unchanged unit, orthogonality, and handedness guards.
+
+#### Scenario: Inspect only the offending dot
+
+- **WHEN** the frozen guard-rounding witness reaches its failing dot predicate
+- **THEN** the diagnostic SHALL compare that dot on the unchanged baseline axes in exact arithmetic against the same binary64 threshold, including its non-rejecting equality rule. A different exact verdict SHALL NOT change baseline acceptance, authorize a fallback, or establish that a later guard would pass.
+
+#### Scenario: Verify a limited stability result
+
+- **WHEN** an independent cold audit checks the frozen artificial cases and report without importing the shadow producer or native dynamics
+- **THEN** it SHALL verify source identity, gate decisions, reached predicates, signed reference axis agreement, exact axis residuals, and the declared outcomes. Support for the construction hypothesis requires the pinned construction witness to pass all unchanged guards and independent checks, with no regression on eligible positive controls and no shadow on excluded rows. A failed check SHALL be retained as a negative or unresolved result rather than counted as support.
+- **AND** a verified artificial result SHALL NOT establish the cause of E31.3, make a physical trajectory claim, or authorize production promotion, native execution, a new capture, or a retained run.

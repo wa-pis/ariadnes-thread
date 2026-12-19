@@ -3,15 +3,17 @@
 Updated: 2026-12-19 (Europe/Samara). Keep under 60 lines.
 
 
-## Current: E31.5 qualified; E31.3 cause unassigned
+## Current: TNW stability screen designed; E31.3 cause unassigned
 
-[ADR0423](docs/adr/0423-design-tnw-failure-attribution.md) and its
-[live qualification receipt](docs/adr/experiments/0423-e31-5-live-qualification.json)
-record the full live suite passing on the same sources as the earlier
-offline qualification. The [ADR0422](docs/adr/0422-retain-e31-450-kg-result.md)
-failure remains unattributed because its same-callback operands are missing.
-The two saved cutoff controls cannot supply them. No new capture or repeat
-of E31.3; no new retained run is authorized.
+[ADR0424](docs/adr/0424-design-synthetic-tnw-stability-screen.md) designs
+a comparison of one alternative W construction and a separate exact-dot
+check on frozen artificial inputs, at unchanged tolerances. The design
+is complete; E31.7 implementation and verification are pending separate
+scope. No calculation, new capture or repeat of E31.3.
+
+[ADR0423](docs/adr/0423-design-tnw-failure-attribution.md) remains fully
+qualified. The [ADR0422](docs/adr/0422-retain-e31-450-kg-result.md) failure
+has no same-callback operands and remains unattributed.
 
 [ADR0419](docs/adr/0419-retain-directional-screen-result.md) keeps the
 E29 endpoint bracket. [ADR0420](docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)

@@ -1,3 +1,4 @@
+- [0424 — Screen TNW arithmetic stability on artificial operands](0424-design-synthetic-tnw-stability-screen.md) — E31.6 design for one W construction and a separate exact-dot comparison; no calculations or guidance change.
 - [0423 — Separate TNW geometry from arithmetic at the failing callback](0423-design-tnw-failure-attribution.md) — E31.4 archived TNW refusal remains unattributed; one saved-only diagnostic is designed.
 - [0422 — Retain the single E31 450 kg vehicle attempt](0422-retain-e31-450-kg-result.md) — E31.3 stopped during T2 probe arrival guidance; partial evidence audited, no response verdict or fit.
 - [0421 — Design one 450 kg dry-mass trial on the selected Mars orbit](0421-design-450-kg-vehicle-variant.md) — E31.2 software-qualified ([receipt](experiments/0421-e31-450-kg-qualification.json)); E31.3 consumed once in [ADR0422](0422-retain-e31-450-kg-result.md).

@@ -1,12 +1,12 @@
 
-## Current — diagnose the retained TNW guidance refusal
+## Current — design an artificial TNW stability screen
 
-[ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md) selects a
-saved-only check of represented geometry and rounded arithmetic. E31.5
-passed offline checks on artificial cases and the two saved cutoff controls,
-then passed the full live suite on the same sources. The failing callback
-cannot be recovered from ADR0422. Keep the 450 kg experiment consumed and
-all existing gates unchanged.
+[ADR0424](../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md)
+selects one artificial comparison at the unchanged TNW thresholds:
+a shadow W construction and a separate exact check of the first rejected
+dot on frozen axes. [ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md)
+remains qualified. The original E31.3 callback cannot be recovered, and
+the experiment stays consumed.
 
 ### Retained 450 kg fuel hypothesis trial
 

@@ -1,13 +1,14 @@
 
-## Current — isolate the TNW guard failure on same-callback operands
+## Current — separate TNW construction sensitivity from guard evaluation
 
-[ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md) separates
-exact geometry on getter-word differences from rounded relative vectors,
-built axes and guard evaluation. Report missing operands or replay
-disagreement explicitly. Cutoff pairs are separately identified controls,
-never substitutes for the failing callback. The cold auditor uses
-independent arithmetic. E31.5 completed offline and full live qualification
-without a guidance change, capture or retained replay.
+[ADR0424](../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md)
+holds the relative words and legacy separation check fixed. Only for
+eligible artificial construction cases, form W from exact scaled
+determinants, keep the same T and N operation order, and apply the
+existing guards. On the separate guard witness, compare the first failed
+dot using the unchanged axes. An independent cold audit checks the
+frozen case roles and signed reference frames. No production change,
+capture, scientific run or historical attribution follows.
 
 ### Retained 450 kg trial with the same dynamics and gates
 
