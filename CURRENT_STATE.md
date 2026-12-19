@@ -3,14 +3,14 @@
 Updated: 2026-12-19 (Europe/Samara). Keep under 60 lines.
 
 
-## Current: E31.3 retained once; probe arrival guidance refused
+## Current: TNW diagnostic designed; E31.3 cause unassigned
 
-[ADR0422](docs/adr/0422-retain-e31-450-kg-result.md) preserves the 450 kg real-ephemeris
-trial. Both seed observations completed. On the T2 probe, Mars-relative
-TNW axes failed the orthogonality guard during the arrival burn.
-Independent saved-only audit passed for the partial record (7 records,
-2 completed observations). No T3 probe, response verdict or optimizer.
-E31.3 is consumed and incomplete; no replay is queued.
+[ADR0422](docs/adr/0422-retain-e31-450-kg-result.md) retains the partial
+450 kg trial. The failing callback has no operands in the archive.
+[ADR0423](docs/adr/0423-design-tnw-failure-attribution.md) separates exact represented geometry,
+subtraction, axis construction and the rounded guard. Two seed-cutoff
+pairs are controls only. E31.5 is unstarted; the next step is a pure
+offline checker and independent audit. E31.3 will not be replayed.
 
 [ADR0419](docs/adr/0419-retain-directional-screen-result.md) keeps the
 E29 endpoint bracket. [ADR0420](docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)

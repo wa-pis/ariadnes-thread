@@ -1,5 +1,13 @@
 
-## Current — one lower dry mass, same dynamics and gates
+## Current — isolate the TNW guard failure on same-callback operands
+
+[ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md) separates exact geometry on getter-word differences from rounded
+relative vectors, built axes and guard evaluation. Report missing
+operands or replay disagreement explicitly. Cutoff pairs are separately identified
+controls, never substitutes for the failing callback. Qualify offline
+first; no guidance change or retained replay.
+
+### Retained 450 kg trial with the same dynamics and gates
 
 [ADR0421](../../../docs/adr/0421-design-450-kg-vehicle-variant.md)
 defines a separately pinned 450 kg scenario, a bitwise round trip of

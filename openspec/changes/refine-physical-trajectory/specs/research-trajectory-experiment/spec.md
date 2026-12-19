@@ -3230,3 +3230,30 @@ original F0 or 500 kg inputs, criteria or evidence.
 - **WHEN** the E31 design is recorded
 - **THEN** no retained run, native optimizer, SPICE or integration SHALL occur and automation SHALL remain paused; E29.55/E29.56 SHALL keep their independent gates.
 - **AND** only published cold artificial and independent audit qualification, saved static admission and the existing required frozen test gates plus explicit retained execution instruction SHALL permit an E31 run. Earlier E29 authority SHALL NOT transfer.
+
+### Requirement: Attribute TNW guidance refusal from same-callback operands
+
+The planned diagnostic SHALL distinguish geometry of represented vectors,
+subtraction, axis construction and guard evaluation from one authenticated
+callback without changing the existing TNW or trajectory gates.
+[ADR0423](../../../../../docs/adr/0423-design-tnw-failure-attribution.md)
+defines the operand and attribution contract. The archived E31.3 trial
+remains consumed; this requirement grants no live capture or repeat.
+
+#### Scenario: Do not substitute archived endpoints for a missing callback
+
+- **WHEN** ADR0422 is admitted and the failing callback operands are absent
+- **THEN** the checker SHALL report insufficient evidence and preserve the original refusal with no geometry or rounding attribution. Its two same-cutoff seed/Mars pairs MAY be reported as separately identified controls and SHALL NOT be joined to the failing probe.
+- **AND** missing or inconsistent callback ordinal, role, profile, epoch, frame, units or required word provenance SHALL prevent attribution. A projected epoch alone is insufficient to identify a callback.
+
+#### Scenario: Compare exact separation across subtraction
+
+- **WHEN** a complete same-callback operand set or an equivalent artificial fixture is admitted
+- **THEN** verify the observed binary64 differences, including signed zero, and report exact `D = ||r × v||² - τ² ||r||² ||v||²` for the unrounded differences of the stored getter words and for the rounded relative words. A zero norm is invalid, and only `D > 0` passes with the unchanged binary64 `τ = 1e-12`.
+- **AND** report a changed separation verdict as subtraction sensitivity, and an exact threshold failure separately from the original computed guard. An unresolved bound on upstream state error SHALL NOT support a physical geometry claim.
+
+#### Scenario: Separate constructed axes from the rounded guard
+
+- **WHEN** the pinned operation order reproduces the captured orthogonality refusal on vectors with `D > 0`
+- **THEN** compare an independent algebraic right-handed TNW reference and the captured axis words, and report the first failing pair. Exact dot magnitude above the unchanged tolerance attributes failure to constructed axes; exact magnitude at/below tolerance with computed magnitude above attributes it to guard evaluation. Report joint effects separately and refuse causal attribution on replay mismatch. No new or lowered guard SHALL be used.
+- **AND** a separate cold auditor SHALL verify observations, comparisons, thresholds and classifications without importing the producer, SPICE or dynamics. Neither path SHALL generate substitute states, axes or thrust commands for propagation.

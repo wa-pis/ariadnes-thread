@@ -17,6 +17,9 @@ and scientific gates. First resolve a same-command T2/T3 fuel response;
 only then consider one exploratory fit. [E31.2 qualification](../docs/adr/experiments/0421-e31-450-kg-qualification.json) passed.
 [ADR0422](../docs/adr/0422-retain-e31-450-kg-result.md) retains the E31.3 partial run. The T2 probe
 failed during arrival guidance; response and fit were not reached.
+[ADR0423](../docs/adr/0423-design-tnw-failure-attribution.md) designs a saved-only TNW
+diagnostic; the original callback has no operands for attribution.
+Next: qualify the offline checker on artificial data and saved controls.
 
 [ADR0419](../docs/adr/0419-retain-directional-screen-result.md) retains the
 E29 endpoint bracket (88 s gap, 4 s rule). [ADR0420](../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)

@@ -1,5 +1,11 @@
 
-## Current — test the fuel hypothesis in a separate vehicle scenario
+## Current — diagnose the retained TNW guidance refusal
+
+[ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md) selects a saved-only check of represented geometry and rounded
+arithmetic. The failing callback cannot be recovered from ADR0422.
+Keep the 450 kg experiment consumed and all existing gates unchanged.
+
+### Retained 450 kg fuel hypothesis trial
 
 [ADR0421](../../../docs/adr/0421-design-450-kg-vehicle-variant.md)
 designs one 450 kg dry-mass variant of the selected Mars orbit problem at
