@@ -2,7 +2,7 @@
 
 Date: 2026-12-19 (Europe/Samara)
 Decision status: accepted — isolated artificial comparison
-Implementation: E31.6 design only; E31.7 not started
+Implementation: E31.7 implemented and verified offline; required live suite pending
 Scope / milestone: M3, E31; TNW construction sensitivity with fixed guards
 Base revision: `f8316cbaff93f4e5f0ef61f9be0b941ac53d09b3`, clean
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [stability requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-screen-tnw-arithmetic-stability-on-artificial-operands)
@@ -127,3 +127,31 @@ reference test. Reviewed local links, diff and strict OpenSpec. No code,
 calculation, runtime tests, SPICE, integration, new snapshot or repeat of
 E31.3. E31.7 implementation and artificial verification require separate
 scope; no live suite is part of this design step.
+
+### E31.7 offline verification — 2026-12-20
+
+The [research-only comparison](../../src/space_nav/research_e31/tnw_stability_compare.py)
+and [cold arithmetic auditor](../../src/space_nav/research_e31/tnw_stability_audit.py)
+verified the 11 preregistered artificial fixtures and three scalar tie
+controls. The [report](experiments/0424-e31-7-report.json) records `supported`;
+the independent [audit receipt](experiments/0424-e31-7-audit.json) verifies the
+entire report. The [qualification receipt](experiments/0424-e31-7-qualification.json)
+binds the five changed Python files and evidence to the tested checkout
+based on `6e29ccd3b64ec434959d4aa726613d6e3c41033b`.
+
+| Observation | Result at the original thresholds |
+| --- | --- |
+| Construction witness | The original T/W dot (`0x1.95e74da000000p-29`) refuses. With the same T words and scaled exact determinants for W, the dot is `-0x1.0000000000000p-55`. The unchanged validator and all independent signed-direction, norm, dot and handedness checks pass. |
+| Original guard-rounding witness | The same axes still refuse at T/W. The rounded magnitude exceeds `τ_vec`; its exact magnitude is below `τ_vec`. The diagnostic leaves the original verdict intact, produces no shadow basis and gives no verdict for later guards. |
+| Positive controls and exclusions | The original signed fixture, cyclic permutation and positive scales all pass unchanged validation and independent checks. The zero-velocity, parallel, antiparallel, subtraction and two separator-disagreement controls do not enter the shadow builder. |
+| Ties | Exact scalar `D = 0` rejects separation and both signed dot equalities stay at the inclusive limit. |
+
+All 15 focused and 10,749 portable tests passed (42 historical
+skips). The focused suite checks the unchanged production builder and
+validator on artificial operands, runs the independent audit with the
+producer and native imports blocked, and refuses edited reports. The full
+offline run checked exact collected test identities on a frozen checkout.
+Ruff, local links, diff and strict OpenSpec passed. No SPICE, trajectory
+integration, callback capture, or E31.3 repeat. Full live qualification is
+pending and production guidance remains unchanged. This recovers one
+constructed failure; the consumed E31.3 failure remains unattributed.

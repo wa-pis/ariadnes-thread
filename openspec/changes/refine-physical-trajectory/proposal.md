@@ -1,10 +1,11 @@
 
-## Current — design an artificial TNW stability screen
+## Current — verify the artificial TNW stability screen offline
 
 [ADR0424](../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md)
-selects one artificial comparison at the unchanged TNW thresholds:
-a shadow W construction and a separate exact check of the first rejected
-dot on frozen axes. [ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md)
+records one independently audited artificial comparison at the unchanged
+TNW thresholds. The shadow W construction recovers one constructed case;
+the separate exact-dot check retains the original refusal on frozen axes.
+The required live suite remains pending. [ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md)
 remains qualified. The original E31.3 callback cannot be recovered, and
 the experiment stays consumed.
 

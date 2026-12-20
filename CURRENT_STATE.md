@@ -1,15 +1,16 @@
 # Current State
 
-Updated: 2026-12-19 (Europe/Samara). Keep under 60 lines.
+Updated: 2026-12-20 (Europe/Samara). Keep under 60 lines.
 
 
-## Current: TNW stability screen designed; E31.3 cause unassigned
+## Current: TNW screen verified offline; E31.3 cause unassigned
 
-[ADR0424](docs/adr/0424-design-synthetic-tnw-stability-screen.md) designs
-a comparison of one alternative W construction and a separate exact-dot
-check on frozen artificial inputs, at unchanged tolerances. The design
-is complete; E31.7 implementation and verification are pending separate
-scope. No calculation, new capture or repeat of E31.3.
+[ADR0424](docs/adr/0424-design-synthetic-tnw-stability-screen.md#e317-offline-verification--2026-12-20)
+records the implemented and independently audited E31.7 screen. An
+alternative W recovers the artificial construction case at unchanged
+thresholds. The separate rounded-dot refusal stays refused. Focused and
+full offline tests passed; live qualification is pending. No new capture
+or repeat of E31.3.
 
 [ADR0423](docs/adr/0423-design-tnw-failure-attribution.md) remains fully
 qualified. The [ADR0422](docs/adr/0422-retain-e31-450-kg-result.md) failure

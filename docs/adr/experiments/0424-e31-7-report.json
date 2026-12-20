@@ -1,0 +1,1863 @@
+{
+  "design_revision": "6e29ccd3b64ec434959d4aa726613d6e3c41033b",
+  "manifest": {
+    "cases": [
+      {
+        "central_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "expected_findings": [
+          "axis-construction-defect"
+        ],
+        "expected_verdict": "dot_TW",
+        "id": "construction",
+        "role": "construction",
+        "spacecraft_si_hex": [
+          "-0x1.6a7585d626118p-2",
+          "0x1.49461a8d3c4f0p-4",
+          "0x1.0ed3a061e7cccp-1",
+          "-0x1.6a7585c7b4bd6p-2",
+          "0x1.49461aa9d7bb3p-4",
+          "0x1.0ed3a0695398dp-1"
+        ]
+      },
+      {
+        "central_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "expected_findings": [
+          "guard-evaluation-rounding"
+        ],
+        "expected_verdict": "dot_TW",
+        "id": "guard-rounding",
+        "role": "guard",
+        "spacecraft_si_hex": [
+          "0x1.19e54def9de30p-4",
+          "0x1.36bb5cc1105f8p-1",
+          "0x1.bf97f3cf06138p-1",
+          "0x1.19eb10bd229a7p-4",
+          "0x1.36bc06e22ecf3p-1",
+          "0x1.bf988c88f9bffp-1"
+        ]
+      },
+      {
+        "central_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "expected_findings": [],
+        "expected_verdict": "pass",
+        "id": "signed",
+        "role": "signed-control",
+        "spacecraft_si_hex": [
+          "-0x1.0000000000000p+1",
+          "-0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.8000000000000p+1",
+          "-0x0.0p+0"
+        ]
+      },
+      {
+        "central_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "expected_findings": [],
+        "expected_verdict": "pass",
+        "id": "signed-permuted",
+        "role": "signed-control",
+        "spacecraft_si_hex": [
+          "-0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p+1",
+          "0x1.8000000000000p+1",
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      },
+      {
+        "central_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "expected_findings": [],
+        "expected_verdict": "pass",
+        "id": "signed-scaled",
+        "role": "signed-control",
+        "spacecraft_si_hex": [
+          "-0x1.0000000000000p+2",
+          "-0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.8000000000000p+0",
+          "-0x0.0p+0"
+        ]
+      },
+      {
+        "central_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "expected_findings": [],
+        "expected_verdict": "invalid-velocity-norm",
+        "id": "zero-velocity",
+        "role": "excluded",
+        "spacecraft_si_hex": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      },
+      {
+        "central_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "expected_findings": [
+          "represented-geometry-inadmissible"
+        ],
+        "expected_verdict": "separation",
+        "id": "parallel",
+        "role": "excluded",
+        "spacecraft_si_hex": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+1",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      },
+      {
+        "central_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "expected_findings": [
+          "represented-geometry-inadmissible"
+        ],
+        "expected_verdict": "separation",
+        "id": "antiparallel",
+        "role": "excluded",
+        "spacecraft_si_hex": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p+1",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      },
+      {
+        "central_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p-55",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "expected_findings": [
+          "subtraction-sensitive"
+        ],
+        "expected_verdict": "separation",
+        "id": "subtraction-flip",
+        "role": "excluded",
+        "spacecraft_si_hex": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x1.19799812dea11p-40",
+          "0x0.0p+0"
+        ]
+      },
+      {
+        "central_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "expected_findings": [
+          "represented-geometry-inadmissible",
+          "separator-rounding-mismatch"
+        ],
+        "expected_verdict": "pass",
+        "id": "separator-false-pass",
+        "role": "excluded",
+        "spacecraft_si_hex": [
+          "0x1.0000000000000p+0",
+          "0x1.8000000000000p-1",
+          "0x1.0000000000000p+1",
+          "0x1.0000000002dd0p+0",
+          "0x1.8000000000000p-1",
+          "0x1.0000000000000p+1"
+        ]
+      },
+      {
+        "central_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "expected_findings": [
+          "separator-rounding-mismatch"
+        ],
+        "expected_verdict": "separation",
+        "id": "separator-false-refusal",
+        "role": "excluded",
+        "spacecraft_si_hex": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.fffffffffffffp-1",
+          "0x1.51c51ce3718e1p-41",
+          "0x1.c25c268497681p-41"
+        ]
+      }
+    ],
+    "orientation": "J2000",
+    "origin": "SSB",
+    "position_unit": "m",
+    "thresholds_hex": {
+      "direction_cosine_atol": "0x1.19799812dea11p-40",
+      "separation": "0x1.19799812dea11p-40",
+      "vector": "0x1.19799812dea11p-40"
+    },
+    "velocity_unit": "m/s"
+  },
+  "manifest_sha256": "997bbd88f5ecfa5c97a87a85c30d5528a684e52a35bf787e7ad76af1db06fd36",
+  "outcome": "supported",
+  "rows": [
+    {
+      "baseline": {
+        "axis_reference": {
+          "axis_dots": {
+            "NW": "-599529423371869/81129638414606681695789005144064",
+            "TN": "10310163496540465/162259276829213363391578010288128",
+            "TW": "958412606094427922554175/324518553658426726783156020576256"
+          },
+          "axis_norms_squared": {
+            "N": "324518553658426771643591386705829/324518553658426726783156020576256",
+            "T": "324518553658426697475034431013665/324518553658426726783156020576256",
+            "W": "1298074214633707195349284157823901/1298074214633706907132624082305024"
+          },
+          "handedness_residual_squared": "918554723520713867538673444990393149862492759489/105312291668557186697918027683670432318895095400549111254310977536",
+          "ideal_axis_dot_signs": {
+            "N": 1,
+            "T": 1,
+            "W": 1
+          },
+          "ideal_rays": {
+            "N": [
+              "4843435182648959644916011377069856090655/11692013098647223345629478661730264157247460343808",
+              "14233025157571622369069010989096867091/91343852333181432387730302044767688728495783936",
+              "2964215142427264581649989428693209670329/11692013098647223345629478661730264157247460343808"
+            ],
+            "T": [
+              "-3188223719089643/9007199254740992",
+              "5792646729399219/72057594037927936",
+              "4764433101699469/9007199254740992"
+            ],
+            "W": [
+              "-24460394004298769209245/162259276829213363391578010288128",
+              "7610785614433896586171/10141204801825835211973625643008",
+              "-34874745765395079360357/162259276829213363391578010288128"
+            ]
+          },
+          "scaled_cross_exact": [
+            "-14858708352522599320689/40564819207303340847894502572032",
+            "147943911834196957984109/81129638414606681695789005144064",
+            "-84740039634390195147517/162259276829213363391578010288128"
+          ]
+        },
+        "findings": [
+          "axis-construction-defect"
+        ],
+        "getter_geometry": {
+          "d": "1632351780316509561709551083773600337765594043867919571421648369604841227089600553390422734080368691919/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "dot_sign": 1,
+          "sine_squared": "66572470121112828250648155631336512296550380680/17837083666964793907299770148129217406413115006978323768978312721",
+          "verdict": "above"
+        },
+        "relative_si_hex": [
+          "-0x1.6a7585d626118p-2",
+          "0x1.49461a8d3c4f0p-4",
+          "0x1.0ed3a061e7cccp-1",
+          "-0x1.6a7585c7b4bd6p-2",
+          "0x1.49461aa9d7bb3p-4",
+          "0x1.0ed3a0695398dp-1"
+        ],
+        "replay": [
+          {
+            "stage": "position_norm",
+            "value": "0x1.4875809486731p-1"
+          },
+          {
+            "stage": "velocity_norm",
+            "value": "0x1.487580971b9a2p-1"
+          },
+          {
+            "stage": "position_hat",
+            "value": [
+              "-0x1.1a7fe3829872dp-1",
+              "0x1.00a295580912cp-3",
+              "0x1.a629be2a3943ap-1"
+            ]
+          },
+          {
+            "stage": "T",
+            "value": [
+              "-0x1.1a7fe3751e1ebp-1",
+              "0x1.00a2956c50596p-3",
+              "0x1.a629be3278e37p-1"
+            ]
+          },
+          {
+            "stage": "scaled_cross",
+            "value": [
+              "-0x1.92bf010000000p-32",
+              "0x1.f540e30000000p-30",
+              "-0x1.1f1c448000000p-31"
+            ]
+          },
+          {
+            "stage": "separation",
+            "value": "0x1.0984cf61584c4p-29"
+          },
+          {
+            "stage": "W",
+            "value": [
+              "-0x1.844ec8c24b0fdp-3",
+              "0x1.e3489c8ec5a3bp-1",
+              "-0x1.14d14ca435affp-2"
+            ]
+          },
+          {
+            "stage": "N",
+            "value": [
+              "0x1.9fd4518c6706fp-1",
+              "0x1.38d2b81e6f8bcp-2",
+              "0x1.fcfb148d34a97p-2"
+            ]
+          },
+          {
+            "stage": "unit_T",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_N",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_W",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "dot_TN",
+            "value": "0x1.a000000000000p-54"
+          },
+          {
+            "stage": "dot_TW",
+            "value": "0x1.95e74da000000p-29"
+          },
+          {
+            "stage": "verdict",
+            "value": "dot_TW"
+          }
+        ],
+        "rounded_geometry": {
+          "d": "1632351780316509561709551083773600337765594043867919571421648369604841227089600553390422734080368691919/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "dot_sign": 1,
+          "sine_squared": "66572470121112828250648155631336512296550380680/17837083666964793907299770148129217406413115006978323768978312721",
+          "verdict": "above"
+        }
+      },
+      "baseline_matches": true,
+      "guard_observation": null,
+      "id": "construction",
+      "passed": true,
+      "shadow": {
+        "axes_hex": {
+          "N": [
+            "0x1.9fd451881bb00p-1",
+            "0x1.38d2b849315b2p-2",
+            "0x1.fcfb1480f5dd2p-2"
+          ],
+          "T": [
+            "-0x1.1a7fe3751e1ebp-1",
+            "0x1.00a2956c50596p-3",
+            "0x1.a629be3278e37p-1"
+          ],
+          "W": [
+            "-0x1.844ec8d3e1b71p-3",
+            "0x1.e3489c84ac8c7p-1",
+            "-0x1.14d14ce48f709p-2"
+          ]
+        },
+        "exact_checks": {
+          "orthogonal": true,
+          "right_handed": true,
+          "signed_reference": true,
+          "unit": true
+        },
+        "passed": true,
+        "replay": [
+          {
+            "stage": "unit_T",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_N",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_W",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "dot_TN",
+            "value": "-0x1.8000000000000p-54"
+          },
+          {
+            "stage": "dot_TW",
+            "value": "-0x1.0000000000000p-55"
+          },
+          {
+            "stage": "dot_NW",
+            "value": "-0x1.0000000000000p-55"
+          },
+          {
+            "stage": "handedness",
+            "value": "0x1.1e3779b97f4a8p-54"
+          },
+          {
+            "stage": "verdict",
+            "value": "pass"
+          }
+        ],
+        "scaled_cross_hex": [
+          "-0x1.9b6176944f76cp-3",
+          "0x1.0000000000000p+0",
+          "-0x1.2544109c590e2p-2"
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "axis_reference": {
+          "axis_dots": {
+            "NW": "547269805936905/20282409603651670423947251286016",
+            "TN": "-2836731094976405/324518553658426726783156020576256",
+            "TW": "-1298053549660704036385/1298074214633706907132624082305024"
+          },
+          "axis_norms_squared": {
+            "N": "162259276829213365123611318952025/162259276829213363391578010288128",
+            "T": "5192296858534828102630467940942185/5192296858534827628530496329220096",
+            "W": "324518553658426733627207627793961/324518553658426726783156020576256"
+          },
+          "handedness_residual_squared": "842471510885019204615356664048922378123193/842498333348457493583344221469363458551160763204392890034487820288",
+          "ideal_axis_dot_signs": {
+            "N": 1,
+            "T": 1,
+            "W": 1
+          },
+          "ideal_rays": {
+            "N": [
+              "2096081108226039073692609660575559246364711/365375409332725729550921208179070754913983135744",
+              "7333985894108007905018053832491269346025743/5846006549323611672814739330865132078623730171904",
+              "-7731905641209686567535354967952692939552225/5846006549323611672814739330865132078623730171904"
+            ],
+            "T": [
+              "4959557848803751/72057594037927936",
+              "5466498783177971/9007199254740992",
+              "7874190246910975/9007199254740992"
+            ],
+            "W": [
+              "-4234170787013275696565873/2535301200456458802993406410752",
+              "364247538955839938230403127/81129638414606681695789005144064",
+              "-242203986547850401953328807/81129638414606681695789005144064"
+            ]
+          },
+          "scaled_cross_exact": [
+            "-59567736189960451695537105/40564819207303340847894502572032",
+            "1281089167153081541640552185/324518553658426726783156020576256",
+            "-1703703499533759111020747417/649037107316853453566312041152512"
+          ]
+        },
+        "findings": [
+          "guard-evaluation-rounding"
+        ],
+        "getter_geometry": {
+          "d": "82268291606943442536329413057462075760055395529425736829652368084936046484630633273886074257431951608865693319/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "dot_sign": 1,
+          "sine_squared": "3355160317483845972329026592340659753827748475481623584/136217711802898710178246960697579108456283758497437001213175163225",
+          "verdict": "above"
+        },
+        "relative_si_hex": [
+          "0x1.19e54def9de30p-4",
+          "0x1.36bb5cc1105f8p-1",
+          "0x1.bf97f3cf06138p-1",
+          "0x1.19eb10bd229a7p-4",
+          "0x1.36bc06e22ecf3p-1",
+          "0x1.bf988c88f9bffp-1"
+        ],
+        "replay": [
+          {
+            "stage": "position_norm",
+            "value": "0x1.1102568413ecbp+0"
+          },
+          {
+            "stage": "velocity_norm",
+            "value": "0x1.1102cb78cbd95p+0"
+          },
+          {
+            "stage": "position_hat",
+            "value": [
+              "0x1.08553b04d375cp-4",
+              "0x1.235f5e473b5a1p-1",
+              "0x1.a3b517f61e10ap-1"
+            ]
+          },
+          {
+            "stage": "T",
+            "value": [
+              "0x1.085a30b0c2e4dp-4",
+              "0x1.235f80fc353d3p-1",
+              "0x1.a3b4f35f3841cp-1"
+            ]
+          },
+          {
+            "stage": "scaled_cross",
+            "value": [
+              "-0x1.8a2fab9840000p-20",
+              "0x1.08ec4bba28000p-18",
+              "-0x1.60514ff180000p-19"
+            ]
+          },
+          {
+            "stage": "separation",
+            "value": "0x1.4d0ed25306d90p-18"
+          },
+          {
+            "stage": "W",
+            "value": [
+              "-0x1.2efc413f6a2e5p-2",
+              "0x1.97421fb4daebcp-1",
+              "-0x1.0ecdbf94b166ep-1"
+            ]
+          },
+          {
+            "stage": "N",
+            "value": [
+              "0x1.e7f4ff902a8aap-1",
+              "0x1.aad422d8bf506p-3",
+              "-0x1.c1fcb149bc60ap-3"
+            ]
+          },
+          {
+            "stage": "unit_T",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_N",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_W",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "dot_TN",
+            "value": "-0x1.0000000000000p-57"
+          },
+          {
+            "stage": "dot_TW",
+            "value": "-0x1.197b400000000p-40"
+          },
+          {
+            "stage": "verdict",
+            "value": "dot_TW"
+          }
+        ],
+        "rounded_geometry": {
+          "d": "82268291606943442536329413057462075760055395529425736829652368084936046484630633273886074257431951608865693319/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+          "dot_sign": 1,
+          "sine_squared": "3355160317483845972329026592340659753827748475481623584/136217711802898710178246960697579108456283758497437001213175163225",
+          "verdict": "above"
+        }
+      },
+      "baseline_matches": true,
+      "guard_observation": {
+        "exact_dot": "-1298053549660704036385/1298074214633706907132624082305024",
+        "exact_rejects": false,
+        "rounded_dot_hex": "-0x1.197b400000000p-40",
+        "rounded_rejects": true
+      },
+      "id": "guard-rounding",
+      "passed": true,
+      "shadow": null
+    },
+    {
+      "baseline": {
+        "axis_reference": {
+          "axis_dots": {
+            "NW": "0",
+            "TN": "0",
+            "TW": "0"
+          },
+          "axis_norms_squared": {
+            "N": "1",
+            "T": "1",
+            "W": "1"
+          },
+          "handedness_residual_squared": "0",
+          "ideal_axis_dot_signs": {
+            "N": 1,
+            "T": 1,
+            "W": 1
+          },
+          "ideal_rays": {
+            "N": [
+              "18",
+              "0",
+              "0"
+            ],
+            "T": [
+              "0",
+              "3",
+              "0"
+            ],
+            "W": [
+              "0",
+              "0",
+              "-6"
+            ]
+          },
+          "scaled_cross_exact": [
+            "0",
+            "0",
+            "-1"
+          ]
+        },
+        "findings": [],
+        "getter_geometry": {
+          "d": "220679357884687995603601751230286637753111707195838972375/6129982163463555433433388108601236734474956488734408704",
+          "dot_sign": 0,
+          "sine_squared": "1",
+          "verdict": "above"
+        },
+        "relative_si_hex": [
+          "-0x1.0000000000000p+1",
+          "-0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.8000000000000p+1",
+          "-0x0.0p+0"
+        ],
+        "replay": [
+          {
+            "stage": "position_norm",
+            "value": "0x1.0000000000000p+1"
+          },
+          {
+            "stage": "velocity_norm",
+            "value": "0x1.8000000000000p+1"
+          },
+          {
+            "stage": "position_hat",
+            "value": [
+              "-0x1.0000000000000p+0",
+              "-0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "T",
+            "value": [
+              "0x0.0p+0",
+              "0x1.0000000000000p+0",
+              "-0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "scaled_cross",
+            "value": [
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p+0"
+            ]
+          },
+          {
+            "stage": "separation",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "W",
+            "value": [
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p+0"
+            ]
+          },
+          {
+            "stage": "N",
+            "value": [
+              "0x1.0000000000000p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "unit_T",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_N",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_W",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "dot_TN",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_TW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_NW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "handedness",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "verdict",
+            "value": "pass"
+          }
+        ],
+        "rounded_geometry": {
+          "d": "220679357884687995603601751230286637753111707195838972375/6129982163463555433433388108601236734474956488734408704",
+          "dot_sign": 0,
+          "sine_squared": "1",
+          "verdict": "above"
+        }
+      },
+      "baseline_matches": true,
+      "guard_observation": null,
+      "id": "signed",
+      "passed": true,
+      "shadow": {
+        "axes_hex": {
+          "N": [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "T": [
+            "0x0.0p+0",
+            "0x1.0000000000000p+0",
+            "-0x0.0p+0"
+          ],
+          "W": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "-0x1.0000000000000p+0"
+          ]
+        },
+        "exact_checks": {
+          "orthogonal": true,
+          "right_handed": true,
+          "signed_reference": true,
+          "unit": true
+        },
+        "passed": true,
+        "replay": [
+          {
+            "stage": "unit_T",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_N",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_W",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "dot_TN",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_TW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_NW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "handedness",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "verdict",
+            "value": "pass"
+          }
+        ],
+        "scaled_cross_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p+0"
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "axis_reference": {
+          "axis_dots": {
+            "NW": "0",
+            "TN": "0",
+            "TW": "0"
+          },
+          "axis_norms_squared": {
+            "N": "1",
+            "T": "1",
+            "W": "1"
+          },
+          "handedness_residual_squared": "0",
+          "ideal_axis_dot_signs": {
+            "N": 1,
+            "T": 1,
+            "W": 1
+          },
+          "ideal_rays": {
+            "N": [
+              "0",
+              "0",
+              "18"
+            ],
+            "T": [
+              "3",
+              "0",
+              "0"
+            ],
+            "W": [
+              "0",
+              "-6",
+              "0"
+            ]
+          },
+          "scaled_cross_exact": [
+            "0",
+            "-1",
+            "0"
+          ]
+        },
+        "findings": [],
+        "getter_geometry": {
+          "d": "220679357884687995603601751230286637753111707195838972375/6129982163463555433433388108601236734474956488734408704",
+          "dot_sign": 0,
+          "sine_squared": "1",
+          "verdict": "above"
+        },
+        "relative_si_hex": [
+          "-0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p+1",
+          "0x1.8000000000000p+1",
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "replay": [
+          {
+            "stage": "position_norm",
+            "value": "0x1.0000000000000p+1"
+          },
+          {
+            "stage": "velocity_norm",
+            "value": "0x1.8000000000000p+1"
+          },
+          {
+            "stage": "position_hat",
+            "value": [
+              "-0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p+0"
+            ]
+          },
+          {
+            "stage": "T",
+            "value": [
+              "0x1.0000000000000p+0",
+              "-0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "scaled_cross",
+            "value": [
+              "0x0.0p+0",
+              "-0x1.0000000000000p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "separation",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "W",
+            "value": [
+              "0x0.0p+0",
+              "-0x1.0000000000000p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "N",
+            "value": [
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x1.0000000000000p+0"
+            ]
+          },
+          {
+            "stage": "unit_T",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_N",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_W",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "dot_TN",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_TW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_NW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "handedness",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "verdict",
+            "value": "pass"
+          }
+        ],
+        "rounded_geometry": {
+          "d": "220679357884687995603601751230286637753111707195838972375/6129982163463555433433388108601236734474956488734408704",
+          "dot_sign": 0,
+          "sine_squared": "1",
+          "verdict": "above"
+        }
+      },
+      "baseline_matches": true,
+      "guard_observation": null,
+      "id": "signed-permuted",
+      "passed": true,
+      "shadow": {
+        "axes_hex": {
+          "N": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.0000000000000p+0"
+          ],
+          "T": [
+            "0x1.0000000000000p+0",
+            "-0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "W": [
+            "0x0.0p+0",
+            "-0x1.0000000000000p+0",
+            "0x0.0p+0"
+          ]
+        },
+        "exact_checks": {
+          "orthogonal": true,
+          "right_handed": true,
+          "signed_reference": true,
+          "unit": true
+        },
+        "passed": true,
+        "replay": [
+          {
+            "stage": "unit_T",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_N",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_W",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "dot_TN",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_TW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_NW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "handedness",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "verdict",
+            "value": "pass"
+          }
+        ],
+        "scaled_cross_hex": [
+          "0x0.0p+0",
+          "-0x1.0000000000000p+0",
+          "0x0.0p+0"
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "axis_reference": {
+          "axis_dots": {
+            "NW": "0",
+            "TN": "0",
+            "TW": "0"
+          },
+          "axis_norms_squared": {
+            "N": "1",
+            "T": "1",
+            "W": "1"
+          },
+          "handedness_residual_squared": "0",
+          "ideal_axis_dot_signs": {
+            "N": 1,
+            "T": 1,
+            "W": 1
+          },
+          "ideal_rays": {
+            "N": [
+              "9",
+              "0",
+              "0"
+            ],
+            "T": [
+              "0",
+              "3/2",
+              "0"
+            ],
+            "W": [
+              "0",
+              "0",
+              "-6"
+            ]
+          },
+          "scaled_cross_exact": [
+            "0",
+            "0",
+            "-1"
+          ]
+        },
+        "findings": [],
+        "getter_geometry": {
+          "d": "220679357884687995603601751230286637753111707195838972375/6129982163463555433433388108601236734474956488734408704",
+          "dot_sign": 0,
+          "sine_squared": "1",
+          "verdict": "above"
+        },
+        "relative_si_hex": [
+          "-0x1.0000000000000p+2",
+          "-0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.8000000000000p+0",
+          "-0x0.0p+0"
+        ],
+        "replay": [
+          {
+            "stage": "position_norm",
+            "value": "0x1.0000000000000p+2"
+          },
+          {
+            "stage": "velocity_norm",
+            "value": "0x1.8000000000000p+0"
+          },
+          {
+            "stage": "position_hat",
+            "value": [
+              "-0x1.0000000000000p+0",
+              "-0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "T",
+            "value": [
+              "0x0.0p+0",
+              "0x1.0000000000000p+0",
+              "-0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "scaled_cross",
+            "value": [
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p+0"
+            ]
+          },
+          {
+            "stage": "separation",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "W",
+            "value": [
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p+0"
+            ]
+          },
+          {
+            "stage": "N",
+            "value": [
+              "0x1.0000000000000p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "unit_T",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_N",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_W",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "dot_TN",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_TW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_NW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "handedness",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "verdict",
+            "value": "pass"
+          }
+        ],
+        "rounded_geometry": {
+          "d": "220679357884687995603601751230286637753111707195838972375/6129982163463555433433388108601236734474956488734408704",
+          "dot_sign": 0,
+          "sine_squared": "1",
+          "verdict": "above"
+        }
+      },
+      "baseline_matches": true,
+      "guard_observation": null,
+      "id": "signed-scaled",
+      "passed": true,
+      "shadow": {
+        "axes_hex": {
+          "N": [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "T": [
+            "0x0.0p+0",
+            "0x1.0000000000000p+0",
+            "-0x0.0p+0"
+          ],
+          "W": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "-0x1.0000000000000p+0"
+          ]
+        },
+        "exact_checks": {
+          "orthogonal": true,
+          "right_handed": true,
+          "signed_reference": true,
+          "unit": true
+        },
+        "passed": true,
+        "replay": [
+          {
+            "stage": "unit_T",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_N",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_W",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "dot_TN",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_TW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_NW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "handedness",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "verdict",
+            "value": "pass"
+          }
+        ],
+        "scaled_cross_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p+0"
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "axis_reference": {
+          "axis_dots": null,
+          "axis_norms_squared": null,
+          "handedness_residual_squared": null,
+          "ideal_axis_dot_signs": null,
+          "ideal_rays": null,
+          "scaled_cross_exact": null
+        },
+        "findings": [],
+        "getter_geometry": {
+          "d": null,
+          "dot_sign": 0,
+          "sine_squared": null,
+          "verdict": "invalid-zero-norm"
+        },
+        "relative_si_hex": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "replay": [
+          {
+            "stage": "position_norm",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "velocity_norm",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "verdict",
+            "value": "invalid-velocity-norm"
+          }
+        ],
+        "rounded_geometry": {
+          "d": null,
+          "dot_sign": 0,
+          "sine_squared": null,
+          "verdict": "invalid-zero-norm"
+        }
+      },
+      "baseline_matches": true,
+      "guard_observation": null,
+      "id": "zero-velocity",
+      "passed": true,
+      "shadow": null
+    },
+    {
+      "baseline": {
+        "axis_reference": {
+          "axis_dots": null,
+          "axis_norms_squared": null,
+          "handedness_residual_squared": null,
+          "ideal_axis_dot_signs": null,
+          "ideal_rays": null,
+          "scaled_cross_exact": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "findings": [
+          "represented-geometry-inadmissible"
+        ],
+        "getter_geometry": {
+          "d": "-24519928653854220747377622193441/6129982163463555433433388108601236734474956488734408704",
+          "dot_sign": 1,
+          "sine_squared": "0",
+          "verdict": "at-or-below"
+        },
+        "relative_si_hex": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+1",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "replay": [
+          {
+            "stage": "position_norm",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "velocity_norm",
+            "value": "0x1.0000000000000p+1"
+          },
+          {
+            "stage": "position_hat",
+            "value": [
+              "0x1.0000000000000p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "T",
+            "value": [
+              "0x1.0000000000000p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "scaled_cross",
+            "value": [
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "separation",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "verdict",
+            "value": "separation"
+          }
+        ],
+        "rounded_geometry": {
+          "d": "-24519928653854220747377622193441/6129982163463555433433388108601236734474956488734408704",
+          "dot_sign": 1,
+          "sine_squared": "0",
+          "verdict": "at-or-below"
+        }
+      },
+      "baseline_matches": true,
+      "guard_observation": null,
+      "id": "parallel",
+      "passed": true,
+      "shadow": null
+    },
+    {
+      "baseline": {
+        "axis_reference": {
+          "axis_dots": null,
+          "axis_norms_squared": null,
+          "handedness_residual_squared": null,
+          "ideal_axis_dot_signs": null,
+          "ideal_rays": null,
+          "scaled_cross_exact": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "findings": [
+          "represented-geometry-inadmissible"
+        ],
+        "getter_geometry": {
+          "d": "-24519928653854220747377622193441/6129982163463555433433388108601236734474956488734408704",
+          "dot_sign": -1,
+          "sine_squared": "0",
+          "verdict": "at-or-below"
+        },
+        "relative_si_hex": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p+1",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "replay": [
+          {
+            "stage": "position_norm",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "velocity_norm",
+            "value": "0x1.0000000000000p+1"
+          },
+          {
+            "stage": "position_hat",
+            "value": [
+              "0x1.0000000000000p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "T",
+            "value": [
+              "-0x1.0000000000000p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "scaled_cross",
+            "value": [
+              "0x0.0p+0",
+              "-0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "separation",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "verdict",
+            "value": "separation"
+          }
+        ],
+        "rounded_geometry": {
+          "d": "-24519928653854220747377622193441/6129982163463555433433388108601236734474956488734408704",
+          "dot_sign": -1,
+          "sine_squared": "0",
+          "verdict": "at-or-below"
+        }
+      },
+      "baseline_matches": true,
+      "guard_observation": null,
+      "id": "antiparallel",
+      "passed": true,
+      "shadow": null
+    },
+    {
+      "baseline": {
+        "axis_reference": {
+          "axis_dots": null,
+          "axis_norms_squared": null,
+          "handedness_residual_squared": null,
+          "ideal_axis_dot_signs": null,
+          "ideal_rays": null,
+          "scaled_cross_exact": [
+            "0",
+            "0",
+            "4951760157141521/4951760157141521099596496896"
+          ]
+        },
+        "findings": [
+          "subtraction-sensitive"
+        ],
+        "getter_geometry": {
+          "d": "33374796835037317041594476965084422343632879195242211081373854095348159/601226901190101306339707032778070279008174732520529886901066488712245510429339761526706943586500787976175353856",
+          "dot_sign": 1,
+          "sine_squared": "24519928653854220747377622193441/24519928653854220372604109270579765828088075084067837217",
+          "verdict": "above"
+        },
+        "relative_si_hex": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x1.19799812dea11p-40",
+          "0x0.0p+0"
+        ],
+        "replay": [
+          {
+            "stage": "position_norm",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "velocity_norm",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "position_hat",
+            "value": [
+              "0x1.0000000000000p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "T",
+            "value": [
+              "0x1.0000000000000p+0",
+              "0x1.19799812dea11p-40",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "scaled_cross",
+            "value": [
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x1.19799812dea11p-40"
+            ]
+          },
+          {
+            "stage": "separation",
+            "value": "0x1.19799812dea11p-40"
+          },
+          {
+            "stage": "verdict",
+            "value": "separation"
+          }
+        ],
+        "rounded_geometry": {
+          "d": "-601226901190101257968952959149175752563418497561833192023420481/601226901190101306339707032778070279008174732520529886901066488712245510429339761526706943586500787976175353856",
+          "dot_sign": 1,
+          "sine_squared": "24519928653854220747377622193441/24519928653854221733733576954333600792120573332559828257",
+          "verdict": "at-or-below"
+        }
+      },
+      "baseline_matches": true,
+      "guard_observation": null,
+      "id": "subtraction-flip",
+      "passed": true,
+      "shadow": null
+    },
+    {
+      "baseline": {
+        "axis_reference": {
+          "axis_dots": {
+            "NW": "160242153875313/162259276829213363391578010288128",
+            "TN": "-366702935380019/20282409603651670423947251286016",
+            "TW": "4017948290561205/162259276829213363391578010288128"
+          },
+          "axis_norms_squared": {
+            "N": "1298074214633706840751326370073229/1298074214633706907132624082305024",
+            "T": "81129638414606666644731137915501/81129638414606681695789005144064",
+            "W": "324518553658426670685318218457245/324518553658426726783156020576256"
+          },
+          "handedness_residual_squared": "171818627073702231954068674152201/105312291668557186697918027683670432318895095400549111254310977536",
+          "ideal_axis_dot_signs": null,
+          "ideal_rays": null,
+          "scaled_cross_exact": [
+            "1909522422962275/162259276829213363391578010288128",
+            "75964621030356374157/81129638414606681695789005144064",
+            "-7121802566747345841/20282409603651670423947251286016"
+          ]
+        },
+        "findings": [
+          "represented-geometry-inadmissible",
+          "separator-rounding-mismatch"
+        ],
+        "getter_geometry": {
+          "d": "-19498363850749237180541679341299408547378092643482239834369/31082702275611665134711390509176302506278509424834232340028998555822468563283335970816",
+          "dot_sign": 1,
+          "sine_squared": "39222097/39222892204754713796015245862881",
+          "verdict": "at-or-below"
+        },
+        "relative_si_hex": [
+          "0x1.0000000000000p+0",
+          "0x1.8000000000000p-1",
+          "0x1.0000000000000p+1",
+          "0x1.0000000002dd0p+0",
+          "0x1.8000000000000p-1",
+          "0x1.0000000000000p+1"
+        ],
+        "replay": [
+          {
+            "stage": "position_norm",
+            "value": "0x1.2de32c6628741p+1"
+          },
+          {
+            "stage": "velocity_norm",
+            "value": "0x1.2de32c66290f8p+1"
+          },
+          {
+            "stage": "position_hat",
+            "value": [
+              "0x1.b22cd56d87d7ep-2",
+              "0x1.45a1a01225e1fp-2",
+              "0x1.b22cd56d87d7ep-1"
+            ]
+          },
+          {
+            "stage": "T",
+            "value": [
+              "0x1.b22cd56d8bd38p-2",
+              "0x1.45a1a012253a4p-2",
+              "0x1.b22cd56d86f85p-1"
+            ]
+          },
+          {
+            "stage": "scaled_cross",
+            "value": [
+              "0x0.0p+0",
+              "0x1.0790000000000p-40",
+              "-0x1.8b58000000000p-42"
+            ]
+          },
+          {
+            "stage": "separation",
+            "value": "0x1.197c20a99b920p-40"
+          },
+          {
+            "stage": "W",
+            "value": [
+              "0x0.0p+0",
+              "0x1.df6689b7e634fp-1",
+              "-0x1.678ce749eca7bp-2"
+            ]
+          },
+          {
+            "stage": "N",
+            "value": [
+              "0x1.cfb301a569663p-1",
+              "-0x1.30e5ec0a95dd5p-3",
+              "-0x1.9687e563727c7p-2"
+            ]
+          },
+          {
+            "stage": "unit_T",
+            "value": "0x1.fffffffffffffp-1"
+          },
+          {
+            "stage": "unit_N",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "unit_W",
+            "value": "0x1.fffffffffffffp-1"
+          },
+          {
+            "stage": "dot_TN",
+            "value": "-0x1.0000000000000p-57"
+          },
+          {
+            "stage": "dot_TW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "dot_NW",
+            "value": "0x0.0p+0"
+          },
+          {
+            "stage": "handedness",
+            "value": "0x1.0000000000000p-53"
+          },
+          {
+            "stage": "verdict",
+            "value": "pass"
+          }
+        ],
+        "rounded_geometry": {
+          "d": "-19498363850749237180541679341299408547378092643482239834369/31082702275611665134711390509176302506278509424834232340028998555822468563283335970816",
+          "dot_sign": 1,
+          "sine_squared": "39222097/39222892204754713796015245862881",
+          "verdict": "at-or-below"
+        }
+      },
+      "baseline_matches": true,
+      "guard_observation": null,
+      "id": "separator-false-pass",
+      "passed": true,
+      "shadow": null
+    },
+    {
+      "baseline": {
+        "axis_reference": {
+          "axis_dots": null,
+          "axis_norms_squared": null,
+          "handedness_residual_squared": null,
+          "ideal_axis_dot_signs": null,
+          "ideal_rays": {
+            "N": [
+              "-49039857307708435552643055817057/49039857307708443467467104868809893875799651909875269632",
+              "53521788476473486719631093196575/89202980794122492566142873090593446023921664",
+              "71362384635297979290441706015103/89202980794122492566142873090593446023921664"
+            ],
+            "T": [
+              "9007199254740991/9007199254740992",
+              "5942112188569825/9903520314283042199192993792",
+              "7922816251426433/9903520314283042199192993792"
+            ],
+            "W": [
+              "0",
+              "-7922816251426433/9903520314283042199192993792",
+              "5942112188569825/9903520314283042199192993792"
+            ]
+          },
+          "scaled_cross_exact": [
+            "0",
+            "-3961408125713217/4951760157141521099596496896",
+            "2971056094284913/4951760157141521099596496896"
+          ]
+        },
+        "findings": [
+          "separator-rounding-mismatch"
+        ],
+        "getter_geometry": {
+          "d": "121298211370730259872867827887766309829528752072378156612490568343276927/1202453802380202612679414065556140558016349465041059773802132977424491020858679523053413887173001575952350707712",
+          "dot_sign": 1,
+          "sine_squared": "49039857307708435552643055817057/49039857307708432578431412438636975219157574050935673185",
+          "verdict": "above"
+        },
+        "relative_si_hex": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.fffffffffffffp-1",
+          "0x1.51c51ce3718e1p-41",
+          "0x1.c25c268497681p-41"
+        ],
+        "replay": [
+          {
+            "stage": "position_norm",
+            "value": "0x1.0000000000000p+0"
+          },
+          {
+            "stage": "velocity_norm",
+            "value": "0x1.fffffffffffffp-1"
+          },
+          {
+            "stage": "position_hat",
+            "value": [
+              "0x1.0000000000000p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          },
+          {
+            "stage": "T",
+            "value": [
+              "0x1.0000000000000p+0",
+              "0x1.51c51ce3718e2p-41",
+              "0x1.c25c268497682p-41"
+            ]
+          },
+          {
+            "stage": "scaled_cross",
+            "value": [
+              "0x0.0p+0",
+              "-0x1.c25c268497682p-41",
+              "0x1.51c51ce3718e2p-41"
+            ]
+          },
+          {
+            "stage": "separation",
+            "value": "0x1.19799812dea11p-40"
+          },
+          {
+            "stage": "verdict",
+            "value": "separation"
+          }
+        ],
+        "rounded_geometry": {
+          "d": "121298211370730259872867827887766309829528752072378156612490568343276927/1202453802380202612679414065556140558016349465041059773802132977424491020858679523053413887173001575952350707712",
+          "dot_sign": 1,
+          "sine_squared": "49039857307708435552643055817057/49039857307708432578431412438636975219157574050935673185",
+          "verdict": "above"
+        }
+      },
+      "baseline_matches": true,
+      "guard_observation": null,
+      "id": "separator-false-refusal",
+      "passed": true,
+      "shadow": null
+    }
+  ],
+  "schema": "ariadna-tnw-stability-v1",
+  "ties": {
+    "exact_separation_verdict": "at-or-below",
+    "negative_dot_rejects": false,
+    "positive_dot_rejects": false
+  }
+}

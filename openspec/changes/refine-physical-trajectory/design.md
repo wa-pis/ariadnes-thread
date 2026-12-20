@@ -7,7 +7,10 @@ eligible artificial construction cases, form W from exact scaled
 determinants, keep the same T and N operation order, and apply the
 existing guards. On the separate guard witness, compare the first failed
 dot using the unchanged axes. An independent cold audit checks the
-frozen case roles and signed reference frames. No production change,
+frozen case roles and signed reference frames. E31.7 implements this
+screen and verifies it offline: one recovered construction witness,
+three passing signed controls, six excluded cases and one unchanged
+guard refusal. Live qualification remains pending. No production change,
 capture, scientific run or historical attribution follows.
 
 ### Retained 450 kg trial with the same dynamics and gates

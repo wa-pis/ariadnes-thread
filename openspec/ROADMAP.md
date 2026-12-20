@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-19. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-20. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -22,9 +22,12 @@ E31.5 qualification: the saved-only TNW diagnostic and cold audit passed
 offline checks, and the same sources passed the full live suite. The original
 callback still has no operands for attribution. No new capture, retained run
 or E31.3 repeat is queued.
-[ADR0424](../docs/adr/0424-design-synthetic-tnw-stability-screen.md) designs
-one artificial comparison at the same thresholds. E31.7 is unstarted;
-the screen outcome cannot explain the archived refusal.
+[ADR0424](../docs/adr/0424-design-synthetic-tnw-stability-screen.md) records
+the implemented and independently audited E31.7 artificial comparison.
+One alternate W construction recovers the artificial T/W construction
+refusal at the same thresholds. The separate rounded-dot refusal remains
+unchanged. Full offline tests passed; live qualification is pending. The
+screen does not explain the archived refusal.
 
 [ADR0419](../docs/adr/0419-retain-directional-screen-result.md) retains the
 E29 endpoint bracket (88 s gap, 4 s rule). [ADR0420](../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)
