@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass, field as dataclass_field
+from dataclasses import InitVar, dataclass, field as dataclass_field
 from datetime import datetime
 from decimal import Context, Decimal, ROUND_CEILING, ROUND_FLOOR, localcontext
 from fractions import Fraction
@@ -12,7 +12,7 @@ import math
 from numbers import Real
 from pathlib import Path
 import time
-from typing import Any, Literal, NoReturn, cast
+from typing import Any, Literal, NoReturn, Protocol, cast
 
 from . import ephemeris
 from .ephemeris import CartesianState
@@ -287,18 +287,47 @@ class _CollisionResource:
     surfaces: tuple[_CollisionSurfaceResource, ...]
 
 
+@dataclass(slots=True)
+class _TnwBasisTrace:
+    events: list[tuple[str, float | Vector3]] = dataclass_field(default_factory=list)
+    refusal: str | None = None
+
+
+class _TnwRefusalRecorder(Protocol):
+    @property
+    def active(self) -> bool: ...
+
+    def claim(self, candidate_id: object, burn_id: str) -> bool: ...
+
+    def record_failure(
+        self,
+        *,
+        ordinal: int,
+        epoch_tdb_s: float,
+        spacecraft: Cartesian6,
+        central: Cartesian6,
+        relative: Cartesian6,
+        replay: list[tuple[str, float | Vector3]],
+        predicate: str,
+        error: ValueError,
+        separation_limit: float,
+        vector_limit: float,
+    ) -> None: ...
+
+
 @dataclass(frozen=True, slots=True)
 class _TnwBasis:
     t_hat: Vector3
     n_hat: Vector3
     w_hat: Vector3
+    _trace: InitVar[_TnwBasisTrace | None] = None
 
-    def __post_init__(self) -> None:
+    def __post_init__(self, _trace: _TnwBasisTrace | None) -> None:
         for name in ("t_hat", "n_hat", "w_hat"):
             object.__setattr__(
                 self, name, _finite_vector3_values(getattr(self, name), name),
             )
-        _validate_tnw_basis(self)
+        _validate_tnw_basis(self, trace=_trace)
 
 
 @dataclass(frozen=True, slots=True)
@@ -966,7 +995,9 @@ def _cross_product(left: Vector3, right: Vector3) -> Vector3:
     )
 
 
-def _validate_tnw_basis(basis: _TnwBasis) -> None:
+def _validate_tnw_basis(
+    basis: _TnwBasis, *, trace: _TnwBasisTrace | None = None,
+) -> None:
     if not isinstance(basis, _TnwBasis):
         raise ValueError("basis must be a _TnwBasis")
     axes = (
@@ -974,28 +1005,36 @@ def _validate_tnw_basis(basis: _TnwBasis) -> None:
         _finite_vector3_values(basis.n_hat, "TNW N axis"),
         _finite_vector3_values(basis.w_hat, "TNW W axis"),
     )
-    if any(
-        not math.isclose(
-            math.hypot(*axis),
-            1.0,
-            rel_tol=0.0,
-            abs_tol=_VECTOR_TOLERANCE,
-        )
-        for axis in axes
-    ):
-        raise ValueError("TNW basis axes must be unit vectors")
-    if any(
-        abs(_dot_product(axes[left], axes[right])) > _VECTOR_TOLERANCE
-        for left, right in ((0, 1), (0, 2), (1, 2))
-    ):
-        raise ValueError("TNW basis axes must be mutually orthogonal")
-    if math.dist(_cross_product(axes[0], axes[1]), axes[2]) > _VECTOR_TOLERANCE:
+    for stage, axis in zip(("unit_T", "unit_N", "unit_W"), axes, strict=True):
+        norm = math.hypot(*axis)
+        if trace is not None:
+            trace.events.append((stage, norm))
+        if not math.isclose(norm, 1.0, rel_tol=0.0, abs_tol=_VECTOR_TOLERANCE):
+            if trace is not None:
+                trace.refusal = stage
+            raise ValueError("TNW basis axes must be unit vectors")
+    for left, right, stage in ((0, 1, "dot_TN"), (0, 2, "dot_TW"), (1, 2, "dot_NW")):
+        dot = _dot_product(axes[left], axes[right])
+        if trace is not None:
+            trace.events.append((stage, dot))
+        if abs(dot) > _VECTOR_TOLERANCE:
+            if trace is not None:
+                trace.refusal = stage
+            raise ValueError("TNW basis axes must be mutually orthogonal")
+    distance = math.dist(_cross_product(axes[0], axes[1]), axes[2])
+    if trace is not None:
+        trace.events.append(("handedness", distance))
+    if distance > _VECTOR_TOLERANCE:
+        if trace is not None:
+            trace.refusal = "handedness"
         raise ValueError("TNW basis must satisfy T cross N equals W")
 
 
 def _build_tnw_basis(
     relative_position_m: object,
     relative_velocity_m_s: object,
+    *,
+    trace: _TnwBasisTrace | None = None,
 ) -> _TnwBasis:
     """Build a right-handed central-body-relative TNW basis."""
 
@@ -1009,9 +1048,15 @@ def _build_tnw_basis(
     )
     position_norm = math.hypot(*position)
     velocity_norm = math.hypot(*velocity)
+    if trace is not None:
+        trace.events.extend((("position_norm", position_norm), ("velocity_norm", velocity_norm)))
     if not math.isfinite(position_norm) or position_norm == 0.0:
+        if trace is not None:
+            trace.refusal = "invalid-position-norm"
         raise ValueError("relative_position_m must have finite nonzero norm")
     if not math.isfinite(velocity_norm) or velocity_norm == 0.0:
+        if trace is not None:
+            trace.refusal = "invalid-velocity-norm"
         raise ValueError("relative_velocity_m_s must have finite nonzero norm")
 
     position_hat = cast(
@@ -1021,7 +1066,14 @@ def _build_tnw_basis(
     t_hat = cast(Vector3, tuple(value / velocity_norm for value in velocity))
     radial_cross_track = _cross_product(position_hat, t_hat)
     separation = math.hypot(*radial_cross_track)
+    if trace is not None:
+        trace.events.extend((
+            ("position_hat", position_hat), ("T", t_hat),
+            ("scaled_cross", radial_cross_track), ("separation", separation),
+        ))
     if separation <= _TNW_DEGENERACY_THRESHOLD:
+        if trace is not None:
+            trace.refusal = "separation"
         raise ValueError(
             "TNW basis is degenerate: normalized cross-product norm must be "
             f"greater than {_TNW_DEGENERACY_THRESHOLD}"
@@ -1033,7 +1085,9 @@ def _build_tnw_basis(
     n_axis = _cross_product(w_hat, t_hat)
     n_norm = math.hypot(*n_axis)
     n_hat = cast(Vector3, tuple(value / n_norm for value in n_axis))
-    return _TnwBasis(t_hat=t_hat, n_hat=n_hat, w_hat=w_hat)
+    if trace is not None:
+        trace.events.extend((("W", w_hat), ("N", n_hat)))
+    return _TnwBasis(t_hat=t_hat, n_hat=n_hat, w_hat=w_hat, _trace=trace)
 
 
 def _direction_tnw_from_angles(
@@ -1090,8 +1144,10 @@ def _build_tnw_direction_callback(
     burn_id: Literal["departure", "arrival"],
     azimuth_rad: object,
     elevation_rad: object,
+    *,
+    refusal_recorder: _TnwRefusalRecorder | None = None,
 ) -> Callable[[float], Vector3]:
-    """Return guidance that rebuilds the selected relative TNW frame per call."""
+    """Return guidance with an optional private first-builder-refusal recorder."""
 
     if not isinstance(burn_id, str) or burn_id not in _BURN_CENTRAL_BODIES:
         cause = ValueError("burn_id must be departure or arrival")
@@ -1115,7 +1171,25 @@ def _build_tnw_direction_callback(
             exc,
         )
 
+    recorder: _TnwRefusalRecorder | None = None
+    if refusal_recorder is not None:
+        try:
+            if (
+                bodies.global_frame_origin() == "SSB"
+                and bodies.global_frame_orientation() == "J2000"
+                and refusal_recorder.claim(candidate_id, burn_id)
+            ):
+                recorder = refusal_recorder
+        except (AttributeError, OSError, RuntimeError, TypeError, ValueError):
+            # Missing or unverified frame metadata disarms observation only.
+            pass
+    next_ordinal = 0
+
     def direction_callback(epoch_tdb_s: float) -> Vector3:
+        nonlocal next_ordinal
+        ordinal = next_ordinal
+        if recorder is not None:
+            next_ordinal += 1
         context = (
             f"{burn_id} burn relative to {central_body} at TDB epoch "
             f"{epoch_tdb_s!r}"
@@ -1153,10 +1227,34 @@ def _build_tnw_direction_callback(
                     for index in range(3, 6)
                 ),
             )
-            basis = _build_tnw_basis(
-                relative_position_m,
-                relative_velocity_m_s,
-            )
+            if recorder is None or not recorder.active:
+                basis = _build_tnw_basis(relative_position_m, relative_velocity_m_s)
+            else:
+                trace = _TnwBasisTrace()
+                try:
+                    basis = _build_tnw_basis(
+                        relative_position_m, relative_velocity_m_s, trace=trace,
+                    )
+                except ValueError as exc:
+                    if trace.refusal is not None:
+                        # Only actual finite-subtraction builder failures reach here.
+                        try:
+                            recorder.record_failure(
+                                ordinal=ordinal,
+                                epoch_tdb_s=epoch_tdb_s,
+                                spacecraft=spacecraft_state,
+                                central=central_body_state,
+                                relative=(*relative_position_m, *relative_velocity_m_s),
+                                replay=trace.events,
+                                predicate=trace.refusal,
+                                error=exc,
+                                separation_limit=_TNW_DEGENERACY_THRESHOLD,
+                                vector_limit=_VECTOR_TOLERANCE,
+                            )
+                        except (OSError, TypeError, ValueError):
+                            # Observation must not replace the builder's error.
+                            pass
+                    raise
             inertial_direction = _map_tnw_direction_to_inertial(
                 basis,
                 direction_tnw,

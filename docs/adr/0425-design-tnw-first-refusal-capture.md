@@ -2,7 +2,7 @@
 
 Date: 2026-12-20 (Europe/Samara)
 Decision status: accepted — design for opt-in research capture
-Implementation: not started; E31.8 design only
+Implementation: E31.9 implemented and verified offline; required live suite pending
 Scope / milestone: M3, E31; first-refusal evidence and independent offline diagnosis
 Base revision: `c00426243e650292dac791ffc593ca8a67027b54`, clean on `dev`
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [capture requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-capture-the-first-tnw-basis-refusal)
@@ -146,3 +146,31 @@ ADR0422's documented missing operands and the existing saved-only
 admission. Checked local links, diff and strict OpenSpec. Design only:
 no source change, runtime test, SPICE, integration, new capture or E31.3
 repeat. The design commit skips CI because workflow setup loads SPICE.
+
+### E31.9 offline verification
+
+On 2026-12-20 the maintained callback was exercised with artificial SSB/J2000
+body getters. The [offline qualification receipt](experiments/0425-e31-9-offline-qualification.json)
+binds the implementation, tests, legacy evidence, both witness outcomes
+and the exact admission, sidecar and cold audit from the abrupt-exit test.
+The recorder is private, disarmed by default and has no native adapter or
+retained-run wiring. The cold entry is
+`python -m space_nav.research_e31.tnw_refusal_audit`; it requires a trusted
+admission and external digests for that admission and the sidecar. Each
+getter repeats the admission digest along with the invocation fields, so
+the audit refuses a different run's readback even at the same ordinal and
+projected epoch. The current artificial entry admits only SSB with no
+add-back; a live arc would require an independently verified arc binding.
+
+| Artificial check | Observed outcome |
+| --- | --- |
+| Armed/disarmed callback | Identical direction words on success and original exception type, message and cause on refusal. One original read per getter on each call with both inputs available. No output on success. |
+| Construction and guard rounding | Both captured their first T/W refusal. The exact dot exceeds the unchanged threshold on the construction witness and stays within it on the rounding witness. The independent audit classifies the two cases separately. |
+| Custody and failure | A committed sidecar remained readable after `os._exit(73)` in an artificial child. Failed or occupied publication did not overwrite evidence or mask the original exception. The cold audit withheld attribution for incomplete or mismatched replays and refused untrusted files. |
+
+All 24 focused tests and 109 guidance/legacy checks passed. The full
+offline suite passed 10,773 tests with 42 historical skips, matching
+its exact collected identities on a frozen checkout. Ruff, link and diff
+checks and strict OpenSpec passed. No SPICE, trajectory integration,
+real callback capture or E31.3 repeat. Full live qualification remains
+pending. No physical or historical attribution follows.

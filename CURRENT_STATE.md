@@ -3,12 +3,13 @@
 Updated: 2026-12-20 (Europe/Samara). Keep under 60 lines.
 
 
-## Current: first-refusal TNW capture designed
+## Current: first-refusal TNW capture verified offline
 
-[ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md) specifies one opt-in
-capture at the first basis refusal, before the original error propagates.
-Next: implement and verify on artificial callbacks only. No live
-activation or E31.3 repeat is authorized. Thresholds remain fixed.
+[ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md#e319-offline-verification)
+records the implemented first-refusal capture and cold audit on artificial
+callbacks. The original error and thresholds are preserved. Focused and
+full offline tests passed; the live qualification gate remains pending.
+No real capture or E31.3 repeat is authorized.
 
 [ADR0424](docs/adr/0424-design-synthetic-tnw-stability-screen.md#e317-full-live-qualification)
 retains the qualified E31.7 artificial comparison and all 508 live passes.

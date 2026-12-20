@@ -29,9 +29,9 @@ refusal at the same thresholds. The separate rounded-dot refusal remains
 unchanged. Focused, portable and all 508 live tests passed on the same
 sources. The screen does not explain the archived refusal.
 
-[ADR0425](../docs/adr/0425-design-tnw-first-refusal-capture.md) designs one opt-in
-same-callback capture at the first TNW basis refusal. E31.9 can implement
-and verify artificial callbacks; no live activation or E31.3 repeat is
+[ADR0425](../docs/adr/0425-design-tnw-first-refusal-capture.md) records E31.9
+capture and independent audit on artificial callbacks. Full offline tests
+passed; live qualification is pending. No real capture or E31.3 repeat is
 queued. Existing thresholds and guidance decisions are preserved.
 
 [ADR0419](../docs/adr/0419-retain-directional-screen-result.md) retains the

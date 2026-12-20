@@ -1,12 +1,13 @@
 
-## Current — design capture of the first TNW basis refusal
+## Current — verify first TNW basis refusal capture offline
 
 [ADR0425](../../../docs/adr/0425-design-tnw-first-refusal-capture.md)
 closes the gap between a TNW refusal and the saved-only diagnosis in
 [ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md). A
-separately armed research callback will preserve its own operands and
-first refusal for independent offline verification. E31.8 is design only;
-E31.3 remains consumed and unattributed. The
+separately armed artificial callback preserves its own operands and
+first refusal for independent offline verification. E31.9 passed the full
+offline suite; live qualification remains pending. E31.3 remains consumed
+and unattributed. The
 [qualified E31.7 comparison](../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md)
 remains artificial and does not change guidance.
 
