@@ -3287,3 +3287,35 @@ change a production predicate, tolerance, or fallback.
 - **WHEN** an independent cold audit checks the frozen artificial cases and report without importing the shadow producer or native dynamics
 - **THEN** it SHALL verify source identity, gate decisions, reached predicates, signed reference axis agreement, exact axis residuals, and the declared outcomes. Support for the construction hypothesis requires the pinned construction witness to pass all unchanged guards and independent checks, with no regression on eligible positive controls and no shadow on excluded rows. A failed check SHALL be retained as a negative or unresolved result rather than counted as support.
 - **AND** a verified artificial result SHALL NOT establish the cause of E31.3, make a physical trajectory claim, or authorize production promotion, native execution, a new capture, or a retained run.
+
+### Requirement: Capture the first TNW basis refusal
+
+The project SHALL provide a separately admitted research diagnostic for
+one TNW basis refusal, with no change to the guidance arithmetic or
+predicates. [ADR0425](../../../../../docs/adr/0425-design-tnw-first-refusal-capture.md)
+defines the observation, custody and publication contract. The recorder
+SHALL be disarmed by default. This requirement grants no live activation
+and does not reopen E31.3.
+
+#### Scenario: Preserve the original callback and read each operand once
+
+- **WHEN** an artificial case with available getters drives the actual callback with the recorder disabled and then with it armed
+- **THEN** each call SHALL read each body getter exactly once; a successful command SHALL return identical binary64 thrust direction words, produce no record and do no file I/O. The disabled path SHALL allocate no trace. A basis refusal SHALL retain the existing error type, message and cause, even on an ordinary recorder error.
+- **AND** the builder SHALL use the unchanged order and words of the norm, separation, axis and handedness guards, with the original separately pinned threshold words (both currently `1e-12`). No replacement basis or continuation SHALL follow a refusal.
+
+#### Scenario: Bind the first refusal to one evaluation and its reached operands
+
+- **WHEN** an admitted powered arc refuses inside the TNW basis builder after obtaining both finite states and their finite differences
+- **THEN** the recorder SHALL attempt one record binding the actual source and runtime, run/evaluation, candidate, command, profile, burn/body, callback ordinal, projected TDB word and native key only if supplied, and the distinct observed and integration/add-back frames. The complete record SHALL retain the two SSB/J2000 SI getter states, the actual six signed binary64 difference words, reached values in order and the exact first refusal. No later predicate, re-read or accepted-step substitute SHALL be admitted.
+- **AND** repeated projected epoch labels SHALL remain distinguishable by invocation identity. Missing operands or an unsupported failure SHALL leave attribution unresolved.
+
+#### Scenario: Retain a complete artifact before passing the refusal to the caller
+
+- **WHEN** the recorder receives its first eligible refusal, including a test whose child exits immediately after the callback errors
+- **THEN** it SHALL attempt one atomic no-overwrite publication of at most 16 KiB before propagating the original error. A repeat failure, occupied destination, serialization/write failure or interrupted publication SHALL yield no second artifact and SHALL NOT mask the trajectory error. A partial temporary file SHALL NOT qualify. Absence of a committed file alone SHALL NOT prove no refusal.
+
+#### Scenario: Verify the recorded diagnosis separately
+
+- **WHEN** a cold auditor receives the sidecar, expected external SHA-256 and trusted admission
+- **THEN** it SHALL independently verify provenance, subtraction words, the reached trace and first refusal using the ADR0423 arithmetic contract without importing the recorder, diagnostic producer, SPICE or dynamics. It SHALL refuse changed or mixed evidence, preserve missing data as insufficient, and make no causal claim on replay mismatch.
+- **AND** legacy evidence and admission SHALL remain valid and unchanged. Only a separate decision after qualification can select one new live diagnostic invocation; no capture or repeat of E31.3 is authorized.

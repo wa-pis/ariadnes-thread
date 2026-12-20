@@ -1,17 +1,17 @@
 
-## Current — separate TNW construction sensitivity from guard evaluation
+## Current — observe and retain one refused TNW callback
 
-[ADR0424](../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md)
-holds the relative words and legacy separation check fixed. Only for
-eligible artificial construction cases, form W from exact scaled
-determinants, keep the same T and N operation order, and apply the
-existing guards. On the separate guard witness, compare the first failed
-dot using the unchanged axes. An independent cold audit checks the
-frozen case roles and signed reference frames. E31.7 implements this
-screen and verifies it offline: one recovered construction witness,
-three passing signed controls, six excluded cases and one unchanged
-guard refusal. All 508 live tests passed on the same sources. No production change,
-capture, scientific run or historical attribution follows.
+[ADR0425](../../../docs/adr/0425-design-tnw-first-refusal-capture.md)
+observes the maintained callback's two original reads, rounded differences
+and actual reached guard values. A private recorder, off by default, keeps
+at most one complete failure sidecar before the original exception leaves
+the callback. It performs no file I/O on success. One invocation identity
+binds the operands; a projected epoch alone does not. A cold verifier
+adopts ADR0423 arithmetic behind a separate admission contract and
+preserves legacy evidence. Start with artificial injected getters; a
+future live activation requires its own selection and authorization.
+The [E31.7 W comparison](../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md)
+is neither a capture input nor a replacement basis.
 
 ### Retained 450 kg trial with the same dynamics and gates
 

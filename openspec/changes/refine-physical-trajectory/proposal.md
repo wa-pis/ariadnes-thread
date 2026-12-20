@@ -1,13 +1,14 @@
 
-## Current — artificial TNW stability screen qualified
+## Current — design capture of the first TNW basis refusal
 
-[ADR0424](../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md)
-records one independently audited artificial comparison at the unchanged
-TNW thresholds. The shadow W construction recovers one constructed case;
-the separate exact-dot check retains the original refusal on frozen axes.
-The same sources passed the complete portable and live suites. [ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md)
-remains qualified. The original E31.3 callback cannot be recovered, and
-the experiment stays consumed.
+[ADR0425](../../../docs/adr/0425-design-tnw-first-refusal-capture.md)
+closes the gap between a TNW refusal and the saved-only diagnosis in
+[ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md). A
+separately armed research callback will preserve its own operands and
+first refusal for independent offline verification. E31.8 is design only;
+E31.3 remains consumed and unattributed. The
+[qualified E31.7 comparison](../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md)
+remains artificial and does not change guidance.
 
 ### Retained 450 kg fuel hypothesis trial
 
