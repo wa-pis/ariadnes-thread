@@ -1,0 +1,93 @@
+{
+  "all_required_checks_passed": true,
+  "e31_3_failure_attribution": "insufficient-evidence",
+  "live": {
+    "checkout_files": 2420,
+    "checkout_frozen": true,
+    "checkout_snapshot_sha256": "8eea483024fed3886232ea1ac8a5a363b9720e0b56f3a5c61465de6c1ef98a2b",
+    "collection_sha256": "73a9bb4839545d776816f10f3d5e59998fcb25d3f79ec20658868a029b5491c8",
+    "command": [
+      "make",
+      "test-live",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda"
+    ],
+    "disarmed_native_path": true,
+    "elapsed_s": 600.702,
+    "exit_code": 0,
+    "failed": [],
+    "first_error": null,
+    "historical_live_selection_matches": true,
+    "live_cases_match_collection": true,
+    "live_cases_recorded": 508,
+    "live_cases_selected": 508,
+    "live_junit_sha256": "846720aaa6d8333bb5a497c32fa7089789032821c4292eed033be17aa3f795d4",
+    "live_log_sha256": "b1a1e8992598bf25bd276c0ed323bf01101663cadce1b5c3ccaea71ed7d62993",
+    "live_passed": 508,
+    "new_callback_capture": false,
+    "offline_qualification": {
+      "path": "docs/adr/experiments/0425-e31-9-offline-qualification.json",
+      "sha256": "ce71aaba206a061b4378310aa5f0dece23133487d403337ff4aba5d5921333ae"
+    },
+    "pytest_exit_code": 0,
+    "pytest_selection": "-m live (unsharded, no subset)",
+    "required_live_passed": true,
+    "retained_e31_3_repeated": false,
+    "retained_inputs": {
+      "capsule": {
+        "bytes": 201900,
+        "members": 24,
+        "path": "docs/adr/experiments/0422-e31-450-kg-evidence.zip",
+        "sha256": "14a335a85baad7097e1988d0161583049bf466234c4c73bb7c6d8efe27ab3b7e"
+      },
+      "outcome": {
+        "bytes": 2504,
+        "path": "docs/adr/experiments/0422-e31-450-kg-outcome.json",
+        "sha256": "15ffa7a238537a6395da679b3791529486678078ff26a0130288c8e94d380f59"
+      }
+    },
+    "revision": "8d74dae1482461fc551d43f63957a1530bbe647f",
+    "skipped": 0,
+    "tested_sha256": {
+      "src/space_nav/research_e31/tnw_refusal_audit.py": "fc6b64a1bf5b4d7cdaf8f793902dc2af1a0af5feeab45b77d818fcfeab0178ed",
+      "src/space_nav/research_e31/tnw_refusal_capture.py": "40765fa4948643ab7fc41cbe043f52543890ca89205eb6193cc4d18a998744a2",
+      "src/space_nav/research_e31/tnw_refusal_contract.py": "4b8874b573904d031798d73c0c97e68efe57f1ce63530263b311925928ac7bf9",
+      "src/space_nav/trajectory.py": "1b44998d3978a5a098abc791d7e0536d6089e8bdc5922e6cf106c7b362cf1ee3",
+      "tests/test_research_e31_refusal_capture.py": "0f4af87bb37a959932a0f4cea373fb4fbdb120a5fcd0d625d378c800f0277e05"
+    },
+    "tnw_native_parity_nodes": [
+      "tests/test_trajectory_guidance.py::test_tnw_basis_matches_direct_tudat_rotation[state0]",
+      "tests/test_trajectory_guidance.py::test_tnw_basis_matches_direct_tudat_rotation[state1]"
+    ],
+    "unchanged_sha256": {
+      "docs/adr/experiments/0422-e31-450-kg-evidence.zip": "14a335a85baad7097e1988d0161583049bf466234c4c73bb7c6d8efe27ab3b7e",
+      "docs/adr/experiments/0422-e31-450-kg-outcome.json": "15ffa7a238537a6395da679b3791529486678078ff26a0130288c8e94d380f59",
+      "docs/adr/experiments/0423-e31-5-controls-audit.json": "21aebf9e01dab0cde0d143b177df61bc72fb80898631c477abf2530cdbc87de7",
+      "docs/adr/experiments/0423-e31-5-controls.json": "22bb2ad30e6f9ba11a276cf7f83d3cae246545854ece7d7424b12ea092e30394",
+      "docs/adr/experiments/0424-e31-7-audit.json": "e773526f512b61016fd93f6a1523c807daf9835f62c200a7699777ae3cc8fd68",
+      "docs/adr/experiments/0424-e31-7-report.json": "96cb50e50d0379dd7a257a863703989628753a92496eb3ddede5cc78b1be6ce4",
+      "moon_to_mars.py": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+      "src/space_nav/research_e31/tnw.py": "6bfeba3c797dee42e5c837a12f2eaa066e156cb00f5320af375fb74e5443e97b",
+      "src/space_nav/research_e31/tnw_archive.py": "e44bfc1abc8697b0770ea9869ff21a0fa9ce1de24e8fc2cae5d6cc181a2d4378",
+      "src/space_nav/research_e31/tnw_audit_math.py": "2ebda0fba6c609e0462e89222bf5671b967ad6c49a5c0c46e326bad7345d80f9"
+    }
+  },
+  "new_retained_run_authorized": false,
+  "real_callback_capture": false,
+  "retained_e31_3_repeated": false,
+  "runtime": "CPython 3.12.14 (darwin; arm64)",
+  "schema": "ariadna-e31-tnw-refusal-capture-live-qualification-v1",
+  "spice_and_trajectory_integration_scope": "full-live-pytest-suite-only",
+  "stage": "E31.9",
+  "status": "qualified",
+  "tnw_native_reference_checks": {
+    "absolute_tolerance_direction_cosines": 1e-12,
+    "passed": 2,
+    "relative_tolerance": 0.0,
+    "scope": "production basis with capture disarmed",
+    "test_node_ids": [
+      "tests/test_trajectory_guidance.py::test_tnw_basis_matches_direct_tudat_rotation[state0]",
+      "tests/test_trajectory_guidance.py::test_tnw_basis_matches_direct_tudat_rotation[state1]"
+    ]
+  },
+  "verified_date_europe_samara": "2026-12-20"
+}

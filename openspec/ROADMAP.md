@@ -30,15 +30,16 @@ unchanged. Focused, portable and all 508 live tests passed on the same
 sources. The screen does not explain the archived refusal.
 
 [ADR0425](../docs/adr/0425-design-tnw-first-refusal-capture.md) records E31.9
-capture and independent audit on artificial callbacks. Full offline tests
-passed; live qualification is pending. No real capture or E31.3 repeat is
-queued. Existing thresholds and guidance decisions are preserved.
+capture and independent audit on artificial callbacks. Offline tests and
+all 508 live tests passed; the live lane kept capture disarmed. A fresh
+diagnostic activation requires a separate decision. Existing thresholds
+and guidance decisions are preserved; E31.3 is excluded.
 
 [ADR0419](../docs/adr/0419-retain-directional-screen-result.md) retains the
 E29 endpoint bracket (88 s gap, 4 s rule). [ADR0420](../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)
 cannot supply a below anchor through allowance alone. E29.55 passed
 artificial and portable checks; its full live gate and E29.56 are deferred
-with their criteria intact. M3/task 3.9 open; automation PAUSED.
+with their criteria intact. M3/task 3.9 remains open.
 
 ## Conditional research direction — not an automatic experiment queue
 

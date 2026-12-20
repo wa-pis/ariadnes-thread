@@ -1,13 +1,14 @@
 
-## Current — verify first TNW basis refusal capture offline
+## Current — first TNW basis refusal capture qualified
 
 [ADR0425](../../../docs/adr/0425-design-tnw-first-refusal-capture.md)
 closes the gap between a TNW refusal and the saved-only diagnosis in
 [ADR0423](../../../docs/adr/0423-design-tnw-failure-attribution.md). A
 separately armed artificial callback preserves its own operands and
 first refusal for independent offline verification. E31.9 passed the full
-offline suite; live qualification remains pending. E31.3 remains consumed
-and unattributed. The
+offline suite and all 508 live tests on the same sources, with capture
+disarmed in the live suite. A real activation requires a separate decision.
+E31.3 remains consumed and unattributed. The
 [qualified E31.7 comparison](../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md)
 remains artificial and does not change guidance.
 
@@ -28,7 +29,7 @@ and the deferred [allowance audit](../../../docs/adr/0420-design-empirical-allow
 
 For the original 500 kg scenario, the selected free-arrival-phase goal and physical inputs/vehicle/epochs/
 forces/gates remain fixed; original fixed-point F0 stays separate. ADR0388 permits
-continued local work without a global compute/block-count cap; automation is PAUSED.
+continued local work without a global compute/block-count cap.
 
 [ADR0401](../../../docs/adr/0401-retain-padded-targeting-and-numerical-stop.md)
 retains two complete padded-exact blocks: first gain0.0684%,7353658.298m/

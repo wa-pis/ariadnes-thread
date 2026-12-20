@@ -9,8 +9,8 @@ the callback. It performs no file I/O on success. One invocation identity
 binds the operands; a projected epoch alone does not. A cold verifier
 adopts ADR0423 arithmetic behind a separate admission contract and
 preserves legacy evidence. E31.9 implements and verifies this path on
-artificial getters in SSB with no add-back. Full live qualification is
-pending; future real activation requires separate selection and authority.
+artificial getters in SSB with no add-back. All 508 live tests passed
+with capture disarmed; real activation requires separate selection and authority.
 The [E31.7 W comparison](../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md)
 is neither a capture input nor a replacement basis.
 

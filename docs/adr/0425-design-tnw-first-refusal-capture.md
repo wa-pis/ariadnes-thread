@@ -2,7 +2,7 @@
 
 Date: 2026-12-20 (Europe/Samara)
 Decision status: accepted — design for opt-in research capture
-Implementation: E31.9 implemented and verified offline; required live suite pending
+Implementation: E31.9 qualified (focused, portable and full live suites)
 Scope / milestone: M3, E31; first-refusal evidence and independent offline diagnosis
 Base revision: `c00426243e650292dac791ffc593ca8a67027b54`, clean on `dev`
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [capture requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-capture-the-first-tnw-basis-refusal)
@@ -137,7 +137,7 @@ name one new diagnostic-only invocation with pinned inputs, source,
 profile/burn and a fresh output directory, and audit the result even if
 no refusal is observed. No such input is selected or run here. E31.3 is
 consumed, remains unattributed, and is excluded from that future activation.
-M3/task 3.9 stays open and automation remains paused.
+M3/task 3.9 stays open. Automation pauses when an activation decision is needed.
 
 ## Evidence and verification
 
@@ -172,5 +172,22 @@ All 24 focused tests and 109 guidance/legacy checks passed. The full
 offline suite passed 10,773 tests with 42 historical skips, matching
 its exact collected identities on a frozen checkout. Ruff, link and diff
 checks and strict OpenSpec passed. No SPICE, trajectory integration,
-real callback capture or E31.3 repeat. Full live qualification remains
-pending. No physical or historical attribution follows.
+real callback capture or E31.3 repeat in the offline verification.
+No physical or historical attribution follows.
+
+### E31.9 full live qualification
+
+On 2026-12-20, the complete `make test-live` suite passed: 508 tests, zero
+failures or skips, on revision `8d74dae1482461fc551d43f63957a1530bbe647f` in pinned Conda.
+The [live qualification receipt](experiments/0425-e31-9-live-qualification.json) binds the
+exact collection and JUnit identities, frozen checkout and the same source
+and evidence hashes as at offline qualification. The 24 focused and
+10,773 portable passes stand without another offline run. The two
+direct TudatPy checks of the production TNW basis passed with capture
+disarmed, at `rtol=0`, `atol=1e-12` for direction cosines.
+
+SPICE and trajectory integration were used only within the full live
+test suite. Real capture was not wired or enabled, E31.3 was not repeated,
+and its original refusal remains unattributed. The result qualifies
+E31.9; it does not close M3/task 3.9. A distinct diagnostic activation
+still needs separate selection and a pinned invocation.
