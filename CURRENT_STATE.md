@@ -3,14 +3,13 @@
 Updated: 2026-12-20 (Europe/Samara). Keep under 60 lines.
 
 
-## Current: TNW screen verified offline; E31.3 cause unassigned
+## Current: TNW screen qualified; E31.3 cause unassigned
 
-[ADR0424](docs/adr/0424-design-synthetic-tnw-stability-screen.md#e317-offline-verification--2026-12-20)
-records the implemented and independently audited E31.7 screen. An
-alternative W recovers the artificial construction case at unchanged
-thresholds. The separate rounded-dot refusal stays refused. Focused and
-full offline tests passed; live qualification is pending. No new capture
-or repeat of E31.3.
+[ADR0424](docs/adr/0424-design-synthetic-tnw-stability-screen.md#e317-full-live-qualification)
+records completed E31.7 qualification: focused, portable and all 508 live
+tests passed on the same sources. An alternative W recovers the artificial
+construction case at unchanged thresholds. The separate rounded-dot
+refusal stays refused. No production change, new capture or repeat of E31.3.
 
 [ADR0423](docs/adr/0423-design-tnw-failure-attribution.md) remains fully
 qualified. The [ADR0422](docs/adr/0422-retain-e31-450-kg-result.md) failure

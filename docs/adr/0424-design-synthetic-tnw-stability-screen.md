@@ -2,7 +2,7 @@
 
 Date: 2026-12-19 (Europe/Samara)
 Decision status: accepted — isolated artificial comparison
-Implementation: E31.7 implemented and verified offline; required live suite pending
+Implementation: E31.7 qualified (focused, portable and full live suites)
 Scope / milestone: M3, E31; TNW construction sensitivity with fixed guards
 Base revision: `f8316cbaff93f4e5f0ef61f9be0b941ac53d09b3`, clean
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [stability requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-screen-tnw-arithmetic-stability-on-artificial-operands)
@@ -155,3 +155,21 @@ Ruff, local links, diff and strict OpenSpec passed. No SPICE, trajectory
 integration, callback capture, or E31.3 repeat. Full live qualification is
 pending and production guidance remains unchanged. This recovers one
 constructed failure; the consumed E31.3 failure remains unattributed.
+
+### E31.7 full live qualification
+
+On 2026-12-20 the complete `make test-live` lane passed: 508 tests,
+zero skipped or failed, on revision `f680c5d13739af8bf8a6620e5e0b030799ceda60` in
+pinned Conda. The [live qualification receipt](experiments/0424-e31-7-live-qualification.json)
+binds the exact live test collection, JUnit record, frozen checkout and
+hashes of the same sources and evidence used for offline verification.
+The 15 focused and 10,749 portable passes therefore stand without another
+offline run. The two direct TudatPy checks of the unchanged production
+basis passed at `rtol=0`, `atol=1e-12` for the direction cosines. These
+checks cover the production basis; the alternative W remains an offline
+research comparison tested on the preregistered artificial fixtures.
+
+SPICE and trajectory integration were used only within this complete live
+pytest lane. No callback capture, E31.3 repeat or production promotion.
+Neither the full suite nor the artificial result attributes the historical
+E31.3 refusal; M3/task 3.9 remains open.

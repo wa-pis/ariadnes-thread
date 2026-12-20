@@ -1,0 +1,87 @@
+{
+  "all_required_checks_passed": true,
+  "e31_3_failure_attribution": "insufficient-evidence",
+  "live": {
+    "checkout_files": 2413,
+    "checkout_frozen": true,
+    "checkout_snapshot_sha256": "81527c5b4614a83ef00edae2a2df383efde5f105ee2232cf9e022aa8ac03e978",
+    "collection_sha256": "a2efb59139f8aeb061a02389630e1954dca5899ecbafb15444efa66fe6492e56",
+    "command": [
+      "make",
+      "test-live",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda"
+    ],
+    "elapsed_s": 636.577,
+    "exit_code": 0,
+    "failed": [],
+    "first_error": null,
+    "historical_live_selection_matches": true,
+    "live_cases_match_collection": true,
+    "live_cases_recorded": 508,
+    "live_cases_selected": 508,
+    "live_junit_sha256": "2ab50f7608d3690bca1d69114b2a9198aef48866f2cd0c63b8c2ba143dacdc2a",
+    "live_log_sha256": "9bb87e472fa01c5edaeab01e27f647c7b3ae9524b2f13f1846d6705601573c0f",
+    "live_passed": 508,
+    "new_callback_capture": false,
+    "offline_evidence": {
+      "docs/adr/experiments/0424-e31-7-audit.json": "e773526f512b61016fd93f6a1523c807daf9835f62c200a7699777ae3cc8fd68",
+      "docs/adr/experiments/0424-e31-7-report.json": "96cb50e50d0379dd7a257a863703989628753a92496eb3ddede5cc78b1be6ce4"
+    },
+    "offline_qualification": {
+      "path": "docs/adr/experiments/0424-e31-7-qualification.json",
+      "sha256": "3abbbd11d806de2e3dd816f75a7c187ee7b8839ccad8f91a9ff1985b47b1daa7"
+    },
+    "pytest_exit_code": 0,
+    "pytest_selection": "-m live (unsharded, no subset)",
+    "required_live_passed": true,
+    "retained_e31_3_repeated": false,
+    "retained_inputs": {
+      "capsule": {
+        "bytes": 201900,
+        "members": 24,
+        "path": "docs/adr/experiments/0422-e31-450-kg-evidence.zip",
+        "sha256": "14a335a85baad7097e1988d0161583049bf466234c4c73bb7c6d8efe27ab3b7e"
+      },
+      "outcome": {
+        "bytes": 2504,
+        "path": "docs/adr/experiments/0422-e31-450-kg-outcome.json",
+        "sha256": "15ffa7a238537a6395da679b3791529486678078ff26a0130288c8e94d380f59"
+      }
+    },
+    "revision": "f680c5d13739af8bf8a6620e5e0b030799ceda60",
+    "skipped": 0,
+    "tested_sha256": {
+      "src/space_nav/research_e31/tnw_stability.py": "7dff50b02fa19fd7df2d2ba2c709d7ac2b064547ce7bc7cfb546158465653871",
+      "src/space_nav/research_e31/tnw_stability_audit.py": "7a247771c784690204eec88be9918233ec59486077b7a14993263ced9e270a99",
+      "src/space_nav/research_e31/tnw_stability_cases.py": "34d46356f7f6592d8f999c26c8f8c7ecd7f058a57bcf128640018cc5d6b1a230",
+      "src/space_nav/research_e31/tnw_stability_compare.py": "af205a54ab84b5f06f255538ca58f78e6a819287db919d166cca4b77f4dea836",
+      "tests/test_research_e31_stability.py": "8c1b7dcfc4ccc8b42743efce9cbf0b85cf3595ae4cbcd4b7c36496bce684ac86"
+    },
+    "tnw_native_parity_nodes": [
+      "tests/test_trajectory_guidance.py::test_tnw_basis_matches_direct_tudat_rotation[state0]",
+      "tests/test_trajectory_guidance.py::test_tnw_basis_matches_direct_tudat_rotation[state1]"
+    ],
+    "unchanged_sha256": {
+      "moon_to_mars.py": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+      "src/space_nav/trajectory.py": "18fa8f16c9783979395596442740bb25c8713826da2516da83dddb8f0c8b4093"
+    }
+  },
+  "new_callback_capture": false,
+  "new_retained_run_authorized": false,
+  "python": "CPython 3.12.14 (pinned space-nav Conda environment)",
+  "retained_e31_3_repeated": false,
+  "schema": "ariadna-e31-tnw-stability-live-qualification-v1",
+  "spice_and_trajectory_integration_scope": "full-live-pytest-suite-only",
+  "stage": "E31.7",
+  "status": "qualified",
+  "tnw_native_reference_checks": {
+    "absolute_tolerance_direction_cosines": 1e-12,
+    "passed": 2,
+    "relative_tolerance": 0.0,
+    "scope": "unchanged production basis",
+    "test_node_ids": [
+      "tests/test_trajectory_guidance.py::test_tnw_basis_matches_direct_tudat_rotation[state0]",
+      "tests/test_trajectory_guidance.py::test_tnw_basis_matches_direct_tudat_rotation[state1]"
+    ]
+  }
+}

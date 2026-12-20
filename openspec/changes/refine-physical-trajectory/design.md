@@ -10,7 +10,7 @@ dot using the unchanged axes. An independent cold audit checks the
 frozen case roles and signed reference frames. E31.7 implements this
 screen and verifies it offline: one recovered construction witness,
 three passing signed controls, six excluded cases and one unchanged
-guard refusal. Live qualification remains pending. No production change,
+guard refusal. All 508 live tests passed on the same sources. No production change,
 capture, scientific run or historical attribution follows.
 
 ### Retained 450 kg trial with the same dynamics and gates

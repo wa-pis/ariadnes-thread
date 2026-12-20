@@ -26,8 +26,8 @@ or E31.3 repeat is queued.
 the implemented and independently audited E31.7 artificial comparison.
 One alternate W construction recovers the artificial T/W construction
 refusal at the same thresholds. The separate rounded-dot refusal remains
-unchanged. Full offline tests passed; live qualification is pending. The
-screen does not explain the archived refusal.
+unchanged. Focused, portable and all 508 live tests passed on the same
+sources. The screen does not explain the archived refusal.
 
 [ADR0419](../docs/adr/0419-retain-directional-screen-result.md) retains the
 E29 endpoint bracket (88 s gap, 4 s rule). [ADR0420](../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md)
