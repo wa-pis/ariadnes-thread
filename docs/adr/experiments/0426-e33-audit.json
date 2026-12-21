@@ -1,0 +1,90 @@
+{
+  "absolute_metric_tolerances": {
+    "arrival_burn_duration_s": 1e-08,
+    "arrival_burn_period_ratio": 1e-11,
+    "arrival_period_s": 1e-08,
+    "arrival_plane_mismatch_deg": 1e-10,
+    "departure_burn_duration_s": 1e-08,
+    "departure_burn_period_ratio": 1e-11,
+    "departure_period_s": 1e-08,
+    "departure_plane_mismatch_deg": 1e-10,
+    "ideal_dry_margin_kg": 1e-09,
+    "worst_burn_period_ratio": 1e-11
+  },
+  "epoch_difference_tolerance_s": 1e-06,
+  "frontier": [
+    "d0001-t0029",
+    "d0001-t0030",
+    "d0001-t0031",
+    "d0001-t0032",
+    "d0001-t0033",
+    "d0001-t0034",
+    "d0001-t0035",
+    "d0004-t0000",
+    "d0004-t0001",
+    "d0004-t0002",
+    "d0004-t0003",
+    "d0004-t0004",
+    "d0004-t0005",
+    "d0004-t0006",
+    "d0004-t0007",
+    "d0004-t0008"
+  ],
+  "inventory": {
+    "equal_search_copies": 2,
+    "evaluated": 1980,
+    "failed": 0,
+    "mass_feasible": 256,
+    "retained": 16,
+    "solved": 1980
+  },
+  "mass_recompute_tolerance_kg": 1e-09,
+  "physical_transfer_qualified": false,
+  "recommendation_candidate_id": "d0004-t0000",
+  "recommendation_reason": "smaller-arrival-plane-mismatch",
+  "report_sha256": "81c103f9f0aac97d2a00a7050d7f7bc93502cf44e881affc1daf490b7c1ee223",
+  "schema": "ariadna-e33-m2-audit-v1",
+  "shortlist": [
+    {
+      "candidate_id": "d0001-t0034",
+      "reason": "lowest-total-delta-v"
+    },
+    {
+      "candidate_id": "d0004-t0006",
+      "reason": "lowest-departure-mismatch"
+    },
+    {
+      "candidate_id": "d0004-t0000",
+      "reason": "lowest-arrival-mismatch"
+    },
+    {
+      "candidate_id": "d0004-t0001",
+      "reason": "lowest-worst-burn-ratio"
+    },
+    {
+      "candidate_id": "d0001-t0029",
+      "reason": "directional-diversity"
+    }
+  ],
+  "source_sha256": "3606bb0a2af29a693a4c5192d88dcffd96a20a81b2d84771e916fbcdda7af8c0",
+  "status": "verified",
+  "total_delta_v_recompute_tolerance_m_s": 1e-10,
+  "verified_candidate_ids": [
+    "d0001-t0029",
+    "d0001-t0030",
+    "d0001-t0031",
+    "d0001-t0032",
+    "d0001-t0033",
+    "d0001-t0034",
+    "d0001-t0035",
+    "d0004-t0000",
+    "d0004-t0001",
+    "d0004-t0002",
+    "d0004-t0003",
+    "d0004-t0004",
+    "d0004-t0005",
+    "d0004-t0006",
+    "d0004-t0007",
+    "d0004-t0008"
+  ]
+}

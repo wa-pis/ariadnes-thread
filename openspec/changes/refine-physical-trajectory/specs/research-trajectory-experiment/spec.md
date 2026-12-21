@@ -3319,3 +3319,26 @@ and does not reopen E31.3.
 - **WHEN** a cold auditor receives the sidecar, expected external SHA-256 and trusted admission
 - **THEN** it SHALL independently verify provenance, subtraction words, the reached trace and first refusal using the ADR0423 arithmetic contract without importing the recorder, diagnostic producer, SPICE or dynamics. It SHALL refuse changed or mixed evidence, preserve missing data as insufficient, and make no causal claim on replay mismatch.
 - **AND** legacy evidence and admission SHALL remain valid and unchanged. Only a separate decision after qualification can select one new live diagnostic invocation; no capture or repeat of E31.3 is authorized.
+
+### Requirement: Screen saved M2 candidates before a physical trial
+
+E33 SHALL compare only the authenticated ADR0119 M2 archive to the
+`d0001-t0035` control under [ADR0426](../../../../../docs/adr/0426-screen-saved-m2-alternatives.md).
+The 500 kg scenario, orbit shape and orientation, free Mars arrival phase,
+dynamics and scientific gates SHALL stay fixed. E31.3 and live TNW capture
+are outside this campaign.
+
+#### Scenario: Inventory authentic retained candidates without regenerating the grid
+
+- **WHEN** the archive is admitted for E33
+- **THEN** the two equal searches SHALL resolve to 16 unique retained rows including the control; the 1,980 solved and 256 mass-feasible counters SHALL NOT be interpreted as available rows. A different archive digest SHALL be refused. No SPICE, physical propagation, new M2 search or optimization SHALL occur.
+
+#### Scenario: Compare energy, encounter directions and estimated burn scales
+
+- **WHEN** the 16 rows are screened
+- **THEN** the report SHALL preserve both excess vectors, epochs, flight time and archived ideal delta-v/mass values and report both plane angles, both burn durations and ratios, and dry margin. It SHALL retain the four-objective Pareto set and compare up to five directionally distinct shortlisted alternatives with the control using the deterministic ADR0426 rules.
+
+#### Scenario: Audit the comparison and stop before selection for physical execution
+
+- **WHEN** the independent offline checker receives the archive and report
+- **THEN** it SHALL independently verify provenance, all 16 metrics, frontier membership, ordered shortlist and the nomination or absence of one. E33 SHALL retain the checked report and stop before any new physical trial. A nomination SHALL NOT be represented as physical feasibility, numerical closure, or authority to run it.

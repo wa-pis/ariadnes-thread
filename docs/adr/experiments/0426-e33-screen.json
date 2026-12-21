@@ -1,0 +1,575 @@
+{
+  "arrival_period_s": 23958.671575836957,
+  "control_id": "d0001-t0035",
+  "departure_period_s": 7067.459665344209,
+  "frontier": [
+    "d0001-t0029",
+    "d0001-t0030",
+    "d0001-t0031",
+    "d0001-t0032",
+    "d0001-t0033",
+    "d0001-t0034",
+    "d0001-t0035",
+    "d0004-t0000",
+    "d0004-t0001",
+    "d0004-t0002",
+    "d0004-t0003",
+    "d0004-t0004",
+    "d0004-t0005",
+    "d0004-t0006",
+    "d0004-t0007",
+    "d0004-t0008"
+  ],
+  "inventory": {
+    "equal_search_copies": 2,
+    "evaluated": 1980,
+    "failed": 0,
+    "mass_feasible": 256,
+    "retained": 16,
+    "solved": 1980
+  },
+  "physical_validation": false,
+  "recommendation": {
+    "candidate_id": "d0004-t0000",
+    "reason": "smaller-arrival-plane-mismatch"
+  },
+  "rows": [
+    {
+      "arrival_burn_duration_s": 1835.555660925468,
+      "arrival_burn_period_ratio": 0.07661341552745692,
+      "arrival_delta_v_m_s": 1826.5771080171335,
+      "arrival_epoch_tdb_s": 1002519818.8667859,
+      "arrival_epoch_utc": "2031-10-08T17:42:29.684441Z",
+      "arrival_plane_mismatch_deg": 24.49476768267125,
+      "arrival_v_infinity_m_s": [
+        -2701.363743124346,
+        -1208.0382744757062,
+        -2269.2874784123924
+      ],
+      "candidate_id": "d0001-t0029",
+      "departure_burn_duration_s": 3410.389874971476,
+      "departure_burn_period_ratio": 0.48254819078693373,
+      "departure_delta_v_m_s": 2155.382472472964,
+      "departure_epoch_tdb_s": 978995455.2304223,
+      "departure_epoch_utc": "2031-01-09T11:09:46.046266Z",
+      "departure_plane_mismatch_deg": 41.522009519064476,
+      "departure_v_infinity_m_s": [
+        -860.1894730399763,
+        -1990.8201279227142,
+        2077.4261741609926
+      ],
+      "final_mass_kg": 811.2498410325996,
+      "flight_time_s": 23524363.636363637,
+      "ideal_dry_margin_kg": 311.24984103259965,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1188.7501589674002,
+      "total_delta_v_m_s": 3981.9595804900973,
+      "worst_burn_period_ratio": 0.48254819078693373
+    },
+    {
+      "arrival_burn_duration_s": 1867.0921709083566,
+      "arrival_burn_period_ratio": 0.07792970344780616,
+      "arrival_delta_v_m_s": 1804.9965212772295,
+      "arrival_epoch_tdb_s": 1002794727.957695,
+      "arrival_epoch_utc": "2031-10-11T22:04:18.775343Z",
+      "arrival_plane_mismatch_deg": 22.717344194843854,
+      "arrival_v_infinity_m_s": [
+        -2757.2526859125337,
+        -1211.2556561254187,
+        -2138.760622516267
+      ],
+      "candidate_id": "d0001-t0030",
+      "departure_burn_duration_s": 3264.167361123287,
+      "departure_burn_period_ratio": 0.4618586473339726,
+      "departure_delta_v_m_s": 2037.810684118889,
+      "departure_epoch_tdb_s": 978995455.2304223,
+      "departure_epoch_utc": "2031-01-09T11:09:46.046266Z",
+      "departure_plane_mismatch_deg": 43.3579102668447,
+      "departure_v_infinity_m_s": [
+        -859.4743550394305,
+        -1959.010715435781,
+        1888.2430573931042
+      ],
+      "final_mass_kg": 837.2381027088434,
+      "flight_time_s": 23799272.727272727,
+      "ideal_dry_margin_kg": 337.23810270884337,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1162.7618972911566,
+      "total_delta_v_m_s": 3842.8072053961187,
+      "worst_burn_period_ratio": 0.4618586473339726
+    },
+    {
+      "arrival_burn_duration_s": 1899.772600631087,
+      "arrival_burn_period_ratio": 0.07929373690931449,
+      "arrival_delta_v_m_s": 1796.1107786966322,
+      "arrival_epoch_tdb_s": 1003069637.0486041,
+      "arrival_epoch_utc": "2031-10-15T02:26:07.866241Z",
+      "arrival_plane_mismatch_deg": 21.09558656677801,
+      "arrival_v_infinity_m_s": [
+        -2818.912315263815,
+        -1215.489921676337,
+        -2027.9005992796328
+      ],
+      "candidate_id": "d0001-t0031",
+      "departure_burn_duration_s": 3144.154511335363,
+      "departure_burn_period_ratio": 0.44487760245070074,
+      "departure_delta_v_m_s": 1943.5999947478815,
+      "departure_epoch_tdb_s": 978995455.2304223,
+      "departure_epoch_utc": "2031-01-09T11:09:46.046266Z",
+      "departure_plane_mismatch_deg": 45.288849833140674,
+      "departure_v_infinity_m_s": [
+        -855.3436272599611,
+        -1940.902948631683,
+        1720.5480140551567
+      ],
+      "final_mass_kg": 857.0279437441937,
+      "flight_time_s": 24074181.818181816,
+      "ideal_dry_margin_kg": 357.02794374419375,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1142.9720562558064,
+      "total_delta_v_m_s": 3739.7107734445135,
+      "worst_burn_period_ratio": 0.44487760245070074
+    },
+    {
+      "arrival_burn_duration_s": 1934.0157333347718,
+      "arrival_burn_period_ratio": 0.08072299531353337,
+      "arrival_delta_v_m_s": 1797.917912789383,
+      "arrival_epoch_tdb_s": 1003344546.1395131,
+      "arrival_epoch_utc": "2031-10-18T06:47:56.957133Z",
+      "arrival_plane_mismatch_deg": 19.61134646667766,
+      "arrival_v_infinity_m_s": [
+        -2885.4948218564878,
+        -1222.0932984714855,
+        -1933.490408041268
+      ],
+      "candidate_id": "d0001-t0032",
+      "departure_burn_duration_s": 3046.4510433835694,
+      "departure_burn_period_ratio": 0.4310531913357863,
+      "departure_delta_v_m_s": 1868.3602415987646,
+      "departure_epoch_tdb_s": 978995455.2304223,
+      "departure_epoch_utc": "2031-01-09T11:09:46.046266Z",
+      "departure_plane_mismatch_deg": 47.31599711859416,
+      "departure_v_infinity_m_s": [
+        -848.3972897069398,
+        -1934.6480577010207,
+        1569.6310177896962
+      ],
+      "final_mass_kg": 871.4082843516406,
+      "flight_time_s": 24349090.909090906,
+      "ideal_dry_margin_kg": 371.40828435164065,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1128.5917156483592,
+      "total_delta_v_m_s": 3666.2781543881474,
+      "worst_burn_period_ratio": 0.4310531913357863
+    },
+    {
+      "arrival_burn_duration_s": 1969.9680390842054,
+      "arrival_burn_period_ratio": 0.08222359210729269,
+      "arrival_delta_v_m_s": 1808.943626880955,
+      "arrival_epoch_tdb_s": 1003619455.2304223,
+      "arrival_epoch_utc": "2031-10-21T11:09:46.04802Z",
+      "arrival_plane_mismatch_deg": 18.25021327544946,
+      "arrival_v_infinity_m_s": [
+        -2956.2946955063126,
+        -1232.0978990806507,
+        -1853.1269500376056
+      ],
+      "candidate_id": "d0001-t0033",
+      "departure_burn_duration_s": 2968.0775125019395,
+      "departure_burn_period_ratio": 0.4199638417543603,
+      "departure_delta_v_m_s": 1808.919850921826,
+      "departure_epoch_tdb_s": 978995455.2304223,
+      "departure_epoch_utc": "2031-01-09T11:09:46.046266Z",
+      "departure_plane_mismatch_deg": 49.436255843194296,
+      "departure_v_infinity_m_s": [
+        -839.0323672045452,
+        -1938.8459515910272,
+        1431.9610498472657
+      ],
+      "final_mass_kg": 881.021086805349,
+      "flight_time_s": 24624000.0,
+      "ideal_dry_margin_kg": 381.021086805349,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1118.9789131946509,
+      "total_delta_v_m_s": 3617.863477802781,
+      "worst_burn_period_ratio": 0.4199638417543603
+    },
+    {
+      "arrival_burn_duration_s": 2007.5807674431828,
+      "arrival_burn_period_ratio": 0.08379349251850376,
+      "arrival_delta_v_m_s": 1828.0697459613975,
+      "arrival_epoch_tdb_s": 1003894364.3213314,
+      "arrival_epoch_utc": "2031-10-24T15:31:35.138903Z",
+      "arrival_plane_mismatch_deg": 17.000421308300933,
+      "arrival_v_infinity_m_s": [
+        -3030.7006229104427,
+        -1246.305480336483,
+        -1784.9805703543452
+      ],
+      "candidate_id": "d0001-t0034",
+      "departure_burn_duration_s": 2906.7538646928615,
+      "departure_burn_period_ratio": 0.411286940758408,
+      "departure_delta_v_m_s": 1762.9624664780802,
+      "departure_epoch_tdb_s": 978995455.2304223,
+      "departure_epoch_utc": "2031-01-09T11:09:46.046266Z",
+      "departure_plane_mismatch_deg": 51.6424351368919,
+      "departure_v_infinity_m_s": [
+        -827.5111817316283,
+        -1952.4178892785985,
+        1304.8384919550322
+      ],
+      "final_mass_kg": 886.3940665804338,
+      "flight_time_s": 24898909.09090909,
+      "ideal_dry_margin_kg": 386.3940665804338,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1113.605933419566,
+      "total_delta_v_m_s": 3591.032212439478,
+      "worst_burn_period_ratio": 0.411286940758408
+    },
+    {
+      "arrival_burn_duration_s": 2046.6625545431723,
+      "arrival_burn_period_ratio": 0.085424709298461,
+      "arrival_delta_v_m_s": 1854.4257493964706,
+      "arrival_epoch_tdb_s": 1004169273.4122404,
+      "arrival_epoch_utc": "2031-10-27T19:53:24.229781Z",
+      "arrival_plane_mismatch_deg": 15.852063469021767,
+      "arrival_v_infinity_m_s": [
+        -3108.1654705134642,
+        -1265.3477240973953,
+        -1727.634550515887
+      ],
+      "candidate_id": "d0001-t0035",
+      "departure_burn_duration_s": 2860.733099392546,
+      "departure_burn_period_ratio": 0.404775299025809,
+      "departure_delta_v_m_s": 1728.785076242533,
+      "departure_epoch_tdb_s": 978995455.2304223,
+      "departure_epoch_utc": "2031-01-09T11:09:46.046266Z",
+      "departure_plane_mismatch_deg": 53.92349034169115,
+      "departure_v_infinity_m_s": [
+        -814.003983133065,
+        -1974.520539403131,
+        1186.1633021739854
+      ],
+      "final_mass_kg": 887.9664640409611,
+      "flight_time_s": 25173818.18181818,
+      "ideal_dry_margin_kg": 387.9664640409611,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1112.033535959039,
+      "total_delta_v_m_s": 3583.210825639004,
+      "worst_burn_period_ratio": 0.404775299025809
+    },
+    {
+      "arrival_burn_duration_s": 3240.4244378591507,
+      "arrival_burn_period_ratio": 0.1352505888150834,
+      "arrival_delta_v_m_s": 3262.5314061800136,
+      "arrival_epoch_tdb_s": 996741613.3699546,
+      "arrival_epoch_utc": "2031-08-02T20:39:04.186715Z",
+      "arrival_plane_mismatch_deg": 11.56668294675618,
+      "arrival_v_infinity_m_s": [
+        -2708.6300164711283,
+        -5002.160776734869,
+        -1052.68912952718
+      ],
+      "candidate_id": "d0004-t0000",
+      "departure_burn_duration_s": 2624.8405133827277,
+      "departure_burn_period_ratio": 0.37139801819511187,
+      "departure_delta_v_m_s": 1557.6378186327586,
+      "departure_epoch_tdb_s": 981189613.3699546,
+      "departure_epoch_utc": "2031-02-03T20:39:04.185105Z",
+      "departure_plane_mismatch_deg": 14.575373629412276,
+      "departure_v_infinity_m_s": [
+        -1682.5751318625698,
+        -554.0214358055382,
+        -1307.1788792482748
+      ],
+      "final_mass_kg": 670.9098301794352,
+      "flight_time_s": 15552000.0,
+      "ideal_dry_margin_kg": 170.90983017943518,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1329.0901698205648,
+      "total_delta_v_m_s": 4820.169224812772,
+      "worst_burn_period_ratio": 0.37139801819511187
+    },
+    {
+      "arrival_burn_duration_s": 3130.2304731553845,
+      "arrival_burn_period_ratio": 0.13065125348236403,
+      "arrival_delta_v_m_s": 3093.7982309234385,
+      "arrival_epoch_tdb_s": 997016522.4608637,
+      "arrival_epoch_utc": "2031-08-06T01:00:53.277702Z",
+      "arrival_plane_mismatch_deg": 12.409146446735358,
+      "arrival_v_infinity_m_s": [
+        -2615.9324494597276,
+        -4821.5911357604145,
+        -929.168776590544
+      ],
+      "candidate_id": "d0004-t0001",
+      "departure_burn_duration_s": 2614.5162388828353,
+      "departure_burn_period_ratio": 0.3699371998829087,
+      "departure_delta_v_m_s": 1550.296744592458,
+      "departure_epoch_tdb_s": 981189613.3699546,
+      "departure_epoch_utc": "2031-02-03T20:39:04.185105Z",
+      "departure_plane_mismatch_deg": 11.857588636586296,
+      "departure_v_infinity_m_s": [
+        -1671.5831410211395,
+        -450.179813358769,
+        -1342.78235719875
+      ],
+      "final_mass_kg": 698.219697396218,
+      "flight_time_s": 15826909.090909092,
+      "ideal_dry_margin_kg": 198.21969739621795,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1301.780302603782,
+      "total_delta_v_m_s": 4644.094975515896,
+      "worst_burn_period_ratio": 0.3699371998829087
+    },
+    {
+      "arrival_burn_duration_s": 3019.5973871563774,
+      "arrival_burn_period_ratio": 0.12603358986738364,
+      "arrival_delta_v_m_s": 2938.770612457598,
+      "arrival_epoch_tdb_s": 997291431.5517727,
+      "arrival_epoch_utc": "2031-08-09T05:22:42.368687Z",
+      "arrival_plane_mismatch_deg": 13.341108582725399,
+      "arrival_v_infinity_m_s": [
+        -2534.752691559039,
+        -4650.1575861774245,
+        -804.5299153097076
+      ],
+      "candidate_id": "d0004-t0002",
+      "departure_burn_duration_s": 2615.474685431218,
+      "departure_burn_period_ratio": 0.3700728138932839,
+      "departure_delta_v_m_s": 1550.9777338957376,
+      "departure_epoch_tdb_s": 981189613.3699546,
+      "departure_epoch_utc": "2031-02-03T20:39:04.185105Z",
+      "departure_plane_mismatch_deg": 9.208656750206732,
+      "departure_v_infinity_m_s": [
+        -1660.5642650056907,
+        -350.76419078559775,
+        -1386.9910083361046
+      ],
+      "final_mass_kg": 723.0723658407317,
+      "flight_time_s": 16101818.181818182,
+      "ideal_dry_margin_kg": 223.07236584073166,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1276.9276341592683,
+      "total_delta_v_m_s": 4489.748346353335,
+      "worst_burn_period_ratio": 0.3700728138932839
+    },
+    {
+      "arrival_burn_duration_s": 2909.876733100272,
+      "arrival_burn_period_ratio": 0.12145400983061892,
+      "arrival_delta_v_m_s": 2797.3435967923233,
+      "arrival_epoch_tdb_s": 997566340.6426818,
+      "arrival_epoch_utc": "2031-08-12T09:44:31.45967Z",
+      "arrival_plane_mismatch_deg": 14.372893914113716,
+      "arrival_v_infinity_m_s": [
+        -2464.6639822529505,
+        -4488.176560736461,
+        -678.1854752667294
+      ],
+      "candidate_id": "d0004-t0003",
+      "departure_burn_duration_s": 2627.8340279710933,
+      "departure_burn_period_ratio": 0.3718215812191847,
+      "departure_delta_v_m_s": 1559.7686425538138,
+      "departure_epoch_tdb_s": 981189613.3699546,
+      "departure_epoch_utc": "2031-02-03T20:39:04.185105Z",
+      "departure_plane_mismatch_deg": 6.643091784091597,
+      "departure_v_infinity_m_s": [
+        -1649.2716330758194,
+        -255.03897809823684,
+        -1440.5477124060453
+      ],
+      "final_mass_kg": 745.1347898118192,
+      "flight_time_s": 16376727.272727273,
+      "ideal_dry_margin_kg": 245.13478981181925,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1254.8652101881808,
+      "total_delta_v_m_s": 4357.112239346137,
+      "worst_burn_period_ratio": 0.3718215812191847
+    },
+    {
+      "arrival_burn_duration_s": 2802.246484919421,
+      "arrival_burn_period_ratio": 0.11696168028554518,
+      "arrival_delta_v_m_s": 2669.494637007877,
+      "arrival_epoch_tdb_s": 997841249.733591,
+      "arrival_epoch_utc": "2031-08-15T14:06:20.550649Z",
+      "arrival_plane_mismatch_deg": 15.515985067047218,
+      "arrival_v_infinity_m_s": [
+        -2405.2619092635323,
+        -4336.044377452803,
+        -549.4198148972926
+      ],
+      "candidate_id": "d0004-t0004",
+      "departure_burn_duration_s": 2652.008151366033,
+      "departure_burn_period_ratio": 0.375242063901736,
+      "departure_delta_v_m_s": 1577.013915564845,
+      "departure_epoch_tdb_s": 981189613.3699546,
+      "departure_epoch_utc": "2031-02-03T20:39:04.185105Z",
+      "departure_plane_mismatch_deg": 4.171673819561744,
+      "departure_v_infinity_m_s": [
+        -1637.457621936901,
+        -162.18664568741224,
+        -1504.3878029495045
+      ],
+      "final_mass_kg": 764.046248371042,
+      "flight_time_s": 16651636.363636363,
+      "ideal_dry_margin_kg": 264.046248371042,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1235.953751628958,
+      "total_delta_v_m_s": 4246.508552572722,
+      "worst_burn_period_ratio": 0.375242063901736
+    },
+    {
+      "arrival_burn_duration_s": 2697.701363838248,
+      "arrival_burn_period_ratio": 0.11259811944494291,
+      "arrival_delta_v_m_s": 2555.306063904649,
+      "arrival_epoch_tdb_s": 998116158.8245001,
+      "arrival_epoch_utc": "2031-08-18T18:28:09.641626Z",
+      "arrival_plane_mismatch_deg": 16.78313293170303,
+      "arrival_v_infinity_m_s": [
+        -2356.166860706373,
+        -4194.25721029154,
+        -417.3507642428874
+      ],
+      "candidate_id": "d0004-t0005",
+      "departure_burn_duration_s": 2688.7745454947662,
+      "departure_burn_period_ratio": 0.38044427174864026,
+      "departure_delta_v_m_s": 1603.3721050558881,
+      "departure_epoch_tdb_s": 981189613.3699546,
+      "departure_epoch_utc": "2031-02-03T20:39:04.185105Z",
+      "departure_plane_mismatch_deg": 1.8014904891699777,
+      "departure_v_infinity_m_s": [
+        -1624.8663901639375,
+        -71.2768920699782,
+        -1579.6914550844867
+      ],
+      "final_mass_kg": 779.4051520973546,
+      "flight_time_s": 16926545.454545453,
+      "ideal_dry_margin_kg": 279.40515209735463,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1220.5948479026454,
+      "total_delta_v_m_s": 4158.678168960537,
+      "worst_burn_period_ratio": 0.38044427174864026
+    },
+    {
+      "arrival_burn_duration_s": 2597.0431047264515,
+      "arrival_burn_period_ratio": 0.10839679055268021,
+      "arrival_delta_v_m_s": 2454.998627267896,
+      "arrival_epoch_tdb_s": 998391067.9154091,
+      "arrival_epoch_utc": "2031-08-21T22:49:58.732599Z",
+      "arrival_plane_mismatch_deg": 18.18848106566161,
+      "arrival_v_infinity_m_s": [
+        -2317.0284043963256,
+        -4063.4390596947474,
+        -280.878075688182
+      ],
+      "candidate_id": "d0004-t0006",
+      "departure_burn_duration_s": 2739.357721151475,
+      "departure_burn_period_ratio": 0.38760146514653776,
+      "departure_delta_v_m_s": 1639.894914637547,
+      "departure_epoch_tdb_s": 981189613.3699546,
+      "departure_epoch_utc": "2031-02-03T20:39:04.185105Z",
+      "departure_plane_mismatch_deg": 0.4638579382413948,
+      "departure_v_infinity_m_s": [
+        -1611.2239601952897,
+        18.775304309514468,
+        -1667.9552326901157
+      ],
+      "final_mass_kg": 790.7523464229938,
+      "flight_time_s": 17201454.545454547,
+      "ideal_dry_margin_kg": 290.7523464229938,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1209.247653577006,
+      "total_delta_v_m_s": 4094.8935419054433,
+      "worst_burn_period_ratio": 0.38760146514653776
+    },
+    {
+      "arrival_burn_duration_s": 2500.8681894686,
+      "arrival_burn_period_ratio": 0.10438258989245468,
+      "arrival_delta_v_m_s": 2368.981883701961,
+      "arrival_epoch_tdb_s": 998665977.0063182,
+      "arrival_epoch_utc": "2031-08-25T03:11:47.823569Z",
+      "arrival_plane_mismatch_deg": 19.74770992112986,
+      "arrival_v_infinity_m_s": [
+        -2287.5325251906943,
+        -3944.3818074557466,
+        -138.61236038044808
+      ],
+      "candidate_id": "d0004-t0007",
+      "departure_burn_duration_s": 2805.535011710544,
+      "departure_burn_period_ratio": 0.39696512531478384,
+      "departure_delta_v_m_s": 1688.1382336412646,
+      "departure_epoch_tdb_s": 981189613.3699546,
+      "departure_epoch_utc": "2031-02-03T20:39:04.185105Z",
+      "departure_plane_mismatch_deg": 2.6239669962541505,
+      "departure_v_infinity_m_s": [
+        -1596.2244195787534,
+        109.26804383433773,
+        -1771.0913599958149
+      ],
+      "final_mass_kg": 797.5499162576994,
+      "flight_time_s": 17476363.636363637,
+      "ideal_dry_margin_kg": 297.54991625769935,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1202.4500837423006,
+      "total_delta_v_m_s": 4057.1201173432255,
+      "worst_burn_period_ratio": 0.39696512531478384
+    },
+    {
+      "arrival_burn_duration_s": 2409.5493184227967,
+      "arrival_burn_period_ratio": 0.10057107343350788,
+      "arrival_delta_v_m_s": 2297.9302677263713,
+      "arrival_epoch_tdb_s": 998940886.0972273,
+      "arrival_epoch_utc": "2031-08-28T07:33:36.914535Z",
+      "arrival_plane_mismatch_deg": 21.47820972723202,
+      "arrival_v_infinity_m_s": [
+        -2267.4133338701795,
+        -3838.1030629419547,
+        11.225021988453591
+      ],
+      "candidate_id": "d0004-t0008",
+      "departure_burn_duration_s": 2889.773574332659,
+      "departure_burn_period_ratio": 0.4088843390932769,
+      "departure_delta_v_m_s": 1750.3211930945902,
+      "departure_epoch_tdb_s": 981189613.3699546,
+      "departure_epoch_utc": "2031-02-03T20:39:04.185105Z",
+      "departure_plane_mismatch_deg": 4.681327799988402,
+      "departure_v_infinity_m_s": [
+        -1579.509901698846,
+        201.7956067394698,
+        -1891.5679579766438
+      ],
+      "final_mass_kg": 799.1543396560371,
+      "flight_time_s": 17751272.727272727,
+      "ideal_dry_margin_kg": 299.1543396560371,
+      "mass_feasible": true,
+      "propellant_mass_kg": 1200.845660343963,
+      "total_delta_v_m_s": 4048.2514608209613,
+      "worst_burn_period_ratio": 0.4088843390932769
+    }
+  ],
+  "schema": "ariadna-e33-m2-screen-v1",
+  "scope": "archived-ideal-only",
+  "shortlist": [
+    {
+      "candidate_id": "d0001-t0034",
+      "reason": "lowest-total-delta-v"
+    },
+    {
+      "candidate_id": "d0004-t0006",
+      "reason": "lowest-departure-mismatch"
+    },
+    {
+      "candidate_id": "d0004-t0000",
+      "reason": "lowest-arrival-mismatch"
+    },
+    {
+      "candidate_id": "d0004-t0001",
+      "reason": "lowest-worst-burn-ratio"
+    },
+    {
+      "candidate_id": "d0001-t0029",
+      "reason": "directional-diversity"
+    }
+  ],
+  "source_sha256": "3606bb0a2af29a693a4c5192d88dcffd96a20a81b2d84771e916fbcdda7af8c0"
+}

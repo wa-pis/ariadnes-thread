@@ -1,5 +1,14 @@
+## Current — compare saved M2 alternatives before another physical trial
 
-## Current — first TNW basis refusal capture qualified
+[ADR0426](../../../docs/adr/0426-screen-saved-m2-alternatives.md) selects E33:
+compare the authenticated retained M2 front against `d0001-t0035` using
+ideal energy, geometry and estimated burn scales. Preserve the 500 kg
+mission contract. The 16 saved rows are the full input, not a new search.
+The independently audited shortlist nominates `d0004-t0000`. No physical
+run follows without a separate choice.
+
+
+## Prior — first TNW basis refusal capture qualified
 
 [ADR0425](../../../docs/adr/0425-design-tnw-first-refusal-capture.md)
 closes the gap between a TNW refusal and the saved-only diagnosis in

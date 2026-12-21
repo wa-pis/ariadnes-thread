@@ -4,6 +4,13 @@ M3/task3.9 remains open. E28.3 is consumed in ADR0382; its exact affine-box
 exclusion does not establish nonlinear infeasibility. ADR0383 selects the orbit goal; ADR0384 now defines its bounded first method.
 All historical unresolved obligations remain unchanged.
 
+## E33 — screen saved M2 alternatives
+
+- [x] E33.1: authenticate and inventory the fixed ADR0119 archive and account for retained versus omitted rows; verify two equivalent searches and the control.
+- [x] E33.2: implement the standalone saved-only metrics, Pareto shortlist and recommendation; verify analytical artificial cases, filter/tie behavior and cold offline I/O/refusals.
+- [x] E33.3: generate and independently audit the comparison on all 16 archived rows, retain the artifacts and report the shortlist and trade-offs against the control. Check Ruff, links, diff and strict OpenSpec. **Verified:** [ADR0426](../../../docs/adr/0426-screen-saved-m2-alternatives.md#audited-comparison) compares five shortlisted alternatives and nominates `d0004-t0000`; 8 artificial and 42 related offline tests passed.
+- [ ] E33.4: keep physical selection and execution separate; stop after the offline comparison for the user's next choice. No new M2 run, M3 optimizer, SPICE, integration, TNW activation or E31.3 repeat.
+
 ## E31 — test one lower dry mass scenario
 
 - [x] E31.1: design the separate 450 kg variant in [ADR0421](../../../docs/adr/0421-design-450-kg-vehicle-variant.md), with unchanged model, finite burns, goal and gates. Verify saved identities, pure seed-chart round trip, decisions, links, diff and strict OpenSpec. Design only; no implementation, SPICE, integration or solver.

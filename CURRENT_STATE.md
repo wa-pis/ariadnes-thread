@@ -1,16 +1,19 @@
 # Current State
 
-Updated: 2026-12-20 (Europe/Samara). Keep under 60 lines.
+Updated: 2026-12-21 (Europe/Samara). Keep under 60 lines.
 
 
-## Current: first-refusal TNW capture qualified
+## Current: E33 saved M2 candidate screen
+
+[ADR0426](docs/adr/0426-screen-saved-m2-alternatives.md#audited-comparison)
+compares all 16 retained M2 rows and presents five alternatives to
+`d0001-t0035` under the 500 kg scenario. The audited arrival-first rule
+nominates `d0004-t0000`: better plane angles with +1.237 km/s ideal
+delta-v. The next physical trial is not selected. Automation stays paused.
 
 [ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md#e319-full-live-qualification)
-records the implemented first-refusal capture and cold audit on artificial
-callbacks. The original error and thresholds are preserved. Focused and
-full offline tests passed, followed by all 508 live tests with capture
-disarmed. A separate decision is needed to design a fresh diagnostic
-activation; E31.3 is consumed and will not be repeated.
+qualifies the TNW capture and cold audit; real activation is deferred.
+E31.3 remains consumed and unattributed.
 
 [ADR0424](docs/adr/0424-design-synthetic-tnw-stability-screen.md#e317-full-live-qualification)
 retains the qualified E31.7 artificial comparison and all 508 live passes.

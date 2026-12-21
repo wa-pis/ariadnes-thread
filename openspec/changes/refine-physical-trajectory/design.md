@@ -1,5 +1,17 @@
+## Current — screen saved M2 alternatives
 
-## Current — observe and retain one refused TNW callback
+[ADR0426](../../../docs/adr/0426-screen-saved-m2-alternatives.md) pins
+ADR0119, authenticates the two matching 16-row outputs and ranks the
+retained rows only. Use archived SI, TDB/J2000, GMs and radii to derive
+the orbital-plane angles and ideal max-thrust burn scales. Keep energy,
+both plane angles and worst burn ratio on an unweighted Pareto front;
+use directional spacing for the shortlist. A separate offline audit
+reconstructed all 16 rows, the Pareto set, five selections and the
+nomination `d0004-t0000`. TNW activation,
+SPICE, propagation and candidate promotion remain outside this campaign.
+
+
+## Prior — observe and retain one refused TNW callback
 
 [ADR0425](../../../docs/adr/0425-design-tnw-first-refusal-capture.md)
 observes the maintained callback's two original reads, rounded differences
