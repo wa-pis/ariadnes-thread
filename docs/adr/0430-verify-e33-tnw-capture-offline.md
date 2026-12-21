@@ -2,7 +2,7 @@
 
 Date: 2026-12-21 (Europe/Samara)
 Decision status: accepted — retain scoped artificial qualification of ADR0429
-Implementation: focused artificial verification and full portable regression complete; native qualification pending
+Implementation: artificial, portable and live regressions complete; native capture binding blocked before dispatch
 Scope / milestone: E33.9 offline in M3
 Reviewed base: `4176407ff1fdd64241daf297bb401ef00fd08de7`
 Related OpenSpec: [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-check-the-selected-e33-physical-seed-and-capture-the-first-tnw-refusal), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e33--screen-saved-m2-alternatives)
@@ -66,8 +66,9 @@ corrupt or unverified witness evidence is not a reproduced refusal.
   processes resolved the editable package in the canonical checkout,
   which produced source-inventory mismatches. Ruff, link/diff checks
   and strict OpenSpec passed.
-- Native getter semantics, actual live qualification and E33.10 remain
-  pending. No SPICE, integration, or scientific candidate trial was run.
+- At the offline checkpoint, native getter semantics, live qualification
+  and E33.10 were still pending. No SPICE, integration, or scientific
+  candidate trial was run in that phase.
   No claims about physical closure, numerical convergence, mission
   safety or M3/task 3.9 completion follow from the artificial evidence.
 
@@ -86,5 +87,39 @@ failure only to limit disk use; the selection was unchanged.
 
 The actual native origin and getter semantics, armed capture on a
 controlled fixture, native result custody and required live regression
-remain separate gates. This run did not use SPICE, integrate a
+were still separate gates. This run did not use SPICE, integrate a
 trajectory, or execute E33.10. No physical closure or safety claim follows.
+
+## Native qualification — pre-dispatch getter refusal
+
+The controlled synthetic fixture used the actual E33 recorder, shared
+powered-arc construction, TudatPy engine and nonzero stationary origin.
+It used a constant synthetic Moon ephemeris and no candidate state or
+SPICE queries. At the point where the recorder requests its binding
+proof, the native SSB/J2000 origin and the coupled **local** initial
+translation match the fixture exactly. The reference Moon ephemeris
+is readable. The actual `Spacecraft.state` and `Moon.state` getters
+both raise `TudatError`: they are "only valid during a propagation."
+The [receipt](experiments/0430-e33-9-native-gate.json) preserves both
+responses and the first exception. No arc was dispatched, no witness
+was published and no TNW basis refusal was observed.
+
+This result isolates the unmet gate: the current binding requests
+runtime getter evidence before TudatPy initializes those getters.
+Reading the ephemeris or copying the configured state would not prove
+what the callback sees. The existing refusal was preserved; armed versus
+disarmed native parity and the cold audit of an actual native witness
+were not reached.
+
+The full unsharded local live regression passed all **508 tests** on
+`b60421e`, with no skips or failures. This includes the existing native
+fixed-origin guidance controls during propagation with capture disarmed.
+Those checks cannot substitute for qualification of the armed binding.
+The portable test sources and model are unchanged. E33.10 did not run.
+
+Before another controlled attempt, design how to prove configured
+origin and local state before dispatch, and prove the real getter frame
+at a native initialization point where the getters are valid, before
+any armed witness is accepted. Keep the two claims separate and refuse
+on missing or inconsistent evidence. No change to the model, tolerances
+or capture acceptance is made here.

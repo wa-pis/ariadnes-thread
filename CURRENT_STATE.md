@@ -2,7 +2,7 @@
 
 Updated: 2026-12-21 (Europe/Samara). Keep under 60 lines.
 
-## Current: E33.9 offline verification
+## Current: E33.9 native binding blocked
 
 [ADR0428](docs/adr/0428-retain-original-m2-grid-screen.md) retains the one
 M2 replay and independent audit: 1,980 solved, 256 mass-feasible, exact
@@ -16,10 +16,13 @@ original model, tolerances and one seed in T2/T3. [ADR0430](docs/adr/0430-verify
 verifies offline admission, optional native binding via a fake dispatch,
 first TNW refusal capture and independent audit. The [full portable
 regression](docs/adr/0430-verify-e33-tnw-capture-offline.md#full-portable-regression--2026-12-21)
-passed on `4560cbf`: 10,830 passed, 42 historical skips and 508 live
-tests deselected. Native fixture and live qualifications remain pending;
-no SPICE, integration or E33.10 was run. Off-front admission remains
-design only.
+passed on `4560cbf`: 10,830 passed and 42 historical skips. All 508
+live regression tests passed on `b60421e`. The [controlled native
+probe](docs/adr/0430-verify-e33-tnw-capture-offline.md#native-qualification--pre-dispatch-getter-refusal)
+could read the configured origin but not the actual spacecraft/Moon
+getters before native dispatch. No trial arc or witness; E33.10 stays
+blocked. Design the native getter observation point next. Off-front
+admission remains design only.
 
 [ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md#e319-full-live-qualification)
 qualifies artificial capture and cold audit; live capture was disarmed.

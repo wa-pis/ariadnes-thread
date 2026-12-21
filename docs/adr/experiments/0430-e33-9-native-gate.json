@@ -1,0 +1,170 @@
+{
+  "armed_capture_qualified": false,
+  "candidate": "d0004-t0001",
+  "controlled_fixture": {
+    "actual_entry": "space_nav.research_propagation._run_sampled_arc",
+    "engine_angles_rad": [
+      0.0,
+      0.0
+    ],
+    "force_setup": "synthetic Moon point mass (GM = 1 m^3/s^2) and installed departure TNW engine",
+    "isp_s": 450.0,
+    "mass_kg": 2000.0,
+    "max_thrust_n": 1000.0,
+    "no_candidate_state_used": true,
+    "observation": {
+      "admission_count": 0,
+      "capture_status": "not-reached",
+      "first_error": {
+        "message": "Error when attempting to retrieve translational state from Spacecraft, the function you are using is only valid during a propagation.  It cannot be used outside of a propagation. To retrieve a body translational/rotational state outside of a propagation, extract it from the relevant  environment model (Body.ephemeris, Body.rotation_model, etc.) ",
+        "type": "TudatError"
+      },
+      "fixture": {
+        "case": "synthetic-fresh-body-pre-dispatch",
+        "end_tdb_s_hex": "0x1.9400000000000p+6",
+        "epoch_tdb_s_hex": "0x1.9000000000000p+6",
+        "initial_local_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x0.0p+0"
+        ],
+        "initial_ssb_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x0.0p+0"
+        ],
+        "moon_ephemeris_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      },
+      "native_arc_attempts": 0,
+      "probe_observation": {
+        "central_ephemeris_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "coupled_initial_translation_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x0.0p+0"
+        ],
+        "native_getters": {
+          "Moon": {
+            "exception": "TudatError",
+            "message": "Error when attempting to retrieve translational state from Moon, the function you are using is only valid during a propagation.  It cannot be used outside of a propagation. To retrieve a body translational/rotational state outside of a propagation, extract it from the relevant  environment model (Body.ephemeris, Body.rotation_model, etc.) "
+          },
+          "Spacecraft": {
+            "exception": "TudatError",
+            "message": "Error when attempting to retrieve translational state from Spacecraft, the function you are using is only valid during a propagation.  It cannot be used outside of a propagation. To retrieve a body translational/rotational state outside of a propagation, extract it from the relevant  environment model (Body.ephemeris, Body.rotation_model, etc.) "
+          }
+        },
+        "origin_frame": [
+          "SSB",
+          "J2000"
+        ],
+        "origin_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      },
+      "recorder_active": false,
+      "sidecar_present": false,
+      "spice_queries": 0
+    },
+    "probe_setup_correction": "An AttributeError in the test harness was corrected before the native engine was installed; no arc or capture was attempted in that setup.",
+    "probe_source_sha256": "429b14d8170685cb6cde3fc90396edab01e5a2350f26c34f95ba3b9aab1db4ec",
+    "profile": "precision-fixed-origin-rkdp87-t2-v1",
+    "raw_report_sha256": "c2809a50d7ada8f939861e86391d2cb576208cbfec7fa5dfdc967f669a09414f"
+  },
+  "e33_10_run": false,
+  "environment": {
+    "packages": {
+      "pytest": {
+        "build": "pyhcf101f3_1",
+        "version": "8.4.2"
+      },
+      "spiceypy": {
+        "build": "py312hf57c059_0",
+        "version": "8.2.0"
+      },
+      "tudatpy": {
+        "build": "py312h2196d89_3",
+        "version": "1.0.0"
+      }
+    },
+    "python": "3.12.14"
+  },
+  "live_regression": {
+    "after": {
+      "branch": "dev",
+      "porcelain": "",
+      "revision": "b60421eb4ab91c7febfaffc0e6ecbc3fd355851a"
+    },
+    "before": {
+      "branch": "dev",
+      "porcelain": "",
+      "revision": "b60421eb4ab91c7febfaffc0e6ecbc3fd355851a"
+    },
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "-m",
+      "live",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "tmp_path_retention_policy=failed",
+      "--basetemp",
+      "<outside checkout>/test-tmp",
+      "--junitxml",
+      "<outside checkout>/pytest.xml"
+    ],
+    "deselected": 10872,
+    "distinct_junit_cases": 508,
+    "elapsed_s": 611.74,
+    "exit_code": 0,
+    "failed": 0,
+    "finished_utc": "2026-12-21T19:24:00.578046+00:00",
+    "local_raw_evidence_sha256": {
+      "pytest.log": "5c6bfae49cab5eb5ec011efb7d73d6baaebafe517d5e8ddee5e56dcad6185c39",
+      "pytest.xml": "eecbe1930b7d8b249c8dbac6aea6f5ac87526e706781bac7cf677f3626e2268b",
+      "status.json": "838408e15f43b521cd44f539eaa487bc3eb65c1286b2bbc36f23e837024b7408"
+    },
+    "native_unarmed_fixed_origin_guidance_passed": 24,
+    "passed": 508,
+    "skipped": 0,
+    "started_utc": "2026-12-21T19:13:48.048693+00:00"
+  },
+  "native_witness_cold_audit_reached": false,
+  "portable_test_revision": "4560cbfadf5ef8e1b56c6d0bd44577ee2f1be987",
+  "schema": "ariadna-e33-native-gate-evidence-v1",
+  "stage": "E33.9",
+  "status": "native-binding-blocked",
+  "tested_revision": "b60421eb4ab91c7febfaffc0e6ecbc3fd355851a"
+}
