@@ -1,15 +1,20 @@
-## Current — screen saved M2 alternatives
+## Current — screen the original M2 grid
 
-[ADR0426](../../../docs/adr/0426-screen-saved-m2-alternatives.md) pins
-ADR0119, authenticates the two matching 16-row outputs and ranks the
-retained rows only. Use archived SI, TDB/J2000, GMs and radii to derive
-the orbital-plane angles and ideal max-thrust burn scales. Keep energy,
-both plane angles and worst burn ratio on an unweighted Pareto front;
-use directional spacing for the shortlist. A separate offline audit
-reconstructed all 16 rows, the Pareto set, five selections and the
-nomination `d0004-t0000`. TNW activation,
-SPICE, propagation and candidate promotion remain outside this campaign.
+[ADR0427](../../../docs/adr/0427-screen-original-m2-grid.md) exports the solved ledger from the private M2 search and verifies
+the same frozen inputs, counters and original Pareto rows before
+screening. Apply ADR0426 proxies to all TDB/J2000 rows and compare the
+four-objective front with and without the separate 50 kg ideal reserve.
+Keep deterministic group rankings, a dated diverse comparison table,
+six maps and an independent offline audit. Keep the production M3
+handoff Pareto-only; propose a separately validated research ledger
+for an off-front candidate. No propagation, tuning or TNW activation.
 
+<a name="current--screen-saved-m2-alternatives"></a>
+### Prior — saved M2 comparison
+
+[ADR0426](../../../docs/adr/0426-screen-saved-m2-alternatives.md) ranks only the authenticated 16 retained rows and
+nominates `d0004-t0000` under the arrival-first rule. Those artifacts and
+their authority remain unchanged.
 
 ## Prior — observe and retain one refused TNW callback
 

@@ -3322,7 +3322,8 @@ and does not reopen E31.3.
 
 ### Requirement: Screen saved M2 candidates before a physical trial
 
-E33 SHALL compare only the authenticated ADR0119 M2 archive to the
+The saved-only E33 comparison (E33.1–E33.3) SHALL compare only the
+authenticated ADR0119 M2 archive to the
 `d0001-t0035` control under [ADR0426](../../../../../docs/adr/0426-screen-saved-m2-alternatives.md).
 The 500 kg scenario, orbit shape and orientation, free Mars arrival phase,
 dynamics and scientific gates SHALL stay fixed. E31.3 and live TNW capture
@@ -3342,3 +3343,51 @@ are outside this campaign.
 
 - **WHEN** the independent offline checker receives the archive and report
 - **THEN** it SHALL independently verify provenance, all 16 metrics, frontier membership, ordered shortlist and the nomination or absence of one. E33 SHALL retain the checked report and stop before any new physical trial. A nomination SHALL NOT be represented as physical feasibility, numerical closure, or authority to run it.
+
+### Requirement: Screen the complete original M2 grid before a physical trial
+
+The follow-up screen SHALL replay the original grid under
+[ADR0427](../../../../../docs/adr/0427-screen-original-m2-grid.md) using
+the same ADR0119 scenario, 44 × 45 grid, kernel provenance, constants
+and Lambert method. It SHALL preserve the public M2 and M3 behavior,
+unchanged physical inputs and gates and all retained evidence.
+TudatPy/SPICE is authorized for M2 work only. This campaign SHALL NOT
+run M3 integration, physical targeting, real TNW capture or E31.3.
+
+#### Scenario: Preserve the full M2 ledger and check the historical result
+
+- **WHEN** the pinned M2 search is rerun for the full-grid screen
+- **THEN** the private export SHALL contain exactly 1,980 distinct
+  solved cells and zero failures, including 256 original mass-feasible
+  rows and the same 16 original Pareto candidates in the same order and
+  with the same scientific values; the public search output SHALL
+  remain unchanged. The screen SHALL refuse inconsistent runs, resource
+  provenance or historical scientific rows and retain the first difference.
+
+#### Scenario: Compare feasible groups across the full launch window
+
+- **WHEN** a ledger passes the historical comparison
+- **THEN** the screen SHALL report all 1,980 cells with both J2000
+  excess vectors, four ADR0426 objectives, both estimated burn durations
+  and ratios, per-burn delta-v, worst plane angle, both absolute normal
+  speeds, ideal dry margin and signed ideal delta-v headroom. It SHALL
+  compare four-objective fronts and the group rankings with zero and
+  50 kg ideal reserve, show balanced-screen counts and retain up to ten
+  comparison rows including the four declared references. Six heatmaps
+  SHALL cover the same departure-date and flight-duration axes and mark
+  those comparison rows.
+
+#### Scenario: Audit recommendations while preserving the M3 boundary
+
+- **WHEN** the independent offline checker receives the frozen inputs,
+  complete ledger and report
+- **THEN** it SHALL recompute the historical front and mass counts,
+  scientific proxies, front memberships, grouping, reserve sensitivity,
+  comparison row identities and recommendation without importing the
+  screen. A passing result SHALL distinguish original Pareto membership
+  from an off-front candidate, retain the checked report, and stop for
+  user selection. Any proposed research handoff SHALL bind a candidate
+  to the independently audited matching grid and preserve the existing
+  scenario, provenance, epoch, velocity, mass and model checks; the
+  production handoff SHALL still reject even a valid off-front row.
+  No ideal score SHALL establish physical feasibility or authorize a trial.

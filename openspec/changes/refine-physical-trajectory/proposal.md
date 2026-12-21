@@ -1,12 +1,11 @@
-## Current — compare saved M2 alternatives before another physical trial
+## Current — compare the original M2 grid before a physical trial
 
-[ADR0426](../../../docs/adr/0426-screen-saved-m2-alternatives.md) selects E33:
-compare the authenticated retained M2 front against `d0001-t0035` using
-ideal energy, geometry and estimated burn scales. Preserve the 500 kg
-mission contract. The 16 saved rows are the full input, not a new search.
-The independently audited shortlist nominates `d0004-t0000`. No physical
-run follows without a separate choice.
-
+[ADR0427](../../../docs/adr/0427-screen-original-m2-grid.md) extends E33 after [ADR0426](../../../docs/adr/0426-screen-saved-m2-alternatives.md).
+The 16 saved ideal rows exclude 240 other cells that met the original
+dry-mass check. Replay the original 44 × 45 grid once and compare all
+solved rows before filtering. Keep the 500 kg mission and the public
+M2/M3 contracts unchanged. Deliver audited energy/geometry rankings,
+window maps, and a research handoff design; stop for the user's selection.
 
 ## Prior — first TNW basis refusal capture qualified
 

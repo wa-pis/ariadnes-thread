@@ -3,13 +3,14 @@
 Updated: 2026-12-21 (Europe/Samara). Keep under 60 lines.
 
 
-## Current: E33 saved M2 candidate screen
+## Current: E33 full-grid M2 comparison
 
+[ADR0427](docs/adr/0427-screen-original-m2-grid.md) designs the authorized replay of the original 44 × 45 grid.
 [ADR0426](docs/adr/0426-screen-saved-m2-alternatives.md#audited-comparison)
-compares all 16 retained M2 rows and presents five alternatives to
-`d0001-t0035` under the 500 kg scenario. The audited arrival-first rule
-nominates `d0004-t0000`: better plane angles with +1.237 km/s ideal
-delta-v. The next physical trial is not selected. Automation stays paused.
+audited the 16 retained rows and nominated `d0004-t0000` under its
+arrival-first rule. That result stands. The physical selection, including
+the preference for `d0004-t0001`, waits for the full-grid comparison.
+No M3 integration, real TNW capture or E31.3 repeat. Automation stays paused.
 
 [ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md#e319-full-live-qualification)
 qualifies the TNW capture and cold audit; real activation is deferred.
