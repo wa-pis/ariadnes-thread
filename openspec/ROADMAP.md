@@ -14,8 +14,11 @@ independent agreement for an ideal coast does not validate finite burns.
 [ADR0428](../docs/adr/0428-retain-original-m2-grid-screen.md) retains
 an independently audited replay of E33's original 44 × 45 grid. It
 found 39 off-front choices on the 55-row four-objective front with 50 kg
-ideal reserve. The first engineering trial recommendation is
-`d0004-t0001`; await candidate selection. No physical trial.
+ideal reserve. The user selected the retained legacy candidate
+`d0004-t0001`. [ADR0429](../docs/adr/0429-design-first-e33-physical-trial.md) fixes one seed
+for a T2/T3 comparison on the original M3 model and defines a first TNW
+basis refusal witness. The native capture binding must be implemented and
+qualified before any separately authorized retained trial. Design only.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics
@@ -55,7 +58,7 @@ with their criteria intact. M3/task 3.9 remains open.
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | Selected design: one distinct 450 kg scenario, one fixed fuel probe and at most one fit. | E31.3 consumed once; audit verified only the partial record. No automatic mass continuation or global inference. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |
-| E33 | Complete through the audited original grid and recommendation (ADR0428). | The user selects a physical candidate separately; the off-front research handoff is design only. |
+| E33 | Audited original grid (ADR0428); first physical trial selected and designed (ADR0429). | Implement and qualify native capture before one separately authorized fixed-seed T2/T3 trial; no new grid, fit or off-front admission. |
 | E34 | If measured conditioning or comparative qualification supports it: multiple shooting. | Same physical controls plus continuity-constrained nodes; separate bounded design/qualification, unreset replay. |
 | E35 | First confirmed orbit-membership result: stop expanding search and verify independent dynamics, model sensitivity and existing M3 error/safety gates. | No automatic old-F0 or M3/task3.9 completion; shared-profile agreement alone is insufficient. |
 

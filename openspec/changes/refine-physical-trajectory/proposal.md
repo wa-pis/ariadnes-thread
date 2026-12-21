@@ -1,3 +1,14 @@
+## Selected next step — first E33 physical trial
+
+The user selected `d0004-t0001` after the audited ideal-model screen.
+[ADR0429](../../../docs/adr/0429-design-first-e33-physical-trial.md) specifies one fixed-command
+M3 comparison with the original 500 kg dry mass, dynamics and tolerances.
+The trial checks guarded completion, agreement of T2 and T3, and closure
+against one common point on the fixed Mars orbit. If TNW basis
+construction refuses, capture its first eligible native operands
+without changing guidance. Qualification precedes any retained trial.
+This step is design only; no SPICE or integration.
+
 ## Current — compare the original M2 grid before a physical trial
 
 [ADR0427](../../../docs/adr/0427-screen-original-m2-grid.md) extends E33 after [ADR0426](../../../docs/adr/0426-screen-saved-m2-alternatives.md).

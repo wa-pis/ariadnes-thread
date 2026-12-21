@@ -1,3 +1,22 @@
+## Selected next step — compare one physical seed and preserve the first TNW refusal
+
+[ADR0429](../../../docs/adr/0429-design-first-e33-physical-trial.md) binds the selected
+legacy `d0004-t0001` row to both ADR0119 fronts and the audited ADR0428
+grid. Keep the public handoff unchanged. After authorization and
+preflight, bind named Moon/Mars geometric states at the original epochs
+and freeze one finite-burn seed. Run T2 first and T3 only after a valid
+T2 history and one fixed Mars target phase. Compare exact native coepochs
+and the existing position, velocity, mass, continuity and goal gates.
+
+A versioned, separately qualified native capture binds each powered
+callback to the actual stationary integration origin while verifying
+its getters remain SSB/J2000 in SI. Reuse unchanged TNW arithmetic and
+allow one exclusive first-witness attempt across the powered windows.
+Retain first errors and partial evidence even if capture fails. A cold
+auditor verifies the trial and any witness independently; no repeat,
+retargeting, optimizer or E31.3 replay. This design does not qualify the
+binding or authorize a native run.
+
 ## Current — screen the original M2 grid
 
 [ADR0427](../../../docs/adr/0427-screen-original-m2-grid.md) exports the solved ledger from the private M2 search and verifies

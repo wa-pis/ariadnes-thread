@@ -1,5 +1,41 @@
 ## ADDED Requirements
 
+### Requirement: Check the selected E33 physical seed and capture the first TNW refusal
+
+Under ADR0429 the research path SHALL admit only the selected legacy
+`d0004-t0001` for this trial, preserving the original 2,000/500 kg
+vehicle, M3 force and guidance models, tolerances, fixed endpoint
+epochs and free prograde phase on the original Mars orbit. It SHALL
+leave public refinement and historical evidence unchanged.
+
+#### Scenario: Freeze one authenticated seed before scientific dispatch
+
+- **WHEN** a separately authorized trial is requested on a qualified build
+- **THEN** the four archived candidate rows, audit, raw and normalized scenario identities, loaded kernel and force resources, and geometric named Moon/Mars inputs SHALL match ADR0429 before dispatch
+- **AND** one canonical six-control seed, four ordered epochs and initial SSB state/mass SHALL be frozen after existing boundary and analytic checks; no reuse of other candidates' body states or M2 replay SHALL be allowed
+- **AND** absent, mismatched or unqualified inputs or capture wiring SHALL refuse before native dispatch of the affected trial or arc.
+
+#### Scenario: Score both profiles at one phase and at exact coepochs
+
+- **WHEN** T2 completes all three arcs with valid guards and yields a valid bounded phase selection
+- **THEN** at most one T3 SHALL run with the identical frozen inputs except for registered step settings, even if T2 misses the target; otherwise T3 SHALL stay unstarted
+- **AND** the four paired boundaries SHALL use exact native epoch keys and inclusive 10 m, 1e-4 m/s and 1e-6 kg limits; both unreset endpoints SHALL be scored independently at the same frozen phase and epoch with inclusive 1,000 m and 0.01 m/s limits
+- **AND** existing per-arc completion, continuity, mass and guard checks SHALL apply. No repeat, reset, change of controls/force model, optimizer or E31.3 replay is allowed.
+
+#### Scenario: Preserve the first eligible native refusal and original outcome
+
+- **WHEN** an admitted powered callback reaches a basis refusal with finite raw SSB/J2000 getter operands and finite rounded relative operands
+- **THEN** the separately qualified binding SHALL preserve the actual fixed origin, the raw words, reached trace and exact scope/ordinal of that refusal in one exclusive atomic sidecar of at most 16 KiB, before unwind; all declared powered arcs SHALL share one attempt consumed even on publication failure
+- **AND** neither history add-back nor capture SHALL change callback getter reads, arithmetic, existing thresholds, exception or control flow; coast SHALL be disarmed
+- **AND** the retained outcome SHALL preserve first-error and partial-run evidence independently, distinguish ineligible, incomplete or unbound capture from a witnessed refusal, and SHALL NOT infer a native accepted step from the callback's rounded epoch label.
+
+#### Scenario: Independently audit completion, agreement, closure and capture
+
+- **WHEN** retained evidence is available for cold audit
+- **THEN** the auditor SHALL independently reconstruct identities, phase and target, time/state/mass comparisons and any eligible refusal trace from retained operands, with no SPICE or integration
+- **AND** success with a refusal witness, missing evidence, drift or mismatch SHALL fail the corresponding gate; armed completion without a witness SHALL report no observed basis refusal in that scope
+- **AND** a verified refusal, pair agreement or closure SHALL NOT by itself claim independent force-model validation, production convergence, mission safety or M3/task 3.9 completion.
+
 ### Requirement: Run one qualified free-arrival-phase targeting campaign
 
 Under ADR0384 the system SHALL extend the maintained research path for the

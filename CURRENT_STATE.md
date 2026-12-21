@@ -2,21 +2,25 @@
 
 Updated: 2026-12-21 (Europe/Samara). Keep under 60 lines.
 
-
-## Current: E33 full-grid M2 comparison
+## Current: first E33 physical trial design
 
 [ADR0428](docs/adr/0428-retain-original-m2-grid-screen.md) retains the one
 M2 replay and independent audit: 1,980 solved, 256 mass-feasible, exact
 legacy 16-row front. With 50 kg ideal reserve, 212 remain; 39 of 55 rows
 on the extended front were outside the legacy front.
-The screen nominates `d0005-t0000` by worst angle; the first engineering
-trial recommendation is `d0004-t0001` (smaller burn and higher ideal dry
-margin). The user has not selected a trial. Off-front admission remains
-an [ADR0427 design](docs/adr/0427-screen-original-m2-grid.md#consequences-and-revisit-conditions).
-No M3 integration, real TNW capture or E31.3 repeat. Automation stays paused.
+The screen nominates `d0005-t0000` by worst angle; the user selected
+the retained `d0004-t0001` for the first physical trial.
+
+[ADR0429](docs/adr/0429-design-first-e33-physical-trial.md) designs one fixed seed in T2,
+then T3 only after valid T2 completion. Preserve the 500 kg dry mass,
+force model and gates, score one common Mars phase and retain the first
+TNW basis refusal with operands. Next: E33.9 implementation and
+qualification; E33.10 retained execution is separate. Design verified
+against the archives at `34ba69c`; no SPICE or integration. Automation
+stays paused. Off-front admission remains design only.
 
 [ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md#e319-full-live-qualification)
-qualifies the TNW capture and cold audit; real activation is deferred.
+qualifies artificial capture and cold audit; live capture was disarmed.
 E31.3 remains consumed and unattributed.
 
 [ADR0424](docs/adr/0424-design-synthetic-tnw-stability-screen.md#e317-full-live-qualification)
