@@ -1,0 +1,57 @@
+{
+  "actual_native_capture_qualified": false,
+  "candidate": "d0004-t0001",
+  "e33_10_run": false,
+  "live_regression_run": false,
+  "portable_regression": {
+    "after": {
+      "branch": "dev",
+      "porcelain": "",
+      "revision": "4560cbfadf5ef8e1b56c6d0bd44577ee2f1be987"
+    },
+    "before": {
+      "branch": "dev",
+      "porcelain": "",
+      "revision": "4560cbfadf5ef8e1b56c6d0bd44577ee2f1be987"
+    },
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "--offline",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "tmp_path_retention_policy=failed",
+      "--basetemp",
+      "<outside checkout>/test-tmp",
+      "--junitxml",
+      "<outside checkout>/pytest.xml"
+    ],
+    "deselected_live": 508,
+    "elapsed_s": 3403.19,
+    "environment": "CPython 3.12.14 (pinned space-nav Conda environment)",
+    "errors": 0,
+    "exit_code": 0,
+    "failed": 0,
+    "finish_utc": "2026-12-21T19:05:56.337833+00:00",
+    "junit_agrees_with_terminal_summary": true,
+    "junit_distinct_cases": 10872,
+    "local_raw_evidence_sha256": {
+      "pytest.log": "a8891fdaa63a7a52113d6cdd4b7362533758c0840d82586f244243d57a0c8ac8",
+      "pytest.xml": "af3bd1b381f551b47dece1c6ae132fbf1a7a392acb3f30fae0eb5e36f141cfb9",
+      "status.json": "a3f51882d5ae26bae2a7cbc2b2b813212a72a06b2d19bcbf4ee9a713a8c4ff1a"
+    },
+    "passed": 10830,
+    "skipped_historical": 42,
+    "start_utc": "2026-12-21T18:09:12.029305+00:00"
+  },
+  "schema": "ariadna-e33-portable-qualification-v1",
+  "spice_run": false,
+  "stage": "E33.9",
+  "status": "portable-verified",
+  "trajectory_integration_run": false
+}

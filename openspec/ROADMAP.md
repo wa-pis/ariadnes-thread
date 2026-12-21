@@ -18,9 +18,9 @@ ideal reserve. The user selected the retained legacy candidate
 `d0004-t0001`. [ADR0429](../docs/adr/0429-design-first-e33-physical-trial.md) fixes one seed
 for a T2/T3 comparison on the original M3 model and defines a first TNW
 basis refusal witness. [ADR0430](../docs/adr/0430-verify-e33-tnw-capture-offline.md)
-verifies the artificial path and cold audit. Complete portable regression
-and qualify the actual native capture binding before the separately authorized
-retained trial.
+verifies the artificial path, cold audit and full portable regression.
+Qualify the actual native capture binding and live regression before the
+separately authorized retained trial.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics
@@ -60,7 +60,7 @@ with their criteria intact. M3/task 3.9 remains open.
 | E30 | Same E29 observations: scaled sensitivity, active-bound distances and endpoint geometry explain the outcome. | No extra native work/optimizer; counterfactual bound-removal studies deferred. |
 | E31 | Selected design: one distinct 450 kg scenario, one fixed fuel probe and at most one fit. | E31.3 consumed once; audit verified only the partial record. No automatic mass continuation or global inference. |
 | E32 | If departure geometry remains material: free lunar phase or actual waiting. | Distinct initial-state versus retiming choices; user's decision and new data contract required. |
-| E33 | Audited grid and selected first candidate; E33.9 artificial path verified (ADR0430). | Finish portable regression and qualify native capture/live tests before one separately authorized fixed-seed T2/T3 trial; no new grid, fit or off-front admission. |
+| E33 | Audited grid and selected first candidate; E33.9 artificial path and portable regression verified (ADR0430). | Qualify native capture and live tests before one separately authorized fixed-seed T2/T3 trial; no new grid, fit or off-front admission. |
 | E34 | If measured conditioning or comparative qualification supports it: multiple shooting. | Same physical controls plus continuity-constrained nodes; separate bounded design/qualification, unreset replay. |
 | E35 | First confirmed orbit-membership result: stop expanding search and verify independent dynamics, model sensitivity and existing M3 error/safety gates. | No automatic old-F0 or M3/task3.9 completion; shared-profile agreement alone is insufficient. |
 

@@ -14,10 +14,12 @@ the retained `d0004-t0001` for the first physical trial.
 [ADR0429](docs/adr/0429-design-first-e33-physical-trial.md) fixes the
 original model, tolerances and one seed in T2/T3. [ADR0430](docs/adr/0430-verify-e33-tnw-capture-offline.md)
 verifies offline admission, optional native binding via a fake dispatch,
-first TNW refusal capture and independent audit. The full portable run
-was interrupted; portable and native qualification are still pending. E33.10 remains
-separate. No SPICE or integration was run. Automation stays paused.
-Off-front admission remains design only.
+first TNW refusal capture and independent audit. The [full portable
+regression](docs/adr/0430-verify-e33-tnw-capture-offline.md#full-portable-regression--2026-12-21)
+passed on `4560cbf`: 10,830 passed, 42 historical skips and 508 live
+tests deselected. Native fixture and live qualifications remain pending;
+no SPICE, integration or E33.10 was run. Off-front admission remains
+design only.
 
 [ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md#e319-full-live-qualification)
 qualifies artificial capture and cold audit; live capture was disarmed.

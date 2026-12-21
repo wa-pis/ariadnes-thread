@@ -2,7 +2,7 @@
 
 Date: 2026-12-21 (Europe/Samara)
 Decision status: accepted — retain scoped artificial qualification of ADR0429
-Implementation: focused artificial verification complete; full portable and native qualification pending
+Implementation: focused artificial verification and full portable regression complete; native qualification pending
 Scope / milestone: E33.9 offline in M3
 Reviewed base: `4176407ff1fdd64241daf297bb401ef00fd08de7`
 Related OpenSpec: [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-check-the-selected-e33-physical-seed-and-capture-the-first-tnw-refusal), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e33--screen-saved-m2-alternatives)
@@ -61,7 +61,7 @@ corrupt or unverified witness evidence is not a reproduced refusal.
   yielded incomplete capture.
 - The canonical portable run was stopped at **6,476 passed, 14 skipped,
   508 live deselected** with no failures reported before interruption
-  (36 min 19 s). Full portable qualification remains open. The earlier
+  (36 min 19 s). Full portable qualification was still open at that point. The earlier
   scratch-checkout run was invalid for cold import tests: isolated
   processes resolved the editable package in the canonical checkout,
   which produced source-inventory mismatches. Ruff, link/diff checks
@@ -71,7 +71,20 @@ corrupt or unverified witness evidence is not a reproduced refusal.
   No claims about physical closure, numerical convergence, mission
   safety or M3/task 3.9 completion follow from the artificial evidence.
 
-Next gate: complete portable regression and separately qualify the same
-binding on an authorized controlled native fixture and the required
-live tests, without a retained candidate trial. Actual child exit/signal/stderr and the native result custody
-remain to be checked with that native execution path.
+## Full portable regression — 2026-12-21
+
+One unsharded `pytest --offline` run on revision
+`4560cbfadf5ef8e1b56c6d0bd44577ee2f1be987` completed in the pinned
+CPython 3.12.14 Conda environment. It ran from the canonical checkout,
+clean at the same revision before and after. The [qualification
+receipt](experiments/0430-e33-9-portable-qualification.json) records exit
+code 0 and **10,830 passed, 42 historical replay skips and 508 live tests
+deselected** in 56 min 43 s. The JUnit result has 10,872 distinct test
+cases and agrees with the terminal summary. The earlier interrupted
+run remains separate evidence. Per-test temporary paths were kept on
+failure only to limit disk use; the selection was unchanged.
+
+The actual native origin and getter semantics, armed capture on a
+controlled fixture, native result custody and required live regression
+remain separate gates. This run did not use SPICE, integrate a
+trajectory, or execute E33.10. No physical closure or safety claim follows.
