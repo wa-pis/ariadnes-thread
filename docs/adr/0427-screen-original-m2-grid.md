@@ -2,7 +2,7 @@
 
 Date: 2026-12-21 (Europe/Samara)
 Decision status: accepted — user selected the full-grid comparison before a physical trial
-Implementation: designed; the replay and its independent audit are pending
+Implementation: isolated collector, screen and audit implemented and scoped tests passed; the replay is pending
 Scope / milestone: M3, E33.4–E33.7; one original M2 grid and its offline comparison
 Base revision: `4b902cb735af40c362613844547941c46da151d6`, clean published dev
 Related OpenSpec: [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-screen-the-complete-original-m2-grid-before-a-physical-trial), [design](../../openspec/changes/refine-physical-trajectory/design.md#current--screen-the-original-m2-grid), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e33--screen-saved-m2-alternatives)
@@ -37,7 +37,8 @@ with the pinned TudatPy/SPICE kernels, M2 constants and existing
 Sun-centred zero-revolution prograde Lambert solver. Keep the 2,000/500 kg
 vehicle, 1,000 N thrust, 450 s Isp, window, orbit shapes and orientations,
 free Mars arrival phase and all physical gates. Capture the solved ledger
-at the existing private search boundary before Pareto filtering. Keep
+at the existing private cell evaluator before Pareto filtering. The
+observer is installed only inside the isolated collector process. Keep
 the normal public M2 result and its ordering, filtering, signatures and
 CLI unchanged. Bind the input, ordered resources, source revision,
 row identities, outputs and tool versions in new artifacts; retain the
@@ -127,3 +128,18 @@ checks, Ruff and strict OpenSpec. The current scope excludes M3 integration,
 including broad test invocations that perform it; report any required full
 qualification deferred by that exclusion. Link the result record from
 OpenSpec and retain all ADR0119/ADR0426 artifacts unchanged.
+
+### Implementation verification
+
+- [Collector](experiments/0427/collect.py), [screen](experiments/0427/grid_screen.py)
+  and [independent auditor](experiments/0427/grid_audit.py) run as separate
+  processes. [Focused tests](../../tests/test_e33_full_grid.py) cover unchanged
+  M2 filtering, analytic metrics, both reserve boundaries, full-size
+  artificial input, file exclusivity and tampered operands and maps.
+- 96 focused portable checks and 13 isolated native M2 tests passed.
+  No full live run: existing live tests/CI include M3 integration.
+- An early private callback edit to `transfer.py` caused archived M3
+  source-pin refusals during the first portable run (stopped). The
+  experiment now observes the unchanged evaluator in its own process.
+  The affected artificial replay tests pass without modifying a source
+  pin, scientific gate, production module or existing test.

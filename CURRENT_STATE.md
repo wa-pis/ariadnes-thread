@@ -10,6 +10,8 @@ Updated: 2026-12-21 (Europe/Samara). Keep under 60 lines.
 audited the 16 retained rows and nominated `d0004-t0000` under its
 arrival-first rule. That result stands. The physical selection, including
 the preference for `d0004-t0001`, waits for the full-grid comparison.
+The isolated ledger capture and offline audit pass 96 focused portable and
+13 M2-only live tests; the original single-grid replay is next.
 No M3 integration, real TNW capture or E31.3 repeat. Automation stays paused.
 
 [ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md#e319-full-live-qualification)
