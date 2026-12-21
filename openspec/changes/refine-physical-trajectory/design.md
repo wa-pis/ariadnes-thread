@@ -8,6 +8,8 @@ Keep deterministic group rankings, a dated diverse comparison table,
 six maps and an independent offline audit. Keep the production M3
 handoff Pareto-only; propose a separately validated research ledger
 for an off-front candidate. No propagation, tuning or TNW activation.
+[ADR0428](../../../docs/adr/0428-retain-original-m2-grid-screen.md) retains
+verified historical parity, the full comparison and its handoff check.
 
 <a name="current--screen-saved-m2-alternatives"></a>
 ### Prior — saved M2 comparison

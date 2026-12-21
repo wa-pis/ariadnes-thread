@@ -2,7 +2,7 @@
 
 Date: 2026-12-21 (Europe/Samara)
 Decision status: accepted — user selected the full-grid comparison before a physical trial
-Implementation: isolated collector, screen and audit implemented and scoped tests passed; the replay is pending
+Implementation: isolated collector, screen and audit implemented; the measured replay and verification are retained in [ADR0428](0428-retain-original-m2-grid-screen.md)
 Scope / milestone: M3, E33.4–E33.7; one original M2 grid and its offline comparison
 Base revision: `4b902cb735af40c362613844547941c46da151d6`, clean published dev
 Related OpenSpec: [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-screen-the-complete-original-m2-grid-before-a-physical-trial), [design](../../openspec/changes/refine-physical-trajectory/design.md#current--screen-the-original-m2-grid), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e33--screen-saved-m2-alternatives)

@@ -5,13 +5,14 @@ Updated: 2026-12-21 (Europe/Samara). Keep under 60 lines.
 
 ## Current: E33 full-grid M2 comparison
 
-[ADR0427](docs/adr/0427-screen-original-m2-grid.md) designs the authorized replay of the original 44 × 45 grid.
-[ADR0426](docs/adr/0426-screen-saved-m2-alternatives.md#audited-comparison)
-audited the 16 retained rows and nominated `d0004-t0000` under its
-arrival-first rule. That result stands. The physical selection, including
-the preference for `d0004-t0001`, waits for the full-grid comparison.
-The isolated ledger capture and offline audit pass 96 focused portable and
-13 M2-only live tests; the original single-grid replay is next.
+[ADR0428](docs/adr/0428-retain-original-m2-grid-screen.md) retains the one
+M2 replay and independent audit: 1,980 solved, 256 mass-feasible, exact
+legacy 16-row front. With 50 kg ideal reserve, 212 remain; 39 of 55 rows
+on the extended front were outside the legacy front.
+The screen nominates `d0005-t0000` by worst angle; the first engineering
+trial recommendation is `d0004-t0001` (smaller burn and higher ideal dry
+margin). The user has not selected a trial. Off-front admission remains
+an [ADR0427 design](docs/adr/0427-screen-original-m2-grid.md#consequences-and-revisit-conditions).
 No M3 integration, real TNW capture or E31.3 repeat. Automation stays paused.
 
 [ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md#e319-full-live-qualification)

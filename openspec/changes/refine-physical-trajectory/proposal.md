@@ -6,6 +6,8 @@ dry-mass check. Replay the original 44 × 45 grid once and compare all
 solved rows before filtering. Keep the 500 kg mission and the public
 M2/M3 contracts unchanged. Deliver audited energy/geometry rankings,
 window maps, and a research handoff design; stop for the user's selection.
+[ADR0428](../../../docs/adr/0428-retain-original-m2-grid-screen.md) records
+the audited original-grid result and the engineering recommendation.
 
 ## Prior — first TNW basis refusal capture qualified
 

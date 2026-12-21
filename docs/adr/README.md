@@ -1,4 +1,5 @@
-- [0427 — Screen the original M2 grid before choosing a physical candidate](0427-screen-original-m2-grid.md) — E33 full-grid replay and independent screen designed; no physical trial.
+- [0428 — Retain the audited comparison of the original M2 grid](0428-retain-original-m2-grid-screen.md) — 1,980 solutions, exact legacy front, 39 new reserve-qualified front rows, six maps; physical trial selection pending.
+- [0427 — Screen the original M2 grid before choosing a physical candidate](0427-screen-original-m2-grid.md) — E33 design and research-only handoff proposal; replay retained in ADR0428.
 - [0426 — Screen saved M2 alternatives before another physical trial](0426-screen-saved-m2-alternatives.md) — E33 independently audited: 16 retained rows, 5 alternatives, `d0004-t0000` nominated; no physical run.
 - [0425 — Capture TNW operands at the first refusal](0425-design-tnw-first-refusal-capture.md) — E31.9 artificial capture and independent audit qualified; all 508 live tests passed with capture disarmed. No activation or E31.3 repeat.
 - [0424 — Screen TNW arithmetic stability on artificial operands](0424-design-synthetic-tnw-stability-screen.md) — E31.6 design for one W construction and a separate exact-dot comparison; no calculations or guidance change.
