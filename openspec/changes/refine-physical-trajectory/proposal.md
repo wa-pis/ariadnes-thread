@@ -6,8 +6,9 @@ M3 comparison with the original 500 kg dry mass, dynamics and tolerances.
 The trial checks guarded completion, agreement of T2 and T3, and closure
 against one common point on the fixed Mars orbit. If TNW basis
 construction refuses, capture its first eligible native operands
-without changing guidance. Qualification precedes any retained trial.
-This step is design only; no SPICE or integration.
+without changing guidance. [ADR0430](../../../docs/adr/0430-verify-e33-tnw-capture-offline.md)
+verifies the artificial entry and cold audit without SPICE or
+integration. Native qualification precedes any retained trial.
 
 ## Current — compare the original M2 grid before a physical trial
 

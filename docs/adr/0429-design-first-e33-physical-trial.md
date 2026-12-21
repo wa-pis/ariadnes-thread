@@ -2,7 +2,7 @@
 
 Date: 2026-12-21 (Europe/Samara)
 Decision status: accepted — user selected `d0004-t0001`; design only
-Implementation: pending; native qualification and retained execution are separate gates
+Implementation: [offline path verified in ADR0430](0430-verify-e33-tnw-capture-offline.md); native qualification and retained execution are separate gates
 Scope / milestone: E33.8–E33.10 in M3
 Reviewed revision: `34ba69c7109c7f10b934b16b6a491cf530d9e6f1`
 Related OpenSpec: [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-check-the-selected-e33-physical-seed-and-capture-the-first-tnw-refusal), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e33--screen-saved-m2-alternatives)

@@ -1,3 +1,4 @@
+- [0430 — Verify the E33 fixed-seed path and TNW capture offline](0430-verify-e33-tnw-capture-offline.md) — artificial admission, capture, shared wiring and cold audit verified; live qualification pending.
 - [0429 — Design the first E33 physical trial with TNW refusal capture](0429-design-first-e33-physical-trial.md) — selected legacy candidate; fixed-seed T2/T3 and native capture design, execution pending.
 - [0428 — Retain the audited comparison of the original M2 grid](0428-retain-original-m2-grid-screen.md) — 1,980 solutions, exact legacy front, 39 new reserve-qualified front rows, six maps; physical trial selection pending.
 - [0427 — Screen the original M2 grid before choosing a physical candidate](0427-screen-original-m2-grid.md) — E33 design and research-only handoff proposal; replay retained in ADR0428.

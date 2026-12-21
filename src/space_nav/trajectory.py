@@ -1446,6 +1446,8 @@ def _install_tnw_engine(
     burn_id: Literal["departure", "arrival"],
     azimuth_rad: object,
     elevation_rad: object,
+    *,
+    refusal_recorder: _TnwRefusalRecorder | None = None,
 ) -> str:
     """Install one maximum-thrust TNW engine on a fresh SSB/J2000 arc system.
 
@@ -1463,6 +1465,7 @@ def _install_tnw_engine(
         _raise_refinement_error(candidate_id, "engine-construction", str(exc), exc)
     direction = _build_tnw_direction_callback(
         candidate_id, bodies, burn_id, azimuth_rad, elevation_rad,
+        **({"refusal_recorder": refusal_recorder} if refusal_recorder is not None else {}),
     )
 
     def thrust(epoch_tdb_s: float) -> float:

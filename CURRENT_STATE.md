@@ -2,7 +2,7 @@
 
 Updated: 2026-12-21 (Europe/Samara). Keep under 60 lines.
 
-## Current: first E33 physical trial design
+## Current: E33.9 offline verification
 
 [ADR0428](docs/adr/0428-retain-original-m2-grid-screen.md) retains the one
 M2 replay and independent audit: 1,980 solved, 256 mass-feasible, exact
@@ -11,13 +11,13 @@ on the extended front were outside the legacy front.
 The screen nominates `d0005-t0000` by worst angle; the user selected
 the retained `d0004-t0001` for the first physical trial.
 
-[ADR0429](docs/adr/0429-design-first-e33-physical-trial.md) designs one fixed seed in T2,
-then T3 only after valid T2 completion. Preserve the 500 kg dry mass,
-force model and gates, score one common Mars phase and retain the first
-TNW basis refusal with operands. Next: E33.9 implementation and
-qualification; E33.10 retained execution is separate. Design verified
-against the archives at `34ba69c`; no SPICE or integration. Automation
-stays paused. Off-front admission remains design only.
+[ADR0429](docs/adr/0429-design-first-e33-physical-trial.md) fixes the
+original model, tolerances and one seed in T2/T3. [ADR0430](docs/adr/0430-verify-e33-tnw-capture-offline.md)
+verifies offline admission, optional native binding via a fake dispatch,
+first TNW refusal capture and independent audit. The full portable run
+was interrupted; portable and native qualification are still pending. E33.10 remains
+separate. No SPICE or integration was run. Automation stays paused.
+Off-front admission remains design only.
 
 [ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md#e319-full-live-qualification)
 qualifies artificial capture and cold audit; live capture was disarmed.

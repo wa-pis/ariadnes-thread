@@ -29,6 +29,12 @@ leave public refinement and historical evidence unchanged.
 - **AND** neither history add-back nor capture SHALL change callback getter reads, arithmetic, existing thresholds, exception or control flow; coast SHALL be disarmed
 - **AND** the retained outcome SHALL preserve first-error and partial-run evidence independently, distinguish ineligible, incomplete or unbound capture from a witnessed refusal, and SHALL NOT infer a native accepted step from the callback's rounded epoch label.
 
+#### Scenario: Qualify artificial wiring separately from native use
+
+- **WHEN** the E33 path is exercised with an artificial resource receipt and injected evaluator or dispatch fixture
+- **THEN** it SHALL authenticate the pinned archive, preserve the actual optional recorder hookup, demonstrate no dispatch after failed origin/digest verification, and independently audit repeated callback labels, the first eligible refusal and lost witness evidence
+- **AND** an artificial receipt SHALL NOT admit a native resource or satisfy live qualification; the controlled native binding and live regression SHALL remain prerequisites to E33.10.
+
 #### Scenario: Independently audit completion, agreement, closure and capture
 
 - **WHEN** retained evidence is available for cold audit

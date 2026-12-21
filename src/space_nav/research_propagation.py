@@ -23,6 +23,7 @@ from .research import (
     _ResearchBudget,
     _canonical_object,
 )
+from .research_e33.tnw_capture import ArcCapture, CaptureCampaign, command_digest
 from .research_precision_profiles import (
     ExplicitIntegrationProfile, FIXED_ORIGIN_PROFILE_IDS, OriginMode,
     STEP_REFINEMENT_PROFILE_ID, get_profile,
@@ -196,6 +197,7 @@ def _compose_research_run(
     explicit_profile: ExplicitIntegrationProfile | None = None,
     origin_mode: OriginMode = "ssb",
     native_epoch_receipts: list[dict[str, str]] | None = None,
+    tnw_capture: CaptureCampaign | None = None,
 ) -> ResearchRun:
     """Shared three-arc engine; caller enforces study ordering and budget policy."""
     if not isinstance(tighter, bool) or not isinstance(register_control, bool):
@@ -222,6 +224,12 @@ def _compose_research_run(
         or profile not in (FIXED_ORIGIN_PROFILE_IDS[2], STEP_REFINEMENT_PROFILE_ID)
     ):
         raise ValueError("exact native epoch receipts require a fresh T2/T3 sink")
+    if tnw_capture is not None and (
+        native_epoch_receipts is None
+        or tnw_capture.candidate_id != budget.candidate_id
+        or tnw_capture.command_sha256 != command_digest(controls)
+    ):
+        raise ValueError("TNW capture does not bind this fixed-origin evaluation")
     settings_json = json.dumps(settings)
     ledger: dict[str, Any] = {
         "mode": origin_mode, "origin_rule": "incoming-canonical-ssb-position-v1",
@@ -234,6 +242,9 @@ def _compose_research_run(
     checked = 0
     arc = "preflight"
     epoch = initial_state.epoch_tdb_s
+    states: list[TrajectoryBoundaryState] = []
+    masses: list[float] = []
+    before_current_arc = expected
 
     def check_state(at: float, state: object, mass: object) -> None:
         nonlocal checked
@@ -282,17 +293,22 @@ def _compose_research_run(
             target_state.epoch_tdb_s - controls[5],
             target_state.epoch_tdb_s,
         )
-        states = [replace(initial_state, label="departure-ignition")]
-        masses = [scenario.spacecraft.initial_mass_kg]
+        states.append(replace(initial_state, label="departure-ignition"))
+        masses.append(scenario.spacecraft.initial_mass_kg)
         burns: list[FiniteBurnRecord] = []
         state = (*initial_state.position_m, *initial_state.velocity_m_s)
         mass = masses[0]
         propagation_setup = physical._import_tudat_propagation_setup()
         for index, arc in enumerate(_ARCS):
+            before_current_arc = budget.native_arc_propagations
             epoch, end = epochs[index : index + 2]
             check_state(epoch, state, mass)
             burn_id = "departure" if index == 0 else "arrival" if index == 2 else None
             offset = 0 if index == 0 else 3
+            arc_capture = (
+                tnw_capture.for_arc(profile, burn_id)
+                if tnw_capture is not None and burn_id is not None else None
+            )
             if burn_id is not None:
                 physical._install_tnw_engine(
                     budget.candidate_id,
@@ -300,6 +316,7 @@ def _compose_research_run(
                     scenario.spacecraft,
                     burn_id,
                     *controls[offset : offset + 2],
+                    **({"refusal_recorder": arc_capture} if arc_capture is not None else {}),
                 )
             accelerations = physical._build_arc_force_models(
                 budget.candidate_id,
@@ -324,6 +341,7 @@ def _compose_research_run(
                 first_in_evaluation=index == 0, origin_rows=ledger["arcs"],
                 trace_maximum_step_s=settings[arc]["maximum_step_s"] if step_trace is not None else None,
                 **({"exact_native_start": True} if native_epoch_receipts is not None else {}),
+                **({"tnw_capture": arc_capture} if arc_capture is not None else {}),
             )
             if native_epoch_receipts is not None:
                 if native_keys is None or len(native_keys) != 2:
@@ -398,6 +416,22 @@ def _compose_research_run(
         budget.complete_arc()
         return result
     except (TrajectoryRefinementError, EphemerisError, ValueError, RuntimeError) as exc:
+        if tnw_capture is not None:
+            tnw_capture.remember_error(
+                profile=profile,
+                arc=arc,
+                native_arc_started=budget.native_arc_propagations > before_current_arc,
+                error=exc,
+                partial_boundaries=[
+                    {
+                        "label": boundary.label,
+                        "epoch_tdb_s_hex": boundary.epoch_tdb_s.hex(),
+                        "state_si_hex": [v.hex() for v in (*boundary.position_m, *boundary.velocity_m_s)],
+                        "mass_kg_hex": mass_kg.hex(),
+                    }
+                    for boundary, mass_kg in zip(states, masses, strict=True)
+                ],
+            )
         return ResearchRun(
             profile=profile,
             outcome="aborted",
@@ -437,6 +471,7 @@ def _run_sampled_arc(
     trace_maximum_step_s: float | None = None,
     exact_native_start: bool = False,
     retained_history: list[dict[str, object]] | None = None,
+    tnw_capture: ArcCapture | None = None,
 ) -> tuple[
     physical.Cartesian6, float, physical.Cartesian6, dict[str, object] | None, tuple[Any, ...] | None,
 ]:
@@ -505,10 +540,28 @@ def _run_sampled_arc(
     )
     prior_attempts = budget.native_arc_propagations
     try:
+        if tnw_capture is not None:
+            if (
+                burn_id is None or origin is None
+                or environment.bodies.global_frame_origin() != "SSB"
+                or environment.bodies.global_frame_orientation() != "J2000"
+            ):
+                raise ValueError("TNW capture requires a powered fixed-origin SSB/J2000 body system")
+            tnw_capture.arm(
+                bodies=environment.bodies,
+                coupled=coupled,
+                origin_name=origin_name,
+                origin_position_m=origin,
+                initial_state=state,
+                local_state=local_state,
+                epoch_tdb_s=epoch,
+            )
         simulator = physical._run_native_arc(
             budget, environment.bodies, coupled, first_in_evaluation=first_in_evaluation
         )
     finally:
+        if tnw_capture is not None:
+            tnw_capture.close()
         if (origin_entry is not None and origin_rows is not None
                 and budget.native_arc_propagations > prior_attempts):
             origin_rows.append(origin_entry)
