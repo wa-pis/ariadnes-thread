@@ -6,9 +6,10 @@ from collections.abc import Callable
 from copy import deepcopy
 from dataclasses import dataclass
 import hashlib
+import math
 from pathlib import Path
 from threading import Lock
-from typing import Literal
+from typing import Any, Literal, cast
 
 from ..research_e31.tnw_refusal_capture import _publish, _stage_value, _word
 from ..research_e31.tnw_refusal_contract import (
@@ -30,6 +31,8 @@ _ARCS = {
 }
 _CAPTURE_SCHEMA = "ariadna-e33-tnw-refusal-v1"
 _ADMISSION_SCHEMA = "ariadna-e33-tnw-admission-v1"
+_NATIVE_ADMISSION_SCHEMA = "ariadna-e33-tnw-admission-v2"
+_NATIVE_CAPTURE_SCHEMA = "ariadna-e33-tnw-refusal-v2"
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,7 +47,46 @@ class BindingEvidence:
     central_reference_state_si: State6
 
 
-type BindingProbe = Callable[[object, object, str, str, float], BindingEvidence]
+@dataclass(frozen=True, slots=True)
+class StartupBindingEvidence:
+    """Pre-dispatch facts; actual getter words are not available here."""
+
+    qualification_sha256: str
+    origin_name: str
+    origin_state_si: State6
+    coupled_local_state_si: State6
+    central_reference_state_si: State6
+
+
+type BindingProbe = Callable[
+    [object, object, str, str, float], BindingEvidence | StartupBindingEvidence,
+]
+
+
+def native_binding_probe(qualification_sha256: str) -> BindingProbe:
+    """Read the actual native settings and named ephemeris, never Body.state."""
+    if not is_sha256(qualification_sha256):
+        raise ValueError("invalid E33 startup qualification digest")
+
+    def read(bodies: object, coupled: object, name: str, center: str, epoch: float) -> StartupBindingEvidence:
+        from ..trajectory import _finite_cartesian_values
+
+        system = cast(Any, bodies)
+        origin = system.get(name).ephemeris
+        central = system.get(center).ephemeris
+        if any((e.frame_origin, e.frame_orientation) != ("SSB", "J2000") for e in (origin, central)):
+            raise ValueError("E33 origin and central ephemerides must be SSB/J2000")
+        local = cast(Any, coupled).initial_states
+        if local.size != 7:
+            raise ValueError("E33 coupled startup must contain translation and mass")
+        return StartupBindingEvidence(
+            qualification_sha256, name,
+            _finite_cartesian_values(origin.cartesian_state(epoch), "stationary E33 origin"),
+            _finite_cartesian_values(local.reshape(-1)[:6], "coupled E33 translation"),
+            _finite_cartesian_values(central.cartesian_state(epoch), "independent E33 central ephemeris"),
+        )
+
+    return read
 
 
 def _words(values: tuple[float, ...], count: int) -> list[str]:
@@ -97,6 +139,7 @@ class CaptureCampaign:
         self._admissions: list[dict[str, object]] = []
         self._first_error: dict[str, object] | None = None
         self._basis_refusal: dict[str, object] | None = None
+        self._startup_refusal: dict[str, object] | None = None
         self._opened: set[tuple[str, str]] = set()
         self._trial_claimed = False
         self._lock = Lock()
@@ -152,6 +195,7 @@ class CaptureCampaign:
             "causes": chain,
             "partial_boundaries": partial_boundaries,
             **({"basis_refusal": self._basis_refusal} if self._basis_refusal is not None else {}),
+            **({"startup_refusal": self._startup_refusal} if self._startup_refusal is not None else {}),
         }
 
     def begin_trial(self) -> None:
@@ -208,6 +252,8 @@ class ArcCapture:
         self._claimed = False
         self._closed = False
         self._admission: dict[str, object] | None = None
+        self._pending: dict[str, object] | None = None
+        self._startup_error: str | None = None
 
     @property
     def active(self) -> bool:
@@ -238,10 +284,10 @@ class ArcCapture:
         local_state: tuple[float, ...],
         epoch_tdb_s: float,
     ) -> None:
-        """Bind exact installed origin, getter and epoch data before dispatch."""
+        """Validate installed settings and prepare the runtime binding when needed."""
         arc, central, expected_origin = _ARCS[self._burn]
         if (
-            not self._claimed or self._closed or self._admission is not None
+            not self._claimed or self._closed or self._admission is not None or self._pending is not None
             or origin_name != expected_origin or not any(origin_position_m)
         ):
             raise ValueError("E33 TNW callback or actual fixed origin is not bound")
@@ -249,7 +295,7 @@ class ArcCapture:
             bodies, coupled, origin_name, central, epoch_tdb_s,
         )
         if (
-            type(proof) is not BindingEvidence
+            not isinstance(proof, (BindingEvidence, StartupBindingEvidence))
             or proof.qualification_sha256 != self._campaign.qualification_sha256
             or proof.origin_name != origin_name
         ):
@@ -258,19 +304,26 @@ class ArcCapture:
         origin_words = _words(proof.origin_state_si, 6)
         initial_words = _words(initial_state, 6)
         local_words = _words(local_state, 6)
-        spacecraft_words = _words(proof.spacecraft_getter_state_si, 6)
-        central_words = _words(proof.central_getter_state_si, 6)
+        startup = isinstance(proof, StartupBindingEvidence)
         central_reference_words = _words(proof.central_reference_state_si, 6)
         if (
             origin_words != expected_origin_words
             or initial_words[:3] != origin_words[:3]
             or local_words != _words((0.0, 0.0, 0.0, *initial_state[3:]), 6)
-            or spacecraft_words != initial_words
-            or central_words != central_reference_words
+            or (startup and _words(proof.coupled_local_state_si, 6) != local_words)
         ):
             raise ValueError("E33 TNW origin/getter proof differs from SSB/J2000 in SI")
-        admission = {
-            "schema": _ADMISSION_SCHEMA,
+        binding: dict[str, object] = {
+            "qualification_sha256": proof.qualification_sha256,
+            "origin_name": origin_name,
+            "origin_si_hex": origin_words,
+            "epoch_tdb_s_hex": _word(epoch_tdb_s),
+            "initial_ssb_si_hex": initial_words,
+            "initial_local_si_hex": local_words,
+            "central_reference_si_hex": central_reference_words,
+        }
+        admission: dict[str, object] = {
+            "schema": _NATIVE_ADMISSION_SCHEMA if startup else _ADMISSION_SCHEMA,
             "candidate_id": self._campaign.candidate_id,
             "inputs_sha256": self._campaign.inputs_sha256,
             "command_sha256": self._campaign.command_sha256,
@@ -280,20 +333,68 @@ class ArcCapture:
             "guidance_sha256": self._campaign._guidance_sha256,
             "recorder_sha256": self._campaign._recorder_sha256,
             "runtime": self._campaign._runtime,
-            "binding": {
-                "qualification_sha256": proof.qualification_sha256,
-                "origin_name": origin_name,
-                "origin_si_hex": origin_words,
-                "epoch_tdb_s_hex": _word(epoch_tdb_s),
-                "initial_ssb_si_hex": initial_words,
-                "initial_local_si_hex": local_words,
-                "spacecraft_getter_si_hex": spacecraft_words,
-                "central_getter_si_hex": central_words,
-                "central_reference_si_hex": central_reference_words,
-            },
+            "binding": binding,
         }
+        if isinstance(proof, StartupBindingEvidence):
+            self._pending = admission
+            return
+        spacecraft_words = _words(proof.spacecraft_getter_state_si, 6)
+        central_words = _words(proof.central_getter_state_si, 6)
+        if spacecraft_words != initial_words or central_words != central_reference_words:
+            raise ValueError("E33 TNW origin/getter proof differs from SSB/J2000 in SI")
+        binding.update(spacecraft_getter_si_hex=spacecraft_words, central_getter_si_hex=central_words)
         self._campaign._bind(admission)
         self._admission = admission
+
+    def reject_startup(self, ordinal: int, epoch_tdb_s: float, error: Exception) -> None:
+        """Latch invalid finite getter input without replacing its original exception."""
+        self._fail_startup(ordinal, epoch_tdb_s, str(error), {"type": type(error).__name__})
+
+    def _fail_startup(
+        self, ordinal: int, epoch_tdb_s: float, detail: str, readback: dict[str, object],
+    ) -> None:
+        if (
+            self._pending is None or self._closed or self._startup_error is not None
+            or not math.isfinite(epoch_tdb_s)
+        ):
+            return
+        self._startup_error = detail
+        self._campaign._startup_refusal = {
+            "profile": self._profile, "arc": _ARCS[self._burn][0],
+            "ordinal": ordinal, "epoch_tdb_s_hex": _word(epoch_tdb_s),
+            "message": detail, "readback": readback, "preflight": self._pending,
+        }
+
+    def attest_startup(
+        self, ordinal: int, epoch_tdb_s: float, spacecraft: State6, center: State6,
+    ) -> None:
+        """Bind the first finite runtime getter pair before using TNW."""
+        if self._pending is None or self._closed or not math.isfinite(epoch_tdb_s):
+            return
+        if self._startup_error is not None:
+            raise ValueError(self._startup_error)
+        binding = cast(dict[str, object], self._pending["binding"])
+        observed: dict[str, object] = {
+            "spacecraft_getter_si_hex": _words(spacecraft, 6),
+            "central_getter_si_hex": _words(center, 6),
+        }
+        epoch_word = _word(epoch_tdb_s)
+        if (
+            epoch_word != binding["epoch_tdb_s_hex"]
+            or observed["spacecraft_getter_si_hex"] != binding["initial_ssb_si_hex"]
+            or observed["central_getter_si_hex"] != binding["central_reference_si_hex"]
+        ):
+            detail = "E33 TNW first finite callback differs from frozen ignition state"
+            self._fail_startup(ordinal, epoch_tdb_s, detail, observed)
+            raise ValueError(detail)
+        binding.update(observed, startup_ordinal=ordinal, startup_epoch_tdb_s_hex=epoch_word)
+        self._campaign._bind(self._pending)
+        self._admission, self._pending = self._pending, None
+
+    def require_attestation(self) -> None:
+        """Reject a successful native return that never proved its getter frame."""
+        if self._pending is not None:
+            raise ValueError(self._startup_error or "E33 TNW runtime ignition attestation missing")
 
     def close(self) -> None:
         """Expire the callback capability after native dispatch."""
@@ -334,7 +435,9 @@ class ArcCapture:
             ]
             trace.append({"stage": "verdict", "value": predicate})
             return {
-                "schema": _CAPTURE_SCHEMA,
+                "schema": (
+                    _NATIVE_CAPTURE_SCHEMA if admission["schema"] == _NATIVE_ADMISSION_SCHEMA else _CAPTURE_SCHEMA
+                ),
                 "kind": "fixed-origin",
                 "admission": admission,
                 "admission_sha256": admission_digest,

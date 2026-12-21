@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 from typing import Any, Literal
 
-from ..research_e31.tnw_refusal_contract import MAX_BYTES, encode, is_sha256
+from ..research_e31.tnw_refusal_contract import MAX_BYTES, encode, file_sha256, is_sha256
 from ..research_orbit_audit import _binary_target, check_initializer
 from ..research_precision_profiles import get_profile
 from .tnw_audit import _admitted_frame, audit_witness
@@ -174,12 +174,17 @@ def _target(result: dict[str, Any], seed: dict[str, Any], terminal: tuple[float,
 def audit_trial(
     raw: bytes, *, seed: dict[str, Any], expected_seed_sha256: str,
     expected_trial_sha256: str, witness: bytes | None = None,
+    native_manifest: dict[str, Any] | None = None, expected_qualification_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Independently check the frozen seed linkage and trial evidence, offline."""
     _need(_digest(raw) == expected_trial_sha256, "trial digest mismatch")
     _need(_digest(encode(seed)) == expected_seed_sha256 and seed["case"] == _CASE
-          and seed["kind"] == "artificial" and seed["candidate_id"] == "d0004-t0001",
-          "trusted artificial seed identity mismatch")
+          and seed["kind"] in ("artificial", "native") and seed["candidate_id"] == "d0004-t0001",
+          "trusted seed identity mismatch")
+    if seed["kind"] == "native":
+        _check_native_manifest(seed, native_manifest, expected_qualification_sha256)
+    else:
+        _need(native_manifest is None and expected_qualification_sha256 is None, "foreign native qualification")
     _need(all(_digest(encode(seed[key])) == seed[digest] for key, digest in (
         ("controls_hex", "controls_sha256"), ("archive", "archive_sha256"), ("resources", "resources_sha256"),
     )), "seed component digests")
@@ -217,6 +222,38 @@ def audit_trial(
     }
 
 
+def _check_native_manifest(
+    seed: dict[str, Any], manifest: object, qualification: str | None,
+) -> None:
+    result = _fields(manifest, "schema qualification_sha256 head runtime sources forces")
+    resource = seed["resources"]
+    _need(
+        result["schema"] == "ariadna-e33-native-manifest-v1"
+        and type(result["head"]) is str and len(result["head"]) == 40
+        and is_sha256(result["head"] + "0" * 24)
+        and is_sha256(qualification)
+        and resource["qualification_sha256"] == result["qualification_sha256"] == qualification,
+        "native manifest or external qualification pin differs",
+    )
+    for section, role in (("runtime", "runtime"), ("sources", "source"), ("forces", "force_resources")):
+        _need(_digest(encode(result[section])) == resource[f"{role}_sha256"],
+              f"native manifest {section} digest")
+    _need(resource["kind"] == "native" and resource["aberration"] == "NONE"
+          and resource["kernels"] == seed["archive"]["kernels"]
+          and result["forces"]["model"] == resource["force_model"]
+          and result["forces"]["coverage"] == resource["coverage"]
+          and result["forces"]["kernels"] == resource["kernels"], "native force/coverage identity")
+    for field in result["sources"].values():
+        _need(is_sha256(field), "native source checksum")
+    epochs = _words(seed["epochs_tdb_s_hex"], 4)
+    for role, name, epoch in (("moon_state", "Moon", epochs[0]), ("mars_state", "Mars", epochs[3])):
+        state = resource[role]
+        _need((state["body"], state["origin"], state["orientation"]) == (name, "SSB", "J2000")
+              and _word(state["epoch_tdb_s"]["binary64"]) == epoch, f"exact {name} resource identity")
+        _need(all(_word(word["binary64"]).hex() == word["binary64"]
+                  for word in state["position_m"] + state["velocity_m_s"]), "geometric state words")
+
+
 def _check_capture(
     seed: dict[str, Any], seed_sha: str, profiles: list[dict[str, Any]],
     capture: object, failure: dict[str, Any] | None, witness: bytes | None,
@@ -243,6 +280,14 @@ def _check_capture(
         _need(scope not in by_scope and (not by_scope or scope > max(by_scope)), "capture window order")
         by_scope[scope] = value
         _admitted_frame(value)
+        if seed["kind"] == "native":
+            _need(value["schema"] == "ariadna-e33-tnw-admission-v2",
+                  "native trial did not attest first readable ignition state")
+            if index == 0:
+                moon = seed["resources"]["moon_state"]
+                _need(value["binding"]["central_reference_si_hex"] == [
+                    item["binary64"] for item in moon["position_m"] + moon["velocity_m_s"]
+                ], "departure runtime center differs from frozen geometric Moon")
         binding = value["binding"]
         _need(binding["qualification_sha256"] == seed["resources"]["qualification_sha256"],
               "capture qualification identity")
@@ -334,17 +379,93 @@ def _check_partial_refusal(
         and bool(row["type"]) and type(row["message"]) is str for row in causes
     ) and profile["reason"].endswith(causes[0]["message"]), "missing original exception chain")
 
+def check_process(path: Path, expected_sha256: str, qualification: str) -> dict[str, Any]:
+    """Independently verify child exit, scope ordering, and exclusive file custody."""
+    raw = path.read_bytes()
+    _need(_digest(raw) == expected_sha256 and is_sha256(qualification), "process or qualification pin mismatch")
+    result = _fields(json.loads(raw), "schema qualification_sha256 files_sha256 child_exit child_signal elapsed_s")
+    _need(result["schema"] == "ariadna-e33-native-process-v1" and encode(result) == raw
+          and result["qualification_sha256"] == qualification, "process qualification identity")
+    files = result["files_sha256"]
+    directory = path.parent
+    allowed = {
+        "request.json", "worker.json", "worker-error.json", "seed.json", "native-manifest.json",
+        "t2-entered.json", "t3-entered.json", "t2-profile.json", "t3-profile.json",
+        "tnw-refusal.json", "trial.json", "stdout.log", "stderr.log",
+    }
+    _need(type(files) is dict and {"request.json", "stdout.log", "stderr.log"} <= files.keys() <= allowed,
+          "process file inventory")
+    for name, digest in files.items():
+        artifact = directory / name
+        _need(not artifact.is_symlink() and is_sha256(digest) and file_sha256(artifact) == digest,
+              f"custody digest differs for {name}")
+    request = json.loads((directory / "request.json").read_bytes())
+    _need(request["schema"] == "ariadna-e33-native-request-v1"
+          and request["qualification_sha256"] == qualification
+          and request["candidate_id"] == "d0004-t0001" and is_sha256(request["archive_sha256"]),
+          "native process request identity")
+    code, signal, elapsed = result["child_exit"], result["child_signal"], result["elapsed_s"]
+    _need(((type(code) is int and code >= 0 and signal is None)
+           or (code is None and type(signal) is int and signal > 0))
+          and type(elapsed) in (float, int) and math.isfinite(elapsed) and elapsed >= 0,
+          "child exit/signal and elapsed time")
+    _need((code == 0) == ("trial.json" in files), "child process result and trial custody disagree")
+    for slot, profile in (("t2", T2), ("t3", T3)):
+        entry, body = f"{slot}-entered.json", f"{slot}-profile.json"
+        if entry in files:
+            _need("seed.json" in files and "native-manifest.json" in files and json.loads(
+                (directory / entry).read_bytes()
+            ) == {"profile": profile, "seed_sha256": files["seed.json"]}, f"{slot} dispatch custody")
+        if body in files:
+            _need(entry in files and json.loads((directory / body).read_bytes())["profile"] == profile,
+                  f"{slot} result custody")
+    if "t3-entered.json" in files:
+        _need("t2-profile.json" in files and json.loads(
+            (directory / "t2-profile.json").read_bytes()
+        )["outcome"] == "completed", "T3 entered before completed T2")
+    if "trial.json" in files:
+        trial = json.loads((directory / "trial.json").read_bytes())
+        _need(trial["seed_sha256"] == files["seed.json"], "trial process seed digest")
+        _need(trial["profiles"] == [
+            json.loads((directory / f"{slot}-profile.json").read_bytes())
+            for slot in ("t2", "t3") if f"{slot}-profile.json" in files
+        ], "trial does not reproduce independently persisted profile rows")
+    return {"status": "verified-process-custody", "process_sha256": expected_sha256,
+            "child_exit": code, "child_signal": signal, "trial_retained": "trial.json" in files}
+
+
 def main(argv: list[str] | None = None) -> int:
     """Audit frozen evidence in a fresh process, with external SHA-256 pins."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed", type=Path, required=True)
-    parser.add_argument("--seed-sha256", required=True)
-    parser.add_argument("--trial", type=Path, required=True)
-    parser.add_argument("--trial-sha256", required=True)
+    parser.add_argument("--seed", type=Path)
+    parser.add_argument("--seed-sha256")
+    parser.add_argument("--trial", type=Path)
+    parser.add_argument("--trial-sha256")
+    parser.add_argument("--process", type=Path)
+    parser.add_argument("--process-sha256")
     parser.add_argument("--witness", type=Path)
     parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument("--native-manifest", type=Path)
+    parser.add_argument("--qualification-sha256")
     args = parser.parse_args(argv)
     try:
+        process = None
+        if args.process is not None:
+            process = check_process(args.process, args.process_sha256, args.qualification_sha256)
+            if not process["trial_retained"]:
+                _need(args.trial is None and args.seed is None, "failed child cannot claim propagated results")
+                with args.receipt.open("xb") as stream:
+                    stream.write(encode(process))
+                return 0
+            process_files = json.loads(args.process.read_bytes())["files_sha256"]
+            for role, expected in (("seed", args.seed_sha256), ("trial", args.trial_sha256)):
+                _need(getattr(args, role) == args.process.parent / f"{role}.json"
+                      and expected == process_files[f"{role}.json"], f"process {role} pin")
+            _need(args.native_manifest == args.process.parent / "native-manifest.json"
+                  and ((args.witness is None and "tnw-refusal.json" not in process_files)
+                       or args.witness == args.process.parent / "tnw-refusal.json"), "process artifact selection")
+        _need(args.seed is not None and args.trial is not None
+              and is_sha256(args.seed_sha256) and is_sha256(args.trial_sha256), "seed and trial pins required")
         seed_raw = args.seed.read_bytes()
         seed = json.loads(seed_raw)
         _need(encode(seed) == seed_raw, "seed is not canonical")
@@ -356,9 +477,11 @@ def main(argv: list[str] | None = None) -> int:
         result = audit_trial(
             args.trial.read_bytes(), seed=seed, expected_seed_sha256=args.seed_sha256,
             expected_trial_sha256=args.trial_sha256, witness=witness,
+            native_manifest=json.loads(args.native_manifest.read_bytes()) if args.native_manifest else None,
+            expected_qualification_sha256=args.qualification_sha256,
         )
         with args.receipt.open("xb") as stream:
-            stream.write(encode(result))
+            stream.write(encode(result if process is None else result | {"process": process}))
     except (OSError, KeyError, TypeError, ValueError, ArithmeticError, IndexError) as error:
         parser.exit(2, f"{error}\n")
     return 0

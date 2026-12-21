@@ -26,6 +26,8 @@ from ..research_e31.tnw_refusal_contract import decode, encode, is_sha256, runti
 
 _CAPTURE_SCHEMA = "ariadna-e33-tnw-refusal-v1"
 _ADMISSION_SCHEMA = "ariadna-e33-tnw-admission-v1"
+_NATIVE_ADMISSION_SCHEMA = "ariadna-e33-tnw-admission-v2"
+_NATIVE_CAPTURE_SCHEMA = "ariadna-e33-tnw-refusal-v2"
 _AUDIT_SCHEMA = "ariadna-e33-tnw-refusal-audit-v1"
 _LIMIT_HEX = (1e-12).hex()
 _PROFILE_ORDINAL = {
@@ -38,12 +40,13 @@ _BURN_SCOPE = {
 }
 
 
-def _check_binding(value: object, integration_origin: str) -> None:
+def _check_binding(value: object, integration_origin: str, *, startup: bool) -> None:
     binding = _fields(
         value,
         "qualification_sha256 origin_name origin_si_hex epoch_tdb_s_hex "
         "initial_ssb_si_hex initial_local_si_hex spacecraft_getter_si_hex "
-        "central_getter_si_hex central_reference_si_hex",
+        "central_getter_si_hex central_reference_si_hex"
+        + (" startup_ordinal startup_epoch_tdb_s_hex" if startup else ""),
         "trusted origin binding",
     )
     if binding["origin_name"] != integration_origin or not is_sha256(
@@ -51,6 +54,10 @@ def _check_binding(value: object, integration_origin: str) -> None:
     ):
         raise ValueError("fixed origin or qualification identity does not match")
     _float_word(binding["epoch_tdb_s_hex"], "origin TDB epoch")
+    if startup:
+        _safe_nonnegative_int(binding["startup_ordinal"], "startup callback ordinal")
+        if binding["startup_epoch_tdb_s_hex"] != binding["epoch_tdb_s_hex"]:
+            raise ValueError("startup callback label differs from frozen ignition")
     vectors = {
         label: _vector_words(binding[label], 6, label)
         for label in (
@@ -87,7 +94,7 @@ def _admitted_frame(admission: Mapping[str, object]) -> dict[str, object]:
         "evaluation_ordinal binding guidance_sha256 recorder_sha256 runtime",
         "trusted fixed-origin admission",
     )
-    if record["schema"] != _ADMISSION_SCHEMA or record["runtime"] != runtime_id():
+    if record["schema"] not in (_ADMISSION_SCHEMA, _NATIVE_ADMISSION_SCHEMA) or record["runtime"] != runtime_id():
         raise ValueError("unexpected fixed-origin admission schema or runtime")
     if record["candidate_id"] != "d0004-t0001":
         raise ValueError("fixed-origin capture requires the selected E33 candidate")
@@ -107,7 +114,7 @@ def _admitted_frame(admission: Mapping[str, object]) -> dict[str, object]:
     if not isinstance(arc, str) or arc not in _BURN_SCOPE:
         raise ValueError("capture must refer to a declared powered arc")
     central, integration_origin = _BURN_SCOPE[arc]
-    _check_binding(record["binding"], integration_origin)
+    _check_binding(record["binding"], integration_origin, startup=record["schema"] == _NATIVE_ADMISSION_SCHEMA)
     return {
         "state_origin": "SSB",
         "orientation": "J2000",
@@ -135,7 +142,9 @@ def audit_witness(
         "relative_si_hex thresholds_hex replay exception",
         "fixed-origin capture",
     )
-    if capture["schema"] != _CAPTURE_SCHEMA or capture["kind"] != "fixed-origin":
+    startup = expected_admission.get("schema") == _NATIVE_ADMISSION_SCHEMA
+    schema = _NATIVE_CAPTURE_SCHEMA if startup else _CAPTURE_SCHEMA
+    if capture["schema"] != schema or capture["kind"] != "fixed-origin":
         raise ValueError("only a versioned fixed-origin TNW refusal is supported")
     if encode(capture) != raw:
         raise ValueError("fixed-origin capture must use canonical bytes")
@@ -160,13 +169,24 @@ def audit_witness(
     )
     if invocation["admission_sha256"] != admission_sha256:
         raise ValueError("invocation does not belong to trusted fixed-origin admission")
-    _safe_nonnegative_int(invocation["callback_ordinal"], "callback ordinal")
+    callback_ordinal = _safe_nonnegative_int(invocation["callback_ordinal"], "callback ordinal")
     _float_word(invocation["epoch_tdb_s_hex"], "callback TDB epoch")
     if invocation["native_epoch_key"] is not None:
         raise ValueError("float callback did not supply a native time key")
 
     spacecraft = _readback(capture["spacecraft"], invocation, "spacecraft")
     central = _readback(capture["central"], invocation, "central")
+    if startup:
+        binding = cast(dict[str, object], expected_admission["binding"])
+        startup_ordinal = _safe_nonnegative_int(binding["startup_ordinal"], "startup ordinal")
+        if callback_ordinal < startup_ordinal:
+            raise ValueError("witness precedes runtime ignition attestation")
+        if callback_ordinal == startup_ordinal and (
+            invocation["epoch_tdb_s_hex"] != binding["startup_epoch_tdb_s_hex"]
+            or spacecraft is None or [word.hex() for word in spacecraft] != binding["spacecraft_getter_si_hex"]
+            or central is None or [word.hex() for word in central] != binding["central_getter_si_hex"]
+        ):
+            raise ValueError("same-invocation witness differs from ignition attestation")
     relative = capture["relative_si_hex"]
     if relative is not None:
         _vector_words(relative, 6, "rounded relative SI state")

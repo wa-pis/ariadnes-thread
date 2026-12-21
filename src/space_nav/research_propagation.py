@@ -577,6 +577,8 @@ def _run_sampled_arc(
         )
     if detected is not None:
         raise detected  # Known event before final-epoch mismatch.
+    if tnw_capture is not None:
+        tnw_capture.require_attestation()
     native_times = None
     try:
         if exact_native_start or retained_history is not None:

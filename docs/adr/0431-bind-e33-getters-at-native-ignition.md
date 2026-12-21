@@ -2,7 +2,7 @@
 
 Date: 2026-12-21 (Europe/Samara)
 Decision status: accepted — separate native settings from runtime getter evidence
-Implementation: pending; startup order observed with capture disarmed
+Implementation: [qualified in ADR0432](0432-qualify-e33-native-ignition-and-entry.md); original startup order observed with capture disarmed
 Scope / milestone: E33.9 native qualification and the E33.10 execution gate
 Measured revision: `5efb34dc31dce4bbd47ac77d7a6c249006910fda`
 Related OpenSpec: [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-check-the-selected-e33-physical-seed-and-capture-the-first-tnw-refusal), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e33--screen-saved-m2-alternatives)

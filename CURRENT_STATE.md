@@ -1,8 +1,8 @@
 # Current State
 
-Updated: 2026-12-21 (Europe/Samara). Keep under 60 lines.
+Updated: 2026-12-22 (Europe/Samara). Keep under 60 lines.
 
-## Current: E33.9 native binding amendment
+## Current: E33.10 retained trial
 
 [ADR0428](docs/adr/0428-retain-original-m2-grid-screen.md) retains the one
 M2 replay and independent audit: 1,980 solved, 256 mass-feasible, exact
@@ -21,9 +21,11 @@ live regression tests passed on `b60421e`. The [controlled native
 probe](docs/adr/0430-verify-e33-tnw-capture-offline.md#native-qualification--pre-dispatch-getter-refusal)
 could not read current states before native dispatch. [ADR0431](docs/adr/0431-bind-e33-getters-at-native-ignition.md)
 observed the first readable getter pair at ignition in all four disarmed
-T2/T3 controls. Implement and qualify this two-stage binding and cold
-entry before E33.10. No retained trial or native witness. Off-front
-admission remains design only.
+T2/T3 controls. [ADR0432](docs/adr/0432-qualify-e33-native-ignition-and-entry.md) qualifies the armed binding and
+isolated entry: 10,835 portable passes and 42 historical skips; 517 live passes and 0 skips.
+E33.10 next: one T2 and at most one conditional T3 on the exact archived
+candidate, followed by separate offline audit. No retained trial yet.
+Off-front admission remains design only.
 
 [ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md#e319-full-live-qualification)
 qualifies artificial capture and cold audit; live capture was disarmed.

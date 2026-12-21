@@ -21,7 +21,9 @@ basis refusal witness. [ADR0430](../docs/adr/0430-verify-e33-tnw-capture-offline
 verifies the artificial path, cold audit and full portable and live
 regressions. [ADR0431](../docs/adr/0431-bind-e33-getters-at-native-ignition.md) locates the
 first readable getters at native ignition on controlled, disarmed arcs.
-Implement and qualify the amended binding before the retained trial.
+[ADR0432](../docs/adr/0432-qualify-e33-native-ignition-and-entry.md) qualifies the
+armed binding and isolated entry. E33.10 is the next one-shot retained
+trial and independent offline audit; no candidate arc was integrated by qualification.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics

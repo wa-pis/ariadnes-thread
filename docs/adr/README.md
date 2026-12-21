@@ -1,3 +1,4 @@
+- [0432 — Qualify E33 native ignition and the isolated trial entry](0432-qualify-e33-native-ignition-and-entry.md) — armed controls and both full lanes verified; E33.10 ready for its first retained attempt.
 - [0431 — Bind the E33 getters at native ignition](0431-bind-e33-getters-at-native-ignition.md) — two binding gates designed; native startup measured with capture disarmed; retained run pending.
 - [0430 — Verify the E33 fixed-seed path and TNW capture offline](0430-verify-e33-tnw-capture-offline.md) — artificial, portable and live regressions pass; armed native capture blocked by pre-dispatch getter refusal.
 - [0429 — Design the first E33 physical trial with TNW refusal capture](0429-design-first-e33-physical-trial.md) — selected legacy candidate; fixed-seed T2/T3 and native capture design, execution pending.

@@ -92,11 +92,10 @@ def run_trial(seed: FrozenSeed, capture: CaptureCampaign, *, evaluate: Evaluator
     # The same frozen object is passed to both profiles. The phase is only a
     # scoring operand and is never substituted for either run's seed target.
     if (
-        seed.kind != "artificial"
-        or (capture.candidate_id, capture.inputs_sha256, capture.command_sha256, capture.qualification_sha256)
+        (capture.candidate_id, capture.inputs_sha256, capture.command_sha256, capture.qualification_sha256)
         != (seed.candidate.candidate_id, seed.sha256, seed.controls_sha256, seed.resources.qualification_sha256)
     ):
-        raise ValueError("capture must bind this frozen artificial E33 seed")
+        raise ValueError("capture must bind this frozen E33 seed")
     capture.begin_trial()
     seed_record = seed.as_record()
     profiles: list[dict[str, Any]] = []

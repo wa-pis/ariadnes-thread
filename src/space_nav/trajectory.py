@@ -1184,6 +1184,8 @@ def _build_tnw_direction_callback(
             # Missing or unverified frame metadata disarms observation only.
             pass
     next_ordinal = 0
+    attest_startup = getattr(recorder, "attest_startup", None)
+    reject_startup = getattr(recorder, "reject_startup", None)
 
     def direction_callback(epoch_tdb_s: float) -> Vector3:
         nonlocal next_ordinal
@@ -1198,6 +1200,8 @@ def _build_tnw_direction_callback(
             spacecraft_state_raw = bodies.get(SPACECRAFT_BODY_NAME).state
             central_body_state_raw = bodies.get(central_body).state
         except Exception as exc:
+            if reject_startup is not None:
+                reject_startup(ordinal, epoch_tdb_s, exc)
             _raise_refinement_error(
                 candidate_id,
                 "finite-burn-guidance",
@@ -1213,6 +1217,13 @@ def _build_tnw_direction_callback(
                 central_body_state_raw,
                 f"{central_body} current state",
             )
+        except ValueError as exc:
+            if reject_startup is not None:
+                reject_startup(ordinal, epoch_tdb_s, exc)
+            _raise_refinement_error(candidate_id, "finite-burn-guidance", f"{context}: {exc}", exc)
+        try:
+            if attest_startup is not None:
+                attest_startup(ordinal, epoch_tdb_s, spacecraft_state, central_body_state)
             relative_position_m = cast(
                 Vector3,
                 tuple(

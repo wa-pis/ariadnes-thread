@@ -1,4 +1,4 @@
-"""Private ADR0429 archive and artificial seed admission; no native access."""
+"""Private ADR0429 archive and seed admission; native access is external."""
 
 from __future__ import annotations
 
@@ -190,9 +190,9 @@ def _check_candidate(candidate: ImpulsiveTransferCandidate) -> None:
 
 @dataclass(frozen=True, slots=True)
 class ResourceReceipt:
-    """Trusted artificial adapter receipt; the native role is not admitted."""
+    """Frozen adapter facts; the cold launcher authenticates the native source."""
 
-    kind: Literal["artificial"]
+    kind: Literal["artificial", "native"]
     moon_state: CartesianState
     mars_state: CartesianState
     kernels: KernelList
@@ -256,7 +256,7 @@ class FrozenSeed:
         return _digest([_word(value) for value in self.controls])
 
     @property
-    def kind(self) -> Literal["artificial"]:
+    def kind(self) -> Literal["artificial", "native"]:
         return self.resources.kind
 
     def as_record(self) -> dict[str, object]:
@@ -288,12 +288,12 @@ class FrozenSeed:
 
 
 def _check_receipt(
-    admission: ArchiveAdmission, receipt: ResourceReceipt, expected: str,
+    admission: ArchiveAdmission, receipt: ResourceReceipt, expected: str, *, allow_native: bool,
 ) -> None:
     if not isinstance(admission, ArchiveAdmission) or not isinstance(receipt, ResourceReceipt):
         raise ValueError("E33 requires typed archive and resource admission")
     _check_candidate(admission.candidate)
-    if receipt.kind != "artificial" or receipt.aberration != "NONE":
+    if receipt.kind not in (("native",) if allow_native else ("artificial",)) or receipt.aberration != "NONE":
         raise ValueError("E33 has no qualified native geometric resource adapter")
     if (
         receipt.kernels != admission.kernels
@@ -374,9 +374,10 @@ def prepare_seed(
     *,
     expected_resources_sha256: str,
     element_converter: trajectory.ElementConverter,
+    allow_native: bool = False,
 ) -> FrozenSeed:
-    """Freeze a seed using only trusted artificial input and injected conversion."""
-    _check_receipt(admission, resources, expected_resources_sha256)
+    """Freeze a seed after archive admission and explicit resource authorization."""
+    _check_receipt(admission, resources, expected_resources_sha256, allow_native=allow_native)
     scenario, candidate = admission.scenario, admission.candidate
     vehicle = scenario.spacecraft
     orbit_specs = (scenario.departure_orbit, scenario.target_orbit)
