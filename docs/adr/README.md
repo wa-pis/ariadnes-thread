@@ -1,3 +1,4 @@
+- [0433 — Retain the single E33.10 lunar departure rejection](0433-retain-e33-lunar-departure-rejection.md) — T2 stopped at the Moon guard; process and first refusal audited; no T3 or closure.
 - [0432 — Qualify E33 native ignition and the isolated trial entry](0432-qualify-e33-native-ignition-and-entry.md) — armed controls and both full lanes verified; E33.10 ready for its first retained attempt.
 - [0431 — Bind the E33 getters at native ignition](0431-bind-e33-getters-at-native-ignition.md) — two binding gates designed; native startup measured with capture disarmed; retained run pending.
 - [0430 — Verify the E33 fixed-seed path and TNW capture offline](0430-verify-e33-tnw-capture-offline.md) — artificial, portable and live regressions pass; armed native capture blocked by pre-dispatch getter refusal.

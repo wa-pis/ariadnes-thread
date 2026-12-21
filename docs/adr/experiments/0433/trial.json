@@ -1,0 +1,233 @@
+{
+  "capture": {
+    "admissions": [
+      {
+        "arc": "departure-burn",
+        "binding": {
+          "central_getter_si_hex": [
+            "-0x1.80f19bf6916d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.0757fee4047b5p+13"
+          ],
+          "central_reference_si_hex": [
+            "-0x1.80f19bf6916d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.0757fee4047b5p+13"
+          ],
+          "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+          "initial_local_si_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.a897ecd87f419p+12"
+          ],
+          "initial_ssb_si_hex": [
+            "-0x1.80efdb61116d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.a897ecd87f419p+12"
+          ],
+          "origin_name": "AriadnaResearchOrigin0",
+          "origin_si_hex": [
+            "-0x1.80efdb61116d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "qualification_sha256": "5e1351dc67fa4a14739c24e1b41ded1faf2e017b70fb20cb496d04c0f0eca073",
+          "spacecraft_getter_si_hex": [
+            "-0x1.80efdb61116d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.a897ecd87f419p+12"
+          ],
+          "startup_epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+          "startup_ordinal": 2
+        },
+        "candidate_id": "d0004-t0001",
+        "command_sha256": "41a87e5744e503edf2c4c01daf6d0590f310dce1bd125bc3fb5278687edb822a",
+        "evaluation_ordinal": 0,
+        "guidance_sha256": "05c8ccc67318a388e442346d4b053c48155a2b283e1436af612cbb334cfbe353",
+        "inputs_sha256": "025984b8b1eb540a9d293a3c946207560075514e36bce5821f6e638393206dda",
+        "profile": "precision-fixed-origin-rkdp87-t2-v1",
+        "recorder_sha256": "f64e177304048d0c7e5ac78800309ffefd372a87dbe93fe08b4a45892c695912",
+        "runtime": "CPython 3.12.14 (darwin; arm64)",
+        "schema": "ariadna-e33-tnw-admission-v2"
+      }
+    ],
+    "custody_error": null,
+    "first_error": {
+      "arc": "departure-burn",
+      "causes": [
+        {
+          "message": "departure-burn at 981190256.6219733 TDB s: rejected-impact:Moon",
+          "type": "TrajectoryRefinementError"
+        }
+      ],
+      "native_arc_started": true,
+      "partial_boundaries": [
+        {
+          "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+          "label": "departure-ignition",
+          "mass_kg_hex": "0x1.f400000000000p+10",
+          "state_si_hex": [
+            "-0x1.80efdb61116d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.a897ecd87f419p+12"
+          ]
+        }
+      ],
+      "profile": "precision-fixed-origin-rkdp87-t2-v1"
+    },
+    "sidecar_sha256": null,
+    "status": "armed"
+  },
+  "common_target_si": null,
+  "first_error": {
+    "arc": "departure-burn",
+    "causes": [
+      {
+        "message": "departure-burn at 981190256.6219733 TDB s: rejected-impact:Moon",
+        "type": "TrajectoryRefinementError"
+      }
+    ],
+    "native_arc_started": true,
+    "partial_boundaries": [
+      {
+        "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+        "label": "departure-ignition",
+        "mass_kg_hex": "0x1.f400000000000p+10",
+        "state_si_hex": [
+          "-0x1.80efdb61116d5p+36",
+          "0x1.6a3d1e239edd0p+36",
+          "0x1.39fc7a38ce15fp+35",
+          "-0x1.63414eee33cb1p+14",
+          "-0x1.2ce4e639dedbcp+14",
+          "-0x1.a897ecd87f419p+12"
+        ]
+      }
+    ],
+    "profile": "precision-fixed-origin-rkdp87-t2-v1"
+  },
+  "initializer": null,
+  "profiles": [
+    {
+      "attempted_arcs": 1,
+      "checked_state_count": 7842,
+      "completed_arcs": 0,
+      "native_epochs": [],
+      "origin_ledger": {
+        "arcs": [
+          {
+            "arc": "departure-burn",
+            "initial_epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+            "initial_local_state_si_hex": [
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.63414eee33cb1p+14",
+              "-0x1.2ce4e639dedbcp+14",
+              "-0x1.a897ecd87f419p+12",
+              "0x1.f400000000000p+10"
+            ],
+            "origin_name": "AriadnaResearchOrigin0",
+            "origin_position_m_hex": [
+              "-0x1.80efdb61116d5p+36",
+              "0x1.6a3d1e239edd0p+36",
+              "0x1.39fc7a38ce15fp+35"
+            ],
+            "terminal_local_state_si_hex": null
+          }
+        ],
+        "global_origin": "SSB",
+        "mode": "arc-start-constant-inertial",
+        "orientation": "J2000",
+        "origin_rule": "incoming-canonical-ssb-position-v1"
+      },
+      "outcome": "aborted",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "reason": "departure-burn from 981189613.3699546 TDB s: departure-burn at 981190256.6219733 TDB s: rejected-impact:Moon",
+      "settings": {
+        "arrival-burn": {
+          "absolute_tolerances_si": [
+            1e-06,
+            1e-06,
+            1e-06,
+            1e-09,
+            1e-09,
+            1e-09,
+            1e-12
+          ],
+          "accept_infinity_step": false,
+          "accept_nan_step": false,
+          "assess_termination_on_minor_steps": false,
+          "coefficient_set": "rkdp_87",
+          "initial_step_s": 0.0625,
+          "maximum_step_s": 1.875,
+          "minimum_step_handling": "throw_exception_below_minimum",
+          "minimum_step_s": 1e-08,
+          "relative_tolerance": 1e-14
+        },
+        "coast": {
+          "absolute_tolerances_si": [
+            1e-06,
+            1e-06,
+            1e-06,
+            1e-09,
+            1e-09,
+            1e-09,
+            1e-12
+          ],
+          "accept_infinity_step": false,
+          "accept_nan_step": false,
+          "assess_termination_on_minor_steps": false,
+          "coefficient_set": "rkdp_87",
+          "initial_step_s": 18.75,
+          "maximum_step_s": 5400.0,
+          "minimum_step_handling": "throw_exception_below_minimum",
+          "minimum_step_s": 1e-05,
+          "relative_tolerance": 1e-14
+        },
+        "departure-burn": {
+          "absolute_tolerances_si": [
+            1e-06,
+            1e-06,
+            1e-06,
+            1e-09,
+            1e-09,
+            1e-09,
+            1e-12
+          ],
+          "accept_infinity_step": false,
+          "accept_nan_step": false,
+          "assess_termination_on_minor_steps": false,
+          "coefficient_set": "rkdp_87",
+          "initial_step_s": 0.0625,
+          "maximum_step_s": 1.875,
+          "minimum_step_handling": "throw_exception_below_minimum",
+          "minimum_step_s": 1e-08,
+          "relative_tolerance": 1e-14
+        }
+      }
+    }
+  ],
+  "schema": "ariadna-e33-fixed-seed-trial-v1",
+  "seed_sha256": "025984b8b1eb540a9d293a3c946207560075514e36bce5821f6e638393206dda"
+}

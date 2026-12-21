@@ -1,0 +1,45 @@
+{
+  "boundary_agreement": null,
+  "capture": {
+    "status": "no-eligible-witness"
+  },
+  "closure_by_profile": null,
+  "completed_pair": false,
+  "first_error": {
+    "arc": "departure-burn",
+    "causes": [
+      {
+        "message": "departure-burn at 981190256.6219733 TDB s: rejected-impact:Moon",
+        "type": "TrajectoryRefinementError"
+      }
+    ],
+    "native_arc_started": true,
+    "partial_boundaries": [
+      {
+        "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+        "label": "departure-ignition",
+        "mass_kg_hex": "0x1.f400000000000p+10",
+        "state_si_hex": [
+          "-0x1.80efdb61116d5p+36",
+          "0x1.6a3d1e239edd0p+36",
+          "0x1.39fc7a38ce15fp+35",
+          "-0x1.63414eee33cb1p+14",
+          "-0x1.2ce4e639dedbcp+14",
+          "-0x1.a897ecd87f419p+12"
+        ]
+      }
+    ],
+    "profile": "precision-fixed-origin-rkdp87-t2-v1"
+  },
+  "physical_validation": false,
+  "process": {
+    "child_exit": 0,
+    "child_signal": null,
+    "process_sha256": "de655dd9c4434a60404da7b618414c9b25453bea38e8ead11f7b14151d46a520",
+    "status": "verified-process-custody",
+    "trial_retained": true
+  },
+  "seed_sha256": "025984b8b1eb540a9d293a3c946207560075514e36bce5821f6e638393206dda",
+  "status": "verified-evidence",
+  "trial_sha256": "bd0f48331b29a8f0b30774888555eccd407a58a3fef48e138805e519148a0849"
+}

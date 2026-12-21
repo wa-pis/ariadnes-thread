@@ -1,0 +1,99 @@
+{
+  "attempted_arcs": 1,
+  "checked_state_count": 7842,
+  "completed_arcs": 0,
+  "native_epochs": [],
+  "origin_ledger": {
+    "arcs": [
+      {
+        "arc": "departure-burn",
+        "initial_epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+        "initial_local_state_si_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.63414eee33cb1p+14",
+          "-0x1.2ce4e639dedbcp+14",
+          "-0x1.a897ecd87f419p+12",
+          "0x1.f400000000000p+10"
+        ],
+        "origin_name": "AriadnaResearchOrigin0",
+        "origin_position_m_hex": [
+          "-0x1.80efdb61116d5p+36",
+          "0x1.6a3d1e239edd0p+36",
+          "0x1.39fc7a38ce15fp+35"
+        ],
+        "terminal_local_state_si_hex": null
+      }
+    ],
+    "global_origin": "SSB",
+    "mode": "arc-start-constant-inertial",
+    "orientation": "J2000",
+    "origin_rule": "incoming-canonical-ssb-position-v1"
+  },
+  "outcome": "aborted",
+  "profile": "precision-fixed-origin-rkdp87-t2-v1",
+  "reason": "departure-burn from 981189613.3699546 TDB s: departure-burn at 981190256.6219733 TDB s: rejected-impact:Moon",
+  "settings": {
+    "arrival-burn": {
+      "absolute_tolerances_si": [
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-09,
+        1e-09,
+        1e-09,
+        1e-12
+      ],
+      "accept_infinity_step": false,
+      "accept_nan_step": false,
+      "assess_termination_on_minor_steps": false,
+      "coefficient_set": "rkdp_87",
+      "initial_step_s": 0.0625,
+      "maximum_step_s": 1.875,
+      "minimum_step_handling": "throw_exception_below_minimum",
+      "minimum_step_s": 1e-08,
+      "relative_tolerance": 1e-14
+    },
+    "coast": {
+      "absolute_tolerances_si": [
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-09,
+        1e-09,
+        1e-09,
+        1e-12
+      ],
+      "accept_infinity_step": false,
+      "accept_nan_step": false,
+      "assess_termination_on_minor_steps": false,
+      "coefficient_set": "rkdp_87",
+      "initial_step_s": 18.75,
+      "maximum_step_s": 5400.0,
+      "minimum_step_handling": "throw_exception_below_minimum",
+      "minimum_step_s": 1e-05,
+      "relative_tolerance": 1e-14
+    },
+    "departure-burn": {
+      "absolute_tolerances_si": [
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-09,
+        1e-09,
+        1e-09,
+        1e-12
+      ],
+      "accept_infinity_step": false,
+      "accept_nan_step": false,
+      "assess_termination_on_minor_steps": false,
+      "coefficient_set": "rkdp_87",
+      "initial_step_s": 0.0625,
+      "maximum_step_s": 1.875,
+      "minimum_step_handling": "throw_exception_below_minimum",
+      "minimum_step_s": 1e-08,
+      "relative_tolerance": 1e-14
+    }
+  }
+}

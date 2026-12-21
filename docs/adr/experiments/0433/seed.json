@@ -1,0 +1,491 @@
+{
+  "archive": {
+    "candidate": {
+      "arrival_delta_v_m_s": {
+        "binary64": "0x1.82b98b1b93da6p+11"
+      },
+      "arrival_epoch_tdb_s": {
+        "binary64": "0x1.db6a1e53afd95p+29"
+      },
+      "arrival_epoch_utc": "2031-08-06T01:00:53.277702Z",
+      "arrival_v_infinity_m_s": [
+        {
+          "binary64": "-0x1.46fdd6a03fd68p+11"
+        },
+        {
+          "binary64": "-0x1.2d59754ac567ap+12"
+        },
+        {
+          "binary64": "-0x1.d0959a78a85bcp+9"
+        }
+      ],
+      "candidate_id": "d0004-t0001",
+      "departure_delta_v_m_s": {
+        "binary64": "0x1.8392fddd07f7dp+10"
+      },
+      "departure_epoch_tdb_s": {
+        "binary64": "0x1.d3de1f6af5aacp+29"
+      },
+      "departure_epoch_utc": "2031-02-03T20:39:04.185105Z",
+      "departure_v_infinity_m_s": [
+        {
+          "binary64": "-0x1.a1e5522eb7b00p+10"
+        },
+        {
+          "binary64": "-0x1.c22e083f8f4c0p+8"
+        },
+        {
+          "binary64": "-0x1.4fb21223ed9b0p+10"
+        }
+      ],
+      "final_mass_kg": {
+        "binary64": "0x1.5d1c1f0b55e2ep+9"
+      },
+      "flight_time_s": {
+        "binary64": "0x1.e2ffba2e8ba2fp+23"
+      },
+      "mass_feasible": true,
+      "propellant_mass_kg": {
+        "binary64": "0x1.4571f07a550e9p+10"
+      },
+      "total_delta_v_m_s": {
+        "binary64": "0x1.224185050beb2p+12"
+      }
+    },
+    "case": "e33-d0004-t0001-fixed-seed-v1",
+    "kernels": [
+      [
+        "pck00010.tpc",
+        "59468328349aa730d18bf1f8d7e86efe6e40b75dfb921908f99321b3a7a701d2"
+      ],
+      [
+        "inpop19a_TDB_m100_p100_spice.tpc",
+        "55798de268f64f43f5ccf71dae84e1d1603a99301f80251c4d74cb8f26a72eee"
+      ],
+      [
+        "NOE-4-2020.tpc",
+        "0edbcf5f8a1265f2937594f55d7fe395526d610e14445c3d77448e0df1adcf21"
+      ],
+      [
+        "NOE-5-2021.tpc",
+        "069cb44cef6809e84a618bbb3b8efde2fe42224ff0636b59808034a9c806cec6"
+      ],
+      [
+        "NOE-6-2018-MAIN-v2.tpc",
+        "2f3084319850f92b2fc6adaaf7846b1362c7775b56c550c9b10615fc7fedc3cc"
+      ],
+      [
+        "codes_300ast_20100725.bsp",
+        "7bb92faaadac29ec0b62aa96041a37c92ae24b9a5460de03d3fcaa2f63fe51f0"
+      ],
+      [
+        "codes_300ast_20100725.tf",
+        "15ee3b1731817774672725ccc226b249eb9ca5aa5d0a6a7805c91e5f57497f40"
+      ],
+      [
+        "inpop19a_TDB_m100_p100_spice.bsp",
+        "01f095b148ef1e5aad6f95213c188ca5b0d8a58901d19a95b0c11082b1d3a0c6"
+      ],
+      [
+        "NOE-4-2020.bsp",
+        "bd05fc94f3f2c873b26bfc420759bc82df306593c1ed4173716b8472b115ab9b"
+      ],
+      [
+        "NOE-5-2021.bsp",
+        "85063d326f068f4a6e5bd4f56c4c4bae330c0cea210d18d190451f33cb3add24"
+      ],
+      [
+        "NOE-6-2018-MAIN-v2.bsp",
+        "ff2188d11c8cd31933e6757e81cd43e66644e218d041c72628ebf291754e7f39"
+      ],
+      [
+        "juice_mat_crema_4_0_20220601_20330626_v01.bsp",
+        "79ea4e0483909305dcf40280e16b859f0c7050420517cb35a60b1b166d8edd76"
+      ],
+      [
+        "naif0012.tls",
+        "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b"
+      ]
+    ],
+    "normalized_scenario": {
+      "departure_orbit": {
+        "apoapsis_altitude_m": {
+          "binary64": "0x1.86a0000000000p+16"
+        },
+        "argument_of_periapsis_rad": {
+          "binary64": "0x0.0p+0"
+        },
+        "central_body": "Moon",
+        "eccentricity": {
+          "binary64": "0x0.0p+0"
+        },
+        "inclination_rad": {
+          "binary64": "0x1.921fb54442d18p+0"
+        },
+        "periapsis_altitude_m": {
+          "binary64": "0x1.86a0000000000p+16"
+        },
+        "raan_rad": {
+          "binary64": "0x0.0p+0"
+        },
+        "true_anomaly_rad": {
+          "binary64": "0x0.0p+0"
+        }
+      },
+      "limits": {
+        "max_candidates": 2000,
+        "random_seed": 42,
+        "runtime_seconds": {
+          "binary64": "0x1.2c00000000000p+8"
+        }
+      },
+      "search": {
+        "departure_end_utc": "2031-12-31T00:00:00Z",
+        "departure_start_utc": "2031-01-01T00:00:00Z",
+        "time_of_flight_max_s": {
+          "binary64": "0x1.a5e0000000000p+24"
+        },
+        "time_of_flight_min_s": {
+          "binary64": "0x1.da9c000000000p+23"
+        }
+      },
+      "spacecraft": {
+        "dry_mass_kg": {
+          "binary64": "0x1.f400000000000p+8"
+        },
+        "initial_mass_kg": {
+          "binary64": "0x1.f400000000000p+10"
+        },
+        "isp_s": {
+          "binary64": "0x1.c200000000000p+8"
+        },
+        "maneuver_magnitude_sigma_fraction": {
+          "binary64": "0x1.0624dd2f1a9fcp-10"
+        },
+        "maneuver_pointing_sigma_rad": {
+          "binary64": "0x1.c987103b761f5p-11"
+        },
+        "max_thrust_n": {
+          "binary64": "0x1.f400000000000p+9"
+        },
+        "reflectivity_coefficient": {
+          "binary64": "0x1.4cccccccccccdp+0"
+        },
+        "srp_area_m2": {
+          "binary64": "0x1.4000000000000p+4"
+        }
+      },
+      "target_orbit": {
+        "apoapsis_altitude_m": {
+          "binary64": "0x1.312d000000000p+23"
+        },
+        "argument_of_periapsis_rad": {
+          "binary64": "0x0.0p+0"
+        },
+        "central_body": "Mars",
+        "eccentricity": {
+          "binary64": "0x1.22ca343139741p-1"
+        },
+        "inclination_rad": {
+          "binary64": "0x1.becde5da115a9p-2"
+        },
+        "periapsis_altitude_m": {
+          "binary64": "0x1.24f8000000000p+18"
+        },
+        "raan_rad": {
+          "binary64": "0x0.0p+0"
+        },
+        "true_anomaly_rad": {
+          "binary64": "0x0.0p+0"
+        }
+      },
+      "tracking": {
+        "angular_sigma_rad": {
+          "binary64": "0x1.455a5b2ff8f9dp-18"
+        },
+        "cadence_s": {
+          "binary64": "0x1.5180000000000p+14"
+        },
+        "min_elevation_rad": {
+          "binary64": "0x1.657184ae74487p-3"
+        },
+        "range_rate_sigma_m_s": {
+          "binary64": "0x1.a36e2eb1c432dp-14"
+        },
+        "range_sigma_m": {
+          "binary64": "0x1.4000000000000p+3"
+        },
+        "stations": [
+          "DSS-14",
+          "DSS-43",
+          "DSS-63"
+        ]
+      }
+    },
+    "pins": {
+      "docs/adr/experiments/0119-m2-reference.json": "3606bb0a2af29a693a4c5192d88dcffd96a20a81b2d84771e916fbcdda7af8c0",
+      "docs/adr/experiments/0428/audit.json": "4d25ebb1503f4cb85a6f0638c09bc2c343e601243540e6b2ee8cb333cc361c50",
+      "docs/adr/experiments/0428/grid.json": "a7f57d0bd6d0c17a8b37ded9309f82e080133813e64603ed9d3d17ca6e88c50d",
+      "examples/m3_feasible_mission.toml": "2c3b2a140d6e6ea00c2173caab5c51b1c4be87a112d2dec28a40cd1e2a0a9b42",
+      "examples/r1_m2_reserve_reference.toml": "f54eddf329d602fb91ff04973acc025abb8cb61b284cf0ad6e6149e369dbed2b",
+      "tests/data/reference_kernel_baseline.json": "3e8f83250ecb068ac71311f187cc25a41a0230c511b881a4408f83fb9791ef9f"
+    },
+    "schema": "ariadna-e33-archive-admission-v1"
+  },
+  "archive_sha256": "b717c9e7ef8b05fe3291ab5114a5ddc1dd07af937e8ed81373c38c0428a5986c",
+  "candidate_id": "d0004-t0001",
+  "case": "e33-d0004-t0001-fixed-seed-v1",
+  "controls_hex": [
+    "0x1.1faf971af9f4ap+1",
+    "0x1.a7d77ab8cebe2p-3",
+    "0x1.46d0850767d67p+11",
+    "-0x1.012b8ff5183f9p-1",
+    "-0x1.bb8e89a76914bp-3",
+    "0x1.874760093d1f6p+11"
+  ],
+  "controls_sha256": "41a87e5744e503edf2c4c01daf6d0590f310dce1bd125bc3fb5278687edb822a",
+  "dry_mass_kg_hex": "0x1.f400000000000p+8",
+  "epochs_tdb_s_hex": [
+    "0x1.d3de1f6af5aacp+29",
+    "0x1.d3de711f16ecap+29",
+    "0x1.db69bc81d7d70p+29",
+    "0x1.db6a1e53afd95p+29"
+  ],
+  "goal": {
+    "argument_of_periapsis_rad": 0.0,
+    "body_state_si": [
+      12250437255.454414,
+      -196340040800.32315,
+      -90385983113.2357,
+      25093.189793749556,
+      3414.478385189082,
+      889.5924152415067
+    ],
+    "boundary": "f0-free-mars-phase-v1",
+    "eccentricity": 0.5679489431465542,
+    "epoch_tdb_s": 997016522.4608637,
+    "gm_m3_s2": 42828375815756.1,
+    "inclination_rad": 0.4363323129985824,
+    "orientation": "J2000",
+    "origin": "SSB",
+    "position_unit": "m",
+    "raan_rad": 0.0,
+    "schema": "ariadna-e29-orbit-goal-v1",
+    "semi_major_axis_m": 8539500.0,
+    "time_scale": "TDB",
+    "velocity_unit": "m/s"
+  },
+  "initial_mass_kg_hex": "0x1.f400000000000p+10",
+  "initial_state_si_hex": [
+    "-0x1.80efdb61116d5p+36",
+    "0x1.6a3d1e239edd0p+36",
+    "0x1.39fc7a38ce15fp+35",
+    "-0x1.63414eee33cb1p+14",
+    "-0x1.2ce4e639dedbcp+14",
+    "-0x1.a897ecd87f419p+12"
+  ],
+  "isp_s_hex": "0x1.c200000000000p+8",
+  "kind": "native",
+  "resources": {
+    "aberration": "NONE",
+    "coverage": [
+      [
+        "Sun",
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.db6a1e53afd95p+29"
+      ],
+      [
+        "Mercury",
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.db6a1e53afd95p+29"
+      ],
+      [
+        "Venus",
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.db6a1e53afd95p+29"
+      ],
+      [
+        "Earth",
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.db6a1e53afd95p+29"
+      ],
+      [
+        "Moon",
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.db6a1e53afd95p+29"
+      ],
+      [
+        "Mars",
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.db6a1e53afd95p+29"
+      ],
+      [
+        "Jupiter",
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.db6a1e53afd95p+29"
+      ],
+      [
+        "Saturn",
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.db6a1e53afd95p+29"
+      ],
+      [
+        "J2000->IAU_Moon",
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.db6a1e53afd95p+29"
+      ],
+      [
+        "J2000->IAU_Mars",
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.db6a1e53afd95p+29"
+      ]
+    ],
+    "force_model": "ssb-j2000-nbody-gggrx1200-200x200-jgmro120d-120x120-cannonball-srp-schwarzschild-direct-spice-v2",
+    "force_resources_sha256": "e8fbbd23deeb7536cf18be088c9fe667255166fd6b22048e6d8bd7e5d4d51248",
+    "harmonic_coefficients": [
+      [
+        "Moon",
+        "3f4652c01db58e14a4e4c67fe8225874d10120a29cbd7699f5068469ef65b21d"
+      ],
+      [
+        "Mars",
+        "d13b31d46862838abe62ebab3cef8209244588abe14e4e5e481c0fb64354e980"
+      ]
+    ],
+    "kernels": [
+      [
+        "pck00010.tpc",
+        "59468328349aa730d18bf1f8d7e86efe6e40b75dfb921908f99321b3a7a701d2"
+      ],
+      [
+        "inpop19a_TDB_m100_p100_spice.tpc",
+        "55798de268f64f43f5ccf71dae84e1d1603a99301f80251c4d74cb8f26a72eee"
+      ],
+      [
+        "NOE-4-2020.tpc",
+        "0edbcf5f8a1265f2937594f55d7fe395526d610e14445c3d77448e0df1adcf21"
+      ],
+      [
+        "NOE-5-2021.tpc",
+        "069cb44cef6809e84a618bbb3b8efde2fe42224ff0636b59808034a9c806cec6"
+      ],
+      [
+        "NOE-6-2018-MAIN-v2.tpc",
+        "2f3084319850f92b2fc6adaaf7846b1362c7775b56c550c9b10615fc7fedc3cc"
+      ],
+      [
+        "codes_300ast_20100725.bsp",
+        "7bb92faaadac29ec0b62aa96041a37c92ae24b9a5460de03d3fcaa2f63fe51f0"
+      ],
+      [
+        "codes_300ast_20100725.tf",
+        "15ee3b1731817774672725ccc226b249eb9ca5aa5d0a6a7805c91e5f57497f40"
+      ],
+      [
+        "inpop19a_TDB_m100_p100_spice.bsp",
+        "01f095b148ef1e5aad6f95213c188ca5b0d8a58901d19a95b0c11082b1d3a0c6"
+      ],
+      [
+        "NOE-4-2020.bsp",
+        "bd05fc94f3f2c873b26bfc420759bc82df306593c1ed4173716b8472b115ab9b"
+      ],
+      [
+        "NOE-5-2021.bsp",
+        "85063d326f068f4a6e5bd4f56c4c4bae330c0cea210d18d190451f33cb3add24"
+      ],
+      [
+        "NOE-6-2018-MAIN-v2.bsp",
+        "ff2188d11c8cd31933e6757e81cd43e66644e218d041c72628ebf291754e7f39"
+      ],
+      [
+        "juice_mat_crema_4_0_20220601_20330626_v01.bsp",
+        "79ea4e0483909305dcf40280e16b859f0c7050420517cb35a60b1b166d8edd76"
+      ],
+      [
+        "naif0012.tls",
+        "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b"
+      ]
+    ],
+    "kind": "native",
+    "mars_state": {
+      "body": "Mars",
+      "epoch_tdb_s": {
+        "binary64": "0x1.db6a1e53afd95p+29"
+      },
+      "epoch_utc": "2031-08-06T01:00:53.277702Z",
+      "orientation": "J2000",
+      "origin": "SSB",
+      "position_m": [
+        {
+          "binary64": "0x1.6d176b43ba2a4p+33"
+        },
+        {
+          "binary64": "-0x1.6db63a230295dp+37"
+        },
+        {
+          "binary64": "-0x1.50b6ca6893c57p+36"
+        }
+      ],
+      "velocity_m_s": [
+        {
+          "binary64": "0x1.8814c2594aed5p+14"
+        },
+        {
+          "binary64": "0x1.aacf4eee74bffp+11"
+        },
+        {
+          "binary64": "0x1.bccbd4433bf63p+9"
+        }
+      ]
+    },
+    "moon_state": {
+      "body": "Moon",
+      "epoch_tdb_s": {
+        "binary64": "0x1.d3de1f6af5aacp+29"
+      },
+      "epoch_utc": "2031-02-03T20:39:04.185105Z",
+      "orientation": "J2000",
+      "origin": "SSB",
+      "position_m": [
+        {
+          "binary64": "-0x1.80f19bf6916d5p+36"
+        },
+        {
+          "binary64": "0x1.6a3d1e239edd0p+36"
+        },
+        {
+          "binary64": "0x1.39fc7a38ce15fp+35"
+        }
+      ],
+      "velocity_m_s": [
+        {
+          "binary64": "-0x1.63414eee33cb1p+14"
+        },
+        {
+          "binary64": "-0x1.2ce4e639dedbcp+14"
+        },
+        {
+          "binary64": "-0x1.0757fee4047b5p+13"
+        }
+      ]
+    },
+    "position_unit": "m",
+    "qualification_sha256": "5e1351dc67fa4a14739c24e1b41ded1faf2e017b70fb20cb496d04c0f0eca073",
+    "runtime_sha256": "981ee6a4b664c40522fcb9fce728e8b1e536a6d05fcf20af394454ba54d7a7d0",
+    "schema": "ariadna-e33-resource-receipt-v1",
+    "source_sha256": "1c895ce6ab0f9281e910e864dd53bf71709feeec0a3c7c34d41a8fc1d24f7660",
+    "time_scale": "TDB seconds since J2000",
+    "velocity_unit": "m/s"
+  },
+  "resources_sha256": "8192e84b4dbb0deebda3186c379af1390baf6d0d5c099a6579e211c1a397a024",
+  "schema": "ariadna-e33-frozen-seed-v1",
+  "target_state_si_hex": [
+    "0x1.6d339151ba2a4p+33",
+    "-0x1.6db63a230295dp+37",
+    "-0x1.50b6ca6893c57p+36",
+    "0x1.8814c2594aed5p+14",
+    "0x1.c7107757ac43ap+12",
+    "0x1.5093074ce0f63p+11"
+  ],
+  "thrust_n_hex": "0x1.f400000000000p+9"
+}

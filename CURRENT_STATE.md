@@ -2,7 +2,7 @@
 
 Updated: 2026-12-22 (Europe/Samara). Keep under 60 lines.
 
-## Current: E33.10 retained trial
+## Current: E33.10 consumed, audited departure rejection
 
 [ADR0428](docs/adr/0428-retain-original-m2-grid-screen.md) retains the one
 M2 replay and independent audit: 1,980 solved, 256 mass-feasible, exact
@@ -23,9 +23,11 @@ could not read current states before native dispatch. [ADR0431](docs/adr/0431-bi
 observed the first readable getter pair at ignition in all four disarmed
 T2/T3 controls. [ADR0432](docs/adr/0432-qualify-e33-native-ignition-and-entry.md) qualifies the armed binding and
 isolated entry: 10,835 portable passes and 42 historical skips; 517 live passes and 0 skips.
-E33.10 next: one T2 and at most one conditional T3 on the exact archived
-candidate, followed by separate offline audit. No retained trial yet.
-Off-front admission remains design only.
+[ADR0433](docs/adr/0433-retain-e33-lunar-departure-rejection.md) retains the one E33.10 attempt on `d0004-t0001`.
+T2 stopped on the lunar collision guard 643.252 s after ignition.
+The cold audit verified the retained refusal and ignition binding; T3,
+four-boundary agreement and Mars closure were not reached. No repeat
+is queued; off-front admission remains design only.
 
 [ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md#e319-full-live-qualification)
 qualifies artificial capture and cold audit; live capture was disarmed.

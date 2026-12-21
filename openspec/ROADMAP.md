@@ -22,8 +22,10 @@ verifies the artificial path, cold audit and full portable and live
 regressions. [ADR0431](../docs/adr/0431-bind-e33-getters-at-native-ignition.md) locates the
 first readable getters at native ignition on controlled, disarmed arcs.
 [ADR0432](../docs/adr/0432-qualify-e33-native-ignition-and-entry.md) qualifies the
-armed binding and isolated entry. E33.10 is the next one-shot retained
-trial and independent offline audit; no candidate arc was integrated by qualification.
+armed binding and isolated entry. [ADR0433](../docs/adr/0433-retain-e33-lunar-departure-rejection.md) closes the
+one-shot retained attempt: T2 hit the lunar guard and its first error
+was independently audited from saved evidence. T3 and target closure
+were not reached. No repeat is queued.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics
