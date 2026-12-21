@@ -2,7 +2,7 @@
 
 Updated: 2026-12-21 (Europe/Samara). Keep under 60 lines.
 
-## Current: E33.9 native binding blocked
+## Current: E33.9 native binding amendment
 
 [ADR0428](docs/adr/0428-retain-original-m2-grid-screen.md) retains the one
 M2 replay and independent audit: 1,980 solved, 256 mass-feasible, exact
@@ -19,9 +19,10 @@ regression](docs/adr/0430-verify-e33-tnw-capture-offline.md#full-portable-regres
 passed on `4560cbf`: 10,830 passed and 42 historical skips. All 508
 live regression tests passed on `b60421e`. The [controlled native
 probe](docs/adr/0430-verify-e33-tnw-capture-offline.md#native-qualification--pre-dispatch-getter-refusal)
-could read the configured origin but not the actual spacecraft/Moon
-getters before native dispatch. No trial arc or witness; E33.10 stays
-blocked. Design the native getter observation point next. Off-front
+could not read current states before native dispatch. [ADR0431](docs/adr/0431-bind-e33-getters-at-native-ignition.md)
+observed the first readable getter pair at ignition in all four disarmed
+T2/T3 controls. Implement and qualify this two-stage binding and cold
+entry before E33.10. No retained trial or native witness. Off-front
 admission remains design only.
 
 [ADR0425](docs/adr/0425-design-tnw-first-refusal-capture.md#e319-full-live-qualification)

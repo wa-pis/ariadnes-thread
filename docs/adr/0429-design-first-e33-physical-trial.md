@@ -107,6 +107,9 @@ the old case, endpoints or controls.
 
 ## Arm capture at the actual native boundary
 
+[ADR0431](0431-bind-e33-getters-at-native-ignition.md) amends the timing of the runtime getter check below.
+The model, witness and retained-trial constraints remain intact.
+
 The existing [ADR0425 capture](0425-design-tnw-first-refusal-capture.md)
 accepts artificial SSB/no-add-back inputs. Its full live suite was
 disarmed. The native engine installer does not pass the recorder and

@@ -22,11 +22,18 @@ leave public refinement and historical evidence unchanged.
 - **AND** the four paired boundaries SHALL use exact native epoch keys and inclusive 10 m, 1e-4 m/s and 1e-6 kg limits; both unreset endpoints SHALL be scored independently at the same frozen phase and epoch with inclusive 1,000 m and 0.01 m/s limits
 - **AND** existing per-arc completion, continuity, mass and guard checks SHALL apply. No repeat, reset, change of controls/force model, optimizer or E31.3 replay is allowed.
 
+#### Scenario: Attest the real getters at native ignition
+
+- **WHEN** qualified native wiring prepares an authorized powered arc
+- **THEN** the actual stationary origin, initial local state, input identity, and independent named central-body SSB reference SHALL be verified before dispatch without reading uninitialized current-state getters
+- **AND** before the first eligible finite callback enters the basis builder, its existing two getter operands and ignition label SHALL match the independently frozen words bitwise; a nonfinite startup probe SHALL NOT attest, and the callback label SHALL NOT be treated as an accepted-step key
+- **AND** a missing, invalid or mismatched runtime attestation SHALL refuse the affected arc without a basis witness or retry; the first eligible callback MAY provide both the attestation and a basis witness.
+
 #### Scenario: Preserve the first eligible native refusal and original outcome
 
 - **WHEN** an admitted powered callback reaches a basis refusal with finite raw SSB/J2000 getter operands and finite rounded relative operands
 - **THEN** the separately qualified binding SHALL preserve the actual fixed origin, the raw words, reached trace and exact scope/ordinal of that refusal in one exclusive atomic sidecar of at most 16 KiB, before unwind; all declared powered arcs SHALL share one attempt consumed even on publication failure
-- **AND** neither history add-back nor capture SHALL change callback getter reads, arithmetic, existing thresholds, exception or control flow; coast SHALL be disarmed
+- **AND** after successful attestation, neither history add-back nor capture SHALL change callback getter reads, arithmetic, existing thresholds, original basis exception or control flow; coast SHALL be disarmed
 - **AND** the retained outcome SHALL preserve first-error and partial-run evidence independently, distinguish ineligible, incomplete or unbound capture from a witnessed refusal, and SHALL NOT infer a native accepted step from the callback's rounded epoch label.
 
 #### Scenario: Qualify artificial wiring separately from native use

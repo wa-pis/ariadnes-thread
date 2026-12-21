@@ -1,0 +1,464 @@
+{
+  "first_probe_expected_ordinal_zero_not_observed": [
+    {
+      "arc": "departure-burn",
+      "callback_count": 117,
+      "exact_match": false,
+      "expected": {
+        "central_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x1.4000000000000p+3",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+        "spacecraft_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x1.4000000000000p+2"
+        ]
+      },
+      "first": {},
+      "native_arc_attempts": 1,
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "terminal_mass_kg": 1999.9716745496394
+    },
+    {
+      "arc": "arrival-burn",
+      "callback_count": 117,
+      "exact_match": false,
+      "expected": {
+        "central_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x1.4000000000000p+3",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+        "spacecraft_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x1.4000000000000p+2"
+        ]
+      },
+      "first": {},
+      "native_arc_attempts": 1,
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "terminal_mass_kg": 1999.9716745496394
+    },
+    {
+      "arc": "departure-burn",
+      "callback_count": 156,
+      "exact_match": false,
+      "expected": {
+        "central_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x1.4000000000000p+3",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+        "spacecraft_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x1.4000000000000p+2"
+        ]
+      },
+      "first": {},
+      "native_arc_attempts": 1,
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "terminal_mass_kg": 1999.9716745496396
+    },
+    {
+      "arc": "arrival-burn",
+      "callback_count": 156,
+      "exact_match": false,
+      "expected": {
+        "central_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x1.4000000000000p+3",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+        "spacecraft_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x1.4000000000000p+2"
+        ]
+      },
+      "first": {},
+      "native_arc_attempts": 1,
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "terminal_mass_kg": 1999.9716745496396
+    }
+  ],
+  "first_readable_pairs": [
+    {
+      "arc": "departure-burn",
+      "callback_count": 117,
+      "exact_match": true,
+      "expected": {
+        "central_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x1.4000000000000p+3",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+        "spacecraft_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x1.4000000000000p+2"
+        ]
+      },
+      "first": {
+        "central_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x1.4000000000000p+3",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+        "spacecraft_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x1.4000000000000p+2"
+        ]
+      },
+      "native_arc_attempts": 1,
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "startup_trace": [
+        {
+          "epoch_tdb_s_hex": "nan",
+          "getter_error": {
+            "message": "Error when attempting to retrieve translational state from Spacecraft, the function you are using is only valid during a propagation.  It cannot be used outside of a propagation. To retrieve a body translational/rotational state outside of a propagation, extract it from the relevant  environment model (Body.ephemeris, Body.rotation_model, etc.) ",
+            "type": "TudatError"
+          },
+          "ordinal": 0
+        },
+        {
+          "epoch_tdb_s_hex": "nan",
+          "getter_error": {
+            "message": "Error when attempting to retrieve translational state from Spacecraft, the function you are using is only valid during a propagation.  It cannot be used outside of a propagation. To retrieve a body translational/rotational state outside of a propagation, extract it from the relevant  environment model (Body.ephemeris, Body.rotation_model, etc.) ",
+            "type": "TudatError"
+          },
+          "ordinal": 1
+        },
+        {
+          "central_si_hex": [
+            "0x1.36501dec00000p+37",
+            "-0x1.972c9a5000000p+36",
+            "-0x1.9719878000000p+35",
+            "0x1.4000000000000p+3",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+          "ordinal": 2,
+          "spacecraft_si_hex": [
+            "0x1.3651121000000p+37",
+            "-0x1.972c9a5000000p+36",
+            "-0x1.9719878000000p+35",
+            "0x0.0p+0",
+            "0x1.f400000000000p+9",
+            "0x1.4000000000000p+2"
+          ]
+        }
+      ],
+      "terminal_mass_kg": 1999.9716745496394
+    },
+    {
+      "arc": "arrival-burn",
+      "callback_count": 117,
+      "exact_match": true,
+      "expected": {
+        "central_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x1.4000000000000p+3",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+        "spacecraft_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x1.4000000000000p+2"
+        ]
+      },
+      "first": {
+        "central_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x1.4000000000000p+3",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+        "spacecraft_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x1.4000000000000p+2"
+        ]
+      },
+      "native_arc_attempts": 1,
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "startup_trace": [
+        {
+          "epoch_tdb_s_hex": "nan",
+          "getter_error": {
+            "message": "Error when attempting to retrieve translational state from Spacecraft, the function you are using is only valid during a propagation.  It cannot be used outside of a propagation. To retrieve a body translational/rotational state outside of a propagation, extract it from the relevant  environment model (Body.ephemeris, Body.rotation_model, etc.) ",
+            "type": "TudatError"
+          },
+          "ordinal": 0
+        },
+        {
+          "epoch_tdb_s_hex": "nan",
+          "getter_error": {
+            "message": "Error when attempting to retrieve translational state from Spacecraft, the function you are using is only valid during a propagation.  It cannot be used outside of a propagation. To retrieve a body translational/rotational state outside of a propagation, extract it from the relevant  environment model (Body.ephemeris, Body.rotation_model, etc.) ",
+            "type": "TudatError"
+          },
+          "ordinal": 1
+        },
+        {
+          "central_si_hex": [
+            "0x1.36501dec00000p+37",
+            "-0x1.972c9a5000000p+36",
+            "-0x1.9719878000000p+35",
+            "0x1.4000000000000p+3",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+          "ordinal": 2,
+          "spacecraft_si_hex": [
+            "0x1.3651121000000p+37",
+            "-0x1.972c9a5000000p+36",
+            "-0x1.9719878000000p+35",
+            "0x0.0p+0",
+            "0x1.f400000000000p+9",
+            "0x1.4000000000000p+2"
+          ]
+        }
+      ],
+      "terminal_mass_kg": 1999.9716745496394
+    },
+    {
+      "arc": "departure-burn",
+      "callback_count": 156,
+      "exact_match": true,
+      "expected": {
+        "central_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x1.4000000000000p+3",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+        "spacecraft_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x1.4000000000000p+2"
+        ]
+      },
+      "first": {
+        "central_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x1.4000000000000p+3",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+        "spacecraft_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x1.4000000000000p+2"
+        ]
+      },
+      "native_arc_attempts": 1,
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "startup_trace": [
+        {
+          "epoch_tdb_s_hex": "nan",
+          "getter_error": {
+            "message": "Error when attempting to retrieve translational state from Spacecraft, the function you are using is only valid during a propagation.  It cannot be used outside of a propagation. To retrieve a body translational/rotational state outside of a propagation, extract it from the relevant  environment model (Body.ephemeris, Body.rotation_model, etc.) ",
+            "type": "TudatError"
+          },
+          "ordinal": 0
+        },
+        {
+          "epoch_tdb_s_hex": "nan",
+          "getter_error": {
+            "message": "Error when attempting to retrieve translational state from Spacecraft, the function you are using is only valid during a propagation.  It cannot be used outside of a propagation. To retrieve a body translational/rotational state outside of a propagation, extract it from the relevant  environment model (Body.ephemeris, Body.rotation_model, etc.) ",
+            "type": "TudatError"
+          },
+          "ordinal": 1
+        },
+        {
+          "central_si_hex": [
+            "0x1.36501dec00000p+37",
+            "-0x1.972c9a5000000p+36",
+            "-0x1.9719878000000p+35",
+            "0x1.4000000000000p+3",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+          "ordinal": 2,
+          "spacecraft_si_hex": [
+            "0x1.3651121000000p+37",
+            "-0x1.972c9a5000000p+36",
+            "-0x1.9719878000000p+35",
+            "0x0.0p+0",
+            "0x1.f400000000000p+9",
+            "0x1.4000000000000p+2"
+          ]
+        }
+      ],
+      "terminal_mass_kg": 1999.9716745496396
+    },
+    {
+      "arc": "arrival-burn",
+      "callback_count": 156,
+      "exact_match": true,
+      "expected": {
+        "central_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x1.4000000000000p+3",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+        "spacecraft_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x1.4000000000000p+2"
+        ]
+      },
+      "first": {
+        "central_si_hex": [
+          "0x1.36501dec00000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x1.4000000000000p+3",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+        "spacecraft_si_hex": [
+          "0x1.3651121000000p+37",
+          "-0x1.972c9a5000000p+36",
+          "-0x1.9719878000000p+35",
+          "0x0.0p+0",
+          "0x1.f400000000000p+9",
+          "0x1.4000000000000p+2"
+        ]
+      },
+      "native_arc_attempts": 1,
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "startup_trace": [
+        {
+          "epoch_tdb_s_hex": "nan",
+          "getter_error": {
+            "message": "Error when attempting to retrieve translational state from Spacecraft, the function you are using is only valid during a propagation.  It cannot be used outside of a propagation. To retrieve a body translational/rotational state outside of a propagation, extract it from the relevant  environment model (Body.ephemeris, Body.rotation_model, etc.) ",
+            "type": "TudatError"
+          },
+          "ordinal": 0
+        },
+        {
+          "epoch_tdb_s_hex": "nan",
+          "getter_error": {
+            "message": "Error when attempting to retrieve translational state from Spacecraft, the function you are using is only valid during a propagation.  It cannot be used outside of a propagation. To retrieve a body translational/rotational state outside of a propagation, extract it from the relevant  environment model (Body.ephemeris, Body.rotation_model, etc.) ",
+            "type": "TudatError"
+          },
+          "ordinal": 1
+        },
+        {
+          "central_si_hex": [
+            "0x1.36501dec00000p+37",
+            "-0x1.972c9a5000000p+36",
+            "-0x1.9719878000000p+35",
+            "0x1.4000000000000p+3",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "epoch_tdb_s_hex": "0x1.ded341cb4c44bp+29",
+          "ordinal": 2,
+          "spacecraft_si_hex": [
+            "0x1.3651121000000p+37",
+            "-0x1.972c9a5000000p+36",
+            "-0x1.9719878000000p+35",
+            "0x0.0p+0",
+            "0x1.f400000000000p+9",
+            "0x1.4000000000000p+2"
+          ]
+        }
+      ],
+      "terminal_mass_kg": 1999.9716745496396
+    }
+  ],
+  "local_probe_code_sha256": {
+    "probe.py": "6f2946be9e0f905738f40f8c2771d1912aa4355bbcccc8af95c74ac22b0a1fe5",
+    "readback.py": "59ab928ff0e05ebbf0f2c11f3a483aed5d87f9585444324e910bda36876cc7e2"
+  },
+  "purpose": "Startup order; capture disarmed",
+  "retained_candidate_run": false,
+  "revision": "5efb34dc31dce4bbd47ac77d7a6c249006910fda",
+  "spice_queries": 0,
+  "stage": "E33.9-design",
+  "synthetic_arc_duration_s": 0.125
+}

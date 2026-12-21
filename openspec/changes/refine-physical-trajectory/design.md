@@ -17,6 +17,10 @@ auditor verifies the trial and any witness independently; no repeat,
 retargeting, optimizer or E31.3 replay. [ADR0430](../../../docs/adr/0430-verify-e33-tnw-capture-offline.md)
 records the implemented artificial entry and cold audits. Real fixed-origin
 getter semantics, native qualification and retained execution remain separate.
+[ADR0431](../../../docs/adr/0431-bind-e33-getters-at-native-ignition.md) amends the binding: verify
+actual settings before dispatch, then attest the original two getter reads
+at ignition before using the basis. Failed or missing attestation refuses
+the arc; nonfinite startup callbacks cannot attest.
 
 ## Current — screen the original M2 grid
 

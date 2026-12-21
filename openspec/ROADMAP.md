@@ -19,9 +19,9 @@ ideal reserve. The user selected the retained legacy candidate
 for a T2/T3 comparison on the original M3 model and defines a first TNW
 basis refusal witness. [ADR0430](../docs/adr/0430-verify-e33-tnw-capture-offline.md)
 verifies the artificial path, cold audit and full portable and live
-regressions. The controlled native probe refuses before dispatch because
-the actual callback getters are unavailable until propagation. Resolve
-and qualify this binding before the separately authorized retained trial.
+regressions. [ADR0431](../docs/adr/0431-bind-e33-getters-at-native-ignition.md) locates the
+first readable getters at native ignition on controlled, disarmed arcs.
+Implement and qualify the amended binding before the retained trial.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics
