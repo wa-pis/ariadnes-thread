@@ -1,0 +1,2116 @@
+{
+  "blocked": false,
+  "comparisons": [
+    {
+      "boundary": "ignition",
+      "mass_kg": 0.0,
+      "pass": true,
+      "position_m": 0.0,
+      "speed_m_s": 0.0
+    },
+    {
+      "boundary": "cutoff",
+      "mass_kg": 6.366462912410498e-12,
+      "pass": true,
+      "position_m": 4.825252777356536e-05,
+      "speed_m_s": 5.6943751828665594e-08
+    },
+    {
+      "boundary": "horizon",
+      "mass_kg": 6.366462912410498e-12,
+      "pass": true,
+      "position_m": 0.005703139541881782,
+      "speed_m_s": 6.805533770210818e-08
+    }
+  ],
+  "confirmed": true,
+  "counts": {
+    "arcs": 38,
+    "cases": 19
+  },
+  "finalist": "A-9",
+  "guard_samples": {
+    "T2-A-1": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1501971.2668613708,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 151724598.5237219,
+          "kind": "history",
+          "mass_kg": 1407.5412004603081,
+          "radial_m_s": 1750.9933147896752,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.dad5764bb7c00p+26",
+            "0x1.e33905feac000p+24",
+            "0x1.4061e9e162a00p+26",
+            "-0x1.65ab16b1c30e0p+10",
+            "0x1.88ff0795cf380p+8",
+            "0x1.d172a0b2a0d50p+9"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1495179.6926905576,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 2391824.2978145634,
+          "kind": "pre-arc",
+          "mass_kg": 1407.5412004603081,
+          "radial_m_s": 1936.7301712609847,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.40b8d89b70000p+20",
+            "0x1.fd369e2700000p+18",
+            "0x1.d99bc2c368000p+21",
+            "-0x1.c0d2f295c8260p+10",
+            "0x1.c0b9d2645e000p+8",
+            "0x1.5c43777e8549cp+10"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.4547437165930962,
+            0.40769245538341015,
+            0.791830167423889
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 1495179.6926905576,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 2391824.2978145634,
+          "kind": "history",
+          "mass_kg": 1407.5412004603081,
+          "radial_m_s": 1936.7301712609847,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.40b8d89b70000p+20",
+            "0x1.fd369e2700000p+18",
+            "0x1.d99bc2c368000p+21",
+            "-0x1.c0d2f295c8260p+10",
+            "0x1.c0b9d2645e000p+8",
+            "0x1.5c43777e8549cp+10"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            0.33036608954935215,
+            0.25881904510252074,
+            0.9076733711903687
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1334167.8790265587,
+          "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+          "height_m": 100000.0,
+          "kind": "pre-arc",
+          "mass_kg": 2000.0,
+          "radial_m_s": 0.0,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.c095800000000p+20",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.986043be26d44p+10"
+          ]
+        }
+      }
+    },
+    "T2-A-2": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1812150.085964094,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 165359346.6632024,
+          "kind": "history",
+          "mass_kg": 1407.5412004601833,
+          "radial_m_s": 1918.6690621319606,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.2d3c0ecdbca00p+27",
+            "0x1.d6b0cfaa60000p+24",
+            "0x1.57780b9b2fc00p+25",
+            "-0x1.c5e1ff109a430p+10",
+            "0x1.805270dab8d80p+8",
+            "0x1.e9012747d7180p+8"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1820578.564455087,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 2207131.272866002,
+          "kind": "pre-arc",
+          "mass_kg": 1407.5412004601833,
+          "radial_m_s": 1921.1057069191459,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.e50799d890000p+20",
+            "0x1.ef7553a700000p+18",
+            "0x1.9b57c83814000p+21",
+            "-0x1.1e331209af9c0p+11",
+            "0x1.b47f6209bd200p+8",
+            "0x1.a09bb0e047520p+9"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.8494047791937948,
+            0.4250743326841022,
+            0.31276721819254955
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 1820578.564455087,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 2207131.272866002,
+          "kind": "history",
+          "mass_kg": 1407.5412004601833,
+          "radial_m_s": 1921.1057069191459,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.e50799d890000p+20",
+            "0x1.ef7553a700000p+18",
+            "0x1.9b57c83814000p+21",
+            "-0x1.1e331209af9c0p+11",
+            "0x1.b47f6209bd200p+8",
+            "0x1.a09bb0e047520p+9"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.0012119489594832296,
+            0.25892722873557067,
+            0.9658960717380711
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1333055.096646639,
+          "epoch_tdb_s_hex": "0x1.d3de1f763fb7ap+29",
+          "height_m": 99999.99875198095,
+          "kind": "termination",
+          "mass_kg": 1999.6802266440839,
+          "radial_m_s": 0.00016620873054177843,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.c09568d5c0000p+20",
+            "0x1.0670000000000p-3",
+            "0x1.20338d3000000p+11",
+            "-0x1.06750617c4000p+1",
+            "0x1.76d92958a0000p-3",
+            "0x1.988bc55dcee70p+10"
+          ]
+        }
+      }
+    },
+    "T2-A-3": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1632459.1917460486,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 157790960.79737997,
+          "kind": "history",
+          "mass_kg": 1407.5412004602704,
+          "radial_m_s": 1823.4604343933925,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.29fa96ddc2800p+27",
+            "0x1.72e3efc45c000p+24",
+            "-0x1.444b622444000p+24",
+            "-0x1.bc95e1aa5bf40p+10",
+            "0x1.2c3325f9dc140p+8",
+            "-0x1.0f98be97e7340p+8"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1666987.4005277466,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 1771202.386995621,
+          "kind": "pre-arc",
+          "mass_kg": 1407.5412004602704,
+          "radial_m_s": 1693.8594318187356,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.284e953620000p+21",
+            "0x1.bfdcdac300000p+18",
+            "0x1.3025c5b1d8000p+21",
+            "-0x1.31c6f480f2f30p+11",
+            "0x1.7683c474ecbc0p+8",
+            "-0x1.0b4ae3a578c80p+6"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.8503839352241586,
+            0.3806493434337593,
+            -0.3632536855368739
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 1666987.4005277466,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 1771202.386995621,
+          "kind": "history",
+          "mass_kg": 1407.5412004602704,
+          "radial_m_s": 1693.8594318187356,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.284e953620000p+21",
+            "0x1.bfdcdac300000p+18",
+            "0x1.3025c5b1d8000p+21",
+            "-0x1.31c6f480f2f30p+11",
+            "0x1.7683c474ecbc0p+8",
+            "-0x1.0b4ae3a578c80p+6"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.6393913196639374,
+            0.28393070669246934,
+            0.7145362790898191
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1013396.2408606845,
+          "epoch_tdb_s_hex": "0x1.d3de2be9a7344p+29",
+          "height_m": 95375.23463740945,
+          "kind": "termination",
+          "mass_kg": 1909.395565917279,
+          "radial_m_s": 0.0010039826172507029,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.a0221bb290000p+20",
+            "0x1.508766e800000p+13",
+            "0x1.48e3bf1ec0000p+19",
+            "-0x1.4efde8fb70b00p+9",
+            "0x1.b49b45b67dc00p+5",
+            "0x1.a7a2fe6117d34p+10"
+          ]
+        }
+      }
+    },
+    "T2-A-4": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1602298.2512273767,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 157163865.61316785,
+          "kind": "history",
+          "mass_kg": 1407.541200460259,
+          "radial_m_s": 1806.829776856068,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.e98c6e000c000p+26",
+            "0x1.28f2ddf6b0000p+20",
+            "0x1.656c2e59f5800p+26",
+            "-0x1.710a8a9c62f20p+10",
+            "0x1.5515f7fda4e00p+5",
+            "0x1.0475984472880p+10"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1624583.3503468574,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 2469154.1562592583,
+          "kind": "pre-arc",
+          "mass_kg": 1407.541200460259,
+          "radial_m_s": 1998.6835023343144,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.4304135f70000p+20",
+            "0x1.cbc50f0000000p+8",
+            "0x1.e76f4edacc000p+21",
+            "-0x1.c7f8b5ba3fa00p+10",
+            "0x1.529f50cf10000p-2",
+            "0x1.774d853c09bb8p+10"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.5081811636880051,
+            0.00012567795681751637,
+            0.8612501895951932
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 1624583.3503468574,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 2469154.1562592583,
+          "kind": "history",
+          "mass_kg": 1407.541200460259,
+          "radial_m_s": 1998.6835023343144,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.4304135f70000p+20",
+            "0x1.cbc50f0000000p+8",
+            "0x1.e76f4edacc000p+21",
+            "-0x1.c7f8b5ba3fa00p+10",
+            "0x1.529f50cf10000p-2",
+            "0x1.774d853c09bb8p+10"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            0.3420201433256687,
+            0.0,
+            0.9396926207859084
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1334167.8790265587,
+          "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+          "height_m": 100000.0,
+          "kind": "pre-arc",
+          "mass_kg": 2000.0,
+          "radial_m_s": 0.0,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.c095800000000p+20",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.986043be26d44p+10"
+          ]
+        }
+      }
+    },
+    "T2-A-5": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1929989.1954148875,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 171071229.54907277,
+          "kind": "history",
+          "mass_kg": 1407.541200460226,
+          "radial_m_s": 1978.6638152570158,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.39b317c20b200p+27",
+            "0x1.1590a03710000p+20",
+            "0x1.9489b87133800p+25",
+            "-0x1.d8f1994a8d900p+10",
+            "0x1.494d10b028200p+5",
+            "0x1.21eb78bdea4a8p+9"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1966811.7529565587,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 2280620.130467823,
+          "kind": "pre-arc",
+          "mass_kg": 1407.541200460226,
+          "radial_m_s": 1984.566735118103,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.ef54006860000p+20",
+            "0x1.00d5f10000000p+9",
+            "0x1.a75c481148000p+21",
+            "-0x1.25a4883b7ac60p+11",
+            "0x1.7a777765d0000p-2",
+            "0x1.ce7bb47841e90p+9"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.930469556073132,
+            0.0001463931123823259,
+            0.36636919055800155
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 1966811.7529565587,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 2280620.130467823,
+          "kind": "history",
+          "mass_kg": 1407.541200460226,
+          "radial_m_s": 1984.566735118103,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.ef54006860000p+20",
+            "0x1.00d5f10000000p+9",
+            "0x1.a75c481148000p+21",
+            "-0x1.25a4883b7ac60p+11",
+            "0x1.7a777765d0000p-2",
+            "0x1.ce7bb47841e90p+9"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.0007481913153317675,
+            1.3202740278828605e-07,
+            0.99999972010483
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1333481.0325496686,
+          "epoch_tdb_s_hex": "0x1.d3de1f71b0de1p+29",
+          "height_m": 99999.99870985164,
+          "kind": "termination",
+          "mass_kg": 1999.8093342517536,
+          "radial_m_s": -9.728229499882757e-05,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.c09577c090000p+20",
+            "-0x1.e000000000000p-11",
+            "0x1.57a7824000000p+10",
+            "-0x1.38f4fbf6a0000p+0",
+            "0x1.c4674e0000000p-13",
+            "0x1.987b246ed3e8cp+10"
+          ]
+        }
+      }
+    },
+    "T2-A-6": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1750466.8997951073,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 163489984.1516694,
+          "kind": "history",
+          "mass_kg": 1407.5412004602404,
+          "radial_m_s": 1886.4994834148338,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.3983e2e129200p+27",
+            "0x1.7189ffb220000p+19",
+            "-0x1.ffd29edf95000p+23",
+            "-0x1.d4601139709b0p+10",
+            "0x1.db26c6ddf0800p+4",
+            "-0x1.bc7c3d02c90c0p+7"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1804280.4434901502,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 1831840.0391008053,
+          "kind": "pre-arc",
+          "mass_kg": 1407.5412004602404,
+          "radial_m_s": 1751.4241571864593,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.300f3c20d8000p+21",
+            "0x1.1e07130000000p+9",
+            "0x1.380f158cb0000p+21",
+            "-0x1.3b2193e515fa8p+11",
+            "0x1.928db31e80000p-2",
+            "-0x1.627512cd54400p+3"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.9381808159465139,
+            0.000121829367654677,
+            -0.346145549946173
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 1804280.4434901502,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 1831840.0391008053,
+          "kind": "history",
+          "mass_kg": 1407.5412004602404,
+          "radial_m_s": 1751.4241571864593,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.300f3c20d8000p+21",
+            "0x1.1e07130000000p+9",
+            "0x1.380f158cb0000p+21",
+            "-0x1.3b2193e515fa8p+11",
+            "0x1.928db31e80000p-2",
+            "-0x1.627512cd54400p+3"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.6637453487360769,
+            1.8927894974393644e-05,
+            0.7479586296533776
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1001793.1362486125,
+          "epoch_tdb_s_hex": "0x1.d3de2be67512dp+29",
+          "height_m": 95212.90549247689,
+          "kind": "termination",
+          "mass_kg": 1909.4860890305047,
+          "radial_m_s": -0.020830451268963927,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.a009b29e80000p+20",
+            "0x1.3227200000000p+3",
+            "0x1.4932ca0f50000p+19",
+            "-0x1.5088b3b11fc60p+9",
+            "0x1.4a5c2cde00000p-5",
+            "0x1.a94b5ccc07ab4p+10"
+          ]
+        }
+      }
+    },
+    "T2-A-7": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1447902.8695664608,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 150842609.93836364,
+          "kind": "history",
+          "mass_kg": 1407.5412004602417,
+          "radial_m_s": 1720.101132274894,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.d9ce1e9de5c00p+26",
+            "-0x1.c090588bb8000p+24",
+            "0x1.3eec0a4775e00p+26",
+            "-0x1.63276db44e3a0p+10",
+            "-0x1.38fa7ea73e940p+8",
+            "0x1.cb56852b7dbf8p+9"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1495113.6286783165,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 2391831.04829114,
+          "kind": "pre-arc",
+          "mass_kg": 1407.5412004602417,
+          "radial_m_s": 1936.7204721451067,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.40b7648a70000p+20",
+            "-0x1.fc544f7280000p+18",
+            "0x1.d9a007a5ac000p+21",
+            "-0x1.c0d3c23a8f750p+10",
+            "-0x1.c015bf49a47c0p+8",
+            "0x1.5c4c800330a00p+10"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.4547992848550977,
+            -0.40746263572011276,
+            0.7919165429433273
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 1495113.6286783165,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 2391831.04829114,
+          "kind": "history",
+          "mass_kg": 1407.5412004602417,
+          "radial_m_s": 1936.7204721451067,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.40b7648a70000p+20",
+            "-0x1.fc544f7280000p+18",
+            "0x1.d9a007a5ac000p+21",
+            "-0x1.c0d3c23a8f750p+10",
+            "-0x1.c015bf49a47c0p+8",
+            "0x1.5c4c800330a00p+10"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            0.33036608954935215,
+            -0.25881904510252074,
+            0.9076733711903687
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1334167.8790265587,
+          "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+          "height_m": 100000.0,
+          "kind": "pre-arc",
+          "mass_kg": 2000.0,
+          "radial_m_s": 0.0,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.c095800000000p+20",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.986043be26d44p+10"
+          ]
+        }
+      }
+    },
+    "T2-A-8": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1760199.2996096548,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 164611206.97827184,
+          "kind": "history",
+          "mass_kg": 1407.5412004602254,
+          "radial_m_s": 1891.5484327826796,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.2cab1a5227400p+27",
+            "-0x1.b683ecbc2f000p+24",
+            "0x1.54e7e22e45c00p+25",
+            "-0x1.c318f702a70d0p+10",
+            "-0x1.336c1d8eeb680p+8",
+            "0x1.de8d7bb520cc0p+8"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1820507.962335707,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 2207143.6366167516,
+          "kind": "pre-arc",
+          "mass_kg": 1407.5412004602254,
+          "radial_m_s": 1921.0978253554324,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.e506aad4b0000p+20",
+            "-0x1.ee79ce3580000p+18",
+            "0x1.9b5d3d0a5c000p+21",
+            "-0x1.1e3443ad5a7d0p+11",
+            "-0x1.b3c98beb07d80p+8",
+            "0x1.a0b2b627e6be0p+9"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.8494952741994192,
+            -0.42481222366783844,
+            0.3128775379205739
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 1820507.962335707,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 2207143.6366167516,
+          "kind": "history",
+          "mass_kg": 1407.5412004602254,
+          "radial_m_s": 1921.0978253554324,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.e506aad4b0000p+20",
+            "-0x1.ee79ce3580000p+18",
+            "0x1.9b5d3d0a5c000p+21",
+            "-0x1.1e3443ad5a7d0p+11",
+            "-0x1.b3c98beb07d80p+8",
+            "0x1.a0b2b627e6be0p+9"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.0010114038291791228,
+            -0.25890896926494306,
+            0.9659011971710456
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1333239.3114809399,
+          "epoch_tdb_s_hex": "0x1.d3de1f7461667p+29",
+          "height_m": 99999.99859649851,
+          "kind": "termination",
+          "mass_kg": 1999.7331506598803,
+          "radial_m_s": 1.9864889157015978e-05,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.c0956fdc60000p+20",
+            "-0x1.7360000000000p-4",
+            "0x1.e0fd1f6000000p+10",
+            "-0x1.b606069568000p+0",
+            "-0x1.378eec0cc0000p-3",
+            "0x1.988494db3e440p+10"
+          ]
+        }
+      }
+    },
+    "T2-A-9": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1601203.308237489,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 157360369.90136853,
+          "kind": "history",
+          "mass_kg": 1407.5412004602222,
+          "radial_m_s": 1806.2698295519417,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.2978d06575800p+27",
+            "-0x1.5e1580274b000p+24",
+            "-0x1.47efe065a9800p+24",
+            "-0x1.b9ff101210710p+10",
+            "-0x1.ec0b91ad9f180p+7",
+            "-0x1.16d1913343d60p+8"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1666911.1957091691,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 1771223.974322162,
+          "kind": "pre-arc",
+          "mass_kg": 1407.5412004602222,
+          "radial_m_s": 1693.85484128379,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.284ec1c920000p+21",
+            "-0x1.bec638d740000p+18",
+            "0x1.302cf48c60000p+21",
+            "-0x1.31c9b4dcf89f8p+11",
+            "-0x1.75c4527adf800p+8",
+            "-0x1.0a5f686ca4300p+6"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.8505266966488958,
+            -0.38044213648768666,
+            -0.36313650198265923
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 1666911.1957091691,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 1771223.974322162,
+          "kind": "history",
+          "mass_kg": 1407.5412004602222,
+          "radial_m_s": 1693.85484128379,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.284ec1c920000p+21",
+            "-0x1.bec638d740000p+18",
+            "0x1.302cf48c60000p+21",
+            "-0x1.31c9b4dcf89f8p+11",
+            "-0x1.75c4527adf800p+8",
+            "-0x1.0a5f686ca4300p+6"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.6394682096069706,
+            -0.28390074456922393,
+            0.7144793741845149
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1013296.5920510318,
+          "epoch_tdb_s_hex": "0x1.d3de2bea98110p+29",
+          "height_m": 95375.20075206808,
+          "kind": "termination",
+          "mass_kg": 1909.3689153925084,
+          "radial_m_s": 0.022514509792919645,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.a01d2e9b30000p+20",
+            "-0x1.50219ed000000p+13",
+            "0x1.48fcb00d10000p+19",
+            "-0x1.4f175042298a0p+9",
+            "-0x1.b418462b0de00p+5",
+            "0x1.a7a1de3f76be8p+10"
+          ]
+        }
+      }
+    },
+    "T2-B-1": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2494613.7212449606,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 191561411.42174587,
+          "kind": "history",
+          "mass_kg": 1274.8684707712898,
+          "radial_m_s": 2244.5017913411994,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.1597a929c4e00p+27",
+            "0x1.6af0cc0ac3800p+25",
+            "0x1.c211bac516e00p+26",
+            "-0x1.a8200914a8b60p+10",
+            "0x1.27ddd14944f20p+9",
+            "0x1.507f74ad7f9ecp+10"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2467666.4414217263,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 3657902.55591233,
+          "kind": "pre-arc",
+          "mass_kg": 1274.8684707712898,
+          "radial_m_s": 2389.2028341548366,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.2592c00700000p+21",
+            "0x1.955a835320000p+19",
+            "0x1.22641205d6000p+22",
+            "-0x1.e35937a239870p+10",
+            "0x1.30fdd567acc00p+9",
+            "0x1.96685751eb0bcp+10"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.40226005467122516,
+            0.4092848868089536,
+            0.8189461092438776
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 2467666.4414217263,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 3657902.55591233,
+          "kind": "history",
+          "mass_kg": 1274.8684707712898,
+          "radial_m_s": 2389.2028341548366,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.2592c00700000p+21",
+            "0x1.955a835320000p+19",
+            "0x1.22641205d6000p+22",
+            "-0x1.e35937a239870p+10",
+            "0x1.30fdd567acc00p+9",
+            "0x1.96685751eb0bcp+10"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            0.33036608954935215,
+            0.25881904510252074,
+            0.9076733711903687
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1334167.8790265587,
+          "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+          "height_m": 100000.0,
+          "kind": "pre-arc",
+          "mass_kg": 2000.0,
+          "radial_m_s": 0.0,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.c095800000000p+20",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.986043be26d44p+10"
+          ]
+        }
+      }
+    },
+    "T2-B-2": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2932817.79516637,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 206861081.46731374,
+          "kind": "history",
+          "mass_kg": 1274.8684707711661,
+          "radial_m_s": 2431.1709267204888,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.723160305f400p+27",
+            "0x1.6c39f0e05b000p+25",
+            "0x1.c77b68665d400p+25",
+            "-0x1.1a8ce9c0e3948p+11",
+            "0x1.2919cbb8b0ac0p+9",
+            "0x1.4f76a82d511c0p+9"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2927540.618291787,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 3474874.7946763337,
+          "kind": "pre-arc",
+          "mass_kg": 1274.8684707711661,
+          "radial_m_s": 2410.531053429771,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.a0130ccc10000p+21",
+            "0x1.8c6e281700000p+19",
+            "0x1.d70dc49c94000p+21",
+            "-0x1.420a1ad6956b8p+11",
+            "0x1.318881016bfe0p+9",
+            "0x1.a9e3b9fa892b0p+9"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.8350639128392038,
+            0.46406504219191747,
+            0.29548586783312053
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 2927540.618291787,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 3474874.7946763337,
+          "kind": "history",
+          "mass_kg": 1274.8684707711661,
+          "radial_m_s": 2410.531053429771,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.a0130ccc10000p+21",
+            "0x1.8c6e281700000p+19",
+            "0x1.d70dc49c94000p+21",
+            "-0x1.420a1ad6956b8p+11",
+            "0x1.318881016bfe0p+9",
+            "0x1.a9e3b9fa892b0p+9"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.0012119489594832296,
+            0.25892722873557067,
+            0.9658960717380711
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1333055.096646639,
+          "epoch_tdb_s_hex": "0x1.d3de1f763fb7ap+29",
+          "height_m": 99999.99875198095,
+          "kind": "termination",
+          "mass_kg": 1999.6802266440839,
+          "radial_m_s": 0.00016620873054177843,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.c09568d5c0000p+20",
+            "0x1.0670000000000p-3",
+            "0x1.20338d3000000p+11",
+            "-0x1.06750617c4000p+1",
+            "0x1.76d92958a0000p-3",
+            "0x1.988bc55dcee70p+10"
+          ]
+        }
+      }
+    },
+    "T2-B-3": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2658614.94222738,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 197671984.6186061,
+          "kind": "history",
+          "mass_kg": 1274.868470771254,
+          "radial_m_s": 2316.2045683133756,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.6f75507dd4000p+27",
+            "0x1.2c2bacc923000p+25",
+            "-0x1.fa377e0290000p+24",
+            "-0x1.166d53e2cf0e8p+11",
+            "0x1.e6a49acf9f940p+8",
+            "-0x1.9a1e6dbf897e0p+8"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2699093.412088455,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 2898616.8053066907,
+          "kind": "pre-arc",
+          "mass_kg": 1274.868470771254,
+          "radial_m_s": 2156.319648407264,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.deac543b68000p+21",
+            "0x1.5f6b536900000p+19",
+            "0x1.20d2d01a5c000p+21",
+            "-0x1.4d59c941f2dc0p+11",
+            "0x1.06971ff67b820p+9",
+            "-0x1.626a66713e4e0p+8"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.7906286796364919,
+            0.4255104289551348,
+            -0.4402807806237684
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 2699093.412088455,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 2898616.8053066907,
+          "kind": "history",
+          "mass_kg": 1274.868470771254,
+          "radial_m_s": 2156.319648407264,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.deac543b68000p+21",
+            "0x1.5f6b536900000p+19",
+            "0x1.20d2d01a5c000p+21",
+            "-0x1.4d59c941f2dc0p+11",
+            "0x1.06971ff67b820p+9",
+            "-0x1.626a66713e4e0p+8"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.6393913196639374,
+            0.28393070669246934,
+            0.7145362790898191
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1013396.2408606845,
+          "epoch_tdb_s_hex": "0x1.d3de2be9a7344p+29",
+          "height_m": 95375.23463740945,
+          "kind": "termination",
+          "mass_kg": 1909.395565917279,
+          "radial_m_s": 0.0010039826172507029,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.a0221bb290000p+20",
+            "0x1.508766e800000p+13",
+            "0x1.48e3bf1ec0000p+19",
+            "-0x1.4efde8fb70b00p+9",
+            "0x1.b49b45b67dc00p+5",
+            "0x1.a7a2fe6117d34p+10"
+          ]
+        }
+      }
+    },
+    "T2-B-4": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2628113.0824727076,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 197648231.4157254,
+          "kind": "history",
+          "mass_kg": 1274.8684707712177,
+          "radial_m_s": 2302.9572562282115,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.206a201ef4c00p+27",
+            "0x1.71ef9bae70000p+20",
+            "0x1.efb8f4804ee00p+26",
+            "-0x1.b870b2e0a7160p+10",
+            "0x1.a4f410645b000p+5",
+            "0x1.72b6339a811d4p+10"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2653840.8971401174,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 3775486.364952458,
+          "kind": "pre-arc",
+          "mass_kg": 1274.8684707712177,
+          "radial_m_s": 2464.8775703552515,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.29c6edf698000p+21",
+            "0x1.4f8ed80000000p+9",
+            "0x1.2dbf168dda000p+22",
+            "-0x1.f21029f5bf570p+10",
+            "0x1.927aad1fc0000p-2",
+            "0x1.b965424a9bee4p+10"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.47642028618560617,
+            0.00012517980266461257,
+            0.8792176609013507
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 2653840.8971401174,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 3775486.364952458,
+          "kind": "history",
+          "mass_kg": 1274.8684707712177,
+          "radial_m_s": 2464.8775703552515,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.29c6edf698000p+21",
+            "0x1.4f8ed80000000p+9",
+            "0x1.2dbf168dda000p+22",
+            "-0x1.f21029f5bf570p+10",
+            "0x1.927aad1fc0000p-2",
+            "0x1.b965424a9bee4p+10"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            0.3420201433256687,
+            0.0,
+            0.9396926207859084
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1334167.8790265587,
+          "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+          "height_m": 100000.0,
+          "kind": "pre-arc",
+          "mass_kg": 2000.0,
+          "radial_m_s": 0.0,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.c095800000000p+20",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.986043be26d44p+10"
+          ]
+        }
+      }
+    },
+    "T2-B-5": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 3090938.1686771726,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 213325558.59609094,
+          "kind": "history",
+          "mass_kg": 1274.8684707711823,
+          "radial_m_s": 2495.1287385723062,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.843ae813ee200p+27",
+            "0x1.570d841940000p+20",
+            "0x1.08d5883ea8000p+26",
+            "-0x1.282cfe6812280p+11",
+            "0x1.93fd1c8212400p+5",
+            "0x1.86c79dfb6cc70p+9"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 3138409.9264603714,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 3590009.883872873,
+          "kind": "pre-arc",
+          "mass_kg": 1274.8684707711823,
+          "radial_m_s": 2489.491562772976,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.aaf5014268000p+21",
+            "0x1.769e690000000p+9",
+            "0x1.ea8844becc000p+21",
+            "-0x1.4ef289207d198p+11",
+            "0x1.c0175bb260000p-2",
+            "0x1.e410337eee0b8p+9"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.9404977312141036,
+            0.00015358812828043404,
+            0.33979993230106836
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 3138409.9264603714,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 3590009.883872873,
+          "kind": "history",
+          "mass_kg": 1274.8684707711823,
+          "radial_m_s": 2489.491562772976,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.aaf5014268000p+21",
+            "0x1.769e690000000p+9",
+            "0x1.ea8844becc000p+21",
+            "-0x1.4ef289207d198p+11",
+            "0x1.c0175bb260000p-2",
+            "0x1.e410337eee0b8p+9"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.0007481913153317675,
+            1.3202740278828605e-07,
+            0.99999972010483
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1333481.0325496686,
+          "epoch_tdb_s_hex": "0x1.d3de1f71b0de1p+29",
+          "height_m": 99999.99870985164,
+          "kind": "termination",
+          "mass_kg": 1999.8093342517536,
+          "radial_m_s": -9.728229499882757e-05,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.c09577c090000p+20",
+            "-0x1.e000000000000p-11",
+            "0x1.57a7824000000p+10",
+            "-0x1.38f4fbf6a0000p+0",
+            "0x1.c4674e0000000p-13",
+            "0x1.987b246ed3e8cp+10"
+          ]
+        }
+      }
+    },
+    "T2-B-6": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2816786.1473081545,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 204076826.38049197,
+          "kind": "history",
+          "mass_kg": 1274.86847077123,
+          "radial_m_s": 2383.2164040078464,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.84d2125d0cc00p+27",
+            "0x1.c140271700000p+19",
+            "-0x1.b02dc93779800p+24",
+            "-0x1.268de3064a908p+11",
+            "0x1.232cb826a8000p+5",
+            "-0x1.6486325cbb5a0p+8"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2894999.984486807,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 2997240.1588022513,
+          "kind": "pre-arc",
+          "mass_kg": 1274.86847077123,
+          "radial_m_s": 2228.64592999455,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.ed5fe7edc0000p+21",
+            "0x1.97310e0000000p+9",
+            "0x1.2d07426e04000p+21",
+            "-0x1.5c91ff3fa1d38p+11",
+            "0x1.bea0e13060000p-2",
+            "-0x1.2377b54a13720p+8"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.8990461204751471,
+            0.00011892697497166676,
+            -0.4378539244028333
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 2894999.984486807,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 2997240.1588022513,
+          "kind": "history",
+          "mass_kg": 1274.86847077123,
+          "radial_m_s": 2228.64592999455,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.ed5fe7edc0000p+21",
+            "0x1.97310e0000000p+9",
+            "0x1.2d07426e04000p+21",
+            "-0x1.5c91ff3fa1d38p+11",
+            "0x1.bea0e13060000p-2",
+            "-0x1.2377b54a13720p+8"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.6637453487360769,
+            1.8927894974393644e-05,
+            0.7479586296533776
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1001793.1362486125,
+          "epoch_tdb_s_hex": "0x1.d3de2be67512dp+29",
+          "height_m": 95212.90549247689,
+          "kind": "termination",
+          "mass_kg": 1909.4860890305047,
+          "radial_m_s": -0.020830451268963927,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.a009b29e80000p+20",
+            "0x1.3227200000000p+3",
+            "0x1.4932ca0f50000p+19",
+            "-0x1.5088b3b11fc60p+9",
+            "0x1.4a5c2cde00000p-5",
+            "0x1.a94b5ccc07ab4p+10"
+          ]
+        }
+      }
+    },
+    "T2-B-7": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2394770.273131486,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 190268943.3916083,
+          "kind": "history",
+          "mass_kg": 1274.8684707711948,
+          "radial_m_s": 2199.897065864461,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.14e1acf3bfc00p+27",
+            "-0x1.5559d2c268000p+25",
+            "0x1.bffd06360a800p+26",
+            "-0x1.a4b97a327d3d0p+10",
+            "-0x1.ecbf2391b5580p+8",
+            "0x1.4c321e108ac8cp+10"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2467567.4082329613,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 3657899.2686013784,
+          "kind": "pre-arc",
+          "mass_kg": 1274.8684707711948,
+          "radial_m_s": 2389.177717621401,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.259280dd68000p+21",
+            "-0x1.94b67a5800000p+19",
+            "0x1.2267a63a82000p+22",
+            "-0x1.e35bca25e71e0p+10",
+            "-0x1.309d7e412ecc0p+9",
+            "0x1.967377c009930p+10"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.40232126178623184,
+            -0.40906005324092165,
+            0.8190283726204293
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 2467567.4082329613,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 3657899.2686013784,
+          "kind": "history",
+          "mass_kg": 1274.8684707711948,
+          "radial_m_s": 2389.177717621401,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.259280dd68000p+21",
+            "-0x1.94b67a5800000p+19",
+            "0x1.2267a63a82000p+22",
+            "-0x1.e35bca25e71e0p+10",
+            "-0x1.309d7e412ecc0p+9",
+            "0x1.967377c009930p+10"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            0.33036608954935215,
+            -0.25881904510252074,
+            0.9076733711903687
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1334167.8790265587,
+          "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+          "height_m": 100000.0,
+          "kind": "pre-arc",
+          "mass_kg": 2000.0,
+          "radial_m_s": 0.0,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.c095800000000p+20",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.986043be26d44p+10"
+          ]
+        }
+      }
+    },
+    "T2-B-8": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2834467.444589167,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 205727080.22638127,
+          "kind": "history",
+          "mass_kg": 1274.8684707711777,
+          "radial_m_s": 2390.5943201179516,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.715782a198600p+27",
+            "-0x1.586665e815000p+25",
+            "0x1.c3cbe2f095800p+25",
+            "-0x1.188150f37b070p+11",
+            "-0x1.f3d6995722540p+8",
+            "0x1.481da6c0ad088p+9"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2927443.474385026,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 3474878.238078733,
+          "kind": "pre-arc",
+          "mass_kg": 1274.8684707711777,
+          "radial_m_s": 2410.5082257063714,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.a013b03fb0000p+21",
+            "-0x1.8bb83fc580000p+19",
+            "0x1.d716e89a34000p+21",
+            "-0x1.420cd13a65f48p+11",
+            "-0x1.311e7b47e2900p+9",
+            "0x1.aa00390a988d0p+9"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.8351734613476979,
+            -0.4637963890139777,
+            0.29559803618782826
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 2927443.474385026,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 3474878.238078733,
+          "kind": "history",
+          "mass_kg": 1274.8684707711777,
+          "radial_m_s": 2410.5082257063714,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.a013b03fb0000p+21",
+            "-0x1.8bb83fc580000p+19",
+            "0x1.d716e89a34000p+21",
+            "-0x1.420cd13a65f48p+11",
+            "-0x1.311e7b47e2900p+9",
+            "0x1.aa00390a988d0p+9"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.0010114038291791228,
+            -0.25890896926494306,
+            0.9659011971710456
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1333239.3114809399,
+          "epoch_tdb_s_hex": "0x1.d3de1f7461667p+29",
+          "height_m": 99999.99859649851,
+          "kind": "termination",
+          "mass_kg": 1999.7331506598803,
+          "radial_m_s": 1.9864889157015978e-05,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.c0956fdc60000p+20",
+            "-0x1.7360000000000p-4",
+            "0x1.e0fd1f6000000p+10",
+            "-0x1.b606069568000p+0",
+            "-0x1.378eec0cc0000p-3",
+            "0x1.988494db3e440p+10"
+          ]
+        }
+      }
+    },
+    "T2-B-9": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2595519.896903016,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 196989540.95891318,
+          "kind": "history",
+          "mass_kg": 1274.8684707712064,
+          "radial_m_s": 2288.8912927201127,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.6e9fd0772ae00p+27",
+            "-0x1.1fa581c078800p+25",
+            "-0x1.ff7dbc7ac4800p+24",
+            "-0x1.14551a4df4eb8p+11",
+            "-0x1.a487b9c5dcac0p+8",
+            "-0x1.a424ddc9003c0p+8"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 2699006.456751111,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 2898631.213501472,
+          "kind": "pre-arc",
+          "mass_kg": 1274.8684707712064,
+          "radial_m_s": 2156.2999733006563,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.deaec32b40000p+21",
+            "-0x1.5ea6fae220000p+19",
+            "0x1.20de938398000p+21",
+            "-0x1.4d5ef87a1b578p+11",
+            "-0x1.062f0fb9ae500p+9",
+            "-0x1.622543efb1520p+8"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.7907971820577391,
+            -0.42531638514042674,
+            -0.44016563857327545
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 2699006.456751111,
+          "epoch_tdb_s_hex": "0x1.d3de836af5aacp+29",
+          "height_m": 2898631.213501472,
+          "kind": "history",
+          "mass_kg": 1274.8684707712064,
+          "radial_m_s": 2156.2999733006563,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.deaec32b40000p+21",
+            "-0x1.5ea6fae220000p+19",
+            "0x1.20de938398000p+21",
+            "-0x1.4d5ef87a1b578p+11",
+            "-0x1.062f0fb9ae500p+9",
+            "-0x1.622543efb1520p+8"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.6394682096069706,
+            -0.28390074456922393,
+            0.7144793741845149
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1013296.5920510318,
+          "epoch_tdb_s_hex": "0x1.d3de2bea98110p+29",
+          "height_m": 95375.20075206808,
+          "kind": "termination",
+          "mass_kg": 1909.3689153925084,
+          "radial_m_s": 0.022514509792919645,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.a01d2e9b30000p+20",
+            "-0x1.50219ed000000p+13",
+            "0x1.48fcb00d10000p+19",
+            "-0x1.4f175042298a0p+9",
+            "-0x1.b418462b0de00p+5",
+            "0x1.a7a1de3f76be8p+10"
+          ]
+        }
+      }
+    },
+    "T3-A-9": {
+      "coast": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1601203.3082787264,
+          "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+          "height_m": 157360369.90326527,
+          "kind": "history",
+          "mass_kg": 1407.5412004602285,
+          "radial_m_s": 1806.2698295745895,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.2978d0658d400p+27",
+            "-0x1.5e15802698000p+24",
+            "-0x1.47efe0649e000p+24",
+            "-0x1.b9ff1012364f0p+10",
+            "-0x1.ec0b91ac84980p+7",
+            "-0x1.16d1913275940p+8"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": null,
+          "direction_kind": "coast",
+          "energy_j_kg": 1666911.1957410912,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 1771223.9743429944,
+          "kind": "pre-arc",
+          "mass_kg": 1407.5412004602285,
+          "radial_m_s": 1693.854841339856,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.284ec1c938000p+21",
+            "-0x1.bec638d740000p+18",
+            "0x1.302cf48c58000p+21",
+            "-0x1.31c9b4dd01858p+11",
+            "-0x1.75c4527a3aa40p+8",
+            "-0x1.0a5f686a0c080p+6"
+          ]
+        }
+      },
+      "departure-burn": {
+        "first_rejected": null,
+        "last_admissible": {
+          "direction_j2000": [
+            -0.8505266966613715,
+            -0.38044213647003267,
+            -0.3631365019719344
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": 1666911.1957410912,
+          "epoch_tdb_s_hex": "0x1.d3de711f16ecap+29",
+          "height_m": 1771223.9743429944,
+          "kind": "history",
+          "mass_kg": 1407.5412004602285,
+          "radial_m_s": 1693.854841339856,
+          "reason": null,
+          "relative_si_hex": [
+            "-0x1.284ec1c938000p+21",
+            "-0x1.bec638d740000p+18",
+            "0x1.302cf48c58000p+21",
+            "-0x1.31c9b4dd01858p+11",
+            "-0x1.75c4527a3aa40p+8",
+            "-0x1.0a5f686a0c080p+6"
+          ]
+        },
+        "lowest_sample": {
+          "direction_j2000": [
+            -0.6393675349838561,
+            -0.2838923675587346,
+            0.714572794647658
+          ],
+          "direction_kind": "reconstructed-from-guard-sample",
+          "energy_j_kg": -1013432.9705179958,
+          "epoch_tdb_s_hex": "0x1.d3de2be955baap+29",
+          "height_m": 95375.2001229364,
+          "kind": "termination",
+          "mass_kg": 1909.4045808367712,
+          "radial_m_s": -0.005979076039915757,
+          "reason": null,
+          "relative_si_hex": [
+            "0x1.a023c5f990000p+20",
+            "-0x1.4fdcfe0800000p+13",
+            "0x1.48db597590000p+19",
+            "-0x1.4ef53a2dfed20p+9",
+            "-0x1.b3eb238bf7e00p+5",
+            "0x1.a7a3807c0f010p+10"
+          ]
+        }
+      }
+    }
+  },
+  "ranks": [
+    [
+      "A-9",
+      "B-9",
+      "A-6",
+      "A-3",
+      "B-6",
+      "B-3",
+      "A-8",
+      "A-2",
+      "A-5",
+      "B-8",
+      "B-5",
+      "B-2",
+      "A-7",
+      "A-1",
+      "A-4",
+      "B-7",
+      "B-1",
+      "B-4"
+    ],
+    [
+      "A-9",
+      "B-9",
+      "A-6",
+      "A-3",
+      "B-6",
+      "B-3",
+      "A-8",
+      "A-2",
+      "A-5",
+      "B-8",
+      "B-5",
+      "B-2",
+      "A-7",
+      "A-1",
+      "A-4",
+      "B-7",
+      "B-1",
+      "B-4"
+    ],
+    [
+      "A-9",
+      "B-9",
+      "A-6",
+      "A-3",
+      "B-6",
+      "B-3",
+      "A-8",
+      "A-2",
+      "A-5",
+      "B-8",
+      "B-5",
+      "B-2",
+      "A-7",
+      "A-1",
+      "A-4",
+      "B-7",
+      "B-1",
+      "B-4"
+    ]
+  ],
+  "scores_t2": [
+    {
+      "eligible": true,
+      "energy_j_kg": 1929989.1954148875,
+      "id": "A-5",
+      "mass_kg": 1407.541200460226,
+      "position_m": 169895278.56269497,
+      "radial_m_s": 1978.6638152570158,
+      "reserve_kg": 198.2196973847632,
+      "scores_m": [
+        188359477.38582543,
+        235210445.87891486,
+        367018525.92007476
+      ],
+      "speed_m_s": 1882.6841633053307
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 1501971.2668613708,
+      "id": "A-1",
+      "mass_kg": 1407.5412004603081,
+      "position_m": 207481815.03644225,
+      "radial_m_s": 1750.9933147896752,
+      "reserve_kg": 198.2196973848453,
+      "scores_m": [
+        230253111.2354977,
+        287958104.97719395,
+        450037076.44568264
+      ],
+      "speed_m_s": 2311.083991497215
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 1812150.085964094,
+      "id": "A-2",
+      "mass_kg": 1407.5412004601833,
+      "position_m": 169795602.7260152,
+      "radial_m_s": 1918.6690621319606,
+      "reserve_kg": 198.21969738472046,
+      "scores_m": [
+        188127522.97561234,
+        234683232.22694427,
+        365804917.73439986
+      ],
+      "speed_m_s": 1875.059754970431
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 1632459.1917460486,
+      "id": "A-3",
+      "mass_kg": 1407.5412004602704,
+      "position_m": 107242698.28859255,
+      "radial_m_s": 1823.4604343933925,
+      "reserve_kg": 198.21969738480755,
+      "scores_m": [
+        118101553.76164787,
+        145907227.35700014,
+        225061518.19308212
+      ],
+      "speed_m_s": 1145.068643240675
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 1602298.2512273767,
+      "id": "A-4",
+      "mass_kg": 1407.541200460259,
+      "position_m": 209665614.33443546,
+      "radial_m_s": 1806.829776856068,
+      "reserve_kg": 198.21969738479618,
+      "scores_m": [
+        232807690.94639564,
+        291408089.03059155,
+        455846123.05813897
+      ],
+      "speed_m_s": 2342.3994313520693
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 1750466.8997951073,
+      "id": "A-6",
+      "mass_kg": 1407.5412004602404,
+      "position_m": 102740292.34043828,
+      "radial_m_s": 1886.4994834148338,
+      "reserve_kg": 198.21969738477753,
+      "scores_m": [
+        113174968.66648969,
+        139884206.1136551,
+        215878811.99782896
+      ],
+      "speed_m_s": 1098.7462708288103
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 1447902.8695664608,
+      "id": "A-7",
+      "mass_kg": 1407.5412004602417,
+      "position_m": 197609004.16471002,
+      "radial_m_s": 1720.101132274894,
+      "reserve_kg": 198.2196973847789,
+      "scores_m": [
+        219426479.04027277,
+        274670645.0189753,
+        429683485.090659
+      ],
+      "speed_m_s": 2208.030151494141
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 1760199.2996096548,
+      "id": "A-8",
+      "mass_kg": 1407.5412004602254,
+      "position_m": 157988345.4007861,
+      "radial_m_s": 1891.5484327826796,
+      "reserve_kg": 198.21969738476253,
+      "scores_m": [
+        175183289.29048055,
+        218805364.5116923,
+        341499924.3176254
+      ],
+      "speed_m_s": 1752.066736585153
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 1601203.308237489,
+      "id": "A-9",
+      "mass_kg": 1407.5412004602222,
+      "position_m": 92237349.59049398,
+      "radial_m_s": 1806.2698295519417,
+      "reserve_kg": 198.21969738475934,
+      "scores_m": [
+        101727549.35958856,
+        125979328.52810858,
+        194833207.8654341
+      ],
+      "speed_m_s": 993.151499516893
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 2494613.7212449606,
+      "id": "B-1",
+      "mass_kg": 1274.8684707712898,
+      "position_m": 243658037.7336977,
+      "radial_m_s": 2244.5017913411994,
+      "reserve_kg": 65.546967695827,
+      "scores_m": [
+        271075125.46161705,
+        340322165.77739626,
+        534012160.92984456
+      ],
+      "speed_m_s": 2749.906888679972
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 2932817.79516637,
+      "id": "B-2",
+      "mass_kg": 1274.8684707711661,
+      "position_m": 195539197.5193559,
+      "radial_m_s": 2431.1709267204888,
+      "reserve_kg": 65.5469676957033,
+      "scores_m": [
+        217226160.69673374,
+        272106755.27195525,
+        425983112.05843115
+      ],
+      "speed_m_s": 2190.1166405475956
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 2658614.94222738,
+      "id": "B-3",
+      "mass_kg": 1274.868470771254,
+      "position_m": 115897468.73140816,
+      "radial_m_s": 2316.2045683133756,
+      "reserve_kg": 65.54696769579107,
+      "scores_m": [
+        127856714.3572001,
+        158406716.55530086,
+        245100146.11232388
+      ],
+      "speed_m_s": 1249.8105454573747
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 2628113.0824727076,
+      "id": "B-4",
+      "mass_kg": 1274.8684707712177,
+      "position_m": 244950797.88914138,
+      "radial_m_s": 2302.9572562282115,
+      "reserve_kg": 65.54696769575492,
+      "scores_m": [
+        272629820.23298067,
+        342498752.35026544,
+        537790759.7629145
+      ],
+      "speed_m_s": 2770.6433740986345
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 3090938.1686771726,
+      "id": "B-5",
+      "mass_kg": 1274.8684707711823,
+      "position_m": 193883082.74478278,
+      "radial_m_s": 2495.1287385723062,
+      "reserve_kg": 65.54696769571945,
+      "scores_m": [
+        215501186.40285707,
+        270168643.7029562,
+        423311274.1675075
+      ],
+      "speed_m_s": 2177.662768011345
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 2816786.1473081545,
+      "id": "B-6",
+      "mass_kg": 1274.86847077123,
+      "position_m": 107326229.67890985,
+      "radial_m_s": 2383.2164040078464,
+      "reserve_kg": 65.5469676957672,
+      "scores_m": [
+        118422419.68537349,
+        146760754.99016964,
+        227152191.47053823
+      ],
+      "speed_m_s": 1158.5526526188094
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 2394770.273131486,
+      "id": "B-7",
+      "mass_kg": 1274.8684707711948,
+      "position_m": 230717889.7198866,
+      "radial_m_s": 2199.897065864461,
+      "reserve_kg": 65.54696769573195,
+      "scores_m": [
+        256789184.41967466,
+        322599607.91869146,
+        506546931.88961333
+      ],
+      "speed_m_s": 2609.684544933222
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 2834467.444589167,
+      "id": "B-8",
+      "mass_kg": 1274.8684707711777,
+      "position_m": 179232029.22768217,
+      "radial_m_s": 2390.5943201179516,
+      "reserve_kg": 65.5469676957149,
+      "scores_m": [
+        199246034.06793305,
+        249847088.16390404,
+        391563416.2593696
+      ],
+      "speed_m_s": 2014.6685632522683
+    },
+    {
+      "eligible": true,
+      "energy_j_kg": 2595519.896903016,
+      "id": "B-9",
+      "mass_kg": 1274.8684707712064,
+      "position_m": 92273073.17881496,
+      "radial_m_s": 2288.8912927201127,
+      "reserve_kg": 65.54696769574355,
+      "scores_m": [
+        101917564.35854957,
+        126514029.25180885,
+        196163804.73604542
+      ],
+      "speed_m_s": 1001.7746948718005
+    }
+  ]
+}

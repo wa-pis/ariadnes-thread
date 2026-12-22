@@ -1,3 +1,4 @@
+- [0435 — Retain the single lunar departure seed campaign](0435-retain-lunar-departure-seed-campaign.md) — independently audited; confirmed lunar departure initializer.
 - [0434 — Test a finite-burn initializer for lunar departure](0434-design-lunar-departure-seed-search.md) — both point-mass impulse branches cross the guard; a separate 18-command T2 screen and one conditional T3 are designed.
 - [0433 — Retain the single E33.10 lunar departure rejection](0433-retain-e33-lunar-departure-rejection.md) — T2 stopped at the Moon guard; process and first refusal audited; no T3 or closure.
 - [0432 — Qualify E33 native ignition and the isolated trial entry](0432-qualify-e33-native-ignition-and-entry.md) — armed controls and both full lanes verified; E33.10 ready for its first retained attempt.

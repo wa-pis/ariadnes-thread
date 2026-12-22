@@ -29,9 +29,10 @@ were not reached. No repeat is queued.
 
 [ADR0434](../docs/adr/0434-design-lunar-departure-seed-search.md) verifies
 that neither instantaneous fixed-point hyperbola can clear the Moon.
-E36 tests finite-burn departure seeds on the same candidate through 24
-hours. The analytical stage is complete; native qualification and the
-one authorized physical series remain pending.
+E36 screened finite-burn departure seeds on the same candidate through 24
+hours. [ADR0435](../docs/adr/0435-retain-lunar-departure-seed-campaign.md)
+retains the single series: confirmed lunar departure initializer. No repeat or
+Mars propagation is queued.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics

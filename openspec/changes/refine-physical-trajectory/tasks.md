@@ -8,7 +8,7 @@ All historical unresolved obligations remain unchanged.
 
 - [x] E36.1: verify archived TNW signs and both local hyperbolic branches by binary64 and independent high-precision reconstruction; freeze the campaign and check artifact, links, diff and strict OpenSpec. [ADR0434](../../../docs/adr/0434-design-lunar-departure-seed-search.md) records both below-guard branches from saved inputs; zero native dispatches.
 - [x] E36.2: implement the cold, control-first two-arc entry, guard observation, M2 reference, ranking, reporting and separate offline audit. Check authenticated retained preflight, artificial failure/success and sign/score oracles, controlled native parity and both full regression lanes, Ruff and strict OpenSpec. **Verified** under ADR0434: 10,843 portable passes (42 skips), 520 live passes (0 skips).
-- [ ] E36.3: execute one qualified campaign (18 T2 maximum; audit T2 before the conditional single T3) and independently verify original guard evidence, coepochs, count, reference, ranking and result. Retain the command table and height/energy plots or the first blocking evidence, update ADR/OpenSpec and stop.
+- [x] E36.3: execute one qualified campaign (18 T2 maximum; audit T2 before the conditional single T3) and independently verify original guard evidence, coepochs, count, reference, ranking and result. Retain the command table and height/energy plots or the first blocking evidence, update ADR/OpenSpec and stop. **Consumed (independently audited):** [ADR0435](../../../docs/adr/0435-retain-lunar-departure-seed-campaign.md) preserves the confirmed lunar departure initializer.
 
 ## E33 — screen saved M2 alternatives
 

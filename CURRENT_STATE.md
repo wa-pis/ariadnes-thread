@@ -2,16 +2,12 @@
 
 Updated: 2026-12-22 (Europe/Samara). Keep under 60 lines.
 
-## Current: E36 qualified, retained run next
+## Current: E36.3 consumed, confirmed lunar departure initializer
 
-[ADR0434](docs/adr/0434-design-lunar-departure-seed-search.md) independently
-reconstructs both signed excess branches at the fixed E33 ignition
-point. Their future minimum altitudes are −51.410 and −1,090.093 km.
-The prior command starts at −500.586 W/kg of specific thrust power;
-the new prograde control starts at +816.752 W/kg. No retained native trial.
-The [E36.2 checks](docs/adr/0434-design-lunar-departure-seed-search.md#e362-software-verification)
-passed: 10,843 portable passes (42 skips), 520 live passes (0 skips).
-Next: the authorized 18 T2 commands and at most one T3 finalist.
+[ADR0435](docs/adr/0435-retain-lunar-departure-seed-campaign.md) retains
+the E36 campaign at `7d44be7`: 18 T2, 1 T3 row records,
+38 arc attempts in returned rows. Evidence status: independently audited.
+No Mars propagation, full-transfer fit or M3 closure; no repeat queued.
 
 ## Prior: E33.10 consumed, audited departure rejection
 
