@@ -4,6 +4,12 @@ M3/task3.9 remains open. E28.3 is consumed in ADR0382; its exact affine-box
 exclusion does not establish nonlinear infeasibility. ADR0383 selects the orbit goal; ADR0384 now defines its bounded first method.
 All historical unresolved obligations remain unchanged.
 
+## E41 — continue the verified seam correction
+
+- [x] E41.1: authenticate E40's accepted correction and define adaptive feasible steps, current numerical response, mixed open/closed block tests, unreset confirmation and resource policy in [ADR0444](../../../docs/adr/0444-design-adaptive-seam-correction.md). Verify archived digests, measured values, links, diff and strict OpenSpec; no new native run or optimizer.
+- [ ] E41.2: implement the reusable cold campaign and independent audit. Verify known artificial solutions and refusals, active coupled fuel, profile/epoch/mass coupling, wrap, radius transitions, closed-block behavior, raw solver returns, reuse, cancellation and tampering; qualify manufactured native adapters, frozen full offline/live suites, Ruff and strict OpenSpec before real execution.
+- [ ] E41.3: execute after exact-input and resource preflight; audit each accepted/rejected step, response, profile check, fuel and any unreset same-command T2/T3 confirmation. Retain the last accepted point, first failures and actual resources, document numerical findings separately from physical validity, then commit and verify push.
+
 ## E40 — measure the A-9 / p06-a2 seam response
 
 - [x] E40.1: verify the exact E37/E39 baseline at common ignition, define one response and conditional correction, and preserve [ADR0442](../../../docs/adr/0442-design-a9-p06-a2-seam.md) and its saved-state proof. Check all signed components, frames, epochs, mass, links, diff and strict OpenSpec.

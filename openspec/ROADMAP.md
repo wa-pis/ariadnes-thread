@@ -46,6 +46,7 @@ No transfer fit or lunar replay ran in E39.
 saved physical seam and designs one local sensitivity and conditional
 step campaign on A-9 / p06-a2. The E40.2 evaluator and audit are qualified.
 [ADR0443](../docs/adr/0443-retain-a9-p06-a2-seam.md) retains the sole trial: E40.3 independently audited: 120 native arcs, `first-step-confirmed`.
+[ADR0444](../docs/adr/0444-design-adaptive-seam-correction.md) designs E41: adaptive constrained corrections from the verified endpoint, with current numerical evidence, unchanged gates and conditional forward confirmation; qualification precedes execution.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics

@@ -1,3 +1,28 @@
+## E41 — continue the verified seam correction
+
+[ADR0444](../../../docs/adr/0444-design-adaptive-seam-correction.md) begins
+at E40's exact audited correction, retaining its raw T2 prefix and reverse
+arc by authenticated reuse. Verify current-center T3 numerical agreement;
+measure fresh two-width central responses at each accepted center. Keep
+seven unwrapped coordinates and the original physical scale vector.
+
+Use a constrained affine least-squares subproblem in the adaptive local
+box with coupled duration/fuel, elevation and epoch constraints. Save raw
+solver returns; independently check selected physical words and both
+predicted blocks before any physical trial. No integration occurs inside
+the affine solver. Accept closure before requiring resolved improvement;
+a closed block must remain within its unchanged gate. Require both open
+blocks to pass measured progress/noise and prediction-ratio checks.
+Contract after rejection, expand only on the stated successful prediction
+and boundary-use tests; refresh evidence at accepted centers.
+
+There is no campaign quota. Retain all rejections, actual resource counts,
+first errors and cancellation. Unresolved response, representability or
+native failure is a diagnostic stop, never proof of infeasibility.
+A strict seam only admits same-command/phase unreset forward T2/T3
+confirmation at the existing boundary and orbital gates. External
+physical validation and other M3 obligations remain separate.
+
 ## E40 — measure the A-9 / p06-a2 seam response
 
 [ADR0442](../../../docs/adr/0442-design-a9-p06-a2-seam.md) pairs the E37

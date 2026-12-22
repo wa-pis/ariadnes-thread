@@ -1,3 +1,18 @@
+## Current — continue the independently verified seam correction
+
+[ADR0443](../../../docs/adr/0443-retain-a9-p06-a2-seam.md) confirms the
+first physical step, with 8.44% position and 18.14% speed improvement;
+strict seam closure remains open. E40 is consumed.
+[ADR0444](../../../docs/adr/0444-design-adaptive-seam-correction.md) defines
+E41: adaptive local corrections from that exact endpoint, current profile
+and derivative checks, coupled fuel constraints, separate block admission
+and conditional unreset forward confirmation. Preserve the same model,
+mission, vehicle and tolerances. The user authorizes qualified continuation
+without artificial campaign time, iteration or native-arc quotas.
+Implementation qualification precedes execution; no E41 run has occurred.
+
+## Historical proposal context
+
 ## Selected next step — target the Mars approach from A-9
 
 [ADR0438](../../../docs/adr/0438-design-a9-mars-approach-targeting.md) defines the exact preburn state to aim for, constructed

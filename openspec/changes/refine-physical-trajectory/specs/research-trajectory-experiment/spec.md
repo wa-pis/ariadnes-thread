@@ -1,5 +1,47 @@
 ## ADDED Requirements
 
+### Requirement: Continue independently verified seam corrections
+
+E41 SHALL follow ADR0444 from E40's authenticated accepted endpoint while
+preserving the fixed mission, model, spacecraft, two burns and every
+scientific tolerance. It SHALL NOT extend or replay the consumed E40 recipe.
+
+#### Scenario: Establish current-center numerical readiness
+
+- **WHEN** an accepted center is selected or reused
+- **THEN** its exact command, phase, epochs, state words, target and native resource lineage SHALL be authenticated, with a matching T3 center check at the unchanged separate 10 m, 0.0001 m/s and 0.000001 kg numerical gates
+- **AND** current profile spreads, mass coupling, exact joins and the common moving ignition epoch SHALL be checked before fresh signed two-width responses; unresolved response SHALL NOT be labeled mission infeasibility.
+
+#### Scenario: Admit a physically feasible affine correction
+
+- **WHEN** fresh response matrices pass the declared rank, direction and noise checks
+- **THEN** the affine solver SHALL retain raw returns and enforce local bounds, elevation, ordered positive durations and coupled propellant constraints with analytic derivatives and no native evaluation
+- **AND** a separate process SHALL audit exact selected controls and both predictions before dispatch, preserving any explicit ray backoff and failed solver returns without silently projecting a success.
+
+#### Scenario: Accept closure before requiring further block reduction
+
+- **WHEN** a physical proposal completes with valid guards, joins, mass and incoming capture geometry
+- **THEN** each state block SHALL either close at its original gate or, while still open, improve by more than five current empirical noise units and at least 25 percent of its fine prediction
+- **AND** a previously closed block SHALL remain within its original gate; a smaller reduction that closes a block SHALL NOT be rejected solely by the progress threshold.
+
+#### Scenario: Globalize without consuming a rejected center
+
+- **WHEN** an independently checked local trial is accepted or refused
+- **THEN** only an accepted point SHALL become the next center; the radius SHALL double only at the declared 75 percent prediction and 90 percent radius-use tests and SHALL halve after the stated rejections
+- **AND** all rejected trials and exact reuse receipts SHALL remain available; a native exception or first TNW refusal SHALL stop the campaign for diagnosis.
+
+#### Scenario: Confirm a closed seam without resetting the flight
+
+- **WHEN** the position, speed and mass seam gates independently pass in both T2 and T3
+- **THEN** fresh response probes SHALL be skipped and the same frozen commands and phase SHALL be checked by unreset forward T2/T3 propagation with original boundary/profile gates and separate terminal 1000 m and 0.01 m/s gates
+- **AND** numerical orbit closure, external physical validation and M3 completion SHALL be reported separately; a failed confirmation SHALL remain a failed confirmation.
+
+#### Scenario: Preserve the authorized resource policy and stopping evidence
+
+- **WHEN** E41 qualifies or executes under the user's standing authorization
+- **THEN** no artificial campaign wall-time, iteration, native-arc or storage quota SHALL be added; cancellation and actual resource accounting SHALL remain available
+- **AND** full qualification SHALL precede research, unresolved numerical or representability stops and first failures SHALL be retained, and no identical scientific trial SHALL be rerun without authenticated exact reuse or a separately justified revised recipe.
+
 ### Requirement: Measure the A-9 / p06-a2 seam response
 
 E40 SHALL preserve ADR0438's dates, starting lunar state, target orbit,

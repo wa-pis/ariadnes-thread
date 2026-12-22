@@ -2,11 +2,19 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E40.3 consumed; stop for review
+## Current: E41 adaptive correction designed
 
-[ADR0443](docs/adr/0443-retain-a9-p06-a2-seam.md) retains the one-shot at
-`19543c0ac03e`. E40.3 independently audited: 120 native arcs, `first-step-confirmed`.
-No orbital closure or independent physical validation is claimed. M3/task 3.9 open.
+[ADR0444](docs/adr/0444-design-adaptive-seam-correction.md) defines feasible
+adaptive local steps from E40's accepted endpoint, unchanged mission and
+gates, current T3/response checks and conditional forward confirmation.
+Next: qualify the reusable implementation, then execute with independent
+audits. Standing automation authorizes continuation without campaign quotas.
+
+## Prior: E40.3 independently audited and pushed
+
+[ADR0443](docs/adr/0443-retain-a9-p06-a2-seam.md): 120 native arcs,
+`first-step-confirmed`; 8.44% position and 18.14% speed improvement.
+Remaining seam: 15,663,230.378 km / 1239.542514 m/s. M3/task 3.9 open.
 
 ## Prior: E39.3 consumed and independently audited
 
