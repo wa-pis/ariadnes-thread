@@ -1,5 +1,29 @@
 ## ADDED Requirements
 
+### Requirement: Screen finite-burn lunar departure seeds
+
+Under ADR0434 the private research entry SHALL preserve the ADR0429
+candidate, physical model, phase, spacecraft, epochs and tolerances.
+
+#### Scenario: Freeze the controls and scoring reference
+
+- **WHEN** the qualified E36 entry is invoked with the authenticated ADR0433 seed and unchanged force resources
+- **THEN** it SHALL admit exactly 18 unique T2 commands in the fixed control-first order, reserve the original arrival command without running it, and freeze the independently checked ideal M2 state at t0 + 86400 TDB s before any scientific dispatch
+- **AND** an input, coverage, ranking-reference or receipt mismatch SHALL stop before dispatch
+
+#### Scenario: Keep guard evidence in both arcs
+
+- **WHEN** a commanded burn or its dependent coast is checked
+- **THEN** the original state guards and profile settings SHALL decide the outcome unchanged, and the ledger SHALL preserve the sample epoch, raw vehicle and named Moon states, mass and original first error, with the last admissible/first rejected samples where available
+- **AND** refused burns SHALL not dispatch a coast, successful coasts SHALL carry the exact burnout state and mass, and absent or invalid samples SHALL not be synthesized
+
+#### Scenario: Rank the completed rows and verify at most one
+
+- **WHEN** the fixed T2 series is complete and audited
+- **THEN** it SHALL report height, lunar energy, radial velocity, mass, the separate SSB position/velocity misses and the ADR0434 score with half/double time-scale sensitivity
+- **AND** only the best eligible T2 command SHALL be eligible once for T3, using the same words, exact paired native keys and unchanged 10 m, 1e-4 m/s and 1e-6 kg comparison gates
+- **AND** the independently audited table and plots SHALL identify a verified initializer or the bounded reason none was confirmed; the campaign SHALL stop with no more than 38 arcs and no Mars propagation, fit, subsequent candidate or replay
+
 ### Requirement: Check the selected E33 physical seed and capture the first TNW refusal
 
 Under ADR0429 the research path SHALL admit only the selected legacy

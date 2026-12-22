@@ -1,0 +1,116 @@
+{
+  "archived_negative_control": {
+    "initial_thrust_power_w_kg": -500.5863772509216,
+    "radial_outward": -0.7629764622736276,
+    "tnw_direction": [
+      -0.6128988187049371,
+      0.7629764622736276,
+      0.20547981907358306
+    ]
+  },
+  "binary64": [
+    {
+      "delta_v_m_s": 4697.416894786126,
+      "future_excess_m_s_hex": [
+        "-0x1.a1e5522eb7b01p+10",
+        "-0x1.c22e083f8f4c0p+8",
+        "-0x1.4fb21223ed9b0p+10"
+      ],
+      "future_excess_residual_m_s": 2.2737367544323206e-13,
+      "periapsis_altitude_m": -51410.22339061764,
+      "periapsis_radius_m": 1685989.7766093824,
+      "radial_velocity_m_s": -1094.6427959818634,
+      "velocity_si_hex": [
+        "-0x1.11a92391c206ap+10",
+        "-0x1.db2b71e1e793bp+9",
+        "-0x1.6254925ecab68p+11"
+      ]
+    },
+    {
+      "delta_v_m_s": 2816.20368064132,
+      "future_excess_m_s_hex": [
+        "-0x1.a1e5522eb7affp+10",
+        "-0x1.c22e083f8f4c6p+8",
+        "-0x1.4fb21223ed9b5p+10"
+      ],
+      "future_excess_residual_m_s": 1.2085076619694803e-12,
+      "periapsis_altitude_m": -1090093.4632162093,
+      "periapsis_radius_m": 647306.5367837906,
+      "radial_velocity_m_s": -2767.811523476308,
+      "velocity_si_hex": [
+        "-0x1.59f9f80014d5cp+11",
+        "0x1.f428db843fdb3p+8",
+        "0x1.74f71299a7d1ep+10"
+      ]
+    }
+  ],
+  "candidate": "d0004-t0001",
+  "decimal_90": [
+    {
+      "delta_v_m_s": 4697.416894786126,
+      "future_excess_m_s_hex": [
+        "-0x1.a1e5522eb7b00p+10",
+        "-0x1.c22e083f8f4c0p+8",
+        "-0x1.4fb21223ed9b0p+10"
+      ],
+      "future_excess_residual_m_s": 1.4142135623730951e-86,
+      "periapsis_altitude_m": -51410.22339061764,
+      "periapsis_radius_m": 1685989.7766093824,
+      "radial_velocity_m_s": -1094.6427959818634,
+      "velocity_si_hex": [
+        "-0x1.11a92391c206ap+10",
+        "-0x1.db2b71e1e793bp+9",
+        "-0x1.6254925ecab68p+11"
+      ]
+    },
+    {
+      "delta_v_m_s": 2816.203680641319,
+      "future_excess_m_s_hex": [
+        "-0x1.a1e5522eb7b00p+10",
+        "-0x1.c22e083f8f4c0p+8",
+        "-0x1.4fb21223ed9b0p+10"
+      ],
+      "future_excess_residual_m_s": 2e-86,
+      "periapsis_altitude_m": -1090093.4632162089,
+      "periapsis_radius_m": 647306.5367837911,
+      "radial_velocity_m_s": -2767.8115234763072,
+      "velocity_si_hex": [
+        "-0x1.59f9f80014d5ap+11",
+        "0x1.f428db843fdb6p+8",
+        "0x1.74f71299a7d20p+10"
+      ]
+    }
+  ],
+  "future_excess_speed_m_s": 2190.871178437031,
+  "grid_minimum_along_track_fraction": 0.9076733711903687,
+  "guard_radius_m": 1737400.0,
+  "ideal_two_burn_dry_reserve_kg": [
+    198.21969739621818,
+    65.54696769700263
+  ],
+  "mu_m3_s2_hex": "0x1.1d616a37fdb33p+42",
+  "native_dispatches": 0,
+  "parking_speed_m_s": 1633.5041346911612,
+  "prograde_control": {
+    "initial_thrust_power_w_kg": 816.7520673455806,
+    "radial_outward": 0.0,
+    "tnw_direction": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "relative_position_m_hex": [
+    "0x1.c095800000000p+20",
+    "0x0.0p+0",
+    "0x0.0p+0"
+  ],
+  "relative_radius_m": 1837400.0,
+  "relative_velocity_m_s_hex": [
+    "0x0.0p+0",
+    "0x0.0p+0",
+    "0x1.986043be26d44p+10"
+  ],
+  "schema": "ariadna-e36-geometry-v1",
+  "seed_sha256": "025984b8b1eb540a9d293a3c946207560075514e36bce5821f6e638393206dda"
+}

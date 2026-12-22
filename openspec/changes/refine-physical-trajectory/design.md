@@ -1,4 +1,17 @@
-## Selected next step — compare one physical seed and preserve the first TNW refusal
+## E36 lunar departure seed search
+
+[ADR0434](../../../docs/adr/0434-design-lunar-departure-seed-search.md)
+finds both fixed-point outgoing impulsive solutions below the lunar guard.
+Use the same candidate and one prograde control followed by a fixed
+18-command T2 grid (control included). Record the real guard sample
+operands and carry each successful burnout state and mass to a common
+24-hour horizon. Rank against the independently checked M2 Kepler
+reference; only the strongest eligible T2 command may receive a
+same-controls T3 check. The cold audit, unchanged native comparison
+gates and retained evidence determine whether there is an initializer.
+No Mars burn, optimizer, changed phase or repeat of E33.10.
+
+## Prior — compare one physical seed and preserve the first TNW refusal
 
 [ADR0429](../../../docs/adr/0429-design-first-e33-physical-trial.md) binds the selected
 legacy `d0004-t0001` row to both ADR0119 fronts and the audited ADR0428

@@ -4,6 +4,12 @@ M3/task3.9 remains open. E28.3 is consumed in ADR0382; its exact affine-box
 exclusion does not establish nonlinear infeasibility. ADR0383 selects the orbit goal; ADR0384 now defines its bounded first method.
 All historical unresolved obligations remain unchanged.
 
+## E36 — screen finite-burn lunar departure seeds
+
+- [x] E36.1: verify archived TNW signs and both local hyperbolic branches by binary64 and independent high-precision reconstruction; freeze the campaign and check artifact, links, diff and strict OpenSpec. [ADR0434](../../../docs/adr/0434-design-lunar-departure-seed-search.md) records both below-guard branches from saved inputs; zero native dispatches.
+- [ ] E36.2: implement the cold, control-first two-arc entry, guard observation, M2 reference, ranking, reporting and separate offline audit. Check authenticated retained preflight, artificial failure/success and sign/score oracles, controlled native parity and both full regression lanes, Ruff and strict OpenSpec.
+- [ ] E36.3: execute one qualified campaign (18 T2 maximum; audit T2 before the conditional single T3) and independently verify original guard evidence, coepochs, count, reference, ranking and result. Retain the command table and height/energy plots or the first blocking evidence, update ADR/OpenSpec and stop.
+
 ## E33 — screen saved M2 alternatives
 
 - [x] E33.1: authenticate and inventory the fixed ADR0119 archive and account for retained versus omitted rows; verify two equivalent searches and the control.
