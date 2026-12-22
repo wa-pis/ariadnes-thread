@@ -1,3 +1,10 @@
+## Selected next step — follow A-9 to Mars
+
+[ADR0436](../../../docs/adr/0436-design-one-a9-transfer-to-mars.md) defines
+one full fixed-command `d0004-t0001` trajectory and independent review.
+Compare the first day with E36, then measure Mars approach and the effect
+of the conditional frozen arrival burn. No fit or changed mission inputs.
+
 ## Selected next step — first E33 physical trial
 
 The user selected `d0004-t0001` after the audited ideal-model screen.

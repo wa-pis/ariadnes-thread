@@ -4,6 +4,12 @@ M3/task3.9 remains open. E28.3 is consumed in ADR0382; its exact affine-box
 exclusion does not establish nonlinear infeasibility. ADR0383 selects the orbit goal; ADR0384 now defines its bounded first method.
 All historical unresolved obligations remain unchanged.
 
+## E37 — follow A-9 to Mars
+
+- [x] E37.1: verify saved A-9 controls, boundaries and scientific gates; freeze the full transfer and Mars diagnostics in [ADR0436](../../../docs/adr/0436-design-one-a9-transfer-to-mars.md). Check links, diff and strict OpenSpec; no native arc.
+- [ ] E37.2: qualify the isolated fixed-command entry and independent review. Check saved-input preflight, exact day carry, both burns, conditional second profile, sampled Mars approach and refusal paths on artificial data; run controlled native parity, frozen full offline/live regressions, Ruff and strict OpenSpec. Publish the exact qualification.
+- [ ] E37.3: execute one qualified pair or retained partial outcome after preflight. Verify histories, exact epoch joins, E36 continuity, Mars approach, one phase, profile agreement and terminal miss; publish the audit and plots, record ADR and OpenSpec, then stop.
+
 ## E36 — screen finite-burn lunar departure seeds
 
 - [x] E36.1: verify archived TNW signs and both local hyperbolic branches by binary64 and independent high-precision reconstruction; freeze the campaign and check artifact, links, diff and strict OpenSpec. [ADR0434](../../../docs/adr/0434-design-lunar-departure-seed-search.md) records both below-guard branches from saved inputs; zero native dispatches.

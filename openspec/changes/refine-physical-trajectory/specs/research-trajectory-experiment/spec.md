@@ -1,5 +1,28 @@
 ## ADDED Requirements
 
+### Requirement: Follow the confirmed A-9 command to the original Mars window
+
+Under ADR0436 the research entry SHALL retain the authenticated A-9 and
+original arrival command, scenario, forces and registered profiles.
+
+#### Scenario: Preserve the physical state at one day
+
+- **WHEN** an admitted profile reaches the E36 day boundary
+- **THEN** its ignition, cutoff and one-day native epochs and position, velocity and mass words SHALL match the saved same-profile result before continuing
+- **AND** the continuation SHALL start from that exact state and mass without any physical reset; a mismatched checkpoint SHALL stop that profile.
+
+#### Scenario: Report the approach before braking
+
+- **WHEN** the fixed arrival ignition is reached
+- **THEN** evidence SHALL include the earliest sampled minimum distance to Mars, its epoch and relative state, the ignition radial and total speed, osculating energy and plane angle where defined, and coepoch M2 differences
+- **AND** braking SHALL use the actual coast state and original command only when existing state, positive mass reserve and native guidance checks permit; a refusal SHALL retain the first error and available guard/TNW operands.
+
+#### Scenario: Review the ordered pair
+
+- **WHEN** T2 completes and independent review verifies one common free arrival phase
+- **THEN** the entry MAY execute T3 once with the same commands and use the same phase to score both endpoints
+- **AND** the offline audit SHALL report the exact common-epoch profile comparisons at each reached boundary, the separate terminal closure, and partial evidence where stopped; no more than eight arcs, retries or optimization SHALL be admitted.
+
 ### Requirement: Screen finite-burn lunar departure seeds
 
 Under ADR0434 the private research entry SHALL preserve the ADR0429

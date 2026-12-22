@@ -1,3 +1,12 @@
+## E37 full transfer with A-9
+
+Use the existing force/profile engine with an exact one-day checkpoint.
+Carry position, velocity and mass without reset: the same E36 first burn and
+coast, a continued coast to planned Mars ignition, and a conditional
+arrival burn. T2 independent verification and one frozen scoring phase
+are prerequisites for T3. Save original guard and TNW operands and
+perform an independent offline audit. See [ADR0436](../../../docs/adr/0436-design-one-a9-transfer-to-mars.md).
+
 ## E36 lunar departure seed search
 
 [ADR0434](../../../docs/adr/0434-design-lunar-departure-seed-search.md)

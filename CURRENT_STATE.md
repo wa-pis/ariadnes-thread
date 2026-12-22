@@ -2,12 +2,19 @@
 
 Updated: 2026-12-22 (Europe/Samara). Keep under 60 lines.
 
-## Current: E36.3 consumed, confirmed lunar departure initializer
+## Current: E37 full fixed-command transfer designed
+
+[ADR0436](docs/adr/0436-design-one-a9-transfer-to-mars.md) selects A-9
+for one full transfer and Mars approach review. Exact one-day state
+carry and original arrival command; one T2 and conditional T3. Design
+only; qualify the cold path before the authorized native campaign.
+
+## Prior: E36.3 consumed, confirmed lunar departure initializer
 
 [ADR0435](docs/adr/0435-retain-lunar-departure-seed-campaign.md) retains
 the E36 campaign at `7d44be7`: 18 T2, 1 T3 row records,
 38 arc attempts in returned rows. Evidence status: independently audited.
-No Mars propagation, full-transfer fit or M3 closure; no repeat queued.
+No Mars propagation occurred in E36, and no repeat is queued.
 
 ## Prior: E33.10 consumed, audited departure rejection
 
