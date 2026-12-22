@@ -2,11 +2,12 @@
 
 Updated: 2026-12-22 (Europe/Samara). Keep under 60 lines.
 
-## Current: E38 approach targeting designed
+## Current: E38.2 qualified, one E38.3 check next
 
-[ADR0438](docs/adr/0438-design-a9-mars-approach-targeting.md) defines a
-finite-burn preburn target and an audited short round trip using saved E37
-approach states. Model and tolerances retained. Design only; no new run or fit.
+[ADR0438](docs/adr/0438-design-a9-mars-approach-targeting.md#e382-qualification)
+qualifies the short signed-time burn and separate audit. Model and gates
+unchanged; 10,854 portable passes (42 skips) and 524 live passes (0 skips). Untouched
+E37 commands and phase are admitted for one separately authorized check.
 
 ## Prior: E37.3 consumed
 

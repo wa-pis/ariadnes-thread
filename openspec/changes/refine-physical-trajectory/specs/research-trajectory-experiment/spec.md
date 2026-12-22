@@ -19,6 +19,13 @@ matching boundary for research and SHALL NOT reset the physical trajectory.
 - **THEN** the entry MAY perform the corresponding T3 check once using the same controls and common cutoff state, phase and mass, and SHALL use the frozen T2 preburn target for T3 forward verification
 - **AND** the audit SHALL require position, velocity and mass agreement separately within `10 m`, `0.0001 m/s` and `0.000001 kg` for round trip and profile parity, and SHALL report the actual E37 preburn miss separately from target construction.
 
+#### Scenario: Distinguish the old command, local geometry and reachability
+
+- **WHEN** the saved E37 ignition is admitted and the right-side check is audited
+- **THEN** the audit SHALL independently report the signed TNW tangential component and thrust-only specific power at E37 ignition, and radius, reference altitude, radial and total speed, point-mass specific energy, angular momentum, plane angle and sampled Mars guard clearance for each obtained reverse target
+- **AND** it SHALL report numerical round-trip, guard and local approach outcomes separately; neither a local incoming positive-energy state nor a repeatable numerical result SHALL establish reachability from A-9
+- **AND** an unsuitable result SHALL be retained without changing the command, phase, spacecraft, model or tolerances in the current run.
+
 #### Scenario: Reject a falsely closed approach
 
 - **WHEN** a later separately qualified and authorized fit returns a candidate

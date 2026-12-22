@@ -473,10 +473,13 @@ def _run_sampled_arc(
     retained_history: list[dict[str, object]] | None = None,
     tnw_capture: ArcCapture | None = None,
     history_check_state: Callable[[float, object, object], None] | None = None,
+    backward: bool = False,
 ) -> tuple[
     physical.Cartesian6, float, physical.Cartesian6, dict[str, object] | None, tuple[Any, ...] | None,
 ]:
     """Apply the shared research guard and coupled/native history contract."""
+    if backward and (not end < epoch or not exact_native_start or trace_maximum_step_s is not None):
+        raise ValueError("backward arc requires decreasing exact native epochs and no forward step trace")
     detected: TrajectoryRefinementError | None = None
 
     def stop(at: float) -> bool:
@@ -486,7 +489,8 @@ def _run_sampled_arc(
             return True
         # Exact time termination can evaluate a trial past the arc end.
         # It is outside this requested arc, not counted as checked.
-        if at > end:
+        past_end = at < end if backward else at > end
+        if past_end:
             return False
         try:
             body = environment.bodies.get(physical.SPACECRAFT_BODY_NAME)
@@ -588,7 +592,7 @@ def _run_sampled_arc(
             # An epoch can round to the same float label as its neighbor.
             # Guard every saved native state, even in that case.
             native_history = simulator.state_history_time_object
-            native_times = sorted(native_history)
+            native_times = sorted(native_history, reverse=backward)
             if not native_times or native_times[0] != Time(epoch):
                 raise ValueError(f"native {arc} start differs from the common constructor epoch")
             samples = [(at.to_float(), native_history[at]) for at in native_times]
@@ -632,7 +636,7 @@ def _run_sampled_arc(
         raise ValueError(
             "native initial state/mass differs from supplied handoff"
         )
-    if retained_history is not None:
+    if retained_history is not None or backward:
         # The float-keyed view can collapse a penultimate key into the terminal
         # label. Read the actual final native state while preserving both guards.
         if not native_times:

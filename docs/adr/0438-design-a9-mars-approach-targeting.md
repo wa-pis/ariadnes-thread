@@ -1,8 +1,8 @@
 # 0438 — Target the Mars approach from A-9
 
 - Date: 2026-12-22 (Europe/Samara)
-- Decision status: accepted for design only.
-- Implementation: not started. Verification: documentation only; no scientific run.
+- Decision status: accepted.
+- Implementation: isolated E38 entry and audit. Full qualification and the retained result are recorded separately.
 - Scope: E38, `d0004-t0001`, M3; task 3.9 remains open.
 - Base revision: `8e85f52af5c4a2185efd6e84e830a35a3fcb5f13`.
 - Related: [OpenSpec design](../../openspec/changes/refine-physical-trajectory/design.md#e38--target-the-mars-approach-from-a-9), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-target-the-mars-approach-from-a-9), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e38--target-the-mars-approach-from-a-9), [ADR0383](0383-allow-arrival-on-the-specified-mars-orbit.md), [ADR0437](0437-retain-first-a9-transfer-to-mars.md).
@@ -69,7 +69,8 @@ mass checks at the same epoch. Match gates use the existing numerical limits:
 velocity pass. A reverse burn is eligible as an anchor only after an
 independent forward round trip from its target back to the same `T(phi),mF`
 passes these same numerical limits and physical guards. This short round trip
-is a model/evaluator check, not an actual arrival.
+checks the same model and evaluator in both directions. The transferred
+spacecraft is represented by the unchanged E37 left side.
 
 For the first later saved-anchor check, execute T2 reverse and forward once
 only after a separate run instruction. Derive and freeze `mF` from the saved
@@ -82,6 +83,25 @@ no new lunar or interplanetary propagation. The left-to-right miss is an
 output, not a gate on constructing the target. An invalid target or round
 trip stops this attempt without changing phases, angles or the model as a
 fallback. It does not show the entire arrival family unreachable.
+
+For this anchor, independently recover the tangential TNW coefficient
+`u_T = cos(azimuth) cos(elevation)` and the signed thrust-only specific
+power `(F/m) u_T |v_Mars|` at the saved E37 ignition state. The original
+command's positive coefficient means that thrust adds kinetic energy in the
+Mars-relative frame at ignition; it does not imply the complete force model
+has positive energy change throughout the burn. Keep that command even if
+it does not produce a usable approach.
+
+For an obtained preburn target, retain Mars-relative radius, altitude above
+the pinned orbit reference radius, radial and total speed, geopotential
+approximated by the Mars point mass for specific energy, angular momentum
+vector and plane angle, and minimum sampled margin above the Mars collision
+guard. Report the numerical round trip and guard outcomes separately from
+the local screen of negative radial speed, positive point-mass energy and a
+defined orbital plane. A screen pass is only a local observation; it does not
+show the spacecraft can get there from A-9. A refusal or unsuitable geometry
+shall be retained with no replacement command; consider a separately designed
+retrograde initializer before any fit.
 
 ## Consequences and revisit conditions
 
@@ -120,7 +140,7 @@ Neither an anchor, a matched seam, nor same-model agreement closes M3 by itself.
 
 ## Evidence and verification
 
-This change reads the retained record and updates OpenSpec, ADR and status
+The design change read the retained record and updated OpenSpec, ADR and status
 only. No live ephemeris query, inverse or forward integration, sensitivity
 probe, optimizer or test execution. Check facts, links, staged diff and
 strict OpenSpec; do not restart automation. Future qualification uses a
@@ -131,3 +151,25 @@ The real adapter must demonstrate the same force/burn/mass semantics on a
 controlled live case and pass the project verification gate before any
 separately authorized real anchor or fit. If reverse propagation cannot
 preserve those semantics, stop and decide a forward inversion design separately.
+
+### E38.2 qualification
+
+The isolated entry revalidated exact E37 ancestry, cutoff phase/state,
+kinematic conventions and mass on stored data, and refused unqualified
+native dispatch. Independently computed from the E37 T2 ignition, the old
+command has a tangential coefficient of approximately +0.856008 and
+thrust-only specific power +1,941.623 W/kg. The latter is relative to Mars.
+
+At both exact E38 epochs in a manufactured native environment (3,130.230 s
+span), both pinned profiles carry mass in the right direction and recover
+an independent constant-Isp, velocity-aligned thrust solution to less than
+0.0001 m, 0.00000001 m/s and 0.00000001 kg. Changing the epoch, frame or
+mass-flow sign fails audit. The original Mars guard refusal and TNW
+first refusal both reproduce. T3 forward eligibility requires the frozen
+T2 target and the unchanged component gates. The synthetic sources are
+not a physical check of the actual transfer.
+
+Complete frozen regression: 10,854 portable passes (42 skips) and 524 live passes (0 skips). Seven focused tests, Ruff and strict
+OpenSpec passed. [Qualification](experiments/0438-e38-approach-qualification.json)
+identifies the exact executable inventory, named environment and saved E37
+pins. No retained E38 trajectory was evaluated during qualification.
