@@ -16,6 +16,7 @@ from space_nav.research_e36.trial import decode, digest, mass_rate, words
 from space_nav.research_e37.inputs import read
 from space_nav.research_e38 import evidence as ev, flight
 from space_nav.research_e38.__main__ import assess_role
+from space_nav.research_e39.screen import DAY_S, verify_coast
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -158,13 +159,15 @@ def test_controlled_native_reverse_forward_and_guards(
 
     def setup() -> Any:
         env = SimpleNamespace(bodies=environment_setup.create_system_of_bodies(settings), origin="SSB",
-                              orientation="J2000", initial_epoch_tdb_s=epochs[0], final_epoch_tdb_s=epochs[-1],
+                              orientation="J2000", initial_epoch_tdb_s=t-DAY_S-1., final_epoch_tdb_s=epochs[-1],
                               collision_resource=SimpleNamespace(surfaces=tuple(SimpleNamespace(**r) for r in radii)))
         return SimpleNamespace(seed=seed, environment=env)
 
     def forces(candidate: str, env: Any, *, burn_id: str | None) -> Any:
         acc = propagation_setup.acceleration
-        models = {"Mars": [acc.point_mass_gravity()], "Spacecraft": [acc.thrust_from_all_engines()]}
+        models = {"Mars": [acc.point_mass_gravity()]}
+        if burn_id is not None:
+            models["Spacecraft"] = [acc.thrust_from_all_engines()]
         return propagation_setup.create_acceleration_models(env.bodies, {"Spacecraft": models}, ["Spacecraft"], ["SSB"])
 
     monkeypatch.setattr(physical, "_build_arc_force_models", forces)
@@ -216,3 +219,19 @@ def test_controlled_native_reverse_forward_and_guards(
     assert refusal["status"] == "tnw-refused", refusal["error"]
     verified = ev.check_leg(refusal, context, role, "reverse", degenerate, refusal_path/"tnw-refusal.json")
     assert verified["status"] == "tnw-refused" and verified["attempted"] and verified["end"] is None
+
+    coast_path = tmp_path/"coast"
+    coast_path.mkdir()
+    co = flight.evaluate(setup(), context, role, "reverse", initial_words := words(initial), coast_path,
+                         coast_duration_s=DAY_S)
+    assert co["status"] == "complete", co["error"]
+    # With GM=1 and radius >=5 Mm, the acceleration is at most 4e-14 m/s².
+    # Its endpoint displacement stays below 0.00015 m in this toy coast.
+    ideal = words((initial[0], -DAY_S*initial[4], 0., *initial[3:6]))
+    ref = {"epoch": (t-DAY_S).hex(), "ssb": ideal}
+    verified = verify_coast(co, context, role, initial_words, ref, (1., 0., 0.), -1.)
+    assert verified["position_m"] < 2e-4 and verified["speed_m_s"] < 4e-9
+    assert verified["end"][-1] == initial_words[-1]
+    co["epochs"][-1]["actual"] = math.nextafter(t-DAY_S, math.inf).hex()
+    with pytest.raises(ValueError, match="native boundaries"):
+        verify_coast(co, context, role, initial_words, ref, (1., 0., 0.), -1.)

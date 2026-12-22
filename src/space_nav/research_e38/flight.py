@@ -15,7 +15,8 @@ from ..research_precision_profiles import get_profile
 
 
 def evaluate(setup: NativeSetup, plan: CaseData, role: str, leg: str,
-             entry: list[str], directory: Path) -> CaseData:
+             entry: list[str], directory: Path, *, coast_duration_s: float | None = None) -> CaseData:
+    """Run one guarded arc, with an optional backward no-thrust coast at ignition."""
     seed, env = setup.seed, setup.environment
     profile = ev.PROFILES[ev.ROLES.index(role)]
     controls = decode(plan["saved"]["saved"]["controls_hex"], 6)
@@ -25,12 +26,17 @@ def evaluate(setup: NativeSetup, plan: CaseData, role: str, leg: str,
     ev.need(leg in ("reverse", "forward") and env.initial_epoch_tdb_s <= at < finish <= env.final_epoch_tdb_s
             and physical._prepare_burn_controls(name, vehicle, t0, finish, controls) == controls,
             "native arc is not the fixed admissible Mars burn")
+    coasting = coast_duration_s is not None
+    if coasting:
+        ev.need(leg == "reverse" and 0 < coast_duration_s <= at-env.initial_epoch_tdb_s,
+                "invalid backward coast duration")
     backward = leg == "reverse"
-    start, stop = (finish, at) if backward else (at, finish)
+    arc = "coast" if coasting else ev.ARC
+    start, stop = ((at, at-coast_duration_s) if coasting else (finish, at)) if backward else (at, finish)
     values = decode(entry, 7)
     state, mass = values[:6], values[-1]
     local = (0., 0., 0., *state[3:])
-    settings = get_profile(profile).settings_for(ev.ARC)
+    settings = get_profile(profile).settings_for(arc)
     if backward:
         settings["initial_step_s"] = -float(settings["initial_step_s"])
     pin = seed.resources.qualification_sha256
@@ -78,13 +84,16 @@ def evaluate(setup: NativeSetup, plan: CaseData, role: str, leg: str,
     try:
         check(start, state, mass)
         kind = "termination"
-        window = capture.for_arc(profile, "arrival")
-        physical._install_tnw_engine(name, env.bodies, vehicle, "arrival", *controls[3:5], refusal_recorder=window)
-        forces = physical._build_arc_force_models(name, env, burn_id="arrival")
+        window = None
+        if not coasting:
+            window = capture.for_arc(profile, "arrival")
+            physical._install_tnw_engine(name, env.bodies, vehicle, "arrival", *controls[3:5], refusal_recorder=window)
+        burn_id = None if coasting else "arrival"
+        forces = physical._build_arc_force_models(name, env, burn_id=burn_id)
         next_state, next_mass, _, _, keys = propagation._run_sampled_arc(
-            budget, env, physical._import_tudat_propagation_setup(), ev.ARC, index=2, epoch=start, end=stop,
-            state=state, local_state=local, mass=mass, origin=state[:3], burn_id="arrival", accelerations=forces,
-            check_state=check, build_integrator=lambda: physical._build_integrator_from_profile(name, ev.ARC, settings),
+            budget, env, physical._import_tudat_propagation_setup(), arc, index=3 if coasting else 2, epoch=start, end=stop,
+            state=state, local_state=local, mass=mass, origin=state[:3], burn_id=burn_id, accelerations=forces,
+            check_state=check, build_integrator=lambda: physical._build_integrator_from_profile(name, arc, settings),
             first_in_evaluation=True, origin_rows=data["origin"], exact_native_start=True, backward=backward,
             tnw_capture=window, history_check_state=history,
         )
@@ -93,8 +102,11 @@ def evaluate(setup: NativeSetup, plan: CaseData, role: str, leg: str,
         receipt = [propagation._exact_native_epoch_receipt(key, epoch)
                    for key, epoch in zip(keys, (start, stop), strict=True)]
         actual = words((*next_state, next_mass))
-        used = mass_rate(vehicle)*(stop-start)
-        ev.need(abs(mass-next_mass-used) <= max(1e-8, 1e-11*abs(used)), "signed finite-burn mass law differs")
+        if coasting:
+            ev.need(mass.hex() == next_mass.hex(), "backward coast changed mass")
+        else:
+            used = mass_rate(vehicle)*(stop-start)
+            ev.need(abs(mass-next_mass-used) <= max(1e-8, 1e-11*abs(used)), "signed finite-burn mass law differs")
         ev.need(data["history"][0]["vehicle"] == entry and data["history"][-1]["vehicle"] == actual,
                 "native entry or exit state differs from retained history")
         data.update(epochs=receipt, end=actual)
@@ -103,8 +115,9 @@ def evaluate(setup: NativeSetup, plan: CaseData, role: str, leg: str,
         data["status"] = ("tnw-refused" if capture.status == "captured" else
                           "guard-refused" if data["first_rejected"] is not None else "blocked")
         data["error"] = {"type": type(fault).__name__, "message": str(fault)}
-        capture.remember_error(profile=profile, arc=ev.ARC, error=fault,
-                               native_arc_started=budget.native_arc_propagations == 1, partial_boundaries=[])
+        if not coasting:
+            capture.remember_error(profile=profile, arc=arc, error=fault,
+                                   native_arc_started=budget.native_arc_propagations == 1, partial_boundaries=[])
     data["attempted"] = budget.native_arc_propagations == 1
     data["capture"] = capture.evidence()
     return data

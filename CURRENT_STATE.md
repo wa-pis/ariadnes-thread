@@ -2,11 +2,11 @@
 
 Updated: 2026-12-22 (Europe/Samara). Keep under 60 lines.
 
-## Current: E39 capture initializer designed
+## Current: E39.2 qualified, one E39.3 screen next
 
-[ADR0440](docs/adr/0440-design-mars-capture-seed-search.md) fixes the
-retrograde command/phase sweep, two guarded coasts and one conditional
-T2/T3 confirmation. Qualification precedes the single E39.3 campaign.
+[ADR0440](docs/adr/0440-design-mars-capture-seed-search.md#e392-qualification)
+qualifies the frozen screen and confirmation: 10,862 portable passes (42 skips) and 524 live passes (0 skips).
+One authorized E39.3 follows unchanged resource preflight.
 
 ## Prior: E38.3 consumed and independently audited
 

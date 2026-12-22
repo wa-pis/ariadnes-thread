@@ -39,7 +39,7 @@ E38 and qualifies the short reverse/forward approach check.
 [ADR0439](../docs/adr/0439-retain-backward-mars-approach-check.md) retains
 E38.3: numerical round trip passed; local screen `not-incoming-positive-energy`.
 [ADR0440](../docs/adr/0440-design-mars-capture-seed-search.md) selects the
-E39 retrograde capture-initializer campaign on the same candidate and A-9.
+qualified E39 retrograde capture-initializer campaign on the same candidate and A-9.
 This screen is separate from transfer fitting or a lunar replay.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one

@@ -2,7 +2,7 @@
 
 - Date: 2026-12-22 (Europe/Samara)
 - Decision status: accepted.
-- Implementation: not started; this record freezes the design before any new propagation.
+- Implementation: complete and qualified; retained E39.3 not dispatched during qualification.
 - Scope: E39, M3/task 3.9, `d0004-t0001`.
 - Base revision: `1d9b05411685bf07c9f75cc9996b6423cfd13d9c`.
 - Related: [OpenSpec design](../../openspec/changes/refine-physical-trajectory/design.md#e39--screen-finite-burn-mars-capture-seeds), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-screen-finite-burn-mars-capture-seeds), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e39--screen-finite-burn-mars-capture-seeds), [ADR0439](0439-retain-backward-mars-approach-check.md), [ADR0435](0435-retain-lunar-departure-seed-campaign.md), [ADR0383](0383-allow-arrival-on-the-specified-mars-orbit.md).
@@ -128,3 +128,26 @@ before E39.3. Independently audit the one retained campaign, including
 counts, digests, raw guards, coepochs, selection and final parity, and
 publish a table and plots. Archive any negative outcome without translating
 it into an affirmative finding.
+
+### E39.2 qualification
+
+The saved-only entry admitted the exact E38 inputs and command centers and
+refused unqualified dispatch. Manufactured checks verified ordered
+deduplication, the incoming velocity ray, the independent common-epoch M2
+replay, the single-finalist/T3 sequence and refusal of altered cold gate
+evidence. Both controlled native profiles ran the full E38 span and an
+86,400-second backward coast with exact mass and native epochs. The
+manufactured coasts agreed with their analytic position and velocity
+invariants to below 0.0002 m and 0.000000004 m/s.
+
+Complete frozen regression: 10,862 portable passes (42 skips) and 524 live passes (0 skips). Fifteen focused E39/E38 checks,
+the historical compatibility regression, Ruff and strict OpenSpec passed. [Qualification](experiments/0440-mars-capture-qualification.json)
+pins the executable/runtime inventory and saved E38 inputs. No retained
+E39.3 arcs were attempted during qualification. The first portable attempt
+exposed a native import in the manufactured test fixture. It was replaced
+with an analytic circular state before the complete frozen rerun; the
+qualification records the failed lane and its log digest. The next
+portable attempt exposed a collision with the strict historical flat
+runtime inventory. The E39 entry is now a subpackage: its recursive
+qualification pins all E39 files and the historical inventory remains
+unchanged. No real E39.3 arc was dispatched in either failed qualification.
