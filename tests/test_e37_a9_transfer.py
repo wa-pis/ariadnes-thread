@@ -193,3 +193,45 @@ def test_native_four_arc_control_and_binding(profile: str, tmp_path: Path, monke
     audited = verify.assess(rejected, partial, bundle | {"saved": blocked}, role,
                            blocked_path / "tnw-refusal.json")
     assert audited["E36_exact_match"] is False and audited["error"]["stage"] == "day-coast"
+
+    # Exercise the actual E40 pair with both times changed and a manufactured orbit.
+    from space_nav.research_e33 import native
+    from space_nav.research_e40 import branch
+
+    changed = (epochs[0], epochs[0] + 0.1875, epochs[2], epochs[4] - 0.25, epochs[4])
+    controls = (0., 0., 0.1875, -math.pi, 0., 0.25)
+    vehicle = seed.scenario.spacecraft
+    expected_mass = 2000.0 - e36.mass_rate(vehicle) * (changed[1] - changed[0])
+    if role == "T2":
+        mars = list(states["Mars"])
+        goal = {"schema": "ariadna-e29-orbit-goal-v1", "boundary": "f0-free-mars-phase-v1",
+                "origin": "SSB", "orientation": "J2000", "time_scale": "TDB",
+                "position_unit": "m", "velocity_unit": "m/s", "epoch_tdb_s": changed[-1],
+                "body_state_si": mars, "semi_major_axis_m": 5e6, "eccentricity": 0.005,
+                "gm_m3_s2": 4.28e13, "inclination_rad": 0., "raan_rad": 0.,
+                "argument_of_periapsis_rad": 0.}
+        rec["goal"] = goal
+        seed.as_record = lambda: rec
+        seed.sha256 = e36.digest(rec)
+        manifest = bundle["manifest"]
+        manifest["forces"]["harmonics"] = [{"body": "Mars", "orbit_shape_radius_m": 3389500.}]
+        monkeypatch.setattr(native, "prepare", lambda *args: SimpleNamespace(
+            seed=seed, environment=setup().environment, manifest=manifest))
+        archive = SimpleNamespace(candidate=seed.candidate, scenario=seed.scenario)
+        q = e36.mass_rate(vehicle)
+        trial = branch.Trial(controls, changed, 1.5 * math.pi, 2000.0 - q * 0.4375 - 500.0)
+        base = {"seed": rec, "manifest": manifest, "mass_rate": q.hex()}
+        pair = tmp_path / "paired"
+        pair.mkdir()
+        from space_nav.research_e38.__main__ import write
+        write(pair / "trial.json", trial.record())
+        branch.fly(trial, base, archive, manifest, pair)
+        result = branch.audit_trial(trial, base, pair, (1000., 0., 0.))
+        assert result["status"] == "complete", result
+        assert result["attempted_arcs"] == 4 and result["epoch"] == changed[3].hex()
+        assert float.fromhex(result["left_state_hex"][-1]) == pytest.approx(expected_mass, rel=0, abs=1e-8)
+        assert float.fromhex(result["cutoff"][-1]) == pytest.approx(expected_mass-q*0.25, rel=0, abs=1e-8)
+        assert result["residual"]["mass_kg"] < 1e-8
+        (pair / "right" / "extra.json").touch()
+        with pytest.raises(ValueError, match="unaccounted paired artifacts"):
+            branch.audit_trial(trial, base, pair, (1000., 0., 0.))

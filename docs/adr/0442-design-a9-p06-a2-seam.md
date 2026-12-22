@@ -1,7 +1,7 @@
 # 0442 — Measure and test the A-9 / p06-a2 seam response
 
 - Date: 2026-12-23 (Europe/Samara)
-- Decision status: accepted; E40.1 saved baseline verified, implementation and physical run pending.
+- Decision status: accepted; E40.1 saved baseline verified, E40.2 qualified, physical run pending.
 - Scope: candidate `d0004-t0001`, M3/task 3.9, one sensitivity and first-correction campaign.
 - Base: `a8690fb825e22cfa26fd6409890f69285c12b4ab`.
 - Related: [ADR0438](0438-design-a9-mars-approach-targeting.md) and [ADR0441](0441-retain-mars-capture-screen.md), [E40 tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e40--measure-the-a-9--p06-a2-seam-response).
@@ -119,3 +119,29 @@ portable and live suites, Ruff and strict OpenSpec. E40.3 requires the
 qualified committed entry, pinned resource preflight, independent
 seam/SVD/step audit, and retained exact evidence. No optimizer or new
 physical calculation occurred in E40.1.
+
+### E40.2 qualification
+
+The same native engines ran the manufactured three-arc forward prefix
+and the backward burn at an altered common ignition boundary. The
+departure mass carried into the cutoff computation, with
+absolute mass error below 1e-8 kg. Cold offline checks exercised the
+authenticated saved-only plan, early refusal, artifact custody, and
+denial of a second pair after a refusal. Manufactured matrices check the
+signed derivative, conditioning and both-block response. The final
+offline audit recomputes predictions from the frozen proposal without
+calling the solver again. The first manufactured orbit fixture lacked
+the archived goal's epoch/frame/schema fields and was rejected by the
+oracle. The fixture was corrected; the scientific contract was unchanged.
+
+The complete frozen regression gave 10,870 portable passes (42 skips) and 524 live passes (0 skips). The 28 focused portable and 4 controlled live checks, Ruff,
+and strict OpenSpec passed. [Qualification](experiments/0442-seam-qualification.json)
+pins the executable/runtime inventory and saved operands. No retained
+E40.3 arc was attempted during qualification.
+
+The first publication wrapper stopped at a misspelled staging path after
+qualification, before resource preflight or any E40.3 dispatch. The
+[delivery recovery](experiments/0442-delivery-recovery.json) preserves its
+first error and script/log hashes. Publication resumed with corrected
+staging paths after rechecking the identical executable inventory and
+full-suite evidence; neither runtime sources nor tests were rerun.

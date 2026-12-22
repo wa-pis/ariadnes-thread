@@ -102,7 +102,8 @@ def _capture(row: CaseData, arcs: list[CaseData], bundle: CaseData, path: Path) 
                 and custody["status"] == ("armed" if scope else "not-reached"), "unexpected TNW witness or status")
 
 
-def assess(row: CaseData, arcs: list[CaseData], bundle: CaseData, role: str, witness: Path) -> CaseData:
+def assess(row: CaseData, arcs: list[CaseData], bundle: CaseData, role: str, witness: Path, *,
+           approach_only: bool = False) -> CaseData:
     """Rebuild exact native histories, boundaries, safety and mass from retained operands."""
     profile = PROFILES[ROLES.index(role)]
     saved, seed = bundle["saved"], bundle["seed"]
@@ -162,25 +163,26 @@ def assess(row: CaseData, arcs: list[CaseData], bundle: CaseData, role: str, wit
         entry = arc["end"]
         states.append({"epoch": e1, "state": entry})
     reached = len(states) - 1
-    compare = all(
+    compare = None if approach_only else all(
         state["epoch"] == expected_epoch and state["state"] == expected_state
         for state, expected_epoch, expected_state in zip(
             states[:3], saved["prefix"][role]["epochs"], saved["prefix"][role]["states"],
         )
     )
-    require(compare or (row["status"] == "blocked" and len(arcs) == 2 and reached == 2
+    require(approach_only or compare or (row["status"] == "blocked" and len(arcs) == 2 and reached == 2
                         and "E36 native checkpoint differs" in row["error"]["message"]), "E36 checkpoint escaped")
     status = row["status"]
     require(status in ("complete", "blocked", "tnw-refused", "guard-refused")
             and (row["error"] is None) == (status == "complete")
-            and (status != "complete" or reached == 4)
+            and (status != "complete" or reached == (3 if approach_only else 4))
+            and (not approach_only or len(arcs) <= 3)
             and (status != "guard-refused" or arcs[-1]["first_rejected"] is not None), "profile disposition")
     _capture(row, arcs, bundle, witness)
     return {"status": status, "states": states if reached else [], "E36_exact_match": compare if reached >= 2 else None,
             "attempted_arcs": row["attempted_arcs"], "error": row["error"], "capture": row["capture"]["status"]}
 
 
-def read_role(path: Path, bundle: CaseData, role: str) -> tuple[CaseData, list[CaseData]]:
+def read_role(path: Path, bundle: CaseData, role: str, *, approach_only: bool = False) -> tuple[CaseData, list[CaseData]]:
     row = read(path / "profile.json")
     arcs = []
     requires = {f"arc-{i}.json.gz" for i in range(row["arc_records"])}
@@ -190,7 +192,7 @@ def read_role(path: Path, bundle: CaseData, role: str) -> tuple[CaseData, list[C
         arc = json.loads(raw)
         require(encode(arc) == raw, "noncanonical arc")
         arcs.append(arc)
-    return assess(row, arcs, bundle, role, path / "tnw-refusal.json"), arcs
+    return assess(row, arcs, bundle, role, path / "tnw-refusal.json", approach_only=approach_only), arcs
 
 
 def phase_target(record: CaseData, bundle: CaseData, t2: CaseData) -> tuple[float, ...] | None:

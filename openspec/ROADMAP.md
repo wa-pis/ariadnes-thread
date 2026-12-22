@@ -44,7 +44,7 @@ retains E39.3: `confirmed-local-initializer`; 23 locally eligible T2 rows.
 No transfer fit or lunar replay ran in E39.
 [ADR0442](../docs/adr/0442-design-a9-p06-a2-seam.md) verifies the E40
 saved physical seam and designs one local sensitivity and conditional
-step campaign on A-9 / p06-a2.
+step campaign on A-9 / p06-a2. The E40.2 evaluator and audit are qualified.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics

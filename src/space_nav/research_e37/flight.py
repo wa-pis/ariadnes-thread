@@ -39,7 +39,7 @@ def require_checkpoint(arcs: list[CaseData], prefix: CaseData) -> None:
 
 def evaluate(
     setup: NativeSetup, saved: CaseData, profile: IntegrationProfileId, directory: Path,
-    save_arc: Callable[[int, CaseData], None],
+    save_arc: Callable[[int, CaseData], None], *, approach_only: bool = False,
 ) -> CaseData:
     """Use propagated state only; return first failure and the attempted arc ledger."""
     seed, env = setup.seed, setup.environment
@@ -63,7 +63,7 @@ def evaluate(
     error = None
     status = "complete"
     arcs: list[CaseData] = []
-    for i, name in enumerate(ARCS):
+    for i, name in enumerate(ARCS[:3] if approach_only else ARCS):
         at, end = epochs[i:i + 2]
         engine = "departure" if i == 0 else "arrival" if i == 3 else None
         settings = get_profile(profile).settings_for(SETTINGS[i])
@@ -144,7 +144,7 @@ def evaluate(
                 require(abs(mass - new_mass - used) <= max(1e-8, 1e-11 * used), "powered mass law differs")
             data.update(complete=True, end=updated)
             state, mass = new_state, new_mass
-            if i == 1:
+            if i == 1 and not approach_only:
                 require_checkpoint(arcs, saved["prefix"][ROLES[PROFILES.index(profile)]])
         except (EphemerisError, TrajectoryRefinementError, OSError, TypeError, ValueError, ArithmeticError,
                 RuntimeError) as fault:
