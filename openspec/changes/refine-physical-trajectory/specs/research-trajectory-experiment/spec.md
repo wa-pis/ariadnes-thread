@@ -1,5 +1,31 @@
 ## ADDED Requirements
 
+### Requirement: Target the Mars approach from A-9
+
+Under ADR0438 the design SHALL keep the E37 candidate, initial lunar state,
+mission endpoint epochs, original Mars orbit family, spacecraft, model,
+scientific tolerances and two finite burns. The preburn target SHALL be a
+matching boundary for research and SHALL NOT reset the physical trajectory.
+
+#### Scenario: Check the finite-burn target at the saved anchor
+
+- **WHEN** a separately authorized and qualified anchor check admits the exact E37 controls, phase, resources and preburn state words
+- **THEN** the entry SHALL construct the right-side state by backward integration from the same cutoff target and derived mass, with the forward TNW law and time direction reversed only by the integration span
+- **AND** it SHALL report exact coepochs, signed Cartesian differences and separate norms in SI, and preserve the first guard or TNW refusal without replacing the state or replaying the lunar and coast arcs.
+
+#### Scenario: Confirm the anchor independently
+
+- **WHEN** the T2 backward target and guarded forward round trip pass independent review
+- **THEN** the entry MAY perform the corresponding T3 check once using the same controls and common cutoff state, phase and mass, and SHALL use the frozen T2 preburn target for T3 forward verification
+- **AND** the audit SHALL require position, velocity and mass agreement separately within `10 m`, `0.0001 m/s` and `0.000001 kg` for round trip and profile parity, and SHALL report the actual E37 preburn miss separately from target construction.
+
+#### Scenario: Reject a falsely closed approach
+
+- **WHEN** a later separately qualified and authorized fit returns a candidate
+- **THEN** both propagated sides SHALL use the same ignition epoch, common cutoff phase and physically linked mass; a lower score SHALL NOT substitute for matching position, velocity and mass under the unchanged gates
+- **AND** any terminal claim SHALL require continuous forward propagation from the original lunar state with one command pair and one phase shared by T2 and T3, unchanged guarding, numerical agreement and separate cutoff errors at or below `1000 m` and `0.01 m/s`
+- **AND** the report SHALL preserve the fixed-point comparison and distinguish local nonclosure, refusal and numerical agreement from orbit closure or independent physical validation.
+
 ### Requirement: Follow the confirmed A-9 command to the original Mars window
 
 Under ADR0436 the research entry SHALL retain the authenticated A-9 and

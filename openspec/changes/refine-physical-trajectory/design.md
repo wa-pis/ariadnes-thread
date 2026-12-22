@@ -1,3 +1,17 @@
+## E38 — target the Mars approach from A-9
+
+[ADR0438](../../../docs/adr/0438-design-a9-mars-approach-targeting.md) defines a coepoch match at Mars ignition. The forward side
+carries the lunar result; the backward side starts at the selected prograde
+orbit point and the physically derived final mass, and reverses time under
+the same TNW burn and force model. The six residuals are Cartesian position
+and velocity differences; mass is linked through the existing flow law.
+For the exact command and phase anchor, reuse the saved E37 coast endpoints
+and qualify the arrival target by a short audited round trip alone. An
+optional later bounded fit may vary the two existing burn commands and
+common phase at fixed mission endpoint epochs. Keep exact joins, original
+profile and terminal tolerances, fixed-point diagnostics and independent
+forward replay. No state reset or physical maneuver at the match point.
+
 ## E37 full transfer with A-9
 
 Use the existing force/profile engine with an exact one-day checkpoint.

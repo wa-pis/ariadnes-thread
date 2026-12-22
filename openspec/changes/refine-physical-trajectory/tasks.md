@@ -4,6 +4,13 @@ M3/task3.9 remains open. E28.3 is consumed in ADR0382; its exact affine-box
 exclusion does not establish nonlinear infeasibility. ADR0383 selects the orbit goal; ADR0384 now defines its bounded first method.
 All historical unresolved obligations remain unchanged.
 
+## E38 — target the Mars approach from A-9
+
+- [x] E38.1: define the approach boundary, retained anchor, reversible finite-burn method, controls and unchanged acceptance in [ADR0438](../../../docs/adr/0438-design-a9-mars-approach-targeting.md). Check facts, links, diff and strict OpenSpec; documentation only.
+- [ ] E38.2: implement and qualify the isolated backward target and short forward round trip with separate audit. Check analytic artificial cases, exact handoffs, wrong time/frame/phase/mass, guard and TNW refusal, corrupt evidence and conditional T3; verify pinned-source live semantics, complete regressions, Ruff and strict OpenSpec before any real anchor.
+- [ ] E38.3: after separate authorization, check one exact E37 approach anchor using the authenticated saved T2/T3 left states and the short backward/forward sequence. Independently audit signs, epochs, states, mass, unchanged comparison gates, and the first refusal or verified target. No new lunar/coast calculation, fit, repeat or automatic recovery.
+- [ ] E38.4: only after a verified anchor, specify the executable bounded fit and confirmation protocol before separately authorized work. Verify response, command and phase identity, separate seam norms, original fixed-point score and actual unreset T2/T3 terminal closure. No fit is authorized by E38.1–3.
+
 ## E37 — follow A-9 to Mars
 
 - [x] E37.1: verify saved A-9 controls, boundaries and scientific gates; freeze the full transfer and Mars diagnostics in [ADR0436](../../../docs/adr/0436-design-one-a9-transfer-to-mars.md). Check links, diff and strict OpenSpec; no native arc.

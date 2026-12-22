@@ -34,7 +34,9 @@ hours. [ADR0435](../docs/adr/0435-retain-lunar-departure-seed-campaign.md)
 retains the confirmed lunar departure initializer. [ADR0436](../docs/adr/0436-design-one-a9-transfer-to-mars.md)
 defines E37. [ADR0437](../docs/adr/0437-retain-first-a9-transfer-to-mars.md)
 retains the single fixed-command experiment: both endpoints measured; numerical gates pass; orbit target not met.
-No repeat or navigation fit is queued.
+[ADR0438](../docs/adr/0438-design-a9-mars-approach-targeting.md) selects
+E38: derive and qualify the desired Mars preburn state, then assess
+navigation from A-9. Design only; no replay, anchor run or fit is queued.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics
@@ -79,6 +81,7 @@ with their criteria intact. M3/task 3.9 remains open.
 | E35 | First confirmed orbit-membership result: stop expanding search and verify independent dynamics, model sensitivity and existing M3 error/safety gates. | No automatic old-F0 or M3/task3.9 completion; shared-profile agreement alone is insufficient. |
 | E36 | Complete: prograde lunar departure control and small fixed grid through 24 hours, one conditional T3 finalist. | Same E33 candidate, phase, vehicle, model and gates; 18 T2 and one T3 maximum. Stop before Mars propagation or fitting. |
 | E37 | Consumed: fixed A-9 full transit and conditional Mars burn. | First day matches E36; up to one T2 and one admitted T3; independently audited approach, terminal miss and profile comparison. |
+| E38 | Design: finite-burn preburn target and matching from A-9. | Audited short round trip before any fit; separate match and unreset terminal gates at unchanged tolerances. |
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |

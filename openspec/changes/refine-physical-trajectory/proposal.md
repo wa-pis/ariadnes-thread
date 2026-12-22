@@ -1,3 +1,11 @@
+## Selected next step — target the Mars approach from A-9
+
+[ADR0438](../../../docs/adr/0438-design-a9-mars-approach-targeting.md) defines the exact preburn state to aim for, constructed
+from the selected Mars orbit and the existing finite burn. A-9 is the
+initial command. E38 first qualifies the entry-state check using saved E37
+approach data; a future fit and unreset confirmation require separate admission.
+This design preserves the original model and tolerances and launches no work.
+
 ## Selected next step — follow A-9 to Mars
 
 [ADR0436](../../../docs/adr/0436-design-one-a9-transfer-to-mars.md) defines

@@ -2,10 +2,16 @@
 
 Updated: 2026-12-22 (Europe/Samara). Keep under 60 lines.
 
-## Current: E37.3 consumed
+## Current: E38 approach targeting designed
 
-[ADR0437](docs/adr/0437-retain-first-a9-transfer-to-mars.md): both endpoints measured; numerical gates pass; orbit target not met.
-Measured revision `2f26522`. No repeat, fit or M3 closure queued.
+[ADR0438](docs/adr/0438-design-a9-mars-approach-targeting.md) defines a
+finite-burn preburn target and an audited short round trip using saved E37
+approach states. Model and tolerances retained. Design only; no new run or fit.
+
+## Prior: E37.3 consumed
+
+[ADR0437](docs/adr/0437-retain-first-a9-transfer-to-mars.md): both endpoints
+measured at `2f26522`; numerical gates pass; orbit target not met.
 
 ## Prior: E36.3 consumed, confirmed lunar departure initializer
 
