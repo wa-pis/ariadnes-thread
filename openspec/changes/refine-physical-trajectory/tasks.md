@@ -8,7 +8,7 @@ All historical unresolved obligations remain unchanged.
 
 - [x] E37.1: verify saved A-9 controls, boundaries and scientific gates; freeze the full transfer and Mars diagnostics in [ADR0436](../../../docs/adr/0436-design-one-a9-transfer-to-mars.md). Check links, diff and strict OpenSpec; no native arc.
 - [x] E37.2: qualify the isolated fixed-command entry and independent review. Check saved-input preflight, exact day carry, both burns, conditional second profile, sampled Mars approach and refusal paths on artificial data; run controlled native parity, frozen full offline/live regressions, Ruff and strict OpenSpec. Publish the exact qualification. **Verified:** 10,849 portable passes (42 skips) and 522 live passes (0 skips); Ruff and strict OpenSpec passed.
-- [ ] E37.3: execute one qualified pair or retained partial outcome after preflight. Verify histories, exact epoch joins, E36 continuity, Mars approach, one phase, profile agreement and terminal miss; publish the audit and plots, record ADR and OpenSpec, then stop.
+- [x] E37.3: execute one qualified pair or retained partial outcome after preflight. Verify histories, exact epoch joins, E36 continuity, Mars approach, one phase, profile agreement and terminal miss; publish the audit and plots, record ADR and OpenSpec, then stop. **Consumed:** [ADR0437](../../../docs/adr/0437-retain-first-a9-transfer-to-mars.md) — both endpoints measured; numerical gates pass; orbit target not met.
 
 ## E36 — screen finite-burn lunar departure seeds
 

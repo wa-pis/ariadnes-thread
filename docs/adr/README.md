@@ -1,4 +1,5 @@
-- [0436 — Follow the confirmed A-9 departure to Mars](0436-design-one-a9-transfer-to-mars.md) — one fixed full-transfer investigation designed; qualification and physical run pending.
+- [0437 — Retain the first A-9 transfer to the Mars window](0437-retain-first-a9-transfer-to-mars.md) — both endpoints measured; numerical gates pass; orbit target not met.
+- [0436 — Follow the confirmed A-9 departure to Mars](0436-design-one-a9-transfer-to-mars.md) — fixed full-transfer design and qualified software; result retained in [ADR0437](0437-retain-first-a9-transfer-to-mars.md).
 - [0435 — Retain the single lunar departure seed campaign](0435-retain-lunar-departure-seed-campaign.md) — independently audited; confirmed lunar departure initializer.
 - [0434 — Test a finite-burn initializer for lunar departure](0434-design-lunar-departure-seed-search.md) — both point-mass impulse branches cross the guard; a separate 18-command T2 screen and one conditional T3 are designed.
 - [0433 — Retain the single E33.10 lunar departure rejection](0433-retain-e33-lunar-departure-rejection.md) — T2 stopped at the Moon guard; process and first refusal audited; no T3 or closure.

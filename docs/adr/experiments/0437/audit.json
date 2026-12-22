@@ -1,0 +1,389 @@
+{
+  "attempted_arcs": 8,
+  "numerical_agreement": true,
+  "phase_error": null,
+  "phase_rad": 2.0096973415706563,
+  "physical_validation": false,
+  "profile_differences": [
+    {
+      "boundary": "departure-ignition",
+      "epoch": {
+        "actual": "0x1.d3de1f6af5aacp+29",
+        "scheduled": "0x1.d3de1f6af5aacp+29"
+      },
+      "mass_kg": 0.0,
+      "pass": true,
+      "position_m": 0.0,
+      "speed_m_s": 0.0
+    },
+    {
+      "boundary": "departure-cutoff",
+      "epoch": {
+        "actual": "0x1.d3de711f16ecap+29",
+        "scheduled": "0x1.d3de711f16ecap+29"
+      },
+      "mass_kg": 6.366462912410498e-12,
+      "pass": true,
+      "position_m": 4.825252777356536e-05,
+      "speed_m_s": 5.6943751828665594e-08
+    },
+    {
+      "boundary": "one-day",
+      "epoch": {
+        "actual": "0x1.d3e8ab6af5aacp+29",
+        "scheduled": "0x1.d3e8ab6af5aacp+29"
+      },
+      "mass_kg": 6.366462912410498e-12,
+      "pass": true,
+      "position_m": 0.005703139541881782,
+      "speed_m_s": 6.805533770210818e-08
+    },
+    {
+      "boundary": "arrival-ignition",
+      "epoch": {
+        "actual": "0x1.db69bc81d7d70p+29",
+        "scheduled": "0x1.db69bc81d7d70p+29"
+      },
+      "mass_kg": 6.366462912410498e-12,
+      "pass": true,
+      "position_m": 1.4105083411222692,
+      "speed_m_s": 1.379601098760737e-07
+    },
+    {
+      "boundary": "arrival-cutoff",
+      "epoch": {
+        "actual": "0x1.db6a1e53afd95p+29",
+        "scheduled": "0x1.db6a1e53afd95p+29"
+      },
+      "mass_kg": 5.343281372915953e-12,
+      "pass": true,
+      "position_m": 1.4107694252220586,
+      "speed_m_s": 1.870335683298624e-07
+    }
+  ],
+  "profiles": {
+    "T2": {
+      "E36_exact_match": true,
+      "arrival-cutoff": {
+        "distance_m": 17092477141.199299,
+        "energy_j_kg": 17053898.22810077,
+        "epoch_tdb_s": 997016522.4608637,
+        "ideal_m2_difference": {
+          "position_m": 17092477141.199528,
+          "speed_m_s": 2339.9498337650434
+        },
+        "mass_kg": 698.219697384595,
+        "plane_angle_rad": 1.685551036423561,
+        "position_m": [
+          12033781286.046345,
+          8789206513.088928,
+          8372020762.772659
+        ],
+        "radial_m_s": -3995.4053257714268,
+        "speed_m_s": 5840.61707592893,
+        "velocity_m_s": [
+          -3159.807371029099,
+          -4724.448586260909,
+          1344.6229067660852
+        ]
+      },
+      "arrival-ignition": {
+        "distance_m": 17103174595.704107,
+        "energy_j_kg": 5093929.226381034,
+        "epoch_tdb_s": 997013392.2303905,
+        "ideal_m2_difference": {
+          "position_m": 17088222381.738403,
+          "speed_m_s": 2430.67038024753
+        },
+        "mass_kg": 1407.5412004602222,
+        "plane_angle_rad": 1.9343256048244053,
+        "position_m": [
+          12041405907.04176,
+          8800413798.399048,
+          8371131465.336441
+        ],
+        "radial_m_s": -2824.05893851675,
+        "speed_m_s": 3192.6269261770312,
+        "velocity_m_s": [
+          -1839.1927939664674,
+          -2576.2900216638504,
+          -415.89215025977137
+        ]
+      },
+      "attempted_arcs": 4,
+      "capture": "armed",
+      "closure": {
+        "pass": false,
+        "position_m": 17090114310.78002,
+        "speed_m_s": 5258.823397020835
+      },
+      "coverage": "accepted native history and labelled partial termination samples",
+      "error": null,
+      "sampled_minimum": {
+        "distance_m": 17103174595.704107,
+        "energy_j_kg": 5093929.226381034,
+        "epoch_tdb_s": 997013392.2303905,
+        "mass_kg": 1407.5412004602222,
+        "plane_angle_rad": 1.9343256048244053,
+        "position_m": [
+          12041405907.04176,
+          8800413798.399048,
+          8371131465.336441
+        ],
+        "radial_m_s": -2824.05893851675,
+        "sample_kind": "history",
+        "speed_m_s": 3192.6269261770312,
+        "velocity_m_s": [
+          -1839.1927939664674,
+          -2576.2900216638504,
+          -415.89215025977137
+        ]
+      },
+      "samples": 4387,
+      "states": [
+        {
+          "epoch": {
+            "actual": "0x1.d3de1f6af5aacp+29",
+            "scheduled": "0x1.d3de1f6af5aacp+29"
+          },
+          "state": [
+            "-0x1.80efdb61116d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.a897ecd87f419p+12",
+            "0x1.f400000000000p+10"
+          ]
+        },
+        {
+          "epoch": {
+            "actual": "0x1.d3de711f16ecap+29",
+            "scheduled": "0x1.d3de711f16ecap+29"
+          },
+          "state": [
+            "-0x1.812c99b81ac4bp+36",
+            "0x1.6a0ca5270b339p+36",
+            "0x1.39d7308558ce8p+35",
+            "-0x1.894c6c1c35814p+14",
+            "-0x1.32fd65edb16f7p+14",
+            "-0x1.09a30bfb707b2p+13",
+            "0x1.5fe2a307414f0p+10"
+          ]
+        },
+        {
+          "epoch": {
+            "actual": "0x1.d3e8ab6af5aacp+29",
+            "scheduled": "0x1.d3e8ab6af5aacp+29"
+          },
+          "state": [
+            "-0x1.88c76b24e9d53p+36",
+            "0x1.63de566b4d520p+36",
+            "0x1.34547893ec02ep+35",
+            "-0x1.788d7f6560677p+14",
+            "-0x1.391cb08401185p+14",
+            "-0x1.16f32aa57d595p+13",
+            "0x1.5fe2a307414f0p+10"
+          ]
+        },
+        {
+          "epoch": {
+            "actual": "0x1.db69bc81d7d70p+29",
+            "scheduled": "0x1.db69bc81d7d70p+29"
+          },
+          "state": [
+            "0x1.68ce63cb8a6c0p+34",
+            "-0x1.5d56f40acdf1ep+37",
+            "-0x1.318a1b92202e7p+36",
+            "0x1.6b5a086ddbdd6p+14",
+            "0x1.9f15893667cc9p+9",
+            "0x1.d601ff75a1bdcp+8",
+            "0x1.5fe2a307414f0p+10"
+          ]
+        },
+        {
+          "epoch": {
+            "actual": "0x1.db6a1e53afd95p+29",
+            "scheduled": "0x1.db6a1e53afd95p+29"
+          },
+          "state": [
+            "0x1.69dcf12b600c7p+34",
+            "-0x1.5d5734f379dfbp+37",
+            "-0x1.31869c06e768ap+36",
+            "0x1.56b58799d2567p+14",
+            "-0x1.477e17c63c82bp+10",
+            "0x1.1746e3eafa96fp+11",
+            "0x1.5d1c1f0b3ced1p+9"
+          ]
+        }
+      ],
+      "status": "complete"
+    },
+    "T3": {
+      "E36_exact_match": true,
+      "arrival-cutoff": {
+        "distance_m": 17092477140.00751,
+        "energy_j_kg": 17053898.22878591,
+        "epoch_tdb_s": 997016522.4608637,
+        "ideal_m2_difference": {
+          "position_m": 17092477140.007738,
+          "speed_m_s": 2339.9498336727424
+        },
+        "mass_kg": 698.2196973846003,
+        "plane_angle_rad": 1.6855510363868587,
+        "position_m": [
+          12033781284.693523,
+          8789206512.696075,
+          8372020762.696426
+        ],
+        "radial_m_s": -3995.4053258792937,
+        "speed_m_s": 5840.6170760462655,
+        "velocity_m_s": [
+          -3159.807371126688,
+          -4724.448586373011,
+          1344.6229066525452
+        ]
+      },
+      "arrival-ignition": {
+        "distance_m": 17103174594.512619,
+        "energy_j_kg": 5093929.22675588,
+        "epoch_tdb_s": 997013392.2303905,
+        "ideal_m2_difference": {
+          "position_m": 17088222380.546879,
+          "speed_m_s": 2430.670380116649
+        },
+        "mass_kg": 1407.5412004602285,
+        "plane_angle_rad": 1.9343256047799557,
+        "position_m": [
+          12041405905.689098,
+          8800413798.00653,
+          8371131465.260468
+        ],
+        "radial_m_s": -2824.0589386167576,
+        "speed_m_s": 3192.6269262944957,
+        "velocity_m_s": [
+          -1839.1927939892048,
+          -2576.2900217824013,
+          -415.8921503265674
+        ]
+      },
+      "attempted_arcs": 4,
+      "capture": "armed",
+      "closure": {
+        "pass": false,
+        "position_m": 17090114309.587965,
+        "speed_m_s": 5258.823397116511
+      },
+      "coverage": "accepted native history and labelled partial termination samples",
+      "error": null,
+      "sampled_minimum": {
+        "distance_m": 17103174594.512619,
+        "energy_j_kg": 5093929.22675588,
+        "epoch_tdb_s": 997013392.2303905,
+        "mass_kg": 1407.5412004602285,
+        "plane_angle_rad": 1.9343256047799557,
+        "position_m": [
+          12041405905.689098,
+          8800413798.00653,
+          8371131465.260468
+        ],
+        "radial_m_s": -2824.0589386167576,
+        "sample_kind": "history",
+        "speed_m_s": 3192.6269262944957,
+        "velocity_m_s": [
+          -1839.1927939892048,
+          -2576.2900217824013,
+          -415.8921503265674
+        ]
+      },
+      "samples": 7277,
+      "states": [
+        {
+          "epoch": {
+            "actual": "0x1.d3de1f6af5aacp+29",
+            "scheduled": "0x1.d3de1f6af5aacp+29"
+          },
+          "state": [
+            "-0x1.80efdb61116d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.a897ecd87f419p+12",
+            "0x1.f400000000000p+10"
+          ]
+        },
+        {
+          "epoch": {
+            "actual": "0x1.d3de711f16ecap+29",
+            "scheduled": "0x1.d3de711f16ecap+29"
+          },
+          "state": [
+            "-0x1.812c99b81ac4ep+36",
+            "0x1.6a0ca5270b339p+36",
+            "0x1.39d7308558ce6p+35",
+            "-0x1.894c6c1c369e0p+14",
+            "-0x1.32fd65edaedc0p+14",
+            "-0x1.09a30bfb6b4adp+13",
+            "0x1.5fe2a3074150cp+10"
+          ]
+        },
+        {
+          "epoch": {
+            "actual": "0x1.d3e8ab6af5aacp+29",
+            "scheduled": "0x1.d3e8ab6af5aacp+29"
+          },
+          "state": [
+            "-0x1.88c76b24e9e11p+36",
+            "0x1.63de566b4d5d3p+36",
+            "0x1.34547893ec245p+35",
+            "-0x1.788d7f6562c55p+14",
+            "-0x1.391cb083fee35p+14",
+            "-0x1.16f32aa576e74p+13",
+            "0x1.5fe2a3074150cp+10"
+          ]
+        },
+        {
+          "epoch": {
+            "actual": "0x1.db69bc81d7d70p+29",
+            "scheduled": "0x1.db69bc81d7d70p+29"
+          },
+          "state": [
+            "0x1.68ce63cb33da0p+34",
+            "-0x1.5d56f40ad115cp+37",
+            "-0x1.318a1b922165ap+36",
+            "0x1.6b5a086dda56cp+14",
+            "0x1.9f15893569369p+9",
+            "0x1.d601ff7482dacp+8",
+            "0x1.5fe2a3074150cp+10"
+          ]
+        },
+        {
+          "epoch": {
+            "actual": "0x1.db6a1e53afd95p+29",
+            "scheduled": "0x1.db6a1e53afd95p+29"
+          },
+          "state": [
+            "0x1.69dcf12b0977dp+34",
+            "-0x1.5d5734f37d044p+37",
+            "-0x1.31869c06e8a0ep+36",
+            "0x1.56b58799cbc9ep+14",
+            "-0x1.477e17c6b4e0dp+10",
+            "0x1.1746e3eabda22p+11",
+            "0x1.5d1c1f0b3cf00p+9"
+          ]
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "status": "verified-evidence",
+  "target": [
+    "0x1.6cfeb28017148p+33",
+    "-0x1.6db33e7bf7112p+37",
+    "-0x1.50b40236e76d1p+36",
+    "0x1.6198a2c1016dep+14",
+    "0x1.d6e402a4ca930p+11",
+    "0x1.0782335411d2ap+10"
+  ]
+}

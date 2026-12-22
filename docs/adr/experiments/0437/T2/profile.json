@@ -1,0 +1,148 @@
+{
+  "arc_records": 4,
+  "attempted_arcs": 4,
+  "capture": {
+    "admissions": [
+      {
+        "arc": "departure-burn",
+        "binding": {
+          "central_getter_si_hex": [
+            "-0x1.80f19bf6916d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.0757fee4047b5p+13"
+          ],
+          "central_reference_si_hex": [
+            "-0x1.80f19bf6916d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.0757fee4047b5p+13"
+          ],
+          "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+          "initial_local_si_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.a897ecd87f419p+12"
+          ],
+          "initial_ssb_si_hex": [
+            "-0x1.80efdb61116d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.a897ecd87f419p+12"
+          ],
+          "origin_name": "AriadnaResearchOrigin0",
+          "origin_si_hex": [
+            "-0x1.80efdb61116d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "qualification_sha256": "1bc582c5bcb65d9b33e5b47e6687da4389e1d8f72e56168eea0847a450f44cfa",
+          "spacecraft_getter_si_hex": [
+            "-0x1.80efdb61116d5p+36",
+            "0x1.6a3d1e239edd0p+36",
+            "0x1.39fc7a38ce15fp+35",
+            "-0x1.63414eee33cb1p+14",
+            "-0x1.2ce4e639dedbcp+14",
+            "-0x1.a897ecd87f419p+12"
+          ],
+          "startup_epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+          "startup_ordinal": 2
+        },
+        "candidate_id": "d0004-t0001",
+        "command_sha256": "393bdc5870edfef0703499ee74b60041e359585d613b3e98df8fd587e28e1e6c",
+        "evaluation_ordinal": 0,
+        "guidance_sha256": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a",
+        "inputs_sha256": "8159fd6157372980484c34560cd0bfc6e1b0a25b35a46fc6560002104c3a8832",
+        "profile": "precision-fixed-origin-rkdp87-t2-v1",
+        "recorder_sha256": "f64e177304048d0c7e5ac78800309ffefd372a87dbe93fe08b4a45892c695912",
+        "runtime": "CPython 3.12.14 (darwin; arm64)",
+        "schema": "ariadna-e33-tnw-admission-v2"
+      },
+      {
+        "arc": "arrival-burn",
+        "binding": {
+          "central_getter_si_hex": [
+            "0x1.6ac024ad8f7fap+33",
+            "-0x1.6dbb514e01232p+37",
+            "-0x1.50b970d6b5908p+36",
+            "0x1.8816cdd9a3f0cp+14",
+            "0x1.a9ceaa291d1efp+11",
+            "0x1.baf331b59f49ep+9"
+          ],
+          "central_reference_si_hex": [
+            "0x1.6ac024ad8f7fap+33",
+            "-0x1.6dbb514e01232p+37",
+            "-0x1.50b970d6b5908p+36",
+            "0x1.8816cdd9a3f0cp+14",
+            "0x1.a9ceaa291d1efp+11",
+            "0x1.baf331b59f49ep+9"
+          ],
+          "epoch_tdb_s_hex": "0x1.db69bc81d7d70p+29",
+          "initial_local_si_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.6b5a086ddbdd6p+14",
+            "0x1.9f15893667cc9p+9",
+            "0x1.d601ff75a1bdcp+8"
+          ],
+          "initial_ssb_si_hex": [
+            "0x1.68ce63cb8a6c0p+34",
+            "-0x1.5d56f40acdf1ep+37",
+            "-0x1.318a1b92202e7p+36",
+            "0x1.6b5a086ddbdd6p+14",
+            "0x1.9f15893667cc9p+9",
+            "0x1.d601ff75a1bdcp+8"
+          ],
+          "origin_name": "AriadnaResearchOrigin2",
+          "origin_si_hex": [
+            "0x1.68ce63cb8a6c0p+34",
+            "-0x1.5d56f40acdf1ep+37",
+            "-0x1.318a1b92202e7p+36",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "qualification_sha256": "1bc582c5bcb65d9b33e5b47e6687da4389e1d8f72e56168eea0847a450f44cfa",
+          "spacecraft_getter_si_hex": [
+            "0x1.68ce63cb8a6c0p+34",
+            "-0x1.5d56f40acdf1ep+37",
+            "-0x1.318a1b92202e7p+36",
+            "0x1.6b5a086ddbdd6p+14",
+            "0x1.9f15893667cc9p+9",
+            "0x1.d601ff75a1bdcp+8"
+          ],
+          "startup_epoch_tdb_s_hex": "0x1.db69bc81d7d70p+29",
+          "startup_ordinal": 2
+        },
+        "candidate_id": "d0004-t0001",
+        "command_sha256": "393bdc5870edfef0703499ee74b60041e359585d613b3e98df8fd587e28e1e6c",
+        "evaluation_ordinal": 0,
+        "guidance_sha256": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a",
+        "inputs_sha256": "8159fd6157372980484c34560cd0bfc6e1b0a25b35a46fc6560002104c3a8832",
+        "profile": "precision-fixed-origin-rkdp87-t2-v1",
+        "recorder_sha256": "f64e177304048d0c7e5ac78800309ffefd372a87dbe93fe08b4a45892c695912",
+        "runtime": "CPython 3.12.14 (darwin; arm64)",
+        "schema": "ariadna-e33-tnw-admission-v2"
+      }
+    ],
+    "first_error": null,
+    "sidecar_sha256": null,
+    "status": "armed"
+  },
+  "error": null,
+  "profile": "precision-fixed-origin-rkdp87-t2-v1",
+  "status": "complete"
+}

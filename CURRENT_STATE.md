@@ -2,13 +2,10 @@
 
 Updated: 2026-12-22 (Europe/Samara). Keep under 60 lines.
 
-## Current: E37 qualified, fixed transfer next
+## Current: E37.3 consumed
 
-[ADR0436](docs/adr/0436-design-one-a9-transfer-to-mars.md) selects A-9
-for one full transfer and Mars approach review. Exact one-day state
-carry and original arrival command; one T2 and conditional T3.
-Qualification passed: 10,849 portable passes (42 skips) and 522 live passes (0 skips).
-The single authorized retained transfer is next.
+[ADR0437](docs/adr/0437-retain-first-a9-transfer-to-mars.md): both endpoints measured; numerical gates pass; orbit target not met.
+Measured revision `2f26522`. No repeat, fit or M3 closure queued.
 
 ## Prior: E36.3 consumed, confirmed lunar departure initializer
 

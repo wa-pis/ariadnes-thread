@@ -32,8 +32,9 @@ that neither instantaneous fixed-point hyperbola can clear the Moon.
 E36 screened finite-burn departure seeds on the same candidate through 24
 hours. [ADR0435](../docs/adr/0435-retain-lunar-departure-seed-campaign.md)
 retains the confirmed lunar departure initializer. [ADR0436](../docs/adr/0436-design-one-a9-transfer-to-mars.md)
-selects E37: one full A-9 fixed-command transfer with a conditional second
-profile and independent Mars approach and endpoint review.
+defines E37. [ADR0437](../docs/adr/0437-retain-first-a9-transfer-to-mars.md)
+retains the single fixed-command experiment: both endpoints measured; numerical gates pass; orbit target not met.
+No repeat or navigation fit is queued.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics
@@ -77,7 +78,7 @@ with their criteria intact. M3/task 3.9 remains open.
 | E34 | If measured conditioning or comparative qualification supports it: multiple shooting. | Same physical controls plus continuity-constrained nodes; separate bounded design/qualification, unreset replay. |
 | E35 | First confirmed orbit-membership result: stop expanding search and verify independent dynamics, model sensitivity and existing M3 error/safety gates. | No automatic old-F0 or M3/task3.9 completion; shared-profile agreement alone is insufficient. |
 | E36 | Complete: prograde lunar departure control and small fixed grid through 24 hours, one conditional T3 finalist. | Same E33 candidate, phase, vehicle, model and gates; 18 T2 and one T3 maximum. Stop before Mars propagation or fitting. |
-| E37 | Selected: fixed A-9 full transit and conditional Mars burn. | First day matches E36; up to one T2 and one admitted T3; independently audited approach, terminal miss and profile comparison. |
+| E37 | Consumed: fixed A-9 full transit and conditional Mars burn. | First day matches E36; up to one T2 and one admitted T3; independently audited approach, terminal miss and profile comparison. |
 
 | Milestone | Status | Exit criterion |
 | --- | --- | --- |
