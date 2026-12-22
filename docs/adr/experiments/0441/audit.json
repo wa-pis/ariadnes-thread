@@ -1,0 +1,2818 @@
+{
+  "attempted_arcs": 35,
+  "centers": [
+    "p06",
+    "p05"
+  ],
+  "comparison": {
+    "T2_round_trip": {
+      "mass_kg": 4.547473508864641e-13,
+      "pass": true,
+      "position_m": 0.00018070555545542924,
+      "residual_si": [
+        0.00012969970703125,
+        -0.0001220703125,
+        -3.0517578125e-05,
+        7.09405867382884e-08,
+        -5.748324838350527e-08,
+        -1.7416709852113854e-08,
+        4.547473508864641e-13
+      ],
+      "speed_m_s": 9.295285080924146e-08
+    },
+    "T3_coast": {
+      "attempted": true,
+      "end": [
+        "0x1.2d6aa7bfd4ab5p+33",
+        "-0x1.6dbe50527b930p+37",
+        "-0x1.50e85e1335a87p+36",
+        "0x1.726542247a3d8p+14",
+        "0x1.3e16efd97e30fp+7",
+        "0x1.113855f90a121p+9",
+        "0x1.5fe2a307417c1p+10"
+      ],
+      "error": null,
+      "first_rejected": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 297136441.2668632,
+        "angular_momentum_m2_s": [
+          3232518948.8852234,
+          -5845610898.294239,
+          55382378049.84436
+        ],
+        "eccentricity": 4.413499208855077,
+        "energy_j_kg": 5446223.929531311,
+        "epoch": "0x1.db5f3081d7d70p+29",
+        "height_above_guard_m": 297129751.2668632,
+        "inclination_rad": 0.12003338413412333,
+        "incoming_vinf_m_s": [
+          -1384.3083575602154,
+          -2986.8320790198695,
+          -234.46185615022185
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.11520244561270834,
+        "m2_vinf_speed_miss_m_s": 2263.278859314227,
+        "mars_relative_position_m": [
+          110642379.1368866,
+          278474570.62628174,
+          22935100.34361267
+        ],
+        "mars_relative_velocity_m_s": [
+          -1401.216183948949,
+          -3026.1523635143144,
+          -237.6252489214935
+        ],
+        "mass_kg": 1407.541200460386,
+        "osculating_periapsis_m": 13421650.381552754,
+        "plane_angle_rad": 0.3360245504328386,
+        "radial_m_s": -3338.1155951324263,
+        "radius_m": 300525941.2668632,
+        "speed_m_s": 3343.2724508015685,
+        "thrust_only_power_w_kg": -2294.3223285355407
+      },
+      "minimum_sampled_height_above_guard_m": 11115490.298624529,
+      "position_m": 205847238.97353834,
+      "speed_m_s": 2275.6986115868967,
+      "status": "complete"
+    },
+    "T3_reverse": {
+      "approach_difference": {
+        "mass_kg": 1.5756995708215982e-10,
+        "pass": false,
+        "position_m": 17106240980.726458,
+        "residual_si": [
+          12053063541.64903,
+          8791918044.09024,
+          8369546992.379974,
+          -695.1535930517784,
+          1343.4713992732486,
+          -68.85051359211684,
+          -1.5756995708215982e-10
+        ],
+        "speed_m_s": 1514.2306006087435
+      },
+      "attempted": true,
+      "eligible": true,
+      "end": [
+        "0x1.6a6733db94a09p+33",
+        "-0x1.6db74439b1ce9p+37",
+        "-0x1.50b7ee01277a0p+36",
+        "0x1.7636a5b5598fep+14",
+        "-0x1.00a6cd9a4dc46p+9",
+        "0x1.0d6ddd5b60e66p+9",
+        "0x1.5fe2a307417c1p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 11122180.298624529,
+        "angular_momentum_m2_s": [
+          3262375325.263525,
+          -5858384152.095724,
+          55414627218.20753
+        ],
+        "eccentricity": 4.415890506142944,
+        "energy_j_kg": 5445592.890510302,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 11115490.298624529,
+        "inclination_rad": 0.12042052089876032,
+        "incoming_vinf_m_s": [
+          -1384.363545313461,
+          -2986.612502025212,
+          -234.24158079738072
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.11523193788040634,
+        "m2_vinf_speed_miss_m_s": 2263.4700673107545,
+        "mars_relative_position_m": [
+          -11657635.959932327,
+          8495753.916290283,
+          1584472.880493164
+        ],
+        "mars_relative_velocity_m_s": [
+          -1144.0392009374264,
+          -3919.7614210556494,
+          -347.04163673445055
+        ],
+        "mass_kg": 1407.541200460386,
+        "osculating_periapsis_m": 13432609.201975608,
+        "plane_angle_rad": 0.3359433107832651,
+        "radial_m_s": -1413.6484235522225,
+        "radius_m": 14511680.298624529,
+        "speed_m_s": 4098.023083012719,
+        "thrust_only_power_w_kg": -2812.2703131645494
+      },
+      "minimum_sampled_height_above_guard_m": 9962497.650489938,
+      "rejected": null,
+      "status": "complete"
+    },
+    "T3_round_trip": {
+      "mass_kg": 1.1368683772161603e-12,
+      "pass": true,
+      "position_m": 0.00023700293833937174,
+      "residual_si": [
+        0.00017547607421875,
+        -0.000152587890625,
+        -4.57763671875e-05,
+        9.44746716413647e-08,
+        -7.734661267022602e-08,
+        -2.3486052214138908e-08,
+        -1.1368683772161603e-12
+      ],
+      "speed_m_s": 1.2433646577696707e-07
+    },
+    "coast_pair": {
+      "mass_kg": 9.094947017729282e-13,
+      "pass": true,
+      "position_m": 0.0012850052773323737,
+      "residual_si": [
+        -0.0009784698486328125,
+        0.000823974609375,
+        0.0001220703125,
+        1.0812073014676571e-08,
+        -9.42264932746184e-09,
+        -1.1294787327642553e-09,
+        9.094947017729282e-13
+      ],
+      "speed_m_s": 1.4386207472116518e-08
+    },
+    "forward_pair": {
+      "mass_kg": 1.5916157281026244e-12,
+      "pass": true,
+      "position_m": 5.709316080892855e-05,
+      "residual_si": [
+        4.57763671875e-05,
+        -3.0517578125e-05,
+        -1.52587890625e-05,
+        2.353408490307629e-08,
+        -1.9863364286720753e-08,
+        -6.069342362025054e-09,
+        -1.5916157281026244e-12
+      ],
+      "speed_m_s": 3.138858565975295e-08
+    },
+    "reverse_pair": {
+      "mass_kg": 9.094947017729282e-13,
+      "pass": true,
+      "position_m": 2.1579186437577746e-05,
+      "residual_si": [
+        -1.52587890625e-05,
+        0.0,
+        1.52587890625e-05,
+        9.615177987143397e-09,
+        -3.002014636876993e-09,
+        -7.661355994059704e-10,
+        9.094947017729282e-13
+      ],
+      "speed_m_s": 1.0102014816913891e-08
+    }
+  },
+  "confirmed": true,
+  "conventions": {
+    "epoch": "TDB seconds since J2000",
+    "geometry": "Mars-relative J2000",
+    "state": "SI, SSB/J2000"
+  },
+  "disposition": "confirmed-local-initializer",
+  "finalist": "p06-a2",
+  "legs": [
+    {
+      "attempted": true,
+      "case": "control",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p00",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p01",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p02",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p03",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p04",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p05",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p07",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p08",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p09",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p10",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p11",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a1",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a2",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a3",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a4",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a6",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a7",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a8",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a9",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p05-a1",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p05-a2",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p05-a3",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p05-a4",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p05-a6",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p05-a7",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p05-a8",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p05-a9",
+      "kind": "reverse",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a2",
+      "kind": "coast",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06",
+      "kind": "coast",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a2",
+      "kind": "forward",
+      "role": "T2",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a2",
+      "kind": "reverse",
+      "role": "T3",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a2",
+      "kind": "forward",
+      "role": "T3",
+      "status": "complete"
+    },
+    {
+      "attempted": true,
+      "case": "p06-a2",
+      "kind": "coast",
+      "role": "T3",
+      "status": "complete"
+    }
+  ],
+  "m2_vinf_m_s": 5563.6497262112525,
+  "reachability_from_A9": null,
+  "rows": [
+    {
+      "approach_difference": {
+        "mass_kg": 2.091837814077735e-11,
+        "pass": false,
+        "position_m": 17097932488.680939,
+        "residual_si": [
+          12032942773.100418,
+          8801375981.483124,
+          8371580761.084106,
+          1820.360419237084,
+          -6532.554502665089,
+          -2261.857211885359,
+          2.091837814077735e-11
+        ],
+        "speed_m_s": 7148.704668201978
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "control",
+        "phase_rad": 2.0096973415706563
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6b00b63c87fd8p+33",
+        "-0x1.6dbbc6c239cf5p+37",
+        "-0x1.50b9de87b186fp+36",
+        "0x1.4ee8975c1e4cep+14",
+        "0x1.cc2b9064fcbb3p+12",
+        "0x1.557bae3652e33p+11",
+        "0x1.5fe2a30741494p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 5139995.8271422405,
+        "angular_momentum_m2_s": [
+          1376451.8622202873,
+          -13978427870.52625,
+          29961236013.064835
+        ],
+        "eccentricity": 3.7886955299203855,
+        "energy_j_kg": 11204764.319061372,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 5133305.8271422405,
+        "inclination_rad": 0.43653171651854056,
+        "incoming_vinf_m_s": [
+          -2770.4304861286246,
+          3478.5091719095353,
+          1623.0272642790383
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 2.0030272646435763,
+        "m2_vinf_speed_miss_m_s": 829.779360630595,
+        "mars_relative_position_m": [
+          8463133.9413414,
+          -962183.0840759277,
+          -449295.7476654053
+        ],
+        "mars_relative_velocity_m_s": [
+          -3659.5532132035514,
+          3956.2644810012384,
+          1845.9650616255874
+        ],
+        "mass_kg": 1407.5412004602013,
+        "osculating_periapsis_m": 5329665.88096672,
+        "plane_angle_rad": 0.0002037015488691181,
+        "radial_m_s": -4174.610638506531,
+        "radius_m": 8529495.82714224,
+        "speed_m_s": 5696.660896757222,
+        "thrust_only_power_w_kg": -4047.2427342763935
+      },
+      "minimum_sampled_height_above_guard_m": 1838303.832354648,
+      "ordinal": 0,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 7.048583938740194e-11,
+        "pass": false,
+        "position_m": 17115244563.660109,
+        "residual_si": [
+          12046138069.321365,
+          8812166760.440308,
+          8376626473.4040985,
+          -5633.6915491671025,
+          -6370.596156186132,
+          -2191.061580431591,
+          -7.048583938740194e-11
+        ],
+        "speed_m_s": 8782.011540963365
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "p00",
+        "phase_rad": 0.0
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6a9c0a2c6bb58p+33",
+        "-0x1.6dc0ebfe1177ap+37",
+        "-0x1.50beae64b6a5ap+36",
+        "0x1.c360cc9352de8p+14",
+        "0x1.c20c3b01dea58p+12",
+        "0x1.4ca238663aaffp+11",
+        "0x1.5fe2a30741626p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 10420662.571361648,
+        "angular_momentum_m2_s": [
+          -13756109.251953125,
+          -12450411455.175198,
+          26641327468.41702
+        ],
+        "eccentricity": 3.624498886855598,
+        "energy_j_kg": 12871881.47800497,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 10413972.571361648,
+        "inclination_rad": 0.43717565695127775,
+        "incoming_vinf_m_s": [
+          3484.8180805021366,
+          3340.2684268770845,
+          1562.8220430437498
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 2.8080833979020317,
+        "m2_vinf_speed_miss_m_s": 489.8185350885178,
+        "mars_relative_position_m": [
+          -4732162.2796058655,
+          -11752962.041259766,
+          -5495008.067657471
+        ],
+        "mars_relative_velocity_m_s": [
+          3794.498755200635,
+          3794.306134522282,
+          1775.1694301718196
+        ],
+        "mass_kg": 1407.5412004602927,
+        "osculating_periapsis_m": 4366223.572146602,
+        "plane_angle_rad": 0.0009641862637281252,
+        "radial_m_s": -5235.643665884468,
+        "radius_m": 13810162.571361648,
+        "speed_m_s": 5652.097517869727,
+        "thrust_only_power_w_kg": -4015.5822906081785
+      },
+      "minimum_sampled_height_above_guard_m": 293310.0,
+      "ordinal": 1,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 4.18367562815547e-11,
+        "pass": false,
+        "position_m": 17113031732.963085,
+        "residual_si": [
+          12042877529.270964,
+          8812275175.70752,
+          8376679660.580978,
+          -4614.81514866721,
+          -7141.94715564598,
+          -2552.0210131733756,
+          -4.18367562815547e-11
+        ],
+        "speed_m_s": 8877.879210829946
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "p01",
+        "phase_rad": 0.5235987755982988
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6ab4ea6a72291p+33",
+        "-0x1.6dc0f93a0b9aep+37",
+        "-0x1.50bebb60e97a2p+36",
+        "0x1.b3754b2430e99p+14",
+        "0x1.f241d8b37ab4ep+12",
+        "0x1.79c0ec1285c59p+11",
+        "0x1.5fe2a307415a8p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 9787768.841111258,
+        "angular_momentum_m2_s": [
+          -6273223.587142944,
+          -12256120029.873928,
+          26203781485.641384
+        ],
+        "eccentricity": 3.6250824578987064,
+        "energy_j_kg": 13306004.613389833,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 9781078.841111258,
+        "inclination_rad": 0.43749455961732336,
+        "incoming_vinf_m_s": [
+          2585.510915933999,
+          4043.3095215690105,
+          1891.7691833717877
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 2.9227363678128273,
+        "m2_vinf_speed_miss_m_s": 404.96682969787526,
+        "mars_relative_position_m": [
+          -1471622.2292041779,
+          -11861377.30847168,
+          -5548195.2445373535
+        ],
+        "mars_relative_velocity_m_s": [
+          2775.622354700743,
+          4565.657133982129,
+          2136.1288629136043
+        ],
+        "mass_kg": 1407.541200460264,
+        "osculating_periapsis_m": 4224709.870500807,
+        "plane_angle_rad": 0.0011822545604798366,
+        "radial_m_s": -5319.107497040067,
+        "radius_m": 13177268.841111258,
+        "speed_m_s": 5754.33324026068,
+        "thrust_only_power_w_kg": -4088.216556914299
+      },
+      "minimum_sampled_height_above_guard_m": 315913.2527878978,
+      "ordinal": 2,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 3.9108272176235914e-11,
+        "pass": false,
+        "position_m": 17109388673.058172,
+        "residual_si": [
+          12038849737.495302,
+          8811189236.906616,
+          8376169888.15303,
+          -3055.7284472414467,
+          -7721.468915653623,
+          -2821.472693985159,
+          -3.9108272176235914e-11
+        ],
+        "speed_m_s": 8770.362975475395
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "p02",
+        "phase_rad": 1.0471975511965976
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6ad3a5325571fp+33",
+        "-0x1.6dc074aa7532ap+37",
+        "-0x1.50be3eec22a14p+36",
+        "0x1.9b18f25beeb8ep+14",
+        "0x1.0b3d18ea4023fp+13",
+        "0x1.9b6f603dd7207p+11",
+        "0x1.5fe2a3074159cp+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 8777249.04234286,
+        "angular_momentum_m2_s": [
+          2401510.99628067,
+          -12278492720.0761,
+          26260654724.0205
+        ],
+        "eccentricity": 3.6376529411001033,
+        "energy_j_kg": 13349704.654905368,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 8770559.04234286,
+        "inclination_rad": 0.4373623986911129,
+        "incoming_vinf_m_s": [
+          1208.5320580908915,
+          4550.988466656046,
+          2127.760219277771
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 2.7994085185688773,
+        "m2_vinf_speed_miss_m_s": 396.50261104114725,
+        "mars_relative_position_m": [
+          2556169.5464572906,
+          -10775438.50756836,
+          -5038422.8165893555
+        ],
+        "mars_relative_velocity_m_s": [
+          1216.5356532749793,
+          5145.178893989772,
+          2405.5805437253875
+        ],
+        "mass_kg": 1407.5412004602613,
+        "osculating_periapsis_m": 4231044.594363364,
+        "plane_angle_rad": 0.001033404112773594,
+        "radial_m_s": -5297.406814908931,
+        "radius_m": 12166749.04234286,
+        "speed_m_s": 5808.583527779998,
+        "thrust_only_power_w_kg": -4126.759149842726
+      },
+      "minimum_sampled_height_above_guard_m": 458890.224411407,
+      "ordinal": 3,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 4.547473508864641e-12,
+        "pass": false,
+        "position_m": 17103626425.928673,
+        "residual_si": [
+          12034512742.568737,
+          8807547421.564056,
+          8374464065.453781,
+          -695.7660169374867,
+          -7721.467036301649,
+          -2818.9097277553237,
+          -4.547473508864641e-12
+        ],
+        "speed_m_s": 8249.326978381427
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "p03",
+        "phase_rad": 1.5707963267948966
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6af4bbe3cc0bap+33",
+        "-0x1.6dbeb81bba751p+37",
+        "-0x1.50bc9e7637712p+36",
+        "0x1.763918d49a582p+14",
+        "0x1.0b3d1510edc9dp+13",
+        "0x1.9b1d5c6c15e3dp+11",
+        "0x1.5fe2a30741504p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 7075227.395139385,
+        "angular_momentum_m2_s": [
+          4595665.9724617,
+          -12753811181.94426,
+          27309775660.60804
+        ],
+        "eccentricity": 3.6830810588899072,
+        "energy_j_kg": 12684741.064817974,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 7068537.395139385,
+        "inclination_rad": 0.436905259705759,
+        "incoming_vinf_m_s": [
+          -810.1056156240011,
+          4504.215375983204,
+          2103.628975824131
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 2.4482500619915175,
+        "m2_vinf_speed_miss_m_s": 526.837030702719,
+        "mars_relative_position_m": [
+          6893164.473022461,
+          -7133623.165008545,
+          -3332600.117340088
+        ],
+        "mars_relative_velocity_m_s": [
+          -1143.4267770289807,
+          5145.1770146377985,
+          2403.0175774955524
+        ],
+        "mass_kg": 1407.5412004602267,
+        "osculating_periapsis_m": 4529536.840645109,
+        "plane_angle_rad": 0.0005928634729081454,
+        "radial_m_s": -5025.824128182166,
+        "radius_m": 10464727.395139385,
+        "speed_m_s": 5792.647476252685,
+        "thrust_only_power_w_kg": -4115.437242162894
+      },
+      "minimum_sampled_height_above_guard_m": 903781.4141091565,
+      "ordinal": 4,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 3.865352482534945e-12,
+        "pass": false,
+        "position_m": 17097043664.88506,
+        "residual_si": [
+          12033220033.350513,
+          8799917567.06018,
+          8370900102.1935425,
+          2286.2113136336156,
+          -6089.215975899691,
+          -2054.6922056165668,
+          3.865352482534945e-12
+        ],
+        "speed_m_s": 6821.075679946664
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "p04",
+        "phase_rad": 2.0943951023931953
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6afe98b667fa6p+33",
+        "-0x1.6dbb14bac66d2p+37",
+        "-0x1.50b9385a83473p+36",
+        "0x1.47a1300b41f71p+14",
+        "0x1.b07625c9f217fp+12",
+        "0x1.3b96667b18e01p+11",
+        "0x1.5fe2a307414dfp+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 4814663.731581652,
+        "angular_momentum_m2_s": [
+          462356.06339788437,
+          -14369476718.418713,
+          30803522951.75712
+        ],
+        "eccentricity": 3.8220360337031742,
+        "energy_j_kg": 10802314.789791852,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 4807973.731581652,
+        "inclination_rad": 0.4364805120567109,
+        "incoming_vinf_m_s": [
+          -3103.2536828435923,
+          3135.9630696682725,
+          1462.9360154081041
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 1.9000566403624655,
+        "m2_vinf_speed_miss_m_s": 915.571673985396,
+        "mars_relative_position_m": [
+          8185873.691246033,
+          496231.3388671875,
+          231363.14289855957
+        ],
+        "mars_relative_velocity_m_s": [
+          -4125.404107600083,
+          3512.925954235841,
+          1638.8000553567952
+        ],
+        "mass_kg": 1407.5412004602183,
+        "osculating_periapsis_m": 5594320.391924729,
+        "plane_angle_rad": 0.00014882181432121735,
+        "radial_m_s": -3857.5113935542063,
+        "radius_m": 8204163.731581652,
+        "speed_m_s": 5660.854478997395,
+        "thrust_only_power_w_kg": -4021.8037505022853
+      },
+      "minimum_sampled_height_above_guard_m": 2126283.3116661906,
+      "ordinal": 5,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.0913936421275139e-10,
+        "pass": false,
+        "position_m": 17096653596.526701,
+        "residual_si": [
+          12040697207.419144,
+          8792305279.976288,
+          8367349808.785294,
+          3135.1204473000835,
+          -1933.3414670304737,
+          -115.70938854063536,
+          -1.0913936421275139e-10
+        ],
+        "speed_m_s": 3685.129320636532
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "p05",
+        "phase_rad": 2.6179938779914944
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6ac58cdb5f318p+33",
+        "-0x1.6db7737ecdc15p+37",
+        "-0x1.50b5d5952cbf0p+36",
+        "0x1.3a5d8d1752626p+14",
+        "0x1.59704f99de04ap+11",
+        "0x1.24dbccf933f6bp+9",
+        "0x1.5fe2a307416d0p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 5585534.954704678,
+        "angular_momentum_m2_s": [
+          -2626839.9144921303,
+          -18598404846.349087,
+          39878653159.358826
+        ],
+        "eccentricity": 4.192385478511937,
+        "energy_j_kg": 7851697.084270432,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 5578844.954704678,
+        "inclination_rad": 0.4363875879449695,
+        "incoming_vinf_m_s": [
+          -3958.391696020575,
+          168.50619104603493,
+          78.32632377036676
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 1.1268422807974519,
+        "m2_vinf_speed_miss_m_s": 1600.8988926941024,
+        "mars_relative_position_m": [
+          708699.6226158142,
+          8108518.42276001,
+          3781656.551147461
+        ],
+        "mars_relative_velocity_m_s": [
+          -4974.313241266551,
+          -642.9485546333767,
+          -300.182761719136
+        ],
+        "mass_kg": 1407.5412004603313,
+        "osculating_periapsis_m": 8706696.371181766,
+        "plane_angle_rad": 8.13554752848087e-05,
+        "radial_m_s": -1100.1452667558679,
+        "radius_m": 8975034.954704678,
+        "speed_m_s": 5024.6676264782145,
+        "thrust_only_power_w_kg": -3569.819217252692
+      },
+      "minimum_sampled_height_above_guard_m": 5307249.037654612,
+      "ordinal": 6,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.623448042664677e-10,
+        "pass": false,
+        "position_m": 17105410293.784708,
+        "residual_si": [
+          12053033145.787352,
+          8792394824.684662,
+          8367391860.796631,
+          -668.9730820208242,
+          1078.7521248943638,
+          1288.67459106264,
+          -1.623448042664677e-10
+        ],
+        "speed_m_s": 1808.8430924441755
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "p06",
+        "phase_rad": 3.141592653589793
+      },
+      "coast": {
+        "attempted": true,
+        "end": [
+          "0x1.2d73693c04436p+33",
+          "-0x1.6dc57547d1b6cp+37",
+          "-0x1.50890c4360201p+36",
+          "0x1.722c7a767761cp+14",
+          "0x1.38d1d78b11a2dp+8",
+          "-0x1.15c3d14bd308ap+9",
+          "0x1.5fe2a307417bap+10"
+        ],
+        "error": null,
+        "first_rejected": null,
+        "geometry": {
+          "altitude_above_orbit_reference_m": 308099844.1550378,
+          "angular_momentum_m2_s": [
+            -394511.95751953125,
+            -24179319223.84848,
+            51846027995.31006
+          ],
+          "eccentricity": 4.691041490084484,
+          "energy_j_kg": 5886732.735679066,
+          "epoch": "0x1.db5f3081d7d70p+29",
+          "height_above_guard_m": 308093154.1550378,
+          "inclination_rad": 0.43638173120273244,
+          "incoming_vinf_m_s": [
+            -1400.1228806513732,
+            -2839.0213873828266,
+            -1324.0388787409258
+          ],
+          "local_approach": "incoming-positive-energy",
+          "m2_vinf_angle_rad": 0.23138963319224914,
+          "m2_vinf_speed_miss_m_s": 2132.4013424071686,
+          "mars_relative_position_m": [
+            111790019.50871468,
+            263491743.85882568,
+            122884921.68940735
+          ],
+          "mars_relative_velocity_m_s": [
+            -1415.4111836863667,
+            -2872.3774669926015,
+            -1339.5951973162319
+          ],
+          "mass_kg": 1407.5412004603845,
+          "osculating_periapsis_m": 13426914.316218836,
+          "plane_angle_rad": 4.9897009414930634e-05,
+          "radial_m_s": -3466.226575045033,
+          "radius_m": 311489344.1550378,
+          "speed_m_s": 3471.0886511963345,
+          "thrust_only_power_w_kg": -2466.065398342156
+        },
+        "minimum_sampled_height_above_guard_m": 11214807.994428063,
+        "position_m": 211778793.2640817,
+        "speed_m_s": 2325.9696754695633,
+        "status": "complete"
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6a676f3a30101p+33",
+        "-0x1.6db77e6d136c1p+37",
+        "-0x1.50b5dfd96ced7p+36",
+        "0x1.75cdecdd78dc7p+14",
+        "-0x1.f12af1aa00677p+7",
+        "-0x1.995559452b3c6p+9",
+        "0x1.5fe2a307417bap+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 11221497.994428063,
+        "angular_momentum_m2_s": [
+          -463688.61434936523,
+          -24195563406.51893,
+          51882008773.3823
+        ],
+        "eccentricity": 4.693816429809929,
+        "energy_j_kg": 5885905.190733774,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 11214807.994428063,
+        "inclination_rad": 0.43637324415416473,
+        "incoming_vinf_m_s": [
+          -1400.170225618245,
+          -2838.77330467408,
+          -1323.8957079126396
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.23136660897804384,
+        "m2_vinf_speed_miss_m_s": 2132.6425298522076,
+        "mars_relative_position_m": [
+          -11627238.745592117,
+          8018973.714385986,
+          3739604.5398101807
+        ],
+        "mars_relative_velocity_m_s": [
+          -1170.2197119456432,
+          -3655.042146558214,
+          -1704.5667413224114
+        ],
+        "mass_kg": 1407.5412004603845,
+        "osculating_periapsis_m": 13438897.937004644,
+        "plane_angle_rad": 4.1724826581676046e-05,
+        "radial_m_s": -1511.030831385462,
+        "radius_m": 14610997.994428063,
+        "speed_m_s": 4199.320783527442,
+        "thrust_only_power_w_kg": -2983.4443085246176
+      },
+      "minimum_sampled_height_above_guard_m": 9964693.27482533,
+      "ordinal": 7,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.6257217794191092e-10,
+        "pass": false,
+        "position_m": 17114910896.858166,
+        "residual_si": [
+          12058608178.85329,
+          8799903100.81009,
+          8370892975.820435,
+          -4897.222776499468,
+          105.12241907849068,
+          834.6781834074002,
+          -1.6257217794191092e-10
+        ],
+        "speed_m_s": 4968.956562047443
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "p07",
+        "phase_rad": 3.6651914291880923
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6a3ce67da79f6p+33",
+        "-0x1.6dbb12f6b46cfp+37",
+        "-0x1.50b9369d1d4efp+36",
+        "0x1.b7deec8d61ab8p+14",
+        "0x1.6a85ddc8be898p+9",
+        "-0x1.6cab9df7e1bb9p+8",
+        "0x1.5fe2a307417bbp+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 13822003.268291518,
+        "angular_momentum_m2_s": [
+          825500.9792158604,
+          -20783342708.71222,
+          44564657105.42754
+        ],
+        "eccentricity": 4.278603457764861,
+        "energy_j_kg": 6564365.45601853,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 13815313.268291518,
+        "inclination_rad": 0.4363784245749827,
+        "incoming_vinf_m_s": [
+          2443.4117081672302,
+          -2424.785778503517,
+          -1130.8775640163062
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 1.2503300007171845,
+        "m2_vinf_speed_miss_m_s": 1940.2906614707645,
+        "mars_relative_position_m": [
+          -17202271.811531067,
+          510697.58895874023,
+          238489.51600646973
+        ],
+        "mars_relative_velocity_m_s": [
+          3058.0299825330003,
+          -2681.412440742341,
+          -1250.5703336671716
+        ],
+        "mass_kg": 1407.5412004603847,
+        "osculating_periapsis_m": 10695417.704939745,
+        "plane_angle_rad": 4.907218676658836e-05,
+        "radial_m_s": -3153.280739250094,
+        "radius_m": 17211503.268291518,
+        "speed_m_s": 4255.049495703546,
+        "thrust_only_power_w_kg": -3023.0372612267306
+      },
+      "minimum_sampled_height_above_guard_m": 7988324.660391156,
+      "ordinal": 8,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.0459189070388675e-10,
+        "pass": false,
+        "position_m": 17117790619.277752,
+        "residual_si": [
+          12056743198.608343,
+          8805552033.092316,
+          8373526886.608093,
+          -6442.369150522867,
+          -1795.0995319625504,
+          -51.29405594163211,
+          -1.0459189070388675e-10
+        ],
+        "speed_m_s": 6687.984276404651
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "p08",
+        "phase_rad": 4.1887902047863905
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6a4b2107c6f9dp+33",
+        "-0x1.6dbdc487d6aefp+37",
+        "-0x1.50bbb9a889e93p+36",
+        "0x1.d003827074197p+14",
+        "0x1.482891ab41751p+11",
+        "0x1.04a6a35ad71f7p+9",
+        "0x1.5fe2a307416bcp+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 12962014.040913228,
+        "angular_momentum_m2_s": [
+          2110261.0818870068,
+          -16618493838.839832,
+          35633546764.079346
+        ],
+        "eccentricity": 3.881969216892872,
+        "energy_j_kg": 8346981.479260946,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 12955324.040913228,
+        "inclination_rad": 0.43638528849547503,
+        "incoming_vinf_m_s": [
+          3984.8516775412545,
+          -818.0399024948163,
+          -381.74701628803484
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 1.8436171792602976,
+        "m2_vinf_speed_miss_m_s": 1477.8250899203244,
+        "mars_relative_position_m": [
+          -15337291.566583633,
+          -5138234.693267822,
+          -2395421.2716522217
+        ],
+        "mars_relative_velocity_m_s": [
+          4603.1763565564,
+          -781.1904897013001,
+          -364.59809431813926
+        ],
+        "mass_kg": 1407.5412004603268,
+        "osculating_periapsis_m": 7393694.41619133,
+        "plane_angle_rad": 7.541010846934001e-05,
+        "radial_m_s": -4018.7686376638408,
+        "radius_m": 16351514.040913228,
+        "speed_m_s": 4683.206478593489,
+        "thrust_only_power_w_kg": -3327.2251476986094
+      },
+      "minimum_sampled_height_above_guard_m": 4683057.730815425,
+      "ordinal": 9,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 6.571099220309407e-11,
+        "pass": false,
+        "position_m": 17118004455.223553,
+        "residual_si": [
+          12053926759.302673,
+          8808510731.894348,
+          8374906858.975952,
+          -6823.274630112304,
+          -3309.987260949488,
+          -757.8245956621786,
+          -6.571099220309407e-11
+        ],
+        "speed_m_s": 7621.508411290552
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "p09",
+        "phase_rad": 4.71238898038469
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6a609de36e1a0p+33",
+        "-0x1.6dbf2db32d198p+37",
+        "-0x1.50bd0a90cfcbfp+36",
+        "0x1.d5f721a67eb8cp+14",
+        "0x1.02c27cf8f0244p+12",
+        "0x1.32f5460a4ace3p+10",
+        "0x1.5fe2a30741611p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 11991841.635247823,
+        "angular_momentum_m2_s": [
+          1391620.2171654701,
+          -14535585230.891308,
+          31169264425.07119
+        ],
+        "eccentricity": 3.721552927883588,
+        "energy_j_kg": 9963713.654089041,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 11985151.635247823,
+        "inclination_rad": 0.436361790628697,
+        "incoming_vinf_m_s": [
+          4425.019853999897,
+          533.6570548228544,
+          248.66995741867422
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 2.188274153557975,
+        "m2_vinf_speed_miss_m_s": 1099.6350187782582,
+        "mars_relative_position_m": [
+          -12520852.260913849,
+          -8096933.495300293,
+          -3775393.6395111084
+        ],
+        "mars_relative_velocity_m_s": [
+          4984.081836145837,
+          733.6972392856374,
+          341.9324454024072
+        ],
+        "mass_kg": 1407.5412004602879,
+        "osculating_periapsis_m": 5849209.222809929,
+        "plane_angle_rad": 5.006122003997089e-05,
+        "radial_m_s": -4527.341067492012,
+        "radius_m": 15381341.635247823,
+        "speed_m_s": 5049.386218695604,
+        "thrust_only_power_w_kg": -3587.380758051257
+      },
+      "minimum_sampled_height_above_guard_m": 2388757.6257454203,
+      "ordinal": 10,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 4.774847184307873e-11,
+        "pass": false,
+        "position_m": 17117511315.274817,
+        "residual_si": [
+          12051360815.051474,
+          8810277359.141998,
+          8375733340.370453,
+          -6708.918526296227,
+          -4505.1134830271785,
+          -1316.2499677211156,
+          -4.774847184307873e-11
+        ],
+        "speed_m_s": 8187.6827774993735
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "p10",
+        "phase_rad": 5.235987755982989
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6a74317f8e415p+33",
+        "-0x1.6dc0055a4714bp+37",
+        "-0x1.50bdd457e61bdp+36",
+        "0x1.d42db5000428ap+14",
+        "0x1.4d7481fa611fbp+12",
+        "0x1.be907f56053f4p+10",
+        "0x1.5fe2a307415c2p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 11360661.959802508,
+        "angular_momentum_m2_s": [
+          -4529491.056049347,
+          -13446890021.438684,
+          28831575437.493076
+        ],
+        "eccentricity": 3.657929342786966,
+        "energy_j_kg": 11219029.609297335,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 11353971.959802508,
+        "inclination_rad": 0.43640371530390437,
+        "incoming_vinf_m_s": [
+          4385.29624817977,
+          1622.7666209653912,
+          757.5384664660089
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 2.43239037186902,
+        "m2_vinf_speed_miss_m_s": 826.7668673477701,
+        "mars_relative_position_m": [
+          -9954908.009714127,
+          -9863560.74295044,
+          -4601875.034011841
+        ],
+        "mars_relative_velocity_m_s": [
+          4869.72573232976,
+          1928.823461363328,
+          900.3578174613442
+        ],
+        "mass_kg": 1407.54120046027,
+        "osculating_periapsis_m": 5073290.683281093,
+        "plane_angle_rad": 0.0001592690329420771,
+        "radial_m_s": -4857.307562355583,
+        "radius_m": 14750161.959802508,
+        "speed_m_s": 5314.624431950388,
+        "thrust_only_power_w_kg": -3775.8215746810756
+      },
+      "minimum_sampled_height_above_guard_m": 1109310.5016195644,
+      "ordinal": 11,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 5.184119800105691e-11,
+        "pass": false,
+        "position_m": 17116626728.424675,
+        "residual_si": [
+          12048864489.886438,
+          8811448260.595215,
+          8376285251.555679,
+          -6303.926759197813,
+          -5498.266802928025,
+          -1781.7688132024916,
+          -5.184119800105691e-11
+        ],
+        "speed_m_s": 8552.49264981921
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 0,
+        "id": "p11",
+        "phase_rad": 5.759586531581287
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6a873d2223613p+33",
+        "-0x1.6dc09448f2b4ep+37",
+        "-0x1.50be5b1659128p+36",
+        "0x1.cdd9bd6e38d4ep+14",
+        "0x1.8b86f5f9f29f1p+12",
+        "0x1.1978da0cd965ap+11",
+        "0x1.5fe2a307415d4p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 10891652.838730736,
+        "angular_momentum_m2_s": [
+          -12470733.654640198,
+          -12822780136.40259,
+          27472132262.00106
+        ],
+        "eccentricity": 3.6326844301966195,
+        "energy_j_kg": 12169764.500707451,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 10884962.838730736,
+        "inclination_rad": 0.4367006235974612,
+        "incoming_vinf_m_s": [
+          4061.8416622359737,
+          2536.6760603240286,
+          1185.8523842864986
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 2.6318016056814795,
+        "m2_vinf_speed_miss_m_s": 630.1389071884641,
+        "mars_relative_position_m": [
+          -7458582.844678879,
+          -11034462.196166992,
+          -5153786.219238281
+        ],
+        "mars_relative_velocity_m_s": [
+          4464.733965231346,
+          2921.9767812641744,
+          1365.8766629427203
+        ],
+        "mass_kg": 1407.541200460274,
+        "osculating_periapsis_m": 4632529.995719965,
+        "plane_angle_rad": 0.0005520141676296008,
+        "radial_m_s": -5082.395492321552,
+        "radius_m": 14281152.838730736,
+        "speed_m_s": 5507.941244140945,
+        "thrust_only_power_w_kg": -3913.165200663268
+      },
+      "minimum_sampled_height_above_guard_m": 481489.2432654998,
+      "ordinal": 12,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.6279955161735415e-10,
+        "pass": false,
+        "position_m": 17105109332.69047,
+        "residual_si": [
+          12050398072.583155,
+          8793062583.16748,
+          8369869890.510773,
+          987.5291374182525,
+          452.54471150480856,
+          -287.0526016096884,
+          -1.6279955161735415e-10
+        ],
+        "speed_m_s": 1123.5700731382528
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": 160,
+        "elevation_deg": -15,
+        "id": "p06-a1",
+        "phase_rad": 3.141592653589793
+      },
+      "eligible": false,
+      "end": [
+        "0x1.6a7b89daca333p+33",
+        "-0x1.6db7cff08748ep+37",
+        "-0x1.50b83cd6485a9p+36",
+        "0x1.5bebea97a8d37p+14",
+        "0x1.799fa0363cb0cp+8",
+        "0x1.7a87bb611988fp+9",
+        "0x1.5fe2a307417bcp+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 8293435.313757557,
+        "angular_momentum_m2_s": [
+          2873974398.010692,
+          -4724667777.539722,
+          48015624635.581024
+        ],
+        "eccentricity": 3.6801452334732545,
+        "energy_j_kg": 4924506.455148637,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 8286745.313757557,
+        "inclination_rad": 0.114668080023996,
+        "incoming_vinf_m_s": [
+          -2708.133099664083,
+          -1585.8724570322358,
+          6.047712593887176
+        ],
+        "local_approach": "not-incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.5673295799614461,
+        "m2_vinf_speed_miss_m_s": 2425.33602132175,
+        "mars_relative_position_m": [
+          -8992165.541395187,
+          7351215.231567383,
+          1261574.825668335
+        ],
+        "mars_relative_velocity_m_s": [
+          -2826.72193138472,
+          -3028.834733168659,
+          -128.83954865008297
+        ],
+        "mass_kg": 1407.541200460385,
+        "osculating_periapsis_m": 11654596.08444511,
+        "plane_angle_rad": 0.34324414952039756,
+        "radial_m_s": 255.94550604806943,
+        "radius_m": 11682935.313757557,
+        "speed_m_s": 4144.9724181852625,
+        "thrust_only_power_w_kg": -2672.945621111998
+      },
+      "minimum_sampled_height_above_guard_m": 8286745.313757557,
+      "ordinal": 13,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.6302692529279739e-10,
+        "pass": false,
+        "position_m": 17106240981.91845,
+        "residual_si": [
+          12053063543.001677,
+          8791918044.482758,
+          8369546992.455963,
+          -695.1535930194259,
+          1343.4713993887972,
+          -68.85051352608696,
+          -1.6302692529279739e-10
+        ],
+        "speed_m_s": 1514.230600693407
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": -15,
+        "id": "p06-a2",
+        "phase_rad": 3.141592653589793
+      },
+      "coast": {
+        "attempted": true,
+        "end": [
+          "0x1.2d6aa7bfd4cb6p+33",
+          "-0x1.6dbe50527b94bp+37",
+          "-0x1.50e85e1335a8fp+36",
+          "0x1.726542247983cp+14",
+          "0x1.3e16efd9cf219p+7",
+          "0x1.113855f90c7f0p+9",
+          "0x1.5fe2a307417bdp+10"
+        ],
+        "error": null,
+        "first_rejected": null,
+        "geometry": {
+          "altitude_above_orbit_reference_m": 297136441.26645064,
+          "angular_momentum_m2_s": [
+            3232518948.8100433,
+            -5845610898.263626,
+            55382378049.78223
+          ],
+          "eccentricity": 4.413499208844564,
+          "energy_j_kg": 5446223.929517482,
+          "epoch": "0x1.db5f3081d7d70p+29",
+          "height_above_guard_m": 297129751.26645064,
+          "inclination_rad": 0.12003338413313243,
+          "incoming_vinf_m_s": [
+            -1384.308357570822,
+            -2986.8320790104117,
+            -234.4618561490957
+          ],
+          "local_approach": "incoming-positive-energy",
+          "m2_vinf_angle_rad": 0.11520244561069105,
+          "m2_vinf_speed_miss_m_s": 2263.2788593184173,
+          "mars_relative_position_m": [
+            110642379.13786507,
+            278474570.62545776,
+            22935100.3434906
+          ],
+          "mars_relative_velocity_m_s": [
+            -1401.216183959761,
+            -3026.1523635048916,
+            -237.62524892036402
+          ],
+          "mass_kg": 1407.5412004603852,
+          "osculating_periapsis_m": 13421650.381545497,
+          "plane_angle_rad": 0.3360245504330493,
+          "radial_m_s": -3338.115595128341,
+          "radius_m": 300525941.26645064,
+          "speed_m_s": 3343.272450797491,
+          "thrust_only_power_w_kg": -2294.3223285327435
+        },
+        "minimum_sampled_height_above_guard_m": 11115490.298610605,
+        "position_m": 205847238.97360006,
+        "speed_m_s": 2275.6986115889054,
+        "status": "complete"
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6a6733db94a11p+33",
+        "-0x1.6db74439b1ce9p+37",
+        "-0x1.50b7ee01277a1p+36",
+        "0x1.7636a5b558eabp+14",
+        "-0x1.00a6cd9a47520p+9",
+        "0x1.0d6ddd5b628b9p+9",
+        "0x1.5fe2a307417bdp+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 11122180.298610605,
+        "angular_momentum_m2_s": [
+          3262375325.2054667,
+          -5858384152.079275,
+          55414627218.194405
+        ],
+        "eccentricity": 4.415890506140095,
+        "energy_j_kg": 5445592.890506439,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 11115490.298610605,
+        "inclination_rad": 0.12042052089803058,
+        "incoming_vinf_m_s": [
+          -1384.3635453218767,
+          -2986.6125020200507,
+          -234.2415807969589
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.11523193787888719,
+        "m2_vinf_speed_miss_m_s": 2263.470067311925,
+        "mars_relative_position_m": [
+          -11657635.959917068,
+          8495753.916290283,
+          1584472.8804779053
+        ],
+        "mars_relative_velocity_m_s": [
+          -1144.0392009470415,
+          -3919.7614210526476,
+          -347.0416367336844
+        ],
+        "mass_kg": 1407.5412004603852,
+        "osculating_periapsis_m": 13432609.201973937,
+        "plane_angle_rad": 0.33594331078335804,
+        "radial_m_s": -1413.6484235448515,
+        "radius_m": 14511680.298610605,
+        "speed_m_s": 4098.023083012467,
+        "thrust_only_power_w_kg": -2812.270313164378
+      },
+      "minimum_sampled_height_above_guard_m": 9962497.706960494,
+      "ordinal": 14,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.6257217794191092e-10,
+        "pass": false,
+        "position_m": 17108531645.376848,
+        "residual_si": [
+          12055942411.106865,
+          8792328440.745575,
+          8369651619.451813,
+          -2556.7207456678043,
+          1113.652155197493,
+          -107.46592982907043,
+          -1.6257217794191092e-10
+        ],
+        "speed_m_s": 2790.804726271292
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -160,
+        "elevation_deg": -15,
+        "id": "p06-a3",
+        "phase_rad": 3.141592653589793
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6a513d11872a4p+33",
+        "-0x1.6db7765293e8dp+37",
+        "-0x1.50b8078c57691p+36",
+        "0x1.934cea7902dd3p+14",
+        "-0x1.1b7be137cd8cep+8",
+        "0x1.20bca35181ea3p+9",
+        "0x1.5fe2a307417bbp+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 13309988.09579656,
+        "angular_momentum_m2_s": [
+          2966809443.053547,
+          -3421608220.6449957,
+          47837389338.07979
+        ],
+        "eccentricity": 3.528485490039432,
+        "energy_j_kg": 4548171.165469404,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 13303298.09579656,
+        "inclination_rad": 0.09438787034646265,
+        "incoming_vinf_m_s": [
+          266.6652491902036,
+          -2995.325020598886,
+          -230.78127477638944
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.588298433917211,
+        "m2_vinf_speed_miss_m_s": 2547.6354140869207,
+        "mars_relative_position_m": [
+          -14536504.065105438,
+          8085357.6534729,
+          1479845.884628296
+        ],
+        "mars_relative_velocity_m_s": [
+          717.5279517013369,
+          -3689.9421768613433,
+          -308.42622043070094
+        ],
+        "mass_kg": 1407.5412004603847,
+        "osculating_periapsis_m": 11904886.917434057,
+        "plane_angle_rad": 0.3698898644951805,
+        "radial_m_s": -2438.474356022769,
+        "radius_m": 16699488.09579656,
+        "speed_m_s": 3771.690120291182,
+        "thrust_only_power_w_kg": -2432.229113755493
+      },
+      "minimum_sampled_height_above_guard_m": 9993310.0,
+      "ordinal": 15,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.623448042664677e-10,
+        "pass": false,
+        "position_m": 17104287460.686008,
+        "residual_si": [
+          12050251553.340343,
+          8793522601.175507,
+          8367917739.892929,
+          1087.47412410365,
+          208.7344234459605,
+          883.0011609175474,
+          -1.623448042664677e-10
+        ],
+        "speed_m_s": 1416.2842512391553
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": 160,
+        "elevation_deg": 0,
+        "id": "p06-a4",
+        "phase_rad": 3.141592653589793
+      },
+      "eligible": false,
+      "end": [
+        "0x1.6a7ca8066947ap+33",
+        "-0x1.6db8081817595p+37",
+        "-0x1.50b6603cde77ep+36",
+        "0x1.5a5c22ed11dfbp+14",
+        "0x1.36b787a002e42p+9",
+        "-0x1.9cfe4c9f55288p+8",
+        "0x1.5fe2a307417bap+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 8275065.522970475,
+        "angular_momentum_m2_s": [
+          -626059.6092681885,
+          -20895054749.557823,
+          44803580114.38635
+        ],
+        "eccentricity": 3.900084559088258,
+        "energy_j_kg": 5332767.220533159,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 8268375.522970475,
+        "inclination_rad": 0.43638368582355386,
+        "incoming_vinf_m_s": [
+          -2805.4321195885677,
+          -1515.160073312754,
+          -706.664712353742
+        ],
+        "local_approach": "not-incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.569621666087415,
+        "m2_vinf_speed_miss_m_s": 2297.8367430374897,
+        "mars_relative_position_m": [
+          -8845646.298583984,
+          6891197.22354126,
+          3213725.443511963
+        ],
+        "mars_relative_velocity_m_s": [
+          -2926.6669180701174,
+          -2785.0244451098106,
+          -1298.8933111773188
+        ],
+        "mass_kg": 1407.5412004603845,
+        "osculating_periapsis_m": 11645540.322467463,
+        "plane_angle_rad": 5.2910534043632565e-05,
+        "radial_m_s": 216.19503785852243,
+        "radius_m": 11664565.522970475,
+        "speed_m_s": 4243.685219594689,
+        "thrust_only_power_w_kg": -2833.138869744647
+      },
+      "minimum_sampled_height_above_guard_m": 8268375.522970475,
+      "ordinal": 16,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.6348167264368385e-10,
+        "pass": false,
+        "position_m": 17107828122.007906,
+        "residual_si": [
+          12056037877.994276,
+          8792799721.787903,
+          8367580701.078323,
+          -2612.3218494547255,
+          856.8274108208627,
+          1185.1568435402296,
+          -1.6348167264368385e-10
+        ],
+        "speed_m_s": 2993.8228739961855
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -160,
+        "elevation_deg": 0,
+        "id": "p06-a6",
+        "phase_rad": 3.141592653589793
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6a50829c15939p+33",
+        "-0x1.6db7afda1c3f8p+37",
+        "-0x1.50b60df3f16f4p+36",
+        "0x1.942b5200c3268p+14",
+        "-0x1.aa8bec5405d2ap+4",
+        "-0x1.659313b829112p+9",
+        "0x1.5fe2a307417bfp+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 13482863.895210411,
+        "angular_momentum_m2_s": [
+          -319023.80241394043,
+          -20681303353.69749,
+          44346610689.90475
+        ],
+        "eccentricity": 3.7261899616522283,
+        "energy_j_kg": 4935316.506350748,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 13476173.895210411,
+        "inclination_rad": 0.4363719344095379,
+        "incoming_vinf_m_s": [
+          338.79237343421,
+          -2830.743042122728,
+          -1320.131269941774
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.6429911198490905,
+        "m2_vinf_speed_miss_m_s": 2421.8933682640763,
+        "mars_relative_position_m": [
+          -14631970.952516556,
+          7614076.6111450195,
+          3550764.258117676
+        ],
+        "mars_relative_velocity_m_s": [
+          773.129055488258,
+          -3433.117432484713,
+          -1601.048993800001
+        ],
+        "mass_kg": 1407.5412004603857,
+        "osculating_periapsis_m": 11828855.157773484,
+        "plane_angle_rad": 4.015419753152306e-05,
+        "radial_m_s": -2556.6878973830476,
+        "radius_m": 16872363.89521041,
+        "speed_m_s": 3866.1843880263377,
+        "thrust_only_power_w_kg": -2581.1144560725643
+      },
+      "minimum_sampled_height_above_guard_m": 9993310.0,
+      "ordinal": 17,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.6302692529279739e-10,
+        "pass": false,
+        "position_m": 17104221357.44556,
+        "residual_si": [
+          12050398034.166885,
+          8794722422.332184,
+          8366310595.284592,
+          987.5799353887669,
+          -530.9430271614218,
+          1821.7940542150563,
+          -1.6302692529279739e-10
+        ],
+        "speed_m_s": 2139.1933533103424
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": 160,
+        "elevation_deg": 15,
+        "id": "p06-a7",
+        "phase_rad": 3.141592653589793
+      },
+      "eligible": false,
+      "end": [
+        "0x1.6a7b89edff7b8p+33",
+        "-0x1.6db89a8e809a3p+37",
+        "-0x1.50b4d7de54bc2p+36",
+        "0x1.5bebb69346bb3p+14",
+        "0x1.54471f29cc494p+10",
+        "-0x1.51f251eb5ccb5p+10",
+        "0x1.5fe2a307417bdp+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 8293431.987549841,
+        "angular_momentum_m2_s": [
+          -2875161637.8629417,
+          -33749062811.11123,
+          34480246847.876236
+        ],
+        "eccentricity": 3.6802885011633397,
+        "energy_j_kg": 4924771.20820858,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 8286741.987549841,
+        "inclination_rad": 0.7764895375536335,
+        "incoming_vinf_m_s": [
+          -2708.189728186437,
+          -1014.6223227847726,
+          -1218.9308243987728
+        ],
+        "local_approach": "not-incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.7215717520229686,
+        "m2_vinf_speed_miss_m_s": 2425.2516608892056,
+        "mars_relative_position_m": [
+          -8992127.125125885,
+          5691376.066864014,
+          4820870.051849365
+        ],
+        "mars_relative_velocity_m_s": [
+          -2826.7727293552343,
+          -2045.3469945024285,
+          -2237.6862044748277
+        ],
+        "mass_kg": 1407.5412004603852,
+        "osculating_periapsis_m": 11654592.504839392,
+        "plane_angle_rad": 0.3433467107941073,
+        "radial_m_s": 255.95170782945945,
+        "radius_m": 11682931.987549841,
+        "speed_m_s": 4145.036542787472,
+        "thrust_only_power_w_kg": -2672.986972792393
+      },
+      "minimum_sampled_height_above_guard_m": 8286741.987549841,
+      "ordinal": 18,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.6348167264368385e-10,
+        "pass": false,
+        "position_m": 17105266674.039366,
+        "residual_si": [
+          12053063512.392899,
+          8793739362.113617,
+          8365641397.253311,
+          -695.119633518043,
+          208.91438568201318,
+          2364.0026322972344,
+          -1.6348167264368385e-10
+        ],
+        "speed_m_s": 2472.9223544129736
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 15,
+        "id": "p06-a8",
+        "phase_rad": 3.141592653589793
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6a6733eae28d8p+33",
+        "-0x1.6db8228ddeda9p+37",
+        "-0x1.50b4347d743c0p+36",
+        "0x1.763682ef115b6p+14",
+        "0x1.36a07e9f5bb5ep+9",
+        "-0x1.d97fab433f32cp+10",
+        "0x1.5fe2a307417bfp+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 11122174.948419442,
+        "angular_momentum_m2_s": [
+          -3263268784.616337,
+          -38687955835.683556,
+          40104857218.37584
+        ],
+        "eccentricity": 4.4159871509903175,
+        "energy_j_kg": 5445736.202585292,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 11115484.948419442,
+        "inclination_rad": 0.7691888099952015,
+        "incoming_vinf_m_s": [
+          -1384.3924866088682,
+          -2099.0327454749086,
+          -2137.519913735443
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.5421530913999731,
+        "m2_vinf_speed_miss_m_s": 2263.426642059123,
+        "mars_relative_position_m": [
+          -11657605.351139069,
+          6674436.285430908,
+          5490068.083129883
+        ],
+        "mars_relative_velocity_m_s": [
+          -1144.0731604484245,
+          -2785.2044073458637,
+          -2779.894782557006
+        ],
+        "mass_kg": 1407.5412004603857,
+        "osculating_periapsis_m": 13432635.7394022,
+        "plane_angle_rad": 0.3360253327790545,
+        "radial_m_s": -1413.6429912112267,
+        "radius_m": 14511674.948419442,
+        "speed_m_s": 4098.058319405049,
+        "thrust_only_power_w_kg": -2812.294494155746
+      },
+      "minimum_sampled_height_above_guard_m": 9962497.636498008,
+      "ordinal": 19,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.6416379367001355e-10,
+        "pass": false,
+        "position_m": 17107593019.582127,
+        "residual_si": [
+          12055942384.209475,
+          8794083271.365356,
+          8365888570.174042,
+          -2556.693655914456,
+          31.649531570427143,
+          2212.733867918793,
+          -1.6416379367001355e-10
+        ],
+        "speed_m_s": 3381.401383047673
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -160,
+        "elevation_deg": 15,
+        "id": "p06-a9",
+        "phase_rad": 3.141592653589793
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6a513d1efa07fp+33",
+        "-0x1.6db84c8908de2p+37",
+        "-0x1.50b470d5c2f75p+36",
+        "0x1.934ccebb984a7p+14",
+        "0x1.8f42655cad727p+9",
+        "-0x1.b3ae77d3bd43bp+10",
+        "0x1.5fe2a307417c2p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 13309981.748117492,
+        "angular_momentum_m2_s": [
+          -2967434402.062235,
+          -34449180297.59006,
+          33368095167.112488
+        ],
+        "eccentricity": 3.528557619534626,
+        "energy_j_kg": 4548262.480695073,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 13303291.748117492,
+        "inclination_rad": 0.8031850620005191,
+        "incoming_vinf_m_s": [
+          266.6443662432359,
+          -2102.0039471239015,
+          -2146.393521611642
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.8213014734519218,
+        "m2_vinf_speed_miss_m_s": 2547.605137450976,
+        "mars_relative_position_m": [
+          -14536477.167715073,
+          6330527.033691406,
+          5242895.162399292
+        ],
+        "mars_relative_velocity_m_s": [
+          717.5008619479886,
+          -2607.9395532342774,
+          -2628.626018178564
+        ],
+        "mass_kg": 1407.5412004603863,
+        "osculating_periapsis_m": 11904987.504664961,
+        "plane_angle_rad": 0.36996823092410996,
+        "radial_m_s": -2438.4695279876723,
+        "radius_m": 16699481.748117492,
+        "speed_m_s": 3771.714589369827,
+        "thrust_only_power_w_kg": -2432.2448929959814
+      },
+      "minimum_sampled_height_above_guard_m": 9993310.0,
+      "ordinal": 20,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 5.934452929068357e-11,
+        "pass": false,
+        "position_m": 17098904597.735325,
+        "residual_si": [
+          12040494587.370512,
+          8794387922.358582,
+          8370051947.570526,
+          3138.430276202893,
+          -3598.1246902313196,
+          -1739.890345955136,
+          -5.934452929068357e-11
+        ],
+        "speed_m_s": 5081.6792796266745
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": 160,
+        "elevation_deg": -15,
+        "id": "p05-a1",
+        "phase_rad": 2.6179938779914944
+      },
+      "eligible": false,
+      "end": [
+        "0x1.6ac71899656b1p+33",
+        "-0x1.6db871b960d04p+37",
+        "-0x1.50b86948d94f5p+36",
+        "0x1.3a504fd388aebp+14",
+        "0x1.14c4afe1fc13fp+12",
+        "0x1.143cbda58125ap+11",
+        "0x1.5fe2a307415f5p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 2799768.470925661,
+        "angular_momentum_m2_s": [
+          6875160326.514956,
+          -6580018136.709137,
+          30925757631.23408
+        ],
+        "eccentricity": 2.973091950695732,
+        "energy_j_kg": 6867144.429195798,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 2793078.470925661,
+        "inclination_rad": 0.29852607267734155,
+        "incoming_vinf_m_s": [
+          -2947.612272610827,
+          1972.396620129144,
+          1074.9522415664594
+        ],
+        "local_approach": "not-incoming-positive-energy",
+        "m2_vinf_angle_rad": 1.7069250873379394,
+        "m2_vinf_speed_miss_m_s": 1857.6695780734362,
+        "mars_relative_position_m": [
+          911319.6712474823,
+          6025876.040466309,
+          1079517.765914917
+        ],
+        "mars_relative_velocity_m_s": [
+          -4977.62307016936,
+          1021.8346685674692,
+          1323.9981956953645
+        ],
+        "mass_kg": 1407.5412004602815,
+        "osculating_periapsis_m": 6152799.351661249,
+        "plane_angle_rad": 0.3105508030089559,
+        "radial_m_s": 492.87291630025663,
+        "radius_m": 6189268.470925661,
+        "speed_m_s": 5251.080721220463,
+        "thrust_only_power_w_kg": -3386.235613610677
+      },
+      "minimum_sampled_height_above_guard_m": 2793078.470925661,
+      "ordinal": 21,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.07775122160092e-10,
+        "pass": false,
+        "position_m": 17097471552.606886,
+        "residual_si": [
+          12040994480.790329,
+          8791751665.278809,
+          8369174873.417679,
+          2941.501651634211,
+          -1635.643594718294,
+          -1185.9422081885077,
+          -1.07775122160092e-10
+        ],
+        "speed_m_s": 3568.5040082186833
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": -15,
+        "id": "p05-a2",
+        "phase_rad": 2.6179938779914944
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6ac3483eafae8p+33",
+        "-0x1.6db72fea582cep+37",
+        "-0x1.50b79327b6dd4p+36",
+        "0x1.3d6406bce491bp+14",
+        "0x1.3439faa18d519p+11",
+        "0x1.9dfccd00fb59fp+10",
+        "0x1.5fe2a307416cap+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 5500386.033559578,
+        "angular_momentum_m2_s": [
+          8510737308.400887,
+          -9670686927.081127,
+          41024005061.62177
+        ],
+        "eccentricity": 3.976801178115181,
+        "energy_j_kg": 7348764.246230854,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 5493696.033559578,
+        "inclination_rad": 0.3042687665580349,
+        "incoming_vinf_m_s": [
+          -3752.320906003242,
+          29.245971171649707,
+          785.3413168826337
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 1.1380392613176307,
+        "m2_vinf_speed_miss_m_s": 1729.9141468498237,
+        "mars_relative_position_m": [
+          411426.2514305115,
+          8662133.120239258,
+          1956591.918762207
+        ],
+        "mars_relative_velocity_m_s": [
+          -4780.694445600679,
+          -940.6464269455564,
+          770.0500579287364
+        ],
+        "mass_kg": 1407.54120046033,
+        "osculating_periapsis_m": 8674353.62690348,
+        "plane_angle_rad": 0.2847697022135761,
+        "radial_m_s": -968.3177052423291,
+        "radius_m": 8889886.033559578,
+        "speed_m_s": 4932.832064285047,
+        "thrust_only_power_w_kg": -3385.1583783703486
+      },
+      "minimum_sampled_height_above_guard_m": 5275702.479511874,
+      "ordinal": 22,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.6211743059102446e-10,
+        "pass": false,
+        "position_m": 17097176755.695864,
+        "residual_si": [
+          12042660087.671623,
+          8789680037.702515,
+          8368352039.86554,
+          1941.5565838093607,
+          -165.90646968332692,
+          -642.7415138213694,
+          -1.6211743059102446e-10
+        ],
+        "speed_m_s": 2051.897555533815
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -160,
+        "elevation_deg": -15,
+        "id": "p05-a3",
+        "phase_rad": 2.6179938779914944
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6ab6931b3ee04p+33",
+        "-0x1.6db63307fb90ap+37",
+        "-0x1.50b6ca449e07bp+36",
+        "0x1.4d03ce7cc0b2ap+14",
+        "0x1.f20990693e26cp+9",
+        "0x1.162ff4d3cb838p+10",
+        "0x1.5fe2a307417b9p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 7768985.277628964,
+        "angular_momentum_m2_s": [
+          9134428221.647722,
+          -10223801042.00922,
+          43604715436.048676
+        ],
+        "eccentricity": 3.900562079718377,
+        "energy_j_kg": 6239548.64663459,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 7762295.277628964,
+        "inclination_rad": 0.30462886821761687,
+        "incoming_vinf_m_s": [
+          -3211.314210143742,
+          -1432.8838203284988,
+          336.75257154007744
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.7028197331080115,
+        "m2_vinf_speed_miss_m_s": 2031.0731462530525,
+        "mars_relative_position_m": [
+          -1254180.629863739,
+          10733760.696533203,
+          2779425.4709014893
+        ],
+        "mars_relative_velocity_m_s": [
+          -3780.749377775828,
+          -2410.3835519805234,
+          226.849363561598
+        ],
+        "mass_kg": 1407.5412004603843,
+        "osculating_periapsis_m": 9954755.533007462,
+        "plane_angle_rad": 0.2869660617900223,
+        "radial_m_s": -1837.1872336294332,
+        "radius_m": 11158485.277628964,
+        "speed_m_s": 4489.4849770278615,
+        "thrust_only_power_w_kg": -2895.1095446971863
+      },
+      "minimum_sampled_height_above_guard_m": 6716016.699330624,
+      "ordinal": 23,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 5.070432962384075e-11,
+        "pass": false,
+        "position_m": 17098246642.298306,
+        "residual_si": [
+          12040190514.108883,
+          8794931236.928284,
+          8368574261.039383,
+          3314.7466894516183,
+          -3861.730221936339,
+          -1014.8841923806501,
+          -5.070432962384075e-11
+        ],
+        "speed_m_s": 5189.4600727042
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": 160,
+        "elevation_deg": 0,
+        "id": "p05-a4",
+        "phase_rad": 2.6179938779914944
+      },
+      "eligible": false,
+      "end": [
+        "0x1.6ac96a7e06e82p+33",
+        "-0x1.6db8b40bf55f0p+37",
+        "-0x1.50b7008570cfcp+36",
+        "0x1.378f0bd1b3018p+14",
+        "0x1.253e6023ff6ffp+12",
+        "0x1.733916790c006p+10",
+        "0x1.5fe2a307415cfp+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 2780990.586564934,
+        "angular_momentum_m2_s": [
+          -3122512.3217668533,
+          -13907686888.617191,
+          29819104969.484783
+        ],
+        "eccentricity": 3.1099333763984616,
+        "energy_j_kg": 7346282.042482214,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 2774300.586564934,
+        "inclination_rad": 0.4364097205626975,
+        "incoming_vinf_m_s": [
+          -3123.112955167811,
+          2014.1632501559143,
+          939.082507529972
+        ],
+        "local_approach": "not-incoming-positive-energy",
+        "m2_vinf_angle_rad": 1.6842435852557602,
+        "m2_vinf_speed_miss_m_s": 1730.5616650046704,
+        "mars_relative_position_m": [
+          1215392.932876587,
+          5482561.47076416,
+          2557204.2970581055
+        ],
+        "mars_relative_velocity_m_s": [
+          -5153.939483418086,
+          1285.4402002724887,
+          598.9920421208788
+        ],
+        "mass_kg": 1407.5412004602729,
+        "osculating_periapsis_m": 6150391.386284653,
+        "plane_angle_rad": 0.00012246055052900868,
+        "radial_m_s": 375.2032811493733,
+        "radius_m": 6170490.586564934,
+        "speed_m_s": 5345.4878330921865,
+        "thrust_only_power_w_kg": -3568.7164749529175
+      },
+      "minimum_sampled_height_above_guard_m": 2774300.586564934,
+      "ordinal": 24,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.6211743059102446e-10,
+        "pass": false,
+        "position_m": 17096317938.088366,
+        "residual_si": [
+          12042438113.187363,
+          8790201548.742401,
+          8366368869.631622,
+          2091.781952673682,
+          -455.4447098037998,
+          573.4076530255705,
+          -1.6211743059102446e-10
+        ],
+        "speed_m_s": 2216.2531348579932
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -160,
+        "elevation_deg": 0,
+        "id": "p05-a6",
+        "phase_rad": 2.6179938779914944
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6ab844a67cdc8p+33",
+        "-0x1.6db672b133e25p+37",
+        "-0x1.50b4e6187a499p+36",
+        "0x1.4aaae7b5a83b7p+14",
+        "0x1.41673abb4fc84p+10",
+        "-0x1.9d9971f4ecccap+6",
+        "0x1.5fe2a307417b9p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 7925879.376064241,
+        "angular_momentum_m2_s": [
+          -2247803.5718021393,
+          -19742804780.8944,
+          42333245071.43846
+        ],
+        "eccentricity": 4.109871484183878,
+        "energy_j_kg": 6679660.314733956,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 7919189.376064241,
+        "inclination_rad": 0.4363805971131301,
+        "incoming_vinf_m_s": [
+          -3371.806869641078,
+          -1278.4838831192615,
+          -596.4210123004038
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.7011002792808063,
+        "m2_vinf_speed_miss_m_s": 1908.6092846473143,
+        "mars_relative_position_m": [
+          -1032206.1456031799,
+          10212249.656646729,
+          4762595.704818726
+        ],
+        "mars_relative_velocity_m_s": [
+          -3930.9747466401495,
+          -2120.8453118600505,
+          -989.2998032853419
+        ],
+        "mass_kg": 1407.5412004603843,
+        "osculating_periapsis_m": 9969874.094460983,
+        "plane_angle_rad": 6.816768237407585e-05,
+        "radial_m_s": -1971.887973747851,
+        "radius_m": 11315379.376064241,
+        "speed_m_s": 4574.850969850467,
+        "thrust_only_power_w_kg": -3054.2293867899716
+      },
+      "minimum_sampled_height_above_guard_m": 6750250.972078795,
+      "ordinal": 25,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 3.888089850079268e-11,
+        "pass": false,
+        "position_m": 17098195138.945,
+        "residual_si": [
+          12040494656.271217,
+          8795714237.61908,
+          8367208404.951538,
+          3138.2319601670897,
+          -4247.976771372119,
+          -347.1233558346752,
+          -3.888089850079268e-11
+        ],
+        "speed_m_s": 5292.853777509558
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": 160,
+        "elevation_deg": 15,
+        "id": "p05-a7",
+        "phase_rad": 2.6179938779914944
+      },
+      "eligible": false,
+      "end": [
+        "0x1.6ac71876f220cp+33",
+        "-0x1.6db913a0bae5cp+37",
+        "-0x1.50b5b30f6f67fp+36",
+        "0x1.3a511ae6e48eep+14",
+        "0x1.3d625201d1a85p+12",
+        "0x1.9890c9da8eb89p+9",
+        "0x1.5fe2a3074159bp+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 2799736.8087692736,
+        "angular_momentum_m2_s": [
+          -6881311192.913572,
+          -19464072254.86756,
+          24915035998.545986
+        ],
+        "eccentricity": 2.973095097052637,
+        "energy_j_kg": 6867196.119076931,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 2793046.8087692736,
+        "inclination_rad": 0.6919401048782657,
+        "incoming_vinf_m_s": [
+          -2947.489860574115,
+          2091.531983782236,
+          819.8717709389664
+        ],
+        "local_approach": "not-incoming-positive-energy",
+        "m2_vinf_angle_rad": 1.7234766781166682,
+        "m2_vinf_speed_miss_m_s": 1857.6556304045866,
+        "mars_relative_position_m": [
+          911250.7705421448,
+          4699560.779968262,
+          3923060.384902954
+        ],
+        "mars_relative_velocity_m_s": [
+          -4977.424754133557,
+          1671.686749708269,
+          -68.76879442509619
+        ],
+        "mass_kg": 1407.541200460261,
+        "osculating_periapsis_m": 6152762.850477243,
+        "plane_angle_rad": 0.31079829610159143,
+        "radial_m_s": 492.9084641506642,
+        "radius_m": 6189236.808769274,
+        "speed_m_s": 5251.097306211186,
+        "thrust_only_power_w_kg": -3386.246308682697
+      },
+      "minimum_sampled_height_above_guard_m": 2793046.8087692736,
+      "ordinal": 26,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.2028067430946976e-10,
+        "pass": false,
+        "position_m": 17096617556.82671,
+        "residual_si": [
+          12040994541.485767,
+          8793347698.074799,
+          8365752721.487045,
+          2941.4109764354616,
+          -2562.02072024157,
+          800.1425433650679,
+          -1.2028067430946976e-10
+        ],
+        "speed_m_s": 3981.9689593145836
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -180,
+        "elevation_deg": 15,
+        "id": "p05-a8",
+        "phase_rad": 2.6179938779914944
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6ac3482056aa6p+33",
+        "-0x1.6db7f2be5e8b1p+37",
+        "-0x1.50b44fab37f96p+36",
+        "0x1.3d646396da267p+14",
+        "0x1.a8060c0b18f03p+11",
+        "-0x1.4a227e43317cdp+8",
+        "0x1.5fe2a30741701p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 5500375.185311938,
+        "angular_momentum_m2_s": [
+          -8515872225.66057,
+          -25213408338.59882,
+          33774355953.031143
+        ],
+        "eccentricity": 3.9768551858965138,
+        "energy_j_kg": 7348900.479389048,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 5493685.185311938,
+        "inclination_rad": 0.6673537374499621,
+        "incoming_vinf_m_s": [
+          -3752.2651380620327,
+          620.7228369720482,
+          -482.71156203658
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 1.2229219573417716,
+        "m2_vinf_speed_miss_m_s": 1729.8786116586234,
+        "mars_relative_position_m": [
+          411365.55599212646,
+          7066100.324249268,
+          5378743.849395752
+        ],
+        "mars_relative_velocity_m_s": [
+          -4780.603770401929,
+          -14.269301422280478,
+          -1216.0346936248393
+        ],
+        "mass_kg": 1407.5412004603425,
+        "osculating_periapsis_m": 8674350.197572516,
+        "plane_angle_rad": 0.284934496744226,
+        "radial_m_s": -968.3086649636276,
+        "radius_m": 8889875.185311938,
+        "speed_m_s": 4932.860873635448,
+        "thrust_only_power_w_kg": -3385.1781488008983
+      },
+      "minimum_sampled_height_above_guard_m": 5275697.2450288795,
+      "ordinal": 27,
+      "rejected": null,
+      "status": "complete"
+    },
+    {
+      "approach_difference": {
+        "mass_kg": 1.61662683240138e-10,
+        "pass": false,
+        "position_m": 17096264014.430199,
+        "residual_si": [
+          12042660138.59006,
+          8791385684.581543,
+          8364694721.41391,
+          1941.5019116960539,
+          -1201.1026391673818,
+          1576.8326136441437,
+          -1.61662683240138e-10
+        ],
+        "speed_m_s": 2774.613182839385
+      },
+      "attempted": true,
+      "case": {
+        "azimuth_deg": -160,
+        "elevation_deg": 15,
+        "id": "p05-a9",
+        "phase_rad": 2.6179938779914944
+      },
+      "eligible": true,
+      "end": [
+        "0x1.6ab69301c950fp+33",
+        "-0x1.6db7033d7298ep+37",
+        "-0x1.50b34d5e36cddp+36",
+        "0x1.4d040678b81d4p+14",
+        "0x1.fbd1563f12b2ap+10",
+        "-0x1.14b4c9ad5483dp+10",
+        "0x1.5fe2a307417b7p+10"
+      ],
+      "error": null,
+      "geometry": {
+        "altitude_above_orbit_reference_m": 7768976.966092393,
+        "angular_momentum_m2_s": [
+          -9138816948.859457,
+          -26834701935.58539,
+          35857345511.91025
+        ],
+        "eccentricity": 3.90062965494793,
+        "energy_j_kg": 6239680.497769195,
+        "epoch": "0x1.db69bc81d7d70p+29",
+        "height_above_guard_m": 7762286.966092393,
+        "inclination_rad": 0.6689719251939628,
+        "incoming_vinf_m_s": [
+          -3211.2795907029504,
+          -662.7739331801629,
+          -1314.4485913758572
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.86038219794863,
+        "m2_vinf_speed_miss_m_s": 2031.035822097418,
+        "mars_relative_position_m": [
+          -1254231.5482997894,
+          9028113.817504883,
+          6436743.922531128
+        ],
+        "mars_relative_velocity_m_s": [
+          -3780.6947056625213,
+          -1375.1873824964687,
+          -1992.7247639039151
+        ],
+        "mass_kg": 1407.5412004603838,
+        "osculating_periapsis_m": 9954777.092260676,
+        "plane_angle_rad": 0.28710371623606873,
+        "radial_m_s": -1837.1808904452666,
+        "radius_m": 11158476.966092393,
+        "speed_m_s": 4489.514982609817,
+        "thrust_only_power_w_kg": -2895.128894232191
+      },
+      "minimum_sampled_height_above_guard_m": 6716015.51586788,
+      "ordinal": 28,
+      "rejected": null,
+      "status": "complete"
+    }
+  ],
+  "shortlist": [
+    "p06-a2",
+    "p06"
+  ]
+}

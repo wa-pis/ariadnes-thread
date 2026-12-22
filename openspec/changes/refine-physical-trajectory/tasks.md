@@ -8,7 +8,7 @@ All historical unresolved obligations remain unchanged.
 
 - [x] E39.1: fix the M2/M3 division, deduplicated sweep, ordered screening and coepoch comparison, refusal rules and T2/T3 limits in [ADR0440](../../../docs/adr/0440-design-mars-capture-seed-search.md). Check archival facts, links, diff and strict OpenSpec; no propagation.
 - [x] E39.2: implement the isolated E39 entry and offline audit using E38. Verify on artificial geometry, coasts, refusals, tampering and conditional confirmation; run controlled native and full pinned offline/live tests, Ruff and strict OpenSpec. No retained E39.3 dispatch. **Verified:** 10,862 portable passes (42 skips) and 524 live passes (0 skips); 15 focused checks, Ruff, and strict OpenSpec passed.
-- [ ] E39.3: execute one admitted screen and at most one finalist confirmation. Audit exact inputs, order, local approach, one-day coasts, coepoch M2 match, guard evidence and unchanged T2/T3 gates. Retain the comparative table, figures, disposition, OpenSpec and ADR; then stop.
+- [x] E39.3: execute one admitted screen and at most one finalist confirmation. Audit exact inputs, order, local approach, one-day coasts, coepoch M2 match, guard evidence and unchanged T2/T3 gates. Retain the comparative table, figures, disposition, OpenSpec and ADR; then stop. **Retained:** [ADR0441](../../../docs/adr/0441-retain-mars-capture-screen.md); 35 arcs, 23 local T2 passes, `confirmed-local-initializer`.
 
 ## E38 — target the Mars approach from A-9
 

@@ -2,11 +2,12 @@
 
 Updated: 2026-12-22 (Europe/Samara). Keep under 60 lines.
 
-## Current: E39.2 qualified, one E39.3 screen next
+## Current: E39.3 consumed and independently audited
 
-[ADR0440](docs/adr/0440-design-mars-capture-seed-search.md#e392-qualification)
-qualifies the frozen screen and confirmation: 10,862 portable passes (42 skips) and 524 live passes (0 skips).
-One authorized E39.3 follows unchanged resource preflight.
+[ADR0441](docs/adr/0441-retain-mars-capture-screen.md) preserves
+35 native attempts, 29 T2 reverse cases and 23 local passes.
+Disposition: `confirmed-local-initializer`; finalist: `p06-a2`.
+No transfer fit is queued. M3/task 3.9 remains open.
 
 ## Prior: E38.3 consumed and independently audited
 
