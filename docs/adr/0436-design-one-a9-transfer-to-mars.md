@@ -2,7 +2,7 @@
 
 - Date: 2026-12-22 (Europe/Samara)
 - Decision status: accepted; the user selected one fixed-command campaign.
-- Verification: design and saved inputs only; qualification and execution pending.
+- Verification: software and resource preflight qualified; physical campaign pending.
 - Scope: E37, candidate `d0004-t0001`; M3/task 3.9 remains open.
 - Base revision: `384fef9a8b4e829786ecf9897d6b96a33e732d68`.
 - Related: [OpenSpec tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e37--follow-a-9-to-mars), [ADR0435](0435-retain-lunar-departure-seed-campaign.md), [ADR0429](0429-design-first-e33-physical-trial.md).
@@ -102,3 +102,29 @@ regressions, Ruff, strict OpenSpec and a clean pushed source receipt.
 Record each verified stage. Stop at an audited result or the first
 substantive obstruction. Use measured arrival geometry to choose a later
 navigation method; do not infer flight safety or close M3/task 3.9 here.
+
+### E37.2 software qualification
+
+The isolated saved-input path verified both A-9 rows and exact E33 ancestry.
+Four-arc controlled native checks succeeded on T2/T3 and refused an altered
+one-day checkpoint before the third arc. The first toy arrival test failed
+because its synthetic force fixture had omitted Mars and the native body
+getter therefore had no current state. The corrected synthetic fixture
+includes both force bodies; production forces and guidance were unchanged.
+
+The first full portable attempt was interrupted after 5,606 passes and
+14 skips. Its 11 failures and 191 errors followed exhaustion of writable
+scratch space; the original logs and their digests were preserved. No
+retained scientific arc was attempted. With storage available again the
+unchanged code was checked in a fresh test directory.
+
+The complete frozen regression passed: 10,849 portable passes (42 skips) and 522 live passes (0 skips). The related
+focused group passed 14 portable and 2 live checks; Ruff and strict
+OpenSpec passed. [Qualification](experiments/0436-a9-transfer-qualification.json)
+pins the tested source/runtime and original E36 inputs. Resource-only real
+preflight covered the original full force interval and both analytic M2
+Mars epochs. Independent f/g parity across those epochs reached maximum
+position 0.000487659 m and speed 5.38525e-11 m/s; there were
+zero retained spacecraft arc dispatches in qualification.
+
+A separate interruption stopped the first live lane before its final report. Its partial log is preserved and identified in the receipt. The completed portable lane was reused byte for byte; only the live lane was repeated against the same frozen source/runtime inventory. No retained arc had started.
