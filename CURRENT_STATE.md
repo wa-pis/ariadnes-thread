@@ -2,7 +2,13 @@
 
 Updated: 2026-12-22 (Europe/Samara). Keep under 60 lines.
 
-## Current: E38.3 consumed and independently audited
+## Current: E39 capture initializer designed
+
+[ADR0440](docs/adr/0440-design-mars-capture-seed-search.md) fixes the
+retrograde command/phase sweep, two guarded coasts and one conditional
+T2/T3 confirmation. Qualification precedes the single E39.3 campaign.
+
+## Prior: E38.3 consumed and independently audited
 
 [ADR0439](docs/adr/0439-retain-backward-mars-approach-check.md) preserves
 4 native arc attempts, numerical round trip passed, guards

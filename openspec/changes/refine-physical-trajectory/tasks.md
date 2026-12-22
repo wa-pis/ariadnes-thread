@@ -4,6 +4,12 @@ M3/task3.9 remains open. E28.3 is consumed in ADR0382; its exact affine-box
 exclusion does not establish nonlinear infeasibility. ADR0383 selects the orbit goal; ADR0384 now defines its bounded first method.
 All historical unresolved obligations remain unchanged.
 
+## E39 — screen finite-burn Mars capture seeds
+
+- [x] E39.1: fix the M2/M3 division, deduplicated sweep, ordered screening and coepoch comparison, refusal rules and T2/T3 limits in [ADR0440](../../../docs/adr/0440-design-mars-capture-seed-search.md). Check archival facts, links, diff and strict OpenSpec; no propagation.
+- [ ] E39.2: implement the isolated E39 entry and offline audit using E38. Verify on artificial geometry, coasts, refusals, tampering and conditional confirmation; run controlled native and full pinned offline/live tests, Ruff and strict OpenSpec. No retained E39.3 dispatch.
+- [ ] E39.3: execute one admitted screen and at most one finalist confirmation. Audit exact inputs, order, local approach, one-day coasts, coepoch M2 match, guard evidence and unchanged T2/T3 gates. Retain the comparative table, figures, disposition, OpenSpec and ADR; then stop.
+
 ## E38 — target the Mars approach from A-9
 
 - [x] E38.1: define the approach boundary, retained anchor, reversible finite-burn method, controls and unchanged acceptance in [ADR0438](../../../docs/adr/0438-design-a9-mars-approach-targeting.md). Check facts, links, diff and strict OpenSpec; documentation only.

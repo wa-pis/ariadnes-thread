@@ -1,3 +1,14 @@
+## E39 — screen finite-burn Mars capture seeds
+
+[ADR0440](../../../docs/adr/0440-design-mars-capture-seed-search.md) selects a local Mars capture initializer with the same A-9
+departure, mission epochs, mass, duration, forces and scientific gates.
+Use the E38 reverse burn for one retrograde E37-phase control, twelve
+phase rows and two conditional angle grids. Reuse exact duplicates.
+Only locally incoming, hyperbolic, guarded T2 rows may enter the two
+one-day reverse coasts. Rank their common-epoch M2 differences, then
+confirm one finalist with checked return and T3. The two sides of the
+full lunar-to-Mars transfer remain unsolved by this screen.
+
 ## E38 — target the Mars approach from A-9
 
 [ADR0438](../../../docs/adr/0438-design-a9-mars-approach-targeting.md) defines a coepoch match at Mars ignition. The forward side

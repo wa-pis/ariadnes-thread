@@ -38,7 +38,9 @@ retains the single fixed-command experiment: both endpoints measured; numerical 
 E38 and qualifies the short reverse/forward approach check.
 [ADR0439](../docs/adr/0439-retain-backward-mars-approach-check.md) retains
 E38.3: numerical round trip passed; local screen `not-incoming-positive-energy`.
-No lunar or coast replay, fit or continuation.
+[ADR0440](../docs/adr/0440-design-mars-capture-seed-search.md) selects the
+E39 retrograde capture-initializer campaign on the same candidate and A-9.
+This screen is separate from transfer fitting or a lunar replay.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics

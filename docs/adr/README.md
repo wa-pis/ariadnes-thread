@@ -1,3 +1,5 @@
+- [0440 — Screen finite-burn Mars capture seeds](0440-design-mars-capture-seed-search.md) — fixed E39 campaign design, local screen and coepoch ranking; no real E39 result yet.
+- [0439 — Retain the single backward Mars approach check](0439-retain-backward-mars-approach-check.md) — numerical gates pass, old command produces a bound outgoing target.
 - [0438 — Target the Mars approach from A-9](0438-design-a9-mars-approach-targeting.md) — fixed-model approach design and saved-anchor qualification plan; no new calculation.
 - [0437 — Retain the first A-9 transfer to the Mars window](0437-retain-first-a9-transfer-to-mars.md) — both endpoints measured; numerical gates pass; orbit target not met.
 - [0436 — Follow the confirmed A-9 departure to Mars](0436-design-one-a9-transfer-to-mars.md) — fixed full-transfer design and qualified software; result retained in [ADR0437](0437-retain-first-a9-transfer-to-mars.md).

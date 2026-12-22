@@ -1,5 +1,30 @@
 ## ADDED Requirements
 
+### Requirement: Screen finite-burn Mars capture seeds
+
+The E39 campaign SHALL keep A-9, the existing vehicle, epochs, arrival
+duration, orbit family, forces and tolerances. The archived M2 transfer
+SHALL be an ideal comparison; the M3 engine SHALL determine local fuel,
+guidance and force-model evidence.
+
+#### Scenario: Screen unique reverse burns in the frozen order
+
+- **WHEN** a qualified E39 campaign admits the original archived context
+- **THEN** it SHALL screen one pure retrograde E37-phase control, twelve 30-degree grid phases and up to two 3-by-3 angle grids selected by ADR0440, with at most 29 unique T2 reverse burns
+- **AND** it SHALL keep original forces and TNW orientation laws under signed-time stepping, retain the first refusal operands, and classify a guarded state as locally eligible only if it is inbound and hyperbolic with a defined plane and retrograde thrust.
+
+#### Scenario: Compare a bounded shortlist at a common epoch
+
+- **WHEN** at least one reverse T2 state passes the local screen
+- **THEN** at most two ordered candidates SHALL continue backward for 86,400 s from the same ignition epoch, using unchanged no-thrust forces and exact carried mass, and SHALL report separate position and velocity misses against the independently checked SSB/J2000 M2 reference at the same TDB epoch
+- **AND** the disposition SHALL follow the preregistered position, velocity, asymptote and order keys, preserving failures and the distinction between local eligibility and reachability.
+
+#### Scenario: Confirm one finalist and stop
+
+- **WHEN** a T2 finalist passes the original round-trip gates and an independent offline admission check
+- **THEN** one T3 reverse, conditional return and conditional backward coast SHALL use that same command, phase and masses, and SHALL check exact native coepochs and separate 10 m, 0.0001 m/s and 0.000001 kg gates
+- **AND** all original receipts and a separate audit SHALL be retained, with a table and figures; the campaign SHALL stop without restarting, fitting the transfer or claiming orbit closure.
+
 ### Requirement: Target the Mars approach from A-9
 
 Under ADR0438 the design SHALL keep the E37 candidate, initial lunar state,
