@@ -1,13 +1,18 @@
 # Current State
 
-Updated: 2026-12-22 (Europe/Samara). Keep under 60 lines.
+Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E39.3 consumed and independently audited
+## Current: E40.1 seam baseline verified
 
-[ADR0441](docs/adr/0441-retain-mars-capture-screen.md) preserves
-35 native attempts, 29 T2 reverse cases and 23 local passes.
-Disposition: `confirmed-local-initializer`; finalist: `p06-a2`.
-No transfer fit is queued. M3/task 3.9 remains open.
+[ADR0442](docs/adr/0442-design-a9-p06-a2-seam.md) pins A-9 / p06-a2 and the
+E37/E39 T2 ignition seam: 17,106,240.982 km, 1,514.230601 m/s and
+1.63e-10 kg. It defines one response and conditional correction campaign.
+Implementation and qualification precede physical execution. M3/task 3.9 open.
+
+## Prior: E39.3 consumed and independently audited
+
+[ADR0441](docs/adr/0441-retain-mars-capture-screen.md): 35 native arcs,
+23 locally eligible T2 rows; `p06-a2` confirmed locally.
 
 ## Prior: E38.3 consumed and independently audited
 

@@ -1,5 +1,29 @@
 ## ADDED Requirements
 
+### Requirement: Measure the A-9 / p06-a2 seam response
+
+E40 SHALL preserve ADR0438's dates, starting lunar state, target orbit,
+vehicle, model, two finite burns and scientific tolerances. The archived
+seam SHALL be a baseline, never a state reset.
+
+#### Scenario: Reconcile exact halves on the represented ignition epoch
+
+- **WHEN** E40 admits the E37/E39 anchor or a bounded trial for the same candidate
+- **THEN** it SHALL compare all six signed SI Cartesian components and separate norms in SSB/J2000 on the same TDB ignition epoch
+- **AND** it SHALL recompute that epoch from the arrival duration and the right-side cutoff mass from the actual carried left mass and represented arrival span, checking mass and native epochs separately.
+
+#### Scenario: Audit a scaled response before the single physical step
+
+- **WHEN** the qualified baseline and both signed central widths for all seven variables produce admissible results on common epochs
+- **THEN** the independent audit SHALL report both 6-by-7 matrices, direction, empirical noise, effective rank, singular values, conditioning and active constraints under ADR0442
+- **AND** at most one T2 proposal MAY be physically tested after the rank, direction and separate predicted progress checks have passed; measured progress SHALL report position and velocity separately with retained mass and Mars approach eligibility.
+
+#### Scenario: Stop without a second optimization or state reset
+
+- **WHEN** a required probe, audit, prediction or proposal fails its gate, or the first corrective step is measured
+- **THEN** E40 SHALL retain the reached decision and first refusal where present, stop without retry or broadening the search, and report seam and M3 closure separately
+- **AND** it SHALL NOT loosen the existing 10 m, 0.0001 m/s and 0.000001 kg seam gates or the separate terminal closure gates.
+
 ### Requirement: Screen finite-burn Mars capture seeds
 
 The E39 campaign SHALL keep A-9, the existing vehicle, epochs, arrival

@@ -1,0 +1,144 @@
+{
+  "arrival": "p06-a2",
+  "candidate": "d0004-t0001",
+  "controls_and_phase_hex": [
+    "0x1.657184ae74487p-2",
+    "0x1.0c152382d7365p-2",
+    "0x1.46d0850767d67p+11",
+    "-0x1.921fb54442d18p+1",
+    "-0x1.0c152382d7365p-2",
+    "0x1.874760093d1f6p+11",
+    "0x1.921fb54442d18p+1"
+  ],
+  "departure": "A-9",
+  "epochs_tdb_s_hex": [
+    "0x1.d3de1f6af5aacp+29",
+    "0x1.d3de711f16ecap+29",
+    "0x1.d3e8ab6af5aacp+29",
+    "0x1.db69bc81d7d70p+29",
+    "0x1.db6a1e53afd95p+29"
+  ],
+  "left_profile_spread": {
+    "mass_kg": 6.366462912410498e-12,
+    "position_m": 1.4105083411222692,
+    "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+      "0x1.5a48000000000p+0",
+      "0x1.91f0000000000p-2",
+      "0x1.3730000000000p-4",
+      "0x1.86a0000000000p-26",
+      "0x1.fd2c000000000p-24",
+      "0x1.1ee3000000000p-24",
+      "-0x1.c000000000000p-38"
+    ],
+    "speed_m_s": 1.379601098760737e-07
+  },
+  "right_profile_spread": {
+    "mass_kg": 9.094947017729282e-13,
+    "position_m": 2.1579186437577746e-05,
+    "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+      "0x1.0000000000000p-16",
+      "0x0.0p+0",
+      "-0x1.0000000000000p-16",
+      "-0x1.4a60000000000p-27",
+      "0x1.9c98000000000p-29",
+      "0x1.a530000000000p-31",
+      "-0x1.0000000000000p-40"
+    ],
+    "speed_m_s": 1.0102014816913891e-08
+  },
+  "science_dispatches": 0,
+  "source_receipts": {
+    "E37": {
+      "audit.json": "7772e5fadf2a903333b088e8ef666f0a323e29a6b437475fd469ac33fbaf5410",
+      "inputs.json": "5f68adad3f1a3f6c77d5f79969e3082dd39ccf0d934dc00913480f847c8a190c",
+      "phase.json": "952d94e72aa2a664ffd80cdbfe4afc15aec21d97bde7f75a4a9b61ce996e269e",
+      "process.json": "94998ebbdee1e9b7034345f4161a74408072aed0720ebf3fbf94d44bdc35376d"
+    },
+    "E39": {
+      "audit.json": "77147ea8365675ae2c5dd3cefcb14aecba08afe8aead7dec79235f713d807dc8",
+      "inputs.json": "b9be4a10247152daec3309b349ee6341b1ff1da68ffe7824795d9c6e72f62a14",
+      "process.json": "76b194b45a1d61c4fd45b1ddb1ed8fbf585de57a403201933acafeb99f32e067"
+    },
+    "native_arcs": {
+      "T2": {
+        "E37_left": "783da544ba46dea9924fad5f87ea0516f024007e7d7f52beaf15c6f23856b19b",
+        "E39_right": "df7afda14ffd30e58a9b6c03ff84febf329e864b5d15675c741cd7b74ec50a8d"
+      },
+      "T3": {
+        "E37_left": "15ed2d52917b37b86ba969edbf1f69baaf55ad8166b3ad9074a5f0ccd2ecf302",
+        "E39_right": "fec0ffae59aeaaf4e1403e4231f49162e3bdeb85a546323891daa62c17338b5d"
+      }
+    }
+  },
+  "state_convention": "SI, SSB origin, J2000 orientation; TDB seconds since J2000",
+  "states": {
+    "T2": {
+      "left_state_hex": [
+        "0x1.68ce63cb8a6c0p+34",
+        "-0x1.5d56f40acdf1ep+37",
+        "-0x1.318a1b92202e7p+36",
+        "0x1.6b5a086ddbdd6p+14",
+        "0x1.9f15893667cc9p+9",
+        "0x1.d601ff75a1bdcp+8",
+        "0x1.5fe2a307414f0p+10"
+      ],
+      "residual": {
+        "mass_kg": 1.6302692529279739e-10,
+        "position_m": 17106240981.91845,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.673593bb8036fp+33",
+          "0x1.060502ee3dcb0p+33",
+          "0x1.f2dd26f074ba0p+32",
+          "-0x1.5b93a8efa1aa0p+9",
+          "0x1.4fde2b68578f4p+10",
+          "-0x1.1366ed048d658p+6",
+          "-0x1.6680000000000p-33"
+        ],
+        "speed_m_s": 1514.2306006934073
+      },
+      "right_state_hex": [
+        "0x1.6a6733db94a11p+33",
+        "-0x1.6db74439b1ce9p+37",
+        "-0x1.50b7ee01277a1p+36",
+        "0x1.7636a5b558eabp+14",
+        "-0x1.00a6cd9a47520p+9",
+        "0x1.0d6ddd5b628b9p+9",
+        "0x1.5fe2a307417bdp+10"
+      ]
+    },
+    "T3": {
+      "left_state_hex": [
+        "0x1.68ce63cb33da0p+34",
+        "-0x1.5d56f40ad115cp+37",
+        "-0x1.318a1b922165ap+36",
+        "0x1.6b5a086dda56cp+14",
+        "0x1.9f15893569369p+9",
+        "0x1.d601ff7482dacp+8",
+        "0x1.5fe2a3074150cp+10"
+      ],
+      "residual": {
+        "mass_kg": 1.5756995708215982e-10,
+        "position_m": 17106240980.726458,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.673593bad3137p+33",
+          "0x1.060502ee0b8d0p+33",
+          "0x1.f2dd26f061460p+32",
+          "-0x1.5b93a8efe7240p+9",
+          "0x1.4fde2b67db7d8p+10",
+          "-0x1.1366ed08fbc80p+6",
+          "-0x1.5a80000000000p-33"
+        ],
+        "speed_m_s": 1514.2306006087435
+      },
+      "right_state_hex": [
+        "0x1.6a6733db94a09p+33",
+        "-0x1.6db74439b1ce9p+37",
+        "-0x1.50b7ee01277a0p+36",
+        "0x1.7636a5b5598fep+14",
+        "-0x1.00a6cd9a4dc46p+9",
+        "0x1.0d6ddd5b60e66p+9",
+        "0x1.5fe2a307417c1p+10"
+      ]
+    }
+  }
+}

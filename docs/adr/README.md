@@ -1,3 +1,4 @@
+- [0442 — Measure and test the A-9 / p06-a2 seam response](0442-design-a9-p06-a2-seam.md) — saved baseline verified; bounded sensitivity and first correction designed.
 - [0441 — Retain the Mars capture seed screen](0441-retain-mars-capture-screen.md) — independently audited; confirmed-local-initializer, no transfer fit.
 - [0440 — Screen finite-burn Mars capture seeds](0440-design-mars-capture-seed-search.md) — fixed E39 campaign design, local screen and coepoch ranking; no real E39 result yet.
 - [0439 — Retain the single backward Mars approach check](0439-retain-backward-mars-approach-check.md) — numerical gates pass, old command produces a bound outgoing target.

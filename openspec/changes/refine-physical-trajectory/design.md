@@ -1,3 +1,15 @@
+## E40 — measure the A-9 / p06-a2 seam response
+
+[ADR0442](../../../docs/adr/0442-design-a9-p06-a2-seam.md) pairs the E37
+forward ignition state with the audited E39 preburn target on an exact
+common epoch. The seven variables vary only two burn controls and the
+Mars orbit phase; derive cutoff mass from the forward mass and rejoin on
+the actual ignition epoch for every trial. One baseline and two central
+stencils per variable measure the full 6-by-7 response. After an independent
+scaled rank/noise audit, allow one affine bounded proposal and at most
+one physical test, with separate progress checks for position and velocity.
+No branch reset, global optimization, further candidate or later phase.
+
 ## E39 — screen finite-burn Mars capture seeds
 
 [ADR0440](../../../docs/adr/0440-design-mars-capture-seed-search.md) selects a local Mars capture initializer with the same A-9

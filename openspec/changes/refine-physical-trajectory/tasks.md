@@ -4,6 +4,12 @@ M3/task3.9 remains open. E28.3 is consumed in ADR0382; its exact affine-box
 exclusion does not establish nonlinear infeasibility. ADR0383 selects the orbit goal; ADR0384 now defines its bounded first method.
 All historical unresolved obligations remain unchanged.
 
+## E40 — measure the A-9 / p06-a2 seam response
+
+- [x] E40.1: verify the exact E37/E39 baseline at common ignition, define one response and conditional correction, and preserve [ADR0442](../../../docs/adr/0442-design-a9-p06-a2-seam.md) and its saved-state proof. Check all signed components, frames, epochs, mass, links, diff and strict OpenSpec.
+- [ ] E40.2: build and qualify the isolated two-sided evaluator, scaled central-difference campaign and independent admission/audit. Test mass/epoch coupling, wrap, rank/noise, both-block progress, artifact custody and early stops on artificial inputs; run controlled native cases, frozen offline/live suites, Ruff and strict OpenSpec.
+- [ ] E40.3: execute one qualified bounded campaign after resource preflight; audit observed column response, rank, active constraints, fuel and the single conditional step. Keep all evidence, including first refusal; stop without continuation or a closure claim.
+
 ## E39 — screen finite-burn Mars capture seeds
 
 - [x] E39.1: fix the M2/M3 division, deduplicated sweep, ordered screening and coepoch comparison, refusal rules and T2/T3 limits in [ADR0440](../../../docs/adr/0440-design-mars-capture-seed-search.md). Check archival facts, links, diff and strict OpenSpec; no propagation.

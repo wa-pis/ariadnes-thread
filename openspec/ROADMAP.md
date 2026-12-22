@@ -41,7 +41,10 @@ E38.3: numerical round trip passed; local screen `not-incoming-positive-energy`.
 [ADR0440](../docs/adr/0440-design-mars-capture-seed-search.md) qualifies
 the fixed local screen. [ADR0441](../docs/adr/0441-retain-mars-capture-screen.md)
 retains E39.3: `confirmed-local-initializer`; 23 locally eligible T2 rows.
-No transfer fit or lunar replay.
+No transfer fit or lunar replay ran in E39.
+[ADR0442](../docs/adr/0442-design-a9-p06-a2-seam.md) verifies the E40
+saved physical seam and designs one local sensitivity and conditional
+step campaign on A-9 / p06-a2.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics
