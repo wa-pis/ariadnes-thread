@@ -8,7 +8,7 @@ All historical unresolved obligations remain unchanged.
 
 - [x] E40.1: verify the exact E37/E39 baseline at common ignition, define one response and conditional correction, and preserve [ADR0442](../../../docs/adr/0442-design-a9-p06-a2-seam.md) and its saved-state proof. Check all signed components, frames, epochs, mass, links, diff and strict OpenSpec.
 - [x] E40.2: build and qualify the isolated two-sided evaluator, scaled central-difference campaign and independent admission/audit. Test mass/epoch coupling, wrap, rank/noise, both-block progress, artifact custody and early stops on artificial inputs; run controlled native cases, frozen offline/live suites, Ruff and strict OpenSpec. **Verified:** 10,870 portable passes (42 skips) and 524 live passes (0 skips); 28 focused portable and 4 controlled live checks, Ruff, and strict OpenSpec passed.
-- [ ] E40.3: execute one qualified bounded campaign after resource preflight; audit observed column response, rank, active constraints, fuel and the single conditional step. Keep all evidence, including first refusal; stop without continuation or a closure claim.
+- [x] E40.3: execute one qualified bounded campaign after resource preflight; audit observed column response, rank, active constraints, fuel and the single conditional step. Keep all evidence, including first refusal; stop without continuation or a closure claim. **Retained:** [ADR0443](../../../docs/adr/0443-retain-a9-p06-a2-seam.md); E40.3 independently audited: 120 native arcs, `first-step-confirmed`.
 
 ## E39 — screen finite-burn Mars capture seeds
 

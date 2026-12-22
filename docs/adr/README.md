@@ -1,3 +1,4 @@
+- [0443 — Retain the A-9 / p06-a2 seam response](0443-retain-a9-p06-a2-seam.md) — E40.3 independently audited: 120 native arcs, `first-step-confirmed`.
 - [0442 — Measure and test the A-9 / p06-a2 seam response](0442-design-a9-p06-a2-seam.md) — saved baseline verified; bounded sensitivity and first correction qualified for E40.3.
 - [0441 — Retain the Mars capture seed screen](0441-retain-mars-capture-screen.md) — independently audited; confirmed-local-initializer, no transfer fit.
 - [0440 — Screen finite-burn Mars capture seeds](0440-design-mars-capture-seed-search.md) — fixed E39 campaign design, local screen and coepoch ranking; no real E39 result yet.

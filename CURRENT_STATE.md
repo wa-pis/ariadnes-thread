@@ -2,13 +2,11 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E40.2 seam evaluator qualified
+## Current: E40.3 consumed; stop for review
 
-[ADR0442](docs/adr/0442-design-a9-p06-a2-seam.md) pins A-9 / p06-a2 and the
-E37/E39 T2 ignition seam: 17,106,240.982 km, 1,514.230601 m/s and
-1.63e-10 kg. It defines one response and conditional correction campaign.
-Frozen qualification: 10,870 portable passes (42 skips) and 524 live passes (0 skips).
-One authorized E40.3 follows unchanged resource preflight. M3/task 3.9 open.
+[ADR0443](docs/adr/0443-retain-a9-p06-a2-seam.md) retains the one-shot at
+`19543c0ac03e`. E40.3 independently audited: 120 native arcs, `first-step-confirmed`.
+No orbital closure or independent physical validation is claimed. M3/task 3.9 open.
 
 ## Prior: E39.3 consumed and independently audited
 

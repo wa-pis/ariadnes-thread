@@ -1,7 +1,7 @@
 # 0442 — Measure and test the A-9 / p06-a2 seam response
 
 - Date: 2026-12-23 (Europe/Samara)
-- Decision status: accepted; E40.1 saved baseline verified, E40.2 qualified, physical run pending.
+- Decision status: accepted; E40.1 saved baseline verified, E40.2 qualified; E40.3 consumed ([result](0443-retain-a9-p06-a2-seam.md)).
 - Scope: candidate `d0004-t0001`, M3/task 3.9, one sensitivity and first-correction campaign.
 - Base: `a8690fb825e22cfa26fd6409890f69285c12b4ab`.
 - Related: [ADR0438](0438-design-a9-mars-approach-targeting.md) and [ADR0441](0441-retain-mars-capture-screen.md), [E40 tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e40--measure-the-a-9--p06-a2-seam-response).
