@@ -472,6 +472,7 @@ def _run_sampled_arc(
     exact_native_start: bool = False,
     retained_history: list[dict[str, object]] | None = None,
     tnw_capture: ArcCapture | None = None,
+    history_check_state: Callable[[float, object, object], None] | None = None,
 ) -> tuple[
     physical.Cartesian6, float, physical.Cartesian6, dict[str, object] | None, tuple[Any, ...] | None,
 ]:
@@ -609,7 +610,7 @@ def _run_sampled_arc(
             physical._raise_refinement_error(
                 budget.candidate_id, "research-history", str(exc), exc
             )
-        check_state(at, _restore_ssb(values[:6], origin), values[6])
+        (history_check_state or check_state)(at, _restore_ssb(values[:6], origin), values[6])
         if burn_id is None and values[6] != mass:
             raise ValueError("coast mass changed in saved history")
         if retained_history is not None:

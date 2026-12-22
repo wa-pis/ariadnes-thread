@@ -2,7 +2,7 @@
 
 - Date: 2026-12-22 (Europe/Samara)
 - Decision status: accepted; the user authorized one campaign.
-- Verification: analytical screen complete; implementation, qualification and physical campaign pending.
+- Verification: analytical screen and E36.2 software qualification complete; physical campaign pending.
 - Scope: E36 in M3, same legacy candidate `d0004-t0001`. E34 and E35 retain their roadmap meanings.
 - Reviewed revision: `fd386c9`.
 - Related OpenSpec: [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-screen-finite-burn-lunar-departure-seeds), [design](../../openspec/changes/refine-physical-trajectory/design.md#e36-lunar-departure-seed-search), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e36--screen-finite-burn-lunar-departure-seeds).
@@ -134,3 +134,27 @@ independently audited finalist or bounded negative result. Do not retry
 E33.10, E31.3, this campaign or another candidate; do not start a
 full transfer, phase search or optimizer. A passing finalist is an
 initializer candidate only, not a Mars solution or flight clearance.
+
+### E36.2 software verification
+
+The first offline qualification was interrupted at 5,130 passes and
+21 setup errors. The older cold fixtures require exactly their
+historical top-level runtime inventory; the first E36 layout added
+three names to that inventory. E36 now lives in a separate private
+package. The original source-identity gate and receipts were not changed.
+
+The [qualification receipt](experiments/0434-lunar-departure-qualification.json)
+pins the frozen executable source and runtime inventory. Eleven focused
+tests passed, including artificial powered/coast T2 and T3 observations,
+an actual artificial native lunar guard refusal with only one arc
+attempted, an independently replayed witness and rejection of an
+unqualified cold entry and changed native epoch receipt. Full regression:
+10,843 portable passes (42 skips), 520 live passes (0 skips). Ruff and strict OpenSpec passed.
+
+A resource-only real preflight reproduced the archived ignition, target
+and force resources bit for bit. At one day, the separate elliptic
+f/g method and the maintained M2 sampler agreed to 0.000250 m and
+5.69e-11 m/s in SSB/J2000, within the reference comparison tolerances.
+There were zero spacecraft arc dispatches in that preflight. The receipt
+contains the frozen reference operands; the one retained native entry
+must prepare and verify them before dispatch.

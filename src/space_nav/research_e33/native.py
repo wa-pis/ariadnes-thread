@@ -49,7 +49,9 @@ def qualification_inputs(repo: Path) -> dict[str, Any]:
     }
 
 
-def authenticate(repo: Path, path: Path, pin: str, archive_sha256: str) -> dict[str, Any]:
+def authenticate(
+    repo: Path, path: Path, pin: str, archive_sha256: str, *, schema: str = QUALIFICATION_SCHEMA,
+) -> dict[str, Any]:
     """Require the completed, pushed qualification and exactly the tested executable inputs."""
     head = _git(repo, "rev-parse", "HEAD").decode().strip()
     if (_git(repo, "rev-parse", "--show-toplevel").decode().strip() != str(repo)
@@ -63,7 +65,7 @@ def authenticate(repo: Path, path: Path, pin: str, archive_sha256: str) -> dict[
         raise ValueError("E33 qualification receipt does not match the committed bytes and supplied pin")
     receipt = json.loads(raw)
     inputs = qualification_inputs(repo)
-    if (encode(receipt) != raw or receipt.get("schema") != QUALIFICATION_SCHEMA
+    if (encode(receipt) != raw or receipt.get("schema") != schema
             or receipt.get("archive_sha256") != archive_sha256 or receipt.get("inputs") != inputs
             or receipt.get("portable_passed") is not True or receipt.get("live_passed") is not True
             or receipt.get("armed_cold_passed") is not True or receipt.get("retained_executed") is not False):

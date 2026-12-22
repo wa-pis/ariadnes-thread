@@ -942,6 +942,8 @@ def _classify_environment_trial_state(
     state: object,
     mass_kg: object,
     dry_mass_kg: object,
+    *,
+    observer: Callable[[float, Cartesian6, float, Cartesian6, dict[str, object], str | None], None] | None = None,
 ) -> str | None:
     """Check one SI/SSB/J2000 state against the environment at its TDB epoch.
 
@@ -961,6 +963,7 @@ def _classify_environment_trial_state(
     except (TypeError, ValueError) as exc:
         _raise_refinement_error(budget.candidate_id, "trial-safety", str(exc), exc)
     positions: dict[str, object] = {}
+    lunar_state: Cartesian6 | None = None
     for body in PHYSICAL_BODY_NAMES:
         budget.check()
         try:
@@ -972,7 +975,10 @@ def _classify_environment_trial_state(
             )
         budget.check()
         try:
-            positions[body] = _finite_cartesian_values(raw, f"{body} ephemeris")[:3]
+            body_state = _finite_cartesian_values(raw, f"{body} ephemeris")
+            positions[body] = body_state[:3]
+            if observer is not None and body == "Moon":
+                lunar_state = body_state
         except (TypeError, ValueError) as exc:
             _raise_refinement_error(budget.candidate_id, "trial-safety", str(exc), exc)
     result = _classify_trial_state(
@@ -980,6 +986,8 @@ def _classify_environment_trial_state(
         environment.collision_resource,
     )
     budget.check()
+    if observer is not None and lunar_state is not None:
+        observer(epoch, cartesian, mass, lunar_state, positions, result)
     return result
 
 

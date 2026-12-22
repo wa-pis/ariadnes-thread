@@ -2,15 +2,16 @@
 
 Updated: 2026-12-22 (Europe/Samara). Keep under 60 lines.
 
-## Current: E36 analytical screen verified, implementation next
+## Current: E36 qualified, retained run next
 
 [ADR0434](docs/adr/0434-design-lunar-departure-seed-search.md) independently
 reconstructs both signed excess branches at the fixed E33 ignition
 point. Their future minimum altitudes are −51.410 and −1,090.093 km.
 The prior command starts at −500.586 W/kg of specific thrust power;
-the new prograde control starts at +816.752 W/kg. No native work.
-Next: qualify the private two-arc and audit path, then run the
-authorized 18 T2 commands through one day and at most one T3 finalist.
+the new prograde control starts at +816.752 W/kg. No retained native trial.
+The [E36.2 checks](docs/adr/0434-design-lunar-departure-seed-search.md#e362-software-verification)
+passed: 10,843 portable passes (42 skips), 520 live passes (0 skips).
+Next: the authorized 18 T2 commands and at most one T3 finalist.
 
 ## Prior: E33.10 consumed, audited departure rejection
 
