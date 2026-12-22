@@ -35,9 +35,10 @@ retains the confirmed lunar departure initializer. [ADR0436](../docs/adr/0436-de
 defines E37. [ADR0437](../docs/adr/0437-retain-first-a9-transfer-to-mars.md)
 retains the single fixed-command experiment: both endpoints measured; numerical gates pass; orbit target not met.
 [ADR0438](../docs/adr/0438-design-a9-mars-approach-targeting.md) selects
-E38: derive and qualify the desired Mars preburn state, then assess
-navigation from A-9. E38.2 qualified; one authorized short E38.3 anchor check
-is next. No lunar or coast replay and no fit.
+E38 and qualifies the short reverse/forward approach check.
+[ADR0439](../docs/adr/0439-retain-backward-mars-approach-check.md) retains
+E38.3: numerical round trip passed; local screen `not-incoming-positive-energy`.
+No lunar or coast replay, fit or continuation.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics
