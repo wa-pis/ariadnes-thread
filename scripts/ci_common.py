@@ -1,0 +1,33 @@
+"""Conservative redaction for published CI diagnostics."""
+
+from __future__ import annotations
+
+import os
+import re
+from urllib.parse import urlsplit
+
+PUBLIC_HOSTS = frozenset({
+    "github.com", "api.github.com", "raw.githubusercontent.com", "docs.github.com",
+    "conda.anaconda.org", "repo.anaconda.com", "pypi.org", "files.pythonhosted.org",
+})
+URL = re.compile(r"(?:https?://|ssh://|git@)[^\s\"'<>]+")
+
+
+def redact(value: str) -> str:
+    """Remove credential values and URLs outside the public dependency services."""
+    for name, secret in os.environ.items():
+        if len(secret) >= 8 and re.search(r"TOKEN|SECRET|PASSWORD|CREDENTIAL|PRIVATE_KEY", name, re.I):
+            value = value.replace(secret, "[redacted-secret]")
+
+    def public_url(match: re.Match[str]) -> str:
+        raw = match.group()
+        try:
+            url = urlsplit(raw)
+        except ValueError:
+            return "[redacted-url]"
+        if (url.hostname in PUBLIC_HOSTS and not url.username and not url.password
+                and not url.query and not url.fragment):
+            return raw
+        return "[redacted-url]"
+
+    return URL.sub(public_url, value)

@@ -1,0 +1,194 @@
+"""Exercise passive reporting, first-failure visibility and fail-closed evidence."""
+
+from __future__ import annotations
+
+import importlib
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+from typing import Any
+
+import pytest
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+
+
+def plugin_environment(output: Path) -> dict[str, str]:
+    env = dict(os.environ)
+    env.update(PYTHONPATH=str(SCRIPTS), ARIADNA_CI_REPORT_DIR=str(output), PYTHONUNBUFFERED="1")
+    return env
+
+
+def project(root: Path, source: str) -> None:
+    root.mkdir(exist_ok=True)
+    (root / "pytest.ini").write_text("[pytest]\n")
+    (root / "test_example.py").write_text(source)
+
+
+def invoke(root: Path, output: Path, *options: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run([sys.executable, "-m", "pytest", "-p", "ci_report", "-q", *options],
+                          cwd=root, env=plugin_environment(output), capture_output=True,
+                          text=True, check=False)
+
+
+def test_reporting_preserves_actual_order_selection_outcomes(tmp_path: Path) -> None:
+    root = tmp_path / "project"
+    project(root, """import pytest
+@pytest.mark.parametrize('value', [3, 1, 2])
+def test_values(value): assert value > 0
+@pytest.mark.skip(reason='declared artificial historical check')
+def test_explicit_skip(): pass
+""")
+    plain = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q"],
+                           cwd=root, capture_output=True, text=True, check=True)
+    result = invoke(root, tmp_path / "report")
+    assert result.returncode == 0
+    summary = json.loads((tmp_path / "report/summary.json").read_text())
+    assert summary["selected"] == [line for line in plain.stdout.splitlines() if "::" in line]
+    assert summary["complete"] is True
+    assert [phases.get("call") for phases in summary["reports"].values()].count("passed") == 3
+    events = [json.loads(line) for line in (tmp_path / "report/events.jsonl").read_text().splitlines()]
+    assert [event["nodeid"] for event in events if event["event"] == "start"] == summary["selected"]
+    assert any("declared artificial historical check" in event.get("skip_reason", "")
+               for event in events)
+
+
+@pytest.mark.parametrize("phase", ["call", "setup"])
+def test_first_traceback_is_flushed_while_later_test_still_runs(tmp_path: Path, phase: str) -> None:
+    root, output = tmp_path / "project", tmp_path / "report"
+    fixture = "@pytest.fixture\ndef broken(): raise RuntimeError('first-setup-failure')\n"
+    first = ("def test_first(broken): pass\n" if phase == "setup" else
+             "def test_first(): raise RuntimeError('first-call-failure')\n")
+    release = tmp_path / "release"
+    project(root, "import pytest, time\nfrom pathlib import Path\n" + fixture + first +
+            "def test_later():\n deadline=time.monotonic()+10\n"
+            f" while not Path({str(release)!r}).exists():\n"
+            "  assert time.monotonic()<deadline\n  time.sleep(0.01)\n")
+    with (tmp_path / "console").open("w") as console:
+        process = subprocess.Popen([sys.executable, "-m", "pytest", "-p", "ci_report", "-q"],
+                                   cwd=root, env=plugin_environment(output), stdout=console,
+                                   stderr=subprocess.STDOUT)
+        try:
+            deadline = time.monotonic() + 8
+            while time.monotonic() < deadline:
+                events = (output / "events.jsonl").read_text() if (output / "events.jsonl").exists() else ""
+                if f"first-{phase}-failure" in events and "test_later" in events:
+                    break
+                time.sleep(0.01)
+            assert process.poll() is None
+            assert f"first-{phase}-failure" in (tmp_path / "console").read_text()
+            assert f'"phase": "{phase}"' in events
+        finally:
+            release.touch()
+            process.wait(timeout=15)
+    assert process.returncode == 1
+
+
+@pytest.mark.parametrize("source,event", [
+    ("raise RuntimeError('first-collection-failure')\n", "collect"),
+    ("def test_interrupted(): raise KeyboardInterrupt\ndef test_unreached(): pass\n", "start"),
+])
+def test_collection_and_interruptions_remain_incomplete(tmp_path: Path, source: str, event: str) -> None:
+    root, output = tmp_path / "project", tmp_path / "report"
+    project(root, source)
+    result = invoke(root, output)
+    assert result.returncode != 0
+    summary = json.loads((output / "summary.json").read_text())
+    assert summary["complete"] is False
+    assert f'"event": "{event}"' in (output / "events.jsonl").read_text()
+    if event == "collect":
+        assert "first-collection-failure" in result.stdout
+
+
+def test_missing_empty_incomplete_and_changed_reports_cannot_pass(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    output = tmp_path / "reports"
+    output.mkdir()
+    with pytest.raises(FileNotFoundError):
+        runner.validate_reports(output, "portable")
+    (output / "pytest").mkdir()
+    summary: dict[str, Any] = {
+        "exitstatus": 0, "selected": ["test_x.py::test_pass"], "complete": True,
+        "reports": {"test_x.py::test_pass": {"setup": "passed", "call": "passed", "teardown": "passed"}},
+    }
+    (output / "pytest/summary.json").write_text(json.dumps(summary))
+    (output / "pytest.result.json").write_text('{"returncode": 0, "elapsed_s": 1}')
+    (output / "snapshot.before.json").write_text('{"head": "measured", "files": {}}')
+    (output / "snapshot.after.json").write_text('{"head": "measured", "files": {}}')
+    (output / "portable.after").write_text("test_x.py::test_pass\n")
+    (output / "junit.xml").write_text('<testsuites><testsuite><testcase name="test_pass"/></testsuite></testsuites>')
+    assert runner.validate_reports(output, "portable")["success"] is True
+    for changed in ({"complete": False}, {"selected": []}, {"exitstatus": 2}):
+        (output / "pytest/summary.json").write_text(json.dumps(summary | changed))
+        assert runner.validate_reports(output, "portable")["success"] is False
+    (output / "pytest/summary.json").write_text(json.dumps(summary))
+    (output / "snapshot.after.json").write_text('{"head": "changed", "files": {}}')
+    assert runner.validate_reports(output, "portable")["success"] is False
+    (output / "junit.xml").unlink()
+    with pytest.raises(FileNotFoundError):
+        runner.validate_reports(output, "portable")
+
+
+def test_stream_runner_preserves_exit_code_and_separate_pipes(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    code = runner.run([sys.executable, "-c", "import sys; print('out'); print('err', file=sys.stderr); sys.exit(7)"],
+                      tmp_path, "probe")
+    assert code == 7
+    assert (tmp_path / "probe.stdout").read_text() == "out\n"
+    assert (tmp_path / "probe.stderr").read_text() == "err\n"
+    assert json.loads((tmp_path / "probe.result.json").read_text())["returncode"] == 7
+
+
+def test_published_diagnostics_remove_secrets_and_private_urls(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    common = importlib.import_module("ci_common")
+    monkeypatch.setenv("ARTIFICIAL_TEST_TOKEN", "artificial-secret-for-redaction")
+    value = common.redact("artificial-secret-for-redaction https://private.example/test "
+                          "https://user:pass@github.com/org/repo https://github.com/org/repo")
+    assert "artificial-secret" not in value and "private.example" not in value and "user:pass" not in value
+    assert "https://github.com/org/repo" in value
+
+
+def test_workflow_independence_and_event_groups_are_explicit() -> None:
+    text = (SCRIPTS.parent / ".github/workflows/ci.yml").read_text()
+    assert "fail-fast: false" in text
+    assert "github.event_name }}-" in text and "github.run_id" in text
+    assert "cancel-in-progress: ${{ github.event_name == 'pull_request' }}" in text
+    assert "needs: [ruff, regression]" in text
+    assert 'test "$RUFF_RESULT" = success' in text and 'test "$REGRESSION_RESULT" = success' in text
+    assert "continue-on-error" not in text and "|| true" not in text
+    assert text.count("if: always()") == 2
+    assert "pytest_minutes: 120" in text and "pytest_minutes: 60" in text
+    assert "fetch-depth: 0" in text
+
+
+def test_external_interrupt_is_not_a_passing_session(tmp_path: Path) -> None:
+    root, output = tmp_path / "project", tmp_path / "report"
+    project(root, "import time\ndef test_wait(): time.sleep(30)\n")
+    process = subprocess.Popen([sys.executable, "-m", "pytest", "-p", "ci_report", "-q"],
+                               cwd=root, env=plugin_environment(output), stdout=subprocess.DEVNULL,
+                               stderr=subprocess.DEVNULL)
+    try:
+        deadline = time.monotonic() + 8
+        while time.monotonic() < deadline:
+            events = (output / "events.jsonl").read_text() if (output / "events.jsonl").exists() else ""
+            if '"event": "start"' in events:
+                break
+            time.sleep(0.01)
+        process.send_signal(signal.SIGINT)
+        process.wait(timeout=10)
+        assert process.returncode != 0
+        assert json.loads((output / "summary.json").read_text())["complete"] is False
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait(timeout=10)

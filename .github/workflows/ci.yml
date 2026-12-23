@@ -5,17 +5,25 @@ on:
   push:
     branches: [main, dev]
   workflow_dispatch:
+    inputs:
+      baseline_ref:
+        description: Optional historical SHA for diagnostic-only evidence (never a green qualification)
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
 
+# Pushes serialize by branch; a newer pending push can replace an older pending
+# push. PR revisions replace stale checks. A manual control run has its own group.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  quality:
-    name: Python quality and scientific tests
+  ruff:
+    name: Python quality
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
@@ -29,30 +37,98 @@ jobs:
         with:
           miniforge-version: latest
           environment-file: environment.yml
-          activate-environment: space-nav
+          activate-environment: space-nav-ci-quality
           auto-activate-base: false
           channel-priority: strict
-      - name: Record resolved environment
-        run: |
-          mkdir -p test-results
-          conda list --explicit > test-results/conda-explicit.txt
-      - name: Install editable package
-        run: uv pip install --no-deps --no-build-isolation --editable .
       - name: Lint
-        run: ruff check src tests
-      - name: Verify scientific runtime and installed CLI
-        run: |
-          python -c 'from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels()'
-          space-nav --help
-      - name: Unit and portable saved-data tests
-        run: python -m pytest -q -ra --offline --junitxml=test-results/unit.xml
-      - name: Scientific regression tests
-        run: python -m pytest -q -ra -m live --junitxml=test-results/live.xml
-      - name: Upload test results
+        run: ruff check src tests scripts
+
+  regression:
+    name: ${{ matrix.lane }} regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.job_minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: portable
+            pytest_minutes: 120
+            job_minutes: 150
+          - lane: live
+            pytest_minutes: 60
+            job_minutes: 90
+    defaults:
+      run:
+        shell: bash -el {0}
+        working-directory: source
+    env:
+      CI_RESULTS: ${{ runner.temp }}/ariadna-ci/${{ matrix.lane }}
+      CI_RUNNER: ${{ github.workspace }}/tooling/scripts/ci_runner.py
+    steps:
+      - name: Initialize external diagnostics directory
+        working-directory: ${{ github.workspace }}
+        run: mkdir -p "$CI_RESULTS"
+      - name: Check out reporting tools
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: tooling
+          persist-credentials: false
+      - name: Check out measured source and full history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: source
+          ref: ${{ inputs.baseline_ref || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        with:
+          miniforge-version: latest
+          environment-file: source/environment.yml
+          activate-environment: space-nav-ci-${{ matrix.lane }}
+          auto-activate-base: false
+          channel-priority: strict
+      - name: Install isolated editable package
+        run: uv pip install --no-deps --no-build-isolation --editable .
+      - name: Record environment, isolated import and historical Git objects
+        run: python "$CI_RUNNER" prepare --output "$CI_RESULTS"
+      - name: Verify installed CLI and real native runtime in separate processes
+        run: python "$CI_RUNNER" smoke --output "$CI_RESULTS"
+      - name: Preserve diagnostic-only historical baseline
+        if: ${{ inputs.baseline_ref != '' }}
+        timeout-minutes: 30
+        run: python "$CI_RUNNER" diagnose --lane "${{ matrix.lane }}" --output "$CI_RESULTS"
+      - name: Collect all three test inventories
+        if: ${{ inputs.baseline_ref == '' }}
+        run: python "$CI_RUNNER" collect --output "$CI_RESULTS"
+      - name: Run complete required lane
+        if: ${{ inputs.baseline_ref == '' }}
+        timeout-minutes: ${{ matrix.pytest_minutes }}
+        run: python "$CI_RUNNER" lane --lane "${{ matrix.lane }}" --output "$CI_RESULTS"
+      - name: Verify mandatory completion and reports
+        if: ${{ inputs.baseline_ref == '' }}
+        run: python "$CI_RUNNER" verify --lane "${{ matrix.lane }}" --output "$CI_RESULTS"
+      - name: Upload available lane evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: validation-results
-          path: test-results/
-          if-no-files-found: ignore
+          name: validation-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.CI_RESULTS }}/
+          if-no-files-found: error
           retention-days: 14
+
+  quality:
+    name: Python quality and scientific tests
+    if: always()
+    needs: [ruff, regression]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require explicit success of every mandatory job
+        env:
+          RUFF_RESULT: ${{ needs.ruff.result }}
+          REGRESSION_RESULT: ${{ needs.regression.result }}
+          BASELINE_REF: ${{ inputs.baseline_ref }}
+        run: |
+          test -z "$BASELINE_REF"
+          test "$RUFF_RESULT" = success
+          test "$REGRESSION_RESULT" = success
