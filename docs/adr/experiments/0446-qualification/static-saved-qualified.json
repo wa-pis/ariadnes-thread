@@ -1,0 +1,100 @@
+{
+  "arcs": [
+    "departure-burn",
+    "day-coast"
+  ],
+  "case": "case-00000039",
+  "clock": {
+    "binding_source_sha256": "a70324509ecaec7359de2db3b9c888859a5230ee6aa0fb7c2b54495abb5287a3",
+    "build": "py312h2196d89_3",
+    "floor_header_sha256": "453747db3b4a758ee74917ffbea2edf4e20261636a32256409da35e72f9851f3",
+    "kernel_sha256": "4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12",
+    "long_double_mantissa_bits": 53,
+    "long_double_max_exponent": 1024,
+    "maximum_absolute_epoch_s": 4398046511104,
+    "modulo_header_sha256": "68b0d86c0a5d0c2eeadba6ed90b88db7098e7d5cc0eda0a7013b0cd2bc8f685d",
+    "package_sha256": "fd5a9c1a98723cbf7af202352990e189c296b46d4b0adabe29344e7565925e01",
+    "period_s": 3600,
+    "rollover_radius_s": "1/68719476736",
+    "same_period_radius_s": "1/562949953421312",
+    "subdir": "osx-arm64",
+    "time_header_sha256": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+    "tudatpy": "1.0.0"
+  },
+  "compatibility": {
+    "changed": {
+      "src/space_nav/research_e37/flight.py": {
+        "new": "6484755194b8f4e9bc2f28a3731b0b01fb10bc0f719a9d9f734160b216e0ac54",
+        "old": "121c05e9c9588d4a730e6f4c958fc149e649a6dee2c88265076a13924a5bd073"
+      },
+      "src/space_nav/research_e37/verify.py": {
+        "new": "4262a2e2024a3ca7ceab9d82ba211ec26ff72e86a830d9db5dc1e29dc344cbff",
+        "old": "631658bf9c93dd9062f1e17358fb172259b060dd926e2af21f5cb283e5aea648"
+      },
+      "src/space_nav/research_propagation.py": {
+        "new": "a4aa2128754471e0b0b55a9b92ebc39164e6caef00313d0c8517c8227402e9ca",
+        "old": "e529d2dfd2fa0683c429135c7ff66397846cf2cce88444e8537c89d51f2d44bd"
+      }
+    },
+    "new": {
+      "src/space_nav/research_native_epoch/__init__.py": "2a92250b1d02d5bf6d5c1af1c6ed226165328246ce04e457c873fa96929981f2",
+      "src/space_nav/research_native_epoch/__main__.py": "b4a7fdca878054c8f0e98b412ca1d85bcfb2b38e08e174dd695a7d2f4849c3dd",
+      "src/space_nav/research_native_epoch/audit.py": "e32025f5842f0db045b4b3462c2bea63494f8a9859d18f28cd7387407141ad1d",
+      "src/space_nav/research_native_epoch/capture.py": "e0aff53097bbb5693c79e17084aa8cf301ee528146f60e9b48c2bdb555b1b70f",
+      "src/space_nav/research_native_epoch/inputs.py": "de4e305ef9f802469b784529ab038c1c95dec32ebe4c31948d99e91cf86ed294",
+      "src/space_nav/research_native_epoch/workflow.py": "f16dfae213c9445ecd0c9128504085702529bdfb59a2cc8d0373edca8bba7651"
+    },
+    "new_sources_sha256": "9f3751a1922fc69d63e3377efc1872a110ffc159c7f3706999d3b4406ccab48c",
+    "old_sources_sha256": "3425291beb6fd804f6b914620f7c6d30a25c2045169b79cd3122aabaf16efb9b",
+    "review_required": true
+  },
+  "controls_hex": [
+    "0x1.41b2f769cf0e0p-2",
+    "0x1.cc355ad792c75p-3",
+    "0x1.4950850577bb1p+11",
+    "0x1.8da8124947cdfp+1",
+    "-0x1.d0ad62325447ep-3",
+    "0x1.89b9d2107f326p+11"
+  ],
+  "epochs": [
+    "0x1.d3de1f6af5aacp+29",
+    "0x1.d3de71bf16ec2p+29",
+    "0x1.d3e8ab6af5aacp+29",
+    "0x1.db69bbe53b553p+29",
+    "0x1.db6a1e53afd95p+29"
+  ],
+  "last_accepted": "case-00000030",
+  "phase_hex": "0x1.8da7ff24b2942p+1",
+  "profile": "precision-fixed-origin-rkdp87-t2-v1",
+  "reference_burn_sha256": "4c95510aa29267c5a69b7972f61de7e140b7c048c098b5c8f56fc414d7cbadf6",
+  "scientific_closure": false,
+  "source_receipts": {
+    "docs/adr/experiments/0445/campaign/audit.json": "3eb608c15fa15fa804fcbfe8a9a201b2cca312bbc7f4db2983b5bdd3f98aacd4",
+    "docs/adr/experiments/0445/campaign/base.json": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f",
+    "docs/adr/experiments/0445/campaign/nodes/node-00000001/node.json": "2d14bd3a1e2fb275bead263da6f715af98a0a0fb20b75ee1c3db489f9d8d5dd8",
+    "docs/adr/experiments/0445/campaign/nodes/node-00000001/plan.json": "05925ef18f345307d3953726029483c9aea209e99427608060ee1c6ecf423836",
+    "docs/adr/experiments/0445/campaign/nodes/node-00000001/profile-audit.json": "4678b9a5df900ac9c9abbcb3d06f8138eaceb4073fd96f0d123c0e2e34d5b1d5",
+    "docs/adr/experiments/0445/campaign/observations/case-00000030/case.json": "60b773dceb7e6c07cd50e1d0751de8bc67c5a1bfe91c323b4badc142622657f3",
+    "docs/adr/experiments/0445/campaign/observations/case-00000030/context.json": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f",
+    "docs/adr/experiments/0445/campaign/observations/case-00000030/observation.json": "055959f567dffbe2261520459ae11f293e55f5cec3227c1265613f074a06eeba",
+    "docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/arc-0.json.gz": "2609feaee7a800a86ccb1b511d420bb11355a9409c3ad63dea498ec30de23ce4",
+    "docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/profile.json": "bb4b7bb94e5c0b7a49bc6f116f62acfb110baab42ad5bac3885fd2d4ebd928ef",
+    "docs/adr/experiments/0445/campaign/observations/case-00000030/pair/trial.json": "e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78",
+    "docs/adr/experiments/0445/campaign/observations/case-00000031/case.json": "e25b89b3d42900f57362c90f339698a292af68054e41edbff5c7004445ee9cf1",
+    "docs/adr/experiments/0445/campaign/observations/case-00000031/context.json": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f",
+    "docs/adr/experiments/0445/campaign/observations/case-00000031/observation.json": "bfcf27de71b26d65f182f9704cbf933dbf91992190bdc23053c954a254d5d498",
+    "docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/arc-0.json.gz": "880cf6da60e1a7d45cd790681250d15a3c36115078f220f15f6083c9b0cb4843",
+    "docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/profile.json": "34ca9280b34abdb6656a4efb4a19a9ab3ec05de500ccbf4bf6223f66b1ff66fe",
+    "docs/adr/experiments/0445/campaign/observations/case-00000031/pair/trial.json": "e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/case.json": "8901c62e8d44c70d4841efe6504c2181ed7fe68eff2ef059258566a9bfd98c57",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/context.json": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/observation.json": "cf395ac8a7712a025a37f2821f3893ca8eecde098c3c0e43624f608ba2587cf9",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/pair/left/arc-0.json.gz": "c5cb21be32ba8ae872951bb799c496b7af4c2eeaf06b3c09c0be139b2bc8779a",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/pair/left/arc-1.json.gz": "7afdf5e4c9273f75a4428fe55c2ab680e9e6123effdf96695fe58050c1ec824d",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/pair/left/profile.json": "f670b7919218d6a854cc82f7bcb72c5b8e422de7587a4451fcb4be0c38ffec28",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/pair/trial.json": "8c713f49370164d6a524dc08da0c0c13bd5e468416401b63befe6b62ec319be7",
+    "docs/adr/experiments/0445/campaign/process.json": "fff040ba45ce3c85b1f38ae828dc08893bfb35dbeae29190e3364005ca040293",
+    "docs/adr/experiments/0445/campaign/request.json": "a26857a866479d31ab00d5b72ae68fac48b2db4d5153fec5f8825b54560ff650",
+    "docs/adr/experiments/0445/campaign/result.json": "3dbe2bd5e9a558ca647a7c6cd1fb8850b14cd6782166318eb094e3ed5a92c6ff"
+  }
+}

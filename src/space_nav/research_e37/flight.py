@@ -40,8 +40,11 @@ def require_checkpoint(arcs: list[CaseData], prefix: CaseData) -> None:
 def evaluate(
     setup: NativeSetup, saved: CaseData, profile: IntegrationProfileId, directory: Path,
     save_arc: Callable[[int, CaseData], None], *, approach_only: bool = False,
+    stop_after_day: bool = False,
 ) -> CaseData:
     """Use propagated state only; return first failure and the attempted arc ledger."""
+    require(type(stop_after_day) is bool and (not stop_after_day or approach_only),
+            "day-only diagnostic requires approach-only mode")
     seed, env = setup.seed, setup.environment
     candidate, vehicle = seed.candidate.candidate_id, seed.scenario.spacecraft
     start, cutoff, day, ignition, finish = epochs = decode(saved["epochs"], 5)
@@ -63,7 +66,8 @@ def evaluate(
     error = None
     status = "complete"
     arcs: list[CaseData] = []
-    for i, name in enumerate(ARCS[:3] if approach_only else ARCS):
+    selected_arcs = ARCS[:2] if stop_after_day else ARCS[:3] if approach_only else ARCS
+    for i, name in enumerate(selected_arcs):
         at, end = epochs[i:i + 2]
         engine = "departure" if i == 0 else "arrival" if i == 3 else None
         settings = get_profile(profile).settings_for(SETTINGS[i])

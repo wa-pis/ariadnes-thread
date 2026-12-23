@@ -1,0 +1,40 @@
+{
+  "scope": "offline artificial cold-entry tests only; native/SPICE/optimizer forbidden in each wrapper",
+  "raw_log_note": "Earlier outputs were emitted in tool transcript, not retained as raw files. The following is an explicit development summary, not reconstructed raw output.",
+  "attempts": [
+    {
+      "command": "pytest -q tests/test_native_epoch_entry.py -x",
+      "passed": 2,
+      "failed": 1,
+      "elapsed_s": 1.66,
+      "finding": "Test asserted obsolete witness report field; corrected test field."
+    },
+    {
+      "command": "pytest -q tests/test_native_epoch_entry.py",
+      "passed": 24,
+      "failed": 1,
+      "elapsed_s": 8.73,
+      "finding": "Production audit rejected declared empty directories after pre-dispatch cancellation; workflow owner fixed."
+    },
+    {
+      "command": "pytest -q tests/test_native_epoch_entry.py",
+      "passed": 32,
+      "failed": 1,
+      "elapsed_s": 11.18,
+      "finding": "Production audit accepted an extra flight artifact with recomputed ledger; workflow owner fixed."
+    },
+    {
+      "command": "pytest -q tests/test_native_epoch_entry.py",
+      "passed": 35,
+      "failed": 0,
+      "elapsed_s": 12.2
+    },
+    {
+      "command": "pytest -q tests/test_native_epoch_entry.py",
+      "passed": 37,
+      "failed": 0,
+      "elapsed_s": 13.17,
+      "raw_log": "focused-tests-final.log"
+    }
+  ]
+}

@@ -16,6 +16,11 @@ fresh carry. Stop on first failure or day completion. No optimizer, T3,
 Mars branch, response completion or automatic retry. A new observational
 recipe does not retroactively repair E41 or authorize resumed corrections.
 No campaign quotas; cancellation and actual resource accounting remain.
+E42.2 is qualified in the [receipt](../../../docs/adr/experiments/0446-native-epoch-qualification.json):
+11,086 portable / 529 live passes, independent cold review and frozen checkout.
+The audit separately models the pinned operator return-copy normalization;
+its corrected oracle never replaces native equality or changes the epoch gate.
+E42.3 remains unrun.
 
 ## E41 — continue the verified seam correction
 

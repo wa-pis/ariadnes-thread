@@ -1,0 +1,47 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_constructed_native_normalization_subtraction_and_projection_match_independent_oracle _
+
+    @pytest.mark.live
+    @pytest.mark.skipif(platform.system() != "Darwin" or platform.machine() != "arm64", reason="pinned native Time ABI")
+    def test_constructed_native_normalization_subtraction_and_projection_match_independent_oracle() -> None:
+        from tudatpy.astro.time_representation import Time as NativeTime
+        from space_nav.research_native_epoch import audit
+    
+        qualified_clock()
+    
+        def split(native: Any) -> Any:
+            periods, seconds = native.__getstate__()
+            return audit._Split(periods, audit._word(seconds.hex(), "constructed component"))
+    
+        for periods in (-1, 0, 272_000):
+            for seconds in (-3600.0, -0.01, -2.0**-50, -0.0, 0.0, 0.01,
+                            nextafter(3600.0, -inf), 3600.0, 3600.0 + 2.0**-40):
+                native = NativeTime(periods, seconds)
+                observed = split(native)
+                expected = audit._normalize(periods, audit._word(seconds.hex(), "constructor"))
+                assert (observed.periods, observed.seconds.word) == (expected.periods, expected.seconds.word)
+                assert native.to_float().hex() == audit._projection(observed).word
+        pairs = [((272_000, a), (272_000, b)) for a, b in (
+            (0.01, 1.99), (1.99, 0.01), (1.0, nextafter(1.0, -inf)),
+            (nextafter(1.0, -inf), 1.0), (0.0, -0.0), (-0.0, 0.0),
+        )]
+        pairs += [((272_001, 2.0**-50), (272_000, nextafter(3600.0, -inf))),
+                  ((272_000, nextafter(3600.0, -inf)), (272_001, 2.0**-50))]
+        for left, right in pairs:
+            native_left, native_right = NativeTime(*left), NativeTime(*right)
+            native_difference = native_left - native_right
+            observed = split(native_difference)
+            expected = audit._difference(split(native_left), split(native_right))
+>           assert (observed.periods, observed.seconds.word) == (expected.periods, expected.seconds.word), (
+                left, right, observed, expected)
+E           AssertionError: ((272000, 0.9999999999999999), (272000, 1.0), _Split(periods=0, seconds=_Binary64(exact=Fraction(0, 1), word='0x0.0p+0')), _Split(periods=-1, seconds=_Binary64(exact=Fraction(3600, 1), word='0x1.c200000000000p+11')))
+E           assert (0, '0x0.0p+0') == (-1, '0x1.c200000000000p+11')
+E             
+E             At index 0 diff: 0 != -1
+E             Use -v to get more diff
+
+tests/test_research_native_epoch_capture.py:433: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_research_native_epoch_capture.py::test_constructed_native_normalization_subtraction_and_projection_match_independent_oracle
+1 failed, 1 passed, 21 deselected in 0.59s

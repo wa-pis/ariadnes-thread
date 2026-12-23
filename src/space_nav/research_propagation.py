@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import replace
 import json
 import math
@@ -24,6 +24,7 @@ from .research import (
     _canonical_object,
 )
 from .research_e33.tnw_capture import ArcCapture, CaptureCampaign, command_digest
+from .research_native_epoch.capture import observe_check, predicate
 from .research_precision_profiles import (
     ExplicitIntegrationProfile, FIXED_ORIGIN_PROFILE_IDS, OriginMode,
     STEP_REFINEMENT_PROFILE_ID, get_profile,
@@ -170,18 +171,77 @@ def _propagate_research_run(
 
 def _exact_native_epoch_receipt(actual: Any, scheduled: float) -> dict[str, str]:
     """Bind a native Time to a lossless binary64 constructor word or refuse."""
-    # The input is a native Time from the guarded history; construct the
-    # expected key in the same representation, without rounding actual first.
-    expected = type(actual)(scheduled)
-    equal = actual == expected
-    offset = (actual - expected).to_float()
-    projected = actual.to_float()
-    if (equal is not True or offset != 0.0 or type(projected) is not float
-            or projected.hex() != scheduled.hex()):
-        raise ValueError("actual native boundary differs from the scheduled constructor")
-    # Exact Time equality is checked before projection, so this constructor
-    # word denotes the complete actual key, not just its rounded label.
-    return {"actual": projected.hex(), "scheduled": scheduled.hex()}
+    with observe_check("exact-receipt", scheduled, actual) as witness:
+        if witness is not None:
+            witness.attempt("constructor")
+        expected = type(actual)(scheduled)
+        if witness is not None:
+            witness.operand("expected", expected)
+            witness.attempt("equality")
+        equal = actual == expected
+        if witness is not None:
+            witness.result("equal", equal)
+            witness.attempt("subtraction")
+        difference = actual - expected
+        if witness is not None:
+            witness.operand("difference", difference)
+            witness.attempt("offset")
+        offset = difference.to_float()
+        if witness is not None:
+            witness.result("offset", offset)
+            witness.attempt("projection")
+        projected = actual.to_float()
+        if witness is not None:
+            witness.result("projected", projected)
+            witness.attempt("predicates")
+        if (predicate(witness, "equal_is_not_true", equal is not True)
+                or predicate(witness, "offset_is_not_zero", offset != 0.0)
+                or predicate(witness, "projected_not_float", type(projected) is not float)
+                or predicate(witness, "projected_word_differs", projected.hex() != scheduled.hex())):
+            if witness is not None:
+                witness.complete(refused=True)
+            raise ValueError("actual native boundary differs from the scheduled constructor")
+        if witness is not None:
+            witness.complete()
+        # Original native equality precedes projection; capture never supplies
+        # a replacement key or changes the legacy successful receipt.
+        return {"actual": projected.hex(), "scheduled": scheduled.hex()}
+
+
+def _exact_native_start_receipt(
+    native_times: Sequence[Any], scheduled: float, time_type: Callable[[float], Any], arc: str,
+) -> None:
+    """Keep the original empty-history/constructor/native-inequality start gate."""
+    with observe_check("native-start", scheduled, None, boundary="start") as witness:
+        if witness is not None:
+            witness.attempt("history")
+        empty = not native_times
+        if predicate(witness, "native_history_empty", empty):
+            if witness is not None:
+                witness.stages.append("history")
+                witness.attempt("predicates")
+                witness.complete(refused=True)
+            raise ValueError(f"native {arc} start differs from the common constructor epoch")
+        # The original comparison selects the actual operand before invoking
+        # the constructor on its right-hand side.
+        actual_start = native_times[0]
+        if witness is not None:
+            witness.operand("actual", actual_start)
+            witness.attempt("constructor")
+        expected_start = time_type(scheduled)
+        if witness is not None:
+            witness.operand("expected", expected_start)
+            witness.attempt("inequality")
+        differs = actual_start != expected_start
+        if witness is not None:
+            witness.result("not_equal", differs)
+            witness.attempt("predicates")
+        if predicate(witness, "native_start_differs", differs):
+            if witness is not None:
+                witness.complete(refused=True)
+            raise ValueError(f"native {arc} start differs from the common constructor epoch")
+        if witness is not None:
+            witness.complete()
 
 
 def _compose_research_run(
@@ -593,8 +653,7 @@ def _run_sampled_arc(
             # Guard every saved native state, even in that case.
             native_history = simulator.state_history_time_object
             native_times = sorted(native_history, reverse=backward)
-            if not native_times or native_times[0] != Time(epoch):
-                raise ValueError(f"native {arc} start differs from the common constructor epoch")
+            _exact_native_start_receipt(native_times, epoch, Time, arc)
             samples = [(at.to_float(), native_history[at]) for at in native_times]
         else:
             samples = sorted(simulator.state_history.items())

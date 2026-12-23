@@ -1,0 +1,44 @@
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/tudatpy/kernel.so:
+(__TEXT,__text) section
+__ZZN8pybind116detail16type_caster_baseIN5tudat4TimeEE21make_move_constructorIS3_vEEDTcmnw_T_piclsr3stdE7declvalIOS6_EEEtlPFPvPKvEEEPKS6_ENUlSA_E_8__invokeESA_:
+00000000000d75a0	stp	x20, x19, [sp, #-0x20]!
+00000000000d75a4	stp	x29, x30, [sp, #0x10]
+00000000000d75a8	add	x29, sp, #0x10
+00000000000d75ac	mov	x19, x0
+00000000000d75b0	mov	w0, #0x18
+00000000000d75b4	bl	0x11de824 ; symbol stub for: __Znwm
+00000000000d75b8	ldr	w8, [x19]
+00000000000d75bc	str	w8, [x0]
+00000000000d75c0	ldr	d0, [x19, #0x8]
+00000000000d75c4	str	d0, [x0, #0x8]
+00000000000d75c8	str	wzr, [x0, #0x10]
+00000000000d75cc	fcmp	d0, #0.0
+00000000000d75d0	mov	x9, #0x200000000000
+00000000000d75d4	movk	x9, #0x40ac, lsl #48
+00000000000d75d8	fmov	d1, x9
+00000000000d75dc	fccmp	d0, d1, #0x0, pl
+00000000000d75e0	b.lt	0xd7624
+00000000000d75e4	fmov	d1, x9
+00000000000d75e8	fdiv	d1, d0, d1
+00000000000d75ec	fcvtzs	w9, d1
+00000000000d75f0	scvtf	d2, w9
+00000000000d75f4	fcmp	d1, d2
+00000000000d75f8	cset	w10, mi
+00000000000d75fc	sub	w9, w9, w10
+00000000000d7600	add	w8, w9, w8
+00000000000d7604	scvtf	d1, w9
+00000000000d7608	str	w9, [x0, #0x10]
+00000000000d760c	mov	x9, #0x200000000000
+00000000000d7610	movk	x9, #0xc0ac, lsl #48
+00000000000d7614	fmov	d2, x9
+00000000000d7618	fmadd	d0, d1, d2, d0
+00000000000d761c	str	d0, [x0, #0x8]
+00000000000d7620	str	w8, [x0]
+00000000000d7624	ldp	x29, x30, [sp, #0x10]
+00000000000d7628	ldp	x20, x19, [sp], #0x20
+00000000000d762c	ret
+__ZN8pybind116class_IN5tudat4TimeEJEE3defIPFS2_RKS2_RKdEJNS_11is_operatorEEEERS3_PKcOT_DpRKT0_:
+00000000000d7630	sub	sp, sp, #0x80
+00000000000d7634	stp	x24, x23, [sp, #0x40]
+00000000000d7638	stp	x22, x21, [sp, #0x50]
+00000000000d763c	stp	x20, x19, [sp, #0x60]

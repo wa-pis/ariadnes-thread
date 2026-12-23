@@ -7,8 +7,11 @@ defines E42: preserve the original gate, qualify lossless operand capture and
 an independent cold audit, then one conditional T2 departure/day diagnostic
 with exact prefix comparison. This observational recipe cannot complete the
 partial response or resume E41. Model, mission and tolerances stay fixed;
-there are no artificial campaign resource quotas. Implementation, qualification
-and real capture are pending; no SPICE or integration occurred in this design.
+there are no artificial campaign resource quotas. E42.2 is implemented and
+qualified: 11,086 portable and 529 live passes, with frozen checkout, Ruff and
+strict OpenSpec. The [qualification receipt](../../../docs/adr/experiments/0446-native-epoch-qualification.json)
+preserves the reviewed source identities and first oracle failure. E42.3 real
+capture remains unrun and follows only after qualified push and preflight.
 
 ## Prior — continue the independently verified seam correction
 

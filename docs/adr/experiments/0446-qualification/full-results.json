@@ -1,0 +1,64 @@
+[
+  {
+    "checkout_unchanged": true,
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-IB",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "--offline",
+      "--junitxml=/private/tmp/ariadna-e42.geWhVx/qualification-final/portable.xml"
+    ],
+    "elapsed_s": 3831.6991783749545,
+    "exit_code": 0,
+    "lane": "portable",
+    "started_at": "2026-12-23T03:29:40.382985+00:00"
+  },
+  {
+    "checkout_unchanged": true,
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-IB",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "-m",
+      "live",
+      "--junitxml=/private/tmp/ariadna-e42.geWhVx/qualification-final/live.xml"
+    ],
+    "elapsed_s": 666.179518833058,
+    "exit_code": 0,
+    "lane": "live",
+    "started_at": "2026-12-23T04:33:32.868348+00:00"
+  },
+  {
+    "checkout_unchanged": true,
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff",
+      "check",
+      "--no-cache",
+      "src",
+      "tests"
+    ],
+    "elapsed_s": 0.9282382080564275,
+    "exit_code": 0,
+    "lane": "ruff",
+    "started_at": "2026-12-23T04:44:39.875714+00:00"
+  },
+  {
+    "checkout_unchanged": true,
+    "command": [
+      "/opt/homebrew/bin/openspec",
+      "validate",
+      "refine-physical-trajectory",
+      "--strict"
+    ],
+    "elapsed_s": 1.2997175420168787,
+    "exit_code": 0,
+    "lane": "strict",
+    "started_at": "2026-12-23T04:44:41.650149+00:00"
+  }
+]

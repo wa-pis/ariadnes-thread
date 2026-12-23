@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python
+rootdir: /Users/agrudin/dev/my/ariadna
+configfile: pyproject.toml
+collecting ... collected 36 items / 34 deselected / 2 selected
+
+tests/test_research_native_epoch_capture.py::test_constructed_pinned_native_time_exact_alias_rollover_and_zero PASSED [ 50%]
+tests/test_research_native_epoch_capture.py::test_constructed_native_normalization_subtraction_and_projection_match_independent_oracle PASSED [100%]
+
+======================= 2 passed, 34 deselected in 0.68s =======================

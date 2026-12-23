@@ -1,0 +1,19 @@
+[
+  {
+    "checkout_unchanged": true,
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-IB",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "--offline",
+      "--junitxml=/private/tmp/ariadna-e42.geWhVx/qualification/portable.xml"
+    ],
+    "elapsed_s": 34.4422069999855,
+    "exit_code": 2,
+    "lane": "portable",
+    "started_at": "2026-12-23T03:27:00.453069+00:00"
+  }
+]

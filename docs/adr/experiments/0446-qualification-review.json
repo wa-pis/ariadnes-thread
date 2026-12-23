@@ -1,0 +1,37 @@
+{
+  "decision": "qualification-verified; qualified commit/push required before retained preflight",
+  "initial_document_validation": {
+    "artifact_pins": 36,
+    "current_state_lines": 59,
+    "json_files": 14,
+    "local_links": 1146,
+    "qualification_sha256": "5ea6bdfd94e7ff6978a2519069ae16871956e298af7fdc62c062c2ef6c0fc0fd",
+    "retained_case39_dispatches": 0,
+    "unchanged_source_test_educational_pins": 534
+  },
+  "qualification_sha256": "5ea6bdfd94e7ff6978a2519069ae16871956e298af7fdc62c062c2ef6c0fc0fd",
+  "raw_failure_log_custody": {
+    "original_pytest_trailing_whitespace_lines": [
+      10,
+      12,
+      16,
+      40
+    ],
+    "path": "docs/adr/experiments/0446-qualification/e42-time-oracle-first-failure.log",
+    "policy": "preserve raw evidence bytes; staged whitespace check excludes only this pinned log",
+    "sha256": "c5db668a856f4586f42b27c06dbef1052bfecadd1a108e3557dc1a09f037362d"
+  },
+  "retained_e42_3_executed": false,
+  "reviews": {
+    "entry": {
+      "sha256": "b74d874ab0655ceb4aec5e45cddbb0c52a7317704643a3ae696c36991cc86d8e",
+      "text": "Independent E42.2 final factual qualification review \u2014 PASS\n\nReviewed the canonical working checkout at /Users/agrudin/dev/my/ariadna,\nthe new ADR0446 qualification record, retained qualification evidence and\nADR/CURRENT/OpenSpec/index changes. Method: read-only file/hash/JSON/XML/source\ninspection. No tests, native imports, SPICE, optimizer, propagation or Git\nmutation were performed for this review. Only this external review was written.\n\nVerified qualification SHA256:\n5ea6bdfd94e7ff6978a2519069ae16871956e298af7fdc62c062c2ef6c0fc0fd\nThe canonical record's 36 artifact pins all match the retained ordinary files.\nIts 149 current executable-source pins match the current exact source inventory.\nAll 533 frozen nonignored source/test files and the educational baseline match\nboth the final frozen snapshot and the current checkout; no nonignored\nsource/test files were added or removed. All five final snapshots are identical\nin their 3327 file hashes, Git status and HEAD. The qualification's old/new\ncompatibility map is exact: three changed legacy paths, six new E42 modules,\nunchanged historical identities and separate current source identity.\n\nAll 27 saved input pins match the fixed design and immutable 0445 retention.\nThe static saved-plan digest, clock, compatibility and source receipts agree\nwith qualification. Six Conda metadata hashes, the Python executable and five\npinned native clock/header/binding files match the recorded installed inputs.\nAll six required qualification flags are literally true; retained_executed is\nfalse. Qualification authority remains conditional on this record being\ncommitted and pushed in a clean dev checkout; current staging/commit is correctly\nthe next workflow step, before retained dispatch.\n\nFull-suite JUnit and raw log summaries agree: 11086 portable passes plus 42\nexplicit historical-environment skips (11128 total, no errors/failures), and\n529 live passes with no skips/errors/failures. Lane result receipts show exit0\nand unchanged checkout for portable, live, Ruff and strict OpenSpec. Raw logs\ncorroborate the documented 3829.86s/664.12s pytest durations. The earlier portable\nattempt is separately retained with exit2/SIGINT, 843 passes, seven skips and\nunchanged checkout; it is not counted as a complete pass. The initial oracle\nfailure and later native parity success are both preserved. The controlled\nsource cases corroborate 27 constructors, eight subtractions and six audited\nTime-only receipts; no new observation of historical case39 is claimed.\n\nDocumentation consistently keeps E42.3 unrun and conditional on qualified\npush and exact runtime/resource preflight: one fresh original T2 departure burn,\nexact legacy scientific prefix comparison before conditional day coast, same\nfresh environment and propagated carry, then stop. No T3, optimizer, transit,\nreverse, correction, retry or E41 continuation is authorized by qualification.\nThe manufactured return-copy counterexample is distinguished from mathematical\noperand difference and does not attribute or repair the historical refusal.\nStrict closure and external physical validation remain unresolved.\n\nNo material findings. Root owns the verified stage's commit and push.\n"
+    },
+    "numerics": {
+      "sha256": "2a995c8e0bf25d7089ee0fcca5f4be272daa1fbffb22a0a17d5f84bf47cc06ef",
+      "text": "PASS \u2014 read-only E42.2 numerical qualification review.\n\nReviewed ADR0446's new implementation/qualification section, qualification JSON, preserved first oracle failure, pinned return-copy disassembly, final native parity log, current oracle and controlled challenge test definitions. No edits to checkout, tests, native imports, integration, optimizer or retained scientific calculations were performed for this review.\n\nThe challenged represented mathematical difference is exactly -1/9007199254740992 s. The independently witnessed native comparison is false while the bound subtraction returns (0,+0), so its projection is zero. The documentation preserves all three facts and does not replace componentwise equality with mathematical-total or projected-label equality.\n\nThe one explicit returned-Time copy normalization is supported by Time's copy-constructor normalization, the pinned kernel caster disassembly, the retained initial counterexample and the final passing controlled parity tests. The direct constructor oracle is unchanged; the model does not normalize to convergence. The documented evidence counts match the controlled test definitions: 27 constructors/projections, eight subtractions/projections and six independently audited receipts, including positive and negative hidden aliases and signed zero. This finite controlled qualification is not a proof of historical case39's cause, and the ADR does not claim one or weaken the gate.\n\nQualification receipt SHA256 is 5ea6bdfd94e7ff6978a2519069ae16871956e298af7fdc62c062c2ef6c0fc0fd, matching the ADR. All 36 retained artifact hashes match. The current auditor source matches its receipt pin. Retained focused logs show 48 auditor and 36 capture passes; the two selected native parity tests pass. Saved complete-suite XML/logs support 11086 portable passes plus 42 skips and 529 live passes with zero failures/errors; stated lane durations match pytest summaries (3830-second portable / 664-second live scale). The interrupted attempt is clearly distinguished from a complete-suite pass.\n\nThe new section explicitly leaves E42.3 unrun, historical attribution unresolved, and target closure/physical validity unestablished. No numerical or scientific-contract defect found within this review's scope.\n"
+    }
+  },
+  "schema": "ariadna-e42-qualification-final-review-v1",
+  "source_tests_changed_after_full_qualification": false
+}

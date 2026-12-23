@@ -2,16 +2,16 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E42 epoch diagnosis designed; implementation next
+## Current: E42.2 qualified; retained epoch capture next
 
 [ADR0445](docs/adr/0445-retain-adaptive-seam-correction.md): 154 new arcs, one accepted correction at `c00fe578b1a0`; independent audit passed.
 Remaining seam: 14,393,288.539 km / 978.865870 m/s; current T2/T3 checks pass.
 The next stencil refused exact native epoch equality. No closure/physical validation; no E41 replay.
 [ADR0446](docs/adr/0446-design-native-epoch-refusal-capture.md) fixes lossless operand capture and an independent audit at the unchanged gate.
-Next: implement/qualify E42.2 on artificial/cold and controlled native cases.
-E42.3 is conditional on qualification: one T2 burn/day path, no resumed fit.
-This design ran no SPICE, integration or runtime tests.
-E41.2: 10,963 portable / 525 live passes. Standing automation has no artificial quotas.
+E42.2: 11,086 portable / 529 live passes, 40 final cold checks, Ruff/strict; checkout frozen.
+[Qualification](docs/adr/experiments/0446-native-epoch-qualification.json) preserves old/new identities and first oracle failure.
+Next: qualified push/preflight, then one E42.3 fresh T2 burn/day path; retained capture unrun.
+No resumed fit or retained case39 dispatch occurred in qualification. No artificial quotas.
 
 ## Prior: E40.3 independently audited and pushed
 

@@ -1,0 +1,52 @@
+E42 entry/workflow/input custody independent review
+Scope: src/space_nav/research_native_epoch/{inputs,workflow,__main__}.py,
+with shared E37 arc-selection and assessment diff read for sequencing.
+Method: source inspection only. No scientific execution or repository mutation
+during the review; no tests were run while the full-suite freeze was active.
+
+Two material findings were reported and accepted by the workflow owner:
+1. audit_records allowed row=None and first_error=None after erasing an otherwise
+   successful flight/profile.json and rebuilding the self-declared process
+   ledger. This skipped shared scientific assessment while returning
+   artifact_valid=True with an invented earlier-native-refused disposition.
+   Production collect can leave row=None only after a caught exception.
+   Require a retained typed first error for missing returned rows, and bind row,
+   first-error and profile publication disposition consistently.
+2. audit_records did not read prefix.json. A modified or missing prefix receipt
+   with a rebuilt file ledger was silently accepted. Bind its exact presence and
+   canonical content to the independently reconstructed prefix comparison.
+
+The native/source custody and scientific sequencing inspected are otherwise
+consistent with ADR0446: fixed design and 27 saved receipt pins are authenticated
+against immutable retention; historical source identities remain separate from
+current reviewed instrumentation; current qualification pins all executable
+sources/runtime/clock and the compatibility record; dispatch requires isolated
+Python, clean committed pushed dev and exact qualification bytes. One fresh
+NativeSetup is prepared, then unchanged verify_context enforces original seed,
+force, kernel, runtime, mass and frame facts while allowing honest new source and
+qualification identities. Fresh T2 evaluates only original departure burn and
+conditional day coast; exact legacy scientific prefix comparison precedes coast
+binding, and no archived state substitutes for propagated state. No E41 cache,
+_same_context bypass, optimizer, T3, reverse, retry or continuation is used.
+
+Capture audit binds invocation, source/context/force identities and per-boundary
+scope; checks scalar receipts independently, complete-arc three-check topology,
+first epoch failure and original error chain. Missing publications remain
+capture-incomplete and artifact_valid=False rather than certified operands.
+First-error and custody errors stay distinct. Cancellation and unavailable-
+snapshot paths were already covered by the focused cold entry tests.
+
+Status at review handoff: workflow owner fixing the two findings; regression
+coverage added in the authorized test file for erased row/error/profile and
+modified/removed prefix receipts with rebuilt file ledgers. Reverification is
+required before the next full qualification freeze.
+
+Reverification after workflow fixes:
+The owner now binds prefix receipt presence/content (literal boolean), requires
+an original typed first_error when row is absent and no first_error for a clean
+returned profile. Final focused cold-entry tests: 40 passed in 14.53s; Ruff clean.
+Raw outputs retained without overwriting prior attempts:
+/private/tmp/ariadna-native-epoch-entry/focused-tests-review-fixed.log
+/private/tmp/ariadna-native-epoch-entry/focused-ruff-review-fixed.log
+No remaining material findings from this review. Owned test file is frozen;
+no full suite, native/SPICE or optimizer was run by this reviewer.

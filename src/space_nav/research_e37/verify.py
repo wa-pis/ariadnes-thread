@@ -103,8 +103,10 @@ def _capture(row: CaseData, arcs: list[CaseData], bundle: CaseData, path: Path) 
 
 
 def assess(row: CaseData, arcs: list[CaseData], bundle: CaseData, role: str, witness: Path, *,
-           approach_only: bool = False) -> CaseData:
+           approach_only: bool = False, stop_after_day: bool = False) -> CaseData:
     """Rebuild exact native histories, boundaries, safety and mass from retained operands."""
+    require(type(stop_after_day) is bool and (not stop_after_day or approach_only),
+            "day-only assessment requires approach-only mode")
     profile = PROFILES[ROLES.index(role)]
     saved, seed = bundle["saved"], bundle["seed"]
     require(row["profile"] == profile and 1 <= row["arc_records"] == len(arcs) <= 4
@@ -174,8 +176,8 @@ def assess(row: CaseData, arcs: list[CaseData], bundle: CaseData, role: str, wit
     status = row["status"]
     require(status in ("complete", "blocked", "tnw-refused", "guard-refused")
             and (row["error"] is None) == (status == "complete")
-            and (status != "complete" or reached == (3 if approach_only else 4))
-            and (not approach_only or len(arcs) <= 3)
+            and (status != "complete" or reached == (2 if stop_after_day else 3 if approach_only else 4))
+            and len(arcs) <= (2 if stop_after_day else 3 if approach_only else 4)
             and (status != "guard-refused" or arcs[-1]["first_rejected"] is not None), "profile disposition")
     _capture(row, arcs, bundle, witness)
     return {"status": status, "states": states if reached else [], "E36_exact_match": compare if reached >= 2 else None,

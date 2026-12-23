@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "command": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python -IB -m pytest -q -p no:cacheprovider tests/test_research_native_epoch_audit.py",
+      "exit_code": 0,
+      "log": "/private/tmp/e42-auditor-final-focused.log",
+      "passed": 48
+    },
+    {
+      "command": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff check --no-cache src/space_nav/research_native_epoch/audit.py tests/test_research_native_epoch_audit.py",
+      "exit_code": 0,
+      "log": "/private/tmp/e42-auditor-final-ruff.log"
+    }
+  ],
+  "created_utc": "2026-12-23T03:25:51.353567+00:00",
+  "independent_live_parity": "native branch agent reports 27 constructor/projection cases, 8 subtraction/projection cases, 6 audited Time-only receipts passed; see its retained focused record",
+  "log_sha256": {
+    "/private/tmp/e42-auditor-final-focused.log": "dcf3ecf333d09ec8aca68594a981c5dfeb01215428309b91057de3aa3ffc0ac1",
+    "/private/tmp/e42-auditor-final-ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/private/tmp/e42-time-oracle-first-failure.log": "c5db668a856f4586f42b27c06dbef1052bfecadd1a108e3557dc1a09f037362d",
+    "/private/tmp/e42-time-return-copy-disassembly.log": "c000406ace2c1599564536fb54ef927cdb42384786eb02dae676a6f60235a335"
+  },
+  "native_imports_by_auditor_agent": 0,
+  "optimizer_calls": 0,
+  "oracle_correction": "native operator constructor plus one pinned return-copy normalization; direct constructor unchanged",
+  "retained_scientific_dispatches": 0,
+  "schema": "ariadna-e42-auditor-focused-qualification-v1",
+  "scope": "owned independent auditor; artificial offline tests and read-only pinned source/binary inspection",
+  "source_sha256": {
+    "src/space_nav/research_native_epoch/audit.py": "e32025f5842f0db045b4b3462c2bea63494f8a9859d18f28cd7387407141ad1d",
+    "tests/test_research_native_epoch_audit.py": "2d82a7d92b238a8590c1b2010331d8b9c79578033365658b2711d9b81730770a"
+  }
+}
