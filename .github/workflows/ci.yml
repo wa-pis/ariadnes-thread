@@ -54,7 +54,9 @@ jobs:
       - name: Run exact developer acceptance on unchanged checkout
         if: ${{ inputs.verify_make_check }}
         timeout-minutes: 180
-        run: python scripts/ci_runner.py developer-check --output "$RUNNER_TEMP/ariadna-ci/developer-check"
+        # setup-miniconda exports CONDA as its install directory; Make's CONDA
+        # variable instead denotes an executable. Keep the active prefix/name.
+        run: env -u CONDA python scripts/ci_runner.py developer-check --output "$RUNNER_TEMP/ariadna-ci/developer-check"
       - name: Sanitize requested developer acceptance evidence
         if: ${{ always() && inputs.verify_make_check }}
         run: python scripts/ci_runner.py sanitize --output "$RUNNER_TEMP/ariadna-ci/developer-check"

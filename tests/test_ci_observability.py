@@ -182,6 +182,25 @@ def test_developer_macro_runs_real_make_and_detects_failure_or_mutation(
     assert result["checkout_unchanged"] is (mode != "mutation")
 
 
+def test_make_directory_variable_collision_is_cleared_at_ci_boundary(tmp_path: Path) -> None:
+    """The setup action's directory variable must not become Make's executable."""
+    prefix, binary = tmp_path / "artificial-conda-prefix", tmp_path / "bin"
+    prefix.mkdir()
+    binary.mkdir()
+    executable = binary / "conda"
+    executable.write_text("#!/bin/sh\nprintf 'artificial-conda-command:%s\\n' \"$*\"\n")
+    executable.chmod(0o755)
+    (tmp_path / "Makefile").write_text("CONDA ?= conda\ncheck:\n\t@$(CONDA) run -n $(ENV) echo fixture\n")
+    env = {**os.environ, "CONDA": str(prefix), "PATH": str(binary) + os.pathsep + os.environ["PATH"]}
+    command = ["make", "ENV=space-nav-artificial-check", "check"]
+    inherited = subprocess.run(command, cwd=tmp_path, env=env, capture_output=True, text=True, check=False)
+    assert inherited.returncode != 0 and "Permission denied" in inherited.stderr
+    cleared = subprocess.run(["env", "-u", "CONDA", *command], cwd=tmp_path, env=env,
+                             capture_output=True, text=True, check=False)
+    assert cleared.returncode == 0, cleared.stderr
+    assert "artificial-conda-command:run -n space-nav-artificial-check echo fixture" in cleared.stdout
+
+
 def test_published_diagnostics_remove_secrets_and_private_urls(
         monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.syspath_prepend(str(SCRIPTS))
