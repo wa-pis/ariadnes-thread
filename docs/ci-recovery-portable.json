@@ -1,0 +1,1677 @@
+{
+  "schema": "ariadna-ci-completed-portable-v1",
+  "completed_make_records": [
+    {
+      "run_id": 51360687630,
+      "quality_job_id": 158679879815,
+      "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51360687630",
+      "source_sha": "346cde2fc0dcf56bcc5d54143f099e39cb39af53",
+      "job_conclusion": "failure",
+      "job_completed_at": "2026-12-23T16:45:59Z",
+      "developer_check": {
+        "checkout_unchanged": true,
+        "environment": "space-nav-ci-quality",
+        "head": "346cde2fc0dcf56bcc5d54143f099e39cb39af53",
+        "returncode": 2,
+        "success": false
+      },
+      "make": {
+        "command": [
+          "make",
+          "ENV=space-nav-ci-quality",
+          "check"
+        ],
+        "elapsed_s": 6851.056752601,
+        "returncode": 2
+      },
+      "portable_summary": "18 failed, 11293 passed, 48 skipped, 530 deselected in 6847.05s (1:54:07)",
+      "portable_elapsed_s": 6847.05,
+      "live_executed": false,
+      "live_reason": "make stopped after nonzero portable pytest; independent live jobs are separate evidence",
+      "ruff": {
+        "command": [
+          "conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav-ci-quality",
+          "ruff",
+          "check",
+          "src",
+          "tests"
+        ],
+        "returncode": 0,
+        "stdout_confirmation": true
+      },
+      "cli": {
+        "command": [
+          "space-nav",
+          "--help"
+        ],
+        "elapsed_s": 0.08976766699998961,
+        "returncode": 0
+      },
+      "native_smoke": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+          "-IB",
+          "-c",
+          "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+        ],
+        "elapsed_s": 0.38232771399999876,
+        "returncode": 0
+      },
+      "freeze": {
+        "file_count_before": 3808,
+        "file_count_after": 3808,
+        "head_equal": true,
+        "status_before": "",
+        "status_after": "",
+        "snapshots_equal": true,
+        "file_hash_maps_equal": true,
+        "before_snapshot_sha256": "e530f5b5162d4b6346f1700f810eba6c2eca05d614b6ec37e185e173ad6d816d",
+        "after_snapshot_sha256": "e530f5b5162d4b6346f1700f810eba6c2eca05d614b6ec37e185e173ad6d816d"
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_earth_coast_study.py::test_parent_replay_and_exclusive_attempt[False]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": false
+        },
+        {
+          "nodeid": "tests/test_earth_coast_study.py::test_parent_replay_and_exclusive_attempt[True]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": false
+        },
+        {
+          "nodeid": "tests/test_long_b_study.py::test_mock_parent_watchdog_and_receipt_binding[False]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": false
+        },
+        {
+          "nodeid": "tests/test_long_b_study.py::test_mock_parent_watchdog_and_receipt_binding[True]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": false
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[passed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[corrupt-receipt]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[watchdog]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+          "first_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_cold_continuous_crosses_o0/continuous/worker.stderr.log'",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[native]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-70487caed7528cc0cb54e2fb8643c0ae4ba4adf65051d8e274f45b6b8d935629.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[import]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-fb35e8c3c20d92ec5dd6929e2edeb3225b18ac381161c81136346341cc9fe9b3.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[terminate]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-e9e34ac37ae8df1c51cd319b880fd7ddf89dc40d60179b9673bef8aa6e596fea.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[mutate]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-a78f02d9453f13d7822be71b8e607c0b8f5f1eeaa9cb8cf84fd467710d700e7f.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_supervisor_forwards_user_interrupt_without_restart",
+          "first_error": "AssertionError: ('{\"exit_code\": 2, \"output\": \"/tmp/pytest-of-runner/pytest-0/test_cold_supervisor_forwards_0/continuous\"}",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_signalled_parent_without_return_refuses_before_factory",
+          "first_error": "assert (not False and 'orbit-result.json' in \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-ce785e1d21d5cb423644f9b1e3f3088b24c7728ee8924c26a3ab538454e507ff.lock'\")",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_precision_campaign.py::test_actual_published_ssb_unit_domain_joins_without_current_qualification",
+          "first_error": "space_nav.research_precision_audit.PrecisionAuditError: regular pinned file /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0404-precision-qualification.json",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[ok-passed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[wrong-hash-failed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[late-failed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        }
+      ],
+      "raw_artifact_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-346cde2-quality",
+      "full_failure_tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-346cde2-quality/all-first-failure-tracebacks.txt"
+    },
+    {
+      "run_id": 51364546224,
+      "quality_job_id": 158693215070,
+      "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51364546224",
+      "source_sha": "1d6372457d28360c7318635de72239c9d93e7469",
+      "job_conclusion": "failure",
+      "job_completed_at": "2026-12-23T16:33:18Z",
+      "developer_check": {
+        "checkout_unchanged": true,
+        "environment": "space-nav-ci-quality",
+        "head": "1d6372457d28360c7318635de72239c9d93e7469",
+        "returncode": 2,
+        "success": false
+      },
+      "make": {
+        "command": [
+          "make",
+          "ENV=space-nav-ci-quality",
+          "check"
+        ],
+        "elapsed_s": 4995.395790401,
+        "returncode": 2
+      },
+      "portable_summary": "19 failed, 11296 passed, 48 skipped, 530 deselected in 4990.64s (1:23:10)",
+      "portable_elapsed_s": 4990.64,
+      "live_executed": false,
+      "live_reason": "make stopped after nonzero portable pytest; independent live jobs are separate evidence",
+      "ruff": {
+        "command": [
+          "conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav-ci-quality",
+          "ruff",
+          "check",
+          "src",
+          "tests"
+        ],
+        "returncode": 0,
+        "stdout_confirmation": true
+      },
+      "cli": {
+        "command": [
+          "space-nav",
+          "--help"
+        ],
+        "elapsed_s": 0.067870470999992,
+        "returncode": 0
+      },
+      "native_smoke": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+          "-IB",
+          "-c",
+          "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+        ],
+        "elapsed_s": 0.27250746300001083,
+        "returncode": 0
+      },
+      "freeze": {
+        "file_count_before": 3810,
+        "file_count_after": 3810,
+        "head_equal": true,
+        "status_before": "",
+        "status_after": "",
+        "snapshots_equal": true,
+        "file_hash_maps_equal": true,
+        "before_snapshot_sha256": "7b1772c774fba0340646e79514d7184fdff2cd39aa0cd2506e8f368236b57510",
+        "after_snapshot_sha256": "7b1772c774fba0340646e79514d7184fdff2cd39aa0cd2506e8f368236b57510"
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_extension_launch.py::test_archived_restart_binds_without_science",
+          "first_error": "ValueError: input SHA256: tests/test_long_b_study.py",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[passed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[corrupt-receipt]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[watchdog]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_preparation_requires_all_sources_and_actual_frozen_bytes",
+          "first_error": "ValueError: preparation file digest: tests/test_long_b_study.py",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff_inputs.py::test_archive_read_checks_inherited_profiles_and_guard_metadata_only",
+          "first_error": "ValueError: input SHA256: tests/test_long_b_study.py",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+          "first_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_cold_continuous_crosses_o0/continuous/worker.stderr.log'",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[native]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-70487caed7528cc0cb54e2fb8643c0ae4ba4adf65051d8e274f45b6b8d935629.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[import]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-fb35e8c3c20d92ec5dd6929e2edeb3225b18ac381161c81136346341cc9fe9b3.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[terminate]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-e9e34ac37ae8df1c51cd319b880fd7ddf89dc40d60179b9673bef8aa6e596fea.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[mutate]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-a78f02d9453f13d7822be71b8e607c0b8f5f1eeaa9cb8cf84fd467710d700e7f.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_supervisor_forwards_user_interrupt_without_restart",
+          "first_error": "AssertionError: ('{\"exit_code\": 2, \"output\": \"/tmp/pytest-of-runner/pytest-0/test_cold_supervisor_forwards_0/continuous\"}",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_signalled_parent_without_return_refuses_before_factory",
+          "first_error": "assert (not False and 'orbit-result.json' in \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-ce785e1d21d5cb423644f9b1e3f3088b24c7728ee8924c26a3ab538454e507ff.lock'\")",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_orbit_restart.py::test_known_tail_failure_is_recovered_as_data_without_promoting_process[ariadna-e29-renewed-closed-evidence-v1]",
+          "first_error": "ValueError: E26 audit: row elapsed subtraction",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_orbit_restart.py::test_known_tail_failure_is_recovered_as_data_without_promoting_process[ariadna-e29-restart-closed-evidence-v1]",
+          "first_error": "ValueError: E26 audit: row elapsed subtraction",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_precision_campaign.py::test_actual_published_ssb_unit_domain_joins_without_current_qualification",
+          "first_error": "space_nav.research_precision_audit.PrecisionAuditError: regular pinned file /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0404-precision-qualification.json",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[ok-passed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[wrong-hash-failed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[late-failed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        }
+      ],
+      "raw_artifact_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-1d63724-quality",
+      "full_failure_tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-1d63724-quality/all-first-failure-tracebacks.txt"
+    },
+    {
+      "run_id": 51362670391,
+      "quality_job_id": 158686801716,
+      "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51362670391",
+      "source_sha": "1f95cb8017bb44552bb340faf94e694470f40dd2",
+      "job_conclusion": "failure",
+      "job_completed_at": "2026-12-23T17:01:53Z",
+      "developer_check": {
+        "checkout_unchanged": true,
+        "environment": "space-nav-ci-quality",
+        "head": "1f95cb8017bb44552bb340faf94e694470f40dd2",
+        "returncode": 2,
+        "success": false
+      },
+      "make": {
+        "command": [
+          "make",
+          "ENV=space-nav-ci-quality",
+          "check"
+        ],
+        "elapsed_s": 7223.682778082,
+        "returncode": 2
+      },
+      "portable_summary": "17 failed, 11296 passed, 48 skipped, 530 deselected in 7219.51s (2:00:19)",
+      "portable_elapsed_s": 7219.51,
+      "live_executed": false,
+      "live_reason": "make stopped after nonzero portable pytest; independent live jobs are separate evidence",
+      "ruff": {
+        "command": [
+          "conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav-ci-quality",
+          "ruff",
+          "check",
+          "src",
+          "tests"
+        ],
+        "returncode": 0,
+        "stdout_confirmation": true
+      },
+      "cli": {
+        "command": [
+          "space-nav",
+          "--help"
+        ],
+        "elapsed_s": 0.0982232209999978,
+        "returncode": 0
+      },
+      "native_smoke": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+          "-IB",
+          "-c",
+          "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+        ],
+        "elapsed_s": 0.37313816099999997,
+        "returncode": 0
+      },
+      "freeze": {
+        "file_count_before": 3810,
+        "file_count_after": 3810,
+        "head_equal": true,
+        "status_before": "",
+        "status_after": "",
+        "snapshots_equal": true,
+        "file_hash_maps_equal": true,
+        "before_snapshot_sha256": "ca53649d2118584eac99c7ed10806a54948c6b1845b4ffdbe12766704621a179",
+        "after_snapshot_sha256": "ca53649d2118584eac99c7ed10806a54948c6b1845b4ffdbe12766704621a179"
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_extension_launch.py::test_archived_restart_binds_without_science",
+          "first_error": "ValueError: input SHA256: tests/test_long_b_study.py",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[passed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[corrupt-receipt]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[watchdog]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_preparation_requires_all_sources_and_actual_frozen_bytes",
+          "first_error": "ValueError: preparation file digest: tests/test_long_b_study.py",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff_inputs.py::test_archive_read_checks_inherited_profiles_and_guard_metadata_only",
+          "first_error": "ValueError: input SHA256: tests/test_long_b_study.py",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+          "first_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_cold_continuous_crosses_o0/continuous/worker.stderr.log'",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[native]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-70487caed7528cc0cb54e2fb8643c0ae4ba4adf65051d8e274f45b6b8d935629.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[import]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-fb35e8c3c20d92ec5dd6929e2edeb3225b18ac381161c81136346341cc9fe9b3.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[terminate]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-e9e34ac37ae8df1c51cd319b880fd7ddf89dc40d60179b9673bef8aa6e596fea.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[mutate]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-a78f02d9453f13d7822be71b8e607c0b8f5f1eeaa9cb8cf84fd467710d700e7f.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_supervisor_forwards_user_interrupt_without_restart",
+          "first_error": "AssertionError: ('{\"exit_code\": 2, \"output\": \"/tmp/pytest-of-runner/pytest-0/test_cold_supervisor_forwards_0/continuous\"}",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_signalled_parent_without_return_refuses_before_factory",
+          "first_error": "assert (not False and 'orbit-result.json' in \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-ce785e1d21d5cb423644f9b1e3f3088b24c7728ee8924c26a3ab538454e507ff.lock'\")",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_precision_campaign.py::test_actual_published_ssb_unit_domain_joins_without_current_qualification",
+          "first_error": "space_nav.research_precision_audit.PrecisionAuditError: regular pinned file /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0404-precision-qualification.json",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[ok-passed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[wrong-hash-failed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[late-failed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        }
+      ],
+      "raw_artifact_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-1f95cb8-quality",
+      "full_failure_tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-1f95cb8-quality/all-first-failure-tracebacks.txt"
+    }
+  ],
+  "completed_required_portable": [
+    {
+      "source_sha": "e2ebe1dee63fc8a4bf3777405c355ecb8c183494",
+      "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51367709574",
+      "job_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51367709574/job/158704185446",
+      "artifact_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51367709574/artifacts/17685287202",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "-vv",
+        "-rA",
+        "--tb=short",
+        "--show-capture=no",
+        "--offline",
+        "--junitxml=/home/runner/work/_temp/ariadna-ci/portable/junit.xml"
+      ],
+      "returncode": 1,
+      "elapsed_s": 5077.154517532,
+      "selected": 11383,
+      "passed": 11314,
+      "failed": 19,
+      "errors": 0,
+      "skipped": 50,
+      "junit_cases": 11383,
+      "full_phase_summary_complete": true,
+      "incomplete_nodeids": [],
+      "checks": {
+        "at_least_one_pass": true,
+        "checkout_unchanged": true,
+        "complete": true,
+        "junit_complete": true,
+        "junit_success": false,
+        "nonempty": true,
+        "pytest_success": false,
+        "same_order_and_collection": true
+      },
+      "frozen_checkout": {
+        "files": 3812,
+        "before_after_identical": true
+      },
+      "portable_nodeids_sha256": "6fd5c1375f28314d2925540a9940cf1e5dbc62a26236ebd9622ab7efeae596ea",
+      "failed_by_module": {
+        "tests/test_extension_launch.py": 1,
+        "tests/test_post_cutoff.py": 4,
+        "tests/test_post_cutoff_inputs.py": 1,
+        "tests/test_research_continuous_cli.py": 7,
+        "tests/test_research_orbit_restart.py": 2,
+        "tests/test_research_precision_campaign.py": 1,
+        "tests/test_split_coast_study.py": 3
+      },
+      "failures": [
+        {
+          "duration_s": 1.5945621550000055,
+          "event": "report",
+          "nodeid": "tests/test_extension_launch.py::test_archived_restart_binds_without_science",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_extension_launch.py:23: in test_archived_restart_binds_without_science\n    _, bundle = loaded[\"design_inputs\"](ROOT, no_work)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0194-extension-inputs.py:101: in design_inputs\n    prior = old_module[\"load\"](root, check)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0189-post-cutoff-inputs.py:335: in load\n    read(root, path, sha, check)\ndocs/adr/experiments/0189-post-cutoff-inputs.py:51: in read\n    require(digest(raw) == expected, f\"input SHA256: {path}\")\ndocs/adr/experiments/0189-post-cutoff-inputs.py:34: in require\n    raise ValueError(label)\nE   ValueError: input SHA256: tests/test_long_b_study.py"
+        },
+        {
+          "duration_s": 0.002062574999968092,
+          "event": "report",
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[passed]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_post_cutoff.py:274: in test_parent_watchdog_and_receipts_without_launching_a_child\n    parent = launch.launch(\"study\",directory,pin)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0189-post-cutoff-launch.py:92: in launch\n    require(Path(sys.executable).resolve().parent.parent.name == \"space-nav\", \"pinned space-nav Python required\")\ndocs/adr/experiments/0189-post-cutoff-launch.py:50: in require\n    raise ValueError(message)\nE   ValueError: pinned space-nav Python required"
+        },
+        {
+          "duration_s": 0.0008012339999368123,
+          "event": "report",
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[corrupt-receipt]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_post_cutoff.py:274: in test_parent_watchdog_and_receipts_without_launching_a_child\n    parent = launch.launch(\"study\",directory,pin)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0189-post-cutoff-launch.py:92: in launch\n    require(Path(sys.executable).resolve().parent.parent.name == \"space-nav\", \"pinned space-nav Python required\")\ndocs/adr/experiments/0189-post-cutoff-launch.py:50: in require\n    raise ValueError(message)\nE   ValueError: pinned space-nav Python required"
+        },
+        {
+          "duration_s": 0.0007718439999280235,
+          "event": "report",
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[watchdog]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_post_cutoff.py:274: in test_parent_watchdog_and_receipts_without_launching_a_child\n    parent = launch.launch(\"study\",directory,pin)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0189-post-cutoff-launch.py:92: in launch\n    require(Path(sys.executable).resolve().parent.parent.name == \"space-nav\", \"pinned space-nav Python required\")\ndocs/adr/experiments/0189-post-cutoff-launch.py:50: in require\n    raise ValueError(message)\nE   ValueError: pinned space-nav Python required"
+        },
+        {
+          "duration_s": 0.020829275999972197,
+          "event": "report",
+          "nodeid": "tests/test_post_cutoff.py::test_preparation_requires_all_sources_and_actual_frozen_bytes",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_post_cutoff.py:317: in test_preparation_requires_all_sources_and_actual_frozen_bytes\n    assert prepare.verify(tmp_path, store(), lambda:None) == tested\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0189-post-cutoff-prepare.py:53: in verify\n    read(name, digest)\ndocs/adr/experiments/0189-post-cutoff-prepare.py:36: in read\n    require(sha256(data).hexdigest() == digest, \"preparation file digest: \" + str(path))\ndocs/adr/experiments/0189-post-cutoff-prepare.py:26: in require\n    raise ValueError(label)\nE   ValueError: preparation file digest: tests/test_long_b_study.py"
+        },
+        {
+          "duration_s": 1.0618413219999638,
+          "event": "report",
+          "nodeid": "tests/test_post_cutoff_inputs.py::test_archive_read_checks_inherited_profiles_and_guard_metadata_only",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_post_cutoff_inputs.py:162: in test_archive_read_checks_inherited_profiles_and_guard_metadata_only\n    bundle = loader(ROOT, check)\n             ^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0189-post-cutoff-inputs.py:335: in load\n    read(root, path, sha, check)\ndocs/adr/experiments/0189-post-cutoff-inputs.py:51: in read\n    require(digest(raw) == expected, f\"input SHA256: {path}\")\ndocs/adr/experiments/0189-post-cutoff-inputs.py:34: in require\n    raise ValueError(label)\nE   ValueError: input SHA256: tests/test_long_b_study.py"
+        },
+        {
+          "duration_s": 2.7291042829999697,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:152: in test_cold_continuous_crosses_old_objective_and_native_quotas\n    assert actual.returncode == 0, actual.stdout + actual.stderr + (output / 'worker.stderr.log').read_text()\n                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/pathlib.py:1027: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/pathlib.py:1013: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_cold_continuous_crosses_o0/continuous/worker.stderr.log'"
+        },
+        {
+          "duration_s": 2.7242362460000322,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[native]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:201: in test_cold_failures_preserve_actual_process_and_first_error\n    assert not owner['passed'] and owner['first_error'] and marker.exists()\nE   assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-70487caed7528cc0cb54e2fb8643c0ae4ba4adf65051d8e274f45b6b8d935629.lock'\" and False)\nE    +  where False = exists()\nE    +    where exists = PosixPath('/tmp/pytest-of-runner/pytest-0/test_cold_failures_preserve_ac0/factory-imported').exists"
+        },
+        {
+          "duration_s": 2.726530175999983,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[import]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:201: in test_cold_failures_preserve_actual_process_and_first_error\n    assert not owner['passed'] and owner['first_error'] and marker.exists()\nE   assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-fb35e8c3c20d92ec5dd6929e2edeb3225b18ac381161c81136346341cc9fe9b3.lock'\" and False)\nE    +  where False = exists()\nE    +    where exists = PosixPath('/tmp/pytest-of-runner/pytest-0/test_cold_failures_preserve_ac1/factory-imported').exists"
+        },
+        {
+          "duration_s": 2.727558813000087,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[terminate]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:201: in test_cold_failures_preserve_actual_process_and_first_error\n    assert not owner['passed'] and owner['first_error'] and marker.exists()\nE   assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-e9e34ac37ae8df1c51cd319b880fd7ddf89dc40d60179b9673bef8aa6e596fea.lock'\" and False)\nE    +  where False = exists()\nE    +    where exists = PosixPath('/tmp/pytest-of-runner/pytest-0/test_cold_failures_preserve_ac2/factory-imported').exists"
+        },
+        {
+          "duration_s": 2.730516023000064,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[mutate]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:201: in test_cold_failures_preserve_actual_process_and_first_error\n    assert not owner['passed'] and owner['first_error'] and marker.exists()\nE   assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-a78f02d9453f13d7822be71b8e607c0b8f5f1eeaa9cb8cf84fd467710d700e7f.lock'\" and False)\nE    +  where False = exists()\nE    +    where exists = PosixPath('/tmp/pytest-of-runner/pytest-0/test_cold_failures_preserve_ac3/factory-imported').exists"
+        },
+        {
+          "duration_s": 2.768134014999987,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_supervisor_forwards_user_interrupt_without_restart",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:232: in test_cold_supervisor_forwards_user_interrupt_without_restart\n    assert waiting.exists(), process.communicate(timeout=10.)\nE   AssertionError: ('{\"exit_code\": 2, \"output\": \"/tmp/pytest-of-runner/pytest-0/test_cold_supervisor_forwards_0/continuous\"}\nE     ', 'Traceback (most recent call last):\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_continuous_cli.py\", line 211, in run\nE         with _exclusive(admission, output):\nE              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/home/runner/miniconda3/envs/space-nav-ci-portable/lib/python3.12/contextlib.py\", line 137, in __enter__\nE         return next(self.gen)\nE                ^^^^^^^^^^^^^^\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_orbit_campaign.py\", line 48, in _exclusive\nE         descriptor = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)\nE                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE     FileNotFoundError: [Errno 2] No such file or directory: \\'/private/tmp/ariadna-orbit-bf7a6aaec4abdf09d6e0d0c9952ffbb397a291ce78367f300a500262ebcd5052.lock\\'\nE     ')\nE   assert False\nE    +  where False = exists()\nE    +    where exists = PosixPath('/tmp/pytest-of-runner/pytest-0/test_cold_supervisor_forwards_0/native-waiting').exists"
+        },
+        {
+          "duration_s": 2.725013802000035,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_signalled_parent_without_return_refuses_before_factory",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:308: in test_signalled_parent_without_return_refuses_before_factory\n    assert not owner['passed'] and \"orbit-result.json\" in owner['first_error']\nE   assert (not False and 'orbit-result.json' in \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-ce785e1d21d5cb423644f9b1e3f3088b24c7728ee8924c26a3ab538454e507ff.lock'\")"
+        },
+        {
+          "duration_s": 1.2489588769994953,
+          "event": "report",
+          "nodeid": "tests/test_research_orbit_restart.py::test_known_tail_failure_is_recovered_as_data_without_promoting_process[ariadna-e29-renewed-closed-evidence-v1]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_orbit_restart.py:265: in test_known_tail_failure_is_recovered_as_data_without_promoting_process\n    checked = checker.audit(bundle, raw, deadline_s=time.monotonic()+60.)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_orbit_audit.py:1732: in audit\n    return _audit_trace(bundle, result, deadline_s=deadline_s, clock=clock, persist=persist)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_orbit_audit.py:1705: in _audit_trace\n    checked = _audit(bundle, result, tick)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_orbit_audit.py:1057: in _audit\n    began, ended, timely = native._clocks(result, complete)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_native_closure_audit.py:158: in _clocks\n    _same(result[\"elapsed_s\"], float(finish-start), \"native elapsed subtraction\")\nsrc/space_nav/research_native_closure_audit.py:39: in _same\n    _require(_bytes(actual) == _bytes(expected), label)\nsrc/space_nav/research_native_closure_audit.py:31: in _require\n    raise ValueError(\"E26 audit: \" + label)\nE   ValueError: E26 audit: native elapsed subtraction"
+        },
+        {
+          "duration_s": 1.2235486820000006,
+          "event": "report",
+          "nodeid": "tests/test_research_orbit_restart.py::test_known_tail_failure_is_recovered_as_data_without_promoting_process[ariadna-e29-restart-closed-evidence-v1]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_orbit_restart.py:265: in test_known_tail_failure_is_recovered_as_data_without_promoting_process\n    checked = checker.audit(bundle, raw, deadline_s=time.monotonic()+60.)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_orbit_audit.py:1732: in audit\n    return _audit_trace(bundle, result, deadline_s=deadline_s, clock=clock, persist=persist)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_orbit_audit.py:1705: in _audit_trace\n    checked = _audit(bundle, result, tick)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_orbit_audit.py:1057: in _audit\n    began, ended, timely = native._clocks(result, complete)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_native_closure_audit.py:158: in _clocks\n    _same(result[\"elapsed_s\"], float(finish-start), \"native elapsed subtraction\")\nsrc/space_nav/research_native_closure_audit.py:39: in _same\n    _require(_bytes(actual) == _bytes(expected), label)\nsrc/space_nav/research_native_closure_audit.py:31: in _require\n    raise ValueError(\"E26 audit: \" + label)\nE   ValueError: E26 audit: native elapsed subtraction"
+        },
+        {
+          "duration_s": 0.06412304500008759,
+          "event": "report",
+          "nodeid": "tests/test_research_precision_campaign.py::test_actual_published_ssb_unit_domain_joins_without_current_qualification",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_precision_campaign.py:564: in test_actual_published_ssb_unit_domain_joins_without_current_qualification\n    independent._translated_anchors(data, qualification)\nsrc/space_nav/research_precision_audit.py:352: in _translated_anchors\n    prior = _read(_external(prior_ref))\n                  ^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_precision_audit.py:212: in _external\n    _require(path.is_absolute() and _pin(path) == item[\"sha256\"], \"external pinned reference\")\n                                    ^^^^^^^^^^\nsrc/space_nav/research_precision_audit.py:107: in _pin\n    _require(path.is_file() and not path.is_symlink(), \"regular pinned file \"+str(path))\nsrc/space_nav/research_precision_audit.py:74: in _require\n    raise PrecisionAuditError(label)\nE   space_nav.research_precision_audit.PrecisionAuditError: regular pinned file /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0404-precision-qualification.json"
+        },
+        {
+          "duration_s": 0.0017981759992835578,
+          "event": "report",
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[ok-passed]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_split_coast_study.py:305: in test_parent_receipt_without_a_real_launch\n    result = launch.launch(\"study\", tmp_path, sha256(manifest.read_bytes()).hexdigest())\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0180-split-launch.py:86: in launch\n    require(Path(sys.executable).resolve().parent.parent.name == \"space-nav\", \"pinned space-nav Python required\")\ndocs/adr/experiments/0180-split-launch.py:48: in require\n    raise ValueError(message)\nE   ValueError: pinned space-nav Python required"
+        },
+        {
+          "duration_s": 0.0016181470000447007,
+          "event": "report",
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[wrong-hash-failed]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_split_coast_study.py:305: in test_parent_receipt_without_a_real_launch\n    result = launch.launch(\"study\", tmp_path, sha256(manifest.read_bytes()).hexdigest())\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0180-split-launch.py:86: in launch\n    require(Path(sys.executable).resolve().parent.parent.name == \"space-nav\", \"pinned space-nav Python required\")\ndocs/adr/experiments/0180-split-launch.py:48: in require\n    raise ValueError(message)\nE   ValueError: pinned space-nav Python required"
+        },
+        {
+          "duration_s": 0.0015343860004577436,
+          "event": "report",
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[late-failed]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_split_coast_study.py:305: in test_parent_receipt_without_a_real_launch\n    result = launch.launch(\"study\", tmp_path, sha256(manifest.read_bytes()).hexdigest())\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0180-split-launch.py:86: in launch\n    require(Path(sys.executable).resolve().parent.parent.name == \"space-nav\", \"pinned space-nav Python required\")\ndocs/adr/experiments/0180-split-launch.py:48: in require\n    raise ValueError(message)\nE   ValueError: pinned space-nav Python required"
+        }
+      ],
+      "skip_accounting": {
+        "archive": 49,
+        "nonarchive": 1,
+        "nonarchive_skips": [
+          {
+            "nodeid": "tests/test_trajectory_spk.py::test_spk_record_selector_matches_inspected_binary",
+            "phase": "call",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 35, 'Skipped: No static SPK reader observation for this platform')",
+            "archive_node": false,
+            "original_1cf_archive_node": false
+          }
+        ],
+        "all_actual_skips": [
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_retained_pinned_binding_selects_accepted_158_without_native_work",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 602, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[endpoint]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[residual]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[mass]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[seed]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[accepted]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[command]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_corrected_inputs.py::test_metadata_loader_matches_frozen_contract",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_corrected_inputs.py', 42, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_corrected_inputs.py::test_clean_process_imports_no_scientific_package",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_corrected_inputs.py', 221, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_corrected_integrator.py::test_pinned_controller_and_coefficients_without_native_setup[exact-runtime]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_corrected_integrator.py', 197, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_earth_coast_study.py::test_saved_a_baselines_validate_without_physics",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_earth_coast_study.py', 171, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_fixed_gravity_inputs.py::test_current_pinned_interpreter_identity",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_fixed_gravity_inputs.py', 300, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E37]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_historical_ci_admission.py', 377, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": false
+          },
+          {
+            "nodeid": "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E38]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_historical_ci_admission.py', 377, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": false
+          },
+          {
+            "nodeid": "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E39]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_historical_ci_admission.py', 377, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": false
+          },
+          {
+            "nodeid": "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E40]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_historical_ci_admission.py', 377, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": false
+          },
+          {
+            "nodeid": "tests/test_moving_inputs.py::test_hash_bound_input_loader_exposes_saved_zero_reference",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_moving_inputs.py', 52, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_moving_inputs.py::test_real_metadata_preflight_stays_stdlib_only",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_moving_inputs.py', 222, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_native_epoch_workflow.py::test_strict_historical_saved_epoch_positive",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_native_epoch_workflow.py', 200, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": false
+          },
+          {
+            "nodeid": "tests/test_native_epoch_workflow.py::test_strict_historical_manufactured_native_epoch_positive",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_native_epoch_workflow.py', 208, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": false
+          },
+          {
+            "nodeid": "tests/test_native_terminal_workflow.py::test_strict_historical_terminal_saved_positive",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_native_terminal_workflow.py', 158, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": false
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[0]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[1]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[2]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[3]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[4]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[5]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[6]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[7]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[8]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[9]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[10]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[11]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[12]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[13]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[14]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[15]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[16]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[17]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[18]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[19]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[20]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[21]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[22]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[23]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[24]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[25]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[26]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[27]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_trajectory_spk.py::test_spk_record_selector_matches_inspected_binary",
+            "phase": "call",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 35, 'Skipped: No static SPK reader observation for this platform')",
+            "archive_node": false,
+            "original_1cf_archive_node": false
+          }
+        ],
+        "original_archive_preservation": {
+          "original_count": 42,
+          "missing": [],
+          "relative_order_preserved": true
+        }
+      },
+      "raw_artifacts": "/private/tmp/ariadna-ci-recovery-20261223/full-e2ebe/portable"
+    },
+    {
+      "source_sha": "1d6372457d28360c7318635de72239c9d93e7469",
+      "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51364546224",
+      "job_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51364546224/job/158693214435",
+      "artifact_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51364546224/artifacts/17685503301",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "-vv",
+        "-rA",
+        "--tb=short",
+        "--show-capture=no",
+        "--offline",
+        "--junitxml=/home/runner/work/_temp/ariadna-ci/portable/junit.xml"
+      ],
+      "returncode": 1,
+      "elapsed_s": 6493.783383878,
+      "selected": 11363,
+      "passed": 11296,
+      "failed": 19,
+      "errors": 0,
+      "skipped": 48,
+      "junit_cases": 11363,
+      "full_phase_summary_complete": true,
+      "incomplete_nodeids": [],
+      "checks": {
+        "at_least_one_pass": true,
+        "checkout_unchanged": true,
+        "complete": true,
+        "junit_complete": true,
+        "junit_success": false,
+        "nonempty": true,
+        "pytest_success": false,
+        "same_order_and_collection": true
+      },
+      "frozen_checkout": {
+        "files": 3810,
+        "before_after_identical": true
+      },
+      "portable_nodeids_sha256": "2af8b249ac2aa1a175572b67823a3fd91b3d0cef7cc9d5e238f3ee6e8ce539da",
+      "failed_by_module": {
+        "tests/test_extension_launch.py": 1,
+        "tests/test_post_cutoff.py": 4,
+        "tests/test_post_cutoff_inputs.py": 1,
+        "tests/test_research_central_trial_cli.py": 1,
+        "tests/test_research_continuous_cli.py": 7,
+        "tests/test_research_orbit_cli.py": 1,
+        "tests/test_research_precision_campaign.py": 1,
+        "tests/test_split_coast_study.py": 3
+      },
+      "failures": [
+        {
+          "duration_s": 1.7081788930000243,
+          "event": "report",
+          "nodeid": "tests/test_extension_launch.py::test_archived_restart_binds_without_science",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_extension_launch.py:23: in test_archived_restart_binds_without_science\n    _, bundle = loaded[\"design_inputs\"](ROOT, no_work)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0194-extension-inputs.py:101: in design_inputs\n    prior = old_module[\"load\"](root, check)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0189-post-cutoff-inputs.py:335: in load\n    read(root, path, sha, check)\ndocs/adr/experiments/0189-post-cutoff-inputs.py:51: in read\n    require(digest(raw) == expected, f\"input SHA256: {path}\")\ndocs/adr/experiments/0189-post-cutoff-inputs.py:34: in require\n    raise ValueError(label)\nE   ValueError: input SHA256: tests/test_long_b_study.py"
+        },
+        {
+          "duration_s": 0.002351996000015788,
+          "event": "report",
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[passed]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_post_cutoff.py:274: in test_parent_watchdog_and_receipts_without_launching_a_child\n    parent = launch.launch(\"study\",directory,pin)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0189-post-cutoff-launch.py:92: in launch\n    require(Path(sys.executable).resolve().parent.parent.name == \"space-nav\", \"pinned space-nav Python required\")\ndocs/adr/experiments/0189-post-cutoff-launch.py:50: in require\n    raise ValueError(message)\nE   ValueError: pinned space-nav Python required"
+        },
+        {
+          "duration_s": 0.0010458939999580252,
+          "event": "report",
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[corrupt-receipt]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_post_cutoff.py:274: in test_parent_watchdog_and_receipts_without_launching_a_child\n    parent = launch.launch(\"study\",directory,pin)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0189-post-cutoff-launch.py:92: in launch\n    require(Path(sys.executable).resolve().parent.parent.name == \"space-nav\", \"pinned space-nav Python required\")\ndocs/adr/experiments/0189-post-cutoff-launch.py:50: in require\n    raise ValueError(message)\nE   ValueError: pinned space-nav Python required"
+        },
+        {
+          "duration_s": 0.001047546999984661,
+          "event": "report",
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[watchdog]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_post_cutoff.py:274: in test_parent_watchdog_and_receipts_without_launching_a_child\n    parent = launch.launch(\"study\",directory,pin)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0189-post-cutoff-launch.py:92: in launch\n    require(Path(sys.executable).resolve().parent.parent.name == \"space-nav\", \"pinned space-nav Python required\")\ndocs/adr/experiments/0189-post-cutoff-launch.py:50: in require\n    raise ValueError(message)\nE   ValueError: pinned space-nav Python required"
+        },
+        {
+          "duration_s": 0.019383701999913683,
+          "event": "report",
+          "nodeid": "tests/test_post_cutoff.py::test_preparation_requires_all_sources_and_actual_frozen_bytes",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_post_cutoff.py:317: in test_preparation_requires_all_sources_and_actual_frozen_bytes\n    assert prepare.verify(tmp_path, store(), lambda:None) == tested\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0189-post-cutoff-prepare.py:53: in verify\n    read(name, digest)\ndocs/adr/experiments/0189-post-cutoff-prepare.py:36: in read\n    require(sha256(data).hexdigest() == digest, \"preparation file digest: \" + str(path))\ndocs/adr/experiments/0189-post-cutoff-prepare.py:26: in require\n    raise ValueError(label)\nE   ValueError: preparation file digest: tests/test_long_b_study.py"
+        },
+        {
+          "duration_s": 1.2413488120000693,
+          "event": "report",
+          "nodeid": "tests/test_post_cutoff_inputs.py::test_archive_read_checks_inherited_profiles_and_guard_metadata_only",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_post_cutoff_inputs.py:162: in test_archive_read_checks_inherited_profiles_and_guard_metadata_only\n    bundle = loader(ROOT, check)\n             ^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0189-post-cutoff-inputs.py:335: in load\n    read(root, path, sha, check)\ndocs/adr/experiments/0189-post-cutoff-inputs.py:51: in read\n    require(digest(raw) == expected, f\"input SHA256: {path}\")\ndocs/adr/experiments/0189-post-cutoff-inputs.py:34: in require\n    raise ValueError(label)\nE   ValueError: input SHA256: tests/test_long_b_study.py"
+        },
+        {
+          "duration_s": 0.8759551120000424,
+          "event": "report",
+          "nodeid": "tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[construct]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_central_trial_cli.py:223: in test_parent_phase_receipt_readback_is_inside_cap\n    assert seen == [True]\nE   assert [] == [True]\nE     \nE     Right contains one more item: True\nE     \nE     Full diff:\nE     + []\nE     - [\nE     -     True,\nE     - ]"
+        },
+        {
+          "duration_s": 2.802881996999986,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:152: in test_cold_continuous_crosses_old_objective_and_native_quotas\n    assert actual.returncode == 0, actual.stdout + actual.stderr + (output / 'worker.stderr.log').read_text()\n                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/pathlib.py:1027: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/pathlib.py:1013: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_cold_continuous_crosses_o0/continuous/worker.stderr.log'"
+        },
+        {
+          "duration_s": 2.823782132999895,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[native]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:201: in test_cold_failures_preserve_actual_process_and_first_error\n    assert not owner['passed'] and owner['first_error'] and marker.exists()\nE   assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-70487caed7528cc0cb54e2fb8643c0ae4ba4adf65051d8e274f45b6b8d935629.lock'\" and False)\nE    +  where False = exists()\nE    +    where exists = PosixPath('/tmp/pytest-of-runner/pytest-0/test_cold_failures_preserve_ac0/factory-imported').exists"
+        },
+        {
+          "duration_s": 2.816112569000097,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[import]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:201: in test_cold_failures_preserve_actual_process_and_first_error\n    assert not owner['passed'] and owner['first_error'] and marker.exists()\nE   assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-fb35e8c3c20d92ec5dd6929e2edeb3225b18ac381161c81136346341cc9fe9b3.lock'\" and False)\nE    +  where False = exists()\nE    +    where exists = PosixPath('/tmp/pytest-of-runner/pytest-0/test_cold_failures_preserve_ac1/factory-imported').exists"
+        },
+        {
+          "duration_s": 2.847579628000176,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[terminate]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:201: in test_cold_failures_preserve_actual_process_and_first_error\n    assert not owner['passed'] and owner['first_error'] and marker.exists()\nE   assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-e9e34ac37ae8df1c51cd319b880fd7ddf89dc40d60179b9673bef8aa6e596fea.lock'\" and False)\nE    +  where False = exists()\nE    +    where exists = PosixPath('/tmp/pytest-of-runner/pytest-0/test_cold_failures_preserve_ac2/factory-imported').exists"
+        },
+        {
+          "duration_s": 2.840678103000073,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[mutate]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:201: in test_cold_failures_preserve_actual_process_and_first_error\n    assert not owner['passed'] and owner['first_error'] and marker.exists()\nE   assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-a78f02d9453f13d7822be71b8e607c0b8f5f1eeaa9cb8cf84fd467710d700e7f.lock'\" and False)\nE    +  where False = exists()\nE    +    where exists = PosixPath('/tmp/pytest-of-runner/pytest-0/test_cold_failures_preserve_ac3/factory-imported').exists"
+        },
+        {
+          "duration_s": 2.921828755999968,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_supervisor_forwards_user_interrupt_without_restart",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:232: in test_cold_supervisor_forwards_user_interrupt_without_restart\n    assert waiting.exists(), process.communicate(timeout=10.)\nE   AssertionError: ('{\"exit_code\": 2, \"output\": \"/tmp/pytest-of-runner/pytest-0/test_cold_supervisor_forwards_0/continuous\"}\nE     ', 'Traceback (most recent call last):\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_continuous_cli.py\", line 211, in run\nE         with _exclusive(admission, output):\nE              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/home/runner/miniconda3/envs/space-nav-ci-portable/lib/python3.12/contextlib.py\", line 137, in __enter__\nE         return next(self.gen)\nE                ^^^^^^^^^^^^^^\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_orbit_campaign.py\", line 48, in _exclusive\nE         descriptor = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)\nE                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE     FileNotFoundError: [Errno 2] No such file or directory: \\'/private/tmp/ariadna-orbit-bf7a6aaec4abdf09d6e0d0c9952ffbb397a291ce78367f300a500262ebcd5052.lock\\'\nE     ')\nE   assert False\nE    +  where False = exists()\nE    +    where exists = PosixPath('/tmp/pytest-of-runner/pytest-0/test_cold_supervisor_forwards_0/native-waiting').exists"
+        },
+        {
+          "duration_s": 2.788568350000105,
+          "event": "report",
+          "nodeid": "tests/test_research_continuous_cli.py::test_signalled_parent_without_return_refuses_before_factory",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_continuous_cli.py:308: in test_signalled_parent_without_return_refuses_before_factory\n    assert not owner['passed'] and \"orbit-result.json\" in owner['first_error']\nE   assert (not False and 'orbit-result.json' in \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-ce785e1d21d5cb423644f9b1e3f3088b24c7728ee8924c26a3ab538454e507ff.lock'\")"
+        },
+        {
+          "duration_s": 0.19508554399999412,
+          "event": "report",
+          "nodeid": "tests/test_research_orbit_cli.py::test_preparation_parent_keeps_original_alarm_across_worker_start",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_orbit_cli.py:610: in test_preparation_parent_keeps_original_alarm_across_worker_start\n    result = entry.run_episode(path, Path(request['output']))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_orbit_cli.py:1063: in run_episode\n    return entry._run_episode(request_path, output, start, caps, state, orbit=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_native_closure_cli.py:609: in _run_episode\n    write(output/'episode-claim.json', {'schema': schema+'-episode-claim-v1',\nsrc/space_nav/research_orbit_cli.py:753: in _write_evidence\n    cli._write(path, value)\nsrc/space_nav/research_sensitivity_cli.py:59: in _write\n    os.fsync(stream.fileno())\nsrc/space_nav/research_sensitivity_derived.py:310: in expired\n    raise TimeoutError('outer derived phase/episode deadline exhausted')\nE   TimeoutError: outer derived phase/episode deadline exhausted"
+        },
+        {
+          "duration_s": 0.061953407999681076,
+          "event": "report",
+          "nodeid": "tests/test_research_precision_campaign.py::test_actual_published_ssb_unit_domain_joins_without_current_qualification",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_research_precision_campaign.py:564: in test_actual_published_ssb_unit_domain_joins_without_current_qualification\n    independent._translated_anchors(data, qualification)\nsrc/space_nav/research_precision_audit.py:352: in _translated_anchors\n    prior = _read(_external(prior_ref))\n                  ^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_precision_audit.py:212: in _external\n    _require(path.is_absolute() and _pin(path) == item[\"sha256\"], \"external pinned reference\")\n                                    ^^^^^^^^^^\nsrc/space_nav/research_precision_audit.py:107: in _pin\n    _require(path.is_file() and not path.is_symlink(), \"regular pinned file \"+str(path))\nsrc/space_nav/research_precision_audit.py:74: in _require\n    raise PrecisionAuditError(label)\nE   space_nav.research_precision_audit.PrecisionAuditError: regular pinned file /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0404-precision-qualification.json"
+        },
+        {
+          "duration_s": 0.0020263349997549085,
+          "event": "report",
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[ok-passed]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_split_coast_study.py:305: in test_parent_receipt_without_a_real_launch\n    result = launch.launch(\"study\", tmp_path, sha256(manifest.read_bytes()).hexdigest())\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0180-split-launch.py:86: in launch\n    require(Path(sys.executable).resolve().parent.parent.name == \"space-nav\", \"pinned space-nav Python required\")\ndocs/adr/experiments/0180-split-launch.py:48: in require\n    raise ValueError(message)\nE   ValueError: pinned space-nav Python required"
+        },
+        {
+          "duration_s": 0.0018282620003446937,
+          "event": "report",
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[wrong-hash-failed]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_split_coast_study.py:305: in test_parent_receipt_without_a_real_launch\n    result = launch.launch(\"study\", tmp_path, sha256(manifest.read_bytes()).hexdigest())\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0180-split-launch.py:86: in launch\n    require(Path(sys.executable).resolve().parent.parent.name == \"space-nav\", \"pinned space-nav Python required\")\ndocs/adr/experiments/0180-split-launch.py:48: in require\n    raise ValueError(message)\nE   ValueError: pinned space-nav Python required"
+        },
+        {
+          "duration_s": 0.0017655599995123339,
+          "event": "report",
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[late-failed]",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_split_coast_study.py:305: in test_parent_receipt_without_a_real_launch\n    result = launch.launch(\"study\", tmp_path, sha256(manifest.read_bytes()).hexdigest())\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndocs/adr/experiments/0180-split-launch.py:86: in launch\n    require(Path(sys.executable).resolve().parent.parent.name == \"space-nav\", \"pinned space-nav Python required\")\ndocs/adr/experiments/0180-split-launch.py:48: in require\n    raise ValueError(message)\nE   ValueError: pinned space-nav Python required"
+        }
+      ],
+      "skip_accounting": {
+        "archive": 47,
+        "nonarchive": 1,
+        "nonarchive_skips": [
+          {
+            "nodeid": "tests/test_trajectory_spk.py::test_spk_record_selector_matches_inspected_binary",
+            "phase": "call",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 35, 'Skipped: No static SPK reader observation for this platform')",
+            "archive_node": false,
+            "original_1cf_archive_node": false
+          }
+        ],
+        "all_actual_skips": [
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_retained_pinned_binding_selects_accepted_158_without_native_work",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 602, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[endpoint]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[residual]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[mass]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[seed]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[accepted]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[command]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_corrected_inputs.py::test_metadata_loader_matches_frozen_contract",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_corrected_inputs.py', 42, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_corrected_inputs.py::test_clean_process_imports_no_scientific_package",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_corrected_inputs.py', 221, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_corrected_integrator.py::test_pinned_controller_and_coefficients_without_native_setup[exact-runtime]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_corrected_integrator.py', 197, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_earth_coast_study.py::test_saved_a_baselines_validate_without_physics",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_earth_coast_study.py', 171, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_fixed_gravity_inputs.py::test_current_pinned_interpreter_identity",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_fixed_gravity_inputs.py', 300, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E37]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_historical_ci_admission.py', 377, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": false
+          },
+          {
+            "nodeid": "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E38]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_historical_ci_admission.py', 377, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": false
+          },
+          {
+            "nodeid": "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E39]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_historical_ci_admission.py', 377, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": false
+          },
+          {
+            "nodeid": "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E40]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_historical_ci_admission.py', 377, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": false
+          },
+          {
+            "nodeid": "tests/test_moving_inputs.py::test_hash_bound_input_loader_exposes_saved_zero_reference",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_moving_inputs.py', 52, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_moving_inputs.py::test_real_metadata_preflight_stays_stdlib_only",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_moving_inputs.py', 222, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_native_terminal_workflow.py::test_strict_historical_terminal_saved_positive",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_native_terminal_workflow.py', 158, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": false
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[0]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[1]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[2]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[3]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[4]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[5]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[6]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[7]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[8]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[9]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[10]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[11]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[12]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[13]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[14]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[15]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[16]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[17]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[18]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[19]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[20]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[21]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[22]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[23]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[24]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[25]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[26]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[27]",
+            "phase": "setup",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')",
+            "archive_node": true,
+            "original_1cf_archive_node": true
+          },
+          {
+            "nodeid": "tests/test_trajectory_spk.py::test_spk_record_selector_matches_inspected_binary",
+            "phase": "call",
+            "reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 35, 'Skipped: No static SPK reader observation for this platform')",
+            "archive_node": false,
+            "original_1cf_archive_node": false
+          }
+        ],
+        "original_archive_preservation": {
+          "original_count": 42,
+          "missing": [],
+          "relative_order_preserved": true
+        }
+      },
+      "raw_artifacts": "/private/tmp/ariadna-ci-recovery-20261223/full-1d637/portable"
+    }
+  ],
+  "limits": [
+    "The completed required portable lane failed19 actual cases; skipped historical/native checks are not passing results.",
+    "This e2 result measures the older original-source recovery branch, not the current E44 candidate.",
+    "Candidate LIVE has a distinct47-skip accounting, independently verified elsewhere.",
+    "Actual timing-related failure sets differ across full runs; raw-q and verbose outcomes remain separate evidence, and one cannot replace another."
+  ],
+  "unique_required_portable_failures": [
+    "tests/test_extension_launch.py::test_archived_restart_binds_without_science",
+    "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[corrupt-receipt]",
+    "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[passed]",
+    "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[watchdog]",
+    "tests/test_post_cutoff.py::test_preparation_requires_all_sources_and_actual_frozen_bytes",
+    "tests/test_post_cutoff_inputs.py::test_archive_read_checks_inherited_profiles_and_guard_metadata_only",
+    "tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[construct]",
+    "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+    "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[import]",
+    "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[mutate]",
+    "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[native]",
+    "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[terminate]",
+    "tests/test_research_continuous_cli.py::test_cold_supervisor_forwards_user_interrupt_without_restart",
+    "tests/test_research_continuous_cli.py::test_signalled_parent_without_return_refuses_before_factory",
+    "tests/test_research_orbit_cli.py::test_preparation_parent_keeps_original_alarm_across_worker_start",
+    "tests/test_research_orbit_restart.py::test_known_tail_failure_is_recovered_as_data_without_promoting_process[ariadna-e29-renewed-closed-evidence-v1]",
+    "tests/test_research_orbit_restart.py::test_known_tail_failure_is_recovered_as_data_without_promoting_process[ariadna-e29-restart-closed-evidence-v1]",
+    "tests/test_research_precision_campaign.py::test_actual_published_ssb_unit_domain_joins_without_current_qualification",
+    "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[late-failed]",
+    "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[ok-passed]",
+    "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[wrong-hash-failed]"
+  ]
+}

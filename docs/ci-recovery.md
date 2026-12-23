@@ -12,6 +12,13 @@ evidence, dependency pins, scientific gates and `moon_to_mars.py`. It neither
 changes the research checkout/index/environment/processes/scheduler nor
 grants any native-phase authority. Scientific status in `CURRENT_STATE.md` remains upstream's.
 
+Latest checked `origin/dev` is `f78e1ef4ab3d77a6c9d65244a49dd88256b2321e`:
+only research documentation/evidence and E45 design/OpenSpec planning changed.
+Source, tests, environment, workflow and developer instructions are identical
+to `684f8f5`. `CURRENT_STATE.md` labels its measured-base research snapshot and
+links the [current E45 design-only status](https://github.com/wa-pis/ariadnes-thread/blob/f78e1ef4ab3d77a6c9d65244a49dd88256b2321e/CURRENT_STATE.md).
+The new scientific design is not implemented or qualified by this CI package.
+
 Heavy and native qualification runs use separate GitHub runners. Local checks
 on this integration clone use only bounded pure tests and collection. Creating
 a second distinct Conda environment exposed the upstream `tudat-resources`
@@ -40,6 +47,48 @@ The earlier baseline and initial workflow syntax rejection at `b47cabd` remain
 preserved; `e8b13c5` moves runner path initialization into a step.
 Repaired full Ubuntu qualification is pending; focused local passes do not
 establish it.
+
+The [complete old-base portable run at `e2ebe1d`](https://github.com/wa-pis/ariadnes-thread/actions/runs/51367709574)
+finished all 11,383 selected/JUnit cases in 5,077.15 s: 11,314 passed,
+19 failed and 50 skipped (49 archive plus the unchanged static-SPK-reader
+platform skip). All phases/order were complete and all 3,812 checkout files,
+status and HEAD stayed identical. The [durable portable receipt](ci-recovery-portable.json)
+also preserves three complete failed developer-Make portable runs and the
+other full required portable run at `1d63724`. Make stopped
+at their portable failure, so those jobs did not execute live. Its first
+unresolved failure is the archived loader's pinned old test-file hash; the
+other failures are six mocked interpreter cases, seven synthetic continuous
+lock paths, one old absolute qualification-data path and two stale synthetic
+elapsed records. These are direct full-suite results beyond the old 61% gap.
+The other full required run has 19 failures with two different actual alarm
+failures in place of the two retiming failures: E24 construct's 0.5 s cap
+expires before parent readback; orbit's 0.15 s alarm interrupts metadata fsync
+before mocked worker startup. There are 21 unique failed nodeids across these
+complete runs. Different timing outcomes are preserved separately.
+
+Measured complete Ubuntu portable runs span 5,077–7,219.51 s (about 85–120 min)
+before the restored continuous positives. Portable infrastructure timeout is
+therefore 150 min with a 180 min job (preparation/upload margin); exact Make
+remains 180 min on its independent 210 min quality job. Live stays 60/90 min.
+No scientific or test alarm/deadline cap changes.
+
+The [untouched current-dev baseline](https://github.com/wa-pis/ariadnes-thread/actions/runs/51381788082)
+records 11,557 portable / 531 live / 43 archive, all four checkpoint groups,
+all 156 unchanged source hashes and frozen 3,840-file snapshots. Of its eleven
+independent groups, eight fail, two pass and the old terminal node is skipped
+under upstream's archive marker; that skip is not a historical positive.
+[Current baseline receipt](ci-recovery-current-baseline.json) preserves exact
+commands, first tracebacks, package builds and actual collection comparisons.
+
+The [current-base full live job at `cd90abf`](https://github.com/wa-pis/ariadnes-thread/actions/runs/51381769636)
+completes all 531 selected cases in 839.67 s: 484 passed / 47 skipped / zero
+failures, errors or incomplete nodes. JUnit and actual selected order match;
+all 3,862 files/status/HEAD stay frozen and all 156 source hashes match `684f8f5`.
+CLI, native smoke, import isolation and historical object checks pass.
+The original 46 live skips are unchanged; the additional upstream checkpoint
+ABI skip and its complete native body/marker remain unchanged.
+[Current live receipt](ci-recovery-current-live.json) is separate from pending
+complete portable, exact Make and final-gate acceptance on a repaired SHA.
 
 | Baseline group | Direct first result |
 | --- | --- |
@@ -83,8 +132,12 @@ they do not skip a platform or replace the runtime identifier.
 | Precision → step → common-entry → cutoff → departure fixture chain | Same nodes and assertions; newly generated artificial ancestry, full current paths/hashes and artificial prior qualification | Two roots, duplicate basenames, changed/missing/duplicate/escaping/linked source negatives |
 | Orbit/continuous/span/epoch/continuation/padded/locality families | Same nodes; per-fixture marker/output paths; actual synthetic cold CLI with only lock directory relocated | Real cross-process same-key/different-`TMPDIR` conflict, independent keys, release and `O_NOFOLLOW` symlink refusal |
 | E23/E24 fixture consumers | Same nodes; representable artificial request deadline rounded inward; exact binary clock ticks for artificial audit records | Limits 60/120/150/180/420, exact cap and both adjacent floats, expiry and original overflowing request refusal |
-| Earth-coast and long-B mocked parent launchers | Same four parameterized nodes; explicit artificial interpreter path, asserted at the mocked child boundary | Two required exact wrong-environment-name refusals before output or dispatch |
+| Earth-coast, long-B, post-cutoff and split-coast mocked parent launchers | Same ten parameterized nodes; explicit artificial interpreter path, asserted at the mocked child boundary | Four required exact wrong-environment-name refusals before output or dispatch |
 | E44 checkpoint contract/native/terminal saved admission | Original new nodes: authenticated design, pinned base/history, retained 25 segments and exact actual installed-prefix refusal or success; original source-domain denial for consumed E43 | Three strict checkpoint positives require the real historical installed prefix; the artificial cancellation retains its actual entry/control flow with only its named installed-data boundary injected |
+| Extension/post-cutoff archived metadata and preparation | Same three nodes: exact current-root old-test-pin refusal plus original positive loaders/arithmetic on authenticated historical temporary input view | Only the old `test_long_b_study.py` operand comes from immutable `1cf7073`, checked against its unchanged archived SHA; missing Git object and altered blob refuse |
+| Published SSB data-domain join | Same node/qualification-file digest; decoded temporary prior path points to byte-identical tracked 0404 data | No retained file or historical qualification pin rewritten; current qualification still not granted |
+| Artificial E29 delayed-tail recovery | Same two nodes and recovery/first-error assertions; recompute stored elapsed values from retimed endpoints | Original stale row duration still triggers the unchanged exact auditor refusal; no cap or tolerance relaxed |
+| E24 parent readback / orbit worker-start alarm | Same five parameterized nodes and original assertions; explicit artificial worker receipt boundary or nondurable temporary protocol metadata writer removes unrelated startup/fsync latency | Real SIGALRM, 0.5/0.15 s caps, parent hash/receipt joins, alarm restoration and untouched full cold positives remain; no later phase dispatch |
 
 Names in this table abbreviate the `tests/` prefix and `.py` suffix. The full
 parameterized before/after inventories in CI artifacts are authoritative.
@@ -107,6 +160,9 @@ mass law and analytic force-free coast; its original platform guard is unchanged
 
 The candidate preflight adds the E44 base `c51cfc7` and its five
 `base_source_sha256` paths to the original two Git revisions and 15 paths.
+The follow-up additionally checks `1cf7073:tests/test_long_b_study.py` explicitly:
+four revisions / 21 paths, with no invented design pin field. Its archived hash
+is `6577193b2f68a83c18bad6aa194ca0b93f59c4bfb7202a5670d0bd5a9bed3544`.
 Baseline diagnostics keep the seven core groups and add up to four checkpoint
 groups only when present in the measured real collection; optional absence is
 recorded, never substituted for completion of either mandatory full lane.
@@ -130,6 +186,18 @@ recorded, never substituted for completion of either mandatory full lane.
   terminal checks pass in 3.20 s (three deliberately deselected). Deselected
   actual historical-prefix admissions were not executed on the research host.
   These focused results do not replace either complete Linux lane.
+  Follow-up checks: 26 reporting/history controls pass in 4.18 s; thirteen
+  launcher/historical-input cases pass in 2.93 s; ten fixture checks pass in
+  0.63 s. Two constructed lock/retiming controls pass in 0.075 s. All original
+  129 assertion conditions in continuous/precision/restart remain. Their heavy
+  full cold chains are deliberately deferred to independent GitHub runners.
+  The four original E24 parent-readback phase cases pass in 3.02 s, with real
+  SIGALRM interrupting the original 0.7 s read. The original orbit worker-start
+  alarm case passes in 0.26 s. Both independent reviews preserve every original
+  assertion and the real parent alarm path; only named artificial boundaries
+  change. Follow-up genuine collections add five required controls to `cd90abf`:
+  11,681 portable / 531 live / 52 archive, all return zero, no removed node or
+  order changes. The two alarm edits keep all nodeids and markers unchanged.
   Genuine candidate collections at base `684f8f5` return zero for all three
   commands: 11,676 portable / 531 live / 52 archive, about 6.04 s each. A local
   reduced baseline snapshot omitted retained inputs and produced collection
@@ -182,6 +250,13 @@ actual   ede460dae274a6391651cdda59ba702283caa86365db85c7747c1d9f07fe8359
 
 This demonstrates preserved strictness, not E43 historical reproduction.
 That positive remains mandatory on its matching historical binary/checkout.
+Two strict checkpoint saved-data positives (static admission and frozen native
+fixture metadata) pass with scientific imports forbidden, using the authentic
+recorded prefix read-only. The full strict checkpoint cold CLI refuses later
+with `ValueError: unique pinned Conda record required for python=3.12.14` in the
+explicitly incomplete local environment. The bounded check finishes in 3.07 s;
+no scientific imports or native execution occur ([bounded receipt](ci-recovery-local-static.json)). This is not a successful cold
+CLI replay, and the environment is not repaired or adopted as qualification.
 Likewise, Ubuntu cannot establish the E42 armed binary64-clock positive:
 the actual qualifier explicitly rejects its ABI. Both complete original E42
 positives remain mandatory on a matching clock backend and have not yet been
