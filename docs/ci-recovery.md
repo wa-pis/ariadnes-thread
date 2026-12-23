@@ -66,7 +66,7 @@ Completed `65e2aa3` portable selected all 11,683 cases: 11,603 passed,
 the 3,866-file snapshot are complete/unchanged. Its 27 failures have the already
 repaired isolation, exact-source-refusal, stale-timeout and first-traceback
 synchronization causes. [Exact receipt](ci-recovery-current-portable-65e2.json).
-The [aggregate failed-run receipt](ci-recovery-portable.json) now preserves five
+The [aggregate failed-run receipt](ci-recovery-portable.json) now preserves six
 complete required portable and six complete Make-portable attempts: 48 distinct
 failed nodes in required runs, 71 including Make. Two earlier diagnostic first
 failures remain separately scoped. Every failed group has a focused repair; the original derived child exception remains unavailable.
@@ -74,8 +74,15 @@ failures remain separately scoped. Every failed group has a focused repair; the 
 The preceding e6 revision passed all 19 diagnostic groups / 51 cases and full
 live (484 passed / 47 unchanged skips; 838.46 s), with 3,880 files frozen and
 all 156 runtime sources unchanged. [Diagnostic receipt](ci-recovery-candidate-diagnostic-e6c2.json),
-[live receipt](ci-recovery-live-e6c2.json). Its full acceptance is not claimed.
-The following earlier attempts are retained as evidence before later repairs.
+[live receipt](ci-recovery-live-e6c2.json). Its full required portable selected
+all 11,687 cases: 11,633 passed / one failed / 53 skipped, zero errors, in
+5,974.93 s. Its sole failure is the infrastructure selftest's stale literal
+120-minute expectation against the measured 150-minute workflow budget, now
+fixed in c73. There is no derived-clock or first-traceback failure in this
+attempt. All phases/JUnit/order and the 3,880-file checkout are complete/frozen;
+all 156 runtime sources still equal the base. [Portable receipt](ci-recovery-current-portable-e6c2.json).
+Its full acceptance is not claimed. The following earlier attempts are retained
+as evidence before later repairs.
 
 The current candidate also repairs two infrastructure selftests and manufactured
 failed-audit clocks exposed by completed full runs. The timeout guard now
