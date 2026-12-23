@@ -45,15 +45,23 @@ failures or errors. [Diagnostic receipt](ci-recovery-candidate-diagnostic-65f4.j
 The new E23 timer target passes; the actual cold continuous positive takes
 145.18 s. All 3,897 files/HEAD/status stay frozen, all 156 sources equal the
 base and all inventories equal the independent diagnostic runner. Diagnostic
-mode remains deliberately red/incomplete. [Full portable/live/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436)
+mode remains deliberately red/incomplete. Full live passes all 531 selected
+cases: 484 passed / 47 unchanged skips / no failures or errors, in 662.27 s.
+JUnit, phase events and exact order agree; all 3,897 files/HEAD/status stay frozen
+and all 156 sources equal the baseline. Its job is success, with real native/CLI/
+import and history checks passing. [Full live receipt](ci-recovery-live-65f4.json).
+[Full portable/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436)
 are still running after the timer-boundary repair.
 Both diagnostic runners resolved 389 Conda packages rather than c73's 399;
 the unchanged `environment.yml` gives the same 12 recorded direct versions and
 builds, while transitives such as Matplotlib/PyArrow/Qt changed. The receipt
 retains the complete actual build differences. Their explicit lists match each
 other (SHA256 `9e3edac094c7279e5d7869945ba2c4d3d53ce4cbde1c938a672c30c2c88a0122`);
-older environments are not byte-identical. Full-runner resolutions are verified
-from their own artifacts when complete.
+older environments are not byte-identical. Full live independently resolved
+399 packages (explicit SHA256 `b8493295b32201a5ac66c2703a2a108be3bb50fdfdaf4a91fd96ac002dd59452`),
+so even these same-SHA jobs have different transitive resolutions. Its actual
+build list/differences and the [diagnostic preflight](ci-recovery-diagnostic-live-65f4.json)
+are preserved. Portable/Make resolutions will be verified from their own artifacts.
 [Current status](ci-recovery-current-validation.json) remains explicitly
 unqualified. It changes no nodeid, marker, production source, cap or clock.
 All 156 runtime sources remain unchanged. Later evidence-only commits are not
