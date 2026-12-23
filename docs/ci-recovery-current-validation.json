@@ -4,7 +4,7 @@
   "full_run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51418447545",
   "diagnostic_run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51418499493",
   "full_portable_status": "running_at_receipt",
-  "full_live_status": "running_at_receipt",
+  "full_live_status": "success_verified",
   "exact_make_acceptance": {
     "status": "running_at_receipt",
     "quality_job_id": 158880495870
@@ -17,7 +17,7 @@
   "diagnostic_expected_groups": 23,
   "diagnostic_expected_cases": 57,
   "full_acceptance_complete": false,
-  "reported_at_utc": "2026-12-23T19:29:18.886267+00:00",
+  "reported_at_utc": "2026-12-23T19:48:43.099574+00:00",
   "prior65_status": "ci-recovery-65e2-status.json",
   "prior_e6_diagnostic": "ci-recovery-candidate-diagnostic-e6c2.json",
   "prior_e6_live": "ci-recovery-live-e6c2.json",
@@ -32,5 +32,20 @@
     "tests/test_research_checkpoint_native.py": "0c4b77a39448e87c079db5945af5f0d8bd1368b1b1c9aa7d4244059170c4ff23",
     "tests/test_research_sensitivity_derived.py": "7b26dfa678f5cb2ae0583f51dbcfe5f1a98217a8b190b862a5a1a1082e7c2340"
   },
-  "scope": "Actual full runs freeze c73. Later documentation-only HEADs do not transfer scientific qualification. All156 protected sources/pins/historical evidence unchanged."
+  "scope": "Actual full runs freeze c73. Later documentation-only HEADs do not transfer scientific qualification. All156 protected sources/pins/historical evidence unchanged.",
+  "diagnostic_status": "all_23_groups_57_cases_passed_diagnostic_intentionally_red",
+  "current_diagnostic": "ci-recovery-candidate-diagnostic-c73e.json",
+  "current_live": "ci-recovery-live-c73e.json",
+  "verified_live": {
+    "job_id": 158880496565,
+    "selected": 531,
+    "passed": 484,
+    "unchanged_skipped": 47,
+    "failures": 0,
+    "errors": 0,
+    "pytest_elapsed_s": 839.082695069,
+    "frozen_files": 3883,
+    "artifact_id": 17699378588,
+    "artifact_zip_sha256": "c55872ebbdec2a7f0a06a66547a51f1fac08502c0bc44c7b7222d5455b7f0d91"
+  }
 }

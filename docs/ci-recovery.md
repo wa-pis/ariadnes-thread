@@ -41,7 +41,15 @@ file or partial download is deleted or adopted as qualification evidence.
 Active measured candidate is `c73ef7a425c5f14e03d75b72dd5ca759aac3ca80`:
 [full portable/live/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51418447545)
 and [23-group diagnostics](https://github.com/wa-pis/ariadnes-thread/actions/runs/51418499493)
-are running. [Current status](ci-recovery-current-validation.json) is explicitly
+have completed the diagnostic and live portions. All 23 diagnostic groups / 57
+cases pass without skips; diagnostic mode remains deliberately red/incomplete.
+[Diagnostic receipt](ci-recovery-candidate-diagnostic-c73e.json). Full live passes
+all 531 selected cases: 484 passed / 47 unchanged skips / no failures or errors,
+in 839.08 s. JUnit, phases and exact node order agree; all 3,883 files, clean status
+and HEAD remain frozen, and all 156 runtime sources equal the baseline. Its real
+native smoke, installed CLI, import and four-revision/21-path history checks pass.
+[Live receipt](ci-recovery-live-c73e.json). Full portable and exact Make remain
+running. [Current status](ci-recovery-current-validation.json) is explicitly
 unqualified until every mandatory result and artifact is verified. Full tests
 freeze that SHA; later evidence-only commits are not a new scientific qualification.
 [Current read-only compatibility proof](ci-recovery-compatibility-current.json)
@@ -52,7 +60,7 @@ Completed `65e2aa3` portable selected all 11,683 cases: 11,603 passed,
 the 3,866-file snapshot are complete/unchanged. Its 27 failures have the already
 repaired isolation, exact-source-refusal, stale-timeout and first-traceback
 synchronization causes. [Exact receipt](ci-recovery-current-portable-65e2.json).
-The [aggregate failed-run receipt](ci-recovery-portable.json) now preserves four
+The [aggregate failed-run receipt](ci-recovery-portable.json) now preserves five
 complete required portable and six complete Make-portable attempts: 48 distinct
 failed nodes in required runs, 71 including Make. Two earlier diagnostic first
 failures remain separately scoped. Every failed group has a focused repair; the original derived child exception remains unavailable.
@@ -63,7 +71,7 @@ all 156 runtime sources unchanged. [Diagnostic receipt](ci-recovery-candidate-di
 [live receipt](ci-recovery-live-e6c2.json). Its full acceptance is not claimed.
 The following earlier attempts are retained as evidence before later repairs.
 
-The next candidate also repairs two infrastructure selftests and manufactured
+The current candidate also repairs two infrastructure selftests and manufactured
 failed-audit clocks exposed by completed full runs. The timeout guard now
 expects the actual measured 150-minute portable budget. The first-traceback
 test waits for, and explicitly asserts, the real later-test start in console;
@@ -86,7 +94,7 @@ does not recover the missing original child exception.
 [Fixture proof](ci-recovery-derived-clock-repair.json).
 
 New collections contain 11,689 portable / 531 live / 52 archive. Existing nodes
-retain their lanes and order. The next diagnostic recipe has 23 groups / 57
+retain their lanes and order. The current diagnostic recipe has 23 groups / 57
 cases, including the actual derived cold positive, boundary negatives and the
 two repaired infrastructure tests. Full remote acceptance is still required.
 
