@@ -1,0 +1,118 @@
+{
+  "artifact_process_science_distinct": true,
+  "assembly": "0450-qualification/assembly-result.json",
+  "checks": [
+    {
+      "chunk_id": "dde8b6",
+      "exit_code": 0,
+      "name": "ruff",
+      "original_token_count": 5,
+      "output": "All checks passed!\n",
+      "wall_time_seconds": 7.25e-06
+    },
+    {
+      "chunk_id": "02a8aa",
+      "exit_code": 0,
+      "name": "strict_openspec",
+      "original_token_count": 12,
+      "output": "Change 'refine-physical-trajectory' is valid\n",
+      "wall_time_seconds": 0.035158334
+    },
+    {
+      "chunk_id": "548228",
+      "exit_code": 0,
+      "name": "git_diff_check",
+      "original_token_count": 0,
+      "output": "",
+      "wall_time_seconds": 7.666e-06
+    }
+  ],
+  "commit_push_remote_verification": "required separately before retained dispatch",
+  "controlled_arc_counts": {
+    "attempted": 50,
+    "returned": 50
+  },
+  "current_state_lines": 58,
+  "document_publication_attempts": "0450-qualification/publication-attempts.json",
+  "evidence_index": {
+    "path": "0450-checkpoint-evidence-index.json",
+    "sha256": "a2d50362a63862acef50853b9f71ad096abbabab56c13b321bf8e99b40f6f6be"
+  },
+  "frozen_file_count": 3807,
+  "full_fourth": {
+    "live": {
+      "checkout_identical": true,
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "-p",
+        "no:cacheprovider",
+        "-m",
+        "live",
+        "--basetemp",
+        "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/live-tmp"
+      ],
+      "cpu_s": 679.712863,
+      "elapsed_s": 682.305138375028,
+      "exit_code": 0,
+      "interruption": null,
+      "maximum_resident_set_size_bytes": 1145995264,
+      "nonignored_files": 3807,
+      "rss_definition": "wait4 rusage for the directly awaited pytest process, Darwin bytes"
+    },
+    "portable": {
+      "checkout_identical": true,
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "-p",
+        "no:cacheprovider",
+        "--offline",
+        "--basetemp",
+        "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/portable-tmp"
+      ],
+      "cpu_s": 3796.1757749999997,
+      "elapsed_s": 3838.9887470419053,
+      "exit_code": 0,
+      "interruption": null,
+      "maximum_resident_set_size_bytes": 1553121280,
+      "nonignored_files": 3807,
+      "rss_definition": "wait4 rusage for the directly awaited pytest process, Darwin bytes"
+    }
+  },
+  "full_suites_rerun_after_documentation": false,
+  "history": "four controlled attempts, interrupted first full lane and failed second/third full portable lanes retained; only fourth current source qualifies",
+  "local_markdown_links_verified": 632,
+  "m3_complete": false,
+  "measured_base_revision": "1cf7073780c08d917bc3d5672885e562c3d35e9a",
+  "physical_accuracy_proven": false,
+  "post_full_changes": {
+    "new_files_scope": "qualification/evidence publication only",
+    "paths": [
+      "CURRENT_STATE.md",
+      "docs/adr/0450-design-exact-hour-checkpoint-coast.md",
+      "docs/adr/README.md",
+      "openspec/ROADMAP.md",
+      "openspec/changes/refine-physical-trajectory/tasks.md"
+    ],
+    "runtime_test_config_bytes_unchanged": true
+  },
+  "qualification": {
+    "actual_receipt": "0450-qualification/receipt.json",
+    "independent_review": "0450-qualification/final-review.txt",
+    "path": "0450-checkpoint-qualification.json",
+    "sha256": "c33a1904efc14dbe060de83678040a8ad159400986cd932ea01d9fdd9f3fba21"
+  },
+  "retained_mission_dispatch": false,
+  "schema": "ariadna-e44-checkpoint-implementation-verification-v1",
+  "source_count": 156,
+  "target_closed": false
+}

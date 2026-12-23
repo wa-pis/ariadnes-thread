@@ -2,7 +2,7 @@
 
 - Date: 2026-12-23 (Europe/Samara)
 - Decision status: accepted under standing in-scope continuation authorization.
-- Implementation: E44.1 design verified; E44.2 implementation/qualification and E44.3 native measurement not started.
+- Implementation: E44.1 design verified; E44.2 implementation qualified, qualification commit/push pending; E44.3 native measurement not started.
 - Scope: E44, M3/task 3.9; fixed `d0004-t0001`, 2000/500 kg, original forces/kernels, TNW, commands, dates and scientific gates.
 - Base revision: `c51cfc76d941f368ad1af9dab47bf68b609c5bdc` (clean, pushed).
 - Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e44--construct-exact-native-coast-endpoints), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-construct-native-coast-endpoints-through-fixed-gated-checkpoints).
@@ -23,7 +23,7 @@ case39 commands and T2/T3 words, and pass their numerical agreement gates?**
 This is a numerical endpoint-construction method, not a new force model or
 a claim of target closure. Restarting adaptive integration is a method change
 and needs fresh qualification; unchanged settings do not imply an unchanged
-adaptive trajectory. Native success is unknown.
+adaptive trajectory. Success on the retained case39 endpoint is unknown.
 
 The [design inventory](experiments/0450-exact-hour-coast-design.json) pins
 source/API reviews, installed sources/binary, actual case39 trial, scientific
@@ -110,7 +110,8 @@ physical acceleration-source inventory.
 
 Extend `python -IB -m space_nav.research_native_epoch` with a mutually exclusive
 `--checkpoint-ladder` selector and existing `saved`, `inventory`, `preflight`,
-`run`, `audit` modes. This selector/schema is prospective, not implemented.
+`run`, `audit` modes. The optional selector/schema is implemented and qualified
+in E44.2; retained E44.3 execution remains unstarted.
 Reuse optional flight/helper paths, ordinary scientific guards and the
 stdlib auditor; do not make a new ad-hoc launcher chain. E42/E43 modes and
 unarmed default behavior stay unchanged. Fresh E44 authority must bind the
@@ -160,13 +161,47 @@ frame/source/phase/schedule tampering, duplicate/reordered/missing segments,
 float aliases, gate/proof/refusal order, cancellation and publication failures.
 Earlier failures must prevent later simulator calls and remain first errors.
 
-Then controlled native Time challenges and a manufactured constant seven-state
-ladder on the fixed schedule must verify original exact gates and actual
-entry/helper dispatch, carry and readbacks. Use the already supported auxiliary
-zero-ODE mass-state construction solely as a clearly nonphysical qualification
-fixture, not the failed custom-state backend or a vehicle model. Include
-in-domain boundaries/ties and expected outside-domain refusals; derive scopes
-from frozen inputs. Retain all failed attempts, do not relax any gate.
+### Prospective controlled-fixture clarification
+
+Before any E44 native qualification, source inspection identified that a
+constant seven-coordinate burn would contradict the original nonzero thrust
+and mass law. Keep the immutable initial design inventory, and distinguish
+two manufactured fixtures in the [frozen controlled inputs](experiments/0450-checkpoint-controlled-inputs-v2.json):
+
+- Native Time challenges and a constant seven-coordinate auxiliary zero-ODE
+  ladder cover the 24 fixed coast intervals. Use the supported auxiliary
+  mass-state backend, not the previously refused custom-state backend.
+  Include restricted-domain boundaries/ties and expected tiny-positive/odd-word
+  refusals, binding actual native settings, history and original gates.
+- The actual optional controller/helper runs fresh T2 and T3 ladders with the
+  original spacecraft, case39 commands/epochs/profile words and real TNW
+  engine, coupled translational/mass settings and original guards. Only the
+  declared fixture environment/force boundary is manufactured: fixed inertial
+  ephemerides, thrust-only burn and force-free coast. Check the original burn
+  mass law and each coast's analytic constant velocity/mass from its own
+  accepted cutoff; do not claim constant acceleration during the TNW burn.
+  Verify actual origin install/reuse/readbacks, raw local7/native handoffs,
+  proof order and original profile gates through this path.
+
+This qualification clarification changes no retained mission physics,
+commands, settings, schedule or scientific tolerance. Constant-state controls
+are nonphysical primitives; the controller fixture is a separate manufactured
+system, not a physical Moon-to-Mars measurement. Both source-bound raw control
+records and their independent audits belong in the fresh E44 authority.
+The saved-only controller audit verifies original guards, constant ephemeris
+readbacks, powered mass law, exact local/native joins and profile agreement.
+The separate uniform-motion oracle is asserted during the controlled test and
+retained in its decisions; it is not misrepresented as a second force-model
+implementation or independent physical Moon-to-Mars validation.
+The two explicit outside-domain Time challenges keep original start/end
+witnesses and actual native operands, with terminal replay disabled: the tiny
+counterexample can form a noncanonical internal subtraction remainder, so a
+complete qualified replay capsule is not asserted outside its domain. In-domain
+Time/zero-ODE controls still require complete source-bound capsules and the
+conditional bridge. Direct manufactured Time operations are distinguished from
+hidden integrator reconstruction.
+Freeze exact inputs before native execution and retain all failures/resources;
+neither synthetic fixture can license an out-of-domain retained endpoint.
 
 Finally focused checks, frozen complete portable/live lanes, Ruff, strict
 OpenSpec and independent reviews must pass. Freeze all nonignored files,
@@ -196,6 +231,273 @@ The last accepted case30 seam remains 14,393,288,539.423601 m /
   its initial/reference controls are kept distinct. E44.1 performs only reads,
   byte hashes and static specification serialization; **zero native imports,
   SPICE, integration, optimization, runtime tests or retained scientific runs**.
-- Documentation checks: JSON/digests, local links, unchanged runtime, diff and
-  strict OpenSpec. E43's already successful full suites are not repeated.
-  E44.2 qualification and E44.3 execution remain pending.
+- E44.1 documentation checks: JSON/digests, local links, unchanged runtime,
+  diff and strict OpenSpec. E43's already successful full suites were not
+  repeated at that design-only stage. Subsequent E44.2 qualification is
+  recorded below; retained E44.3 execution remains unstarted.
+
+### E44.2 controlled qualification, first attempt retained
+
+The first native qualification captured the complete 24 Time / 24 auxiliary
+zero-ODE / 2 outside-domain / 4 origin challenge records. Its independent
+auditor accepted the time/ODE/outside sections and stable-origin observation,
+then refused the negative-origin error type: the test serializer emitted
+`TrajectoryRefinementError`, while the protocol requires
+`space_nav.errors.TrajectoryRefinementError`. The helper had made the expected
+replacement/mutation refusals; this is a serialization qualification failure,
+not an accepted control report. The actual 50-arc controller fixture and any
+retained E44.3 work were not reached.
+
+The original raw records, false audit, process result and stdout/stderr remain
+unchanged. All 3,806 nonignored files, Git status and HEAD were identical
+before/after this attempt. A narrowly qualified test-serializer correction
+with a real error-instance regression precedes any new controlled dispatch;
+no scientific input, profile, gate or auditor tolerance is changed.
+
+### E44.2 second qualification: clock controls accepted, controller unqualified
+
+After the qualified serializer correction and five passing pure regressions,
+a new frozen qualification run independently accepted all 24 Time, 24
+zero-ODE, two expected outside refusals and four native origin challenges.
+The first actual manufactured controller burn made one simulator attempt and
+returned a simulator with unsuccessful integration. Native stderr reports
+that the TNW callback cannot retrieve the Moon's current translational state;
+the helper retained its original integration failure and stopped. No later
+controller arc or T3 profile was constructed. This attempt is not qualified.
+
+Source review now examines whether the thrust-only manufactured force/data
+boundary failed to declare the Moon's required environment update. The
+production mission already includes lunar gravity; no change to that model
+or any TNW/guard/epoch predicate is selected. Any fixture correction must be
+prospectively explicit, tested and frozen before another native qualification.
+Both original attempts and all snapshots remain unchanged; the second also
+kept all 3,806 files/status/HEAD identical. Complete portable/live suites and
+retained E44.3 remain unstarted.
+
+### Prospective correction of the manufactured environment dependency
+
+Source and installed-binary review identify the second fixture failure: its
+thrust-only force boundary never requested the Moon's current Cartesian state
+before the unchanged TNW callback. Construction-time `multitype.output_variables`
+can declare relative position and velocity of Moon to SSB. The installed binding
+uses the native-Time specialization; the exposed later
+`add_dependent_variable_settings` instead selects double time and is not used.
+The output dependencies request translational updates before rotational/TNW
+updates. They add no acceleration or propagated state coordinate.
+
+The new immutable [v3 controlled inputs](experiments/0450-checkpoint-controlled-inputs-v3.json)
+(SHA256 `84688bee159fc9ba83f6850a92559a421bcc17302e9842a6bc9b342588fd0d67`)
+retain the executed v2 ancestor and eight additional installed-source pins.
+A fixture-only interceptor forwards the original child settings, integrator,
+termination, initial epoch and processing objects to the same original native
+factory; only its previously empty output list gains those two declarations.
+It neither prefills a body nor changes the TNW implementation, force boundary,
+original guards or original decisions. Pure forwarding, duplicate/nonempty
+output refusal and cancellation tests precede new frozen native qualification.
+
+After the original gate witnesses and raw arc publication, retain the actual
+constructor declaration and all native six-coordinate Moon dependent-variable
+rows in a separate qualification sidecar. Bind their ordered native keys/counts
+to the original state history, first/end operands and frozen constant Moon
+words; an independent cold audit must reject any missing/changed receipt.
+This observation is not a new force or real mission evidence. The updater's
+callback time is internally projected to double; the fixture's constant six
+coordinates are independent of that projection, so no broader native-Time
+callback claim is made. Preserve both failed attempts and their exact sources.
+
+### E44.2 v3 controlled qualification and independent cold audit
+
+The new frozen v3 fixture passes its 24 direct Time controls, 24 supported
+seven-coordinate auxiliary zero-ODE controls, two expected outside-domain
+refusals and four origin controls. Both actual controller profiles then
+complete all 25 native arcs, including raw local7/origin reuse, original
+native predicates, ordered native Moon6 output custody and the declared
+analytic coast/profile comparisons. All 3,807 nonignored files, Git status
+and HEAD are identical before/after this qualification; no retained mission
+run occurs. The original two failed attempts remain unchanged.
+
+The directly awaited qualification process returns success in 34.332460541 s,
+using 30.580101 CPU seconds and a recorded peak RSS of 891,699,200 bytes.
+The actual controller records 50 attempts and 50 returns; the separate 24
+auxiliary ODE controls are distinct simulator calls. Direct constructed Time
+controls are not labeled integrations, and no unknown SPICE-query count is
+invented. A new isolated saved-only audit with scientific imports forbidden
+passes in 1.904015083 s, checking both controlled packets and native dependency
+history. Source review also verifies that original interruptions/refusals
+survive secondary publication failures; 25 focused fixture tests pass.
+
+At this third controlled attempt, complete frozen portable/live regressions
+remained prerequisites to E44.2 readiness, commit/push and any retained E44.3
+dispatch. These manufactured observations establish controlled numerical behavior, not physical accuracy,
+case39 target closure or M3 completion.
+
+### Qualification interruption for top-level error priority
+
+Independent source review then found the same publication-priority class in
+the new maintained E44 entry: a failure writing its first-error receipt or
+final process/file inventory could replace an active interruption or original
+native failure. The first complete portable lane was explicitly interrupted
+before source repair; its 1,559 passes and 10 skips are partial observations,
+not full qualification. The lane records 104.370939958 s, 102.054594 CPU seconds,
+peak RSS 1,014,628,352 bytes and unchanged 3,807 files/status/HEAD. Its original
+logs, interruption reason and source snapshot remain immutable; live was not
+started and no E44.3 occurred.
+
+The correction must preserve the active original exception across secondary
+publication/inventory failures, keeping a first new custody failure fatal.
+Artificial actual-entry tests and independent source review precede fresh
+source-bound controlled qualification and both complete frozen suites. The
+successful v3 controlled records above remain evidence for their exact old
+source inventory and are not relabeled as qualification of changed code.
+
+The narrow maintained-entry repair uses explicit per-invocation original-error
+tracking. Secondary first-error/process/inventory failures cannot replace it;
+a first new cleanup failure remains fatal, including a successful invocation
+inside a caller's unrelated exception handler. Existing successful schemas,
+scientific gates and unknown-exception publication behavior are unchanged.
+All 79 artificial actual-entry cases pass (156.14 s), including the new error,
+interruption, filesystem and caller-context seams; Ruff and independent source
+review pass at entry SHA256
+`c626cb6ae9cd6dc95e30e2d190d4d1c1a96fda1eb13f5fd01858238365550e86`.
+At this repair stage, fresh source-bound controlled qualification and full
+suites remained pending.
+
+The fourth controlled qualification binds that repaired source inventory and
+passes all declared clock/origin controls and both 25-arc controller profiles.
+The 3,807-file/status/HEAD snapshot remains identical; all 162 selected runtime
+and checkpoint-test source files are also preserved as exact bytes. Its process
+returns success in 34.414938750 s, using 30.944221 CPU seconds and peak RSS
+877,101,056 bytes. A new isolated saved-only audit with scientific imports
+forbidden passes in 1.954879000 s. All 50 full native arc
+records and 50 dependency histories exactly equal the third qualification's
+numeric outputs; the fourth has its own freshly checked source authority.
+This comparison does not relabel the older qualification. At this fourth
+controlled stage, both complete frozen regression lanes remained pending;
+E44.3 was still unstarted.
+
+### Full portable qualification refusal: historical test expectation
+
+The complete portable lane returns one failure, 11,511 passes, 42 historical
+skips and 531 live deselections in pytest's 3,819.88 s. The directly awaited
+process records 3,821.144577917 s elapsed, 3,777.936954 CPU seconds and peak RSS
+1,341,243,392 bytes. All 3,807 nonignored files, Git status and HEAD remain
+identical before/after; live was not started. Original logs, failure source,
+process result and snapshots are preserved in the second full-lane evidence.
+No E44.3 dispatch or successful qualification authority was published by
+that failed full attempt.
+
+The single failed assertion expected the old real-retained E43 `--terminal
+saved` admission to succeed in the current maintenance checkout. Its original
+source-inventory guard correctly refuses the five new E44 modules as
+`unrelated E43 source addition or removal`, before native/scientific access.
+This is an obsolete historical-success expectation, not a physical experiment
+or permission to broaden E43 authority. Independent read-only review selects
+a test-only split: preserve exact historical-checkout success as an explicit
+archive check, retain portable cold current-source refusal coverage, and verify
+the maintained success path on its declared inputs. No runtime source, allowed
+module set, consumed claim, scientific gate, model or tolerance is changed.
+Focused tests and independent review must pass before fresh frozen complete
+portable/live qualification; this failed lane cannot be relabeled successful.
+
+The test-only correction is verified at SHA256
+`620ace4ea1015f564cb0bc416b8492ccf5339fa7891f97a73eb7cb5bca2a13e2`:
+30 focused portable cases pass, one explicit historical case is skipped, Ruff
+and independent read-only review pass. The original historical test body and
+assertions remain byte-equivalent apart from its marker/docstring; its original
+source is retained with the failed full lane. New actual cold processes prove
+both the precise E43 refusal without output and current E44 static admission
+with actual case39 commands, frozen profiles and all 25 scheduled segments,
+while forbidding TudatPy/SPICE/NumPy/SciPy imports on success and refusal.
+All runtime sources and the six E44 controlled collector/test source files
+remain identical to the fourth qualification; no controlled or retained native
+run is repeated. Fresh complete frozen portable/live regressions on this
+corrected test baseline were still required before readiness and E44.3 dispatch.
+
+
+### Full portable qualification refusal: timer notification versus observed deadline
+
+The third full portable attempt returns one failure, 11,512 passes, 43 explicit
+historical skips and 531 live deselections in pytest's 3,785.94 s. The awaited
+process records 3,786.736816208 s, 3,746.856122 CPU seconds and peak RSS
+1,860,042,752 bytes. All 3,807 nonignored files, Git status and HEAD remain
+identical. Live did not start. Its failed result, original test bytes and five
+original failure artifacts remain preserved; that failed lane supplies no
+qualification authority and made no E44.3 dispatch.
+
+The 100 ms cold-timeout test expected a phase veto marker after an outer
+SIGALRM-handler TimeoutError. The saved child claim proves actual dispatch;
+the parent preserves a failed episode and its first TimeoutError without
+starting the checker. A phase veto additionally depends on a separate finalizer
+clock sample reaching the phase deadline. Neither that sample nor pending-signal
+provenance was recorded, so the exact historical timing path is unresolved.
+Missing this particular marker alone does not establish a cleanup failure,
+false scientific acceptance or a defect in the physical model. The failed
+assertion also preceded the test's reaping/pipe checks; saved files alone do
+not prove those later observations.
+
+The test-only correction separates the two questions with supervisor-local
+controlled clocks. A late case advances past the original phase deadline only
+after actual cold Popen returns; the original watcher must refuse, reap and
+close the child, preserve the first failure, write its phase veto and stop
+before checking. Every original late-veto and cleanup assertion is retained.
+A separate manufactured early/pending real SIGALRM exercises the original
+spawn-deferral handler while the controlled clock remains before the deadline;
+it must preserve the original TimeoutError, durable failed episode, request
+identity, only-solve phase and actual cleanup without inventing a clock crossing.
+This reproduces a permissible branch class, not the unobserved historical cause.
+Scheduled timers are controlled only inside these artificial cases; existing
+real scheduled-alarm integration checks remain unchanged. No production cap,
+source, model, input, scientific tolerance or consumed episode is changed.
+
+Both targeted cases pass in 1.49 s; all 57 focused saved-affine and genuine
+scheduled-watchdog cases pass in 10.66 s. Ruff and independent read-only review
+pass at test SHA256
+`d3609d7465ed94e60434a745bd49b9fff8461984cbc6070aa9a993b0362d7bc7`.
+All 156 runtime source pins remain identical to controlled qualification four.
+Fresh complete frozen portable/live regressions on this reviewed test baseline
+were still mandatory before E44.2 readiness, commit/push and E44.3 dispatch.
+Earlier failed full runs cannot supply successful qualification authority.
+
+
+### Final E44.2 qualification on the reviewed baseline
+
+The fourth full attempt completes both required lanes with zero failures:
+11,514 portable passes, 43 explicit historical skips and 531 live deselections;
+then 531 live passes, 11,557 deselections and no skips. All 3,807 nonignored
+files, Git status and HEAD remain identical through both lanes, and the saved
+completion record reports `complete=true`, `checkout_identical=true` and
+`retained_mission_dispatch=false`. The directly awaited process resources are:
+
+| Lane | Elapsed seconds | CPU seconds | Peak RSS bytes |
+| --- | ---: | ---: | ---: |
+| Portable | 3838.988747042 | 3796.175775 | 1,553,121,280 |
+| Live | 682.305138375 | 679.712863 | 1,145,995,264 |
+
+RSS is the directly awaited pytest process's `wait4` high-water value in Darwin
+bytes; these are qualification resources, not retained mission measurements.
+The two test-only corrections above preserve the runtime, consumed E43 source
+refusal and production timeout semantics. All 156 runtime source pins and the
+controlled collector remain identical to successful controlled qualification
+four. Earlier controlled failures, the interrupted first full lane and both
+failed complete portable lanes retain their original evidence and separate
+source identities; none is relabeled successful.
+
+The [fresh E44 receipt](experiments/0450-checkpoint-qualification.json), SHA256
+`c33a1904efc14dbe060de83678040a8ad159400986cd932ea01d9fdd9f3fba21`,
+binds the actual current inventory and fourth controlled raw packets, with all
+required pass flags backed by the complete fourth full lanes. The maintained receipt validator accepts it in an isolated
+cold process with TudatPy/SPICE/NumPy/SciPy imports forbidden. The
+[verification record](experiments/0450-checkpoint-verification.json) records
+admission and documentary checks; the
+[evidence index](experiments/0450-checkpoint-evidence-index.json) locates the
+immutable attempts, raw resources, source bytes and reviews. Earlier E43
+qualification remains only the authenticated conditional bridge oracle; it is
+not reused as E44 dispatch authority or a direct observation of hidden C++
+operands.
+
+E44.2 implementation qualification is complete. Qualification commit/push,
+remote verification and fresh exact-input/runtime/resource preflight still
+precede E44.3, which is unstarted. No retained case39 measurement, physical
+accuracy, mission target closure or M3/task 3.9 completion follows from these
+manufactured controls and regression results. A separate result ADR belongs
+to the completed or partial E44.3 evidence, not this implementation stage.

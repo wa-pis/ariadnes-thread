@@ -1,0 +1,14 @@
+{
+  "attempts": [
+    {
+      "cause": "link validator checked the verification record before publishing that same record",
+      "error": "AssertionError: ('CURRENT_STATE.md', 'docs/adr/experiments/0450-checkpoint-verification.json')",
+      "native_dispatch": false,
+      "outcome": "failed before record creation",
+      "runtime_changed": false,
+      "tests_rerun": false
+    }
+  ],
+  "correction": "Validate existing targets, defer only the exact pending self-record target, publish exclusively, then verify every actual target exists.",
+  "schema": "ariadna-e44-document-publication-attempts-v1"
+}

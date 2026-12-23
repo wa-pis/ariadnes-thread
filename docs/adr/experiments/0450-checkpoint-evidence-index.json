@@ -1,0 +1,112 @@
+{
+  "archive": {
+    "bytes": 36369338,
+    "format": "tar+gzip; all members regular files; tar metadata normalized",
+    "member_count": 3454,
+    "original_path": "/private/tmp/e44-final-evidence-v3.tar.gz",
+    "path": "0450-checkpoint-evidence.tar.gz",
+    "sha256": "f1003e18bb8a1b0c6534fa4a23b07048ffc5cca0781115e3dbb132668298f516",
+    "uncompressed_file_bytes": 386667632
+  },
+  "archive_verification": {
+    "path": "0450-qualification/evidence-member-verification.json",
+    "sha256": "23334873608562ccc7950bbc802d2e5cc14f43d0a984828aaf094844a85af462"
+  },
+  "linked_not_archived": [
+    {
+      "archived": false,
+      "bytes": 137102349,
+      "matches_request_declared_sha256": true,
+      "reason": "large generic manufactured session fixture; exact original remains on disk and is digest/index-linked as allowed by v3 addendum",
+      "request_declared_sha256": "eb4b8d450dcc2da1987c7c044fb1048a34ccd1f7f1182588017a383cae7f49bb",
+      "role": "e27",
+      "sha256": "eb4b8d450dcc2da1987c7c044fb1048a34ccd1f7f1182588017a383cae7f49bb",
+      "source": "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-third/portable-tmp/artificial-e280/closed-e27.zip"
+    },
+    {
+      "archived": false,
+      "bytes": 187550,
+      "matches_request_declared_sha256": true,
+      "reason": "large generic manufactured session fixture; exact original remains on disk and is digest/index-linked as allowed by v3 addendum",
+      "request_declared_sha256": "95e311f49680994a934a46a24b51ea1ac2b6ef70af25233e00341efa97c42794",
+      "role": "original",
+      "sha256": "95e311f49680994a934a46a24b51ea1ac2b6ef70af25233e00341efa97c42794",
+      "source": "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-third/portable-tmp/artificial-e280/original.zip"
+    }
+  ],
+  "manifest": {
+    "member_count": 3454,
+    "path": "0450-qualification/evidence-members-original.json",
+    "sha256": "45179b08e72381b01006bba4f2959b4d5228089d2c8cae729e582996934076f7"
+  },
+  "publication": {
+    "archive_bytes_unchanged": true,
+    "member_bytes_independently_verified_again": true,
+    "native_dispatch": false,
+    "original_manifest_preserved": true,
+    "scientific_imports": false,
+    "tests_rerun": false,
+    "verified_file_bytes": 386667632,
+    "verified_member_count": 3454
+  },
+  "schema": "ariadna-e44-published-evidence-index-v1",
+  "scope": {
+    "audit_rerun": false,
+    "campaign": "/private/tmp/ariadna-e44-qualification-3lwlwd_k",
+    "checkout_writes": false,
+    "lossless_selected_file_bytes": true,
+    "member_paths_relative_to_archive_root": true,
+    "native_execution": false,
+    "qualification_construction": false,
+    "qualification_outputs": "new candidate/assembly receipt/new final reviews retained separately by parent; not archive authority",
+    "retained_mission_dispatch": false,
+    "scientific_imports": false,
+    "selected_group_uncompressed_bytes": {
+      "campaign-top-level-closed-receipts": 6648530,
+      "controlled-first-raw": 30086074,
+      "controlled-fourth-exact-source-bytes": 3076914,
+      "controlled-fourth-raw": 101697159,
+      "controlled-second-raw": 30130782,
+      "controlled-third-exact-source-bytes": 3068840,
+      "controlled-third-raw": 101697150,
+      "failed-third-original-request": 11222,
+      "failed-third-selected-raw-diagnostics": 10994,
+      "focused-artificial-closed-evidence": 56739,
+      "frozen-E44-design-and-prospective-inputs": 72330,
+      "full-fourth-closed-top-level": 2043974,
+      "full-fourth-live-E44-raw": 101697171,
+      "full-fourth-reviewed-test-source-bytes": 40407,
+      "full-second-closed-top-level": 1033354,
+      "full-third-closed-top-level": 1032497,
+      "historical-focused-source-review-or-receipt": 4263495
+    },
+    "selected_groups": {
+      "campaign-top-level-closed-receipts": 61,
+      "controlled-first-raw": 334,
+      "controlled-fourth-exact-source-bytes": 162,
+      "controlled-fourth-raw": 741,
+      "controlled-second-raw": 340,
+      "controlled-third-exact-source-bytes": 162,
+      "controlled-third-raw": 741,
+      "failed-third-original-request": 1,
+      "failed-third-selected-raw-diagnostics": 5,
+      "focused-artificial-closed-evidence": 6,
+      "frozen-E44-design-and-prospective-inputs": 4,
+      "full-fourth-closed-top-level": 15,
+      "full-fourth-live-E44-raw": 741,
+      "full-fourth-reviewed-test-source-bytes": 2,
+      "full-second-closed-top-level": 8,
+      "full-third-closed-top-level": 8,
+      "historical-focused-source-review-or-receipt": 123
+    },
+    "tests": false
+  },
+  "source_byte_custody": {
+    "failed_first_second": "Full file-hash inventories are preserved. Only explicit failed collector byte copies are guaranteed; do not claim every old uncommitted runtime source version is byte-archived. Failed attempts are historical evidence, not fresh authority.",
+    "first_interrupted_full": "preserved interrupted; no full PASS claim",
+    "fourth": "162 exact runtime-plus-checkpoint-test bytes match fourth pre-dispatch inventory; current entryc626 and collector107; corrected terminal/affine test bytes additionally match successful full-fourth snapshot.",
+    "physical_claims": "manufactured qualification evidence; no physical accuracy, target closure or hidden internal native clock observation claim",
+    "second_third_full": "preserved original FAIL results/logs and source/test-only dispositions; no relabeling as PASS",
+    "third": "162 exact runtime-plus-checkpoint-test bytes match third pre-dispatch inventory; old entry21ca only, not current-entry authority."
+  }
+}

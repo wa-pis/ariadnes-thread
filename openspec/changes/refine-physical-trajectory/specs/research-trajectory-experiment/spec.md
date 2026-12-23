@@ -35,8 +35,14 @@ physical accuracy, target closure or M3/task 3.9 completion.
 #### Scenario: Qualify the actual maintained ladder before scientific dispatch
 
 - **WHEN** E44.2 claims readiness
-- **THEN** static actual-retained-input admission, an independent exact-rational source oracle, artificial full-size scheduling/carry/origin/first-error/cancellation/custody/tamper cases, controlled native Time and constant seven-coordinate ladder through the actual optional entry/helper, frozen full portable/live suites, Ruff, strict OpenSpec and independent reviews SHALL pass
-- **AND** controlled inputs SHALL be frozen before native execution and include restricted-domain boundaries/ties plus tiny-positive cross-hour and odd-target counterexamples with honest expected refusals. The zero ODE SHALL remain a nonphysical qualification fixture. Fresh E44 authority/scopes SHALL be committed/pushed/remote-verified before retained work, without relabeling consumed E43 authority or changing dependencies/installed libraries.
+- **THEN** static actual-retained-input admission, an independent exact-rational source oracle, artificial full-size scheduling/carry/origin/first-error/cancellation/custody/tamper cases, controlled native Time/constant seven-coordinate auxiliary zero-ODE ladder plus the actual optional controller/helper with a separately frozen manufactured thrust/mass-law burn and analytic force-free coast, frozen full portable/live suites, Ruff, strict OpenSpec and independent reviews SHALL pass
+- **AND** controlled inputs SHALL be frozen before native execution and include restricted-domain boundaries/ties plus tiny-positive cross-hour and odd-target counterexamples with honest expected refusals. The zero ODE SHALL remain a nonphysical primitive fixture; it SHALL NOT replace the controller's nonzero-thrust burn or its mass law. Both controlled records, actual settings/history/handoffs/readbacks and independent audits SHALL bind the fresh source inventory; manufactured forces SHALL never be substituted for retained mission physics. Fresh E44 authority/scopes SHALL be committed/pushed/remote-verified before retained work, without relabeling consumed E43 authority or changing dependencies/installed libraries.
+
+#### Scenario: Declare manufactured TNW dependencies without changing forces
+
+- **WHEN** the thrust-only controlled fixture requires the Moon's current state for the original TNW callback
+- **THEN** its prospectively frozen construction-time native-Time multitype output list SHALL declare only Moon-to-SSB relative position and velocity, forwarding all original settings/epoch/termination/processing objects and preserving the original engine, guards and force boundary; later double-time settings mutation, manual body state updates or extra accelerations SHALL NOT qualify this fixture
+- **AND** after original gate decisions and raw publication it SHALL retain the actual declaration and ordered native Moon6 output history, independently bound to original state native keys/counts/first/end operands and frozen ephemeris words. Missing or altered evidence SHALL refuse qualification; prior failed attempts remain immutable and this fixture SHALL NOT authorize any change to mission physics.
 
 #### Scenario: Measure two conditional profiles without hiding restart topology
 

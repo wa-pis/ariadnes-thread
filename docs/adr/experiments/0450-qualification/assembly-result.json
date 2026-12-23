@@ -1,0 +1,118 @@
+{
+  "actual_receipt": {
+    "authorization_checked": false,
+    "native_dispatch": false,
+    "qualification_sha256": "c33a1904efc14dbe060de83678040a8ad159400986cd932ea01d9fdd9f3fba21",
+    "receipt_valid": true,
+    "scientific_imports": false,
+    "sources": 156,
+    "terminal_bridge_sha256": "0b2e785f967ce02d78721e6a2447ee790848f95549b508d576b0364bde3a3d02"
+  },
+  "artifact_sha256": {
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0448-native-terminal-qualification.json": "8661907e2be42a7f32758950031bdb632f001299f07af66accc7d66a534712f4",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/cold-fourth.py": "69ca92a716db5d9480034826140ff06566525ee6dbdd0c85d67d158d160be000",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/controlled-fourth-cold-audit.json": "8aa7c56db0ec53305b49fde1caafcec956af16999a2d89d2506f0b0e3cd466ed",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/controlled-fourth-result.json": "ddd629dc97f2222f701b7bcceb1c1daaffdc8e07e0a301e5771406785c5538fd",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/controlled-fourth-tmp/test_frozen_checkpoint_clock_a0/actual-controller/controlled-ladder.json": "40b1388851053526ddd85aaccef8b1a7b1aae95ed061835941b4e5d7fd3c0886",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/controlled-fourth-tmp/test_frozen_checkpoint_clock_a0/clock-controls/native-controls.json": "e303b24ca661fc26f0adee5466c5f48be5cc99fc6ba4fab0790b391b02c18d03",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/controlled-fourth.py": "9d5a24a0443ac9b2dc751e1ba129fcd154c717e50bf995e35112f26a9580df73",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/frozen-suites.py": "d441ee66fd371f7fc6d3c93b9c585f04852a8d0ac33bd6848fdbf9eb2ff89abb",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/full-complete.json": "5c2245ded37f64853a1b0705b9d5aca0018f4e3bdc6b2bf4729176ae60c54703",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/live-result.json": "3909521047387f9951ef234a45eb9121919b1f8f758b75d85702fc12995c664a",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/live.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/live.stdout": "f3209ae7ad982b104a40496f51b4fcd70ab5279b91d33475d3011e5d67808d15",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/portable-result.json": "e6078e316d9ad7cfcd81a4020e70b12fdeafb1e822c1bb07d0c45c0049a73b16",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/portable.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/portable.stdout": "7a4a6e8cbcb5b255de15aba068779765a9c9e86d0ef530061a8501f2d8f6b24e",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/snapshot-after-live.json": "89a86803c0e29baeea362e07e5a4d458d41f9569d79f9e5905f77c3e99ee8261",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/snapshot-after-portable.json": "89a86803c0e29baeea362e07e5a4d458d41f9569d79f9e5905f77c3e99ee8261",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/snapshot-before-portable.json": "89a86803c0e29baeea362e07e5a4d458d41f9569d79f9e5905f77c3e99ee8261",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/snapshot-final.json": "89a86803c0e29baeea362e07e5a4d458d41f9569d79f9e5905f77c3e99ee8261",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/snapshot-after-native-fourth.json": "58e424494c8decc35a3f150714b9acff0391bc18384be1f8fbc5d48289de368e",
+    "/private/tmp/ariadna-e44-qualification-3lwlwd_k/snapshot-before-native-fourth.json": "58e424494c8decc35a3f150714b9acff0391bc18384be1f8fbc5d48289de368e",
+    "/private/tmp/e44-final-qualification-v3.json.receipt.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/e44-final-qualification-v3.json.receipt.stdout": "1e0f61070980ffa16f424c35bcaa69a0adf0183f3a5cd0536241cfd225599669"
+  },
+  "authorization_checked": false,
+  "checkout_written": false,
+  "flags": [
+    "portable_passed",
+    "live_passed",
+    "armed_cold_passed",
+    "static_domain_passed",
+    "origin_reuse_passed",
+    "controlled_ladder_passed"
+  ],
+  "inventory_keys": [
+    "archive_sha256",
+    "design_sha256",
+    "inputs",
+    "installed_source_binary_sha256",
+    "native_control_inputs_sha256",
+    "native_control_installed_sha256",
+    "plan_sha256",
+    "retained_inputs_sha256"
+  ],
+  "lane_results": {
+    "live": {
+      "checkout_identical": true,
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "-p",
+        "no:cacheprovider",
+        "-m",
+        "live",
+        "--basetemp",
+        "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/live-tmp"
+      ],
+      "cpu_s": 679.712863,
+      "elapsed_s": 682.305138375028,
+      "exit_code": 0,
+      "interruption": null,
+      "maximum_resident_set_size_bytes": 1145995264,
+      "nonignored_files": 3807,
+      "rss_definition": "wait4 rusage for the directly awaited pytest process, Darwin bytes"
+    },
+    "portable": {
+      "checkout_identical": true,
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "-p",
+        "no:cacheprovider",
+        "--offline",
+        "--basetemp",
+        "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-fourth/portable-tmp"
+      ],
+      "cpu_s": 3796.1757749999997,
+      "elapsed_s": 3838.9887470419053,
+      "exit_code": 0,
+      "interruption": null,
+      "maximum_resident_set_size_bytes": 1553121280,
+      "nonignored_files": 3807,
+      "rss_definition": "wait4 rusage for the directly awaited pytest process, Darwin bytes"
+    }
+  },
+  "native_to_full_nonruntime_delta": [
+    "CURRENT_STATE.md",
+    "docs/adr/0450-design-exact-hour-checkpoint-coast.md",
+    "tests/test_native_terminal_workflow.py",
+    "tests/test_research_affine_closure_cli.py"
+  ],
+  "qualification_path": "/private/tmp/e44-final-qualification-v3.json",
+  "qualification_sha256": "c33a1904efc14dbe060de83678040a8ad159400986cd932ea01d9fdd9f3fba21",
+  "retained_dispatch": false,
+  "reviewed_pre_full_test_status_additions": [
+    "tests/test_native_terminal_workflow.py",
+    "tests/test_research_affine_closure_cli.py"
+  ]
+}

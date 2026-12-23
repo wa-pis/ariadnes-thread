@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
-from dataclasses import replace
+from dataclasses import dataclass, field, replace
 import json
 import math
 from typing import Any
@@ -536,6 +536,8 @@ def _run_sampled_arc(
     tnw_capture: ArcCapture | None = None,
     history_check_state: Callable[[float, object, object], None] | None = None,
     backward: bool = False,
+    origin_binding: _FixedOriginBinding | None = None,
+    origin_binding_sink: Callable[[_FixedOriginBinding], None] | None = None,
 ) -> tuple[
     physical.Cartesian6, float, physical.Cartesian6, dict[str, object] | None, tuple[Any, ...] | None,
 ]:
@@ -583,9 +585,39 @@ def _run_sampled_arc(
             budget.candidate_id, "research-termination", str(exc), exc
         )
     integrator = build_integrator()
-    origin_name = "SSB" if origin is None else _install_constant_arc_origin(
-        budget.candidate_id, environment.bodies, index, origin,
-    )
+    binding = None
+    if origin_binding is not None or origin_binding_sink is not None:
+        if (origin is None or arc != "coast" or burn_id is not None
+                or tnw_capture is not None or backward
+                or (origin_binding is not None and origin_binding_sink is not None)
+                or (origin_binding_sink is not None and not callable(origin_binding_sink))):
+            raise ValueError("fixed origin binding requires one explicit forward coast path")
+        if origin_binding is None:
+            _fixed_origin_words(index=index, origin=origin)
+            try:
+                if environment.bodies.does_body_exist(f"AriadnaResearchOrigin{index}") is not False:
+                    raise ValueError("fixed origin binding installation requires a fresh origin name")
+            except Exception as exc:
+                physical._raise_refinement_error(
+                    budget.candidate_id, "research-origin", str(exc), exc,
+                )
+            origin_name = _install_constant_arc_origin(
+                budget.candidate_id, environment.bodies, index, origin,
+            )
+            binding = _bind_existing_constant_arc_origin(
+                budget.candidate_id, environment, index=index, origin=origin,
+            )
+            assert origin_binding_sink is not None
+            origin_binding_sink(binding)
+        else:
+            binding = origin_binding
+            origin_name = _validate_constant_arc_origin_binding(
+                budget.candidate_id, environment, binding, index=index, origin=origin,
+            )
+    else:
+        origin_name = "SSB" if origin is None else _install_constant_arc_origin(
+            budget.candidate_id, environment.bodies, index, origin,
+        )
     origin_entry = None if origin is None else {
         "arc": arc, "origin_name": origin_name,
         "origin_position_m_hex": [v.hex() for v in origin],
@@ -623,6 +655,10 @@ def _run_sampled_arc(
                 initial_state=state,
                 local_state=local_state,
                 epoch_tdb_s=epoch,
+            )
+        if binding is not None:
+            _validate_constant_arc_origin_binding(
+                budget.candidate_id, environment, binding, index=index, origin=origin,
             )
         simulator = physical._run_native_arc(
             budget, environment.bodies, coupled, first_in_evaluation=first_in_evaluation
@@ -975,6 +1011,118 @@ def _restore_ssb(state: object, origin: tuple[float, ...] | None) -> physical.Ca
     if origin is None:
         return values
     return (values[0]+origin[0], values[1]+origin[1], values[2]+origin[2], *values[3:])
+
+
+_FIXED_ORIGIN_SEAL = object()
+
+
+@dataclass(frozen=True, slots=True)
+class _FixedOriginBinding:
+    """Opaque references minted after installation and before native dispatch."""
+
+    _environment: object = field(repr=False, compare=False)
+    _bodies: Any = field(repr=False, compare=False)
+    _body: Any = field(repr=False, compare=False)
+    _ephemeris: Any = field(repr=False, compare=False)
+    _index: int
+    _origin_hex: tuple[str, ...]
+    _ephemeris_type: type[Any] = field(repr=False, compare=False)
+    _seal: object = field(repr=False, compare=False)
+
+    def as_record(self) -> dict[str, Any]:
+        """Serialize installation checks without inspecting mutable native state."""
+        return {
+            "name": f"AriadnaResearchOrigin{self._index}",
+            "index": self._index,
+            "origin_position_m_hex": list(self._origin_hex),
+            "frame_origin": "SSB", "frame_orientation": "J2000",
+            "constant_state_si_hex": [*self._origin_hex, *([0.0.hex()] * 3)],
+            "lineage": "captured-at-installation-before-native-dispatch",
+            "body_identity_checked": True, "ephemeris_identity_checked": True,
+        }
+
+
+def _constant_origin_ephemeris_type() -> type[Any]:
+    """Import the installed native type only for an explicitly armed binding."""
+    from tudatpy.dynamics import environment
+
+    return environment.ConstantEphemeris
+
+
+def _fixed_origin_words(*, index: int, origin: tuple[float, ...]) -> tuple[str, ...]:
+    """Admit only the original logical-coast slot and exact binary64 words."""
+    if type(index) is not int or index != 1:
+        raise ValueError("fixed origin binding requires logical coast index 1")
+    if (type(origin) is not tuple or len(origin) != 3
+            or any(type(v) is not float or not math.isfinite(v) for v in origin)):
+        raise ValueError("fixed origin binding requires three finite binary64 words")
+    return tuple(v.hex() for v in origin)
+
+
+def _fixed_origin_objects(
+    environment: physical._PhysicalEnvironment, *, index: int, origin: tuple[float, ...],
+    binding: _FixedOriginBinding | None = None,
+) -> tuple[Any, Any, Any, type[Any], tuple[str, ...]]:
+    """Read the exact existing constant origin, rejecting replaced references."""
+    origin_hex = _fixed_origin_words(index=index, origin=origin)
+    if binding is not None:
+        if (type(binding) is not _FixedOriginBinding or binding._seal is not _FIXED_ORIGIN_SEAL
+                or environment is not binding._environment
+                or index != binding._index or origin_hex != binding._origin_hex):
+            raise ValueError("fixed origin binding environment, index or original words changed")
+    bodies = environment.bodies
+    if binding is not None and bodies is not binding._bodies:
+        raise ValueError("fixed origin binding bodies changed")
+    if (bodies.global_frame_origin(), bodies.global_frame_orientation()) != ("SSB", "J2000"):
+        raise ValueError("fixed origin binding global frame changed")
+    name = f"AriadnaResearchOrigin{index}"
+    if bodies.does_body_exist(name) is not True:
+        raise ValueError("fixed origin binding body is missing")
+    body = bodies.get(name)
+    if binding is not None and body is not binding._body:
+        raise ValueError("fixed origin binding body was replaced")
+    ephemeris = body.ephemeris
+    if binding is not None and ephemeris is not binding._ephemeris:
+        raise ValueError("fixed origin binding ephemeris was replaced")
+    native_type = _constant_origin_ephemeris_type() if binding is None else binding._ephemeris_type
+    if type(ephemeris) is not native_type:
+        raise ValueError("fixed origin binding requires the installed ConstantEphemeris")
+    if (ephemeris.frame_origin, ephemeris.frame_orientation) != ("SSB", "J2000"):
+        raise ValueError("fixed origin binding ephemeris frame changed")
+    values = physical._finite_cartesian_values(
+        ephemeris.cartesian_state(0.0), "fixed origin constant state",
+    )
+    if tuple(v.hex() for v in values) != (*origin_hex, *([0.0.hex()] * 3)):
+        raise ValueError("fixed origin binding constant state words changed")
+    return bodies, body, ephemeris, native_type, origin_hex
+
+
+def _bind_existing_constant_arc_origin(
+    candidate_id: object, environment: physical._PhysicalEnvironment, *,
+    index: int, origin: tuple[float, ...],
+) -> _FixedOriginBinding:
+    """Hold the newly installed origin references before its first native arc."""
+    try:
+        bodies, body, ephemeris, native_type, origin_hex = _fixed_origin_objects(
+            environment, index=index, origin=origin,
+        )
+    except Exception as exc:
+        physical._raise_refinement_error(candidate_id, "research-origin", str(exc), exc)
+    return _FixedOriginBinding(
+        environment, bodies, body, ephemeris, index, origin_hex, native_type, _FIXED_ORIGIN_SEAL,
+    )
+
+
+def _validate_constant_arc_origin_binding(
+    candidate_id: object, environment: physical._PhysicalEnvironment,
+    binding: _FixedOriginBinding, *, index: int, origin: tuple[float, ...],
+) -> str:
+    """Check original references/readback before reuse; never mutate the origin."""
+    try:
+        _fixed_origin_objects(environment, index=index, origin=origin, binding=binding)
+    except Exception as exc:
+        physical._raise_refinement_error(candidate_id, "research-origin", str(exc), exc)
+    return f"AriadnaResearchOrigin{index}"
 
 
 def _install_constant_arc_origin(

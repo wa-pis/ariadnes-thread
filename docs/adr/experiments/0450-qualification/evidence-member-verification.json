@@ -1,0 +1,49 @@
+{
+  "archive": {
+    "bytes": 36369338,
+    "format": "tar+gzip; all members regular files; tar metadata normalized",
+    "member_count": 3454,
+    "path": "/private/tmp/e44-final-evidence-v3.tar.gz",
+    "sha256": "f1003e18bb8a1b0c6534fa4a23b07048ffc5cca0781115e3dbb132668298f516",
+    "uncompressed_file_bytes": 386667632
+  },
+  "archive_member_scope": "regular selected evidence files only; generic pytest tmp and symlink aliases omitted",
+  "digest_failures": [],
+  "duplicate_members": [],
+  "index": {
+    "bytes": 1671870,
+    "path": "/private/tmp/e44-final-evidence-v3.members.json",
+    "sha256": "45179b08e72381b01006bba4f2959b4d5228089d2c8cae729e582996934076f7"
+  },
+  "linked_not_archived": [
+    {
+      "archived": false,
+      "bytes": 137102349,
+      "matches_request_declared_sha256": true,
+      "reason": "large generic manufactured session fixture; exact original remains on disk and is digest/index-linked as allowed by v3 addendum",
+      "request_declared_sha256": "eb4b8d450dcc2da1987c7c044fb1048a34ccd1f7f1182588017a383cae7f49bb",
+      "role": "e27",
+      "sha256": "eb4b8d450dcc2da1987c7c044fb1048a34ccd1f7f1182588017a383cae7f49bb",
+      "source": "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-third/portable-tmp/artificial-e280/closed-e27.zip"
+    },
+    {
+      "archived": false,
+      "bytes": 187550,
+      "matches_request_declared_sha256": true,
+      "reason": "large generic manufactured session fixture; exact original remains on disk and is digest/index-linked as allowed by v3 addendum",
+      "request_declared_sha256": "95e311f49680994a934a46a24b51ea1ac2b6ef70af25233e00341efa97c42794",
+      "role": "original",
+      "sha256": "95e311f49680994a934a46a24b51ea1ac2b6ef70af25233e00341efa97c42794",
+      "source": "/private/tmp/ariadna-e44-qualification-3lwlwd_k/full-third/portable-tmp/artificial-e280/original.zip"
+    }
+  ],
+  "member_count_verified": 3454,
+  "missing_members": [],
+  "nonregular_members": [],
+  "passed": true,
+  "schema": "ariadna-e44-evidence-member-verification-v3",
+  "uncompressed_file_bytes_verified": 386667632,
+  "unexpected_members": [],
+  "verification_method": "independent tar+gzip read pass against saved machine index; no extraction, no native/scientific imports or execution",
+  "verified_utc": "2026-12-23T15:01:28.516670+00:00"
+}

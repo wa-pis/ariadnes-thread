@@ -1,0 +1,585 @@
+{
+  "constant_controls": [
+    {
+      "coast_ordinal": 1,
+      "end_epoch_tdb_s_hex": "0x1.d3deb50000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 1,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0001",
+      "ordinal": 1,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3de71bf16ec2p+29",
+      "target_native": {
+        "full_hours": 272554,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 2,
+      "end_epoch_tdb_s_hex": "0x1.d3df258000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 2,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0002",
+      "ordinal": 2,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3deb50000000p+29",
+      "target_native": {
+        "full_hours": 272555,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 3,
+      "end_epoch_tdb_s_hex": "0x1.d3df960000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 3,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0003",
+      "ordinal": 3,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3df258000000p+29",
+      "target_native": {
+        "full_hours": 272556,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 4,
+      "end_epoch_tdb_s_hex": "0x1.d3e0068000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 4,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0004",
+      "ordinal": 4,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3df960000000p+29",
+      "target_native": {
+        "full_hours": 272557,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 5,
+      "end_epoch_tdb_s_hex": "0x1.d3e0770000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 5,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0005",
+      "ordinal": 5,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e0068000000p+29",
+      "target_native": {
+        "full_hours": 272558,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 6,
+      "end_epoch_tdb_s_hex": "0x1.d3e0e78000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 6,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0006",
+      "ordinal": 6,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e0770000000p+29",
+      "target_native": {
+        "full_hours": 272559,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 7,
+      "end_epoch_tdb_s_hex": "0x1.d3e1580000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 7,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0007",
+      "ordinal": 7,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e0e78000000p+29",
+      "target_native": {
+        "full_hours": 272560,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 8,
+      "end_epoch_tdb_s_hex": "0x1.d3e1c88000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 8,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0008",
+      "ordinal": 8,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e1580000000p+29",
+      "target_native": {
+        "full_hours": 272561,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 9,
+      "end_epoch_tdb_s_hex": "0x1.d3e2390000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 9,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0009",
+      "ordinal": 9,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e1c88000000p+29",
+      "target_native": {
+        "full_hours": 272562,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 10,
+      "end_epoch_tdb_s_hex": "0x1.d3e2a98000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 10,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0010",
+      "ordinal": 10,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e2390000000p+29",
+      "target_native": {
+        "full_hours": 272563,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 11,
+      "end_epoch_tdb_s_hex": "0x1.d3e31a0000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 11,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0011",
+      "ordinal": 11,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e2a98000000p+29",
+      "target_native": {
+        "full_hours": 272564,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 12,
+      "end_epoch_tdb_s_hex": "0x1.d3e38a8000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 12,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0012",
+      "ordinal": 12,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e31a0000000p+29",
+      "target_native": {
+        "full_hours": 272565,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 13,
+      "end_epoch_tdb_s_hex": "0x1.d3e3fb0000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 13,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0013",
+      "ordinal": 13,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e38a8000000p+29",
+      "target_native": {
+        "full_hours": 272566,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 14,
+      "end_epoch_tdb_s_hex": "0x1.d3e46b8000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 14,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0014",
+      "ordinal": 14,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e3fb0000000p+29",
+      "target_native": {
+        "full_hours": 272567,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 15,
+      "end_epoch_tdb_s_hex": "0x1.d3e4dc0000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 15,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0015",
+      "ordinal": 15,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e46b8000000p+29",
+      "target_native": {
+        "full_hours": 272568,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 16,
+      "end_epoch_tdb_s_hex": "0x1.d3e54c8000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 16,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0016",
+      "ordinal": 16,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e4dc0000000p+29",
+      "target_native": {
+        "full_hours": 272569,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 17,
+      "end_epoch_tdb_s_hex": "0x1.d3e5bd0000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 17,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0017",
+      "ordinal": 17,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e54c8000000p+29",
+      "target_native": {
+        "full_hours": 272570,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 18,
+      "end_epoch_tdb_s_hex": "0x1.d3e62d8000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 18,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0018",
+      "ordinal": 18,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e5bd0000000p+29",
+      "target_native": {
+        "full_hours": 272571,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 19,
+      "end_epoch_tdb_s_hex": "0x1.d3e69e0000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 19,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0019",
+      "ordinal": 19,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e62d8000000p+29",
+      "target_native": {
+        "full_hours": 272572,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 20,
+      "end_epoch_tdb_s_hex": "0x1.d3e70e8000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 20,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0020",
+      "ordinal": 20,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e69e0000000p+29",
+      "target_native": {
+        "full_hours": 272573,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 21,
+      "end_epoch_tdb_s_hex": "0x1.d3e77f0000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 21,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0021",
+      "ordinal": 21,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e70e8000000p+29",
+      "target_native": {
+        "full_hours": 272574,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 22,
+      "end_epoch_tdb_s_hex": "0x1.d3e7ef8000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 22,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0022",
+      "ordinal": 22,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e77f0000000p+29",
+      "target_native": {
+        "full_hours": 272575,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 23,
+      "end_epoch_tdb_s_hex": "0x1.d3e8600000000p+29",
+      "endpoint_kind": "exact-hour",
+      "index": 23,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0023",
+      "ordinal": 23,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e7ef8000000p+29",
+      "target_native": {
+        "full_hours": 272576,
+        "seconds_into_hour_hex": "0x0.0p+0"
+      }
+    },
+    {
+      "coast_ordinal": 24,
+      "end_epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+      "endpoint_kind": "final-same-hour-even",
+      "index": 24,
+      "logical_arc": "day-coast",
+      "name": "day-coast-0024",
+      "ordinal": 24,
+      "origin_slot": 1,
+      "start_epoch_tdb_s_hex": "0x1.d3e8600000000p+29",
+      "target_native": {
+        "full_hours": 272576,
+        "seconds_into_hour_hex": "0x1.2dabd6ab00000p+11"
+      }
+    }
+  ],
+  "constant_state_hex": [
+    "0x1.0000000000000p+0",
+    "-0x1.0000000000000p+1",
+    "0x1.8000000000000p+1",
+    "-0x1.0000000000000p+2",
+    "0x1.4000000000000p+2",
+    "-0x1.8000000000000p+2",
+    "0x1.f400000000000p+10"
+  ],
+  "design_sha256": "32c7aee4459b93c9731c890d3f5d3ee12c6adc2aa2d12619b5722ad14ec77d22",
+  "fixture": {
+    "body_states_si_hex": {
+      "Earth": [
+        "0x1.0000000000000p+42",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "Jupiter": [
+        "0x1.8000000000000p+42",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "Mars": [
+        "0x1.4000000000000p+42",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "Mercury": [
+        "0x1.0000000000000p+41",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "Moon": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "Saturn": [
+        "0x1.c000000000000p+42",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "Sun": [
+        "0x1.0000000000000p+40",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "Venus": [
+        "0x1.8000000000000p+41",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ]
+    },
+    "candidate_id": "d0004-t0001",
+    "coast_analytic_tolerances": {
+      "mass": "exact-binary64-word",
+      "position_m": 0.001,
+      "velocity_m_s": 1e-09
+    },
+    "collision_radius_m_hex": "0x1.0000000000000p+0",
+    "forces": {
+      "burn": "thrust_from_engine:departure-main",
+      "coast": "empty-acceleration-models",
+      "gravity": false,
+      "mass": "original-from-thrust-burn-and-zero-rate-coast",
+      "relativity": false,
+      "srp": false,
+      "tnw": "original-shared-engine-and-startup-attestation"
+    },
+    "frame": {
+      "epoch_unit": "s since J2000",
+      "mass_unit": "kg",
+      "orientation": "J2000",
+      "origin": "SSB",
+      "position_unit": "m",
+      "time_scale": "TDB",
+      "velocity_unit": "m/s"
+    },
+    "initial_state_si_hex": [
+      "0x1.0000000000000p+26",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.0000000000000p+10",
+      "0x0.0p+0"
+    ],
+    "model_id": "manufactured-tnw-thrust-ballistic-checkpoint-v1",
+    "physical_validation": false,
+    "profile_comparison_tolerances": {
+      "mass_kg": 1e-06,
+      "position_m": 10.0,
+      "velocity_m_s": 0.0001
+    },
+    "spacecraft": {
+      "dry_mass_kg": {
+        "binary64": "0x1.f400000000000p+8"
+      },
+      "initial_mass_kg": {
+        "binary64": "0x1.f400000000000p+10"
+      },
+      "isp_s": {
+        "binary64": "0x1.c200000000000p+8"
+      },
+      "maneuver_magnitude_sigma_fraction": {
+        "binary64": "0x1.0624dd2f1a9fcp-10"
+      },
+      "maneuver_pointing_sigma_rad": {
+        "binary64": "0x1.c987103b761f5p-11"
+      },
+      "max_thrust_n": {
+        "binary64": "0x1.f400000000000p+9"
+      },
+      "reflectivity_coefficient": {
+        "binary64": "0x1.4cccccccccccdp+0"
+      },
+      "srp_area_m2": {
+        "binary64": "0x1.4000000000000p+4"
+      }
+    },
+    "target_closure": false
+  },
+  "origin_challenge_ids": [
+    "stable-native-wrapper-reuse",
+    "replaced-body",
+    "replaced-ephemeris",
+    "changed-constant-word"
+  ],
+  "outside_time_controls": [
+    {
+      "expected_refusal": "ValueError",
+      "id": "tiny-positive-hour",
+      "predecessor_constructor": {
+        "full_hours": 0,
+        "seconds_into_hour_hex": "0x1.0000000000000p-42"
+      },
+      "scheduled_hex": "0x1.c200000000000p+11"
+    },
+    {
+      "expected_refusal": "ValueError",
+      "id": "odd-final-word",
+      "predecessor_constructor": {
+        "full_hours": 0,
+        "seconds_into_hour_hex": "0x1.0000000000000p-53"
+      },
+      "scheduled_hex": "0x1.0000000000001p+0"
+    }
+  ],
+  "plan_sha256": "6365e38a39aabc89d8ca3de7f591d3035ec00070eba7cba562430353f1271c00",
+  "qualification_backend": {
+    "argument_receipt_kind": "source-bound-factory-arguments",
+    "auxiliary_names": [
+      "AuxiliaryClock0",
+      "AuxiliaryClock1",
+      "AuxiliaryClock2",
+      "AuxiliaryClock3",
+      "AuxiliaryClock4",
+      "AuxiliaryClock5",
+      "AuxiliaryClock6"
+    ],
+    "clear_numerical_solution": false,
+    "equation": "dy/dt = 0_7",
+    "factory": "mass",
+    "feasibility_check": "unmodified-mandatory",
+    "id": "seven-auxiliary-mass-coordinates-zero-rate-v1",
+    "mass_rate_models": {},
+    "native_names_and_rates_readback": "unavailable",
+    "native_settings_type": "MassPropagatorSettings",
+    "set_integrated_result": false,
+    "source_sha256": {
+      "include/tudat/astro/propagators/bodyMassStateDerivative.h": "1620a22c87573007f00c3ae3230fd485afde29a9adb59366b439d0701c0718d4",
+      "include/tudat/astro/propagators/dynamicsStateDerivativeModel.h": "a5e192ce281b59aa9f69efc2cd8881645c855e76a4757c8fd3ab17064488edcc",
+      "include/tudat/astro/propagators/integrateEquations.h": "61f13679524b5f2a8e6353a434496bb86ef54548711f3a00e010194941465391",
+      "include/tudat/basics/timeType.h": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+      "include/tudat/math/integrators/rungeKuttaVariableStepSizeIntegrator.h": "687a8f780615a5e141578f6d86ef2016f2cf4e8fb8e4d63b3fccc5def35e415e",
+      "include/tudat/simulation/environment_setup/body.h": "888ee06da91b1e0408a9c14a64cc2f25dffd5cc3246fc80799adbfe02e3768c6",
+      "include/tudat/simulation/environment_setup/createBodies.h": "f79a24774f34d468940a61e67d8f01a2c5af7b7057db40d5ed7772b0a1fcdc85",
+      "include/tudat/simulation/estimation_setup/createNumericalSimulator.h": "7e751950f5f488a10d524aed1b5ffc530100c33aa49ce4ad4161f482738af413",
+      "include/tudat/simulation/propagation_setup/createEnvironmentUpdater.h": "f73576d10fb63a4b5c2485bc335021a0b5ad8819b0ef6c76e77b99865ed6add4",
+      "include/tudat/simulation/propagation_setup/createStateDerivativeModel.h": "0223361cb35d4e61360952f53af1b29c39c2739e8ec9a9a31b89098836201541",
+      "include/tudat/simulation/propagation_setup/dynamicsSimulator.h": "bcae93ae326c59219161b86e0dc977b608652b9ef499e997e70059aca1c47c3e",
+      "include/tudat/simulation/propagation_setup/environmentUpdater.h": "b154df996f6795a5b2a46fb5b7cc474cbcdbb7e29196e4a8f97171c1f4c40acb",
+      "include/tudat/simulation/propagation_setup/propagationProcessingSettings.h": "d429e93aaae74d731d83af458915f26c75d3a56c2c745f8cff6f6cd0f63f00e3",
+      "include/tudat/simulation/propagation_setup/propagationSettings.h": "82b816de9b061e5157c94bf808451ec3c0466c805e51b4d1d86ad804fe5192f5",
+      "include/tudat/simulation/propagation_setup/setNumericallyIntegratedStates.h": "69ba38295d9042e09f8c2106b66aa6e8b73162c2ad4ded1a58e5bbfa17913d02",
+      "include/tudatpy/scalarTypes.h": "6d7ab09180d4108ad554e579548c0f2d0f4816570b5d453a828a22c3516ec9ec",
+      "lib/python3.12/site-packages/tudatpy/dynamics/environment/expose_environment.cpp": "f3581138bf5c8e3b776e84d6d132784b7d3dad98d3bab8c7f49ae6ea83270ce0",
+      "lib/python3.12/site-packages/tudatpy/dynamics/environment_setup/expose_environment_setup.cpp": "2d86ebe9ea3a7e5b92cddfa0abf3f0a4cb557de7c44c53c5b8dbffc33cbc5cee",
+      "lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/propagator/expose_propagator.cpp": "998424ff48abdc89bf7737bcda1997cd8cd8292a08acb51c18870cde1d3bcea7"
+    },
+    "state_role": "signed-auxiliary-no-physical-meaning"
+  },
+  "qualification_only": true,
+  "resource_policy": "no-artificial-quota; record actual attempts, wall, CPU, RSS and bytes; stop on original gate or custody failure",
+  "retained_executed": false,
+  "schema": "ariadna-e44-frozen-checkpoint-controls-v1",
+  "supersedes_unexecuted_draft_sha256": "8bec76c5d74149d3b0b7da785e4c268d5c8b9ec663b4b17a0c19c266e16dc297",
+  "trial_sha256": "8c713f49370164d6a524dc08da0c0c13bd5e468416401b63befe6b62ec319be7"
+}

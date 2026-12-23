@@ -166,8 +166,20 @@ def main(argv: list[str] | None = None, *, boundary: workflow.Boundary | None = 
     parser.add_argument("repo", type=Path)
     parser.add_argument("qualification", nargs="?", type=Path)
     parser.add_argument("pin", nargs="?")
-    parser.add_argument("--terminal", action="store_true", help="select freshly qualified E43 terminal capture")
+    selector = parser.add_mutually_exclusive_group()
+    selector.add_argument("--terminal", action="store_true", help="select freshly qualified E43 terminal capture")
+    selector.add_argument("--checkpoint-ladder", action="store_true", help="select freshly qualified E44 checkpoint construction")
     args = parser.parse_args(argv)
+    if args.checkpoint_ladder:
+        from .ladder_entry import main as checkpoint_main
+
+        selected = [args.mode, str(args.output), str(args.repo)]
+        if args.qualification is not None:
+            selected.append(str(args.qualification))
+        if args.pin is not None:
+            selected.append(args.pin)
+        checkpoint_main(selected, boundary=boundary)
+        return
     root, repo = args.output.resolve(), args.repo.resolve(strict=True)
     if not sys.flags.isolated or root.is_relative_to(repo) or args.output.is_symlink():
         parser.error("requires isolated Python and output outside the checkout")

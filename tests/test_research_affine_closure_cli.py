@@ -449,26 +449,111 @@ def test_output_identity_is_preserved(
     assert not other.exists()
 
 
+class _ParentClock:
+    """Control only the supervisor clock; subprocess and test wall clocks stay real."""
+
+    def __init__(self) -> None:
+        self.now = time.monotonic()
+
+    def monotonic(self) -> float:
+        return self.now
+
+
+def _controlled_cold_timeout(
+    monkeypatch: pytest.MonkeyPatch, *, early_alarm: bool,
+) -> tuple[_ParentClock, list[float], list[subprocess.Popen[bytes]]]:
+    clock = _ParentClock()
+    deadlines: list[float] = []
+    timers: list[float] = []
+    processes: list[subprocess.Popen[bytes]] = []
+    original_popen, original_watch = subprocess.Popen, cli._watch_worker
+    assert signal.getitimer(signal.ITIMER_REAL) == (0.0, 0.0)
+
+    def scheduled(which: int, delay: float, interval: float = 0.0) -> tuple[float, float]:
+        # Avoid a wall-clock alarm racing the controlled monotonic predicate.
+        # Genuine scheduled-alarm integration tests below remain unmodified.
+        assert which == signal.ITIMER_REAL and interval == 0.0
+        timers.append(delay)
+        return 0.0, 0.0
+
+    def watched(command: list[str], output: Path, errors: Path, deadline_s: float,
+                evidence: cli._Logs, **options: Any) -> dict[str, Any]:
+        deadlines.append(deadline_s)
+        assert timers[-1] == deadline_s-clock.now
+        return original_watch(command, output, errors, deadline_s, evidence, **options)
+
+    def tracked(*args: Any, **kwargs: Any) -> subprocess.Popen[bytes]:
+        process = original_popen(*args, **kwargs)
+        processes.append(process)
+        assert len(processes) == len(deadlines) == 1
+        assert clock.now < deadlines[0]
+        if early_alarm:
+            # This intentionally manufactured pending signal is not an attribution
+            # of the historical failure. Use the actual spawn-deferral handler.
+            handler = signal.getsignal(signal.SIGALRM)
+            assert callable(handler) and handler.__name__ == 'defer_alarm'
+            signal.raise_signal(signal.SIGALRM)
+        else:
+            # Advance only after the actual child is owned and recorded. The real
+            # watcher must detect expiry, reap the child and close both pipes.
+            clock.now = math.nextafter(deadlines[0], math.inf)
+        return process
+
+    monkeypatch.setattr(entry, 'time', clock)
+    monkeypatch.setattr(cli, 'time', clock)
+    monkeypatch.setattr(signal, 'setitimer', scheduled)
+    monkeypatch.setattr(cli, '_watch_worker', watched)
+    monkeypatch.setattr(subprocess, 'Popen', tracked)
+    return clock, deadlines, processes
+
+
 def test_cold_timeout_preserves_failure_and_stops_before_checker(
     tmp_path: Path, closed_e27: tuple[dict[str, str], dict[str, bytes], dict[str, str]],
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     path = _request_for(tmp_path, closed_e27)
     output = Path(_read(path)['output'])
-    processes: list[subprocess.Popen[bytes]] = []
-    original_popen = subprocess.Popen
-
-    def tracked(*args: Any, **kwargs: Any) -> subprocess.Popen[bytes]:
-        process = original_popen(*args, **kwargs)
-        processes.append(process)
-        return process
-
-    monkeypatch.setattr(subprocess, 'Popen', tracked)
+    clock, deadlines, processes = _controlled_cold_timeout(monkeypatch, early_alarm=False)
     started = time.monotonic()
     episode = entry.run_affine_episode(path, output, limits={'affine-solve': .1, 'total': 4.})
     assert time.monotonic()-started < 4.
     assert episode['passed'] is False and episode['first_error']
     assert (output/'affine-solve-veto.json').exists()
+    assert (output/'affine-solve.stderr.log').exists()
+    assert not (output/'affine-audit.json').exists()
+    assert len(processes) == 1 and processes[0].returncode is not None
+    assert processes[0].poll() == processes[0].returncode
+    assert processes[0].stdout is not None and processes[0].stdout.closed
+    assert processes[0].stderr is not None and processes[0].stderr.closed
+    assert episode == _read(output/'episode-completion.json')
+    assert episode['first_error'] == 'TimeoutError: original phase deadline exhausted'
+    assert episode['request_sha256'] == _pin(_read(path))
+    assert [phase['phase'] for phase in episode['phases']] == ['affine-solve']
+    assert deadlines == [episode['phases'][0]['deadline_s']]
+    assert clock.now > deadlines[0]
+    assert 0 < Fraction(deadlines[0])-Fraction(episode['phases'][0]['start_s']) <= Fraction(.1)
+    assert _read(output/'affine-solve-veto.json')['observed_s'] == clock.now
+
+
+def test_artificial_pending_alarm_preserves_first_failure_before_clock_deadline(
+    tmp_path: Path, closed_e27: tuple[dict[str, str], dict[str, bytes], dict[str, str]],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Exercise a declared early signal; do not infer the saved failure's cause."""
+    path = _request_for(tmp_path, closed_e27)
+    output = Path(_read(path)['output'])
+    clock, deadlines, processes = _controlled_cold_timeout(monkeypatch, early_alarm=True)
+    started = time.monotonic()
+    episode = entry.run_affine_episode(path, output, limits={'affine-solve': .1, 'total': 4.})
+    assert time.monotonic()-started < 4.
+    assert episode == _read(output/'episode-completion.json')
+    assert episode['passed'] is False
+    assert episode['first_error'] == 'TimeoutError: outer derived phase/episode deadline exhausted'
+    assert episode['request_sha256'] == _pin(_read(path))
+    assert [phase['phase'] for phase in episode['phases']] == ['affine-solve']
+    assert deadlines == [episode['phases'][0]['deadline_s']]
+    assert clock.now < deadlines[0]
+    assert not (output/'affine-solve-veto.json').exists()
     assert (output/'affine-solve.stderr.log').exists()
     assert not (output/'affine-audit.json').exists()
     assert len(processes) == 1 and processes[0].returncode is not None

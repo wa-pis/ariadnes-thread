@@ -2,13 +2,13 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E44 exact-hour coast construction designed
+## Current: E44 exact-hour coast implementation qualified; push pending
 
-[ADR0450](docs/adr/0450-design-exact-hour-checkpoint-coast.md) selects a fixed hour-checkpoint ladder with the actual case39 commands and unchanged model/T2/T3 words/gates. Independent source/API/arithmetic reviews support restricted domains; no native confirmation yet.
-Keep the original fresh burn, then 23 hour endpoints and the original day endpoint; carry raw local7 and exact native identity, reuse one original logical-coast origin/profile. Restart topology is a new numerical method and must be qualified.
-Next: E44.2 optional maintained entry/controller and cold audit; static actual-input admission, artificial and controlled qualification, then frozen full portable/live, Ruff/strict before E44.3. No retained run in this stage.
+[ADR0450](docs/adr/0450-design-exact-hour-checkpoint-coast.md) qualifies the optional fixed hour-checkpoint ladder with actual case39 commands and unchanged model/T2/T3 words/gates. Independent source/API/arithmetic reviews support its restricted domains; no E44 retained endpoint result exists yet.
+Keep the original fresh burn, then 23 hour endpoints and the original day endpoint; carry raw local7 and exact native identity, reuse one original logical-coast origin/profile. Restart topology remains a new numerical method, not a proven physical repair.
+E44.2 verified: 11,514 portable passes (43 historical skips), 531 live passes (no skips), all 3,807 files/status/HEAD frozen; [fresh receipt](docs/adr/experiments/0450-checkpoint-qualification.json), [verification](docs/adr/experiments/0450-checkpoint-verification.json), [evidence index](docs/adr/experiments/0450-checkpoint-evidence-index.json). Fourth controlled qualification and cold audit pass all clock/origin controls and both 25-arc manufactured profiles; actual guarded receipt admission passes. Original controlled failures, interrupted lane and two complete portable refusals remain preserved. The historical E43 expectation and timer/veto test fixes change no runtime authority or gates; 57 focused cases, Ruff and independent review pass, while exact historical alarm timing remains unknown. All 156 runtime pins remain unchanged. Qualification commit/push and remote verification are next; E44.3 is unstarted and requires fresh preflight.
 [ADR0449](docs/adr/0449-retain-native-terminal-time-roundtrip.md) preserves E43.3: two fresh arcs, exact prefix, two complete source-consistent capsules, passing cold audit. Original equality still refuses +2⁻⁴¹ s; conditional bridge, no direct hidden C++ observation.
-E43.2: 11,241 portable / 530 live passes, 27 controlled challenges, frozen checkout; [receipt](docs/adr/experiments/0448-native-terminal-qualification.json). Runtime unchanged; full tests not repeated for E44.1 docs.
+E43.2: 11,241 portable / 530 live passes, 27 controlled challenges, frozen checkout; [receipt](docs/adr/experiments/0448-native-terminal-qualification.json). Those suites qualified E43; the separate E44 receipt supplies fresh implementation authority.
 E41/E42/E43 consumed. Last accepted case30 seam: 14,393,288.539 km / 978.865870 m/s. M3/task 3.9 open; checkpoint exactness will not itself close the physical target.
 Automation active under standing continuation authorization, without artificial quotas; scheduler authoritative. Stop for a required user decision/access or achieved goal.
 
