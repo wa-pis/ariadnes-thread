@@ -1,0 +1,51 @@
+E44.1 final independent custody/design review
+
+Canonical checkout: /Users/agrudin/dev/my/ariadna
+Result: no remaining concrete design blocker found after the prospective-qualification metadata correction. Design acceptance does not establish implementation readiness, native endpoint success or scientific closure. E44.2 and E44.3 remain pending.
+
+Reviewed final file SHA256:
+docs/adr/0450-design-exact-hour-checkpoint-coast.md a578c0012f20bf5c995e46eed9ee4160f36a8163ec456db13b47f1a6d89a522f
+docs/adr/experiments/0450-exact-hour-coast-design.json 32c7aee4459b93c9731c890d3f5d3ee12c6adc2aa2d12619b5722ad14ec77d22
+openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md ee1a92c10649e3097d8ae7d5998d05b4ebbc9bbdbf2e65619ba8b40b3b878fbc
+openspec/changes/refine-physical-trajectory/tasks.md a781980950095bc1de96f4be97511e59f9399abf4164d8b29c4d3121046737c6
+openspec/changes/refine-physical-trajectory/design.md 8f660e010bbeef070615ac18c5270d5d3ddc7933b6a1c628ca175b3ab14f24bf
+openspec/changes/refine-physical-trajectory/proposal.md e7d2a9e4018871e1ea0485ae7ebf069596b5565ad42a99eab452237829fbe40e
+CURRENT_STATE.md 53d3fb35b84b0954fe0f2c3a81336058380db7b62836e094f88860b8f2fc1b76
+docs/adr/experiments/0450-design/local-handoff-origin.txt 9fcabcae066ea300a5c9ae0bb69553057caeebe3d7ce2aec24c2fa763724452d
+docs/adr/experiments/0450-design/api-feasibility.txt 65176648f2a22876b3c97ed2864bde1aa65e94cad3e89348e237ee57824f468f
+docs/adr/experiments/0450-design/endpoint-domain-proof.txt c1dddaa87f3ce3d83e138db36bd7745b4745c62ca38c79573bc6514dd785bd75
+
+1. Actual case39 trial authority
+- Verified selected_commands_source is docs/adr/experiments/0445/campaign/observations/case-00000039/pair/trial.json, SHA256 8c713f49370164d6a524dc08da0c0c13bd5e468416401b63befe6b62ec319be7. All six command words, all five epochs and phase word in the final inventory equal that trial exactly.
+- Older base.seed/reference controls differ and are explicitly prohibited substitutes. In particular, actual case39 cutoff is 0x1.d3de71bf16ec2p+29, while the older saved reference cutoff is 0x1.d3de711f16ecap+29. The existing authenticated loader already compares observation.trial to pair/trial.json; the proposed recipe retains this source.
+- Inventory initial state/mass equals the retained E43 burn input, force-resource fingerprint equals that retained identity, and original burn start/cutoff and final day word bind actual trial epochs. T2 fresh burn requires exact scientific prefix parity; T3 uses its own fresh state/mass and origin.
+
+2. Custody and scope
+- Byte-verified all 5 base source pins, all 8 retained input pins, all 20 installed source/binary pins and all 3 retained source-review pins; no mismatches. The 24 coast-stop records and their final word agree with the documented scope.
+- One original burn plus 23 whole-hour stops and one final same-hour partial segment is explicitly a new numerical restart method. Both documents and requirement preserve the original commands, five mission epochs, model/kernel/vehicle/force identities and unchanged T2/T3 numerical words. Restarting adaptive integration is not claimed to preserve the old full-coast trajectory bit-for-bit.
+- The maintained native-epoch entry receives an optional mutually exclusive --checkpoint-ladder selector and fresh E44 admission/qualification/scope schema. Legacy/E42/E43/default behavior remains unchanged. One exclusive run claim and one separate cold JSON audit claim are declared; consumed E41/E42/E43 authority is evidence only and cannot authorize new dispatch.
+- Scope is fresh T2 through day, followed only on success by fresh T3. Every cutoff/checkpoint comparison must satisfy the original inclusive 10 m / 0.0001 m/s / 1e-6 kg gates before further T3 dispatch. No optimizer, fitting, long transit, reverse branch, arrival burn, resumed E41 or automatic retry is authorized.
+
+3. Scheduled-float native identity is source-supported, subject to exact gates
+- The unchanged trajectory builder accepts finite binary64 initial epochs and forwards the same value to translation/mass/multitype factories. Installed binding explicitly allows double-to-Time constructor conversion. No generic native-Time wrapper change is needed for constructor-representable accepted checkpoints.
+- Every prior actual end must first pass unchanged native equality, zero native offset and exact projected-word gates. Only the same predeclared scheduled word can initialize the next segment. Its actual first native key must independently pass original start checks and equal the previous actual native endpoint, with component proofs retained. Equal float labels alone cannot satisfy that contract.
+- Domain proof checks are deferred until the original end witness is sealed. A failed gate, unavailable witness/domain or conditional bridge stops dispatch; no failed endpoint becomes a checkpoint. The source proofs have explicitly restricted observed predecessor periods/remainders, tiny-positive and odd-target counterexamples, and no implication from configured minimum step alone. Native confirmation remains unknown.
+
+4. Direct local7 and immutable logical-coast origin
+- Existing _run_sampled_arc already returns actual terminal local Cartesian6 separately from restored SSB values, plus mass. The design correctly carries these exact seven words, including signed zeros, and forbids SSB subtraction, local-position reset and cross-profile state substitution. Existing add-back remains for scientific guards/output; both local and restored first-row inputs must bind exactly. Constant coast mass applies at every native row.
+- Existing _install_constant_arc_origin unconditionally calls create_empty_body; installed SystemOfBodies implementation replaces the same-name body rather than reusing it. The final design correctly requires an explicit default-off installation/reuse path, exactly one original logical-coast installation/profile, then no creation, replacement, ephemeris assignment/update or rebasing.
+- Reuse must bind original environment/body/ephemeris lineage, position3/zero-velocity3 exact readback and SSB/J2000 frame before dispatch. Public get/does_body_exist/ephemeris/frame/cartesian_state APIs support these checks. Native wrapper identity is explicitly subject to controlled binding qualification; Python is alone is not claimed to prove native pointer identity. Origins remain outside physical force-source inventories.
+- The final inventory explicitly adds body.h to its installed pins, binding the source relied upon for same-name replacement semantics. All 20 final installed pins were byte-verified.
+- These are feasible interface requirements, not already implemented behavior. E44.2 must exercise the actual optional helper/controller and native origin readbacks, and preserve earlier scientific/epoch/custody/cancellation errors over later diagnostics.
+
+5. Qualification, permissions and resource rules
+- Under the standing continuation authorization described by the parent and ADR, ordinary scoped implementation, artificial/controlled qualification, documentation and stage commits need no invented approval pause. Retained E44.3 dispatch is nonetheless prospectively conditioned on successful fresh E44 qualification, committed/pushed and independently remote-verified authority, exact-input/runtime/resource preflight, and cancellation checks. This design review authorizes no immediate dispatch.
+- Existing _RefinementBudget permits an explicit per-evaluation override from 1 through 32; derived 25 fits without changing that class. One evaluation/profile, first_in_evaluation only on its burn, and uninterrupted attempted-call accounting prevent hidden resets. Counts 25/profile and 50/two complete profiles are intrinsic recipe topology, not quotas.
+- No artificial time/iteration/resource limit is introduced. Actual attempted versus returned calls, first failures/partials, wall/CPU/RSS/disk/cancellation are retained; unavailable ephemeris-query counts remain unknown.
+- Required static retained-input admission precedes scientific imports. Artificial tests cover full two-profile topology and tampering/first-error failures. Frozen controlled Time and nonphysical auxiliary seven-state ODE inputs must exercise actual entry/helper/gates; dependencies and installed libraries remain unchanged. Focused and frozen complete portable/live lanes, Ruff, strict OpenSpec and independent reviews are required before readiness.
+
+6. Factual correction resolved and scientific caveats
+- Initial review found qualification.actual_optional_adapter_and_cold_entry_audit_qualified=true could falsely read as completed readiness. Root corrected the final inventory to qualification_requirements.actual_optional_adapter_and_cold_entry_audit_required=true. Final bytes were re-read; the old completion-sounding object/key are absent. ADR/tasks/current state consistently leave implementation and native measurement pending.
+- Artifact/process success, native equality, T2/T3 numerical agreement and physical validity remain separate. The qualified saved/internal copy/rollback bridge stays conditional and no hidden C++ predecessor is claimed directly observed. Exactness/profile agreement cannot establish absolute physical accuracy, continuous safety, seam/orbit closure or M3/task 3.9 completion. Last accepted case30 remains distinct from diagnostic case39.
+
+Review actions: source/document reads, JSON inspection, exact word comparisons and byte hashes only. No native imports, SPICE, scientific calculation, integration, optimizer, runtime test, experiment or maintained audit runner was executed. No checkout files were edited. Only this requested outside review file was written. Runtime tests and strict validation were not rerun by this reviewer; parent owns documentation checks and qualification stages.

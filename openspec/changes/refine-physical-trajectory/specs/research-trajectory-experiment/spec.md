@@ -1,5 +1,55 @@
 ## ADDED Requirements
 
+### Requirement: Construct native coast endpoints through fixed gated checkpoints
+
+E44 SHALL follow ADR0450 as a distinct prospective numerical restart method,
+with the actual case39 trial, fixed mission/model/commands/epochs and unchanged
+T2/T3 words and scientific gates. Consumed E41/E42/E43 results and original
+refusals SHALL remain immutable. Design acceptance SHALL NOT establish repair,
+physical accuracy, target closure or M3/task 3.9 completion.
+
+#### Scenario: Freeze actual inputs and constructor-representable schedule
+
+- **WHEN** E44 statically admits its recipe
+- **THEN** it SHALL authenticate the selected case39 trial, all six command words and five epochs separately from older seed/reference controls, source/binary/kernel/force/vehicle identities and the archived scientific burn
+- **AND** it SHALL fix one original departure burn, 23 whole-hour coast stops at periods 272554 through 272576, and the original final endpoint `(272576, 0x1.2dabd6ab00000p+11)`, all serialized as original binary64 constructor words; duplicate/reordered/shifted/nonpositive segments SHALL refuse without native work.
+
+#### Scenario: Require the restricted source proof and original epoch decision
+
+- **WHEN** an E44 segment evaluates its endpoint
+- **THEN** the original native constructor equality, native-zero and projected-word predicates and first error SHALL remain authoritative and be sealed before additional proof operations
+- **AND** an exact-hour proof SHALL require observed predecessor `(H,p)` with `p==0` or `binary64(1e-5)<=p<3600`; the final same-hour proof SHALL require period 272576, `0<=p<=s` and the pinned even s word. Actual adjacent native keys/order/rows and qualified conditional copy/rollback bridge SHALL be retained; settings alone SHALL NOT establish these domains. Missing/inapplicable proof or any original refusal SHALL stop later dispatch without snap/reset/relabel/interpolation or retry.
+
+#### Scenario: Carry exact local state through one original coast origin
+
+- **WHEN** a later numerical coast segment is dispatched
+- **THEN** its previous end SHALL have passed every gate; its actual first native key SHALL equal that previous actual key and independently pass original start/component checks, using the same predeclared scheduled constructor word
+- **AND** raw local Cartesian6 and mass SHALL carry word-for-word, including signed zeros, through the same original logical-coast constant origin within that profile. First saved local7/restored SSB7 SHALL match the supplied inputs and all coast mass words SHALL stay constant; SSB subtraction, local-position reset and cross-profile state substitution SHALL refuse.
+
+#### Scenario: Install once and validate reuse without origin replacement
+
+- **WHEN** E44 reuses `AriadnaResearchOrigin1` after its first coast segment
+- **THEN** it SHALL bind the original installation lineage, same environment/body/constant ephemeris, original position triple, exact position3/zero-velocity3 readback and SSB/J2000 frame before dispatch, without creation, replacement, update or rebasing
+- **AND** no new origin SHALL enter physical force sources; a changed/missing/replaced binding, vector, signed-zero word or frame SHALL stop. Any relied-upon Python-wrapper identity SHALL have controlled binding qualification. Legacy/default callers SHALL keep their original path.
+
+#### Scenario: Qualify the actual maintained ladder before scientific dispatch
+
+- **WHEN** E44.2 claims readiness
+- **THEN** static actual-retained-input admission, an independent exact-rational source oracle, artificial full-size scheduling/carry/origin/first-error/cancellation/custody/tamper cases, controlled native Time and constant seven-coordinate ladder through the actual optional entry/helper, frozen full portable/live suites, Ruff, strict OpenSpec and independent reviews SHALL pass
+- **AND** controlled inputs SHALL be frozen before native execution and include restricted-domain boundaries/ties plus tiny-positive cross-hour and odd-target counterexamples with honest expected refusals. The zero ODE SHALL remain a nonphysical qualification fixture. Fresh E44 authority/scopes SHALL be committed/pushed/remote-verified before retained work, without relabeling consumed E43 authority or changing dependencies/installed libraries.
+
+#### Scenario: Measure two conditional profiles without hiding restart topology
+
+- **WHEN** qualified E44.3 passes fresh exact-input/runtime/resource preflight
+- **THEN** one exclusive run SHALL execute fresh T2 burn and the 24 fixed coast segments, requiring exact archived T2 scientific burn-prefix parity and every original state/mass/force/TNW/guard/epoch/custody/proof gate before the next dispatch; only complete T2 SHALL admit fresh T3 with its own burn/state/mass/origin and the same schedule
+- **AND** cutoff and all 24 coepoch endpoint comparisons SHALL satisfy unchanged inclusive 10 m / 0.0001 m/s / 1e-6 kg gates; a failed T3 comparison SHALL stop before its next dispatch. Changed restart/adaptive-step history SHALL be labeled a new numerical method despite unchanged T2/T3 parameter words. The recipe SHALL stop at day end or first failure, without fit/transit/reverse/arrival burn or automatic retry.
+
+#### Scenario: Audit custody, partials and actual counts independently
+
+- **WHEN** the sole separate cold E44 audit reads saved artifacts
+- **THEN** it SHALL verify source authority, exact schedule/profile scope, burn prefix, all native gates/domain proofs/rows, exact handoffs, one coast-origin installation per profile, constant coast mass, comparisons and original first failures without scientific imports, SPICE or integration
+- **AND** attempted/returned calls and partial evidence SHALL remain distinct; 25 attempts per complete profile and 50 for two complete profiles SHALL describe intrinsic topology, not a resource quota or two physical burns in this check. Actual wall/CPU/RSS/disk/cancellation and failed attempts SHALL be retained; unavailable query counts SHALL remain unknown. Artifact/process success, native exactness, profile agreement and physical validity SHALL remain separate.
+
 ### Requirement: Reconstruct native terminal-time arithmetic without relabeling
 
 E43 SHALL follow ADR0448 as a new missing-predecessor observational recipe,

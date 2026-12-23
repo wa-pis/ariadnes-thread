@@ -1,21 +1,18 @@
-## Current — identify native terminal-time construction before a repair
+## Current — construct exact native coast endpoints
 
-[ADR0447](../../../docs/adr/0447-retain-native-epoch-refusal-witness.md) retains
-E42's complete +2⁻⁴¹ s endpoint witness and passing cold audit, with unchanged
-epoch refusal. It lacks the exact native predecessor.
-[ADR0448](../../../docs/adr/0448-design-native-terminal-time-roundtrip.md)
-defines E43: capture adjacent native saved keys after original decisions,
-then independently reconstruct the pinned split-difference/scalar/add-back
-sequence. Qualify saving/copy/rollback identity, internal versus bound
-arithmetic, actual cold entry and full suites before one new conditional
-two-arc measurement. All physical inputs, T2 settings and gates stay fixed;
-there are no artificial quotas. E43.2 qualification now passes 11,241 portable
-and 530 live checks, 27 controlled challenges and independent cold audit. The
-first controlled refusal remains immutable. [ADR0449](../../../docs/adr/0449-retain-native-terminal-time-roundtrip.md)
-retains the sole E43.3 observation: two complete source-consistent capsules
-and a passing cold audit. Scalarization reproduces the refused endpoint
-under the conditional bridge; no direct internal observation, repair or fit.
-E41/E42/E43 remain consumed. Design exact-endpoint construction next.
+[ADR0449](../../../docs/adr/0449-retain-native-terminal-time-roundtrip.md)
+retains E43's source-consistent +2⁻⁴¹ s terminal-step rounding; its original
+equality gate still refuses. E41/E42/E43 are consumed and remain immutable.
+[ADR0450](../../../docs/adr/0450-design-exact-hour-checkpoint-coast.md)
+selects E44: fixed exact-hour checkpoints and one final same-hour segment,
+with the actual case39 commands, original physics/dates and unchanged T2/T3
+words. Preserve native constructor gates, direct local7 carry and a single
+logical coast origin per profile. Qualify the actual optional maintained entry,
+source arithmetic, controlled ladder, independent audit and full frozen suites
+before fresh T2 and conditional T3 day-only measurement. Restart topology is
+a new numerical method; neither exactness nor agreement closes the mission.
+E44.1 is design-only; implementation and native confirmation remain pending.
+No artificial resource quotas; ordinary in-scope continuation is authorized.
 
 ## Prior — continue the independently verified seam correction
 

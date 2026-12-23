@@ -1,0 +1,67 @@
+E44 constructor-representable checkpoint/local-origin refinement: source-only review
+
+Recommendation: the proposed refinement is supported by the existing maintained interfaces and removes the need to broaden trajectory.py to arbitrary native-Time initial epochs. Use only a frozen schedule of absolute binary64 checkpoints, each admitted by the unchanged exact native end gate, plus an explicit cross-segment native identity check. Preserve the third _run_sampled_arc return value as the next raw local Cartesian6, with the returned mass as component seven. Install the original logical-coast constant origin once; use an explicit validated reuse path for every later coast segment. No source changes, tests or native experiments were performed by this review. This is design advice, not adoption or scientific-run authority.
+
+This supplements /private/tmp/e44-exact-endpoint-feasibility.txt without changing that earlier review. The earlier warning concerns arbitrary unproved float projections; the present restricted scheduled-constructor handoff has a direct proof below.
+
+1. Restricted epoch handoff: no broad native-Time parameter required
+- Every checkpoint must be a predeclared finite Python float with a frozen .hex() word. The segment end must first pass the original _exact_native_epoch_receipt(actual_end, scheduled_end): actual == type(actual)(scheduled), offset == 0.0, exact float type and equal projected .hex(). Keep the original predicate order and first error. No failed endpoint can become a checkpoint.
+- The next segment receives the same scheduled float word through the existing _build_coupled_arc_settings path. Its actual first native key must pass the existing native-start gate and exact start receipt. In addition require actual_next_start == actual_previous_end with the expected native type, and retain both native component snapshots/word identities. Do not rely only on matching absolute float labels.
+- This is a transitive constructor identity proof for this restricted domain: previous actual == Time(scheduled) and next actual == Time(scheduled), verified at actual native boundaries; direct cross-key equality confirms the handoff. It does not assert arbitrary native keys can be projected losslessly, and it does not repair checkpoint construction. A strict end refusal stops before the next simulator.
+- The current exact-receipt returns only projected/scheduled words, so serialized evidence must also retain the actual component witnesses through the existing capture boundary or an explicitly qualified equivalent. Do not infer native equality from those two returned strings alone.
+- No change to trajectory._finite_float or _build_coupled_arc_settings is needed for these constructor-representable accepted checkpoints. Do not add a generic native-Time convenience path as unrelated scope.
+
+2. Exact local7 carry is already available
+- _run_sampled_arc accepts explicit local_state and mass, and returns (SSB_state, next_mass, next_local_state, trace, native_keys), with next_local_state in the third position (research_propagation.py lines 515-542 and 740-743).
+- Preserve next_local_state directly as the next segment's local_state and preserve next_mass directly. Do not compute local_state = returned_SSB_position - origin. Do not zero the local position for each numerical checkpoint. The first logical coast can keep the existing initial local tuple (0,0,0,*velocity); later local tuples normally have nonzero position.
+- Existing native initial-history checks compare local7 words with the supplied local_state/mass and restore SSB from that local tuple plus the same origin to compare against supplied SSB7 (lines 691-705). Returned SSB and every guard/output row may continue using _restore_ssb; this is a deterministic boundary conversion from the same raw local words and original triple, not the numerical integrator handoff.
+- Keep and authenticate the raw terminal native local7 before dispatching the next segment. If a float-keyed view is used on the current coast path, retain the existing check that native terminal and projected terminal state words agree. A retained native-history sink gives direct raw local rows and avoids treating a collapsed float-key label as an independent state. No archived row or refused E43 terminal row is an eligible handoff.
+- Coast mass must remain identical in every saved native history row and checkpoint. The velocity and mass words carry unchanged; no mass reset, artificial body backend or new force model enters the actual mission.
+
+3. Minimal origin-reuse adapter
+Default behavior should remain byte-for-byte equivalent in decisions for all existing callers. Add one explicit optional internal reuse path to _run_sampled_arc; a descriptive optional name/binding is sufficient, without a new public frame abstraction, native-Time interface or registry.
+
+Normal path:
+  origin is None -> existing SSB behavior;
+  fixed origin and no reuse request -> existing _install_constant_arc_origin(...).
+For the first logical-coast segment keep index=ORIGIN_SLOTS[1]=1, so the existing installer creates AriadnaResearchOrigin1 once with original logical-coast entry position and zero velocity. Capture the original name/triple, body and ephemeris provenance in the controller's authenticated logical-origin receipt. Do not reinstall it after a checkpoint.
+
+Reuse path:
+- Permit only the intended logical coast with non-None origin, no burn/TNW rebinding, exact expected name AriadnaResearchOrigin1, same SystemOfBodies and same original origin triple by binary64 words. Reject SSB, spacecraft, physical source-body names, another profile/environment's binding and another origin slot.
+- Confirm the named body already exists; retrieve that body rather than create_empty_body. Verify its existing ephemeris is the installed ConstantEphemeris path, SSB/J2000 frame, and cartesian_state readback is exactly the original position3 plus original zero-velocity3 words. Preserve signed-zero words if present; ordinary float equality is not a word check.
+- Ensure it is the body/ephemeris established by the first installation, not merely an equal replacement. Hold the original references and qualify any Python-wrapper identity checks under the installed binding; do not claim wrapper 'is' proves native pointer identity without that qualification. An explicit controller-owned installation lineage plus no replacement/mutation code path and actual readback is appropriate evidence. A caller-supplied bare name with no provenance/readback validation is insufficient.
+- Skip _install_constant_arc_origin and all create_empty_body/ephemeris assignment/update_constant_state calls on reuse. Pass the same name to unchanged _build_coupled_arc_settings(integration_origin_name=...). Continue passing the same original triple to _restore_ssb and every origin receipt.
+- Preserve the original fixed-origin choice throughout the full logical coast, including later segments. Do not change origin to a new checkpoint SSB position. Keep the origin outside the ordered physical acceleration-source inventory and do not install gravity, mass-rate, thrust or other force models on it.
+- Validate before each later dispatch. Preserve existing scientific entry guard and first-error priority; an invalid reuse receipt/body/frame/vector must stop with an honest incomplete segment and no following simulator. Reuse validation must not obscure an earlier guard/native/custody/cancellation failure.
+- Record install versus reuse, logical arc/profile, segment ordinal, original origin name/triple identity and native local7/epoch handoff in frozen receipts. The independent audit should require exactly one installation and the same logical-origin binding for all coast segments.
+
+Readback is feasible without new APIs: installed environment binding exposes SystemOfBodies.get and does_body_exist, Body.ephemeris, Ephemeris.frame_origin/frame_orientation/cartesian_state. ConstantEphemeris's vector constructor captures the supplied six-vector, getCartesianState ignores time and returns it. Its update_constant_state method is also public; this mutability is why merely checking the class/name is insufficient and the future method must forbid mutation/replacement explicitly. A readback of this exact constant ephemeris is not a SPICE call, but it is still actual runtime work to retain/account honestly. I did not perform any readback call.
+
+4. Intrinsic native accounting, no budget-class change
+The proposed frozen schedule has 23 whole-hour stops plus day end = 24 coast segments; with one original departure burn this derives 25 simulator attempts on a fully reached profile path. T2 first and conditional T3 give up to 50 attempted/returned simulator calls if both complete. These counts describe the finite recipe, not an artificial research quota.
+- Existing _RefinementBudget accepts an explicit max_arcs_per_evaluation integer in [1,32] (trajectory.py lines 130-143). Setting the per-profile override to the derived 25 fits the existing class. No class-bound change is needed.
+- Keep one begin_control/profile, first_in_evaluation=True only for that profile's fresh original burn, and False for its subsequent 24 native segments. Do not restart the accounting object or mark every segment a new evaluation to evade its counter.
+- _run_native_arc calls budget.begin_arc immediately before create_dynamics_simulator (trajectory.py lines 1888-1916), including failed native attempts. Returned segment counts, attempted counts, reached gates, first error, CPU/wall/RSS/bytes and partial raw outputs must remain distinct.
+- Current flight hardcodes max_arcs_per_evaluation=4 and maps origin slots to logical arcs; only the new recipe controller should derive/use 25 and the explicit reuse branch. Leave the generic budget class and legacy scientific path unchanged. Do not equate 25 native segments with 25 physical command arcs or claim the old two-arc E43 topology.
+- T3 must not start if T2 fails a required checkpoint/gate/custody/cancellation condition. Counts stop at actual dispatch, not planned totals. Native query count remains unavailable absent explicit telemetry.
+
+5. Required proof/qualification and stop scope
+- The whole-hour ladder still needs the independent pinned-source endpoint-construction proof and prospective controlled qualification; the valid restricted handoff proof does not by itself prove a checkpoint lands exactly.
+- Static admission must authenticate the exact 24-segment schedule/profile, command/force/kernel/vehicle/epoch inputs, installation origin and source authority. Each segment must have positive scheduled duration, no duplicate or reordered boundary, the original day target, and the same T2 words. T3 remains a separately identified conditional profile with its own unchanged words.
+- Artificial controlled cases should establish one installation followed by reuse, raw local7 carry, expected native equality across every restart, exact first-key constructor identity, changed/missing/replaced origin rejection, frame/vector/signed-zero tamper rejection, failed checkpoint stops before dispatch, and all cancellation/publication first-error paths. An actual controlled native proof is needed for wrapper identity if relied upon. These are future verification criteria; none were run here.
+- All existing strict epoch, mass, force, guard/TNW, source/custody, prefix and physical gates remain. First fresh original burn prefix must retain its qualified exact scientific payload. The resulting coast arithmetic/restart trajectory is new evidence, not a byte-identical old full coast and not a rerun of consumed E43.
+- The maintained cold entry/audit needs a new campaign/stage/schema/qualification authority that authenticates all 25 segment scopes and handoffs, rather than silently widening E43's two-arc/six-check schema. No old receipt or same-context bypass authorizes changed sources/method.
+- No snapping, relabeling, reset, altered target, relaxation, retry-until-pass, adaptive checkpoint search, interpolation, optimizer, native backend replacement or mission continuation is adopted or authorized by this source-only review.
+
+Source identity pins (read and hash only)
+Repository: /Users/agrudin/dev/my/ariadna
+Installed prefix: /opt/homebrew/Caskroom/miniforge/base/envs/space-nav
+2e5937a814d4c1359edd3b49d8622b99dcbbdce66822d43bda652993f6e147df  src/space_nav/research_propagation.py
+485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a  src/space_nav/trajectory.py
+baf39e28a159b61cbbb29d004fab32ef5769d34db8b078e2e7ad18a80fce75ff  src/space_nav/research_e37/flight.py
+165239d566d4da25b53c3f713799d91b563e344391f646184f8f2159b49a51f6  src/space_nav/research_e37/inputs.py
+cbbd2dea6ea813f57781663fdf52ed9ce1c352e0a01c38206bc2c781049be140  src/space_nav/research_precision_profiles.py
+f3581138bf5c8e3b776e84d6d132784b7d3dad98d3bab8c7f49ae6ea83270ce0  lib/python3.12/site-packages/tudatpy/dynamics/environment/expose_environment.cpp
+ed825558209c755b3e4770bc391b50d339518b82ed80d866e13b19ca0c324b28  include/tudat/astro/ephemerides/constantEphemeris.h
+82b816de9b061e5157c94bf808451ec3c0466c805e51b4d1d86ad804fe5192f5  include/tudat/simulation/propagation_setup/propagationSettings.h
+998424ff48abdc89bf7737bcda1997cd8cd8292a08acb51c18870cde1d3bcea7  lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/propagator/expose_propagator.cpp

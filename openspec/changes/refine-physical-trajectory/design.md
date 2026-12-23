@@ -1,3 +1,30 @@
+## E44 — exact endpoints through fixed coast checkpoints
+
+[ADR0450](../../../docs/adr/0450-design-exact-hour-checkpoint-coast.md)
+fixes one new numerical recipe: unchanged case39 departure, 23 whole-hour
+coast stops (272554..272576), then the original same-hour day endpoint.
+The independent source proof has restricted observed predecessor domains;
+minimum-step settings alone do not prove them. Preserve every original native
+predicate/first error; no snap, relabel, reset, interpolation or retry.
+
+Use scheduled constructor-representable epochs only, with prior actual end ==
+next actual first native key and original start/end gates. Carry raw local6
+and mass words directly; install the original logical-coast constant origin
+once/profile and validate explicit reuse without replacement, mutation or
+rebasing. Keep legacy/default paths unchanged. T2/T3 parameter words remain
+fixed but restart topology is a new method, not old trajectory identity.
+
+Extend the maintained native-epoch entry with fresh E44 schema/authority,
+optional flight/helper paths and cold independent audit. Authenticate retained
+inputs and exact schedule before native qualification; verify artificial
+full-size custody/error cases, controlled actual ladder and frozen full
+portable/live suites, Ruff and strict before the sole retained run. Fresh T2,
+then conditional fresh T3, each carries its own state/origin; require original
+10 m / 0.0001 m/s / 1e-6 kg agreement at cutoff and every coast endpoint.
+Intrinsic counts are 25 attempts/profile, 50 if both complete, not quotas.
+Stop at first failure or day end; no optimizer, long transit or arrival burn.
+E44.1 is source-only; E44.2/E44.3 remain pending. M3/task 3.9 stay open.
+
 ## E43 — identify native terminal-time construction
 
 [ADR0448](../../../docs/adr/0448-design-native-terminal-time-roundtrip.md)

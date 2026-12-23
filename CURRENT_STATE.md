@@ -2,16 +2,15 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E43.3 reproduces the terminal rounding mechanism
+## Current: E44 exact-hour coast construction designed
 
-[ADR0449](docs/adr/0449-retain-native-terminal-time-roundtrip.md): one fresh burn/coast and one cold audit completed on qualified `32c1d17`; exact archived burn prefix and both scientific arc files match E42. Run/audit consumed; no repeats.
-Two complete adjacent-key capsules are source-consistent. The coast's 4160.469 s terminal step rounds upward by exactly 2⁻⁴¹ s and reconstructs the observed native endpoint. This is conditional on the qualified copy/rollback bridge; hidden C++ values were not directly observed.
-Six complete epoch witnesses: five pass, final equality still refuses. Original ValueError and saved keys remain unchanged. No repair or accepted failed endpoint.
-E43.2 qualification: 11,241 portable / 530 live passes, 27 controlled challenges, frozen checkout, Ruff/strict; [receipt](docs/adr/experiments/0448-native-terminal-qualification.json). Runtime/tests unchanged; no full rerun.
-Native invocation 78.164 s; independent cold audit 3.590 s, forbidden scientific imports zero. Query counts unknown. [Raw evidence](docs/adr/experiments/0449/retention.json) and independent reviews retained.
-Next: design an exact native-endpoint construction method using exposed APIs, preserving commands/model/gates; no new native run or fit is queued by E43.
-E41/E42/E43 consumed. Last accepted case30 seam remains 14,393,288.539 km / 978.865870 m/s; M3/task 3.9 open.
-Automation remains active under standing continuation authorization, without artificial quotas; scheduler is authoritative.
+[ADR0450](docs/adr/0450-design-exact-hour-checkpoint-coast.md) selects a fixed hour-checkpoint ladder with the actual case39 commands and unchanged model/T2/T3 words/gates. Independent source/API/arithmetic reviews support restricted domains; no native confirmation yet.
+Keep the original fresh burn, then 23 hour endpoints and the original day endpoint; carry raw local7 and exact native identity, reuse one original logical-coast origin/profile. Restart topology is a new numerical method and must be qualified.
+Next: E44.2 optional maintained entry/controller and cold audit; static actual-input admission, artificial and controlled qualification, then frozen full portable/live, Ruff/strict before E44.3. No retained run in this stage.
+[ADR0449](docs/adr/0449-retain-native-terminal-time-roundtrip.md) preserves E43.3: two fresh arcs, exact prefix, two complete source-consistent capsules, passing cold audit. Original equality still refuses +2⁻⁴¹ s; conditional bridge, no direct hidden C++ observation.
+E43.2: 11,241 portable / 530 live passes, 27 controlled challenges, frozen checkout; [receipt](docs/adr/experiments/0448-native-terminal-qualification.json). Runtime unchanged; full tests not repeated for E44.1 docs.
+E41/E42/E43 consumed. Last accepted case30 seam: 14,393,288.539 km / 978.865870 m/s. M3/task 3.9 open; checkpoint exactness will not itself close the physical target.
+Automation active under standing continuation authorization, without artificial quotas; scheduler authoritative. Stop for a required user decision/access or achieved goal.
 
 ## Prior: E40.3 independently audited and pushed
 
