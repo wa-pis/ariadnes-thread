@@ -2,14 +2,16 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E41 adaptive correction qualified
+## Current: E41.3 consumed; native epoch diagnosis next
 
-[ADR0444](docs/adr/0444-design-adaptive-seam-correction.md) qualifies the
-reusable adaptive controller and separate prediction/final audits.
-10,963 portable passes (42 historical skips), 525 live passes (zero skips),
-93 focused portable checks, Ruff and strict OpenSpec passed; frozen inputs verified.
-Next: committed qualification, exact-input/resource preflight, then E41.3.
-No E41 physical run yet. Standing automation authorizes continuation without quotas.
+[ADR0445](docs/adr/0445-retain-adaptive-seam-correction.md) retains 154 new
+native arcs and one accepted correction at `c00fe578b1a0`; separate audit passed.
+Remaining seam: 14,393,288.539 km / 978.865870 m/s; current T2/T3 checks pass.
+The next stencil refused exact native epoch equality during its one-day coast.
+No closure or external physical validation. Do not repeat E41.
+Next: prospectively diagnose rejected native epoch operands, preserving all gates.
+E41.2 qualification remains valid: 10,963 portable / 525 live passes.
+Standing automation authorizes work in scope without artificial quotas.
 
 ## Prior: E40.3 independently audited and pushed
 

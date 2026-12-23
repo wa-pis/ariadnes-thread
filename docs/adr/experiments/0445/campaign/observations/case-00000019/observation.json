@@ -1,0 +1,213 @@
+{
+  "attempted_arcs": 4,
+  "cutoff": [
+    "0x1.6cb14d1c5f7e9p+33",
+    "-0x1.6db6204b4b66fp+37",
+    "-0x1.50b6b24ea8d9cp+36",
+    "0x1.8756d92d81711p+14",
+    "0x1.25ad68d2dd56ep+11",
+    "0x1.88f2746b6f379p+8",
+    "0x1.5ae44d589c8dap+9"
+  ],
+  "cutoff_reserve_kg": 193.78361041683388,
+  "eligible": true,
+  "engine_sha256": "f61d4e49d7a9e6cab491dfb9856e607734974a31ed5b784df085bc6cd9909276",
+  "epoch": "0x1.db69bc353b553p+29",
+  "exact_context_sha256": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f",
+  "geometry": {
+    "altitude_above_orbit_reference_m": 10842485.778778315,
+    "angular_momentum_m2_s": [
+      3441078299.799626,
+      -6881023579.279362,
+      55495985825.2836
+    ],
+    "eccentricity": 4.492151175489557,
+    "energy_j_kg": 5603743.587152205,
+    "epoch": "0x1.db69bc353b553p+29",
+    "height_above_guard_m": 10835795.778778315,
+    "inclination_rad": 0.13775314073533468,
+    "incoming_vinf_m_s": [
+      -1608.4591844339348,
+      -2924.2532440635073,
+      -262.8482278779593
+    ],
+    "local_approach": "incoming-positive-energy",
+    "m2_vinf_angle_rad": 0.08938138931847385,
+    "m2_vinf_speed_miss_m_s": 2215.8911963431847,
+    "mars_relative_position_m": [
+      -11128653.850906372,
+      8693491.795013428,
+      1767960.1477661133
+    ],
+    "mars_relative_velocity_m_s": [
+      -1413.8725820350337,
+      -3882.275135249067,
+      -393.7001958116802
+    ],
+    "mass_kg": 1405.2751646477018,
+    "osculating_periapsis_m": 13344932.777813671,
+    "plane_angle_rad": 0.3187528649757329,
+    "radial_m_s": -1314.790151335179,
+    "radius_m": 14231985.778778315,
+    "speed_m_s": 4150.433200063065,
+    "thrust_only_power_w_kg": -2862.1550769558526
+  },
+  "left_boundaries": [
+    {
+      "epoch": {
+        "actual": "0x1.d3de1f6af5aacp+29",
+        "scheduled": "0x1.d3de1f6af5aacp+29"
+      },
+      "state": [
+        "-0x1.80efdb61116d5p+36",
+        "0x1.6a3d1e239edd0p+36",
+        "0x1.39fc7a38ce15fp+35",
+        "-0x1.63414eee33cb1p+14",
+        "-0x1.2ce4e639dedbcp+14",
+        "-0x1.a897ecd87f419p+12",
+        "0x1.f400000000000p+10"
+      ]
+    },
+    {
+      "epoch": {
+        "actual": "0x1.d3de716f16ec2p+29",
+        "scheduled": "0x1.d3de716f16ec2p+29"
+      },
+      "state": [
+        "-0x1.812cd5ca61b27p+36",
+        "0x1.6a0c7b9cc7930p+36",
+        "0x1.39d724345b387p+35",
+        "-0x1.898e5f1f9bc9cp+14",
+        "-0x1.32b873f6d4b1ep+14",
+        "-0x1.07fe0cb64dbd5p+13",
+        "0x1.5f519c4c2e8c2p+10"
+      ]
+    },
+    {
+      "epoch": {
+        "actual": "0x1.d3e8ab6af5aacp+29",
+        "scheduled": "0x1.d3e8ab6af5aacp+29"
+      },
+      "state": [
+        "-0x1.88ca44fe6c888p+36",
+        "0x1.63df1da9afa3fp+36",
+        "0x1.345c44a65c6acp+35",
+        "-0x1.7921d7b126096p+14",
+        "-0x1.38f4e5a76d4f3p+14",
+        "-0x1.157d09fbb5df3p+13",
+        "0x1.5f519c4c2e8c2p+10"
+      ]
+    },
+    {
+      "epoch": {
+        "actual": "0x1.db69bc353b553p+29",
+        "scheduled": "0x1.db69bc353b553p+29"
+      },
+      "state": [
+        "0x1.533a751086a70p+34",
+        "-0x1.5e9e6ca73a8a6p+37",
+        "-0x1.322ebd4d2a621p+36",
+        "0x1.6ab1a60d122f2p+14",
+        "0x1.4e5ab8746b958p+9",
+        "0x1.7bf51cfd3ac52p+8",
+        "0x1.5f519c4c2e8c2p+10"
+      ]
+    }
+  ],
+  "left_state_hex": [
+    "0x1.533a751086a70p+34",
+    "-0x1.5e9e6ca73a8a6p+37",
+    "-0x1.322ebd4d2a621p+36",
+    "0x1.6ab1a60d122f2p+14",
+    "0x1.4e5ab8746b958p+9",
+    "0x1.7bf51cfd3ac52p+8",
+    "0x1.5f519c4c2e8c2p+10"
+  ],
+  "mass_pass": true,
+  "profile": "precision-fixed-origin-rkdp87-t2-v1",
+  "raw_pair_sha256": {
+    "left/arc-0.json.gz": "80dca1fd4a2575f4405fd55b7ff24511b48ebe501e67246062ce5d298859cff4",
+    "left/arc-1.json.gz": "ab18b7bb45f9ded81c3233b6ed1d8733212de812461934241ebadb058a131ab7",
+    "left/arc-2.json.gz": "5a15cc6e08013691da27e812ef0e7db7cc5628e3456dcbd9181094ebbc526757",
+    "left/profile.json": "9d9bedce79a4530dd911ccb2d121c1c45614b923595bdc884cb785a0cf7ee6e8",
+    "right/arc.json.gz": "36222f6399ba34630da4aa5e4908889fd3b6b29e820db35d9a92c0cb48200ed7",
+    "trial.json": "e604d4bd0f2ab22d31727bf0c168d39d6ea530d8b4414dc17d636fa72450a41e"
+  },
+  "raw_prefix_sha256": {
+    "arc-0.json.gz": "80dca1fd4a2575f4405fd55b7ff24511b48ebe501e67246062ce5d298859cff4",
+    "arc-1.json.gz": "ab18b7bb45f9ded81c3233b6ed1d8733212de812461934241ebadb058a131ab7",
+    "arc-2.json.gz": "5a15cc6e08013691da27e812ef0e7db7cc5628e3456dcbd9181094ebbc526757",
+    "profile.json": "9d9bedce79a4530dd911ccb2d121c1c45614b923595bdc884cb785a0cf7ee6e8"
+  },
+  "residual": {
+    "mass_kg": 1.6416379367001355e-10,
+    "position_m": 15663250465.258364,
+    "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+      "0x1.3c0b827452fc1p+33",
+      "0x1.e3186d5295de0p+32",
+      "0x1.e8905fa43f210p+32",
+      "-0x1.d36af7c7960c0p+8",
+      "0x1.1e2335b75462ap+10",
+      "-0x1.c0ec885fa1d4cp+6",
+      "-0x1.6900000000000p-33"
+    ],
+    "speed_m_s": 1241.3985214990714
+  },
+  "resource_sha256": "c1f63789856b2e3e8dd9264857d090ba3e88e1c7706251856ef9fde589df046f",
+  "right_boundary": {
+    "epoch": {
+      "actual": "0x1.db69bc353b553p+29",
+      "scheduled": "0x1.db69bc353b553p+29"
+    },
+    "state": [
+      "0x1.6a6967acba51fp+33",
+      "-0x1.6db73011cf395p+37",
+      "-0x1.50b7c3476e542p+36",
+      "0x1.71ff51ec30875p+14",
+      "-0x1.dbd765f47a5f6p+8",
+      "0x1.ec303f15233a5p+8",
+      "0x1.5f519c4c2eb94p+10"
+    ]
+  },
+  "right_state_hex": [
+    "0x1.6a6967acba51fp+33",
+    "-0x1.6db73011cf395p+37",
+    "-0x1.50b7c3476e542p+36",
+    "0x1.71ff51ec30875p+14",
+    "-0x1.dbd765f47a5f6p+8",
+    "0x1.ec303f15233a5p+8",
+    "0x1.5f519c4c2eb94p+10"
+  ],
+  "role": "T2",
+  "seam_pass": false,
+  "status": "complete",
+  "trial": {
+    "analytic_reserve_kg": 193.78361042065964,
+    "controls_hex": [
+      "0x1.53923e0c21ab4p-2",
+      "0x1.f46bb9c4cca91p-3",
+      "0x1.4810850577bb1p+11",
+      "0x1.8fe3fb1d92219p+1",
+      "-0x1.fd5b92c822ce7p-3",
+      "0x1.8879d2107f326p+11"
+    ],
+    "elevation_margins_rad": [
+      1.3264502314061573,
+      1.3220865082098203
+    ],
+    "epochs": [
+      "0x1.d3de1f6af5aacp+29",
+      "0x1.d3de716f16ec2p+29",
+      "0x1.d3e8ab6af5aacp+29",
+      "0x1.db69bc353b553p+29",
+      "0x1.db6a1e53afd95p+29"
+    ],
+    "phase_hex": "0x1.8fe3e7f8fce7cp+1",
+    "time_margins_s": [
+      2624.516237974167,
+      83775.48376202583,
+      15737369.28401649,
+      3139.806892633438
+    ]
+  }
+}

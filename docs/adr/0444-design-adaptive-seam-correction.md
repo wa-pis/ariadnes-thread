@@ -2,7 +2,7 @@
 
 - Date: 2026-12-23 (Europe/Samara)
 - Decision status: accepted under the user's standing continuation authorization.
-- Implementation: E41.2 qualified; E41.3 physical execution pending.
+- Implementation: E41.2 qualified; E41.3 consumed ([ADR0445](0445-retain-adaptive-seam-correction.md)).
 - Scope: E41, M3/task 3.9, candidate `d0004-t0001`.
 - Base revision: `f22d243a4813ba48596fd774b7bfca2afa9c5e3b`.
 - Related: [ADR0438](0438-design-a9-mars-approach-targeting.md), [ADR0442](0442-design-a9-p06-a2-seam.md), [ADR0443](0443-retain-a9-p06-a2-seam.md), [E41 tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e41--continue-the-verified-seam-correction).
@@ -206,7 +206,7 @@ Exercise native shared-engine/profile semantics on manufactured states,
 then run frozen full portable/live suites, Ruff and strict OpenSpec.
 E41.3 may then execute with authenticated inputs and real resource preflight,
 independently auditing all transitions and any final forward confirmation.
-E41.2 is now qualified as recorded below. No E41.3 scientific run or feasibility claim exists yet.
+E41.2 is now qualified as recorded below. E41.3 is now consumed in [ADR0445](0445-retain-adaptive-seam-correction.md); no feasibility or closure claim follows.
 
 
 ### E41.2 implementation and qualification

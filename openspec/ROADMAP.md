@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-22. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-23. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -46,7 +46,7 @@ No transfer fit or lunar replay ran in E39.
 saved physical seam and designs one local sensitivity and conditional
 step campaign on A-9 / p06-a2. The E40.2 evaluator and audit are qualified.
 [ADR0443](../docs/adr/0443-retain-a9-p06-a2-seam.md) retains the sole trial: E40.3 independently audited: 120 native arcs, `first-step-confirmed`.
-[ADR0444](../docs/adr/0444-design-adaptive-seam-correction.md) designs E41: adaptive constrained corrections from the verified endpoint, with current numerical evidence, unchanged gates and conditional forward confirmation. E41.2 is qualified: 10,963 portable and 525 live passes; E41.3 execution follows exact-input/resource preflight.
+[ADR0444](../docs/adr/0444-design-adaptive-seam-correction.md) designs E41: adaptive constrained corrections from the verified endpoint, with current numerical evidence, unchanged gates and conditional forward confirmation. E41.2 is qualified: 10,963 portable and 525 live passes; [ADR0445](../docs/adr/0445-retain-adaptive-seam-correction.md) retains E41.3: one accepted correction, 154 new arcs, then exact native epoch refusal; independent audit passed. Next diagnose that boundary prospectively, without replay or changed gates.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics

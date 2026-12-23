@@ -9,7 +9,7 @@ and derivative checks, coupled fuel constraints, separate block admission
 and conditional unreset forward confirmation. Preserve the same model,
 mission, vehicle and tolerances. The user authorizes qualified continuation
 without artificial campaign time, iteration or native-arc quotas.
-E41.2 qualification passed: 10,963 portable and 525 live checks, Ruff and strict OpenSpec. E41.3 follows committed qualification and exact-input/resource admission; no E41 physical run has occurred yet.
+E41.2 qualification passed: 10,963 portable and 525 live checks, Ruff and strict OpenSpec. [ADR0445](../../../docs/adr/0445-retain-adaptive-seam-correction.md) retains E41.3: one accepted correction and current T3 agreement, then native epoch refusal in the next stencil. Independent audit passed; strict closure remains open. Diagnose that boundary before a new continuation recipe; do not replay E41.
 
 ## Historical proposal context
 

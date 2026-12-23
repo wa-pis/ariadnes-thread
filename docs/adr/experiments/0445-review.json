@@ -1,0 +1,43 @@
+{
+  "documentation_checks": {
+    "archived_file_digests_checked": 399,
+    "git_diff_check": "pass",
+    "local_links_checked": 1133,
+    "strict_openspec": "pass"
+  },
+  "limitations": [
+    "Read-only review is not external physical validation or a proof of mission feasibility."
+  ],
+  "measured_revision": "c00fe578b1a0510c07b5375537f0cd809caa823e",
+  "native_boundary": {
+    "checks": [
+      "Raw cases 30/31/39 native joins, origin addback, frozen target, mass, commands and sampled eight-body guards verified.",
+      "All five current T2/T3 profile boundaries pass; no closure or forward confirmation.",
+      "Case 39 retains first handled epoch-admission error in left/profile.json and two partial raw arcs.",
+      "No TNW, collision or dry-mass refusal recorded; exact rejected native Time operands and offset magnitude unavailable."
+    ],
+    "reviewer": "e41_native_branch",
+    "verdict": "pass"
+  },
+  "numerics": {
+    "checks": [
+      "Both 6x7 matrices reconstructed from 29 saved observation JSON rows; common objective and gradients match.",
+      "All 23 normalized linear constraints and exact represented fuel/epoch checks agree.",
+      "One raw SLSQP return: status 0, 39 iterations, batch 64; gate and separate prediction bytes identical.",
+      "Decimal residual recomputation from raw stored state words agrees; both open blocks pass gain admission.",
+      "Accepted radius transition 1 to 2 agrees; subsequent stencil had no second optimizer attempt."
+    ],
+    "reviewer": "e41_numerics",
+    "verdict": "pass"
+  },
+  "pins": {
+    "docs/adr/experiments/0445/campaign/audit.json": "3eb608c15fa15fa804fcbfe8a9a201b2cca312bbc7f4db2983b5bdd3f98aacd4",
+    "docs/adr/experiments/0445/campaign/nodes/node-00000001/profile-audit.json": "4678b9a5df900ac9c9abbcb3d06f8138eaceb4073fd96f0d123c0e2e34d5b1d5",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/observation.json": "cf395ac8a7712a025a37f2821f3893ca8eecde098c3c0e43624f608ba2587cf9",
+    "docs/adr/experiments/0445/campaign/process.json": "fff040ba45ce3c85b1f38ae828dc08893bfb35dbeae29190e3364005ca040293",
+    "docs/adr/experiments/0445/retention.json": "1258c686886de592781d6fc4621d06cf9dd255b07bc9616983b7521b62736c86"
+  },
+  "review_scope": "Read-only retained evidence, no optimizer, native/SPICE, tests or CLI audit replay",
+  "schema": "ariadna-e41-saved-independent-review-v1",
+  "software_regressions_repeated": false
+}

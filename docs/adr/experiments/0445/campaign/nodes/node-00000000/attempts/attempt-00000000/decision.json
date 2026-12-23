@@ -1,0 +1,48 @@
+{
+  "candidate": "case-00000030",
+  "native_refusal": false,
+  "result": {
+    "action": "accept",
+    "actual_block_closed": [
+      false,
+      false
+    ],
+    "actual_norms": [
+      1439328853.9423602,
+      9788658.704760734
+    ],
+    "block_pass": [
+      true,
+      true
+    ],
+    "confirmed": true,
+    "cutoff_reserve_kg": 189.25153835915376,
+    "fraction_of_prediction": [
+      0.9492384740820817,
+      1.007216654203773
+    ],
+    "initial_block_closed": [
+      false,
+      false
+    ],
+    "initial_norms": [
+      1566323037.758722,
+      12395425.136584612
+    ],
+    "local_capture_eligible": true,
+    "mass_gate_pass": true,
+    "refusal": null,
+    "scaled_actual_reductions": [
+      126994183.8163619,
+      2606766.4318238776
+    ],
+    "seam_closed": false
+  },
+  "transition": {
+    "action": "continue",
+    "changed": true,
+    "radius": 2.0,
+    "radius_hex": "0x1.0000000000000p+1",
+    "reason": null
+  }
+}

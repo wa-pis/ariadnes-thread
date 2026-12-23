@@ -23,6 +23,8 @@ A strict seam only admits same-command/phase unreset forward T2/T3
 confirmation at the existing boundary and orbital gates. External
 physical validation and other M3 obligations remain separate.
 
+[ADR0445](../../../docs/adr/0445-retain-adaptive-seam-correction.md) retains the consumed execution: one accepted step and current profile agreement, then exact native epoch refusal during the next stencil. Preserve the last accepted point and partial raw evidence; a new prospective diagnostic is required before continuation. No replay or changed scientific gate.
+
 ## E40 — measure the A-9 / p06-a2 seam response
 
 [ADR0442](../../../docs/adr/0442-design-a9-p06-a2-seam.md) pairs the E37
