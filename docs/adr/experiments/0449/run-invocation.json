@@ -1,0 +1,26 @@
+{
+  "automatic_retry": false,
+  "child_system_cpu_s": 1.032349,
+  "child_user_cpu_s": 76.958328,
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "-m",
+    "space_nav.research_native_epoch",
+    "run",
+    "/private/tmp/ariadna-e43-capture-cmfi7tth/run",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0448-native-terminal-qualification.json",
+    "8661907e2be42a7f32758950031bdb632f001299f07af66accc7d66a534712f4",
+    "--terminal"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_s": 78.16358495794702,
+  "ended_utc": "2026-12-23T08:07:36.791201+00:00",
+  "ephemeris_query_count": null,
+  "ephemeris_query_count_status": "not instrumented; arc count is not query count",
+  "exit_code": 0,
+  "interruption": null,
+  "maximum_child_resident_set_size_darwin_bytes": 794476544,
+  "started_utc": "2026-12-23T08:06:18.626900+00:00"
+}

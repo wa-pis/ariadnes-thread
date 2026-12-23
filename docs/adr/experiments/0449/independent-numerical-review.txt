@@ -1,0 +1,55 @@
+PASS — independent saved-only numerical review of E43.3
+
+Evidence root: /private/tmp/ariadna-e43-capture-cmfi7tth/run
+Qualified head: 32c1d17e474ff6bd83830e2828f4ffd509510036
+Qualification SHA256: 8661907e2be42a7f32758950031bdb632f001299f07af66accc7d66a534712f4
+Canonical bridge-record SHA256: 0b2e785f967ce02d78721e6a2447ee790848f95549b508d576b0364bde3a3d02
+
+Method: stdlib-only direct JSON/gzip reads, SHA256 checks and an independent Fraction reconstruction of each captured terminal sequence. No maintained auditor/admission invocation, native import, SPICE, integration, optimizer, test or repository mutation. Only this outside review file was written. Fraction(component) retains exact represented binary64 operands; binary64 rounding was applied at the pinned source operations, not substituted with unrounded mathematical Time arithmetic.
+
+Custody and scope
+All 17 process-ledger files match their SHA256 values and total 13,440,021 bytes; the process receipt reports returned. The subsequently written audit.json is outside that original process ledger. Qualification bytes match both the explicit pin and the Git object at the qualified head/path. The canonical bridge digest, complete current source map and context digest match invocation identity. All six raw gate hashes, both raw capsule hashes, capsule-to-original-end-witness hashes/ordinals/verdicts/errors, identities/scopes and complete capture dispositions match. No pending capsule or capture error is reported. The retained cold-audit invocation has no first error and empty forbidden-import attempts/loaded-module lists; this review did not rerun it.
+
+The exact gate sequence is:
+0 burn native-start/start PASS; 1 burn exact/start PASS; 2 burn exact/end PASS;
+3 coast native-start/start PASS; 4 coast exact/start PASS; 5 coast exact/end REFUSED.
+All five earlier actual/expected split Time pairs are componentwise equal. Their represented differences are zero. The first and only refusal is original ordinal 5; no later gate exists.
+
+History and prefix
+The burn contains 16,999 saved rows, with tail ordinals 16,997/16,998. The coast contains 1,228 rows, with tail ordinals 1,226/1,227. Independently added the captured origin to every local position using binary64 rounding and retained other state words: every resulting seven-word SSB state and projected epoch matches the corresponding raw scientific history row. Both complete local-row and reconstructed SSB-row digests match. Tail ordinals, local/SSB words, projections, native snapshots and original end-gate actual operands bind. Before/after settings match each other and the scientific arc settings, including coast maximum step 5400 s, initial step 18.75 s, save-every-step=1, and NaN seconds cadence. The minor-step False evidence is correctly labeled a source-pinned builder argument with native readback unavailable.
+
+The complete fresh burn scientific payload is exactly equal to the retained case39 burn payload, including every history/check/termination field. The coast entry equals that fresh burn end; prefix.json is exactly {match: true}. The burn is complete; the refused coast has end=null and native_epochs=null rather than a falsely accepted boundary.
+
+Burn arithmetic
+Captured predecessor: (272553, 0x1.69c6ed5dcfb7ep+10).
+Scheduled constructor/end: (272553, 0x1.69f8b76100000p+10).
+Exact scheduled-minus-predecessor step is 1710740832833/2199023255552 s, exactly representable as 0x1.8e50198241000p-1. Internal subtraction, scalar step, step constructor and component += reproduce the observed scheduled endpoint exactly, with zero scalar or endpoint rounding discrepancy. The extra saved-copy normalization is stable for these components.
+
+Coast arithmetic
+Captured saved predecessor: (272575, 0x1.cf39a6a4bf8aap+10).
+Scheduled constructor: (272576, 0x1.2dabd6ab00000p+11).
+Observed terminal: (272576, 0x1.2dabd6ab00001p+11).
+
+The represented predecessor total is 2157839624547451927637/2199023255552 s. The scheduled total is 2057884953990827/2097152 s. Their exact difference is 9148968433484715/2199023255552 s. The pinned INTERNAL subtraction (one normalization, not the Python bound-return-copy subtraction recipe) gives (1, 0x1.183c0d6280eacp+9), whose total is exactly that mathematical difference in this case.
+
+One-round fused scalar recombination is precisely halfway between 0x1.040781ac501d5p+12 and 0x1.040781ac501d6p+12. Their errors are respectively -1/2199023255552 and +1/2199023255552 s; ties-to-even selects the latter. The selected scalar is 2287242108371179/549755813888 s. Its ULP is 2^-40 s, so its +2^-41 s error is exactly half an ULP.
+
+Constructing Time from that selected scalar gives (1, 0x1.183c0d6280eb0p+9). Component addition and normalization to the saved predecessor produce (272576, 0x1.2dabd6ab00001p+11), exactly the recorded terminal and exactly the observed fresh-clone += result. Modeled-minus-observed is zero. Modeled/observed-minus-scheduled is +1/2199023255552 = 2^-41 = 4.5474735088646412e-13 s, exactly one ULP of the terminal within-hour component. The extra saved-copy normalization is stable. No additional error is needed to explain this saved-predecessor-to-terminal sequence.
+
+The fresh clone changes from the captured predecessor components to the terminal components. Bound __iadd__ reports builtins.NoneType/None, return_is_clone=False and returned_native=null; the mutated clone, not a return value, carries the result. Both original saved snapshots remain unchanged. Snapshot roundtrip certificates are literal True/True with projected +0.0; this is evidence for the captured snapshot/copy domain, not direct observation of integrator internals. Pinned Time/modulo/floor header bytes independently match the captured clock hashes and the clock declares a 53-bit long-double mantissa.
+
+Original refusal priority
+Ordinal 5 records equal as builtins.bool False and the sole reached predicate equal_is_not_true as builtins.bool True. The subtraction, offset and projection stages had already completed, but later OR predicates were short-circuited. The original error is builtins.ValueError: 'actual native boundary differs from the scheduled constructor'; the profile error/first-cause retain that same message and day-coast scope. Therefore the refusal is attributed to the first original native-equality predicate, not an asserted later offset/projection predicate.
+
+The captured native difference is (0, 0x1.0000000000000p-41), and its offset equals the represented mathematical difference for these positive same-period operands. The actual projection remains 0x1.d3e8ab6af5aacp+29, exactly the scheduled binary64 word. Its ULP is 2^-23 s; the discrepancy is only 1/262144 of that projection ULP. Equal float projections do not make the split native values equal.
+
+Interpretation and limits
+Both capsules are numerically source-consistent, with exact clone replay agreement. The declared conditional internal attribution and direct_internal_observation=False are justified: given this captured saved predecessor and the pinned/qualified lossless copy/rollback bridge, the terminal scalar rounding explains this NEW observed endpoint. The saved predecessor remains a saved map key, not directly observed hidden internal state. Conditional evidence does not establish hidden execution operands or every compiler/runtime path. Current actual/expected/difference components equal the earlier E42 occurrence's retained components, but E42 did not retain this predecessor; the new observation therefore does not establish the historical upstream cause. No gate change, repair, response-controller resumption, target closure or physical-validation claim follows. No material numerical/custody blocker found.
+
+Key raw-file SHA256 values (distinct from compact canonical-record digests):
+epoch-check-00000005.json ae884c03e3fbc51d02865380e5d577283e85764d12a8e7bbed90efd038b77fdf
+terminal-capsule-00000000.json 627cf9088f72234087375848bc47964200e1a73ce632243a9116b0bf485d78ba
+terminal-capsule-00000001.json 3a415a627115d888e84f9cca6aad539dcb6a22f335240c2f1ccdf80db6b546e1
+audit.json e6faf1ef5306171058616f18f2f76afcead3acfe5a7e8489a6396658213e1ee6
+Burn local/SSB row digests c399f4debf1a3658e56c74ccf2520ea7293170a01b36f77d0616dc7a15339ec6 / edcfaf8a6095fdeecaa1a12c4d26d38761efac911cb093e0f9d9bcee9778b38f
+Coast local/SSB row digests 05af152a835d0cecbe4d20c9506ce37c237835bb0f330c40e6ec8fcd70df5e53 / e26b684db0c0592f74a404ed9df3f28e6828ec9606324d355451943992148422

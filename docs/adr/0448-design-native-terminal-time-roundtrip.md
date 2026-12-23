@@ -2,7 +2,7 @@
 
 - Date: 2026-12-23 (Europe/Samara)
 - Decision status: accepted under standing in-scope continuation authorization.
-- Implementation: E43.1 verified; E43.2 implementation and qualification verified; E43.3 not started.
+- Implementation: E43.1 verified; E43.2 implementation and qualification verified; E43.3 consumed and independently audited in [ADR0449](0449-retain-native-terminal-time-roundtrip.md).
 - Scope: E43, M3/task 3.9, fixed `d0004-t0001`, 2000/500 kg and two burns.
 - Base revision: `5368cb050cb2be0e905cca6c0f3b22ae09632a50`.
 - Related: [ADR0447](0447-retain-native-epoch-refusal-witness.md), [E43 tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e43--identify-the-native-terminal-time-round-trip).
@@ -281,7 +281,7 @@ The recorder remains default-off, and the original witness/error precedes
 extra replay. A clone's mutation and `__iadd__` return are separate facts;
 actual saved keys are never mutated. Actual save-step/seconds getters are
 distinct from source-bound minor-step constructor arguments. Internal
-arithmetic and Python-return-copy arithmetic remain separate. E43.3 has not
-run; commit/push and independent remote verification are still mandatory
-before its fresh preflight. There is no source-sequence attribution, epoch
+arithmetic and Python-return-copy arithmetic remain separate. This qualification preceded commit/push and independent remote verification.
+E43.3 subsequently ran once after fresh preflight; [ADR0449](0449-retain-native-terminal-time-roundtrip.md)
+retains its complete source-consistent reconstruction and unchanged refusal. There is no source-sequence attribution, epoch
 repair, accepted failed endpoint or M3 closure at qualification completion.

@@ -2,16 +2,16 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E43.2 qualified; fresh terminal observation next
+## Current: E43.3 reproduces the terminal rounding mechanism
 
-[ADR0448](docs/adr/0448-design-native-terminal-time-roundtrip.md) fixes one prospective missing-predecessor campaign; its recorder and cold audit are qualified. Native code converts a split Time difference to a scalar step and adds it back; upstream cause remains a hypothesis.
-E43.2: 155 final artificial checks, native-free retained admission and all 27 v2 controls passed independent audit; nine zero-ODE arcs. Full suites: 11,241 portable / 530 live passes, unchanged 3,486-file checkout; Ruff/strict pass. Installed custom-state refusal stays immutable.
-E43.3 remains unstarted. Preserve the [first control refusal](docs/adr/experiments/0448-qualification/controlled-first/retention.json); no mission replay, gate relaxation or installed-library edit.
-[ADR0447](docs/adr/0447-retain-native-epoch-refusal-witness.md): E42.3 audited, exact burn prefix and six complete witnesses; day-end native difference +2⁻⁴¹ s.
-A saved predecessor needs a qualified copy/rollback identity bridge; modeled intermediates are not observed native internals.
-E41/E42 consumed. Last accepted case30 seam remains 14,393,288.539 km / 978.865870 m/s; M3/task 3.9 open.
-The [fresh E43 receipt](docs/adr/experiments/0448-native-terminal-qualification.json) binds tested runtime/installed sources and conditional bridge. Next: qualified commit/push/remote verification, then one E43.3 preflight, fresh burn/conditional coast and cold audit. No endpoint repair.
-Automation follows standing continuation authorization, without artificial quotas; scheduler is authoritative.
+[ADR0449](docs/adr/0449-retain-native-terminal-time-roundtrip.md): one fresh burn/coast and one cold audit completed on qualified `32c1d17`; exact archived burn prefix and both scientific arc files match E42. Run/audit consumed; no repeats.
+Two complete adjacent-key capsules are source-consistent. The coast's 4160.469 s terminal step rounds upward by exactly 2⁻⁴¹ s and reconstructs the observed native endpoint. This is conditional on the qualified copy/rollback bridge; hidden C++ values were not directly observed.
+Six complete epoch witnesses: five pass, final equality still refuses. Original ValueError and saved keys remain unchanged. No repair or accepted failed endpoint.
+E43.2 qualification: 11,241 portable / 530 live passes, 27 controlled challenges, frozen checkout, Ruff/strict; [receipt](docs/adr/experiments/0448-native-terminal-qualification.json). Runtime/tests unchanged; no full rerun.
+Native invocation 78.164 s; independent cold audit 3.590 s, forbidden scientific imports zero. Query counts unknown. [Raw evidence](docs/adr/experiments/0449/retention.json) and independent reviews retained.
+Next: design an exact native-endpoint construction method using exposed APIs, preserving commands/model/gates; no new native run or fit is queued by E43.
+E41/E42/E43 consumed. Last accepted case30 seam remains 14,393,288.539 km / 978.865870 m/s; M3/task 3.9 open.
+Automation remains active under standing continuation authorization, without artificial quotas; scheduler is authoritative.
 
 ## Prior: E40.3 independently audited and pushed
 

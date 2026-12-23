@@ -29,8 +29,12 @@ E43.2 qualification is verified in [ADR0448](../../../docs/adr/0448-design-nativ
 11,241 portable and 530 live passes, 27 controlled challenges and a separate
 cold bridge audit. Preserve the prior custom-state refusal. The supported
 seven-auxiliary-coordinate zero ODE is a qualification fixture, not a
-physical mass model. E43.3 remains unstarted pending qualified push and
-fresh preflight; source consistency is not direct internal observation.
+physical mass model. [ADR0449](../../../docs/adr/0449-retain-native-terminal-time-roundtrip.md)
+retains E43.3 after qualified push and fresh preflight: exact prefix, two
+source-consistent capsules and a passing cold audit. Scalarization accounts
+for the observed +2⁻⁴¹ s under the conditional identity bridge; the original
+endpoint gate still refuses. Source consistency is not direct internal
+observation. No repair or new native recipe follows automatically.
 
 ## E42 — consumed native epoch capture
 

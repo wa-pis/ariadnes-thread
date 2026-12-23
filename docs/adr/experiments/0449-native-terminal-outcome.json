@@ -1,0 +1,249 @@
+{
+  "artifact_valid": true,
+  "attempted_mission_arcs": 2,
+  "automatic_retry": false,
+  "both_raw_scientific_arcs_equal_e42": true,
+  "capture_complete": true,
+  "cold_audit": {
+    "argv": [
+      "space_nav.research_native_epoch",
+      "audit",
+      "/private/tmp/ariadna-e43-capture-cmfi7tth/run",
+      "/Users/agrudin/dev/my/ariadna",
+      "--terminal"
+    ],
+    "automatic_retry": false,
+    "cpu_s": 3.4154470000000003,
+    "elapsed_s": 3.590240125078708,
+    "ended_utc": "2026-12-23T08:08:00.408387+00:00",
+    "first_error": null,
+    "forbidden_import_attempts": [],
+    "forbidden_imported_modules": [],
+    "maximum_resident_set_size_darwin_bytes": 477544448,
+    "started_utc": "2026-12-23T08:07:56.817866+00:00"
+  },
+  "conditional_internal_attribution": [
+    true,
+    true
+  ],
+  "design_sha256": "ec68455a424f970768b2a9cc07c361f8b9490f59f0ae1a799b9e16d50726729a",
+  "direct_internal_observation": false,
+  "ephemeris_query_count": null,
+  "ephemeris_query_count_status": "not instrumented; arc count is not query count",
+  "epoch_gate_passes": 5,
+  "epoch_repaired": false,
+  "epoch_witnesses": 6,
+  "fresh_burn_prefix_exact": true,
+  "harmlessness_established": false,
+  "independent_cold_audits": 1,
+  "independent_reviews_sha256": {
+    "independent-custody-review.txt": "bdb7c9e70368041b3c60eb2e43065ffce74a2ce95b26dd4d5367c9476eaedf63",
+    "independent-numerical-review.txt": "2b91a43c867c51e56c03e2047916e7f03ff82e26b698c0339b7d08490cb2c859",
+    "qualification-final-review.txt": "99fdb86eccd63e4b4e46be1606002b4544970d8abdcac916a5df59bdc2b32ce3"
+  },
+  "inner_process": {
+    "cpu_s": 75.696081,
+    "elapsed_s": 76.01587929204106,
+    "files": 17,
+    "maximum_resident_set_size": 794476544,
+    "retained_bytes": 13440021,
+    "status": "returned"
+  },
+  "lower_scalar_neighbor_hex": "0x1.040781ac501d5p+12",
+  "mathematical_and_scalar_rounding_delta_s_rational": "1/2199023255552",
+  "native_gate_acceptance": [
+    true,
+    false
+  ],
+  "native_invocation": {
+    "automatic_retry": false,
+    "child_system_cpu_s": 1.032349,
+    "child_user_cpu_s": 76.958328,
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-IB",
+      "-m",
+      "space_nav.research_native_epoch",
+      "run",
+      "/private/tmp/ariadna-e43-capture-cmfi7tth/run",
+      "/Users/agrudin/dev/my/ariadna",
+      "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0448-native-terminal-qualification.json",
+      "8661907e2be42a7f32758950031bdb632f001299f07af66accc7d66a534712f4",
+      "--terminal"
+    ],
+    "cwd": "/Users/agrudin/dev/my/ariadna",
+    "elapsed_s": 78.16358495794702,
+    "ended_utc": "2026-12-23T08:07:36.791201+00:00",
+    "ephemeris_query_count": null,
+    "ephemeris_query_count_status": "not instrumented; arc count is not query count",
+    "exit_code": 0,
+    "interruption": null,
+    "maximum_child_resident_set_size_darwin_bytes": 794476544,
+    "started_utc": "2026-12-23T08:06:18.626900+00:00"
+  },
+  "native_runs": 1,
+  "next_step": "Prospective source-supported exact-endpoint construction design; no new native run, repair or optimizer is queued by this result.",
+  "original_first_refusal": {
+    "kind": "exact-receipt",
+    "ordinal": 5,
+    "original_error": {
+      "message": "actual native boundary differs from the scheduled constructor",
+      "type": "builtins.ValueError"
+    },
+    "verdict": "refused"
+  },
+  "physical_validation": false,
+  "preflight": {
+    "automatic_retry": false,
+    "child_system_cpu_s": 0.662443,
+    "child_user_cpu_s": 3.240986,
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-IB",
+      "-m",
+      "space_nav.research_native_epoch",
+      "preflight",
+      "/private/tmp/ariadna-e43-capture-cmfi7tth/preflight.json",
+      "/Users/agrudin/dev/my/ariadna",
+      "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0448-native-terminal-qualification.json",
+      "8661907e2be42a7f32758950031bdb632f001299f07af66accc7d66a534712f4",
+      "--terminal"
+    ],
+    "cwd": "/Users/agrudin/dev/my/ariadna",
+    "elapsed_s": 5.925780416000634,
+    "ended_utc": "2026-12-23T08:05:58.669720+00:00",
+    "ephemeris_query_count": null,
+    "ephemeris_query_count_status": "not instrumented; arc count is not query count",
+    "exit_code": 0,
+    "interruption": null,
+    "maximum_child_resident_set_size_darwin_bytes": 452345856,
+    "started_utc": "2026-12-23T08:05:52.743393+00:00"
+  },
+  "prior_history_cause_proven": false,
+  "process_success": true,
+  "qualification_sha256": "8661907e2be42a7f32758950031bdb632f001299f07af66accc7d66a534712f4",
+  "qualified_head": "32c1d17e474ff6bd83830e2828f4ffd509510036",
+  "retained_bytes_excluding_manifest": 13504718,
+  "retained_file_count_excluding_manifest": 39,
+  "retention_sha256": "78ab081eb430a5e13c957665d11e3531fabb354dc0f04be4024857290b3f63ee",
+  "returned_complete_scientific_arcs": 1,
+  "runtime_tests_repeated": false,
+  "runtime_unchanged_since_qualified_commit": true,
+  "scalar_rounding_is_exact_midpoint_ties_to_even": true,
+  "schema": "ariadna-e43-native-terminal-outcome-v1",
+  "scientific_limits": "Source-consistent scalar-step mechanism under the qualified saved/internal copy bridge; modeled intermediates are not observed C++ internals. Original endpoint refuses; no repair, fit or M3 closure.",
+  "source_sequence_consistent": [
+    true,
+    true
+  ],
+  "source_sequences": [
+    {
+      "bound_difference": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "0x1.8e50198241000p-1",
+        "total_s_rational": "1710740832833/2199023255552"
+      },
+      "inplace_copy_stable": true,
+      "inplace_minus_scheduled_s_rational": "0",
+      "inplace_native_equal_scheduled": true,
+      "inplace_result": {
+        "full_periods": 272553,
+        "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+        "total_s_rational": "4115418570078049/4194304"
+      },
+      "internal_difference": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "0x1.8e50198241000p-1",
+        "total_s_rational": "1710740832833/2199023255552"
+      },
+      "mathematical_step_s_rational": "1710740832833/2199023255552",
+      "modeled_not_observed": true,
+      "predecessor": {
+        "full_periods": 272553,
+        "seconds_into_period_hex": "0x1.69c6ed5dcfb7ep+10",
+        "total_s_rational": "2157664569558339321279/2199023255552"
+      },
+      "saved_after_copy": {
+        "full_periods": 272553,
+        "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+        "total_s_rational": "4115418570078049/4194304"
+      },
+      "saved_copy_stable": true,
+      "scalar_rounding_error_s_rational": "0",
+      "scalar_step_hex": "0x1.8e50198241000p-1",
+      "scheduled": {
+        "full_periods": 272553,
+        "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+        "total_s_rational": "4115418570078049/4194304"
+      },
+      "schema": "ariadna-native-terminal-source-sequence-v1",
+      "step_time": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "0x1.8e50198241000p-1",
+        "total_s_rational": "1710740832833/2199023255552"
+      }
+    },
+    {
+      "bound_difference": {
+        "full_periods": 1,
+        "seconds_into_period_hex": "0x1.183c0d6280eacp+9",
+        "total_s_rational": "9148968433484715/2199023255552"
+      },
+      "inplace_copy_stable": true,
+      "inplace_minus_scheduled_s_rational": "1/2199023255552",
+      "inplace_native_equal_scheduled": false,
+      "inplace_result": {
+        "full_periods": 272576,
+        "seconds_into_period_hex": "0x1.2dabd6ab00001p+11",
+        "total_s_rational": "2157848773515885412353/2199023255552"
+      },
+      "internal_difference": {
+        "full_periods": 1,
+        "seconds_into_period_hex": "0x1.183c0d6280eacp+9",
+        "total_s_rational": "9148968433484715/2199023255552"
+      },
+      "mathematical_step_s_rational": "9148968433484715/2199023255552",
+      "modeled_not_observed": true,
+      "predecessor": {
+        "full_periods": 272575,
+        "seconds_into_period_hex": "0x1.cf39a6a4bf8aap+10",
+        "total_s_rational": "2157839624547451927637/2199023255552"
+      },
+      "saved_after_copy": {
+        "full_periods": 272576,
+        "seconds_into_period_hex": "0x1.2dabd6ab00001p+11",
+        "total_s_rational": "2157848773515885412353/2199023255552"
+      },
+      "saved_copy_stable": true,
+      "scalar_rounding_error_s_rational": "1/2199023255552",
+      "scalar_step_hex": "0x1.040781ac501d6p+12",
+      "scheduled": {
+        "full_periods": 272576,
+        "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+        "total_s_rational": "2057884953990827/2097152"
+      },
+      "schema": "ariadna-native-terminal-source-sequence-v1",
+      "step_time": {
+        "full_periods": 1,
+        "seconds_into_period_hex": "0x1.183c0d6280eb0p+9",
+        "total_s_rational": "2287242108371179/549755813888"
+      }
+    }
+  ],
+  "stage": "E43.3",
+  "strict_closure": false,
+  "terminal_history_counts": [
+    16999,
+    1228
+  ],
+  "terminal_tail_ordinals": [
+    [
+      16997,
+      16998
+    ],
+    [
+      1226,
+      1227
+    ]
+  ]
+}

@@ -11,8 +11,11 @@ arithmetic, actual cold entry and full suites before one new conditional
 two-arc measurement. All physical inputs, T2 settings and gates stay fixed;
 there are no artificial quotas. E43.2 qualification now passes 11,241 portable
 and 530 live checks, 27 controlled challenges and independent cold audit. The
-first controlled refusal remains immutable. No retained E43.3 mission work,
-cause attribution, repair or fit has occurred. E41/E42 remain consumed.
+first controlled refusal remains immutable. [ADR0449](../../../docs/adr/0449-retain-native-terminal-time-roundtrip.md)
+retains the sole E43.3 observation: two complete source-consistent capsules
+and a passing cold audit. Scalarization reproduces the refused endpoint
+under the conditional bridge; no direct internal observation, repair or fit.
+E41/E42/E43 remain consumed. Design exact-endpoint construction next.
 
 ## Prior — continue the independently verified seam correction
 

@@ -1,0 +1,131 @@
+{
+  "arc_records": 2,
+  "attempted_arcs": 2,
+  "first_error": null,
+  "physical_validation": false,
+  "prefix_match": true,
+  "row": {
+    "arc_records": 2,
+    "attempted_arcs": 2,
+    "capture": {
+      "admissions": [
+        {
+          "arc": "departure-burn",
+          "binding": {
+            "central_getter_si_hex": [
+              "-0x1.80f19bf6916d5p+36",
+              "0x1.6a3d1e239edd0p+36",
+              "0x1.39fc7a38ce15fp+35",
+              "-0x1.63414eee33cb1p+14",
+              "-0x1.2ce4e639dedbcp+14",
+              "-0x1.0757fee4047b5p+13"
+            ],
+            "central_reference_si_hex": [
+              "-0x1.80f19bf6916d5p+36",
+              "0x1.6a3d1e239edd0p+36",
+              "0x1.39fc7a38ce15fp+35",
+              "-0x1.63414eee33cb1p+14",
+              "-0x1.2ce4e639dedbcp+14",
+              "-0x1.0757fee4047b5p+13"
+            ],
+            "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+            "initial_local_si_hex": [
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.63414eee33cb1p+14",
+              "-0x1.2ce4e639dedbcp+14",
+              "-0x1.a897ecd87f419p+12"
+            ],
+            "initial_ssb_si_hex": [
+              "-0x1.80efdb61116d5p+36",
+              "0x1.6a3d1e239edd0p+36",
+              "0x1.39fc7a38ce15fp+35",
+              "-0x1.63414eee33cb1p+14",
+              "-0x1.2ce4e639dedbcp+14",
+              "-0x1.a897ecd87f419p+12"
+            ],
+            "origin_name": "AriadnaResearchOrigin0",
+            "origin_si_hex": [
+              "-0x1.80efdb61116d5p+36",
+              "0x1.6a3d1e239edd0p+36",
+              "0x1.39fc7a38ce15fp+35",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ],
+            "qualification_sha256": "8661907e2be42a7f32758950031bdb632f001299f07af66accc7d66a534712f4",
+            "spacecraft_getter_si_hex": [
+              "-0x1.80efdb61116d5p+36",
+              "0x1.6a3d1e239edd0p+36",
+              "0x1.39fc7a38ce15fp+35",
+              "-0x1.63414eee33cb1p+14",
+              "-0x1.2ce4e639dedbcp+14",
+              "-0x1.a897ecd87f419p+12"
+            ],
+            "startup_epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+            "startup_ordinal": 2
+          },
+          "candidate_id": "d0004-t0001",
+          "command_sha256": "fadc9e105f6d3a9e4703cf27c6348530e6efca1ab7b4b03e5613d05ee7c9acc9",
+          "evaluation_ordinal": 0,
+          "guidance_sha256": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a",
+          "inputs_sha256": "989f75e02286fcab9d3ed4e5aec6fe49ad6038492f269bace6bfd46687c57e6c",
+          "profile": "precision-fixed-origin-rkdp87-t2-v1",
+          "recorder_sha256": "f64e177304048d0c7e5ac78800309ffefd372a87dbe93fe08b4a45892c695912",
+          "runtime": "CPython 3.12.14 (darwin; arm64)",
+          "schema": "ariadna-e33-tnw-admission-v2"
+        }
+      ],
+      "first_error": {
+        "arc": "day-coast",
+        "causes": [
+          {
+            "message": "actual native boundary differs from the scheduled constructor",
+            "type": "ValueError"
+          }
+        ],
+        "native_arc_started": true,
+        "partial_boundaries": [
+          {
+            "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+            "label": "departure-ignition",
+            "mass_kg_hex": "0x1.f400000000000p+10",
+            "state_si_hex": [
+              "-0x1.80efdb61116d5p+36",
+              "0x1.6a3d1e239edd0p+36",
+              "0x1.39fc7a38ce15fp+35",
+              "-0x1.63414eee33cb1p+14",
+              "-0x1.2ce4e639dedbcp+14",
+              "-0x1.a897ecd87f419p+12"
+            ]
+          },
+          {
+            "epoch_tdb_s_hex": "0x1.d3de71bf16ec2p+29",
+            "label": "departure-cutoff",
+            "mass_kg_hex": "0x1.5ec0959033b6ap+10",
+            "state_si_hex": [
+              "-0x1.812d11bd7d0b6p+36",
+              "0x1.6a0c5348b87e4p+36",
+              "0x1.39d71897ae254p+35",
+              "-0x1.89ce8c79c1890p+14",
+              "-0x1.326270683c666p+14",
+              "-0x1.065063cd087b9p+13"
+            ]
+          }
+        ],
+        "profile": "precision-fixed-origin-rkdp87-t2-v1"
+      },
+      "sidecar_sha256": null,
+      "status": "armed"
+    },
+    "error": {
+      "message": "actual native boundary differs from the scheduled constructor",
+      "stage": "day-coast",
+      "type": "ValueError"
+    },
+    "profile": "precision-fixed-origin-rkdp87-t2-v1",
+    "status": "blocked"
+  },
+  "target_closure": false
+}

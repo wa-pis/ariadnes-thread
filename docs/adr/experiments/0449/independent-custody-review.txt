@@ -1,0 +1,74 @@
+E43.3 retained evidence independent custody and source-semantics review
+
+Saved run: /private/tmp/ariadna-e43-capture-cmfi7tth
+Qualified head: 32c1d17e474ff6bd83830e2828f4ffd509510036
+Qualification SHA256: 8661907e2be42a7f32758950031bdb632f001299f07af66accc7d66a534712f4
+Frozen v2 control inputs SHA256: 561e9e151c1a1d49e5f56b6248545abc42f2ea1f1adc97b9eaf1cb11b85f792e
+Canonical bridge record digest bound to request/identity: 0b2e785f967ce02d78721e6a2447ee790848f95549b508d576b0364bde3a3d02
+
+Result: no material custody, missing-first-error or claim-boundary defect found in the saved result. Outcome remains epoch-refusal-captured; this is successful diagnostic capture of an original refusal, not successful mission physical validation or target closure.
+
+Review method: read/decompress already saved JSON and gzip records; compare exact JSON words, identities, paths, counts and SHA256 digests. Source was read from the unchanged qualified inventory. No native/scientific imports, propagation, optimizer, test or maintained audit was executed or rerun. No checkout/document/index files were modified. Only this requested /private/tmp review artifact was written.
+
+Custody:
+- Every one of the process receipt's 17 digested files matches actual bytes; their sizes sum to the recorded 13,440,021 bytes. process.json and the later audit.json are outside that digested set, as expected.
+- All six epoch receipt digests and both terminal receipt digests match published sidecars. The complete reached topology is departure-burn native-start/start/end, then day-coast native-start/start/end; only ordinal 5 is refused. No pending capsule or capture/custody errors remain.
+- Both capsule epoch_witness digests identify the exact original published end witness (ordinals 2 and 5). Scope and identity are identical, and each original actual operand snapshot is exactly its retained terminal snapshot. The saved terminal_is_epoch_actual is literal True from the pinned observer; extra proofs follow original witness sealing.
+- All 151 qualified source pins match current source bytes. The copied qualification bytes equal the committed-path bytes, their digest matches request and identity, and the canonical raw bridge object digest matches request/identity. The v2 qualified backend remains auxiliary zero-rate controls only; no mission state/model interpretation is changed.
+
+Original first error and unchanged gate:
+- First failure is exact-receipt ordinal 5, day-coast/end: builtins.ValueError, "actual native boundary differs from the scheduled constructor". It is present unchanged in raw epoch witness, capsule witness, capture.first_failure, flight row error/capture cause, and saved cold audit.
+- The original gate reached constructor, equality, subtraction, offset, projection, then predicates. Actual==expected was literal False; native offset projected as 0x1.0000000000000p-41. Only equal_is_not_true=True was evaluated in the original short-circuit predicates. The projected actual label nevertheless equals scheduled 0x1.d3e8ab6af5aacp+29. Equal projected labels do not establish native equality.
+- Actual native Time is (272576, 0x1.2dabd6ab00001p+11); scheduled constructor is (272576, 0x1.2dabd6ab00000p+11). The saved scalar auditor records exact actual-minus-expected 1/2199023255552 seconds (one within-hour ULP here).
+- Process status returned/exit 0 and result.first_error=null mean the maintained evaluator returned a structured blocked flight row; they do not erase the row/capture original error. The run stderr contains only the 239-byte mass-rate API deprecation warning, with no missing traceback required for this handled refusal.
+
+Actual saved keys, saving settings and seven-row binding:
+- departure-burn capsule has 16,999 saved keys and adjacent tail ordinals [16997,16998]. day-coast has 1,228 keys and adjacent tail [1226,1227]. Both use forward integration-native order, actual predecessor/terminal native snapshots with lossless roundtrip proofs, and seven local/SSB state words.
+- Both full local-row lists match their own canonical count/digest. Both full scientific vehicle row lists reconstructed from the saved gzip histories match the capsule ordered SSB digests; both actual tail rows match exact projected labels and seven state words. Tail local rows also match the full local lists exactly.
+- Both before/after actual processing receipts are identical: save every integer 1 accepted step; seconds-based saving is typed float NaN-disabled. Actual coupled type is MultiTypePropagatorSettings; this is the unchanged mission coupled state, not the manufactured mass-only control backend.
+- Before/after source-bound integrator settings equal the corresponding raw scientific arc settings exactly. Minor-step assessment=False is an unchanged source-pinned builder argument with native_readback=unavailable; it is not misrepresented as a native getter. The actual integrator object binding is retained as literal True.
+- Raw burn arc is complete; coast arc remains incomplete/end=None after the end-gate refusal. Both were attempted, neither has a first_rejected scientific guard row. The last accepted burn cutoff words are preserved as day-coast incoming words, including mass 0x1.5ec0959033b6ap+10; coast terminal/history rows remain retained diagnostic data, not a gate-accepted final endpoint.
+
+Source sequence consistency and limits:
+- Saved cold audit independently reports both capsules artifact-valid, capture-complete, clone-replay-valid, history/epoch-bound and source-consistent, with observed-minus-modeled rational zero. Burn epoch_gate_passed=True; coast epoch_gate_passed=False. Source consistency does not override the original refusal.
+- Burn retained predecessor is (272553,0x1.69c6ed5dcfb7ep+10); component-constructed native diagnostic difference/scalar is 0x1.8e50198241000p-1, and fresh-clone += matches actual terminal (272553,0x1.69f8b76100000p+10). Its saved source model has no scalar rounding error.
+- Coast retained predecessor is (272575,0x1.cf39a6a4bf8aap+10). The fresh component-constructed diagnostic difference is (1,0x1.183c0d6280eacp+9); scalar is 0x1.040781ac501d6p+12; scalar step-Time is (1,0x1.183c0d6280eb0p+9). Fresh clone mutation matches actual terminal ending ...00001. The independent saved source model reports scalar rounding error and terminal-minus-scheduled both 1/2199023255552 seconds.
+- Both explicit native __iadd__ calls return None, return_is_clone=False; clone_after is captured separately. Original saved predecessor and terminal snapshots remain unchanged after replay.
+- These are actual saved-key snapshots and observed fresh-clone diagnostic operations. The C++ integrator's hidden currentTime, rollback operand and internal temporaries were not directly read. The separate integer/Fraction source oracle models them; its labels explicitly say modeled_not_observed.
+- Both conditional_internal_attribution=True results rely on the authenticated 27-control v2 bridge and the stated assumption that the hidden copy/rollback path remains in the qualified lossless domain. Raw capsules still say unqualified-saved-predecessor, and every level keeps direct_internal_observation=False. This supports a source-consistent conditional attribution of the extra ULP to terminal scalarization rounding; it is not direct observation or a universal proof of hidden internal state identity.
+
+Process/resource limits:
+- Exactly one retained mission run dispatch claim, automatic_retry=False, recorded no interruption and exited 0. Maintained mission accounting has 2 attempted native arcs and 2 retained arc records. The 9 earlier manufactured zero-ODE qualification simulator calls are separate and must not be added as mission arcs or described as ephemeris queries.
+- Maintained run process: elapsed 76.01587929204106 s; CPU 75.696081 s; maximum RSS 794,476,544 bytes; digested retained bytes 13,440,021. Outer run invocation: elapsed 78.16358495794702 s; child user CPU 76.958328 s; child system CPU 1.032349 s; same maximum child RSS.
+- One retained cold saved-only audit dispatch has no forbidden import attempts or forbidden imported modules, no first_error, and no retry. Cold wrapper elapsed 3.590240125078708 s; CPU 3.4154470000000003 s; maximum RSS 477,544,448 bytes. These are wrapper metrics, separate from the run metrics retained in audit.json.
+- Ephemeris query count is explicitly null/not instrumented. Arc counts, history row counts and scientific guard checks do not determine the number of ephemeris queries.
+- prefix_match=True and scientific_assessment_complete=True describe saved evidence/audit disposition. physical_validation=False and target_closure=False remain explicit; no later day-approach/arrival arc was dispatched.
+
+Reviewed source SHA256:
+src/space_nav/research_native_epoch/capture.py ae26e6a5060642518a494221c7d317407abfdd1f139b059559143dbc541270a9
+src/space_nav/research_native_epoch/terminal.py 831a4230e8b7d57e2fd3e336a65068d53045d5b5abc709e633e8bfee4dff3fc3
+src/space_nav/research_native_epoch/audit.py e32025f5842f0db045b4b3462c2bea63494f8a9859d18f28cd7387407141ad1d
+src/space_nav/research_native_epoch/terminal_audit.py e6e47225ed441d5771b3c5dc6e9c0ce5978735ea4a8047deef0d364c61deac74
+src/space_nav/research_native_epoch/workflow.py 32f76d589994036ee22aeb589c984821aacf717759693f0956e5a5636aa75cc0
+src/space_nav/research_native_epoch/__main__.py b1b0ca41d228539c28eec385dc91f47dc9aff17fa14cae170d78c9f7aed965ac
+src/space_nav/research_propagation.py 2e5937a814d4c1359edd3b49d8622b99dcbbdce66822d43bda652993f6e147df
+src/space_nav/research_e37/flight.py baf39e28a159b61cbbb29d004fab32ef5769d34db8b078e2e7ad18a80fce75ff
+src/space_nav/trajectory.py 485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a
+
+Key retained file SHA256:
+run/process.json 5fdfe8bee1e073190c18493d4448058cd0844300f6558cf3a2e01e83cdc5f009
+run/capture.json e49e86e22ad3a00fc625d5dcf892f5f72bc30baedd51075845d5737a2beed465
+run/audit.json e6faf1ef5306171058616f18f2f76afcead3acfe5a7e8489a6396658213e1ee6
+run/request.json cf396be9aee7c9d817645fc75204744b54b57afd6efa5d8eecceded75969c291
+run/result.json b66d60817dc39246afe4e1d843c0df612d9d3b46523f1bf646aeac48b33f6314
+run/prefix.json 2dc6f13146065ccd2a11894f170a19ad0cb9e5d727b158a3c7aac0918e6018a6
+run/qualification.json 8661907e2be42a7f32758950031bdb632f001299f07af66accc7d66a534712f4
+run/epoch-capture/epoch-check-00000005.json ae884c03e3fbc51d02865380e5d577283e85764d12a8e7bbed90efd038b77fdf
+run/epoch-capture/terminal-capsule-00000000.json 627cf9088f72234087375848bc47964200e1a73ce632243a9116b0bf485d78ba
+run/epoch-capture/terminal-capsule-00000001.json 3a415a627115d888e84f9cca6aad539dcb6a22f335240c2f1ccdf80db6b546e1
+run/flight/arc-0.json.gz c5cb21be32ba8ae872951bb799c496b7af4c2eeaf06b3c09c0be139b2bc8779a
+run/flight/arc-1.json.gz 7afdf5e4c9273f75a4428fe55c2ab680e9e6123effdf96695fe58050c1ec824d
+run-invocation.json 2c041138ab4fbc142ea2b0c48004e6cde743546e61147848a73cc9afc82db08f
+audit-invocation.json 14352a17284c3b8262cb1f043893fcf202106e7c39ce820d925a57d7df78ecb0
+dispatch-once.py ff6aceaf2fdb17e9485391fe59543bf34279c00e22ecaef4cc0bdf6f1e0b606a
+audit-guarded-once.py 3197a67a553f1dedad208f58868d1f07e1114b890475c814e645de8bf85b2d00

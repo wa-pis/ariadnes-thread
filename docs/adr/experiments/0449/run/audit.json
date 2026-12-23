@@ -1,0 +1,417 @@
+{
+  "artifact_valid": true,
+  "attempted_arcs": 2,
+  "capture_complete": true,
+  "capture_first_failure": {
+    "kind": "exact-receipt",
+    "ordinal": 5,
+    "original_error": {
+      "message": "actual native boundary differs from the scheduled constructor",
+      "type": "builtins.ValueError"
+    },
+    "verdict": "refused"
+  },
+  "checks": [
+    {
+      "artifact_valid": true,
+      "canonical_record_sha256": "9c38fe2f0cd24b6142539919ee5512b88416a2b196214d72cf9a2acb13183398",
+      "capture_complete": true,
+      "classification": "epoch-passed",
+      "epoch_gate_passed": true,
+      "errors": [],
+      "exact_witness_valid": true,
+      "first_error": null,
+      "identity_bound": true,
+      "receipt_valid": true,
+      "schema": "ariadna-native-epoch-audit-v1",
+      "scope_bound": true,
+      "witnesses": {
+        "actual": {
+          "full_periods": 272552,
+          "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+          "total_s_rational": "2057703760058027/2097152"
+        },
+        "componentwise_native_equal": true,
+        "expected": {
+          "full_periods": 272552,
+          "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+          "total_s_rational": "2057703760058027/2097152"
+        },
+        "mathematical_actual_minus_expected_s": "0"
+      }
+    },
+    {
+      "artifact_valid": true,
+      "canonical_record_sha256": "0a3c1f58d9fc06b4020f58cad873981a4d3abe72a8dc9dacaab62d55c02187c1",
+      "capture_complete": true,
+      "classification": "epoch-passed",
+      "epoch_gate_passed": true,
+      "errors": [],
+      "exact_witness_valid": true,
+      "first_error": null,
+      "identity_bound": true,
+      "receipt_valid": true,
+      "schema": "ariadna-native-epoch-audit-v1",
+      "scope_bound": true,
+      "witnesses": {
+        "actual": {
+          "full_periods": 272552,
+          "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+          "total_s_rational": "2057703760058027/2097152"
+        },
+        "componentwise_native_equal": true,
+        "equal_is_literal_true": true,
+        "expected": {
+          "full_periods": 272552,
+          "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+          "total_s_rational": "2057703760058027/2097152"
+        },
+        "independent_native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x0.0p+0",
+          "total_s_rational": "0"
+        },
+        "mathematical_actual_minus_expected_s": "0",
+        "native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x0.0p+0",
+          "total_s_rational": "0"
+        },
+        "native_rounding_error_s": "0"
+      }
+    },
+    {
+      "artifact_valid": true,
+      "canonical_record_sha256": "ab0cb0204726d1456ad7d0c152a33bf02f9871d227d1e5ebc46b0c1b91f2eba5",
+      "capture_complete": true,
+      "classification": "epoch-passed",
+      "epoch_gate_passed": true,
+      "errors": [],
+      "exact_witness_valid": true,
+      "first_error": null,
+      "identity_bound": true,
+      "receipt_valid": true,
+      "schema": "ariadna-native-epoch-audit-v1",
+      "scope_bound": true,
+      "witnesses": {
+        "actual": {
+          "full_periods": 272553,
+          "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+          "total_s_rational": "4115418570078049/4194304"
+        },
+        "componentwise_native_equal": true,
+        "equal_is_literal_true": true,
+        "expected": {
+          "full_periods": 272553,
+          "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+          "total_s_rational": "4115418570078049/4194304"
+        },
+        "independent_native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x0.0p+0",
+          "total_s_rational": "0"
+        },
+        "mathematical_actual_minus_expected_s": "0",
+        "native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x0.0p+0",
+          "total_s_rational": "0"
+        },
+        "native_rounding_error_s": "0"
+      }
+    },
+    {
+      "artifact_valid": true,
+      "canonical_record_sha256": "8f6bf0b6ba0bc3e90a784550415c8d6ede1396c01dc682bb67dd2e4ec3160dc4",
+      "capture_complete": true,
+      "classification": "epoch-passed",
+      "epoch_gate_passed": true,
+      "errors": [],
+      "exact_witness_valid": true,
+      "first_error": null,
+      "identity_bound": true,
+      "receipt_valid": true,
+      "schema": "ariadna-native-epoch-audit-v1",
+      "scope_bound": true,
+      "witnesses": {
+        "actual": {
+          "full_periods": 272553,
+          "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+          "total_s_rational": "4115418570078049/4194304"
+        },
+        "componentwise_native_equal": true,
+        "expected": {
+          "full_periods": 272553,
+          "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+          "total_s_rational": "4115418570078049/4194304"
+        },
+        "mathematical_actual_minus_expected_s": "0"
+      }
+    },
+    {
+      "artifact_valid": true,
+      "canonical_record_sha256": "54c335c0c7c1fcd2d001e0aed56abe4fc2211a091452c14b581fa166d2aad4a9",
+      "capture_complete": true,
+      "classification": "epoch-passed",
+      "epoch_gate_passed": true,
+      "errors": [],
+      "exact_witness_valid": true,
+      "first_error": null,
+      "identity_bound": true,
+      "receipt_valid": true,
+      "schema": "ariadna-native-epoch-audit-v1",
+      "scope_bound": true,
+      "witnesses": {
+        "actual": {
+          "full_periods": 272553,
+          "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+          "total_s_rational": "4115418570078049/4194304"
+        },
+        "componentwise_native_equal": true,
+        "equal_is_literal_true": true,
+        "expected": {
+          "full_periods": 272553,
+          "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+          "total_s_rational": "4115418570078049/4194304"
+        },
+        "independent_native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x0.0p+0",
+          "total_s_rational": "0"
+        },
+        "mathematical_actual_minus_expected_s": "0",
+        "native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x0.0p+0",
+          "total_s_rational": "0"
+        },
+        "native_rounding_error_s": "0"
+      }
+    },
+    {
+      "artifact_valid": true,
+      "canonical_record_sha256": "84cf2a179e5aa02cd1adb2267e5145ab0ed37339420cf63368d06c55d36c880f",
+      "capture_complete": true,
+      "classification": "epoch-refused",
+      "epoch_gate_passed": false,
+      "errors": [],
+      "exact_witness_valid": true,
+      "first_error": {
+        "message": "actual native boundary differs from the scheduled constructor",
+        "type": "builtins.ValueError"
+      },
+      "identity_bound": true,
+      "receipt_valid": true,
+      "schema": "ariadna-native-epoch-audit-v1",
+      "scope_bound": true,
+      "witnesses": {
+        "actual": {
+          "full_periods": 272576,
+          "seconds_into_period_hex": "0x1.2dabd6ab00001p+11",
+          "total_s_rational": "2157848773515885412353/2199023255552"
+        },
+        "componentwise_native_equal": false,
+        "equal_is_literal_true": false,
+        "expected": {
+          "full_periods": 272576,
+          "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+          "total_s_rational": "2057884953990827/2097152"
+        },
+        "failed_predicate": "equal_is_not_true",
+        "independent_native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x1.0000000000000p-41",
+          "total_s_rational": "1/2199023255552"
+        },
+        "mathematical_actual_minus_expected_s": "1/2199023255552",
+        "native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x1.0000000000000p-41",
+          "total_s_rational": "1/2199023255552"
+        },
+        "native_rounding_error_s": "0"
+      }
+    }
+  ],
+  "cpu_s": 75.696081,
+  "elapsed_s": 76.01587929204106,
+  "first_error": null,
+  "outcome": "epoch-refusal-captured",
+  "physical_validation": false,
+  "prefix_match": true,
+  "retained_bytes": 13440021,
+  "scientific_assessment_complete": true,
+  "target_closure": false,
+  "terminal": {
+    "artifact_valid": true,
+    "capsules": [
+      {
+        "artifact_valid": true,
+        "canonical_record_sha256": "5267d9cdd3ed14980f2d4700815f4a378d7e389a0903eace95d027634ec24d45",
+        "capture_complete": true,
+        "classification": "source-consistent",
+        "clone_replay_valid": true,
+        "conditional_internal_attribution": true,
+        "direct_internal_observation": false,
+        "epoch_gate_passed": true,
+        "epoch_witness_bound": true,
+        "errors": [],
+        "first_error": null,
+        "history_bound": true,
+        "receipt_valid": true,
+        "schema": "ariadna-native-terminal-audit-v1",
+        "source_sequence_consistent": true,
+        "witnesses": {
+          "conditional_bridge_assumption": "the hidden copy/rollback path remains in the qualified lossless domain; a saved key is not directly observed internal state",
+          "local_full_rows_independently_bound": true,
+          "observed_clone_inplace_matches_model": true,
+          "observed_iadd_return": {
+            "is_clone": false,
+            "type": "builtins.NoneType"
+          },
+          "observed_minus_modeled_s_rational": "0",
+          "observed_terminal": {
+            "full_periods": 272553,
+            "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+            "total_s_rational": "4115418570078049/4194304"
+          },
+          "original_saved_keys_unchanged": true,
+          "saved_predecessor_is_direct_internal_observation": false,
+          "source_sequence": {
+            "bound_difference": {
+              "full_periods": 0,
+              "seconds_into_period_hex": "0x1.8e50198241000p-1",
+              "total_s_rational": "1710740832833/2199023255552"
+            },
+            "inplace_copy_stable": true,
+            "inplace_minus_scheduled_s_rational": "0",
+            "inplace_native_equal_scheduled": true,
+            "inplace_result": {
+              "full_periods": 272553,
+              "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+              "total_s_rational": "4115418570078049/4194304"
+            },
+            "internal_difference": {
+              "full_periods": 0,
+              "seconds_into_period_hex": "0x1.8e50198241000p-1",
+              "total_s_rational": "1710740832833/2199023255552"
+            },
+            "mathematical_step_s_rational": "1710740832833/2199023255552",
+            "modeled_not_observed": true,
+            "predecessor": {
+              "full_periods": 272553,
+              "seconds_into_period_hex": "0x1.69c6ed5dcfb7ep+10",
+              "total_s_rational": "2157664569558339321279/2199023255552"
+            },
+            "saved_after_copy": {
+              "full_periods": 272553,
+              "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+              "total_s_rational": "4115418570078049/4194304"
+            },
+            "saved_copy_stable": true,
+            "scalar_rounding_error_s_rational": "0",
+            "scalar_step_hex": "0x1.8e50198241000p-1",
+            "scheduled": {
+              "full_periods": 272553,
+              "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+              "total_s_rational": "4115418570078049/4194304"
+            },
+            "schema": "ariadna-native-terminal-source-sequence-v1",
+            "step_time": {
+              "full_periods": 0,
+              "seconds_into_period_hex": "0x1.8e50198241000p-1",
+              "total_s_rational": "1710740832833/2199023255552"
+            }
+          }
+        }
+      },
+      {
+        "artifact_valid": true,
+        "canonical_record_sha256": "45c3c2ab5c181e561700c63ac6e50191346c92faad357c85502e458100ac1ab5",
+        "capture_complete": true,
+        "classification": "source-consistent",
+        "clone_replay_valid": true,
+        "conditional_internal_attribution": true,
+        "direct_internal_observation": false,
+        "epoch_gate_passed": false,
+        "epoch_witness_bound": true,
+        "errors": [],
+        "first_error": {
+          "message": "actual native boundary differs from the scheduled constructor",
+          "type": "builtins.ValueError"
+        },
+        "history_bound": true,
+        "receipt_valid": true,
+        "schema": "ariadna-native-terminal-audit-v1",
+        "source_sequence_consistent": true,
+        "witnesses": {
+          "conditional_bridge_assumption": "the hidden copy/rollback path remains in the qualified lossless domain; a saved key is not directly observed internal state",
+          "local_full_rows_independently_bound": true,
+          "observed_clone_inplace_matches_model": true,
+          "observed_iadd_return": {
+            "is_clone": false,
+            "type": "builtins.NoneType"
+          },
+          "observed_minus_modeled_s_rational": "0",
+          "observed_terminal": {
+            "full_periods": 272576,
+            "seconds_into_period_hex": "0x1.2dabd6ab00001p+11",
+            "total_s_rational": "2157848773515885412353/2199023255552"
+          },
+          "original_saved_keys_unchanged": true,
+          "saved_predecessor_is_direct_internal_observation": false,
+          "source_sequence": {
+            "bound_difference": {
+              "full_periods": 1,
+              "seconds_into_period_hex": "0x1.183c0d6280eacp+9",
+              "total_s_rational": "9148968433484715/2199023255552"
+            },
+            "inplace_copy_stable": true,
+            "inplace_minus_scheduled_s_rational": "1/2199023255552",
+            "inplace_native_equal_scheduled": false,
+            "inplace_result": {
+              "full_periods": 272576,
+              "seconds_into_period_hex": "0x1.2dabd6ab00001p+11",
+              "total_s_rational": "2157848773515885412353/2199023255552"
+            },
+            "internal_difference": {
+              "full_periods": 1,
+              "seconds_into_period_hex": "0x1.183c0d6280eacp+9",
+              "total_s_rational": "9148968433484715/2199023255552"
+            },
+            "mathematical_step_s_rational": "9148968433484715/2199023255552",
+            "modeled_not_observed": true,
+            "predecessor": {
+              "full_periods": 272575,
+              "seconds_into_period_hex": "0x1.cf39a6a4bf8aap+10",
+              "total_s_rational": "2157839624547451927637/2199023255552"
+            },
+            "saved_after_copy": {
+              "full_periods": 272576,
+              "seconds_into_period_hex": "0x1.2dabd6ab00001p+11",
+              "total_s_rational": "2157848773515885412353/2199023255552"
+            },
+            "saved_copy_stable": true,
+            "scalar_rounding_error_s_rational": "1/2199023255552",
+            "scalar_step_hex": "0x1.040781ac501d6p+12",
+            "scheduled": {
+              "full_periods": 272576,
+              "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+              "total_s_rational": "2057884953990827/2097152"
+            },
+            "schema": "ariadna-native-terminal-source-sequence-v1",
+            "step_time": {
+              "full_periods": 1,
+              "seconds_into_period_hex": "0x1.183c0d6280eb0p+9",
+              "total_s_rational": "2287242108371179/549755813888"
+            }
+          }
+        }
+      }
+    ],
+    "capture_complete": true,
+    "capture_errors": [],
+    "direct_internal_observation": false,
+    "pending": []
+  }
+}
