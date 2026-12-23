@@ -498,6 +498,172 @@
       ],
       "raw_artifact_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-1f95cb8-quality",
       "full_failure_tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-1f95cb8-quality/all-first-failure-tracebacks.txt"
+    },
+    {
+      "run_id": 51367709574,
+      "quality_job_id": 158704185356,
+      "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51367709574",
+      "source_sha": "e2ebe1dee63fc8a4bf3777405c355ecb8c183494",
+      "job_conclusion": "failure",
+      "job_completed_at": "2026-12-23T17:39:26Z",
+      "developer_check": {
+        "checkout_unchanged": true,
+        "environment": "space-nav-ci-quality",
+        "head": "e2ebe1dee63fc8a4bf3777405c355ecb8c183494",
+        "returncode": 2,
+        "success": false
+      },
+      "make": {
+        "command": [
+          "make",
+          "ENV=space-nav-ci-quality",
+          "check"
+        ],
+        "elapsed_s": 8083.958557642999,
+        "returncode": 2
+      },
+      "portable_summary": "18 failed, 11315 passed, 50 skipped, 530 deselected in 8078.18s (2:14:38)",
+      "portable_elapsed_s": 8078.18,
+      "live_executed": false,
+      "live_reason": "make stopped after nonzero portable pytest; independent live jobs are separate evidence",
+      "ruff": {
+        "command": [
+          "conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav-ci-quality",
+          "ruff",
+          "check",
+          "src",
+          "tests"
+        ],
+        "returncode": 0,
+        "stdout_confirmation": true
+      },
+      "cli": {
+        "command": [
+          "space-nav",
+          "--help"
+        ],
+        "elapsed_s": 0.10747087999999394,
+        "returncode": 0
+      },
+      "native_smoke": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+          "-IB",
+          "-c",
+          "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+        ],
+        "elapsed_s": 0.43867817899999295,
+        "returncode": 0
+      },
+      "freeze": {
+        "file_count_before": 3812,
+        "file_count_after": 3812,
+        "head_equal": true,
+        "status_before": "",
+        "status_after": "",
+        "snapshots_equal": true,
+        "file_hash_maps_equal": true,
+        "before_snapshot_sha256": "b5840fc11151f642e903bbd33ace8349a6a3462621dd1a44f196304825ef8b4b",
+        "after_snapshot_sha256": "b5840fc11151f642e903bbd33ace8349a6a3462621dd1a44f196304825ef8b4b"
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_extension_launch.py::test_archived_restart_binds_without_science",
+          "first_error": "ValueError: input SHA256: tests/test_long_b_study.py",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[passed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[corrupt-receipt]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[watchdog]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_preparation_requires_all_sources_and_actual_frozen_bytes",
+          "first_error": "ValueError: preparation file digest: tests/test_long_b_study.py",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_post_cutoff_inputs.py::test_archive_read_checks_inherited_profiles_and_guard_metadata_only",
+          "first_error": "ValueError: input SHA256: tests/test_long_b_study.py",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[construct]",
+          "first_error": "assert [] == [True]",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+          "first_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_cold_continuous_crosses_o0/continuous/worker.stderr.log'",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[native]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-70487caed7528cc0cb54e2fb8643c0ae4ba4adf65051d8e274f45b6b8d935629.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[import]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-fb35e8c3c20d92ec5dd6929e2edeb3225b18ac381161c81136346341cc9fe9b3.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[terminate]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-e9e34ac37ae8df1c51cd319b880fd7ddf89dc40d60179b9673bef8aa6e596fea.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[mutate]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-a78f02d9453f13d7822be71b8e607c0b8f5f1eeaa9cb8cf84fd467710d700e7f.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_supervisor_forwards_user_interrupt_without_restart",
+          "first_error": "AssertionError: ('{\"exit_code\": 2, \"output\": \"/tmp/pytest-of-runner/pytest-0/test_cold_supervisor_forwards_0/continuous\"}",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_signalled_parent_without_return_refuses_before_factory",
+          "first_error": "assert (not False and 'orbit-result.json' in \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-ce785e1d21d5cb423644f9b1e3f3088b24c7728ee8924c26a3ab538454e507ff.lock'\")",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_research_precision_campaign.py::test_actual_published_ssb_unit_domain_joins_without_current_qualification",
+          "first_error": "space_nav.research_precision_audit.PrecisionAuditError: regular pinned file /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0404-precision-qualification.json",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[ok-passed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[wrong-hash-failed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[late-failed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true
+        }
+      ],
+      "raw_artifact_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-e2ebe1d-quality",
+      "full_failure_tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-e2ebe1d-quality/all-first-failure-tracebacks.txt"
     }
   ],
   "completed_required_portable": [

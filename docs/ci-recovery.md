@@ -18,6 +18,13 @@ Source, tests, environment, workflow and developer instructions are identical
 to `684f8f5`. `CURRENT_STATE.md` labels its measured-base research snapshot and
 links the [current E45 design-only status](https://github.com/wa-pis/ariadnes-thread/blob/f78e1ef4ab3d77a6c9d65244a49dd88256b2321e/CURRENT_STATE.md).
 The new scientific design is not implemented or qualified by this CI package.
+[Read-only compatibility](ci-recovery-compatibility.json) checks the complete CI
+delta through documentation revision `4db4bb9` in a separate clean full clone of
+`f78e1ef`, excluding only the scientific status snapshot. All 590 code entries
+match measured `65e2aa3`; all 3,285 upstream research/OpenSpec entries and all 30
+upstream changed paths remain preserved. No patch is applied or native test run
+in that clone. Strict OpenSpec validation passes there and in the actual CI
+checkout; this projection is not an executed integrated qualification.
 
 Heavy and native qualification runs use separate GitHub runners. Local checks
 on this integration clone use only bounded pure tests and collection. Creating
@@ -30,6 +37,42 @@ clone. It is not claimed to be a complete native environment. No shared kernel
 file or partial download is deleted or adopted as qualification evidence.
 
 ## Direct evidence and completion status
+
+Current measured runtime/test revision is `65e2aa3d3ab38130bf724fe92693b9878e815a6c`;
+`4db4bb9` adds only reviewed follow-up documentation. The same-SHA
+[diagnostic run](https://github.com/wa-pis/ariadnes-thread/actions/runs/51395946236)
+passed all eleven target groups (22 executed cases, no skips or failures),
+including the actual cold continuous positive (158.979 s), all five E23 cases,
+both E24 cases, the restored terminal case and all four checkpoint groups.
+Its inventories are 11,683 portable / 531 live / 52 archive; all original nodes
+retain relative order. All 156 runtime source files equal the `684f8f5` baseline;
+all 3,866 files, HEAD and clean status stay frozen. Four historical revisions
+and all 21 required `SHA:path` objects pass preflight.
+[Passing diagnostic receipt](ci-recovery-candidate-diagnostic-65e2.json).
+Diagnostic mode is deliberately red/incomplete and cannot establish full acceptance.
+
+The preceding [88b2 diagnostic](https://github.com/wa-pis/ariadnes-thread/actions/runs/51391425481)
+retains two real failures: E23 `[zero]` producer-audit admission and E24 `[None]`
+on-time E23 receipt admission. Its other nine groups passed. The unprinted
+producer clock words remain unknown; the independently controlled reproduction
+is distinguished from that observation.
+[Earlier failure receipt](ci-recovery-candidate-diagnostic-88b2.json).
+The repaired artificial callers now end before every original phase cap;
+the actual cold commands, source/hash joins, strict consumers and clocks remain.
+The original overflowing producer receipt is still explicitly refused by the
+unchanged auditor. The separate [0003 patch and proof](ci-followups/0003-parent-phase-deadlines.md)
+address production constructors without applying any protected source changes.
+
+The [full 65e2 run](https://github.com/wa-pis/ariadnes-thread/actions/runs/51395928114)
+is pending. Its quality job passed Ruff, editable import and installed CLI,
+then the real native smoke aborted before `make check`: the official Tudat
+resource download reset (curl 56), extraction reported unexpected EOF, and
+`gaussianNodes.txt` was missing. Conda had returned success; native preflight
+correctly failed closed with return code -6. No Make or scientific tests ran
+in that job. Its [failed setup receipt](ci-recovery-current-quality.json) and
+artifact remain preserved. GitHub rejected one targeted job rerun while the
+workflow was active; no new attempt was created. Full portable/live, exact Make
+and the final gate remain required. [Current acceptance status](ci-recovery-current-validation.json).
 
 The original [689](https://github.com/wa-pis/ariadnes-thread/actions/runs/51284593569)
 and [690](https://github.com/wa-pis/ariadnes-thread/actions/runs/51288837653)
@@ -53,7 +96,7 @@ finished all 11,383 selected/JUnit cases in 5,077.15 s: 11,314 passed,
 19 failed and 50 skipped (49 archive plus the unchanged static-SPK-reader
 platform skip). All phases/order were complete and all 3,812 checkout files,
 status and HEAD stayed identical. The [durable portable receipt](ci-recovery-portable.json)
-also preserves three complete failed developer-Make portable runs and the
+also preserves four complete failed developer-Make portable runs and the
 other full required portable run at `1d63724`. Make stopped
 at their portable failure, so those jobs did not execute live. Its first
 unresolved failure is the archived loader's pinned old test-file hash; the
@@ -63,10 +106,13 @@ elapsed records. These are direct full-suite results beyond the old 61% gap.
 The other full required run has 19 failures with two different actual alarm
 failures in place of the two retiming failures: E24 construct's 0.5 s cap
 expires before parent readback; orbit's 0.15 s alarm interrupts metadata fsync
-before mocked worker startup. There are 21 unique failed nodeids across these
-complete runs. Different timing outcomes are preserved separately.
+before mocked worker startup. There are 21 unique failed nodeids across the two
+required portable runs, and 25 across all six preserved complete records.
+The additional four are the already repaired initial interpreter-prefix
+assertions in `earth_coast_study` and `long_b_study` (both parameterizations).
+Different timing outcomes are preserved separately.
 
-Measured complete Ubuntu portable runs span 5,077–7,219.51 s (about 85–120 min)
+Measured complete Ubuntu portable runs span 5,077–8,078.18 s (about 85–135 min)
 before the restored continuous positives. Portable infrastructure timeout is
 therefore 150 min with a 180 min job (preparation/upload margin); exact Make
 remains 180 min on its independent 210 min quality job. Live stays 60/90 min.
