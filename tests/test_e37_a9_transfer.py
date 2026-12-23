@@ -12,6 +12,8 @@ from typing import Any
 
 import pytest
 
+from test_historical_ci_admission import cold_saved_result
+
 from space_nav import trajectory as physical
 from space_nav.research_e33.admission import load_archive
 from space_nav.research_e36 import trial as e36
@@ -28,8 +30,7 @@ def test_cold_saved_entry_and_unqualified_run(tmp_path: Path) -> None:
 
     saved = tmp_path / "saved.json"
     got = launch("saved", str(saved), str(ROOT))
-    assert got.returncode == 0, got.stderr
-    evidence = inputs.read(saved)
+    evidence = cold_saved_result(got, saved, ROOT, "E37")
     t0, cut, day, ign, end = e36.decode(evidence["epochs"], 5)
     assert t0 < cut < day == t0 + 86400 < ign < end
     assert (end - t0) / 86400 == pytest.approx(183.18181818181856)
