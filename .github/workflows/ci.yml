@@ -78,8 +78,10 @@ jobs:
       matrix:
         include:
           - lane: portable
-            pytest_minutes: 120
-            job_minutes: 150
+            # Measured complete Ubuntu runs span 85–120 min before the
+            # restored continuous positives; retain upload/preparation margin.
+            pytest_minutes: 150
+            job_minutes: 180
           - lane: live
             pytest_minutes: 60
             job_minutes: 90
