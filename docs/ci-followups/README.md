@@ -39,7 +39,9 @@ regression into a positive actual-collector/original-auditor regression at four
 controlled starts, including `500.000000014`. It checks all three exact ceilings.
 The existing corruption, expiry and increased-cap negatives remain required.
 
-The standalone proof first reproduces the unmodified collector's exact refusal
+The committed `prove-production-followups.py` reconstructs candidate files from the
+committed zero-context patches in a temporary external directory, verifies both
+recorded original and candidate source hashes, and first reproduces the unmodified collector's exact refusal
 `E24 audit: native60/120/180 caps`. It then loads the candidate source from this
 temporary directory using `importlib.util.spec_from_file_location` under package
 `space_nav`, swaps only the artificial `_result` helper's `collect` and `native`
@@ -59,7 +61,9 @@ Verified in the isolated CI Conda environment:
 Commands (from the CI checkout; logs remain outside it):
 
 ```sh
-conda run --no-capture-output -n space-nav-ci-restore-20261223 python -IB /private/tmp/ariadna-ci-recovery-20261223/prove-production-followups.py
+ENV_CI=space-nav-ci-restore-20261223  # isolated pinned environment installed for this checkout
+OUT="$(mktemp -d "${TMPDIR:-/tmp}/ariadna-ci-followup.XXXXXXXX")"
+conda run --no-capture-output -n "$ENV_CI" python -IB docs/ci-followups/prove-production-followups.py --output "$OUT"
 git apply --check --unidiff-zero docs/ci-followups/0001-portable-shared-campaign-lock.patch
 git apply --check --unidiff-zero docs/ci-followups/0002-e24-inward-native-deadlines.patch
 ```
@@ -67,9 +71,13 @@ git apply --check --unidiff-zero docs/ci-followups/0002-e24-inward-native-deadli
 The stored patches use zero-context unified format to avoid whitespace-only context lines in documentation. Application and validation require `--unidiff-zero`.
 
 Both patches pass `git apply --check --unidiff-zero`; candidate source/test files pass Ruff.
-The exact proof output is in `production-followup-proof.json` and `.log`.
+The original recorded proof output is in `production-followup-proof.json`.
+Fresh proof output is written exclusively to the requested external directory;
+existing proof files are never overwritten. The script rejects output directories
+inside the checkout, including symlink aliases, prevents scientific imports and
+bytecode writes, and verifies unchanged checkout status/index and protected source
+hashes. It neither installs a package nor applies a patch to the checkout.
 `production-followup-source-hashes.json` records old and candidate SHA-256 values.
-The preparation script is reproducible and never writes into the checkout.
 
 ## Protected-source impact and qualification before adoption
 
