@@ -42,6 +42,14 @@ OPTIONAL_DIAGNOSTICS = [
     "tests/test_native_terminal_workflow.py::test_current_checkpoint_saved_entry_is_cold_and_native_free",
     "tests/test_research_checkpoint_contract.py::test_actual_static_admission_is_native_free_and_constructor_complete",
     "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_native_fixture_is_explicit_and_separate",
+    "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure",
+    "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception",
+    "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal",
+    "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure",
+    "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure",
+    "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary",
+    "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges",
+    "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal",
 ]
 
 

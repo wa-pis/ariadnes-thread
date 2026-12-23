@@ -38,8 +38,9 @@ file or partial download is deleted or adopted as qualification evidence.
 
 ## Direct evidence and completion status
 
-Current measured runtime/test revision is `65e2aa3d3ab38130bf724fe92693b9878e815a6c`;
-`4db4bb9` adds only reviewed follow-up documentation. The same-SHA
+The last completed diagnostic/live measurement is
+`65e2aa3d3ab38130bf724fe92693b9878e815a6c`; the new checkpoint test-boundary
+fixes below require fresh complete acceptance. The same-SHA
 [diagnostic run](https://github.com/wa-pis/ariadnes-thread/actions/runs/51395946236)
 passed all eleven target groups (22 executed cases, no skips or failures),
 including the actual cold continuous positive (158.979 s), all five E23 cases,
@@ -85,6 +86,47 @@ checkpoint-native body are unchanged from the current upstream base.
 selected nodes, skip reasons, artifact digest and verification. Required
 portable, exact Make and final-gate acceptance remain pending.
 
+The earlier [current-base full portable run at cd90abf](https://github.com/wa-pis/ariadnes-thread/actions/runs/51381769636)
+completed all 11,676 selected/JUnit cases in 5,389.74 s: 11,581 passed,
+42 failed, 53 skipped (52 archive plus the unchanged SPK skip), no errors.
+All phases/order and the 3,862-file snapshot are complete/unchanged; all 156
+runtime sources equal `684f8f5`. Seventeen failures have the structural causes
+already repaired after that revision. Twenty-five additional failures expose
+two test-boundary problems still present in `65e2aa3`:
+
+- Twenty-four direct-main cleanup/cancellation cases fail at the real
+  `ladder_entry.main` isolation guard, before the intended fault. They now run
+  the exact same parameterized body in genuine `-IB` Python. All five bodies,
+  parameters, exception-identity assertions and 28 original assertions remain
+  unchanged. Each child must report exactly one passing JUnit case, with no
+  skip/error, and its reporting/cache/temp paths cannot overwrite the outer
+  lane. A real ordinary-Python negative still requires exit 2 before admission.
+- The cancellation collector's byte assertion is rewritten by pytest, which
+  appends hash-comparison detail to the otherwise exact refusal. An explicit
+  `if`/`raise AssertionError(name)` preserves the identical byte predicate,
+  exception type and intended message. Three artificial-prefix cases verify
+  matching/changed/missing behavior without changing the global prefix. The
+  original cancellation body and all eight assertions remain unchanged.
+
+[Exact cd90 receipt and first tracebacks](ci-recovery-current-portable-cd90.json)
+preserve the distinction. All 25 isolation controls have passing focused
+reports across bounded groups; four ordinary-outer representatives also pass
+with intact outer reporting. The first 25-second aggregate check was interrupted
+by its own supervisor and remains incomplete; its interrupted body is never
+counted as a pass. The remaining cases were checked independently in two bounded
+groups. [Pure proof and collection receipt](ci-recovery-checkpoint-pure.json)
+records those limits and the source-cancellation proof. No native qualification
+is claimed from them.
+
+New collections are 11,687 portable / 531 live / 52 archive, with no lost old
+nodeids or order changes versus measured `65e2aa3`. Four required controls are
+added: one matching positive and three explicit refusals. Diagnostics retain
+the original groups and append these
+eight newly relevant groups only where actually collected: 19 groups / 51
+cases on the current checkout. Their remote execution and full lanes remain
+pending. The failed preflight job at `65e2aa3` will not be rerun: the new
+test/tooling revision receives its own complete acceptance instead.
+
 The original [689](https://github.com/wa-pis/ariadnes-thread/actions/runs/51284593569)
 and [690](https://github.com/wa-pis/ariadnes-thread/actions/runs/51288837653)
 logs stop inside portable tests and retain no first traceback or JUnit.
@@ -118,10 +160,12 @@ The other full required run has 19 failures with two different actual alarm
 failures in place of the two retiming failures: E24 construct's 0.5 s cap
 expires before parent readback; orbit's 0.15 s alarm interrupts metadata fsync
 before mocked worker startup. There are 21 unique failed nodeids across the two
-required portable runs, and 25 across all six preserved complete records.
+required portable runs, and 25 across the six original-base complete records.
 The additional four are the already repaired initial interpreter-prefix
 assertions in `earth_coast_study` and `long_b_study` (both parameterizations).
-Different timing outcomes are preserved separately.
+Different timing outcomes are preserved separately. The later cd90 run adds
+25 distinct cases: the current totals are 46 across all completed required
+portable runs and 50 including the completed developer-Make portable attempts.
 
 Measured complete Ubuntu portable runs span 5,077–8,078.18 s (about 85–135 min)
 before the restored continuous positives. Portable infrastructure timeout is

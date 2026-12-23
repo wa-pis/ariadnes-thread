@@ -12,7 +12,7 @@
     "cause": "Official tudat-resources2.4 post-link curl56 connection reset while downloading1419MB; tar Unexpected EOF; genuine native import aborts missing /home/runner/.tudat/resource/quadrature/gaussianNodes.txt.",
     "cli_returncode": 0,
     "import_returncode": 0,
-    "retry": "Root attempted one targeted job rerun while workflow active; GitHub refused, no new attempt created. Retry deferred until workflow completes.",
+    "retry": "The only targeted rerun request was rejected while active. No quality rerun will be attempted at65: later fullcd90 exposes25 still-unfixed-at65 cases. A fresh code candidate will receive new complete acceptance.",
     "logs": "/private/tmp/ariadna-ci-recovery-20261223/full-65e2/quality/job.log",
     "receipt": "ci-recovery-current-quality.json"
   },
@@ -21,7 +21,7 @@
   "completed_portable_evidence": "ci-recovery-portable.json",
   "f78_readonly_compatibility": "ci-recovery-compatibility.json",
   "full_acceptance_complete": false,
-  "reported_at_utc": "2026-12-23T17:56:28.158708+00:00",
+  "reported_at_utc": "2026-12-23T18:27:31.340400+00:00",
   "earlier_incomplete_portable_attempts": [
     {
       "run_id": 51360687630,
@@ -63,5 +63,21 @@
     "elapsed_s": 791.561040676,
     "artifact_id": 17691112274,
     "source_sha": "65e2aa3d3ab38130bf724fe92693b9878e815a6c"
+  },
+  "new_candidate": {
+    "status": "Focused fixes for25 newly exposed checkpoint failures; fresh full GitHub validation pending",
+    "fixed_failure_receipt": "ci-recovery-current-portable-cd90.json",
+    "local_proof": "ci-recovery-checkpoint-pure.json",
+    "inventories": {
+      "portable": 11687,
+      "live": 531,
+      "archive": 52
+    },
+    "source_files_changed": false,
+    "candidate_file_sha256": {
+      "scripts/ci_runner.py": "6adeafa378f584c9bc95f78be53049761e87e12aa82704e442ae8ab27c66d740",
+      "tests/test_native_checkpoint_entry.py": "88c682e7d0c29314ce819e5dee8f4158caef91d3c35d53be2d35ea37ebe87143",
+      "tests/test_research_checkpoint_native.py": "0c4b77a39448e87c079db5945af5f0d8bd1368b1b1c9aa7d4244059170c4ff23"
+    }
   }
 }

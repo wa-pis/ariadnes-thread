@@ -1,7 +1,7 @@
 # Research snapshot at CI base `684f8f5`
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
-Independent CI recovery is in `ci/restore-validation-dev-684f8f5`: all eleven diagnostic groups pass at `65e2aa3`; full live at `65e2aa3` passes (484/47 skips), while full portable/Make acceptance remains pending after a failed Tudat resource download before Make. [Evidence](docs/ci-recovery.md). [Latest research status at `f78e1ef`](https://github.com/wa-pis/ariadnes-thread/blob/f78e1ef4ab3d77a6c9d65244a49dd88256b2321e/CURRENT_STATE.md): E45 design-only, implementation unstarted. This grants no native authority; the source-base snapshot below is preserved.
+Independent CI recovery is in `ci/restore-validation-dev-684f8f5`: new checkpoint isolation/refusal fixes pass focused checks; full Ubuntu acceptance is pending. Prior `65e2aa3` has eleven passing diagnostic groups and full live (484/47 skips), but twenty-five newly exposed cases require the new candidate. [Evidence](docs/ci-recovery.md). [Latest research status at `f78e1ef`](https://github.com/wa-pis/ariadnes-thread/blob/f78e1ef4ab3d77a6c9d65244a49dd88256b2321e/CURRENT_STATE.md): E45 design-only, implementation unstarted. This grants no native authority; the source-base snapshot below is preserved.
 ## Current: E44 checkpoint profiles independently confirmed
 
 [ADR0451](docs/adr/0451-retain-exact-hour-checkpoint-coast.md) records the sole E44.3 run at qualified, pushed and remote-verified `238e523`: `checkpoint-profiles-confirmed`, exactly 50 native arcs (25 T2 + 25 T3), with all 25 endpoints accepted per profile. Original burn-prefix, native/domain/carry/origin and scientific gates pass with unchanged commands, model, profile words and tolerances.

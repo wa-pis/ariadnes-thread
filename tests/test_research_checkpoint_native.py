@@ -603,7 +603,34 @@ def _origin_challenge(folder: Path, challenge: str, data: dict[str, Any]) -> dic
 def check_installed_control_sources(installed: dict[str, str]) -> None:
     """Preserve the native collector's original current-prefix byte assertions."""
     for name, pin in installed.items():
-        assert hashlib.sha256((Path(sys.prefix) / name).read_bytes()).hexdigest() == pin, name
+        if hashlib.sha256((Path(sys.prefix) / name).read_bytes()).hexdigest() != pin:
+            # Keep the exact original refusal independent of pytest rewriting.
+            raise AssertionError(name)
+
+
+@pytest.mark.parametrize('damage', ['matching', 'changed', 'missing'])
+def test_installed_control_source_guard_matches_exact_predicted_refusal(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, damage: str,
+) -> None:
+    """Only a manufactured prefix is selected; the real byte guard executes."""
+    path = tmp_path / 'artificial-header'
+    pins = {'artificial-header': hashlib.sha256(b'original artificial bytes').hexdigest()}
+    if damage != 'missing':
+        path.write_bytes(b'changed artificial bytes' if damage == 'changed' else b'original artificial bytes')
+    expected = control_source_refusal({'native_control_installed_sha256': pins}, tmp_path)
+    original_sys = sys
+    original_prefix = sys.prefix
+    monkeypatch.setattr(sys.modules[__name__], 'sys', SimpleNamespace(prefix=str(tmp_path)))
+    if expected is None:
+        assert damage == 'matching'
+        check_installed_control_sources(pins)
+    else:
+        assert damage != 'matching'
+        with pytest.raises(expected.error_type) as caught:
+            check_installed_control_sources(pins)
+        assert type(caught.value) is expected.error_type
+        assert str(caught.value) == expected.message
+    assert original_sys.prefix == original_prefix
 
 
 def collect_clock_controls(root: Path, data: dict[str, Any], *, bundle: dict[str, Any],
