@@ -50,8 +50,13 @@ cases: 484 passed / 47 unchanged skips / no failures or errors, in 662.27 s.
 JUnit, phase events and exact order agree; all 3,897 files/HEAD/status stay frozen
 and all 156 sources equal the baseline. Its job is success, with real native/CLI/
 import and history checks passing. [Full live receipt](ci-recovery-live-65f4.json).
-[Full portable/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436)
-are still running after the timer-boundary repair.
+Full portable also passes all 11,689 selected cases: 11,636 passed / 53 unchanged
+skips (52 archive + one SPK), no failures/errors, in 6,240.76 s (104.01 min).
+All selected/start/JUnit/order and all 35,015 unique phase events agree; all
+3,897 files/HEAD/status stay frozen and all 156 source bytes authenticate against
+both base and measured65f4 Git. [Portable receipt](ci-recovery-current-portable-65f4.json).
+[Exact Make and final gate](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436)
+remain pending; full acceptance is not yet established.
 Both diagnostic runners resolved 389 Conda packages rather than c73's 399;
 the unchanged `environment.yml` gives the same 12 recorded direct versions and
 builds, while transitives such as Matplotlib/PyArrow/Qt changed. The receipt
@@ -61,7 +66,8 @@ older environments are not byte-identical. Full live independently resolved
 399 packages (explicit SHA256 `b8493295b32201a5ac66c2703a2a108be3bb50fdfdaf4a91fd96ac002dd59452`),
 so even these same-SHA jobs have different transitive resolutions. Its actual
 build list/differences and the [diagnostic preflight](ci-recovery-diagnostic-live-65f4.json)
-are preserved. Portable/Make resolutions will be verified from their own artifacts.
+are preserved. Full portable independently has the same 399 builds and byte-identical
+explicit list as full live. Make's own resolution is still awaiting its artifact.
 [Current status](ci-recovery-current-validation.json) remains explicitly
 unqualified. It changes no nodeid, marker, production source, cap or clock.
 All 156 runtime sources remain unchanged. Later evidence-only commits are not
@@ -138,7 +144,7 @@ Completed `65e2aa3` portable selected all 11,683 cases: 11,603 passed,
 the 3,866-file snapshot are complete/unchanged. Its 27 failures have the already
 repaired isolation, exact-source-refusal, stale-timeout and first-traceback
 synchronization causes. [Exact receipt](ci-recovery-current-portable-65e2.json).
-The [aggregate completed-run receipt](ci-recovery-portable.json) now preserves seven
+The [aggregate completed-run receipt](ci-recovery-portable.json) now preserves eight
 complete required portable and eight complete Make-portable attempts: 48 distinct
 failed nodes in required runs, 72 including Make. Two earlier diagnostic first
 failures remain separately scoped. Every failed group has a focused repair; the original derived child exception remains unavailable.
