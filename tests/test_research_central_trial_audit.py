@@ -4,10 +4,12 @@ from __future__ import annotations
 from copy import deepcopy
 from fractions import Fraction
 import math
+from itertools import count
 import subprocess
 import sys
-import time
+from types import SimpleNamespace
 from typing import Any
+from unittest.mock import patch
 
 import pytest
 
@@ -15,6 +17,7 @@ from space_nav.research_central_trial import construct
 from space_nav.research_central_trial_audit import _physical, audit_proposal, audit_result
 from decimal import Decimal
 from space_nav.research_central_trial_native import collect
+from space_nav import research_central_trial_native as native
 from test_research_central_trial import bundle as generation_bundle, fit
 
 _SCALES = (1000., 1000., 1000., .01, .01, .01)
@@ -49,7 +52,9 @@ def _proposal(bundle: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
-def _result(bundle: dict[str, Any], proposal: dict[str, Any], gain: float = 1.) -> dict[str, Any]:
+def _result(
+    bundle: dict[str, Any], proposal: dict[str, Any], gain: float = 1., *, clock_start: float = 500.,
+) -> dict[str, Any]:
     inputs = bundle["inputs"]
     center = [Fraction(float.fromhex(word)) for word in inputs["model"]["x0_hex"]]
     baseline = inputs["nominal_baseline"]
@@ -78,9 +83,22 @@ def _result(bundle: dict[str, Any], proposal: dict[str, Any], gain: float = 1.) 
 
         return evaluate, lambda final_deadline: None
 
-    result = collect(bundle, proposal, factory=factory, deadline_s=time.monotonic() + 180)
+    # This factory manufactures data, so its elapsed-time evidence also uses
+    # explicit binary-exact ticks. Real-clock/watchdog coverage is separate.
+    ticks = count(clock_start, .125)
+    with patch.object(native, 'time', SimpleNamespace(monotonic=lambda: next(ticks))):
+        result = collect(bundle, proposal, factory=factory, deadline_s=clock_start + 180.)
     assert result["status"] == "completed", result
     return result
+
+
+def test_fractional_clock_collector_receipt_keeps_original_audit_refusal() -> None:
+    """Expose the unchanged collector/auditor mismatch separately from fixtures."""
+    bundle = _bundle()
+    proposal = _proposal(bundle)
+    result = _result(bundle, proposal, clock_start=500.000000014)
+    with pytest.raises(ValueError, match='native60/120/180 caps'):
+        audit_result(bundle, proposal, result)
 
 
 def _set(value: dict[str, Any], path: tuple[str | int, ...], replacement: Any) -> None:
