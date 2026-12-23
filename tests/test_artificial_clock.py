@@ -8,10 +8,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from artificial_clock import bounded_deadline
+from artificial_clock import ARTIFICIAL_COLD_BUDGET_S, bounded_deadline
 from space_nav import research_central_response_cli as response
 from space_nav import research_central_trial_cli as trial
 from space_nav import research_sensitivity_cli as cli
+from test_research_central_response_cli import _fixtures
 
 
 @pytest.mark.parametrize('limit', [60., 120., 150., 180., 420.])
@@ -92,3 +93,41 @@ def test_unrounded_artificial_request_reproduces_original_refusal(
     path.write_bytes(cli._bytes(value))
     monkeypatch.setattr(cli, 'time', SimpleNamespace(monotonic=lambda: start + 1.))
     assert response._request(path, verify_sources=False)['deadline_s'] == value['deadline_s']
+
+
+@pytest.mark.parametrize('budget', [150., ARTIFICIAL_COLD_BUDGET_S])
+def test_actual_phase_receipt_keeps_exact_cap_with_artificial_caller_budget(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, budget: float,
+) -> None:
+    """An original overflowing phase stays refused; an earlier caller stays valid."""
+    path, _ = _fixtures(tmp_path, 'zero')
+    request = cli._read(path)
+    start = 500.000000014
+    request.update(start_s=start, deadline_s=bounded_deadline(start, budget))
+    path.write_bytes(cli._bytes(request))
+    output = Path(request['output'])
+    source_pins = dict(request['source_sha256'])
+    clock = SimpleNamespace(monotonic=lambda: start)
+    monkeypatch.setattr(response, 'time', clock)
+    monkeypatch.setattr(cli, 'time', clock)
+    produced = response.run_phase('produce', path, output)
+    assert produced['passed'] is True and produced['first_error'] is None
+    assert produced['deadline_s'] == min(start + 60., request['deadline_s'])
+    assert produced['source_sha256'] == source_pins
+    clock.monotonic = lambda: start + 1.
+    audited = response.run_phase('audit', path, output)
+    if budget == 150.:
+        assert produced['deadline_s'] - produced['start_s'] == 60.00000000000006
+        assert Fraction(produced['deadline_s']) - Fraction(produced['start_s']) > 60
+        assert audited['passed'] is False
+        assert audited['first_error'] == 'ValueError: E23 successful producer evidence required'
+        assert not (output / 'audit.json').exists()
+    else:
+        assert produced['deadline_s'] == request['deadline_s']
+        assert produced['deadline_s'] - produced['start_s'] <= ARTIFICIAL_COLD_BUDGET_S < 60
+        assert Fraction(produced['deadline_s']) - Fraction(produced['start_s']) <= Fraction(ARTIFICIAL_COLD_BUDGET_S)
+        assert audited['passed'] is True and audited['first_error'] is None
+        assert (output / 'audit.json').exists()
+    assert cli._read(output / 'produce-completion.json') == produced
+    assert cli._read(output / 'audit-completion.json') == audited
+    assert response.archive._sources() == source_pins

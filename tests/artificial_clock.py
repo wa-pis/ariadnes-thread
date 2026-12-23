@@ -5,6 +5,12 @@ from fractions import Fraction
 import math
 
 
+# These synthetic cold fixtures already have a 30-second subprocess timeout.
+# An earlier caller deadline also wins every unmodified 60-second phase cap,
+# avoiding binary64 addition at the cap while retaining the real clock/timers.
+ARTIFICIAL_COLD_BUDGET_S = 59.5
+
+
 def bounded_deadline(start: float, limit_s: float) -> float:
     """Round an artificial deadline inward under both exact and float subtraction."""
     if not math.isfinite(start) or not math.isfinite(limit_s) or start < 0 or limit_s <= 0:

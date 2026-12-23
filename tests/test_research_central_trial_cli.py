@@ -11,7 +11,7 @@ import time
 from typing import Any
 
 import pytest
-from artificial_clock import bounded_deadline
+from artificial_clock import ARTIFICIAL_COLD_BUDGET_S, bounded_deadline
 from space_nav import research_central_response_cli as response
 from space_nav import research_central_trial_cli as trial
 from space_nav import research_sensitivity_archive as archive
@@ -50,7 +50,11 @@ def _episode_fixture(tmp_path: Path, generation_method: str | None = None) -> tu
     old_request = _read(old_request_path)
     saved = Path(old_request['output'])
     completed = response.run_episode(old_request_path, saved)
-    assert completed['passed'], completed
+    producer = saved / 'produce-completion.json'
+    producer_clock = ({key: _read(producer)[key]
+                       for key in ('start_s', 'finished_s', 'deadline_s', 'episode_deadline_s')}
+                      if producer.exists() else {'producer_receipt': 'absent'})
+    assert completed['passed'], (completed['first_error'], producer_clock)
     members = {f'episode/{p.name}': p.read_bytes() for p in saved.iterdir()}
     members['request.json'] = old_request_path.read_bytes()
     returned = {'schema': 'ariadna-e233-caller-v1', 'returned_s': time.monotonic(), 'request_sha256': cli._digest(old_request_path), 'passed': True, 'exit_code': 0,
@@ -70,7 +74,7 @@ def _episode_fixture(tmp_path: Path, generation_method: str | None = None) -> tu
                'capsules': dict(old_request['capsules'], central={'path': str(central), 'sha256': pin}),
                'native_factory': {'path': str(factory), 'sha256': cli._digest(factory)},
                'source_sha256': archive._sources(), 'output': str(tmp_path/'trial'),
-               'start_s': start, 'deadline_s': bounded_deadline(start, 420.)}
+               'start_s': start, 'deadline_s': bounded_deadline(start, ARTIFICIAL_COLD_BUDGET_S)}
     if generation_method is not None:
         request['generation_method'] = generation_method
     path = tmp_path/'trial-request.json'
