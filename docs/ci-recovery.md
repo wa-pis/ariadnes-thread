@@ -38,7 +38,9 @@ file or partial download is deleted or adopted as qualification evidence.
 
 ## Direct evidence and completion status
 
-The current measured candidate is `65f476e858035df1aef0f2e1c2d58736a951082d`:
+Linux CI is restored on `65f476e858035df1aef0f2e1c2d58736a951082d`:
+[Full acceptance manifest](ci-recovery-current-full-65f4.json) ties the same-SHA
+workflow, artifacts, frozen checkout and per-runner environments together.
 [24-group / 58-case diagnostics](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435210422)
 passed all 24 diagnostic groups / 58 actual cases with zero skips,
 failures or errors. [Diagnostic receipt](ci-recovery-candidate-diagnostic-65f4.json).
@@ -55,8 +57,17 @@ skips (52 archive + one SPK), no failures/errors, in 6,240.76 s (104.01 min).
 All selected/start/JUnit/order and all 35,015 unique phase events agree; all
 3,897 files/HEAD/status stay frozen and all 156 source bytes authenticate against
 both base and measured65f4 Git. [Portable receipt](ci-recovery-current-portable-65f4.json).
-[Exact Make and final gate](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436)
-remain pending; full acceptance is not yet established.
+[The complete full run](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436)
+is successful on that same SHA. Exact `make ENV=space-nav-ci-quality check`
+returns zero in 7,157.85 s (119.30 min): genuine Ruff, portable 11,636 passed /
+53 skipped (6,326.69 s), then genuine live 484 passed / 47 skipped (824.52 s).
+CLI, isolated editable import and real standard Tudat/SpiceyPy kernels pass.
+All 3,897 files/HEAD/clean status remain frozen; every path and all 156 source
+bytes authenticate against the immutable measured Git tree. Its ZIP digest,
+CRC and all extracted bytes pass. [Exact Make receipt](ci-recovery-quality-65f4.json).
+All four mandatory jobs explicitly succeed; the exact required
+`Python quality and scientific tests` gate succeeds as job159014407285.
+[Direct gate/API receipt](ci-recovery-gate-65f4.json).
 Both diagnostic runners resolved 389 Conda packages rather than c73's 399;
 the unchanged `environment.yml` gives the same 12 recorded direct versions and
 builds, while transitives such as Matplotlib/PyArrow/Qt changed. The receipt
@@ -67,9 +78,13 @@ older environments are not byte-identical. Full live independently resolved
 so even these same-SHA jobs have different transitive resolutions. Its actual
 build list/differences and the [diagnostic preflight](ci-recovery-diagnostic-live-65f4.json)
 are preserved. Full portable independently has the same 399 builds and byte-identical
-explicit list as full live. Make's own resolution is still awaiting its artifact.
-[Current status](ci-recovery-current-validation.json) remains explicitly
-unqualified. It changes no nodeid, marker, production source, cap or clock.
+explicit list as full live. Exact Make's own measured quality environment is
+389 packages with the byte-identical diagnostic explicit list (`9e3edac...`);
+both actual resolutions pass complete required tests. The recorded direct
+versions/builds are unchanged; full package lists and differences remain separate.
+[Current status](ci-recovery-current-validation.json) records complete verified
+Linux acceptance. This timer repair changes no nodeid, marker, production
+source, cap or clock.
 All 156 runtime sources remain unchanged. Later evidence-only commits are not
 a new scientific qualification. [Exact-SHA OpenSpec/diff validation](ci-recovery-static-65f4.json)
 passes with all 3,897 files/HEAD/status/index frozen in a new full independent
@@ -82,7 +97,8 @@ is applied; this projection is not an executed integrated qualification.
 [Independent final candidate audit](ci-recovery-independent-audit-65f4.json)
 confirms every original node and all 150 supplied failure positions remain in
 their required lanes, with original positive ABI guards and protected inputs
-preserved. Full portable/exact Make/final gate remain pending.
+preserved. The subsequent complete lane/macro/gate receipts above close Linux
+acceptance independently of that earlier static audit.
 
 The preceding `c73ef7a425c5f14e03d75b72dd5ca759aac3ca80` measurements remain separate:
 [full portable/live/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51418447545)
@@ -145,7 +161,7 @@ the 3,866-file snapshot are complete/unchanged. Its 27 failures have the already
 repaired isolation, exact-source-refusal, stale-timeout and first-traceback
 synchronization causes. [Exact receipt](ci-recovery-current-portable-65e2.json).
 The [aggregate completed-run receipt](ci-recovery-portable.json) now preserves eight
-complete required portable and eight complete Make-portable attempts: 48 distinct
+complete required portable and nine complete Make-portable attempts: 48 distinct
 failed nodes in required runs, 72 including Make. Two earlier diagnostic first
 failures remain separately scoped. Every failed group has a focused repair; the original derived child exception remains unavailable.
 
@@ -187,11 +203,11 @@ does not recover the missing original child exception.
 New collections contain 11,689 portable / 531 live / 52 archive. Existing nodes
 retain their lanes and order. The current diagnostic recipe has 24 groups / 58
 cases, including the actual derived cold positive, boundary negatives and the
-two repaired infrastructure tests. Full remote acceptance is still required.
+two repaired infrastructure tests. Focused diagnostics alone cannot establish full acceptance.
 
 An earlier completed diagnostic/live measurement is
 `65e2aa3d3ab38130bf724fe92693b9878e815a6c`; the new checkpoint test-boundary
-fixes below require fresh complete acceptance. The same-SHA
+fixes below required fresh complete acceptance, recorded separately above. The same-SHA
 [diagnostic run](https://github.com/wa-pis/ariadnes-thread/actions/runs/51395946236)
 passed all eleven target groups (22 executed cases, no skips or failures),
 including the actual cold continuous positive (158.979 s), all five E23 cases,
@@ -223,8 +239,8 @@ resource download reset (curl 56), extraction reported unexpected EOF, and
 correctly failed closed with return code -6. No Make or scientific tests ran
 in that job. Its [failed setup receipt](ci-recovery-current-quality.json) and
 artifact remain preserved. GitHub rejected one targeted job rerun while the
-workflow was active; no new attempt was created. Full portable, exact Make
-and the final gate remain required. [Current acceptance status](ci-recovery-current-validation.json).
+workflow was active; no new attempt was created. That attempt did not establish
+full acceptance. [Current acceptance status](ci-recovery-current-validation.json).
 
 The full live job in that same `65e2aa3` run now passes: all 531 selected cases
 finish in 791.56 s, with 484 passes / 47 unchanged skips / zero failures or
@@ -234,8 +250,8 @@ match `684f8f5`. Installed CLI, isolated import, actual standard Tudat kernels,
 SpiceyPy and all historical objects pass. The 47 skip reasons, guards and
 checkpoint-native body are unchanged from the current upstream base.
 [Final measured live receipt](ci-recovery-final-live.json) preserves the exact
-selected nodes, skip reasons, artifact digest and verification. Required
-portable, exact Make and final-gate acceptance remain pending.
+selected nodes, skip reasons, artifact digest and verification. That live-only
+result did not establish full acceptance.
 
 The earlier [current-base full portable run at cd90abf](https://github.com/wa-pis/ariadnes-thread/actions/runs/51381769636)
 completed all 11,676 selected/JUnit cases in 5,389.74 s: 11,581 passed,
@@ -274,9 +290,9 @@ nodeids or order changes versus measured `65e2aa3`. Four required controls are
 added: one matching positive and three explicit refusals. Diagnostics retain
 the original groups and append these
 eight newly relevant groups only where actually collected: 19 groups / 51
-cases on the current checkout. Their remote execution and full lanes remain
-pending. The failed preflight job at `65e2aa3` will not be rerun: the new
-test/tooling revision receives its own complete acceptance instead.
+cases at the e6 checkpoint revision. Those groups subsequently passed; its
+failed full attempts are preserved above. The failed preflight job at `65e2aa3`
+was not rerun: subsequent test/tooling revisions received their own full runs.
 
 The original [689](https://github.com/wa-pis/ariadnes-thread/actions/runs/51284593569)
 and [690](https://github.com/wa-pis/ariadnes-thread/actions/runs/51288837653)
@@ -292,17 +308,17 @@ All seven independent diagnostic groups completed; before/after checkout
 snapshots are identical. Its diagnostic mode is deliberately incomplete/red.
 The earlier baseline and initial workflow syntax rejection at `b47cabd` remain
 preserved; `e8b13c5` moves runner path initialization into a step.
-Repaired full Ubuntu qualification is pending; focused local passes do not
-establish it.
+Those focused local passes did not establish full Ubuntu qualification;
+subsequent full measurements are recorded separately above.
 
 The [complete old-base portable run at `e2ebe1d`](https://github.com/wa-pis/ariadnes-thread/actions/runs/51367709574)
 finished all 11,383 selected/JUnit cases in 5,077.15 s: 11,314 passed,
 19 failed and 50 skipped (49 archive plus the unchanged static-SPK-reader
 platform skip). All phases/order were complete and all 3,812 checkout files,
 status and HEAD stayed identical. The [durable portable receipt](ci-recovery-portable.json)
-also preserves six complete failed developer-Make portable runs and the
-other full required portable run at `1d63724`. Make stopped
-at their portable failure, so those jobs did not execute live. Its first
+also preserves all complete failed developer-Make portable attempts and the
+other full required portable run at `1d63724`. Failed Make jobs stopped at
+nonzero portable, while the passing macros above separately executed live. Its first
 unresolved failure is the archived loader's pinned old test-file hash; the
 other failures are six mocked interpreter cases, seven synthetic continuous
 lock paths, one old absolute qualification-data path and two stale synthetic
@@ -339,8 +355,8 @@ all 3,862 files/status/HEAD stay frozen and all 156 source hashes match `684f8f5
 CLI, native smoke, import isolation and historical object checks pass.
 The original 46 live skips are unchanged; the additional upstream checkpoint
 ABI skip and its complete native body/marker remain unchanged.
-[Current live receipt](ci-recovery-current-live.json) is separate from pending
-complete portable, exact Make and final-gate acceptance on a repaired SHA.
+[Earlier current-base live receipt](ci-recovery-current-live.json) is separate
+from the subsequent complete qualification receipts above.
 
 | Baseline group | Direct first result |
 | --- | --- |
@@ -358,7 +374,7 @@ installed CLI and real native smoke checks pass before these diagnostics.
 The [durable baseline receipt](ci-recovery-baseline.json) records exact commands,
 first tracebacks, package builds, inventory hashes and unchanged snapshots.
 The [live failures, success and unchanged existing skip inventory](ci-recovery-live.json)
-preserve the complete Linux live evidence separately from pending portable/Make acceptance.
+preserve that complete Linux live evidence separately from subsequent portable/Make acceptance.
 
 ## Repairs and test mapping
 
@@ -473,7 +489,8 @@ recorded, never substituted for completion of either mandatory full lane.
 - Portable fixtures/real locks/common-entry: 22 focused passes in 26.91 s;
   legacy source refusal passes separately. A larger synthetic continuation
   check was intentionally interrupted after one pass in 210.82 s to preserve
-  research-host priority. Its uncompleted cases await the separate CI runner.
+  research-host priority. Its uncompleted local cases were not counted as passes;
+  subsequent complete GitHub coverage is recorded separately above.
 - E37–E43 focused checks: 42 passes, five new historical-positive skips,
   four live deselections in 56.99 s before the final E37–E39 cold additions;
   the final eight cold checks pass in 0.50 s.
@@ -481,8 +498,8 @@ recorded, never substituted for completion of either mandatory full lane.
   fixture consumers had 222 passes with only two new expected-error-prefix
   assertions failing; both were corrected and the 29 clock checks then pass.
 - Ruff, strict `openspec validate refine-physical-trajectory --strict` and
-  `git diff --check` pass. Complete portable/live and exact `make check` remain
-  pending on Ubuntu; no local full suite is claimed.
+  `git diff --check` pass. These focused local checks are not a full suite;
+  complete Ubuntu receipts are separate above. No local full suite is claimed.
 
 The older `e8b13c5` baseline stalled with unbounded console lines. Its original
 redactor handles the actual 2 MB nodeid in 0.0081 s, so the later quadratic

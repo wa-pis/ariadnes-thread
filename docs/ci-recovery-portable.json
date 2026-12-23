@@ -1582,6 +1582,168 @@
         "archive_file_count": 26
       },
       "scope": "Distinct completed exact-Make positive on c73 only; does not qualify current65f4 or claim pending c73 required portable/gate."
+    },
+    {
+      "run_id": 51435138436,
+      "quality_job_id": 158937874092,
+      "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436",
+      "source_sha": "65f476e858035df1aef0f2e1c2d58736a951082d",
+      "job_conclusion": "success",
+      "job_completed_at": "2026-12-23T22:52:25Z",
+      "developer_check": {
+        "checkout_unchanged": true,
+        "environment": "space-nav-ci-quality",
+        "head": "65f476e858035df1aef0f2e1c2d58736a951082d",
+        "returncode": 0,
+        "success": true
+      },
+      "make": {
+        "command": [
+          "make",
+          "ENV=space-nav-ci-quality",
+          "check"
+        ],
+        "elapsed_s": 7157.8530861869995,
+        "returncode": 0
+      },
+      "actual_make_subcommands": [
+        "conda run --no-capture-output -n space-nav-ci-quality ruff check src tests",
+        "conda run --no-capture-output -n space-nav-ci-quality python -m pytest -q -ra --offline",
+        "conda run --no-capture-output -n space-nav-ci-quality python -m pytest -q -ra -m live"
+      ],
+      "portable_summary": "11636 passed, 53 skipped, 531 deselected in 6326.69s (1:45:26)",
+      "portable_elapsed_s": 6326.69,
+      "live_executed": true,
+      "live_summary": "484 passed, 47 skipped, 11689 deselected, 3 warnings in 824.52s (0:13:44)",
+      "live_elapsed_s": 824.52,
+      "ruff": {
+        "command": [
+          "conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav-ci-quality",
+          "ruff",
+          "check",
+          "src",
+          "tests"
+        ],
+        "returncode": 0,
+        "stdout_confirmation": true
+      },
+      "cli": {
+        "command": [
+          "space-nav",
+          "--help"
+        ],
+        "elapsed_s": 0.07691405799999984,
+        "returncode": 0
+      },
+      "native_smoke": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+          "-IB",
+          "-c",
+          "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+        ],
+        "elapsed_s": 0.2457766480000032,
+        "returncode": 0
+      },
+      "installed_package": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+          "-IB",
+          "-c",
+          "from pathlib import Path; import space_nav; p=Path(space_nav.__file__).resolve(); print(p); assert p.is_relative_to(Path('src').resolve()), 'editable import is outside measured clone'"
+        ],
+        "elapsed_s": 0.05330096499997694,
+        "returncode": 0
+      },
+      "installed_package_stdout": "/home/runner/work/ariadnes-thread/ariadnes-thread/src/space_nav/__init__.py",
+      "environment": {
+        "architecture": "x86_64",
+        "executable": "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+        "head": "65f476e858035df1aef0f2e1c2d58736a951082d",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "prefix": "/home/runner/miniconda3/envs/space-nav-ci-quality",
+        "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+      },
+      "conda_explicit": {
+        "result": {
+          "command": [
+            "conda",
+            "list",
+            "--explicit"
+          ],
+          "elapsed_s": 1.4821704930000124,
+          "returncode": 0
+        },
+        "sha256": "9e3edac094c7279e5d7869945ba2c4d3d53ce4cbde1c938a672c30c2c88a0122",
+        "artifact_path": "conda-explicit.stdout",
+        "package_url_count": 389,
+        "unique_package_url_count": 389,
+        "critical_actual_builds": {
+          "python": {
+            "version": "3.12.14",
+            "build": "h5f976f7_3_cpython",
+            "url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.12.14-h5f976f7_3_cpython.conda"
+          },
+          "numpy": {
+            "version": "1.26.4",
+            "build": "py312heda63a1_0",
+            "url": "https://conda.anaconda.org/conda-forge/linux-64/numpy-1.26.4-py312heda63a1_0.conda"
+          },
+          "spiceypy": {
+            "version": "8.2.0",
+            "build": "py312h0ec8046_1",
+            "url": "https://conda.anaconda.org/conda-forge/linux-64/spiceypy-8.2.0-py312h0ec8046_1.conda"
+          },
+          "tudat-resources": {
+            "version": "2.4",
+            "build": "h68c723b_5",
+            "url": "https://conda.anaconda.org/tudat-team/linux-64/tudat-resources-2.4-h68c723b_5.conda"
+          },
+          "tudatpy": {
+            "version": "1.0.0",
+            "build": "py312h3558349_3",
+            "url": "https://conda.anaconda.org/tudat-team/linux-64/tudatpy-1.0.0-py312h3558349_3.conda"
+          }
+        },
+        "scope": "Quality job own actual resolution; not copied from LIVE399 or DIAG389."
+      },
+      "required_history": {
+        "revision_count": 4,
+        "object_count": 21,
+        "artifact_path": "history.json"
+      },
+      "freeze": {
+        "file_count_before": 3897,
+        "file_count_after": 3897,
+        "head_equal": true,
+        "status_before": "",
+        "status_after": "",
+        "snapshots_equal": true,
+        "file_hash_maps_equal": true,
+        "before_snapshot_sha256": "d4125791e15009a9c1528108681251f6239afddb11e70180c4adf40c2e334bd8",
+        "after_snapshot_sha256": "d4125791e15009a9c1528108681251f6239afddb11e70180c4adf40c2e334bd8",
+        "all_snapshot_paths_equal_measured_git_tree": true,
+        "measured_git_file_count": 3897,
+        "protected_source_count": 156,
+        "protected_source_matches_measured_git_sha": true
+      },
+      "failures": [],
+      "raw_artifact_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-65f476e-quality",
+      "artifact": {
+        "id": 17715143299,
+        "name": "validation-make-check-51435138436-1",
+        "size_in_bytes": 353404,
+        "github_digest": "sha256:1b3ccca7781e02fbc355cd4797a7e94286a0ef01f8aabbfa80f0844bc50c230b",
+        "downloaded_archive_sha256": "1b3ccca7781e02fbc355cd4797a7e94286a0ef01f8aabbfa80f0844bc50c230b",
+        "archive_crc_test_pass": true,
+        "archive_members_equal_downloaded_files": true,
+        "archive_file_count": 26
+      },
+      "scope": "Current measured65f4 exact-Make positive; full required portable/LIVE/diagnostic/gate receipts are separate evidence on the same SHA."
     }
   ],
   "completed_required_portable": [
@@ -6439,7 +6601,7 @@
     ],
     "all_complete_portable_plus88_diagnostic": 74,
     "limit": "The legacy unique_required_portable_failures field refers only to the two original-base required runs. Diagnostic selected first failures remain separate from full-suite attempts.",
-    "complete_make_records": 8,
+    "complete_make_records": 9,
     "complete_required_records": 8,
     "latest_complete_required_run": 51435138436,
     "latest_complete_required_source": "65f476e858035df1aef0f2e1c2d58736a951082d",
@@ -6449,11 +6611,11 @@
     "new_e6_make_failed_nodeids": [
       "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read"
     ],
-    "latest_complete_make_run": 51418447545,
-    "latest_complete_make_source": "c73ef7a425c5f14e03d75b72dd5ca759aac3ca80",
+    "latest_complete_make_run": 51435138436,
+    "latest_complete_make_source": "65f476e858035df1aef0f2e1c2d58736a951082d",
     "new_e6_make_failure_limit": "Exact caught TimeoutError traceback and actual interruption site were not retained; do not infer missing completion cause from elapsed time alone. Current c73 full acceptance remains pending.",
     "latest_complete_make_success": true,
-    "current_65f4_full_qualification": "Pending: distinct c73 Make success does not qualify 65f4 required PORTABLE, exact Make or aggregate gate.",
+    "current_65f4_full_qualification": "Complete: same-SHA required PORTABLE/LIVE, exact Make and mandatory gate all succeeded and were independently verified.",
     "latest_complete_required_success": true
   },
   "latest_positive_make_evidence": {
@@ -6486,9 +6648,50 @@
     "required_portable_verified": true,
     "required_live_independently_verified": true,
     "all24_diagnostic_groups58cases_verified": true,
-    "exact_make_verified": false,
-    "mandatory_gate_verified": false,
-    "full_workflow_qualified": false
+    "exact_make_verified": true,
+    "mandatory_gate_verified": true,
+    "full_workflow_qualified": true
   },
-  "current_65f4_required_portable_receipt": "/private/tmp/ariadna-ci-recovery-20261223/ci-recovery-current-portable-65f4.candidate.json"
+  "current_65f4_required_portable_receipt": "/private/tmp/ariadna-ci-recovery-20261223/ci-recovery-current-portable-65f4.candidate.json",
+  "current_fully_green_workflow": {
+    "run_id": 51435138436,
+    "source_sha": "65f476e858035df1aef0f2e1c2d58736a951082d",
+    "all_four_jobs_success": true,
+    "portable": {
+      "selected": 11689,
+      "passed": 11636,
+      "skipped": 53,
+      "failed": 0,
+      "errors": 0,
+      "elapsed_s": 6240.76452074,
+      "junit_cases": 11689,
+      "actual_start_order_exact": true,
+      "unique_phase_reports": 35015,
+      "all_phases_match_complete_summary": true,
+      "archive_skips": 52,
+      "nonarchive_skips": [
+        {
+          "nodeid": "tests/test_trajectory_spk.py::test_spk_record_selector_matches_inspected_binary",
+          "reason": "No static SPK reader observation for this platform"
+        }
+      ],
+      "all_skip_nodeids_and_reasons_unchanged_vs_c73_and_e6": true
+    },
+    "live": {
+      "selected": 531,
+      "passed": 484,
+      "skipped": 47,
+      "failed": 0,
+      "errors": 0,
+      "elapsed_s": 662.2661473559999,
+      "junit_cases": 531,
+      "actual_order_exact": true,
+      "all47_skip_nodeids_reasons_and_guard_bodies_unchanged": true
+    },
+    "exact_make_succeeded": true,
+    "mandatory_gate_succeeded": true,
+    "final_receipt": "/private/tmp/ariadna-ci-recovery-20261223/ci-recovery-current-full-65f4.candidate.json",
+    "final_receipt_sha256": "bbb322ca1b676bfd762df951745a3dbbb53e49c04ba5357395e5de7a53db6193"
+  },
+  "scope_note": "Frozen milestone receipts preserve the status at their reported time; current_fully_green_workflow and the final current receipt establish completed same-SHA qualification."
 }
