@@ -19,7 +19,7 @@
   "diagnostic_expected_groups": 24,
   "diagnostic_expected_cases": 58,
   "full_acceptance_complete": false,
-  "reported_at_utc": "2026-12-23T20:54:55.713149+00:00",
+  "reported_at_utc": "2026-12-23T21:03:18.478049+00:00",
   "prior_c73_status": "ci-recovery-c73e-status.json",
   "prior_e6_quality": "ci-recovery-quality-e6c2.json",
   "fixture_proof": "ci-recovery-claimed-source-timer.json",
@@ -31,5 +31,16 @@
   },
   "scope": "Full c73 measurements remain separate; this new test/diagnostic revision requires fresh full acceptance. All156 protected sources and scientific inputs unchanged.",
   "exact_sha_static_acceptance": "ci-recovery-static-65f4.json",
-  "read_only_latest_dev_compatibility": "ci-recovery-compatibility-65f4.json"
+  "read_only_latest_dev_compatibility": "ci-recovery-compatibility-65f4.json",
+  "diagnostic_status": "all_24_groups_58_cases_passed_diagnostic_intentionally_red",
+  "current_diagnostic": "ci-recovery-candidate-diagnostic-65f4.json",
+  "diagnostic_receipt_sha256": "da56789879d2f33a3e3f8113592556886cd7a00035378de0c5dd58aa93bb8aec",
+  "diagnostic_environment_resolution": {
+    "conda_packages": 389,
+    "prior_c73_packages": 399,
+    "all12_recorded_direct_versions_and_builds_unchanged": true,
+    "transitive_versions_and_builds_changed": true,
+    "actual_explicit_sha256_on_both_diagnostic_runners": "9e3edac094c7279e5d7869945ba2c4d3d53ce4cbde1c938a672c30c2c88a0122",
+    "full_runner_environments": "awaiting_own_completed_artifacts"
+  }
 }

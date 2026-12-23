@@ -14,7 +14,7 @@ grants any native-phase authority. Scientific status in `CURRENT_STATE.md` remai
 
 Latest checked `origin/dev` is `f78e1ef4ab3d77a6c9d65244a49dd88256b2321e`:
 only research documentation/evidence and E45 design/OpenSpec planning changed.
-Source, tests, environment, workflow and developer instructions are identical
+Source, tests, `environment.yml`, workflow and developer instructions are identical
 to `684f8f5`. `CURRENT_STATE.md` labels its measured-base research snapshot and
 links the [current E45 design-only status](https://github.com/wa-pis/ariadnes-thread/blob/f78e1ef4ab3d77a6c9d65244a49dd88256b2321e/CURRENT_STATE.md).
 The new scientific design is not implemented or qualified by this CI package.
@@ -39,9 +39,21 @@ file or partial download is deleted or adopted as qualification evidence.
 ## Direct evidence and completion status
 
 The current measured candidate is `65f476e858035df1aef0f2e1c2d58736a951082d`:
-[full portable/live/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436)
-and [24-group / 58-case diagnostics](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435210422)
-are running after the timer-boundary repair.
+[24-group / 58-case diagnostics](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435210422)
+passed all 24 diagnostic groups / 58 actual cases with zero skips,
+failures or errors. [Diagnostic receipt](ci-recovery-candidate-diagnostic-65f4.json).
+The new E23 timer target passes; the actual cold continuous positive takes
+145.18 s. All 3,897 files/HEAD/status stay frozen, all 156 sources equal the
+base and all inventories equal the independent diagnostic runner. Diagnostic
+mode remains deliberately red/incomplete. [Full portable/live/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436)
+are still running after the timer-boundary repair.
+Both diagnostic runners resolved 389 Conda packages rather than c73's 399;
+the unchanged `environment.yml` gives the same 12 recorded direct versions and
+builds, while transitives such as Matplotlib/PyArrow/Qt changed. The receipt
+retains the complete actual build differences. Their explicit lists match each
+other (SHA256 `9e3edac094c7279e5d7869945ba2c4d3d53ce4cbde1c938a672c30c2c88a0122`);
+older environments are not byte-identical. Full-runner resolutions are verified
+from their own artifacts when complete.
 [Current status](ci-recovery-current-validation.json) remains explicitly
 unqualified. It changes no nodeid, marker, production source, cap or clock.
 All 156 runtime sources remain unchanged. Later evidence-only commits are not
