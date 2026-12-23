@@ -25,6 +25,9 @@ HISTORY = {
     "15c743fe9530d9d737d5263fbca9b7ff67612946": ("0446-native-epoch-design.json", "source_sha256"),
     "c51cfc76d941f368ad1af9dab47bf68b609c5bdc": ("0450-exact-hour-coast-design.json", "base_source_sha256"),
 }
+HISTORICAL_INPUTS = {
+    "1cf7073780c08d917bc3d5672885e562c3d35e9a": ("tests/test_long_b_study.py",),
+}
 DIAGNOSTICS = [
     "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run",
     "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free",
@@ -139,13 +142,16 @@ def snapshot() -> dict[str, Any]:
 
 def history(output: Path) -> None:
     """Check every historical source object before tests can obscure the cause."""
+    sources = {revision: sorted(json.loads((Path("docs/adr/experiments") / design_name).read_text())[pin_field])
+               for revision, (design_name, pin_field) in HISTORY.items()}
+    for revision, paths in HISTORICAL_INPUTS.items():
+        sources[revision] = sorted(set(sources.get(revision, [])) | set(paths))
     checked: dict[str, list[str]] = {}
-    for revision, (design_name, pin_field) in HISTORY.items():
+    for revision, paths in sources.items():
         required = revision + "^{commit}"
         try:
             git("cat-file", "-e", required)
-            design = json.loads((Path("docs/adr/experiments") / design_name).read_text())
-            checked[revision] = sorted(design[pin_field])
+            checked[revision] = paths
             for name in checked[revision]:
                 required = f"{revision}:{name}"
                 git("cat-file", "-e", required)

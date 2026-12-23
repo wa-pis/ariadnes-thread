@@ -60,3 +60,25 @@ campaign.Path = lambda value: lock_root if str(value) == '/private/tmp' else ori
 raise SystemExit(entry.main(['orbit-campaign', request, output]))
 """
     return [sys.executable, '-IB', '-c', launcher, str(lock_root), str(request), str(output)]
+
+
+def continuous_command(lock_root: Path, request: Path, output: Path) -> list[str]:
+    """Keep the real cold supervisor and worker; relocate its synthetic lock only."""
+    import sys
+    lock_root.mkdir(exist_ok=True)
+    launcher = """
+import json
+from pathlib import Path
+import sys
+from space_nav import research_continuous_cli as entry
+from space_nav import research_orbit_campaign as campaign
+lock_root = Path(sys.argv[1])
+request, output = sys.argv[2:]
+wrapper = json.loads(Path(request).read_bytes())
+admission = json.loads(Path(wrapper['admission_request']['path']).read_bytes())
+assert admission['data_profile'] == 'synthetic-qualification'
+original_path = Path
+campaign.Path = lambda value: lock_root if str(value) == '/private/tmp' else original_path(value)
+raise SystemExit(entry.main([request, output]))
+"""
+    return [sys.executable, '-IB', '-c', launcher, str(lock_root), str(request), str(output)]

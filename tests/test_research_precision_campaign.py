@@ -559,6 +559,10 @@ def test_actual_published_ssb_unit_domain_joins_without_current_qualification(mo
     qpath = exp/'0406-fixed-origin-qualification.json'
     assert sha256(qpath.read_bytes()).hexdigest() == '7e05fce2be93f135e6e6bf97906d5538dbce071a4b03d6f8b9308dbefb1e6152'
     qualification = json.loads(qpath.read_bytes())
+    prior = qualification['prior_qualification']
+    portable_prior = exp / '0404-precision-qualification.json'
+    assert sha256(portable_prior.read_bytes()).hexdigest() == prior['sha256']
+    qualification['prior_qualification'] = {**prior, 'path': str(portable_prior)}
     values = campaign._saved_ssb(request, selected, archived, pins)
     data = {'request': request, 'selected': selected, 'saved_p0': archived, 'ssb_profiles': values}
     independent._translated_anchors(data, qualification)

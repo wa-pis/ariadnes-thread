@@ -20,6 +20,7 @@ from space_nav import research_sensitivity_cli as cli
 
 from _e29_archives import closed_evidence, request_for
 from test_research_native_closure_cli import _FACTORY
+from artificial_clock import bounded_deadline
 
 
 def _read(path: Path) -> dict[str, Any]:
@@ -259,10 +260,13 @@ def test_known_tail_failure_is_recovered_as_data_without_promoting_process(
     for row in raw['rows']:
         for key in ('started_monotonic_s', 'finished_monotonic_s'):
             row[key] += 256.
-    for key in ('collection_finished_monotonic_s', 'finished_monotonic_s', 'collection_elapsed_s', 'elapsed_s'):
+        row['elapsed_s'] = row['finished_monotonic_s'] - row['started_monotonic_s']
+    for key in ('collection_finished_monotonic_s', 'finished_monotonic_s'):
         raw[key] += 256.
+    raw['collection_elapsed_s'] = raw['collection_finished_monotonic_s'] - raw['collection_started_monotonic_s']
+    raw['elapsed_s'] = raw['finished_monotonic_s'] - raw['started_monotonic_s']
     members[prefix+'orbit-result.json'] = cli._bytes(raw)
-    checked = checker.audit(bundle, raw, deadline_s=time.monotonic()+60.)
+    checked = checker.audit(bundle, raw, deadline_s=bounded_deadline(time.monotonic(), 60.))
     members['saved-audit/audit.json'] = cli._bytes(checked)
     receipt = json.loads(members[prefix+'orbit-native-completion.json'])
     receipt['finished_s'] += 256.
@@ -276,7 +280,7 @@ def test_known_tail_failure_is_recovered_as_data_without_promoting_process(
     members[prefix+'episode-completion.json'] = cli._bytes(end)
     owner = json.loads(members['episode/owner-completion.json'])
     owner['finished_s'] += 256.
-    owner['inclusive_elapsed_s'] += 256.
+    owner['inclusive_elapsed_s'] = owner['finished_s'] - owner['start_s']
     owner['entry_exit_code'] = 2
     members['episode/owner-completion.json'] = cli._bytes(owner)
     for name in list(members):

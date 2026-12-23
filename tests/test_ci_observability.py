@@ -59,7 +59,7 @@ def test_explicit_skip(): pass
                for event in events)
 
 
-@pytest.mark.parametrize("missing", ["commit", "path"])
+@pytest.mark.parametrize("missing", ["commit", "path", "historical-input"])
 def test_history_checks_design_pin_fields_and_names_the_missing_git_object(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, missing: str,
 ) -> None:
@@ -73,6 +73,8 @@ def test_history_checks_design_pin_fields_and_names_the_missing_git_object(
     revisions = []
     for name in ("original", "checkpoint"):
         (repo / f"src/{name}.py").write_text("# manufactured history operand\n")
+        if name == "original":
+            (repo / "src/legacy.py").write_text("# immutable historical input operand\n")
         subprocess.run(["git", "add", "src"], check=True)
         subprocess.run(["git", "-c", "user.name=CI", "-c", "user.email=ci@example.invalid",
                         "commit", "-qm", name], check=True)
@@ -86,18 +88,23 @@ def test_history_checks_design_pin_fields_and_names_the_missing_git_object(
     history = {revisions[0]: ("original.json", "source_sha256"),
                revisions[1]: ("checkpoint.json", "base_source_sha256")}
     monkeypatch.setattr(runner, "HISTORY", history)
+    historical_inputs = {revisions[0]: ("src/legacy.py",)}
+    monkeypatch.setattr(runner, "HISTORICAL_INPUTS", historical_inputs)
     output = tmp_path / "evidence"
     runner.history(output)
     assert json.loads((output / "history.json").read_text()) == {
-        revisions[0]: ["src/original.py"], revisions[1]: ["src/checkpoint.py"]}
+        revisions[0]: ["src/legacy.py", "src/original.py"], revisions[1]: ["src/checkpoint.py"]}
     if missing == "commit":
         unknown = "f" * 40
         history[unknown] = history.pop(revisions[1])
         required = unknown + "^{commit}"
-    else:
+    elif missing == "path":
         checkpoint["base_source_sha256"]["src/missing.py"] = "0" * 64
         (designs / "checkpoint.json").write_text(json.dumps(checkpoint))
         required = revisions[1] + ":src/missing.py"
+    else:
+        historical_inputs[revisions[0]] = ("src/missing-historical.py",)
+        required = revisions[0] + ":src/missing-historical.py"
     with pytest.raises(RuntimeError, match=re.escape(required)) as caught:
         runner.history(output)
     assert "fetch-depth: 0" in str(caught.value)
