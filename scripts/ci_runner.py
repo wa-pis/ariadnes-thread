@@ -54,6 +54,7 @@ OPTIONAL_DIAGNOSTICS = [
     "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap",
     "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit",
     "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs",
+    "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read",
 ]
 
 

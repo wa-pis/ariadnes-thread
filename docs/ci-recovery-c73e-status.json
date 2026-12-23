@@ -1,0 +1,57 @@
+{
+  "schema": "ariadna-ci-current-validation-status-v2",
+  "source_sha": "c73ef7a425c5f14e03d75b72dd5ca759aac3ca80",
+  "full_run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51418447545",
+  "diagnostic_run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51418499493",
+  "full_portable_status": "running_at_receipt",
+  "full_live_status": "success_verified",
+  "exact_make_acceptance": {
+    "status": "running_at_receipt",
+    "quality_job_id": 158880495870
+  },
+  "expected_inventories": {
+    "portable": 11689,
+    "live": 531,
+    "archive": 52
+  },
+  "diagnostic_expected_groups": 23,
+  "diagnostic_expected_cases": 57,
+  "full_acceptance_complete": false,
+  "reported_at_utc": "2026-12-23T20:20:27.469054+00:00",
+  "prior65_status": "ci-recovery-65e2-status.json",
+  "prior_e6_diagnostic": "ci-recovery-candidate-diagnostic-e6c2.json",
+  "prior_e6_live": "ci-recovery-live-e6c2.json",
+  "complete_failed_portable_attempts": "ci-recovery-portable.json",
+  "read_only_latest_dev_compatibility": "ci-recovery-compatibility-current.json",
+  "candidate_file_sha256": {
+    ".github/workflows/ci.yml": "6dda26178e117d04846f44c21713f136f1c9360d2224b9de0f4cf88932ef6274",
+    "CONTRIBUTING.md": "9016d1819f47917d2b18372e3498188f3beed33538efd1e09ecdbbe0daa8dc84",
+    "scripts/ci_runner.py": "d6f11743662abbe8c530d7e86e52cb0464a8b83fbda57116c560deec8e8e2881",
+    "tests/test_ci_observability.py": "4460c990797b8c9a2baaf455712f63ca47f356109aee036c13c3ea58cdc678ee",
+    "tests/test_native_checkpoint_entry.py": "88c682e7d0c29314ce819e5dee8f4158caef91d3c35d53be2d35ea37ebe87143",
+    "tests/test_research_checkpoint_native.py": "0c4b77a39448e87c079db5945af5f0d8bd1368b1b1c9aa7d4244059170c4ff23",
+    "tests/test_research_sensitivity_derived.py": "7b26dfa678f5cb2ae0583f51dbcfe5f1a98217a8b190b862a5a1a1082e7c2340"
+  },
+  "scope": "Actual full runs freeze c73. Later documentation-only HEADs do not transfer scientific qualification. All156 protected sources/pins/historical evidence unchanged.",
+  "diagnostic_status": "all_23_groups_57_cases_passed_diagnostic_intentionally_red",
+  "current_diagnostic": "ci-recovery-candidate-diagnostic-c73e.json",
+  "current_live": "ci-recovery-live-c73e.json",
+  "verified_live": {
+    "job_id": 158880496565,
+    "selected": 531,
+    "passed": 484,
+    "unchanged_skipped": 47,
+    "failures": 0,
+    "errors": 0,
+    "pytest_elapsed_s": 839.082695069,
+    "frozen_files": 3883,
+    "artifact_id": 17699378588,
+    "artifact_zip_sha256": "c55872ebbdec2a7f0a06a66547a51f1fac08502c0bc44c7b7222d5455b7f0d91"
+  },
+  "exact_sha_static_acceptance": "ci-recovery-static-c73e.json",
+  "independent_contract_audit": "ci-recovery-independent-audit-c73e.json",
+  "original_node_preservation": "ci-recovery-node-preservation-c73e.json",
+  "prior_e6_portable": "ci-recovery-current-portable-e6c2.json",
+  "superseded_for_new_fixture_revision": true,
+  "superseding_fixture_proof": "ci-recovery-claimed-source-timer.json"
+}

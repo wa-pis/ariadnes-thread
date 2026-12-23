@@ -38,28 +38,52 @@ file or partial download is deleted or adopted as qualification evidence.
 
 ## Direct evidence and completion status
 
-Active measured candidate is `c73ef7a425c5f14e03d75b72dd5ca759aac3ca80`:
+The current timer-boundary candidate extends `c73ef7a` and awaits publication
+and fresh full portable/live/exact Make plus 24-group / 58-case diagnostics.
+[Current status](ci-recovery-current-validation.json) remains explicitly
+unqualified. It changes no nodeid, marker, production source, cap or clock.
+All 156 runtime sources remain unchanged. Later evidence-only commits are not
+a new scientific qualification.
+
+The preceding `c73ef7a425c5f14e03d75b72dd5ca759aac3ca80` measurements remain separate:
 [full portable/live/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51418447545)
-and [23-group diagnostics](https://github.com/wa-pis/ariadnes-thread/actions/runs/51418499493)
-have completed the diagnostic and live portions. All 23 diagnostic groups / 57
-cases pass without skips; diagnostic mode remains deliberately red/incomplete.
-[Diagnostic receipt](ci-recovery-candidate-diagnostic-c73e.json). Full live passes
+is still running; all 23 diagnostic groups / 57 cases passed without skips,
+with the diagnostic contract deliberately red/incomplete.
+[Diagnostic receipt](ci-recovery-candidate-diagnostic-c73e.json). Full live passed
 all 531 selected cases: 484 passed / 47 unchanged skips / no failures or errors,
 in 839.08 s. JUnit, phases and exact node order agree; all 3,883 files, clean status
-and HEAD remain frozen, and all 156 runtime sources equal the baseline. Its real
-native smoke, installed CLI, import and four-revision/21-path history checks pass.
-[Live receipt](ci-recovery-live-c73e.json). Full portable and exact Make remain
-running. [Current status](ci-recovery-current-validation.json) is explicitly
-unqualified until every mandatory result and artifact is verified. Full tests
-freeze that SHA; later evidence-only commits are not a new scientific qualification.
-[Current read-only compatibility proof](ci-recovery-compatibility-current.json)
-checks the complete c73 patch against `f78e1ef` in an untouched full clone.
-[Exact-SHA static acceptance](ci-recovery-static-c73e.json) separately passes
-strict OpenSpec and `git diff --check` at detached `c73ef7a`, with all 3,883 files,
-HEAD, clean status and index unchanged. [Independent requirement audit](ci-recovery-independent-audit-c73e.json)
-and [node preservation](ci-recovery-node-preservation-c73e.json) confirm all 150
+and HEAD remained frozen, and all 156 runtime sources equal the baseline. Its real
+native smoke, installed CLI, import and four-revision/21-path history checks passed.
+[Live receipt](ci-recovery-live-c73e.json), [archived status](ci-recovery-c73e-status.json).
+[Read-only compatibility proof](ci-recovery-compatibility-current.json) checks the
+complete c73 patch against `f78e1ef` in an untouched full clone.
+[Exact-SHA static acceptance](ci-recovery-static-c73e.json) passed strict OpenSpec
+and `git diff --check` at detached c73, with all 3,883 files, HEAD, clean status
+and index unchanged. [Independent requirement audit](ci-recovery-independent-audit-c73e.json)
+and [node preservation](ci-recovery-node-preservation-c73e.json) confirmed all 150
 positions from the supplied failed-run index remain required portable. They
 establish no unexecuted historical/native qualification.
+
+Completed e6 exact Make exposed one new timer-test failure alongside the two
+already repaired infrastructure tests: 11,631 passed / three failed / 53 skipped,
+in 6,646.62 s; Make returned 2 after 6,651.29 s and did not run live. CLI/native
+smoke/Ruff passed and all 3,880 files/status/HEAD remained frozen.
+[Complete failed receipt and first traces](ci-recovery-quality-e6c2.json).
+The E23 test caught its expected TimeoutError and found the claim, then failed
+reading the absent completion. Its original caught traceback, source-entry
+state and host load were not recorded; the actual interruption site is unknown.
+
+A controlled original-writer experiment with a declared two-second post-claim
+tail reproduces that exact missing-completion pattern under the real 30 ms
+guard, with zero source entries. This establishes a reachable fixture boundary,
+not the original remote interruption site. Only that test's manufactured claim
+metadata now uses canonical bytes and exclusive real file creation without
+fsync; every other write retains the original durable writer. The actual source
+read is explicitly reached with an active one-shot SIGALRM. The real watchdog,
+30 ms cap, 0.5 s wall assertion, two-second block and all six original assertions
+remain; all other test functions are unchanged. Both timer tests pass in 0.15 s,
+and all 26 infrastructure tests pass in 3.70 s. [Bounded proof](ci-recovery-claimed-source-timer.json).
+This repair requires fresh complete remote acceptance.
 
 Completed `65e2aa3` portable selected all 11,683 cases: 11,603 passed,
 27 failed, 53 skipped, zero errors, in 5,116.55 s. All phases/JUnit/order and
@@ -67,8 +91,8 @@ the 3,866-file snapshot are complete/unchanged. Its 27 failures have the already
 repaired isolation, exact-source-refusal, stale-timeout and first-traceback
 synchronization causes. [Exact receipt](ci-recovery-current-portable-65e2.json).
 The [aggregate failed-run receipt](ci-recovery-portable.json) now preserves six
-complete required portable and six complete Make-portable attempts: 48 distinct
-failed nodes in required runs, 71 including Make. Two earlier diagnostic first
+complete required portable and seven complete Make-portable attempts: 48 distinct
+failed nodes in required runs, 72 including Make. Two earlier diagnostic first
 failures remain separately scoped. Every failed group has a focused repair; the original derived child exception remains unavailable.
 
 The preceding e6 revision passed all 19 diagnostic groups / 51 cases and full
@@ -107,7 +131,7 @@ does not recover the missing original child exception.
 [Fixture proof](ci-recovery-derived-clock-repair.json).
 
 New collections contain 11,689 portable / 531 live / 52 archive. Existing nodes
-retain their lanes and order. The current diagnostic recipe has 23 groups / 57
+retain their lanes and order. The current diagnostic recipe has 24 groups / 58
 cases, including the actual derived cold positive, boundary negatives and the
 two repaired infrastructure tests. Full remote acceptance is still required.
 

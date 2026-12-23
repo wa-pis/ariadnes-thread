@@ -120,7 +120,7 @@ until a full lane exits, including documentation edits. On a busy research
 host, perform full qualification on a separate runner.
 The manual `baseline_ref` input authenticates a historical checkout, collects
 all three inventories and runs seven independent first-failure groups, plus
-up to sixteen additional groups when their actual nodeids exist
+up to seventeen additional groups when their actual nodeids exist
 in that checkout.
 Optional absence is recorded. This mode is diagnostic-only and deliberately
 cannot produce a green qualification.

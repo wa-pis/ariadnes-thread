@@ -470,20 +470,36 @@ def test_active_parent_timer_interrupts_claimed_source_read(tmp_path: Path, monk
     request_path, _ = _fixtures(tmp_path)
     output = Path(_read(request_path)['output'])
     sources = archive._sources
+    write = cli._write
     calls = 0
+    source_guard: tuple[float, float] | None = None
+
+    def write_claim_metadata(path: Path, value: object) -> None:
+        if path == output / 'episode-claim.json':
+            # This protocol fixture uses nondurable temporary claim metadata so
+            # fsync latency cannot consume the source-read timer before entry.
+            # Preserve canonical bytes/exclusive creation; all other writes stay durable.
+            with path.open('xb') as stream:
+                stream.write(cli._bytes(value))
+        else:
+            write(path, value)
 
     def block_source() -> dict[str, str]:
-        nonlocal calls
+        nonlocal calls, source_guard
         calls += 1
         if calls == 1:
+            source_guard = signal.getitimer(signal.ITIMER_REAL)
             time.sleep(2)
         return sources()
 
+    monkeypatch.setattr(cli, '_write', write_claim_metadata)
     monkeypatch.setattr(archive, '_sources', block_source)
     start = time.monotonic()
     with pytest.raises(TimeoutError):
         response.run_episode(request_path, output, limits={'total': .03})
     assert time.monotonic()-start < .5
+    assert calls >= 1
+    assert source_guard is not None and source_guard[0] > 0. and source_guard[1] == 0.
     assert (output / 'episode-claim.json').exists()
     assert _read(output / 'episode-completion.json')['passed'] is False
     assert (output / 'episode-veto.json').exists()

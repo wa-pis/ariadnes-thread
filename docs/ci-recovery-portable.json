@@ -1344,6 +1344,115 @@
       ],
       "raw_artifact_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-cd90abf-quality",
       "full_failure_tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-cd90abf-quality/all-first-failure-tracebacks.txt"
+    },
+    {
+      "run_id": 51407213900,
+      "quality_job_id": 158841714301,
+      "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51407213900",
+      "source_sha": "e6c2aafe8d4667eb1a39d40ce294a8561303aee3",
+      "job_conclusion": "failure",
+      "job_completed_at": "2026-12-23T20:23:14Z",
+      "developer_check": {
+        "checkout_unchanged": true,
+        "environment": "space-nav-ci-quality",
+        "head": "e6c2aafe8d4667eb1a39d40ce294a8561303aee3",
+        "returncode": 2,
+        "success": false
+      },
+      "make": {
+        "command": [
+          "make",
+          "ENV=space-nav-ci-quality",
+          "check"
+        ],
+        "elapsed_s": 6651.292285074,
+        "returncode": 2
+      },
+      "portable_summary": "3 failed, 11631 passed, 53 skipped, 531 deselected in 6646.62s (1:50:46)",
+      "portable_elapsed_s": 6646.62,
+      "live_executed": false,
+      "live_reason": "make stopped after nonzero portable pytest; independent live jobs are separate evidence",
+      "ruff": {
+        "command": [
+          "conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav-ci-quality",
+          "ruff",
+          "check",
+          "src",
+          "tests"
+        ],
+        "returncode": 0,
+        "stdout_confirmation": true
+      },
+      "cli": {
+        "command": [
+          "space-nav",
+          "--help"
+        ],
+        "elapsed_s": 0.07716195000000425,
+        "returncode": 0
+      },
+      "native_smoke": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+          "-IB",
+          "-c",
+          "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+        ],
+        "elapsed_s": 0.31945982000002004,
+        "returncode": 0
+      },
+      "freeze": {
+        "file_count_before": 3880,
+        "file_count_after": 3880,
+        "head_equal": true,
+        "status_before": "",
+        "status_after": "",
+        "snapshots_equal": true,
+        "file_hash_maps_equal": true,
+        "before_snapshot_sha256": "f2841808b5c35554be70f37d58340c8457554e9c782534edb4b136fadf013678",
+        "after_snapshot_sha256": "f2841808b5c35554be70f37d58340c8457554e9c782534edb4b136fadf013678",
+        "protected_source_count": 156,
+        "protected_source_matches_measured_git_sha": true
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[call]",
+          "first_error": "AssertionError: assert 'first-call-failure' in 'CI start: test_example.py::test_first \\nF'"
+        },
+        {
+          "nodeid": "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit",
+          "first_error": "assert ('pytest_minutes: 120' in 'name: CI\\n\\non:\\n  pull_request:\\n  push:\\n    branches: [main, dev]\\n  workflow_dispatch:\\n    inputs:\\n      baseli...     test -z \"$BASELINE_REF\"\\n          test \"$RUFF_RESULT\" = success\\n          test \"$REGRESSION_RESULT\" = success\\n')"
+        },
+        {
+          "nodeid": "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read",
+          "first_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_active_parent_timer_inter1/output/episode-completion.json'"
+        }
+      ],
+      "raw_artifact_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-e6c2aaf-quality",
+      "full_failure_tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-e6c2aaf-quality/all-first-failure-tracebacks.txt",
+      "artifact": {
+        "id": 17703458342,
+        "name": "validation-make-check-51407213900-1",
+        "size_in_bytes": 354912,
+        "github_digest": "sha256:8dfaa9f92b5d2cb2e37f2d8f0d235d3ed606767bf740c6dfff8c8c6b2937a71d",
+        "downloaded_archive_sha256": "8dfaa9f92b5d2cb2e37f2d8f0d235d3ed606767bf740c6dfff8c8c6b2937a71d",
+        "archive_members_equal_downloaded_files": true,
+        "archive_file_count": 26
+      },
+      "new_failure_observation": {
+        "nodeid": "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read",
+        "confirmed": "Expected TimeoutError context, elapsed<0.5s, and episode claim existence passed; reading episode-completion.json then raised FileNotFoundError.",
+        "not_observed": [
+          "Original caught TimeoutError traceback",
+          "Whether block_source was reached",
+          "Host load or interruption site"
+        ],
+        "same_test_function_source_e6_c73": true
+      }
     }
   ],
   "completed_required_portable": [
@@ -4886,7 +4995,78 @@
         "call:skipped": 1
       },
       "unaccounted_failures": [],
-      "full_failure_tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-e6c2/all-first-failure-tracebacks.txt"
+      "full_failure_tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-e6c2/all-first-failure-tracebacks.txt",
+      "selected_repaired_family_execution": {
+        "checkpoint_actual_main_cleanup": {
+          "selected_count": 24,
+          "call_outcomes": {
+            "passed": 24
+          },
+          "all_selected_complete": true
+        },
+        "installed_control_source_exact_predicate": {
+          "selected_count": 3,
+          "call_outcomes": {
+            "passed": 3
+          },
+          "all_selected_complete": true
+        },
+        "sensitivity_derived_module": {
+          "selected_count": 34,
+          "call_outcomes": {
+            "passed": 34
+          },
+          "all_selected_complete": true
+        },
+        "first_traceback_barrier": {
+          "selected_count": 2,
+          "call_outcomes": {
+            "passed": 2
+          },
+          "all_selected_complete": true
+        },
+        "E23_cold_response": {
+          "selected_count": 5,
+          "call_outcomes": {
+            "passed": 5
+          },
+          "all_selected_complete": true
+        },
+        "E24_cold_trial": {
+          "selected_count": 2,
+          "call_outcomes": {
+            "passed": 2
+          },
+          "all_selected_complete": true
+        }
+      },
+      "whole_workflow": {
+        "status": "completed",
+        "conclusion": "failure",
+        "job_metadata_path": "/private/tmp/ariadna-ci-recovery-20261223/full-e6c2/run-completion-metadata.json",
+        "jobs": [
+          {
+            "id": 158841713236,
+            "name": "live regression",
+            "conclusion": "success"
+          },
+          {
+            "id": 158841713753,
+            "name": "portable regression",
+            "conclusion": "failure"
+          },
+          {
+            "id": 158841714301,
+            "name": "Python quality",
+            "conclusion": "failure"
+          },
+          {
+            "id": 158919771329,
+            "name": "Python quality and scientific tests",
+            "conclusion": "failure"
+          }
+        ]
+      }
     }
   ],
   "unique_all_completed_required_portable_failures": [
@@ -4976,6 +5156,7 @@
     "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[watchdog]",
     "tests/test_post_cutoff.py::test_preparation_requires_all_sources_and_actual_frozen_bytes",
     "tests/test_post_cutoff_inputs.py::test_archive_read_checks_inherited_profiles_and_guard_metadata_only",
+    "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read",
     "tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[construct]",
     "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges",
     "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
@@ -5016,20 +5197,26 @@
     "original_base_required_two_runs": 21,
     "original_base_complete_required_and_make": 25,
     "all_complete_required_including_current_base_cd90": 48,
-    "all_complete_required_and_make_including_cd90": 71,
+    "all_complete_required_and_make_including_cd90": 72,
     "new_unaccounted_cd90_nodeids": 25,
     "separate88_diagnostic_failed_nodeids": [
       "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]",
       "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]"
     ],
-    "all_complete_portable_plus88_diagnostic": 73,
+    "all_complete_portable_plus88_diagnostic": 74,
     "limit": "The legacy unique_required_portable_failures field refers only to the two original-base required runs. Diagnostic selected first failures remain separate from full-suite attempts.",
-    "complete_make_records": 6,
+    "complete_make_records": 7,
     "complete_required_records": 6,
     "latest_complete_required_run": 51407213900,
     "latest_complete_required_source": "e6c2aafe8d4667eb1a39d40ce294a8561303aee3",
     "latest_complete_required_new_failed_nodeids": [],
     "all_complete_required_count": 48,
-    "all_complete_required_and_make_count": 71
+    "all_complete_required_and_make_count": 72,
+    "new_e6_make_failed_nodeids": [
+      "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read"
+    ],
+    "latest_complete_make_run": 51407213900,
+    "latest_complete_make_source": "e6c2aafe8d4667eb1a39d40ce294a8561303aee3",
+    "new_e6_make_failure_limit": "Exact caught TimeoutError traceback and actual interruption site were not retained; do not infer missing completion cause from elapsed time alone. Current c73 full acceptance remains pending."
   }
 }
