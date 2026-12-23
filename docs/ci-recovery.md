@@ -38,6 +38,33 @@ file or partial download is deleted or adopted as qualification evidence.
 
 ## Direct evidence and completion status
 
+The next candidate also repairs two infrastructure selftests and manufactured
+failed-audit clocks exposed by completed full runs. The timeout guard now
+expects the actual measured 150-minute portable budget. The first-traceback
+test waits for, and explicitly asserts, the real later-test start in console;
+its original running-process, traceback, phase and nonzero-exit assertions
+remain. All 26 infrastructure tests pass after the change. The synchronization
+race is observed both locally and in the completed `65e2aa3` full portable run.
+[Infrastructure proof](ci-recovery-observability-repair.json).
+
+The cd90 exact Make run exposed 19 sensitivity-derived failures. Its original
+child stderr was not retained. A separate controlled cold run at manufactured
+seed `8185.385673828` reproduces the genuine reader's exact refusal:
+`E22: original failed audit evidence required`. Both manufactured 60-second
+spans overflowed to `60.00000000000091`. Constructing each synthetic deadline
+inward from its own start gives `59.99999999999909`; the actual cold derive and
+audit then pass all original assertions. All 36 tests in that module pass,
+including two strict-consumer boundary cases. All 90 original assertions and
+all nonfixture test bodies remain. Real parent/child clocks, limits, archived
+runtime sources and strict readers are unchanged. This controlled reproduction
+does not recover the missing original child exception.
+[Fixture proof](ci-recovery-derived-clock-repair.json).
+
+New collections contain 11,689 portable / 531 live / 52 archive. Existing nodes
+retain their lanes and order. The next diagnostic recipe has 23 groups / 57
+cases, including the actual derived cold positive, boundary negatives and the
+two repaired infrastructure tests. Full remote acceptance is still required.
+
 The last completed diagnostic/live measurement is
 `65e2aa3d3ab38130bf724fe92693b9878e815a6c`; the new checkpoint test-boundary
 fixes below require fresh complete acceptance. The same-SHA

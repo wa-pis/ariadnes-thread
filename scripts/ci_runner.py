@@ -50,6 +50,10 @@ OPTIONAL_DIAGNOSTICS = [
     "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary",
     "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges",
     "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal",
+    "tests/test_research_sensitivity_derived.py::test_actual_cold_derived_pair_is_distinct_and_independently_verified",
+    "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap",
+    "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit",
+    "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs",
 ]
 
 

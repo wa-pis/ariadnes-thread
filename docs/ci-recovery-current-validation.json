@@ -69,7 +69,7 @@
     "fixed_failure_receipt": "ci-recovery-current-portable-cd90.json",
     "local_proof": "ci-recovery-checkpoint-pure.json",
     "inventories": {
-      "portable": 11687,
+      "portable": 11689,
       "live": 531,
       "archive": 52
     },
@@ -78,6 +78,14 @@
       "scripts/ci_runner.py": "6adeafa378f584c9bc95f78be53049761e87e12aa82704e442ae8ab27c66d740",
       "tests/test_native_checkpoint_entry.py": "88c682e7d0c29314ce819e5dee8f4158caef91d3c35d53be2d35ea37ebe87143",
       "tests/test_research_checkpoint_native.py": "0c4b77a39448e87c079db5945af5f0d8bd1368b1b1c9aa7d4244059170c4ff23"
-    }
+    },
+    "additional_repairs": [
+      "CI timeout selftest150 and genuine later-start synchronization barrier with explicit assertion",
+      "Manufactured failed-audit deadlines individually bounded within60 seconds; actual cold before/after reproduction"
+    ],
+    "diagnostic_groups": 23,
+    "diagnostic_cases": 57,
+    "observability_proof": "ci-recovery-observability-repair.json",
+    "derived_clock_proof": "ci-recovery-derived-clock-repair.json"
   }
 }

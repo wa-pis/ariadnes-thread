@@ -64,7 +64,11 @@ Static type checking and automatic whole-repository formatting are not enforced.
 CI recovery and concurrent research use a separate full clone and a uniquely
 named environment created from the unchanged `environment.yml`. Never refresh
 an editable install in the researcher's `space-nav` environment from another
-clone. For example:
+clone. The pinned `tudat-resources2.4` post-link writes under `$HOME/.tudat`,
+shared between Conda prefixes. Provision these environments on an independent
+runner while research is active; a distinct environment name alone does not
+isolate that resource installation. See the observed incident in the recovery
+evidence. For example, on an independent runner:
 
 ```sh
 ENV_CI=space-nav-ci-your-name
@@ -80,6 +84,13 @@ succeed. Push runs serialize by branch without cancelling a running push;
 a newer pending push may replace an older pending one. PR updates cancel stale
 PR checks. Manual control runs use their own run ID and are independent of
 pushes. CI infrastructure timeouts do not change scientific deadlines.
+
+After changing the workflow, reporting tools or their tests, run the complete
+small infrastructure module before dispatching full qualification:
+
+```sh
+python -m pytest --offline -q tests/test_ci_observability.py
+```
 
 Full history and the historical source objects are checked before testing.
 Each lane uploads separate evidence under `RUNNER_TEMP` for 14 days, including
@@ -109,7 +120,8 @@ until a full lane exits, including documentation edits. On a busy research
 host, perform full qualification on a separate runner.
 The manual `baseline_ref` input authenticates a historical checkout, collects
 all three inventories and runs seven independent first-failure groups, plus
-up to four checkpoint groups when their actual nodeids exist in that checkout.
+up to sixteen additional groups when their actual nodeids exist
+in that checkout.
 Optional absence is recorded. This mode is diagnostic-only and deliberately
 cannot produce a green qualification.
 The optional `verify_make_check` input additionally runs the exact developer

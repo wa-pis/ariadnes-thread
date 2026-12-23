@@ -176,11 +176,14 @@ def test_first_traceback_is_flushed_while_later_test_still_runs(tmp_path: Path, 
                                    stderr=subprocess.STDOUT)
         try:
             deadline = time.monotonic() + 8
+            started_later = False
             while time.monotonic() < deadline:
                 events = (output / "events.jsonl").read_text() if (output / "events.jsonl").exists() else ""
-                if f"first-{phase}-failure" in events and "test_later" in events:
+                started_later = "CI start: test_example.py::test_later" in (tmp_path / "console").read_text()
+                if f"first-{phase}-failure" in events and started_later:
                     break
                 time.sleep(0.01)
+            assert started_later, (tmp_path / "console").read_text()
             assert process.poll() is None
             assert f"first-{phase}-failure" in (tmp_path / "console").read_text()
             assert f'"phase": "{phase}"' in events
@@ -406,7 +409,7 @@ def test_workflow_independence_and_event_groups_are_explicit() -> None:
     assert 'test "$RUFF_RESULT" = success' in text and 'test "$REGRESSION_RESULT" = success' in text
     assert "continue-on-error" not in text and "|| true" not in text
     assert "if: always()\n    needs: [ruff, regression]" in text
-    assert "pytest_minutes: 120" in text and "pytest_minutes: 60" in text
+    assert "pytest_minutes: 150" in text and "pytest_minutes: 60" in text
     assert "fetch-depth: 0" in text
 
 
