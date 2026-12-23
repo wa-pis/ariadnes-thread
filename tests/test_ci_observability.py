@@ -6,6 +6,7 @@ import importlib
 import json
 import os
 from pathlib import Path
+import re
 import signal
 import subprocess
 import sys
@@ -238,6 +239,40 @@ def test_quiet_collection_keeps_exact_artifact_and_immediate_errors(
     assert "first-collection-failure" in console and "CI collect: first failure" in console
     assert nodeid in (tmp_path / "collection.stdout").read_text()
     assert nodeid in (tmp_path / "collection.log").read_text()
+
+
+@pytest.mark.parametrize("ending", ["", "\n"])
+def test_console_parts_preserve_actual_two_megabyte_nodeid_and_unicode_error(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], ending: str) -> None:
+    from test_r1_oem_reader import test_file_limits_and_truncation as file_limits
+
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    payloads = next(mark.args[1] for mark in file_limits.pytestmark if mark.name == "parametrize")
+    payload = max(payloads, key=len)
+    nodeid = "tests/test_r1_oem_reader.py::test_file_limits_and_truncation[" + payload.decode("ascii") + "]"
+    assert len(nodeid) == 2_000_063
+    originals = ["CI start: " + nodeid + ending,
+                 "CI report: " + nodeid + " setup\nRuntimeError: " + "🚀" * 5000 + ending]
+    for original in originals:
+        runner.console_write(original)
+        lines = capsys.readouterr().out.splitlines(keepends=True)
+        assert all(len(line) <= 4096 and len(line.encode("utf-8")) <= 16_384 for line in lines)
+        parts = [re.fullmatch(r"CI console part (\d+)/(\d+): (.*)\n", line) for line in lines]
+        assert all(part is not None for part in parts)
+        assert [int(part[1]) for part in parts] == list(range(1, len(parts) + 1))
+        assert all(int(part[2]) == len(parts) for part in parts)
+        assert json.loads("".join(part[3] for part in parts)) == original
+    short = "CI report: short-node setup\nRuntimeError: artificial short failure\n"
+    runner.console_write(short)
+    assert capsys.readouterr().out == short
+    # The central subprocess transport changes only the console presentation.
+    code = "import sys; sys.stdout.write('CI start: ' + 'X'*2_000_063 + '\\n'); sys.exit(7)"
+    status = runner.run([sys.executable, "-c", code], tmp_path, "large-runtime")
+    assert status == 7
+    assert (tmp_path / "large-runtime.stdout").read_text() == "CI start: " + "X" * 2_000_063 + "\n"
+    assert (tmp_path / "large-runtime.log").read_text() == (tmp_path / "large-runtime.stdout").read_text()
+    assert all(len(line) <= 4096 for line in capsys.readouterr().out.splitlines(keepends=True))
 
 
 def test_sanitize_includes_junit_and_preserves_structured_artifacts(

@@ -41,6 +41,26 @@ def write_json(path: Path, value: Any) -> None:
     path.write_text(json.dumps(redact_value(value), indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def console_write(value: str) -> None:
+    """Bound physical console lines while retaining every original character.
+
+    Long lines are JSON encoded once, then split into numbered transport parts.
+    Concatenating the part payloads and JSON decoding restores the exact line,
+    including its original newline. Artifact streams remain unmodified.
+    """
+    if len(value) <= 4096:
+        sys.stdout.write(value)
+        sys.stdout.flush()
+        return
+    encoded = json.dumps(value, ensure_ascii=False)
+    size = 4096 - 64  # Reserve room for the part label and transport newline.
+    total = (len(encoded) + size - 1) // size
+    for index in range(total):
+        chunk = encoded[index * size:(index + 1) * size]
+        sys.stdout.write(f"CI console part {index + 1}/{total}: {chunk}\n")
+        sys.stdout.flush()
+
+
 def run(command: list[str], output: Path, label: str,
         env: dict[str, str] | None = None, *, quiet_collection: bool = False) -> int:
     """Stream both pipes without losing a failure status or waiting for pytest exit."""
@@ -65,8 +85,7 @@ def run(command: list[str], output: Path, label: str,
                         listing = (quiet_collection and bool(separator) and prefix.endswith(".py")
                                    and not any(character.isspace() for character in prefix))
                         if not listing:
-                            sys.stdout.write(safe)
-                            sys.stdout.flush()
+                            console_write(safe)
             pipe.close()
 
         readers = [Thread(target=copy, args=(process.stdout, "stdout")),
