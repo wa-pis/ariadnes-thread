@@ -2,7 +2,7 @@
 
 - Date: 2026-12-23 (Europe/Samara)
 - Decision status: accepted under the user's standing continuation authorization.
-- Implementation: not started; qualification and physical execution pending.
+- Implementation: E41.2 qualified; E41.3 physical execution pending.
 - Scope: E41, M3/task 3.9, candidate `d0004-t0001`.
 - Base revision: `f22d243a4813ba48596fd774b7bfca2afa9c5e3b`.
 - Related: [ADR0438](0438-design-a9-mars-approach-targeting.md), [ADR0442](0442-design-a9-p06-a2-seam.md), [ADR0443](0443-retain-a9-p06-a2-seam.md), [E41 tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e41--continue-the-verified-seam-correction).
@@ -206,4 +206,52 @@ Exercise native shared-engine/profile semantics on manufactured states,
 then run frozen full portable/live suites, Ruff and strict OpenSpec.
 E41.3 may then execute with authenticated inputs and real resource preflight,
 independently auditing all transitions and any final forward confirmation.
-No E41 implementation, scientific run or feasibility claim exists yet.
+E41.2 is now qualified as recorded below. No E41.3 scientific run or feasibility claim exists yet.
+
+
+### E41.2 implementation and qualification
+
+The reusable [isolated entry](../../src/space_nav/research_e41/__main__.py)
+uses the same parsing, qualification admission, controller and receipt checks
+with either the native boundary or manufactured evaluator/data inputs.
+`_gate` retains the affine solver result; a fresh `_prediction` process
+reconstructs it without an optimizer before any candidate is dispatched.
+Completed solver returns are published exclusively before the next batch;
+physical observations are keyed by exact command/profile/frozen target.
+The final audit reconstructs all decisions from raw evidence, with no solve
+or propagation. Cancellation is checked between native arcs and confirmation
+profiles; already published partial evidence survives interruption.
+
+[The qualification receipt](experiments/0444-adaptive-qualification.json)
+binds all 143 source files, pinned Conda runtime, E40 receipts and the exact
+static plan. Its SHA256 is
+`996ede32ff7304693221d2a77272f57b2b06d16d652fa816f2e3eaec62067342`.
+[Retained logs and XML](experiments/0444-qualification/qualification-complete.json)
+record the frozen qualification, independently checked against all 454
+source/test files and current native inputs:
+
+| Check | Verified result |
+| --- | --- |
+| Static retained-input admission | 29 distinct feasible trials; widths 0.25/0.125; zero native/SPICE/optimizer work |
+| Combined focused portable checks | 93 passed; one live case deselected |
+| Complete portable suite | 10,963 passed; 42 explicitly opt-in historical checks skipped; zero failures/errors |
+| Complete live suite | 525 passed; zero skipped/failures/errors |
+| Ruff and strict OpenSpec | Both passed |
+
+Artificial evidence includes a known smooth quadratic two-block solution,
+independent active-fuel optimum, exact binary64 gate-boundary oracles,
+retained solver interruption, profile/geometry/mass refusals, radius changes,
+closed-block behavior, custody tampering and cancellation. The cold harness
+verifies separate optimizer and optimizer-free prediction process identities;
+its final audit forbids optimization and imports no TudatPy/SPICE. A controlled
+native adapter case verifies both profiles, frozen target mass, actual prefix
+reuse, successful and wrong-phase failed forward arrivals. These qualify the
+implementation; they do not establish feasibility of the real trajectory.
+
+Use pinned isolated Python with `-m space_nav.research_e41` and one of
+`saved`, `inventory`, `preflight`, `run`, or `audit`. Scientific `run`
+requires an explicit committed qualification path and digest, a clean
+pushed `dev` checkout and fresh resource verification. Output must be outside
+the checkout and is append-only. The accepted E41.3 design and standing user
+authorization permit execution after these prerequisites; no campaign quota
+or scientific gate is changed by this qualification.

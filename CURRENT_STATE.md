@@ -2,13 +2,14 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E41 adaptive correction designed
+## Current: E41 adaptive correction qualified
 
-[ADR0444](docs/adr/0444-design-adaptive-seam-correction.md) defines feasible
-adaptive local steps from E40's accepted endpoint, unchanged mission and
-gates, current T3/response checks and conditional forward confirmation.
-Next: qualify the reusable implementation, then execute with independent
-audits. Standing automation authorizes continuation without campaign quotas.
+[ADR0444](docs/adr/0444-design-adaptive-seam-correction.md) qualifies the
+reusable adaptive controller and separate prediction/final audits.
+10,963 portable passes (42 historical skips), 525 live passes (zero skips),
+93 focused portable checks, Ruff and strict OpenSpec passed; frozen inputs verified.
+Next: committed qualification, exact-input/resource preflight, then E41.3.
+No E41 physical run yet. Standing automation authorizes continuation without quotas.
 
 ## Prior: E40.3 independently audited and pushed
 

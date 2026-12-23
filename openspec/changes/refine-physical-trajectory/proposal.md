@@ -9,7 +9,7 @@ and derivative checks, coupled fuel constraints, separate block admission
 and conditional unreset forward confirmation. Preserve the same model,
 mission, vehicle and tolerances. The user authorizes qualified continuation
 without artificial campaign time, iteration or native-arc quotas.
-Implementation qualification precedes execution; no E41 run has occurred.
+E41.2 qualification passed: 10,963 portable and 525 live checks, Ruff and strict OpenSpec. E41.3 follows committed qualification and exact-input/resource admission; no E41 physical run has occurred yet.
 
 ## Historical proposal context
 
