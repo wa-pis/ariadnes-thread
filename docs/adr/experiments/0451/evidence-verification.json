@@ -1,0 +1,34 @@
+{
+  "archive": {
+    "bytes": 16551791,
+    "format": "tar+gzip, regular files only, normalized tar metadata",
+    "member_count": 341,
+    "original_path": "/private/tmp/e44-retained-evidence-0451.tar.gz",
+    "path": "e44-retained-evidence-0451.tar.gz",
+    "sha256": "10247bc455214673347861347e1852641d18bda6441d21c3bf154e611fbfc1e2",
+    "uncompressed_file_bytes": 70234314
+  },
+  "claim_copies_match_unchanged_originals": true,
+  "created_utc": "2026-12-23T15:18:51.041601+00:00",
+  "digest_failures": [],
+  "duplicate_members": [],
+  "independent_read_method": "separate full tar+gzip read pass against saved member index, including exact sealed run/process.json digest map; no extraction, scientific imports or audit invocation",
+  "index": {
+    "bytes": 168399,
+    "original_path": "/private/tmp/e44-retained-evidence-0451.members.json",
+    "path": "e44-retained-evidence-0451.members.json",
+    "sha256": "932289f9b42d80f2ad5612a7adf1defbe19d2c7d475af4cfb07cd15ff61cd2c3"
+  },
+  "limits": "custody verification only; independent final review may be retained separately; no new native/audit/test/qualification execution",
+  "missing_members": [],
+  "nonregular_members": [],
+  "original_claims_modified_or_consumed": false,
+  "passed": true,
+  "schema": "ariadna-e44-retained-evidence-verification-0451-v1",
+  "sealed_run_payload_bytes_verified": 70135119,
+  "sealed_run_payload_files_verified": 312,
+  "sealed_run_process_digest_map_exact": true,
+  "unexpected_members": [],
+  "verified_member_count": 341,
+  "verified_uncompressed_bytes": 70234314
+}

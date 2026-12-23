@@ -1,0 +1,75 @@
+{
+  "attempts": [
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "/private/tmp/ariadna-e44-retained-3unsf6af/final-saved-review.py"
+      ],
+      "changed_run_evidence": false,
+      "combined_output": "final-saved-review.log",
+      "exit_code": 1,
+      "failure": "Reviewer plan digest used compact JSON instead of canonical indented JSON plus newline; failed at first plan assertion.",
+      "number": 1,
+      "script": "final-saved-review.py",
+      "separate_streams_captured": false,
+      "stderr_path": null,
+      "stdout_path": null
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "/private/tmp/ariadna-e44-retained-3unsf6af/final-saved-review-v2.py"
+      ],
+      "changed_run_evidence": false,
+      "combined_output": "final-saved-review-v2.log",
+      "correction": "Only plan hash expression uses json.dumps(sort_keys=True,indent=2,allow_nan=False)+newline, ASCII. Capsule/row hashes remain compact as their original source contracts require.",
+      "exit_code": 0,
+      "number": 2,
+      "script": "final-saved-review-v2.py",
+      "separate_streams_captured": false,
+      "stderr_path": null,
+      "stdout_path": null
+    }
+  ],
+  "checkout_writes": false,
+  "files": {
+    "final-saved-review-domain-ranges.json": {
+      "bytes": 454,
+      "sha256": "2e244fcbb30e17b6b050c21f069e713f36eabed79014c4e5e84f37135f236b57"
+    },
+    "final-saved-review-summary.json": {
+      "bytes": 9491,
+      "sha256": "5de86042b5dcae27ddb03c34b2ae55ced3033ab894c581b2ed81549f2360eca2"
+    },
+    "final-saved-review-v2.log": {
+      "bytes": 3300,
+      "sha256": "e7c97e5e43ae2a5a75a580cc88d35135d788334326098faaeb9427c19ff57ab7"
+    },
+    "final-saved-review-v2.py": {
+      "bytes": 18368,
+      "sha256": "17fdb193d7faee39cb8a6f4ffc298e77ebf86ca9d29ced06e2a309c83faa947f"
+    },
+    "final-saved-review.log": {
+      "bytes": 278,
+      "sha256": "4d60ea9fb2bbe02277f0daefdc0b4cf70b58feab9782cab95faacb701197ab0d"
+    },
+    "final-saved-review.py": {
+      "bytes": 18273,
+      "sha256": "2b66c43615f7e93fbcd52585e8f3bd353a2192ad54a1cb3fa94d01d71af882b1"
+    },
+    "final-saved-review.txt": {
+      "bytes": 5567,
+      "sha256": "7d8f7463b5f5a5645b094e0d0277a3d7e80e40fdb030db9d6bab1bef7b5e0292"
+    },
+    "review-checklist.txt": {
+      "bytes": 7490,
+      "sha256": "43a3577101b9df85e9efe0c942f823344ec248a4f0d64b81092511900bbd7131"
+    }
+  },
+  "maintained_audit_calls": 0,
+  "native_calls": 0,
+  "review_kind": "stdlib-only-saved-evidence",
+  "schema": "ariadna-e44-independent-saved-review-attempts-v1"
+}

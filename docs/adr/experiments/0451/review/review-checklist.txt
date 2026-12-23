@@ -1,0 +1,39 @@
+Independent E44.3 saved-result review checklist (prepared from source only)
+
+Authority: qualified HEAD 238e52338bbcebedbbe14864c9e1595b4ed0935b; qualification SHA256 c33a1904efc14dbe060de83678040a8ad159400986cd932ea01d9fdd9f3fba21; actual case39 trial, fixed 25-segment plan/24 coast stops and unchanged T2/T3 profile words. This checklist is preparation, not a result or audit. No live partial evidence was read. Do not append once final review begins.
+
+1. Process/custody, independently of scientific completion
+- Record actual outer/maintained exit codes and guarded cold-audit exit code; these alone do not prove profile completion.
+- run/process.json must have status='returned'; its digests must cover exactly the sealed run tree except process.json. Verify raw/gzip hashes, qualification bytes/pin, request stage/method/qualified_head/qualification_path/plan/bridge bindings, base manifest/runtime/source and retained context. Audit output belongs beside run, not inside it.
+- Preserve elapsed_s, cpu_s, retained_bytes, maximum_resident_set_size with their actual measurement definitions. Do not invent ephemeris query counts: result.ephemeris_query_count must be null with status='unavailable'.
+- Check the independent fresh cold process forbade TudatPy/SPICE/NumPy/SciPy before maintained import and after return; no evaluator or native preparation in audit. One run claim and separate audit claim, no retry/resume/claim deletion.
+
+2. Campaign/profile completion and failure accounting
+- Root result/audit complete means BOTH independently prepared profiles complete. T3 must not exist after incomplete T2. Successful full scope is 25 arcs/profile, 50 total; these are recipe counts, not a quota or permission to continue after refusal.
+- Inspect every profile result.row/status/error, first_error, arc_records, retained_attempted_arcs, attempted_arcs_status, accepted_endpoints and complete. A missing returned row yields only a retained lower bound; do not present it as a precise full native-call count.
+- Audit artifact_valid, capture_complete and complete are distinct. A truthful refusal may be artifact-valid and fully captured while complete=false; process/audit exit0 can describe that outcome. Compare outcome 'checkpoint-profiles-confirmed' versus 'checkpoint-path-refused-or-incomplete'.
+- Preserve the earliest original epoch/guard/TNW/cancellation/custody/comparison error and its causes, reached arc/profile, and absence of later dispatch. A refused endpoint may have a raw completed arc but no accepted next-dispatch decision.
+
+3. Original native epoch observations and capture
+- Verify capture identity and each exact scope/ordinal/path/hash; original per-complete-arc sequence is native-start/start, exact-receipt/start, exact-receipt/end. Full scope implies 75 checks/profile and 150 total, all original verdict='passed', capture.status='complete'. At most one original failure may exist and must be last.
+- Session capture.status='armed' is the normal all-pass state, not missing capture; 'captured' means an original refusal, 'capture-incomplete' means missing/lossy capture. Terminal evidence should be complete with no pending capsules/errors; full scope is 25 terminal capsules/profile.
+- Compare actual first/end native snapshots with original sealed gate operands and native_handoff. Inspect actual operator result types and original short-circuit predicates, including equality being literally True, native subtraction/projection and exact scheduled float word. Projected epoch equality alone is insufficient. Identify the first reached refusal predicate; do not attribute an outcome to later short-circuited checks.
+
+4. Terminal/domain permission, distinct from native pass
+- For every decisions/segment-NN.json, independently check proof.artifact_valid, capture_complete, epoch_gate_passed, domain_valid, source_sequence_consistent, conditional_internal_attribution, history_bound/epoch_witness_bound (nested terminal_audit), qualified_for_next_dispatch, classification and errors. accepted is conjunction of proof plus prefix/comparison, not proof alone.
+- Bind the capsule to raw ordered local/SSB history and sealed original end witness (ordinal 3*segment.index+2), exact constructor settings before/after, adjacent saved predecessor/terminal rows, row hashes and immutable replay operands/results.
+- For exact-hour coasts require observed saved predecessor (H,p), target (H+1,0), p=0 or 1e-5<=p<3600. For the final even partial target require same hour, 0<=p<=s<3600, s>0 and even target binary64 significand. Burn uses the original terminal proof without the hour lemma. Tiny positive p and odd targets have no general guarantee.
+- Keep represented rational difference, INTERNAL single-normalization subtraction, fused one-round projection, scalar-step constructor, in-place mutation and saved/copy normalization separate. Require source model/retained clone consistency but label modeled intermediates as modeled. Raw capsule bridge remains 'unqualified-saved-predecessor'; authenticated qualification supports conditional attribution, never direct observation of the hidden integrator member.
+
+5. Carry, origin, mass and scientific guards
+- Frozen segment order/epochs/settings; arc.entry equals previous arc.end word-for-word. Initial native handoff has no fabricated previous end; later previous_end/current_first snapshots match, raw native equality is literally True and components_equal=True.
+- Within each profile coast1 installs AriadnaResearchOrigin1 once at burn cutoff; coasts2..24 reuse it with identical body/ephemeris/frame/origin/constant6 receipts. T3 owns its fresh origin/state, not T2's. Original burn uses slot0.
+- Carry raw local7 directly between later coasts. Initial local position is +0 for burn and first coast; subsequent local_entry equals previous local_end, with exact velocity/mass words. Independently check one-way origin addition reconstructs SSB rows; do not reverse-subtract rounded SSB positions.
+- All coast history/end mass words equal coast entry mass exactly. Burn obeys the unchanged powered mass law and existing tolerance. Audit all reached history/termination/last-admissible/first-rejected samples with original collision/dry-mass guards, native epoch bounds and original TNW startup custody. Sampled safety is not a continuous safety proof.
+
+6. Prefix and profile agreement; limits of result
+- First T2 burn decision prefix_match must be True against retained E43 scientific prefix before coast1. T3 is freshly prepared with equal scientific context and its own unchanged tighter words.
+- All 25 reached T3 endpoint comparisons must be at exact common native epochs and independently recomputed from endpoint7. Preserve per-endpoint and maximum position/velocity/mass differences; unchanged inclusive gates are <=10m, <=0.0001m/s, <=1e-6kg. Compare endpoints, not unmatched adaptive-history rows.
+- Even full successful profiles establish only this fixed checkpoint construction/day window and T2/T3 agreement. Keep direct_internal_observation=false, target_closure=false, physical_validation=false. No optimizer, long transit, reverse/arrival branch, resumed E41, universal epoch repair or historical-cause claim follows.
+
+Primary source: ladder_entry.py audit/main; ladder_workflow.py endpoint/compare/audit_arc/audit_profile/audit_records; ladder_arithmetic.py audit_endpoint/source_domain; ADR0450. Prepared without tests, native calls, audit invocation, scientific execution or checkout edits.

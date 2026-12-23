@@ -2,7 +2,7 @@
 
 - Date: 2026-12-23 (Europe/Samara)
 - Decision status: accepted under standing in-scope continuation authorization.
-- Implementation: E44.1 design verified; E44.2 implementation qualified, qualification commit/push pending; E44.3 native measurement not started.
+- Implementation: E44.2 qualified and pushed as `238e523`; E44.3 consumed once with complete profiles and a passing independent cold audit in [ADR0451](0451-retain-exact-hour-checkpoint-coast.md).
 - Scope: E44, M3/task 3.9; fixed `d0004-t0001`, 2000/500 kg, original forces/kernels, TNW, commands, dates and scientific gates.
 - Base revision: `c51cfc76d941f368ad1af9dab47bf68b609c5bdc` (clean, pushed).
 - Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e44--construct-exact-native-coast-endpoints), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-construct-native-coast-endpoints-through-fixed-gated-checkpoints).
@@ -23,7 +23,7 @@ case39 commands and T2/T3 words, and pass their numerical agreement gates?**
 This is a numerical endpoint-construction method, not a new force model or
 a claim of target closure. Restarting adaptive integration is a method change
 and needs fresh qualification; unchanged settings do not imply an unchanged
-adaptive trajectory. Success on the retained case39 endpoint is unknown.
+adaptive trajectory. Success on the retained case39 endpoint was unknown at design time; the separate result is retained in [ADR0451](0451-retain-exact-hour-checkpoint-coast.md).
 
 The [design inventory](experiments/0450-exact-hour-coast-design.json) pins
 source/API reviews, installed sources/binary, actual case39 trial, scientific
@@ -111,7 +111,8 @@ physical acceleration-source inventory.
 Extend `python -IB -m space_nav.research_native_epoch` with a mutually exclusive
 `--checkpoint-ladder` selector and existing `saved`, `inventory`, `preflight`,
 `run`, `audit` modes. The optional selector/schema is implemented and qualified
-in E44.2; retained E44.3 execution remains unstarted.
+in E44.2; its sole retained execution and audit are recorded separately in
+[ADR0451](0451-retain-exact-hour-checkpoint-coast.md).
 Reuse optional flight/helper paths, ordinary scientific guards and the
 stdlib auditor; do not make a new ad-hoc launcher chain. E42/E43 modes and
 unarmed default behavior stay unchanged. Fresh E44 authority must bind the
@@ -234,7 +235,8 @@ The last accepted case30 seam remains 14,393,288,539.423601 m /
 - E44.1 documentation checks: JSON/digests, local links, unchanged runtime,
   diff and strict OpenSpec. E43's already successful full suites were not
   repeated at that design-only stage. Subsequent E44.2 qualification is
-  recorded below; retained E44.3 execution remains unstarted.
+  recorded below. Retained E44.3 was unstarted at the design-only stage; its
+  subsequent result is retained in [ADR0451](0451-retain-exact-hour-checkpoint-coast.md).
 
 ### E44.2 controlled qualification, first attempt retained
 
@@ -495,9 +497,12 @@ qualification remains only the authenticated conditional bridge oracle; it is
 not reused as E44 dispatch authority or a direct observation of hidden C++
 operands.
 
-E44.2 implementation qualification is complete. Qualification commit/push,
-remote verification and fresh exact-input/runtime/resource preflight still
-precede E44.3, which is unstarted. No retained case39 measurement, physical
-accuracy, mission target closure or M3/task 3.9 completion follows from these
-manufactured controls and regression results. A separate result ADR belongs
-to the completed or partial E44.3 evidence, not this implementation stage.
+E44.2 implementation qualification was committed and pushed as
+`238e52338bbcebedbbe14864c9e1595b4ed0935b`; an independent actual remote
+lookup and fresh exact-input/runtime/resource preflight preceded E44.3.
+[ADR0451](0451-retain-exact-hour-checkpoint-coast.md) retains that sole run
+and its one guarded independent cold audit: both 25-arc profiles complete,
+all endpoints and original gates accepted. This separate native observation
+does not turn the manufactured controls or regression results into physical
+accuracy, mission target closure or M3/task 3.9 completion. E44.3 and its
+audit are consumed; neither is queued for replay.

@@ -1,0 +1,41 @@
+{
+  "artifact_valid": true,
+  "attempted_arcs": 50,
+  "attempted_arcs_status": "returned-evaluators",
+  "capture_complete": true,
+  "complete": true,
+  "cpu_s": 156.643351,
+  "direct_internal_observation": false,
+  "elapsed_s": 156.90320137504023,
+  "outcome": "checkpoint-profiles-confirmed",
+  "physical_validation": false,
+  "profiles": [
+    {
+      "accepted_endpoints": 25,
+      "artifact_valid": true,
+      "attempted_arcs": 25,
+      "attempted_arcs_status": "returned-evaluator",
+      "capture_complete": true,
+      "complete": true,
+      "direct_internal_observation": false,
+      "first_error": null,
+      "physical_validation": false,
+      "target_closure": false
+    },
+    {
+      "accepted_endpoints": 25,
+      "artifact_valid": true,
+      "attempted_arcs": 25,
+      "attempted_arcs_status": "returned-evaluator",
+      "capture_complete": true,
+      "complete": true,
+      "direct_internal_observation": false,
+      "first_error": null,
+      "physical_validation": false,
+      "target_closure": false
+    }
+  ],
+  "retained_bytes": 70135119,
+  "schema": "ariadna-e44-checkpoint-audit-v1",
+  "target_closure": false
+}

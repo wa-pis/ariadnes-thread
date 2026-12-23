@@ -1,0 +1,291 @@
+{
+  "M3_complete": false,
+  "T2_T3_comparison": {
+    "all_passed": true,
+    "count": 25,
+    "final": {
+      "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+      "mass_kg": 5.502442945726216e-11,
+      "passed": true,
+      "position_m": 0.0044823975240341,
+      "segment_index": 24,
+      "velocity_m_s": 5.318774437630798e-08
+    },
+    "inclusive_gates": {
+      "mass_kg": 1e-06,
+      "position_m": 10.0,
+      "velocity_m_s": 0.0001
+    },
+    "maxima": {
+      "mass_kg": {
+        "epoch_tdb_s_hex": "0x1.d3de71bf16ec2p+29",
+        "mass_kg": 5.502442945726216e-11,
+        "passed": true,
+        "position_m": 2.1579186437577746e-05,
+        "segment_index": 0,
+        "velocity_m_s": 6.464859335227998e-08
+      },
+      "position_m": {
+        "epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+        "mass_kg": 5.502442945726216e-11,
+        "passed": true,
+        "position_m": 0.0044823975240341,
+        "segment_index": 24,
+        "velocity_m_s": 5.318774437630798e-08
+      },
+      "velocity_m_s": {
+        "epoch_tdb_s_hex": "0x1.d3de71bf16ec2p+29",
+        "mass_kg": 5.502442945726216e-11,
+        "passed": true,
+        "position_m": 2.1579186437577746e-05,
+        "segment_index": 0,
+        "velocity_m_s": 6.464859335227998e-08
+      }
+    },
+    "meaning": "numerical-profile differences, not absolute physical error"
+  },
+  "accepted_endpoints_per_profile": [
+    25,
+    25
+  ],
+  "artifact_valid": true,
+  "attempted_arcs_status": "returned-evaluators",
+  "attempted_native_arcs": 50,
+  "automatic_retry": false,
+  "candidate": "d0004-t0001",
+  "capture_complete": true,
+  "case39_trial_sha256": "8c713f49370164d6a524dc08da0c0c13bd5e468416401b63befe6b62ec319be7",
+  "coast_mass_word_constant_per_profile": true,
+  "coast_origin_installs_per_profile": [
+    1,
+    1
+  ],
+  "coast_origin_reuses_per_profile": [
+    23,
+    23
+  ],
+  "cold_audit_guard": {
+    "forbidden_roots": [
+      "numpy",
+      "scipy",
+      "spiceypy",
+      "tudatpy"
+    ],
+    "import_attempt_counter_instrumented": false,
+    "modules_absent_before_and_after": true,
+    "source": "0451 archive member audit-guard-source.py",
+    "stderr_empty": true,
+    "stdout": "science-imports:0\n"
+  },
+  "complete": true,
+  "complete_terminal_capsules": 50,
+  "conditional_saved_internal_bridge": true,
+  "design_sha256": "32c7aee4459b93c9731c890d3f5d3ee12c6adc2aa2d12619b5722ad14ec77d22",
+  "direct_internal_observation": false,
+  "end_epoch_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+  "final_even_same_hour_domains_passed": 2,
+  "first_errors": [
+    null,
+    null
+  ],
+  "fresh_T2_burn_scientific_prefix_exact": true,
+  "historical_refusal_reclassified": false,
+  "independent_cold_audit_count": 1,
+  "measured_head": "238e52338bbcebedbbe14864c9e1595b4ed0935b",
+  "method_id": "exact-hour-checkpoint-coast-v1",
+  "model_commands_dates_kernels_profile_words_and_gates_unchanged": true,
+  "native_endpoints_exact": true,
+  "native_final_target": {
+    "full_periods_hours": 272576,
+    "seconds_into_period_hex": "0x1.2dabd6ab00000p+11"
+  },
+  "native_local7_handoffs_exact": true,
+  "native_run_count": 1,
+  "new_long_transit_fit_reverse_or_arrival_burn": false,
+  "next_step": "Prospective design for wider mission use of the verified numerical construction; this result queues no further native dispatch or consumed-episode replay.",
+  "orientation": "J2000",
+  "origin": "SSB",
+  "original_burn_admissions": 2,
+  "original_native_checks_passed": 150,
+  "outcome": "checkpoint-profiles-confirmed",
+  "physical_validation": false,
+  "plan_sha256": "6365e38a39aabc89d8ca3de7f591d3035ec00070eba7cba562430353f1271c00",
+  "qualification": {
+    "frozen_files": 3807,
+    "full_suites_repeated_for_result": false,
+    "live_passed": 531,
+    "live_skips": 0,
+    "portable_historical_skips": 43,
+    "portable_passed": 11514,
+    "runtime_unchanged": true
+  },
+  "qualification_pushed_and_actual_remote_verified": true,
+  "qualification_sha256": "c33a1904efc14dbe060de83678040a8ad159400986cd932ea01d9fdd9f3fba21",
+  "recorded_utc": "2026-12-23T15:25:53.694476+00:00",
+  "resources": {
+    "artificial_research_quota_added": false,
+    "cold_audit": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "-c",
+        "import sys\nfrom importlib.abc import MetaPathFinder\nblocked = {\"tudatpy\", \"spiceypy\", \"numpy\", \"scipy\"}\nassert not any(k.split(\".\")[0] in blocked for k in sys.modules)\nclass ForbidScience(MetaPathFinder):\n    def find_spec(self, fullname, path=None, target=None):\n        if fullname.split(\".\")[0] in blocked:\n            raise AssertionError(\"cold audit imported science: \" + fullname)\nsys.meta_path.insert(0, ForbidScience())\ntry:\n    from space_nav.research_native_epoch.__main__ import main\n    main()\nfinally:\n    assert not any(k.split(\".\")[0] in blocked for k in sys.modules)\n    print(\"science-imports:0\", flush=True)\n",
+        "audit",
+        "/private/tmp/ariadna-e44-retained-3unsf6af/run",
+        "/Users/agrudin/dev/my/ariadna",
+        "--checkpoint-ladder"
+      ],
+      "cpu_s": 8.898584,
+      "elapsed_s": 8.907901708036661,
+      "exit_code": 0,
+      "finished_unix": 1798038957.9970381,
+      "max_rss_bytes": 738426880,
+      "pid": 15531,
+      "started_unix": 1798038949.089068
+    },
+    "ephemeris_query_count": null,
+    "ephemeris_query_count_status": "unavailable; not instrumented; arc count is not query count",
+    "fresh_preflight": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "-m",
+        "space_nav.research_native_epoch",
+        "preflight",
+        "/private/tmp/ariadna-e44-retained-3unsf6af/preflight.json",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0450-checkpoint-qualification.json",
+        "c33a1904efc14dbe060de83678040a8ad159400986cd932ea01d9fdd9f3fba21",
+        "--checkpoint-ladder"
+      ],
+      "cpu_s": 4.263196,
+      "elapsed_s": 4.607685583061539,
+      "exit_code": 0,
+      "maximum_resident_set_size_bytes": 544948224,
+      "resource_scope": "wait4 of directly awaited maintained entry, Darwin RSS bytes"
+    },
+    "inner_process": {
+      "cpu_s": 156.643351,
+      "elapsed_s": 156.90320137504023,
+      "maximum_resident_set_size": 919470080,
+      "retained_bytes": 70135119,
+      "status": "returned"
+    },
+    "native_invocation": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "-m",
+        "space_nav.research_native_epoch",
+        "run",
+        "/private/tmp/ariadna-e44-retained-3unsf6af/run",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0450-checkpoint-qualification.json",
+        "c33a1904efc14dbe060de83678040a8ad159400986cd932ea01d9fdd9f3fba21",
+        "--checkpoint-ladder"
+      ],
+      "cpu_s": 159.300421,
+      "elapsed_s": 159.50611120800022,
+      "exit_code": 0,
+      "finished_unix": 1798038891.073457,
+      "max_rss_bytes": 919470080,
+      "pid": 14442,
+      "started_unix": 1798038731.566164
+    },
+    "rss_unit": "Darwin bytes; directly awaited process high-water"
+  },
+  "retention": {
+    "files": {
+      "e44-retained-evidence-0451.members.json": {
+        "bytes": 168399,
+        "sha256": "932289f9b42d80f2ad5612a7adf1defbe19d2c7d475af4cfb07cd15ff61cd2c3"
+      },
+      "e44-retained-evidence-0451.tar.gz": {
+        "bytes": 16551791,
+        "sha256": "10247bc455214673347861347e1852641d18bda6441d21c3bf154e611fbfc1e2"
+      },
+      "evidence-verification.json": {
+        "bytes": 1563,
+        "sha256": "2750ccf144ea4d361256e283359ce6a9fe6229f79402520d0a1f71ae505ad381"
+      },
+      "independent-saved-review.txt": {
+        "bytes": 5567,
+        "sha256": "7d8f7463b5f5a5645b094e0d0277a3d7e80e40fdb030db9d6bab1bef7b5e0292"
+      },
+      "qualification-remote-verification.json": {
+        "bytes": 284,
+        "sha256": "f575da82215d1c1fdca64757b9b1bbc1be67764773ad4c20305aa7138b294b49"
+      },
+      "retention.json": {
+        "bytes": 1311,
+        "sha256": "6c84f192fd245fe37fc0b0a2288e451b51db6296ffdfbf777eda30f9eec2edaa"
+      },
+      "review/attempt-index.json": {
+        "bytes": 2686,
+        "sha256": "3254aee76bc993b51f8348fc4d1b359855c17b8362bcbc488c3afb0bfc4387b1"
+      },
+      "review/final-saved-review-domain-ranges.json": {
+        "bytes": 454,
+        "sha256": "2e244fcbb30e17b6b050c21f069e713f36eabed79014c4e5e84f37135f236b57"
+      },
+      "review/final-saved-review-summary.json": {
+        "bytes": 9491,
+        "sha256": "5de86042b5dcae27ddb03c34b2ae55ced3033ab894c581b2ed81549f2360eca2"
+      },
+      "review/final-saved-review-v2.log": {
+        "bytes": 3300,
+        "sha256": "e7c97e5e43ae2a5a75a580cc88d35135d788334326098faaeb9427c19ff57ab7"
+      },
+      "review/final-saved-review-v2.py": {
+        "bytes": 18368,
+        "sha256": "17fdb193d7faee39cb8a6f4ffc298e77ebf86ca9d29ced06e2a309c83faa947f"
+      },
+      "review/final-saved-review.log": {
+        "bytes": 278,
+        "sha256": "4d60ea9fb2bbe02277f0daefdc0b4cf70b58feab9782cab95faacb701197ab0d"
+      },
+      "review/final-saved-review.py": {
+        "bytes": 18273,
+        "sha256": "2b66c43615f7e93fbcd52585e8f3bd353a2192ad54a1cb3fa94d01d71af882b1"
+      },
+      "review/final-saved-review.txt": {
+        "bytes": 5567,
+        "sha256": "7d8f7463b5f5a5645b094e0d0277a3d7e80e40fdb030db9d6bab1bef7b5e0292"
+      },
+      "review/review-checklist.txt": {
+        "bytes": 7490,
+        "sha256": "43a3577101b9df85e9efe0c942f823344ec248a4f0d64b81092511900bbd7131"
+      },
+      "root-member-verification.json": {
+        "bytes": 580,
+        "sha256": "81af61139c1e0c6b3686253e0d087f2259277d2f1d7729c4915818348e5c82df"
+      },
+      "run-audit.json": {
+        "bytes": 1149,
+        "sha256": "1a92adab3ffd186a38722b32d05f314ed615a77a71febb6d5a2d3df0d4689ae5"
+      }
+    },
+    "path": "0451/retention.json",
+    "sha256": "6c84f192fd245fe37fc0b0a2288e451b51db6296ffdfbf777eda30f9eec2edaa"
+  },
+  "returned_complete_native_arcs": 50,
+  "saved_review_summary": {
+    "attempts_preserved": "0451/review/attempt-index.json",
+    "independent_stdlib_saved_only": true,
+    "initial_harness_failure": "compact plan JSON encoding; external v2 corrected only canonical encoding, no run data or maintained source changed",
+    "maintained_audit_or_science_rerun": false,
+    "passed": true,
+    "path": "0451/review/final-saved-review-summary.json",
+    "sha256": "5de86042b5dcae27ddb03c34b2ae55ced3033ab894c581b2ed81549f2360eca2"
+  },
+  "schema": "ariadna-e44-checkpoint-outcome-v1",
+  "spacecraft_dry_mass_kg": 500,
+  "spacecraft_initial_mass_kg": 2000,
+  "stage": "E44.3",
+  "start_epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+  "target_closure": false,
+  "time": "TDB seconds since J2000",
+  "units": "SI",
+  "universal_endpoint_repair_claim": false,
+  "whole_hour_domains_passed": 46
+}

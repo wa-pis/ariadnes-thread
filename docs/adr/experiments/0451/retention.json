@@ -1,0 +1,37 @@
+{
+  "archive_regular_members": 341,
+  "cold_audit_count": 1,
+  "cold_audit_outside_sealed_run": true,
+  "entire_sealed_run_in_archive": true,
+  "files": {
+    "e44-retained-evidence-0451.members.json": {
+      "bytes": 168399,
+      "sha256": "932289f9b42d80f2ad5612a7adf1defbe19d2c7d475af4cfb07cd15ff61cd2c3"
+    },
+    "e44-retained-evidence-0451.tar.gz": {
+      "bytes": 16551791,
+      "sha256": "10247bc455214673347861347e1852641d18bda6441d21c3bf154e611fbfc1e2"
+    },
+    "evidence-verification.json": {
+      "bytes": 1563,
+      "sha256": "2750ccf144ea4d361256e283359ce6a9fe6229f79402520d0a1f71ae505ad381"
+    },
+    "root-member-verification.json": {
+      "bytes": 580,
+      "sha256": "81af61139c1e0c6b3686253e0d087f2259277d2f1d7729c4915818348e5c82df"
+    },
+    "run-audit.json": {
+      "bytes": 1149,
+      "sha256": "1a92adab3ffd186a38722b32d05f314ed615a77a71febb6d5a2d3df0d4689ae5"
+    }
+  },
+  "independent_saved_review": "independent-saved-review.txt (retained separately after archive selection)",
+  "measured_head": "238e52338bbcebedbbe14864c9e1595b4ed0935b",
+  "native_run_count": 1,
+  "originals_unchanged": true,
+  "physical_validation": false,
+  "runtime_changed": false,
+  "schema": "ariadna-e44-result-retention-v1",
+  "target_closure": false,
+  "uncompressed_file_bytes": 70234314
+}

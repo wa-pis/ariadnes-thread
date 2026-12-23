@@ -1,0 +1,32 @@
+{
+  "M3_complete": false,
+  "broken_paths": [],
+  "checked_utc": "2026-12-23T15:28:58.380289+00:00",
+  "current_state_lines": 58,
+  "diff_check_passed": true,
+  "full_qualification_suites_repeated": false,
+  "independent_numerical_review_passed": true,
+  "independent_publication_review_passed": true,
+  "json_files_parsed_finite": 10,
+  "local_markdown_paths_checked": 626,
+  "measured_head": "238e52338bbcebedbbe14864c9e1595b4ed0935b",
+  "openspec_strict_passed": true,
+  "original_run_and_cold_audit_not_repeated": true,
+  "outcome_sha256": "3b3563e6fbb81623555c2e1b51b28f041ec6e00d17fcba2f371a84bb9d366131",
+  "passed": true,
+  "physical_validation": false,
+  "published_outcome_pins_checked": 17,
+  "ruff_src_tests_passed": true,
+  "runtime_pins_unchanged": 156,
+  "schema": "ariadna-e44-result-documentary-verification-v1",
+  "snapshot_scope": "published evidence before this derived verification record; runtime/tests are unchanged from qualified238e523",
+  "target_closure": false,
+  "tracked_changed_paths": [
+    "CURRENT_STATE.md",
+    "docs/adr/0450-design-exact-hour-checkpoint-coast.md",
+    "docs/adr/README.md",
+    "openspec/ROADMAP.md",
+    "openspec/changes/refine-physical-trajectory/tasks.md"
+  ],
+  "tracked_runtime_tests_model_dependencies_and_protected_bytes_unchanged": true
+}

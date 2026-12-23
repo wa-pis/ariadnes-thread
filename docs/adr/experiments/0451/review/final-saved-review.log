@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/private/tmp/ariadna-e44-retained-3unsf6af/final-saved-review.py", line 49, in <module>
+    assert digest(plan)==request['plan_sha256']==q['plan_sha256']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
