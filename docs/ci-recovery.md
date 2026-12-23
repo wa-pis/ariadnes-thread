@@ -17,13 +17,31 @@ The supplied 150-position reconstruction is a search index, not direct
 exception evidence. The [629 job](https://github.com/wa-pis/ariadnes-thread/actions/runs/49672645195/job/153000614680)
 has direct `FileNotFoundError` evidence for test writes under `/private/tmp`.
 
-[Fresh Linux baseline](https://github.com/wa-pis/ariadnes-thread/actions/runs/51355802913)
-uses unchanged `1cf7073` plus external reporting tools, records the three
-actual collections and seven independent first-failure groups. Its diagnostic
-mode is deliberately incomplete/red. The initial workflow syntax rejection at
-`b47cabd` is preserved; `e8b13c5` moves runner path initialization into a step.
+[Fresh Linux baseline](https://github.com/wa-pis/ariadnes-thread/actions/runs/51360699395)
+uses unchanged `1cf7073` plus external reporting tools. Both Ubuntu runners
+record identical genuine collections: 11,283 portable, 530 live and 42 archive.
+All seven independent diagnostic groups completed; before/after checkout
+snapshots are identical. Its diagnostic mode is deliberately incomplete/red.
+The earlier baseline and initial workflow syntax rejection at `b47cabd` remain
+preserved; `e8b13c5` moves runner path initialization into a step.
 Repaired full Ubuntu qualification is pending; focused local passes do not
 establish it.
+
+| Baseline group | Direct first result |
+| --- | --- |
+| A-9 | `ValueError: unexpected fixed-origin admission schema or runtime` |
+| E43 | History checks pass; `ValueError: E37: E43 installed source or binary changed` |
+| Orbit | `FileNotFoundError` opening the production `/private/tmp` lock |
+| Common entry | Setup refuses `precision campaign explicit new runtime inventory` |
+| Continuous | Setup cannot write the artificial basis marker under `/private/tmp` |
+| E23 | All five actual parameterizations pass in this baseline |
+| E24 | Both actual parameterizations pass in this baseline |
+
+The clock defect was reproduced separately under controlled fractional clocks;
+it was not observed in this particular Linux baseline. Environment/import,
+installed CLI and real native smoke checks pass before these diagnostics.
+The [durable baseline receipt](ci-recovery-baseline.json) records exact commands,
+first tracebacks, package builds, inventory hashes and unchanged snapshots.
 
 ## Repairs and test mapping
 
@@ -44,6 +62,7 @@ they do not skip a platform or replace the runtime identifier.
 | Precision → step → common-entry → cutoff → departure fixture chain | Same nodes and assertions; newly generated artificial ancestry, full current paths/hashes and artificial prior qualification | Two roots, duplicate basenames, changed/missing/duplicate/escaping/linked source negatives |
 | Orbit/continuous/span/epoch/continuation/padded/locality families | Same nodes; per-fixture marker/output paths; actual synthetic cold CLI with only lock directory relocated | Real cross-process same-key/different-`TMPDIR` conflict, independent keys, release and `O_NOFOLLOW` symlink refusal |
 | E23/E24 fixture consumers | Same nodes; representable artificial request deadline rounded inward; exact binary clock ticks for artificial audit records | Limits 60/120/150/180/420, exact cap and both adjacent floats, expiry and original overflowing request refusal |
+| Earth-coast and long-B mocked parent launchers | Same four parameterized nodes; explicit artificial interpreter path, asserted at the mocked child boundary | Two required exact wrong-environment-name refusals before output or dispatch |
 
 Names in this table abbreviate the `tests/` prefix and `.py` suffix. The full
 parameterized before/after inventories in CI artifacts are authoritative.
@@ -54,11 +73,16 @@ Synthetic successes are labeled and never described as A-9 or case39 replay.
 
 ## Verified local observations
 
-- Reporting: 14 artificial checks pass, including first call/setup traceback
+- Reporting: 17 artificial checks pass, including first call/setup traceback
   before a later test finishes, collection failure, interruption, unchanged
   collection/order, exact nonzero exit preservation, fail-closed reports,
   real miniature Makefile acceptance/mutation controls and structured artifact
-  redaction, including JUnit.
+  redaction, including JUnit. A real collected nodeid is 2,000,063 bytes; bounded
+  URL matching and quiet console collection avoid quadratic reporting cost.
+  All three real collections then complete in 8.759 s without losing nodeids.
+- Four artificial launcher cases directly reproduced `pinned space-nav Python
+  required` in the unique environment. Their corrected data boundaries plus
+  two exact refusal controls pass in 0.06 s; historical launcher bytes stay fixed.
 - Portable fixtures/real locks/common-entry: 22 focused passes in 26.91 s;
   legacy source refusal passes separately. A larger synthetic continuation
   check was intentionally interrupted after one pass in 210.82 s to preserve
