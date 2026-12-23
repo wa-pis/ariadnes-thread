@@ -3,7 +3,7 @@
   "source_sha": "c73ef7a425c5f14e03d75b72dd5ca759aac3ca80",
   "full_run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51418447545",
   "diagnostic_run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51418499493",
-  "full_portable_status": "running_at_receipt",
+  "full_portable_status": "success_verified",
   "full_live_status": "success_verified",
   "exact_make_acceptance": {
     "status": "success_verified",
@@ -17,8 +17,8 @@
   },
   "diagnostic_expected_groups": 23,
   "diagnostic_expected_cases": 57,
-  "full_acceptance_complete": false,
-  "reported_at_utc": "2026-12-23T21:14:51.374574+00:00",
+  "full_acceptance_complete": true,
+  "reported_at_utc": "2026-12-23T22:04:39.646897+00:00",
   "prior65_status": "ci-recovery-65e2-status.json",
   "prior_e6_diagnostic": "ci-recovery-candidate-diagnostic-e6c2.json",
   "prior_e6_live": "ci-recovery-live-e6c2.json",
@@ -33,7 +33,7 @@
     "tests/test_research_checkpoint_native.py": "0c4b77a39448e87c079db5945af5f0d8bd1368b1b1c9aa7d4244059170c4ff23",
     "tests/test_research_sensitivity_derived.py": "7b26dfa678f5cb2ae0583f51dbcfe5f1a98217a8b190b862a5a1a1082e7c2340"
   },
-  "scope": "Actual full runs freeze c73. Later documentation-only HEADs do not transfer scientific qualification. All156 protected sources/pins/historical evidence unchanged.",
+  "scope": "Complete verified Linux qualification on c73 only. Superseded by65f4 test-boundary revision, whose full acceptance is independently pending. No scientific/native authority transfers.",
   "diagnostic_status": "all_23_groups_57_cases_passed_diagnostic_intentionally_red",
   "current_diagnostic": "ci-recovery-candidate-diagnostic-c73e.json",
   "current_live": "ci-recovery-live-c73e.json",
@@ -54,5 +54,24 @@
   "original_node_preservation": "ci-recovery-node-preservation-c73e.json",
   "prior_e6_portable": "ci-recovery-current-portable-e6c2.json",
   "superseded_for_new_fixture_revision": true,
-  "superseding_fixture_proof": "ci-recovery-claimed-source-timer.json"
+  "superseding_fixture_proof": "ci-recovery-claimed-source-timer.json",
+  "portable_receipt": "ci-recovery-current-portable-c73e.json",
+  "workflow_conclusion": "success",
+  "required_gate": {
+    "name": "Python quality and scientific tests",
+    "job_id": 158974130798,
+    "conclusion": "success"
+  },
+  "verified_portable": {
+    "selected": 11689,
+    "passed": 11636,
+    "unchanged_skipped": 53,
+    "failures": 0,
+    "errors": 0,
+    "pytest_elapsed_s": 8137.402288131,
+    "frozen_files": 3883,
+    "conda_packages": 399,
+    "artifact_id": 17709222907,
+    "artifact_zip_sha256": "911ea10312a7e8c4fa17359f1aa0feccaa1e5af65e0092f00e2707e6dfa5aedd"
+  }
 }

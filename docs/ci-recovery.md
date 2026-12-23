@@ -80,8 +80,16 @@ preserved. Full portable/exact Make/final gate remain pending.
 
 The preceding `c73ef7a425c5f14e03d75b72dd5ca759aac3ca80` measurements remain separate:
 [full portable/live/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51418447545)
-is still running; all 23 diagnostic groups / 57 cases passed without skips,
-with the diagnostic contract deliberately red/incomplete.
+is now completely successful, with all four mandatory jobs and the exact
+`Python quality and scientific tests` gate green. Its full portable selected
+all 11,689 cases: 11,636 passed / 53 unchanged skips (52 archive + one SPK), no
+failures or errors, in 8,137.40 s (135.62 min). All start IDs, JUnit, phases,
+selection/order and completion checks agree; all 3,883 files/HEAD/status stay
+frozen, all 156 sources equal the baseline. Its actual resolution is 399
+packages; all three inventories match its other runners byte for byte.
+[Portable and gate receipt](ci-recovery-current-portable-c73e.json).
+All 23 diagnostic groups / 57 cases also passed without skips, with the
+diagnostic contract deliberately red/incomplete.
 [Diagnostic receipt](ci-recovery-candidate-diagnostic-c73e.json). Full live passed
 all 531 selected cases: 484 passed / 47 unchanged skips / no failures or errors,
 in 839.08 s. JUnit, phases and exact node order agree; all 3,883 files, clean status
@@ -93,8 +101,8 @@ Ruff, portable 11,636 passed / 53 skipped (5,537.83 s), then genuine live
 484 passed / 47 skipped (684.37 s). Total macro 6,230.65 s, return code zero;
 all 3,883 files/HEAD/clean status remain frozen and all 156 sources match c73.
 [Exact Make receipt](ci-recovery-quality-c73e.json). This positive belongs to
-c73; its separate mandatory portable/gate and all current65f4 full checks are
-not established by that macro result.
+c73; its independent mandatory portable/gate receipts above establish that
+revision's full Linux result. It does not qualify the new65f4 test revision.
 [Read-only compatibility proof](ci-recovery-compatibility-current.json) checks the
 complete c73 patch against `f78e1ef` in an untouched full clone.
 [Exact-SHA static acceptance](ci-recovery-static-c73e.json) passed strict OpenSpec
@@ -130,7 +138,7 @@ Completed `65e2aa3` portable selected all 11,683 cases: 11,603 passed,
 the 3,866-file snapshot are complete/unchanged. Its 27 failures have the already
 repaired isolation, exact-source-refusal, stale-timeout and first-traceback
 synchronization causes. [Exact receipt](ci-recovery-current-portable-65e2.json).
-The [aggregate completed-run receipt](ci-recovery-portable.json) now preserves six
+The [aggregate completed-run receipt](ci-recovery-portable.json) now preserves seven
 complete required portable and eight complete Make-portable attempts: 48 distinct
 failed nodes in required runs, 72 including Make. Two earlier diagnostic first
 failures remain separately scoped. Every failed group has a focused repair; the original derived child exception remains unavailable.
