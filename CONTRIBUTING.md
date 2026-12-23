@@ -88,6 +88,10 @@ and real native smoke, streamed stdout/stderr, flushed setup/call/teardown and
 collection failures, JUnit, result JSON and before/after checkout hashes.
 Logs are redacted before publication. Hard cancellation can prevent upload.
 Missing, empty or incomplete mandatory reports fail validation.
+Console lines longer than 4,096 characters use numbered `CI console part i/n`
+records to keep the runner responsive. Concatenate their payloads and JSON
+decode once to recover the exact original line. Artifact streams retain the
+complete original nodeids and logs without this transport encoding.
 
 For local observable checks, activate the isolated environment and use an
 output directory outside the clone:

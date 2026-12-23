@@ -73,13 +73,18 @@ Synthetic successes are labeled and never described as A-9 or case39 replay.
 
 ## Verified local observations
 
-- Reporting: 17 artificial checks pass, including first call/setup traceback
+- Reporting: 19 artificial checks pass, including first call/setup traceback
   before a later test finishes, collection failure, interruption, unchanged
   collection/order, exact nonzero exit preservation, fail-closed reports,
   real miniature Makefile acceptance/mutation controls and structured artifact
   redaction, including JUnit. A real collected nodeid is 2,000,063 bytes; bounded
   URL matching and quiet console collection avoid quadratic reporting cost.
   All three real collections then complete in 8.759 s without losing nodeids.
+  Long runtime console lines are additionally encoded into numbered parts of
+  at most 4,096 characters; concatenating payloads and JSON decoding recovers
+  every original character. Raw artifact streams stay unchanged. Actual 2 MB
+  nodeid and four-byte Unicode/error controls pass; the final three collections
+  take 8.96 s (11,363 portable / 530 live / 47 archive).
 - Four artificial launcher cases directly reproduced `pinned space-nav Python
   required` in the unique environment. Their corrected data boundaries plus
   two exact refusal controls pass in 0.06 s; historical launcher bytes stay fixed.
@@ -96,6 +101,14 @@ Synthetic successes are labeled and never described as A-9 or case39 replay.
 - Ruff, strict `openspec validate refine-physical-trajectory --strict` and
   `git diff --check` pass. Complete portable/live and exact `make check` remain
   pending on Ubuntu; no local full suite is claimed.
+
+The older `e8b13c5` baseline stalled with unbounded console lines. Its original
+redactor handles the actual 2 MB nodeid in 0.0081 s, so the later quadratic
+generic-URL regex does not explain that older attempt. A
+[runner report of the same long-line symptom](https://github.com/actions/runner/issues/3582)
+motivates bounded transport; that report alone does not establish this run's
+exact cause. The replacement quiet baseline completed all diagnostics. Earlier
+cancelled full runs remain incomplete evidence rather than qualification.
 
 The four strict historical E37–E40 positive admissions pass in the isolated
 Mac environment. Strict E43 correctly refuses its changed installed kernel:
