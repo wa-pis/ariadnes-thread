@@ -1,0 +1,87 @@
+E43 independent native endpoint source review
+Base: 5368cb050cb2be0e905cca6c0f3b22ae09632a50
+Scope: source/header inspection only after consumed E42.3. No TudatPy/native import, SPICE, integration, tests, scientific calculations on new data, or repository edits. This file is the only requested output mutation.
+Canonical repository: /Users/agrudin/dev/my/ariadna
+
+Current retained facts
+- CURRENT_STATE.md and ADR0447 were reread. E42 is consumed and independently audited.
+- ADR0447 documents literal false native equality at the day-coast end, with actual/expected within-hour seconds differing by +2^-41 s while absolute binary64 projections agree.
+- This is not a license to repeat E42, use its partial terminal state, or identify its upstream arithmetic from an endpoint label.
+- No new result or physical/mission claim is made by this source review.
+
+Production path, source-supported
+1. src/space_nav/research_propagation.py:570-579 creates a hybrid termination: original custom sampled guard + time_termination(end, terminate_exactly_on_final_condition=True), fulfill_single_condition=True.
+2. src/space_nav/trajectory.py:1781-1807 creates the registered RK variable-step integrator from the explicit profile, including unchanged seven-state tolerances/min/max steps and assess_termination_on_minor_steps=False.
+3. trajectory.py:1862-1872 constructs translation, mass and multitype settings at the same initial epoch; trajectory.py:1910 calls create_dynamics_simulator.
+4. Installed include/tudatpy/scalarTypes.h:18-20 binds TIME_TYPE to tudat::Time, STATE_SCALAR_TYPE to double.
+5. Installed bindings dynamics/simulator/expose_simulator.cpp:383-388 call createDynamicsSimulator<STATE_SCALAR_TYPE,TIME_TYPE>. dynamicsSimulator.h:1337-1350 calls integrateEquations<...,TimeType>.
+6. include/tudat/basics/tudatTypeTraits.h:103-105 gives scalar_type<Time>::value_type = long double. integrateEquations.h:732-747 instantiates the native integrator with that scalar step type. The retained clock qualification pins this osx-arm64 build's long double to 53 significand bits; the type name must not imply extra precision.
+7. integrateEquations.h:622-634 checks termination with static_cast<double>(currentTime); if iterateToExactTermination(), it enters propagateToExactTerminationCondition.
+8. integrateEquations.h:384 turns step-size control off. The hybrid function at :190-208 examines only constituent conditions marked exact. Here the custom guard is not exact, and fixed-time is exact.
+9. Fixed-time getFinalStateForExactTerminationCondition at integrateEquations.h:297-307 performs:
+     TimeStepType finalTimeStep = timeTerminationCondition->getStopTime() - secondToLastTime;
+     integrator->rollbackToPreviousState();
+     endState = integrator->performIntegrationStep(finalTimeStep);
+     endTime = integrator->getCurrentIndependentVariable();
+   getStopTime() returns double (propagationTermination.h:172); secondToLastTime is native Time. This fixed-time branch performs one rollback/re-step, with no subsequent equality test or iterative native-target correction.
+10. Time::operator-(double,Time), timeType.h:253-257, constructs Time(double) then performs component subtraction; Time-Time subtraction at :217-221 normalizes its result.
+11. Time conversion to long double at timeType.h:968-972 calls getSeconds<long double>(); :938-940 forms fullPeriods*3600 + within-hour seconds. This collapses the split difference into a single scalar duration.
+12. The RK routine evaluates stages at currentTime + c_i*step (rungeKuttaVariableStepSizeIntegrator.h:516), then on acceptance saves previous state/time and updates native time with currentIndependentVariable_ += stepSize (:538-540).
+13. Time::operator+=(long double), timeType.h:401-405, constructs a new split Time from that scalar, then adds its split components (:379-383) and normalizes. normalizeMembers at :1035-1043 uses computeModuloAndRemainder; basicMathematicsFunctions.h:77-84 uses rounded division/floor and subtraction.
+14. With step-size control disabled, RK computeNextStepSizeAndValidateResult returns true without the adaptive error/min/max validator (rungeKuttaVariableStepSizeIntegrator.h:570-587). This is existing exact-termination replay behavior; proposing new terminal control must not inaccurately claim the existing validator still runs during that replay.
+15. integrateEquations.h:417-425 removes the last overshoot solution entry and inserts endTime/endState, then re-enables step-size control at :446. It uses the computed native clock, rather than assigning the requested stop epoch to a saved state.
+16. The time_termination binding explicitly warns that very minor final deviations can occur (expose_propagator.cpp:1437-1439). Its “exact” documentation is not a stronger guarantee of native equality than these operations.
+
+Primary hypothesis, not an attribution
+The source's split-native-difference -> scalar-long-double -> split-step -> native-add-back is not generally an identity in finite arithmetic. Subtraction normalization, scalar projection, step reconstruction, accepted native addition, and normalization are candidate first divergence sites. A target specified as a binary64 absolute constructor can still be missed in its native within-hour member. E42's end witness alone does not distinguish these sites.
+Normal adaptive accumulation may determine a predecessor whose exact components make the terminal round trip lose information; that does not establish that the earlier accumulation itself violated any scheduled boundary.
+Copy/assignment normalization matters. The E42 offline oracle models the Python-bound arithmetic return-copy path. C++ internal expression/copy-elision semantics are different; do not claim that replaying the Python-bound operator alone reproduces the internally computed final step. Qualify the exact compiled source expression and relevant constructors/assignments.
+
+Minimum useful prospective observation
+- Preserve the existing strict start/end checks, scientific payload and all error priority.
+- At the same guarded native history read, record lossless components for the final native key and the immediately preceding native accepted key, each with existing reconstruction/native-zero proofs.
+- Pin actual save-every-accepted-step settings. propagationProcessingSettings.h:107-114 defaults resultsSaveFrequencyInSteps=1, and :147-170 implements it. integrateEquations.h:593 saves each accepted step; exact replay removes only the overshoot record. Under those verified conditions the saved predecessor should correspond to the rollback predecessor. Prove this in controlled fixtures, including same-label distinct native keys.
+- Include native-history ordinal, direction, expected constructor, raw source/runtime identity, and whether the time branch or a guard triggered. A missing predecessor must remain unavailable, never be inferred from its absolute label.
+- A source-faithful, separately qualified arithmetic witness should record native expected-minus-predecessor before scalar conversion, the scalar finalTimeStep word, Time(finalTimeStep), native predecessor plus that step, and the observed endpoint. Until direct internal telemetry exists, distinguish independent reconstruction of those intermediates from native observation of them.
+- Qualify with manufactured components and constant/analytic coupled-state arcs, no retained mission data. Use the existing pinned native Time plus an independent exact-rational oracle and, if needed, a small standalone probe compiling the exact installed header expression. Record compiler/ABI/flags and copy/elision semantics; do not modify installed headers/bindings.
+- Only a new accepted recipe may authorize a fresh scientific observation. Do not silently repeat consumed E42 for the extra predecessor.
+
+Feasible minimal exact-equality-preserving direction
+A prospectively fixed numerical checkpoint inside the target native hour can make a short final coast segment arithmetically well-conditioned without changing the mission endpoint, force model, registered T2 tolerances/steps, or dependencies:
+- Propagate freshly to the checkpoint; require the original exact native constructor gate before continuing.
+- Carry its actual seven-component state, mass and constant-origin provenance. Never reset to an archived/ideal target.
+- Propagate a real final segment using the same shared engine/settings and all original guards.
+- If the checkpoint's within-hour seconds and target seconds are in the same hour with target/2 <= checkpoint < target, every forward rollback predecessor inside that segment remains in the same-hour Sterbenz range. Under qualified binary64 source semantics, target-minus-predecessor can then be exact, its zero-period scalar projection loses no component, and add-back can land on the exact native target.
+- This is a conditional source-level route, not a qualified repair. The checkpoint's own terminal equality is NOT guaranteed by this argument. Its exact word must be fixed prospectively, and any refusal stops with preserved evidence; do not search/retry nearby checkpoint words.
+- The fresh checkpoint introduces a real segmentation/reinitialization and a new fixed-origin numerical context; it cannot be claimed bitwise equivalent to the original unsplit coast. Qualify scientific state/profile agreement and every new physical join independently, plus guard/mass accounting.
+- Establish finite/range/positive-step and no-hour-rollover preconditions exactly. A target at an hour boundary needs a separate proven recipe. Do not present a generic max-step reduction as a proof; it changes a registered numerical setting and still does not by itself prove native equality.
+- A terminal-step selector could instead prove native predecessor plus a candidate scalar step equals the native requested constructor BEFORE propagating that step, then perform the actual RK step and recheck equality. It must fail if no suitable candidate exists; one representable scalar step is not universally guaranteed. No end-time assignment, key replacement, state relabeling or accepting inequality is allowed.
+
+API/implementation feasibility constraint
+The installed Python numerical-integrators binding is empty/commented (math/numerical_integrators/expose_numerical_integrators.cpp:33-50). Simulator exposes state_derivative_function/history and whole-simulator integration, but no integrator pointer, rollback, performIntegrationStep, or final-step hook. The necessary C++ methods do exist in headers (numericalIntegrator.h:225; rungeKuttaVariableStepSizeIntegrator.h:310,368), but modifyCurrentIntegrationVariables would explicitly overwrite time and is not an allowed repair.
+I found no existing public one-option Python setting that guarantees this exact native target while preserving the original profile. Direct control requires a separately designed/qualified application-owned native adapter (with no installed dependency mutation), or a justified numerical segmentation recipe. Do not conceal this access limitation by forking the force model/RK implementation or changing the mission contract.
+
+Qualification/refusal requirements
+- Complete original pipeline observation before capture proof operations; preserve original first exception and stop after capture/custody failure.
+- Constructed same-hour/rollover cases, both signs, exact/signed zero, normalization boundaries, cancellation and rounded subtraction need independent oracles.
+- Include cases where the scalar round trip misses a native target despite the same absolute label, and cases where the candidate final step has no exact landing.
+- Prove checkpoint identity, real state/mass carry, exact starts/ends, scientific profile/state differences, no extra arc on refusal/cancel/prefix mismatch, and original guard precedence.
+- Cold entry/audit must separate artifact validity, arithmetic attribution, endpoint admission and physical accuracy.
+- This source review establishes neither the actual extra-ULP creation site nor a successful native fix.
+
+Installed path prefix for source references:
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/
+Binding-source paths above are under lib/python3.12/site-packages/tudatpy/.
+
+Read installed source pins (SHA256):
+6d7ab09180d4108ad554e579548c0f2d0f4816570b5d453a828a22c3516ec9ec  include/tudatpy/scalarTypes.h
+464c217be355f8186e5d29ebd08923bb601e3b59b6d2bb0c527d38b74d424272  include/tudat/basics/tudatTypeTraits.h
+215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6  include/tudat/basics/timeType.h
+68b0d86c0a5d0c2eeadba6ed90b88db7098e7d5cc0eda0a7013b0cd2bc8f685d  include/tudat/math/basic/basicMathematicsFunctions.h
+61f13679524b5f2a8e6353a434496bb86ef54548711f3a00e010194941465391  include/tudat/astro/propagators/integrateEquations.h
+687a8f780615a5e141578f6d86ef2016f2cf4e8fb8e4d63b3fccc5def35e415e  include/tudat/math/integrators/rungeKuttaVariableStepSizeIntegrator.h
+d158a2f6353687d9c47a0db0761a55738df337556fa0e9fdf38186e11ecf331f  include/tudat/simulation/propagation_setup/propagationTermination.h
+d429e93aaae74d731d83af458915f26c75d3a56c2c745f8cff6f6cd0f63f00e3  include/tudat/simulation/propagation_setup/propagationProcessingSettings.h
+998424ff48abdc89bf7737bcda1997cd8cd8292a08acb51c18870cde1d3bcea7  lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/propagator/expose_propagator.cpp
+01380844570f64427bb51a1dc244730ff9b29160df251b98eb46a47bc2102fb2  lib/python3.12/site-packages/tudatpy/dynamics/simulator/expose_simulator.cpp
+5a079ab119c66e7b3db72493e5f8f4a8ec455f3ff42a00f500a88b47cda602fa  lib/python3.12/site-packages/tudatpy/math/numerical_integrators/expose_numerical_integrators.cpp

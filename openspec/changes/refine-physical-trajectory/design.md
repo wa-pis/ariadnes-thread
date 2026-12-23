@@ -1,33 +1,38 @@
-## E42 — diagnose exact native epoch custody
+## E43 — identify native terminal-time construction
 
-[ADR0446](../../../docs/adr/0446-design-native-epoch-refusal-capture.md)
-selects lossless scalar-operand capture at the unchanged native epoch gate,
-with pinned ABI and per-object native round-trip proofs. Keep raw equality,
-native subtraction, float projection and mathematical component difference
-separate. A missing or lossy witness is incomplete, not permission to accept.
-Original errors and scientific decisions remain authoritative; capture is off
-by default and old/new source identities are recorded honestly.
+[ADR0448](../../../docs/adr/0448-design-native-terminal-time-roundtrip.md)
+defines one source-supported observational campaign. Preserve the existing
+native equality/subtraction/projection gate and all physical/scientific
+settings. The backend computes a scalar final step from a split Time
+difference and adds a reconstructed split step; that rounded round trip is
+a hypothesis, not an attributed E42 cause or a repaired epoch.
 
-Qualify the actual cold entry and independent rational auditor on artificial
-and controlled native cases, saved-input admission and full frozen suites.
-Only after qualified push/preflight, run the exact case39 T2 burn and a
-conditional day coast in the same environment, with exact prefix parity and
-fresh carry. Stop on first failure or day completion. No optimizer, T3,
-Mars branch, response completion or automatic retry. A new observational
-recipe does not retroactively repair E41 or authorize resumed corrections.
-No campaign quotas; cancellation and actual resource accounting remain.
-E42.2 is qualified in the [receipt](../../../docs/adr/experiments/0446-native-epoch-qualification.json):
-11,086 portable / 529 live passes, independent cold review and frozen checkout.
-The audit separately models the pinned operator return-copy normalization;
-its corrected oracle never replaces native equality or changes the epoch gate.
+Stage references to adjacent final native saved keys and row/count bindings;
+perform extra native proof/replay operations only after original end-epoch
+decisions and witnesses are sealed. Require actual save-every-step settings,
+lossless scalar/native-zero proofs and a qualified map/getter/copy/rollback
+identity bridge. A saved key is not automatically a directly observed
+internal predecessor. Keep modeled intermediates separate from observations
+and model internal arithmetic separately from Python return-copy behavior.
+Use fresh clones for in-place challenges; do not mutate history keys.
+
+Extend the maintained cold entry and stdlib auditor with new E43 authority,
+explicit old/new source identities, artificial/source oracles and controlled
+Time/zero-derivative terminal arcs. Qualify retained static admission, frozen
+full portable/live suites, Ruff and strict before the sole fresh T2 burn/day
+observation. Exact scientific burn-prefix comparison and fresh carry remain
+mandatory; no reset, relabel, gate relaxation, automatic retry or fit. Audit
+source consistency and attribution limitations independently. Unknown query
+counts stay unknown; resource policy has no artificial campaign quotas.
+
+## E42 — consumed native epoch capture
+
 [ADR0447](../../../docs/adr/0447-retain-native-epoch-refusal-witness.md) retains
-the consumed E42.3 diagnostic and passing cold audit. The fresh burn prefix
-matches exactly; day-coast end actual/expected native seconds differ by
-+2⁻⁴¹ s while their absolute projected words agree. Equality is literally
-false and the unchanged first predicate refuses. This attributes the new
-occurrence, not its upstream creation or historical case39 operands. No
-repair, resumed fit or replay is adopted; a prospective recipe and new
-qualification are required. Native query count remains unmeasured.
+the exact fresh burn prefix, two arcs, six lossless witnesses and passing cold
+audit at unchanged sources qualified by [ADR0446](../../../docs/adr/0446-design-native-epoch-refusal-capture.md).
+The new day endpoint differs by +2⁻⁴¹ s natively despite matching float labels.
+Its first predicate refuses; upstream construction and historical native
+operands remain unknown. No repair or resumed fit was adopted; do not replay.
 
 ## E41 — continue the verified seam correction
 

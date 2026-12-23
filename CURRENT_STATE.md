@@ -2,16 +2,16 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E42.3 captured the exact native epoch refusal
+## Current: E43 terminal-time reconstruction designed
 
-[ADR0447](docs/adr/0447-retain-native-epoch-refusal-witness.md): two arcs, exact fresh case39 burn prefix, six complete witnesses; cold audit passed.
-Day-coast end native equality refuses +2⁻⁴¹ s (about 0.455 ps), hidden by the same absolute float label.
-This attributes the new predicate/magnitude, not the upstream creation or historical operands.
-[Outcome](docs/adr/experiments/0447-native-epoch-outcome.json) preserves errors, scalar proofs and resources; native query count unmeasured.
-No gate relaxation, repair, fit or retry. E41's accepted case30 seam stays 14,393,288.539 km / 978.865870 m/s.
-[ADR0446](docs/adr/0446-design-native-epoch-refusal-capture.md): unchanged sources qualified, 11,086 portable / 529 live; no full-suite rerun for result docs.
-Next: prospective native endpoint construction investigation and qualified exact-epoch solution; E41/E42 consumed.
-Automation follows standing continuation authorization, without artificial quotas; M3/task 3.9 remains open.
+[ADR0448](docs/adr/0448-design-native-terminal-time-roundtrip.md) fixes one prospective missing-predecessor campaign; source/binary inspection only. Native code converts a split Time difference to a scalar step and adds it back; upstream cause remains a hypothesis.
+Next: implement/qualify the maintained tail capture and independent internal-arithmetic audit, then one admitted fresh two-arc measurement.
+No native/SPICE/integration/tests in design; no repair, gate relaxation, fit or automatic replay.
+[ADR0447](docs/adr/0447-retain-native-epoch-refusal-witness.md): E42.3 audited, exact burn prefix and six complete witnesses; day-end native difference +2⁻⁴¹ s.
+A saved predecessor needs a qualified copy/rollback identity bridge; modeled intermediates are not observed native internals.
+E41/E42 consumed. Last accepted case30 seam remains 14,393,288.539 km / 978.865870 m/s; M3/task 3.9 open.
+Sources still qualified at 19e3b38: 11,086 portable / 529 live; no full-suite rerun for design docs.
+Automation follows standing continuation authorization, without artificial quotas; scheduler is authoritative.
 
 ## Prior: E40.3 independently audited and pushed
 

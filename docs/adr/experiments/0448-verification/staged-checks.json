@@ -1,0 +1,23 @@
+{
+  "all_other_staged_paths_diff_check_exit_code": 0,
+  "all_other_staged_paths_stderr": "",
+  "all_other_staged_paths_stdout": "",
+  "full_staged_diff_check_exit_code": 2,
+  "full_staged_diff_check_stderr": "",
+  "full_staged_diff_check_stdout": "docs/adr/experiments/0448-source/binary-evidence.txt:90: trailing whitespace.\n+   17 \ndocs/adr/experiments/0448-source/binary-evidence.txt:96: trailing whitespace.\n+  101 \ndocs/adr/experiments/0448-source/binary-evidence.txt:105: trailing whitespace.\n+  301 \ndocs/adr/experiments/0448-source/binary-evidence.txt:108: trailing whitespace.\n+  304 \ndocs/adr/experiments/0448-source/binary-evidence.txt:120: trailing whitespace.\n+  541 \n",
+  "only_exception": {
+    "lines": [
+      90,
+      96,
+      105,
+      108,
+      120
+    ],
+    "path": "docs/adr/experiments/0448-source/binary-evidence.txt",
+    "reason": "Preserve the exact pinned source-excerpt bytes, including whitespace-only lines after source line numbers. No prose or runtime-code exception.",
+    "sha256": "731dde8f65d4381c4a6e16a2102dd00a60cc332ec5fbcc664f8764b77bface10"
+  },
+  "schema": "ariadna-e43-staged-document-verification-v1",
+  "scientific_execution": false,
+  "unstaged_paths": []
+}

@@ -1,21 +1,16 @@
-## Current — diagnose the exact native epoch refusal
+## Current — identify native terminal-time construction before a repair
 
-[ADR0445](../../../docs/adr/0445-retain-adaptive-seam-correction.md) retains
-E41's accepted correction and next-stencil native epoch refusal; its specific
-operands are missing. [ADR0446](../../../docs/adr/0446-design-native-epoch-refusal-capture.md)
-defines E42: preserve the original gate, qualify lossless operand capture and
-an independent cold audit, then one conditional T2 departure/day diagnostic
-with exact prefix comparison. This observational recipe cannot complete the
-partial response or resume E41. Model, mission and tolerances stay fixed;
-there are no artificial campaign resource quotas. E42.2 is implemented and
-qualified: 11,086 portable and 529 live passes, with frozen checkout, Ruff and
-strict OpenSpec. The [qualification receipt](../../../docs/adr/experiments/0446-native-epoch-qualification.json)
-preserves the reviewed source identities and first oracle failure.
 [ADR0447](../../../docs/adr/0447-retain-native-epoch-refusal-witness.md) retains
-the consumed E42.3 diagnostic: exact fresh burn prefix, two arcs, six complete
-witnesses, and a day-coast end refusal of +2⁻⁴¹ s despite equal projected labels.
-The independent cold audit passes; no gate change or fit occurred. Next is
-a prospective investigation of exact native endpoint construction.
+E42's complete +2⁻⁴¹ s endpoint witness and passing cold audit, with unchanged
+epoch refusal. It lacks the exact native predecessor.
+[ADR0448](../../../docs/adr/0448-design-native-terminal-time-roundtrip.md)
+defines E43: capture adjacent native saved keys after original decisions,
+then independently reconstruct the pinned split-difference/scalar/add-back
+sequence. Qualify saving/copy/rollback identity, internal versus bound
+arithmetic, actual cold entry and full suites before one new conditional
+two-arc measurement. All physical inputs, T2 settings and gates stay fixed;
+there are no artificial quotas. No native work, cause attribution, repair or
+fit occurred in this source-only design. E41/E42 remain consumed.
 
 ## Prior — continue the independently verified seam correction
 

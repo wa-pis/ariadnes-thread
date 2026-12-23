@@ -1,5 +1,48 @@
 ## ADDED Requirements
 
+### Requirement: Reconstruct native terminal-time arithmetic without relabeling
+
+E43 SHALL follow ADR0448 as a new missing-predecessor observational recipe,
+keeping the original mission, dynamics, profiles and every scientific gate.
+Consumed E41/E42 evidence SHALL remain immutable; this recipe SHALL NOT
+adopt an endpoint repair or authorize a resumed fit.
+
+#### Scenario: Preserve the original decision before additional proofs
+
+- **WHEN** an armed E43 arc exposes its actual native saved history
+- **THEN** it SHALL stage the final two adjacent native keys, ordinal/count and corresponding row-word bindings without float-key lookup, key mutation or inferred operands
+- **AND** extra native capture/proof/replay operations SHALL occur only after the original end-epoch decision and witness are sealed; the original first exception and short-circuit order SHALL stay unchanged, with separate incomplete/custody status preventing later scientific work.
+
+#### Scenario: Establish the saved predecessor's identity honestly
+
+- **WHEN** E43 claims a native tail is available
+- **THEN** actual settings SHALL require integer save frequency 1, seconds-based saving disabled and minor-step termination false; each key SHALL pass lossless reconstruction/native-zero proofs with exact source/profile/arc/history binding
+- **AND** a qualified map/getter/assignment/copy/rollback bridge SHALL be required for an internal-operand claim; missing, lossy, changed or ambiguous evidence SHALL remain unavailable, never be recovered from an absolute float label.
+
+#### Scenario: Separate internal arithmetic from a binding probe
+
+- **WHEN** the independent cold auditor reconstructs the terminal sequence
+- **THEN** it SHALL use exact-rational rounded source operations for the scheduled constructor, internal split subtraction, scalar step, step constructor and in-place addition/normalization, preserving distinct mathematical and native values
+- **AND** Python-bound return-copy subtraction SHALL NOT substitute for the internal C++ path; native clone mutation/return SHALL be recorded separately, modeled intermediates SHALL NOT be labeled observed, and exact source-sequence consistency SHALL NOT alone assert direct internal telemetry, historical cause or a repair.
+
+#### Scenario: Qualify the actual diagnostic before the retained observation
+
+- **WHEN** E43.2 claims readiness
+- **THEN** retained static admission, artificial exact/boundary/error/copy/custody tests, actual cold entry, controlled pinned Time and manufactured zero-derivative RKDP87 terminal controls with known rollback operands, frozen full portable/live suites, Ruff and strict OpenSpec SHALL pass and be committed/pushed
+- **AND** exact old/new source identities and fresh E43 qualification authority SHALL remain distinct from consumed E42; no retained case39 dispatch, compiler/dependency change or installed-library mutation SHALL occur during qualification.
+
+#### Scenario: Measure the missing predecessor once with fresh carry
+
+- **WHEN** qualified E43.3 passes exact-input/runtime/resource preflight
+- **THEN** one fresh original T2 departure and its conditional day coast SHALL run in the same full-span environment/order, requiring exact scientific case39 burn-prefix parity and carrying the fresh state/mass/native epoch
+- **AND** it SHALL retain the first reached outcome and newly captured adjacent-key/replay evidence, then stop without T3, long transit, reverse branch, optimizer, repair, response completion, automatic retry or consumed E41/E42 replay.
+
+#### Scenario: Audit partial evidence and actual resources separately
+
+- **WHEN** the single separate cold E43 audit evaluates the saved observation
+- **THEN** it SHALL verify source/input custody, prefix/carry, raw guard/history, tail identity/proofs, copy/rollback qualification, separately modeled arithmetic and the original first error without native imports, SPICE or integration
+- **AND** it SHALL distinguish process success, artifact validity, capture completeness, conditional reconstruction, internal attribution and epoch acceptance; unknown native query counts SHALL remain unavailable, no artificial resource quota SHALL be introduced, and no diagnostic outcome SHALL establish trajectory closure or physical validity.
+
 ### Requirement: Diagnose exact native epoch refusal without weakening custody
 
 E42 SHALL follow ADR0446 as a new observational recipe, preserving the

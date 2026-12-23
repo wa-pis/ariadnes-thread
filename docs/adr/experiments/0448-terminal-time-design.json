@@ -1,0 +1,129 @@
+{
+  "automatic_retry": false,
+  "base_revision": "5368cb050cb2be0e905cca6c0f3b22ae09632a50",
+  "deferred": [
+    "epoch-repair",
+    "numerical-checkpoint-segmentation",
+    "new-native-final-step-adapter",
+    "resumed-E41-fit",
+    "T3-long-transit-reverse-Mars",
+    "M4-M6-ML-UI"
+  ],
+  "design_stage_execution": {
+    "integration": 0,
+    "native_imports": 0,
+    "optimizer": 0,
+    "runtime_tests": 0,
+    "spice_queries": 0
+  },
+  "hypothesis_status": "source-and-binary-supported; untested on missing E42 predecessor; not a repair",
+  "installed_prefix": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav",
+  "installed_source_binary_sha256": {
+    "include/tudat/astro/propagators/integrateEquations.h": "61f13679524b5f2a8e6353a434496bb86ef54548711f3a00e010194941465391",
+    "include/tudat/basics/timeType.h": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+    "include/tudat/basics/tudatTypeTraits.h": "464c217be355f8186e5d29ebd08923bb601e3b59b6d2bb0c527d38b74d424272",
+    "include/tudat/math/basic/basicMathematicsFunctions.h": "68b0d86c0a5d0c2eeadba6ed90b88db7098e7d5cc0eda0a7013b0cd2bc8f685d",
+    "include/tudat/math/integrators/rungeKuttaVariableStepSizeIntegrator.h": "687a8f780615a5e141578f6d86ef2016f2cf4e8fb8e4d63b3fccc5def35e415e",
+    "include/tudat/simulation/propagation_setup/propagationProcessingSettings.h": "d429e93aaae74d731d83af458915f26c75d3a56c2c745f8cff6f6cd0f63f00e3",
+    "include/tudat/simulation/propagation_setup/propagationTermination.h": "d158a2f6353687d9c47a0db0761a55738df337556fa0e9fdf38186e11ecf331f",
+    "include/tudatpy/scalarTypes.h": "6d7ab09180d4108ad554e579548c0f2d0f4816570b5d453a828a22c3516ec9ec",
+    "lib/python3.12/site-packages/tudatpy/astro/time_representation/expose_time_representation.cpp": "a70324509ecaec7359de2db3b9c888859a5230ee6aa0fb7c2b54495abb5287a3",
+    "lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/propagator/expose_propagator.cpp": "998424ff48abdc89bf7737bcda1997cd8cd8292a08acb51c18870cde1d3bcea7",
+    "lib/python3.12/site-packages/tudatpy/dynamics/simulator/expose_simulator.cpp": "01380844570f64427bb51a1dc244730ff9b29160df251b98eb46a47bc2102fb2",
+    "lib/python3.12/site-packages/tudatpy/kernel.so": "4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12",
+    "lib/python3.12/site-packages/tudatpy/math/numerical_integrators/expose_numerical_integrators.cpp": "5a079ab119c66e7b3db72493e5f8f4a8ec455f3ff42a00f500a88b47cda602fa"
+  },
+  "native_clock": {
+    "independent_variable_type": "tudat::Time",
+    "internal_step_type": "long double",
+    "long_double_significand_bits": 53,
+    "period_s": 3600
+  },
+  "observation": {
+    "additional_proof_operations": "only after the original epoch decision and witness are sealed",
+    "capture": "two adjacent native saved keys at the tail, exact scalar/native-zero proofs, full count/order and row-word binding",
+    "exact_scientific_prefix_required": true,
+    "history_tail_is_direct_internal_operand": false,
+    "path": [
+      "fresh-departure-burn",
+      "conditional-day-coast"
+    ],
+    "profile": "precision-fixed-origin-rkdp87-t2-v1",
+    "require_qualified_copy_and_rollback_identity_bridge_for_internal_operand_claim": true,
+    "save_frequency_in_seconds_required_status": "nan-disabled",
+    "save_frequency_in_steps_required": 1,
+    "selected_case": "case-00000039"
+  },
+  "physical_validation": false,
+  "prior_e41_e42_consumed": true,
+  "qualification": {
+    "actual_cold_entry": true,
+    "artificial_and_controlled_Time_cases": true,
+    "full_frozen_portable_live": true,
+    "manufactured_zero_ode_terminal_engine": true,
+    "new_compiler_or_environment_dependency": false,
+    "retained_case_dispatch_before_qualified_push": false,
+    "retained_static_admission_before_native": true,
+    "ruff_strict": true
+  },
+  "question": "Does the qualified native terminal difference-scalar-add-back sequence reconstruct the newly observed endpoint from lossless adjacent saved keys?",
+  "replay": {
+    "bound_native_probe": "fresh reconstructed clone; call __iadd__(scalar) explicitly; retain mutation/return separately",
+    "independent_oracle": "exact rational nearest/even model with pinned normalization/copy/operator and binary path",
+    "internal_cpp_expression_separate_from_python_bound_return_copy": true,
+    "mismatch_or_unavailable_identity": "stop and retain; no repair/retry",
+    "modelled_intermediates_are_observed": false,
+    "stages": [
+      "scheduled-Time-constructor",
+      "internal-split-subtraction",
+      "scalar-long-double-step",
+      "step-Time-constructor",
+      "in-place-component-addition",
+      "normalization",
+      "native-target-comparison"
+    ]
+  },
+  "resource_policy": {
+    "actual_wall_cpu_rss_disk_arcs_retained": true,
+    "artificial_campaign_quota": null,
+    "cancellation": true,
+    "native_ephemeris_query_count_policy": "unavailable unless genuinely instrumented; never substitute arc count"
+  },
+  "retained_inputs_sha256": {
+    "docs/adr/experiments/0446-native-epoch-design.json": "5e6571c24904f91df37cfa68a15ff87404553ed46a0a87dd9e0ea80b6958af3c",
+    "docs/adr/experiments/0446-native-epoch-qualification.json": "5ea6bdfd94e7ff6978a2519069ae16871956e298af7fdc62c062c2ef6c0fc0fd",
+    "docs/adr/experiments/0447-native-epoch-outcome.json": "b58528566d9275c8bfbcbd9e4f7aa2ab9f22e76edd3b56461912b243ec69e072",
+    "docs/adr/experiments/0447/retention.json": "ea44f052d58635edd528952e2b8b6f420f6a5c87c1ac7b3f542ba7015cde8950",
+    "docs/adr/experiments/0447/run/audit.json": "1c195badc0c840ce5c00eab10eef4f06834bf5e634cd443db56d32d44bbcb808",
+    "docs/adr/experiments/0447/run/base.json": "67dc6f3aa40da6133a022b9dd028d1f0c113f2f950b00397c78eadff43e86e9d",
+    "docs/adr/experiments/0447/run/capture.json": "53a6c78136a15b5418f00e4e089e12cb27bb13e0db5c06e9a1a2a6a678673346",
+    "docs/adr/experiments/0447/run/epoch-capture/epoch-check-00000005.json": "728ccc06a5984043b301e8332d057801fc160e214ab727d6ea7c9960c75534d1",
+    "docs/adr/experiments/0447/run/flight/arc-0.json.gz": "c5cb21be32ba8ae872951bb799c496b7af4c2eeaf06b3c09c0be139b2bc8779a",
+    "docs/adr/experiments/0447/run/flight/arc-1.json.gz": "7afdf5e4c9273f75a4428fe55c2ab680e9e6123effdf96695fe58050c1ec824d"
+  },
+  "schema": "ariadna-e43-terminal-time-design-v1",
+  "scientific_contract": {
+    "candidate": "d0004-t0001",
+    "dry_mass_kg": 500,
+    "forces_kernels_tnw_profiles_gates_unchanged": true,
+    "initial_mass_kg": 2000,
+    "original_epoch_words": true,
+    "physical_burns": 2
+  },
+  "source_review_sha256": {
+    "binary-evidence.txt": "731dde8f65d4381c4a6e16a2102dd00a60cc332ec5fbcc664f8764b77bface10",
+    "native-path-review.txt": "2ee013d3c9667a56951accb75e0c5f352e6f2064cff0a458e12b3571622ec164",
+    "time-path-review.txt": "71c8a83e2e2fd80318efe4be905036f091c29cccae91a54170c2e1606704af91"
+  },
+  "source_sha256": {
+    "src/space_nav/research_e37/flight.py": "6484755194b8f4e9bc2f28a3731b0b01fb10bc0f719a9d9f734160b216e0ac54",
+    "src/space_nav/research_native_epoch/__main__.py": "b4a7fdca878054c8f0e98b412ca1d85bcfb2b38e08e174dd695a7d2f4849c3dd",
+    "src/space_nav/research_native_epoch/audit.py": "e32025f5842f0db045b4b3462c2bea63494f8a9859d18f28cd7387407141ad1d",
+    "src/space_nav/research_native_epoch/capture.py": "e0aff53097bbb5693c79e17084aa8cf301ee528146f60e9b48c2bdb555b1b70f",
+    "src/space_nav/research_native_epoch/workflow.py": "f16dfae213c9445ecd0c9128504085702529bdfb59a2cc8d0373edca8bba7651",
+    "src/space_nav/research_precision_profiles.py": "cbbd2dea6ea813f57781663fdf52ed9ce1c352e0a01c38206bc2c781049be140",
+    "src/space_nav/research_propagation.py": "a4aa2128754471e0b0b55a9b92ebc39164e6caef00313d0c8517c8227402e9ca",
+    "src/space_nav/trajectory.py": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a"
+  },
+  "target_closure": false
+}

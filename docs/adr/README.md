@@ -1,3 +1,4 @@
+- [0448 — Identify native terminal-time construction](0448-design-native-terminal-time-roundtrip.md) — accepted E43 source-only design; missing adjacent-key capture, separate internal arithmetic and qualified identity bridge; no repair or new native work.
 - [0447 — Retain the exact native epoch witness](0447-retain-native-epoch-refusal-witness.md) — E42.3 independently audited; exact burn prefix, two arcs, day endpoint refused by +2⁻⁴¹ s native difference; no gate relaxation or fit.
 - [0446 — Capture the exact native epoch refusal](0446-design-native-epoch-refusal-capture.md) — accepted E42 observational design; E42.2 qualified (11,086 portable / 529 live); single retained capture consumed in ADR0447.
 - [0445 — Retain adaptive seam progress](0445-retain-adaptive-seam-correction.md) — one accepted correction, first native epoch refusal; 154 new arcs, independent audit passed.

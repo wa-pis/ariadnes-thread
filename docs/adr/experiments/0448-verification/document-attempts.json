@@ -1,0 +1,14 @@
+{
+  "schema": "ariadna-e43-document-attempts-v1",
+  "attempts": [
+    {
+      "command": "update-openspec.py",
+      "source_sha256": "2a0f4acb96b66404da705049239b170dce3ef59b1ed3d613cf4d9d15a4afffb2",
+      "exit_code": 1,
+      "error_type": "AssertionError",
+      "context": "CURRENT_STATE draft exceeded the under-60-line guard before the deferred writes loop; no OpenSpec/CURRENT writes occurred",
+      "scientific_work": false,
+      "recovery": "combine two CURRENT lines; preserve the line-count guard"
+    }
+  ]
+}

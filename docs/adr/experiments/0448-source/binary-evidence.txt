@@ -1,0 +1,133 @@
+E43 raw source-only terminal-time binary evidence. No binding/native code executed.
+
+Kernel: /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/tudatpy/kernel.so
+Kernel SHA256: 4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12
+
+Command: /usr/bin/nm -C /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/tudatpy/kernel.so
+Filter: exact Time/long-double final-condition and RK performIntegrationStep instantiations
+00000000004fd2f8 t bool tudat::propagators::getFinalStateForExactTerminationCondition<Eigen::Matrix<double, -1, 1, 0, -1, 1>, tudat::Time, long double>(std::__1::shared_ptr<tudat::numerical_integrators::NumericalIntegrator<tudat::Time, Eigen::Matrix<double, -1, 1, 0, -1, 1>, Eigen::Matrix<double, -1, 1, 0, -1, 1>, long double>>, std::__1::shared_ptr<tudat::propagators::PropagationTerminationCondition>, tudat::Time, tudat::Time, Eigen::Matrix<double, -1, 1, 0, -1, 1> const&, Eigen::Matrix<double, -1, 1, 0, -1, 1> const&, tudat::Time&, Eigen::Matrix<double, -1, 1, 0, -1, 1>&, bool)
+00000000006b94bc t bool tudat::propagators::getFinalStateForExactTerminationCondition<Eigen::Matrix<double, -1, -1, 0, -1, -1>, tudat::Time, long double>(std::__1::shared_ptr<tudat::numerical_integrators::NumericalIntegrator<tudat::Time, Eigen::Matrix<double, -1, -1, 0, -1, -1>, Eigen::Matrix<double, -1, -1, 0, -1, -1>, long double>>, std::__1::shared_ptr<tudat::propagators::PropagationTerminationCondition>, tudat::Time, tudat::Time, Eigen::Matrix<double, -1, -1, 0, -1, -1> const&, Eigen::Matrix<double, -1, -1, 0, -1, -1> const&, tudat::Time&, Eigen::Matrix<double, -1, -1, 0, -1, -1>&, bool)
+00000000004ea8c8 t tudat::numerical_integrators::RungeKuttaVariableStepSizeIntegrator<tudat::Time, Eigen::Matrix<double, -1, 1, 0, -1, 1>, Eigen::Matrix<double, -1, 1, 0, -1, 1>, long double>::performIntegrationStep(long double)
+00000000006a4d94 t tudat::numerical_integrators::RungeKuttaVariableStepSizeIntegrator<tudat::Time, Eigen::Matrix<double, -1, -1, 0, -1, -1>, Eigen::Matrix<double, -1, -1, 0, -1, -1>, long double>::performIntegrationStep(long double)
+
+Command: /usr/bin/otool -tvV -p __ZN5tudat11propagators41getFinalStateForExactTerminationConditionIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEENS_4TimeEeEEbNSt3__110shared_ptrINS_21numerical_integrators19NumericalIntegratorIT0_T_SB_T1_EEEENS7_INS0_31PropagationTerminationConditionEEESA_SA_RKSB_SI_RSA_RSB_b /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/tudatpy/kernel.so
+Scope: selected first function only; excerpted inclusive virtual-address ranges below. The reader stops at the next symbol.
+
+Raw inclusive virtual-address range 0x4fd5ec..0x4fd638:
+00000000004fd5ec	ldr	d0, [x0, #0x10]
+00000000004fd5f0	fcmp	d0, #0.0
+00000000004fd5f4	mov	x8, #0x200000000000
+00000000004fd5f8	movk	x8, #0x40ac, lsl #48
+00000000004fd5fc	fmov	d1, x8
+00000000004fd600	fccmp	d0, d1, #0x0, pl
+00000000004fd604	b.lt	0x4fda18
+00000000004fd608	fmov	d1, x8
+00000000004fd60c	fdiv	d1, d0, d1
+00000000004fd610	fcvtzs	w8, d1
+00000000004fd614	scvtf	d2, w8
+00000000004fd618	fcmp	d1, d2
+00000000004fd61c	cset	w9, mi
+00000000004fd620	sub	w8, w8, w9
+00000000004fd624	scvtf	d1, w8
+00000000004fd628	mov	x9, #0x200000000000
+00000000004fd62c	movk	x9, #0xc0ac, lsl #48
+00000000004fd630	fmov	d2, x9
+00000000004fd634	fmadd	d0, d1, d2, d0
+00000000004fd638	b	0x4fda1c
+Raw inclusive virtual-address range 0x4fda18..0x4fdad8:
+00000000004fda18	mov	w8, #0x0
+00000000004fda1c	ldr	w9, [x25]
+00000000004fda20	sub	w22, w8, w9
+00000000004fda24	ldr	d1, [x25, #0x8]
+00000000004fda28	fsub	d8, d0, d1
+00000000004fda2c	fcmp	d8, #0.0
+00000000004fda30	mov	x8, #0x200000000000
+00000000004fda34	movk	x8, #0x40ac, lsl #48
+00000000004fda38	fmov	d0, x8
+00000000004fda3c	fccmp	d8, d0, #0x0, pl
+00000000004fda40	b.lt	0x4fda78
+00000000004fda44	fmov	d0, x8
+00000000004fda48	fdiv	d0, d8, d0
+00000000004fda4c	fcvtzs	w8, d0
+00000000004fda50	scvtf	d1, w8
+00000000004fda54	fcmp	d0, d1
+00000000004fda58	cset	w9, mi
+00000000004fda5c	sub	w8, w8, w9
+00000000004fda60	add	w22, w8, w22
+00000000004fda64	scvtf	d0, w8
+00000000004fda68	mov	x8, #0x200000000000
+00000000004fda6c	movk	x8, #0xc0ac, lsl #48
+00000000004fda70	fmov	d1, x8
+00000000004fda74	fmadd	d8, d0, d1, d8
+00000000004fda78	ldr	x0, [x24]
+00000000004fda7c	ldr	x8, [x0]
+00000000004fda80	ldr	x8, [x8, #0x28]
+00000000004fda84	blr	x8
+00000000004fda88	scvtf	d0, w22
+00000000004fda8c	mov	x8, #0x200000000000
+00000000004fda90	movk	x8, #0x40ac, lsl #48
+00000000004fda94	fmov	d1, x8
+00000000004fda98	fmadd	d0, d0, d1, d8
+00000000004fda9c	ldr	x0, [x24]
+00000000004fdaa0	ldr	x8, [x0]
+00000000004fdaa4	ldr	x9, [x8, #0x48]
+00000000004fdaa8	sub	x8, x29, #0x80
+00000000004fdaac	blr	x9
+00000000004fdab0	ldp	x0, x8, [x19]
+00000000004fdab4	ldp	x9, x10, [x29, #-0x80]
+00000000004fdab8	stp	x9, x10, [x19]
+00000000004fdabc	stp	x0, x8, [x29, #-0x80]
+00000000004fdac0	bl	0x11dea94 ; symbol stub for: _free
+00000000004fdac4	ldr	x0, [x24]
+00000000004fdac8	ldr	x8, [x0]
+00000000004fdacc	ldr	x9, [x8, #0x20]
+00000000004fdad0	sub	x19, x29, #0x80
+00000000004fdad4	sub	x8, x29, #0x80
+00000000004fdad8	blr	x9
+
+Source /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/include/tudatpy/scalarTypes.h:16-20; SHA256 6d7ab09180d4108ad554e579548c0f2d0f4816570b5d453a828a22c3516ec9ec
+   16 using tudat::Time;
+   17 
+   18 #define STATE_SCALAR_TYPE double  // long double
+   19 #define TIME_TYPE Time
+   20 #define INTERPOLATOR_TIME_TYPE Time
+
+Source /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/include/tudat/basics/tudatTypeTraits.h:101-105; SHA256 464c217be355f8186e5d29ebd08923bb601e3b59b6d2bb0c527d38b74d424272
+  101 
+  102 template<>
+  103 struct scalar_type< Time > {
+  104     using value_type = long double;
+  105 };
+
+Source /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/include/tudat/astro/propagators/integrateEquations.h:299-307; SHA256 61f13679524b5f2a8e6353a434496bb86ef54548711f3a00e010194941465391
+  299             std::shared_ptr< FixedTimePropagationTerminationCondition > timeTerminationCondition =
+  300                     std::dynamic_pointer_cast< FixedTimePropagationTerminationCondition >( terminationCondition );
+  301 
+  302             // Determine final time step and propagate
+  303             TimeStepType finalTimeStep = timeTerminationCondition->getStopTime( ) - secondToLastTime;
+  304 
+  305             integrator->rollbackToPreviousState( );
+  306             endState = integrator->performIntegrationStep( finalTimeStep );
+  307             endTime = integrator->getCurrentIndependentVariable( );
+
+Source /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/include/tudat/math/integrators/rungeKuttaVariableStepSizeIntegrator.h:535-541; SHA256 687a8f780615a5e141578f6d86ef2016f2cf4e8fb8e4d63b3fccc5def35e415e
+  535     if( computeNextStepSizeAndValidateResult( lowerOrderEstimate, higherOrderEstimate, stepSize ) )
+  536     {
+  537         // Accept the current step.
+  538         this->lastIndependentVariable_ = this->currentIndependentVariable_;
+  539         this->lastState_ = this->currentState_;
+  540         this->currentIndependentVariable_ += stepSize;
+  541 
+
+Source /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/tudatpy/astro/time_representation/expose_time_representation.cpp:270-278; SHA256 a70324509ecaec7359de2db3b9c888859a5230ee6aa0fb7c2b54495abb5287a3
+  270             .def( py::self + py::self )
+  271             .def( py::self + double( ) )
+  272             .def( double( ) + py::self )
+  273             .def( py::self += py::self )
+  274             .def( py::self += double( ) )
+  275             .def( py::self - py::self )
+  276             .def( py::self - double( ) )
+  277             .def( py::self -= py::self )
+  278             .def( py::self -= double( ) )
+
+Interpretive limits: the symbol and machine instructions establish the installed Time/long-double implementation path, not E42 hidden runtime operands. Internal C++ subtraction has its own normalization/copy sequence; Python-bound subtraction adds a return-object copy. The exposed __iadd__ operators may support fresh-clone in-place-add challenges without a new compiler dependency; long-double/double equivalence on this qualified 53-bit ABI and the actual returned Python type still require controlled qualification. A saved history tail is not automatically an observed internal previous-time field.
