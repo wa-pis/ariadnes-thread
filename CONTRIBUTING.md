@@ -61,6 +61,56 @@ Static type checking and automatic whole-repository formatting are not enforced.
 
 ## Changes and review
 
+CI recovery and concurrent research use a separate full clone and a uniquely
+named environment created from the unchanged `environment.yml`. Never refresh
+an editable install in the researcher's `space-nav` environment from another
+clone. For example:
+
+```sh
+ENV_CI=space-nav-ci-your-name
+conda env create -n "$ENV_CI" -f environment.yml
+conda run -n "$ENV_CI" uv pip install --no-deps --no-build-isolation --editable .
+conda run -n "$ENV_CI" python -IB -c 'from pathlib import Path; import space_nav; assert Path(space_nav.__file__).resolve().is_relative_to(Path("src").resolve())'
+make ENV="$ENV_CI" check
+```
+
+CI runs Ruff and independent portable/live jobs. The required final check is
+`Python quality and scientific tests`; every required job must explicitly
+succeed. Push runs serialize by branch without cancelling a running push;
+a newer pending push may replace an older pending one. PR updates cancel stale
+PR checks. Manual control runs use their own run ID and are independent of
+pushes. CI infrastructure timeouts do not change scientific deadlines.
+
+Full history and the historical source objects are checked before testing.
+Each lane uploads separate evidence under `RUNNER_TEMP` for 14 days, including
+all three real nodeid inventories, exact SHA/environment/builds, installed CLI
+and real native smoke, streamed stdout/stderr, flushed setup/call/teardown and
+collection failures, JUnit, result JSON and before/after checkout hashes.
+Logs are redacted before publication. Hard cancellation can prevent upload.
+Missing, empty or incomplete mandatory reports fail validation.
+
+For local observable checks, activate the isolated environment and use an
+output directory outside the clone:
+
+```sh
+OUT="$(mktemp -d /tmp/ariadna-ci.XXXXXXXX)"
+python scripts/ci_runner.py prepare --output "$OUT"
+python scripts/ci_runner.py smoke --output "$OUT"
+python scripts/ci_runner.py collect --output "$OUT"
+python scripts/ci_runner.py lane --lane portable --output "$OUT"
+```
+
+Use a distinct `OUT` for each lane. Freeze all checkout files, index and HEAD
+until a full lane exits, including documentation edits. On a busy research
+host, perform full qualification on a separate runner.
+The manual `baseline_ref` input authenticates a historical checkout, collects
+all three inventories and runs seven independent first-failure groups. It is
+diagnostic-only and deliberately cannot produce a green qualification.
+The optional `verify_make_check` input additionally runs the exact developer
+`make ENV=... check` command on the independent quality runner, with its own
+frozen-checkout evidence; ordinary runs avoid duplicating the full suites.
+See [CI recovery evidence and test mapping](docs/ci-recovery.md).
+
 Use `dev` unless the user specifies another branch. Make small Conventional
 Commits (for example `ci: run the pinned scientific test suite`). Do not push
 without explicit authorization; the owner has standing authorization for verified
