@@ -1,0 +1,100 @@
+{
+  "capture_errors": [],
+  "checks": [
+    {
+      "capture_status": "complete",
+      "ordinal": 0,
+      "path": "epoch-check-00000000.json",
+      "sha256": "11b239d9bbd4ae89f610ea078395f56599060621174c998505302300630a960c",
+      "verdict": "passed"
+    },
+    {
+      "capture_status": "complete",
+      "ordinal": 1,
+      "path": "epoch-check-00000001.json",
+      "sha256": "e59f087e3ea3594a6ed8d6e5a4618186f41b879a4b1ad0aedeffc59072fcc9cf",
+      "verdict": "passed"
+    },
+    {
+      "capture_status": "complete",
+      "ordinal": 2,
+      "path": "epoch-check-00000002.json",
+      "sha256": "84a21f8809452a007da333b140c0026e7acb856df8674fb9c0ca8d9672d0b520",
+      "verdict": "passed"
+    },
+    {
+      "capture_status": "complete",
+      "ordinal": 3,
+      "path": "epoch-check-00000003.json",
+      "sha256": "2efe1cb2bf0ea36512ce4049dca9cd17677c853c8f2578001fbaef7eea203eb1",
+      "verdict": "passed"
+    },
+    {
+      "capture_status": "complete",
+      "ordinal": 4,
+      "path": "epoch-check-00000004.json",
+      "sha256": "0b2131154dbac1542c686e9bef36a104f2de6c0b8a8fa979d6f305d10dcf4a5a",
+      "verdict": "passed"
+    },
+    {
+      "capture_status": "complete",
+      "ordinal": 5,
+      "path": "epoch-check-00000005.json",
+      "sha256": "728ccc06a5984043b301e8332d057801fc160e214ab727d6ea7c9960c75534d1",
+      "verdict": "refused"
+    }
+  ],
+  "clock": {
+    "binding_source_sha256": "a70324509ecaec7359de2db3b9c888859a5230ee6aa0fb7c2b54495abb5287a3",
+    "build": "py312h2196d89_3",
+    "floor_header_sha256": "453747db3b4a758ee74917ffbea2edf4e20261636a32256409da35e72f9851f3",
+    "kernel_sha256": "4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12",
+    "long_double_mantissa_bits": 53,
+    "long_double_max_exponent": 1024,
+    "maximum_absolute_epoch_s": 4398046511104,
+    "modulo_header_sha256": "68b0d86c0a5d0c2eeadba6ed90b88db7098e7d5cc0eda0a7013b0cd2bc8f685d",
+    "package_sha256": "fd5a9c1a98723cbf7af202352990e189c296b46d4b0adabe29344e7565925e01",
+    "period_s": 3600,
+    "rollover_radius_s": "1/68719476736",
+    "same_period_radius_s": "1/562949953421312",
+    "subdir": "osx-arm64",
+    "time_header_sha256": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+    "tudatpy": "1.0.0"
+  },
+  "first_failure": {
+    "kind": "exact-receipt",
+    "ordinal": 5,
+    "original_error": {
+      "message": "actual native boundary differs from the scheduled constructor",
+      "type": "builtins.ValueError"
+    },
+    "verdict": "refused"
+  },
+  "identity": {
+    "clock": {
+      "binding_source_sha256": "a70324509ecaec7359de2db3b9c888859a5230ee6aa0fb7c2b54495abb5287a3",
+      "build": "py312h2196d89_3",
+      "floor_header_sha256": "453747db3b4a758ee74917ffbea2edf4e20261636a32256409da35e72f9851f3",
+      "kernel_sha256": "4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12",
+      "long_double_mantissa_bits": 53,
+      "long_double_max_exponent": 1024,
+      "maximum_absolute_epoch_s": 4398046511104,
+      "modulo_header_sha256": "68b0d86c0a5d0c2eeadba6ed90b88db7098e7d5cc0eda0a7013b0cd2bc8f685d",
+      "package_sha256": "fd5a9c1a98723cbf7af202352990e189c296b46d4b0adabe29344e7565925e01",
+      "period_s": 3600,
+      "rollover_radius_s": "1/68719476736",
+      "same_period_radius_s": "1/562949953421312",
+      "subdir": "osx-arm64",
+      "time_header_sha256": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+      "tudatpy": "1.0.0"
+    },
+    "context_sha256": "67dc6f3aa40da6133a022b9dd028d1f0c113f2f950b00397c78eadff43e86e9d",
+    "force_resources_sha256": "e8fbbd23deeb7536cf18be088c9fe667255166fd6b22048e6d8bd7e5d4d51248",
+    "plan_sha256": "05467a4883d693c823fde46299b6c5a040a6aa7fc4954581bb7b123ae8630dae",
+    "qualification_sha256": "5ea6bdfd94e7ff6978a2519069ae16871956e298af7fdc62c062c2ef6c0fc0fd",
+    "qualified_head": "19e3b38064edebe98212d762228ae1949981de66",
+    "sources_sha256": "9f3751a1922fc69d63e3377efc1872a110ffc159c7f3706999d3b4406ccab48c",
+    "stage": "E42.3"
+  },
+  "status": "captured"
+}

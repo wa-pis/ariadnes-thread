@@ -20,7 +20,14 @@ E42.2 is qualified in the [receipt](../../../docs/adr/experiments/0446-native-ep
 11,086 portable / 529 live passes, independent cold review and frozen checkout.
 The audit separately models the pinned operator return-copy normalization;
 its corrected oracle never replaces native equality or changes the epoch gate.
-E42.3 remains unrun.
+[ADR0447](../../../docs/adr/0447-retain-native-epoch-refusal-witness.md) retains
+the consumed E42.3 diagnostic and passing cold audit. The fresh burn prefix
+matches exactly; day-coast end actual/expected native seconds differ by
++2⁻⁴¹ s while their absolute projected words agree. Equality is literally
+false and the unchanged first predicate refuses. This attributes the new
+occurrence, not its upstream creation or historical case39 operands. No
+repair, resumed fit or replay is adopted; a prospective recipe and new
+qualification are required. Native query count remains unmeasured.
 
 ## E41 — continue the verified seam correction
 

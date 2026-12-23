@@ -2,7 +2,7 @@
 
 - Date: 2026-12-23 (Europe/Samara)
 - Decision status: accepted under standing in-scope continuation authorization.
-- Implementation: E42.2 implemented and qualified; E42.3 retained capture is unrun.
+- Implementation: E42.2 qualified; E42.3 consumed and independently audited in [ADR0447](0447-retain-native-epoch-refusal-witness.md).
 - Scope: E42, M3/task 3.9, fixed `d0004-t0001`, 2000/500 kg and two burns.
 - Base revision: `15c743fe9530d9d737d5263fbca9b7ff67612946`.
 - Related: [ADR0444](0444-design-adaptive-seam-correction.md), [ADR0445](0445-retain-adaptive-seam-correction.md), [E42 tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e42--diagnose-the-exact-native-epoch-refusal).

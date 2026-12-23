@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-12-23T05:03:06.159184+00:00",
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "-m",
+    "space_nav.research_native_epoch",
+    "run",
+    "/private/tmp/ariadna-e42-capture-wqhsl3ja/run",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0446-native-epoch-qualification.json",
+    "5ea6bdfd94e7ff6978a2519069ae16871956e298af7fdc62c062c2ef6c0fc0fd"
+  ],
+  "retry": false
+}

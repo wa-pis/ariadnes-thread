@@ -1,0 +1,133 @@
+{
+  "artifact_valid": true,
+  "attempted_arcs": 2,
+  "automatic_retry": false,
+  "capture_complete": true,
+  "cold_audit_dispatches": 1,
+  "cold_audit_exit_code": 0,
+  "cold_forbidden_import_attempts": [],
+  "cold_forbidden_imported_modules": [],
+  "complete_arcs": 1,
+  "e41_last_accepted_case": "case-00000030",
+  "epoch_refusal_accepted_as_success": false,
+  "failed_epoch_check": {
+    "actual": {
+      "full_periods": 272576,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.2dabd6ab00001p+11",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    },
+    "actual_projection_tdb_s_hex": "0x1.d3e8ab6af5aacp+29",
+    "arc": "day-coast",
+    "boundary": "end",
+    "componentwise_native_equal": false,
+    "expected": {
+      "full_periods": 272576,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    },
+    "later_original_predicates_evaluated": false,
+    "mathematical_actual_minus_expected_s": "1/2199023255552",
+    "native_difference_s_rational": "1/2199023255552",
+    "native_offset_s_hex": "0x1.0000000000000p-41",
+    "native_rounding_error_s_rational": "0",
+    "ordinal": 5,
+    "original_failed_predicate": "equal_is_not_true",
+    "scheduled_tdb_s_hex": "0x1.d3e8ab6af5aacp+29"
+  },
+  "first_original_error": {
+    "message": "actual native boundary differs from the scheduled constructor",
+    "stage": "day-coast",
+    "type": "ValueError"
+  },
+  "historical_case39_exact_operand_attribution": false,
+  "measured_revision": "19e3b38064edebe98212d762228ae1949981de66",
+  "outcome": "epoch-refusal-captured",
+  "partial_arcs": 1,
+  "passed_epoch_checks": 5,
+  "physical_validation": false,
+  "prefix_match": true,
+  "process_exit_code": 0,
+  "qualification_sha256": "5ea6bdfd94e7ff6978a2519069ae16871956e298af7fdc62c062c2ef6c0fc0fd",
+  "raw_epoch_checks": 6,
+  "resources": {
+    "cold_audit_cpu_s": 1.84086,
+    "cold_audit_elapsed_s": 1.9165841249050573,
+    "cold_audit_maximum_resident_set_size_darwin_bytes": 444579840,
+    "invocation_elapsed_s": 77.02443183399737,
+    "invocation_system_cpu_s": 0.732115,
+    "invocation_user_cpu_s": 73.788051,
+    "maximum_process_resident_set_size_darwin_bytes": 690503680,
+    "native_ephemeris_query_count": null,
+    "preflight_elapsed_s": null,
+    "preflight_elapsed_status": "not independently timed",
+    "preflight_resources": {
+      "disk_free_bytes": 227564548096,
+      "disk_total_bytes": 994662584320,
+      "logical_cpus": 14,
+      "physical_memory_bytes": 38654705664
+    },
+    "process_cpu_s": 73.145959,
+    "process_elapsed_s": 75.57048983301502,
+    "process_files_before_process_and_audit": 15,
+    "process_retained_bytes_before_process_and_audit": 5930251,
+    "query_count_status": "not instrumented; two arcs do not establish native query count"
+  },
+  "retained_run_dispatches": 1,
+  "retention_path": "0447/retention.json",
+  "retention_sha256": "ea44f052d58635edd528952e2b8b6f420f6a5c87c1ac7b3f542ba7015cde8950",
+  "runtime_suites_rerun": false,
+  "schema": "ariadna-e42-native-epoch-outcome-v1",
+  "scientific_assessment_complete": true,
+  "scientific_thresholds_changed": false,
+  "stage": "E42.3",
+  "stderr": {
+    "audit": "empty",
+    "preflight": "empty",
+    "run": "one preserved TudatPy mass-rate deprecation warning"
+  },
+  "target_closure": false,
+  "units": {
+    "epoch": "TDB seconds since J2000",
+    "orientation": "J2000",
+    "origin": "SSB",
+    "state": "SI"
+  },
+  "upstream_creation_cause_established": false,
+  "verification_basis": "unchanged qualified sources; exact saved evidence checks, independent cold audit and two read-only reviews"
+}

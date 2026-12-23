@@ -1,0 +1,32 @@
+{
+  "files": {
+    "document-checks.json": {
+      "bytes": 682,
+      "sha256": "43e0625893b1402599d62ed1170e2e579001eeda080711418982e5c82b134cbc"
+    },
+    "strict.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict.stdout": {
+      "bytes": 45,
+      "sha256": "e100704efd79d707c2c8e21e8f643cd71afcf906342dc7ad0830859d153b0cf0"
+    }
+  },
+  "measured_revision": "19e3b38064edebe98212d762228ae1949981de66",
+  "runtime_and_test_sources_unchanged": true,
+  "runtime_tests_rerun": false,
+  "schema": "ariadna-e42-result-checks-v1",
+  "scope": "immutable diagnostic evidence and documentation; no implementation change",
+  "strict_command": [
+    "/opt/homebrew/bin/openspec",
+    "validate",
+    "refine-physical-trajectory",
+    "--strict"
+  ],
+  "strict_environment": {
+    "DO_NOT_TRACK": "1",
+    "OPENSPEC_TELEMETRY": "0"
+  },
+  "strict_exit_code": 0
+}

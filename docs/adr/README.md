@@ -1,4 +1,5 @@
-- [0446 — Capture the exact native epoch refusal](0446-design-native-epoch-refusal-capture.md) — accepted E42 observational design; unchanged gate, E42.2 qualified (11,086 portable / 529 live); one conditional two-arc retained capture remains unrun.
+- [0447 — Retain the exact native epoch witness](0447-retain-native-epoch-refusal-witness.md) — E42.3 independently audited; exact burn prefix, two arcs, day endpoint refused by +2⁻⁴¹ s native difference; no gate relaxation or fit.
+- [0446 — Capture the exact native epoch refusal](0446-design-native-epoch-refusal-capture.md) — accepted E42 observational design; E42.2 qualified (11,086 portable / 529 live); single retained capture consumed in ADR0447.
 - [0445 — Retain adaptive seam progress](0445-retain-adaptive-seam-correction.md) — one accepted correction, first native epoch refusal; 154 new arcs, independent audit passed.
 - [0444 — Continue the verified seam correction](0444-design-adaptive-seam-correction.md) — adaptive constrained local campaign qualified: 10,963 portable and 525 live passes; E41.3 consumed in ADR0445.
 - [0443 — Retain the A-9 / p06-a2 seam response](0443-retain-a9-p06-a2-seam.md) — E40.3 independently audited: 120 native arcs, `first-step-confirmed`.

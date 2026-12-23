@@ -1,0 +1,162 @@
+{
+  "capture": {
+    "errors": [],
+    "status": "complete"
+  },
+  "clock": {
+    "binding_source_sha256": "a70324509ecaec7359de2db3b9c888859a5230ee6aa0fb7c2b54495abb5287a3",
+    "build": "py312h2196d89_3",
+    "floor_header_sha256": "453747db3b4a758ee74917ffbea2edf4e20261636a32256409da35e72f9851f3",
+    "kernel_sha256": "4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12",
+    "long_double_mantissa_bits": 53,
+    "long_double_max_exponent": 1024,
+    "maximum_absolute_epoch_s": 4398046511104,
+    "modulo_header_sha256": "68b0d86c0a5d0c2eeadba6ed90b88db7098e7d5cc0eda0a7013b0cd2bc8f685d",
+    "package_sha256": "fd5a9c1a98723cbf7af202352990e189c296b46d4b0adabe29344e7565925e01",
+    "period_s": 3600,
+    "rollover_radius_s": "1/68719476736",
+    "same_period_radius_s": "1/562949953421312",
+    "subdir": "osx-arm64",
+    "time_header_sha256": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+    "tudatpy": "1.0.0"
+  },
+  "identity": {
+    "clock": {
+      "binding_source_sha256": "a70324509ecaec7359de2db3b9c888859a5230ee6aa0fb7c2b54495abb5287a3",
+      "build": "py312h2196d89_3",
+      "floor_header_sha256": "453747db3b4a758ee74917ffbea2edf4e20261636a32256409da35e72f9851f3",
+      "kernel_sha256": "4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12",
+      "long_double_mantissa_bits": 53,
+      "long_double_max_exponent": 1024,
+      "maximum_absolute_epoch_s": 4398046511104,
+      "modulo_header_sha256": "68b0d86c0a5d0c2eeadba6ed90b88db7098e7d5cc0eda0a7013b0cd2bc8f685d",
+      "package_sha256": "fd5a9c1a98723cbf7af202352990e189c296b46d4b0adabe29344e7565925e01",
+      "period_s": 3600,
+      "rollover_radius_s": "1/68719476736",
+      "same_period_radius_s": "1/562949953421312",
+      "subdir": "osx-arm64",
+      "time_header_sha256": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+      "tudatpy": "1.0.0"
+    },
+    "context_sha256": "67dc6f3aa40da6133a022b9dd028d1f0c113f2f950b00397c78eadff43e86e9d",
+    "force_resources_sha256": "e8fbbd23deeb7536cf18be088c9fe667255166fd6b22048e6d8bd7e5d4d51248",
+    "plan_sha256": "05467a4883d693c823fde46299b6c5a040a6aa7fc4954581bb7b123ae8630dae",
+    "qualification_sha256": "5ea6bdfd94e7ff6978a2519069ae16871956e298af7fdc62c062c2ef6c0fc0fd",
+    "qualified_head": "19e3b38064edebe98212d762228ae1949981de66",
+    "sources_sha256": "9f3751a1922fc69d63e3377efc1872a110ffc159c7f3706999d3b4406ccab48c",
+    "stage": "E42.3"
+  },
+  "kind": "native-start",
+  "operands": {
+    "actual": {
+      "full_periods": 272552,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    },
+    "difference": null,
+    "expected": {
+      "full_periods": 272552,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    }
+  },
+  "operation_stage": "predicates",
+  "ordinal": 0,
+  "original_error": null,
+  "predicates": {
+    "native_history_empty": {
+      "status": "value",
+      "type": "builtins.bool",
+      "value": false
+    },
+    "native_start_differs": {
+      "status": "value",
+      "type": "builtins.bool",
+      "value": false
+    }
+  },
+  "results": {
+    "equal": null,
+    "not_equal": {
+      "status": "value",
+      "type": "builtins.bool",
+      "value": false
+    },
+    "offset": null,
+    "projected": null
+  },
+  "scheduled": {
+    "hex": "0x1.d3de1f6af5aacp+29",
+    "status": "finite",
+    "type": "builtins.float"
+  },
+  "schema": "ariadna-native-epoch-check-v1",
+  "scope": {
+    "arc": "departure-burn",
+    "arc_ordinal": 0,
+    "boundary": "start",
+    "incoming": [
+      "-0x1.80efdb61116d5p+36",
+      "0x1.6a3d1e239edd0p+36",
+      "0x1.39fc7a38ce15fp+35",
+      "-0x1.63414eee33cb1p+14",
+      "-0x1.2ce4e639dedbcp+14",
+      "-0x1.a897ecd87f419p+12",
+      "0x1.f400000000000p+10"
+    ],
+    "metadata": {
+      "end_epoch_tdb_s_hex": "0x1.d3de71bf16ec2p+29",
+      "index": 0,
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "start_epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29"
+    },
+    "origin": [
+      "-0x1.80efdb61116d5p+36",
+      "0x1.6a3d1e239edd0p+36",
+      "0x1.39fc7a38ce15fp+35"
+    ]
+  },
+  "stages": [
+    "history",
+    "constructor",
+    "inequality",
+    "predicates"
+  ],
+  "verdict": "passed"
+}

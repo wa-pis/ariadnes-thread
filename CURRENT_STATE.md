@@ -2,16 +2,16 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E42.2 qualified; retained epoch capture next
+## Current: E42.3 captured the exact native epoch refusal
 
-[ADR0445](docs/adr/0445-retain-adaptive-seam-correction.md): 154 new arcs, one accepted correction at `c00fe578b1a0`; independent audit passed.
-Remaining seam: 14,393,288.539 km / 978.865870 m/s; current T2/T3 checks pass.
-The next stencil refused exact native epoch equality. No closure/physical validation; no E41 replay.
-[ADR0446](docs/adr/0446-design-native-epoch-refusal-capture.md) fixes lossless operand capture and an independent audit at the unchanged gate.
-E42.2: 11,086 portable / 529 live passes, 40 final cold checks, Ruff/strict; checkout frozen.
-[Qualification](docs/adr/experiments/0446-native-epoch-qualification.json) preserves old/new identities and first oracle failure.
-Next: qualified push/preflight, then one E42.3 fresh T2 burn/day path; retained capture unrun.
-No resumed fit or retained case39 dispatch occurred in qualification. No artificial quotas.
+[ADR0447](docs/adr/0447-retain-native-epoch-refusal-witness.md): two arcs, exact fresh case39 burn prefix, six complete witnesses; cold audit passed.
+Day-coast end native equality refuses +2⁻⁴¹ s (about 0.455 ps), hidden by the same absolute float label.
+This attributes the new predicate/magnitude, not the upstream creation or historical operands.
+[Outcome](docs/adr/experiments/0447-native-epoch-outcome.json) preserves errors, scalar proofs and resources; native query count unmeasured.
+No gate relaxation, repair, fit or retry. E41's accepted case30 seam stays 14,393,288.539 km / 978.865870 m/s.
+[ADR0446](docs/adr/0446-design-native-epoch-refusal-capture.md): unchanged sources qualified, 11,086 portable / 529 live; no full-suite rerun for result docs.
+Next: prospective native endpoint construction investigation and qualified exact-epoch solution; E41/E42 consumed.
+Automation follows standing continuation authorization, without artificial quotas; M3/task 3.9 remains open.
 
 ## Prior: E40.3 independently audited and pushed
 

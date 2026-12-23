@@ -10,8 +10,12 @@ partial response or resume E41. Model, mission and tolerances stay fixed;
 there are no artificial campaign resource quotas. E42.2 is implemented and
 qualified: 11,086 portable and 529 live passes, with frozen checkout, Ruff and
 strict OpenSpec. The [qualification receipt](../../../docs/adr/experiments/0446-native-epoch-qualification.json)
-preserves the reviewed source identities and first oracle failure. E42.3 real
-capture remains unrun and follows only after qualified push and preflight.
+preserves the reviewed source identities and first oracle failure.
+[ADR0447](../../../docs/adr/0447-retain-native-epoch-refusal-witness.md) retains
+the consumed E42.3 diagnostic: exact fresh burn prefix, two arcs, six complete
+witnesses, and a day-coast end refusal of +2⁻⁴¹ s despite equal projected labels.
+The independent cold audit passes; no gate change or fit occurred. Next is
+a prospective investigation of exact native endpoint construction.
 
 ## Prior — continue the independently verified seam correction
 

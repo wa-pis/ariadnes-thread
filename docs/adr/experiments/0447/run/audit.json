@@ -1,0 +1,245 @@
+{
+  "artifact_valid": true,
+  "attempted_arcs": 2,
+  "capture_complete": true,
+  "capture_first_failure": {
+    "kind": "exact-receipt",
+    "ordinal": 5,
+    "original_error": {
+      "message": "actual native boundary differs from the scheduled constructor",
+      "type": "builtins.ValueError"
+    },
+    "verdict": "refused"
+  },
+  "checks": [
+    {
+      "artifact_valid": true,
+      "canonical_record_sha256": "dd5048e25b190c6c589087abcc6618490a3332de54f66520c06ea64b8abb980a",
+      "capture_complete": true,
+      "classification": "epoch-passed",
+      "epoch_gate_passed": true,
+      "errors": [],
+      "exact_witness_valid": true,
+      "first_error": null,
+      "identity_bound": true,
+      "receipt_valid": true,
+      "schema": "ariadna-native-epoch-audit-v1",
+      "scope_bound": true,
+      "witnesses": {
+        "actual": {
+          "full_periods": 272552,
+          "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+          "total_s_rational": "2057703760058027/2097152"
+        },
+        "componentwise_native_equal": true,
+        "expected": {
+          "full_periods": 272552,
+          "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+          "total_s_rational": "2057703760058027/2097152"
+        },
+        "mathematical_actual_minus_expected_s": "0"
+      }
+    },
+    {
+      "artifact_valid": true,
+      "canonical_record_sha256": "8b0b6fe2191f94b28cf455ec1dc838638c61a5b3320923623f77ad4b133635e0",
+      "capture_complete": true,
+      "classification": "epoch-passed",
+      "epoch_gate_passed": true,
+      "errors": [],
+      "exact_witness_valid": true,
+      "first_error": null,
+      "identity_bound": true,
+      "receipt_valid": true,
+      "schema": "ariadna-native-epoch-audit-v1",
+      "scope_bound": true,
+      "witnesses": {
+        "actual": {
+          "full_periods": 272552,
+          "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+          "total_s_rational": "2057703760058027/2097152"
+        },
+        "componentwise_native_equal": true,
+        "equal_is_literal_true": true,
+        "expected": {
+          "full_periods": 272552,
+          "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+          "total_s_rational": "2057703760058027/2097152"
+        },
+        "independent_native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x0.0p+0",
+          "total_s_rational": "0"
+        },
+        "mathematical_actual_minus_expected_s": "0",
+        "native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x0.0p+0",
+          "total_s_rational": "0"
+        },
+        "native_rounding_error_s": "0"
+      }
+    },
+    {
+      "artifact_valid": true,
+      "canonical_record_sha256": "f4f1354ab87902066784c841dc8f792c422ee1acc7f98e7c9d2edb01e13c3f4b",
+      "capture_complete": true,
+      "classification": "epoch-passed",
+      "epoch_gate_passed": true,
+      "errors": [],
+      "exact_witness_valid": true,
+      "first_error": null,
+      "identity_bound": true,
+      "receipt_valid": true,
+      "schema": "ariadna-native-epoch-audit-v1",
+      "scope_bound": true,
+      "witnesses": {
+        "actual": {
+          "full_periods": 272553,
+          "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+          "total_s_rational": "4115418570078049/4194304"
+        },
+        "componentwise_native_equal": true,
+        "equal_is_literal_true": true,
+        "expected": {
+          "full_periods": 272553,
+          "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+          "total_s_rational": "4115418570078049/4194304"
+        },
+        "independent_native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x0.0p+0",
+          "total_s_rational": "0"
+        },
+        "mathematical_actual_minus_expected_s": "0",
+        "native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x0.0p+0",
+          "total_s_rational": "0"
+        },
+        "native_rounding_error_s": "0"
+      }
+    },
+    {
+      "artifact_valid": true,
+      "canonical_record_sha256": "06c52ed1bcc01af20ff84cfb8a088a932114150bd1e651c2bb0c7476deaf565c",
+      "capture_complete": true,
+      "classification": "epoch-passed",
+      "epoch_gate_passed": true,
+      "errors": [],
+      "exact_witness_valid": true,
+      "first_error": null,
+      "identity_bound": true,
+      "receipt_valid": true,
+      "schema": "ariadna-native-epoch-audit-v1",
+      "scope_bound": true,
+      "witnesses": {
+        "actual": {
+          "full_periods": 272553,
+          "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+          "total_s_rational": "4115418570078049/4194304"
+        },
+        "componentwise_native_equal": true,
+        "expected": {
+          "full_periods": 272553,
+          "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+          "total_s_rational": "4115418570078049/4194304"
+        },
+        "mathematical_actual_minus_expected_s": "0"
+      }
+    },
+    {
+      "artifact_valid": true,
+      "canonical_record_sha256": "96c76a85ce1abbb4431938fc17e494070ac1c8a2b8a83aa391c5a1f89bdabdf3",
+      "capture_complete": true,
+      "classification": "epoch-passed",
+      "epoch_gate_passed": true,
+      "errors": [],
+      "exact_witness_valid": true,
+      "first_error": null,
+      "identity_bound": true,
+      "receipt_valid": true,
+      "schema": "ariadna-native-epoch-audit-v1",
+      "scope_bound": true,
+      "witnesses": {
+        "actual": {
+          "full_periods": 272553,
+          "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+          "total_s_rational": "4115418570078049/4194304"
+        },
+        "componentwise_native_equal": true,
+        "equal_is_literal_true": true,
+        "expected": {
+          "full_periods": 272553,
+          "seconds_into_period_hex": "0x1.69f8b76100000p+10",
+          "total_s_rational": "4115418570078049/4194304"
+        },
+        "independent_native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x0.0p+0",
+          "total_s_rational": "0"
+        },
+        "mathematical_actual_minus_expected_s": "0",
+        "native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x0.0p+0",
+          "total_s_rational": "0"
+        },
+        "native_rounding_error_s": "0"
+      }
+    },
+    {
+      "artifact_valid": true,
+      "canonical_record_sha256": "fdc663829e4c9588e9f4853f627f126ec52a64eeeb18b442e18f1976c265499c",
+      "capture_complete": true,
+      "classification": "epoch-refused",
+      "epoch_gate_passed": false,
+      "errors": [],
+      "exact_witness_valid": true,
+      "first_error": {
+        "message": "actual native boundary differs from the scheduled constructor",
+        "type": "builtins.ValueError"
+      },
+      "identity_bound": true,
+      "receipt_valid": true,
+      "schema": "ariadna-native-epoch-audit-v1",
+      "scope_bound": true,
+      "witnesses": {
+        "actual": {
+          "full_periods": 272576,
+          "seconds_into_period_hex": "0x1.2dabd6ab00001p+11",
+          "total_s_rational": "2157848773515885412353/2199023255552"
+        },
+        "componentwise_native_equal": false,
+        "equal_is_literal_true": false,
+        "expected": {
+          "full_periods": 272576,
+          "seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+          "total_s_rational": "2057884953990827/2097152"
+        },
+        "failed_predicate": "equal_is_not_true",
+        "independent_native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x1.0000000000000p-41",
+          "total_s_rational": "1/2199023255552"
+        },
+        "mathematical_actual_minus_expected_s": "1/2199023255552",
+        "native_difference": {
+          "full_periods": 0,
+          "seconds_into_period_hex": "0x1.0000000000000p-41",
+          "total_s_rational": "1/2199023255552"
+        },
+        "native_rounding_error_s": "0"
+      }
+    }
+  ],
+  "cpu_s": 73.145959,
+  "elapsed_s": 75.57048983301502,
+  "first_error": null,
+  "outcome": "epoch-refusal-captured",
+  "physical_validation": false,
+  "prefix_match": true,
+  "retained_bytes": 5930251,
+  "scientific_assessment_complete": true,
+  "target_closure": false
+}

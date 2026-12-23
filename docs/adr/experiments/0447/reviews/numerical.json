@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "actual_total_s_rational": "2057703760058027/2097152",
+      "arc": "departure-burn",
+      "boundary": "start",
+      "epoch_gate_passed": true,
+      "expected_total_s_rational": "2057703760058027/2097152",
+      "kind": "native-start",
+      "mathematical_actual_minus_expected_s": "0",
+      "ordinal": 0
+    },
+    {
+      "actual_total_s_rational": "2057703760058027/2097152",
+      "arc": "departure-burn",
+      "boundary": "start",
+      "epoch_gate_passed": true,
+      "expected_total_s_rational": "2057703760058027/2097152",
+      "kind": "exact-receipt",
+      "mathematical_actual_minus_expected_s": "0",
+      "ordinal": 1
+    },
+    {
+      "actual_total_s_rational": "4115418570078049/4194304",
+      "arc": "departure-burn",
+      "boundary": "end",
+      "epoch_gate_passed": true,
+      "expected_total_s_rational": "4115418570078049/4194304",
+      "kind": "exact-receipt",
+      "mathematical_actual_minus_expected_s": "0",
+      "ordinal": 2
+    },
+    {
+      "actual_total_s_rational": "4115418570078049/4194304",
+      "arc": "day-coast",
+      "boundary": "start",
+      "epoch_gate_passed": true,
+      "expected_total_s_rational": "4115418570078049/4194304",
+      "kind": "native-start",
+      "mathematical_actual_minus_expected_s": "0",
+      "ordinal": 3
+    },
+    {
+      "actual_total_s_rational": "4115418570078049/4194304",
+      "arc": "day-coast",
+      "boundary": "start",
+      "epoch_gate_passed": true,
+      "expected_total_s_rational": "4115418570078049/4194304",
+      "kind": "exact-receipt",
+      "mathematical_actual_minus_expected_s": "0",
+      "ordinal": 4
+    },
+    {
+      "actual_total_s_rational": "2157848773515885412353/2199023255552",
+      "arc": "day-coast",
+      "boundary": "end",
+      "epoch_gate_passed": false,
+      "expected_total_s_rational": "2057884953990827/2097152",
+      "kind": "exact-receipt",
+      "mathematical_actual_minus_expected_s": "1/2199023255552",
+      "ordinal": 5
+    }
+  ],
+  "custody": {
+    "all_captured_clock_source_binary_pins_match_installed_bytes": true,
+    "all_six_canonical_digests_match_cold_audit": true,
+    "all_six_raw_digests_match_process": true,
+    "failed_raw_sha256": "728ccc06a5984043b301e8332d057801fc160e214ab727d6ea7c9960c75534d1"
+  },
+  "final": {
+    "absolute_projection_ulp_s_rational": "1/8388608",
+    "actual_full_periods": 272576,
+    "actual_minus_expected_s_decimal": "4.5474735088646411895751953125E-13",
+    "actual_minus_expected_s_rational": "1/2199023255552",
+    "actual_seconds_into_period_decimal": "2413.36995458602950748172588646411895751953125",
+    "actual_seconds_into_period_hex": "0x1.2dabd6ab00001p+11",
+    "actual_seconds_into_period_rational": "5307056654385153/2199023255552",
+    "actual_total_s_rational": "2157848773515885412353/2199023255552",
+    "component_ulp_s_rational": "1/2199023255552",
+    "delta_in_absolute_projection_ulps": "1/262144",
+    "expected_seconds_into_period_decimal": "2413.369954586029052734375",
+    "expected_seconds_into_period_hex": "0x1.2dabd6ab00000p+11",
+    "expected_seconds_into_period_rational": "5061203627/2097152",
+    "expected_total_s_rational": "2057884953990827/2097152",
+    "first_failed_original_predicate": "equal_is_not_true",
+    "later_original_predicates_evaluated": false,
+    "native_difference_rounding_error_s": "0",
+    "projected_hex": "0x1.d3e8ab6af5aacp+29",
+    "scheduled_hex": "0x1.d3e8ab6af5aacp+29"
+  },
+  "limits": [
+    "Round-trip proofs certify numeric public components under the pinned ABI/operator, not C++ memory bytes.",
+    "The new observed terminal discrepancy does not reveal the original historical unrecorded operands or the native algorithmic operation that introduced it.",
+    "Nonzero offset was computed before the conditional; its offset_is_not_zero predicate was short-circuited.",
+    "No gate relaxation, repair, trajectory closure or physical-accuracy conclusion follows."
+  ],
+  "native_snapshot_roundtrip_certificates": 16,
+  "schema": "ariadna-e42-independent-numerical-review-v1",
+  "scope": "saved scalar JSON and pinned file bytes only; no production auditor, native imports, tests or scientific execution",
+  "verdict": "PASS"
+}
