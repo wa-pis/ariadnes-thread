@@ -1,14 +1,15 @@
 {
   "schema": "ariadna-ci-current-validation-status-v3",
-  "source_sha": null,
+  "source_sha": "65f476e858035df1aef0f2e1c2d58736a951082d",
   "candidate_parent_sha": "c73ef7a425c5f14e03d75b72dd5ca759aac3ca80",
-  "status": "timer_fixture_candidate_awaiting_publication_and_fresh_runs",
-  "full_run_url": null,
-  "diagnostic_run_url": null,
-  "full_portable_status": "not_yet_dispatched",
-  "full_live_status": "not_yet_dispatched",
+  "status": "full_and_diagnostic_running",
+  "full_run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436",
+  "diagnostic_run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435210422",
+  "full_portable_status": "running_at_receipt",
+  "full_live_status": "running_at_receipt",
   "exact_make_acceptance": {
-    "status": "not_yet_dispatched"
+    "status": "running_at_receipt",
+    "quality_job_id": 158937874092
   },
   "expected_inventories": {
     "portable": 11689,
@@ -18,7 +19,7 @@
   "diagnostic_expected_groups": 24,
   "diagnostic_expected_cases": 58,
   "full_acceptance_complete": false,
-  "reported_at_utc": "2026-12-23T20:49:45.574179+00:00",
+  "reported_at_utc": "2026-12-23T20:54:55.713149+00:00",
   "prior_c73_status": "ci-recovery-c73e-status.json",
   "prior_e6_quality": "ci-recovery-quality-e6c2.json",
   "fixture_proof": "ci-recovery-claimed-source-timer.json",
@@ -28,5 +29,7 @@
     "scripts/ci_runner.py": "263bf142a7cb37887e9a1d5d7a77147bb818d9d285c163cf90d13d51c6146917",
     "CONTRIBUTING.md": "80a094db02cfa15dc7b573429016f712ebc16968ac6dca24137da834d6683b73"
   },
-  "scope": "Full c73 measurements remain separate; this new test/diagnostic revision requires fresh full acceptance. All156 protected sources and scientific inputs unchanged."
+  "scope": "Full c73 measurements remain separate; this new test/diagnostic revision requires fresh full acceptance. All156 protected sources and scientific inputs unchanged.",
+  "exact_sha_static_acceptance": "ci-recovery-static-65f4.json",
+  "read_only_latest_dev_compatibility": "ci-recovery-compatibility-65f4.json"
 }

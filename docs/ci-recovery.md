@@ -38,12 +38,21 @@ file or partial download is deleted or adopted as qualification evidence.
 
 ## Direct evidence and completion status
 
-The current timer-boundary candidate extends `c73ef7a` and awaits publication
-and fresh full portable/live/exact Make plus 24-group / 58-case diagnostics.
+The current measured candidate is `65f476e858035df1aef0f2e1c2d58736a951082d`:
+[full portable/live/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436)
+and [24-group / 58-case diagnostics](https://github.com/wa-pis/ariadnes-thread/actions/runs/51435210422)
+are running after the timer-boundary repair.
 [Current status](ci-recovery-current-validation.json) remains explicitly
 unqualified. It changes no nodeid, marker, production source, cap or clock.
 All 156 runtime sources remain unchanged. Later evidence-only commits are not
-a new scientific qualification.
+a new scientific qualification. [Exact-SHA OpenSpec/diff validation](ci-recovery-static-65f4.json)
+passes with all 3,897 files/HEAD/status/index frozen in a new full independent
+clone. [Current read-only compatibility](ci-recovery-compatibility-65f4.json)
+checks the entire base-to-65f4 patch except the scientific status snapshot against
+latest dev `f78e1ef`: all 590 code entries equal the measured candidate, all 156
+source entries equal base/dev, and all 3,285 upstream research/OpenSpec entries
+plus CURRENT_STATE and all 30 changed upstream paths are preserved. No patch
+is applied; this projection is not an executed integrated qualification.
 
 The preceding `c73ef7a425c5f14e03d75b72dd5ca759aac3ca80` measurements remain separate:
 [full portable/live/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51418447545)

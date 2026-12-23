@@ -1,0 +1,38 @@
+{
+  "before_after_exact": true,
+  "clone_path": "/private/tmp/ariadna-ci-recovery-20261223/root-static-compat-65f4-dvr04ux6/repo",
+  "copied_common_git_object_files_checked": 448,
+  "detached": true,
+  "frozen_files": 3897,
+  "full_history": true,
+  "git_diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "elapsed_s": 0.3550058329710737,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "index_unchanged": true,
+  "measured_sha": "65f476e858035df1aef0f2e1c2d58736a951082d",
+  "no_hardlinks": true,
+  "schema": "ariadna-ci-exact-static-acceptance-v2",
+  "scope": "Actual static commands only; no environment/install/application/native/test execution.",
+  "snapshot_sha256": "8dfd8c4e6f9fd9fb6c1d1f4277f13a5fed473e6f7262599209396c4c13090575",
+  "strict_openspec": {
+    "command": [
+      "openspec",
+      "validate",
+      "refine-physical-trajectory",
+      "--strict"
+    ],
+    "elapsed_s": 1.151860500103794,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "Change 'refine-physical-trajectory' is valid\n"
+  },
+  "success": true
+}
