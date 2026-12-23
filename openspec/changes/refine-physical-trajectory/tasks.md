@@ -4,6 +4,12 @@ M3/task3.9 remains open. E28.3 is consumed in ADR0382; its exact affine-box
 exclusion does not establish nonlinear infeasibility. ADR0383 selects the orbit goal; ADR0384 now defines its bounded first method.
 All historical unresolved obligations remain unchanged.
 
+## E42 — diagnose the exact native epoch refusal
+
+- [x] E42.1: authenticate case30/31, case39's successful burn and failed coast, source/API observations, and define [ADR0446](../../../docs/adr/0446-design-native-epoch-refusal-capture.md). Verify selected digests, factual scope, links, JSON/diff and strict OpenSpec; no native imports, SPICE, integration, optimizer or runtime tests.
+- [ ] E42.2: implement the maintained optional native-operand recorder and actual cold diagnostic/audit entry without changing gate semantics. Verify independent exact-rational and pinned-Time round-trip oracles, original predicate/error branches, prefix parity, first-witness/custody/cancellation/tampering and unarmed compatibility on artificial data; statically admit retained inputs, then qualify controlled live cases, frozen complete portable/live suites, Ruff and strict OpenSpec. Retain old/new source identities, qualification evidence and verified commit/push before real capture; no retained case39 dispatch in qualification.
+- [ ] E42.3: after qualified push and exact-input/runtime/resource preflight, execute the single new T2 departure then conditional day-coast path. Require exact scientific prefix parity before the coast; capture the original first failed native predicate or report nonreproduction and stop. Independently audit scalars/native witness/guard/history/source custody and actual resources, preserve all original/partial failures, update ADR/OpenSpec/CURRENT and commit/push. No T3, optimizer, response completion, automatic retry or E41 continuation; scientific gates stay unchanged.
+
 ## E41 — continue the verified seam correction
 
 - [x] E41.1: authenticate E40's accepted correction and define adaptive feasible steps, current numerical response, mixed open/closed block tests, unreset confirmation and resource policy in [ADR0444](../../../docs/adr/0444-design-adaptive-seam-correction.md). Verify archived digests, measured values, links, diff and strict OpenSpec; no new native run or optimizer.

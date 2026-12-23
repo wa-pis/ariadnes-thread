@@ -1,3 +1,22 @@
+## E42 — diagnose exact native epoch custody
+
+[ADR0446](../../../docs/adr/0446-design-native-epoch-refusal-capture.md)
+selects lossless scalar-operand capture at the unchanged native epoch gate,
+with pinned ABI and per-object native round-trip proofs. Keep raw equality,
+native subtraction, float projection and mathematical component difference
+separate. A missing or lossy witness is incomplete, not permission to accept.
+Original errors and scientific decisions remain authoritative; capture is off
+by default and old/new source identities are recorded honestly.
+
+Qualify the actual cold entry and independent rational auditor on artificial
+and controlled native cases, saved-input admission and full frozen suites.
+Only after qualified push/preflight, run the exact case39 T2 burn and a
+conditional day coast in the same environment, with exact prefix parity and
+fresh carry. Stop on first failure or day completion. No optimizer, T3,
+Mars branch, response completion or automatic retry. A new observational
+recipe does not retroactively repair E41 or authorize resumed corrections.
+No campaign quotas; cancellation and actual resource accounting remain.
+
 ## E41 — continue the verified seam correction
 
 [ADR0444](../../../docs/adr/0444-design-adaptive-seam-correction.md) begins

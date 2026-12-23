@@ -1,0 +1,102 @@
+{
+  "base_revision": "15c743fe9530d9d737d5263fbca9b7ff67612946",
+  "date": "2026-12-23",
+  "decision": {
+    "arcs": [
+      "departure-burn",
+      "day-coast"
+    ],
+    "case30_use": "last accepted reference only; never substituted for case39",
+    "case39_prefix_use": "immutable replay comparator, not reset state",
+    "method": "one prospectively instrumented two-arc path; original gate unchanged",
+    "no_artificial_campaign_resource_quotas": true,
+    "no_automatic_retry_or_continuation": true,
+    "profile": "precision-fixed-origin-rkdp87-t2-v1",
+    "qualification_required_before_dispatch": true
+  },
+  "installed_source_sha256": {
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/include/tudat/basics/timeType.h": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/tudatpy/astro/time_representation/expose_time_representation.cpp": "a70324509ecaec7359de2db3b9c888859a5230ee6aa0fb7c2b54495abb5287a3"
+  },
+  "retained_inputs_sha256": {
+    "docs/adr/experiments/0445/campaign/audit.json": "3eb608c15fa15fa804fcbfe8a9a201b2cca312bbc7f4db2983b5bdd3f98aacd4",
+    "docs/adr/experiments/0445/campaign/base.json": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f",
+    "docs/adr/experiments/0445/campaign/nodes/node-00000001/node.json": "2d14bd3a1e2fb275bead263da6f715af98a0a0fb20b75ee1c3db489f9d8d5dd8",
+    "docs/adr/experiments/0445/campaign/nodes/node-00000001/plan.json": "05925ef18f345307d3953726029483c9aea209e99427608060ee1c6ecf423836",
+    "docs/adr/experiments/0445/campaign/nodes/node-00000001/profile-audit.json": "4678b9a5df900ac9c9abbcb3d06f8138eaceb4073fd96f0d123c0e2e34d5b1d5",
+    "docs/adr/experiments/0445/campaign/observations/case-00000030/case.json": "60b773dceb7e6c07cd50e1d0751de8bc67c5a1bfe91c323b4badc142622657f3",
+    "docs/adr/experiments/0445/campaign/observations/case-00000030/context.json": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f",
+    "docs/adr/experiments/0445/campaign/observations/case-00000030/observation.json": "055959f567dffbe2261520459ae11f293e55f5cec3227c1265613f074a06eeba",
+    "docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/arc-0.json.gz": "2609feaee7a800a86ccb1b511d420bb11355a9409c3ad63dea498ec30de23ce4",
+    "docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/profile.json": "bb4b7bb94e5c0b7a49bc6f116f62acfb110baab42ad5bac3885fd2d4ebd928ef",
+    "docs/adr/experiments/0445/campaign/observations/case-00000030/pair/trial.json": "e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78",
+    "docs/adr/experiments/0445/campaign/observations/case-00000031/case.json": "e25b89b3d42900f57362c90f339698a292af68054e41edbff5c7004445ee9cf1",
+    "docs/adr/experiments/0445/campaign/observations/case-00000031/context.json": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f",
+    "docs/adr/experiments/0445/campaign/observations/case-00000031/observation.json": "bfcf27de71b26d65f182f9704cbf933dbf91992190bdc23053c954a254d5d498",
+    "docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/arc-0.json.gz": "880cf6da60e1a7d45cd790681250d15a3c36115078f220f15f6083c9b0cb4843",
+    "docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/profile.json": "34ca9280b34abdb6656a4efb4a19a9ab3ec05de500ccbf4bf6223f66b1ff66fe",
+    "docs/adr/experiments/0445/campaign/observations/case-00000031/pair/trial.json": "e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/case.json": "8901c62e8d44c70d4841efe6504c2181ed7fe68eff2ef059258566a9bfd98c57",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/context.json": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/observation.json": "cf395ac8a7712a025a37f2821f3893ca8eecde098c3c0e43624f608ba2587cf9",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/pair/left/arc-0.json.gz": "c5cb21be32ba8ae872951bb799c496b7af4c2eeaf06b3c09c0be139b2bc8779a",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/pair/left/arc-1.json.gz": "7afdf5e4c9273f75a4428fe55c2ab680e9e6123effdf96695fe58050c1ec824d",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/pair/left/profile.json": "f670b7919218d6a854cc82f7bcb72c5b8e422de7587a4451fcb4be0c38ffec28",
+    "docs/adr/experiments/0445/campaign/observations/case-00000039/pair/trial.json": "8c713f49370164d6a524dc08da0c0c13bd5e468416401b63befe6b62ec319be7",
+    "docs/adr/experiments/0445/campaign/process.json": "fff040ba45ce3c85b1f38ae828dc08893bfb35dbeae29190e3364005ca040293",
+    "docs/adr/experiments/0445/campaign/request.json": "a26857a866479d31ab00d5b72ae68fac48b2db4d5153fec5f8825b54560ff650",
+    "docs/adr/experiments/0445/campaign/result.json": "3dbe2bd5e9a558ca647a7c6cd1fb8850b14cd6782166318eb094e3ed5a92c6ff"
+  },
+  "retention_sha256": "1258c686886de592781d6fc4621d06cf9dd255b07bc9616983b7521b62736c86",
+  "saved_facts": {
+    "actual_rejected_native_operands_retained": false,
+    "burn_end_equals_coast_entry_words": true,
+    "error": {
+      "message": "actual native boundary differs from the scheduled constructor",
+      "stage": "day-coast",
+      "type": "ValueError"
+    },
+    "failed_day_coast_complete": false,
+    "failed_probe": "case-00000039",
+    "last_accepted": "case-00000030",
+    "successful_departure_prefix": true
+  },
+  "schema": "ariadna-native-epoch-diagnostic-design-v1",
+  "scope": "E42 design only; no native imports, SPICE, integration, optimizer or scientific rerun",
+  "source_sha256": {
+    "src/space_nav/research_departure_grid/time.py": "f3f3abc6ce720f88b8ca896f7b9f21b618ecac2588be1f56f4f3ec8adbb437b5",
+    "src/space_nav/research_e37/flight.py": "121c05e9c9588d4a730e6f4c958fc149e649a6dee2c88265076a13924a5bd073",
+    "src/space_nav/research_e41/branch.py": "4d79403bfdc981a077c346773a419fc53ac602c8f525aba4c931cd8fc7c511c5",
+    "src/space_nav/research_precision_profiles.py": "cbbd2dea6ea813f57781663fdf52ed9ce1c352e0a01c38206bc2c781049be140",
+    "src/space_nav/research_propagation.py": "e529d2dfd2fa0683c429135c7ff66397846cf2cce88444e8537c89d51f2d44bd",
+    "src/space_nav/trajectory.py": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a",
+    "tests/test_research_departure_grid_time.py": "c58417492c2924c36d06a37d21a03156a02fa12c4efc1ab72fddf9b9dd278dc1"
+  },
+  "verification": {
+    "current_state_lines": 59,
+    "independent_reviews": [
+      {
+        "result": "passed; readonly, no scientific execution",
+        "scope": "native representation, unchanged gate and first-error semantics"
+      },
+      {
+        "result": "passed; readonly, no scientific execution",
+        "scope": "two-arc recipe, reference/replay distinction and source lineage"
+      },
+      {
+        "result": "passed; readonly, no scientific execution",
+        "scope": "final documents, all 36 pins, retained facts and scope"
+      }
+    ],
+    "installed_source_files": 2,
+    "integrations": 0,
+    "json_and_diff": "passed",
+    "local_links": 1156,
+    "native_queries": 0,
+    "optimizer_calls": 0,
+    "runtime_tests": "not rerun: documentation-only; implementation and qualification pending",
+    "selected_retained_input_hashes": 27,
+    "source_files": 7,
+    "strict_openspec": "passed; refine-physical-trajectory --strict"
+  }
+}

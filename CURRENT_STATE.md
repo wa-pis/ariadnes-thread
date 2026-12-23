@@ -2,16 +2,16 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E41.3 consumed; native epoch diagnosis next
+## Current: E42 epoch diagnosis designed; implementation next
 
-[ADR0445](docs/adr/0445-retain-adaptive-seam-correction.md) retains 154 new
-native arcs and one accepted correction at `c00fe578b1a0`; separate audit passed.
+[ADR0445](docs/adr/0445-retain-adaptive-seam-correction.md): 154 new arcs, one accepted correction at `c00fe578b1a0`; independent audit passed.
 Remaining seam: 14,393,288.539 km / 978.865870 m/s; current T2/T3 checks pass.
-The next stencil refused exact native epoch equality during its one-day coast.
-No closure or external physical validation. Do not repeat E41.
-Next: prospectively diagnose rejected native epoch operands, preserving all gates.
-E41.2 qualification remains valid: 10,963 portable / 525 live passes.
-Standing automation authorizes work in scope without artificial quotas.
+The next stencil refused exact native epoch equality. No closure/physical validation; no E41 replay.
+[ADR0446](docs/adr/0446-design-native-epoch-refusal-capture.md) fixes lossless operand capture and an independent audit at the unchanged gate.
+Next: implement/qualify E42.2 on artificial/cold and controlled native cases.
+E42.3 is conditional on qualification: one T2 burn/day path, no resumed fit.
+This design ran no SPICE, integration or runtime tests.
+E41.2: 10,963 portable / 525 live passes. Standing automation has no artificial quotas.
 
 ## Prior: E40.3 independently audited and pushed
 

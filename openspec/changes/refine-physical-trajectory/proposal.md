@@ -1,4 +1,16 @@
-## Current — continue the independently verified seam correction
+## Current — diagnose the exact native epoch refusal
+
+[ADR0445](../../../docs/adr/0445-retain-adaptive-seam-correction.md) retains
+E41's accepted correction and next-stencil native epoch refusal; its specific
+operands are missing. [ADR0446](../../../docs/adr/0446-design-native-epoch-refusal-capture.md)
+defines E42: preserve the original gate, qualify lossless operand capture and
+an independent cold audit, then one conditional T2 departure/day diagnostic
+with exact prefix comparison. This observational recipe cannot complete the
+partial response or resume E41. Model, mission and tolerances stay fixed;
+there are no artificial campaign resource quotas. Implementation, qualification
+and real capture are pending; no SPICE or integration occurred in this design.
+
+## Prior — continue the independently verified seam correction
 
 [ADR0443](../../../docs/adr/0443-retain-a9-p06-a2-seam.md) confirms the
 first physical step, with 8.44% position and 18.14% speed improvement;

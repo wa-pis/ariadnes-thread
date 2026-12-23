@@ -1,5 +1,41 @@
 ## ADDED Requirements
 
+### Requirement: Diagnose exact native epoch refusal without weakening custody
+
+E42 SHALL follow ADR0446 as a new observational recipe, preserving the
+fixed mission, forces, resources, profiles and every scientific gate.
+The consumed E41 campaign and its last accepted center SHALL remain immutable.
+
+#### Scenario: Preserve native identity even when float labels collide
+
+- **WHEN** the original exact native epoch gate evaluates an armed check
+- **THEN** the recorder SHALL retain invocation/arc/boundary identity, scheduled word, actual and expected scalar components, separately represented native subtraction, raw result types/values and evaluated original predicates without replacing or reordering the authoritative check
+- **AND** each claimed lossless representation SHALL require pinned ABI/source admission, exact native equality after scalar reconstruction and zero native subtraction before projection; lossy, missing, invalid or unavailable operands SHALL yield incomplete capture, never epoch acceptance.
+
+#### Scenario: Keep mathematical and native differences distinct
+
+- **WHEN** the independent cold auditor reads a diagnostic witness
+- **THEN** it SHALL reconstruct scalar-component values by exact rational arithmetic, verify original predicate outcomes and binding, and distinguish mathematical operand difference from native subtraction and projected offset
+- **AND** a projected-label match or successful process SHALL NOT establish exact native equality, harmlessness, trajectory closure or physical validity; unsupported representation, inconsistent witness or tampering SHALL refuse admission.
+
+#### Scenario: Qualify instrumentation before the selected real path
+
+- **WHEN** E42.2 claims readiness
+- **THEN** saved-only retained-input admission, artificial exact oracles, original success/failure/exception branches, prefix parity, lossy capture, cancellation/publication/tampering, real cold entry, controlled pinned-native checks, frozen complete portable/live suites, Ruff and strict OpenSpec SHALL pass and be committed/pushed
+- **AND** old and changed source hashes SHALL remain distinct with an explicitly reviewed observability-only diff; unarmed behavior and scientific payloads SHALL remain unchanged, and qualification SHALL NOT perform a retained case39 capture.
+
+#### Scenario: Carry a fresh verified burn into the sole conditional coast
+
+- **WHEN** qualified E42.3 passes fresh exact-input/runtime/resource preflight
+- **THEN** one T2 departure at case39's exact original command and epochs SHALL run before a conditional day coast in the same full-span environment and order, carrying the fresh state/mass/native epoch
+- **AND** original gates and exact scientific-word/history parity against the authenticated case39 burn SHALL pass before coast dispatch; a mismatch SHALL stop with evidence, without substituting the archive or case30 state.
+
+#### Scenario: Stop and retain the first reached outcome
+
+- **WHEN** the selected two-arc diagnostic reaches a refusal, capture/custody failure, cancellation or valid day endpoint
+- **THEN** it SHALL preserve the first available witness, original error and any separate capture error, partial history, stderr and actual resources, then a separate optimizer-free offline audit SHALL distinguish witnessed epoch refusal, earlier refusal, prefix mismatch, incomplete capture and nonreproduction
+- **AND** it SHALL stop without T3, long transit, reverse branch, Jacobian, optimizer, E41 response completion or automatic retry; no artificial campaign time/iteration/storage quota SHALL be introduced, and any repair or continuation SHALL require a separately justified prospective recipe and qualification.
+
 ### Requirement: Continue independently verified seam corrections
 
 E41 SHALL follow ADR0444 from E40's authenticated accepted endpoint while
