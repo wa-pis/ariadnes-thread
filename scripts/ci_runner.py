@@ -16,7 +16,7 @@ import time
 from typing import Any
 import xml.etree.ElementTree as ET
 
-from ci_common import redact
+from ci_common import redact, redact_value
 
 LANES = {"portable": ["--offline"], "live": ["-m", "live"],
          "archive": ["--run-archive", "-m", "archive"]}
@@ -38,7 +38,7 @@ DIAGNOSTICS = [
 def write_json(path: Path, value: Any) -> None:
     """Publish redacted, readable diagnostic JSON."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(redact(json.dumps(value, indent=2, sort_keys=True)) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(redact_value(value), indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def run(command: list[str], output: Path, label: str,
@@ -218,6 +218,72 @@ def lane_run(output: Path, lane: str) -> int:
     return code if code else int(not result["success"])
 
 
+def developer_check(output: Path) -> int:
+    """Verify the exact developer macro in its active isolated Conda environment."""
+    environment = os.environ.get("CONDA_DEFAULT_ENV")
+    if not environment or Path(os.environ.get("CONDA_PREFIX", "")).resolve() != Path(sys.prefix).resolve():
+        raise RuntimeError("developer-check requires its active isolated Conda environment")
+    prepare(output)
+    if smoke(output):
+        raise RuntimeError("Developer acceptance native or CLI smoke failed")
+    before = snapshot()
+    write_json(output / "snapshot.before.json", before)
+    try:
+        code = run(["make", f"ENV={environment}", "check"], output, "make-check")
+    finally:
+        after = snapshot()
+        write_json(output / "snapshot.after.json", after)
+    result = {"head": before["head"], "environment": environment,
+              "checkout_unchanged": before == after, "returncode": code,
+              "success": code == 0 and before == after}
+    write_json(output / "result.json", result)
+    return code if code else int(not result["success"])
+
+
+def sanitize(output: Path) -> None:
+    """Sanitize every published text artifact after internal evidence verification."""
+    for path in sorted(output.rglob("*")):
+        if not path.is_file():
+            continue
+        raw = path.read_text(encoding="utf-8")
+        if path.suffix == ".json":
+            try:
+                value = json.loads(raw)
+            except json.JSONDecodeError:
+                # Cancellation may leave incomplete evidence; keep it readable
+                # and sanitized without inventing a completed JSON record.
+                path.write_text(redact(raw), encoding="utf-8")
+            else:
+                write_json(path, value)
+        elif path.suffix == ".jsonl":
+            events = []
+            for line in raw.splitlines():
+                if not line.strip():
+                    continue
+                try:
+                    value = json.loads(line)
+                except json.JSONDecodeError:
+                    events.append(redact(line))
+                else:
+                    events.append(json.dumps(redact_value(value), sort_keys=True))
+            path.write_text("\n".join(events) + "\n", encoding="utf-8")
+        elif path.suffix == ".xml":
+            try:
+                tree = ET.fromstring(raw)
+            except ET.ParseError:
+                path.write_text(redact(raw), encoding="utf-8")
+                continue
+            for element in tree.iter():
+                if element.text:
+                    element.text = redact(element.text)
+                if element.tail:
+                    element.tail = redact(element.tail)
+                element.attrib = {key: redact(value) for key, value in element.attrib.items()}
+            path.write_bytes(ET.tostring(tree, encoding="utf-8", xml_declaration=True))
+        else:
+            path.write_text(redact(raw), encoding="utf-8")
+
+
 def diagnose(output: Path, lane: str) -> int:
     """Continue across independent first-failure groups; never claim full completion."""
     write_json(output / "snapshot.before.json", snapshot())
@@ -247,7 +313,8 @@ def diagnose(output: Path, lane: str) -> int:
 def main() -> int:
     """Dispatch a single explicit diagnostic or required-lane operation."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["prepare", "smoke", "collect", "lane", "diagnose", "verify"])
+    parser.add_argument("mode", choices=["prepare", "smoke", "collect", "lane", "diagnose", "verify",
+                                         "developer-check", "sanitize"])
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--lane", choices=["portable", "live"], default="portable")
     args = parser.parse_args()
@@ -266,6 +333,11 @@ def main() -> int:
         return lane_run(output, args.lane)
     if args.mode == "diagnose":
         return diagnose(output, args.lane)
+    if args.mode == "developer-check":
+        return developer_check(output)
+    if args.mode == "sanitize":
+        sanitize(output)
+        return 0
     result = validate_reports(output, args.lane)
     write_json(output / "verified.json", result)
     print(json.dumps(result, indent=2), flush=True)

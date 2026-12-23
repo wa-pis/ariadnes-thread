@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 from typing import Any
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -147,6 +148,40 @@ def test_stream_runner_preserves_exit_code_and_separate_pipes(
     assert json.loads((tmp_path / "probe.result.json").read_text())["returncode"] == 7
 
 
+@pytest.mark.parametrize("mode", ["pass", "failure", "mutation"])
+def test_developer_macro_runs_real_make_and_detects_failure_or_mutation(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mode: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    root = tmp_path / "artificial-checkout"
+    root.mkdir()
+    recipe = "check:\n\t@echo 'verified $(ENV)'\n"
+    if mode == "failure":
+        recipe += "\t@exit 9\n"
+    elif mode == "mutation":
+        recipe += "\t@echo changed > artificial-new-source.txt\n"
+    (root / "Makefile").write_text(recipe)
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    subprocess.run(["git", "-C", str(root), "add", "Makefile"], check=True)
+    subprocess.run(["git", "-C", str(root), "-c", "user.name=CI fixture",
+                    "-c", "user.email=ci-fixture@example.invalid", "-c", "commit.gpgsign=false",
+                    "commit", "-qm", "artificial acceptance fixture"], check=True)
+    monkeypatch.chdir(root)
+    monkeypatch.setenv("CONDA_DEFAULT_ENV", "space-nav-artificial-check")
+    monkeypatch.setenv("CONDA_PREFIX", sys.prefix)
+    # These boundaries are qualified separately; this fixture exercises real
+    # make execution, its exit status and the complete checkout freeze.
+    monkeypatch.setattr(runner, "prepare", lambda output: None)
+    monkeypatch.setattr(runner, "smoke", lambda output: 0)
+    output = tmp_path / "reports"
+    code = runner.developer_check(output)
+    assert (code == 0) is (mode == "pass")
+    assert "verified space-nav-artificial-check" in (output / "make-check.stdout").read_text()
+    result = json.loads((output / "result.json").read_text())
+    assert result["success"] is (mode == "pass")
+    assert result["checkout_unchanged"] is (mode != "mutation")
+
+
 def test_published_diagnostics_remove_secrets_and_private_urls(
         monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.syspath_prepend(str(SCRIPTS))
@@ -158,6 +193,28 @@ def test_published_diagnostics_remove_secrets_and_private_urls(
     assert "https://github.com/org/repo" in value
 
 
+def test_sanitize_includes_junit_and_preserves_structured_artifacts(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    secret = 'artificial-secret-"<&-for-redaction'
+    monkeypatch.setenv("ARTIFICIAL_TEST_TOKEN", secret)
+    private = 'https://private.example/path"quoted'
+    (tmp_path / "summary.json").write_text(json.dumps({"failure": secret, "url": private}))
+    (tmp_path / "events.jsonl").write_text(json.dumps({"traceback": secret + " " + private}) + "\n")
+    tree = ET.Element("testsuite")
+    ET.SubElement(tree, "failure", message=private).text = secret
+    (tmp_path / "junit.xml").write_bytes(ET.tostring(tree))
+    (tmp_path / "portable.after").write_text(secret + " " + private + "\n")
+    (tmp_path / "interrupted.json").write_text('{"partial": "' + secret)
+    runner.sanitize(tmp_path)
+    assert json.loads((tmp_path / "summary.json").read_text())["failure"] == "[redacted-secret]"
+    assert json.loads((tmp_path / "events.jsonl").read_text())["traceback"].startswith("[redacted-secret]")
+    assert ET.parse(tmp_path / "junit.xml").getroot().find("failure").text == "[redacted-secret]"
+    for path in tmp_path.iterdir():
+        assert secret not in path.read_text() and "private.example" not in path.read_text()
+
+
 def test_workflow_independence_and_event_groups_are_explicit() -> None:
     text = (SCRIPTS.parent / ".github/workflows/ci.yml").read_text()
     assert "fail-fast: false" in text
@@ -166,7 +223,7 @@ def test_workflow_independence_and_event_groups_are_explicit() -> None:
     assert "needs: [ruff, regression]" in text
     assert 'test "$RUFF_RESULT" = success' in text and 'test "$REGRESSION_RESULT" = success' in text
     assert "continue-on-error" not in text and "|| true" not in text
-    assert text.count("if: always()") == 2
+    assert "if: always()\n    needs: [ruff, regression]" in text
     assert "pytest_minutes: 120" in text and "pytest_minutes: 60" in text
     assert "fetch-depth: 0" in text
 

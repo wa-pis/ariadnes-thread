@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 
-from ci_common import redact
+from ci_common import redact, redact_value
 
 _output: Path | None = None
 _selected: list[str] = []
@@ -21,7 +21,7 @@ _collection_errors: list[str] = []
 def emit(event: dict[str, Any]) -> None:
     """Append one redacted event and immediately publish failed tracebacks."""
     assert _output is not None
-    raw = redact(json.dumps(event, sort_keys=True))
+    raw = json.dumps(redact_value(event), sort_keys=True)
     with (_output / "events.jsonl").open("a", encoding="utf-8") as stream:
         stream.write(raw + "\n")
         stream.flush()
@@ -47,7 +47,7 @@ def pytest_collection_finish(session: pytest.Session) -> None:
     global _selected
     _selected = [item.nodeid for item in session.items]
     assert _output is not None
-    (_output / "nodeids.txt").write_text("".join(node + "\n" for node in _selected), encoding="utf-8")
+    (_output / "nodeids.txt").write_text("".join(redact(node) + "\n" for node in _selected), encoding="utf-8")
     emit({"event": "collection", "nodeids": _selected})
 
 
@@ -93,4 +93,4 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
         "complete": bool(_selected) and not incomplete and not _collection_errors,
     }
     (_output / "summary.json").write_text(
-        redact(json.dumps(summary, indent=2, sort_keys=True)) + "\n", encoding="utf-8")
+        json.dumps(redact_value(summary), indent=2, sort_keys=True) + "\n", encoding="utf-8")

@@ -11,6 +11,11 @@ on:
         required: false
         default: ''
         type: string
+      verify_make_check:
+        description: Also run the exact developer make check command on a separate runner
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -25,7 +30,7 @@ jobs:
   ruff:
     name: Python quality
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 210
     defaults:
       run:
         shell: bash -el {0}
@@ -33,6 +38,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
         with:
           miniforge-version: latest
@@ -42,6 +48,24 @@ jobs:
           channel-priority: strict
       - name: Lint
         run: ruff check src tests scripts
+      - name: Install package for requested developer acceptance
+        if: ${{ inputs.verify_make_check }}
+        run: uv pip install --no-deps --no-build-isolation --editable .
+      - name: Run exact developer acceptance on unchanged checkout
+        if: ${{ inputs.verify_make_check }}
+        timeout-minutes: 180
+        run: python scripts/ci_runner.py developer-check --output "$RUNNER_TEMP/ariadna-ci/developer-check"
+      - name: Sanitize requested developer acceptance evidence
+        if: ${{ always() && inputs.verify_make_check }}
+        run: python scripts/ci_runner.py sanitize --output "$RUNNER_TEMP/ariadna-ci/developer-check"
+      - name: Upload requested developer acceptance evidence
+        if: ${{ always() && inputs.verify_make_check }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: validation-make-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ariadna-ci/developer-check/
+          if-no-files-found: error
+          retention-days: 14
 
   regression:
     name: ${{ matrix.lane }} regression
@@ -108,6 +132,9 @@ jobs:
       - name: Verify mandatory completion and reports
         if: ${{ inputs.baseline_ref == '' }}
         run: python "$CI_RUNNER" verify --lane "${{ matrix.lane }}" --output "$CI_RESULTS"
+      - name: Sanitize all published lane evidence
+        if: always()
+        run: python "$CI_RUNNER" sanitize --output "$CI_RESULTS"
       - name: Upload available lane evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
