@@ -3,7 +3,7 @@
   "source_sha": "65e2aa3d3ab38130bf724fe92693b9878e815a6c",
   "full_run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51395928114",
   "full_portable_status": "running_at_receipt",
-  "full_live_status": "running_at_receipt",
+  "full_live_status": "success_verified",
   "exact_make_acceptance": {
     "status": "not_started",
     "quality_job_id": 158802402942,
@@ -21,7 +21,7 @@
   "completed_portable_evidence": "ci-recovery-portable.json",
   "f78_readonly_compatibility": "ci-recovery-compatibility.json",
   "full_acceptance_complete": false,
-  "reported_at_utc": "2026-12-23T17:46:20.546402+00:00",
+  "reported_at_utc": "2026-12-23T17:56:28.158708+00:00",
   "earlier_incomplete_portable_attempts": [
     {
       "run_id": 51360687630,
@@ -52,5 +52,16 @@
     "artifacts_available": false,
     "preserved_logs_and_metadata": "/private/tmp/ariadna-ci-recovery-20261223/baseline-original",
     "limit": "No cause is inferred from cancellation; old fixed-scheme redaction of the actual huge nodeid was independently measured at0.00808275s."
+  },
+  "full_live_receipt": "ci-recovery-final-live.json",
+  "full_live_result": {
+    "selected": 531,
+    "passed": 484,
+    "skipped": 47,
+    "failed": 0,
+    "errors": 0,
+    "elapsed_s": 791.561040676,
+    "artifact_id": 17691112274,
+    "source_sha": "65e2aa3d3ab38130bf724fe92693b9878e815a6c"
   }
 }

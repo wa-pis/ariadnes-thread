@@ -71,8 +71,19 @@ resource download reset (curl 56), extraction reported unexpected EOF, and
 correctly failed closed with return code -6. No Make or scientific tests ran
 in that job. Its [failed setup receipt](ci-recovery-current-quality.json) and
 artifact remain preserved. GitHub rejected one targeted job rerun while the
-workflow was active; no new attempt was created. Full portable/live, exact Make
+workflow was active; no new attempt was created. Full portable, exact Make
 and the final gate remain required. [Current acceptance status](ci-recovery-current-validation.json).
+
+The full live job in that same `65e2aa3` run now passes: all 531 selected cases
+finish in 791.56 s, with 484 passes / 47 unchanged skips / zero failures or
+errors. Actual selected order, every phase report and JUnit agree. All 3,866
+files, HEAD and clean status remain identical; all 156 protected source hashes
+match `684f8f5`. Installed CLI, isolated import, actual standard Tudat kernels,
+SpiceyPy and all historical objects pass. The 47 skip reasons, guards and
+checkpoint-native body are unchanged from the current upstream base.
+[Final measured live receipt](ci-recovery-final-live.json) preserves the exact
+selected nodes, skip reasons, artifact digest and verification. Required
+portable, exact Make and final-gate acceptance remain pending.
 
 The original [689](https://github.com/wa-pis/ariadnes-thread/actions/runs/51284593569)
 and [690](https://github.com/wa-pis/ariadnes-thread/actions/runs/51288837653)
