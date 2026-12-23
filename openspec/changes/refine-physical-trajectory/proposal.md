@@ -1,18 +1,42 @@
-## Current — construct exact native coast endpoints
+## Current — rebaseline the accepted ignition seam with fixed commands
 
-[ADR0449](../../../docs/adr/0449-retain-native-terminal-time-roundtrip.md)
-retains E43's source-consistent +2⁻⁴¹ s terminal-step rounding; its original
-equality gate still refuses. E41/E42/E43 are consumed and remain immutable.
-[ADR0450](../../../docs/adr/0450-design-exact-hour-checkpoint-coast.md)
-selects E44: fixed exact-hour checkpoints and one final same-hour segment,
-with the actual case39 commands, original physics/dates and unchanged T2/T3
-words. Preserve native constructor gates, direct local7 carry and a single
-logical coast origin per profile. Qualify the actual optional maintained entry,
-source arithmetic, controlled ladder, independent audit and full frozen suites
-before fresh T2 and conditional T3 day-only measurement. Restart topology is
-a new numerical method; neither exactness nor agreement closes the mission.
-E44.1 is design-only; implementation and native confirmation remain pending.
-No artificial resource quotas; ordinary in-scope continuation is authorized.
+[ADR0451](../../../docs/adr/0451-retain-exact-hour-checkpoint-coast.md) completes
+E44: both case39 day profiles pass every exact endpoint and agreement gate,
+with one cold audit and independent saved review. The declared day method is
+verified; physical validation and target closure remain false. Case39 remains
+an unaccepted diagnostic probe and all consumed episodes remain immutable.
+
+[ADR0452](../../../docs/adr/0452-design-accepted-ignition-rebaseline.md) selects
+E45's numerical rebaseline of accepted case30 T2 / case31 T3 from ADR0445.
+Keep their exact shared trial, controls, physical model, goals, mission dates,
+masses, profile words and scientific tolerances. Measure a fresh whole forward
+half per profile, not a restart from an archived checkpoint: original burn,
+24 day-coast segments, the original logical day transition from fresh SSB7,
+then the fixed hour ladder to the original Mars ignition. Preserve one coast
+origin1 through the day and one immutable origin3 through transit.
+
+Require original same-profile burn-prefix parity, every native/domain/carry/
+guard gate, unchanged T2/T3 agreement at all checkpoints and comparisons with
+archived same-profile day/ignition states. Reuse saved right branches only as
+authenticated oracles with exact old source context, profile, target phase,
+controls/epochs and common frozen T2 cutoff7/coupled mass; T3 uses that same
+frozen T2 cutoff, not its own mass. At ignition, require exact original-right
+ephemeris words before independently reconstructing signed seam vectors.
+No improvement, new accepted point, physical accuracy or closure is claimed.
+
+The [static design](../../../docs/adr/experiments/0452-ignition-rebaseline-design.json)
+and [fixed plan](../../../docs/adr/experiments/0452-ignition-plan.json.gz) specify
+4,398 arcs/profile and 8,796 if both complete, intrinsic counts rather than
+quotas. Legacy 32-arcs/evaluation and 228-total accounting and fixed-slot1
+binding cannot support this recipe unchanged: a separate plan-bound research
+path and validated slot3 reuse must be qualified without changing defaults.
+
+E45.1 is source/static design only, with independent source/math reviews passed and zero
+native/SPICE/integration/optimizer/runtime tests. Implementation is unstarted.
+Fresh E45 maintained authority, cold entry/audit, full-volume artificial and
+controlled qualification, both frozen full lanes, Ruff and strict OpenSpec
+must precede the reserved scientific run. No reverse/arrival branch, optimizer,
+resumed E41 or automatic retry is selected. M3/task 3.9 remains open.
 
 ## Prior — continue the independently verified seam correction
 

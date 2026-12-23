@@ -1,0 +1,66 @@
+PASS — final E45 static numerical/design publication review
+
+Canonical checkout: /Users/agrudin/dev/my/ariadna. Read-only review using
+stdlib JSON/gzip/hash/Fraction/bit operations and saved archive bytes only.
+No project/science/native imports, SPICE, propagation, optimizer, runtime tests,
+maintained audit, or repository writes were performed by this review.
+
+Reviewed final document pins:
+- 0452-ignition-rebaseline-design.json:
+  a3ac08c957550a191c1ad9b9cb6e36f52594644f78f1d10a31e3659f5ba3e905
+- ADR0452:
+  66e87d714f0370d7504a0dfc8116fe4248cdf0795676991cb637832500c15f70
+- active research-trajectory-experiment E45 spec:
+  9ddd7799f6df2fc0395f7ca203c98c88dd09d7b2aa2184c485b8d73b61dcc628
+
+All 18 case30/case31 saved reference pins match actual bytes and ADR0445
+retention authority 1258c686886de592781d6fc4621d06cf9dd255b07bc9616983b7521b62736c86.
+Both roles retain trial e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78.
+Copied context source maps, profiles and historical state7 endpoints match the
+archived context/profile/arc/history operands. Both saved right entries retain
+the common frozen T2 cutoff7; case31's frozen entry agrees word-for-word. The
+documents correctly preserve fresh T3's own forward mass while requiring the
+same frozen T2 target definition and fresh compatibility/ephemeris/mass-lineage
+admission. They do not assume historical/current engine identity.
+
+All six added integrator records match the full corresponding archived
+departure/day/transit settings, including JSON scalar types and every binary64
+hex word. T2 initial/max steps are burn .0625/1.875 s, coasts 18.75/5400 s;
+T3 uses .03125/.9375 s and 9.375/2700 s. The complete tolerance, minimum-step,
+NaN/infinity, coefficient and false minor-step fields are unchanged. Each
+settings record's source path/digest is one of the authenticated 18 pins.
+
+The original inventory is an exact unchanged copy, SHA
+739adf1061ace17c98cd7a048b0f3f16a57e86902ee40c3a3df8409ad9b9827f.
+All original common fields are type/word-identical in the wrapper except the
+declared wrapper schema and relocation of the plan path. Original review,
+harness/result/stdout/stderr and display-path-error copies retain their pinned
+bytes. The published compressed plan is byte-identical to the reviewed original:
+1933c97fa912f3f46831abad0c8d7d8de26cd888a133a7f63aa7f40b2e49581d;
+uncompressed dbff439062c31509fc693f2377a61b4736448020b18f11efd1382c0d475da8cb.
+The plan remains 4,398/profile (1 burn +24 day +4,373 transit), 8,796 only if
+both profiles complete. Native constructors and exact rational totals agree
+with the unchanged trial epochs. Original day and ignition remain distinct;
+ignition's even normalized remainder, not its odd absolute low bit, is used.
+
+ADR/spec explicitly require whole-hour target (H+1,+0) and observed predecessor
+(H,p), and retain the restricted tiny-positive exclusion, even same-hour target,
+adjacent actual keys/rows and conditional copy/rollback requirements. Settings
+alone are not proof of an observed predecessor domain. Original equality,
+native-zero, projected-word, guard/error, inclusive 10 m/.0001 m/s/1e-6 kg,
+fuel and mass gates remain mandatory. No snap, retry, saved-state reset,
+reverse/arrival propagation, case39 substitution or consumed-phase resumption
+is admitted. Slot1-to-slot3 transition is only the original logical day change.
+
+The wrapper adds copied settings and prospective requirements, not propagated
+state values or model predictions. E45.2/E45.3 remain unstarted; execution
+authority, physical validation, target closure and direct hidden observation
+remain false. Fresh plan-bound accounting, full-scale cold/native qualification,
+source/API compatibility and actual-domain observation are future obligations,
+not established by this static PASS. No numerical/oracle blocker found.
+
+Completed checker: /private/tmp/e45-final-static-doc-review-check.py (exit 0),
+with .stdout and empty .stderr. An earlier exploratory read-only JSON-shape
+inspection stopped on a case-number/path TypeError; its combined transcript
+and exact source are preserved in e45-final-static-doc-review-inspection-1.json.
+That inspection did not change evidence and was not a scientific execution.

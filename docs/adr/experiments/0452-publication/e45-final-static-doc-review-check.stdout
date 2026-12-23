@@ -1,0 +1,48 @@
+{
+  "adr_sha256": "66e87d714f0370d7504a0dfc8116fe4248cdf0795676991cb637832500c15f70",
+  "common_frozen_T2_reverse_entry7": true,
+  "integrator_records": 6,
+  "no_project_or_science_imports": true,
+  "original_inventory_sha256": "739adf1061ace17c98cd7a048b0f3f16a57e86902ee40c3a3df8409ad9b9827f",
+  "original_review_copies_unchanged": true,
+  "plan_raw_sha256": "dbff439062c31509fc693f2377a61b4736448020b18f11efd1382c0d475da8cb",
+  "plan_sha256": "1933c97fa912f3f46831abad0c8d7d8de26cd888a133a7f63aa7f40b2e49581d",
+  "profile_settings": {
+    "T2": {
+      "day-coast": {
+        "initial_step_s": 18.75,
+        "maximum_step_s": 5400.0
+      },
+      "departure-burn": {
+        "initial_step_s": 0.0625,
+        "maximum_step_s": 1.875
+      },
+      "transit-coast": {
+        "initial_step_s": 18.75,
+        "maximum_step_s": 5400.0
+      }
+    },
+    "T3": {
+      "day-coast": {
+        "initial_step_s": 9.375,
+        "maximum_step_s": 2700.0
+      },
+      "departure-burn": {
+        "initial_step_s": 0.03125,
+        "maximum_step_s": 0.9375
+      },
+      "transit-coast": {
+        "initial_step_s": 9.375,
+        "maximum_step_s": 2700.0
+      }
+    }
+  },
+  "reference_pins": 18,
+  "segments_per_profile": 4398,
+  "settings_exact_types_and_binary64_words": true,
+  "spec_sha256": "9ddd7799f6df2fc0395f7ca203c98c88dd09d7b2aa2184c485b8d73b61dcc628",
+  "two_profiles_if_complete": 8796,
+  "verdict": "PASS",
+  "whole_hour_target_adjacent_hour_explicit": true,
+  "wrapper_sha256": "a3ac08c957550a191c1ad9b9cb6e36f52594644f78f1d10a31e3659f5ba3e905"
+}

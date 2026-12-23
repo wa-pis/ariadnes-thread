@@ -11,42 +11,41 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-[ADR0428](../docs/adr/0428-retain-original-m2-grid-screen.md) retains
-an independently audited replay of E33's original 44 × 45 grid. It
-found 39 off-front choices on the 55-row four-objective front with 50 kg
-ideal reserve. The user selected the retained legacy candidate
-`d0004-t0001`. [ADR0429](../docs/adr/0429-design-first-e33-physical-trial.md) fixes one seed
-for a T2/T3 comparison on the original M3 model and defines a first TNW
-basis refusal witness. [ADR0430](../docs/adr/0430-verify-e33-tnw-capture-offline.md)
-verifies the artificial path, cold audit and full portable and live
-regressions. [ADR0431](../docs/adr/0431-bind-e33-getters-at-native-ignition.md) locates the
-first readable getters at native ignition on controlled, disarmed arcs.
-[ADR0432](../docs/adr/0432-qualify-e33-native-ignition-and-entry.md) qualifies the
-armed binding and isolated entry. [ADR0433](../docs/adr/0433-retain-e33-lunar-departure-rejection.md) closes the
-one-shot retained attempt: T2 hit the lunar guard and its first error
-was independently audited from saved evidence. T3 and target closure
-were not reached. No repeat is queued.
+[ADR0451](../docs/adr/0451-retain-exact-hour-checkpoint-coast.md) retains E44's
+one-day numerical construction: 50 native arcs, all 25 endpoints accepted per
+profile, unchanged original gates and passing independent cold audit/review.
+Maximum T2/T3 position difference is 0.0044823975240341 m. This verifies the
+fixed case39 day ladder, not a universal endpoint fix or physical accuracy.
+E44's qualification, failed attempts and original E41/E42/E43 refusals remain
+immutable; the latest verified stage is `684f8f5`.
 
-[ADR0434](../docs/adr/0434-design-lunar-departure-seed-search.md) verifies
-that neither instantaneous fixed-point hyperbola can clear the Moon.
-E36 screened finite-burn departure seeds on the same candidate through 24
-hours. [ADR0435](../docs/adr/0435-retain-lunar-departure-seed-campaign.md)
-retains the confirmed lunar departure initializer. [ADR0436](../docs/adr/0436-design-one-a9-transfer-to-mars.md)
-defines E37. [ADR0437](../docs/adr/0437-retain-first-a9-transfer-to-mars.md)
-retains the single fixed-command experiment: both endpoints measured; numerical gates pass; orbit target not met.
-[ADR0438](../docs/adr/0438-design-a9-mars-approach-targeting.md) selects
-E38 and qualifies the short reverse/forward approach check.
-[ADR0439](../docs/adr/0439-retain-backward-mars-approach-check.md) retains
-E38.3: numerical round trip passed; local screen `not-incoming-positive-energy`.
-[ADR0440](../docs/adr/0440-design-mars-capture-seed-search.md) qualifies
-the fixed local screen. [ADR0441](../docs/adr/0441-retain-mars-capture-screen.md)
-retains E39.3: `confirmed-local-initializer`; 23 locally eligible T2 rows.
-No transfer fit or lunar replay ran in E39.
-[ADR0442](../docs/adr/0442-design-a9-p06-a2-seam.md) verifies the E40
-saved physical seam and designs one local sensitivity and conditional
-step campaign on A-9 / p06-a2. The E40.2 evaluator and audit are qualified.
-[ADR0443](../docs/adr/0443-retain-a9-p06-a2-seam.md) retains the sole trial: E40.3 independently audited: 120 native arcs, `first-step-confirmed`.
-[ADR0444](../docs/adr/0444-design-adaptive-seam-correction.md) designs E41: adaptive constrained corrections from the verified endpoint, with current numerical evidence, unchanged gates and conditional forward confirmation. E41.2 is qualified: 10,963 portable and 525 live passes; [ADR0445](../docs/adr/0445-retain-adaptive-seam-correction.md) retains E41.3: one accepted correction, 154 new arcs, then exact native epoch refusal; independent audit passed. [ADR0446](../docs/adr/0446-design-native-epoch-refusal-capture.md) selects E42: unchanged epoch gate, lossless operand capture and independent cold audit, qualified before one conditional two-arc diagnostic. E42.2 is qualified: 11,086 portable and 529 live passes, frozen checkout, Ruff and strict OpenSpec ([receipt](../docs/adr/experiments/0446-native-epoch-qualification.json)). [ADR0447](../docs/adr/0447-retain-native-epoch-refusal-witness.md) retains the single E42.3 diagnostic: exact burn prefix, two arcs, six complete witnesses; day-coast end equality refuses a +2⁻⁴¹ s native difference hidden by absolute float projection. The cold audit passes; no fit or gate change. [ADR0448](../docs/adr/0448-design-native-terminal-time-roundtrip.md) designs E43: lossless adjacent-key capture and separately qualified internal terminal-time reconstruction. E43.2 is qualified: 11,241 portable and 530 live passes, 27 controlled challenges and independent cold bridge audit ([receipt](../docs/adr/experiments/0448-native-terminal-qualification.json)). The first custom-state qualification refusal is retained. The gate and conditional identity limits stay unchanged; [ADR0449](../docs/adr/0449-retain-native-terminal-time-roundtrip.md) retains E43.3: two fresh arcs, exact prefix, two complete source-consistent terminal capsules and passing cold audit. Scalar terminal-step rounding reconstructs the +2⁻⁴¹ s endpoint difference under a conditional identity bridge. Original equality still refuses; no direct internal observation or repair. [ADR0450](../docs/adr/0450-design-exact-hour-checkpoint-coast.md) selects E44: fixed hour checkpoints with restricted source proofs, direct local7 carry and immutable logical-coast origin reuse. E44.1 design and E44.2 optional maintained implementation are verified: 11,514 portable passes (43 historical skips), 531 live passes (no skips), all 3,807 files/status/HEAD frozen and actual guarded receipt admission ([fresh authority](../docs/adr/experiments/0450-checkpoint-qualification.json), [verification](../docs/adr/experiments/0450-checkpoint-verification.json)). Fourth controlled qualification passes both 25-arc manufactured profiles, clock/origin controls and independent cold audit. All prior controlled failures, the interrupted lane and two complete portable refusals remain preserved; subsequent test-only corrections change no runtime authority or gate ([evidence index](../docs/adr/experiments/0450-checkpoint-evidence-index.json)). Qualification was committed, pushed and remote-verified at `238e523`. [ADR0451](../docs/adr/0451-retain-exact-hour-checkpoint-coast.md) records the sole E44.3 run and passing guarded cold audit: `checkpoint-profiles-confirmed`, 50 native arcs (25 per profile), all 25 endpoints accepted in both T2 and T3, exact original burn-prefix and unchanged native/domain/carry/origin/scientific gates. The [outcome](../docs/adr/experiments/0451-checkpoint-outcome.json) reports complete, valid captures and no first errors; independent saved-evidence review and complete member-digest archival pass; maximum T2/T3 position difference is 0.0044823975240341 m. Original commands/model/profile words/tolerances remain; fixed hour restarts are a new numerical method verified for this case, not a universal native fix. Physical validation and target closure remain false; M3/task 3.9 stays open. Next work is prospective design only, with no new transit, fit, resumed E41 or native phase admitted by this result.
+[ADR0452](../docs/adr/0452-design-accepted-ignition-rebaseline.md) selects E45:
+a fixed-command numerical ignition-seam rebaseline of the accepted case30 T2 /
+case31 T3 point from [ADR0445](../docs/adr/0445-retain-adaptive-seam-correction.md).
+Case39 is an unaccepted diagnostic probe, not the baseline. Preserve the same
+physical model, goals, dates, masses, command/profile words and tolerances.
+Start each forward half fresh: original burn, origin1 day ladder, the original
+logical day transition using that profile's fresh SSB7, then an immutable
+origin3 hour ladder to the fixed Mars ignition epoch. The
+[static design](../docs/adr/experiments/0452-ignition-rebaseline-design.json) and
+[plan](../docs/adr/experiments/0452-ignition-plan.json.gz) specify 4,398 arcs per
+profile, 8,796 if both complete; these counts describe topology, not quotas.
+
+Require exact same-profile old-burn prefix, original native/domain/carry/guard
+gates, unchanged 10 m / 0.0001 m/s / 1e-6 kg agreement at every T2/T3 checkpoint
+and archived same-profile day/ignition states. Saved right branches are oracles
+only after exact context/phase/control/epoch/profile and common frozen T2
+cutoff7/coupled-mass admission, plus native-ignition ephemeris-word comparison.
+Independently reconstruct signed seam vectors against old references; no
+improvement, target closure or physical validation is inferred.
+
+E45.1 is design-only: source/saved-byte/static constructor work, zero native,
+SPICE, integration, optimizer or runtime tests; independent source/math reviews pass.
+Implementation is unstarted. New plan-bound research accounting beyond the
+legacy 32-arcs/evaluation and 228-total limits, validated slot3 reuse and a fresh
+maintained selector/schema/cold audit need full-volume controlled qualification
+and both frozen full lanes before any reserved retained run. No new reverse,
+arrival burn, optimizer or resumed E41 is selected. M3/task 3.9 remains open.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics

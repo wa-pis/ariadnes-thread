@@ -1,0 +1,171 @@
+{
+  "E45_1_design_verified": true,
+  "E45_2_implementation": "unstarted",
+  "E45_3_retained_run": "unstarted/reserved",
+  "base_revision": "684f8f5a97c3ad73d42d0c178634a27d6c39f77e",
+  "checks": {
+    "diff_check": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "independent_final_planning_review": {
+      "passed": true,
+      "path": "docs/adr/experiments/0452-publication/planning-doc-review.txt",
+      "sha256": "9f5ff982ad8c6ff6b8185d9c633d89f5eac23cc83e2b84407da473b79305035e"
+    },
+    "independent_final_source_review": {
+      "passed": true,
+      "path": "docs/adr/experiments/0452-publication/source-doc-review.txt",
+      "sha256": "1a10c3a03fd5a98d0b86448b5ccf3b8e88d5fc019986a6b106cf9e3c0ff9fda3"
+    },
+    "independent_final_static_review": {
+      "passed": true,
+      "path": "docs/adr/experiments/0452-publication/e45-final-static-doc-review.txt",
+      "sha256": "92db1ceb362af5c1a7ef7a3fde566f69789f0d79614103fe7c5ea97948c1add1"
+    },
+    "root_publication_check": {
+      "base_revision": "684f8f5a97c3ad73d42d0c178634a27d6c39f77e",
+      "checked_files": {
+        "CURRENT_STATE.md": "fe18211c966ef482dfbf19d8fc7802db22d33c788ec88dd6ca74339798832b87",
+        "docs/adr/0452-design-accepted-ignition-rebaseline.md": "41b1001ed2fe17569f727426ae9f4158c856dfa67a04549e0166f05fdfed05d6",
+        "docs/adr/README.md": "90b565b5fee42d1ab1f9b70434b2149ee141935aa8315596957795fe8c59d037",
+        "openspec/ROADMAP.md": "9cc46bf309949786a8900e5a9b475fec89ad9b30635ad9154bda0ec473d38a44",
+        "openspec/changes/refine-physical-trajectory/design.md": "288391d0c5b315c5ca8d3adf988bfc0b9d326363e68064aa4c0b670d767178b7",
+        "openspec/changes/refine-physical-trajectory/proposal.md": "f966059c939c279be2e1fe0e10c14a577e2aaea8306979162eb03d4310b6bf68",
+        "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "9ddd7799f6df2fc0395f7ca203c98c88dd09d7b2aa2184c485b8d73b61dcc628",
+        "openspec/changes/refine-physical-trajectory/tasks.md": "53306c335b0329f69e1059f648bbc8f753a74f5c2d1c9b0442b43fbec8fb8c49"
+      },
+      "current_state_lines": 58,
+      "design_sha256": "a3ac08c957550a191c1ad9b9cb6e36f52594644f78f1d10a31e3659f5ba3e905",
+      "local_anchors": 533,
+      "local_links": 1176,
+      "native_attempts_if_both_complete": 8796,
+      "native_or_spice_calls": 0,
+      "optimizer_calls": 0,
+      "passed": true,
+      "physical_validation": false,
+      "plan_segments_per_profile": 4398,
+      "runtime_changed": false,
+      "runtime_tests_rerun": false,
+      "saved_reference_pins": 18,
+      "schema": "ariadna-e45-design-publication-check-v1",
+      "settings_records": 6,
+      "source_review_pins": 13,
+      "target_closure": false,
+      "trajectory_integrations": 0,
+      "unchanged_qualified_runtime_pins": 156
+    },
+    "ruff": {
+      "command": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff check --no-cache src tests",
+      "exit_code": 0,
+      "output": "All checks passed!"
+    },
+    "strict_openspec": {
+      "command": "OPENSPEC_TELEMETRY=0 /opt/homebrew/bin/openspec validate refine-physical-trajectory --strict",
+      "exit_code": 0,
+      "output": "Change 'refine-physical-trajectory' is valid"
+    }
+  },
+  "decision_status": "accepted",
+  "dispatch_authority": false,
+  "documentary_checker_history": {
+    "independent_review_inspections": "display/path/type inspection errors retained with their own receipts, not scientific runs",
+    "root_v1": "relative retention-key lookup error; script and transcribed tool-observed error retained",
+    "root_v2": "corrected only retention-key path base, passed; no saved data or science altered"
+  },
+  "evidence_files": {
+    "docs/adr/experiments/0452-design/manual-display-path-error.json": {
+      "bytes": 415,
+      "sha256": "65d00c13c68cddf02c907bd21286acaade5ebc599122c681c83888db372ca776"
+    },
+    "docs/adr/experiments/0452-design/source-independent-review.txt": {
+      "bytes": 10109,
+      "sha256": "c4be06db7256543eccd2300ea10d378170808061fb16bb63ba7f4f82744ff4e9"
+    },
+    "docs/adr/experiments/0452-design/static-independent-review-result.json": {
+      "bytes": 655,
+      "sha256": "1a77181e1859782c5ed7b7d368fa8751cb6de47ae37121eb8211430b6e89f900"
+    },
+    "docs/adr/experiments/0452-design/static-independent-review.py": {
+      "bytes": 7178,
+      "sha256": "235a7034af4f2af95e57dbc330292b9ab4a39d4606947fd460430bbdc1f06401"
+    },
+    "docs/adr/experiments/0452-design/static-independent-review.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/adr/experiments/0452-design/static-independent-review.stdout": {
+      "bytes": 760,
+      "sha256": "cd4d9e66e5575ceff08a929b6e43b2f07653dc65e9ddd46bed17a18cb0bbec15"
+    },
+    "docs/adr/experiments/0452-design/static-independent-review.txt": {
+      "bytes": 3946,
+      "sha256": "990762e387ab3e4bac6da09dc724a3f68010092c9f39ca80c778a2967866518f"
+    },
+    "docs/adr/experiments/0452-design/static-inputs-original.json": {
+      "bytes": 44115,
+      "sha256": "739adf1061ace17c98cd7a048b0f3f16a57e86902ee40c3a3df8409ad9b9827f"
+    },
+    "docs/adr/experiments/0452-ignition-plan.json.gz": {
+      "bytes": 87329,
+      "sha256": "1933c97fa912f3f46831abad0c8d7d8de26cd888a133a7f63aa7f40b2e49581d"
+    },
+    "docs/adr/experiments/0452-ignition-rebaseline-design.json": {
+      "bytes": 58701,
+      "sha256": "a3ac08c957550a191c1ad9b9cb6e36f52594644f78f1d10a31e3659f5ba3e905"
+    },
+    "docs/adr/experiments/0452-publication/e45-final-static-doc-review-check.py": {
+      "bytes": 10408,
+      "sha256": "9269646fb528323c83933be614cdfa1e39c9edbc7fd5723a5e38d9f603c4ae6f"
+    },
+    "docs/adr/experiments/0452-publication/e45-final-static-doc-review-check.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/adr/experiments/0452-publication/e45-final-static-doc-review-check.stdout": {
+      "bytes": 1564,
+      "sha256": "35434ba7f1a6d60b940b509da6699c2be358088edac1ac1729fd418c5790041e"
+    },
+    "docs/adr/experiments/0452-publication/e45-final-static-doc-review-inspection-1.json": {
+      "bytes": 3295,
+      "sha256": "22f014e50e9ef9131d236df62ff2d36d01ed39c4a4684c27becdcfbc99345108"
+    },
+    "docs/adr/experiments/0452-publication/e45-final-static-doc-review.txt": {
+      "bytes": 4219,
+      "sha256": "92db1ceb362af5c1a7ef7a3fde566f69789f0d79614103fe7c5ea97948c1add1"
+    },
+    "docs/adr/experiments/0452-publication/planning-doc-review.txt": {
+      "bytes": 2954,
+      "sha256": "9f5ff982ad8c6ff6b8185d9c633d89f5eac23cc83e2b84407da473b79305035e"
+    },
+    "docs/adr/experiments/0452-publication/publication-check-v1-error.json": {
+      "bytes": 414,
+      "sha256": "3a9f0bb899bfcbe204f3c6df82d86e0b6526b44773a220663357c0811b81f9e8"
+    },
+    "docs/adr/experiments/0452-publication/publication-check-v1.py": {
+      "bytes": 5361,
+      "sha256": "e926e6b7d6fcb0781a32cf3865d0d532da35a7c757f54142db8e5c14e5693700"
+    },
+    "docs/adr/experiments/0452-publication/publication-check-v2.py": {
+      "bytes": 5413,
+      "sha256": "e2eae6bbbcee09f60682e71ae0ebc415a1256a55fe0f8457027389cd7647f196"
+    },
+    "docs/adr/experiments/0452-publication/root-publication-check.json": {
+      "bytes": 1700,
+      "sha256": "1bea6d25b61df5a36b42d4f755da310226bd74d9c6815ac88444f7aff029523e"
+    },
+    "docs/adr/experiments/0452-publication/source-doc-review.txt": {
+      "bytes": 5967,
+      "sha256": "1a10c3a03fd5a98d0b86448b5ccf3b8e88d5fc019986a6b106cf9e3c0ff9fda3"
+    }
+  },
+  "native_or_SPICE_calls": 0,
+  "optimizer_calls": 0,
+  "physical_validation": false,
+  "runtime_changed": false,
+  "runtime_tests_rerun": false,
+  "schema": "ariadna-e45-design-verification-v1",
+  "state_predictions": 0,
+  "target_closure": false,
+  "trajectory_integrations": 0
+}

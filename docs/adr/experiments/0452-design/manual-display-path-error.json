@@ -1,0 +1,8 @@
+{
+  "calculation_or_artifact_changes": false,
+  "command": "shasum -a 256 /private/tmp/e45-design-static-inputs.json /private/tmp/e45-design-static-independent-review-result.json",
+  "correct_input_path": "/private/tmp/e45-static-design-inputs.json",
+  "error": "shasum: /private/tmp/e45-design-static-inputs.json: No such file or directory",
+  "exit_code": 1,
+  "kind": "manual-read-only-hash-display-path-typo"
+}

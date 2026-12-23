@@ -1,29 +1,100 @@
-## E44 — exact endpoints through fixed coast checkpoints
+## E45 — rebaseline the accepted ignition seam with fixed commands
 
-[ADR0450](../../../docs/adr/0450-design-exact-hour-checkpoint-coast.md)
-fixes one new numerical recipe: unchanged case39 departure, 23 whole-hour
-coast stops (272554..272576), then the original same-hour day endpoint.
-The independent source proof has restricted observed predecessor domains;
-minimum-step settings alone do not prove them. Preserve every original native
-predicate/first error; no snap, relabel, reset, interpolation or retry.
+[ADR0452](../../../docs/adr/0452-design-accepted-ignition-rebaseline.md) defines
+one prospective numerical rebaseline of the already accepted E41 point:
+case30 T2 and case31 T3 share trial SHA256
+`e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78`.
+Authenticate their archived source/context/profile/command/phase/epoch/state
+and coupled-mass lineage. The old accepted point remains unchanged; case39
+was an unaccepted diagnostic probe and is not substituted. Preserve original
+physics, mission goals/dates, 2000/500 kg vehicle, T2/T3 words and all gates.
+The [design inventory](../../../docs/adr/experiments/0452-ignition-rebaseline-design.json)
+and [frozen plan](../../../docs/adr/experiments/0452-ignition-plan.json.gz) bind
+the saved references and constructor-representable schedule.
 
-Use scheduled constructor-representable epochs only, with prior actual end ==
-next actual first native key and original start/end gates. Carry raw local6
-and mass words directly; install the original logical-coast constant origin
-once/profile and validate explicit reuse without replacement, mutation or
-rebasing. Keep legacy/default paths unchanged. T2/T3 parameter words remain
-fixed but restart topology is a new method, not old trajectory identity.
+### Fresh whole-forward-half construction
 
-Extend the maintained native-epoch entry with fresh E44 schema/authority,
-optional flight/helper paths and cold independent audit. Authenticate retained
-inputs and exact schedule before native qualification; verify artificial
-full-size custody/error cases, controlled actual ladder and frozen full
-portable/live suites, Ruff and strict before the sole retained run. Fresh T2,
-then conditional fresh T3, each carries its own state/origin; require original
-10 m / 0.0001 m/s / 1e-6 kg agreement at cutoff and every coast endpoint.
-Intrinsic counts are 25 attempts/profile, 50 if both complete, not quotas.
-Stop at first failure or day end; no optimizer, long transit or arrival burn.
-E44.1 is source-only; E44.2/E44.3 remain pending. M3/task 3.9 stay open.
+Run T2 from the original initial state through a fresh original burn; require
+exact scientific-prefix parity with its own archived case30 burn before any
+coast. Complete the day through 24 coast segments with one immutable origin1,
+using direct raw local7 carry, exact native key identity and every original
+start/end predicate plus independently audited restricted endpoint domain.
+Only after all T2 gates may a fresh T3 environment follow the same recipe,
+requiring its own case31 burn prefix and its own state/origins/mass.
+
+At the original day boundary, perform the original logical transition to
+origin3 from the fresh same-profile SSB7: origin position is that fresh day
+position, new local position is positive zero3, velocity and mass words carry
+unchanged and the native boundary key is exact. This explicit logical-arc
+coordinate transition is not an archived-state reset. Install origin3 once,
+then validate/reuse the same body, ephemeris, frame and constant-origin words
+for every transit segment; no intermediate rebase or SSB-subtraction recovery
+of local state. Transit ends at the original Mars ignition
+`0x1.db69bbe53b553p+29` TDB seconds since J2000, native
+`(276948, 0x1.1e53b55300000p+9)` with even target significand.
+All exported state is SI, SSB/J2000 with exact TDB epoch words.
+
+Each full profile has 1 burn + 24 day coasts + 4,373 transit coasts = 4,398
+native attempts; two complete profiles imply 8,796. These are intrinsic plan
+counts, not artificial quotas. Existing 32-arcs/evaluation and 228-total
+legacy budgets and fixed-slot1 origin binding remain unchanged. Implement a
+separate prospectively admitted plan-bound research accounting path and
+explicit validated slot3 support; do not bypass legacy admission or silently
+inflate/reset its counters. E45 needs its own maintained selector/schema,
+qualification identity and cold audit; consumed E44 authority is prior
+evidence, not fresh execution permission.
+
+### Numerical comparisons and saved-right admission
+
+At every reached checkpoint, require the original inclusive 10 m position,
+0.0001 m/s velocity and 1e-6 kg mass T2/T3 gates. Compare fresh day and ignition
+states against the archived same-profile case30/case31 references with those
+same gates. A failed gate/domain/guard/custody/cancellation stops further work
+and preserves the earliest error, raw returns, partial publication and actual
+attempt/return/resource accounting. Exactness and shared-profile agreement
+alone do not establish physical truth or continuous safety.
+
+The saved right branch is an oracle only after exact admission of original
+immutable force/kernel/source context, matching profile, target phase,
+controls, epochs and the common frozen T2 cutoff7/coupled mass. In particular,
+T3 must retain that same frozen T2 cutoff authority; substituting its own
+cutoff mass is not the archived target definition. At the actual native
+ignition epoch, ephemeris words must match the corresponding old right
+record before it can be reused. No new reverse integration, arrival burn or
+optimizer is part of E45. Independently reconstruct signed seam position and
+velocity vectors against both fresh and old left references, preserving
+signs, profile roles and the old target definition. Report numerical baseline
+differences without claiming improvement, a new accepted control point or
+closure; the old accepted case30 seam stays 14,393,288,539.423601 m /
+978.8658704760733 m/s until separately established evidence says otherwise.
+
+### Design and qualification boundary
+
+E45.1 performs only authenticated saved-byte/source inspection, static plan
+arithmetic and constructor serialization: zero native imports/calls, SPICE,
+integration, optimizer or runtime tests. Source/API and independent arithmetic
+reviews pass; implementation and the reserved scientific run are
+unstarted. The last verified stage is `684f8f5`. Before retained dispatch,
+qualify exact static retained-domain admission, full-volume artificial error/
+custody/cancellation cases, controlled actual endpoint/origin/accounting
+paths and independent saved arithmetic through the real cold entry/auditor.
+Then freeze the full checkout/status/HEAD through complete portable/live
+lanes, Ruff, strict OpenSpec and independent reviews; commit/push and verify
+actual remote authority. Preserve all old failures and distinct source
+identities. No resumed E41, automatic retry or changed model/tolerance.
+Physical validation, target closure and M3/task 3.9 remain open.
+
+## E44 — completed exact-hour day construction
+
+[ADR0451](../../../docs/adr/0451-retain-exact-hour-checkpoint-coast.md) retains
+the consumed case39 day experiment: 50 native arcs, both profiles' 25 endpoints
+accepted, all 150 original native checks and profile gates pass, complete
+captures, one cold audit and independent saved-evidence review. Maximum
+position disagreement is 0.0044823975240341 m under the unchanged 10 m gate.
+This verifies the declared one-day numerical method only, not a universal
+endpoint fix, physical validation or target closure. Qualification failures
+and original E41/E42/E43 refusals remain immutable. E45 must use the accepted
+case30/case31 commands and its own fresh authority, not replay this episode.
 
 ## E43 — identify native terminal-time construction
 

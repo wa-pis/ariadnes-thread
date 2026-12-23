@@ -1,5 +1,67 @@
 ## ADDED Requirements
 
+### Requirement: Rebaseline the accepted ignition seam with fixed commands
+
+E45 SHALL follow ADR0452 as a fresh numerical forward-baseline campaign for
+accepted case30 T2 / case31 T3, preserving the original mission, controls,
+physical model, dates, vehicle, target, profile words and every original gate.
+Consumed E41–E44 phases SHALL remain immutable. Design acceptance SHALL NOT
+constitute dispatch authority, numerical success, physical validation or closure.
+
+#### Scenario: Authenticate the accepted point and full fixed schedule
+
+- **WHEN** E45 statically admits its design or a future dispatch
+- **THEN** its 18 saved reference pins SHALL match ADR0445 retention, both roles SHALL use shared trial SHA256 `e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78`, and source/context/profile/settings/command/phase/epoch/state words SHALL be authenticated without substituting case39 or older seed controls
+- **AND** the exact plan SHALL contain 4,398 arcs/profile: 1 original burn, 24 day coasts and 4,373 transit coasts, 4,395 whole-hour and 2 even same-hour partial coast endpoints; original day `(272576, 0x1.2dabd6ab00000p+11)` and ignition `(276948, 0x1.1e53b55300000p+9)` SHALL remain distinct and unchanged. Missing, duplicate, reordered, shifted or nonpositive segments SHALL refuse before native dispatch. Constructor admission SHALL use normalized native remainder parity, not absolute-epoch low-bit parity.
+
+#### Scenario: Preserve the original native decision and observed source domain
+
+- **WHEN** any reached E45 endpoint is evaluated
+- **THEN** original constructor equality, native-zero, projected-word predicates and earliest errors SHALL remain authoritative and sealed before auxiliary proof/capture operations; actual last/first native handoffs SHALL be exact
+- **AND** whole-hour target `(H+1,+0)` proof SHALL require actual predecessor `(H,p)` with `p==0` or `binary64(1e-5)<=p<3600`; partial proof SHALL require the target hour, `0<=p<=s` and its pinned even normalized s word, actual adjacent keys/rows/order and qualified conditional copy/rollback bridge. Missing/inapplicable domains, tiny-positive or generic odd-target counterexamples SHALL refuse without snap/reset/relabel/interpolation/adaptive checkpoints/retry; configured step bounds alone SHALL prove no observed domain.
+
+#### Scenario: Use fresh profiles and original logical origin lifecycles
+
+- **WHEN** a qualified E45 profile starts or crosses the original day boundary
+- **THEN** it SHALL use the original initial state/full-span environment/forces/TNW/guards/settings and require exact same-profile archived scientific burn-prefix parity before coasting; each profile SHALL retain its own fresh state and mass
+- **AND** origin1 SHALL be installed once for the 24 day segments; at the original day boundary only, that fresh same-profile SSB position SHALL install distinct origin3 once, positive-zero local position3 SHALL restore the same SSB7, and velocity/mass words SHALL carry unchanged. Within each logical coast raw local7, signed zeros, constant mass, native boundary and immutable body/ephemeris/frame/origin identity SHALL be verified before every reuse; no saved-state reset, rebasing, replacement, update or cross-profile substitution. Narrow slot3 admission SHALL preserve legacy slot1/default behavior.
+
+#### Scenario: Apply unchanged profile and historical-reference comparisons
+
+- **WHEN** fresh T3 reaches a common checkpoint or either profile reaches original day/ignition
+- **THEN** cutoff and every common T2/T3 state7 SHALL meet inclusive 10 m / 0.0001 m/s / 1e-6 kg gates, and fresh day/ignition SHALL meet those same gates against the archived same-profile full state7
+- **AND** failure SHALL stop before any next dispatch; changed restart topology SHALL be labeled a new numerical method, not byte-identical uninterrupted coast history, improved commands, physical truth or target closure.
+
+#### Scenario: Admit the saved reverse endpoint only under exact common lineage
+
+- **WHEN** E45 reuses a saved right endpoint for seam comparison
+- **THEN** original archive authority, force/kernel/vehicle/source context, profile, controls, phase, epochs, target and common frozen T2 cutoff7/coupled mass SHALL be authenticated; fresh burn/mass-law lineage SHALL reproduce that exact entry7 and T3 SHALL retain the same frozen T2 target definition while preserving its own forward mass
+- **AND** a fresh explicitly reviewed old/new source/API compatibility receipt SHALL bind permitted controller/capture changes without ignoring historical engine mismatches or substituting E44 authority; actual native-ignition coepoch body ephemeris words SHALL match the old right context. Ineligible reuse SHALL stop without reverse integration, arrival burn or target regeneration. Independent cold stdlib arithmetic SHALL reconstruct signed seam vectors/norms, mass seam, reserve and original eligibility from authenticated operands.
+
+#### Scenario: Count every planned attempt without widening legacy limits
+
+- **WHEN** E45 enters its new optional maintained `--ignition-rebaseline` path
+- **THEN** fresh method/schema/qualification/claims SHALL bind the exact finite plan at the same original guard/native boundaries, with one control/evaluation per profile and monotonically counted attempted arcs including failures; duplicates, omissions, reordered dispatch and N+1 SHALL refuse
+- **AND** legacy 32-per-evaluation/228-total limits and existing/default modes SHALL remain unchanged; no reset, batching under old caps, monkeypatch or boundary bypass SHALL admit E45. 4,398/profile and 8,796 only if both complete SHALL describe topology, not new resource quotas; actual resources and partial attempted/returned counts SHALL remain honest.
+
+#### Scenario: Keep full-volume evidence ordered and independently auditable
+
+- **WHEN** E45 publishes or audits a reached prefix
+- **THEN** one active scope, bounded sealed per-ordinal receipt access, plan-driven numeric ordering across 99/100 and larger boundaries, lossless raw files and a compact authenticated ordinal/path/digest/decision/attempt index SHALL preserve original decision/error order; bytes/digests SHALL be verified before each admission
+- **AND** the cold audit SHALL independently reconstruct the exact index/file set in one saved-only pass, rejecting missing/extra/tampered/aliased/out-of-order artifacts and explaining incomplete/null receipts. Repeated accumulated ledger copying/scanning, eager whole-history retention and an unverified summary as authority SHALL NOT qualify. Cleanup/publication errors SHALL NOT replace the first original refusal or authorize later dispatch.
+
+#### Scenario: Qualify the actual scaled entry before reserved retained work
+
+- **WHEN** E45.2 claims readiness
+- **THEN** static retained-domain admission, independent Fraction arithmetic, artificial full 4,398-ordinal success/error/cancellation/custody/source/oracle/ordering/accounting cases through the actual maintained cold entry, and controlled pinned-Time/origin/native/full-controller manufactured fixtures with prospectively frozen inputs SHALL pass; primitive zero ODE SHALL remain separate from nonzero-thrust/mass-law and TNW/native-Moon6 controller qualification
+- **AND** focused and frozen complete portable/live suites, Ruff, strict OpenSpec and independent reviews SHALL pass, with all nonignored files/status/HEAD frozen through full lanes; failures/resources SHALL be retained and fresh qualification committed/pushed/remote-verified. No retained E45.3, reverse/arrival branch or optimizer SHALL occur in qualification.
+
+#### Scenario: Execute one reserved baseline and distinguish its claims
+
+- **WHEN** qualified E45.3 receives required execution authorization and passes exact input/runtime/resource preflight
+- **THEN** one exclusive fresh T2 forward half SHALL precede conditional fresh T3, ending at original ignition or the first native/domain/guard/prefix/carry/origin/comparison/custody/compatibility/oracle/cancellation refusal, followed by one separate isolated guarded stdlib-only cold audit
+- **AND** complete/partial raw evidence, actual counts/resources, unavailable query metrics and every first error SHALL remain distinct; no consumed-phase replay, automatic retry/resume/fit or changed model/tolerance SHALL occur. Numerical baseline agreement SHALL NOT establish physical validation, mission safety, target closure or M3/task3.9 completion.
+
 ### Requirement: Construct native coast endpoints through fixed gated checkpoints
 
 E44 SHALL follow ADR0450 as a distinct prospective numerical restart method,

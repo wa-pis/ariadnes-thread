@@ -1,0 +1,10 @@
+{
+  "scope": "documentation publication checker only",
+  "exit_code": 1,
+  "error_type": "KeyError",
+  "reason": "ADR0445 retention keys are relative to its experiment directory, not repository root",
+  "failed_expression": "a['digests'][p]",
+  "missing_key": "docs/adr/experiments/0445/campaign/observations/case-00000030/case.json",
+  "project_or_evidence_mutated": false,
+  "native_or_scientific_work": false
+}

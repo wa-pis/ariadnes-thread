@@ -1,0 +1,50 @@
+E45 independent source/design review
+Repository: /Users/agrudin/dev/my/ariadna
+Reviewed HEAD: 684f8f5a97c3ad73d42d0c178634a27d6c39f77e
+Scope: source and saved authority only. No project imports, scientific/static numerical calculations, native/SPICE execution, tests, or checkout changes. The 4,398 arcs/profile (1 burn, 24 day, 4,373 transit) and 8,796 two-profile total are supplied prospective plan counts, not independently recomputed here.
+
+Conclusion
+The proposed fresh accepted-case30 ignition-seam rebaseline is source-feasible. It requires its own maintained optional admission/plan/budget/audit path and bounded evidence access; directly enlarging the E44 loop is not sufficient. No additional physics or native-API impossibility was found in the inspected paths. This is design review, not implementation readiness, a numerical result, or authorization to execute.
+
+Minimal source/API changes
+The current __main__ selector, ladder_entry authority and ladder_contract are explicitly E44-specific. A mutually exclusive --ignition-rebaseline path should select an E45 method/schema, exact actual case30/31 trial/profile/source/plan inputs, new qualification, new claims and the same cold shared authorization/audit route. Reuse shared original propagation/capture machinery; do not broaden the E44 identity/schema or old branch._same_context engine acceptance. Authenticate saved burn/day/right data in their original contexts, then state any prospectively reviewed compatibility explicitly. An old E44 qualification or an engine hash whitelist cannot confer E45 execution authority.
+
+research_e37.inputs declares the original forward logical slots (0,1,3,2). Original flight.evaluate zeros local position at each original logical boundary while carrying velocity and mass. A new plan-bound controller can retain the original burn, slot1 through the day ladder, then install slot3 once at the ORIGINAL day boundary from the fresh accepted day SSB state. This preserves original transit local-zero semantics; it must not reset to an archived day state. Later transit segments carry the actual prior raw local6 plus mass under the same slot3 origin, without rebasing. The optional fixed-origin helper currently admits index1 only; add narrowly declared slot3 support and qualify both lifecycles, leaving existing E44 index1 admission unchanged. Mint at installation before native dispatch; retain same environment/body/ephemeris identities and validate immediately before each dispatch. Native last/first equality and accepted raw local7 handoff remain mandatory.
+
+Use a research-specific, plan-bound budget/protocol at the SAME original budget/guard/native dispatch boundaries. One evaluation/profile counts every newly attempted native arc monotonically, including a failed call; no per-leg resets, batches or new evaluations to evade limits. trajectory._RefinementBudget's legacy maximum32/evaluation and228 native total remain unchanged. Bind the new budget to the exact finite segment plan and expected one/two-profile totals, plus honest reached-prefix counts on refusal.
+
+Concrete scaling defects in literal E44 reuse
+1. ladder_workflow.endpoint reopens and hashes every accumulated epoch witness for every endpoint; cold audit calls it again per decision. Replace this with a current-arc immutable receipt view keyed by ordinal/kind/boundary and one terminal receipt keyed by arc ordinal. Verify publication bytes/digests before admitting each entry. A cache of unverified objects is insufficient.
+2. collect_profile.checked calls session.evidence() every arc. CaptureSession.evidence deep-copies the whole ledger, and TerminalCapture.evidence also deep-copies its accumulated receipts. Indexing endpoint files alone therefore leaves quadratic copying. Expose a bounded sealed-receipt lookup/view; build a full ledger/report once at final closure.
+3. ExitStack retains every bind_arc context. Maintain exactly one current scope; close it only after the current witness/capsule/raw publication/decision boundary, and enter the next only after acceptance. Preserve ContextVar isolation and first-error priority; do not globally patch session state.
+4. Cold audit_profile groups all raw checks with a full list scan per arc. Parse/hash each member once, build a strictly validated ordinal index in one pass, and consume it in numeric plan order. Verify exact ordinal coverage, receipt kinds, paths, digests and file sets, including honest incomplete final-prefix topology.
+5. Decisions are named segment-{i:02d}.json and lexicographically sorted. At index100 this ceases to be numeric order and cold audit rejects. Use plan-driven exact numeric lookup or a fixed width sized for the admitted plan, with no gaps, aliases, duplicates or extra files. Eight-digit epoch/capsule names already avoid this particular issue.
+6. collect eagerly decompresses every T2 arc before T3; records/arcs lists retain all raw histories in collection and audit. Use a rolling prior/current arc and compact verified T2 coepoch endpoint index or per-ordinal file loader. Keep lossless raw histories on disk and bind the compact index to their actual digests; do not replace scientific/raw custody with summaries.
+
+The append-only index should record plan/identity, arc ordinal, exact published witness/capsule paths and digests, raw arc digest, decision linkage and actual native-attempt accounting. It is an acceleration structure, never authority independent of the files. Final cold audit should perform one saved-only pass over all artifacts, reconstruct the index independently, compare exact counts/digests and reject missing/extra/tampered/duplicate/out-of-order entries. Do not repeatedly hash unchanged historical receipts at each live decision. No quotas means no artificial resource ceiling, not permission for avoidable quadratic I/O.
+
+Decision order and failure custody
+Keep original strict native-start/start/end operations unchanged. Original end decision and sealed epoch witness precede terminal replay/publication; raw arc publication precedes endpoint proof/prefix/profile decision; acceptance and cancellation checks precede any next dispatch. Preserve the authoritative first exception through cleanup/publication faults. A failed gate or failed capture may leave fewer than three published witnesses, an incomplete capsule, null digests or partial raw history; retain and explain that reached prefix rather than inventing complete counts. Index publication cannot authorize dispatch after refusal.
+
+Clock, physical context and oracle limits
+Every new static target needs the E45 exact plan/domain contract and source-bound 53-bit native-clock qualification. Existing hour/even-partial source_domain conditions concern normalized within-hour words and actual saved predecessor; projected float labels alone do not prove native equality. Do not assume every extended target belongs to that domain merely because the day prefix did. Original equality/native-zero/projected-word gates remain authoritative, and source/internal rollback attribution stays conditional rather than direct observation.
+
+Keep original full-span NativeSetup resources, force/body inventory, ephemeris interval, guards and exact integrator/profile words despite stopping at ignition. Only the original departure burn uses TNW; fresh same-profile burn scientific-prefix comparison must complete before coast admission. No arrival burn, reverse run, optimizer, recovered prefix or changed mission target is part of E45. At the day transition preserve each profile's own fresh velocity/mass/origin. Saved right endpoints are comparison oracles only after exact controls/phase/profile/environment and the frozen cutoff-mass lineage have been authenticated; T3's independently propagated mass must not be overwritten with T2's mass. Numerical agreement and the original physical validation remain separate claims.
+
+Prospective qualification acceptance criteria
+Before execution, exercise the actual maintained cold entry and new plan-budget path using artificial data at all4,398 ordinals: numeric ordering across99/100 and larger boundaries, constant active-scope count, linear bounded receipt reads/copies, exact final file/index sets and every first-failure prefix. Qualify new native clock targets and both slot1/slot3 install/reuse/replacement/mutation lifecycles under an explicit controlled contract, then required frozen suites. These are recommended future checks; none was run here. Successful rebaseline would measure the fixed forward ignition seam and same-profile oracle differences, not close the mission or establish global physical accuracy.
+
+Current inspected source SHA256 pins
+260430ddb80fba6478ba0058c63b02aa0acc1c4f66bb2ffa9589b64d57bfa8b4  src/space_nav/research_native_epoch/__main__.py
+c626cb6ae9cd6dc95e30e2d190d4d1c1a96fda1eb13f5fd01858238365550e86  src/space_nav/research_native_epoch/ladder_entry.py
+82cd6a3c5bc02275422d253cc636ba7cc5d3ec496fa888372aad0a23dfb56096  src/space_nav/research_native_epoch/ladder_workflow.py
+102307e0867623924263d11565c38c03535c27e87a38cc3d4568b2abd127d683  src/space_nav/research_native_epoch/ladder_contract.py
+69b645241a30269c48483fcbc473b32b404cba4ce7cecc3fd2a0bb1a32a72227  src/space_nav/research_native_epoch/ladder_arithmetic.py
+ae26e6a5060642518a494221c7d317407abfdd1f139b059559143dbc541270a9  src/space_nav/research_native_epoch/capture.py
+831a4230e8b7d57e2fd3e336a65068d53045d5b5abc709e633e8bfee4dff3fc3  src/space_nav/research_native_epoch/terminal.py
+140791a32d78ccfd97e8edf88be1a5702d9097bb3867a8b6c8445e80e81cf269  src/space_nav/research_e37/flight.py
+165239d566d4da25b53c3f713799d91b563e344391f646184f8f2159b49a51f6  src/space_nav/research_e37/inputs.py
+258013071c33fa50addef63dcef4ffcbc22460478bd37382429ba327ede939f7  src/space_nav/research_e33/native.py
+4d79403bfdc981a077c346773a419fc53ac602c8f525aba4c931cd8fc7c511c5  src/space_nav/research_e41/branch.py
+161a1fb2e8364d64eaa7179c937e52a876d004b4933a502a6a46eec9d2035b82  src/space_nav/research_propagation.py
+485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a  src/space_nav/trajectory.py
