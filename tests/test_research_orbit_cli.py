@@ -597,6 +597,9 @@ def test_preparation_parent_keeps_original_alarm_across_worker_start(
     observed: list[float] = []
     monkeypatch.setattr(entry, '_request', lambda *args, **kwargs: request)
     monkeypatch.setattr(entry, '_sources', lambda request: None)
+    # Protocol-only metadata must not spend the worker-start alarm on durable fsync.
+    # Keep the actual watchdog and original preparation deadline untouched.
+    monkeypatch.setattr(entry, '_write_evidence', _update)
 
     def blocked_start(command: Any, stdout: Path, stderr: Path, deadline_s: float,
                       logs: Any, *, deadline_provider: Any) -> dict[str, Any]:

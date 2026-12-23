@@ -212,15 +212,49 @@ def test_parent_phase_receipt_readback_is_inside_cap(tmp_path: Path, monkeypatch
     request = _read(path)
     original = trial.cli._read
     seen: list[bool] = []
+    dispatched: list[str] = []
+
+    def artificial_worker(command: list[str], stdout: Path, stderr: Path,
+                          deadline_s: float, logs: Any) -> dict[str, Any]:
+        """Provide worker receipts only; the actual parent alarm/readback stays armed."""
+        current = command[5]
+        output = Path(request['output'])
+        assert command == [sys.executable, '-I', '-B', '-m', trial.MODULE, current,
+                           str(path.resolve()), str(output.resolve())]
+        assert current == trial._PHASES[len(dispatched)]
+        assert stdout == output / f'{current}.stdout.log'
+        assert stderr == output / f'{current}.stderr.log'
+        assert signal.getitimer(signal.ITIMER_REAL)[0] > 0
+        began = time.monotonic()
+        assert began < deadline_s <= request['deadline_s']
+        dispatched.append(current)
+        report = {'status': 'ready' if current == 'construct' else 'completed',
+                  'first_error': None, 'fixture': 'artificial-worker-receipt-boundary'}
+        (output / trial._FILES[current]).write_bytes(trial.cli._bytes(report))
+        (output / f'{current}-claim.json').write_bytes(trial.cli._bytes({
+            'schema': 'ariadna-e24-claim-v1', 'phase': current,
+            'request_sha256': trial.cli._digest(path), 'start_s': began, 'deadline_s': deadline_s}))
+        completion = {'schema': 'ariadna-e24-phase-v1', 'phase': current, 'passed': True,
+            'first_error': None, 'request_sha256': trial.cli._digest(path), 'start_s': began,
+            'finished_s': time.monotonic(), 'deadline_s': deadline_s,
+            'episode_deadline_s': request['deadline_s'], 'source_sha256': request['source_sha256'],
+            'report_sha256': trial.cli._digest(output / trial._FILES[current])}
+        (output / f'{current}-completion.json').write_bytes(trial.cli._bytes(completion))
+        stdout.write_bytes(trial.cli._bytes(completion))
+        return {'exit_code': 0, 'artificial_worker_boundary': True}
+
     def slow_read(p: Any) -> Any:
         if str(p).endswith(f'{phase}-parent.json'):
             seen.append(True)
+            assert signal.getitimer(signal.ITIMER_REAL)[0] > 0
             time.sleep(.7)
         return original(p)
+    monkeypatch.setattr(trial.cli, '_watch_worker', artificial_worker)
     monkeypatch.setattr(trial.cli, '_read', slow_read)
     # Other phases keep ordinary caps; this exact phase must reach parent readback.
     result = trial.run_episode(path, Path(request['output']), limits={phase: .5})
-    assert seen == [True]
+    assert seen == [True], result
+    assert dispatched == list(trial._PHASES[:trial._PHASES.index(phase) + 1])
     assert not result['passed'] and 'deadline' in result['first_error']
     assert (Path(request['output'])/f'{phase}-veto.json').exists()
     assert not (Path(request['output'])/'episode-veto.json').exists()
