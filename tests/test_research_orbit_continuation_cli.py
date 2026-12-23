@@ -7,7 +7,6 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
-import sys
 import time
 from typing import Any
 
@@ -18,6 +17,7 @@ from space_nav import research_orbit_cli as entry
 from space_nav import research_orbit_closure as producer
 from space_nav import research_sensitivity_cli as cli
 
+from portable_artificial_inputs import campaign_command
 from test_research_orbit_cli import _STRESS_SOLVER
 from test_research_orbit_epoch_span_cli import empirical as _empirical, _request as _epoch_request
 from test_research_orbit_locality_cli import invoke, put
@@ -98,7 +98,7 @@ def latest(tmp_path_factory: pytest.TempPathFactory, empirical: dict[str, Any]) 
     members = _closed_members(path, bundle, actual)
     record = _close(root / 'manufactured-0397.zip', members,
                     schema='ariadna-e29-epoch-span-fit-closed-evidence-v1')
-    Path('/private/tmp/ariadna-e29-continuation-artificial-source-path.txt').write_text(record['path'] + '\n')
+    (root/'continuation-artificial-source-path.txt').write_text(record['path'] + '\n')
     return {'basis': empirical, 'path': path, 'bundle': bundle, 'raw': raw,
             'members': members, 'record': record, 'report': report}
 
@@ -114,8 +114,7 @@ def test_actual_cold_campaign_chains_distinct_latest_seeds_and_stops_at_stationa
     request['output'] = str(campaign / 'block-000001' / 'episode')
     put(path, request)
     started = time.monotonic()
-    actual = subprocess.run([sys.executable, '-I', '-B', '-m', maintained.MODULE,
-                             'orbit-campaign', str(path), str(campaign)],
+    actual = subprocess.run(campaign_command(campaign.parent/'shared-locks', path, campaign),
                             capture_output=True, text=True, timeout=1500.)
     (tmp_path / 'campaign-process.stdout.log').write_text(actual.stdout)
     (tmp_path / 'campaign-process.stderr.log').write_text(actual.stderr)
@@ -162,18 +161,14 @@ def test_actual_cold_campaign_chains_distinct_latest_seeds_and_stops_at_stationa
     with pytest.raises(ValueError, match='research continuation ineligible: not-solver-limit'):
         entry.load_bundle(refused)
     assert not Path(cli._read(refused)['output']).exists()
-    Path('/private/tmp/ariadna-e29-continuation-cold-campaign-path.txt').write_text(str(campaign) + '\n')
+    (tmp_path/'continuation-cold-campaign-path.txt').write_text(str(campaign) + '\n')
     evidence = {'schema': 'ariadna-e29-continuation-cold-paths-v1',
         'source_capsule': latest['record'], 'campaign_root': str(campaign),
         'block_capsules': [str(p) for p in sorted(campaign.glob('block-*.zip'))],
         'process_stdout': str(tmp_path / 'campaign-process.stdout.log'),
         'process_stderr': str(tmp_path / 'campaign-process.stderr.log'),
         'process': str(tmp_path / 'campaign-process.json')}
-    artifact = Path('/private/tmp/ariadna-0398-cold-artificial-paths-20261216.json')
-    suffix = 2
-    while artifact.exists():
-        artifact = Path(f'/private/tmp/ariadna-0398-cold-artificial-paths-20261216-{suffix:02}.json')
-        suffix += 1
+    artifact = tmp_path/'continuation-cold-artificial-paths.json'
     put(artifact, evidence)
 
 

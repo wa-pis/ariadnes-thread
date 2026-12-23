@@ -142,12 +142,12 @@ def near_bound_case() -> tuple[dict[str,Any],Any,dict[str,Any]]:
     return data,Affine(),proof
 
 
-def test_actual_pinned_scipy_closes_at_point_excluded_by_old_numerical_inset() -> None:
+def test_actual_pinned_scipy_closes_at_point_excluded_by_old_numerical_inset(tmp_path: Path) -> None:
     data,factory,proof = near_bound_case()
     original = deepcopy(data)
     # This executes real pinned SciPy; no fabricated result or callback wrapper.
     result = producer.solve(data,factory=factory,deadline_s=1320.,clock=lambda:0.)
-    destination = Path('/private/tmp/ariadna-e29-span-near-bound-qualification')
+    destination = tmp_path/'span-near-bound-qualification'
     destination.mkdir(exist_ok=True)
     for name,value in [('bundle.json',data),('result.json',result),('old-inset-proof.json',proof)]:
         (destination/name).write_text(ledger._json(value)+'\n')
