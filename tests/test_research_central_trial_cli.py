@@ -11,6 +11,7 @@ import time
 from typing import Any
 
 import pytest
+from artificial_clock import bounded_deadline
 from space_nav import research_central_response_cli as response
 from space_nav import research_central_trial_cli as trial
 from space_nav import research_sensitivity_archive as archive
@@ -69,7 +70,7 @@ def _episode_fixture(tmp_path: Path, generation_method: str | None = None) -> tu
                'capsules': dict(old_request['capsules'], central={'path': str(central), 'sha256': pin}),
                'native_factory': {'path': str(factory), 'sha256': cli._digest(factory)},
                'source_sha256': archive._sources(), 'output': str(tmp_path/'trial'),
-               'start_s': start, 'deadline_s': start+420}
+               'start_s': start, 'deadline_s': bounded_deadline(start, 420.)}
     if generation_method is not None:
         request['generation_method'] = generation_method
     path = tmp_path/'trial-request.json'

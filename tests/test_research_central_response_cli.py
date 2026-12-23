@@ -14,6 +14,7 @@ from typing import Any
 import zipfile
 
 import pytest
+from artificial_clock import bounded_deadline
 from space_nav import research_central_response_cli as response
 from space_nav import research_sensitivity as sensitivity
 from space_nav import research_sensitivity_archive as archive
@@ -172,7 +173,7 @@ def _fixtures(tmp_path: Path, variant: str = 'affine', *, history_count: int = 0
                    ('original', paths['original'], original_pin), ('derived', paths['derived'], derived_pin),
                    ('challenge', paths['challenge'], challenge_pin))},
                'source_sha256': archive._sources(), 'output': str((tmp_path / 'output').resolve()),
-               'start_s': now, 'deadline_s': now+150}
+               'start_s': now, 'deadline_s': bounded_deadline(now, 150.)}
     request_path = tmp_path / 'request.json'
     request_path.write_bytes(cli._bytes(request))
     return request_path, {'original': original, 'derived': derived, 'challenge': challenge}

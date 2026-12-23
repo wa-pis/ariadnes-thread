@@ -17,6 +17,7 @@ from space_nav import research_orbit_cli as entry
 from space_nav import research_orbit_closure as producer
 from space_nav import research_sensitivity_cli as cli
 
+from portable_artificial_inputs import campaign_command
 from test_research_orbit_cli import _STRESS_SOLVER
 from test_research_orbit_continuation_cli import (
     _CAP_SOLVER,
@@ -102,8 +103,7 @@ def padded_chain(tmp_path_factory: pytest.TempPathFactory, latest: dict[str, Any
     request['output'] = str(campaign / 'block-000001' / 'episode')
     put(path, request)
     began = time.monotonic()
-    actual = subprocess.run([sys.executable, '-I', '-B', '-m', maintained.MODULE,
-                             'orbit-campaign', str(path), str(campaign)],
+    actual = subprocess.run(campaign_command(campaign.parent/'shared-locks', path, campaign),
                             capture_output=True, text=True, timeout=1500.)
     (root / 'campaign-process.stdout.log').write_text(actual.stdout)
     (root / 'campaign-process.stderr.log').write_text(actual.stderr)
@@ -172,7 +172,7 @@ def test_actual_cold_old_to_padded_to_padded_chain_preserves_source_methods_and_
         'campaign_root': str(campaign), 'process_stdout': str(padded_chain['root'] / 'campaign-process.stdout.log'),
         'process_stderr': str(padded_chain['root'] / 'campaign-process.stderr.log'),
         'process': str(padded_chain['root'] / 'campaign-process.json')})
-    Path('/private/tmp/ariadna-e29-padded-exact-cold-paths-20261216.txt').write_text(str(padded_chain['root'] / 'cold-paths.json') + '\n')
+    (padded_chain['root']/'padded-exact-cold-paths.txt').write_text(str(padded_chain['root'] / 'cold-paths.json') + '\n')
 
 
 @pytest.mark.parametrize('failure', ['', 'native', 'finalizer', 'collection-deadline'])
@@ -214,7 +214,7 @@ def test_actual_cold_padded_full239_717_and_retained_partial(
         assert raw['status'] == 'partial-failed' and not audited['complete'] and not end['passed']
         assert raw['first_error'] and end['first_error']
     entry._data_budget(output)
-    Path('/private/tmp/ariadna-e29-padded-exact-cold-' + (failure or 'complete') + '-path.txt').write_text(str(output) + '\n')
+    (tmp_path/('padded-exact-cold-' + (failure or 'complete') + '-path.txt')).write_text(str(output) + '\n')
 
 
 @pytest.mark.parametrize('damage', ["residual = residual[:6]", "residual = list(residual); residual[6] = -0.",

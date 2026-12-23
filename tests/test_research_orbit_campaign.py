@@ -2,7 +2,11 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import errno
 from pathlib import Path
+import os
+import subprocess
+import sys
 import time
 from typing import Any
 import zipfile
@@ -11,6 +15,19 @@ import pytest
 from space_nav import research_native_closure_cli as entry
 from space_nav import research_orbit_campaign as campaign
 from space_nav import research_sensitivity_cli as cli
+
+
+@pytest.fixture(autouse=True)
+def artificial_lock_directory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Keep the real lock implementation while isolating its filesystem boundary."""
+    directory = tmp_path/'shared-locks'
+    directory.mkdir()
+
+    def isolated_path(value: str | os.PathLike[str]) -> Path:
+        return directory if str(value) == '/private/tmp' else Path(value)
+
+    monkeypatch.setattr(campaign, 'Path', isolated_path)
+    return directory
 
 
 def template(root: Path) -> dict[str, Any]:
@@ -136,3 +153,63 @@ def test_close_block_refuses_changed_runtime_source_payload(tmp_path: Path) -> N
     request = {'source_sha256': {str(source): '0'*64}}
     with pytest.raises(ValueError, match='closed measured source'):
         campaign.close_block(directory, tmp_path/'refused.zip', request, {'base_revision': 'synthetic'})
+
+
+_LOCK_CHILD = """
+from pathlib import Path
+import sys
+from space_nav import research_orbit_campaign as campaign
+lock_root = Path(sys.argv[1])
+original_path = Path
+campaign.Path = lambda value: lock_root if str(value) == '/private/tmp' else original_path(value)
+try:
+    with campaign._exclusive({'data_profile': 'synthetic-qualification'}, Path(sys.argv[2])):
+        print('locked', flush=True)
+        sys.stdin.readline()
+except BlockingIOError:
+    print('conflict', flush=True)
+    raise SystemExit(7)
+"""
+
+
+def test_real_campaign_locks_conflict_across_tmpdir_and_release(
+    tmp_path: Path, artificial_lock_directory: Path,
+) -> None:
+    first_tmp, second_tmp = tmp_path/'tmp-a', tmp_path/'tmp-b'
+    first_tmp.mkdir()
+    second_tmp.mkdir()
+    command = [sys.executable, '-IB', '-c', _LOCK_CHILD, str(artificial_lock_directory)]
+    first = subprocess.Popen(command+['shared-key'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, text=True, env={**os.environ, 'TMPDIR': str(first_tmp)})
+    assert first.stdout is not None
+    try:
+        assert first.stdout.readline().strip() == 'locked'
+        refused = subprocess.run(command+['shared-key'], input='\n', capture_output=True, text=True,
+                                 timeout=10, env={**os.environ, 'TMPDIR': str(second_tmp)})
+        assert refused.returncode == 7 and refused.stdout.strip() == 'conflict', refused.stderr
+        independent = subprocess.run(command+['independent-key'], input='\n', capture_output=True,
+                                     text=True, timeout=10, env={**os.environ, 'TMPDIR': str(second_tmp)})
+        assert independent.returncode == 0 and independent.stdout.strip() == 'locked', independent.stderr
+    finally:
+        first.communicate('\n', timeout=10)
+    assert first.returncode == 0
+    released = subprocess.run(command+['shared-key'], input='\n', capture_output=True, text=True,
+                              timeout=10, env={**os.environ, 'TMPDIR': str(second_tmp)})
+    assert released.returncode == 0 and released.stdout.strip() == 'locked', released.stderr
+    assert list(first_tmp.iterdir()) == list(second_tmp.iterdir()) == []
+
+
+def test_real_campaign_lock_refuses_symlink_without_modifying_target(
+    tmp_path: Path, artificial_lock_directory: Path,
+) -> None:
+    from hashlib import sha256
+    key = tmp_path/'campaign-key'
+    target = tmp_path/'unchanged-target'
+    target.write_bytes(b'unchanged')
+    lock = artificial_lock_directory/('ariadna-orbit-'+sha256(str(key).encode()).hexdigest()+'.lock')
+    lock.symlink_to(target)
+    with pytest.raises(OSError) as refusal:
+        with campaign._exclusive({'data_profile': 'synthetic-qualification'}, key):
+            pytest.fail('symlink lock was admitted')
+    assert refusal.value.errno == errno.ELOOP
+    assert target.read_bytes() == b'unchanged' and lock.is_symlink()

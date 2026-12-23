@@ -269,12 +269,12 @@ def test_epoch_full239_by717_keeps_original_words_and_endpoint_secants() -> None
     assert data == original
 
 
-def test_actual_pinned_scipy_preserves_near_upper_root_excluded_by_old_inset() -> None:
+def test_actual_pinned_scipy_preserves_near_upper_root_excluded_by_old_inset(tmp_path: Path) -> None:
     data,factory,proof = near_bound_case()
     data.update(method=producer.EPOCH_SPAN_METHOD,numerical_policy=producer.span_policy(producer.EPOCH_SPAN_METHOD))
     data['inputs']['context']['candidate'] = {'departure_epoch_tdb_s':2.**29,'arrival_epoch_tdb_s':2.**30}
     result = producer.solve(data,factory=factory,deadline_s=1320.,clock=lambda:0.)
-    destination = Path('/private/tmp/ariadna-e29-epoch-span-near-bound-qualification')
+    destination = tmp_path/'epoch-span-near-bound-qualification'
     destination.mkdir(exist_ok=True)
     for name,value in [('bundle.json',data),('result.json',result),('old-inset-proof.json',proof)]:
         (destination/name).write_text(ledger._json(value)+'\n')

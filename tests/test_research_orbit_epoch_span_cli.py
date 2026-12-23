@@ -104,7 +104,7 @@ def test_actual_cold_epoch_span_full239_by717_or_retained_partial(
             assert raw['native_evaluations'] == 239
             assert raw['attempted_arcs'] == raw['completed_arcs'] == 717
     entry._data_budget(output)
-    Path('/private/tmp/ariadna-e29-epoch-cold-' + (failure or 'complete') + '-path.txt').write_text(str(output) + '\n')
+    (tmp_path/('epoch-cold-' + (failure or 'complete') + '-path.txt')).write_text(str(output) + '\n')
 
 
 def test_actual_cold_early_epoch_refusal_keeps_original_profile_and_error_without_factory_or_audit(
@@ -135,7 +135,7 @@ def test_actual_cold_early_epoch_refusal_keeps_original_profile_and_error_withou
     assert not (output / 'orbit-audit-claim.json').exists()
     assert len(parent['phases']) == 1 and parent['phases'][0]['process']['exit_code'] == 2
     assert phase['report_sha256'] == cli._digest(output / entry.FILES['orbit-native'])
-    Path('/private/tmp/ariadna-e29-epoch-cold-preflight-refusal-path.txt').write_text(str(output) + '\n')
+    (tmp_path/'epoch-cold-preflight-refusal-path.txt').write_text(str(output) + '\n')
 
 
 @pytest.mark.parametrize('damage', ['restart', 'locality_evidence', 'unknown-method', 'expanded-clock'])
@@ -171,4 +171,4 @@ def test_actual_cold_epoch_parent_deadline_remains_smaller_only(
     parent = cli._read(output / 'episode-completion.json')
     assert not parent['passed'] and parent['first_error']
     assert not (output / 'orbit-audit-claim.json').exists()
-    Path('/private/tmp/ariadna-e29-epoch-cold-parent-deadline-path.txt').write_text(str(output) + '\n')
+    (tmp_path/'epoch-cold-parent-deadline-path.txt').write_text(str(output) + '\n')

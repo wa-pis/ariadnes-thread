@@ -33,6 +33,8 @@ from space_nav.research_e36.trial import digest, words
 from space_nav.research_e37.inputs import PROFILES, read
 from space_nav.research_native_epoch import capture, ladder_entry, ladder_workflow
 from space_nav.research_precision_profiles import get_profile
+from checkpoint_ci_admission import checkpoint_operands, control_source_refusal
+from native_epoch_clock_contract import assert_exact_refusal
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTROL_PATH = "docs/adr/experiments/0450-checkpoint-controlled-inputs-v3.json"
@@ -598,16 +600,23 @@ def _origin_challenge(folder: Path, challenge: str, data: dict[str, Any]) -> dic
     return item
 
 
+def check_installed_control_sources(installed: dict[str, str]) -> None:
+    """Preserve the native collector's original current-prefix byte assertions."""
+    for name, pin in installed.items():
+        assert hashlib.sha256((Path(sys.prefix) / name).read_bytes()).hexdigest() == pin, name
+
+
 def collect_clock_controls(root: Path, data: dict[str, Any], *, bundle: dict[str, Any],
-                           sources: dict[str, str], authority: dict[str, Any]) -> dict[str, Any]:
+                           sources: dict[str, str], authority: dict[str, Any],
+                           installed_check: Callable[[dict[str, str]], None] = check_installed_control_sources,
+                           ) -> dict[str, Any]:
     """Collect separate constant7 Time/zero-ODE ladders and native identity challenges."""
     assert data == controls(bundle)
     _outside(root)
     installed = bundle["native_control_installed_sha256"]
     assert installed == (bundle["prior_E43_qualification"]["terminal_installed_sha256"]
                          | bundle["installed_source_binary_sha256"] | data["installed_dependency_sha256"])
-    for name, pin in installed.items():
-        assert hashlib.sha256((Path(sys.prefix) / name).read_bytes()).hexdigest() == pin
+    installed_check(installed)
     raw: dict[str, Any] = {"schema": "ariadna-e44-native-controls-v1", "inputs_sha256": CONTROL_SHA,
         "source_sha256": sources, "installed_sha256": installed, "time_controls": [], "zero_ode_controls": [],
         "outside_time_controls": [], "origin_challenges": []}
@@ -913,7 +922,7 @@ def test_clock_control_cancellation_stops_before_later_origin_challenges(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Exercise only collector control flow with an artificial evaluator boundary."""
-    bundle = ladder_workflow.NativeBoundary.saved(ROOT)
+    bundle = checkpoint_operands(ROOT, controlled=True)
     data = controls(bundle)
     interrupted = KeyboardInterrupt("stop original challenge")
     reached: list[str] = []
@@ -947,10 +956,20 @@ def test_clock_control_cancellation_stops_before_later_origin_challenges(
     monkeypatch.setattr(capture, "CaptureSession", Session)
     monkeypatch.setattr(module, "_clock_control", clock)
     monkeypatch.setattr(module, "_origin_challenge", origin)
+    source_refusal = control_source_refusal(bundle, Path(sys.prefix))
+    installed_check = check_installed_control_sources
+    if source_refusal is not None:
+        assert_exact_refusal(lambda: check_installed_control_sources(bundle['native_control_installed_sha256']),
+                             source_refusal)
+
+        def artificial_source_boundary(installed: dict[str, str]) -> None:
+            assert installed == bundle['native_control_installed_sha256']
+
+        installed_check = artificial_source_boundary
     folder = tmp_path / "artificial-cancellation-only"
     with pytest.raises(KeyboardInterrupt) as caught:
         collect_clock_controls(folder, data, bundle=bundle, sources={},
-                               authority={"canonical_record_sha256": "a"*64})
+                               authority={"canonical_record_sha256": "a"*64}, installed_check=installed_check)
     assert caught.value is interrupted
     assert reached == data["origin_challenge_ids"][:2]
     assert len(clock_calls) == 50
@@ -962,12 +981,22 @@ def test_clock_control_cancellation_stops_before_later_origin_challenges(
 
 
 def test_frozen_checkpoint_native_fixture_is_explicit_and_separate() -> None:
-    bundle = ladder_workflow.NativeBoundary.saved(ROOT)
+    bundle = checkpoint_operands(ROOT, controlled=True)
+    assert_frozen_fixture(bundle)
+
+
+def assert_frozen_fixture(bundle: dict[str, Any]) -> None:
+    """Keep all original frozen manufactured-fixture assertions."""
     data = controls(bundle)
     assert len(data["constant_controls"]) == 24 and len(data["constant_state_hex"]) == 7
     assert data["fixture"]["forces"]["burn"] == "thrust_from_engine:departure-main"
     assert data["fixture"]["forces"]["coast"] == "empty-acceleration-models"
     assert data["fixture"]["physical_validation"] is False
+
+
+@pytest.mark.archive
+def test_strict_historical_checkpoint_native_fixture_positive() -> None:
+    assert_frozen_fixture(ladder_workflow.NativeBoundary.saved(ROOT))
 
 
 @pytest.mark.live
