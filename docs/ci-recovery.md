@@ -46,7 +46,7 @@ first tracebacks, package builds, inventory hashes and unchanged snapshots.
 ## Repairs and test mapping
 
 Every original nodeid, including parameterizations, remains in its original
-required lane. No existing test moves to archive. Five **additional** opt-in
+required lane. No existing test moves to archive. Seven **additional** opt-in
 strict historical positive cases preserve genuine historical admission.
 Conditional assertions compare the authenticated recorded runtime or actual
 installed bytes, and demand the exact original rejection on incompatibility;
@@ -59,6 +59,7 @@ they do not skip a platform or replace the runtime identifier.
 | `test_e39_mars_capture::test_archive_and_cold_unqualified_entry`, `test_bounded_order_same_cutoff_and_no_fallback[...]` | Same nodes and all four variants: authenticated state links, order/cutoff and original negative paths | Artificial cold saved `[E39]`; strict historical positive `[E39]` |
 | `test_e40_seam::test_cold_saved_domain_and_unqualified_run`, `test_duration_changes_actual_epoch_and_carried_mass`, `test_cold_gate_audits_first_refusal_and_denies_an_extra_pair` | Same nodes: original seam, epochs, mass and actual gate/audit; explicitly named artificial data boundary when historical admission is incompatible | Required artificial cold gate; strict historical positive `[E40]` |
 | `test_native_terminal_workflow::test_retained_terminal_saved_admission_is_cold_and_native_free` | Same node: pinned archive/history, current source compatibility, original plan, actual cold installed-byte admission or exact first refusal | Required actual cold artificial terminal saved entry; `test_strict_historical_terminal_saved_positive` |
+| `test_native_epoch_workflow::test_saved_admission_keeps_case39_and_historical_center_separate`, `test_manufactured_native_two_arc_entry_and_independent_audit` | Same two **live** nodes: authenticated E42 custody, original plan, genuine unarmed native two-arc propagation, exact actual clock/CaptureSession admission or refusal; no publication after refusal | Original complete positive automatically runs on a genuinely qualified backend; two additional strict historical positives force it. Existing required `test_native_epoch_entry::test_actual_cold_entry_two_arcs_preflight_and_saved_only_audit` separately proves the cold artificial data/evaluator path |
 | Precision → step → common-entry → cutoff → departure fixture chain | Same nodes and assertions; newly generated artificial ancestry, full current paths/hashes and artificial prior qualification | Two roots, duplicate basenames, changed/missing/duplicate/escaping/linked source negatives |
 | Orbit/continuous/span/epoch/continuation/padded/locality families | Same nodes; per-fixture marker/output paths; actual synthetic cold CLI with only lock directory relocated | Real cross-process same-key/different-`TMPDIR` conflict, independent keys, release and `O_NOFOLLOW` symlink refusal |
 | E23/E24 fixture consumers | Same nodes; representable artificial request deadline rounded inward; exact binary clock ticks for artificial audit records | Limits 60/120/150/180/420, exact cap and both adjacent floats, expiry and original overflowing request refusal |
@@ -88,6 +89,15 @@ Synthetic successes are labeled and never described as A-9 or case39 replay.
 - Four artificial launcher cases directly reproduced `pinned space-nav Python
   required` in the unique environment. Their corrected data boundaries plus
   two exact refusal controls pass in 0.06 s; historical launcher bytes stay fixed.
+- The [full Ubuntu live run at `346cde2`](https://github.com/wa-pis/ariadnes-thread/actions/runs/51360687630)
+  completed all 530 cases in 1,019.66 s: 528 passed, two E42 tests failed at the
+  exact `TimeContractError: unresolved-time-contract: unsupported Python or
+  osx-arm64 binary64 ABI`. Checkout snapshots were identical and JUnit complete.
+  The saved test had already authenticated its historical inputs; the native
+  test had already completed its genuine unarmed two-arc propagation. Their
+  test-only assertion split preserves both original live nodeids and every
+  qualified positive assertion. Twenty cheap custody/guard/refusal checks pass
+  in 3.12 s; no genuine native test was rerun on the busy research host.
 - Portable fixtures/real locks/common-entry: 22 focused passes in 26.91 s;
   legacy source refusal passes separately. A larger synthetic continuation
   check was intentionally interrupted after one pass in 210.82 s to preserve
@@ -120,6 +130,12 @@ actual   ede460dae274a6391651cdda59ba702283caa86365db85c7747c1d9f07fe8359
 
 This demonstrates preserved strictness, not E43 historical reproduction.
 That positive remains mandatory on its matching historical binary/checkout.
+Likewise, Ubuntu cannot establish the E42 armed binary64-clock positive:
+the actual qualifier explicitly rejects its ABI. Both complete original E42
+positives remain mandatory on a matching clock backend and have not yet been
+executed on this CI branch in that environment. No manufactured clock record is
+passed to a real unqualified native capture. The existing cold artificial E42
+positive proves sequencing/custody only and cannot replace native qualification.
 
 ## Separately identified production follow-ups
 
