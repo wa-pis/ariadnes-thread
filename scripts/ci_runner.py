@@ -42,7 +42,7 @@ def write_json(path: Path, value: Any) -> None:
 
 
 def run(command: list[str], output: Path, label: str,
-        env: dict[str, str] | None = None) -> int:
+        env: dict[str, str] | None = None, *, quiet_collection: bool = False) -> int:
     """Stream both pipes without losing a failure status or waiting for pytest exit."""
     output.mkdir(parents=True, exist_ok=True)
     start = time.monotonic()
@@ -61,8 +61,12 @@ def run(command: list[str], output: Path, label: str,
                     with lock:
                         combined.write(safe)
                         combined.flush()
-                        sys.stdout.write(safe)
-                        sys.stdout.flush()
+                        prefix, separator, _ = safe.partition("::")
+                        listing = (quiet_collection and bool(separator) and prefix.endswith(".py")
+                                   and not any(character.isspace() for character in prefix))
+                        if not listing:
+                            sys.stdout.write(safe)
+                            sys.stdout.flush()
             pipe.close()
 
         readers = [Thread(target=copy, args=(process.stdout, "stdout")),
@@ -167,11 +171,14 @@ def collect(output: Path, suffix: str) -> int:
     for name, options in LANES.items():
         report = output / f"collect-{name}.{suffix}"
         code = run([sys.executable, "-m", "pytest", "-p", "ci_report", "--collect-only", "-q",
-                    *options], output, f"collect-{name}.{suffix}", pytest_environment(report))
+                    *options], output, f"collect-{name}.{suffix}", pytest_environment(report),
+                   quiet_collection=True)
         failed |= code != 0
         nodes = report / "nodeids.txt"
         if nodes.exists():
             (output / f"{name}.{suffix}").write_text(nodes.read_text())
+            count = sum(1 for _ in nodes.open(encoding="utf-8"))
+            print(f"Collected {count} {name} nodeids (exit {code}); full list: {name}.{suffix}", flush=True)
         else:
             failed = True
     return int(failed)

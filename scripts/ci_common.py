@@ -13,7 +13,7 @@ PUBLIC_HOSTS = frozenset({
     "github.com", "api.github.com", "raw.githubusercontent.com", "docs.github.com",
     "conda.anaconda.org", "repo.anaconda.com", "pypi.org", "files.pythonhosted.org",
 })
-URL = re.compile(r"(?:[a-zA-Z][a-zA-Z0-9+.-]*://|git@)[^\s\"'<>]+")
+URL = re.compile(r"(?<![a-zA-Z0-9+.-])(?:[a-zA-Z][a-zA-Z0-9+.-]*://|git@)[^\s\"'<>]+")
 
 
 def redact(value: str) -> str:
@@ -24,6 +24,8 @@ def redact(value: str) -> str:
                          html.escape(secret, quote=False)}
             for spelling in sorted(spellings, key=len, reverse=True):
                 value = value.replace(spelling, "[redacted-secret]")
+    if "://" not in value and "git@" not in value:
+        return value
 
     def public_url(match: re.Match[str]) -> str:
         raw = match.group()

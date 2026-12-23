@@ -212,6 +212,34 @@ def test_published_diagnostics_remove_secrets_and_private_urls(
     assert "https://github.com/org/repo" in value
 
 
+def test_redaction_is_bounded_for_realistic_two_megabyte_nodeids(tmp_path: Path) -> None:
+    code = """
+from ci_common import redact
+word = 'x' * 2_000_063
+assert redact(word) == word
+assert redact(word + ' https://private.example/path') == word + ' [redacted-url]'
+"""
+    subprocess.run([sys.executable, "-c", code], env=plugin_environment(tmp_path),
+                   capture_output=True, text=True, timeout=2, check=True)
+
+
+def test_quiet_collection_keeps_exact_artifact_and_immediate_errors(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    nodeid = "tests/test_large.py::test_case[" + "x" * 2_000_063 + "]"
+    code = ("import sys; print('tests/test_large.py::test_case[' + 'x'*2_000_063 + ']'); "
+            "print('CI collect: first failure'); print('RuntimeError: first-collection-failure', file=sys.stderr); "
+            "sys.exit(2)")
+    status = runner.run([sys.executable, "-c", code], tmp_path, "collection",
+                        quiet_collection=True)
+    console = capsys.readouterr().out
+    assert status == 2 and nodeid not in console
+    assert "first-collection-failure" in console and "CI collect: first failure" in console
+    assert nodeid in (tmp_path / "collection.stdout").read_text()
+    assert nodeid in (tmp_path / "collection.log").read_text()
+
+
 def test_sanitize_includes_junit_and_preserves_structured_artifacts(
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.syspath_prepend(str(SCRIPTS))
