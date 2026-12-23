@@ -1,0 +1,28 @@
+E43.2 first controlled failure: independent source-only binding review
+
+Scope: installed prefix /opt/homebrew/Caskroom/miniforge/base/envs/space-nav. Read-only C++/binding source and the retained controlled-first.stdout. No native imports, integration, SPICE, optimizer, tests, audit invocation, or repository writes in this review. Owned auditor/test files remain frozen.
+
+Observed failure retained by root: 18 Time controls completed, then engine-same-hour's first create_dynamics_simulator call failed with RuntimeError: "Error, input type for custom dynamics is inconsistent when checking dynamics feasibility". The process receipt records one simulator-call attempt and zero returns. This is a prerequisite failure, not a retained mission attempt or successful bridge qualification.
+
+Established exposed/source path:
+1. expose_propagator.cpp:889-892 registers CustomStatePropagatorSettings<STATE_SCALAR_TYPE,TIME_TYPE>; :1218-1220 exposes only the corresponding native-Time custom_state factory. scalarTypes.h fixes STATE_SCALAR_TYPE=double and TIME_TYPE=tudat::Time.
+2. CustomStatePropagatorSettings defaults its omitted TimeType to double (propagationSettings.h:1611). checkPropagatedStatesFeasibility's custom_state branch casts to CustomStatePropagatorSettings<StateScalarType> (setNumericallyIntegratedStates.h:1341-1347), omitting TimeType. This is a different specialization from the bound native-Time settings and contains the observed error literal.
+3. SingleArcDynamicsSimulator unconditionally calls that feasibility check at dynamicsSimulator.h:687, before optional result processors (:689-692), environment updater creation (:695 onward), and integration. simulate_dynamics_on_creation=False only defers integration; it cannot bypass this check. Output-processing flags do not fix the custom-state type mismatch.
+4. create_dynamics_simulator is bound at expose_simulator.cpp:383-388 to createDynamicsSimulator<double,Time>. createNumericalSimulator.h:54-72 constructs SingleArcDynamicsSimulator through the normal settings path. SingleArcSimulator's Python class at expose_simulator.cpp:50-58 has no py::init constructor exposed. Its reintegrate method (:83-84) and read-only state_derivative_function (:97 onward) require an already constructed simulator; they cannot supply a new low-level arbitrary derivative before the failing check.
+5. The apparent low-level numerical-integrator Python API is not active: expose_numerical_integrators.cpp:33-50 contains only commented NumericalIntegrator/RK4 declarations, with no executable class/function binding in that function. A recursive source search found no other performIntegrationStep/integrateEquations binding.
+6. The exposed SingleArcVariationalSimulator constructor is not an alternate arbitrary-ODE entry: variationalEquationsSolver.h:754-758 creates the same SingleArcDynamicsSimulator, so the feasibility path remains. Multi/hybrid wrappers also route custom subsettings through normal feasibility; wrapping does not change the offending C++ specialization.
+
+Conclusions:
+- No supported exposed direct arbitrary-vector/native-Time integrator entry was found that preserves the custom_state class and avoids this failure. Changing the callback signature, body list, history flags, result-reset flags, or deferred integration cannot change the failing specialization cast.
+- Do not retry the same custom_state control, claim the 18 Time controls qualify the saved/internal bridge, substitute a float clock, disable an integrity check, or silently patch the installed dependency. The frozen seven-vector/native-Time inputs and original exact gate remain intact.
+- A source-supported alternative using seven independent zero-rate scalar mass states is being examined separately by the native-branch agent. If it truly produces the identical seven-component y'=0 vector and uses the same Time/RKDP87 terminal branch, it would be a newly explicit auxiliary-coordinate control implementation, not evidence that custom_state worked. Its state ordering, derivative zeros, negative frozen coordinates, output conversion, no-ephemeris setup, and normal feasibility must be demonstrated prospectively before any new controlled run. No such alternative was adopted or executed in this review.
+- This newly explained API prerequisite failure is separate from the historical E42 endpoint discrepancy; it supplies no new cause for that discrepancy.
+
+Source pins (SHA256):
+bcae93ae326c59219161b86e0dc977b608652b9ef499e997e70059aca1c47c3e include/tudat/simulation/propagation_setup/dynamicsSimulator.h
+7e751950f5f488a10d524aed1b5ffc530100c33aa49ce4ad4161f482738af413 include/tudat/simulation/estimation_setup/createNumericalSimulator.h
+4097be817c5ce08d766f060aaf5afa976fb3197c0b9c257edd24b5789f47e889 include/tudat/simulation/estimation_setup/variationalEquationsSolver.h
+69ba38295d9042e09f8c2106b66aa6e8b73162c2ad4ded1a58e5bbfa17913d02 include/tudat/simulation/propagation_setup/setNumericallyIntegratedStates.h
+5a079ab119c66e7b3db72493e5f8f4a8ec455f3ff42a00f500a88b47cda602fa lib/python3.12/site-packages/tudatpy/math/numerical_integrators/expose_numerical_integrators.cpp
+998424ff48abdc89bf7737bcda1997cd8cd8292a08acb51c18870cde1d3bcea7 lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/propagator/expose_propagator.cpp
+01380844570f64427bb51a1dc244730ff9b29160df251b98eb46a47bc2102fb2 lib/python3.12/site-packages/tudatpy/dynamics/simulator/expose_simulator.cpp

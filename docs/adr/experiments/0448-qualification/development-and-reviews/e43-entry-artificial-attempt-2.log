@@ -1,0 +1,45 @@
+ERROR conda.cli.main_run:execute(148): `conda run python -IB -m pytest -q -x tests/test_native_terminal_entry.py tests/test_native_terminal_workflow.py` failed. (See above for error)
+F
+=================================== FAILURES ===================================
+____________ test_actual_terminal_cold_entry_and_native_free_audit _____________
+
+terminal_entry = Entry(repo=PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-558/test_actua...-agrudin/pytest-558/test_actual_terminal_cold_entr0'), invoke=<function terminal_entry.<locals>.invoke at 0x106ed74c0>)
+
+    def test_actual_terminal_cold_entry_and_native_free_audit(terminal_entry: Entry) -> None:
+        entry = terminal_entry
+        preflight = entry.tmp / "preflight.json"
+        process = entry.invoke("preflight", preflight, *qualified(entry.repo))
+        assert process.returncode == 0, process.stderr.decode()
+        assert read(preflight)["attempted_arcs"] == 0
+        root = execute(entry)
+        assert read(root / "request.json")["stage"] == "E43.3"
+        report = read(root / "capture.json")
+        assert len(report["terminal"]["capsules"]) == 2 and len(report["checks"]) == 6
+        process = entry.invoke("audit", root)
+>       assert process.returncode == 0, process.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-558/test_actual_terminal_cold_entr0/cold_terminal.py", line 12, in <module>
+E             main(boundary=TerminalBoundary(Path(sys.argv[3]),Path(sys.argv[2]),sys.argv[1]))
+E           File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/__main__.py", line 174, in main
+E             write(root / "audit.json", audit(root, repo, boundary, terminal=args.terminal))
+E                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/__main__.py", line 151, in audit
+E             result = workflow.audit_records(
+E                      ^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/workflow.py", line 299, in audit_records
+E             terminal_verdict, terminal_names = audit_terminal_records(
+E                                                ^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/workflow.py", line 201, in audit_terminal_records
+E             require(verdict["artifact_valid"] is True, "invalid independent terminal capsule")
+E           File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 34, in require
+E             raise ValueError(f"E37: {message}")
+E         ValueError: E37: invalid independent terminal capsule
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python', '-IB', '/private/var/folders...line 34, in require\n    raise ValueError(f"E37: {message}")\nValueError: E37: invalid independent terminal capsule\n').returncode
+
+tests/test_native_terminal_entry.py:249: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_native_terminal_entry.py::test_actual_terminal_cold_entry_and_native_free_audit
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.84s

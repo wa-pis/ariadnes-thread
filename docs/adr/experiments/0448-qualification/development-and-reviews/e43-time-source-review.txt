@@ -1,0 +1,32 @@
+E43 source-only review — specific terminal-time hypothesis; no repair adopted.
+
+Read ADR0447 and installed source/header/binary bytes only. No native imports, SPICE, integration, optimizer, tests, production audits or repository writes. The established E42 fact remains a day-end actual native member one ULP (+2^-41 s) above the scheduled constructor; native subtraction itself was exact. The hidden penultimate native operand and terminal-step intermediates were not captured, so this review cannot attribute that occurrence's upstream cause.
+
+Installed prefix: /opt/homebrew/Caskroom/miniforge/base/envs/space-nav. Header references below are relative to include/.
+
+Established source path:
+1. tudatpy/scalarTypes.h:18-20 defines state scalar double and TIME_TYPE Time. The installed simulator binding dynamics/simulator/expose_simulator.cpp:383 binds createDynamicsSimulator with those types; :141 returns the actual Time-keyed solution map (tudat/simulation/propagation_setup/dynamicsSimulator.h:1143), not reconstructed float-label keys.
+2. tudat/basics/tudatTypeTraits.h:103 makes scalar_type<Time>::value_type long double. integrateEquations.h:733-742 explicitly creates and drives the integrator with that scalar step type. The qualified osx-arm64 ABI has 53-bit long double, not extra precision.
+3. tudat/astro/propagators/integrateEquations.h:303 computes finalTimeStep = getStopTime() - secondToLastTime. getStopTime() is double (propagationTermination.h:172-174). Mixed subtraction constructs Time(stop), subtracts split members and normalizes (timeType.h:217-220,254-256), then converts the resulting interval to long double via periods*3600 + seconds (timeType.h:938-940,968-970).
+4. Exact termination rolls back, integrates that scalar step and reads the resulting independent variable (:305-307). It does not construct the final independent variable directly from the scheduled epoch. Step control is disabled for this operation (:383-384). RK variable-step acceptance advances currentIndependentVariable_ += stepSize (rungeKuttaVariableStepSizeIntegrator.h:538-540). The long-double += constructs Time(step), adds split members, and normalizes (timeType.h:378-405). Normalization uses rounded division/floor and remainder arithmetic (timeType.h:1035-1041; basicMathematicsFunctions.h:82-83).
+
+Binary confidence: kernel.so contains getFinalStateForExactTerminationCondition<vector<double>,Time,long double> at 0x4fd2f8 and RK variable-step performIntegrationStep<Time,...,long double> at 0x4ea8c8. Disassembly of the time-stop branch confirms within-member fsub at 0x4fda28, normalization at 0x4fda74 and scalar recombination fmadd at 0x4fda98 before the integration call. This is stronger than a generic header guess. It does not observe which values traversed that branch in E42.
+
+Primary hypothesis: the rounded native subtraction -> scalar interval -> Time(step) -> in-place Time addition chain need not invert exactly. Hour rollover or multi-hour final steps introduce additional normalization/recombination operations. T2's existing coast maximum is 5400 s (research_precision_profiles.py recipes), so rollover is permitted. This makes the chain a specific plausible source of an endpoint component ULP; it does not prove that E42's hidden previous key crossed an hour or that this chain produced its +ULP.
+
+Prospective independent artificial qualification:
+- Model each source operation with exact rational binary64 nearest/even rounding and qualified integer bounds. Distinguish the exact mathematical interval, internally constructed native interval, scalar step, reconstructed step Time, and final added Time.
+- Challenge same-hour and adjacent-hour pairs in both directions, near 0/3600 and nextafter boundaries, signed zero, sub-ULP aliases, and scalar steps spanning an hour. Use manufactured values, including the observed target word as a constant if useful, without replaying retained physics.
+- Qualify the internal C++ expression and a controlled constant/linear-derivative RK terminal path against that oracle. Python-bound Time subtraction has an extra returned-object copy normalization; it is not automatically the same expression as the internal finalStep conversion. The installed time-stop disassembly shows the internal subtraction/normalization/scalarization directly, without that pybind return copy. Do not reuse E42 audit._difference blindly for this new operation.
+
+A minimal subsequent observational two-arc recipe can capture the last two lossless saved Time keys and scheduled target, then replay this original terminal construction independently while keeping every original gate. Require results_save_frequency_in_steps literally 1 and verify ordering/counts: default processing settings save each accepted step (propagationProcessingSettings.h:107-112,147-170), while exact final termination erases the overshoot entry and inserts endTime (integrateEquations.h:416-425). Qualify map/getPrevious/by-value/copy layers before claiming the penultimate saved key is the exact internal operand. Prefer extra scalar capture after the original epoch witness is sealed. A mismatch or missing invariant is an unresolved diagnostic, not permission to repair or retry.
+
+No reset-time API, epoch snapping, replacement map key, projected-label acceptance or tolerance relaxation is justified. Those would relabel/accept an endpoint rather than establish exact upstream state/time construction. Any repair needs a separate prospective method and qualification. E41/E42 remain consumed; no resumption follows from this source review.
+
+Installed source SHA256 pins for a design inventory:
+61f13679524b5f2a8e6353a434496bb86ef54548711f3a00e010194941465391  tudat/astro/propagators/integrateEquations.h
+687a8f780615a5e141578f6d86ef2016f2cf4e8fb8e4d63b3fccc5def35e415e  tudat/math/integrators/rungeKuttaVariableStepSizeIntegrator.h
+464c217be355f8186e5d29ebd08923bb601e3b59b6d2bb0c527d38b74d424272  tudat/basics/tudatTypeTraits.h
+6d7ab09180d4108ad554e579548c0f2d0f4816570b5d453a828a22c3516ec9ec  tudatpy/scalarTypes.h
+d429e93aaae74d731d83af458915f26c75d3a56c2c745f8cff6f6cd0f63f00e3  tudat/simulation/propagation_setup/propagationProcessingSettings.h
+01380844570f64427bb51a1dc244730ff9b29160df251b98eb46a47bc2102fb2  lib/python3.12/site-packages/tudatpy/dynamics/simulator/expose_simulator.cpp

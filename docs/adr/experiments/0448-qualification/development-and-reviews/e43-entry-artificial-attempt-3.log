@@ -1,0 +1,47 @@
+ERROR conda.cli.main_run:execute(148): `conda run python -IB -m pytest -q -x tests/test_native_terminal_entry.py tests/test_native_terminal_workflow.py` failed. (See above for error)
+.............F
+=================================== FAILURES ===================================
+_ test_terminal_cold_audit_rejects_tampering_with_rebuilt_process_ledger[missing] _
+
+terminal_entry = Entry(repo=PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-560/test_termi...-agrudin/pytest-560/test_terminal_cold_audit_rejec0'), invoke=<function terminal_entry.<locals>.invoke at 0x105d52f20>)
+reason = 'missing'
+
+    @pytest.mark.parametrize("reason", ["missing", "extra", "row", "scope", "epoch", "summary", "prefix"])
+    def test_terminal_cold_audit_rejects_tampering_with_rebuilt_process_ledger(
+        terminal_entry: Entry, reason: str,
+    ) -> None:
+>       root = execute(terminal_entry)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_terminal_entry.py:308: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+entry = Entry(repo=PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-560/test_termi...-agrudin/pytest-560/test_terminal_cold_audit_rejec0'), invoke=<function terminal_entry.<locals>.invoke at 0x105d52f20>)
+
+    def execute(entry: Entry) -> Path:
+        root = entry.tmp / "run"
+        process = entry.invoke("run", root, *qualified(entry.repo))
+>       assert process.returncode == 0, process.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-560/test_terminal_cold_audit_rejec0/cold_terminal.py", line 12, in <module>
+E             main(boundary=TerminalBoundary(Path(sys.argv[3]),Path(sys.argv[2]),sys.argv[1]))
+E           File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/__main__.py", line 187, in main
+E             manifest = authorize(repo, qualification, args.pin, boundary, bundle, terminal=args.terminal)
+E                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/__main__.py", line 95, in authorize
+E             q = receipt(raw, pin, inventory(repo, boundary, bundle, terminal=terminal), terminal=terminal)
+E                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/__main__.py", line 63, in receipt
+E             require(bridge["artifact_valid"] is True and bridge["qualified"] is True,
+E           File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 34, in require
+E             raise ValueError(f"E37: {message}")
+E         ValueError: E37: E43 terminal bridge qualification incomplete
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python', '-IB', '/private/var/folders... in require\n    raise ValueError(f"E37: {message}")\nValueError: E37: E43 terminal bridge qualification incomplete\n').returncode
+
+tests/test_native_terminal_entry.py:225: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_native_terminal_entry.py::test_terminal_cold_audit_rejects_tampering_with_rebuilt_process_ledger[missing]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 13 passed in 6.73s

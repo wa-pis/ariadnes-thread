@@ -1,0 +1,25 @@
+ERROR conda.cli.main_run:execute(148): `conda run python -IB -m pytest -q -x tests/test_native_terminal_entry.py tests/test_native_terminal_workflow.py` failed. (See above for error)
+F
+=================================== FAILURES ===================================
+____________ test_actual_terminal_cold_entry_and_native_free_audit _____________
+
+terminal_entry = Entry(repo=PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-556/test_actua...-agrudin/pytest-556/test_actual_terminal_cold_entr0'), invoke=<function terminal_entry.<locals>.invoke at 0x1075b7060>)
+
+    def test_actual_terminal_cold_entry_and_native_free_audit(terminal_entry: Entry) -> None:
+        entry = terminal_entry
+        preflight = entry.tmp / "preflight.json"
+        process = entry.invoke("preflight", preflight, *qualified(entry.repo))
+        assert process.returncode == 0, process.stderr.decode()
+        assert read(preflight)["attempted_arcs"] == 0
+        root = execute(entry)
+        assert read(root / "request.json")["stage"] == "E43.3"
+        report = read(root / "capture.json")
+>       assert len(report["terminal"]["capsules"]) == 2 and len(report["checks"]) == 6
+E       assert (0 == 2)
+E        +  where 0 = len([])
+
+tests/test_native_terminal_entry.py:247: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_native_terminal_entry.py::test_actual_terminal_cold_entry_and_native_free_audit
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.72s

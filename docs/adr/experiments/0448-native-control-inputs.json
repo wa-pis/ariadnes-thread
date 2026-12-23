@@ -1,0 +1,271 @@
+{
+  "base_revision": "b6d86c637e77c6fb9ffd2410bbc7c8dece285e86",
+  "coefficient_set": "rkdp_87",
+  "constant_state_hex": [
+    "0x1.0000000000000p+0",
+    "-0x1.0000000000000p+1",
+    "0x1.8000000000000p+1",
+    "-0x1.0000000000000p+2",
+    "0x1.4000000000000p+2",
+    "-0x1.8000000000000p+2",
+    "0x1.f400000000000p+10"
+  ],
+  "controls": [
+    {
+      "id": "same-hour-forward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f400000000000p+9"
+      },
+      "scheduled_hex": "0x1.d2eb626100000p+29"
+    },
+    {
+      "id": "same-hour-backward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.1308000000000p+10"
+      },
+      "scheduled_hex": "0x1.d2eb5f4000000p+29"
+    },
+    {
+      "id": "float-alias-forward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f3ffffffe0000p+8"
+      },
+      "scheduled_hex": "0x1.d2eb4fa000000p+29"
+    },
+    {
+      "id": "float-alias-backward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f400000020000p+8"
+      },
+      "scheduled_hex": "0x1.d2eb4fa000000p+29"
+    },
+    {
+      "id": "hour-upper-neighbor",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.c1fffffffffffp+11"
+      },
+      "scheduled_hex": "0x1.d2ebb08200000p+29"
+    },
+    {
+      "id": "one-lower-neighbor",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.fffffffffffffp-1"
+      },
+      "scheduled_hex": "0x1.d2eb401000000p+29"
+    },
+    {
+      "id": "rollover-forward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.c1f0000000000p+11"
+      },
+      "scheduled_hex": "0x1.d2ebb08400000p+29"
+    },
+    {
+      "id": "rollover-backward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.0000000000000p-1"
+      },
+      "scheduled_hex": "0x1.d2eb3ffc00000p+29"
+    },
+    {
+      "id": "multihour-forward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f400000000002p+9"
+      },
+      "scheduled_hex": "0x1.d2ebbb7100000p+29"
+    },
+    {
+      "id": "multihour-backward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272001,
+        "seconds_into_period_hex": "0x1.5e20000000000p+8"
+      },
+      "scheduled_hex": "0x1.d2eb5f4000000p+29"
+    },
+    {
+      "id": "negative-same-hour",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": -1,
+        "seconds_into_period_hex": "0x1.c0c0000000000p+11"
+      },
+      "scheduled_hex": "-0x1.6000000000000p+3"
+    },
+    {
+      "id": "negative-axis-rollover",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": -1,
+        "seconds_into_period_hex": "0x1.c1f0000000000p+11"
+      },
+      "scheduled_hex": "0x1.0000000000000p-1"
+    },
+    {
+      "id": "subnormal-positive",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "0x0.0000000000001p-1022"
+      },
+      "scheduled_hex": "0x1.0000000000000p+0"
+    },
+    {
+      "id": "signed-zero-positive",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "-0x0.0p+0"
+      },
+      "scheduled_hex": "0x1.0000000000000p-2"
+    },
+    {
+      "id": "zero-negative",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "0x0.0p+0"
+      },
+      "scheduled_hex": "-0x1.0000000000000p-2"
+    },
+    {
+      "id": "tiny-within-high-hour",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x0.0000000000001p-1022"
+      },
+      "scheduled_hex": "0x1.d2eb432000000p+29"
+    },
+    {
+      "id": "nonintegral-high-hour",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272575,
+        "seconds_into_period_hex": "0x1.c1f54fdf3b646p+11"
+      },
+      "scheduled_hex": "0x1.d3e8ab6af5c29p+29"
+    },
+    {
+      "id": "upper-reverse-multihour",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272001,
+        "seconds_into_period_hex": "0x1.c1fffffffffffp+11"
+      },
+      "scheduled_hex": "0x1.d2ebad6100000p+29"
+    },
+    {
+      "first_step_s_hex": "0x1.0000000000000p+1",
+      "id": "engine-same-hour",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "0x1.4000000000000p+3"
+      },
+      "scheduled_hex": "0x1.6000000000000p+3"
+    },
+    {
+      "first_step_s_hex": "0x1.9000000000000p+7",
+      "id": "engine-high-same-hour",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f400000000000p+9"
+      },
+      "scheduled_hex": "0x1.d2eb626100000p+29"
+    },
+    {
+      "first_step_s_hex": "0x1.0000000000000p+1",
+      "id": "engine-rollover-forward",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.c1f0000000000p+11"
+      },
+      "scheduled_hex": "0x1.d2ebb08400000p+29"
+    },
+    {
+      "first_step_s_hex": "-0x1.0000000000000p+1",
+      "id": "engine-rollover-backward",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.0000000000000p-1"
+      },
+      "scheduled_hex": "0x1.d2eb3ffc00000p+29"
+    },
+    {
+      "first_step_s_hex": "0x1.3880000000000p+12",
+      "id": "engine-multihour-forward",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f400000000002p+9"
+      },
+      "scheduled_hex": "0x1.d2ebbb7100000p+29"
+    },
+    {
+      "first_step_s_hex": "-0x1.3880000000000p+12",
+      "id": "engine-multihour-backward",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 272001,
+        "seconds_into_period_hex": "0x1.5e20000000000p+8"
+      },
+      "scheduled_hex": "0x1.d2eb5f4000000p+29"
+    },
+    {
+      "first_step_s_hex": "0x1.0000000000000p+0",
+      "id": "engine-colliding-float-labels",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f3ffffffe0000p+8"
+      },
+      "scheduled_hex": "0x1.d2eb4fa000000p+29"
+    },
+    {
+      "first_step_s_hex": "0x1.0000000000000p+1",
+      "id": "engine-negative-axis",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": -1,
+        "seconds_into_period_hex": "0x1.c1f0000000000p+11"
+      },
+      "scheduled_hex": "0x1.0000000000000p-1"
+    },
+    {
+      "first_step_s_hex": "0x1.0000000000000p+0",
+      "id": "engine-signed-zero",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "-0x0.0p+0"
+      },
+      "scheduled_hex": "0x1.0000000000000p-2"
+    }
+  ],
+  "minor_step_termination": false,
+  "purpose": "Manufactured clock qualification only; no retained mission/SPICE setup",
+  "schema": "ariadna-e43-frozen-native-control-inputs-v1",
+  "zero_ode_first_step": "forced past prescribed stop; rollback known initial native Time; original scientific mission profiles unchanged"
+}

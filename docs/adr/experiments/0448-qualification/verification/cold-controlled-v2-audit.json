@@ -1,0 +1,1480 @@
+{
+  "forbidden_import_attempts": [],
+  "forbidden_loaded": [],
+  "raw_qualification_sha256": "c86346f0f2060dcbbff6936cd8a59a9aee4061468e9cd099936282b8fe48c672",
+  "report": {
+    "artifact_valid": true,
+    "canonical_record_sha256": "0b2e785f967ce02d78721e6a2447ee790848f95549b508d576b0364bde3a3d02",
+    "classification": "conditional-lossless-saved-domain",
+    "controls": [
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "same-hour-forward",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.9080000000000p+6",
+            "total_s_rational": "801/8"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.1308000000000p+10",
+            "total_s_rational": "7833608801/8"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.9080000000000p+6",
+            "total_s_rational": "801/8"
+          },
+          "mathematical_step_s_rational": "801/8",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+9",
+            "total_s_rational": "979201000"
+          },
+          "saved_after_copy": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.1308000000000p+10",
+            "total_s_rational": "7833608801/8"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.9080000000000p+6",
+          "scheduled": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.1308000000000p+10",
+            "total_s_rational": "7833608801/8"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.9080000000000p+6",
+            "total_s_rational": "801/8"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": -1,
+        "id": "same-hour-backward",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.b57c000000000p+11",
+            "total_s_rational": "-801/8"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+9",
+            "total_s_rational": "979201000"
+          },
+          "internal_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.b57c000000000p+11",
+            "total_s_rational": "-801/8"
+          },
+          "mathematical_step_s_rational": "-801/8",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.1308000000000p+10",
+            "total_s_rational": "7833608801/8"
+          },
+          "saved_after_copy": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+9",
+            "total_s_rational": "979201000"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "-0x1.9080000000000p+6",
+          "scheduled": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+9",
+            "total_s_rational": "979201000"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.b57c000000000p+11",
+            "total_s_rational": "-801/8"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "float-alias-forward",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-27",
+            "total_s_rational": "1/134217728"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+8",
+            "total_s_rational": "979200500"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-27",
+            "total_s_rational": "1/134217728"
+          },
+          "mathematical_step_s_rational": "1/134217728",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f3ffffffe0000p+8",
+            "total_s_rational": "131426066366463999/134217728"
+          },
+          "saved_after_copy": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+8",
+            "total_s_rational": "979200500"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.0000000000000p-27",
+          "scheduled": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+8",
+            "total_s_rational": "979200500"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-27",
+            "total_s_rational": "1/134217728"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": -1,
+        "id": "float-alias-backward",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1fffffffc000p+11",
+            "total_s_rational": "-1/134217728"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+8",
+            "total_s_rational": "979200500"
+          },
+          "internal_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1fffffffc000p+11",
+            "total_s_rational": "-1/134217728"
+          },
+          "mathematical_step_s_rational": "-1/134217728",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000020000p+8",
+            "total_s_rational": "131426066366464001/134217728"
+          },
+          "saved_after_copy": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+8",
+            "total_s_rational": "979200500"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "-0x1.0000000000000p-27",
+          "scheduled": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+8",
+            "total_s_rational": "979200500"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1fffffffc000p+11",
+            "total_s_rational": "-1/134217728"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "hour-upper-neighbor",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000002000p-2",
+            "total_s_rational": "549755813889/2199023255552"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "3916814401/4"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000002000p-2",
+            "total_s_rational": "549755813889/2199023255552"
+          },
+          "mathematical_step_s_rational": "549755813889/2199023255552",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.c1fffffffffffp+11",
+            "total_s_rational": "2153291488320238387199/2199023255552"
+          },
+          "saved_after_copy": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "3916814401/4"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.0000000002000p-2",
+          "scheduled": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "3916814401/4"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000002000p-2",
+            "total_s_rational": "549755813889/2199023255552"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "one-lower-neighbor",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.0000000000000p+1",
+            "total_s_rational": "979200002"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "mathematical_step_s_rational": "9007199254740993/9007199254740992",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.fffffffffffffp-1",
+            "total_s_rational": "8819849519249578621140991/9007199254740992"
+          },
+          "saved_after_copy": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.0000000000000p+1",
+            "total_s_rational": "979200002"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "-1/9007199254740992",
+          "scalar_step_hex": "0x1.0000000000000p+0",
+          "scheduled": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.0000000000000p+1",
+            "total_s_rational": "979200002"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "rollover-forward",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1958407201/2"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "mathematical_step_s_rational": "1",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.c1f0000000000p+11",
+            "total_s_rational": "1958407199/2"
+          },
+          "saved_after_copy": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1958407201/2"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.0000000000000p+0",
+          "scheduled": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1958407201/2"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": -1,
+        "id": "rollover-backward",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1e0000000000p+11",
+            "total_s_rational": "-1"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 271999,
+            "seconds_into_period_hex": "0x1.c1f0000000000p+11",
+            "total_s_rational": "1958399999/2"
+          },
+          "internal_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1e0000000000p+11",
+            "total_s_rational": "-1"
+          },
+          "mathematical_step_s_rational": "-1",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1958400001/2"
+          },
+          "saved_after_copy": {
+            "full_periods": 271999,
+            "seconds_into_period_hex": "0x1.c1f0000000000p+11",
+            "total_s_rational": "1958399999/2"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "-0x1.0000000000000p+0",
+          "scheduled": {
+            "full_periods": 271999,
+            "seconds_into_period_hex": "0x1.c1f0000000000p+11",
+            "total_s_rational": "1958399999/2"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1e0000000000p+11",
+            "total_s_rational": "-1"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "multihour-forward",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.70c4000000000p+11",
+            "total_s_rational": "23601/8"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.5e20000000000p+8",
+            "total_s_rational": "7833631601/8"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.70c4000000000p+11",
+            "total_s_rational": "23601/8"
+          },
+          "mathematical_step_s_rational": "12974786963570687/4398046511104",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000002p+9",
+            "total_s_rational": "4306571541719547904001/4398046511104"
+          },
+          "saved_after_copy": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.5e20000000000p+8",
+            "total_s_rational": "7833631601/8"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "1/4398046511104",
+          "scalar_step_hex": "0x1.70c4000000000p+11",
+          "scheduled": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.5e20000000000p+8",
+            "total_s_rational": "7833631601/8"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.70c4000000000p+11",
+            "total_s_rational": "23601/8"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": -1,
+        "id": "multihour-backward",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.44f0000000000p+9",
+            "total_s_rational": "-23601/8"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+9",
+            "total_s_rational": "979201000"
+          },
+          "internal_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.44f0000000000p+9",
+            "total_s_rational": "-23601/8"
+          },
+          "mathematical_step_s_rational": "-23601/8",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.5e20000000000p+8",
+            "total_s_rational": "7833631601/8"
+          },
+          "saved_after_copy": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+9",
+            "total_s_rational": "979201000"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "-0x1.70c4000000000p+11",
+          "scheduled": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+9",
+            "total_s_rational": "979201000"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.44f0000000000p+9",
+            "total_s_rational": "-23601/8"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": -1,
+        "id": "negative-same-hour",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1e0000000000p+11",
+            "total_s_rational": "-1"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c0a0000000000p+11",
+            "total_s_rational": "-11"
+          },
+          "internal_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1e0000000000p+11",
+            "total_s_rational": "-1"
+          },
+          "mathematical_step_s_rational": "-1",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c0c0000000000p+11",
+            "total_s_rational": "-10"
+          },
+          "saved_after_copy": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c0a0000000000p+11",
+            "total_s_rational": "-11"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "-0x1.0000000000000p+0",
+          "scheduled": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c0a0000000000p+11",
+            "total_s_rational": "-11"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1e0000000000p+11",
+            "total_s_rational": "-1"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "negative-axis-rollover",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1/2"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "mathematical_step_s_rational": "1",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1f0000000000p+11",
+            "total_s_rational": "-1/2"
+          },
+          "saved_after_copy": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1/2"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.0000000000000p+0",
+          "scheduled": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1/2"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "subnormal-positive",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "mathematical_step_s_rational": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494783/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x0.0000000000001p-1022",
+            "total_s_rational": "1/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+          },
+          "saved_after_copy": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "1/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+          "scalar_step_hex": "0x1.0000000000000p+0",
+          "scheduled": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "signed-zero-positive",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "1/4"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "1/4"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "1/4"
+          },
+          "mathematical_step_s_rational": "1/4",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "-0x0.0p+0",
+            "total_s_rational": "0"
+          },
+          "saved_after_copy": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "1/4"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.0000000000000p-2",
+          "scheduled": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "1/4"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "1/4"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": -1,
+        "id": "zero-negative",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1f8000000000p+11",
+            "total_s_rational": "-1/4"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1f8000000000p+11",
+            "total_s_rational": "-1/4"
+          },
+          "internal_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1f8000000000p+11",
+            "total_s_rational": "-1/4"
+          },
+          "mathematical_step_s_rational": "-1/4",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x0.0p+0",
+            "total_s_rational": "0"
+          },
+          "saved_after_copy": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1f8000000000p+11",
+            "total_s_rational": "-1/4"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "-0x1.0000000000000p-2",
+          "scheduled": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1f8000000000p+11",
+            "total_s_rational": "-1/4"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1f8000000000p+11",
+            "total_s_rational": "-1/4"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "tiny-within-high-hour",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.9000000000000p+6",
+            "total_s_rational": "100"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.9000000000000p+6",
+            "total_s_rational": "979200100"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.9000000000000p+6",
+            "total_s_rational": "100"
+          },
+          "mathematical_step_s_rational": "20240225330731061835249534671891730704955664976414211835690135802743033956799534689196038370143712449518707786431681191138980873738579347686701339994073850992151742427656636136446690774209321634123976767847274506856200748342469269861810335564915955634081005651235876955233341461523050253218632750864600626330770774109349478399/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x0.0000000000001p-1022",
+            "total_s_rational": "198192286438518557490763443507163827062925871449047962295077809780459788504981043676607607720447232305687186644739022223632900715648168972548179521221971148915149861851613781048085996061057677441341980510760511971135917727769459090486846805851657037568921207336901707145644879591233708079516851896466169333030907420078750092492800001/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+          },
+          "saved_after_copy": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.9000000000000p+6",
+            "total_s_rational": "979200100"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "1/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+          "scalar_step_hex": "0x1.9000000000000p+6",
+          "scheduled": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.9000000000000p+6",
+            "total_s_rational": "979200100"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.9000000000000p+6",
+            "total_s_rational": "100"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "nonintegral-high-hour",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.2db6872b049bap+11",
+            "total_s_rational": "2653895614014685/1099511627776"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272576,
+            "seconds_into_period_hex": "0x1.2dabd70a40000p+11",
+            "total_s_rational": "8231539815963689/8388608"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.2db6872b049bap+11",
+            "total_s_rational": "2653895614014685/1099511627776"
+          },
+          "mathematical_step_s_rational": "2653895614014685/1099511627776",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272575,
+            "seconds_into_period_hex": "0x1.c1f54fdf3b646p+11",
+            "total_s_rational": "1078921732862378629923/1099511627776"
+          },
+          "saved_after_copy": {
+            "full_periods": 272576,
+            "seconds_into_period_hex": "0x1.2dabd70a40000p+11",
+            "total_s_rational": "8231539815963689/8388608"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.2db6872b049bap+11",
+          "scheduled": {
+            "full_periods": 272576,
+            "seconds_into_period_hex": "0x1.2dabd70a40000p+11",
+            "total_s_rational": "8231539815963689/8388608"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.2db6872b049bap+11",
+            "total_s_rational": "2653895614014685/1099511627776"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": -1,
+        "id": "upper-reverse-multihour",
+        "kind": "time",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": -2,
+            "seconds_into_period_hex": "0x1.b584000000001p+11",
+            "total_s_rational": "-8136111167635455/2199023255552"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.b584000000000p+11",
+            "total_s_rational": "7833628001/8"
+          },
+          "internal_difference": {
+            "full_periods": -2,
+            "seconds_into_period_hex": "0x1.b584000000001p+11",
+            "total_s_rational": "-8136111167635455/2199023255552"
+          },
+          "mathematical_step_s_rational": "-8136111167635455/2199023255552",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.c1fffffffffffp+11",
+            "total_s_rational": "2153299404803958374399/2199023255552"
+          },
+          "saved_after_copy": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.b584000000000p+11",
+            "total_s_rational": "7833628001/8"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "-0x1.ce7bfffffffffp+11",
+          "scheduled": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.b584000000000p+11",
+            "total_s_rational": "7833628001/8"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": -2,
+            "seconds_into_period_hex": "0x1.b584000000001p+11",
+            "total_s_rational": "-8136111167635455/2199023255552"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "engine-same-hour",
+        "kind": "zero-ode",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.6000000000000p+3",
+            "total_s_rational": "11"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "mathematical_step_s_rational": "1",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.4000000000000p+3",
+            "total_s_rational": "10"
+          },
+          "saved_after_copy": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.6000000000000p+3",
+            "total_s_rational": "11"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.0000000000000p+0",
+          "scheduled": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.6000000000000p+3",
+            "total_s_rational": "11"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "engine-high-same-hour",
+        "kind": "zero-ode",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.9080000000000p+6",
+            "total_s_rational": "801/8"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.1308000000000p+10",
+            "total_s_rational": "7833608801/8"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.9080000000000p+6",
+            "total_s_rational": "801/8"
+          },
+          "mathematical_step_s_rational": "801/8",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+9",
+            "total_s_rational": "979201000"
+          },
+          "saved_after_copy": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.1308000000000p+10",
+            "total_s_rational": "7833608801/8"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.9080000000000p+6",
+          "scheduled": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.1308000000000p+10",
+            "total_s_rational": "7833608801/8"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.9080000000000p+6",
+            "total_s_rational": "801/8"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "engine-rollover-forward",
+        "kind": "zero-ode",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1958407201/2"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "mathematical_step_s_rational": "1",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.c1f0000000000p+11",
+            "total_s_rational": "1958407199/2"
+          },
+          "saved_after_copy": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1958407201/2"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.0000000000000p+0",
+          "scheduled": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1958407201/2"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": -1,
+        "id": "engine-rollover-backward",
+        "kind": "zero-ode",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1e0000000000p+11",
+            "total_s_rational": "-1"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 271999,
+            "seconds_into_period_hex": "0x1.c1f0000000000p+11",
+            "total_s_rational": "1958399999/2"
+          },
+          "internal_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1e0000000000p+11",
+            "total_s_rational": "-1"
+          },
+          "mathematical_step_s_rational": "-1",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1958400001/2"
+          },
+          "saved_after_copy": {
+            "full_periods": 271999,
+            "seconds_into_period_hex": "0x1.c1f0000000000p+11",
+            "total_s_rational": "1958399999/2"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "-0x1.0000000000000p+0",
+          "scheduled": {
+            "full_periods": 271999,
+            "seconds_into_period_hex": "0x1.c1f0000000000p+11",
+            "total_s_rational": "1958399999/2"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1e0000000000p+11",
+            "total_s_rational": "-1"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "engine-multihour-forward",
+        "kind": "zero-ode",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.70c4000000000p+11",
+            "total_s_rational": "23601/8"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.5e20000000000p+8",
+            "total_s_rational": "7833631601/8"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.70c4000000000p+11",
+            "total_s_rational": "23601/8"
+          },
+          "mathematical_step_s_rational": "12974786963570687/4398046511104",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000002p+9",
+            "total_s_rational": "4306571541719547904001/4398046511104"
+          },
+          "saved_after_copy": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.5e20000000000p+8",
+            "total_s_rational": "7833631601/8"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "1/4398046511104",
+          "scalar_step_hex": "0x1.70c4000000000p+11",
+          "scheduled": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.5e20000000000p+8",
+            "total_s_rational": "7833631601/8"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.70c4000000000p+11",
+            "total_s_rational": "23601/8"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": -1,
+        "id": "engine-multihour-backward",
+        "kind": "zero-ode",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.44f0000000000p+9",
+            "total_s_rational": "-23601/8"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+9",
+            "total_s_rational": "979201000"
+          },
+          "internal_difference": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.44f0000000000p+9",
+            "total_s_rational": "-23601/8"
+          },
+          "mathematical_step_s_rational": "-23601/8",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272001,
+            "seconds_into_period_hex": "0x1.5e20000000000p+8",
+            "total_s_rational": "7833631601/8"
+          },
+          "saved_after_copy": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+9",
+            "total_s_rational": "979201000"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "-0x1.70c4000000000p+11",
+          "scheduled": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+9",
+            "total_s_rational": "979201000"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.44f0000000000p+9",
+            "total_s_rational": "-23601/8"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "engine-colliding-float-labels",
+        "kind": "zero-ode",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-27",
+            "total_s_rational": "1/134217728"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+8",
+            "total_s_rational": "979200500"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-27",
+            "total_s_rational": "1/134217728"
+          },
+          "mathematical_step_s_rational": "1/134217728",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f3ffffffe0000p+8",
+            "total_s_rational": "131426066366463999/134217728"
+          },
+          "saved_after_copy": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+8",
+            "total_s_rational": "979200500"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.0000000000000p-27",
+          "scheduled": {
+            "full_periods": 272000,
+            "seconds_into_period_hex": "0x1.f400000000000p+8",
+            "total_s_rational": "979200500"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-27",
+            "total_s_rational": "1/134217728"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "engine-negative-axis",
+        "kind": "zero-ode",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1/2"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          },
+          "mathematical_step_s_rational": "1",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": -1,
+            "seconds_into_period_hex": "0x1.c1f0000000000p+11",
+            "total_s_rational": "-1/2"
+          },
+          "saved_after_copy": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1/2"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.0000000000000p+0",
+          "scheduled": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-1",
+            "total_s_rational": "1/2"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p+0",
+            "total_s_rational": "1"
+          }
+        }
+      },
+      {
+        "backend_bound": true,
+        "direction": 1,
+        "id": "engine-signed-zero",
+        "kind": "zero-ode",
+        "passed": true,
+        "source_sequence": {
+          "bound_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "1/4"
+          },
+          "inplace_copy_stable": true,
+          "inplace_minus_scheduled_s_rational": "0",
+          "inplace_native_equal_scheduled": true,
+          "inplace_result": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "1/4"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "1/4"
+          },
+          "mathematical_step_s_rational": "1/4",
+          "modeled_not_observed": true,
+          "predecessor": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "-0x0.0p+0",
+            "total_s_rational": "0"
+          },
+          "saved_after_copy": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "1/4"
+          },
+          "saved_copy_stable": true,
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.0000000000000p-2",
+          "scheduled": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "1/4"
+          },
+          "schema": "ariadna-native-terminal-source-sequence-v1",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0000000000000p-2",
+            "total_s_rational": "1/4"
+          }
+        }
+      }
+    ],
+    "direct_internal_observation": false,
+    "errors": [],
+    "inputs_schema": "ariadna-e43-frozen-native-control-inputs-v2",
+    "inputs_sha256": "561e9e151c1a1d49e5f56b6248545abc42f2ea1f1adc97b9eaf1cb11b85f792e",
+    "installed_sha256": {
+      "include/tudat/astro/propagators/bodyMassStateDerivative.h": "1620a22c87573007f00c3ae3230fd485afde29a9adb59366b439d0701c0718d4",
+      "include/tudat/astro/propagators/dynamicsStateDerivativeModel.h": "a5e192ce281b59aa9f69efc2cd8881645c855e76a4757c8fd3ab17064488edcc",
+      "include/tudat/astro/propagators/integrateEquations.h": "61f13679524b5f2a8e6353a434496bb86ef54548711f3a00e010194941465391",
+      "include/tudat/basics/timeType.h": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+      "include/tudat/basics/tudatTypeTraits.h": "464c217be355f8186e5d29ebd08923bb601e3b59b6d2bb0c527d38b74d424272",
+      "include/tudat/math/basic/basicMathematicsFunctions.h": "68b0d86c0a5d0c2eeadba6ed90b88db7098e7d5cc0eda0a7013b0cd2bc8f685d",
+      "include/tudat/math/integrators/rungeKuttaVariableStepSizeIntegrator.h": "687a8f780615a5e141578f6d86ef2016f2cf4e8fb8e4d63b3fccc5def35e415e",
+      "include/tudat/simulation/environment_setup/body.h": "888ee06da91b1e0408a9c14a64cc2f25dffd5cc3246fc80799adbfe02e3768c6",
+      "include/tudat/simulation/environment_setup/createBodies.h": "f79a24774f34d468940a61e67d8f01a2c5af7b7057db40d5ed7772b0a1fcdc85",
+      "include/tudat/simulation/estimation_setup/createNumericalSimulator.h": "7e751950f5f488a10d524aed1b5ffc530100c33aa49ce4ad4161f482738af413",
+      "include/tudat/simulation/propagation_setup/createEnvironmentUpdater.h": "f73576d10fb63a4b5c2485bc335021a0b5ad8819b0ef6c76e77b99865ed6add4",
+      "include/tudat/simulation/propagation_setup/createStateDerivativeModel.h": "0223361cb35d4e61360952f53af1b29c39c2739e8ec9a9a31b89098836201541",
+      "include/tudat/simulation/propagation_setup/dynamicsSimulator.h": "bcae93ae326c59219161b86e0dc977b608652b9ef499e997e70059aca1c47c3e",
+      "include/tudat/simulation/propagation_setup/environmentUpdater.h": "b154df996f6795a5b2a46fb5b7cc474cbcdbb7e29196e4a8f97171c1f4c40acb",
+      "include/tudat/simulation/propagation_setup/propagationProcessingSettings.h": "d429e93aaae74d731d83af458915f26c75d3a56c2c745f8cff6f6cd0f63f00e3",
+      "include/tudat/simulation/propagation_setup/propagationSettings.h": "82b816de9b061e5157c94bf808451ec3c0466c805e51b4d1d86ad804fe5192f5",
+      "include/tudat/simulation/propagation_setup/propagationTermination.h": "d158a2f6353687d9c47a0db0761a55738df337556fa0e9fdf38186e11ecf331f",
+      "include/tudat/simulation/propagation_setup/setNumericallyIntegratedStates.h": "69ba38295d9042e09f8c2106b66aa6e8b73162c2ad4ded1a58e5bbfa17913d02",
+      "include/tudatpy/scalarTypes.h": "6d7ab09180d4108ad554e579548c0f2d0f4816570b5d453a828a22c3516ec9ec",
+      "lib/python3.12/site-packages/tudatpy/astro/time_representation/expose_time_representation.cpp": "a70324509ecaec7359de2db3b9c888859a5230ee6aa0fb7c2b54495abb5287a3",
+      "lib/python3.12/site-packages/tudatpy/dynamics/environment/expose_environment.cpp": "f3581138bf5c8e3b776e84d6d132784b7d3dad98d3bab8c7f49ae6ea83270ce0",
+      "lib/python3.12/site-packages/tudatpy/dynamics/environment_setup/expose_environment_setup.cpp": "2d86ebe9ea3a7e5b92cddfa0abf3f0a4cb557de7c44c53c5b8dbffc33cbc5cee",
+      "lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/integrator/expose_integrator.cpp": "325bb3952d05c144fe88277b61efe3d93a04e8f123eead99d98c630c44d7dcf6",
+      "lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/propagator/expose_propagator.cpp": "998424ff48abdc89bf7737bcda1997cd8cd8292a08acb51c18870cde1d3bcea7",
+      "lib/python3.12/site-packages/tudatpy/dynamics/simulator/expose_simulator.cpp": "01380844570f64427bb51a1dc244730ff9b29160df251b98eb46a47bc2102fb2",
+      "lib/python3.12/site-packages/tudatpy/kernel.so": "4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12",
+      "lib/python3.12/site-packages/tudatpy/math/numerical_integrators/expose_numerical_integrators.cpp": "5a079ab119c66e7b3db72493e5f8f4a8ec455f3ff42a00f500a88b47cda602fa"
+    },
+    "qualification_backend": "seven-auxiliary-mass-coordinates-zero-rate-v1",
+    "qualified": true,
+    "schema": "ariadna-native-terminal-bridge-audit-v1"
+  },
+  "retained_mission_dispatch": false
+}

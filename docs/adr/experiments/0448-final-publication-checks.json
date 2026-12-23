@@ -1,0 +1,20 @@
+{
+  "full_diff_check_exit": 2,
+  "immutable_raw_whitespace_exceptions": {
+    "docs/adr/experiments/0448-qualification/controlled-first/controlled-first.stdout": "14035c45e88f554377018e3a6bfd73d72fa66e1cc8a6c41734e5df1a74c506d5",
+    "docs/adr/experiments/0448-qualification/development-and-reviews/e43-capture-first.log": "c6f5c4e797a46c53a5cf3d51ee0c1afdccfbc4c1902c9ec23a764039f51816fc",
+    "docs/adr/experiments/0448-qualification/development-and-reviews/e43-entry-artificial-attempt-2.log": "be438ac3ea479349ae9cf868645af30437fb7d307fd501e25402fc0fcf4c2cba",
+    "docs/adr/experiments/0448-qualification/development-and-reviews/e43-entry-artificial-attempt-3.log": "481dca2a4b08e7406d4d02efd082c3a4d1f54aeea81709029f88bb88d3e698b4",
+    "docs/adr/experiments/0448-qualification/development-and-reviews/e43-terminal-audit-focused-first.log": "95700c7d9cf0b7097a4e074cd75ed73d112dca9b97c9b2d90b14ea8b606865cd",
+    "docs/adr/experiments/0448-qualification/development-and-reviews/e43-time-binary-evidence.txt": "731dde8f65d4381c4a6e16a2102dd00a60cc332ec5fbcc664f8764b77bface10",
+    "docs/adr/experiments/0448-qualification/verification/controlled-first.stdout": "14035c45e88f554377018e3a6bfd73d72fa66e1cc8a6c41734e5df1a74c506d5"
+  },
+  "reason": "Exact retained pytest failure output and pinned disassembly; never strip or rewrite scientific/development evidence.",
+  "retained_mission_dispatched": false,
+  "retention_bytes_verified": 5548387,
+  "retention_files_verified": 297,
+  "retention_sha256": "669c165fd49ec5d9fbcd01dcd3f5797d8c9efac5b6beda25f5ab5e64ddd403d7",
+  "runtime_tests_repeated": false,
+  "schema": "ariadna-e43-publication-checks-v1",
+  "scoped_diff_check_exit": 0
+}

@@ -1,0 +1,189 @@
+{
+  "attempted_simulator_calls": 1,
+  "automatic_retry": false,
+  "complete_time_controls": 18,
+  "complete_zero_ode_arcs": 0,
+  "files": {
+    "controlled-first-invocation.claim": {
+      "bytes": 75,
+      "sha256": "fe727fdb2c3d4acf4d29450ada778b744cdc70abfdc2aee1af8054ffba3bc4d7"
+    },
+    "controlled-first.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controlled-first.stdout": {
+      "bytes": 3188,
+      "sha256": "14035c45e88f554377018e3a6bfd73d72fa66e1cc8a6c41734e5df1a74c506d5"
+    },
+    "frozen-native-control-inputs.json": {
+      "bytes": 7896,
+      "sha256": "241559e98b85b10c1c558faa905586bc052399e9e943505d954b7b58a23cf3e7"
+    },
+    "pre-native-freeze.json": {
+      "bytes": 217,
+      "sha256": "febb88e5da57ec3f76bfefa658e1781fdeb54cce99a4bd7bb9b54809fc155429"
+    },
+    "raw/test_frozen_time_and_known_rol0/engine-same-hour/native-control-process.json": {
+      "bytes": 383,
+      "sha256": "bf90e11463ecf01139332822275094740bbd760140c24e2abe61ec14da8a0385"
+    },
+    "raw/test_frozen_time_and_known_rol0/float-alias-backward/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4810,
+      "sha256": "cc876817fda94223596945eb4ba6de778d97b500d4f11e96503bca80e7c4290f"
+    },
+    "raw/test_frozen_time_and_known_rol0/float-alias-backward/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14374,
+      "sha256": "cd041ae89efd77bb4741c3f7c35ca697f6f1b128571202d7c5685c7cdda01285"
+    },
+    "raw/test_frozen_time_and_known_rol0/float-alias-forward/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4809,
+      "sha256": "b78e06437fe665d68d4eba92250438fe72d1ad75753afdd26c5e5c166a6e46b0"
+    },
+    "raw/test_frozen_time_and_known_rol0/float-alias-forward/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14369,
+      "sha256": "7ce0cfa9f665c624396544afe10e0c24ce16ba49cb1dadd2670bc738563069d1"
+    },
+    "raw/test_frozen_time_and_known_rol0/hour-upper-neighbor/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4809,
+      "sha256": "c7fa2ec3f1901864509a3dc113de16982d1978d0caa7dfcf69edc982ca9b9cf7"
+    },
+    "raw/test_frozen_time_and_known_rol0/hour-upper-neighbor/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14369,
+      "sha256": "7283c47f9067b7e2ad5124379ea4e11275b7c8007de544b9c71cf8e68fcbd27e"
+    },
+    "raw/test_frozen_time_and_known_rol0/multihour-backward/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4808,
+      "sha256": "d8d4a31e84a095dd4f8170a5a3aa22ff78fafe2867e6fe9fe1f967f649ef0516"
+    },
+    "raw/test_frozen_time_and_known_rol0/multihour-backward/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14370,
+      "sha256": "628be7771a9c8d69a8a2599d7ce74df32bfc210b62ea982a0c245e6dcede578d"
+    },
+    "raw/test_frozen_time_and_known_rol0/multihour-forward/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4807,
+      "sha256": "1621f5d4b6a45f0732551d31f208247b6d5e506a201df8f5accd3f07ce5d03da"
+    },
+    "raw/test_frozen_time_and_known_rol0/multihour-forward/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14367,
+      "sha256": "d27f4d3b0d32104b0a1158a03daeb08d14bce62eb61cbf5cbc20ad052bf428e6"
+    },
+    "raw/test_frozen_time_and_known_rol0/negative-axis-rollover/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4799,
+      "sha256": "0e91cb10e982d45ca1e654e2a7c0ff3ed686b7de1688fc67fc72f14bbf51f210"
+    },
+    "raw/test_frozen_time_and_known_rol0/negative-axis-rollover/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14337,
+      "sha256": "10fbc9dd1e0b0723b13a540f502c579ecf488b3a2bf40cf0f96fb17b65a13af3"
+    },
+    "raw/test_frozen_time_and_known_rol0/negative-same-hour/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4802,
+      "sha256": "03e646276858f9c67ae9fa9cbb425841b1aa71e382a5805788715d28d31e45d6"
+    },
+    "raw/test_frozen_time_and_known_rol0/negative-same-hour/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14350,
+      "sha256": "5058a3c4afe791a3d4e1c8a9c2fba4cf0c2b0054f153c26f35e0e92b49481b78"
+    },
+    "raw/test_frozen_time_and_known_rol0/nonintegral-high-hour/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4813,
+      "sha256": "aeb55da698f4057a30e21eacfad73b35292a888ad6f6566f322534e0dfcdc054"
+    },
+    "raw/test_frozen_time_and_known_rol0/nonintegral-high-hour/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14378,
+      "sha256": "7e498ca89791ab0cf4c1ca7aecfd1a7cd195e9982dcac91d5780746abdc51386"
+    },
+    "raw/test_frozen_time_and_known_rol0/one-lower-neighbor/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4808,
+      "sha256": "a92c459462ad424ffc13813523789f5571cd0d4d278a760709fd19e3466ced45"
+    },
+    "raw/test_frozen_time_and_known_rol0/one-lower-neighbor/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14365,
+      "sha256": "6b13afc2c07a60ab5f55bd20c846b8ac9d1e2e7a35d59a457867747934b97d00"
+    },
+    "raw/test_frozen_time_and_known_rol0/rollover-backward/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4809,
+      "sha256": "722ca0da9761a5a752b9c314c2157b37c1e07c57e78a4222b30d324280dad581"
+    },
+    "raw/test_frozen_time_and_known_rol0/rollover-backward/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14374,
+      "sha256": "eda8906968506740e9bdd12b32c7f441753241711acb870191df0d651daf9f13"
+    },
+    "raw/test_frozen_time_and_known_rol0/rollover-forward/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4806,
+      "sha256": "dfd16d5ec3aae4d8d6be0c2d252b13f7a227654a627ef98be9d56a6659706f07"
+    },
+    "raw/test_frozen_time_and_known_rol0/rollover-forward/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14366,
+      "sha256": "a09e379240be24355c16d1981668d5248fa71c83a295cb57f5c7c1dba06d5eb3"
+    },
+    "raw/test_frozen_time_and_known_rol0/same-hour-backward/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4808,
+      "sha256": "6d5201dabd0e4f770849d113759ca8b62a76cd3ab69ab644616d8d91aa088131"
+    },
+    "raw/test_frozen_time_and_known_rol0/same-hour-backward/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14374,
+      "sha256": "5706b0c1c52e9ee3a94b1e9ae24328b36b8ffc8628ed306fc6a8747b0bd2e1be"
+    },
+    "raw/test_frozen_time_and_known_rol0/same-hour-forward/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4809,
+      "sha256": "74eb9af0ab73d8248a455aaefd65b53ad86bdb9caa930aeb1641dd44eeefa544"
+    },
+    "raw/test_frozen_time_and_known_rol0/same-hour-forward/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14368,
+      "sha256": "cd5ee638b92824560dae4fab8830df5ae4bafda52a39d2baec0bc1ad5179fd4b"
+    },
+    "raw/test_frozen_time_and_known_rol0/signed-zero-positive/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4784,
+      "sha256": "b8b825378425b6eadd768b28d71f59a40bc01abe14f80675dd47271d06621d8f"
+    },
+    "raw/test_frozen_time_and_known_rol0/signed-zero-positive/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14257,
+      "sha256": "b1942af37c3103fee11c7c272f666cfb678cc780d87a19efeffad0fa2e5af687"
+    },
+    "raw/test_frozen_time_and_known_rol0/subnormal-positive/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4797,
+      "sha256": "4eb1f70d2070a9aa6fdeceb6974d2793a5fd2b38f328403e77839efdfa21b2f9"
+    },
+    "raw/test_frozen_time_and_known_rol0/subnormal-positive/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14342,
+      "sha256": "15d575428aa4fa3427c7c4518257304df43592c9b8dc0a9faa35e815a670d34a"
+    },
+    "raw/test_frozen_time_and_known_rol0/tiny-within-high-hour/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4811,
+      "sha256": "b5b3a1b6e9940296d981b30d9abd52cbdd316967fe8e857c0eeb8d486b9e0eca"
+    },
+    "raw/test_frozen_time_and_known_rol0/tiny-within-high-hour/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14377,
+      "sha256": "3c5293a9ab6290bdccd5b59b3acccfbdbd018f0d4823b0047dcf640ebc7ea736"
+    },
+    "raw/test_frozen_time_and_known_rol0/upper-reverse-multihour/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4815,
+      "sha256": "bf2efcc6ed1800d03cd5ba4682c8a7fe7c37806f514f37b1481e78ad8a57e5fd"
+    },
+    "raw/test_frozen_time_and_known_rol0/upper-reverse-multihour/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14384,
+      "sha256": "4a7b6b3bdcbeb6ba4f4d751e41bfd4aaa686b99d2b30ba48bf6b9b9cc3f70aaf"
+    },
+    "raw/test_frozen_time_and_known_rol0/zero-negative/epoch-capture/epoch-check-00000000.json": {
+      "bytes": 4784,
+      "sha256": "a66086f9f335548df27ab8560c828da1b9977fbebf7771e0280515862171a11b"
+    },
+    "raw/test_frozen_time_and_known_rol0/zero-negative/epoch-capture/terminal-capsule-00000000.json": {
+      "bytes": 14264,
+      "sha256": "7afe7979ec6376fe1972acaceb0fed2974b7fb8a66432a32e45e382f7aba5cdb"
+    }
+  },
+  "frozen_inputs_sha256": "241559e98b85b10c1c558faa905586bc052399e9e943505d954b7b58a23cf3e7",
+  "full_suites_started": false,
+  "original_error": {
+    "message": "Error, input type for custom dynamics is inconsistent when checking dynamics feasibility",
+    "type": "RuntimeError"
+  },
+  "outcome": "custom-state-feasibility-refused-before-integration",
+  "pytest_exit_code": 1,
+  "qualified": false,
+  "retained_mission_dispatch": false,
+  "returned_simulator_calls": 0,
+  "schema": "ariadna-e43-first-control-failure-v1",
+  "upstream_mission_cause_attributed": false
+}

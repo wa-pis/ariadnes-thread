@@ -1,0 +1,15 @@
+{
+  "actual_saving_readback": "coupled.processing_settings step/seconds getters",
+  "base_revision": "b6d86c637e77c6fb9ffd2410bbc7c8dece285e86",
+  "change_to_scientific_configuration": false,
+  "installed_source": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/integrator/expose_integrator.cpp",
+  "installed_source_sha256": "325bb3952d05c144fe88277b61efe3d93a04e8f123eead99d98c630c44d7dcf6",
+  "minor_step_flag_evidence": "source-pinned builder-argument receipt, literalFalse, exact original settings and same returned integrator identity; unchanged trajectory builder forwards this keyword",
+  "minor_step_native_readback": "unavailable",
+  "new_native_or_scientific_execution": false,
+  "observed_source_fact": "IntegratorSettings binding exposes initial_time at321-340, no minor-step flag getter; variable-step factory accepts assess_termination_on_minor_steps at1067-1073",
+  "schema": "ariadna-e43-settings-observability-v1",
+  "status": "prospective implementation clarification before any E43 controlled native execution",
+  "unchanged_forwarding_source": "src/space_nav/trajectory.py",
+  "unchanged_forwarding_source_sha256": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a"
+}

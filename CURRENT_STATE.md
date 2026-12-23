@@ -2,15 +2,15 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E43 terminal-time reconstruction designed
+## Current: E43.2 qualified; fresh terminal observation next
 
-[ADR0448](docs/adr/0448-design-native-terminal-time-roundtrip.md) fixes one prospective missing-predecessor campaign; source/binary inspection only. Native code converts a split Time difference to a scalar step and adds it back; upstream cause remains a hypothesis.
-Next: implement/qualify the maintained tail capture and independent internal-arithmetic audit, then one admitted fresh two-arc measurement.
-No native/SPICE/integration/tests in design; no repair, gate relaxation, fit or automatic replay.
+[ADR0448](docs/adr/0448-design-native-terminal-time-roundtrip.md) fixes one prospective missing-predecessor campaign; its recorder and cold audit are qualified. Native code converts a split Time difference to a scalar step and adds it back; upstream cause remains a hypothesis.
+E43.2: 155 final artificial checks, native-free retained admission and all 27 v2 controls passed independent audit; nine zero-ODE arcs. Full suites: 11,241 portable / 530 live passes, unchanged 3,486-file checkout; Ruff/strict pass. Installed custom-state refusal stays immutable.
+E43.3 remains unstarted. Preserve the [first control refusal](docs/adr/experiments/0448-qualification/controlled-first/retention.json); no mission replay, gate relaxation or installed-library edit.
 [ADR0447](docs/adr/0447-retain-native-epoch-refusal-witness.md): E42.3 audited, exact burn prefix and six complete witnesses; day-end native difference +2⁻⁴¹ s.
 A saved predecessor needs a qualified copy/rollback identity bridge; modeled intermediates are not observed native internals.
 E41/E42 consumed. Last accepted case30 seam remains 14,393,288.539 km / 978.865870 m/s; M3/task 3.9 open.
-Sources still qualified at 19e3b38: 11,086 portable / 529 live; no full-suite rerun for design docs.
+The [fresh E43 receipt](docs/adr/experiments/0448-native-terminal-qualification.json) binds tested runtime/installed sources and conditional bridge. Next: qualified commit/push/remote verification, then one E43.3 preflight, fresh burn/conditional coast and cold audit. No endpoint repair.
 Automation follows standing continuation authorization, without artificial quotas; scheduler is authoritative.
 
 ## Prior: E40.3 independently audited and pushed

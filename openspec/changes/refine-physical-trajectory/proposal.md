@@ -9,8 +9,10 @@ then independently reconstruct the pinned split-difference/scalar/add-back
 sequence. Qualify saving/copy/rollback identity, internal versus bound
 arithmetic, actual cold entry and full suites before one new conditional
 two-arc measurement. All physical inputs, T2 settings and gates stay fixed;
-there are no artificial quotas. No native work, cause attribution, repair or
-fit occurred in this source-only design. E41/E42 remain consumed.
+there are no artificial quotas. E43.2 qualification now passes 11,241 portable
+and 530 live checks, 27 controlled challenges and independent cold audit. The
+first controlled refusal remains immutable. No retained E43.3 mission work,
+cause attribution, repair or fit has occurred. E41/E42 remain consumed.
 
 ## Prior — continue the independently verified seam correction
 

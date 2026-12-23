@@ -1,0 +1,886 @@
+E43 prospective auxiliary zero-ODE source review
+Status: source-supported candidate, not native-qualified. Zero native imports/SPICE/integration/tests/optimizer in this review.
+Cause: custom-state binding creates <double,Time>, while unconditional backend feasibility omits Time and casts to <double,double>.
+Candidate: seven empty named auxiliary bodies; propagator.mass(names, {}, frozen_state7, predecessorTime, same_integrator, same_termination).
+The empty-rate native derivative sets all seven rows to zero. Signed frozen values remain auxiliary diagnostic coordinates, not physical masses.
+All original feasibility checks stay enabled. Default result processing is false, and no rate-model factory or initial mass assignment is needed.
+Keep all 27 frozen controls and exact vector words, native Time, RKDP87/initial step, exact termination and actual saving settings unchanged.
+Preserve first failure: /private/tmp/ariadna-e43-qualification-z8gk3qg5/controlled-first-tmp/test_frozen_time_and_known_rol0/engine-same-hour/native-control-process.json SHA256 bf90e11463ecf01139332822275094740bbd760140c24e2abe61ec14da8a0385
+Remaining source/binary proof: independent empty-map createMassPropagationEnvironmentUpdaterSettings branch; native success must be qualified prospectively.
+Exact source excerpts and full SHA256 inventory follow.
+
+include/tudat/simulation/propagation_setup/setNumericallyIntegratedStates.h SHA256 69ba38295d9042e09f8c2106b66aa6e8b73162c2ad4ded1a58e5bbfa17913d02
+Lines 1256-1263
+void checkPropagatedStatesFeasibility( const std::shared_ptr< SingleArcPropagatorSettings< StateScalarType, TimeType > > propagatorSettings,
+                                       const simulation_setup::SystemOfBodies& bodies,
+                                       const bool isPartOfMultiArc )
+{
+    // Check dynamics type.
+    switch( propagatorSettings->getStateType( ) )
+    {
+        case hybrid: {
+Lines 1282-1289
+                            std::string errorMessage = "Error in when processing hybrid propagator settings, propagator entry " +
+                                    std::to_string( i ) + " is not defined.";
+                            throw std::runtime_error( errorMessage );
+                        }
+
+                        //  Create state processor
+                        checkPropagatedStatesFeasibility( typeIterator.second.at( i ), bodies, isPartOfMultiArc );
+                    }
+Lines 1329-1350
+        }
+        case body_mass_state: {
+            // Check input feasibility
+            std::shared_ptr< MassPropagatorSettings< StateScalarType, TimeType > > massPropagatorSettings =
+                    std::dynamic_pointer_cast< MassPropagatorSettings< StateScalarType, TimeType > >( propagatorSettings );
+            if( massPropagatorSettings == nullptr )
+            {
+                throw std::runtime_error( "Error, input type for mass dynamics is inconsistent when checking dynamics feasibility" );
+            }
+
+            break;
+        }
+        case custom_state: {
+            // Check input feasibility
+            std::shared_ptr< CustomStatePropagatorSettings< StateScalarType > > customPropagatorSettings =
+                    std::dynamic_pointer_cast< CustomStatePropagatorSettings< StateScalarType > >( propagatorSettings );
+            if( customPropagatorSettings == nullptr )
+            {
+                throw std::runtime_error( "Error, input type for custom dynamics is inconsistent when checking dynamics feasibility" );
+            }
+
+            break;
+
+include/tudat/simulation/propagation_setup/propagationSettings.h SHA256 82b816de9b061e5157c94bf808451ec3c0466c805e51b4d1d86ad804fe5192f5
+Lines 1352-1374
+    MassPropagatorSettings(
+            const std::vector< std::string > bodiesWithMassToPropagate,
+            const std::map< std::string, std::vector< std::shared_ptr< basic_astrodynamics::MassRateModel > > >& massRateModels,
+            const Eigen::Matrix< StateScalarType, Eigen::Dynamic, 1 >& initialBodyMasses,
+            const TimeType& initialTime,
+            const std::shared_ptr< numerical_integrators::IntegratorSettings< TimeType > > integratorSettings,
+            const std::shared_ptr< PropagationTerminationSettings > terminationSettings,
+            const std::vector< std::shared_ptr< SingleDependentVariableSaveSettings > > dependentVariablesToSave =
+                    std::vector< std::shared_ptr< SingleDependentVariableSaveSettings > >( ),
+            const std::shared_ptr< SingleArcPropagatorProcessingSettings > outputSettings =
+                    std::make_shared< SingleArcPropagatorProcessingSettings >( ) ):
+        SingleArcPropagatorSettings< StateScalarType, TimeType >( body_mass_state,
+                                                                  initialBodyMasses,
+                                                                  initialTime,
+                                                                  integratorSettings,
+                                                                  terminationSettings,
+                                                                  dependentVariablesToSave,
+                                                                  outputSettings ),
+        bodiesWithMassToPropagate_( bodiesWithMassToPropagate ), massRateModels_( massRateModels )
+    {
+        verifyInput( );
+    }
+
+Lines 1452-1461
+    void verifyInput( )
+    {
+        if( this->initialStates_.rows( ) != static_cast< int >( bodiesWithMassToPropagate_.size( ) ) )
+        {
+            throw std::runtime_error( "Error when defining body mass propagator settings, provided initial state size (" +
+                                      std::to_string( this->initialStates_.rows( ) ) +
+                                      ") is incompatible with list of bodies for which mass is to be propagated (size " +
+                                      std::to_string( bodiesWithMassToPropagate_.size( ) ) + ")" );
+        }
+    }
+Lines 1506-1532
+template< typename StateScalarType = double, typename TimeType = double >
+inline std::shared_ptr< MassPropagatorSettings< StateScalarType, TimeType > > massPropagatorSettings(
+        const std::vector< std::string > bodiesWithMassToPropagate,
+        const std::map< std::string, std::vector< std::shared_ptr< basic_astrodynamics::MassRateModel > > >& massRateModels,
+        const Eigen::Matrix< StateScalarType, Eigen::Dynamic, 1 >& initialBodyMasses,
+        const TimeType& initialTime,
+        const std::shared_ptr< numerical_integrators::IntegratorSettings< TimeType > > integratorSettings,
+        const std::shared_ptr< PropagationTerminationSettings > terminationSettings,
+        const std::vector< std::shared_ptr< SingleDependentVariableSaveSettings > > dependentVariablesToSave =
+                std::vector< std::shared_ptr< SingleDependentVariableSaveSettings > >( ),
+        const std::shared_ptr< SingleArcPropagatorProcessingSettings > outputSettings = nullptr )
+{
+    std::shared_ptr< SingleArcPropagatorProcessingSettings > outputSettingsToUse = outputSettings;
+    if( outputSettingsToUse == nullptr )
+    {
+        outputSettingsToUse = std::make_shared< SingleArcPropagatorProcessingSettings >( );
+    }
+
+    return std::make_shared< MassPropagatorSettings< StateScalarType, TimeType > >( bodiesWithMassToPropagate,
+                                                                                    massRateModels,
+                                                                                    initialBodyMasses,
+                                                                                    initialTime,
+                                                                                    integratorSettings,
+                                                                                    terminationSettings,
+                                                                                    dependentVariablesToSave,
+                                                                                    outputSettingsToUse );
+}
+Lines 1611-1614
+template< typename StateScalarType = double, typename TimeType = double >
+class CustomStatePropagatorSettings : public SingleArcPropagatorSettings< StateScalarType, TimeType >
+{
+public:
+Lines 1726-1752
+template< typename StateScalarType = double, typename TimeType = double >
+inline std::shared_ptr< CustomStatePropagatorSettings< StateScalarType, TimeType > > customStatePropagatorSettings(
+        const std::function< Eigen::Matrix< StateScalarType, Eigen::Dynamic, 1 >(
+                const TimeType,
+                const Eigen::Matrix< StateScalarType, Eigen::Dynamic, 1 >& ) > stateDerivativeFunction,
+        const Eigen::Matrix< StateScalarType, Eigen::Dynamic, 1 >& initialState,
+        const TimeType& initialTime,
+        const std::shared_ptr< numerical_integrators::IntegratorSettings< TimeType > > integratorSettings,
+        const std::shared_ptr< PropagationTerminationSettings > terminationSettings,
+        const std::vector< std::shared_ptr< SingleDependentVariableSaveSettings > > dependentVariablesToSave =
+                std::vector< std::shared_ptr< SingleDependentVariableSaveSettings > >( ),
+        const std::shared_ptr< SingleArcPropagatorProcessingSettings > outputSettings = nullptr )
+{
+    std::shared_ptr< SingleArcPropagatorProcessingSettings > outputSettingsToUse = outputSettings;
+    if( outputSettingsToUse == nullptr )
+    {
+        outputSettingsToUse = std::make_shared< SingleArcPropagatorProcessingSettings >( );
+    }
+    return std::make_shared< CustomStatePropagatorSettings< StateScalarType, TimeType > >( stateDerivativeFunction,
+                                                                                           initialState,
+                                                                                           initialTime,
+                                                                                           integratorSettings,
+                                                                                           terminationSettings,
+                                                                                           dependentVariablesToSave,
+                                                                                           outputSettingsToUse );
+}
+
+
+include/tudat/simulation/propagation_setup/dynamicsSimulator.h SHA256 bcae93ae326c59219161b86e0dc977b608652b9ef499e997e70059aca1c47c3e
+Lines 659-692
+    SingleArcDynamicsSimulator(
+            const simulation_setup::SystemOfBodies& bodies,
+            const std::shared_ptr< SingleArcPropagatorSettings< StateScalarType, TimeType > > propagatorSettings,
+            const bool areEquationsOfMotionToBeIntegrated = true,
+            const PredefinedSingleArcStateDerivativeModels< StateScalarType, TimeType >& predefinedStateDerivativeModels =
+                    PredefinedSingleArcStateDerivativeModels< StateScalarType, TimeType >( ),
+            const bool isPartOfMultiArc = false ):
+        DynamicsSimulator< StateScalarType, TimeType >( bodies, propagatorSettings ), propagatorSettings_( propagatorSettings )
+    {
+        // Check consistency of input settings
+        if( propagatorSettings == nullptr )
+        {
+            throw std::runtime_error( "Error in dynamics simulator, propagator settings not defined." );
+        }
+        else if( std::dynamic_pointer_cast< SingleArcPropagatorSettings< StateScalarType, TimeType > >( propagatorSettings ) == nullptr )
+        {
+            throw std::runtime_error( "Error in dynamics simulator, input must be single-arc." );
+        }
+        else
+        {
+            // Retrieve output and integrator settings TODO: no need to set as member variables; can just retrieve from propagatorSettings_
+            outputSettings_ = propagatorSettings_->getOutputSettingsWithCheck( );
+            integratorSettings_ = propagatorSettings_->getIntegratorSettings( );
+        }
+        if( integratorSettings_ == nullptr )
+        {
+            throw std::runtime_error( "Error in dynamics simulator, integrator settings not defined." );
+        }
+        checkPropagatedStatesFeasibility( propagatorSettings_, bodies_, isPartOfMultiArc );
+
+        // Create objects that reset the environment (e.g. ephemerides) after propagation is required
+        if( propagatorSettings_->getOutputSettings( )->getCreateStateProcessors( ) )
+        {
+            createAndSetIntegratedStateProcessors( );
+Lines 703-717
+            throw std::runtime_error( "Error when creating environment updater: " + std::string( error.what( ) ) );
+        }
+
+        // Create object that calculates the complete state derivatives
+        if( predefinedStateDerivativeModels.stateDerivativeModels_.size( ) == 0 )
+        {
+            dynamicsStateDerivative_ = std::make_shared< DynamicsStateDerivativeModel< TimeType, StateScalarType > >(
+                    createStateDerivativeModels< StateScalarType, TimeType >(
+                            propagatorSettings_, bodies_, propagatorSettings_->getInitialTime( ) ),
+                    std::bind( &EnvironmentUpdater< StateScalarType, TimeType >::updateEnvironment,
+                               environmentUpdater_,
+                               std::placeholders::_1,
+                               std::placeholders::_2,
+                               std::placeholders::_3 ) );
+        }
+Lines 1057-1071
+    //! This function updates the environment with the numerical solution of the propagation.
+    /*!
+     *  This function updates the environment with the numerical solution of the propagation. It sets
+     *  the propagated translational dynamics solution as the new input for the Ephemeris object of the body that was
+     *  propagated.
+     */
+    void processNumericalEquationsOfMotionSolution( )
+    {
+        if( outputSettings_->getSetIntegratedResult( ) )
+        {
+            try
+            {
+                // Create and set interpolators for ephemerides
+                resetIntegratedStates( propagationResults_->equationsOfMotionNumericalSolution_, integratedStateProcessors_ );
+            }
+
+include/tudat/astro/propagators/bodyMassStateDerivative.h SHA256 1620a22c87573007f00c3ae3230fd485afde29a9adb59366b439d0701c0718d4
+Lines 33-49
+ *  for mass propagation, both represent the physical body mass (in kg).
+ */
+template< typename StateScalarType = double, typename TimeType = double >
+class BodyMassStateDerivative : public propagators::SingleStateTypeDerivative< StateScalarType, TimeType >
+{
+public:
+    //! Constructor
+    /*!
+     * Constructor, sets the mass rate models and the bodies that are to be propagated (single mass rate model per body).
+     * \param massRateModels Map of model per body that is to be used for the mass rate computation.
+     * \param bodiesToIntegrate List of bodies for which the mass is to be propagated. Note that this vector have
+     * more entries than the massRateModels map, as a body's mass can be 'propagated' with no rate model (i.e. constant
+     * mass).
+     */
+    BodyMassStateDerivative( const std::map< std::string, std::shared_ptr< basic_astrodynamics::MassRateModel > >& massRateModels,
+                             const std::vector< std::string >& bodiesToIntegrate ):
+        propagators::SingleStateTypeDerivative< StateScalarType, TimeType >( propagators::body_mass_state ),
+Lines 81-96
+    BodyMassStateDerivative(
+            const std::map< std::string, std::vector< std::shared_ptr< basic_astrodynamics::MassRateModel > > >& massRateModels,
+            const std::vector< std::string >& bodiesToIntegrate ):
+        propagators::SingleStateTypeDerivative< StateScalarType, TimeType >( propagators::body_mass_state ),
+        massRateModels_( massRateModels ), bodiesToIntegrate_( bodiesToIntegrate )
+    {
+        for( unsigned int i = 0; i < bodiesToIntegrate_.size( ); i++ )
+        {
+            if( massRateModels_.count( bodiesToIntegrate_.at( i ) ) == 0 )
+            {
+                massRateModels_[ bodiesToIntegrate_.at( i ) ] = std::vector< std::shared_ptr< basic_astrodynamics::MassRateModel > >( );
+            }
+        }
+
+        verifyInput( );
+    }
+Lines 111-130
+    void calculateSystemStateDerivative( const TimeType time,
+                                         const Eigen::Matrix< StateScalarType, Eigen::Dynamic, 1 >& stateOfSystemToBeIntegrated,
+                                         Eigen::Block< Eigen::Matrix< StateScalarType, Eigen::Dynamic, Eigen::Dynamic > > stateDerivative )
+    {
+        stateDerivative.setZero( );
+
+        // Iterate over all mass rate models, retrieve value and put into corresponding entry.
+        int currentIndex = 0;
+        for( massRateModelIterator_ = massRateModels_.begin( ); massRateModelIterator_ != massRateModels_.end( ); massRateModelIterator_++ )
+        {
+            stateDerivative( currentIndex, 0 ) = 0.0;
+            for( unsigned int i = 0; i < massRateModelIterator_->second.size( ); i++ )
+            {
+                stateDerivative( currentIndex, 0 ) +=
+                        static_cast< StateScalarType >( massRateModelIterator_->second.at( i )->getMassRate( ) );
+
+                currentIndex++;
+            }
+        }
+    }
+Lines 158-178
+        // Update local variables of mass rate model objects.
+        for( massRateModelIterator_ = massRateModels_.begin( ); massRateModelIterator_ != massRateModels_.end( ); massRateModelIterator_++ )
+        {
+            for( unsigned int i = 0; i < massRateModelIterator_->second.size( ); i++ )
+            {
+                massRateModelIterator_->second.at( i )->updateMembers( static_cast< double >( currentTime ) );
+            }
+        }
+    }
+
+    //! Function included for compatibility purposes with base class, local and global representation is equal for mass rate
+    //! model. Function returns (by reference)  input internalSolution.
+    void convertCurrentStateToGlobalRepresentation(
+            const Eigen::Matrix< StateScalarType, Eigen::Dynamic, 1 >& internalSolution,
+            const TimeType& time,
+            Eigen::Block< Eigen::Matrix< StateScalarType, Eigen::Dynamic, 1 > > currentCartesianLocalSoluton )
+    {
+        currentCartesianLocalSoluton = internalSolution;
+    }
+
+    //! Function included for compatibility purposes with base class, input and output representation is equal for mass rate
+Lines 182-208
+            const TimeType& time )
+    {
+        return outputSolution;
+    }
+
+    //! Function included for compatibility purposes with base class, input and output representation is equal for mass rate
+    //! model. Function returns  (by reference) input internalSolution.
+    void convertToOutputSolution( const Eigen::Matrix< StateScalarType, Eigen::Dynamic, Eigen::Dynamic >& internalSolution,
+                                  const TimeType& time,
+                                  Eigen::Block< Eigen::Matrix< StateScalarType, Eigen::Dynamic, 1 > > currentCartesianLocalSoluton )
+    {
+        currentCartesianLocalSoluton = internalSolution;
+    }
+
+    //! Function to get the total size of the state of propagated masses.
+    /*!
+     * Function to get the total size of the state of propagated masses. Equal to number of bodies for which the mass
+     * is propagated.
+     * \return Size of propagated mass state.
+     */
+    virtual int getConventionalStateSize( )
+    {
+        return bodiesToIntegrate_.size( );
+    }
+
+    //! Get list of bodies for which the mass is to be propagated.
+    /*!
+Lines 213-218
+    {
+        return bodiesToIntegrate_;
+    }
+
+    //! Function to return the current mass rate for a single body
+    /*!
+Lines 266-287
+            {
+                throw std::runtime_error( "Error, provided mass rate models for body " + it.first +
+                                          ", but this body is not included in list of bodies for which mass is to be propagated." );
+            }
+        }
+    }
+
+    //! Map of models per body that are to be used for the mass rate computation.
+    std::map< std::string, std::vector< std::shared_ptr< basic_astrodynamics::MassRateModel > > > massRateModels_;
+
+    //! Predefined iterator to save (de-)allocation time.
+    std::map< std::string, std::vector< std::shared_ptr< basic_astrodynamics::MassRateModel > > >::const_iterator massRateModelIterator_;
+
+    //! List of bodies for which the mass is to be propagated.
+    /*!
+     * List of bodies for which the mass is to be propagated. Note that this vector have
+     * more entries than the massRateModels map, as a body's mass can be 'propagated' with no rate model (i.e. constant
+     * mass).
+     */
+    std::vector< std::string > bodiesToIntegrate_;
+};
+
+
+include/tudat/simulation/propagation_setup/createStateDerivativeModel.h SHA256 0223361cb35d4e61360952f53af1b29c39c2739e8ec9a9a31b89098836201541
+Lines 334-342
+template< typename StateScalarType = double, typename TimeType = double >
+std::shared_ptr< SingleStateTypeDerivative< StateScalarType, TimeType > > createBodyMassStateDerivativeModel(
+        const std::shared_ptr< MassPropagatorSettings< StateScalarType, TimeType > > massPropagatorSettings,
+        const simulation_setup::SystemOfBodies& bodies )
+{
+    return std::make_shared< propagators::BodyMassStateDerivative< StateScalarType, TimeType > >(
+            massPropagatorSettings->getMassRateModelsMap( ), massPropagatorSettings->bodiesWithMassToPropagate_ );
+}
+
+Lines 391-422
+        }
+        case body_mass_state: {
+            // Check input consistency.
+            std::shared_ptr< MassPropagatorSettings< StateScalarType, TimeType > > massPropagatorSettings =
+                    std::dynamic_pointer_cast< MassPropagatorSettings< StateScalarType, TimeType > >( propagatorSettings );
+            if( massPropagatorSettings == nullptr )
+            {
+                throw std::runtime_error( "Error, expected mass propagation settings when making state derivative model" );
+            }
+            else
+            {
+                stateDerivativeModel = createBodyMassStateDerivativeModel< StateScalarType, TimeType >( massPropagatorSettings, bodies );
+            }
+            break;
+        }
+        case custom_state: {
+            // Check input consistency.
+            std::shared_ptr< CustomStatePropagatorSettings< StateScalarType, TimeType > > customPropagatorSettings =
+                    std::dynamic_pointer_cast< CustomStatePropagatorSettings< StateScalarType, TimeType > >( propagatorSettings );
+            if( customPropagatorSettings == nullptr )
+            {
+                throw std::runtime_error( "Error, expected custom propagation settings when making state derivative model" );
+            }
+            else
+            {
+                stateDerivativeModel = std::make_shared< CustomStateDerivative< StateScalarType, TimeType > >(
+                        customPropagatorSettings->stateDerivativeFunction_, customPropagatorSettings->stateSize_ );
+            }
+            break;
+        }
+        default:
+            throw std::runtime_error( "Error, could not process state type " + std::to_string( propagatorSettings->getStateType( ) ) +
+
+include/tudat/simulation/propagation_setup/createEnvironmentUpdater.h SHA256 f73576d10fb63a4b5c2485bc335021a0b5ad8819b0ef6c76e77b99865ed6add4
+Lines 72-81
+/*!
+ * Get list of required environment model update settings from mass rate models.
+ * \param massRateModels List of mass rate models used in simulation.
+ * \param bodies List of body objects used in the simulations.
+ * \return List of required environment model update settings.
+ */
+std::map< propagators::EnvironmentModelsToUpdate, std::vector< std::string > > createMassPropagationEnvironmentUpdaterSettings(
+        const std::map< std::string, std::vector< std::shared_ptr< basic_astrodynamics::MassRateModel > > > massRateModels,
+        const simulation_setup::SystemOfBodies& bodies );
+
+Lines 195-205
+        }
+            // Retrieve environment model settings for mass rate model
+        case body_mass_state: {
+            environmentModelsToUpdate = createMassPropagationEnvironmentUpdaterSettings(
+                    std::dynamic_pointer_cast< MassPropagatorSettings< StateScalarType, TimeType > >( propagatorSettings )
+                            ->getMassRateModelsMap( ),
+                    bodies );
+            break;
+        }
+        case custom_state: {
+            break;
+Lines 251-268
+template< typename StateScalarType, typename TimeType >
+std::shared_ptr< propagators::EnvironmentUpdater< StateScalarType, TimeType > > createEnvironmentUpdaterForDynamicalEquations(
+        const std::shared_ptr< SingleArcPropagatorSettings< StateScalarType, TimeType > > propagatorSettings,
+        const simulation_setup::SystemOfBodies& bodies )
+{
+    // Create environment update settings.
+    std::map< IntegratedStateType, std::vector< std::tuple< std::string, std::string, PropagatorType > > > integratedTypeAndBodyList =
+            getIntegratedTypeAndBodyList< StateScalarType >( propagatorSettings );
+
+    std::map< propagators::EnvironmentModelsToUpdate, std::vector< std::string > > environmentModelsToUpdate =
+            createEnvironmentUpdaterSettings< StateScalarType >( propagatorSettings, bodies );
+
+    // Create and return environment updater object.
+    return std::make_shared< EnvironmentUpdater< StateScalarType, TimeType > >(
+            bodies, environmentModelsToUpdate, integratedTypeAndBodyList );
+}
+
+}  // namespace propagators
+
+include/tudat/simulation/propagation_setup/environmentUpdater.h SHA256 b154df996f6795a5b2a46fb5b7cc474cbcdbb7e29196e4a8f97171c1f4c40acb
+Lines 157-168
+                case body_mass_state: {
+                    // Set mass for bodies provided as input.
+                    std::vector< std::tuple< std::string, std::string, PropagatorType > > bodiesWithIntegratedMass =
+                            integratedStates_.at( body_mass_state );
+
+                    for( unsigned int i = 0; i < bodiesWithIntegratedMass.size( ); i++ )
+                    {
+                        bodyList_.at( std::get< 0 >( bodiesWithIntegratedMass[ i ] ) )
+                                ->setCurrentPropagatedBodyMass( integratedStateIterator_->second( i ) );
+                    }
+                    break;
+                }
+
+include/tudat/simulation/environment_setup/body.h SHA256 888ee06da91b1e0408a9c14a64cc2f25dffd5cc3246fc80799adbfe02e3768c6
+Lines 296-301
+    TimeDependentRigidBodyProperties( const double mass,
+                                      const Eigen::Vector3d& centerOfMass = Eigen::Vector3d::Constant( TUDAT_NAN ),
+                                      const Eigen::Matrix3d& inertiaTensor = Eigen::Matrix3d::Constant( TUDAT_NAN ) ):
+        massFunction_( nullptr ), centerOfMassFunction_( nullptr ), inertiaTensorFunction_( nullptr )
+    {
+        currentMass_ = mass;
+Lines 347-351
+    virtual void setCurrentMass( const double currentMass )
+    {
+        currentMass_ = currentMass;
+        isMassComputed_ = true;
+    }
+Lines 1559-1569
+    void setCurrentPropagatedBodyMass( const double bodyMass )
+    {
+        if( massProperties_ == nullptr )
+        {
+            massProperties_ = std::make_shared< TimeDependentRigidBodyProperties >( bodyMass );
+        }
+        else
+        {
+            massProperties_->setCurrentMass( bodyMass );
+        }
+    }
+Lines 1934-1949
+    // Get chain of ephemeris frame origins of global frame origin (if it is not SSB
+    if( globalFrameOrigin != "SSB" )
+    {
+        if( bodies.count( globalFrameOrigin ) == 0 )
+        {
+            throw std::runtime_error( "Error, body non-barycentric global frame origin selected, but this body " + globalFrameOrigin +
+                                      " is not found." );
+        }
+        else
+        {
+            std::string currentOrigin = globalFrameOrigin;
+            while( currentOrigin != "SSB" )
+            {
+                std::shared_ptr< ephemerides::Ephemeris > currentEphemeris = bodies.at( currentOrigin )->getEphemeris( );
+                if( currentEphemeris == nullptr )
+                {
+Lines 1979-1986
+    // Iterate over all bodies
+    for( auto bodyIterator: bodies )
+    {
+        // Check id body contains an ephemeris
+        if( bodyIterator.second->getEphemeris( ) != nullptr )
+        {
+            // Retrieve ephemeris origin
+            ephemerisFrameOrigin = bodyIterator.second->getEphemeris( )->getReferenceFrameOrigin( );
+Lines 2178-2187
+    template< typename StateScalarType = double, typename TimeType = double >
+    void createEmptyBody( const std::string bodyName, const bool processBody = true )
+    {
+        bodyMap_[ bodyName ] = std::make_shared< Body >( );
+        bodyMap_[ bodyName ]->setBodyName( bodyName );
+        if( processBody )
+        {
+            processBodyFrameDefinitions< StateScalarType, TimeType >( );
+        }
+    }
+
+include/tudat/simulation/environment_setup/createBodies.h SHA256 f79a24774f34d468940a61e67d8f01a2c5af7b7057db40d5ed7772b0a1fcdc85
+Lines 45-58
+struct BodySettings {
+    //! Constant mass.
+    double constantMass = TUDAT_NAN;
+
+    //! Settings for the atmosphere model that the body is to contain.
+    std::shared_ptr< AtmosphereSettings > atmosphereSettings;
+
+    //! Settings for the ephemeris model that the body is to contain.
+    std::shared_ptr< EphemerisSettings > ephemerisSettings;
+
+    //! Settings for the gravity field model that the body is to contain.
+    std::shared_ptr< GravityFieldSettings > gravityFieldSettings;
+
+    //! Settings for the rotation model that the body is to contain.
+Lines 119-122
+    BodyListSettings( const std::string frameOrigin = "SSB", const std::string frameOrientation = "ECLIPJ2000" ):
+        bodySettings_( std::map< std::string, std::shared_ptr< BodySettings > >( ) ), frameOrigin_( frameOrigin ),
+        frameOrientation_( frameOrientation )
+    { }
+Lines 155-158
+    void addSettings( const std::string bodyName )
+    {
+        bodySettings_[ bodyName ] = std::make_shared< BodySettings >( );
+    }
+Lines 214-247
+template< typename StateScalarType = double, typename TimeType = double >
+SystemOfBodies createSystemOfBodies( const BodyListSettings& bodySettings )
+{
+    std::vector< std::pair< std::string, std::shared_ptr< BodySettings > > > orderedBodySettings =
+            determineBodyCreationOrder( bodySettings.getMap( ) );
+
+    // Declare map of bodies that is to be returned.
+    SystemOfBodies bodyList = SystemOfBodies( bodySettings.getFrameOrigin( ), bodySettings.getFrameOrientation( ) );
+
+    // Create empty body objects.
+    for( unsigned int i = 0; i < orderedBodySettings.size( ); i++ )
+    {
+        bodyList.createEmptyBody< StateScalarType, TimeType >( orderedBodySettings.at( i ).first, false );
+    }
+
+    // Define constant mass for each body (if required).
+    for( unsigned int i = 0; i < orderedBodySettings.size( ); i++ )
+    {
+        const double constantMass = orderedBodySettings.at( i ).second->constantMass;
+        if( constantMass == constantMass )
+        {
+            bodyList.at( orderedBodySettings.at( i ).first )->setConstantBodyMass( constantMass );
+        }
+    }
+
+    // Create ephemeris objects for each body (if required).
+    for( unsigned int i = 0; i < orderedBodySettings.size( ); i++ )
+    {
+        if( orderedBodySettings.at( i ).second->ephemerisSettings != nullptr )
+        {
+            bodyList.at( orderedBodySettings.at( i ).first )
+                    ->setEphemeris( createBodyEphemeris< StateScalarType, TimeType >( orderedBodySettings.at( i ).second->ephemerisSettings,
+                                                                                      orderedBodySettings.at( i ).first ) );
+        }
+Lines 423-429
+                                 orderedBodySettings.at( i ).second->groundStationSettings.at( j ) );
+        }
+    }
+
+    bodyList.processBodyFrameDefinitions< StateScalarType, TimeType >( );
+
+    return bodyList;
+
+include/tudat/simulation/propagation_setup/propagationProcessingSettings.h SHA256 d429e93aaae74d731d83af458915f26c75d3a56c2c745f8cff6f6cd0f63f00e3
+Lines 38-43
+    PropagatorProcessingSettings( const bool clearNumericalSolutions = false,
+                                  const bool setIntegratedResult = false,
+                                  const bool updateDependentVariableInterpolator = false ):
+        clearNumericalSolutions_( clearNumericalSolutions ), setIntegratedResult_( setIntegratedResult ),
+        createStateProcessors_( setIntegratedResult ), updateDependentVariableInterpolator_( updateDependentVariableInterpolator )
+    { }
+Lines 52-55
+    bool getSetIntegratedResult( )
+    {
+        return setIntegratedResult_;
+    }
+Lines 67-80
+    virtual void setIntegratedResult( const bool setIntegratedResult )
+    {
+        setIntegratedResult_ = setIntegratedResult;
+        createStateProcessors_ = setIntegratedResult;
+    }
+
+    bool getCreateStateProcessors( )
+    {
+        return createStateProcessors_;
+    }
+
+    void setCreateStateProcessors( const bool createStateProcessors )
+    {
+        createStateProcessors_ = createStateProcessors;
+Lines 107-117
+    SingleArcPropagatorProcessingSettings(
+            const bool clearNumericalSolutions = false,
+            const bool setIntegratedResult = false,
+            const int resultsSaveFrequencyInSteps = 1,
+            const double resultsSaveFrequencyInSeconds = TUDAT_NAN,
+            const std::shared_ptr< PropagationPrintSettings > printSettings = std::make_shared< PropagationPrintSettings >( ),
+            const bool updateDependentVariableInterpolator = false ):
+        PropagatorProcessingSettings( clearNumericalSolutions, setIntegratedResult, updateDependentVariableInterpolator ),
+        resultsSaveFrequencyInSteps_( resultsSaveFrequencyInSteps ), resultsSaveFrequencyInSeconds_( resultsSaveFrequencyInSeconds ),
+        printSettings_( printSettings ), isPartOfMultiArc_( false ), arcIndex_( -1 )
+    { }
+
+lib/python3.12/site-packages/tudatpy/dynamics/environment_setup/expose_environment_setup.cpp SHA256 2d86ebe9ea3a7e5b92cddfa0abf3f0a4cb557de7c44c53c5b8dbffc33cbc5cee
+Lines 268-280
+            .def( py::init< const std::string, const std::string >( ),
+                  py::arg( "frame_origin" ),
+                  py::arg( "frame_orientation" ),
+                  R"doc(
+
+         Class initialization method.
+
+         Class method to initialize an empty BodyListSettings object.
+
+         .. note::
+
+             When creating BodyListSettings from this method, the settings for each body will have to be added manually.
+             It is typically more convenient to use the :func:`~tudatpy.dynamics.environment_setup.get_default_body_settings` function to create a BodyListSettings object with default settings for all bodies, and then modify the settings for specific bodies as needed.
+Lines 337-350
+            .def( "add_empty_settings",
+                  py::overload_cast< const std::string >( &tss::BodyListSettings::addSettings ),
+                  py::arg( "body_name" ),
+                  R"doc(
+
+         This method adds empty settings to the :class:`BodyListSettings` instance.
+
+         Adds empty settings to the :class:`BodyListSettings` instance. This is typically used to add settings for custom bodies, for which no default settings are available.
+         See the `user guide <https://docs.tudat.space/en/latest/_src_user_guide/state_propagation/environment_setup/creation_celestial_body_settings.html>`_ for more information.
+
+         Parameters
+         ----------
+         body_name : str
+             Name of the body for which settings are added
+Lines 651-670
+    m.def( "create_system_of_bodies",
+           &tss::createSystemOfBodies< STATE_SCALAR_TYPE, TIME_TYPE >,
+           py::arg( "body_settings" ),
+           R"doc(
+
+ Function that creates a System of bodies from associated settings.
+
+ Function that creates a System of bodies from associated settings. This function creates the separate :class:`~tudatpy.dynamics.environment.Body`
+ objects and stores them in a :class:`~tudatpy.dynamics.environment.SystemOfBodies` object. This object represents the full
+ physical environment in the simulation.
+
+
+ Parameters
+ ----------
+ body_settings : BodyListSettings
+     Object defining the physical environment, with all properties of artificial and natural bodies.
+ Returns
+ -------
+ :class:`~tudatpy.dynamics.environment.SystemOfBodies`
+     Object containing the objects for bodies and environment models constituting the physical environment
+
+lib/python3.12/site-packages/tudatpy/dynamics/environment/expose_environment.cpp SHA256 f3581138bf5c8e3b776e84d6d132784b7d3dad98d3bab8c7f49ae6ea83270ce0
+Lines 2712-2723
+            .def( "create_empty_body",
+                  &tss::SystemOfBodies::createEmptyBody< STATE_SCALAR_TYPE, TIME_TYPE >,
+                  py::arg( "body_name" ),
+                  py::arg( "process_body" ) = 1,
+                  R"doc(
+
+         This function creates a new empty body.
+
+         This function creates a new empty body, and adds it to the
+         :py:class:`~SystemOfBodies`. Since the body is empty, it will
+         not have any environment models defined. These must all be
+         added manually by a user.
+
+lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/propagator/expose_propagator.cpp SHA256 998424ff48abdc89bf7737bcda1997cd8cd8292a08acb51c18870cde1d3bcea7
+Lines 431-448
+         Upon creation, this object has default settings, ``clear_numerical_solution: false`` and ``set_integrated_result: false``.
+
+      )doc" )
+            .def_property( "set_integrated_result",
+                           &tp::PropagatorProcessingSettings::getSetIntegratedResult,
+                           &tp::PropagatorProcessingSettings::setIntegratedResult,
+                           R"doc(
+
+         Boolean defining whether the propagation results are to
+         be used to update the environment. If this variable is set
+         to False, the numerical propagation results can be
+         retrieved from this object (provided the
+         :py:attr:`~clear_numerical_solution` is set to False),
+         but the (for instance) Ephemeris of the propagated body
+         is not updated with the propagation results. If this
+         variable is set to True, the properties of the propagated
+         :class:`~tudatpy.dynamics.environment.Body`
+         object will be updated as per the numerical results
+Lines 1161-1170
+    m.def( "mass",
+           &tp::massPropagatorSettings< STATE_SCALAR_TYPE, TIME_TYPE >,
+           py::arg( "bodies_with_mass_to_propagate" ),
+           py::arg( "mass_rate_models" ),
+           py::arg( "initial_body_masses" ),
+           py::arg( "initial_time" ),
+           py::arg( "integrator_settings" ),
+           py::arg( "termination_settings" ),
+           py::arg( "output_variables" ) = std::vector< std::shared_ptr< tp::SingleDependentVariableSaveSettings > >( ),
+           py::arg( "processing_settings" ) = nullptr,
+Lines 1218-1227
+    m.def( "custom_state",
+           &tp::customStatePropagatorSettings< STATE_SCALAR_TYPE, TIME_TYPE >,
+           py::arg( "state_derivative_function" ),
+           py::arg( "initial_state" ),
+           py::arg( "initial_time" ),
+           py::arg( "integrator_settings" ),
+           py::arg( "termination_settings" ),
+           py::arg( "output_variables" ) = std::vector< std::shared_ptr< tp::SingleDependentVariableSaveSettings > >( ),
+           py::arg( "processing_settings" ) = nullptr,
+           R"doc(
+
+include/tudatpy/scalarTypes.h SHA256 6d7ab09180d4108ad554e579548c0f2d0f4816570b5d453a828a22c3516ec9ec
+Lines 16-20
+using tudat::Time;
+
+#define STATE_SCALAR_TYPE double  // long double
+#define TIME_TYPE Time
+#define INTERPOLATOR_TIME_TYPE Time
+
+include/tudat/math/integrators/rungeKuttaVariableStepSizeIntegrator.h SHA256 687a8f780615a5e141578f6d86ef2016f2cf4e8fb8e4d63b3fccc5def35e415e
+Lines 535-541
+    if( computeNextStepSizeAndValidateResult( lowerOrderEstimate, higherOrderEstimate, stepSize ) )
+    {
+        // Accept the current step.
+        this->lastIndependentVariable_ = this->currentIndependentVariable_;
+        this->lastState_ = this->currentState_;
+        this->currentIndependentVariable_ += stepSize;
+
+
+include/tudat/astro/propagators/integrateEquations.h SHA256 61f13679524b5f2a8e6353a434496bb86ef54548711f3a00e010194941465391
+Lines 299-307
+            std::shared_ptr< FixedTimePropagationTerminationCondition > timeTerminationCondition =
+                    std::dynamic_pointer_cast< FixedTimePropagationTerminationCondition >( terminationCondition );
+
+            // Determine final time step and propagate
+            TimeStepType finalTimeStep = timeTerminationCondition->getStopTime( ) - secondToLastTime;
+
+            integrator->rollbackToPreviousState( );
+            endState = integrator->performIntegrationStep( finalTimeStep );
+            endTime = integrator->getCurrentIndependentVariable( );
+Lines 417-428
+        if( timeStep > 0 )
+        {
+            solutionHistory.erase( std::prev( solutionHistory.end( ) ) );
+            solutionHistory[ endTime ] = endState;
+        }
+        else
+        {
+            solutionHistory.erase( solutionHistory.begin( ) );
+            solutionHistory[ endTime ] = endState;
+        }
+
+        // Recompute final dependent variables, if required
+
+include/tudat/basics/timeType.h SHA256 215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6
+Lines 379-405
+    {
+        fullPeriods_ += timeToAdd.fullPeriods_;
+        secondsIntoFullPeriod_ += timeToAdd.secondsIntoFullPeriod_;
+        normalizeMembers( );
+    }
+
+    //! Add and assign operator for adding a double
+    /*!
+     *  Add and assign operator for adding a double
+     *  \param timeToAdd Time that is to be added (in double representation)
+     */
+    void operator+=( const double timeToAdd )
+    {
+        Time timeTimeToAdd = Time( timeToAdd );
+        *this += timeTimeToAdd;
+    }
+
+    //! Add and assign operator for adding a double
+    /*!
+     *  Add and assign operator for adding a double
+     *  \param timeToAdd Time that is to be added (in long double representation)
+     */
+    void operator+=( const long double timeToAdd )
+    {
+        Time timeTimeToAdd = Time( timeToAdd );
+        *this += timeTimeToAdd;
+    }
+
+Pinned kernel 4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12
+0000000000441238 t void tudat::propagators::checkPropagatedStatesFeasibility<double, tudat::Time>(std::__1::shared_ptr<tudat::propagators::SingleArcPropagatorSettings<double, tudat::Time>>, tudat::simulation_setup::SystemOfBodies const&, bool)
+000000000047f278 t tudat::propagators::BodyMassStateDerivative<double, tudat::Time>::calculateSystemStateDerivative(tudat::Time, Eigen::Matrix<double, -1, 1, 0, -1, 1> const&, Eigen::Block<Eigen::Matrix<double, -1, -1, 0, -1, -1>, -1, -1, false>)
+00000000005f1070 t tudat::propagators::MassPropagatorSettings<double, tudat::Time>::verifyInput()
+00000000005ba774 t std::__1::shared_ptr<tudat::propagators::MassPropagatorSettings<double, tudat::Time>> tudat::propagators::massPropagatorSettings<double, tudat::Time>(std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>, std::__1::map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>, std::__1::allocator<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>>>, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::vector<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>, std::__1::allocator<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>>>>>> const&, Eigen::Matrix<double, -1, 1, 0, -1, 1> const&, tudat::Time const&, std::__1::shared_ptr<tudat::numerical_integrators::IntegratorSettings<tudat::Time>>, std::__1::shared_ptr<tudat::propagators::PropagationTerminationSettings>, std::__1::vector<std::__1::shared_ptr<tudat::propagators::SingleDependentVariableSaveSettings>, std::__1::allocator<std::__1::shared_ptr<tudat::propagators::SingleDependentVariableSaveSettings>>>, std::__1::shared_ptr<tudat::propagators::SingleArcPropagatorProcessingSettings>)
+
+Prospective v2 refinement after parent coordination:
+All 27 controls construct the same supported mass settings; only the nine zero-ODE controls dispatch a simulator. Eighteen Time-only controls leave the settings unused.
+Available native readbacks: settings type, initial_states, processing.set_integrated_result, processing.clear_numerical_solution, both save-frequency properties.
+Unavailable getters: body names, mass-rate map, create_state_processors. Retain the former two as literal source-pinned factory arguments; infer the last only from pinned defaults plus observed set_integrated_result=False.
+
+Additional exact binding excerpts:
+lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/propagator/expose_propagator.cpp lines 670-686
+            R"doc(
+
+         Base class to define settings for propagators.
+
+         Base class to define settings for propagators. Derived classes are split into settings for single-, multi-arc and hybrid-arc dynamics.
+         Single-arc settings are in turn split into specific derived classes per dynamics type
+
+
+      )doc" )
+            .def_property( "initial_states",
+                           &tp::PropagatorSettings< STATE_SCALAR_TYPE >::getInitialStates,
+                           &tp::PropagatorSettings< STATE_SCALAR_TYPE >::resetInitialStates,
+                           R"doc(
+
+            Vector of initial state values for the numerical propagation. For the multi-arc, this contains the
+            concatenated single-arc initial states. For the hybrid-arc, this contains first the list of single-arc component initial states,
+            followed by the multi-arc component initial states.
+lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/propagator/expose_propagator.cpp lines 786-805
+            .def_property( "integrator_settings",
+                           &tp::SingleArcPropagatorSettings< STATE_SCALAR_TYPE, TIME_TYPE >::getIntegratorSettings,
+                           &tp::SingleArcPropagatorSettings< STATE_SCALAR_TYPE, TIME_TYPE >::setIntegratorSettings,
+                           R"doc(
+
+            Settings for creating the numerical integrator object that is used to solve the equations of motion
+
+            :type: IntegratorSettings
+                           )doc" )
+            .def_property_readonly( "processing_settings",
+                                    &tp::SingleArcPropagatorSettings< STATE_SCALAR_TYPE, TIME_TYPE >::getOutputSettings,
+                                    R"doc(
+            **read-only**
+
+            Settings that determine how the propagation results are processed (e.g. if the results are used to update the body ephemeris, if
+            data from each epoch is saved, etc.), and which data is printed to the console
+            See `our user guide <https://docs.tudat.space/en/latest/user-guide/state-propagation/propagation-setup/printing-processing-results.html#automatic-processing>`_ for more details.
+
+            :type: SingleArcPropagatorProcessingSettings
+
+lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/propagator/expose_propagator.cpp lines 884-892
+    py::class_< tp::MassPropagatorSettings< STATE_SCALAR_TYPE, TIME_TYPE >,
+                std::shared_ptr< tp::MassPropagatorSettings< STATE_SCALAR_TYPE, TIME_TYPE > >,
+                tp::SingleArcPropagatorSettings< STATE_SCALAR_TYPE, TIME_TYPE > >(
+            m, "MassPropagatorSettings", R"doc(No propagator documentation found.)doc" );
+
+    py::class_< tp::CustomStatePropagatorSettings< STATE_SCALAR_TYPE, TIME_TYPE >,
+                std::shared_ptr< tp::CustomStatePropagatorSettings< STATE_SCALAR_TYPE, TIME_TYPE > >,
+                tp::SingleArcPropagatorSettings< STATE_SCALAR_TYPE, TIME_TYPE > >(
+            m, "CustomStatePropagatorSettings", R"doc(No propagator documentation found.)doc" );
+
+Independent empty-map binary review now resolved: /private/tmp/e43-auxiliary-empty-map-binary.txt SHA256 bead8022cf4e8e92c7428b474d4e2aa011d4c7f068c004328231fc68d84285ac
+output map initialized empty at0xbeba24..0xbeba34; empty input begin=end test0xbeba48..0xbeba54 branches directly to cleanup and ret0xbebf14; no model/body calls on this branch
+Source-supported conditional proposal is complete; native qualification is still unexecuted by the reviewer.

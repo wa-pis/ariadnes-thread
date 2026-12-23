@@ -1,0 +1,489 @@
+{
+  "bridge": {
+    "qualification": null,
+    "status": "unqualified-saved-predecessor"
+  },
+  "capture": {
+    "errors": [],
+    "status": "complete"
+  },
+  "clock": {
+    "binding_source_sha256": "a70324509ecaec7359de2db3b9c888859a5230ee6aa0fb7c2b54495abb5287a3",
+    "build": "py312h2196d89_3",
+    "floor_header_sha256": "453747db3b4a758ee74917ffbea2edf4e20261636a32256409da35e72f9851f3",
+    "kernel_sha256": "4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12",
+    "long_double_mantissa_bits": 53,
+    "long_double_max_exponent": 1024,
+    "maximum_absolute_epoch_s": 4398046511104,
+    "modulo_header_sha256": "68b0d86c0a5d0c2eeadba6ed90b88db7098e7d5cc0eda0a7013b0cd2bc8f685d",
+    "package_sha256": "fd5a9c1a98723cbf7af202352990e189c296b46d4b0adabe29344e7565925e01",
+    "period_s": 3600,
+    "rollover_radius_s": "1/68719476736",
+    "same_period_radius_s": "1/562949953421312",
+    "subdir": "osx-arm64",
+    "time_header_sha256": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+    "tudatpy": "1.0.0"
+  },
+  "epoch_witness": {
+    "ordinal": 0,
+    "original_error": null,
+    "path": "epoch-check-00000000.json",
+    "sha256": "74eb9af0ab73d8248a455aaefd65b53ad86bdb9caa930aeb1641dd44eeefa544",
+    "verdict": "passed"
+  },
+  "identity": {
+    "control_id": "same-hour-forward",
+    "frozen_inputs_sha256": "241559e98b85b10c1c558faa905586bc052399e9e943505d954b7b58a23cf3e7",
+    "kind": "manufactured-clock-only",
+    "stage": "E43.2"
+  },
+  "ordinal": 0,
+  "replay": {
+    "clone_after": {
+      "full_periods": 272000,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.1308000000000p+10",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    },
+    "clone_before": {
+      "full_periods": 272000,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.f400000000000p+9",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    },
+    "kind": "fresh-clone-bound-inplace",
+    "return_is_clone": {
+      "status": "value",
+      "type": "builtins.bool",
+      "value": false
+    },
+    "returned": {
+      "status": "value",
+      "type": "builtins.NoneType",
+      "value": null
+    },
+    "returned_native": null,
+    "saved_predecessor_after": {
+      "full_periods": 272000,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.f400000000000p+9",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    },
+    "saved_terminal_after": {
+      "full_periods": 272000,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.1308000000000p+10",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    },
+    "scalar_step": {
+      "hex": "0x1.9080000000000p+6",
+      "status": "finite",
+      "type": "builtins.float"
+    },
+    "scheduled": {
+      "full_periods": 272000,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.1308000000000p+10",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    },
+    "step_time": {
+      "full_periods": 0,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.9080000000000p+6",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    },
+    "subtraction": {
+      "full_periods": 0,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.9080000000000p+6",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    },
+    "subtraction_kind": "component-constructed-internal-model"
+  },
+  "saved": {
+    "adjacent": true,
+    "count": 2,
+    "direction": 1,
+    "order": "integration-native",
+    "ordered_local_rows": [
+      {
+        "epoch_tdb_s_hex": "0x1.d2eb5f4000000p+29",
+        "local_si_hex": [
+          "0x1.0000000000000p+0",
+          "-0x1.0000000000000p+1",
+          "0x1.8000000000000p+1",
+          "-0x1.0000000000000p+2",
+          "0x1.4000000000000p+2",
+          "-0x1.8000000000000p+2",
+          "0x1.f400000000000p+10"
+        ]
+      },
+      {
+        "epoch_tdb_s_hex": "0x1.d2eb626100000p+29",
+        "local_si_hex": [
+          "0x1.0000000000000p+0",
+          "-0x1.0000000000000p+1",
+          "0x1.8000000000000p+1",
+          "-0x1.0000000000000p+2",
+          "0x1.4000000000000p+2",
+          "-0x1.8000000000000p+2",
+          "0x1.f400000000000p+10"
+        ]
+      }
+    ],
+    "ordered_local_rows_sha256": "6bcaa9e15d63da0564faf078b309533ffabf0eb5c491f019e1aa15c62c956ac4",
+    "ordered_ssb_rows_sha256": "164d39654470a34f157051b1e1b012f44c6ac38b25c5bd7624f724289de80431",
+    "ordinals": [
+      0,
+      1
+    ],
+    "predecessor": {
+      "local_si_hex": [
+        "0x1.0000000000000p+0",
+        "-0x1.0000000000000p+1",
+        "0x1.8000000000000p+1",
+        "-0x1.0000000000000p+2",
+        "0x1.4000000000000p+2",
+        "-0x1.8000000000000p+2",
+        "0x1.f400000000000p+10"
+      ],
+      "native": {
+        "full_periods": 272000,
+        "roundtrip": {
+          "equal": {
+            "status": "value",
+            "type": "builtins.bool",
+            "value": true
+          },
+          "zero_native_equal": {
+            "status": "value",
+            "type": "builtins.bool",
+            "value": true
+          },
+          "zero_projected": {
+            "hex": "0x0.0p+0",
+            "status": "finite",
+            "type": "builtins.float"
+          }
+        },
+        "seconds_into_period_hex": "0x1.f400000000000p+9",
+        "status": "exact",
+        "type": "tudatpy.kernel.astro.time_representation.Time"
+      },
+      "ordinal": 0,
+      "projected": {
+        "hex": "0x1.d2eb5f4000000p+29",
+        "status": "finite",
+        "type": "builtins.float"
+      },
+      "ssb_si_hex": [
+        "0x1.0000000000000p+0",
+        "-0x1.0000000000000p+1",
+        "0x1.8000000000000p+1",
+        "-0x1.0000000000000p+2",
+        "0x1.4000000000000p+2",
+        "-0x1.8000000000000p+2",
+        "0x1.f400000000000p+10"
+      ]
+    },
+    "terminal": {
+      "local_si_hex": [
+        "0x1.0000000000000p+0",
+        "-0x1.0000000000000p+1",
+        "0x1.8000000000000p+1",
+        "-0x1.0000000000000p+2",
+        "0x1.4000000000000p+2",
+        "-0x1.8000000000000p+2",
+        "0x1.f400000000000p+10"
+      ],
+      "native": {
+        "full_periods": 272000,
+        "roundtrip": {
+          "equal": {
+            "status": "value",
+            "type": "builtins.bool",
+            "value": true
+          },
+          "zero_native_equal": {
+            "status": "value",
+            "type": "builtins.bool",
+            "value": true
+          },
+          "zero_projected": {
+            "hex": "0x0.0p+0",
+            "status": "finite",
+            "type": "builtins.float"
+          }
+        },
+        "seconds_into_period_hex": "0x1.1308000000000p+10",
+        "status": "exact",
+        "type": "tudatpy.kernel.astro.time_representation.Time"
+      },
+      "ordinal": 1,
+      "projected": {
+        "hex": "0x1.d2eb626100000p+29",
+        "status": "finite",
+        "type": "builtins.float"
+      },
+      "ssb_si_hex": [
+        "0x1.0000000000000p+0",
+        "-0x1.0000000000000p+1",
+        "0x1.8000000000000p+1",
+        "-0x1.0000000000000p+2",
+        "0x1.4000000000000p+2",
+        "-0x1.8000000000000p+2",
+        "0x1.f400000000000p+10"
+      ]
+    },
+    "terminal_is_epoch_actual": {
+      "status": "value",
+      "type": "builtins.bool",
+      "value": true
+    }
+  },
+  "schema": "ariadna-native-terminal-capsule-v1",
+  "scope": {
+    "arc": "clock-control",
+    "arc_ordinal": 0,
+    "boundary": "end",
+    "incoming": [
+      "0x1.0000000000000p+0",
+      "-0x1.0000000000000p+1",
+      "0x1.8000000000000p+1",
+      "-0x1.0000000000000p+2",
+      "0x1.4000000000000p+2",
+      "-0x1.8000000000000p+2",
+      "0x1.f400000000000p+10"
+    ],
+    "metadata": {
+      "end_epoch_tdb_s_hex": "0x1.d2eb626100000p+29",
+      "index": 0,
+      "profile": "manufactured-rkdp87-clock-control",
+      "start_epoch_tdb_s_hex": "0x1.d2eb5f4000000p+29"
+    },
+    "origin": null
+  },
+  "settings": {
+    "after": {
+      "constructor": {
+        "assess_termination_on_minor_steps": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": false
+        },
+        "builder_sha256": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a",
+        "builder_source": "src/space_nav/trajectory.py",
+        "integrator_matches_argument": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "native_readback": "unavailable",
+        "origin": "source-pinned-builder-argument",
+        "settings": {
+          "absolute_tolerances_si": [
+            1e-06,
+            1e-06,
+            1e-06,
+            1e-09,
+            1e-09,
+            1e-09,
+            1e-12
+          ],
+          "accept_infinity_step": false,
+          "accept_nan_step": false,
+          "assess_termination_on_minor_steps": false,
+          "coefficient_set": "rkdp_87",
+          "initial_step_s": 18.75,
+          "maximum_step_s": 5400.0,
+          "minimum_step_handling": "throw_exception_below_minimum",
+          "minimum_step_s": 1e-05,
+          "relative_tolerance": 1e-14
+        }
+      },
+      "coupled_type": "tudatpy.kernel.dynamics.propagation_setup.propagator.CustomStatePropagatorSettings",
+      "integrator_type": "tudatpy.kernel.dynamics.propagation_setup.integrator.IntegratorSettings",
+      "processing_type": "tudatpy.kernel.dynamics.propagation_setup.propagator.SingleArcPropagatorProcessingSettings",
+      "results_save_frequency_in_seconds": {
+        "status": "nonfinite",
+        "type": "builtins.float",
+        "value": "nan"
+      },
+      "results_save_frequency_in_steps": {
+        "status": "value",
+        "type": "builtins.int",
+        "value": 1
+      }
+    },
+    "before": {
+      "constructor": {
+        "assess_termination_on_minor_steps": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": false
+        },
+        "builder_sha256": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a",
+        "builder_source": "src/space_nav/trajectory.py",
+        "integrator_matches_argument": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "native_readback": "unavailable",
+        "origin": "source-pinned-builder-argument",
+        "settings": {
+          "absolute_tolerances_si": [
+            1e-06,
+            1e-06,
+            1e-06,
+            1e-09,
+            1e-09,
+            1e-09,
+            1e-12
+          ],
+          "accept_infinity_step": false,
+          "accept_nan_step": false,
+          "assess_termination_on_minor_steps": false,
+          "coefficient_set": "rkdp_87",
+          "initial_step_s": 18.75,
+          "maximum_step_s": 5400.0,
+          "minimum_step_handling": "throw_exception_below_minimum",
+          "minimum_step_s": 1e-05,
+          "relative_tolerance": 1e-14
+        }
+      },
+      "coupled_type": "tudatpy.kernel.dynamics.propagation_setup.propagator.CustomStatePropagatorSettings",
+      "integrator_type": "tudatpy.kernel.dynamics.propagation_setup.integrator.IntegratorSettings",
+      "processing_type": "tudatpy.kernel.dynamics.propagation_setup.propagator.SingleArcPropagatorProcessingSettings",
+      "results_save_frequency_in_seconds": {
+        "status": "nonfinite",
+        "type": "builtins.float",
+        "value": "nan"
+      },
+      "results_save_frequency_in_steps": {
+        "status": "value",
+        "type": "builtins.int",
+        "value": 1
+      }
+    }
+  }
+}

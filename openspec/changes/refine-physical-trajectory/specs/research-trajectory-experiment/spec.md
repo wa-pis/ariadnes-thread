@@ -16,7 +16,7 @@ adopt an endpoint repair or authorize a resumed fit.
 #### Scenario: Establish the saved predecessor's identity honestly
 
 - **WHEN** E43 claims a native tail is available
-- **THEN** actual settings SHALL require integer save frequency 1, seconds-based saving disabled and minor-step termination false; each key SHALL pass lossless reconstruction/native-zero proofs with exact source/profile/arc/history binding
+- **THEN** actual saving getters SHALL establish integer save frequency 1 and seconds-based saving disabled; the unchanged false minor-step setting SHALL have a separately labeled source-pinned builder-argument receipt with native readback unavailable, never a fabricated getter; each key SHALL pass lossless reconstruction/native-zero proofs with exact source/profile/arc/history binding
 - **AND** a qualified map/getter/assignment/copy/rollback bridge SHALL be required for an internal-operand claim; missing, lossy, changed or ambiguous evidence SHALL remain unavailable, never be recovered from an absolute float label.
 
 #### Scenario: Separate internal arithmetic from a binding probe
@@ -30,6 +30,12 @@ adopt an endpoint repair or authorize a resumed fit.
 - **WHEN** E43.2 claims readiness
 - **THEN** retained static admission, artificial exact/boundary/error/copy/custody tests, actual cold entry, controlled pinned Time and manufactured zero-derivative RKDP87 terminal controls with known rollback operands, frozen full portable/live suites, Ruff and strict OpenSpec SHALL pass and be committed/pushed
 - **AND** exact old/new source identities and fresh E43 qualification authority SHALL remain distinct from consumed E42; no retained case39 dispatch, compiler/dependency change or installed-library mutation SHALL occur during qualification.
+
+#### Scenario: Preserve a failed qualification and qualify the supported zero ODE
+
+- **WHEN** the installed custom-state Time feasibility cast refuses the manufactured control before integration
+- **THEN** its original error, completed Time controls and partial evidence SHALL remain immutable; E43.3 SHALL remain unavailable until fresh qualification passes
+- **AND** the prospectively frozen v2 backend SHALL preserve every original control/state/profile/Time/gate word while realizing the same seven-coordinate zero ODE through the supported mass-state factory with exactly empty rates and explicitly nonphysical auxiliary coordinates; normal feasibility/finite checks SHALL remain active, installed libraries SHALL NOT change, and actual settings/initial-state/processing readbacks SHALL remain distinct from source-bound names/rate arguments and unavailable getters.
 
 #### Scenario: Measure the missing predecessor once with fresh carry
 

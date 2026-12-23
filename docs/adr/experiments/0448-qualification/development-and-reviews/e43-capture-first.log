@@ -1,0 +1,166 @@
+.....F....F....                                                          [100%]
+=================================== FAILURES ===================================
+__ test_original_end_refusal_remains_authoritative_when_terminal_writer_fails __
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-555/test_original_end_refusal_rema0')
+
+    def test_original_end_refusal_remains_authoritative_when_terminal_writer_fails(tmp_path: Path) -> None:
+        keys = [Time(1_000_000_000.0), Time.exact(Fraction(1_000_000_001) + Fraction(1, 2**41))]
+    
+        def writer(path: Path, data: bytes) -> None:
+            if path.name.startswith("terminal-"):
+                raise OSError("artificial terminal publication failure")
+            path.write_bytes(data)
+    
+        with scoped(tmp_path, writer=writer) as session:
+            stage(keys)
+            with pytest.raises(ValueError, match="native epoch mismatch"):
+>               propagation._exact_native_epoch_receipt(keys[-1], 1_000_000_001.0)
+
+tests/test_native_terminal_capture.py:229: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = <test_native_terminal_capture.Time object at 0x102705730>
+scheduled = 1000000001.0
+
+    def _exact_native_epoch_receipt(actual: Any, scheduled: float) -> dict[str, str]:
+        """Bind a native Time to a lossless binary64 constructor word or refuse."""
+        with observe_check("exact-receipt", scheduled, actual) as witness:
+            if witness is not None:
+                witness.attempt("constructor")
+            expected = type(actual)(scheduled)
+            if witness is not None:
+                witness.operand("expected", expected)
+                witness.attempt("equality")
+            equal = actual == expected
+            if witness is not None:
+                witness.result("equal", equal)
+                witness.attempt("subtraction")
+            difference = actual - expected
+            if witness is not None:
+                witness.operand("difference", difference)
+                witness.attempt("offset")
+            offset = difference.to_float()
+            if witness is not None:
+                witness.result("offset", offset)
+                witness.attempt("projection")
+            projected = actual.to_float()
+            if witness is not None:
+                witness.result("projected", projected)
+                witness.attempt("predicates")
+            if (predicate(witness, "equal_is_not_true", equal is not True)
+                    or predicate(witness, "offset_is_not_zero", offset != 0.0)
+                    or predicate(witness, "projected_not_float", type(projected) is not float)
+                    or predicate(witness, "projected_word_differs", projected.hex() != scheduled.hex())):
+                if witness is not None:
+                    witness.complete(refused=True)
+>               raise ValueError("actual native boundary differs from the scheduled constructor")
+E               ValueError: actual native boundary differs from the scheduled constructor
+
+src/space_nav/research_propagation.py:205: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-555/test_original_end_refusal_rema0')
+
+    def test_original_end_refusal_remains_authoritative_when_terminal_writer_fails(tmp_path: Path) -> None:
+        keys = [Time(1_000_000_000.0), Time.exact(Fraction(1_000_000_001) + Fraction(1, 2**41))]
+    
+        def writer(path: Path, data: bytes) -> None:
+            if path.name.startswith("terminal-"):
+                raise OSError("artificial terminal publication failure")
+            path.write_bytes(data)
+    
+        with scoped(tmp_path, writer=writer) as session:
+            stage(keys)
+>           with pytest.raises(ValueError, match="native epoch mismatch"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: Regex pattern did not match.
+E            Regex: 'native epoch mismatch'
+E            Input: 'actual native boundary differs from the scheduled constructor'
+
+tests/test_native_terminal_capture.py:228: AssertionError
+_______ test_after_settings_fault_is_deferred_and_original_refusal_wins ________
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-555/test_after_settings_fault_is_d0')
+
+    def test_after_settings_fault_is_deferred_and_original_refusal_wins(tmp_path: Path) -> None:
+        keys = [Time(1_000_000_000.0), Time(1_000_000_002.0)]
+        with scoped(tmp_path) as session:
+            integrator, actual = object(), coupled()
+            stage_terminal_constructor_argument(settings(), integrator)
+            stage_terminal_settings(actual, integrator)
+            stage_terminal_history(keys, dict.fromkeys(keys, [0.0] * 6 + [2000.0]))
+            actual.processing_settings.results_save_frequency_in_steps = 2
+            stage_terminal_settings(actual, integrator, phase="after")
+            assert session.evidence()["first_failure"] is None
+            with pytest.raises(ValueError, match="native epoch mismatch"):
+>               propagation._exact_native_epoch_receipt(keys[-1], 1_000_000_001.0)
+
+tests/test_native_terminal_capture.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = <test_native_terminal_capture.Time object at 0x102a1acf0>
+scheduled = 1000000001.0
+
+    def _exact_native_epoch_receipt(actual: Any, scheduled: float) -> dict[str, str]:
+        """Bind a native Time to a lossless binary64 constructor word or refuse."""
+        with observe_check("exact-receipt", scheduled, actual) as witness:
+            if witness is not None:
+                witness.attempt("constructor")
+            expected = type(actual)(scheduled)
+            if witness is not None:
+                witness.operand("expected", expected)
+                witness.attempt("equality")
+            equal = actual == expected
+            if witness is not None:
+                witness.result("equal", equal)
+                witness.attempt("subtraction")
+            difference = actual - expected
+            if witness is not None:
+                witness.operand("difference", difference)
+                witness.attempt("offset")
+            offset = difference.to_float()
+            if witness is not None:
+                witness.result("offset", offset)
+                witness.attempt("projection")
+            projected = actual.to_float()
+            if witness is not None:
+                witness.result("projected", projected)
+                witness.attempt("predicates")
+            if (predicate(witness, "equal_is_not_true", equal is not True)
+                    or predicate(witness, "offset_is_not_zero", offset != 0.0)
+                    or predicate(witness, "projected_not_float", type(projected) is not float)
+                    or predicate(witness, "projected_word_differs", projected.hex() != scheduled.hex())):
+                if witness is not None:
+                    witness.complete(refused=True)
+>               raise ValueError("actual native boundary differs from the scheduled constructor")
+E               ValueError: actual native boundary differs from the scheduled constructor
+
+src/space_nav/research_propagation.py:205: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-555/test_after_settings_fault_is_d0')
+
+    def test_after_settings_fault_is_deferred_and_original_refusal_wins(tmp_path: Path) -> None:
+        keys = [Time(1_000_000_000.0), Time(1_000_000_002.0)]
+        with scoped(tmp_path) as session:
+            integrator, actual = object(), coupled()
+            stage_terminal_constructor_argument(settings(), integrator)
+            stage_terminal_settings(actual, integrator)
+            stage_terminal_history(keys, dict.fromkeys(keys, [0.0] * 6 + [2000.0]))
+            actual.processing_settings.results_save_frequency_in_steps = 2
+            stage_terminal_settings(actual, integrator, phase="after")
+            assert session.evidence()["first_failure"] is None
+>           with pytest.raises(ValueError, match="native epoch mismatch"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: Regex pattern did not match.
+E            Regex: 'native epoch mismatch'
+E            Input: 'actual native boundary differs from the scheduled constructor'
+
+tests/test_native_terminal_capture.py:263: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_native_terminal_capture.py::test_original_end_refusal_remains_authoritative_when_terminal_writer_fails
+FAILED tests/test_native_terminal_capture.py::test_after_settings_fault_is_deferred_and_original_refusal_wins
+2 failed, 13 passed in 0.17s

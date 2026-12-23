@@ -1,0 +1,30 @@
+E43 v2 live adapter independent read-only review
+
+Reviewed canonical checkout: /Users/agrudin/dev/my/ariadna
+Reviewed file: tests/test_native_terminal_live.py
+Reviewed source SHA256: f47fb12422cfbed70ef58473514bad730f26becae1e78a6379f747bb7bd72f7d
+Frozen v2 inputs SHA256: 561e9e151c1a1d49e5f56b6248545abc42f2ea1f1adc97b9eaf1cb11b85f792e
+Source proof: /private/tmp/e43-auxiliary-zero-ode-source-review.json
+Source proof SHA256: b2750e8869bf0c423c005932fb4fb11eabb2d6ba4880b57a8fb360f21b888002
+Companion proof: /private/tmp/e43-auxiliary-zero-ode-source-review.txt
+Companion proof SHA256: 895602f0a3da95e85e8c4c0dffe16992460ebd0124f4072a3a227c496fccb834
+Independent empty-map binary proof SHA256: bead8022cf4e8e92c7428b474d4e2aa011d4c7f068c004328231fc68d84285ac
+
+Result: no remaining material adapter blocker found in this source-only review. This is prospective API/source consistency review, not native qualification or a claim that the 27 controls passed.
+
+1. Frozen controls and factory binding
+controls() authenticates v2 bytes, authenticates the prior manifest, and requires identical 27 control records, constant seven words, RKDP87 coefficient set and minor-step flag. Factory inputs are names7, an empty rate-model map, exact frozen NumPy binary64 state7, native predecessor Time, the original profile-built integrator, and exact time termination. Source pins are authenticated before the first qualified control. The auxiliary coordinates have no mission mass meaning. Empty rate-model maps follow the source/binary zero-derivative path without adding model factories, ephemerides or initial body mass assignments.
+
+2. Readbacks and source-bound arguments
+MassPropagatorSettings class and initial_states native getter are supported by the installed binding. The initial getter words are compared to all seven frozen words. Actual processing_settings.set_integrated_result and clear_numerical_solution getters are supported and required to return literal False. No native names/rates getter is fabricated: the receipt explicitly labels them source-bound factory arguments and native readback unavailable. No fabricated createStateProcessors getter is used; its false default follows the pinned constructor and set_integrated_result=False source path. Original integrator constructor-argument capture remains source-bound rather than falsely described as native minor-step flag readback. The adapter does not require the Python __getstate__ return to have a particular tuple container type.
+
+3. Actual simulation and first-step rollback
+Only the nine zero-ODE controls dispatch create_dynamics_simulator; the eighteen Time controls construct the same unused settings. Seven empty bodies use the supported BodyListSettings/add_empty_settings/create_system_of_bodies path in SSB/J2000. Each zero-ODE uses its frozen first_step_s_hex override on otherwise unchanged T2 coast settings. Per-call attempts, returns, original exception and resource timing are written outside the checkout. The native integration-completed getter must succeed before history is used. Known rollback is justified only for engine controls by the independent exact direction/overshoot plus actual two-row constant history checks; the Time-only controls provide known constructed predecessors and native arithmetic examples, not evidence of an integrator rollback.
+
+4. Original decision and proof order
+The previously reported pre-gate len(keys)==2 assertion with native __getstate__ formatting is resolved in reviewed SHA f47fb1. Current order stages actual key/history references, requires a genuinely available actual endpoint key, calls the unchanged original exact end receipt, and lets the session seal its epoch witness and terminal capsule. Only after leaving the session does it assert two-row topology, snapshot the known predecessor and serialize all constant history words. Native replay and extra exact proofs remain deferred by terminal capture until the original end witness is sealed. Time-only component extraction belongs to its independent manufactured endpoint generator, not a purported observation of a hidden integrator member; the generator does not use auditor output or the diagnostic replay helper.
+
+5. Custody and scope limits
+Each emitted capsule is read from its published bytes, checked against its receipt digest, and audited together with the original sealed epoch witness, expected identity and actual full row history. A caught original epoch ValueError must match the unchanged message and remain first_failure. Final qualification is checked against the complete frozen v2 input artifact and authenticated installed pins; direct_internal_observation remains false. The saved predecessor bridge remains a conditional lossless-saved-domain qualification, not an observation of the engine's hidden currentTime member. The original custom_state feasibility failure remains retained under the prior immutable first-attempt receipt; this v2 method does not relabel or erase it.
+
+Review actions: source reads and SHA256 checks only. No native imports, SPICE, scientific calculation, integration, tests, repository edits or dependency/compiler changes were performed for this review. Only this requested /private/tmp review artifact was written.

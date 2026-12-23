@@ -1,0 +1,13 @@
+PASS — independent read-only numerical review of prospective ADR0448/E43 design.
+
+All 13 installed source/binary pins, 10 retained-input pins, eight current-source pins and three copied-review pins matched their bytes. The fixed Time/long-double instantiation and scalar terminal-step chain are supported by installed headers, binding source and selected pinned-kernel instructions. This supports a testable hypothesis; it does not identify E42's missing upstream runtime operands or adopt a repair.
+
+The plan correctly separates internal C++ subtraction from Python-bound subtraction's additional return-copy normalization. The independent model must follow compiled fused multiply-add as one rounding rather than assume two separate roundings. It separately records a fresh clone's __iadd__ mutation, returned type and identity, and qualifies scalar equivalence rather than assuming it. Retained history keys are never mutated.
+
+The missing observation is a saved predecessor, not automatically a directly observed internal rollback operand. The plan requires save/order/count and map/getter/by-value/copy qualification before stronger internal attribution. Modeled intermediates remain labeled as modeled, and missing parity or disagreement remains unresolved.
+
+The installed custom_state binding (expose_propagator.cpp:1218 onward) supports a custom derivative and native Time initial epoch. A manufactured zero-derivative first-step-overshoot RK control can therefore provide a known predecessor and exercise the real terminal branch without adding a compiler dependency or mission ephemerides. This remains a prospective qualification obligation, not an already demonstrated result.
+
+Additional native proof/replay operations occur after the original end-gate witness is sealed. Original equality, failure priority, scientific payload and consumed E41/E42 evidence remain authoritative. No material numerical flaw found. No native imports, SPICE, integration, optimizer, tests, production audits or repository edits were performed for this review.
+
+Final canonical draft reread: ADR0448 explicitly requires pinned fused multiply-add with one rounding (lines 101-102) and says "missing saved predecessor" (line 176). Both clarifications are present and numerically appropriate.

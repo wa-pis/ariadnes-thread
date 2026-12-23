@@ -25,6 +25,13 @@ mandatory; no reset, relabel, gate relaxation, automatic retry or fit. Audit
 source consistency and attribution limitations independently. Unknown query
 counts stay unknown; resource policy has no artificial campaign quotas.
 
+E43.2 qualification is verified in [ADR0448](../../../docs/adr/0448-design-native-terminal-time-roundtrip.md):
+11,241 portable and 530 live passes, 27 controlled challenges and a separate
+cold bridge audit. Preserve the prior custom-state refusal. The supported
+seven-auxiliary-coordinate zero ODE is a qualification fixture, not a
+physical mass model. E43.3 remains unstarted pending qualified push and
+fresh preflight; source consistency is not direct internal observation.
+
 ## E42 — consumed native epoch capture
 
 [ADR0447](../../../docs/adr/0447-retain-native-epoch-refusal-witness.md) retains

@@ -1,0 +1,329 @@
+{
+  "base_revision": "b6d86c637e77c6fb9ffd2410bbc7c8dece285e86",
+  "coefficient_set": "rkdp_87",
+  "constant_state_hex": [
+    "0x1.0000000000000p+0",
+    "-0x1.0000000000000p+1",
+    "0x1.8000000000000p+1",
+    "-0x1.0000000000000p+2",
+    "0x1.4000000000000p+2",
+    "-0x1.8000000000000p+2",
+    "0x1.f400000000000p+10"
+  ],
+  "controls": [
+    {
+      "id": "same-hour-forward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f400000000000p+9"
+      },
+      "scheduled_hex": "0x1.d2eb626100000p+29"
+    },
+    {
+      "id": "same-hour-backward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.1308000000000p+10"
+      },
+      "scheduled_hex": "0x1.d2eb5f4000000p+29"
+    },
+    {
+      "id": "float-alias-forward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f3ffffffe0000p+8"
+      },
+      "scheduled_hex": "0x1.d2eb4fa000000p+29"
+    },
+    {
+      "id": "float-alias-backward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f400000020000p+8"
+      },
+      "scheduled_hex": "0x1.d2eb4fa000000p+29"
+    },
+    {
+      "id": "hour-upper-neighbor",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.c1fffffffffffp+11"
+      },
+      "scheduled_hex": "0x1.d2ebb08200000p+29"
+    },
+    {
+      "id": "one-lower-neighbor",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.fffffffffffffp-1"
+      },
+      "scheduled_hex": "0x1.d2eb401000000p+29"
+    },
+    {
+      "id": "rollover-forward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.c1f0000000000p+11"
+      },
+      "scheduled_hex": "0x1.d2ebb08400000p+29"
+    },
+    {
+      "id": "rollover-backward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.0000000000000p-1"
+      },
+      "scheduled_hex": "0x1.d2eb3ffc00000p+29"
+    },
+    {
+      "id": "multihour-forward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f400000000002p+9"
+      },
+      "scheduled_hex": "0x1.d2ebbb7100000p+29"
+    },
+    {
+      "id": "multihour-backward",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272001,
+        "seconds_into_period_hex": "0x1.5e20000000000p+8"
+      },
+      "scheduled_hex": "0x1.d2eb5f4000000p+29"
+    },
+    {
+      "id": "negative-same-hour",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": -1,
+        "seconds_into_period_hex": "0x1.c0c0000000000p+11"
+      },
+      "scheduled_hex": "-0x1.6000000000000p+3"
+    },
+    {
+      "id": "negative-axis-rollover",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": -1,
+        "seconds_into_period_hex": "0x1.c1f0000000000p+11"
+      },
+      "scheduled_hex": "0x1.0000000000000p-1"
+    },
+    {
+      "id": "subnormal-positive",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "0x0.0000000000001p-1022"
+      },
+      "scheduled_hex": "0x1.0000000000000p+0"
+    },
+    {
+      "id": "signed-zero-positive",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "-0x0.0p+0"
+      },
+      "scheduled_hex": "0x1.0000000000000p-2"
+    },
+    {
+      "id": "zero-negative",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "0x0.0p+0"
+      },
+      "scheduled_hex": "-0x1.0000000000000p-2"
+    },
+    {
+      "id": "tiny-within-high-hour",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x0.0000000000001p-1022"
+      },
+      "scheduled_hex": "0x1.d2eb432000000p+29"
+    },
+    {
+      "id": "nonintegral-high-hour",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272575,
+        "seconds_into_period_hex": "0x1.c1f54fdf3b646p+11"
+      },
+      "scheduled_hex": "0x1.d3e8ab6af5c29p+29"
+    },
+    {
+      "id": "upper-reverse-multihour",
+      "kind": "time",
+      "predecessor_constructor": {
+        "full_periods": 272001,
+        "seconds_into_period_hex": "0x1.c1fffffffffffp+11"
+      },
+      "scheduled_hex": "0x1.d2ebad6100000p+29"
+    },
+    {
+      "first_step_s_hex": "0x1.0000000000000p+1",
+      "id": "engine-same-hour",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "0x1.4000000000000p+3"
+      },
+      "scheduled_hex": "0x1.6000000000000p+3"
+    },
+    {
+      "first_step_s_hex": "0x1.9000000000000p+7",
+      "id": "engine-high-same-hour",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f400000000000p+9"
+      },
+      "scheduled_hex": "0x1.d2eb626100000p+29"
+    },
+    {
+      "first_step_s_hex": "0x1.0000000000000p+1",
+      "id": "engine-rollover-forward",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.c1f0000000000p+11"
+      },
+      "scheduled_hex": "0x1.d2ebb08400000p+29"
+    },
+    {
+      "first_step_s_hex": "-0x1.0000000000000p+1",
+      "id": "engine-rollover-backward",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.0000000000000p-1"
+      },
+      "scheduled_hex": "0x1.d2eb3ffc00000p+29"
+    },
+    {
+      "first_step_s_hex": "0x1.3880000000000p+12",
+      "id": "engine-multihour-forward",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f400000000002p+9"
+      },
+      "scheduled_hex": "0x1.d2ebbb7100000p+29"
+    },
+    {
+      "first_step_s_hex": "-0x1.3880000000000p+12",
+      "id": "engine-multihour-backward",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 272001,
+        "seconds_into_period_hex": "0x1.5e20000000000p+8"
+      },
+      "scheduled_hex": "0x1.d2eb5f4000000p+29"
+    },
+    {
+      "first_step_s_hex": "0x1.0000000000000p+0",
+      "id": "engine-colliding-float-labels",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 272000,
+        "seconds_into_period_hex": "0x1.f3ffffffe0000p+8"
+      },
+      "scheduled_hex": "0x1.d2eb4fa000000p+29"
+    },
+    {
+      "first_step_s_hex": "0x1.0000000000000p+1",
+      "id": "engine-negative-axis",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": -1,
+        "seconds_into_period_hex": "0x1.c1f0000000000p+11"
+      },
+      "scheduled_hex": "0x1.0000000000000p-1"
+    },
+    {
+      "first_step_s_hex": "0x1.0000000000000p+0",
+      "id": "engine-signed-zero",
+      "kind": "zero-ode",
+      "predecessor_constructor": {
+        "full_periods": 0,
+        "seconds_into_period_hex": "-0x0.0p+0"
+      },
+      "scheduled_hex": "0x1.0000000000000p-2"
+    }
+  ],
+  "failed_qualification": {
+    "path": "docs/adr/experiments/0448-qualification/controlled-first/retention.json",
+    "sha256": "0912e123c65821585d969bd7e06b2624918f4bfb169def64b30a95add8d5c569"
+  },
+  "minor_step_termination": false,
+  "prior_manifest": {
+    "path": "docs/adr/experiments/0448-native-control-inputs.json",
+    "sha256": "241559e98b85b10c1c558faa905586bc052399e9e943505d954b7b58a23cf3e7"
+  },
+  "purpose": "Manufactured clock qualification only; no retained mission/SPICE setup",
+  "qualification_backend": {
+    "argument_receipt_kind": "source-bound-factory-arguments",
+    "auxiliary_names": [
+      "AuxiliaryClock0",
+      "AuxiliaryClock1",
+      "AuxiliaryClock2",
+      "AuxiliaryClock3",
+      "AuxiliaryClock4",
+      "AuxiliaryClock5",
+      "AuxiliaryClock6"
+    ],
+    "clear_numerical_solution": false,
+    "equation": "dy/dt = 0_7",
+    "factory": "mass",
+    "feasibility_check": "unmodified-mandatory",
+    "id": "seven-auxiliary-mass-coordinates-zero-rate-v1",
+    "mass_rate_models": {},
+    "native_names_and_rates_readback": "unavailable",
+    "native_settings_type": "MassPropagatorSettings",
+    "set_integrated_result": false,
+    "source_sha256": {
+      "include/tudat/astro/propagators/bodyMassStateDerivative.h": "1620a22c87573007f00c3ae3230fd485afde29a9adb59366b439d0701c0718d4",
+      "include/tudat/astro/propagators/dynamicsStateDerivativeModel.h": "a5e192ce281b59aa9f69efc2cd8881645c855e76a4757c8fd3ab17064488edcc",
+      "include/tudat/astro/propagators/integrateEquations.h": "61f13679524b5f2a8e6353a434496bb86ef54548711f3a00e010194941465391",
+      "include/tudat/basics/timeType.h": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+      "include/tudat/math/integrators/rungeKuttaVariableStepSizeIntegrator.h": "687a8f780615a5e141578f6d86ef2016f2cf4e8fb8e4d63b3fccc5def35e415e",
+      "include/tudat/simulation/environment_setup/body.h": "888ee06da91b1e0408a9c14a64cc2f25dffd5cc3246fc80799adbfe02e3768c6",
+      "include/tudat/simulation/environment_setup/createBodies.h": "f79a24774f34d468940a61e67d8f01a2c5af7b7057db40d5ed7772b0a1fcdc85",
+      "include/tudat/simulation/estimation_setup/createNumericalSimulator.h": "7e751950f5f488a10d524aed1b5ffc530100c33aa49ce4ad4161f482738af413",
+      "include/tudat/simulation/propagation_setup/createEnvironmentUpdater.h": "f73576d10fb63a4b5c2485bc335021a0b5ad8819b0ef6c76e77b99865ed6add4",
+      "include/tudat/simulation/propagation_setup/createStateDerivativeModel.h": "0223361cb35d4e61360952f53af1b29c39c2739e8ec9a9a31b89098836201541",
+      "include/tudat/simulation/propagation_setup/dynamicsSimulator.h": "bcae93ae326c59219161b86e0dc977b608652b9ef499e997e70059aca1c47c3e",
+      "include/tudat/simulation/propagation_setup/environmentUpdater.h": "b154df996f6795a5b2a46fb5b7cc474cbcdbb7e29196e4a8f97171c1f4c40acb",
+      "include/tudat/simulation/propagation_setup/propagationProcessingSettings.h": "d429e93aaae74d731d83af458915f26c75d3a56c2c745f8cff6f6cd0f63f00e3",
+      "include/tudat/simulation/propagation_setup/propagationSettings.h": "82b816de9b061e5157c94bf808451ec3c0466c805e51b4d1d86ad804fe5192f5",
+      "include/tudat/simulation/propagation_setup/setNumericallyIntegratedStates.h": "69ba38295d9042e09f8c2106b66aa6e8b73162c2ad4ded1a58e5bbfa17913d02",
+      "include/tudatpy/scalarTypes.h": "6d7ab09180d4108ad554e579548c0f2d0f4816570b5d453a828a22c3516ec9ec",
+      "lib/python3.12/site-packages/tudatpy/dynamics/environment/expose_environment.cpp": "f3581138bf5c8e3b776e84d6d132784b7d3dad98d3bab8c7f49ae6ea83270ce0",
+      "lib/python3.12/site-packages/tudatpy/dynamics/environment_setup/expose_environment_setup.cpp": "2d86ebe9ea3a7e5b92cddfa0abf3f0a4cb557de7c44c53c5b8dbffc33cbc5cee",
+      "lib/python3.12/site-packages/tudatpy/dynamics/propagation_setup/propagator/expose_propagator.cpp": "998424ff48abdc89bf7737bcda1997cd8cd8292a08acb51c18870cde1d3bcea7"
+    },
+    "state_role": "signed-auxiliary-no-physical-meaning"
+  },
+  "schema": "ariadna-e43-frozen-native-control-inputs-v2",
+  "source_reviews_sha256": {
+    "docs/adr/experiments/0448-qualification/e43-auxiliary-empty-map-binary.txt": "bead8022cf4e8e92c7428b474d4e2aa011d4c7f068c004328231fc68d84285ac",
+    "docs/adr/experiments/0448-qualification/e43-auxiliary-independent-review.txt": "e3b4a120ba2b579d884d2660db37f49efe9b6fede03214bf755e0c8011b4adbd",
+    "docs/adr/experiments/0448-qualification/e43-auxiliary-zero-ode-source-review.json": "b2750e8869bf0c423c005932fb4fb11eabb2d6ba4880b57a8fb360f21b888002",
+    "docs/adr/experiments/0448-qualification/e43-auxiliary-zero-ode-source-review.txt": "895602f0a3da95e85e8c4c0dffe16992460ebd0124f4072a3a227c496fccb834",
+    "docs/adr/experiments/0448-qualification/e43-zero-ode-binding-review.txt": "9766537b7337f1cd6f74e68e44c9d265d21855955007f80d56498ffd1d935940"
+  },
+  "zero_ode_first_step": "forced past prescribed stop; rollback known initial native Time; original scientific mission profiles unchanged"
+}

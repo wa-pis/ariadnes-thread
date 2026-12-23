@@ -125,7 +125,11 @@ def evaluate(
             forces = physical._build_arc_force_models(candidate, env, burn_id=engine)
 
             def integrator() -> object:
-                return physical._build_integrator_from_profile(candidate, SETTINGS[i], settings)
+                result = physical._build_integrator_from_profile(candidate, SETTINGS[i], settings)
+                from ..research_native_epoch.capture import stage_terminal_constructor_argument
+
+                stage_terminal_constructor_argument(settings, result)
+                return result
 
             new_state, new_mass, _, _, keys = propagation._run_sampled_arc(
                 budget, env, physical._import_tudat_propagation_setup(), SETTINGS[i],

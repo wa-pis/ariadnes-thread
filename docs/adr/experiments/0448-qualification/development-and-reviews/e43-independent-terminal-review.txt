@@ -1,0 +1,30 @@
+E43.2 independent source review — terminal audit and frozen native controls
+
+Scope: read-only review of canonical /Users/agrudin/dev/my/ariadna, no native imports, SPICE, integration, optimizer, or tests during this review. A separately authorized owned-code priority fix and its artificial focused checks are identified below. No retained mission data was evaluated.
+
+Reviewed final files:
+- src/space_nav/research_native_epoch/terminal_audit.py SHA256 208ab36ba59d1064184435ec12921c47dbb93959b66e585519e8a990101e6112
+- tests/test_native_terminal_live.py SHA256 7a4d18c858f4678c7f09c61e20d41bee37297d50ba1adf696ac2e0f183830301
+- src/space_nav/research_propagation.py SHA256 2e5937a814d4c1359edd3b49d8622b99dcbbdce66822d43bda652993f6e147df
+
+Outcome: no remaining material source/API blocker found. This is source review, not native parity qualification or an internal-operand attribution.
+
+Arithmetic/copy path:
+- Source references timeType.h:217-221,253-257,379-405,938-940,1035-1043 and integrateEquations.h:299-307 match the independent model: scheduled constructor; component subtraction with ONE constructor normalization; scalarization; scalar Time constructor; component in-place addition and normalization. Python-bound subtraction's additional returned-Time copy remains separate.
+- The oracle uses rational nearest/even arithmetic, with explicit fused scalar projection. Normalization's 3600*int32 product is exactly representable in binary64, so the reused normalization primitive does not insert a different rounded product in this admitted range.
+- In-place mutation and Python return are distinct; the pinned void-return contract is checked as None, no returned native object, and return_is_clone=false. Copy stability is checked before conditional saved/internal attribution.
+- Installed binding signatures support custom_state(..., Time, integrator, termination), the empty BodyListSettings constructor, and the simulator factory used by the controls.
+
+Independent controls/custody:
+- The native endpoint generator consumes frozen scalar inputs and native constructors/operations only. It never uses source_sequence outputs to manufacture a passing endpoint. The exact-rational auditor is separate from that generator and capture replay.
+- All 14 installed source/binary paths are required by the auditor. The live test adds the integrator binding pin to the 13 design pins and reads/hashes every installed file before constructing controls.
+- Time controls establish arithmetic/binding parity, not a directly known internal rollback. Only the zero-ODE controls force a first accepted overshoot with a known initial native predecessor; count-two history, constant seven-state words, direction and frozen step/span conditions are independently checked.
+- The latest auditor binds the full frozen input document, its constant state, and the exact full T2 coast constructor recipe (18.75 s unused Time-only initial step; the frozen zero-ODE override). Bare input lists cannot establish qualified outer-input authority.
+- First epoch sidecar digest/ordinal/verdict/error, scope/identity, actual terminal operand type/components, all local rows, constant-origin add-back and full scientific history count/order/digest are separately checked. Allowed native type names must agree across the tail, original epoch operand, replay and known predecessor.
+
+Review findings resolved before freeze:
+1. Actual constructor initial-step and global constant-state binding were initially absent from bridge audit. Latest code and full-document live call now bind both.
+2. Allowed native type aliases initially lacked cross-operand consistency. Latest code requires consistent names.
+3. The after-dispatch settings getter initially preceded original completion/detected-guard/TNW decisions. The authorized owned fix moves it below all three. Six artificial shared-path cases (guard/native/TNW x KeyboardInterrupt/SystemExit getter) pass; getter is not read on those refusals, one attempted arc and pending incomplete evidence remain. Final owned focused log /private/tmp/e43-core-priority-final.log: 67 passed, 2 live deselected. Ruff /private/tmp/e43-core-priority-ruff.log passes. No native run by this reviewer.
+
+Limits: saved keys are not directly observed hidden C++ previous-time members. The raw capsule remains unqualified-saved-predecessor; conditional attribution requires authenticated bridge qualification, the lossless copy-domain assumption and exact reconstruction/history/end-witness consistency. A source-consistent reconstruction never changes the original epoch gate or admits an unequal endpoint. Controlled native qualification and the frozen full suites remain root-owned prerequisites.

@@ -1,4 +1,4 @@
-"""Private exact-native-epoch diagnostics; importing never loads native science."""
+"""Optional epoch and terminal diagnostics; imports never load native science."""
 
 from .capture import CaptureSession, EpochCaptureError, qualified_clock
 

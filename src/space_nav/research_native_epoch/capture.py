@@ -14,7 +14,10 @@ from pathlib import Path
 import sys
 import tempfile
 from threading import get_ident
-from typing import Any
+from typing import Any, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .terminal import TerminalCapture
 
 from ..research_departure_grid.time import clock_qualification
 
@@ -172,6 +175,7 @@ class CaptureSession:
     def __init__(
         self, directory: Path, identity: Mapping[str, object], *,
         qualifier: Qualifier = qualified_clock, writer: Writer | None = None,
+        terminal: bool = False,
     ) -> None:
         self.directory = directory.resolve(strict=True)
         repository = Path(__file__).resolve().parents[3]
@@ -193,6 +197,13 @@ class CaptureSession:
         self._arc_ordinal = 0
         self._entered = False
         self._stopped = False
+        if type(terminal) is not bool:
+            raise EpochCaptureError("terminal capture option requires a literal boolean")
+        self._terminal: TerminalCapture | None = None
+        if terminal:
+            from .terminal import TerminalCapture
+
+            self._terminal = TerminalCapture(self)
 
     def __enter__(self) -> CaptureSession:
         if self._entered or self._stopped or _ACTIVE.get() is not None:
@@ -232,6 +243,8 @@ class CaptureSession:
         """Bind actual incoming SI state/mass and constant SSB origin to checks."""
         self._require_active()
         try:
+            if self._terminal is not None:
+                self._terminal.admit_arc()
             if type(name) is not str or not name:
                 raise EpochCaptureError("native epoch capture requires an arc name")
             details: JsonData = {} if metadata is None else _json_copy(dict(metadata))
@@ -271,12 +284,15 @@ class CaptureSession:
 
     def evidence(self) -> JsonData:
         """Return current custody data without writing another artifact."""
-        return deepcopy({
+        result = {
             "status": ("capture-incomplete" if self._capture_errors else
                        "captured" if self._first_failure is not None else "armed"),
             "identity": self._identity, "clock": self._clock, "checks": self._checks,
             "first_failure": self._first_failure, "capture_errors": self._capture_errors,
-        })
+        }
+        if self._terminal is not None:
+            result["terminal"] = self._terminal.evidence()
+        return deepcopy(result)
 
     def finish(self) -> JsonData:
         """Return evidence without publishing a summary."""
@@ -355,10 +371,18 @@ class CaptureSession:
         self._capture_errors.extend({"ordinal": check.ordinal, **failure} for failure in failures)
         if original is not None or failures:
             self._stopped = True
+        terminal_fault: BaseException | None = None
+        if self._terminal is not None and check.kind == "exact-receipt" and check.scope["boundary"] == "end":
+            try:
+                self._terminal.finalize(check, record, receipt)
+            except BaseException as fault:
+                terminal_fault = fault
         if original is None and failures:
             if isinstance(publication_fault, (KeyboardInterrupt, SystemExit)):
                 raise publication_fault
             raise EpochCaptureError("native epoch capture incomplete; no further native work is permitted") from publication_fault
+        if terminal_fault is not None:
+            raise terminal_fault
 
 
 _MISSING = object()
@@ -438,3 +462,26 @@ def observe_check(
 def predicate(check: EpochCheck | None, name: str, value: Any) -> Any:
     """Retain a reached raw predicate without another truth conversion."""
     return value if check is None else check.predicate(name, value)
+
+
+def stage_terminal_constructor_argument(settings: Mapping[str, object], integrator: Any) -> None:
+    """Retain the source-bound builder argument only in an armed terminal scope."""
+    session = _ACTIVE.get()
+    if session is not None and session._terminal is not None:
+        session._terminal.constructor(settings, integrator)
+
+
+def stage_terminal_settings(coupled: Any, integrator: Any, *, phase: str = "before") -> None:
+    """Read actual saving settings; unarmed calls do not inspect native objects."""
+    session = _ACTIVE.get()
+    if session is not None and session._terminal is not None:
+        session._terminal.settings(coupled, integrator, phase=phase)
+
+
+def stage_terminal_history(
+    native_times: Sequence[Any], native_history: Mapping[Any, Any], *, backward: bool = False,
+) -> None:
+    """Stage actual adjacent key/row references without native proofs or clones."""
+    session = _ACTIVE.get()
+    if session is not None and session._terminal is not None:
+        session._terminal.history(native_times, native_history, backward=backward)

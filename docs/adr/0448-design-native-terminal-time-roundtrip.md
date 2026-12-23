@@ -2,7 +2,7 @@
 
 - Date: 2026-12-23 (Europe/Samara)
 - Decision status: accepted under standing in-scope continuation authorization.
-- Implementation: E43.1 source-only design; E43.2/E43.3 not started or qualified.
+- Implementation: E43.1 verified; E43.2 implementation and qualification verified; E43.3 not started.
 - Scope: E43, M3/task 3.9, fixed `d0004-t0001`, 2000/500 kg and two burns.
 - Base revision: `5368cb050cb2be0e905cca6c0f3b22ae09632a50`.
 - Related: [ADR0447](0447-retain-native-epoch-refusal-witness.md), [E43 tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e43--identify-the-native-terminal-time-round-trip).
@@ -83,8 +83,14 @@ later scientific arc. First guard/native/custody failure and cancellation
 retain partial evidence and stop. No incomplete endpoint becomes accepted.
 
 Read actual processing settings before dispatch: save frequency must be the
-literal integer 1, seconds-based saving disabled (retain its typed NaN status
-without nonfinite JSON), and minor-step termination false. The installed
+literal integer 1 and seconds-based saving disabled (retain its typed NaN
+status without nonfinite JSON). The installed integrator binding has no
+minor-step flag getter ([source evidence](experiments/0448-verification/settings-observability.json)).
+Keep this flag false and retain a separate **source-pinned builder-argument**
+receipt: original full settings, literal false, same returned integrator,
+and unchanged factory source that forwards the native keyword. Label native
+readback unavailable; do not present this constructor receipt as a getter.
+This observation refinement changes no setting or scientific gate. The installed
 source saves each accepted step and replaces the final overshoot entry with
 the computed end. Qualify this order/count invariant, including colliding
 float labels. The penultimate **saved key** is not automatically a directly
@@ -130,6 +136,8 @@ historical authority and must not be relabeled. Preserve explicit old/new
 source identities and `_same_context` checks. Freeze the exact manufactured
 challenge inputs before their native execution.
 
+The [manufactured inputs](experiments/0448-native-control-inputs.json) freeze
+18 Time and nine zero-derivative terminal controls before native execution.
 Qualification covers same-hour and rollover arithmetic, both directions,
 near-zero/3,600 boundaries, signed/exact zero, sub-ULP aliases, scalarization,
 in-place return behavior, copy normalization, exact and missed add-backs,
@@ -142,6 +150,41 @@ setup: force the first step to overshoot a prescribed stop so rollback to the
 known initial Time is unambiguous. Constant state words must remain exact.
 Check the saved/internal bridge and distinguish binding-return copies from
 internal arithmetic. These controls are not retained mission trials.
+
+#### Qualification backend refinement after the first controlled refusal
+
+The [first controlled attempt](experiments/0448-qualification/controlled-first/retention.json)
+completed all 18 Time controls, then refused the first custom-state simulator
+construction before integration. The original RuntimeError and every partial
+artifact remain immutable. Installed feasibility code casts custom settings
+without `TimeType`, although the binding constructs `<double, Time>`; its
+normal constructor invokes that check unconditionally. Deferred integration
+or a variational wrapper does not remove it. This is a qualification adapter
+failure, not evidence about the mission's missing predecessor.
+
+Two source reviews select a supported realization of the **same frozen
+seven-vector zero ODE**, not a feasibility bypass or installed-library patch.
+The [v2 manifest](experiments/0448-native-control-inputs-v2.json) preserves all
+27 original controls, signed state words, RKDP87, native Time, prescribed
+overshoots and exact gates. It pins the old inputs, failed attempt, reviews
+and backend sources before any v2 native execution. All controls construct
+`propagator.mass` settings for seven explicitly named artificial auxiliary
+coordinates and an empty rate-model map; only the nine zero-ODE controls
+execute a simulator. Signed coordinates have no physical mass interpretation.
+The derivative initializes all seven entries to zero and identity conversions
+preserve their words. Normal dimension/finite/feasibility checks stay active.
+
+Retain source-bound literal names/empty-rate arguments, the actual native
+settings class and initial-state getter words, and both actual processing
+flags false. Names/rates and the state-processor flag have no exposed getter;
+do not fabricate one. Pinned defaults imply no result processor. Empty body
+settings request no celestial models. The independent pinned-binary
+[empty-map review](experiments/0448-qualification/e43-auxiliary-empty-map-binary.txt)
+confirms no model query on that selected branch; this is a source reachability
+finding, not measured query-count telemetry. The
+[independent review](experiments/0448-qualification/e43-auxiliary-independent-review.txt)
+conditions acceptance on successful v2 native qualification. Missing or
+inconsistent evidence still stops; the failed v1 path is never relabeled.
 
 First perform saved-only admission against authenticated E42 inputs. Then
 qualify the actual cold path, controlled native cases, frozen complete
@@ -206,5 +249,39 @@ and [numerical](experiments/0448-verification/independent-numerical-review.txt)
 reviews pass, including the saved/internal distinction and fused operation.
 The [draft correction record](experiments/0448-verification/document-attempts.json)
 preserves the non-scientific line-count failure before any deferred writes.
-Runtime suites were not repeated on unchanged code. Implementation,
-controlled qualification and a retained E43.3 observation have not run.
+Runtime suites were not repeated for E43.1. E43.2 is now qualified at the
+exact source inventory in its [fresh receipt](experiments/0448-native-terminal-qualification.json),
+measured on base `b6d86c637e77c6fb9ffd2410bbc7c8dece285e86` plus the retained
+implementation diff. Final artificial checks passed 155 cases; retained
+static admission authenticated 151 runtime sources and 27 installed pins
+without native/scientific imports. The first custom-state qualification
+refusal remains preserved separately; it was not retried or erased.
+
+Supported v2 controls passed all 27 independent checks (18 Time controls,
+nine manufactured zero-ODE simulator arcs). The separate cold audit of the
+full-suite raw bridge passes with no TudatPy, SPICE, SciPy or NumPy imports.
+Its identity bridge is **conditional-lossless-saved-domain**, never direct
+internal observation. Each zero-ODE simulator was attempted and returned
+once in that qualification lane; the earlier focused v2 lane is separately
+retained, not silently counted as zero additional work.
+
+Frozen complete portable qualification passed **11,241** tests, with 42
+unchanged opt-in historical skips and 530 live tests deselected; full live
+qualification passed **530**, with 11,283 deselected and no skips. All 3,486
+nonignored checkout files, Git status and HEAD stayed identical across both
+lanes. Outer portable wall/CPU were 3,813.315599/3,773.811725 s, maximum RSS
+1,875,460,096 bytes; live wall/CPU were 620.589606/618.843885 s, maximum RSS
+1,153,204,224 bytes (Darwin wait4 for each directly awaited pytest process).
+[Raw results and snapshots](experiments/0448-qualification/verification/full-complete.json)
+and [development failures/reviews](experiments/0448-qualification/development-and-reviews/e43-v2-final-entry-review.txt)
+are retained without replacing earlier evidence. Ruff and strict OpenSpec
+pass. No successful full lane was repeated on unchanged code.
+
+The recorder remains default-off, and the original witness/error precedes
+extra replay. A clone's mutation and `__iadd__` return are separate facts;
+actual saved keys are never mutated. Actual save-step/seconds getters are
+distinct from source-bound minor-step constructor arguments. Internal
+arithmetic and Python-return-copy arithmetic remain separate. E43.3 has not
+run; commit/push and independent remote verification are still mandatory
+before its fresh preflight. There is no source-sequence attribution, epoch
+repair, accepted failed endpoint or M3 closure at qualification completion.

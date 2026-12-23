@@ -25,6 +25,7 @@ class Boundary(Protocol):
     """Inject data and evaluation; production admission and sequencing stay shared."""
 
     def saved(self, repo: Path) -> CaseData: ...
+    def saved_terminal(self, repo: Path) -> CaseData: ...
     def archive(self, repo: Path) -> ArchiveAdmission: ...
     def inputs(self, repo: Path) -> CaseData: ...
     def git(self, repo: Path, *args: str) -> bytes: ...
@@ -39,6 +40,7 @@ class NativeBoundary:
     """Real resource preparation is the sole ephemeris boundary."""
 
     saved = staticmethod(inputs.admit)
+    saved_terminal = staticmethod(inputs.admit_terminal)
     archive = staticmethod(load_archive)
     inputs = staticmethod(native.qualification_inputs)
     evaluate = staticmethod(flight.evaluate)
@@ -68,19 +70,23 @@ def scientific_prefix(arc: CaseData) -> CaseData:
     )}
 
 
-def saved_plan(bundle: CaseData) -> CaseData:
+def saved_plan(bundle: CaseData, *, terminal: bool = False) -> CaseData:
     """Describe the exact two-arc scope; never emit optimization or response work."""
     trial = bundle["trial"]
-    return {"case": "case-00000039", "profile": PROFILES[0],
+    plan = {"case": "case-00000039", "profile": PROFILES[0],
             "controls_hex": trial["controls_hex"], "epochs": trial["epochs"],
             "phase_hex": trial["phase_hex"], "reference_burn_sha256":
             hashlib.sha256(encode(bundle["burn"])).hexdigest(),
             "arcs": ["departure-burn", "day-coast"], "last_accepted": bundle["last_accepted"],
             "scientific_closure": False}
+    if terminal:
+        plan.update(terminal_design_sha256=bundle["terminal_design_sha256"],
+                    native_observation="adjacent-saved-keys", direct_internal_observation=False)
+    return plan
 
 
 def collect(root: Path, bundle: CaseData, base: CaseData, setup: native.NativeSetup,
-            boundary: Boundary, identity: CaseData) -> None:
+            boundary: Boundary, identity: CaseData, *, terminal: bool = False) -> None:
     """Carry a fresh departure into its conditional coast and stop after that arc."""
     from .capture import CaptureSession
 
@@ -91,7 +97,7 @@ def collect(root: Path, bundle: CaseData, base: CaseData, setup: native.NativeSe
     saved = {k: bundle["trial"][k] for k in ("epochs", "controls_hex")}
     records: list[CaseData] = []
     prefix_match: bool | None = None
-    session = CaptureSession(capture_dir, identity, qualifier=lambda: bundle["clock"])
+    session = CaptureSession(capture_dir, identity, qualifier=lambda: bundle["clock"], terminal=terminal)
     first_error = None
     row = None
 
@@ -136,8 +142,79 @@ def collect(root: Path, bundle: CaseData, base: CaseData, setup: native.NativeSe
           "target_closure": False, "physical_validation": False})
 
 
+def audit_terminal_records(root: Path, report: CaseData, arcs: list[CaseData],
+                           raw_checks: list[CaseData], identity: CaseData,
+                           bridge: CaseData | None) -> tuple[CaseData, set[str]]:
+    """Bind every terminal capsule to its sealed epoch and raw scientific rows."""
+    from .terminal_audit import audit_terminal
+    from ..research_e31.tnw_refusal_contract import file_sha256
+
+    summary = report.get("terminal")
+    require(type(summary) is dict and set(summary) == {
+        "status", "capsules", "pending", "capture_errors"}, "terminal summary missing or changed")
+    require(summary["status"] in {"armed", "complete", "capture-incomplete"}
+            and type(summary["capsules"]) is list and type(summary["pending"]) is list
+            and type(summary["capture_errors"]) is list, "terminal summary types differ")
+    endings = {raw["scope"]["arc_ordinal"]: raw for raw in raw_checks
+               if raw["kind"] == "exact-receipt" and raw["scope"]["boundary"] == "end"}
+    receipts = summary["capsules"]
+    ordinals = [item["ordinal"] for item in receipts]
+    require(all(type(i) is int for i in ordinals) and ordinals == sorted(set(ordinals))
+            and set(ordinals) <= set(endings), "terminal capsule topology differs from reached end gates")
+    pending = summary["pending"]
+    require(all(type(i) is int and i in range(len(arcs)) for i in pending)
+            and pending == sorted(set(pending)) and not set(pending) & set(ordinals),
+            "terminal pending arc topology differs")
+    for ordinal in endings.keys() - set(ordinals):
+        require(ordinal in pending and (report["capture_errors"]
+                or endings[ordinal]["capture"]["status"] != "complete"),
+                "sealed end gate lacks an explained terminal capsule")
+    verdicts = []
+    names = set()
+    missing = False
+    for receipt in receipts:
+        ordinal = receipt["ordinal"]
+        name = f"terminal-capsule-{ordinal:08d}.json"
+        require(set(receipt) == {"ordinal", "path", "sha256", "capture_status", "epoch_ordinal"}
+                and receipt["path"] == name and receipt["epoch_ordinal"] == endings[ordinal]["ordinal"],
+                "terminal capsule receipt identity differs")
+        if receipt["sha256"] is None:
+            require(summary["capture_errors"], "terminal publication lost without custody error")
+            missing = True
+            continue
+        path = inputs.safe_file(root / "epoch-capture", name)
+        require(file_sha256(path) == receipt["sha256"], "terminal capsule bytes changed")
+        raw = read(path)
+        epoch = endings[ordinal]
+        index = epoch["scope"]["metadata"]["index"]
+        require(raw["scope"] == epoch["scope"] and raw["identity"] == identity,
+                "terminal capsule scientific scope differs")
+        if raw["capture"]["status"] == "complete":
+            for side in ("before", "after"):
+                require(encode(raw["settings"][side]["constructor"]["settings"])
+                        == encode(arcs[index]["settings"]),
+                        "terminal constructor settings differ from scientific profile")
+        verdict = audit_terminal(
+            raw, expected_scope=epoch["scope"], expected_identity=identity,
+            expected_history=arcs[index]["history"], expected_epoch_witness=epoch,
+            bridge_qualification=bridge)
+        require(verdict["artifact_valid"] is True, "invalid independent terminal capsule")
+        require(raw["capture"]["status"] == receipt["capture_status"],
+                "terminal capsule summary differs")
+        verdicts.append(verdict)
+        names.add(name)
+    incomplete = (bool(summary["capture_errors"]) or bool(pending) or missing
+                  or any(v["capture_complete"] is not True for v in verdicts))
+    expected_status = "capture-incomplete" if incomplete else "complete" if receipts else "armed"
+    require(summary["status"] == expected_status, "terminal capture disposition differs")
+    return {"artifact_valid": not missing, "capture_complete": not incomplete,
+            "capsules": verdicts, "pending": pending, "capture_errors": summary["capture_errors"],
+            "direct_internal_observation": False}, names
+
+
 def audit_records(root: Path, bundle: CaseData, base: CaseData,
-                  identity: CaseData) -> CaseData:
+                  identity: CaseData, *, terminal: bool = False,
+                  bridge_qualification: CaseData | None = None) -> CaseData:
     """Independently check original scientific histories and exact epoch witnesses."""
     from .audit import audit_capture
 
@@ -217,6 +294,13 @@ def audit_records(root: Path, bundle: CaseData, base: CaseData,
         checks.append(verdict)
         raw_checks.append(raw)
         names.add(name)
+    terminal_verdict = None
+    if terminal:
+        terminal_verdict, terminal_names = audit_terminal_records(
+            root, report, arcs, raw_checks, identity, bridge_qualification)
+        names.update(terminal_names)
+    else:
+        require("terminal" not in report, "E42 includes unrequested terminal evidence")
     require({p.name for p in (root / "epoch-capture").iterdir()} == names,
             "extra epoch witness files")
     per_arc = [[r for r in raw_checks if r["scope"]["metadata"]["index"] == i] for i in range(len(arcs))]
@@ -246,16 +330,21 @@ def audit_records(root: Path, bundle: CaseData, base: CaseData,
                 and failure["original_error"]["message"] in {row["error"]["message"], *(
                     cause["message"] for cause in row["capture"]["first_error"]["causes"])},
                 "epoch refusal is not the final original arc error")
-    outcome = ("capture-incomplete" if incomplete else "epoch-refusal-captured" if refused else
+    terminal_incomplete = terminal_verdict is not None and not terminal_verdict["capture_complete"]
+    outcome = ("capture-incomplete" if incomplete or terminal_incomplete else "epoch-refusal-captured" if refused else
                "prefix-mismatch" if result["prefix_match"] is False else
                "cancelled" if result["first_error"] and result["first_error"]["type"] == "KeyboardInterrupt" else
                "earlier-native-refused" if row is None or row["status"] != "complete" else
                "diagnostic-not-reproduced")
     require(result["target_closure"] is False and result["physical_validation"] is False,
             "diagnostic promoted to scientific closure")
-    return {"artifact_valid": not any(c["sha256"] is None for c in report["checks"]),
+    verdict = {"artifact_valid": not any(c["sha256"] is None for c in report["checks"]),
             "scientific_assessment_complete": row is not None,
-            "capture_complete": not incomplete, "outcome": outcome, "checks": checks,
+            "capture_complete": not incomplete and not terminal_incomplete, "outcome": outcome, "checks": checks,
             "attempted_arcs": result["attempted_arcs"], "prefix_match": result["prefix_match"],
             "first_error": result["first_error"], "capture_first_failure": report["first_failure"],
             "target_closure": False, "physical_validation": False}
+    if terminal_verdict is not None:
+        verdict["terminal"] = terminal_verdict
+        verdict["artifact_valid"] = verdict["artifact_valid"] and terminal_verdict["artifact_valid"]
+    return verdict

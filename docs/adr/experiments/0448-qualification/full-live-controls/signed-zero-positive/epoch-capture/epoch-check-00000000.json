@@ -1,0 +1,180 @@
+{
+  "capture": {
+    "errors": [],
+    "status": "complete"
+  },
+  "clock": {
+    "binding_source_sha256": "a70324509ecaec7359de2db3b9c888859a5230ee6aa0fb7c2b54495abb5287a3",
+    "build": "py312h2196d89_3",
+    "floor_header_sha256": "453747db3b4a758ee74917ffbea2edf4e20261636a32256409da35e72f9851f3",
+    "kernel_sha256": "4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12",
+    "long_double_mantissa_bits": 53,
+    "long_double_max_exponent": 1024,
+    "maximum_absolute_epoch_s": 4398046511104,
+    "modulo_header_sha256": "68b0d86c0a5d0c2eeadba6ed90b88db7098e7d5cc0eda0a7013b0cd2bc8f685d",
+    "package_sha256": "fd5a9c1a98723cbf7af202352990e189c296b46d4b0adabe29344e7565925e01",
+    "period_s": 3600,
+    "rollover_radius_s": "1/68719476736",
+    "same_period_radius_s": "1/562949953421312",
+    "subdir": "osx-arm64",
+    "time_header_sha256": "215ef2ee0856a6d476580ec5a4c447a4403a4d51d11bde4cbdc410e423a316d6",
+    "tudatpy": "1.0.0"
+  },
+  "identity": {
+    "control_id": "signed-zero-positive",
+    "frozen_inputs_sha256": "561e9e151c1a1d49e5f56b6248545abc42f2ea1f1adc97b9eaf1cb11b85f792e",
+    "kind": "manufactured-clock-only",
+    "stage": "E43.2"
+  },
+  "kind": "exact-receipt",
+  "operands": {
+    "actual": {
+      "full_periods": 0,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.0000000000000p-2",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    },
+    "difference": {
+      "full_periods": 0,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x0.0p+0",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    },
+    "expected": {
+      "full_periods": 0,
+      "roundtrip": {
+        "equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_native_equal": {
+          "status": "value",
+          "type": "builtins.bool",
+          "value": true
+        },
+        "zero_projected": {
+          "hex": "0x0.0p+0",
+          "status": "finite",
+          "type": "builtins.float"
+        }
+      },
+      "seconds_into_period_hex": "0x1.0000000000000p-2",
+      "status": "exact",
+      "type": "tudatpy.kernel.astro.time_representation.Time"
+    }
+  },
+  "operation_stage": "predicates",
+  "ordinal": 0,
+  "original_error": null,
+  "predicates": {
+    "equal_is_not_true": {
+      "status": "value",
+      "type": "builtins.bool",
+      "value": false
+    },
+    "offset_is_not_zero": {
+      "status": "value",
+      "type": "builtins.bool",
+      "value": false
+    },
+    "projected_not_float": {
+      "status": "value",
+      "type": "builtins.bool",
+      "value": false
+    },
+    "projected_word_differs": {
+      "status": "value",
+      "type": "builtins.bool",
+      "value": false
+    }
+  },
+  "results": {
+    "equal": {
+      "status": "value",
+      "type": "builtins.bool",
+      "value": true
+    },
+    "not_equal": null,
+    "offset": {
+      "hex": "0x0.0p+0",
+      "status": "finite",
+      "type": "builtins.float"
+    },
+    "projected": {
+      "hex": "0x1.0000000000000p-2",
+      "status": "finite",
+      "type": "builtins.float"
+    }
+  },
+  "scheduled": {
+    "hex": "0x1.0000000000000p-2",
+    "status": "finite",
+    "type": "builtins.float"
+  },
+  "schema": "ariadna-native-epoch-check-v1",
+  "scope": {
+    "arc": "clock-control",
+    "arc_ordinal": 0,
+    "boundary": "end",
+    "incoming": [
+      "0x1.0000000000000p+0",
+      "-0x1.0000000000000p+1",
+      "0x1.8000000000000p+1",
+      "-0x1.0000000000000p+2",
+      "0x1.4000000000000p+2",
+      "-0x1.8000000000000p+2",
+      "0x1.f400000000000p+10"
+    ],
+    "metadata": {
+      "end_epoch_tdb_s_hex": "0x1.0000000000000p-2",
+      "index": 0,
+      "profile": "manufactured-rkdp87-clock-control",
+      "start_epoch_tdb_s_hex": "0x0.0p+0"
+    },
+    "origin": null
+  },
+  "stages": [
+    "constructor",
+    "equality",
+    "subtraction",
+    "offset",
+    "projection",
+    "predicates"
+  ],
+  "verdict": "passed"
+}

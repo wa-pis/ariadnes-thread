@@ -1,0 +1,22 @@
+E43.2 independent capture/hook review: PASS after ordering correction
+Base revision: b6d86c637e77c6fb9ffd2410bbc7c8dece285e86.
+Scope: read-only review of the optional terminal recorder, original epoch recorder, propagation/flight hooks, unchanged builder forwarding path, and relevant artificial regression source. No repository edits, tests, native imports, SPICE, integration, optimizer or production audit calls were performed in this review.
+
+One material first-error edge was found and resolved before full qualification: the post-dispatch saving-settings read originally preceded the existing integration-completion, detected-guard and TNW-attestation checks, so a getter KeyboardInterrupt/SystemExit could conceal an already-reached original refusal. I reread the corrected propagation source: all three original checks now precede the after-settings hook. The owner added six artificial shared-path cases covering guard/native/TNW refusal versus both interruption types; I read those cases but did not execute them. The owner reports 67 focused passes, two live exclusions and clean Ruff; full qualification remains root's responsibility.
+
+No remaining material ordering or custody issue was found. Unarmed hooks return without inspecting native objects, and terminal=False preserves the E42 recording path. The original constructor/equality/subtraction/projection/predicate sequence remains authoritative. Terminal processing begins only after the original end witness has been published and its exact bytes checked and hashed. The surrounding observe_check context rethrows an original exception even when extraction, publication or terminal replay also fails; secondary failures stay separately recorded.
+
+History staging retains actual key/row references, object IDs and reference tuples, without native scalar extraction, comparison, hashing, cloning or replay. Later capture validates key/mapping identity, count and native order, binds the actual terminal object to the original gate operand, and retains full local rows, restored SSB digests and adjacent-tail words. Pending stages report capture-incomplete and prevent a later arc binding. Original earlier guard/native/TNW failures can honestly leave pending evidence without an end capsule; missing/lossy capture never admits an endpoint.
+
+Replay mutates only a fresh reconstructed clone after the witness seal. Identity checks protect every retained key, and post-replay snapshots check the saved predecessor and terminal for changes. Mutation, return value/type and modeled internal subtraction are recorded separately; raw capsules keep the saved/internal bridge unqualified. The separate saved-only auditor and new qualification authority must establish any conditional source-sequence/identity claim.
+
+The flight path still uses the original full-span environment and actual new_state/new_mass. No archived replacement, reset-time assignment, key relabeling, changed force, integrator branch or numerical gate was introduced. The workflow retains exact burn-prefix comparison before conditional coast dispatch. Minor-step False is explicitly a source-pinned builder argument with native readback unavailable, not an invented getter observation.
+
+Limitations: this is a source review, not runtime/native parity, an observed internal rollback operand, an upstream cause attribution, an endpoint repair, mission closure or physical validation. Controlled native qualification, complete frozen portable/live suites and the actual cold path must pass independently before retained E43.3 dispatch. No retained science was run by this reviewer.
+
+Reviewed source SHA256 pins:
+ae26e6a5060642518a494221c7d317407abfdd1f139b059559143dbc541270a9  src/space_nav/research_native_epoch/capture.py
+831a4230e8b7d57e2fd3e336a65068d53045d5b5abc709e633e8bfee4dff3fc3  src/space_nav/research_native_epoch/terminal.py
+2e5937a814d4c1359edd3b49d8622b99dcbbdce66822d43bda652993f6e147df  src/space_nav/research_propagation.py
+baf39e28a159b61cbbb29d004fab32ef5769d34db8b078e2e7ad18a80fce75ff  src/space_nav/research_e37/flight.py
+485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a  src/space_nav/trajectory.py

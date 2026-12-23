@@ -1,0 +1,62 @@
+Read-only binary inspection; no binding/native code was executed.
+kernel SHA256 4b36447713fef9a6ec23a73bd5642833381a0645ee573573144ed492f88b1f12
+COMMAND: nm -nC /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/tudatpy/kernel.so
+0000000000beb9f4 T tudat::propagators::createMassPropagationEnvironmentUpdaterSettings(std::__1::map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>, std::__1::allocator<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>>>, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::vector<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>, std::__1::allocator<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>>>>>>, tudat::simulation_setup::SystemOfBodies const&)
+
+COMMAND: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/llvm-objdump --disassemble --demangle --start-address=0xbeb9f4 --stop-address=0xbeba58 /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/tudatpy/kernel.so
+
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/tudatpy/kernel.so:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000000beb9f4 <tudat::propagators::createMassPropagationEnvironmentUpdaterSettings(std::__1::map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>, std::__1::allocator<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>>>, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::vector<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>, std::__1::allocator<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>>>>>>, tudat::simulation_setup::SystemOfBodies const&)>:
+  beb9f4: d104c3ff     	sub	sp, sp, #0x130
+  beb9f8: a90d6ffc     	stp	x28, x27, [sp, #0xd0]
+  beb9fc: a90e67fa     	stp	x26, x25, [sp, #0xe0]
+  beba00: a90f5ff8     	stp	x24, x23, [sp, #0xf0]
+  beba04: a91057f6     	stp	x22, x21, [sp, #0x100]
+  beba08: a9114ff4     	stp	x20, x19, [sp, #0x110]
+  beba0c: a9127bfd     	stp	x29, x30, [sp, #0x120]
+  beba10: 910483fd     	add	x29, sp, #0x120
+  beba14: d0005549     	adrp	x9, 0x1695000 <dyld_stub_binder+0x1695000>
+  beba18: f943a129     	ldr	x9, [x9, #0x740]
+  beba1c: f9400129     	ldr	x9, [x9]
+  beba20: f81a03a9     	stur	x9, [x29, #-0x60]
+  beba24: f900091f     	str	xzr, [x8, #0x10]
+  beba28: aa0803e9     	mov	x9, x8
+  beba2c: f8008d3f     	str	xzr, [x9, #0x8]!
+  beba30: f9000fe8     	str	x8, [sp, #0x18]
+  beba34: f9000109     	str	x9, [x8]
+  beba38: 910223e8     	add	x8, sp, #0x88
+  beba3c: 91002118     	add	x24, x8, #0x8
+  beba40: a9097fff     	stp	xzr, xzr, [sp, #0x90]
+  beba44: f90047f8     	str	x24, [sp, #0x88]
+  beba48: f840841b     	ldr	x27, [x0], #0x8
+  beba4c: f9000be0     	str	x0, [sp, #0x10]
+  beba50: eb00037f     	cmp	x27, x0
+  beba54: 54002400     	b.eq	0xbebed4 <tudat::propagators::createMassPropagationEnvironmentUpdaterSettings(std::__1::map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>, std::__1::allocator<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>>>, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::vector<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>, std::__1::allocator<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>>>>>>, tudat::simulation_setup::SystemOfBodies const&)+0x4e0>
+
+COMMAND: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/llvm-objdump --disassemble --demangle --start-address=0xbebed4 --stop-address=0xbebf18 /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/tudatpy/kernel.so
+
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/tudatpy/kernel.so:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000000beb9f4 <tudat::propagators::createMassPropagationEnvironmentUpdaterSettings(std::__1::map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>, std::__1::allocator<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>>>, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::vector<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>, std::__1::allocator<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>>>>>>, tudat::simulation_setup::SystemOfBodies const&)>:
+  bebed4: d2800001     	mov	x1, #0x0                ; =0
+  bebed8: 910223e0     	add	x0, sp, #0x88
+  bebedc: 97dedb9a     	bl	0x3a2d44 <std::__1::__tree<std::__1::__value_type<tudat::propagators::EnvironmentModelsToUpdate, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>, std::__1::__map_value_compare<tudat::propagators::EnvironmentModelsToUpdate, std::__1::__value_type<tudat::propagators::EnvironmentModelsToUpdate, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>, std::__1::less<tudat::propagators::EnvironmentModelsToUpdate>, true>, std::__1::allocator<std::__1::__value_type<tudat::propagators::EnvironmentModelsToUpdate, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>>>::destroy(std::__1::__tree_node<std::__1::__value_type<tudat::propagators::EnvironmentModelsToUpdate, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>, void*>*)>
+  bebee0: f85a03a8     	ldur	x8, [x29, #-0x60]
+  bebee4: d0005549     	adrp	x9, 0x1695000 <dyld_stub_binder+0x1695000>
+  bebee8: f943a129     	ldr	x9, [x9, #0x740]
+  bebeec: f9400129     	ldr	x9, [x9]
+  bebef0: eb08013f     	cmp	x9, x8
+  bebef4: 54000641     	b.ne	0xbebfbc <tudat::propagators::createMassPropagationEnvironmentUpdaterSettings(std::__1::map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>, std::__1::allocator<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>>>, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::vector<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>, std::__1::allocator<std::__1::shared_ptr<tudat::basic_astrodynamics::MassRateModel>>>>>>, tudat::simulation_setup::SystemOfBodies const&)+0x5c8>
+  bebef8: a9527bfd     	ldp	x29, x30, [sp, #0x120]
+  bebefc: a9514ff4     	ldp	x20, x19, [sp, #0x110]
+  bebf00: a95057f6     	ldp	x22, x21, [sp, #0x100]
+  bebf04: a94f5ff8     	ldp	x24, x23, [sp, #0xf0]
+  bebf08: a94e67fa     	ldp	x26, x25, [sp, #0xe0]
+  bebf0c: a94d6ffc     	ldp	x28, x27, [sp, #0xd0]
+  bebf10: 9104c3ff     	add	sp, sp, #0x130
+  bebf14: d65f03c0     	ret

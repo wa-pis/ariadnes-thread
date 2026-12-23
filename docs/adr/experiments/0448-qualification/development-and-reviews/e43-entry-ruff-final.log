@@ -1,0 +1,15 @@
+ERROR conda.cli.main_run:execute(148): `conda run ruff check src/space_nav/research_native_epoch/inputs.py src/space_nav/research_native_epoch/workflow.py src/space_nav/research_native_epoch/__main__.py src/space_nav/research_native_epoch/__init__.py tests/test_native_terminal_entry.py tests/test_native_terminal_workflow.py` failed. (See above for error)
+F401 [*] `space_nav.research_e38.__main__.write` imported but unused
+  --> tests/test_native_terminal_entry.py:21:45
+   |
+19 | from space_nav.research_e36.trial import CaseData, digest
+20 | from space_nav.research_e37.inputs import ARCS, PROFILES, read
+21 | from space_nav.research_e38.__main__ import write
+   |                                             ^^^^^
+22 | from space_nav.research_e41.storage import files
+23 | from space_nav.research_native_epoch import capture, inputs as terminal_inputs
+   |
+help: Remove unused import: `space_nav.research_e38.__main__.write`
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

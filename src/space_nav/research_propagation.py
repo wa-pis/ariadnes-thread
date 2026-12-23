@@ -24,7 +24,9 @@ from .research import (
     _canonical_object,
 )
 from .research_e33.tnw_capture import ArcCapture, CaptureCampaign, command_digest
-from .research_native_epoch.capture import observe_check, predicate
+from .research_native_epoch.capture import (
+    observe_check, predicate, stage_terminal_history, stage_terminal_settings,
+)
 from .research_precision_profiles import (
     ExplicitIntegrationProfile, FIXED_ORIGIN_PROFILE_IDS, OriginMode,
     STEP_REFINEMENT_PROFILE_ID, get_profile,
@@ -603,6 +605,7 @@ def _run_sampled_arc(
         thrust_enabled=burn_id is not None,
         **({"integration_origin_name": origin_name} if origin is not None else {}),
     )
+    stage_terminal_settings(coupled, integrator)
     prior_attempts = budget.native_arc_propagations
     try:
         if tnw_capture is not None:
@@ -644,6 +647,7 @@ def _run_sampled_arc(
         raise detected  # Known event before final-epoch mismatch.
     if tnw_capture is not None:
         tnw_capture.require_attestation()
+    stage_terminal_settings(coupled, integrator, phase="after")
     native_times = None
     try:
         if exact_native_start or retained_history is not None:
@@ -653,6 +657,7 @@ def _run_sampled_arc(
             # Guard every saved native state, even in that case.
             native_history = simulator.state_history_time_object
             native_times = sorted(native_history, reverse=backward)
+            stage_terminal_history(native_times, native_history, backward=backward)
             _exact_native_start_receipt(native_times, epoch, Time, arc)
             samples = [(at.to_float(), native_history[at]) for at in native_times]
         else:

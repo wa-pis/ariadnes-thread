@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-ra",
+    "-p",
+    "no:cacheprovider",
+    "-m",
+    "live",
+    "--basetemp",
+    "/private/tmp/ariadna-e43-qualification-z8gk3qg5/live-tmp"
+  ],
+  "pid": 3709,
+  "runner_pid": 98797
+}

@@ -1,0 +1,22 @@
+E43.1 independent final design review: PASS
+
+Reviewed base revision: 5368cb050cb2be0e905cca6c0f3b22ae09632a50.
+Canonical repository: /Users/agrudin/dev/my/ariadna.
+Final ADR0448 SHA256: 2366f22e3d7f5a1bccba6834445a71f7cbb74d8a6b05fc12bce11fc34502c317
+Final design inventory SHA256: ec68455a424f970768b2a9cc07c361f8b9490f59f0ae1a799b9e16d50726729a
+
+Scope: read-only independent review of ADR0448, its terminal-time design inventory, the two retained source reviews and selected binary evidence, current E43 OpenSpec requirement/scenarios/tasks/proposal/design, ROADMAP, CURRENT_STATE and ADR index. Selected installed headers and current production sources were read to check terminal rollback, accepted-step saving, scalarization, copy/assignment and in-place addition facts.
+
+All 34 selected pins verified against actual bytes: 10 retained-input pins, 8 current source pins, 13 installed source/binary pins and 3 review/evidence pins. The six selected E42 run artifacts also agree with immutable ADR0447 retention; the eight current source pins agree with their historical E42 qualification inventory. No runtime/test source differences were present. Existing E42 qualification supports those unchanged historical bytes; prospective E43 changes must receive fresh E43 authority and must not relabel the consumed E42 receipt.
+
+The scientific question is measurable and source-supported: obtain the missing adjacent saved native keys and independently test the original split-difference/scalar/reconstruction/add-back sequence against the new endpoint. The additional predecessor observation justifies a new conditional two-arc measurement; it is not authorization to repeat an unchanged endpoint-only E42 recipe. Exact case39 scientific burn-prefix comparison, fresh state/mass carry, full-span environment/setup order and all existing physical inputs, T2 settings, sampled guards and native epoch gates remain mandatory. No repair, resumed fit, optimizer, T3/transit/reverse branch or automatic retry is adopted.
+
+Original decisions, short-circuit predicates and the first exception remain authoritative. Extra native proofs/replays are deferred until the original end-epoch decision and first witness are sealed. Guard, capture, custody and cancellation failures retain partial evidence and prevent later scientific arcs. The design distinguishes process success, artifact validity, capture completeness, reconstruction consistency, internal attribution and endpoint acceptance.
+
+The saved-key/internal-operand boundary is explicit: map/getter/by-value/copy/assignment/rollback identity requires qualification, and modeled intermediates cannot be called native internal observations. Internal C++ arithmetic must remain distinct from Python-bound return-copy subtraction. The final ADR now explicitly requires the pinned fused multiply-add to use one rounding and says "missing saved predecessor" rather than "precise missing operand". I reread these final edits; the wording caveat is resolved.
+
+E43.2/.3 remain unstarted and unqualified. The phases coherently require authenticated static admission, artificial and controlled Time/zero-derivative terminal cases, actual cold entry and independent stdlib audit, frozen full portable/live qualification, committed/pushed new authority and fresh exact-input/runtime/resource preflight before one retained observation. Control/mission arc counts and actual wall/CPU/RSS/disk/file/byte metrics are separated, no artificial campaign quota is introduced, and uninstrumented ephemeris query counts remain unavailable.
+
+Limitations: this review does not prove a specific historical or future internal predecessor, an upstream cause, a numerical repair, successful endpoint admission, mission closure or external physical validity. Source and binary structure establish a testable hypothesis; runtime parity, copy/rollback identity, nonreproduction and unresolved outcomes must be assessed honestly by the prospective qualification and observation.
+
+Review execution: byte/source/document reads and SHA256 checks only. Zero native imports, SPICE queries, propagation/integration, optimizer calls, runtime tests or production audit invocations. No repository files, source, tests, Git state or scientific evidence were modified. This external review file is the only requested output write. No material design blocker remains.
