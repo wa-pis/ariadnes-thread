@@ -1,0 +1,18 @@
+--- a/src/space_nav/research_orbit_campaign.py
++++ b/src/space_nav/research_orbit_campaign.py
+@@ -47 +47 @@
+-    path = Path('/private/tmp')/('ariadna-orbit-'+sha256(key.encode()).hexdigest()+'.lock')
++    path = Path('/tmp')/('ariadna-orbit-'+sha256(key.encode()).hexdigest()+'.lock')
+--- a/tests/portable_artificial_inputs.py
++++ b/tests/portable_artificial_inputs.py
+@@ -59 +59 @@
+-campaign.Path = lambda value: lock_root if str(value) == '/private/tmp' else original_path(value)
++campaign.Path = lambda value: lock_root if str(value) == '/tmp' else original_path(value)
+--- a/tests/test_research_orbit_campaign.py
++++ b/tests/test_research_orbit_campaign.py
+@@ -27 +27 @@
+-        return directory if str(value) == '/private/tmp' else Path(value)
++        return directory if str(value) == '/tmp' else Path(value)
+@@ -164 +164 @@
+-campaign.Path = lambda value: lock_root if str(value) == '/private/tmp' else original_path(value)
++campaign.Path = lambda value: lock_root if str(value) == '/tmp' else original_path(value)

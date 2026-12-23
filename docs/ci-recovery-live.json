@@ -1,0 +1,386 @@
+{
+  "baseline": "1cf7073780c08d917bc3d5672885e562c3d35e9a",
+  "current_head": "e2ebe1dee63fc8a4bf3777405c355ecb8c183494",
+  "runs": {
+    "51360687630": {
+      "head": "346cde2fc0dcf56bcc5d54143f099e39cb39af53",
+      "outcomes": {
+        "passed": 482,
+        "failed": 2,
+        "skipped": 46
+      },
+      "selected": 530,
+      "complete": true,
+      "same_original_live_nodeids": true,
+      "failures": [
+        {
+          "duration_s": 0.9778136560000803,
+          "event": "report",
+          "nodeid": "tests/test_native_epoch_workflow.py::test_saved_admission_keeps_case39_and_historical_center_separate",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_native_epoch_workflow.py:25: in test_saved_admission_keeps_case39_and_historical_center_separate\n    bundle = inputs.admit(ROOT)\n             ^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_native_epoch/inputs.py:109: in admit\n    \"clock\": dict(qualified_clock())}\n                  ^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_native_epoch/capture.py:96: in qualified_clock\n    result = dict(clock_qualification())\n                  ^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_departure_grid/time.py:210: in clock_qualification\n    raise TimeContractError(\"unresolved-time-contract: unsupported Python or osx-arm64 binary64 ABI\")\nE   space_nav.research_departure_grid.time.TimeContractError: unresolved-time-contract: unsupported Python or osx-arm64 binary64 ABI"
+        },
+        {
+          "duration_s": 0.47287331299980906,
+          "event": "report",
+          "nodeid": "tests/test_native_epoch_workflow.py::test_manufactured_native_two_arc_entry_and_independent_audit",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_native_epoch_workflow.py:102: in test_manufactured_native_two_arc_entry_and_independent_audit\n    'clock':dict(qualified_clock()), 'last_accepted':'case-00000030'}\n                 ^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_native_epoch/capture.py:96: in qualified_clock\n    result = dict(clock_qualification())\n                  ^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_departure_grid/time.py:210: in clock_qualification\n    raise TimeContractError(\"unresolved-time-contract: unsupported Python or osx-arm64 binary64 ABI\")\nE   space_nav.research_departure_grid.time.TimeContractError: unresolved-time-contract: unsupported Python or osx-arm64 binary64 ABI"
+        }
+      ],
+      "skip_reason_counts": {
+        "pinned native Time ABI": 3,
+        "constructed Time qualification targets only the retained osx-arm64 build": 7,
+        "Only the Darwin/arm64 fenv ABI has been inspected": 1,
+        "No static native arithmetic observation for this platform": 1,
+        "Only the installed Darwin/arm64 CSPICE ABI was inspected": 34
+      },
+      "skip_nodeids_and_reasons_match_reference": true,
+      "skip_nodeid_reason_sha256": "5612e44cdedbd0d6207fe702022faee1c6c0e03a2943f4c450dac1627b66c23a"
+    },
+    "51362670391": {
+      "head": "1f95cb8017bb44552bb340faf94e694470f40dd2",
+      "outcomes": {
+        "passed": 482,
+        "failed": 2,
+        "skipped": 46
+      },
+      "selected": 530,
+      "complete": true,
+      "same_original_live_nodeids": true,
+      "failures": [
+        {
+          "duration_s": 0.8911322150000274,
+          "event": "report",
+          "nodeid": "tests/test_native_epoch_workflow.py::test_saved_admission_keeps_case39_and_historical_center_separate",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_native_epoch_workflow.py:25: in test_saved_admission_keeps_case39_and_historical_center_separate\n    bundle = inputs.admit(ROOT)\n             ^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_native_epoch/inputs.py:109: in admit\n    \"clock\": dict(qualified_clock())}\n                  ^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_native_epoch/capture.py:96: in qualified_clock\n    result = dict(clock_qualification())\n                  ^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_departure_grid/time.py:210: in clock_qualification\n    raise TimeContractError(\"unresolved-time-contract: unsupported Python or osx-arm64 binary64 ABI\")\nE   space_nav.research_departure_grid.time.TimeContractError: unresolved-time-contract: unsupported Python or osx-arm64 binary64 ABI"
+        },
+        {
+          "duration_s": 0.026180466999960572,
+          "event": "report",
+          "nodeid": "tests/test_native_epoch_workflow.py::test_manufactured_native_two_arc_entry_and_independent_audit",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_native_epoch_workflow.py:102: in test_manufactured_native_two_arc_entry_and_independent_audit\n    'clock':dict(qualified_clock()), 'last_accepted':'case-00000030'}\n                 ^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_native_epoch/capture.py:96: in qualified_clock\n    result = dict(clock_qualification())\n                  ^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_departure_grid/time.py:210: in clock_qualification\n    raise TimeContractError(\"unresolved-time-contract: unsupported Python or osx-arm64 binary64 ABI\")\nE   space_nav.research_departure_grid.time.TimeContractError: unresolved-time-contract: unsupported Python or osx-arm64 binary64 ABI"
+        }
+      ],
+      "skip_reason_counts": {
+        "pinned native Time ABI": 3,
+        "constructed Time qualification targets only the retained osx-arm64 build": 7,
+        "Only the Darwin/arm64 fenv ABI has been inspected": 1,
+        "No static native arithmetic observation for this platform": 1,
+        "Only the installed Darwin/arm64 CSPICE ABI was inspected": 34
+      },
+      "skip_nodeids_and_reasons_match_reference": true,
+      "skip_nodeid_reason_sha256": "5612e44cdedbd0d6207fe702022faee1c6c0e03a2943f4c450dac1627b66c23a"
+    },
+    "51364546224": {
+      "head": "1d6372457d28360c7318635de72239c9d93e7469",
+      "outcomes": {
+        "passed": 482,
+        "failed": 2,
+        "skipped": 46
+      },
+      "selected": 530,
+      "complete": true,
+      "same_original_live_nodeids": true,
+      "failures": [
+        {
+          "duration_s": 0.755079042000034,
+          "event": "report",
+          "nodeid": "tests/test_native_epoch_workflow.py::test_saved_admission_keeps_case39_and_historical_center_separate",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_native_epoch_workflow.py:25: in test_saved_admission_keeps_case39_and_historical_center_separate\n    bundle = inputs.admit(ROOT)\n             ^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_native_epoch/inputs.py:109: in admit\n    \"clock\": dict(qualified_clock())}\n                  ^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_native_epoch/capture.py:96: in qualified_clock\n    result = dict(clock_qualification())\n                  ^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_departure_grid/time.py:210: in clock_qualification\n    raise TimeContractError(\"unresolved-time-contract: unsupported Python or osx-arm64 binary64 ABI\")\nE   space_nav.research_departure_grid.time.TimeContractError: unresolved-time-contract: unsupported Python or osx-arm64 binary64 ABI"
+        },
+        {
+          "duration_s": 0.022781198000075165,
+          "event": "report",
+          "nodeid": "tests/test_native_epoch_workflow.py::test_manufactured_native_two_arc_entry_and_independent_audit",
+          "outcome": "failed",
+          "phase": "call",
+          "traceback": "tests/test_native_epoch_workflow.py:102: in test_manufactured_native_two_arc_entry_and_independent_audit\n    'clock':dict(qualified_clock()), 'last_accepted':'case-00000030'}\n                 ^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_native_epoch/capture.py:96: in qualified_clock\n    result = dict(clock_qualification())\n                  ^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_departure_grid/time.py:210: in clock_qualification\n    raise TimeContractError(\"unresolved-time-contract: unsupported Python or osx-arm64 binary64 ABI\")\nE   space_nav.research_departure_grid.time.TimeContractError: unresolved-time-contract: unsupported Python or osx-arm64 binary64 ABI"
+        }
+      ],
+      "skip_reason_counts": {
+        "pinned native Time ABI": 3,
+        "constructed Time qualification targets only the retained osx-arm64 build": 7,
+        "Only the Darwin/arm64 fenv ABI has been inspected": 1,
+        "No static native arithmetic observation for this platform": 1,
+        "Only the installed Darwin/arm64 CSPICE ABI was inspected": 34
+      },
+      "skip_nodeids_and_reasons_match_reference": true,
+      "skip_nodeid_reason_sha256": "5612e44cdedbd0d6207fe702022faee1c6c0e03a2943f4c450dac1627b66c23a"
+    },
+    "51367709574": {
+      "head": "e2ebe1dee63fc8a4bf3777405c355ecb8c183494",
+      "outcomes": {
+        "passed": 484,
+        "skipped": 46
+      },
+      "selected": 530,
+      "complete": true,
+      "same_original_live_nodeids": true,
+      "failures": [],
+      "skip_reason_counts": {
+        "pinned native Time ABI": 3,
+        "constructed Time qualification targets only the retained osx-arm64 build": 7,
+        "Only the Darwin/arm64 fenv ABI has been inspected": 1,
+        "No static native arithmetic observation for this platform": 1,
+        "Only the installed Darwin/arm64 CSPICE ABI was inspected": 34
+      },
+      "skip_nodeids_and_reasons_match_reference": true,
+      "skip_nodeid_reason_sha256": "5612e44cdedbd0d6207fe702022faee1c6c0e03a2943f4c450dac1627b66c23a"
+    }
+  },
+  "proof": {
+    "completed_runs_have_identical_skip_nodeid_reason_sets": true,
+    "current_skip_bearing_test_sources": {
+      "tests/test_native_terminal_live.py": {
+        "baseline_sha256": "f47fb12422cfbed70ef58473514bad730f26becae1e78a6379f747bb7bd72f7d",
+        "current_sha256": "f47fb12422cfbed70ef58473514bad730f26becae1e78a6379f747bb7bd72f7d",
+        "byte_identical": true,
+        "all_completed_run_source_bytes_identical": true,
+        "latest_repaired_run_source_byte_identical": true
+      },
+      "tests/test_research_departure_grid_time.py": {
+        "baseline_sha256": "c58417492c2924c36d06a37d21a03156a02fa12c4efc1ab72fddf9b9dd278dc1",
+        "current_sha256": "c58417492c2924c36d06a37d21a03156a02fa12c4efc1ab72fddf9b9dd278dc1",
+        "byte_identical": true,
+        "all_completed_run_source_bytes_identical": true,
+        "latest_repaired_run_source_byte_identical": true
+      },
+      "tests/test_research_native_epoch_capture.py": {
+        "baseline_sha256": "fd9229585896ffcbd1324b9548b961c849583b9a480895b3483ac0683acb4b76",
+        "current_sha256": "fd9229585896ffcbd1324b9548b961c849583b9a480895b3483ac0683acb4b76",
+        "byte_identical": true,
+        "all_completed_run_source_bytes_identical": true,
+        "latest_repaired_run_source_byte_identical": true
+      },
+      "tests/test_trajectory_ephemeris.py": {
+        "baseline_sha256": "0ff49b622fa8c703cab6fec3d64d0d454a44d5c97eb261b353382d2cdabfb697",
+        "current_sha256": "0ff49b622fa8c703cab6fec3d64d0d454a44d5c97eb261b353382d2cdabfb697",
+        "byte_identical": true,
+        "all_completed_run_source_bytes_identical": true,
+        "latest_repaired_run_source_byte_identical": true
+      },
+      "tests/test_trajectory_spk.py": {
+        "baseline_sha256": "459dd01f625131928c5ff02b6b43a56157bac3dd9df8286df4e8b7ce1926e047",
+        "current_sha256": "459dd01f625131928c5ff02b6b43a56157bac3dd9df8286df4e8b7ce1926e047",
+        "byte_identical": true,
+        "all_completed_run_source_bytes_identical": true,
+        "latest_repaired_run_source_byte_identical": true
+      }
+    },
+    "no_changed_skip_bearing_test_source": true,
+    "all_original_live_nodeids_preserved_in_current_collection": true,
+    "new_native_epoch_changes_add_no_skip_calls_or_decorators": true,
+    "latest_repaired_live_run": "51367709574",
+    "latest_repaired_live_skip_set_unchanged": true,
+    "protected_src_count": 151,
+    "protected_src_bytes_equal_to_pre_repair_live_run": true,
+    "two_previously_failed_live_nodes_now_pass": {
+      "tests/test_native_epoch_workflow.py::test_saved_admission_keeps_case39_and_historical_center_separate": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "tests/test_native_epoch_workflow.py::test_manufactured_native_two_arc_entry_and_independent_audit": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      }
+    },
+    "protected_src_bytes_equal_to_original_1cf7073": true
+  },
+  "existing_skips": [
+    {
+      "nodeid": "tests/test_native_terminal_live.py::test_frozen_time_and_known_rollback_controls_qualify_bridge",
+      "reason": "pinned native Time ABI"
+    },
+    {
+      "nodeid": "tests/test_research_departure_grid_time.py::test_pinned_clock_abi_and_source_build_without_loading_trajectory",
+      "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+    },
+    {
+      "nodeid": "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[same-hour]",
+      "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+    },
+    {
+      "nodeid": "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[rollover]",
+      "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+    },
+    {
+      "nodeid": "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[0.01-1.99]",
+      "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+    },
+    {
+      "nodeid": "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[1e-18-1.000000000000001]",
+      "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+    },
+    {
+      "nodeid": "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[3598.75-3599.875]",
+      "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+    },
+    {
+      "nodeid": "tests/test_research_departure_grid_time.py::test_native_rollover_error_can_exceed_rounding_of_the_short_word",
+      "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+    },
+    {
+      "nodeid": "tests/test_research_native_epoch_capture.py::test_constructed_pinned_native_time_exact_alias_rollover_and_zero",
+      "reason": "pinned native Time ABI"
+    },
+    {
+      "nodeid": "tests/test_research_native_epoch_capture.py::test_constructed_native_normalization_subtraction_and_projection_match_independent_oracle",
+      "reason": "pinned native Time ABI"
+    },
+    {
+      "nodeid": "tests/test_trajectory_ephemeris.py::test_native_queries_preserve_sampled_fpcr",
+      "reason": "Only the Darwin/arm64 fenv ABI has been inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_ephemeris.py::test_native_arithmetic_binary_matches_static_observation",
+      "reason": "No static native arithmetic observation for this platform"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-1]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-2]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-19]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-1]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-2]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-19]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-1]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-2]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-19]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-1.0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-32.0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-1.0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-32.0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-1.0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-32.0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_spk_position_replay_distinguishes_fused_rounding",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_loaded_spk_chain_coverage_contains_candidate_interval[native-readback]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Sun-10-expected_chain0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mercury-1-expected_chain1]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Venus-2-expected_chain2]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Earth-399-expected_chain3]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Moon-301-expected_chain4]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mars-499-expected_chain5]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Jupiter-599-expected_chain6]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Saturn-699-expected_chain7]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[300.0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[150.0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[75.0]",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_saturn_junction_query_order_is_repeatable",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_saturn_source_file_segment_inventory",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    },
+    {
+      "nodeid": "tests/test_trajectory_spk.py::test_unknown_spk_body_has_no_descriptor",
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "schema": "ariadna-ci-recovery-baseline-v1",
+  "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51360699395",
+  "tooling_revision": "346cde2fc0dcf56bcc5d54143f099e39cb39af53",
+  "measured_revision": "1cf7073780c08d917bc3d5672885e562c3d35e9a",
+  "purpose": "Independent diagnostic groups on the original clean Ubuntu checkout; not full mandatory qualification. Both diagnostic jobs intentionally return nonzero because the required complete lanes were not run.",
+  "full_mandatory_qualification": false,
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]",
+  "collections": {
+    "portable": {
+      "nodeids": 11283,
+      "sha256": "25002b65ef3f95d7db1ab3ceb786000af1d8fa2c6f9b0e7ba6b3da28a145c4e0",
+      "identical_on_both_runners": true
+    },
+    "live": {
+      "nodeids": 530,
+      "sha256": "3548f1c17674455a70e4ffec6a5a7222a5788a24908ccbbc83310cb1eb7f5d78",
+      "identical_on_both_runners": true
+    },
+    "archive": {
+      "nodeids": 42,
+      "sha256": "b46100f45a3a741be025082ea817ac57fab8f13c87a89f27cc12b53134dd307f",
+      "identical_on_both_runners": true
+    }
+  },
+  "runners": {
+    "portable": {
+      "prefix": "/home/runner/miniconda3/envs/space-nav-ci-portable",
+      "executable": "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+      "installed_package_path": "/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/__init__.py",
+      "installed_package_check": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+          "-IB",
+          "-c",
+          "from pathlib import Path; import space_nav; p=Path(space_nav.__file__).resolve(); print(p); assert p.is_relative_to(Path('src').resolve()), 'editable import is outside measured clone'"
+        ],
+        "elapsed_s": 0.06898889099988992,
+        "returncode": 0
+      },
+      "resolved_package_count": 399,
+      "direct_package_builds": [
+        {
+          "name": "numpy",
+          "version": "1.26.4",
+          "build": "py312heda63a1_0"
+        },
+        {
+          "name": "plotly",
+          "version": "6.3.0",
+          "build": "pyhd8ed1ab_0"
+        },
+        {
+          "name": "pytest",
+          "version": "8.4.2",
+          "build": "pyhcf101f3_1"
+        },
+        {
+          "name": "python",
+          "version": "3.12.14",
+          "build": "h5f976f7_3_cpython"
+        },
+        {
+          "name": "ruff",
+          "version": "0.15.2",
+          "build": "h40fa522_0"
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.1",
+          "build": "py312h54fa4ab_1"
+        },
+        {
+          "name": "setuptools",
+          "version": "83.0.0",
+          "build": "pyh332efcf_0"
+        },
+        {
+          "name": "spiceypy",
+          "version": "8.2.0",
+          "build": "py312h0ec8046_1"
+        },
+        {
+          "name": "streamlit",
+          "version": "1.49.1",
+          "build": "pyhd8ed1ab_0"
+        },
+        {
+          "name": "tudat-resources",
+          "version": "2.4",
+          "build": "h68c723b_5"
+        },
+        {
+          "name": "tudatpy",
+          "version": "1.0.0",
+          "build": "py312h3558349_3"
+        },
+        {
+          "name": "uv",
+          "version": "0.12.9",
+          "build": "h86a270d_0"
+        }
+      ],
+      "conda_explicit_sha256": "b8493295b32201a5ac66c2703a2a108be3bb50fdfdaf4a91fd96ac002dd59452",
+      "resolved_package_urls_sha256": "6d38feaf928e6ec0821e6496c4d165d306618e7a4d8ed7c8cf1de91635e429ee",
+      "snapshot_equal_before_after": true,
+      "snapshot_sha256": "afd2baf2429a3e0c609f870bab4b7c15593e9ce4ddde0816e2e04a0e699afb3b",
+      "nonignored_file_count": 3793,
+      "git_status": "",
+      "history_objects_and_paths_verified": {
+        "15c743fe9530d9d737d5263fbca9b7ff67612946": [
+          "src/space_nav/research_departure_grid/time.py",
+          "src/space_nav/research_e37/flight.py",
+          "src/space_nav/research_e41/branch.py",
+          "src/space_nav/research_precision_profiles.py",
+          "src/space_nav/research_propagation.py",
+          "src/space_nav/trajectory.py",
+          "tests/test_research_departure_grid_time.py"
+        ],
+        "19e3b38064edebe98212d762228ae1949981de66": [
+          "src/space_nav/research_e37/flight.py",
+          "src/space_nav/research_native_epoch/__main__.py",
+          "src/space_nav/research_native_epoch/audit.py",
+          "src/space_nav/research_native_epoch/capture.py",
+          "src/space_nav/research_native_epoch/workflow.py",
+          "src/space_nav/research_precision_profiles.py",
+          "src/space_nav/research_propagation.py",
+          "src/space_nav/trajectory.py"
+        ]
+      },
+      "cli": {
+        "command": [
+          "space-nav",
+          "--help"
+        ],
+        "elapsed_s": 0.10001697999996395,
+        "returncode": 0
+      },
+      "native_smoke": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+          "-IB",
+          "-c",
+          "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+        ],
+        "elapsed_s": 0.7306309699999929,
+        "returncode": 0
+      },
+      "native_smoke_stdout": "Real standard TudatPy kernels loaded; SpiceyPy 8.2.0"
+    },
+    "live": {
+      "prefix": "/home/runner/miniconda3/envs/space-nav-ci-live",
+      "executable": "/home/runner/miniconda3/envs/space-nav-ci-live/bin/python",
+      "installed_package_path": "/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/__init__.py",
+      "installed_package_check": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-live/bin/python",
+          "-IB",
+          "-c",
+          "from pathlib import Path; import space_nav; p=Path(space_nav.__file__).resolve(); print(p); assert p.is_relative_to(Path('src').resolve()), 'editable import is outside measured clone'"
+        ],
+        "elapsed_s": 0.06724440199991477,
+        "returncode": 0
+      },
+      "resolved_package_count": 399,
+      "direct_package_builds": [
+        {
+          "name": "numpy",
+          "version": "1.26.4",
+          "build": "py312heda63a1_0"
+        },
+        {
+          "name": "plotly",
+          "version": "6.3.0",
+          "build": "pyhd8ed1ab_0"
+        },
+        {
+          "name": "pytest",
+          "version": "8.4.2",
+          "build": "pyhcf101f3_1"
+        },
+        {
+          "name": "python",
+          "version": "3.12.14",
+          "build": "h5f976f7_3_cpython"
+        },
+        {
+          "name": "ruff",
+          "version": "0.15.2",
+          "build": "h40fa522_0"
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.1",
+          "build": "py312h54fa4ab_1"
+        },
+        {
+          "name": "setuptools",
+          "version": "83.0.0",
+          "build": "pyh332efcf_0"
+        },
+        {
+          "name": "spiceypy",
+          "version": "8.2.0",
+          "build": "py312h0ec8046_1"
+        },
+        {
+          "name": "streamlit",
+          "version": "1.49.1",
+          "build": "pyhd8ed1ab_0"
+        },
+        {
+          "name": "tudat-resources",
+          "version": "2.4",
+          "build": "h68c723b_5"
+        },
+        {
+          "name": "tudatpy",
+          "version": "1.0.0",
+          "build": "py312h3558349_3"
+        },
+        {
+          "name": "uv",
+          "version": "0.12.9",
+          "build": "h86a270d_0"
+        }
+      ],
+      "conda_explicit_sha256": "b8493295b32201a5ac66c2703a2a108be3bb50fdfdaf4a91fd96ac002dd59452",
+      "resolved_package_urls_sha256": "6d38feaf928e6ec0821e6496c4d165d306618e7a4d8ed7c8cf1de91635e429ee",
+      "snapshot_equal_before_after": true,
+      "snapshot_sha256": "afd2baf2429a3e0c609f870bab4b7c15593e9ce4ddde0816e2e04a0e699afb3b",
+      "nonignored_file_count": 3793,
+      "git_status": "",
+      "history_objects_and_paths_verified": {
+        "15c743fe9530d9d737d5263fbca9b7ff67612946": [
+          "src/space_nav/research_departure_grid/time.py",
+          "src/space_nav/research_e37/flight.py",
+          "src/space_nav/research_e41/branch.py",
+          "src/space_nav/research_precision_profiles.py",
+          "src/space_nav/research_propagation.py",
+          "src/space_nav/trajectory.py",
+          "tests/test_research_departure_grid_time.py"
+        ],
+        "19e3b38064edebe98212d762228ae1949981de66": [
+          "src/space_nav/research_e37/flight.py",
+          "src/space_nav/research_native_epoch/__main__.py",
+          "src/space_nav/research_native_epoch/audit.py",
+          "src/space_nav/research_native_epoch/capture.py",
+          "src/space_nav/research_native_epoch/workflow.py",
+          "src/space_nav/research_precision_profiles.py",
+          "src/space_nav/research_propagation.py",
+          "src/space_nav/trajectory.py"
+        ]
+      },
+      "cli": {
+        "command": [
+          "space-nav",
+          "--help"
+        ],
+        "elapsed_s": 0.09621988899993994,
+        "returncode": 0
+      },
+      "native_smoke": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-live/bin/python",
+          "-IB",
+          "-c",
+          "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+        ],
+        "elapsed_s": 0.8440409689999342,
+        "returncode": 0
+      },
+      "native_smoke_stdout": "Real standard TudatPy kernels loaded; SpiceyPy 8.2.0"
+    }
+  },
+  "diagnostics": [
+    {
+      "group": "A-9 / TNW historical runtime",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run"
+      ],
+      "selected_nodeids": [
+        "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run"
+      ],
+      "returncode": 1,
+      "elapsed_s": 1.728403870000193,
+      "passed_calls": 0,
+      "first_failure": {
+        "nodeid": "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run",
+        "phase": "call",
+        "outcome": "failed",
+        "traceback": "tests/test_e37_a9_transfer.py:31: in test_cold_saved_entry_and_unqualified_run\n    assert got.returncode == 0, got.stderr\nE   AssertionError: b'Traceback (most recent call last):\nE       File \"<frozen runpy>\", line 198, in _run_module_as_main\nE       File \"<frozen runpy>\", line 88, in _run_code\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_e37/__main__.py\", line 219, in <module>\nE         main()\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_e37/__main__.py\", line 173, in main\nE         write(directory, inputs.anchor(repo))\nE                          ^^^^^^^^^^^^^^^^^^^\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_e37/inputs.py\", line 78, in anchor\nE         measured = e36_audit.check_row(row, command, profile, evidence_seed, reference, radii,\nE                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_e36/audit.py\", line 174, in check_row\nE         _admitted_frame(admits[0])\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_e33/tnw_audit.py\", line 98, in _admitted_frame\nE         raise ValueError(\"unexpected fixed-origin admission schema or runtime\")\nE     ValueError: unexpected fixed-origin admission schema or runtime\nE     '\nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python', '-IB', '-m', 'space_nav.research_e37', 'saved', '/tmp/pytest-of-runner/pytest-0/test_cold_saved_entry_and_unqu0/saved.json', '/home/runner/work/ariadnes-thread/ariadnes-thread/source'], returncode=1, stdout=b'', stderr=b'Traceback (most recent call last):\\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_e37/__main__.py\", line 219, in <module>\\n    main()\\n  File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_e37/__main__.py\", line 173, in main\\n    write(directory, inputs.anchor(repo))\\n                     ^^^^^^^^^^^^^^^^^^^\\n  File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_e37/inputs.py\", line 78, in anchor\\n    measured = e36_audit.check_row(row, command, profile, evidence_seed, reference, radii,\\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_e36/audit.py\", line 174, in check_row\\n    _admitted_frame(admits[0])\\n  File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_e33/tnw_audit.py\", line 98, in _admitted_frame\\n    raise ValueError(\"unexpected fixed-origin admission schema or runtime\")\\nValueError: unexpected fixed-origin admission schema or runtime\\n').returncode"
+      },
+      "first_failure_flushed_before_final_summary": true
+    },
+    {
+      "group": "E43 installed source or binary identity after full Git history",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free"
+      ],
+      "returncode": 1,
+      "elapsed_s": 0.6904176000000461,
+      "passed_calls": 0,
+      "first_failure": {
+        "nodeid": "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free",
+        "phase": "call",
+        "outcome": "failed",
+        "traceback": "tests/test_native_terminal_workflow.py:37: in test_retained_terminal_saved_admission_is_cold_and_native_free\n    assert process.returncode == 0, process.stderr.decode()\nE   AssertionError: Traceback (most recent call last):\nE       File \"/tmp/pytest-of-runner/pytest-1/test_retained_terminal_saved_a0/saved.py\", line 9, in <module>\nE         main()\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_epoch/__main__.py\", line 178, in main\nE         bundle = saved_bundle(repo, boundary, args.terminal)\nE                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_epoch/__main__.py\", line 31, in saved_bundle\nE         return boundary.saved_terminal(repo) if terminal else boundary.saved(repo)\nE                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_epoch/inputs.py\", line 217, in admit_terminal\nE         require(file_sha256(safe_file(Path(sys.prefix), name)) == pin,\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_e37/inputs.py\", line 34, in require\nE         raise ValueError(f\"E37: {message}\")\nE     ValueError: E37: E43 installed source or binary changed\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python', '-IB', '/tmp/pytest-of-runner/pytest-1/test_retained_terminal_saved_a0/saved.py', 'saved', '/tmp/pytest-of-runner/pytest-1/test_retained_terminal_saved_a0/saved.json', '/home/runner/work/ariadnes-thread/ariadnes-thread/source', '--terminal'], returncode=1, stdout=b'', stderr=b'Traceback (most recent call last):\\n  File \"/tmp/pytest-of-runner/pytest-1/test_retained_terminal_saved_a0/saved.py\", line 9, in <module>\\n    main()\\n  File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_epoch/__main__.py\", line 178, in main\\n    bundle = saved_bundle(repo, boundary, args.terminal)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_epoch/__main__.py\", line 31, in saved_bundle\\n    return boundary.saved_terminal(repo) if terminal else boundary.saved(repo)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_epoch/inputs.py\", line 217, in admit_terminal\\n    require(file_sha256(safe_file(Path(sys.prefix), name)) == pin,\\n  File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_e37/inputs.py\", line 34, in require\\n    raise ValueError(f\"E37: {message}\")\\nValueError: E37: E43 installed source or binary changed\\n').returncode"
+      },
+      "first_failure_flushed_before_final_summary": true
+    },
+    {
+      "group": "Orbit interprocess lock path",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents"
+      ],
+      "returncode": 1,
+      "elapsed_s": 0.4628715280000506,
+      "passed_calls": 0,
+      "first_failure": {
+        "nodeid": "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents",
+        "phase": "call",
+        "outcome": "failed",
+        "traceback": "tests/test_research_orbit_campaign.py:57: in test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents\n    result = campaign.run_campaign(path, root)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/space_nav/research_orbit_campaign.py:211: in run_campaign\n    with _exclusive(template, output):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/contextlib.py:137: in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\nsrc/space_nav/research_orbit_campaign.py:48: in _exclusive\n    descriptor = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-fdc194e04c15f972f375dccf954d27c4e5700a784529b0320c10bd9ae6a44b23.lock'"
+      },
+      "first_failure_flushed_before_final_summary": true
+    },
+    {
+      "group": "Common-entry shared precision fixture ancestry",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[gate-equality]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[position-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[velocity-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-drift]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-in-gate]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[noncoeval]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[archive-epoch-mismatch]"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[gate-equality]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[position-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[velocity-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-drift]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-in-gate]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[noncoeval]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[archive-epoch-mismatch]"
+      ],
+      "returncode": 1,
+      "elapsed_s": 3.7557095650001884,
+      "passed_calls": 0,
+      "first_failure": {
+        "nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[gate-equality]",
+        "phase": "setup",
+        "outcome": "failed",
+        "traceback": "tests/test_research_common_entry_coast_campaign.py:36: in artificial_parent\n    request_path = step_request(base / \"step\", case=\"noncontraction\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_research_step_refinement_campaign.py:92: in artificial_request\n    assert process.returncode == 0, (old_result, (old_output/\"stderr.log\").read_text())\nE   AssertionError: ({'checkout_unchanged': True, 'continuous_safety_verified': False, 'counters': {'attempted_arcs': 0, 'completed_arcs': 0, 'control_attempts': 0, 'evaluations_attempted': 0}, 'decisions': [], ...}, 'Traceback (most recent call last):\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_precision_campaign.py\", line 1297, in run\nE         data, admitted_pins = admit(request)\nE                               ^^^^^^^^^^^^^^\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_precision_campaign.py\", line 370, in admit\nE         sources = _source_inventory(request, bundle, source_admission[\\'source_sha256\\'], qualification, pins)\nE                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_precision_campaign.py\", line 211, in _source_inventory\nE         _require(set(old) <= set(current) and {Path(name).name for name in set(current)-set(old)} == _NEW\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_precision_campaign.py\", line 75, in _require\nE         raise ValueError(\\'precision campaign \\'+label)\nE     ValueError: precision campaign explicit new runtime inventory\nE     ')\nE   assert 2 == 0\nE    +  where 2 = CompletedProcess(args=['/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python', '-I', '-B', '-m', 'space_nav.research_precision_campaign', '/tmp/pytest-of-runner/pytest-3/common-entry-history0/step/baseline/request.json', '--output', '/tmp/pytest-of-runner/pytest-3/common-entry-history0/step/baseline-output'], returncode=2, stdout=b'', stderr=b'').returncode"
+      },
+      "first_failure_flushed_before_final_summary": true
+    },
+    {
+      "group": "Continuous shared empirical fixture marker path",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas"
+      ],
+      "returncode": 1,
+      "elapsed_s": 55.93638785500002,
+      "passed_calls": 0,
+      "first_failure": {
+        "nodeid": "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+        "phase": "setup",
+        "outcome": "failed",
+        "traceback": "tests/test_research_continuous_cli.py:88: in empirical\n    return _empirical.__wrapped__(tmp_path_factory)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_research_orbit_epoch_span_cli.py:41: in empirical\n    return _empirical.__wrapped__(tmp_path_factory)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_research_orbit_span_cli.py:84: in empirical\n    Path('/private/tmp/ariadna-e29-span-artificial-basis-path.txt').write_text(record['path'] + '\\n')\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/pathlib.py:1047: in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/pathlib.py:1013: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-e29-span-artificial-basis-path.txt'"
+      },
+      "first_failure_flushed_before_final_summary": true
+    },
+    {
+      "group": "E23 cold artificial archives",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[affine]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[quadratic]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[coupled]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[cancellation]"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[affine]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[quadratic]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[coupled]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[cancellation]"
+      ],
+      "returncode": 0,
+      "elapsed_s": 2.076765244999933,
+      "passed_calls": 5,
+      "first_failure": null,
+      "first_failure_flushed_before_final_summary": null
+    },
+    {
+      "group": "E24 cold proposal and audits",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]",
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[central-slsqp-interior-two-block-v1]"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]",
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[central-slsqp-interior-two-block-v1]"
+      ],
+      "returncode": 0,
+      "elapsed_s": 3.6120720450001045,
+      "passed_calls": 2,
+      "first_failure": null,
+      "first_failure_flushed_before_final_summary": null
+    }
+  ],
+  "clock_observation": "The E23 five-parameter and E24 two-parameter cold groups passed in this run. The suspected floating-point deadline flake was not reproduced here; separate controlled-clock evidence is required.",
+  "inventory_comparison": {
+    "comparison": "Baseline Linux inventories versus local post-fix collection; final Linux post-fix artifacts remain a separate check.",
+    "portable": {
+      "before": 11283,
+      "local_after": 11359,
+      "missing": 0,
+      "added": 76,
+      "old_relative_order_preserved": true
+    },
+    "live": {
+      "before": 530,
+      "local_after": 530,
+      "missing": 0,
+      "added": 0,
+      "old_relative_order_preserved": true
+    },
+    "archive": {
+      "before": 42,
+      "local_after": 47,
+      "missing": 0,
+      "added": 5,
+      "old_relative_order_preserved": true
+    }
+  },
+  "artifacts": {
+    "portable": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51360699395/artifacts/17672999791",
+    "live": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51360699395/artifacts/17672684885",
+    "raw_inventories": "All exact nodeids and logs remain in the GitHub artifacts; no large inventories are embedded here."
+  }
+}
