@@ -3,8 +3,9 @@
 Base: `1cf7073780c08d917bc3d5672885e562c3d35e9a` (`origin/dev`, checked
 2026-12-23). Work is isolated in `ci/restore-validation`, a full clone and
 the distinct `space-nav-ci-restore-20261223` Conda environment. No research
-checkout, index, environment, process or scheduler is modified. E44.2 has
-separate uncommitted work; this CI branch neither qualifies that checkout nor
+checkout, index, environment, process or scheduler is modified. E44.2 began as
+separate uncommitted work and was independently published at `238e523` while
+these checks ran; this CI branch neither qualifies that checkout nor
 authorizes E44.3. All production sources, historical evidence, dependency pins,
 scientific gates and `moon_to_mars.py` remain unchanged in this package.
 
@@ -42,6 +43,8 @@ it was not observed in this particular Linux baseline. Environment/import,
 installed CLI and real native smoke checks pass before these diagnostics.
 The [durable baseline receipt](ci-recovery-baseline.json) records exact commands,
 first tracebacks, package builds, inventory hashes and unchanged snapshots.
+The [live failures, success and unchanged existing skip inventory](ci-recovery-live.json)
+preserve the complete Linux live evidence separately from pending portable/Make acceptance.
 
 ## Repairs and test mapping
 
@@ -90,7 +93,7 @@ Synthetic successes are labeled and never described as A-9 or case39 replay.
   required` in the unique environment. Their corrected data boundaries plus
   two exact refusal controls pass in 0.06 s; historical launcher bytes stay fixed.
 - The [full Ubuntu live run at `346cde2`](https://github.com/wa-pis/ariadnes-thread/actions/runs/51360687630)
-  completed all 530 cases in 1,019.66 s: 528 passed, two E42 tests failed at the
+  completed all 530 cases in 1,019.66 s: 482 passed, 46 existing skips and two E42 tests failed at the
   exact `TimeContractError: unresolved-time-contract: unsupported Python or
   osx-arm64 binary64 ABI`. Checkout snapshots were identical and JUnit complete.
   The saved test had already authenticated its historical inputs; the native
@@ -98,6 +101,9 @@ Synthetic successes are labeled and never described as A-9 or case39 replay.
   test-only assertion split preserves both original live nodeids and every
   qualified positive assertion. Twenty cheap custody/guard/refusal checks pass
   in 3.12 s; no genuine native test was rerun on the busy research host.
+  Existing skips are three pinned-Time-ABI, seven constructed-Time-build,
+  one fenv-ABI, one static-arithmetic-platform and 34 inspected-CSPICE-ABI
+  checks. They were not introduced or expanded by this CI patch.
 - Portable fixtures/real locks/common-entry: 22 focused passes in 26.91 s;
   legacy source refusal passes separately. A larger synthetic continuation
   check was intentionally interrupted after one pass in 210.82 s to preserve

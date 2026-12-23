@@ -2,14 +2,14 @@
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
 
-## Current: E44 exact-hour coast construction designed
+## Research snapshot at CI base `1cf7073`
 
 [ADR0450](docs/adr/0450-design-exact-hour-checkpoint-coast.md) selects a fixed hour-checkpoint ladder with the actual case39 commands and unchanged model/T2/T3 words/gates. Independent source/API/arithmetic reviews support restricted domains; no native confirmation yet.
 Keep the original fresh burn, then 23 hour endpoints and the original day endpoint; carry raw local7 and exact native identity, reuse one original logical-coast origin/profile. Restart topology is a new numerical method and must be qualified.
-Next: E44.2 optional maintained entry/controller and cold audit; static actual-input admission, artificial and controlled qualification, then frozen full portable/live, Ruff/strict before E44.3. No retained run in this stage.
+Research advanced separately to [dev `238e523`](https://github.com/wa-pis/ariadnes-thread/commit/238e52338bbcebedbbe14864c9e1595b4ed0935b); see its [current E44.2 status](https://github.com/wa-pis/ariadnes-thread/blob/238e52338bbcebedbbe14864c9e1595b4ed0935b/CURRENT_STATE.md). This CI checkout freezes the earlier base and supplies no authority for that revision or E44.3.
 [ADR0449](docs/adr/0449-retain-native-terminal-time-roundtrip.md) preserves E43.3: two fresh arcs, exact prefix, two complete source-consistent capsules, passing cold audit. Original equality still refuses +2⁻⁴¹ s; conditional bridge, no direct hidden C++ observation.
 E43.2: 11,241 portable / 530 live passes, 27 controlled challenges, frozen checkout; [receipt](docs/adr/experiments/0448-native-terminal-qualification.json). Runtime unchanged; full tests not repeated for E44.1 docs.
-Independent CI recovery on `ci/restore-validation`: [test mapping/evidence](docs/ci-recovery.md), all original nodeids retained; 19 reporting and 20 E42 custody/refusal checks/Ruff/strict pass. Exact `1cf7073` Linux baseline completed seven diagnostic groups. First full live: 528 pass, two strict E42 ABI refusals; test-only split preserves genuine native positives on matching backend. Full corrected Ubuntu qualification remains pending. E44.2 stays separate; no E44 execution authority.
+Independent CI recovery on `ci/restore-validation`: [test mapping/evidence](docs/ci-recovery.md), all original nodeids retained; 19 reporting and 20 E42 custody/refusal checks/Ruff/strict pass. Exact `1cf7073` Linux baseline completed seven diagnostic groups. First full live: 482 pass, 46 existing ABI skips, two strict E42 refusals; split preserves native positives on matching backend. Full corrected Ubuntu qualification pending. E44.2 stays separate; no E44 authority.
 E41/E42/E43 consumed. Last accepted case30 seam: 14,393,288.539 km / 978.865870 m/s. M3/task 3.9 open; checkpoint exactness will not itself close the physical target.
 Automation active under standing continuation authorization, without artificial quotas; scheduler authoritative. Stop for a required user decision/access or achieved goal.
 
