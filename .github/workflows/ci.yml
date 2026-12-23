@@ -62,12 +62,13 @@ jobs:
         shell: bash -el {0}
         working-directory: source
     env:
-      CI_RESULTS: ${{ runner.temp }}/ariadna-ci/${{ matrix.lane }}
       CI_RUNNER: ${{ github.workspace }}/tooling/scripts/ci_runner.py
     steps:
       - name: Initialize external diagnostics directory
         working-directory: ${{ github.workspace }}
-        run: mkdir -p "$CI_RESULTS"
+        run: |
+          echo "CI_RESULTS=$RUNNER_TEMP/ariadna-ci/${{ matrix.lane }}" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/ariadna-ci/${{ matrix.lane }}"
       - name: Check out reporting tools
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
