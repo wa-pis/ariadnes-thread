@@ -664,6 +664,686 @@
       ],
       "raw_artifact_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-e2ebe1d-quality",
       "full_failure_tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-e2ebe1d-quality/all-first-failure-tracebacks.txt"
+    },
+    {
+      "run_id": 51391406686,
+      "quality_job_id": 158786718612,
+      "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51391406686",
+      "source_sha": "88b2b546a49333a7a6d7e3cd4196dfced2c45f90",
+      "job_conclusion": "failure",
+      "job_completed_at": "2026-12-23T18:33:37Z",
+      "developer_check": {
+        "checkout_unchanged": true,
+        "environment": "space-nav-ci-quality",
+        "head": "88b2b546a49333a7a6d7e3cd4196dfced2c45f90",
+        "returncode": 2,
+        "success": false
+      },
+      "make": {
+        "command": [
+          "make",
+          "ENV=space-nav-ci-quality",
+          "check"
+        ],
+        "elapsed_s": 4678.395799351,
+        "returncode": 2
+      },
+      "portable_summary": "26 failed, 11602 passed, 53 skipped, 531 deselected in 4674.21s (1:17:54)",
+      "portable_elapsed_s": 4674.21,
+      "live_executed": false,
+      "live_reason": "make stopped after nonzero portable pytest; independent live jobs are separate evidence",
+      "ruff": {
+        "command": [
+          "conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav-ci-quality",
+          "ruff",
+          "check",
+          "src",
+          "tests"
+        ],
+        "returncode": 0,
+        "stdout_confirmation": true
+      },
+      "cli": {
+        "command": [
+          "space-nav",
+          "--help"
+        ],
+        "elapsed_s": 0.06385220200002095,
+        "returncode": 0
+      },
+      "native_smoke": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+          "-IB",
+          "-c",
+          "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+        ],
+        "elapsed_s": 0.6203458170000431,
+        "returncode": 0
+      },
+      "freeze": {
+        "file_count_before": 3866,
+        "file_count_after": 3866,
+        "head_equal": true,
+        "status_before": "",
+        "status_after": "",
+        "snapshots_equal": true,
+        "file_hash_maps_equal": true,
+        "before_snapshot_sha256": "b900c58fe93d0b303c82ee31ad2f16eefc2c34b51e069a5ca063da0a717023e4",
+        "after_snapshot_sha256": "b900c58fe93d0b303c82ee31ad2f16eefc2c34b51e069a5ca063da0a717023e4"
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit",
+          "first_error": "assert ('pytest_minutes: 120' in 'name: CI\\n\\non:\\n  pull_request:\\n  push:\\n    branches: [main, dev]\\n  workflow_dispatch:\\n    inputs:\\n      baseli...     test -z \"$BASELINE_REF\"\\n          test \"$RUFF_RESULT\" = success\\n          test \"$REGRESSION_RESULT\" = success\\n')",
+          "test_file_unchanged_in_cd90abf": false,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-first-error]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-files]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-stat]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-process]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-first-error]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-files]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-stat]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-process]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[files]",
+          "first_error": "AssertionError: assert SystemExit(2) is SystemExit('unexpected active exit')",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[stat]",
+          "first_error": "AssertionError: assert SystemExit(2) is SystemExit('unexpected active exit')",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[process]",
+          "first_error": "AssertionError: assert SystemExit(2) is SystemExit('unexpected active exit')",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-files]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-stat]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-process]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-files]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-stat]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-process]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[first-error]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[files]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[stat]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[process]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[files]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[stat]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[process]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges",
+          "first_error": "AssertionError",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        }
+      ],
+      "raw_artifact_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-88b2b54-quality",
+      "full_failure_tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-88b2b54-quality/all-first-failure-tracebacks.txt"
+    },
+    {
+      "run_id": 51381769636,
+      "quality_job_id": 158753129476,
+      "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51381769636",
+      "source_sha": "cd90abfd58f5e89260216f8a85862137cbeef195",
+      "job_conclusion": "failure",
+      "job_completed_at": "2026-12-23T18:38:59Z",
+      "developer_check": {
+        "checkout_unchanged": true,
+        "environment": "space-nav-ci-quality",
+        "head": "cd90abfd58f5e89260216f8a85862137cbeef195",
+        "returncode": 2,
+        "success": false
+      },
+      "make": {
+        "command": [
+          "make",
+          "ENV=space-nav-ci-quality",
+          "check"
+        ],
+        "elapsed_s": 7733.5604712449995,
+        "returncode": 2
+      },
+      "portable_summary": "62 failed, 11561 passed, 53 skipped, 531 deselected in 7729.25s (2:08:49)",
+      "portable_elapsed_s": 7729.25,
+      "live_executed": false,
+      "live_reason": "make stopped after nonzero portable pytest; independent live jobs are separate evidence",
+      "ruff": {
+        "command": [
+          "conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav-ci-quality",
+          "ruff",
+          "check",
+          "src",
+          "tests"
+        ],
+        "returncode": 0,
+        "stdout_confirmation": true
+      },
+      "cli": {
+        "command": [
+          "space-nav",
+          "--help"
+        ],
+        "elapsed_s": 0.09860976400000254,
+        "returncode": 0
+      },
+      "native_smoke": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+          "-IB",
+          "-c",
+          "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+        ],
+        "elapsed_s": 0.38026947099990593,
+        "returncode": 0
+      },
+      "freeze": {
+        "file_count_before": 3862,
+        "file_count_after": 3862,
+        "head_equal": true,
+        "status_before": "",
+        "status_after": "",
+        "snapshots_equal": true,
+        "file_hash_maps_equal": true,
+        "before_snapshot_sha256": "303d00605a049015d6ea3fbc1a8ed0b96749a2a2409ff84fb73740cc36e039a2",
+        "after_snapshot_sha256": "303d00605a049015d6ea3fbc1a8ed0b96749a2a2409ff84fb73740cc36e039a2"
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_extension_launch.py::test_archived_restart_binds_without_science",
+          "first_error": "ValueError: input SHA256: tests/test_long_b_study.py",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-first-error]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-files]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-stat]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-process]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-first-error]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-files]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-stat]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-process]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[files]",
+          "first_error": "AssertionError: assert SystemExit(2) is SystemExit('unexpected active exit')",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[stat]",
+          "first_error": "AssertionError: assert SystemExit(2) is SystemExit('unexpected active exit')",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[process]",
+          "first_error": "AssertionError: assert SystemExit(2) is SystemExit('unexpected active exit')",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-files]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-stat]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-process]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-files]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-stat]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-process]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[first-error]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[files]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[stat]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[process]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[files]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[stat]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[process]",
+          "first_error": "SystemExit: 2",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[passed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[corrupt-receipt]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_parent_watchdog_and_receipts_without_launching_a_child[watchdog]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_post_cutoff.py::test_preparation_requires_all_sources_and_actual_frozen_bytes",
+          "first_error": "ValueError: preparation file digest: tests/test_long_b_study.py",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_post_cutoff_inputs.py::test_archive_read_checks_inherited_profiles_and_guard_metadata_only",
+          "first_error": "ValueError: input SHA256: tests/test_long_b_study.py",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[construct]",
+          "first_error": "assert [] == [True]",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges",
+          "first_error": "AssertionError",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+          "first_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_cold_continuous_crosses_o0/continuous/worker.stderr.log'",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[native]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-70487caed7528cc0cb54e2fb8643c0ae4ba4adf65051d8e274f45b6b8d935629.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[import]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-fb35e8c3c20d92ec5dd6929e2edeb3225b18ac381161c81136346341cc9fe9b3.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[terminate]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-e9e34ac37ae8df1c51cd319b880fd7ddf89dc40d60179b9673bef8aa6e596fea.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[mutate]",
+          "first_error": "assert (not False and \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-a78f02d9453f13d7822be71b8e607c0b8f5f1eeaa9cb8cf84fd467710d700e7f.lock'\" and False)",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_cold_supervisor_forwards_user_interrupt_without_restart",
+          "first_error": "AssertionError: ('{\"exit_code\": 2, \"output\": \"/tmp/pytest-of-runner/pytest-0/test_cold_supervisor_forwards_0/continuous\"}",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_research_continuous_cli.py::test_signalled_parent_without_return_refuses_before_factory",
+          "first_error": "assert (not False and 'orbit-result.json' in \"FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/ariadna-orbit-ce785e1d21d5cb423644f9b1e3f3088b24c7728ee8924c26a3ab538454e507ff.lock'\")",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_research_precision_campaign.py::test_actual_published_ssb_unit_domain_joins_without_current_qualification",
+          "first_error": "space_nav.research_precision_audit.PrecisionAuditError: regular pinned file /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0404-precision-qualification.json",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_actual_cold_derived_pair_is_distinct_and_independently_verified",
+          "first_error": "AssertionError: {'deadline_s': 8335.433290295001, 'finished_s': 8185.527877262, 'first_error': 'ValueError: ValueError: derive child failed; see retained stderr', 'model_adopted': False, ...}",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_original_row_corruption_fails_independent_math_without_repair",
+          "first_error": "AssertionError: assert False",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[numeric]",
+          "first_error": "assert False is True",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[classification]",
+          "first_error": "assert False is True",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[inventory]",
+          "first_error": "assert False is True",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[lineage]",
+          "first_error": "assert False is True",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[descriptor]",
+          "first_error": "assert False is True",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[old-hash]",
+          "first_error": "assert False is True",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[context]",
+          "first_error": "assert False is True",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[row-identities]",
+          "first_error": "assert False is True",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_saved_report_cannot_promote_failed_derivation_child",
+          "first_error": "assert (None == 2)",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_actual_cold_import_trace_keeps_auditor_independent_of_producer_and_native",
+          "first_error": "AssertionError: {'deadline_s': 8337.945174654, 'finished_s': 8188.049284402, 'first_error': 'ValueError: ValueError: derive child failed; see retained stderr', 'model_adopted': False, ...}",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_phase_watchdog_interrupts_blocking_report_readback",
+          "first_error": "AssertionError: assert False",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_audit_rejects_reidentified_derivation_receipts[bool-exit]",
+          "first_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_independent_audit_rejects0/receipt-tamper/audit-completion.json'",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_audit_rejects_reidentified_derivation_receipts[extended-clock]",
+          "first_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_independent_audit_rejects1/receipt-tamper/audit-completion.json'",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_audit_rejects_reidentified_derivation_receipts[before-episode]",
+          "first_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_independent_audit_rejects2/receipt-tamper/audit-completion.json'",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_audit_rejects_reidentified_derivation_receipts[after-audit-start]",
+          "first_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_independent_audit_rejects3/receipt-tamper/audit-completion.json'",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_audit_rejects_reidentified_derivation_receipts[bool-clock]",
+          "first_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_independent_audit_rejects4/receipt-tamper/audit-completion.json'",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_research_sensitivity_derived.py::test_independent_audit_rejects_reidentified_derivation_receipts[claim-pin]",
+          "first_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_independent_audit_rejects5/receipt-tamper/audit-completion.json'",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": true
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[ok-passed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[wrong-hash-failed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        },
+        {
+          "nodeid": "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[late-failed]",
+          "first_error": "ValueError: pinned space-nav Python required",
+          "test_file_unchanged_in_cd90abf": true,
+          "test_file_unchanged_in_e6c2aaf": false
+        }
+      ],
+      "raw_artifact_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-cd90abf-quality",
+      "full_failure_tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-cd90abf-quality/all-first-failure-tracebacks.txt"
     }
   ],
   "completed_required_portable": [
@@ -2566,9 +3246,604 @@
         "E23/E24 did not fail in this complete cd90 attempt. Their later88 diagnostic failures and passing65 diagnostic are separate observations.",
         "All52 archive nodes plus the single unchanged SPK platform node were skipped, not passed."
       ]
+    },
+    {
+      "schema": "ariadna-ci-current-portable-attempt-v1",
+      "run_id": 51395928114,
+      "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51395928114",
+      "job_id": 158802403393,
+      "artifact_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51395928114/artifacts/17697716467",
+      "source_sha": "65e2aa3d3ab38130bf724fe92693b9878e815a6c",
+      "comparison_sha": "e6c2aafe8d4667eb1a39d40ce294a8561303aee3",
+      "portable_complete": true,
+      "success": false,
+      "selected": 11683,
+      "passed": 11603,
+      "failed": 27,
+      "errors": 0,
+      "skipped": 53,
+      "elapsed_s": 5116.548006641,
+      "returncode": 1,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "-vv",
+        "-rA",
+        "--tb=short",
+        "--show-capture=no",
+        "--offline",
+        "--junitxml=/home/runner/work/_temp/ariadna-ci/portable/junit.xml"
+      ],
+      "full_phase_summary_complete": true,
+      "incomplete": [],
+      "junit_count": 11683,
+      "junit_nodeids_exact": true,
+      "checks": {
+        "at_least_one_pass": true,
+        "checkout_unchanged": true,
+        "complete": true,
+        "junit_complete": true,
+        "junit_success": false,
+        "nonempty": true,
+        "pytest_success": false,
+        "same_order_and_collection": true
+      },
+      "inventories": {
+        "portable": {
+          "count": 11683,
+          "sha256": "d51566258d8ba0b246aad442023aea8b0bfeb398f4ec55e357bc6a4b13f5db53",
+          "three_artifact_copies_match": true,
+          "returncode": 0,
+          "collection_errors": []
+        },
+        "live": {
+          "count": 531,
+          "sha256": "cd0a7728c8729ed7aa1292684027dd6d3df71c4e2878599fae3beb99655c85f4",
+          "three_artifact_copies_match": true,
+          "returncode": 0,
+          "collection_errors": []
+        },
+        "archive": {
+          "count": 52,
+          "sha256": "cbf2c2acfd3414f6cdcc80511e83d101d5eb108cdcf787342c1d0429948c3e8e",
+          "three_artifact_copies_match": true,
+          "returncode": 0,
+          "collection_errors": []
+        }
+      },
+      "baseline_comparisons": {
+        "1cf": {
+          "portable": {
+            "before_count": 11283,
+            "after_count": 11683,
+            "retained_relative_order": true,
+            "removed": [],
+            "added_count": 400
+          },
+          "live": {
+            "before_count": 530,
+            "after_count": 531,
+            "retained_relative_order": true,
+            "removed": [],
+            "added_count": 1
+          },
+          "archive": {
+            "before_count": 42,
+            "after_count": 52,
+            "retained_relative_order": true,
+            "removed": [],
+            "added_count": 10
+          }
+        },
+        "684": {
+          "portable": {
+            "before_count": 11557,
+            "after_count": 11683,
+            "retained_relative_order": true,
+            "removed": [],
+            "added_count": 126
+          },
+          "live": {
+            "before_count": 531,
+            "after_count": 531,
+            "retained_relative_order": true,
+            "removed": [],
+            "added_count": 0
+          },
+          "archive": {
+            "before_count": 43,
+            "after_count": 52,
+            "retained_relative_order": true,
+            "removed": [
+              "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free"
+            ],
+            "added_count": 10
+          }
+        }
+      },
+      "frozen_checkout": {
+        "files": 3866,
+        "before_after_identical": true,
+        "status_clean": true,
+        "head_before": "65e2aa3d3ab38130bf724fe92693b9878e815a6c",
+        "head_after": "65e2aa3d3ab38130bf724fe92693b9878e815a6c",
+        "snapshot_sha256": {
+          "before": "394a306544634e075c13ad59805bbc3a61c3cfdcc4fb341a113f0f9d7cf8bf53",
+          "after": "394a306544634e075c13ad59805bbc3a61c3cfdcc4fb341a113f0f9d7cf8bf53"
+        }
+      },
+      "runtime_sources": {
+        "count": 156,
+        "baseline_sha": "684f8f5a97c3ad73d42d0c178634a27d6c39f77e",
+        "equal": true
+      },
+      "history": {
+        "15c743fe9530d9d737d5263fbca9b7ff67612946": [
+          "src/space_nav/research_departure_grid/time.py",
+          "src/space_nav/research_e37/flight.py",
+          "src/space_nav/research_e41/branch.py",
+          "src/space_nav/research_precision_profiles.py",
+          "src/space_nav/research_propagation.py",
+          "src/space_nav/trajectory.py",
+          "tests/test_research_departure_grid_time.py"
+        ],
+        "19e3b38064edebe98212d762228ae1949981de66": [
+          "src/space_nav/research_e37/flight.py",
+          "src/space_nav/research_native_epoch/__main__.py",
+          "src/space_nav/research_native_epoch/audit.py",
+          "src/space_nav/research_native_epoch/capture.py",
+          "src/space_nav/research_native_epoch/workflow.py",
+          "src/space_nav/research_precision_profiles.py",
+          "src/space_nav/research_propagation.py",
+          "src/space_nav/trajectory.py"
+        ],
+        "1cf7073780c08d917bc3d5672885e562c3d35e9a": [
+          "tests/test_long_b_study.py"
+        ],
+        "c51cfc76d941f368ad1af9dab47bf68b609c5bdc": [
+          "src/space_nav/research_e37/flight.py",
+          "src/space_nav/research_e37/inputs.py",
+          "src/space_nav/research_precision_profiles.py",
+          "src/space_nav/research_propagation.py",
+          "src/space_nav/trajectory.py"
+        ]
+      },
+      "history_paths": 21,
+      "smokes": {
+        "cli": {
+          "command": [
+            "space-nav",
+            "--help"
+          ],
+          "elapsed_s": 0.06965009900000041,
+          "returncode": 0
+        },
+        "native-smoke": {
+          "command": [
+            "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+            "-IB",
+            "-c",
+            "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+          ],
+          "elapsed_s": 0.5284635590000164,
+          "returncode": 0
+        },
+        "installed-package": {
+          "command": [
+            "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+            "-IB",
+            "-c",
+            "from pathlib import Path; import space_nav; p=Path(space_nav.__file__).resolve(); print(p); assert p.is_relative_to(Path('src').resolve()), 'editable import is outside measured clone'"
+          ],
+          "elapsed_s": 0.048801507000007405,
+          "returncode": 0
+        }
+      },
+      "failure_classification_counts": {
+        "already_repaired_e6_checkpoint_cases": 25,
+        "pending_infrastructure_selftest_repairs": 2
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[call]",
+          "phase": "call",
+          "first_traceback": "tests/test_ci_observability.py:185: in test_first_traceback_is_flushed_while_later_test_still_runs\n    assert f\"first-{phase}-failure\" in (tmp_path / \"console\").read_text()\nE   AssertionError: assert 'first-call-failure' in 'CI start: test_example.py::test_first \\nFCI report: test_example.py::test_first call\\n'\nE    +  where 'CI start: test_example.py::test_first \\nFCI report: test_example.py::test_first call\\n' = read_text()\nE    +    where read_text = (PosixPath('/tmp/pytest-of-runner/pytest-0/test_first_traceback_is_flushe0') / 'console').read_text",
+          "classification": "pending_infrastructure_selftest_repairs"
+        },
+        {
+          "nodeid": "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit",
+          "phase": "call",
+          "first_traceback": "tests/test_ci_observability.py:409: in test_workflow_independence_and_event_groups_are_explicit\n    assert \"pytest_minutes: 120\" in text and \"pytest_minutes: 60\" in text\nE   assert ('pytest_minutes: 120' in 'name: CI\\n\\non:\\n  pull_request:\\n  push:\\n    branches: [main, dev]\\n  workflow_dispatch:\\n    inputs:\\n      baseline_ref:\\n        description: Optional historical SHA for diagnostic-only evidence (never a green qualification)\\n        required: false\\n        default: \\'\\'\\n        type: string\\n      verify_make_check:\\n        description: Also run the exact developer make check command on a separate runner\\n        required: false\\n        default: false\\n        type: boolean\\n\\npermissions:\\n  contents: read\\n\\n# Pushes serialize by branch; a newer pending push can replace an older pending\\n# push. PR revisions replace stale checks. A manual control run has its own group.\\nconcurrency:\\n  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == \\'workflow_dispatch\\' && github.run_id || github.event.pull_request.number || github.ref }}\\n  cancel-in-progress: ${{ github.event_name == \\'pull_request\\' }}\\n\\njobs:\\n  ruff:\\n    name: Python quality\\n    runs-on: ubuntu-24.04\\n    timeout-minutes: 210\\n    defaults:\\n      run:\\n        shell: bash -el {0}\\n    steps:\\n      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4\\n        with:\\n          persist-credentials: false\\n          fetch-depth: 0\\n      - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3\\n        with:\\n          miniforge-version: latest\\n          environment-file: environment.yml\\n          activate-environment: space-nav-ci-quality\\n          auto-activate-base: false\\n          channel-priority: strict\\n      - name: Lint\\n        run: ruff check src tests scripts\\n      - name: Install package for requested developer acceptance\\n        if: ${{ inputs.verify_make_check }}\\n        run: uv pip install --no-deps --no-build-isolation --editable .\\n      - name: Run exact developer acceptance on unchanged checkout\\n        if: ${{ inputs.verify_make_check }}\\n        timeout-minutes: 180\\n        # setup-miniconda exports CONDA as its install directory; Make\\'s CONDA\\n        # variable instead denotes an executable. Keep the active prefix/name.\\n        run: env -u CONDA python scripts/ci_runner.py developer-check --output \"$RUNNER_TEMP/ariadna-ci/developer-check\"\\n      - name: Sanitize requested developer acceptance evidence\\n        if: ${{ always() && inputs.verify_make_check }}\\n        run: python scripts/ci_runner.py sanitize --output \"$RUNNER_TEMP/ariadna-ci/developer-check\"\\n      - name: Upload requested developer acceptance evidence\\n        if: ${{ always() && inputs.verify_make_check }}\\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4\\n        with:\\n          name: validation-make-check-${{ github.run_id }}-${{ github.run_attempt }}\\n          path: ${{ runner.temp }}/ariadna-ci/developer-check/\\n          if-no-files-found: error\\n          retention-days: 14\\n\\n  regression:\\n    name: ${{ matrix.lane }} regression\\n    runs-on: ubuntu-24.04\\n    timeout-minutes: ${{ matrix.job_minutes }}\\n    strategy:\\n      fail-fast: false\\n      matrix:\\n        include:\\n          - lane: portable\\n            # Measured complete Ubuntu runs span 85\\u2013120 min before the\\n            # restored continuous positives; retain upload/preparation margin.\\n            pytest_minutes: 150\\n            job_minutes: 180\\n          - lane: live\\n            pytest_minutes: 60\\n            job_minutes: 90\\n    defaults:\\n      run:\\n        shell: bash -el {0}\\n        working-directory: source\\n    env:\\n      CI_RUNNER: ${{ github.workspace }}/tooling/scripts/ci_runner.py\\n    steps:\\n      - name: Initialize external diagnostics directory\\n        working-directory: ${{ github.workspace }}\\n        run: |\\n          echo \"CI_RESULTS=$RUNNER_TEMP/ariadna-ci/${{ matrix.lane }}\" >> \"$GITHUB_ENV\"\\n          mkdir -p \"$RUNNER_TEMP/ariadna-ci/${{ matrix.lane }}\"\\n      - name: Check out reporting tools\\n        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4\\n        with:\\n          path: tooling\\n          persist-credentials: false\\n      - name: Check out measured source and full history\\n        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4\\n        with:\\n          path: source\\n          ref: ${{ inputs.baseline_ref || github.sha }}\\n          fetch-depth: 0\\n          persist-credentials: false\\n      - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3\\n        with:\\n          miniforge-version: latest\\n          environment-file: source/environment.yml\\n          activate-environment: space-nav-ci-${{ matrix.lane }}\\n          auto-activate-base: false\\n          channel-priority: strict\\n      - name: Install isolated editable package\\n        run: uv pip install --no-deps --no-build-isolation --editable .\\n      - name: Record environment, isolated import and historical Git objects\\n        run: python \"$CI_RUNNER\" prepare --output \"$CI_RESULTS\"\\n      - name: Verify installed CLI and real native runtime in separate processes\\n        run: python \"$CI_RUNNER\" smoke --output \"$CI_RESULTS\"\\n      - name: Preserve diagnostic-only historical baseline\\n        if: ${{ inputs.baseline_ref != \\'\\' }}\\n        timeout-minutes: 30\\n        run: python \"$CI_RUNNER\" diagnose --lane \"${{ matrix.lane }}\" --output \"$CI_RESULTS\"\\n      - name: Collect all three test inventories\\n        if: ${{ inputs.baseline_ref == \\'\\' }}\\n        run: python \"$CI_RUNNER\" collect --output \"$CI_RESULTS\"\\n      - name: Run complete required lane\\n        if: ${{ inputs.baseline_ref == \\'\\' }}\\n        timeout-minutes: ${{ matrix.pytest_minutes }}\\n        run: python \"$CI_RUNNER\" lane --lane \"${{ matrix.lane }}\" --output \"$CI_RESULTS\"\\n      - name: Verify mandatory completion and reports\\n        if: ${{ inputs.baseline_ref == \\'\\' }}\\n        run: python \"$CI_RUNNER\" verify --lane \"${{ matrix.lane }}\" --output \"$CI_RESULTS\"\\n      - name: Sanitize all published lane evidence\\n        if: always()\\n        run: python \"$CI_RUNNER\" sanitize --output \"$CI_RESULTS\"\\n      - name: Upload available lane evidence\\n        if: always()\\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4\\n        with:\\n          name: validation-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}\\n          path: ${{ env.CI_RESULTS }}/\\n          if-no-files-found: error\\n          retention-days: 14\\n\\n  quality:\\n    name: Python quality and scientific tests\\n    if: always()\\n    needs: [ruff, regression]\\n    runs-on: ubuntu-24.04\\n    timeout-minutes: 5\\n    steps:\\n      - name: Require explicit success of every mandatory job\\n        env:\\n          RUFF_RESULT: ${{ needs.ruff.result }}\\n          REGRESSION_RESULT: ${{ needs.regression.result }}\\n          BASELINE_REF: ${{ inputs.baseline_ref }}\\n        run: |\\n          test -z \"$BASELINE_REF\"\\n          test \"$RUFF_RESULT\" = success\\n          test \"$REGRESSION_RESULT\" = success\\n')",
+          "classification": "pending_infrastructure_selftest_repairs"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-first-error]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:705: in test_actual_main_preserves_exact_original_across_publication_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)], boundary=boundary)\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-files]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:705: in test_actual_main_preserves_exact_original_across_publication_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)], boundary=boundary)\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-stat]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:705: in test_actual_main_preserves_exact_original_across_publication_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)], boundary=boundary)\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-process]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:705: in test_actual_main_preserves_exact_original_across_publication_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)], boundary=boundary)\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-first-error]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:705: in test_actual_main_preserves_exact_original_across_publication_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)], boundary=boundary)\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-files]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:705: in test_actual_main_preserves_exact_original_across_publication_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)], boundary=boundary)\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-stat]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:705: in test_actual_main_preserves_exact_original_across_publication_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)], boundary=boundary)\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-process]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:705: in test_actual_main_preserves_exact_original_across_publication_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)], boundary=boundary)\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[files]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:734: in test_actual_main_preserves_unexpected_active_base_exception\n    assert caught.value is original\nE   AssertionError: assert SystemExit(2) is SystemExit('unexpected active exit')\nE    +  where SystemExit(2) = <ExceptionInfo SystemExit(2) tblen=4>.value",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[stat]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:734: in test_actual_main_preserves_unexpected_active_base_exception\n    assert caught.value is original\nE   AssertionError: assert SystemExit(2) is SystemExit('unexpected active exit')\nE    +  where SystemExit(2) = <ExceptionInfo SystemExit(2) tblen=4>.value",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[process]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:734: in test_actual_main_preserves_unexpected_active_base_exception\n    assert caught.value is original\nE   AssertionError: assert SystemExit(2) is SystemExit('unexpected active exit')\nE    +  where SystemExit(2) = <ExceptionInfo SystemExit(2) tblen=4>.value",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-files]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:750: in test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-stat]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:750: in test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-process]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:750: in test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-files]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:750: in test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-stat]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:750: in test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-process]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:750: in test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[first-error]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:768: in test_actual_main_real_cancellation_survives_publication_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[files]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:768: in test_actual_main_real_cancellation_survives_publication_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[stat]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:768: in test_actual_main_real_cancellation_survives_publication_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[process]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:768: in test_actual_main_real_cancellation_survives_publication_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[files]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:789: in test_actual_main_caller_exception_cannot_hide_first_cleanup_failure\n    raise unrelated\nE   RuntimeError: unrelated caller error still being handled\n\nDuring handling of the above exception, another exception occurred:\ntests/test_native_checkpoint_entry.py:792: in test_actual_main_caller_exception_cannot_hide_first_cleanup_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[stat]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:789: in test_actual_main_caller_exception_cannot_hide_first_cleanup_failure\n    raise unrelated\nE   RuntimeError: unrelated caller error still being handled\n\nDuring handling of the above exception, another exception occurred:\ntests/test_native_checkpoint_entry.py:792: in test_actual_main_caller_exception_cannot_hide_first_cleanup_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[process]",
+          "phase": "call",
+          "first_traceback": "tests/test_native_checkpoint_entry.py:789: in test_actual_main_caller_exception_cannot_hide_first_cleanup_failure\n    raise unrelated\nE   RuntimeError: unrelated caller error still being handled\n\nDuring handling of the above exception, another exception occurred:\ntests/test_native_checkpoint_entry.py:792: in test_actual_main_caller_exception_cannot_hide_first_cleanup_failure\n    ladder_entry.main([\"run\", str(root), str(entry.repo), *qualified(entry.repo)],\nsrc/space_nav/research_native_epoch/ladder_entry.py:294: in main\n    parser.error(\"requires isolated Python and output outside the checkout\")\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n../../../../miniconda3/envs/space-nav-ci-portable/lib/python3.12/argparse.py:2637: in exit\n    _sys.exit(status)\nE   SystemExit: 2",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        },
+        {
+          "nodeid": "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges",
+          "phase": "call",
+          "first_traceback": "tests/test_research_checkpoint_native.py:962: in test_clock_control_cancellation_stops_before_later_origin_challenges\n    assert_exact_refusal(lambda: check_installed_control_sources(bundle['native_control_installed_sha256']),\ntests/native_epoch_clock_contract.py:86: in assert_exact_refusal\n    assert str(caught.value) == expected.message\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError",
+          "classification": "already_repaired_e6_checkpoint_cases"
+        }
+      ],
+      "skip_accounting": {
+        "archive_count": 52,
+        "all_archive_nodes_skipped": true,
+        "nonarchive_skips": [
+          {
+            "nodeid": "tests/test_trajectory_spk.py::test_spk_record_selector_matches_inspected_binary",
+            "reason": "No static SPK reader observation for this platform"
+          }
+        ],
+        "all_actual_skips": [
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_retained_pinned_binding_selects_accepted_158_without_native_work",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[endpoint]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[residual]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[mass]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[seed]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[accepted]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[command]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_corrected_inputs.py::test_metadata_loader_matches_frozen_contract",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_corrected_inputs.py::test_clean_process_imports_no_scientific_package",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_corrected_integrator.py::test_pinned_controller_and_coefficients_without_native_setup[exact-runtime]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_earth_coast_study.py::test_saved_a_baselines_validate_without_physics",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_fixed_gravity_inputs.py::test_current_pinned_interpreter_identity",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E37]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E38]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E39]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E40]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_moving_inputs.py::test_hash_bound_input_loader_exposes_saved_zero_reference",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_moving_inputs.py::test_real_metadata_preflight_stays_stdlib_only",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_native_epoch_workflow.py::test_strict_historical_saved_epoch_positive",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_native_epoch_workflow.py::test_strict_historical_manufactured_native_epoch_positive",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_native_terminal_workflow.py::test_strict_historical_terminal_saved_positive",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_native_terminal_workflow.py::test_strict_historical_checkpoint_saved_positive",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_research_checkpoint_contract.py::test_strict_historical_checkpoint_static_admission_positive",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_research_checkpoint_native.py::test_strict_historical_checkpoint_native_fixture_positive",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[0]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[1]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[2]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[3]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[4]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[5]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[6]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[7]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[8]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[9]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[10]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[11]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[12]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[13]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[14]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[15]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[16]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[17]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[18]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[19]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[20]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[21]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[22]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[23]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[24]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[25]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[26]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[27]",
+            "reason": "exact historical-environment check; enable with --run-archive"
+          },
+          {
+            "nodeid": "tests/test_trajectory_spk.py::test_spk_record_selector_matches_inspected_binary",
+            "reason": "No static SPK reader observation for this platform"
+          }
+        ]
+      },
+      "limits": [
+        "Distinct completed65 attempt, not current full acceptance.",
+        "All27 failures were addressed by e6 checkpoint fixes or pending locally-proved infrastructure expectation/start-barrier fixes.",
+        "No E23/E24/derived failure occurred in this65 attempt; their actual earlier failed attempts remain preserved."
+      ]
     }
   ],
   "unique_all_completed_required_portable_failures": [
+    "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[call]",
+    "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit",
     "tests/test_extension_launch.py::test_archived_restart_binds_without_science",
     "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[files]",
     "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[process]",
@@ -2617,6 +3892,8 @@
     "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[wrong-hash-failed]"
   ],
   "unique_all_completed_portable_failures": [
+    "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[call]",
+    "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit",
     "tests/test_earth_coast_study.py::test_parent_replay_and_exclusive_attempt[False]",
     "tests/test_earth_coast_study.py::test_parent_replay_and_exclusive_attempt[True]",
     "tests/test_extension_launch.py::test_archived_restart_binds_without_science",
@@ -2664,6 +3941,25 @@
     "tests/test_research_orbit_restart.py::test_known_tail_failure_is_recovered_as_data_without_promoting_process[ariadna-e29-renewed-closed-evidence-v1]",
     "tests/test_research_orbit_restart.py::test_known_tail_failure_is_recovered_as_data_without_promoting_process[ariadna-e29-restart-closed-evidence-v1]",
     "tests/test_research_precision_campaign.py::test_actual_published_ssb_unit_domain_joins_without_current_qualification",
+    "tests/test_research_sensitivity_derived.py::test_actual_cold_derived_pair_is_distinct_and_independently_verified",
+    "tests/test_research_sensitivity_derived.py::test_actual_cold_import_trace_keeps_auditor_independent_of_producer_and_native",
+    "tests/test_research_sensitivity_derived.py::test_independent_audit_rejects_reidentified_derivation_receipts[after-audit-start]",
+    "tests/test_research_sensitivity_derived.py::test_independent_audit_rejects_reidentified_derivation_receipts[before-episode]",
+    "tests/test_research_sensitivity_derived.py::test_independent_audit_rejects_reidentified_derivation_receipts[bool-clock]",
+    "tests/test_research_sensitivity_derived.py::test_independent_audit_rejects_reidentified_derivation_receipts[bool-exit]",
+    "tests/test_research_sensitivity_derived.py::test_independent_audit_rejects_reidentified_derivation_receipts[claim-pin]",
+    "tests/test_research_sensitivity_derived.py::test_independent_audit_rejects_reidentified_derivation_receipts[extended-clock]",
+    "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[classification]",
+    "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[context]",
+    "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[descriptor]",
+    "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[inventory]",
+    "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[lineage]",
+    "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[numeric]",
+    "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[old-hash]",
+    "tests/test_research_sensitivity_derived.py::test_independent_cold_audit_rejects_reidentified_report_corruption[row-identities]",
+    "tests/test_research_sensitivity_derived.py::test_original_row_corruption_fails_independent_math_without_repair",
+    "tests/test_research_sensitivity_derived.py::test_phase_watchdog_interrupts_blocking_report_readback",
+    "tests/test_research_sensitivity_derived.py::test_saved_report_cannot_promote_failed_derivation_child",
     "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[late-failed]",
     "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[ok-passed]",
     "tests/test_split_coast_study.py::test_parent_receipt_without_a_real_launch[wrong-hash-failed]"
@@ -2671,14 +3967,15 @@
   "distinct_failure_scope": {
     "original_base_required_two_runs": 21,
     "original_base_complete_required_and_make": 25,
-    "all_complete_required_including_current_base_cd90": 46,
-    "all_complete_required_and_make_including_cd90": 50,
+    "all_complete_required_including_current_base_cd90": 48,
+    "all_complete_required_and_make_including_cd90": 71,
     "new_unaccounted_cd90_nodeids": 25,
     "separate88_diagnostic_failed_nodeids": [
       "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]",
       "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]"
     ],
-    "all_complete_portable_plus88_diagnostic": 52,
-    "limit": "The legacy unique_required_portable_failures field refers only to the two original-base required runs. Diagnostic selected first failures remain separate from full-suite attempts."
+    "all_complete_portable_plus88_diagnostic": 73,
+    "limit": "The legacy unique_required_portable_failures field refers only to the two original-base required runs. Diagnostic selected first failures remain separate from full-suite attempts.",
+    "complete_make_records": 6
   }
 }

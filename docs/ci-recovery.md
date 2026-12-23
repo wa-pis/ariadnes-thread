@@ -38,6 +38,31 @@ file or partial download is deleted or adopted as qualification evidence.
 
 ## Direct evidence and completion status
 
+Active measured candidate is `c73ef7a425c5f14e03d75b72dd5ca759aac3ca80`:
+[full portable/live/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51418447545)
+and [23-group diagnostics](https://github.com/wa-pis/ariadnes-thread/actions/runs/51418499493)
+are running. [Current status](ci-recovery-current-validation.json) is explicitly
+unqualified until every mandatory result and artifact is verified. Full tests
+freeze that SHA; later evidence-only commits are not a new scientific qualification.
+[Current read-only compatibility proof](ci-recovery-compatibility-current.json)
+checks the complete c73 patch against `f78e1ef` in an untouched full clone.
+
+Completed `65e2aa3` portable selected all 11,683 cases: 11,603 passed,
+27 failed, 53 skipped, zero errors, in 5,116.55 s. All phases/JUnit/order and
+the 3,866-file snapshot are complete/unchanged. Its 27 failures have the already
+repaired isolation, exact-source-refusal, stale-timeout and first-traceback
+synchronization causes. [Exact receipt](ci-recovery-current-portable-65e2.json).
+The [aggregate failed-run receipt](ci-recovery-portable.json) now preserves four
+complete required portable and six complete Make-portable attempts: 48 distinct
+failed nodes in required runs, 71 including Make. Two earlier diagnostic first
+failures remain separately scoped. Every failed group has a focused repair; the original derived child exception remains unavailable.
+
+The preceding e6 revision passed all 19 diagnostic groups / 51 cases and full
+live (484 passed / 47 unchanged skips; 838.46 s), with 3,880 files frozen and
+all 156 runtime sources unchanged. [Diagnostic receipt](ci-recovery-candidate-diagnostic-e6c2.json),
+[live receipt](ci-recovery-live-e6c2.json). Its full acceptance is not claimed.
+The following earlier attempts are retained as evidence before later repairs.
+
 The next candidate also repairs two infrastructure selftests and manufactured
 failed-audit clocks exposed by completed full runs. The timeout guard now
 expects the actual measured 150-minute portable budget. The first-traceback
@@ -65,7 +90,7 @@ retain their lanes and order. The next diagnostic recipe has 23 groups / 57
 cases, including the actual derived cold positive, boundary negatives and the
 two repaired infrastructure tests. Full remote acceptance is still required.
 
-The last completed diagnostic/live measurement is
+An earlier completed diagnostic/live measurement is
 `65e2aa3d3ab38130bf724fe92693b9878e815a6c`; the new checkpoint test-boundary
 fixes below require fresh complete acceptance. The same-SHA
 [diagnostic run](https://github.com/wa-pis/ariadnes-thread/actions/runs/51395946236)
@@ -92,7 +117,7 @@ unchanged auditor. The separate [0003 patch and proof](ci-followups/0003-parent-
 address production constructors without applying any protected source changes.
 
 The [full 65e2 run](https://github.com/wa-pis/ariadnes-thread/actions/runs/51395928114)
-is pending. Its quality job passed Ruff, editable import and installed CLI,
+completed with failure. Its quality job passed Ruff, editable import and installed CLI,
 then the real native smoke aborted before `make check`: the official Tudat
 resource download reset (curl 56), extraction reported unexpected EOF, and
 `gaussianNodes.txt` was missing. Conda had returned success; native preflight
@@ -145,7 +170,7 @@ groups. [Pure proof and collection receipt](ci-recovery-checkpoint-pure.json)
 records those limits and the source-cancellation proof. No native qualification
 is claimed from them.
 
-New collections are 11,687 portable / 531 live / 52 archive, with no lost old
+The checkpoint-only collections were 11,687 portable / 531 live / 52 archive, with no lost old
 nodeids or order changes versus measured `65e2aa3`. Four required controls are
 added: one matching positive and three explicit refusals. Diagnostics retain
 the original groups and append these
@@ -176,7 +201,7 @@ finished all 11,383 selected/JUnit cases in 5,077.15 s: 11,314 passed,
 19 failed and 50 skipped (49 archive plus the unchanged static-SPK-reader
 platform skip). All phases/order were complete and all 3,812 checkout files,
 status and HEAD stayed identical. The [durable portable receipt](ci-recovery-portable.json)
-also preserves four complete failed developer-Make portable runs and the
+also preserves six complete failed developer-Make portable runs and the
 other full required portable run at `1d63724`. Make stopped
 at their portable failure, so those jobs did not execute live. Its first
 unresolved failure is the archived loader's pinned old test-file hash; the
