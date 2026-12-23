@@ -6,8 +6,9 @@
   "full_portable_status": "running_at_receipt",
   "full_live_status": "success_verified",
   "exact_make_acceptance": {
-    "status": "running_at_receipt",
-    "quality_job_id": 158880495870
+    "status": "success_verified",
+    "quality_job_id": 158880495870,
+    "receipt": "ci-recovery-quality-c73e.json"
   },
   "expected_inventories": {
     "portable": 11689,
@@ -17,7 +18,7 @@
   "diagnostic_expected_groups": 23,
   "diagnostic_expected_cases": 57,
   "full_acceptance_complete": false,
-  "reported_at_utc": "2026-12-23T20:20:27.469054+00:00",
+  "reported_at_utc": "2026-12-23T21:14:51.374574+00:00",
   "prior65_status": "ci-recovery-65e2-status.json",
   "prior_e6_diagnostic": "ci-recovery-candidate-diagnostic-e6c2.json",
   "prior_e6_live": "ci-recovery-live-e6c2.json",

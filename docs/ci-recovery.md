@@ -73,6 +73,10 @@ latest dev `f78e1ef`: all 590 code entries equal the measured candidate, all 156
 source entries equal base/dev, and all 3,285 upstream research/OpenSpec entries
 plus CURRENT_STATE and all 30 changed upstream paths are preserved. No patch
 is applied; this projection is not an executed integrated qualification.
+[Independent final candidate audit](ci-recovery-independent-audit-65f4.json)
+confirms every original node and all 150 supplied failure positions remain in
+their required lanes, with original positive ABI guards and protected inputs
+preserved. Full portable/exact Make/final gate remain pending.
 
 The preceding `c73ef7a425c5f14e03d75b72dd5ca759aac3ca80` measurements remain separate:
 [full portable/live/exact Make](https://github.com/wa-pis/ariadnes-thread/actions/runs/51418447545)
@@ -84,6 +88,13 @@ in 839.08 s. JUnit, phases and exact node order agree; all 3,883 files, clean st
 and HEAD remained frozen, and all 156 runtime sources equal the baseline. Its real
 native smoke, installed CLI, import and four-revision/21-path history checks passed.
 [Live receipt](ci-recovery-live-c73e.json), [archived status](ci-recovery-c73e-status.json).
+Its exact `make ENV=space-nav-ci-quality check` now passes completely:
+Ruff, portable 11,636 passed / 53 skipped (5,537.83 s), then genuine live
+484 passed / 47 skipped (684.37 s). Total macro 6,230.65 s, return code zero;
+all 3,883 files/HEAD/clean status remain frozen and all 156 sources match c73.
+[Exact Make receipt](ci-recovery-quality-c73e.json). This positive belongs to
+c73; its separate mandatory portable/gate and all current65f4 full checks are
+not established by that macro result.
 [Read-only compatibility proof](ci-recovery-compatibility-current.json) checks the
 complete c73 patch against `f78e1ef` in an untouched full clone.
 [Exact-SHA static acceptance](ci-recovery-static-c73e.json) passed strict OpenSpec
@@ -119,8 +130,8 @@ Completed `65e2aa3` portable selected all 11,683 cases: 11,603 passed,
 the 3,866-file snapshot are complete/unchanged. Its 27 failures have the already
 repaired isolation, exact-source-refusal, stale-timeout and first-traceback
 synchronization causes. [Exact receipt](ci-recovery-current-portable-65e2.json).
-The [aggregate failed-run receipt](ci-recovery-portable.json) now preserves six
-complete required portable and seven complete Make-portable attempts: 48 distinct
+The [aggregate completed-run receipt](ci-recovery-portable.json) now preserves six
+complete required portable and eight complete Make-portable attempts: 48 distinct
 failed nodes in required runs, 72 including Make. Two earlier diagnostic first
 failures remain separately scoped. Every failed group has a focused repair; the original derived child exception remains unavailable.
 
