@@ -8,6 +8,9 @@
 @@ -59 +59 @@
 -campaign.Path = lambda value: lock_root if str(value) == '/private/tmp' else original_path(value)
 +campaign.Path = lambda value: lock_root if str(value) == '/tmp' else original_path(value)
+@@ -81 +81 @@
+-campaign.Path = lambda value: lock_root if str(value) == '/private/tmp' else original_path(value)
++campaign.Path = lambda value: lock_root if str(value) == '/tmp' else original_path(value)
 --- a/tests/test_research_orbit_campaign.py
 +++ b/tests/test_research_orbit_campaign.py
 @@ -27 +27 @@

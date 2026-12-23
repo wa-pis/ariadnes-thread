@@ -1,9 +1,14 @@
 # Review-only production follow-ups
 
-These two distinct patches are stored for review and **not applied to runtime sources**. They were prepared
-against CI branch HEAD `6667e46d3bc63084f3b2b2f6a9e6347c6ba8f2d5` plus its
-in-progress test-only fixes. No researcher checkout, environment, process,
-scientific evidence or protected runtime source was changed.
+These three distinct patches are stored for review and **not applied to runtime
+sources**. The first two were originally prepared against CI branch HEAD
+`6667e46d3bc63084f3b2b2f6a9e6347c6ba8f2d5` plus its in-progress test-only fixes.
+The fourth synthetic selector in 0001 and the separate 0003 follow-up were
+prepared and checked against `65e2aa3d3ab38130bf724fe92693b9878e815a6c`.
+No researcher checkout, environment, process, scientific evidence or protected
+runtime source was changed. The original 0001/0002 proof is retained unchanged
+in `production-followup-proof.json`; the current reproduction is recorded
+separately in `production-followup-current-proof.json`.
 
 ## 0001 — portable shared campaign lock directory
 
@@ -12,8 +17,9 @@ literal from `/private/tmp` to `/tmp`. It preserves the key, SHA-256 filename,
 `O_NOFOLLOW`, file permissions, real nonblocking `flock`, lifetime and unlocking.
 The location does not depend on `TMPDIR`; processes sharing a key still conflict.
 
-The patch also updates the three existing synthetic filesystem selectors in
-`tests/portable_artificial_inputs.py` and `tests/test_research_orbit_campaign.py`.
+The patch also updates all four synthetic filesystem selectors: the campaign
+and continuous cold launchers in `tests/portable_artificial_inputs.py`, and both
+selectors in `tests/test_research_orbit_campaign.py`.
 Their isolated directories remain under pytest temporary paths. Production lock
 logic is exercised; no fabricated lock context replaces `flock`.
 
@@ -56,7 +62,11 @@ Verified in the isolated CI Conda environment:
   each, all artificial);
 - 15 negative controls: increased exact caps, expiry, conflicting lock, symlink;
 - no NumPy, SciPy, TudatPy or SpiceyPy imports;
-- proof elapsed **0.223881791 s**; no complete suite or native qualification claim.
+- original proof elapsed **0.223881791 s**; no complete suite or native qualification claim.
+
+The current 0001/0002 reproduction also records the updated candidate test-file
+hashes. The two protected source candidates and their recorded hashes are
+unchanged by the fourth-selector maintenance.
 
 Commands (from the CI checkout; logs remain outside it):
 
@@ -66,11 +76,12 @@ OUT="$(mktemp -d "${TMPDIR:-/tmp}/ariadna-ci-followup.XXXXXXXX")"
 conda run --no-capture-output -n "$ENV_CI" python -IB docs/ci-followups/prove-production-followups.py --output "$OUT"
 git apply --check --unidiff-zero docs/ci-followups/0001-portable-shared-campaign-lock.patch
 git apply --check --unidiff-zero docs/ci-followups/0002-e24-inward-native-deadlines.patch
+git apply --check --unidiff-zero docs/ci-followups/0003-e23-e24-parent-phase-deadlines.patch
 ```
 
 The stored patches use zero-context unified format to avoid whitespace-only context lines in documentation. Application and validation require `--unidiff-zero`.
 
-Both patches pass `git apply --check --unidiff-zero`; candidate source/test files pass Ruff.
+All three patches pass `git apply --check --unidiff-zero`; candidate source/test files pass Ruff.
 The original recorded proof output is in `production-followup-proof.json`.
 Fresh proof output is written exclusively to the requested external directory;
 existing proof files are never overwritten. The script rejects output directories
@@ -79,6 +90,15 @@ bytecode writes, and verifies unchanged checkout status/index and protected sour
 hashes. It neither installs a package nor applies a patch to the checkout.
 `production-followup-source-hashes.json` records old and candidate SHA-256 values.
 
+## 0003 — representable E23/E24 parent and phase deadlines
+
+See [the separate review and qualification plan](0003-parent-phase-deadlines.md)
+for the six parent/phase construction sites, the controlled original refusal,
+and the distinction between actual E23 prediction/auditing and artificial
+E24/parent protocol boundaries. Its source hashes, standalone bounded proof
+and recorded result are separate from the original 0001/0002 proof. The patch
+remains unapplied and grants no native or scientific qualification authority.
+
 ## Protected-source impact and qualification before adoption
 
 | Protected source | Current SHA-256 | Candidate SHA-256 |
@@ -86,7 +106,8 @@ hashes. It neither installs a package nor applies a patch to the checkout.
 | `src/space_nav/research_orbit_campaign.py` | `6b2c4a7a4269d686704dfc75cd3706353125ba9267706e7c686cd1ef2fd85078` | `ef00be0ffff2d290d9eba9eb490cca5009d67e62f964d4b9ba6e2696b02b9dc4` |
 | `src/space_nav/research_central_trial_native.py` | `f5ab39fcef8ea612cb30191309469089a603c133b70cebb22ce40ccd2dc93cb5` | `17040c4f31a168c8187ed3232d396c9b35cc7ce2866c46a423f682165c7d7b43` |
 
-Both files belong to protected source inventories. Adoption requires a separate
+These files and the two CLI files listed in the 0003 review belong to protected
+source inventories. Adoption requires a separate
 reviewed runtime patch and a fresh source-bound qualification: focused actual
 entry/error/clock/locking coverage, immutable checkout snapshots, complete
 portable/live lanes, Ruff, strict OpenSpec and independent review as required by

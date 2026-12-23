@@ -1,0 +1,62 @@
+{
+  "schema": "ariadna-ci-followup-current-reproduction-v1",
+  "checkout_head": "65e2aa3d3ab38130bf724fe92693b9878e815a6c",
+  "original_proof_retained": "production-followup-proof.json",
+  "original_proof_sha256": "39855048c12237a4609d3a88b6e864982e1c2522278950027d85142a571a5470",
+  "proof_script_sha256": "68e2c7265dd659ba9d4938a9302d068c85131316b7b5bf7e07b84370abee7419",
+  "proof": {
+    "baseline_refusal": "E24 audit: native60/120/180 caps",
+    "bounded_deadline_cases": 25,
+    "actual_collector_plus_original_auditor_cases": 4,
+    "negative_controls": 15,
+    "scientific_imports": [],
+    "elapsed_s": 0.3024686669232324,
+    "source_mutations": false,
+    "editable_install": false,
+    "full_qualification": false,
+    "e44_execution_authority": false
+  },
+  "candidate_test_hashes": {
+    "tests/portable_artificial_inputs.py": {
+      "before_sha256": "8bb29b8a94d358db5e079976ab236e0d43e0d1b083afc60ab7aa648e01f83b0f",
+      "candidate_sha256": "06af2313d08b58f5d1083608a980deb1bc55fa5d2443cfa485fb1acba7e42af7"
+    },
+    "tests/test_research_central_trial_audit.py": {
+      "before_sha256": "e1211155dd681c2fc9d7bfc4da0c14c3c6b97c4e5a54febc8e57c3ae23f5e015",
+      "candidate_sha256": "fb03cf1896ddd5cbc66a7b1d808835fc9badf6c8a058cc32094d15480694f7e9"
+    },
+    "tests/test_research_orbit_campaign.py": {
+      "before_sha256": "97f4c09968f8b670f4b4b0f4144e6ad07c2c6797c05b733c65a1733e414f02b0",
+      "candidate_sha256": "5a55ddff3565714377e2d3f2d38b733eda697d9cb18226d61f8b17b26a549eee"
+    }
+  },
+  "patch_checks": [
+    {
+      "patch": "0001-portable-shared-campaign-lock.patch",
+      "sha256": "fe39474181f791fc253d4e02dc47f2e9badafc3f14443d9ed9fc5d602afd6eca",
+      "apply_check_returncode": 0
+    },
+    {
+      "patch": "0002-e24-inward-native-deadlines.patch",
+      "sha256": "a29d79b015fca34a20a27cb32c7479e83509026864d22843a9da55e665752ea1",
+      "apply_check_returncode": 0
+    },
+    {
+      "patch": "0003-e23-e24-parent-phase-deadlines.patch",
+      "sha256": "324d9b3340388282c7149df044d327a4240ee62d8062c862e7c909cb717a02b4",
+      "apply_check_returncode": 0
+    }
+  ],
+  "candidate_ruff_returncode": 0,
+  "candidate_source_hashes_unchanged": {
+    "src/space_nav/research_orbit_campaign.py": {
+      "before_sha256": "6b2c4a7a4269d686704dfc75cd3706353125ba9267706e7c686cd1ef2fd85078",
+      "candidate_sha256": "ef00be0ffff2d290d9eba9eb490cca5009d67e62f964d4b9ba6e2696b02b9dc4"
+    },
+    "src/space_nav/research_central_trial_native.py": {
+      "before_sha256": "f5ab39fcef8ea612cb30191309469089a603c133b70cebb22ce40ccd2dc93cb5",
+      "candidate_sha256": "17040c4f31a168c8187ed3232d396c9b35cc7ce2866c46a423f682165c7d7b43"
+    }
+  },
+  "outside_checkout_evidence": "/private/tmp/ariadna-ci-recovery-20261223/current-production-followup-proof-6z0wq955"
+}
