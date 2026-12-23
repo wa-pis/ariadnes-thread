@@ -54,6 +54,12 @@ unqualified until every mandatory result and artifact is verified. Full tests
 freeze that SHA; later evidence-only commits are not a new scientific qualification.
 [Current read-only compatibility proof](ci-recovery-compatibility-current.json)
 checks the complete c73 patch against `f78e1ef` in an untouched full clone.
+[Exact-SHA static acceptance](ci-recovery-static-c73e.json) separately passes
+strict OpenSpec and `git diff --check` at detached `c73ef7a`, with all 3,883 files,
+HEAD, clean status and index unchanged. [Independent requirement audit](ci-recovery-independent-audit-c73e.json)
+and [node preservation](ci-recovery-node-preservation-c73e.json) confirm all 150
+positions from the supplied failed-run index remain required portable. They
+establish no unexecuted historical/native qualification.
 
 Completed `65e2aa3` portable selected all 11,683 cases: 11,603 passed,
 27 failed, 53 skipped, zero errors, in 5,116.55 s. All phases/JUnit/order and
@@ -442,7 +448,7 @@ ticks; they do not repair or hide that production mismatch. An inward-rounded
 production deadline patch must be separate, retain all old schemas and strict
 thresholds, and demonstrate compatible old-record readback.
 
-Both production changes affect protected `src/space_nav` hashes and cannot be
+All three production patches affect protected `src/space_nav` hashes and cannot be
 inserted into the frozen E44.2 checkout or inherit its qualification. Recheck
 the affected source inventories, focused actual-entry paths, all required
 portable/live lanes and scientific target-environment qualification under
@@ -450,9 +456,13 @@ fresh authority. Do not expand `ALLOWED`, rewrite saved pins, or relabel
 historical evidence to admit the changed source. CI status grants no physical
 dispatch authority.
 
-The two [review-only follow-up patches and their proof/qualification plan](ci-followups/README.md)
-are included as documents. They are not applied to production files in this
-branch. A cheap isolated candidate proof passes 25 constructor boundaries,
-four actual artificial collector/original-auditor positives and 15 negative
-controls in 0.224 s, without scientific imports or installation. Both patches
-pass application checks. This is separate from full source-bound qualification.
+The three [review-only follow-up patches and their proof/qualification plan](ci-followups/README.md)
+are included as documents and are not applied to production files in this
+branch. Patches 0001/0002 have a cheap isolated candidate proof covering 25
+constructor boundaries, four actual artificial collector/original-auditor
+positives and 15 negative controls in 0.224 s. Patch 0003 additionally repairs
+six E23/E24 parent/phase deadline constructors; its separate pure proof covers
+28 constructor and six invalid boundaries, original refusal, repaired actual
+artificial E23 positive, outward negative and the E24 guard. These proofs use
+no scientific imports or installation. All three patches pass application
+checks. Full source-bound qualification remains required after application.

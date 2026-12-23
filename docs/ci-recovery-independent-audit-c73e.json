@@ -1,0 +1,56 @@
+{
+  "schema": "ariadna-ci-independent-final-acceptance-audit-v1",
+  "reported_at_utc": "2026-12-23T19:56:27.528176+00:00",
+  "measured_sha": "c73ef7a425c5f14e03d75b72dd5ca759aac3ca80",
+  "documentation_head": "0933dedd2dcec99965b25f5e92435f44869a40b8",
+  "documents_reviewed": [
+    "/Users/agrudin/Downloads/Ariadna-CI-Recovery-Codex.md",
+    "/Users/agrudin/Downloads/Ariadna-CI-689-690.md"
+  ],
+  "runtime_tests_workflow_contributing_equal_measured_c73": true,
+  "protected_paths_unchanged_vs684": [
+    "src",
+    "environment.yml",
+    "pyproject.toml",
+    "Makefile",
+    "moon_to_mars.py",
+    "moon_to_mars.csv",
+    "moon_to_mars.svg",
+    "tests/conftest.py",
+    "tests/test_test_policy.py",
+    "docs/adr",
+    "openspec"
+  ],
+  "node_preservation_receipt": "/private/tmp/ariadna-ci-recovery-20261223/static-c73-openspec-no4h2_8y/node-preservation-audit.json",
+  "exact_c73_strict_openspec_diff_receipt": "/private/tmp/ariadna-ci-recovery-20261223/static-c73-openspec-no4h2_8y/strict-static-receipt.json",
+  "full_live_receipt": "/private/tmp/ariadna-ci-recovery-20261223/final-live-c73e-monitor/final-c73e-live-receipt.json",
+  "latest_dev_api_sha": "f78e1ef4ab3d77a6c9d65244a49dd88256b2321e",
+  "read_only_latest_dev_compatibility": "docs/ci-recovery-compatibility-current.json",
+  "confirmed": [
+    "All original1cf lane nodeids/order retained; all150 user reconstructed failure positions map to actual baseline nodeids and remain required portable.",
+    "All684 mandatory nodeids retained; only old terminal saved node restored archive->portable, with strict historical positive additional.",
+    "Strict actual runtime/prefix/kernel admission remains authoritative; compatible positive paths automatic; supplemental archive positives do not replace mandatory original nodes.",
+    "Original E44 native positive body and existing Darwin/arm64 skip guard unchanged; no new OS skip/xfail or weakened offline policy.",
+    "Workflow independent Ruff/portable/live, fullSHA actions/read permissions/no credentials, history preflight4revisions21paths, event-separated concurrency, explicit-success final gate, always14day artifacts.",
+    "Exact Make remains original command through developer-check; before/after freeze surrounds it; independent Ruff additionally checks scripts.",
+    "All156 protected source hashes authenticate directly against684Gitblobs and match measured LIVE; source/environment/moon/historical artifacts remain unchanged.",
+    "Three production followups are unapplied patch documents requiring separate fresh source-bound qualification."
+  ],
+  "pending_linux_acceptance": [
+    "Complete required portable on c73",
+    "Complete exact make ENV=<isolated> check on c73",
+    "Final Python quality and scientific tests gate explicit success and complete artifact verification"
+  ],
+  "historical_results_not_claimed": [
+    "E42 armed native-clock positives on matching retained ABI",
+    "E43 historical saved admission on matching retained kernel/source checkout",
+    "Full strict E44 cold saved admission in complete historical environment"
+  ],
+  "nonblocking_documentation_maintenance": {
+    "path": "docs/ci-recovery.md:452",
+    "finding": "Final followup paragraph still says two patches/Both patches; README correctly lists three including0003."
+  },
+  "edits_to_ci_checkout_or_research_checkout": false,
+  "scientific_runtime_native_or_test_execution": false,
+  "static_execution": "Only exact c73 OpenSpec strict/diff check in task-owned detached full no-hardlinks clone."
+}
