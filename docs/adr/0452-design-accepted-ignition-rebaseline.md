@@ -2,7 +2,7 @@
 
 - Date: 2026-12-23 (Europe/Samara).
 - Decision status: accepted under standing in-scope continuation authorization.
-- Implementation/verification: design reviewed; E45.2 implementation and E45.3 retained execution unstarted. This record supplies no dispatch authority.
+- Implementation/verification: E45.1 design published at `f78e1ef`; E45.2 qualified on the frozen working tree based at that revision, with the fresh receipt and independent reviews below. E45.3 retained execution remains unstarted/reserved and requires its separate execution authorization. This record supplies no dispatch authority.
 - Scope: E45, M3/task 3.9; fixed `d0004-t0001`, 2000/500 kg, original forces/kernels, TNW, commands, dates, target and scientific tolerances.
 - Base revision: `684f8f5a97c3ad73d42d0c178634a27d6c39f77e`, clean and remotely verified before these documentation changes.
 - Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e45--rebaseline-the-accepted-ignition-seam), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-rebaseline-the-accepted-ignition-seam-with-fixed-commands), [design](../../openspec/changes/refine-physical-trajectory/design.md#e45--rebaseline-the-accepted-ignition-seam-with-fixed-commands).
@@ -198,7 +198,20 @@ fixtures, with original source-domain/epoch gates. Full-controller manufactured
 thrust/mass-law burn and analytic force-free coasts must remain distinct from
 the primitive zero ODE, preserve TNW dependencies and capture native Moon6
 against original keys. Freeze these inputs prospectively; never substitute
-manufactured physics in the retained mission. Then focused, frozen complete
+manufactured physics in the retained mission. The [E45 controlled inputs](experiments/0452-ignition-controlled-inputs.json)
+were fixed before native qualification (SHA256
+`a00b662a38fd43d11917c1a3075a6c871a38859949383ba620ed55984578c8b1`).
+The full controller has 4,398 arcs per profile. Separate Time and auxiliary
+zero-ODE controls cover all 4,397 coast segments for each profile, followed
+by the original two expected refusals and nine origin lifecycle challenges.
+The independent uniform-motion check uses each actual accepted segment's
+entry state, exact rational elapsed time, the existing 1 mm / 1e-9 m/s
+fixture tolerances and exact coast mass words. It measures the segment
+integrator without treating accumulated prior error as its initial condition
+error; the unchanged global T2/T3 and saved-reference gates still apply.
+Lossless raw operands are stored separately, with bounded ordinal reads and
+one manifest-first authenticated archive rather than repeated full ledgers.
+Collector source and installed dependency pins remain part of fresh authority. Then focused, frozen complete
 portable/live suites, Ruff, strict and independent reviews must pass. Freeze
 all nonignored files/status/HEAD through full lanes; retain all failures/logs
 outside the checkout until they finish. Commit, push and independently verify
@@ -235,3 +248,75 @@ control, profile or physical target requires separately reviewed design.
 - Independent [source/API/scale review](experiments/0452-design/source-independent-review.txt): source-feasible with fresh authority, declared slot3 lifecycle, new plan-bound accounting and bounded evidence access; not implementation readiness.
 - The original static inventory, review harness/result/stdout/stderr and later display-only path-typo receipt are retained under [0452-design](experiments/0452-design). The reviewer harness passed first time; the later display typo changed no data or calculation.
 - The [publication verification](experiments/0452-design-verification.json) records saved/settings/plan pins, independent final reviews, local links/anchors, finite JSON, all 156 unchanged qualified runtime pins, protected history, Ruff/diff and strict OpenSpec. The root publication-check v1 path-key mismatch is retained alongside corrected v2; it was a documentary checker failure with no project-data or scientific mutation. Runtime suites are not rerun for this design-only change. Original frozen E44 qualification remains evidence for its own unchanged implementation only.
+
+
+### E45.2 implementation and qualification — 2026-12-24
+
+The maintained optional `--ignition-rebaseline` entry now uses typed plan-bound
+accounting at the original dispatch boundaries, an explicitly admitted immutable
+origin3, bounded per-ordinal capture and streaming independent audit. Legacy
+defaults, authorities, scientific helpers, model, profiles and gates remain
+unchanged. The [pinned source/API review](experiments/0452-qualification/source-api-review.json)
+binds all 164 current runtime sources and the narrow four-file legacy delta;
+152 old sources remain unchanged and eight ignition modules are new.
+
+Both required full lanes passed on the same frozen working tree based at
+`f78e1ef`, including its then-uncommitted E45.2 implementation. Portable:
+**11,755 passed, 45 opt-in historical-environment checks skipped, 531 deselected**.
+Live: **531 passed, 11,800 deselected**, no skips. Both exited zero without
+interruption. All four snapshots match across **3,884 nonignored files**,
+Git status and HEAD; independent review confirms all 571 runtime/test files
+still match the tested bytes. [Original logs, snapshots and resources](experiments/0452-qualification/full)
+and the [suite summary](experiments/0452-qualification/suite-summary.json) retain
+the measured worktree provenance. Live elapsed/CPU: 1,268.90 / 1,220.25 s,
+maximum RSS 1,266,319,360 bytes; portable: 5,947.09 / 5,894.49 s,
+maximum RSS 1,847,443,456 bytes (Darwin `wait4` usage).
+
+The live lane executed the full manufactured controller **once** in the actual
+pinned native engine: 8,796 controller arcs, 17,590 primitive controls and nine
+origin lifecycle challenges. Both profiles completed their 4,398 arcs;
+first error is null. Maximum segment ballistic discrepancy is
+0.00021316487702076358 m. Maximum T2/T3 profile differences are
+0.009088955585391823 m, 2.0618730823235526e-11 m/s and
+9.094947017729282e-13 kg. These are manufactured qualification measurements,
+not real-mission errors. Native collection elapsed/CPU: 367.763 / 362.629 s,
+maximum process RSS 1,053,458,432 bytes. SPICE query counts were not measured.
+
+The [controlled archive descriptor](experiments/0452-qualification/controlled-evidence.json)
+retains the original 884,274,695 compressed bytes in 14 lossless parts, with
+SHA256 `9fafe125159d44e61a9352cb1f11f9b437c04f075af921d76a6db09eb34c35ec`.
+Its authenticated manifest indexes 211,107 files. The archive is not re-tarred.
+The [fresh E45 qualification](experiments/0452-ignition-qualification.json)
+binds this evidence, current executable/runtime inventories, frozen inputs,
+raw prior-E43 conditional bridge, full-test flags and reviewed source delta.
+An [isolated guarded receipt replay](experiments/0452-qualification/e45-final-qualification-replay-result.json)
+authenticates all parts/members and independently reconstructs the controlled
+verdict through the maintained receipt API. All four scientific import roots
+are forbidden; no scientific imports, native run, SPICE query, retained audit
+claim, preflight or mission dispatch occurs. Existing E45 claims stay unchanged.
+
+All 17 available focused-attempt logs, including earlier failures, are retained
+under [focused](experiments/0452-qualification/focused). The last pre-full failure
+was an artificial missing-proof fixture retaining three records for four
+attempts; its `EpochCaptureError` handler now preserves the fourth attempt.
+Production flight already retained it. The corrected targeted refusal/static
+admission passed (2 tests, 480.85 s); full-lane success subsequently covers the
+corrected code. Earlier pytest-708/724 temporary trees were no longer present
+before retention; their original logs remain, and absent raw trees are not
+claimed as archived. Unmeasured earlier CPU/RSS remain unknown.
+
+[Independent full-suite review](experiments/0452-qualification/reviews/e45-full-suite-independent-review-01.json),
+[source review](experiments/0452-qualification/reviews/e45-independent-source-review-02.json)
+and [publication verification](experiments/0452-qualification-verification.json)
+keep artifact validity, process success and scientific limitations separate.
+Documentation/evidence publication changes no qualified runtime/test bytes;
+successful full lanes and the native controlled package were not rerun.
+
+**E45.3 remains reserved/unstarted.** Qualified commit/push and actual remote
+verification must precede its separate execution authorization and exact
+preflight. Automation is paused at that authorization boundary; the earlier
+PAUSED text preserved in test snapshots was historical, superseded by explicit
+reactivation during qualification. This new pause does not rewrite it.
+`physical_validation=false`, `target_closure=false`; M3/task 3.9 remains open.
+The last accepted case30 seam is unchanged at
+14,393,288,539.423601 m / 978.8658704760733 m/s.

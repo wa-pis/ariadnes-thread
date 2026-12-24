@@ -106,6 +106,7 @@ class TerminalCapture:
         self.session = session
         self.pending: dict[int, dict[str, Any]] = {}
         self.capsules: list[JsonData] = []
+        self._capsules_by_arc: dict[int, JsonData] = {}
         self.errors: list[JsonData] = []
         self.consumed: set[int] = set()
 
@@ -215,6 +216,11 @@ class TerminalCapture:
             "capture_errors": deepcopy(self.errors),
         }
 
+    def sealed_arc(self, ordinal: int) -> list[JsonData]:
+        """Copy the one published capsule summary without scanning old arcs."""
+        receipt = self._capsules_by_arc.get(ordinal)
+        return [] if receipt is None else [deepcopy(receipt)]
+
     def _saved(self, staged: dict[str, Any], check: EpochCheck) -> JsonData:
         keys, rows = staged["keys"], staged["rows"]
         if len(keys) < 2 or len(keys) != len(staged["times"]) or len(keys) != len(staged["mapping"]):
@@ -311,6 +317,7 @@ class TerminalCapture:
         receipt: JsonData = {"ordinal": ordinal, "path": path.name, "sha256": None,
                              "capture_status": capsule["capture"]["status"], "epoch_ordinal": check.ordinal}
         self.capsules.append(receipt)
+        self._capsules_by_arc[ordinal] = receipt
         try:
             raw = (json.dumps(capsule, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
             self.session._writer(path, raw)

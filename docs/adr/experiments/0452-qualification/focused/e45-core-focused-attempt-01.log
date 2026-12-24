@@ -1,0 +1,772 @@
+........................................................................ [ 59%]
+.FFFFFFFFFFFFFFFFFFF.............................                        [100%]
+=================================== FAILURES ===================================
+_ test_full4398_original_day_transition_and_exact_raw_carry[precision-fixed-origin-rkdp87-t2-v1] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10625dc70>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_full4398_original_day_tra0')
+profile = 'precision-fixed-origin-rkdp87-t2-v1'
+
+    @pytest.mark.parametrize("profile", PROFILES)
+    def test_full4398_original_day_transition_and_exact_raw_carry(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, profile: str,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch)
+>       row = artificial.evaluate(tmp_path, profile)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+_ test_full4398_original_day_transition_and_exact_raw_carry[precision-fixed-origin-rkdp87-t3-v1] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106552bd0>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_full4398_original_day_tra1')
+profile = 'precision-fixed-origin-rkdp87-t3-v1'
+
+    @pytest.mark.parametrize("profile", PROFILES)
+    def test_full4398_original_day_transition_and_exact_raw_carry(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, profile: str,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch)
+>       row = artificial.evaluate(tmp_path, profile)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+_ test_original_failure_at_transit_transition_is_partial_and_stops[native-original native failure] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1064a53a0>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_original_failure_at_trans0')
+fault = 'native', message = 'original native failure'
+
+    @pytest.mark.parametrize(("fault", "message"), [
+        ("native", "original native failure"),
+        ("alias-end", "actual native boundary differs from the scheduled constructor"),
+        ("cross-equality", "actual native first key differs"),
+        ("snapshot", "scalar witness unavailable"),
+        ("middle-mass", "coast changed mass words"),
+        ("signed-zero", "raw local history did not carry exact boundary words"),
+        ("row-count", "row count or epoch words differ"),
+        ("missing-binding", "installation lineage is missing"),
+    ])
+    def test_original_failure_at_transit_transition_is_partial_and_stops(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str, message: str,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch, fault=fault, fault_at=25)
+        # The fixture's missing-binding challenge applies to every installation;
+        # all other challenges specifically exercise the day/transit boundary.
+>       row = artificial.evaluate(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+_ test_original_failure_at_transit_transition_is_partial_and_stops[alias-end-actual native boundary differs from the scheduled constructor] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1066e8aa0>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_original_failure_at_trans1')
+fault = 'alias-end'
+message = 'actual native boundary differs from the scheduled constructor'
+
+    @pytest.mark.parametrize(("fault", "message"), [
+        ("native", "original native failure"),
+        ("alias-end", "actual native boundary differs from the scheduled constructor"),
+        ("cross-equality", "actual native first key differs"),
+        ("snapshot", "scalar witness unavailable"),
+        ("middle-mass", "coast changed mass words"),
+        ("signed-zero", "raw local history did not carry exact boundary words"),
+        ("row-count", "row count or epoch words differ"),
+        ("missing-binding", "installation lineage is missing"),
+    ])
+    def test_original_failure_at_transit_transition_is_partial_and_stops(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str, message: str,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch, fault=fault, fault_at=25)
+        # The fixture's missing-binding challenge applies to every installation;
+        # all other challenges specifically exercise the day/transit boundary.
+>       row = artificial.evaluate(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+_ test_original_failure_at_transit_transition_is_partial_and_stops[cross-equality-actual native first key differs] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106702a80>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_original_failure_at_trans2')
+fault = 'cross-equality', message = 'actual native first key differs'
+
+    @pytest.mark.parametrize(("fault", "message"), [
+        ("native", "original native failure"),
+        ("alias-end", "actual native boundary differs from the scheduled constructor"),
+        ("cross-equality", "actual native first key differs"),
+        ("snapshot", "scalar witness unavailable"),
+        ("middle-mass", "coast changed mass words"),
+        ("signed-zero", "raw local history did not carry exact boundary words"),
+        ("row-count", "row count or epoch words differ"),
+        ("missing-binding", "installation lineage is missing"),
+    ])
+    def test_original_failure_at_transit_transition_is_partial_and_stops(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str, message: str,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch, fault=fault, fault_at=25)
+        # The fixture's missing-binding challenge applies to every installation;
+        # all other challenges specifically exercise the day/transit boundary.
+>       row = artificial.evaluate(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+_ test_original_failure_at_transit_transition_is_partial_and_stops[snapshot-scalar witness unavailable] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10684f4d0>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_original_failure_at_trans3')
+fault = 'snapshot', message = 'scalar witness unavailable'
+
+    @pytest.mark.parametrize(("fault", "message"), [
+        ("native", "original native failure"),
+        ("alias-end", "actual native boundary differs from the scheduled constructor"),
+        ("cross-equality", "actual native first key differs"),
+        ("snapshot", "scalar witness unavailable"),
+        ("middle-mass", "coast changed mass words"),
+        ("signed-zero", "raw local history did not carry exact boundary words"),
+        ("row-count", "row count or epoch words differ"),
+        ("missing-binding", "installation lineage is missing"),
+    ])
+    def test_original_failure_at_transit_transition_is_partial_and_stops(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str, message: str,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch, fault=fault, fault_at=25)
+        # The fixture's missing-binding challenge applies to every installation;
+        # all other challenges specifically exercise the day/transit boundary.
+>       row = artificial.evaluate(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+_ test_original_failure_at_transit_transition_is_partial_and_stops[middle-mass-coast changed mass words] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1067002c0>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_original_failure_at_trans4')
+fault = 'middle-mass', message = 'coast changed mass words'
+
+    @pytest.mark.parametrize(("fault", "message"), [
+        ("native", "original native failure"),
+        ("alias-end", "actual native boundary differs from the scheduled constructor"),
+        ("cross-equality", "actual native first key differs"),
+        ("snapshot", "scalar witness unavailable"),
+        ("middle-mass", "coast changed mass words"),
+        ("signed-zero", "raw local history did not carry exact boundary words"),
+        ("row-count", "row count or epoch words differ"),
+        ("missing-binding", "installation lineage is missing"),
+    ])
+    def test_original_failure_at_transit_transition_is_partial_and_stops(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str, message: str,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch, fault=fault, fault_at=25)
+        # The fixture's missing-binding challenge applies to every installation;
+        # all other challenges specifically exercise the day/transit boundary.
+>       row = artificial.evaluate(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+_ test_original_failure_at_transit_transition_is_partial_and_stops[signed-zero-raw local history did not carry exact boundary words] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1064a6d20>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_original_failure_at_trans5')
+fault = 'signed-zero'
+message = 'raw local history did not carry exact boundary words'
+
+    @pytest.mark.parametrize(("fault", "message"), [
+        ("native", "original native failure"),
+        ("alias-end", "actual native boundary differs from the scheduled constructor"),
+        ("cross-equality", "actual native first key differs"),
+        ("snapshot", "scalar witness unavailable"),
+        ("middle-mass", "coast changed mass words"),
+        ("signed-zero", "raw local history did not carry exact boundary words"),
+        ("row-count", "row count or epoch words differ"),
+        ("missing-binding", "installation lineage is missing"),
+    ])
+    def test_original_failure_at_transit_transition_is_partial_and_stops(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str, message: str,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch, fault=fault, fault_at=25)
+        # The fixture's missing-binding challenge applies to every installation;
+        # all other challenges specifically exercise the day/transit boundary.
+>       row = artificial.evaluate(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+_ test_original_failure_at_transit_transition_is_partial_and_stops[row-count-row count or epoch words differ] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10684fc50>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_original_failure_at_trans6')
+fault = 'row-count', message = 'row count or epoch words differ'
+
+    @pytest.mark.parametrize(("fault", "message"), [
+        ("native", "original native failure"),
+        ("alias-end", "actual native boundary differs from the scheduled constructor"),
+        ("cross-equality", "actual native first key differs"),
+        ("snapshot", "scalar witness unavailable"),
+        ("middle-mass", "coast changed mass words"),
+        ("signed-zero", "raw local history did not carry exact boundary words"),
+        ("row-count", "row count or epoch words differ"),
+        ("missing-binding", "installation lineage is missing"),
+    ])
+    def test_original_failure_at_transit_transition_is_partial_and_stops(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str, message: str,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch, fault=fault, fault_at=25)
+        # The fixture's missing-binding challenge applies to every installation;
+        # all other challenges specifically exercise the day/transit boundary.
+>       row = artificial.evaluate(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+_ test_original_failure_at_transit_transition_is_partial_and_stops[missing-binding-installation lineage is missing] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10684f290>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_original_failure_at_trans7')
+fault = 'missing-binding', message = 'installation lineage is missing'
+
+    @pytest.mark.parametrize(("fault", "message"), [
+        ("native", "original native failure"),
+        ("alias-end", "actual native boundary differs from the scheduled constructor"),
+        ("cross-equality", "actual native first key differs"),
+        ("snapshot", "scalar witness unavailable"),
+        ("middle-mass", "coast changed mass words"),
+        ("signed-zero", "raw local history did not carry exact boundary words"),
+        ("row-count", "row count or epoch words differ"),
+        ("missing-binding", "installation lineage is missing"),
+    ])
+    def test_original_failure_at_transit_transition_is_partial_and_stops(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str, message: str,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch, fault=fault, fault_at=25)
+        # The fixture's missing-binding challenge applies to every installation;
+        # all other challenges specifically exercise the day/transit boundary.
+>       row = artificial.evaluate(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+_____ test_endpoint_refusal_preserves_published_complete_arc_and_prefix[0] _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10684e7e0>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_endpoint_refusal_preserve0')
+failed_index = 0
+
+    @pytest.mark.parametrize("failed_index", [0, 24, 25, 100, 4397])
+    def test_endpoint_refusal_preserves_published_complete_arc_and_prefix(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, failed_index: int,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch)
+    
+        def refuse(index: int, record: dict[str, Any]) -> None:
+            artificial.endpoint(index, record)
+            if index == failed_index:
+                raise ValueError("independent domain or historical oracle refused")
+    
+>       row = artificial.evaluate(tmp_path, endpoint_check=refuse)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+____ test_endpoint_refusal_preserves_published_complete_arc_and_prefix[24] _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10684d6a0>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_endpoint_refusal_preserve1')
+failed_index = 24
+
+    @pytest.mark.parametrize("failed_index", [0, 24, 25, 100, 4397])
+    def test_endpoint_refusal_preserves_published_complete_arc_and_prefix(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, failed_index: int,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch)
+    
+        def refuse(index: int, record: dict[str, Any]) -> None:
+            artificial.endpoint(index, record)
+            if index == failed_index:
+                raise ValueError("independent domain or historical oracle refused")
+    
+>       row = artificial.evaluate(tmp_path, endpoint_check=refuse)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+____ test_endpoint_refusal_preserves_published_complete_arc_and_prefix[25] _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106a01b50>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_endpoint_refusal_preserve2')
+failed_index = 25
+
+    @pytest.mark.parametrize("failed_index", [0, 24, 25, 100, 4397])
+    def test_endpoint_refusal_preserves_published_complete_arc_and_prefix(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, failed_index: int,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch)
+    
+        def refuse(index: int, record: dict[str, Any]) -> None:
+            artificial.endpoint(index, record)
+            if index == failed_index:
+                raise ValueError("independent domain or historical oracle refused")
+    
+>       row = artificial.evaluate(tmp_path, endpoint_check=refuse)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+____ test_endpoint_refusal_preserves_published_complete_arc_and_prefix[100] ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106a01ca0>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_endpoint_refusal_preserve3')
+failed_index = 100
+
+    @pytest.mark.parametrize("failed_index", [0, 24, 25, 100, 4397])
+    def test_endpoint_refusal_preserves_published_complete_arc_and_prefix(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, failed_index: int,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch)
+    
+        def refuse(index: int, record: dict[str, Any]) -> None:
+            artificial.endpoint(index, record)
+            if index == failed_index:
+                raise ValueError("independent domain or historical oracle refused")
+    
+>       row = artificial.evaluate(tmp_path, endpoint_check=refuse)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+___ test_endpoint_refusal_preserves_published_complete_arc_and_prefix[4397] ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106551a30>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_endpoint_refusal_preserve4')
+failed_index = 4397
+
+    @pytest.mark.parametrize("failed_index", [0, 24, 25, 100, 4397])
+    def test_endpoint_refusal_preserves_published_complete_arc_and_prefix(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, failed_index: int,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch)
+    
+        def refuse(index: int, record: dict[str, Any]) -> None:
+            artificial.endpoint(index, record)
+            if index == failed_index:
+                raise ValueError("independent domain or historical oracle refused")
+    
+>       row = artificial.evaluate(tmp_path, endpoint_check=refuse)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+______________ test_prefix_refusal_stops_before_day_installation _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10684cb30>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_prefix_refusal_stops_befo0')
+
+    def test_prefix_refusal_stops_before_day_installation(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        artificial = ArtificialFlight(monkeypatch)
+    
+        def refuse(record: dict[str, Any]) -> None:
+            assert len(artificial.raw) == 1
+            raise ValueError("same-profile scientific burn prefix differs")
+    
+>       row = artificial.evaluate(tmp_path, prefix_check=refuse)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+__________ test_original_error_survives_later_raw_publication_failure __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10684d6a0>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_original_error_survives_l0')
+
+    def test_original_error_survives_later_raw_publication_failure(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        artificial = ArtificialFlight(monkeypatch, fault="native", fault_at=25)
+    
+        def save(index: int, record: dict[str, Any]) -> None:
+            artificial.save(index, record)
+            if index == 25:
+                raise OSError("secondary raw publication failure")
+    
+>       row = flight.evaluate(artificial.setup, deepcopy(TRIAL), PROFILES[0], tmp_path, save,
+                              endpoint_check=artificial.endpoint)
+
+tests/test_research_ignition_flight.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+________ test_early_native_end_refusal_preserves_no_accepted_local_end _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106681160>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_early_native_end_refusal_0')
+
+    def test_early_native_end_refusal_preserves_no_accepted_local_end(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
+    ) -> None:
+        artificial = ArtificialFlight(monkeypatch, fault="alias-end", fault_at=25)
+>       row = artificial.evaluate(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_flight.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+_________ test_cancellation_after_publication_keeps_original_interrupt _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1064a6ab0>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-703/test_cancellation_after_public0')
+
+    def test_cancellation_after_publication_keeps_original_interrupt(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        artificial = ArtificialFlight(monkeypatch)
+        fault = KeyboardInterrupt("E45 notification")
+    
+        def cancel() -> None:
+            if len(artificial.raw) == 26:
+                raise fault
+    
+        with pytest.raises(KeyboardInterrupt) as caught:
+>           artificial.evaluate(tmp_path, cancelled=cancel)
+
+tests/test_research_ignition_flight.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_flight.py:48: in evaluate
+    return flight.evaluate(self.setup, deepcopy(TRIAL), profile, tmp_path, self.save,
+src/space_nav/research_native_epoch/ignition_flight.py:39: in evaluate
+    frozen = plan(saved)
+             ^^^^^^^^^^^
+src/space_nav/research_native_epoch/ignition_contract.py:156: in plan
+    _need(_same(_map(trial, "trial"), _TRIAL), "accepted case30/31 trial differs")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'accepted case30/31 trial differs'
+
+    def _need(condition: bool, message: str) -> None:
+        if not condition:
+>           raise IgnitionContractError(f"E45: {message}")
+E           space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: accepted case30/31 trial differs
+
+src/space_nav/research_native_epoch/ignition_contract.py:68: IgnitionContractError
+=========================== short test summary info ============================
+FAILED tests/test_research_ignition_flight.py::test_full4398_original_day_transition_and_exact_raw_carry[precision-fixed-origin-rkdp87-t2-v1]
+FAILED tests/test_research_ignition_flight.py::test_full4398_original_day_transition_and_exact_raw_carry[precision-fixed-origin-rkdp87-t3-v1]
+FAILED tests/test_research_ignition_flight.py::test_original_failure_at_transit_transition_is_partial_and_stops[native-original native failure]
+FAILED tests/test_research_ignition_flight.py::test_original_failure_at_transit_transition_is_partial_and_stops[alias-end-actual native boundary differs from the scheduled constructor]
+FAILED tests/test_research_ignition_flight.py::test_original_failure_at_transit_transition_is_partial_and_stops[cross-equality-actual native first key differs]
+FAILED tests/test_research_ignition_flight.py::test_original_failure_at_transit_transition_is_partial_and_stops[snapshot-scalar witness unavailable]
+FAILED tests/test_research_ignition_flight.py::test_original_failure_at_transit_transition_is_partial_and_stops[middle-mass-coast changed mass words]
+FAILED tests/test_research_ignition_flight.py::test_original_failure_at_transit_transition_is_partial_and_stops[signed-zero-raw local history did not carry exact boundary words]
+FAILED tests/test_research_ignition_flight.py::test_original_failure_at_transit_transition_is_partial_and_stops[row-count-row count or epoch words differ]
+FAILED tests/test_research_ignition_flight.py::test_original_failure_at_transit_transition_is_partial_and_stops[missing-binding-installation lineage is missing]
+FAILED tests/test_research_ignition_flight.py::test_endpoint_refusal_preserves_published_complete_arc_and_prefix[0]
+FAILED tests/test_research_ignition_flight.py::test_endpoint_refusal_preserves_published_complete_arc_and_prefix[24]
+FAILED tests/test_research_ignition_flight.py::test_endpoint_refusal_preserves_published_complete_arc_and_prefix[25]
+FAILED tests/test_research_ignition_flight.py::test_endpoint_refusal_preserves_published_complete_arc_and_prefix[100]
+FAILED tests/test_research_ignition_flight.py::test_endpoint_refusal_preserves_published_complete_arc_and_prefix[4397]
+FAILED tests/test_research_ignition_flight.py::test_prefix_refusal_stops_before_day_installation
+FAILED tests/test_research_ignition_flight.py::test_original_error_survives_later_raw_publication_failure
+FAILED tests/test_research_ignition_flight.py::test_early_native_end_refusal_preserves_no_accepted_local_end
+FAILED tests/test_research_ignition_flight.py::test_cancellation_after_publication_keeps_original_interrupt
+19 failed, 102 passed, 1 deselected in 7.07s

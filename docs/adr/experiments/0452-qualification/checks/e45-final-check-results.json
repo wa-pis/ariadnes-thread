@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "command": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python -IB -m ruff check --no-cache src tests",
+      "exit_code": 0,
+      "label": "ruff",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "command": "openspec validate refine-physical-trajectory --strict",
+      "exit_code": 0,
+      "label": "openspec",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e100704efd79d707c2c8e21e8f643cd71afcf906342dc7ad0830859d153b0cf0"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "label": "diff",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

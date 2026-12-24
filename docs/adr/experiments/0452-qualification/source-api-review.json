@@ -1,0 +1,195 @@
+{
+  "blockers": [],
+  "compatibility": {
+    "changed": {
+      "src/space_nav/research_native_epoch/__main__.py": {
+        "new": "95319072891d68668932744b68350033d625efb5d354e2b5870d7f4185f0220d",
+        "old": "260430ddb80fba6478ba0058c63b02aa0acc1c4f66bb2ffa9589b64d57bfa8b4"
+      },
+      "src/space_nav/research_native_epoch/capture.py": {
+        "new": "81b8262984d5694c742bad9e0af778f7c6684b86fb662f51c8f2144930f5943a",
+        "old": "ae26e6a5060642518a494221c7d317407abfdd1f139b059559143dbc541270a9"
+      },
+      "src/space_nav/research_native_epoch/terminal.py": {
+        "new": "2aa624fdca9e0886410b3932ae98fb8917d3f439e112c9b02f8dec23c9b175c4",
+        "old": "831a4230e8b7d57e2fd3e336a65068d53045d5b5abc709e633e8bfee4dff3fc3"
+      },
+      "src/space_nav/research_propagation.py": {
+        "new": "0b72c01464a3aa24eba768d47509d666337eb7195301bc7abf341d9a73f63f47",
+        "old": "161a1fb2e8364d64eaa7179c937e52a876d004b4933a502a6a46eec9d2035b82"
+      }
+    },
+    "historical_case_sources_sha256": "3425291beb6fd804f6b914620f7c6d30a25c2045169b79cd3122aabaf16efb9b",
+    "new": {
+      "src/space_nav/research_native_epoch/ignition_audit.py": "4fcfcedf93f512d57ac6a87614b84045644ef1b4d5091f11650a2a4569e67136",
+      "src/space_nav/research_native_epoch/ignition_budget.py": "c4299913ad5d67b57ccb8b942a676b70b65a6e49f7dd79eb6f71419b58cfbe2b",
+      "src/space_nav/research_native_epoch/ignition_contract.py": "75a86e186fd5a4ec9bb2de48cdb0f6aba318bec98de56adcb4ad04195bc729ee",
+      "src/space_nav/research_native_epoch/ignition_controls_audit.py": "2a4802e625b0ed77dea800301933fa79be5f1247842de2ec8437c1e4b9980ae8",
+      "src/space_nav/research_native_epoch/ignition_entry.py": "a2a30e43bf937438e2259ebb9eb3688ce91fddb29ac9657f0db48335b56295c8",
+      "src/space_nav/research_native_epoch/ignition_flight.py": "305a561a1161e1c2b7b52badea7e7c0e4b2fbdaa7da456d0d92ce216108c21fa",
+      "src/space_nav/research_native_epoch/ignition_qualification.py": "005707a0a4fb8fd519234edca8b9a9f1ecfcfb906d050b90da250464099af34c",
+      "src/space_nav/research_native_epoch/ignition_workflow.py": "00b9b871ba69dcb23303f6dec87dac67e3a6ed38128e031a887b6a5d3fe4062f"
+    },
+    "new_sources_sha256": "5c24e04bb7bf37094919503f192f84b62e76bc36b1d7130fa8fe798404829699",
+    "old_sources_sha256": "4eff79accec466b36a5a99ad43c343d16b3276032bc6005ce30045681168d4bc",
+    "review_required": true
+  },
+  "direct_internal_observation": false,
+  "evidence": [
+    {
+      "bytes": 2300,
+      "original_path": "/private/tmp/e45-independent-source-review-02.json",
+      "sha256": "e842df91e6c75eabcaddff5b56ee5ff9614d9e43aeb73cba2e38997da014b17b"
+    },
+    {
+      "bytes": 2774,
+      "original_path": "/private/tmp/e45-controls-admission-independent-review-01.txt",
+      "sha256": "a4c532b4c504118fc4663091b466f4649d3dbc540ee071bcfc9059884af94a90"
+    },
+    {
+      "bytes": 6368,
+      "original_path": "/private/tmp/e45-publication-recipe-review-01.json",
+      "sha256": "0c8ac63c17dc6d88a26fcc21d1a6bb3ac87d138ccc69b865f9228499feec5f4b"
+    },
+    {
+      "bytes": 19571,
+      "original_path": "/private/tmp/e45-full-suite-independent-review-01.json",
+      "sha256": "db16e0635993296614a8136c015e3e83718f0be631e47884ee2f9a8f99df2f01"
+    },
+    {
+      "bytes": 1849,
+      "original_path": "/private/tmp/e45-live-metadata-independent-review-01.json",
+      "sha256": "cac68cd2a00a5cd6bf12c2cc480ed7aaf94081c717e68c05d0d8dce267a5816d"
+    },
+    {
+      "bytes": 516194,
+      "original_path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/snapshot-final.json",
+      "sha256": "590a04a11eae38cd9dc7896f0a858d653fd90e09fe9320909274c2fb1936850f"
+    },
+    {
+      "bytes": 31463,
+      "original_path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-qualification/inventory.json",
+      "sha256": "a6b5c54126c9bc03894503965d1f2cad87167a151711f371358e2ec9e08ee4af"
+    },
+    {
+      "bytes": 39806472,
+      "original_path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0450-checkpoint-qualification.json",
+      "sha256": "c33a1904efc14dbe060de83678040a8ad159400986cd932ea01d9fdd9f3fba21"
+    },
+    {
+      "bytes": 58701,
+      "original_path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-ignition-rebaseline-design.json",
+      "sha256": "a3ac08c957550a191c1ad9b9cb6e36f52594644f78f1d10a31e3659f5ba3e905"
+    }
+  ],
+  "inventory_sha256": "a6b5c54126c9bc03894503965d1f2cad87167a151711f371358e2ec9e08ee4af",
+  "legacy_function_ast_comparison": {
+    "src/space_nav/research_native_epoch/__main__.py": {
+      "added_functions": [],
+      "changed_functions": [
+        "main"
+      ],
+      "new_sha256": "95319072891d68668932744b68350033d625efb5d354e2b5870d7f4185f0220d",
+      "old_git_revision": "238e523",
+      "old_sha256": "260430ddb80fba6478ba0058c63b02aa0acc1c4f66bb2ffa9589b64d57bfa8b4",
+      "removed_functions": [],
+      "unchanged_function_count": 7
+    },
+    "src/space_nav/research_native_epoch/capture.py": {
+      "added_functions": [
+        "CaptureSession.sealed_arc"
+      ],
+      "changed_functions": [
+        "CaptureSession.__init__",
+        "CaptureSession._record"
+      ],
+      "new_sha256": "81b8262984d5694c742bad9e0af778f7c6684b86fb662f51c8f2144930f5943a",
+      "old_git_revision": "238e523",
+      "old_sha256": "ae26e6a5060642518a494221c7d317407abfdd1f139b059559143dbc541270a9",
+      "removed_functions": [],
+      "unchanged_function_count": 30
+    },
+    "src/space_nav/research_native_epoch/terminal.py": {
+      "added_functions": [
+        "TerminalCapture.sealed_arc"
+      ],
+      "changed_functions": [
+        "TerminalCapture.__init__",
+        "TerminalCapture.finalize"
+      ],
+      "new_sha256": "2aa624fdca9e0886410b3932ae98fb8917d3f439e112c9b02f8dec23c9b175c4",
+      "old_git_revision": "238e523",
+      "old_sha256": "831a4230e8b7d57e2fd3e336a65068d53045d5b5abc709e633e8bfee4dff3fc3",
+      "removed_functions": [],
+      "unchanged_function_count": 16
+    },
+    "src/space_nav/research_propagation.py": {
+      "added_functions": [],
+      "changed_functions": [
+        "_bind_existing_constant_arc_origin",
+        "_fixed_origin_objects",
+        "_fixed_origin_words",
+        "_run_sampled_arc",
+        "_validate_constant_arc_origin_binding"
+      ],
+      "new_sha256": "0b72c01464a3aa24eba768d47509d666337eb7195301bc7abf341d9a73f63f47",
+      "old_git_revision": "238e523",
+      "old_sha256": "161a1fb2e8364d64eaa7179c937e52a876d004b4933a502a6a46eec9d2035b82",
+      "removed_functions": [],
+      "unchanged_function_count": 21
+    }
+  },
+  "limitations": [
+    "This is a narrow reviewed source/API compatibility attestation, not a standalone qualification or execution authority.",
+    "No test, qualification-audit function, native/SPICE import/call, propagation or optimizer was executed by this reviewer. Saved full-suite receipts and metadata are evidence from the separately executed root qualification.",
+    "Final authenticated controlled archive replay and qualification receipt admission remain root publication actions. Flags alone do not confer readiness.",
+    "Original E41-E44 consumed authorities remain immutable. No retained E45.3 dispatch, physical-accuracy validation or target-closure result is asserted.",
+    "Evidence original_path records source locations; immutable retained copies can be resolved through the publication evidence index without changing this review record."
+  ],
+  "narrow_compatibility_findings": [
+    "Exactly 152 of 156 previous E44 runtime files are unchanged, including trajectory/scientific force builders and numerical profile settings; all current 164 runtime files equal the frozen full-suite snapshot.",
+    "research_propagation changes only the explicitly typed opt-in forward coast origin3 admission and forwarding of that option through original immutable origin identity validation. Default slot1 behavior, underlying forces, mass law, TNW, native guard/dispatch ordering and original scientific predicates remain unchanged.",
+    "capture.py and terminal.py add bounded per-ordinal receipt lookup indices and sealed-copy accessors at existing publication points. They do not replace predicates or fabricate raw operands.",
+    "__main__.py adds a mutually exclusive maintained E45 selector and forwards existing entry arguments; earlier E42/E43/E44 identities are not widened.",
+    "Eight new ignition modules implement separate fixed-plan authority, original-engine dispatch accounting, authenticated original case30/31 context, common frozen T2 target/mass lineage, immutable origin3 carry and saved-only raw audit. They preserve original 10m/0.0001m_s/1e-6kg profile/reference gates.",
+    "Historical E44 old hashes were independently read from published commit238e523 and match the exact previous qualification pins; current hashes match inventory and earlier independent review02.",
+    "Manufactured native controls remain qualification-only; their frozen input words and both collector source pins remain unchanged from the reviewed and fully tested bytes."
+  ],
+  "native_or_spice_calls_by_reviewer": 0,
+  "passed": true,
+  "physical_validation": false,
+  "repository": "/Users/agrudin/dev/my/ariadna",
+  "reviewed": true,
+  "reviewed_at_utc": "2026-12-24T19:31:41.907607+00:00",
+  "reviewer": "e45_review independent read-only child agent",
+  "schema": "ariadna-e45-source-api-review-v1",
+  "scientific_helpers_settings_and_gates_unchanged": true,
+  "target_closure": false,
+  "tests_or_audits_run_by_reviewer": false,
+  "verified_counts": {
+    "changed_legacy_files": 4,
+    "current_native_collector_pins_matching_full_frozen_snapshot": 2,
+    "current_runtime_pins": 164,
+    "current_source_pins_matching_full_frozen_snapshot": 164,
+    "new_ignition_modules": 8,
+    "previous_E44_runtime_pins": 156,
+    "previous_review02_pins_rechecked": 14,
+    "unchanged_previous_runtime_pins": 152
+  },
+  "verified_source_sha256": {
+    "src/space_nav/research_native_epoch/__main__.py": "95319072891d68668932744b68350033d625efb5d354e2b5870d7f4185f0220d",
+    "src/space_nav/research_native_epoch/capture.py": "81b8262984d5694c742bad9e0af778f7c6684b86fb662f51c8f2144930f5943a",
+    "src/space_nav/research_native_epoch/ignition_audit.py": "4fcfcedf93f512d57ac6a87614b84045644ef1b4d5091f11650a2a4569e67136",
+    "src/space_nav/research_native_epoch/ignition_budget.py": "c4299913ad5d67b57ccb8b942a676b70b65a6e49f7dd79eb6f71419b58cfbe2b",
+    "src/space_nav/research_native_epoch/ignition_contract.py": "75a86e186fd5a4ec9bb2de48cdb0f6aba318bec98de56adcb4ad04195bc729ee",
+    "src/space_nav/research_native_epoch/ignition_controls_audit.py": "2a4802e625b0ed77dea800301933fa79be5f1247842de2ec8437c1e4b9980ae8",
+    "src/space_nav/research_native_epoch/ignition_entry.py": "a2a30e43bf937438e2259ebb9eb3688ce91fddb29ac9657f0db48335b56295c8",
+    "src/space_nav/research_native_epoch/ignition_flight.py": "305a561a1161e1c2b7b52badea7e7c0e4b2fbdaa7da456d0d92ce216108c21fa",
+    "src/space_nav/research_native_epoch/ignition_qualification.py": "005707a0a4fb8fd519234edca8b9a9f1ecfcfb906d050b90da250464099af34c",
+    "src/space_nav/research_native_epoch/ignition_workflow.py": "00b9b871ba69dcb23303f6dec87dac67e3a6ed38128e031a887b6a5d3fe4062f",
+    "src/space_nav/research_native_epoch/terminal.py": "2aa624fdca9e0886410b3932ae98fb8917d3f439e112c9b02f8dec23c9b175c4",
+    "src/space_nav/research_propagation.py": "0b72c01464a3aa24eba768d47509d666337eb7195301bc7abf341d9a73f63f47",
+    "tests/test_research_checkpoint_native.py": "2b0949d711aac74ac50e2cf07cf4d3cf409fa44e6975df961ef2a5db379f3977",
+    "tests/test_research_ignition_native.py": "188737546baffc7ec2876f2703cffe8899d317a5acddb2121eb4d43289030f68"
+  }
+}

@@ -1,0 +1,29 @@
+........................................................................ [ 57%]
+.............F..................................s...s.                   [100%]
+=================================== FAILURES ===================================
+__ test_first_failure_has_exact_prefix_and_no_conditional_t3[missing-proof-4] __
+
+ignition_entry_case = Entry(repo=PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-708/test_first...est-of-agrudin/pytest-708/test_first_failure_has_exact_p2'), invoke=<function entry_at.<locals>.invoke at 0x113237f60>)
+mode = 'missing-proof', attempted = 4
+
+    @pytest.mark.parametrize(("mode", "attempted"), [("prefix-mismatch", 1), ("epoch-refusal", 4),
+                                                    ("missing-proof", 4), ("stop-after-100", 100)])
+    def test_first_failure_has_exact_prefix_and_no_conditional_t3(ignition_entry_case: Entry,
+                                                                mode: str, attempted: int) -> None:
+        entry = ignition_entry_case
+        select(entry, mode)
+        root, process = execute(entry)
+        result = read(root/"result.json")
+        assert result["complete"] is False and result["attempted_arcs"] == attempted
+        assert len(result["profiles"]) == 1 and not (root/"T3").exists()
+>       assert len(list((root/"T2/flight").glob("arc-*.json.gz"))) == attempted
+E       AssertionError: assert 3 == 4
+E        +  where 3 = len([PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-708/test_first_failure_h...lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-708/test_first_failure_has_exact_p2/run/T2/flight/arc-00000000.json.gz')])
+E        +    where [PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-708/test_first_failure_h...lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-708/test_first_failure_has_exact_p2/run/T2/flight/arc-00000000.json.gz')] = list(<generator object Path.glob at 0x103a2bbc0>)
+E        +      where <generator object Path.glob at 0x103a2bbc0> = glob('arc-*.json.gz')
+E        +        where glob = (PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-708/test_first_failure_has_exact_p2/run') / 'T2/flight').glob
+
+tests/test_native_ignition_entry.py:244: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[missing-proof-4]
+1 failed, 123 passed, 2 skipped in 2116.71s (0:35:16)

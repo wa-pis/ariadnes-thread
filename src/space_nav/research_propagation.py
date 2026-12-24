@@ -538,12 +538,19 @@ def _run_sampled_arc(
     backward: bool = False,
     origin_binding: _FixedOriginBinding | None = None,
     origin_binding_sink: Callable[[_FixedOriginBinding], None] | None = None,
+    allow_transit_origin: bool = False,
 ) -> tuple[
     physical.Cartesian6, float, physical.Cartesian6, dict[str, object] | None, tuple[Any, ...] | None,
 ]:
     """Apply the shared research guard and coupled/native history contract."""
     if backward and (not end < epoch or not exact_native_start or trace_maximum_step_s is not None):
         raise ValueError("backward arc requires decreasing exact native epochs and no forward step trace")
+    if type(allow_transit_origin) is not bool:
+        raise ValueError("fixed origin transit option requires a literal boolean")
+    if allow_transit_origin and (index != 3 or arc != "coast" or burn_id is not None
+            or tnw_capture is not None or backward
+            or (origin_binding is None and origin_binding_sink is None)):
+        raise ValueError("fixed transit origin requires an explicit immutable forward coast binding")
     detected: TrajectoryRefinementError | None = None
 
     def stop(at: float) -> bool:
@@ -593,7 +600,7 @@ def _run_sampled_arc(
                 or (origin_binding_sink is not None and not callable(origin_binding_sink))):
             raise ValueError("fixed origin binding requires one explicit forward coast path")
         if origin_binding is None:
-            _fixed_origin_words(index=index, origin=origin)
+            _fixed_origin_words(index=index, origin=origin, allow_transit_origin=allow_transit_origin)
             try:
                 if environment.bodies.does_body_exist(f"AriadnaResearchOrigin{index}") is not False:
                     raise ValueError("fixed origin binding installation requires a fresh origin name")
@@ -606,6 +613,7 @@ def _run_sampled_arc(
             )
             binding = _bind_existing_constant_arc_origin(
                 budget.candidate_id, environment, index=index, origin=origin,
+                allow_transit_origin=allow_transit_origin,
             )
             assert origin_binding_sink is not None
             origin_binding_sink(binding)
@@ -613,6 +621,7 @@ def _run_sampled_arc(
             binding = origin_binding
             origin_name = _validate_constant_arc_origin_binding(
                 budget.candidate_id, environment, binding, index=index, origin=origin,
+                allow_transit_origin=allow_transit_origin,
             )
     else:
         origin_name = "SSB" if origin is None else _install_constant_arc_origin(
@@ -659,6 +668,7 @@ def _run_sampled_arc(
         if binding is not None:
             _validate_constant_arc_origin_binding(
                 budget.candidate_id, environment, binding, index=index, origin=origin,
+                allow_transit_origin=allow_transit_origin,
             )
         simulator = physical._run_native_arc(
             budget, environment.bodies, coupled, first_in_evaluation=first_in_evaluation
@@ -1049,10 +1059,16 @@ def _constant_origin_ephemeris_type() -> type[Any]:
     return environment.ConstantEphemeris
 
 
-def _fixed_origin_words(*, index: int, origin: tuple[float, ...]) -> tuple[str, ...]:
-    """Admit only the original logical-coast slot and exact binary64 words."""
-    if type(index) is not int or index != 1:
-        raise ValueError("fixed origin binding requires logical coast index 1")
+def _fixed_origin_words(
+    *, index: int, origin: tuple[float, ...], allow_transit_origin: bool = False,
+) -> tuple[str, ...]:
+    """Admit original slot1, or explicitly selected original transit slot3."""
+    if type(allow_transit_origin) is not bool:
+        raise ValueError("fixed origin transit option requires a literal boolean")
+    slot = 3 if allow_transit_origin else 1
+    if type(index) is not int or index != slot:
+        label = "fixed transit origin" if allow_transit_origin else "fixed origin"
+        raise ValueError(f"{label} binding requires logical coast index {slot}")
     if (type(origin) is not tuple or len(origin) != 3
             or any(type(v) is not float or not math.isfinite(v) for v in origin)):
         raise ValueError("fixed origin binding requires three finite binary64 words")
@@ -1061,10 +1077,10 @@ def _fixed_origin_words(*, index: int, origin: tuple[float, ...]) -> tuple[str, 
 
 def _fixed_origin_objects(
     environment: physical._PhysicalEnvironment, *, index: int, origin: tuple[float, ...],
-    binding: _FixedOriginBinding | None = None,
+    binding: _FixedOriginBinding | None = None, allow_transit_origin: bool = False,
 ) -> tuple[Any, Any, Any, type[Any], tuple[str, ...]]:
     """Read the exact existing constant origin, rejecting replaced references."""
-    origin_hex = _fixed_origin_words(index=index, origin=origin)
+    origin_hex = _fixed_origin_words(index=index, origin=origin, allow_transit_origin=allow_transit_origin)
     if binding is not None:
         if (type(binding) is not _FixedOriginBinding or binding._seal is not _FIXED_ORIGIN_SEAL
                 or environment is not binding._environment
@@ -1099,12 +1115,12 @@ def _fixed_origin_objects(
 
 def _bind_existing_constant_arc_origin(
     candidate_id: object, environment: physical._PhysicalEnvironment, *,
-    index: int, origin: tuple[float, ...],
+    index: int, origin: tuple[float, ...], allow_transit_origin: bool = False,
 ) -> _FixedOriginBinding:
     """Hold the newly installed origin references before its first native arc."""
     try:
         bodies, body, ephemeris, native_type, origin_hex = _fixed_origin_objects(
-            environment, index=index, origin=origin,
+            environment, index=index, origin=origin, allow_transit_origin=allow_transit_origin,
         )
     except Exception as exc:
         physical._raise_refinement_error(candidate_id, "research-origin", str(exc), exc)
@@ -1116,10 +1132,12 @@ def _bind_existing_constant_arc_origin(
 def _validate_constant_arc_origin_binding(
     candidate_id: object, environment: physical._PhysicalEnvironment,
     binding: _FixedOriginBinding, *, index: int, origin: tuple[float, ...],
+    allow_transit_origin: bool = False,
 ) -> str:
     """Check original references/readback before reuse; never mutate the origin."""
     try:
-        _fixed_origin_objects(environment, index=index, origin=origin, binding=binding)
+        _fixed_origin_objects(environment, index=index, origin=origin, binding=binding,
+                              allow_transit_origin=allow_transit_origin)
     except Exception as exc:
         physical._raise_refinement_error(candidate_id, "research-origin", str(exc), exc)
     return f"AriadnaResearchOrigin{index}"

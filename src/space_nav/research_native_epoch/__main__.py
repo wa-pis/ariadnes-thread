@@ -169,7 +169,18 @@ def main(argv: list[str] | None = None, *, boundary: workflow.Boundary | None = 
     selector = parser.add_mutually_exclusive_group()
     selector.add_argument("--terminal", action="store_true", help="select freshly qualified E43 terminal capture")
     selector.add_argument("--checkpoint-ladder", action="store_true", help="select freshly qualified E44 checkpoint construction")
+    selector.add_argument("--ignition-rebaseline", action="store_true", help="select freshly qualified E45 accepted ignition baseline")
     args = parser.parse_args(argv)
+    if args.ignition_rebaseline:
+        from .ignition_entry import main as ignition_main
+
+        selected = [args.mode, str(args.output), str(args.repo)]
+        if args.qualification is not None:
+            selected.append(str(args.qualification))
+        if args.pin is not None:
+            selected.append(args.pin)
+        ignition_main(selected, boundary=boundary)
+        return
     if args.checkpoint_ladder:
         from .ladder_entry import main as checkpoint_main
 

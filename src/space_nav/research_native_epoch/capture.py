@@ -190,6 +190,7 @@ class CaptureSession:
         self._scope: JsonData | None = None
         self._boundary: str | None = None
         self._checks: list[JsonData] = []
+        self._checks_by_arc: dict[int, list[JsonData]] = {}
         self._capture_errors: list[JsonData] = []
         self._first_failure: JsonData | None = None
         self._token: Token[CaptureSession | None] | None = None
@@ -294,6 +295,20 @@ class CaptureSession:
             result["terminal"] = self._terminal.evidence()
         return deepcopy(result)
 
+    def sealed_arc(self, ordinal: int) -> JsonData:
+        """Copy only one reached arc's receipt summaries, without reading files.
+
+        Publication updates these indexed receipts at the original boundary.
+        A null digest or incomplete receipt remains visible; callers must
+        authenticate the referenced bytes before admitting another dispatch.
+        This view does not certify the arc, and never copies prior ledgers.
+        """
+        if type(ordinal) is not int or not 0 <= ordinal < self._arc_ordinal:
+            raise EpochCaptureError("sealed arc ordinal is not a reached capture scope")
+        capsules = [] if self._terminal is None else self._terminal.sealed_arc(ordinal)
+        return {"arc_ordinal": ordinal, "checks": deepcopy(self._checks_by_arc.get(ordinal, [])),
+                "terminal": {"capsules": capsules}}
+
     def finish(self) -> JsonData:
         """Return evidence without publishing a summary."""
         return self.evidence()
@@ -355,6 +370,7 @@ class CaptureSession:
             "verdict": check.verdict, "capture_status": record["capture"]["status"],
         }
         self._checks.append(receipt)
+        self._checks_by_arc.setdefault(check.scope["arc_ordinal"], []).append(receipt)
         publication_fault: BaseException | None = None
         try:
             raw = (json.dumps(record, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()

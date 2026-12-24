@@ -1,16 +1,17 @@
 # Current State
 
-Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
+Updated: 2026-12-24 (Europe/Samara). Keep under 60 lines.
 
-## Current: E45 accepted ignition-seam rebaseline in design
+## Current: E45.2 qualified; E45.3 reserved
 
-[ADR0452](docs/adr/0452-design-accepted-ignition-rebaseline.md) designs a fixed-command numerical rebaseline of accepted case30 T2 / case31 T3 from [ADR0445](docs/adr/0445-retain-adaptive-seam-correction.md), not the unaccepted case39 diagnostic probe. Last published runtime/result stage: `684f8f5`. Original physics, goals, dates, masses, controls, profile words and tolerances stay fixed.
-Each profile starts fresh: original burn, 24 day-coast segments with origin1, the original logical day transition from its own fresh SSB7 to origin3, then the fixed hour ladder to Mars ignition. The [static design](docs/adr/experiments/0452-ignition-rebaseline-design.json) and [plan](docs/adr/experiments/0452-ignition-plan.json.gz) specify 4,398 arcs/profile (8,796 if both complete), intrinsic topology rather than a quota.
-Require exact same-profile old-burn prefix, original native/domain/carry/origin/scientific gates, 10 m / 0.0001 m/s / 1e-6 kg T2/T3 agreement at every checkpoint, and same-profile archived day/ignition comparisons. Authenticate saved-right oracle context and the common frozen T2 cutoff7/coupled mass before independent signed-seam reconstruction. No improvement or closure is claimed.
-E45.1 is design-only: saved-byte/source/static constructor serialization, zero native/SPICE/integration/optimizer/runtime tests; independent source/math reviews, saved/settings pins, local links/anchors, finite JSON, unchanged runtime, Ruff/diff and strict checks pass. Runtime suites were not repeated. Implementation is unstarted. Plan-bound accounting beyond legacy 32-arcs/evaluation and 228-total limits, immutable slot3 reuse, actual cold entry/audit and full-volume/frozen full-suite qualification are prerequisites to reserved scientific execution.
-[ADR0451](docs/adr/0451-retain-exact-hour-checkpoint-coast.md) retains completed E44: 50 native arcs, both profiles' 25 endpoints accepted, independent cold audit/review passed; maximum T2/T3 position difference 4.4824 mm. This establishes only the declared case39 day method. Prior failures and consumed E41/E42/E43/E44 episodes stay immutable; no reverse/arrival branch, optimizer or resumed E41 is selected.
-`physical_validation=false`, `target_closure=false`; M3/task 3.9 remains open. Last accepted case30 seam: 14,393,288.539 km / 978.865870 m/s. E45 proposes measuring the numerical baseline again without changing that accepted point or physical target.
-Automation active under standing continuation authorization, without artificial quotas; scheduler authoritative. Stop for a required user decision/access or achieved goal.
+[ADR0452](docs/adr/0452-design-accepted-ignition-rebaseline.md) qualifies the optional maintained ignition-rebaseline entry, plan-bound accounting, immutable origin3 and bounded capture/cold audit. Accepted case30 T2/case31 T3, d0004-t0001, 2000/500 kg, original forces/kernels, commands, dates, target, profiles, TNW and all gates stay fixed.
+The [plan](docs/adr/experiments/0452-ignition-plan.json.gz) has 4,398 arcs/profile (8,796 if both complete): original burn, origin1 day ladder, then the original logical transition using each fresh SSB7 into immutable origin3 and a fixed hour ladder. Counts are topology, not quotas. Same-profile burn-prefix/native/domain/carry/mass gates and 10 m / 0.0001 m/s / 1e-6 kg comparisons remain mandatory.
+Both full lanes passed on the frozen worktree based at `f78e1ef`: portable 11,755 passed, 45 opt-in historical skips; live 531 passed. All four snapshots agree on 3,884 files/status/HEAD. Qualified runtime/test bytes remain unchanged during publication.
+The full manufactured native package executed once: 8,796 controller arcs, 17,590 primitives, nine origin controls; no first error. Maximum T2/T3: 0.009088955585391823 m / 2.0618730823235526e-11 m/s / 9.094947017729282e-13 kg. This is native-engine qualification with artificial dynamics, not real-mission accuracy.
+The [fresh qualification](docs/adr/experiments/0452-ignition-qualification.json), 14-part raw controlled archive, prior failures/resources and independent reviews are retained. Separate guarded receipt replay reconstructs the verdict without science imports or consuming retained run/audit claims. [Publication verification](docs/adr/experiments/0452-qualification-verification.json) records final integrity/checks.
+E45.3 remains RESERVED/UNSTARTED: after qualified push and actual remote verification, it needs separate execution authorization and exact preflight. No retained mission/SPICE propagation, fit, reverse/arrival or resumed E41 occurred. Prior E41–E44 consumed authorities and evidence remain immutable.
+Automation is PAUSED at the E45.3 authorization boundary. The explicit reactivation during E45.2 superseded stale PAUSED wording inside preserved frozen snapshots; this is a new pause.
+`physical_validation=false`, `target_closure=false`; M3/task 3.9 remains open. Last accepted case30 seam: 14,393,288.539 km / 978.865870 m/s. Next action is the reserved E45.3 decision, not a claim that the trajectory meets its target.
 
 ## Prior: E40.3 independently audited and pushed
 

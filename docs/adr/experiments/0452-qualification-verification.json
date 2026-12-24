@@ -1,0 +1,63 @@
+{
+  "allowed_post_full_edits": [
+    "CURRENT_STATE.md",
+    "docs/adr/0452-design-accepted-ignition-rebaseline.md",
+    "docs/adr/README.md",
+    "openspec/ROADMAP.md",
+    "openspec/changes/refine-physical-trajectory/tasks.md"
+  ],
+  "anchors_verified": 54,
+  "archive_bytes": 884274695,
+  "archive_sha256": "9fafe125159d44e61a9352cb1f11f9b437c04f075af921d76a6db09eb34c35ec",
+  "checks": {
+    "checks": [
+      {
+        "command": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python -IB -m ruff check --no-cache src tests",
+        "exit_code": 0,
+        "label": "ruff",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "command": "openspec validate refine-physical-trajectory --strict",
+        "exit_code": 0,
+        "label": "openspec",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e100704efd79d707c2c8e21e8f643cd71afcf906342dc7ad0830859d153b0cf0"
+      },
+      {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "label": "diff",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "commit_push_remote_verification": "Required after commit; actual remote receipt retained outside checkout to avoid self-reference.",
+  "current_state_lines": 59,
+  "evidence_index": {
+    "path": "docs/adr/experiments/0452-qualification/evidence-index.json",
+    "sha256": "8d0d10aca50fab275007236ba9bc98ad90a06fac4642a64603628fcae5757816"
+  },
+  "finite_json_files_verified": 27,
+  "frozen_file_count": 3884,
+  "full_suites_rerun_after_documentation": false,
+  "guarded_replay": {
+    "path": "docs/adr/experiments/0452-qualification/e45-final-qualification-replay-result.json",
+    "sha256": "2aa31279ba89426addb71cf44b8385a912d59d001743df4f86b27a231bdf93a4"
+  },
+  "local_markdown_links_verified": 207,
+  "m3_complete": false,
+  "measured_base_revision": "f78e1ef4ab3d77a6c9d65244a49dd88256b2321e",
+  "physical_accuracy_proven": false,
+  "qualification": {
+    "path": "docs/adr/experiments/0452-ignition-qualification.json",
+    "sha256": "b82cbb04bd5ccf5b3a34462bfb2d1546f881f7b765f27a65a7907f535390410b"
+  },
+  "retained_mission_dispatch": false,
+  "schema": "ariadna-e45-qualification-publication-verification-v1",
+  "source_count": 164,
+  "source_test_and_prior_evidence_unchanged": true,
+  "target_closed": false
+}

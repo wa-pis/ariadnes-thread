@@ -1,0 +1,48 @@
+{
+  "base_directory": "/private/tmp/ariadna-e45-qualification-i_xq67m_",
+  "controlled": {
+    "archive_bytes": 884274695,
+    "archive_digest_or_member_replay_repeated": false,
+    "artifact_valid": true,
+    "attempted_native_arcs": 8796,
+    "capture_complete": true,
+    "collector_pins_current_and_frozen_verified": 2,
+    "controller_arcs": 8796,
+    "direct_internal_observation": false,
+    "each_profile_observations": 4398,
+    "first_error": null,
+    "installed_pins_recorded_not_rehashed": 39,
+    "manifest_sha256": "685554e55d44bb5d28a37ed5a7666a31104179e1728473f9537a1e1cd62f654e",
+    "origin_controls": 9,
+    "physical_validation": false,
+    "primitive_controls": 17590,
+    "qualification_only": true,
+    "qualified": true,
+    "retained_executed": false,
+    "returned_native_arcs": 8796,
+    "source_pins_current_and_frozen_verified": 164,
+    "target_closure": false
+  },
+  "finding": "no metadata blocker; not an E45.2 readiness claim",
+  "kind": "independent-read-only-live-metadata-review",
+  "live": {
+    "checkout_snapshots_identical": true,
+    "cpu_s": 1220.250928,
+    "deselected": 11800,
+    "elapsed_s": 1268.898333542049,
+    "exit_code": 0,
+    "interruption": null,
+    "maximum_resident_set_size_bytes": 1266319360,
+    "nonignored_files": 3884,
+    "passed": 531
+  },
+  "measured_worktree_head": "f78e1ef4ab3d77a6c9d65244a49dd88256b2321e",
+  "pending": [
+    "portable completion with unchanged final snapshots",
+    "final authenticated archive and qualification receipt replay",
+    "publication checks, documentation, commit/push and actual remote verification"
+  ],
+  "retained_at": "2026-12-24T22:17:12.370085+04:00",
+  "reviewer": "e45_live_receipts",
+  "scope": "existing metadata, manifest bytes and cheap source-file pins; no repeated tests, audit, archive scan, native calls or checkout writes"
+}

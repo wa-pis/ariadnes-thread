@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-23. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-24. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -41,11 +41,19 @@ improvement, target closure or physical validation is inferred.
 
 E45.1 is design-only: source/saved-byte/static constructor work, zero native,
 SPICE, integration, optimizer or runtime tests; independent source/math reviews pass.
-Implementation is unstarted. New plan-bound research accounting beyond the
-legacy 32-arcs/evaluation and 228-total limits, validated slot3 reuse and a fresh
-maintained selector/schema/cold audit need full-volume controlled qualification
-and both frozen full lanes before any reserved retained run. No new reverse,
-arrival burn, optimizer or resumed E41 is selected. M3/task 3.9 remains open.
+E45.1 was published at `f78e1ef`. E45.2 is qualified on the frozen working tree:
+11,755 portable passes (45 opt-in historical skips), 531 live passes and all
+3,884 files/status/HEAD unchanged. Separate plan-bound accounting preserves
+legacy 32-arcs/evaluation and 228-total limits. The full manufactured native
+package has 8,796 controller arcs, 17,590 primitives and nine origin controls;
+its authenticated lossless archive and fresh source/API receipt pass separate
+guarded cold replay. See [qualification](../docs/adr/experiments/0452-ignition-qualification.json)
+and [verification](../docs/adr/experiments/0452-qualification-verification.json).
+E45.3 remains reserved/unstarted after qualified publication, requiring its
+separate execution authorization and preflight; automation pauses here.
+No new reverse, arrival burn, optimizer or resumed E41 is selected.
+This establishes implementation qualification, not physical accuracy or
+target closure. M3/task 3.9 remains open.
 
 [ADR0421](../docs/adr/0421-design-450-kg-vehicle-variant.md) designs one
 separate 450 kg vehicle variant at fixed initial mass, geometry, dynamics

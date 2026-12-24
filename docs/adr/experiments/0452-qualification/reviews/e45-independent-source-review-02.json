@@ -1,0 +1,25 @@
+{
+  "frozen_controls_sha256": "a00b662a38fd43d11917c1a3075a6c871a38859949383ba620ed55984578c8b1",
+  "kind": "read-only-independent-source-api-review",
+  "not_readiness": true,
+  "result": "no additional blocking defect found",
+  "reviewed_sha256": {
+    "src/space_nav/research_native_epoch/__main__.py": "95319072891d68668932744b68350033d625efb5d354e2b5870d7f4185f0220d",
+    "src/space_nav/research_native_epoch/capture.py": "81b8262984d5694c742bad9e0af778f7c6684b86fb662f51c8f2144930f5943a",
+    "src/space_nav/research_native_epoch/ignition_audit.py": "4fcfcedf93f512d57ac6a87614b84045644ef1b4d5091f11650a2a4569e67136",
+    "src/space_nav/research_native_epoch/ignition_budget.py": "c4299913ad5d67b57ccb8b942a676b70b65a6e49f7dd79eb6f71419b58cfbe2b",
+    "src/space_nav/research_native_epoch/ignition_contract.py": "75a86e186fd5a4ec9bb2de48cdb0f6aba318bec98de56adcb4ad04195bc729ee",
+    "src/space_nav/research_native_epoch/ignition_controls_audit.py": "2a4802e625b0ed77dea800301933fa79be5f1247842de2ec8437c1e4b9980ae8",
+    "src/space_nav/research_native_epoch/ignition_entry.py": "a2a30e43bf937438e2259ebb9eb3688ce91fddb29ac9657f0db48335b56295c8",
+    "src/space_nav/research_native_epoch/ignition_flight.py": "305a561a1161e1c2b7b52badea7e7c0e4b2fbdaa7da456d0d92ce216108c21fa",
+    "src/space_nav/research_native_epoch/ignition_qualification.py": "005707a0a4fb8fd519234edca8b9a9f1ecfcfb906d050b90da250464099af34c",
+    "src/space_nav/research_native_epoch/ignition_workflow.py": "00b9b871ba69dcb23303f6dec87dac67e3a6ed38128e031a887b6a5d3fe4062f",
+    "src/space_nav/research_native_epoch/terminal.py": "2aa624fdca9e0886410b3932ae98fb8917d3f439e112c9b02f8dec23c9b175c4",
+    "src/space_nav/research_propagation.py": "0b72c01464a3aa24eba768d47509d666337eb7195301bc7abf341d9a73f63f47",
+    "tests/test_research_checkpoint_native.py": "2b0949d711aac74ac50e2cf07cf4d3cf409fa44e6975df961ef2a5db379f3977",
+    "tests/test_research_ignition_native.py": "188737546baffc7ec2876f2703cffe8899d317a5acddb2121eb4d43289030f68"
+  },
+  "reviewer": "e45_review",
+  "scope": "all eight new ignition modules; changed legacy source diff; both native collector files; cold archive and independent audit; original model/profile/force/tolerance definitions unchanged",
+  "tests_or_native_or_spice_by_reviewer": false
+}

@@ -1,0 +1,30 @@
+.........................................F                               [100%]
+=================================== FAILURES ===================================
+_______ test_native_origin_readback_and_refusal_cannot_be_relabelled[8] ________
+
+index = 8
+
+    @pytest.mark.parametrize("index", range(9))
+    def test_native_origin_readback_and_refusal_cannot_be_relabelled(index: int) -> None:
+        data = read(ROOT/ignition_contract.CONTROL_INPUTS_PATH)
+        descriptor = data["origin_challenge_ids"][index]
+        item = origin_challenge(data, descriptor)
+>       _origin(item, descriptor, data)
+
+tests/test_research_ignition_controls_audit.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_controls_audit.py:119: in _origin
+    require(slot == 3 and descriptor["allow_transit_origin"] is False
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 default origin3 refusal lost'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 default origin3 refusal lost
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_research_ignition_controls_audit.py::test_native_origin_readback_and_refusal_cannot_be_relabelled[8]
+1 failed, 41 passed in 16.75s

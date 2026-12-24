@@ -1,0 +1,2520 @@
+............................FFFEEFFFEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE... [ 59%]
+.....FEEEEEEEEEEEEEEEEEEEEEEE...............s...s.                       [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_full_4398_collection_and_independent_single_pass_audit _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def full_volume(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, tuple[CaseData, ...]]:
+        path = tmp_path_factory.mktemp("ignition-full4398")
+>       return path, collected(path, count=None)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_workflow.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_workflow.py:198: in collected
+    bundle, base, request, bridge = fixture_data()
+                                    ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_repinned_compact_endpoint_tamper_cannot_override_lossless_raw _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def full_volume(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, tuple[CaseData, ...]]:
+        path = tmp_path_factory.mktemp("ignition-full4398")
+>       return path, collected(path, count=None)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_workflow.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_workflow.py:198: in collected
+    bundle, base, request, bridge = fixture_data()
+                                    ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[1-time-precision-fixed-origin-rkdp87-t2-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an0')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[1-time-precision-fixed-origin-rkdp87-t3-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an1')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[1-zero-ode-precision-fixed-origin-rkdp87-t2-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an2')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[1-zero-ode-precision-fixed-origin-rkdp87-t3-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an3')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[24-time-precision-fixed-origin-rkdp87-t2-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an4')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[24-time-precision-fixed-origin-rkdp87-t3-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an5')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[24-zero-ode-precision-fixed-origin-rkdp87-t2-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an6')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[24-zero-ode-precision-fixed-origin-rkdp87-t3-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an7')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[25-time-precision-fixed-origin-rkdp87-t2-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an8')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[25-time-precision-fixed-origin-rkdp87-t3-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an9')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[25-zero-ode-precision-fixed-origin-rkdp87-t2-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an10')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[25-zero-ode-precision-fixed-origin-rkdp87-t3-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an11')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[99-time-precision-fixed-origin-rkdp87-t2-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an12')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[99-time-precision-fixed-origin-rkdp87-t3-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an13')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[99-zero-ode-precision-fixed-origin-rkdp87-t2-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an14')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[99-zero-ode-precision-fixed-origin-rkdp87-t3-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an15')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[100-time-precision-fixed-origin-rkdp87-t2-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an16')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[100-time-precision-fixed-origin-rkdp87-t3-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an17')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[100-zero-ode-precision-fixed-origin-rkdp87-t2-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an18')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[100-zero-ode-precision-fixed-origin-rkdp87-t3-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an19')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[4397-time-precision-fixed-origin-rkdp87-t2-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an20')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[4397-time-precision-fixed-origin-rkdp87-t3-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an21')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[4397-zero-ode-precision-fixed-origin-rkdp87-t2-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an22')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_actual_words_and_domain[4397-zero-ode-precision-fixed-origin-rkdp87-t3-v1] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_actual_words_an23')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_does_not_accept_summary_or_tampered_operands[identity] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_does_not_accept0')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_does_not_accept_summary_or_tampered_operands[settings] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_does_not_accept1')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_does_not_accept_summary_or_tampered_operands[state] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_does_not_accept2')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_does_not_accept_summary_or_tampered_operands[ordinal] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_does_not_accept3')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_does_not_accept_summary_or_tampered_operands[bridge] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_does_not_accept4')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_does_not_accept_summary_or_tampered_operands[capsule] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_does_not_accept5')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_primitive_does_not_accept_summary_or_tampered_operands[history] _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_primitive_does_not_accept6')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_____ ERROR at setup of test_original_outside_refusals_remain_required[0] ______
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_original_outside_refusals0')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_____ ERROR at setup of test_original_outside_refusals_remain_required[1] ______
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_original_outside_refusals1')
+
+    @pytest.fixture
+    def authority(tmp_path: Path) -> tuple[dict, dict, dict]:
+>       bundle, raw = synthetic_bundle(tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_controls_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_full4398_per_profile_actual_cold_entry_and_independent_audit _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_first_failure_has_exact_prefix_and_no_conditional_t3[prefix-mismatch-1] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_first_failure_has_exact_prefix_and_no_conditional_t3[epoch-refusal-4] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_first_failure_has_exact_prefix_and_no_conditional_t3[missing-proof-4] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_first_failure_has_exact_prefix_and_no_conditional_t3[stop-after-100-100] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_original_cancellation_is_persisted_without_later_profile[cancel-before-first-0] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_original_cancellation_is_persisted_without_later_profile[cancel-after-four-4] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[dirty] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[unpushed] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[branch] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[unqualified] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[consumed] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[old-schema] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[source] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[collector-source] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[review] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[bridge] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[pack-bytes] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[uncommitted] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authority_refusal_precedes_preparation_and_native[missing] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_repinned_pack_still_requires_exact_full_plan[order99-100] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_repinned_pack_still_requires_exact_full_plan[N-plus-one] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ ERROR at setup of test_authenticated_saved_right_mismatch_cannot_be_joined_after_success _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x106517950>, _basetemp=PosixPath...olders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+>       bundle, raw_bridge = synthetic_bundle(temporary)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_ignition_entry.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ignition_entry_data.py:41: in synthetic_bundle
+    bundle, minimal, _, _ = fixture_data()
+                            ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+=================================== FAILURES ===================================
+________ test_one_active_scope_bounded_views_and_single_final_evidence _________
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_one_active_scope_bounded_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106a71910>
+
+    def test_one_active_scope_bounded_views_and_single_final_evidence(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        active = maximum = evidence_calls = 0
+        original_bind, original_evidence = capture.CaptureSession.bind_arc, capture.CaptureSession.evidence
+    
+        @contextmanager
+        def bind(self: capture.CaptureSession, *args: Any, **kwargs: Any) -> Iterator[None]:
+            nonlocal active, maximum
+            active += 1
+            maximum = max(maximum, active)
+            try:
+                with original_bind(self, *args, **kwargs):
+                    yield
+            finally:
+                active -= 1
+    
+        def evidence(self: capture.CaptureSession) -> CaseData:
+            nonlocal evidence_calls
+            evidence_calls += 1
+            return original_evidence(self)
+    
+        monkeypatch.setattr(capture.CaptureSession, "bind_arc", bind)
+        monkeypatch.setattr(capture.CaptureSession, "evidence", evidence)
+>       bundle, base, invocation, bridge, result = collected(tmp_path)
+                                                   ^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_workflow.py:230: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_workflow.py:198: in collected
+    bundle, base, request, bridge = fixture_data()
+                                    ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_______ test_prefix_refusal_seals_first_raw_and_never_dispatches_second ________
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_prefix_refusal_seals_firs0')
+
+    def test_prefix_refusal_seals_first_raw_and_never_dispatches_second(tmp_path: Path) -> None:
+>       bundle, base, invocation, bridge, result = collected(tmp_path, prefix_mismatch=True)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_workflow.py:238: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_workflow.py:198: in collected
+    bundle, base, request, bridge = fixture_data()
+                                    ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_______ test_real_cancellation_preserves_exact_primary_and_sealed_prefix _______
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_real_cancellation_preserv0')
+
+    def test_real_cancellation_preserves_exact_primary_and_sealed_prefix(tmp_path: Path) -> None:
+>       bundle, base, request, bridge = fixture_data()
+                                        ^^^^^^^^^^^^^^
+
+tests/test_research_ignition_workflow.py:247: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ test_honest_start_refusal_keeps_terminal_pending_without_false_artifact_rejection _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_honest_start_refusal_keep0')
+
+    def test_honest_start_refusal_keeps_terminal_pending_without_false_artifact_rejection(tmp_path: Path) -> None:
+>       bundle, base, invocation, bridge, result = collected(tmp_path, start_refusal=True)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_workflow.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_workflow.py:198: in collected
+    bundle, base, request, bridge = fixture_data()
+                                    ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_ test_failed_end_publication_retains_known_partial_file_and_untrusted_capsule _
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_failed_end_publication_re0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1065176e0>
+
+    def test_failed_end_publication_retains_known_partial_file_and_untrusted_capsule(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        original = capture._publish
+    
+        def writer(path: Path, raw: bytes) -> None:
+            if path.name == "epoch-check-00000002.json":
+                path.write_bytes(b"partial-original-end-witness")
+                raise OSError("manufactured end witness publication failure")
+            original(path, raw)
+    
+        monkeypatch.setattr(capture, "_publish", writer)
+>       bundle, base, invocation, bridge, result = collected(tmp_path)
+                                                   ^^^^^^^^^^^^^^^^^^^
+
+tests/test_research_ignition_workflow.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_workflow.py:198: in collected
+    bundle, base, request, bridge = fixture_data()
+                                    ^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+___ test_returned_native_error_is_primary_before_profile_publication_failure ___
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-705/test_returned_native_error_is_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106a769c0>
+
+    def test_returned_native_error_is_primary_before_profile_publication_failure(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+>       bundle, base, request, bridge = fixture_data()
+                                        ^^^^^^^^^^^^^^
+
+tests/test_research_ignition_workflow.py:334: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research_ignition_workflow.py:100: in fixture_data
+    target, _ = _binary_target(goal, float.fromhex(trial["phase_hex"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:197: in _binary_target
+    return [body+value for body, value in zip(_vector(goal['body_state_si']), translated)], derivative
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:74: in _vector
+    return [_float(item, label) for item in value]
+            ^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_orbit_audit.py:66: in _float
+    _require(type(value) in (int, float), label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, label = 'vector'
+
+    def _require(condition: bool, label: str) -> None:
+        if not condition:
+>           raise ValueError('E29 audit: '+label)
+E           ValueError: E29 audit: vector
+
+src/space_nav/research_orbit_audit.py:34: ValueError
+_______ test_native_origin_readback_and_refusal_cannot_be_relabelled[8] ________
+
+index = 8
+
+    @pytest.mark.parametrize("index", range(9))
+    def test_native_origin_readback_and_refusal_cannot_be_relabelled(index: int) -> None:
+        data = read(ROOT/ignition_contract.CONTROL_INPUTS_PATH)
+        descriptor = data["origin_challenge_ids"][index]
+        item = origin_challenge(data, descriptor)
+>       _origin(item, descriptor, data)
+
+tests/test_research_ignition_controls_audit.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_controls_audit.py:117: in _origin
+    require(slot == 3 and descriptor["allow_transit_origin"] is False
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 default origin3 refusal lost'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 default origin3 refusal lost
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_research_ignition_workflow.py::test_one_active_scope_bounded_views_and_single_final_evidence
+FAILED tests/test_research_ignition_workflow.py::test_prefix_refusal_seals_first_raw_and_never_dispatches_second
+FAILED tests/test_research_ignition_workflow.py::test_real_cancellation_preserves_exact_primary_and_sealed_prefix
+FAILED tests/test_research_ignition_workflow.py::test_honest_start_refusal_keeps_terminal_pending_without_false_artifact_rejection
+FAILED tests/test_research_ignition_workflow.py::test_failed_end_publication_retains_known_partial_file_and_untrusted_capsule
+FAILED tests/test_research_ignition_workflow.py::test_returned_native_error_is_primary_before_profile_publication_failure
+FAILED tests/test_research_ignition_controls_audit.py::test_native_origin_readback_and_refusal_cannot_be_relabelled[8]
+ERROR tests/test_research_ignition_workflow.py::test_full_4398_collection_and_independent_single_pass_audit
+ERROR tests/test_research_ignition_workflow.py::test_repinned_compact_endpoint_tamper_cannot_override_lossless_raw
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[1-time-precision-fixed-origin-rkdp87-t2-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[1-time-precision-fixed-origin-rkdp87-t3-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[1-zero-ode-precision-fixed-origin-rkdp87-t2-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[1-zero-ode-precision-fixed-origin-rkdp87-t3-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[24-time-precision-fixed-origin-rkdp87-t2-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[24-time-precision-fixed-origin-rkdp87-t3-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[24-zero-ode-precision-fixed-origin-rkdp87-t2-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[24-zero-ode-precision-fixed-origin-rkdp87-t3-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[25-time-precision-fixed-origin-rkdp87-t2-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[25-time-precision-fixed-origin-rkdp87-t3-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[25-zero-ode-precision-fixed-origin-rkdp87-t2-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[25-zero-ode-precision-fixed-origin-rkdp87-t3-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[99-time-precision-fixed-origin-rkdp87-t2-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[99-time-precision-fixed-origin-rkdp87-t3-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[99-zero-ode-precision-fixed-origin-rkdp87-t2-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[99-zero-ode-precision-fixed-origin-rkdp87-t3-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[100-time-precision-fixed-origin-rkdp87-t2-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[100-time-precision-fixed-origin-rkdp87-t3-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[100-zero-ode-precision-fixed-origin-rkdp87-t2-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[100-zero-ode-precision-fixed-origin-rkdp87-t3-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[4397-time-precision-fixed-origin-rkdp87-t2-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[4397-time-precision-fixed-origin-rkdp87-t3-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[4397-zero-ode-precision-fixed-origin-rkdp87-t2-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_actual_words_and_domain[4397-zero-ode-precision-fixed-origin-rkdp87-t3-v1]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_does_not_accept_summary_or_tampered_operands[identity]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_does_not_accept_summary_or_tampered_operands[settings]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_does_not_accept_summary_or_tampered_operands[state]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_does_not_accept_summary_or_tampered_operands[ordinal]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_does_not_accept_summary_or_tampered_operands[bridge]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_does_not_accept_summary_or_tampered_operands[capsule]
+ERROR tests/test_research_ignition_controls_audit.py::test_primitive_does_not_accept_summary_or_tampered_operands[history]
+ERROR tests/test_research_ignition_controls_audit.py::test_original_outside_refusals_remain_required[0]
+ERROR tests/test_research_ignition_controls_audit.py::test_original_outside_refusals_remain_required[1]
+ERROR tests/test_native_ignition_entry.py::test_full4398_per_profile_actual_cold_entry_and_independent_audit
+ERROR tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[prefix-mismatch-1]
+ERROR tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[epoch-refusal-4]
+ERROR tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[missing-proof-4]
+ERROR tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[stop-after-100-100]
+ERROR tests/test_native_ignition_entry.py::test_original_cancellation_is_persisted_without_later_profile[cancel-before-first-0]
+ERROR tests/test_native_ignition_entry.py::test_original_cancellation_is_persisted_without_later_profile[cancel-after-four-4]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[dirty]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[unpushed]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[branch]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[unqualified]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[consumed]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[old-schema]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[source]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[collector-source]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[review]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[bridge]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[pack-bytes]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[uncommitted]
+ERROR tests/test_native_ignition_entry.py::test_authority_refusal_precedes_preparation_and_native[missing]
+ERROR tests/test_native_ignition_entry.py::test_repinned_pack_still_requires_exact_full_plan[order99-100]
+ERROR tests/test_native_ignition_entry.py::test_repinned_pack_still_requires_exact_full_plan[N-plus-one]
+ERROR tests/test_native_ignition_entry.py::test_authenticated_saved_right_mismatch_cannot_be_joined_after_success
+7 failed, 55 passed, 2 skipped, 58 errors in 6.96s

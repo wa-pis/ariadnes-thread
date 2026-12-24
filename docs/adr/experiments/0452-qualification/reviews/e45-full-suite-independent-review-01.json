@@ -1,0 +1,405 @@
+{
+  "adr_text": "The frozen full E45.2 qualification completed both required lanes on the unchanged working tree based at f78e1ef4ab3d77a6c9d65244a49dd88256b2321e: portable 11,755 passed, 45 opt-in historical-environment checks skipped, 531 deselected (5,947.09 s elapsed; 5,894.49 CPU s; maximum directly awaited pytest RSS 1,847,443,456 Darwin bytes), and live 531 passed, 11,800 deselected (1,268.90 s elapsed). Both exited zero without interruption; before-live, after-live, after-portable and final snapshots match exactly across all 3,884 nonignored files, Git status and HEAD. Independent metadata review also confirms current runtime/test bytes match that frozen snapshot. Final guarded qualified receipt/archive replay and publication verification are recorded separately. This establishes required test-lane completion, not physical accuracy, target closure or retained E45.3 execution.",
+  "checks": {
+    "all_four_snapshot_records_equal": true,
+    "both_commands_match_declared_separate_required_lanes": true,
+    "both_lanes_claim_unchanged_3884_files": true,
+    "both_lanes_exit_zero_uninterrupted": true,
+    "both_stderr_logs_empty": true,
+    "current_head_matches_frozen": true,
+    "current_nonignored_file_inventory_matches_frozen": true,
+    "current_runtime_and_test_bytes_match_frozen": true,
+    "current_runtime_and_test_inventory_matches_frozen": true,
+    "current_status_matches_frozen": true,
+    "execution_configuration_bytes_match_frozen": true,
+    "full_complete_receipt_consistent": true,
+    "live_expected_counts": true,
+    "portable_expected_counts": true,
+    "portable_skip_reasons_all_historical_opt_in": true,
+    "portable_skip_summary_accounts_for_all_45": true,
+    "reciprocal_selection_counts_consistent": true,
+    "resource_metrics_finite_nonnegative": true,
+    "start_declares_no_retained_mission_dispatch_and_no_artificial_quota": true
+  },
+  "current_identity": {
+    "execution_configuration": {
+      ".github/workflows/ci.yml": {
+        "bytes": 1869,
+        "matches_snapshot": true,
+        "sha256": "c082a41da3155b0b307f5a62692b5dbfabf2e906478e2dc809cb649187b82cdd"
+      },
+      "Makefile": {
+        "bytes": 540,
+        "matches_snapshot": true,
+        "sha256": "6e507aeabe49c27af784d6db830b39b3d22845fce9b6f51f1319f4d956e864e9"
+      },
+      "environment.yml": {
+        "bytes": 307,
+        "matches_snapshot": true,
+        "sha256": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7"
+      },
+      "pyproject.toml": {
+        "bytes": 1040,
+        "matches_snapshot": true,
+        "sha256": "95b324dd8d3a414e350c5ebf919cc63fa2e94b857bebe67f8a6b6f0a1e53f148"
+      }
+    },
+    "head": "f78e1ef4ab3d77a6c9d65244a49dd88256b2321e",
+    "nonignored_inventory_count": 3884,
+    "runtime_and_test_bytes_read": 9112338,
+    "runtime_and_test_changed": [],
+    "runtime_and_test_files_checked": 571,
+    "runtime_and_test_missing": [],
+    "runtime_and_test_sha256_map_sha256": "f7bb782a9dc26c560fbdc1d5188647cfea9389a094d57d3ab204d725e06b476e",
+    "runtime_and_test_symlinks": [],
+    "status": " M CURRENT_STATE.md\n M docs/adr/0452-design-accepted-ignition-rebaseline.md\n M openspec/ROADMAP.md\n M src/space_nav/research_native_epoch/__main__.py\n M src/space_nav/research_native_epoch/capture.py\n M src/space_nav/research_native_epoch/terminal.py\n M src/space_nav/research_propagation.py\n M tests/test_native_terminal_workflow.py\n M tests/test_research_checkpoint_native.py\n?? docs/adr/experiments/0452-ignition-controlled-inputs.json\n?? src/space_nav/research_native_epoch/ignition_audit.py\n?? src/space_nav/research_native_epoch/ignition_budget.py\n?? src/space_nav/research_native_epoch/ignition_contract.py\n?? src/space_nav/research_native_epoch/ignition_controls_audit.py\n?? src/space_nav/research_native_epoch/ignition_entry.py\n?? src/space_nav/research_native_epoch/ignition_flight.py\n?? src/space_nav/research_native_epoch/ignition_qualification.py\n?? src/space_nav/research_native_epoch/ignition_workflow.py\n?? tests/ignition_entry_data.py\n?? tests/test_native_ignition_entry.py\n?? tests/test_research_ignition_audit.py\n?? tests/test_research_ignition_budget.py\n?? tests/test_research_ignition_capture.py\n?? tests/test_research_ignition_contract.py\n?? tests/test_research_ignition_controls_audit.py\n?? tests/test_research_ignition_flight.py\n?? tests/test_research_ignition_native.py\n?? tests/test_research_ignition_origin.py\n?? tests/test_research_ignition_qualification.py\n?? tests/test_research_ignition_workflow.py\n"
+  },
+  "evidence": [
+    {
+      "bytes": 3696,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/frozen-suites.py",
+      "sha256": "0b55a9fb115ddaf95a47640e5cbeb528fc655fd67a62ae812d040d9ff8d0a382"
+    },
+    {
+      "bytes": 134,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/full-started.json",
+      "sha256": "a691396deaa202f5226621ce0819f7935483f0692216b924ddc690c8c2a7c63e"
+    },
+    {
+      "bytes": 119,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/full-complete.json",
+      "sha256": "6b4fe4cb864e97d4eaf397ce27f35aed5df6a6bbb717ecf435e7f68406a56c64"
+    },
+    {
+      "bytes": 326,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/live-started.json",
+      "sha256": "391b239b685874780315a5b88493953211ebfeeff59cbbb0d474abe593408cdc"
+    },
+    {
+      "bytes": 584,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/live-result.json",
+      "sha256": "5be4e0eb2da1d7d5236337faad5c7cd3efb1010414b3142e97f956a37552c14c"
+    },
+    {
+      "bytes": 691,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/live.stdout",
+      "sha256": "9fd26a4e63dba1a435c38fe760e9dd833e95a3bed7f5e35d93fda92a424915af"
+    },
+    {
+      "bytes": 0,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/live.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 325,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/portable-started.json",
+      "sha256": "d8d8f2da7dd645867ce123d5a3eec354e00d2a71bdd251aaca3af339fe182dfd"
+    },
+    {
+      "bytes": 588,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/portable-result.json",
+      "sha256": "4727c8f9f6d500f31e295fe4ce6ceb451f308281f3ed10f45fb8183a14fc0a94"
+    },
+    {
+      "bytes": 14733,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/portable.stdout",
+      "sha256": "db6ad1da469b123128e771bfec202459c32c397951efc45982f96dd8dce40403"
+    },
+    {
+      "bytes": 0,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/portable.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/runner.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/runner.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 516194,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/snapshot-before-live.json",
+      "sha256": "590a04a11eae38cd9dc7896f0a858d653fd90e09fe9320909274c2fb1936850f"
+    },
+    {
+      "bytes": 516194,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/snapshot-after-live.json",
+      "sha256": "590a04a11eae38cd9dc7896f0a858d653fd90e09fe9320909274c2fb1936850f"
+    },
+    {
+      "bytes": 516194,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/snapshot-after-portable.json",
+      "sha256": "590a04a11eae38cd9dc7896f0a858d653fd90e09fe9320909274c2fb1936850f"
+    },
+    {
+      "bytes": 516194,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/snapshot-final.json",
+      "sha256": "590a04a11eae38cd9dc7896f0a858d653fd90e09fe9320909274c2fb1936850f"
+    }
+  ],
+  "frozen_identity": {
+    "head": "f78e1ef4ab3d77a6c9d65244a49dd88256b2321e",
+    "nonignored_files": 3884,
+    "note": "The base commit alone does not contain the tested dirty/untracked implementation; snapshot hashes identify the qualified working-tree bytes.",
+    "snapshot_comparisons": {
+      "after-live": {
+        "file_hashes_equal": true,
+        "file_inventory_equal": true,
+        "head_equal": true,
+        "nonignored_files": 3884,
+        "status_equal": true
+      },
+      "after-portable": {
+        "file_hashes_equal": true,
+        "file_inventory_equal": true,
+        "head_equal": true,
+        "nonignored_files": 3884,
+        "status_equal": true
+      },
+      "before-live": {
+        "file_hashes_equal": true,
+        "file_inventory_equal": true,
+        "head_equal": true,
+        "nonignored_files": 3884,
+        "status_equal": true
+      },
+      "final": {
+        "file_hashes_equal": true,
+        "file_inventory_equal": true,
+        "head_equal": true,
+        "nonignored_files": 3884,
+        "status_equal": true
+      }
+    },
+    "status": " M CURRENT_STATE.md\n M docs/adr/0452-design-accepted-ignition-rebaseline.md\n M openspec/ROADMAP.md\n M src/space_nav/research_native_epoch/__main__.py\n M src/space_nav/research_native_epoch/capture.py\n M src/space_nav/research_native_epoch/terminal.py\n M src/space_nav/research_propagation.py\n M tests/test_native_terminal_workflow.py\n M tests/test_research_checkpoint_native.py\n?? docs/adr/experiments/0452-ignition-controlled-inputs.json\n?? src/space_nav/research_native_epoch/ignition_audit.py\n?? src/space_nav/research_native_epoch/ignition_budget.py\n?? src/space_nav/research_native_epoch/ignition_contract.py\n?? src/space_nav/research_native_epoch/ignition_controls_audit.py\n?? src/space_nav/research_native_epoch/ignition_entry.py\n?? src/space_nav/research_native_epoch/ignition_flight.py\n?? src/space_nav/research_native_epoch/ignition_qualification.py\n?? src/space_nav/research_native_epoch/ignition_workflow.py\n?? tests/ignition_entry_data.py\n?? tests/test_native_ignition_entry.py\n?? tests/test_research_ignition_audit.py\n?? tests/test_research_ignition_budget.py\n?? tests/test_research_ignition_capture.py\n?? tests/test_research_ignition_contract.py\n?? tests/test_research_ignition_controls_audit.py\n?? tests/test_research_ignition_flight.py\n?? tests/test_research_ignition_native.py\n?? tests/test_research_ignition_origin.py\n?? tests/test_research_ignition_qualification.py\n?? tests/test_research_ignition_workflow.py\n"
+  },
+  "full_complete_receipt": {
+    "checkout_identical": true,
+    "complete": true,
+    "nonignored_files": 3884,
+    "retained_mission_dispatch": false
+  },
+  "full_started_receipt": {
+    "artificial_resource_quota": null,
+    "baseline_files": 3884,
+    "native_retained_mission_dispatch": false,
+    "runner_pid": 20411
+  },
+  "lanes": {
+    "live": {
+      "checkout_identical_reported": true,
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "-p",
+        "no:cacheprovider",
+        "-m",
+        "live",
+        "--basetemp",
+        "/private/tmp/ariadna-e45-qualification-i_xq67m_/live-tmp"
+      ],
+      "command_matches_expected_lane": true,
+      "counts": {
+        "deselected": 11800,
+        "passed": 531
+      },
+      "exit_code": 0,
+      "interruption": null,
+      "nonignored_files": 3884,
+      "pytest_elapsed_s": 1268.27,
+      "resource_numbers_finite_nonnegative": true,
+      "resources": {
+        "cpu_s": 1220.250928,
+        "elapsed_s": 1268.898333542049,
+        "maximum_resident_set_size_bytes": 1266319360,
+        "rss_definition": "wait4 rusage for the directly awaited pytest process, Darwin bytes"
+      },
+      "started_command_matches_result": true,
+      "stderr_bytes": 0,
+      "summary": "531 passed, 11800 deselected in 1268.27s (0:21:08)",
+      "wall_minus_pytest_elapsed_s": 0.6283335420489493
+    },
+    "portable": {
+      "checkout_identical_reported": true,
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "-p",
+        "no:cacheprovider",
+        "--offline",
+        "--basetemp",
+        "/private/tmp/ariadna-e45-qualification-i_xq67m_/portable-tmp"
+      ],
+      "command_matches_expected_lane": true,
+      "counts": {
+        "deselected": 531,
+        "passed": 11755,
+        "skipped": 45
+      },
+      "exit_code": 0,
+      "interruption": null,
+      "nonignored_files": 3884,
+      "pytest_elapsed_s": 5946.08,
+      "resource_numbers_finite_nonnegative": true,
+      "resources": {
+        "cpu_s": 5894.491642999999,
+        "elapsed_s": 5947.08632125007,
+        "maximum_resident_set_size_bytes": 1847443456,
+        "rss_definition": "wait4 rusage for the directly awaited pytest process, Darwin bytes"
+      },
+      "started_command_matches_result": true,
+      "stderr_bytes": 0,
+      "summary": "11755 passed, 45 skipped, 531 deselected in 5946.08s (1:39:06)",
+      "wall_minus_pytest_elapsed_s": 1.0063212500699592
+    }
+  },
+  "limitations": [
+    "This report reviews saved receipts and independently recomputes snapshot comparisons and current runtime/test file hashes; it does not rerun tests or prove the instrumentation independently of the retained runner and logs.",
+    "The final snapshots hash all 3,884 nonignored files; this review compares those complete hash maps exactly but deliberately does not rehash current retained evidence archives. Current nonignored names, HEAD and status match; all current src/ and tests/ bytes plus execution configuration were checked.",
+    "Guarded final authenticated controlled-pack/receipt replay remains outstanding and belongs to a separate root action; no archive scan or qualification-audit invocation occurred here.",
+    "Previously reviewed manufactured live qualification remains qualification_only=true and retained_executed=false. Manufactured fixture success is not retained E45.3 mission execution or physical accuracy; physical_validation=false, target_closure=false, direct_internal_observation=false.",
+    "RSS is the retained wait4 rusage value for the directly awaited pytest process, in Darwin bytes, as declared by the runner; it is not asserted to be aggregate simultaneous whole-process-tree memory.",
+    "All frozen snapshots and current status retain the same expected modified/untracked worktree. Evidence publication must preserve this source identity and required checks; a new commit hash will require its own publication linkage."
+  ],
+  "portable_historical_skips": {
+    "count": 45,
+    "interpretation": "All 45 reported skips are exact historical-environment replay checks requiring --run-archive; no archive replay was requested or performed in these required lanes.",
+    "policy_sources": [
+      {
+        "lines": [
+          188,
+          190,
+          229,
+          230,
+          231,
+          236
+        ],
+        "path": "/Users/agrudin/dev/my/ariadna/tests/conftest.py"
+      },
+      {
+        "line": 26,
+        "path": "/Users/agrudin/dev/my/ariadna/pyproject.toml"
+      }
+    ],
+    "reason": "exact historical-environment check; enable with --run-archive",
+    "summary_rows": [
+      {
+        "count": 1,
+        "file": "tests/test_bezier_local_targeting.py",
+        "line": 602,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      },
+      {
+        "count": 6,
+        "file": "tests/test_bezier_local_targeting.py",
+        "line": 621,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      },
+      {
+        "count": 1,
+        "file": "tests/test_corrected_inputs.py",
+        "line": 42,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      },
+      {
+        "count": 1,
+        "file": "tests/test_corrected_inputs.py",
+        "line": 221,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      },
+      {
+        "count": 1,
+        "file": "tests/test_corrected_integrator.py",
+        "line": 197,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      },
+      {
+        "count": 1,
+        "file": "tests/test_earth_coast_study.py",
+        "line": 171,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      },
+      {
+        "count": 1,
+        "file": "tests/test_fixed_gravity_inputs.py",
+        "line": 300,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      },
+      {
+        "count": 1,
+        "file": "tests/test_moving_inputs.py",
+        "line": 52,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      },
+      {
+        "count": 1,
+        "file": "tests/test_moving_inputs.py",
+        "line": 222,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      },
+      {
+        "count": 1,
+        "file": "tests/test_native_terminal_workflow.py",
+        "line": 21,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      },
+      {
+        "count": 1,
+        "file": "tests/test_native_terminal_workflow.py",
+        "line": 104,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      },
+      {
+        "count": 1,
+        "file": "tests/test_research_checkpoint_native.py",
+        "line": 973,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      },
+      {
+        "count": 28,
+        "file": "tests/test_split_coast_study.py",
+        "line": 51,
+        "reason": "exact historical-environment check; enable with --run-archive"
+      }
+    ]
+  },
+  "publication_followup": [
+    "Perform separate guarded final receipt/archive replay without dispatching retained mission physics.",
+    "Retain full suite evidence and relevant prior failed attempts; update ADR0452/CURRENT_STATE/ROADMAP with qualified source identity, counts/resources, skip limitations and scheduler ACTIVE status after checks.",
+    "Complete remaining lint/strict/review/publication requirements, then commit, push and independently verify the qualification publication. E45.3 remains a separate reserved phase."
+  ],
+  "qualification_root": "/private/tmp/ariadna-e45-qualification-i_xq67m_",
+  "repository": "/Users/agrudin/dev/my/ariadna",
+  "result": {
+    "blockers": [],
+    "full_required_test_lanes_passed": true,
+    "implementation_publication_ready": false,
+    "metadata_review_passed": true,
+    "physical_accuracy_validated": false,
+    "publication_readiness_reason": "Guarded final qualified receipt/archive replay and final publication checks remain separate.",
+    "retained_e45_3_execution": false,
+    "target_closure": false
+  },
+  "review_scope": "Independent post-completion review of frozen full-suite metadata, final portable counts/skips/logs/resources, exact snapshot equality, current source/test bytes and Git identity. No runtime tests, native/SPICE runs, qualification audit invocation, archive scan or checkout writes.",
+  "reviewed_at_utc": "2026-12-24T19:28:36.017072+00:00",
+  "schema": "ariadna-e45-full-suite-independent-metadata-review-v1",
+  "selection_accounting": {
+    "collection_total": 12331,
+    "combined_passes": 12286,
+    "historical_skips": 45,
+    "live_selected": 531,
+    "portable_selected": 11800
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "checkout_identical": true,
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-ra",
+    "-p",
+    "no:cacheprovider",
+    "-m",
+    "live",
+    "--basetemp",
+    "/private/tmp/ariadna-e45-qualification-i_xq67m_/live-tmp"
+  ],
+  "cpu_s": 1220.250928,
+  "elapsed_s": 1268.898333542049,
+  "exit_code": 0,
+  "interruption": null,
+  "maximum_resident_set_size_bytes": 1266319360,
+  "nonignored_files": 3884,
+  "rss_definition": "wait4 rusage for the directly awaited pytest process, Darwin bytes"
+}

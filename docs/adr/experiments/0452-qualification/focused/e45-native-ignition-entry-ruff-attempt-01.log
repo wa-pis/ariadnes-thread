@@ -1,0 +1,15 @@
+ERROR conda.cli.main_run:execute(148): `conda run ruff check --no-cache tests/ignition_entry_data.py tests/test_native_ignition_entry.py` failed. (See above for error)
+F401 [*] `space_nav.research_native_epoch.ignition_contract.profile_settings` imported but unused
+  --> tests/ignition_entry_data.py:23:76
+   |
+21 | from space_nav.research_e38.evidence import tangent
+22 | from space_nav.research_native_epoch import ignition_audit, ignition_contract
+23 | from space_nav.research_native_epoch.ignition_contract import PROFILE_IDS, profile_settings
+   |                                                                            ^^^^^^^^^^^^^^^^
+24 | from test_native_epoch_entry import tnw_admission
+25 | from test_native_terminal_entry import artificial_bridge
+   |
+help: Remove unused import: `space_nav.research_native_epoch.ignition_contract.profile_settings`
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

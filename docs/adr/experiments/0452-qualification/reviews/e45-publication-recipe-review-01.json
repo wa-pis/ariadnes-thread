@@ -1,0 +1,87 @@
+{
+  "admission_recipe": [
+    "Run maintained inventory mode through isolated pinned Python, no prepare/preflight/run/audit subcommand.",
+    "After copying immutable chunks and canonical compatibility/qualification receipts, use isolated stdlib-science-guarded harness to invoke ignition_entry.receipt with exact raw bytes/digest/fresh inventory/bundle/repo.",
+    "This direct receipt verification replays controlled archive audit and creates no E45 run/audit claim; it is not E45.3 preflight.",
+    "After successful documentary checks commit/push/actual remote verification; only then authorize actual E45.3 following its separate execution gate."
+  ],
+  "compatibility_receipt": {
+    "compatibility": "copy exact fresh ignition_entry.inventory(...)[source_compatibility], including changed/new/old/historical/current inventory digests",
+    "proposed_path": "docs/adr/experiments/0452-ignition-source-api-review.json",
+    "recommended_evidence": [
+      "this read-only review, with own digest and exact inspected source pins",
+      "prior independent controls/admission review, preserving its old pins and later hardening",
+      "git diff and scoped scientific helper/profile/force comparison"
+    ],
+    "required_schema": "ariadna-e45-source-api-review-v1",
+    "required_true_flags": [
+      "reviewed",
+      "passed",
+      "scientific_helpers_settings_and_gates_unchanged"
+    ]
+  },
+  "controlled_archive": {
+    "bytes": 884274695,
+    "descriptor": "schema + ordered parts[{path:repo-relative regular file,bytes:integer,sha256:hash}] + manifest_sha256",
+    "final_part_bytes": 11859463,
+    "manifest_sha256": "685554e55d44bb5d28a37ed5a7666a31104179e1728473f9537a1e1cd62f654e",
+    "sha256": "9fafe125159d44e61a9352cb1f11f9b437c04f075af921d76a6db09eb34c35ec",
+    "source": "/private/tmp/ariadna-e45-qualification-i_xq67m_/live-tmp/test_frozen_ignition_clock_ori0/native-controls.tar.gz",
+    "suggested_part_bytes": 67108864,
+    "suggested_parts": 14,
+    "transport": "lossless split, no re-tar/recompression; supported parts array joins original exact bytes"
+  },
+  "current_blockers": [
+    "Fresh final qualification and compatibility artifacts not yet assembled/admitted/published; do not mark E45.2 complete on suite flags alone."
+  ],
+  "native_or_spice_calls_by_reviewer": 0,
+  "physical_validation": false,
+  "prohibited_during_publication": [
+    "Do not use E45 main(mode=audit) to check qualification: it expects a retained run and consumes exclusive audit claim.",
+    "Do not use preflight as a no-SPICE receipt check: preflight calls boundary.prepare and crosses ephemeris boundary.",
+    "Do not copy the synthetic detached-entry receipt or artificial controls as real native qualification.",
+    "Do not commit the 884274695-byte pack as a single file; use existing authenticated ordered-parts API."
+  ],
+  "qualification_receipt": {
+    "controlled_audit": "exact reconstructed cold audit verdict, canonical-equal to replay; zero scientific imports",
+    "controlled_evidence": "repo-relative chunk descriptor using ariadna-e45-qualified-controls-archive-v1",
+    "inventory": "spread ALL fields from fresh ignition_entry.inventory(repo, NativeBoundary(), NativeBoundary.saved(repo)); do not manually omit/rewrite any field",
+    "proposed_path": "docs/adr/experiments/0452-ignition-qualification.json",
+    "recommended_verification": "pin full lane logs/resource receipts/frozen snapshots, independent cold qualification audit and receipt admission, focused and static checks, prior failures, source review, Ruff, strict and protected history",
+    "required_schema": "ariadna-e45-ignition-rebaseline-qualification-v1",
+    "required_true_flags": [
+      "portable_passed",
+      "live_passed",
+      "armed_cold_passed",
+      "static_domain_passed",
+      "origin_reuse_passed",
+      "controlled_ladder_passed",
+      "bounded_evidence_passed",
+      "frozen_checkout_passed"
+    ],
+    "retained_executed": false,
+    "source_review": "descriptor {path:repository-relative proposed source review path, sha256:exact canonical review bytes digest}",
+    "terminal_bridge": "copy raw prior_E43_qualification[terminal_bridge], not the normalized bridge verdict and not E44 execution authority"
+  },
+  "review_scope": "fresh qualification assembly and source/API evidence; read-only review, no audits/test/native/SPICE execution",
+  "reviewed_runtime_bytes_unchanged_since_previous_review": true,
+  "reviewed_source_sha256": {
+    "src/space_nav/research_native_epoch/__main__.py": "95319072891d68668932744b68350033d625efb5d354e2b5870d7f4185f0220d",
+    "src/space_nav/research_native_epoch/capture.py": "81b8262984d5694c742bad9e0af778f7c6684b86fb662f51c8f2144930f5943a",
+    "src/space_nav/research_native_epoch/ignition_audit.py": "4fcfcedf93f512d57ac6a87614b84045644ef1b4d5091f11650a2a4569e67136",
+    "src/space_nav/research_native_epoch/ignition_budget.py": "c4299913ad5d67b57ccb8b942a676b70b65a6e49f7dd79eb6f71419b58cfbe2b",
+    "src/space_nav/research_native_epoch/ignition_contract.py": "75a86e186fd5a4ec9bb2de48cdb0f6aba318bec98de56adcb4ad04195bc729ee",
+    "src/space_nav/research_native_epoch/ignition_controls_audit.py": "2a4802e625b0ed77dea800301933fa79be5f1247842de2ec8437c1e4b9980ae8",
+    "src/space_nav/research_native_epoch/ignition_entry.py": "a2a30e43bf937438e2259ebb9eb3688ce91fddb29ac9657f0db48335b56295c8",
+    "src/space_nav/research_native_epoch/ignition_flight.py": "305a561a1161e1c2b7b52badea7e7c0e4b2fbdaa7da456d0d92ce216108c21fa",
+    "src/space_nav/research_native_epoch/ignition_qualification.py": "005707a0a4fb8fd519234edca8b9a9f1ecfcfb906d050b90da250464099af34c",
+    "src/space_nav/research_native_epoch/ignition_workflow.py": "00b9b871ba69dcb23303f6dec87dac67e3a6ed38128e031a887b6a5d3fe4062f",
+    "src/space_nav/research_native_epoch/terminal.py": "2aa624fdca9e0886410b3932ae98fb8917d3f439e112c9b02f8dec23c9b175c4",
+    "src/space_nav/research_propagation.py": "0b72c01464a3aa24eba768d47509d666337eb7195301bc7abf341d9a73f63f47",
+    "tests/test_research_checkpoint_native.py": "2b0949d711aac74ac50e2cf07cf4d3cf409fa44e6975df961ef2a5db379f3977",
+    "tests/test_research_ignition_native.py": "188737546baffc7ec2876f2703cffe8899d317a5acddb2121eb4d43289030f68"
+  },
+  "schema": "ariadna-e45-publication-recipe-review-v1",
+  "target_closure": false,
+  "tests_or_audits_run_by_reviewer": false
+}

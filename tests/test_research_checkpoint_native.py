@@ -970,9 +970,10 @@ def test_frozen_checkpoint_native_fixture_is_explicit_and_separate() -> None:
     assert data["fixture"]["physical_validation"] is False
 
 
-@pytest.mark.live
+@pytest.mark.archive
 @pytest.mark.skipif(platform.system() != "Darwin" or platform.machine() != "arm64", reason="pinned native Time ABI")
 def test_frozen_checkpoint_clock_and_actual_controller_qualification(tmp_path: Path) -> None:
+    """Replay only in the historical E44 source scope; current qualification is E45."""
     bundle = ladder_workflow.NativeBoundary.saved(ROOT)
     data = controls(bundle)
     expected = ladder_entry.inventory(ROOT, ladder_workflow.NativeBoundary(), bundle)

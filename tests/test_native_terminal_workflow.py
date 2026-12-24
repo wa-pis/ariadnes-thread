@@ -101,6 +101,7 @@ def test_current_checkpoint_sources_cannot_enter_consumed_terminal_scope(tmp_pat
     assert {path.name for path in tmp_path.iterdir()} == {"saved.py"}
 
 
+@pytest.mark.archive
 def test_current_checkpoint_saved_entry_is_cold_and_native_free(tmp_path: Path) -> None:
     output, process = cold_saved(tmp_path, "--checkpoint-ladder")
     assert process.returncode == 0, process.stderr.decode()
@@ -130,3 +131,12 @@ def test_current_checkpoint_saved_entry_is_cold_and_native_free(tmp_path: Path) 
     assert plan["target_closure"] is plan["physical_validation"] is False
     assert plan["compatibility"]["review_required"] is True
     assert {path.name for path in tmp_path.iterdir()} == {"saved.py", "saved.json"}
+
+
+def test_ignition_sources_cannot_enter_consumed_checkpoint_scope(tmp_path: Path) -> None:
+    """Current E45 sources must not silently broaden historical E44 authority."""
+    output, process = cold_saved(tmp_path, "--checkpoint-ladder")
+    assert process.returncode != 0
+    assert process.stderr.decode().splitlines()[-1] == "ValueError: E37: E44 unrelated executable source change"
+    assert process.stdout == b"static-science-imports:0\n"
+    assert not output.exists()
