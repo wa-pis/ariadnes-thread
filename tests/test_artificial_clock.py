@@ -99,7 +99,7 @@ def test_unrounded_artificial_request_reproduces_original_refusal(
 def test_actual_phase_receipt_keeps_exact_cap_with_artificial_caller_budget(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, budget: float,
 ) -> None:
-    """An original overflowing phase stays refused; an earlier caller stays valid."""
+    """Full phase caps round inward; an earlier caller remains binding."""
     path, _ = _fixtures(tmp_path, 'zero')
     request = cli._read(path)
     start = 500.000000014
@@ -112,22 +112,23 @@ def test_actual_phase_receipt_keeps_exact_cap_with_artificial_caller_budget(
     monkeypatch.setattr(cli, 'time', clock)
     produced = response.run_phase('produce', path, output)
     assert produced['passed'] is True and produced['first_error'] is None
-    assert produced['deadline_s'] == min(start + 60., request['deadline_s'])
+    assert 0 < produced['deadline_s'] - start <= min(60., budget)
+    assert 0 < Fraction(produced['deadline_s']) - Fraction(start) <= Fraction(min(60., budget))
+    assert produced['deadline_s'] <= request['deadline_s']
     assert produced['source_sha256'] == source_pins
     clock.monotonic = lambda: start + 1.
     audited = response.run_phase('audit', path, output)
     if budget == 150.:
-        assert produced['deadline_s'] - produced['start_s'] == 60.00000000000006
-        assert Fraction(produced['deadline_s']) - Fraction(produced['start_s']) > 60
-        assert audited['passed'] is False
-        assert audited['first_error'] == 'ValueError: E23 successful producer evidence required'
-        assert not (output / 'audit.json').exists()
+        assert produced['deadline_s'] < start + 60.
+        assert Fraction(math.nextafter(produced['deadline_s'], math.inf)) - Fraction(start) > 60
     else:
         assert produced['deadline_s'] == request['deadline_s']
         assert produced['deadline_s'] - produced['start_s'] <= ARTIFICIAL_COLD_BUDGET_S < 60
         assert Fraction(produced['deadline_s']) - Fraction(produced['start_s']) <= Fraction(ARTIFICIAL_COLD_BUDGET_S)
-        assert audited['passed'] is True and audited['first_error'] is None
-        assert (output / 'audit.json').exists()
+    assert audited['passed'] is True and audited['first_error'] is None
+    assert (output / 'audit.json').exists()
+    assert 0 < audited['deadline_s'] - audited['start_s'] <= 60.
+    assert 0 < Fraction(audited['deadline_s']) - Fraction(audited['start_s']) <= 60
     assert cli._read(output / 'produce-completion.json') == produced
     assert cli._read(output / 'audit-completion.json') == audited
     assert response.archive._sources() == source_pins
