@@ -41,7 +41,7 @@ improvement, target closure or physical validation is inferred.
 
 E45.1 is design-only: source/saved-byte/static constructor work, zero native,
 SPICE, integration, optimizer or runtime tests; independent source/math reviews pass.
-E45.1 was published at `f78e1ef`. E45.2 is qualified on the frozen working tree:
+E45.1 was published at `f78e1ef`. E45.2 is locally qualified on the frozen working tree:
 11,755 portable passes (45 opt-in historical skips), 531 live passes and all
 3,884 files/status/HEAD unchanged. Separate plan-bound accounting preserves
 legacy 32-arcs/evaluation and 228-total limits. The full manufactured native
@@ -49,8 +49,13 @@ package has 8,796 controller arcs, 17,590 primitives and nine origin controls;
 its authenticated lossless archive and fresh source/API receipt pass separate
 guarded cold replay. See [qualification](../docs/adr/experiments/0452-ignition-qualification.json)
 and [verification](../docs/adr/experiments/0452-qualification-verification.json).
-E45.3 remains reserved/unstarted after qualified publication, requiring its
-separate execution authorization and preflight; automation pauses here.
+Publication of local `1bd6e32` is blocked by 30 newer origin/dev commits,
+including four runtime changes outside the current exact source authority.
+See [publication blocker](../docs/adr/experiments/0452-publication-blocker/publication-blocker.json).
+The combined tree needs explicit compatibility review and fresh qualification;
+existing evidence qualifies only its measured local tree. Automation is PAUSED.
+E45.3 remains reserved/unstarted and still requires qualified publication,
+separate execution authorization and preflight.
 No new reverse, arrival burn, optimizer or resumed E41 is selected.
 This establishes implementation qualification, not physical accuracy or
 target closure. M3/task 3.9 remains open.

@@ -2,7 +2,7 @@
 
 - Date: 2026-12-23 (Europe/Samara).
 - Decision status: accepted under standing in-scope continuation authorization.
-- Implementation/verification: E45.1 design published at `f78e1ef`; E45.2 qualified on the frozen working tree based at that revision, with the fresh receipt and independent reviews below. E45.3 retained execution remains unstarted/reserved and requires its separate execution authorization. This record supplies no dispatch authority.
+- Implementation/verification: E45.1 design published at `f78e1ef`; E45.2 locally qualified on the frozen working tree based at that revision; local commit `1bd6e32` is preserved, but publication is blocked by advanced origin/dev and does not qualify a merged tree. E45.3 retained execution remains unstarted/reserved and requires its separate execution authorization. This record supplies no dispatch authority.
 - Scope: E45, M3/task 3.9; fixed `d0004-t0001`, 2000/500 kg, original forces/kernels, TNW, commands, dates, target and scientific tolerances.
 - Base revision: `684f8f5a97c3ad73d42d0c178634a27d6c39f77e`, clean and remotely verified before these documentation changes.
 - Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e45--rebaseline-the-accepted-ignition-seam), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-rebaseline-the-accepted-ignition-seam-with-fixed-commands), [design](../../openspec/changes/refine-physical-trajectory/design.md#e45--rebaseline-the-accepted-ignition-seam-with-fixed-commands).
@@ -320,3 +320,33 @@ reactivation during qualification. This new pause does not rewrite it.
 `physical_validation=false`, `target_closure=false`; M3/task 3.9 remains open.
 The last accepted case30 seam is unchanged at
 14,393,288,539.423601 m / 978.8658704760733 m/s.
+
+
+### Publication blocker — 2026-12-24
+
+Local qualified commit `1bd6e326dcaab3326e6d553d6c5a297d26bb785d` was
+created with a clean worktree, but normal push to existing `origin/dev` was
+rejected (`fetch first`). Fetch found remote
+`0e860d850690db991dd342afef86ff899a315836`, 30 commits beyond the shared
+`f78e1ef` base. [Original refusal and exact inventories](experiments/0452-publication-blocker/publication-blocker.json)
+and [independent static review](experiments/0452-publication-blocker/e45-remote-divergence-independent-review.json)
+preserve the distinction between local numerical qualification and publication.
+
+Remote changes affect four production files: central response/trial deadlines
+and portable campaign locking. They all fall outside the four original E45
+compatibility paths. The checkpoint collector and CI/test inventory also
+differ. No physical-formula change was observed in those four diffs, but that
+does not establish exact-source qualification. The existing receipt must
+refuse a combined tree, and its pins or review flags must not be silently
+rewritten to make it pass. Three overlapping changed paths are potential
+merge conflicts, not proven conflicts: no merge has been attempted.
+
+E45.2 therefore remains open at its required publication gate. Automation
+stays PAUSED. The proposed next decision is coordinated integration preserving
+both histories, explicit narrow compatibility review for the four production
+paths and changed collector, focused checks, new frozen full qualification and
+current manufactured evidence, then a fresh receipt, ordinary push and actual
+remote/merged-CI verification. Preserve both old evidence and remote work;
+do not force-push, rewrite history, replay consumed phases or start E45.3.
+This proposal changes no physical model, tolerances or mission target and
+does not itself authorize integration or retained scientific execution.

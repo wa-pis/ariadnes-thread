@@ -121,6 +121,7 @@
 
 ## Git
 
+- Before expensive qualification, query the actual remote branch read-only and record its hash; cached `origin/dev` alone is not evidence that the remote is current. Recheck before publication. If it advanced, preserve both histories and qualify the integrated executable tree rather than carrying an old receipt across changed source pins.
 - Work on `dev` unless the user specifies another branch.
 - After each completed, verified project stage (implementation, documentation or bounded experiment), create a separate logical Conventional Commit and push it to `origin/dev`; do not accumulate completed stages awaiting another user prompt. Include the stage's relevant tests, OpenSpec/status updates and ADR/evidence when applicable. Do not bundle unrelated or unfinished work.
 - Never commit secrets, caches, virtual environments, editable-install metadata, or generated build artifacts.

@@ -1,0 +1,63 @@
+{
+  "E45_3_started": false,
+  "automation_status": "PAUSED",
+  "decision_needed": "Integrate both histories and qualify a new explicitly reviewed four-path compatibility extension; never reuse old qualification as merged-tree authority.",
+  "fetched_remote_dev": "0e860d850690db991dd342afef86ff899a315836",
+  "force_push_or_history_rewrite": false,
+  "local_only_commits": 1,
+  "merge_attempted": false,
+  "overlapping_paths": [
+    "CURRENT_STATE.md",
+    "tests/test_native_terminal_workflow.py",
+    "tests/test_research_checkpoint_native.py"
+  ],
+  "proposed_integration_steps": [
+    "Preserve both histories and all prior qualification evidence; integrate current origin/dev without force or history rewrite.",
+    "Review the three overlapping paths; preserve remote CI work, existing payload prototype and E45 tests without starting deferred milestone work.",
+    "Design a narrow explicit source/API compatibility extension for the four production paths; no wildcard or ignored hash/context gate.",
+    "Run relevant focused checks and freeze the actual integrated tree for full portable/live qualification with new collector/runtime pins and manufactured native package.",
+    "Create fresh reviewed qualification and separate guarded receipt replay; normal push, actual remote hash verification and merged CI precede reserved E45.3."
+  ],
+  "push": {
+    "exit_code": 1,
+    "reason": "non-fast-forward; fetch first",
+    "stderr_sha256": "1cc2e52a31689bf25e73ba3ac708e3c5eee78aed3a19b679959d419eef35a3dd",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "qualification_sha256": "b82cbb04bd5ccf5b3a34462bfb2d1546f881f7b765f27a65a7907f535390410b",
+  "qualification_valid_for_combined_tree": false,
+  "qualification_valid_for_local_runtime": true,
+  "qualified_checkpoint_collector_sha256": "2b0949d711aac74ac50e2cf07cf4d3cf409fa44e6975df961ef2a5db379f3977",
+  "qualified_local_commit": "1bd6e326dcaab3326e6d553d6c5a297d26bb785d",
+  "qualified_publication_complete": false,
+  "qualified_snapshot_base": "f78e1ef4ab3d77a6c9d65244a49dd88256b2321e",
+  "remote_checkpoint_collector_sha256": "0c4b77a39448e87c079db5945af5f0d8bd1368b1b1c9aa7d4244059170c4ff23",
+  "remote_only_commits": 30,
+  "remote_or_main_changed": false,
+  "remote_runtime_changes": {
+    "src/space_nav/research_central_response_cli.py": {
+      "outside_original_E45_permitted_delta": true,
+      "qualified_sha256": "54ea0035e89db478278df5213caef32916cf0026328497548209871efcb57c5b",
+      "remote_sha256": "1ae06c72da727f86dc24ec68aea653901e350b24211751dd9a23d5df7d1d7e53"
+    },
+    "src/space_nav/research_central_trial_cli.py": {
+      "outside_original_E45_permitted_delta": true,
+      "qualified_sha256": "8ad4dc99bb1bdd2caccc9421fe45add6cdf4d6c9b1a94dbdfd0d03460f12ca5e",
+      "remote_sha256": "105697d8aeba9ba969c8b97219101ef9b7379f67f0b58cfa553b2fe5f31fce3d"
+    },
+    "src/space_nav/research_central_trial_native.py": {
+      "outside_original_E45_permitted_delta": true,
+      "qualified_sha256": "f5ab39fcef8ea612cb30191309469089a603c133b70cebb22ce40ccd2dc93cb5",
+      "remote_sha256": "17040c4f31a168c8187ed3232d396c9b35cc7ce2866c46a423f682165c7d7b43"
+    },
+    "src/space_nav/research_orbit_campaign.py": {
+      "outside_original_E45_permitted_delta": true,
+      "qualified_sha256": "6b2c4a7a4269d686704dfc75cd3706353125ba9267706e7c686cd1ef2fd85078",
+      "remote_sha256": "ef00be0ffff2d290d9eba9eb490cca5009d67e62f964d4b9ba6e2696b02b9dc4"
+    }
+  },
+  "schema": "ariadna-e45-qualified-publication-blocker-v1",
+  "scientific_model_or_tolerances_changed": false,
+  "source_authority_widened": false,
+  "textual_merge_conflicts_proven": false
+}

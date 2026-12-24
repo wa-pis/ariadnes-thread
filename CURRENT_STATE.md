@@ -2,7 +2,7 @@
 
 Updated: 2026-12-24 (Europe/Samara). Keep under 60 lines.
 
-## Current: E45.2 qualified; E45.3 reserved
+## Current: E45.2 locally qualified; publication blocked
 
 [ADR0452](docs/adr/0452-design-accepted-ignition-rebaseline.md) qualifies the optional maintained ignition-rebaseline entry, plan-bound accounting, immutable origin3 and bounded capture/cold audit. Accepted case30 T2/case31 T3, d0004-t0001, 2000/500 kg, original forces/kernels, commands, dates, target, profiles, TNW and all gates stay fixed.
 The [plan](docs/adr/experiments/0452-ignition-plan.json.gz) has 4,398 arcs/profile (8,796 if both complete): original burn, origin1 day ladder, then the original logical transition using each fresh SSB7 into immutable origin3 and a fixed hour ladder. Counts are topology, not quotas. Same-profile burn-prefix/native/domain/carry/mass gates and 10 m / 0.0001 m/s / 1e-6 kg comparisons remain mandatory.
@@ -10,8 +10,8 @@ Both full lanes passed on the frozen worktree based at `f78e1ef`: portable 11,75
 The full manufactured native package executed once: 8,796 controller arcs, 17,590 primitives, nine origin controls; no first error. Maximum T2/T3: 0.009088955585391823 m / 2.0618730823235526e-11 m/s / 9.094947017729282e-13 kg. This is native-engine qualification with artificial dynamics, not real-mission accuracy.
 The [fresh qualification](docs/adr/experiments/0452-ignition-qualification.json), 14-part raw controlled archive, prior failures/resources and independent reviews are retained. Separate guarded receipt replay reconstructs the verdict without science imports or consuming retained run/audit claims. [Publication verification](docs/adr/experiments/0452-qualification-verification.json) records final integrity/checks.
 E45.3 remains RESERVED/UNSTARTED: after qualified push and actual remote verification, it needs separate execution authorization and exact preflight. No retained mission/SPICE propagation, fit, reverse/arrival or resumed E41 occurred. Prior E41–E44 consumed authorities and evidence remain immutable.
-Automation is PAUSED at the E45.3 authorization boundary. The explicit reactivation during E45.2 superseded stale PAUSED wording inside preserved frozen snapshots; this is a new pause.
-`physical_validation=false`, `target_closure=false`; M3/task 3.9 remains open. Last accepted case30 seam: 14,393,288.539 km / 978.865870 m/s. Next action is the reserved E45.3 decision, not a claim that the trajectory meets its target.
+Publication is blocked: local `1bd6e32` was rejected by `origin/dev`; fetched `0e860d8` contains 30 other commits and four changed runtime modules outside the current narrow source authority. [Blocker/review](docs/adr/experiments/0452-publication-blocker/publication-blocker.json) preserve the refusal and pins. No merge, force push or history rewrite occurred. Automation is PAUSED pending the integration/qualification decision.
+`physical_validation=false`, `target_closure=false`; M3/task 3.9 remains open. Last accepted case30 seam: 14,393,288.539 km / 978.865870 m/s. Next action is a reviewed integration and fresh combined-tree qualification decision; E45.3 stays reserved.
 
 ## Prior: E40.3 independently audited and pushed
 

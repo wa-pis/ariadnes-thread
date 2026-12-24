@@ -1,0 +1,17 @@
+{
+  "archive_parts": 14,
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":(exclude)docs/adr/experiments/0452-qualification/focused/*.log"
+  ],
+  "exit_code": 0,
+  "raw_log_whitespace_scope": "Only unchanged, authenticated original focused logs excluded; raw bytes remain pinned in evidence index.",
+  "staged_paths": 111,
+  "stderr": "",
+  "stdout": ""
+}

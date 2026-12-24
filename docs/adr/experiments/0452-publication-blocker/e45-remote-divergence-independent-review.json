@@ -1,0 +1,223 @@
+{
+  "checkout_mutations_by_reviewer": false,
+  "evidence": [
+    {
+      "bytes": 864041,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-ignition-qualification.json",
+      "sha256": "b82cbb04bd5ccf5b3a34462bfb2d1546f881f7b765f27a65a7907f535390410b"
+    },
+    {
+      "bytes": 31463,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-qualification/inventory.json",
+      "sha256": "a6b5c54126c9bc03894503965d1f2cad87167a151711f371358e2ec9e08ee4af"
+    },
+    {
+      "bytes": 14734,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_entry.py",
+      "sha256": "a2a30e43bf937438e2259ebb9eb3688ce91fddb29ac9657f0db48335b56295c8"
+    },
+    {
+      "bytes": 26414,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_controls_audit.py",
+      "sha256": "2a4802e625b0ed77dea800301933fa79be5f1247842de2ec8437c1e4b9980ae8"
+    },
+    {
+      "bytes": 119,
+      "path": "/private/tmp/ariadna-e45-qualification-i_xq67m_/full-complete.json",
+      "sha256": "6b4fe4cb864e97d4eaf397ce27f35aed5df6a6bbb717ecf435e7f68406a56c64"
+    },
+    {
+      "bytes": 11695,
+      "path": "/private/tmp/e45-final-source-api-review.json",
+      "sha256": "c52bfce59ff6b06500687e256e0c37da3c83fa97a7292ed1b58aeb276ee181e3"
+    }
+  ],
+  "existing_E45_allowed_changed_paths": [
+    "src/space_nav/research_native_epoch/__main__.py",
+    "src/space_nav/research_native_epoch/capture.py",
+    "src/space_nav/research_native_epoch/terminal.py",
+    "src/space_nav/research_propagation.py"
+  ],
+  "existing_receipt_state": {
+    "committed_at_local_head": true,
+    "merged_tree_qualified": false,
+    "old_source_compatibility": {
+      "changed": {
+        "src/space_nav/research_native_epoch/__main__.py": {
+          "new": "95319072891d68668932744b68350033d625efb5d354e2b5870d7f4185f0220d",
+          "old": "260430ddb80fba6478ba0058c63b02aa0acc1c4f66bb2ffa9589b64d57bfa8b4"
+        },
+        "src/space_nav/research_native_epoch/capture.py": {
+          "new": "81b8262984d5694c742bad9e0af778f7c6684b86fb662f51c8f2144930f5943a",
+          "old": "ae26e6a5060642518a494221c7d317407abfdd1f139b059559143dbc541270a9"
+        },
+        "src/space_nav/research_native_epoch/terminal.py": {
+          "new": "2aa624fdca9e0886410b3932ae98fb8917d3f439e112c9b02f8dec23c9b175c4",
+          "old": "831a4230e8b7d57e2fd3e336a65068d53045d5b5abc709e633e8bfee4dff3fc3"
+        },
+        "src/space_nav/research_propagation.py": {
+          "new": "0b72c01464a3aa24eba768d47509d666337eb7195301bc7abf341d9a73f63f47",
+          "old": "161a1fb2e8364d64eaa7179c937e52a876d004b4933a502a6a46eec9d2035b82"
+        }
+      },
+      "historical_case_sources_sha256": "3425291beb6fd804f6b914620f7c6d30a25c2045169b79cd3122aabaf16efb9b",
+      "new": {
+        "src/space_nav/research_native_epoch/ignition_audit.py": "4fcfcedf93f512d57ac6a87614b84045644ef1b4d5091f11650a2a4569e67136",
+        "src/space_nav/research_native_epoch/ignition_budget.py": "c4299913ad5d67b57ccb8b942a676b70b65a6e49f7dd79eb6f71419b58cfbe2b",
+        "src/space_nav/research_native_epoch/ignition_contract.py": "75a86e186fd5a4ec9bb2de48cdb0f6aba318bec98de56adcb4ad04195bc729ee",
+        "src/space_nav/research_native_epoch/ignition_controls_audit.py": "2a4802e625b0ed77dea800301933fa79be5f1247842de2ec8437c1e4b9980ae8",
+        "src/space_nav/research_native_epoch/ignition_entry.py": "a2a30e43bf937438e2259ebb9eb3688ce91fddb29ac9657f0db48335b56295c8",
+        "src/space_nav/research_native_epoch/ignition_flight.py": "305a561a1161e1c2b7b52badea7e7c0e4b2fbdaa7da456d0d92ce216108c21fa",
+        "src/space_nav/research_native_epoch/ignition_qualification.py": "005707a0a4fb8fd519234edca8b9a9f1ecfcfb906d050b90da250464099af34c",
+        "src/space_nav/research_native_epoch/ignition_workflow.py": "00b9b871ba69dcb23303f6dec87dac67e3a6ed38128e031a887b6a5d3fe4062f"
+      },
+      "new_sources_sha256": "5c24e04bb7bf37094919503f192f84b62e76bc36b1d7130fa8fe798404829699",
+      "old_sources_sha256": "4eff79accec466b36a5a99ad43c343d16b3276032bc6005ce30045681168d4bc",
+      "review_required": true
+    },
+    "old_sources_count": 164,
+    "path": "docs/adr/experiments/0452-ignition-qualification.json",
+    "sha256": "b82cbb04bd5ccf5b3a34462bfb2d1546f881f7b765f27a65a7907f535390410b",
+    "validity_scope": "Original exact E45.2 tested local source/collector/input bytes; local immutable evidence remains valid in that scope. Publication to origin/dev has not succeeded."
+  },
+  "git_identity": {
+    "both_sides_modified_paths": [
+      "CURRENT_STATE.md",
+      "tests/test_native_terminal_workflow.py",
+      "tests/test_research_checkpoint_native.py"
+    ],
+    "common_base": "f78e1ef4ab3d77a6c9d65244a49dd88256b2321e",
+    "local_changed_paths": 111,
+    "local_commits_not_in_remote": 1,
+    "local_head": "1bd6e326dcaab3326e6d553d6c5a297d26bb785d",
+    "overlap_is_not_asserted_to_be_actual_textual_merge_conflict": true,
+    "remote_changed_paths": 146,
+    "remote_commits_not_in_local": 30,
+    "remote_tracking_dev": "0e860d850690db991dd342afef86ff899a315836"
+  },
+  "limitations": [
+    "No actual merge or merge conflict resolution was attempted; three overlap paths are reported without predicting exact Git conflict hunks.",
+    "No tests, native/SPICE or audit functions were run. The report does not determine all future integrated-test failures.",
+    "Remote tracking identity is the fetched origin/dev at review time, not an assurance the server will remain unchanged."
+  ],
+  "merged_tree_qualified": false,
+  "minimal_integration_and_requalification_plan": [
+    {
+      "action": "Preserve local1bd6e32, current qualification/raw parts/full-lane evidence and failed push record immutably. Keep automation paused at this concrete integration blocker; perform no E45.3 or old consumed-episode replay.",
+      "step": 1
+    },
+    {
+      "action": "After integration coordination/authorization, construct one integration tree preserving both published histories, all remote CI/production fixes and prototype files plus E45 implementation. Do not force-push, reset, change remotes, or rewrite old qualification. Resolve only actual overlaps after observing them; preserve both CURRENT_STATE histories and all appropriate current/historical tests.",
+      "step": 2
+    },
+    {
+      "action": "Before implementation adoption, document the narrowly reviewed compatibility extension for exactly the four production paths/deltas. Keep previous receipt unchanged and require fresh explicit source/API review; do not broaden to wildcard allowances or remove all-source inventories. Preserve fixed model/commands/epochs/masses/tolerances and installed native/resource pins.",
+      "step": 3
+    },
+    {
+      "action": "Reconcile overlapping checkpoint/native tests so current E45 full-controller live qualification remains selected, consumed E44 positives remain genuinely historical-only, and restored remote current artificial/static refusals retain coverage. Qualify new source-compatibility refusals and CI/deadline/locking focused tests first.",
+      "step": 4
+    },
+    {
+      "action": "Freeze the actual integrated checkout and run its complete portable/live lanes plus required CI-tool tests/Ruff(src tests scripts), strict OpenSpec and independent reviews. The exact current collector/source inventory must be measured, not copied from either branch. No retained mission propagation or optimizer is required.",
+      "step": 5
+    },
+    {
+      "action": "Retain fresh controlled manufactured native packet(s) under the merged source and collector inventory through the full live qualification, preserve the original frozen manufactured inputs and all gates, then independently cold-audit and admit a distinctly named fresh qualification/source-review receipt. Existing E45 pack remains historical evidence and must not have its manifest/hash values edited.",
+      "step": 6
+    },
+    {
+      "action": "Publish a normal history-preserving integration/qualification commit, push without force and independently verify actual remote identity and required merged-revision CI. Check for another remote advance before publication. Only then reconsider separately reserved E45.3 authorization/preflight.",
+      "step": 7
+    }
+  ],
+  "native_collector_context": [
+    {
+      "both_sides_changed": true,
+      "path": "tests/test_research_checkpoint_native.py",
+      "qualified_sha256": "2b0949d711aac74ac50e2cf07cf4d3cf409fa44e6975df961ef2a5db379f3977",
+      "remote_exists": true,
+      "remote_sha256": "0c4b77a39448e87c079db5945af5f0d8bd1368b1b1c9aa7d4244059170c4ff23"
+    },
+    {
+      "both_sides_changed": false,
+      "path": "tests/test_research_ignition_native.py",
+      "qualified_sha256": "188737546baffc7ec2876f2703cffe8899d317a5acddb2121eb4d43289030f68",
+      "remote_exists": false,
+      "remote_sha256": null
+    }
+  ],
+  "native_or_spice_calls_by_reviewer": 0,
+  "observed_source_semantics": {
+    "central_response_and_trial_files": "Introduce exact-Fraction/binary64 inward monotonic deadlines, replace start+cap constructions for parent/phase/native preparation and collection deadlines. These are execution-control changes, not reviewed changes to force/dynamics formulas.",
+    "checkpoint_collector": "Remote file adds admission helpers, tests and installed-source-check seam; E45 source receipt nevertheless binds exact entire collector bytes, which differ.",
+    "orbit_campaign": "Change shared lock base from /private/tmp to /tmp for portable locking. No force/dynamics formula changed in this diff.",
+    "workflow": "Remote CI uses separately reported Ruff and portable/live lanes, full inventories, noncancelling push serialization, external frozen logs and strict final mandatory gate. Those are different bytes and collection behavior from the locally qualified E45 tree."
+  },
+  "other_remote_changes": {
+    "ci_tooling": "scripts/ci_common.py,ci_report.py,ci_runner.py",
+    "current_status": "CURRENT_STATE.md has concurrent research/CI/prototype text to reconcile without deleting histories",
+    "example": "examples/payload_planning/ independent prototype; requirements remain deferred after M3",
+    "tests": "restored current artificial/static positives, historical source admission helpers, new deadline/lock/CI tests and payload tests",
+    "workflow": ".github/workflows/ci.yml"
+  },
+  "physical_validation": false,
+  "publication_blocked": true,
+  "read_only_review_passed": true,
+  "remote_production_source_conflicts": [
+    {
+      "base_sha256": "54ea0035e89db478278df5213caef32916cf0026328497548209871efcb57c5b",
+      "path": "src/space_nav/research_central_response_cli.py",
+      "permitted_by_existing_E45_allowed": false,
+      "qualified_sha256": "54ea0035e89db478278df5213caef32916cf0026328497548209871efcb57c5b",
+      "remote_matches_qualification": false,
+      "remote_sha256": "1ae06c72da727f86dc24ec68aea653901e350b24211751dd9a23d5df7d1d7e53"
+    },
+    {
+      "base_sha256": "8ad4dc99bb1bdd2caccc9421fe45add6cdf4d6c9b1a94dbdfd0d03460f12ca5e",
+      "path": "src/space_nav/research_central_trial_cli.py",
+      "permitted_by_existing_E45_allowed": false,
+      "qualified_sha256": "8ad4dc99bb1bdd2caccc9421fe45add6cdf4d6c9b1a94dbdfd0d03460f12ca5e",
+      "remote_matches_qualification": false,
+      "remote_sha256": "105697d8aeba9ba969c8b97219101ef9b7379f67f0b58cfa553b2fe5f31fce3d"
+    },
+    {
+      "base_sha256": "f5ab39fcef8ea612cb30191309469089a603c133b70cebb22ce40ccd2dc93cb5",
+      "path": "src/space_nav/research_central_trial_native.py",
+      "permitted_by_existing_E45_allowed": false,
+      "qualified_sha256": "f5ab39fcef8ea612cb30191309469089a603c133b70cebb22ce40ccd2dc93cb5",
+      "remote_matches_qualification": false,
+      "remote_sha256": "17040c4f31a168c8187ed3232d396c9b35cc7ce2866c46a423f682165c7d7b43"
+    },
+    {
+      "base_sha256": "6b2c4a7a4269d686704dfc75cd3706353125ba9267706e7c686cd1ef2fd85078",
+      "path": "src/space_nav/research_orbit_campaign.py",
+      "permitted_by_existing_E45_allowed": false,
+      "qualified_sha256": "6b2c4a7a4269d686704dfc75cd3706353125ba9267706e7c686cd1ef2fd85078",
+      "remote_matches_qualification": false,
+      "remote_sha256": "ef00be0ffff2d290d9eba9eb490cca5009d67e62f964d4b9ba6e2696b02b9dc4"
+    }
+  ],
+  "repository": "/Users/agrudin/dev/my/ariadna",
+  "reviewed_at_utc": "2026-12-24T19:50:58.568507+00:00",
+  "reviewer": "e45_review independent read-only child agent",
+  "schema": "ariadna-e45-remote-divergence-independent-review-v1",
+  "scope": "Static Git/source/provenance review only; no merge/rebase/reset/force-push, branch or checkout mutation, tests, native calls, qualification audit, preflight or retained E45.3 dispatch.",
+  "target_closure": false,
+  "unsafe_shortcuts_rejected": [
+    "Calling old qualification valid solely because four deltas look nonphysical",
+    "Editing old source review or raw controlled manifest hashes to match remote",
+    "Using old terminal_bridge as current execution authority",
+    "Ignoring/narrowing current source inventory or deleting remote fixes",
+    "Force-push/rebase/reset or unsolicited branch/history replacement",
+    "Launching E45.3 from an unpublished local qualification or invoking preflight during static review"
+  ],
+  "why_merged_tree_is_not_qualified": [
+    "Current local HEAD differs from fetched origin/dev; authorize() requires clean dev with origin/dev==HEAD and qualification bytes committed at that exact current head. Local E45 publication cannot claim remote success.",
+    "A combined tree retaining both branches would have four further modified production files. All four are outside ignition_entry._ALLOWED, so compatibility() at lines35-44 would refuse E45 unrelated executable source change before scientific preparation.",
+    "Exact current inputs.sources would differ from qualification.inputs.sources for those four files. The reviewed source compatibility digests and pinned source-review record would no longer describe the combined inventory.",
+    "At least tests/test_research_checkpoint_native.py also has a different full-file collector digest. Controlled audit at lines262-269 requires manifest source and collector inventories equal fresh expected inventories; the old native pack cannot be relabeled as combined-source qualification.",
+    "The merged tests and CI workflow are different from both completed local lanes. Neither local E45 suite success nor remote CI-recovery success proves the union; remote current-native E42-E44 tests and local consumed-authority negative tests must be reconciled, not dropped or indiscriminately skipped.",
+    "Numerical/physical formulas appear unchanged in the four remote production diffs, but semantic similarity cannot replace the existing exact provenance and frozen-full-tree gates."
+  ]
+}
