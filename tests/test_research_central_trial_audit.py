@@ -92,13 +92,23 @@ def _result(
     return result
 
 
-def test_fractional_clock_collector_receipt_keeps_original_audit_refusal() -> None:
-    """Expose the unchanged collector/auditor mismatch separately from fixtures."""
+@pytest.mark.parametrize('clock_start', [500., 500.000000014,
+                                        math.nextafter(500., -math.inf),
+                                        math.nextafter(500., math.inf)])
+def test_fractional_clock_collector_receipt_preserves_exact_caps(clock_start: float) -> None:
+    """The actual collector and unchanged independent auditor agree on strict caps."""
     bundle = _bundle()
     proposal = _proposal(bundle)
-    result = _result(bundle, proposal, clock_start=500.000000014)
-    with pytest.raises(ValueError, match='native60/120/180 caps'):
-        audit_result(bundle, proposal, result)
+    result = _result(bundle, proposal, clock_start=clock_start)
+    checked = audit_result(bundle, proposal, result)
+    assert checked['passed'] and checked['rows_checked'] == 3
+    for end, start, cap in [
+        ('deadline_s', 'started_monotonic_s', 180.),
+        ('preparation_deadline_s', 'preparation_started_monotonic_s', 60.),
+        ('collection_deadline_s', 'collection_started_monotonic_s', 120.),
+    ]:
+        assert 0 < result[end]-result[start] <= cap
+        assert 0 < Fraction(result[end])-Fraction(result[start]) <= Fraction(cap)
 
 
 def _set(value: dict[str, Any], path: tuple[str | int, ...], replacement: Any) -> None:

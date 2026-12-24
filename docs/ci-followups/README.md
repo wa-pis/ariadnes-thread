@@ -1,4 +1,12 @@
-# Review-only production follow-ups
+# Production follow-ups: preparation and adoption
+
+This branch adopts the three prepared patches in a separate runtime revision.
+See [adoption and fresh qualification](adoption.md) for current status. The
+sections below retain the original review-only preparation record; their old
+proofs and green CI results do not qualify the changed sources. Reproduce the
+stored proof scripts from a clean `a9745ac` checkout.
+
+## Historical preparation record
 
 These three distinct patches are stored for review and **not applied to runtime
 sources**. The first two were originally prepared against CI branch HEAD

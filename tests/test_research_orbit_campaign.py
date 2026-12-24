@@ -24,7 +24,7 @@ def artificial_lock_directory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -
     directory.mkdir()
 
     def isolated_path(value: str | os.PathLike[str]) -> Path:
-        return directory if str(value) == '/private/tmp' else Path(value)
+        return directory if str(value) == '/tmp' else Path(value)
 
     monkeypatch.setattr(campaign, 'Path', isolated_path)
     return directory
@@ -161,7 +161,7 @@ import sys
 from space_nav import research_orbit_campaign as campaign
 lock_root = Path(sys.argv[1])
 original_path = Path
-campaign.Path = lambda value: lock_root if str(value) == '/private/tmp' else original_path(value)
+campaign.Path = lambda value: lock_root if str(value) == '/tmp' else original_path(value)
 try:
     with campaign._exclusive({'data_profile': 'synthetic-qualification'}, Path(sys.argv[2])):
         print('locked', flush=True)

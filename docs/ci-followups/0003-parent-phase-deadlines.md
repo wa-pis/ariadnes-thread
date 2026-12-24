@@ -1,5 +1,8 @@
 # 0003: E23/E24 parent and phase deadlines — review only
 
+This is the historical preparation record. For this branch's applied runtime
+change and new qualification, see [adoption](adoption.md).
+
 The patch is a separate production follow-up. It is **not applied to `src`**, is
 independent of 0001/0002, and grants no scientific execution or qualification
 authority. Its source inputs match protected revision `684f8f5` and measured CI

@@ -1,6 +1,7 @@
 # Research snapshot at CI base `684f8f5`
 
 Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
+Production follow-ups are being adopted separately on `fix/ci-production-followups-65f4`: shared portable lock and inward E23/E24 deadlines; four protected source files change, historical admission remains strict. Fresh source-bound qualification is pending; old green CI is not authority for these changes. [Adoption](docs/ci-followups/adoption.md).
 Independent CI recovery is complete at `65f476e` in `ci/restore-validation-dev-684f8f5`: full portable (11636 passed/53 unchanged skips), live (484/47), exact Make, Ruff/CLI/native smoke and final gate pass; artifacts and all 3897 frozen files verified. All 156 runtime sources remain unchanged. [Evidence](docs/ci-recovery.md). [Latest research status at `f78e1ef`](https://github.com/wa-pis/ariadnes-thread/blob/f78e1ef4ab3d77a6c9d65244a49dd88256b2321e/CURRENT_STATE.md): E45 design-only, implementation unstarted. This grants no native authority; the source-base snapshot below is preserved.
 ## Current: E44 checkpoint profiles independently confirmed
 

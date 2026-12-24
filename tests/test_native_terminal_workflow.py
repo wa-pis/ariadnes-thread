@@ -40,27 +40,49 @@ def assert_terminal_plan(plan: CaseData) -> None:
     assert plan["scientific_closure"] is False
 
 
-def terminal_source_compatibility() -> tuple[CaseData, str | None]:
-    """Describe the actual source delta without granting consumed E43 authority."""
-    qualified = read(REPO / "docs/adr/experiments/0446-native-epoch-qualification.json")
-    old_sources = qualified["inputs"]["sources"]
+def current_source_delta(old_sources: CaseData) -> CaseData:
+    """Describe current bytes separately from any historical admission predicate."""
     current_sources = {path.relative_to(REPO).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
                        for path in sorted((REPO / "src/space_nav").rglob("*.py"))}
     additions = current_sources.keys() - old_sources.keys()
     changes = {name: {"old": pin, "new": current_sources[name]}
                for name, pin in old_sources.items()
                if name in current_sources and current_sources[name] != pin}
-    refusal = None
-    if not (old_sources.keys() <= current_sources.keys()
-            and additions <= {"src/space_nav/research_native_epoch/terminal.py",
-                              "src/space_nav/research_native_epoch/terminal_audit.py"}):
-        refusal = "ValueError: E37: unrelated E43 source addition or removal"
-    elif not changes.keys() <= inputs.TERMINAL_ALLOWED:
-        refusal = "ValueError: E37: unrelated E43 source modification"
     return {"old_sources_sha256": digest(old_sources),
             "new_sources_sha256": digest(current_sources), "changed": changes,
             "new": {name: current_sources[name] for name in additions},
-            "review_required": True}, refusal
+            "removed": sorted(old_sources.keys() - current_sources.keys()),
+            "review_required": True}
+
+
+def epoch_source_compatibility() -> tuple[CaseData, str | None]:
+    """Retain the exact E41 source refusal while authenticating saved custody."""
+    base = read(REPO / "docs/adr/experiments/0445/campaign/base.json")
+    delta = current_source_delta(base["manifest"]["sources"])
+    refusal = None
+    if delta["removed"]:
+        refusal = "ValueError: E37: historical source removed"
+    elif any(not name.startswith("src/space_nav/research_native_epoch/") for name in delta["new"]):
+        refusal = "ValueError: E37: unrelated new source"
+    elif not delta["changed"].keys() <= inputs.ALLOWED:
+        refusal = "ValueError: E37: unrelated physical/source modification"
+    delta.pop("removed")
+    return delta, refusal
+
+
+def terminal_source_compatibility() -> tuple[CaseData, str | None]:
+    """Describe the actual source delta without granting consumed E43 authority."""
+    qualified = read(REPO / "docs/adr/experiments/0446-native-epoch-qualification.json")
+    delta = current_source_delta(qualified["inputs"]["sources"])
+    refusal = None
+    if (delta["removed"] or not delta["new"].keys() <= {
+            "src/space_nav/research_native_epoch/terminal.py",
+            "src/space_nav/research_native_epoch/terminal_audit.py"}):
+        refusal = "ValueError: E37: unrelated E43 source addition or removal"
+    elif not delta["changed"].keys() <= inputs.TERMINAL_ALLOWED:
+        refusal = "ValueError: E37: unrelated E43 source modification"
+    delta.pop("removed")
+    return delta, refusal
 
 
 def static_terminal_plan() -> CaseData:
@@ -99,9 +121,8 @@ def static_terminal_plan() -> CaseData:
     old_qualification = read(REPO / "docs/adr/experiments/0446-native-epoch-qualification.json")
     assert qualification["clock"] == old_qualification["clock"]
     terminal_compatibility, terminal_refusal = terminal_source_compatibility()
-    original_base = read(REPO / "docs/adr/experiments/0445/campaign/base.json")
-    compatibility = {"E41": inputs.source_compatibility(REPO, original_base["manifest"]["sources"]),
-                     "E42": terminal_compatibility}
+    epoch_compatibility, epoch_refusal = epoch_source_compatibility()
+    compatibility = {"E41": epoch_compatibility, "E42": terminal_compatibility}
     controls = {inputs.TERMINAL_PRIOR_CONTROL_INPUTS: inputs.TERMINAL_PRIOR_CONTROL_INPUTS_SHA,
                 inputs.TERMINAL_CONTROL_INPUTS: inputs.TERMINAL_CONTROL_INPUTS_SHA,
                 inputs.TERMINAL_FIRST_FAILURE: inputs.TERMINAL_FIRST_FAILURE_SHA}
@@ -115,6 +136,8 @@ def static_terminal_plan() -> CaseData:
     return workflow.saved_plan(bundle, terminal=True) | {
         "source_receipts": prior_design["retained_inputs_sha256"] | design["retained_inputs_sha256"] | controls,
         "compatibility": compatibility, "clock": qualification["clock"],
+        "consumed_epoch_scope_eligible": epoch_refusal is None,
+        "consumed_epoch_scope_refusal": epoch_refusal,
         "consumed_terminal_scope_eligible": terminal_refusal is None,
         "consumed_terminal_scope_refusal": terminal_refusal}
 
@@ -295,7 +318,16 @@ def test_current_checkpoint_sources_cannot_enter_consumed_terminal_scope(
     source_refusal = "ValueError: E37: unrelated E43 source addition or removal"
     assert historical["consumed_terminal_scope_eligible"] is False
     assert historical["consumed_terminal_scope_refusal"] == source_refusal
-    assert historical["compatibility"]["E41"]["changed"].keys() <= inputs.ALLOWED
+    epoch_compatibility, epoch_refusal = epoch_source_compatibility()
+    assert historical["compatibility"]["E41"] == epoch_compatibility
+    assert historical["consumed_epoch_scope_refusal"] == epoch_refusal
+    base = read(REPO / "docs/adr/experiments/0445/campaign/base.json")
+    if epoch_refusal is None:
+        assert inputs.source_compatibility(REPO, base["manifest"]["sources"]) == epoch_compatibility
+    else:
+        with pytest.raises(ValueError) as caught:
+            inputs.source_compatibility(REPO, base["manifest"]["sources"])
+        assert f"ValueError: {caught.value}" == epoch_refusal
     output, process = cold_saved(tmp_path, "--terminal")
     assert process.returncode != 0
     assert process.stderr.decode().splitlines()[-1] == (
@@ -360,6 +392,17 @@ def assert_checkpoint_plan(plan: CaseData) -> None:
     assert plan["compatibility"]["review_required"] is True
 
 
+def checkpoint_current_inventory_refusal(prefix: Path) -> str | None:
+    """Predict current-process record refusal after E44's recorded-prefix guards."""
+    from space_nav.research_e33 import native
+
+    assert Path(native.__file__).resolve().parents[1] == REPO / "src/space_nav"
+    for package, version in native._PACKAGES.items():
+        if len(list((prefix / "conda-meta").glob(f"{package}-{version}-*.json"))) != 1:
+            return f"ValueError: unique pinned Conda record required for {package}={version}"
+    return None
+
+
 def test_current_checkpoint_saved_entry_is_cold_and_native_free(tmp_path: Path) -> None:
     from checkpoint_ci_admission import checkpoint_installed_refusal, exception_line, static_checkpoint_bundle
     from space_nav.research_native_epoch.ladder_entry import compatibility
@@ -367,15 +410,37 @@ def test_current_checkpoint_saved_entry_is_cold_and_native_free(tmp_path: Path) 
     bundle = static_checkpoint_bundle(REPO)
     current_sources = {path.relative_to(REPO).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
                        for path in sorted((REPO / "src/space_nav").rglob("*.py"))}
+    source_delta = current_source_delta(bundle["prior_E43_qualification"]["inputs"]["sources"])
+    source_delta.pop("removed")
     historical_plan = bundle["plan"] | {"design_sha256": bundle["design_sha256"],
-                                      "compatibility": compatibility(current_sources, bundle)}
+                                      "compatibility": source_delta}
     assert_checkpoint_plan(historical_plan)
+    source_refusal = None
+    try:
+        compatible = compatibility(current_sources, bundle)
+    except ValueError as error:
+        assert str(error) == "E37: E44 unrelated executable source change"
+        source_refusal = f"ValueError: {error}"
+    else:
+        assert compatible == source_delta
     output, process = cold_saved(tmp_path, "--checkpoint-ladder")
     assert process.stdout == b"static-science-imports:0\n"
     refusal = checkpoint_installed_refusal(bundle, controlled=True)
-    if refusal is not None:
+    expected_refusal = exception_line(refusal) if refusal is not None else None
+    if expected_refusal is None:
+        expected_refusal = checkpoint_current_inventory_refusal(Path(sys.prefix))
+        if expected_refusal is None:
+            # These real static inventory boundaries precede the executable
+            # compatibility guard. An unrelated archive/read failure stays red.
+            from space_nav.research_e33 import native
+            from space_nav.research_e33.admission import load_archive
+
+            assert native.qualification_inputs(REPO)["sources"] == current_sources
+            assert load_archive(REPO).sha256 == bundle["prior_E43_qualification"]["archive_sha256"]
+            expected_refusal = source_refusal
+    if expected_refusal is not None:
         assert process.returncode != 0
-        assert process.stderr.decode().splitlines()[-1] == exception_line(refusal)
+        assert process.stderr.decode().splitlines()[-1] == expected_refusal
         assert not output.exists()
         assert {path.name for path in tmp_path.iterdir()} == {"saved.py"}
         return

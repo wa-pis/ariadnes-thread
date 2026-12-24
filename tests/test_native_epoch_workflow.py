@@ -19,7 +19,7 @@ from space_nav.research_e37.inputs import read
 from space_nav.research_native_epoch import inputs, workflow
 from space_nav.research_native_epoch.capture import CaptureSession, EpochCaptureError, qualified_clock
 from native_epoch_clock_contract import Refusal, assert_exact_refusal, installed_clock_refusal
-from test_native_terminal_workflow import static_terminal_plan
+from test_native_terminal_workflow import epoch_source_compatibility, static_terminal_plan
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,7 +30,14 @@ def assert_saved_plan(bundle: dict[str, Any]) -> None:
     assert plan['case'] == 'case-00000039' and plan['last_accepted'] == 'case-00000030'
     assert plan['arcs'] == ['departure-burn', 'day-coast']
     assert bundle['burn']['complete'] and bundle['burn']['native_epochs'][1]['actual'] == plan['epochs'][1]
-    assert set(bundle['compatibility']['changed']) <= inputs.ALLOWED
+    if bundle.get('current_source_refusal') is None:
+        assert set(bundle['compatibility']['changed']) <= inputs.ALLOWED
+    else:
+        expected, refusal = epoch_source_compatibility()
+        assert bundle['compatibility'] == expected
+        assert bundle['current_source_refusal'] == refusal
+        assert refusal == 'ValueError: E37: unrelated physical/source modification'
+        assert not set(bundle['compatibility']['changed']) <= inputs.ALLOWED
 
 
 def static_saved_bundle() -> dict[str, Any]:
@@ -38,9 +45,6 @@ def static_saved_bundle() -> dict[str, Any]:
     historical = static_terminal_plan()
     design = read(ROOT / inputs.DESIGN)
     assert design['base_revision'] == inputs.OLD_HEAD
-    for name, pin in design['source_sha256'].items():
-        if name not in inputs.ALLOWED:
-            assert hashlib.sha256(inputs.safe_file(ROOT, name).read_bytes()).hexdigest() == pin
     campaign = ROOT / 'docs/adr/experiments/0445/campaign'
     base = read(campaign / 'base.json')
     case = campaign / 'observations/case-00000039'
@@ -62,6 +66,7 @@ def static_saved_bundle() -> dict[str, Any]:
     return {'original_base': base, 'trial': trial, 'burn': burn,
             'last_accepted': result['last_accepted'],
             'compatibility': historical['compatibility']['E41'],
+            'current_source_refusal': historical['consumed_epoch_scope_refusal'],
             'historical_clock': historical['clock']}
 
 
@@ -78,6 +83,10 @@ def saved_admission_refusal() -> Refusal | None:
             return Refusal(type(error), str(error))
         if hashlib.sha256(raw).hexdigest() != pin:
             return Refusal(ValueError, 'E37: installed Time source changed')
+    _, source_refusal = epoch_source_compatibility()
+    if source_refusal is not None:
+        assert source_refusal.startswith('ValueError: ')
+        return Refusal(ValueError, source_refusal.removeprefix('ValueError: '))
     return installed_clock_refusal(Path(sys.prefix))
 
 

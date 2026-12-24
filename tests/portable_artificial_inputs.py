@@ -56,7 +56,7 @@ lock_root = Path(sys.argv[1])
 request, output = sys.argv[2:]
 assert json.loads(Path(request).read_bytes())['data_profile'] == 'synthetic-qualification'
 original_path = Path
-campaign.Path = lambda value: lock_root if str(value) == '/private/tmp' else original_path(value)
+campaign.Path = lambda value: lock_root if str(value) == '/tmp' else original_path(value)
 raise SystemExit(entry.main(['orbit-campaign', request, output]))
 """
     return [sys.executable, '-IB', '-c', launcher, str(lock_root), str(request), str(output)]
@@ -78,7 +78,7 @@ wrapper = json.loads(Path(request).read_bytes())
 admission = json.loads(Path(wrapper['admission_request']['path']).read_bytes())
 assert admission['data_profile'] == 'synthetic-qualification'
 original_path = Path
-campaign.Path = lambda value: lock_root if str(value) == '/private/tmp' else original_path(value)
+campaign.Path = lambda value: lock_root if str(value) == '/tmp' else original_path(value)
 raise SystemExit(entry.main([request, output]))
 """
     return [sys.executable, '-IB', '-c', launcher, str(lock_root), str(request), str(output)]

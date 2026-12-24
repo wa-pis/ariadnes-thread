@@ -1,5 +1,10 @@
 # Ubuntu CI recovery
 
+This is the historical recovery report for measured revision `65f476e`.
+The separate runtime adoption changes four source files and needs its own
+[fresh qualification](ci-followups/adoption.md); the unchanged-source and green
+CI claims below apply to the original measured recovery revision.
+
 Integration base: `684f8f5a97c3ad73d42d0c178634a27d6c39f77e` (`origin/dev`,
 checked 2026-12-23). This independent full clone uses
 `ci/restore-validation-dev-684f8f5`. The original `ci/restore-validation`
