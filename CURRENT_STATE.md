@@ -50,9 +50,8 @@ the first sampled Moon-guard refusal at 643.252 s. Preserve the earlier
 [E29 empirical bracket](docs/adr/0419-retain-directional-screen-result.md).
 The scheduler is the source of automation status.
 
-## Planned after M3
+## M3.5 independent prototype · 2026-12-24
 
-[Payload load planning](openspec/deferred/payload-load-planning/spec.md) is
-scheduled for [M3.5](openspec/ROADMAP.md#m35-payload-load-planning). Open a
-separate change after M3 archival. M4 follows M3.5 archival. Strict validation
-of the draft and active change covers the planning update based on `a025f06`.
+[Payload planner](examples/payload_planning/README.md) on `f78e1ef` passed 21 focused tests in normal and isolated Python plus Ruff.
+The interrupted full suite had failures across checkouts. Repeat in a checkout-specific environment before integration.
+The [requirements](openspec/deferred/payload-load-planning/spec.md) remain planned after M3 archival. No M3 physics changes.

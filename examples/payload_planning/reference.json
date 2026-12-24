@@ -1,0 +1,23 @@
+{
+  "bay_m": [1.0, 0.6, 0.5],
+  "clearance_m": 0.01,
+  "offset_limit_m": [0.25, 0.25, 0.24],
+  "allowance_kg": 100,
+  "reserve_kg": 50,
+  "material": {"name": "P-800", "state": "liquid", "conditions": "synthetic constant density", "density_kg_m3": 800},
+  "capacity_m3": 0.100,
+  "tank": "Модуль",
+  "items": {
+    "Модуль": {"mass_kg": 15, "size_m": [0.6, 0.5, 0.4], "mounts_m": [[0, 0.05, 0.05]], "score": 0},
+    "Камера": {"mass_kg": 15, "size_m": [0.3, 0.4, 0.25], "mounts_m": [[0.65, 0.10, 0.12]], "score": 2},
+    "Спектрометр": {"mass_kg": 35, "size_m": [0.35, 0.5, 0.4], "mounts_m": [[0.63, 0.05, 0.05]], "score": 5}
+  },
+  "required": [],
+  "incompatible": [["Камера", "Спектрометр"]],
+  "manifests": {
+    "A": {"items": ["Модуль"], "fill_kg": "max"},
+    "B": {"items": ["Модуль", "Камера"], "fill_kg": "max"},
+    "C": {"items": ["Модуль", "Спектрометр"], "fill_kg": "max"}
+  },
+  "event": {"mode": "activated", "connected": false, "transfer_kg": 0, "loss_kg": 0, "receiver_capacity_kg": 80, "consumed_kg": 0}
+}
