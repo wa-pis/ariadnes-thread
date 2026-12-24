@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import hashlib
 from pathlib import Path
+import sys
 from types import SimpleNamespace
 from typing import Any
 
@@ -15,19 +17,88 @@ from space_nav.research_e36 import trial as e36
 from space_nav.research_e37 import flight
 from space_nav.research_e37.inputs import read
 from space_nav.research_native_epoch import inputs, workflow
-from space_nav.research_native_epoch.capture import qualified_clock
+from space_nav.research_native_epoch.capture import CaptureSession, EpochCaptureError, qualified_clock
+from native_epoch_clock_contract import Refusal, assert_exact_refusal, installed_clock_refusal
+from test_native_terminal_workflow import epoch_source_compatibility, static_terminal_plan
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.live
-def test_saved_admission_keeps_case39_and_historical_center_separate() -> None:
-    bundle = inputs.admit(ROOT)
+def assert_saved_plan(bundle: dict[str, Any]) -> None:
+    """Keep every original saved-plan assertion independent of clock admission."""
     plan = workflow.saved_plan(bundle)
     assert plan['case'] == 'case-00000039' and plan['last_accepted'] == 'case-00000030'
     assert plan['arcs'] == ['departure-burn', 'day-coast']
     assert bundle['burn']['complete'] and bundle['burn']['native_epochs'][1]['actual'] == plan['epochs'][1]
-    assert set(bundle['compatibility']['changed']) <= inputs.ALLOWED
+    if bundle.get('current_source_refusal') is None:
+        assert set(bundle['compatibility']['changed']) <= inputs.ALLOWED
+    else:
+        expected, refusal = epoch_source_compatibility()
+        assert bundle['compatibility'] == expected
+        assert bundle['current_source_refusal'] == refusal
+        assert refusal == 'ValueError: E37: unrelated physical/source modification'
+        assert not set(bundle['compatibility']['changed']) <= inputs.ALLOWED
+
+
+def static_saved_bundle() -> dict[str, Any]:
+    """Authenticate historical custody without manufacturing current clock authority."""
+    historical = static_terminal_plan()
+    design = read(ROOT / inputs.DESIGN)
+    assert design['base_revision'] == inputs.OLD_HEAD
+    campaign = ROOT / 'docs/adr/experiments/0445/campaign'
+    base = read(campaign / 'base.json')
+    case = campaign / 'observations/case-00000039'
+    observation, trial = read(case / 'observation.json'), read(case / 'pair/trial.json')
+    burn, coast = (inputs.compressed(case / f'pair/left/arc-{i}.json.gz') for i in (0, 1))
+    assert read(case / 'context.json') == base and observation['trial'] == trial
+    assert observation['status'] == 'blocked' and observation['attempted_arcs'] == 2
+    assert observation['error'] == {
+        'type': 'ValueError', 'stage': 'day-coast',
+        'message': 'actual native boundary differs from the scheduled constructor'}
+    assert burn['complete'] is True and coast['complete'] is False
+    assert burn['end'] == coast['entry']
+    assert burn['native_epochs'][1] == {'actual': trial['epochs'][1], 'scheduled': trial['epochs'][1]}
+    result = read(campaign / 'result.json')
+    assert result['last_accepted'] == 'case-00000030' and result['orbit_closure'] is False
+    binding = [pin for name, pin in design['installed_source_sha256'].items()
+               if name.endswith('/tudatpy/astro/time_representation/expose_time_representation.cpp')]
+    assert binding == [historical['clock']['binding_source_sha256']]
+    return {'original_base': base, 'trial': trial, 'burn': burn,
+            'last_accepted': result['last_accepted'],
+            'compatibility': historical['compatibility']['E41'],
+            'current_source_refusal': historical['consumed_epoch_scope_refusal'],
+            'historical_clock': historical['clock']}
+
+
+def saved_admission_refusal() -> Refusal | None:
+    """Account for installed source checks that precede the real clock guard."""
+    design = read(ROOT / inputs.DESIGN)
+    installed = ('include/tudat/basics/timeType.h',
+                 'lib/python3.12/site-packages/tudatpy/astro/time_representation/expose_time_representation.cpp')
+    for name, pin in design['installed_source_sha256'].items():
+        suffix, = (suffix for suffix in installed if name.endswith('/' + suffix))
+        try:
+            raw = (Path(sys.prefix) / suffix).read_bytes()
+        except OSError as error:
+            return Refusal(type(error), str(error))
+        if hashlib.sha256(raw).hexdigest() != pin:
+            return Refusal(ValueError, 'E37: installed Time source changed')
+    _, source_refusal = epoch_source_compatibility()
+    if source_refusal is not None:
+        assert source_refusal.startswith('ValueError: ')
+        return Refusal(ValueError, source_refusal.removeprefix('ValueError: '))
+    return installed_clock_refusal(Path(sys.prefix))
+
+
+@pytest.mark.live
+def test_saved_admission_keeps_case39_and_historical_center_separate() -> None:
+    assert_saved_plan(static_saved_bundle())
+    refusal = saved_admission_refusal()
+    if refusal is not None:
+        assert_exact_refusal(lambda: inputs.admit(ROOT), refusal)
+        return
+    bundle = inputs.admit(ROOT)
+    assert_saved_plan(bundle)
     assert bundle['clock']['binding_source_sha256'] == dict(qualified_clock())['binding_source_sha256']
 
 
@@ -39,10 +110,10 @@ def test_scientific_prefix_includes_every_legacy_field() -> None:
     assert workflow.scientific_prefix(damaged) != original
 
 
-@pytest.mark.live
-def test_manufactured_native_two_arc_entry_and_independent_audit(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+def manufactured_native_two_arc_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, require_qualified: bool = False,
 ) -> None:
+    """Always execute native propagation; arm capture only with genuine qualification."""
     import numpy as np
     from tudatpy.dynamics import environment_setup, propagation_setup
 
@@ -98,6 +169,19 @@ def test_manufactured_native_two_arc_entry_and_independent_audit(
     row = flight.evaluate(setup(), saved, e36.T2, folder, lambda i,a:reference.append(a),
                           approach_only=True, stop_after_day=True)
     assert row['status'] == 'complete' and row['attempted_arcs'] == 2, row['error']
+    refusal = installed_clock_refusal(Path(sys.prefix))
+    if refusal is not None and not require_qualified:
+        assert_exact_refusal(qualified_clock, refusal)
+        capture_dir = tmp_path / 'refused-capture'
+        capture_dir.mkdir()
+        with pytest.raises(EpochCaptureError, match='^native epoch capture clock qualification failed$') as caught:
+            with CaptureSession(capture_dir, {'test': 'manufactured-two-arc-refusal'}):
+                pytest.fail('unqualified native clock entered a capture session')
+        cause = caught.value.__cause__
+        assert type(cause) is refusal.error_type and str(cause) == refusal.message
+        assert list(capture_dir.iterdir()) == []
+        assert not (tmp_path / 'armed').exists()
+        return
     bundle = {'trial': saved|{'phase_hex':0.0.hex()}, 'burn':reference[0],
               'clock':dict(qualified_clock()), 'last_accepted':'case-00000030'}
     base = {'seed':seed_record, 'manifest':{'forces':{'collision':{'surfaces':radii}}}}
@@ -113,3 +197,26 @@ def test_manufactured_native_two_arc_entry_and_independent_audit(
     assert verdict['outcome'] == 'diagnostic-not-reproduced' and verdict['artifact_valid']
     assert all(r['artifact_valid'] and r['exact_witness_valid'] for r in verdict['checks'])
     assert not verdict['target_closure'] and not verdict['physical_validation']
+
+
+@pytest.mark.live
+def test_manufactured_native_two_arc_entry_and_independent_audit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    manufactured_native_two_arc_entry(tmp_path, monkeypatch)
+
+
+@pytest.mark.archive
+def test_strict_historical_saved_epoch_positive() -> None:
+    """Require original saved admission and binding assertions on the qualified build."""
+    bundle = inputs.admit(ROOT)
+    assert_saved_plan(bundle)
+    assert bundle['clock']['binding_source_sha256'] == dict(qualified_clock())['binding_source_sha256']
+
+
+@pytest.mark.archive
+def test_strict_historical_manufactured_native_epoch_positive(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Require all six genuine native witnesses and the original independent audit."""
+    manufactured_native_two_arc_entry(tmp_path, monkeypatch, require_qualified=True)

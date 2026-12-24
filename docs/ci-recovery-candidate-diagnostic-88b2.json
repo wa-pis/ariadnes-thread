@@ -1,0 +1,546 @@
+{
+  "schema": "ariadna-ci-candidate-diagnostic-v1",
+  "run_id": 51391425481,
+  "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51391425481",
+  "tooling_sha": "88b2b546a49333a7a6d7e3cd4196dfced2c45f90",
+  "measured_sha": "88b2b546a49333a7a6d7e3cd4196dfced2c45f90",
+  "baseline_ref": "88b2b546a49333a7a6d7e3cd4196dfced2c45f90",
+  "artifact_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51391425481/artifacts/17687806981",
+  "diagnostic_only": true,
+  "full_suite_complete": false,
+  "always_red_command_returncode": 1,
+  "any_actual_failure": true,
+  "passed_target_groups": 9,
+  "failed_target_groups": 2,
+  "skipped_target_groups": 0,
+  "environment": {
+    "architecture": "x86_64",
+    "executable": "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+    "head": "88b2b546a49333a7a6d7e3cd4196dfced2c45f90",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "prefix": "/home/runner/miniconda3/envs/space-nav-ci-portable",
+    "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+  },
+  "inventories": {
+    "portable": {
+      "count": 11681,
+      "sha256": "6bf8fd4cbeaab864e42ab2f06be30ec8cbbf09393af9efd9c7d86bce37486465",
+      "byte_identical_on_both_diagnostic_runners": true
+    },
+    "live": {
+      "count": 531,
+      "sha256": "cd0a7728c8729ed7aa1292684027dd6d3df71c4e2878599fae3beb99655c85f4",
+      "byte_identical_on_both_diagnostic_runners": true
+    },
+    "archive": {
+      "count": 52,
+      "sha256": "cbf2c2acfd3414f6cdcc80511e83d101d5eb108cdcf787342c1d0429948c3e8e",
+      "byte_identical_on_both_diagnostic_runners": true
+    }
+  },
+  "historical_git_objects": {
+    "15c743fe9530d9d737d5263fbca9b7ff67612946": [
+      "src/space_nav/research_departure_grid/time.py",
+      "src/space_nav/research_e37/flight.py",
+      "src/space_nav/research_e41/branch.py",
+      "src/space_nav/research_precision_profiles.py",
+      "src/space_nav/research_propagation.py",
+      "src/space_nav/trajectory.py",
+      "tests/test_research_departure_grid_time.py"
+    ],
+    "19e3b38064edebe98212d762228ae1949981de66": [
+      "src/space_nav/research_e37/flight.py",
+      "src/space_nav/research_native_epoch/__main__.py",
+      "src/space_nav/research_native_epoch/audit.py",
+      "src/space_nav/research_native_epoch/capture.py",
+      "src/space_nav/research_native_epoch/workflow.py",
+      "src/space_nav/research_precision_profiles.py",
+      "src/space_nav/research_propagation.py",
+      "src/space_nav/trajectory.py"
+    ],
+    "1cf7073780c08d917bc3d5672885e562c3d35e9a": [
+      "tests/test_long_b_study.py"
+    ],
+    "c51cfc76d941f368ad1af9dab47bf68b609c5bdc": [
+      "src/space_nav/research_e37/flight.py",
+      "src/space_nav/research_e37/inputs.py",
+      "src/space_nav/research_precision_profiles.py",
+      "src/space_nav/research_propagation.py",
+      "src/space_nav/trajectory.py"
+    ]
+  },
+  "historical_source_paths": 21,
+  "resolved_conda_sha256": "b8493295b32201a5ac66c2703a2a108be3bb50fdfdaf4a91fd96ac002dd59452",
+  "frozen_checkout": {
+    "files": 3866,
+    "before_after_equal": true,
+    "status_before": "",
+    "status_after": "",
+    "before_sha256": "b900c58fe93d0b303c82ee31ad2f16eefc2c34b51e069a5ca063da0a717023e4",
+    "after_sha256": "b900c58fe93d0b303c82ee31ad2f16eefc2c34b51e069a5ca063da0a717023e4"
+  },
+  "runtime_sources": {
+    "count": 156,
+    "equal_to_684_baseline": true
+  },
+  "smokes": {
+    "cli": {
+      "command": [
+        "space-nav",
+        "--help"
+      ],
+      "elapsed_s": 0.07751693699998441,
+      "returncode": 0,
+      "stdout": "usage: space-nav [-h] {validate,ephemeris,plan} ...\n\nSpace navigation diagnostics\n\npositional arguments:\n  {validate,ephemeris,plan}\n    validate            validate a mission scenario\n    ephemeris           inspect a SPICE body state\n    plan                plan impulsive Moon-to-Mars transfers\n\noptions:\n  -h, --help            show this help message and exit\n"
+    },
+    "native-smoke": {
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-IB",
+        "-c",
+        "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+      ],
+      "elapsed_s": 0.495525678000007,
+      "returncode": 0,
+      "stdout": "Real standard TudatPy kernels loaded; SpiceyPy 8.2.0\n"
+    },
+    "installed-package": {
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-IB",
+        "-c",
+        "from pathlib import Path; import space_nav; p=Path(space_nav.__file__).resolve(); print(p); assert p.is_relative_to(Path('src').resolve()), 'editable import is outside measured clone'"
+      ],
+      "elapsed_s": 0.05343786199998135,
+      "returncode": 0,
+      "stdout": "/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/__init__.py\n"
+    }
+  },
+  "groups": [
+    {
+      "index": 0,
+      "target": "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run"
+      ],
+      "selected_nodeids": [
+        "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run"
+      ],
+      "returncode": 0,
+      "elapsed_s": 3.8711533899999893,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "phase_outcomes": {
+        "call:passed": 1,
+        "setup:passed": 1,
+        "teardown:passed": 1
+      },
+      "outcome": "passed-selected-diagnostic",
+      "first_failure": null,
+      "skips": []
+    },
+    {
+      "index": 1,
+      "target": "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free"
+      ],
+      "returncode": 0,
+      "elapsed_s": 1.9923268659999849,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "phase_outcomes": {
+        "call:passed": 1,
+        "setup:passed": 1,
+        "teardown:passed": 1
+      },
+      "outcome": "passed-selected-diagnostic",
+      "first_failure": null,
+      "skips": []
+    },
+    {
+      "index": 2,
+      "target": "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.3183066859999997,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "phase_outcomes": {
+        "call:passed": 1,
+        "setup:passed": 1,
+        "teardown:passed": 1
+      },
+      "outcome": "passed-selected-diagnostic",
+      "first_failure": null,
+      "skips": []
+    },
+    {
+      "index": 3,
+      "target": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[gate-equality]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[position-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[velocity-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-drift]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-in-gate]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[noncoeval]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[archive-epoch-mismatch]"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[gate-equality]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[position-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[velocity-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-drift]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-in-gate]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[noncoeval]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[archive-epoch-mismatch]"
+      ],
+      "returncode": 0,
+      "elapsed_s": 42.169715569999994,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "phase_outcomes": {
+        "call:passed": 7,
+        "setup:passed": 7,
+        "teardown:passed": 7
+      },
+      "outcome": "passed-selected-diagnostic",
+      "first_failure": null,
+      "skips": []
+    },
+    {
+      "index": 4,
+      "target": "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas"
+      ],
+      "returncode": 0,
+      "elapsed_s": 209.327158488,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "phase_outcomes": {
+        "call:passed": 1,
+        "setup:passed": 1,
+        "teardown:passed": 1
+      },
+      "outcome": "passed-selected-diagnostic",
+      "first_failure": null,
+      "skips": [],
+      "passed_assertions": [
+        "real cold process exit0, owner passed, no first error/interruption, checkout unchanged",
+        "objective_requests==21 and jacobians==21; native_evaluations>239 and attempted_arcs>717",
+        "solver_calls==1 and final_resources_verified; independent audit passed and complete",
+        "confirmed_closure/scientific_acceptance/model_adopted/continuous_safety_verified remain false"
+      ]
+    },
+    {
+      "index": 5,
+      "target": "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[affine]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[quadratic]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[coupled]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[cancellation]"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[affine]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[quadratic]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[coupled]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[cancellation]"
+      ],
+      "returncode": 1,
+      "elapsed_s": 1.084062044999996,
+      "complete_selected_group": false,
+      "incomplete_nodeids": [
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[quadratic]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[coupled]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[cancellation]"
+      ],
+      "phase_outcomes": {
+        "call:passed": 1,
+        "setup:passed": 2,
+        "teardown:passed": 2,
+        "call:failed": 1
+      },
+      "outcome": "failed",
+      "first_failure": {
+        "duration_s": 0.2529167179999945,
+        "event": "report",
+        "nodeid": "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]",
+        "outcome": "failed",
+        "phase": "call",
+        "traceback": "tests/test_research_central_response_cli.py:196: in test_actual_cold_producer_and_auditor_accept_full_artificial_archives\n    assert checked.returncode == 0, checked.stderr + checked.stdout\nE   AssertionError: {\"deadline_s\": 543.519493938, \"episode_deadline_s\": 633.363486086, \"finished_s\": 483.544097935, \"first_error\": \"ValueError: E23 successful producer evidence required\", \"passed\": false, \"phase\": \"audit\", \"report_sha256\": null, \"request_sha256\": \"20743087c5afa4f247b789ad78001428838087e563628a8792921dbbdaa8b302\", \"schema\": \"ariadna-e23-phase-v1\", \"source_sha256\": {\"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/__init__.py\": \"56af2f12a1b4ea3cf1b65201c560b1dff44cb786e9e81d2735c0430b8daa0174\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/__main__.py\": \"935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_coupled_benchmark.py\": \"22a58d0457a5c0aeaca9ee6bc00aa50c07ec666bcdb643f2b74dd5eea0151b0f\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_coupled_benchmark_oracle.py\": \"0118227170ddfe2c816266a948cc618c6f665d8dfbe74fe8e59315b15a919f45\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_coupled_benchmark_run.py\": \"216ccd347c5a8025d24a54ffb55ab97a2267461907cb3e6ebae2a3e2b23e408d\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_coupled_bridge.py\": \"95b1efda14fa407a83630474b70ac633214ea114a2533220e6fb86d7f41765c6\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_import_probe.py\": \"ffcc586d948ea7aa05036faada10910fccf28721deadaf7a2e7d7bb00b912a61\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_import_probe_audit.py\": \"2ce1f87b7575ddf03a733e15a45e59dc0403fb4e06c5f47db4e30ba8443f3d82\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_native_arc_conformance.py\": \"f144877186bab451a13378af22cf2f0ec528afb6fd3ed81abb009c7e999b8169\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_native_arc_oracle.py\": \"6d039c9e0e29969c3541dc0c5dc73f7e8bd569a471931b4e347c3114ae277568\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_oem_audit.py\": \"a531dec0b774f29a78b02a2b65c7418bd27919bacbcf8f2893372c9b80541247\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_completed_audit.py\": \"3213558068c7ddf0b55b215cd22aee9729878700066665c07781d2739fcd3bd0\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_completed_probe.py\": \"64d5460c922bd4153b78e7771da2f8166b74a14251f9eb9693070de211993ac0\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_endpoint_audit.py\": \"409c629c27efabccd96a6f0da85942b51f0a8bd79d2c943f5da09d9138f94eba\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_endpoint_fixture.py\": \"48c33d3388d9d780312da25666fae9726c53576d46eefd285ef97d20232c5ee0\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_endpoint_run.py\": \"f6f00921bd6058691b6ed9d73547159a8ad73493c605769dcc8467443997ecc4\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_setup_audit.py\": \"91f81ffa4dc37d05ed586a4871cc89a575e380cb4f577de71e128eecb53bffe3\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_setup_probe.py\": \"1d0e1d05d66b0fbbd91fa6c943772e2b62362c94620840df9c3a9100f4e0295b\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_realized_clock_packet.py\": \"0937a152c1cc7d7c29975fe6613e514e9a1fbab121fbede090b7ea6eb7c8a25f\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_realized_clock_run.py\": \"383debb54bedad8d8b6efb3b518d7ac11eb9956f11f140e7da7b7de36c74d59c\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/bezier_local_targeting.py\": \"88621f68d2efee4d4f456617dd3b169964a813fd6fc713c7143b2cda01d6bd7f\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/bounded_local_targeting.py\": \"f528e9668d8dfa59afab5717f8b75559a16f7967e849500fff2014d32d53faa1\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/cli.py\": \"435b3788835cec0a40be65ff5b1057ef49eb3975a405be7ac91f76c83fbd2c5b\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/coast_diagnostic.py\": \"eef6551783af3df0cefae2b039d3f5541fb1aaf452c59e67e5edbc8a25439ff5\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/ephemeris.py\": \"70535eb56881ffbc197903e53b675716128ea4630fb4d377bcf63b1a5d56bfea\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/errors.py\": \"ac5dc35b2953346e0f7b53973761b844e5a1572cfc753d5563975932e7feb5a7\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/explorer.py\": \"0e151f806a8467adc11f88aa86b9721330e20c140c89d7583fbdfbf74b3b81b1\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/explorer_help.py\": \"1ffc03c954a5e15c4f5641937b4189548fc7b2471e1d6352f34c4d86354ea5b2\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/explorer_ui.py\": \"14da24cdb5802ebcb3cc775a31ef0b6da1af229a6aa887e7946258095906eb0b\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/local_burn.py\": \"2ccc39a486bb71f0b9ae4e0c75c4453a440f76611967b278df25e7abec31bd01\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/local_targeting.py\": \"8c8b596800b4fd310dd5fe66e0a792147b0e46dd82cde9541440bc7973aa5cc7\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/lunar_departure.py\": \"7f17240c063ad72eed484e2f2d75547b701751e7da70b8f499cd7d35a7b6dffb\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/models.py\": \"2a6817fa0f26b1275264af1a20af798464c651ba1142114f27402ea8441123f8\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research.py\": \"e8d829d7b1ee0bf3084c9f294fee1fa94c87469a2f27c836bf5d39a433769e51\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_response.py\": \"dcf24b1f0fd003cae9f44ee9bfb23d6a646cf209e08a0fbb9be3bfbbacf42d8f\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_response_audit.py\": \"f1bb9e2911f06bbc907cf679bec20c39b90c539a2e51be44f49b57d1632ecc08\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_response_cli.py\": \"54ea0035e89db478278df5213caef32916cf0026328497548209871efcb57c5b\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_trial.py\": \"54f7e586f8732d90108ec31687c83fe981208ad52fed4fb66a28749383c2d002\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_trial_audit.py\": \"a0269f7b48e77237182a78bf69929c18eed38764c842405f8058561193e0703e\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_trial_cli.py\": \"8ad4dc99bb1bdd2caccc9421fe45add6cdf4d6c9b1a94dbdfd0d03460f12ca5e\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_trial_native.py\": \"f5ab39fcef8ea612cb30191309469089a603c133b70cebb22ce40ccd2dc93cb5\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_columns.py\": \"c012e3485d708dd7e593030ce3ba7e2b73d72815320d5147fe703f05d2480530\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_continuous_audit.py\": \"bc0ff57dc3717413618465689ce97341986674f1ecb1e3f31cb99edbf2f85410\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_continuous_cli.py\": \"b6314e014e9f633c22e1344d980009a06f2bda7bfb77d4947dc600506632d385\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_continuous_shooting.py\": \"12010121f6a3448b78c15308e35e6e3101f129d680c63fe2fb0a402ab948acbe\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_correction.py\": \"fbd502e1818f632ea9574fc2548331a3567f25e509f0df4132343a1e1cbca1b1\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_experiment.py\": \"4c37dc5d90c25ee45b49192b00b4d38e2ff1e1cad1fa675e70d73173fe5e859a\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_export.py\": \"4c4001539f4169de7e32c833ded8eb5fc9a9e22e007e86391b6a73d117470eb2\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_closure.py\": \"0484220730efcd5c936e823bb2b64bbaf27d7dfde8856baf7a0efc32fa54a2d9\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_closure_audit.py\": \"44deff1bff44d39b1a5ecfac81649109bd35a8fcedd44ee13a71c96fd086c5b2\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_closure_cli.py\": \"1d5be20824783547d410cdde1659c6e296ecfbd9f4458d0cc3c539b256c1ba97\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_orbit_audit.py\": \"3ef78c4e62748e45ac0158bb55652e45e8d5fac21de3754e8b815001d4d4e356\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_orbit_campaign.py\": \"6b2c4a7a4269d686704dfc75cd3706353125ba9267706e7c686cd1ef2fd85078\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_orbit_cli.py\": \"0f95c709d322f30156df05146e7792c3744c29ae18f862c309480f02bf87a769\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_orbit_closure.py\": \"261279182cad0391665c50697aa111a00cf1ac37cf4d0c9e6b6acc82fb8f3b25\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_orbit_goal.py\": \"432d0c5ab56532285926af6f7f623e79b8d3a00b0f64f9999036c5195e40626f\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_precision_audit.py\": \"34bd2f57688f567bfce6ac0e290acff7cd16109ed0fae7c45e392b63bf0d7130\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_precision_campaign.py\": \"d5e27c1afdced34f1352a814e47aac3af4d348fc075f6da93baaeca8f35e04d5\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_precision_profiles.py\": \"cbbd2dea6ea813f57781663fdf52ed9ce1c352e0a01c38206bc2c781049be140\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_propagation.py\": \"161a1fb2e8364d64eaa7179c937e52a876d004b4933a502a6a46eec9d2035b82\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_response.py\": \"533e735b99cbc3ca18181b84d3808a4e6c6a990f802a094ec4960166e211cc69\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity.py\": \"af8cc12cf3ae86abc757d72f30c6381edd5c3f4f046745a864e8a2b9a9fa402b\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity_archive.py\": \"a1d74386fcfb9733c3a11e35e72e51d620f7aca8bb471647f2ebc535937a7968\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity_audit.py\": \"1b8218c6e0ec95f5fa38cf49584a95cfd2cf175d4aa203c4276cc70bfa4e968d\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity_cli.py\": \"226c0b0d20753098a47e5754692da220d540eb574d28472f43bc68e64d4aaf84\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity_derived.py\": \"e3f26563f5191d68d7b9d2dc5c0c4548e1e53887d10bb8f3dda7f2cfd7b50be7\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity_lineage.py\": \"6131c711bf17619de7e623399833f5081f9bbf76178124b31018bada958a1f54\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity_native.py\": \"64bc655f32fda3fee5647d44621538f034b7cdb073ff7f26ddfb4f728bf44454\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/scenario.py\": \"2564e84a756aabde9a3d387ebb6b2d9cbf845ff54fceff5215ff6a3d8397f16d\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/targeting_experiment.py\": \"4e7bd91c3e2a0afdbf172fd8313a6ef159a4316c8909653063d41dd727340e99\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/trajectory.py\": \"485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/transfer.py\": \"92ca8779a6d2077750c4953260c26b20be3395579d72ed27bca24faa37be0cdb\"}, \"start_s\": 483.519493938}\nE     \nE   assert 2 == 0\nE    +  where 2 = CompletedProcess(args=['/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python', '-I', '-B', '-m', 'space_nav.research_central_response_cli', 'audit', '/tmp/pytest-of-runner/pytest-5/test_actual_cold_producer_and_1/request.json', '/tmp/pytest-of-runner/pytest-5/test_actual_cold_producer_and_1/output'], returncode=2, stdout='{\"deadline_s\": 543.519493938, \"episode_deadline_s\": 633.363486086, \"finished_s\": 483.544097935, \"first_error\": \"ValueError: E23 successful producer evidence required\", \"passed\": false, \"phase\": \"audit\", \"report_sha256\": null, \"request_sha256\": \"20743087c5afa4f247b789ad78001428838087e563628a8792921dbbdaa8b302\", \"schema\": \"ariadna-e23-phase-v1\", \"source_sha256\": {\"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/__init__.py\": \"56af2f12a1b4ea3cf1b65201c560b1dff44cb786e9e81d2735c0430b8daa0174\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/__main__.py\": \"935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_coupled_benchmark.py\": \"22a58d0457a5c0aeaca9ee6bc00aa50c07ec666bcdb643f2b74dd5eea0151b0f\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_coupled_benchmark_oracle.py\": \"0118227170ddfe2c816266a948cc618c6f665d8dfbe74fe8e59315b15a919f45\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_coupled_benchmark_run.py\": \"216ccd347c5a8025d24a54ffb55ab97a2267461907cb3e6ebae2a3e2b23e408d\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_coupled_bridge.py\": \"95b1efda14fa407a83630474b70ac633214ea114a2533220e6fb86d7f41765c6\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_import_probe.py\": \"ffcc586d948ea7aa05036faada10910fccf28721deadaf7a2e7d7bb00b912a61\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_import_probe_audit.py\": \"2ce1f87b7575ddf03a733e15a45e59dc0403fb4e06c5f47db4e30ba8443f3d82\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_native_arc_conformance.py\": \"f144877186bab451a13378af22cf2f0ec528afb6fd3ed81abb009c7e999b8169\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_native_arc_oracle.py\": \"6d039c9e0e29969c3541dc0c5dc73f7e8bd569a471931b4e347c3114ae277568\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_oem_audit.py\": \"a531dec0b774f29a78b02a2b65c7418bd27919bacbcf8f2893372c9b80541247\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_completed_audit.py\": \"3213558068c7ddf0b55b215cd22aee9729878700066665c07781d2739fcd3bd0\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_completed_probe.py\": \"64d5460c922bd4153b78e7771da2f8166b74a14251f9eb9693070de211993ac0\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_endpoint_audit.py\": \"409c629c27efabccd96a6f0da85942b51f0a8bd79d2c943f5da09d9138f94eba\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_endpoint_fixture.py\": \"48c33d3388d9d780312da25666fae9726c53576d46eefd285ef97d20232c5ee0\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_endpoint_run.py\": \"f6f00921bd6058691b6ed9d73547159a8ad73493c605769dcc8467443997ecc4\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_setup_audit.py\": \"91f81ffa4dc37d05ed586a4871cc89a575e380cb4f577de71e128eecb53bffe3\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_owner_setup_probe.py\": \"1d0e1d05d66b0fbbd91fa6c943772e2b62362c94620840df9c3a9100f4e0295b\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_realized_clock_packet.py\": \"0937a152c1cc7d7c29975fe6613e514e9a1fbab121fbede090b7ea6eb7c8a25f\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/_realized_clock_run.py\": \"383debb54bedad8d8b6efb3b518d7ac11eb9956f11f140e7da7b7de36c74d59c\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/bezier_local_targeting.py\": \"88621f68d2efee4d4f456617dd3b169964a813fd6fc713c7143b2cda01d6bd7f\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/bounded_local_targeting.py\": \"f528e9668d8dfa59afab5717f8b75559a16f7967e849500fff2014d32d53faa1\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/cli.py\": \"435b3788835cec0a40be65ff5b1057ef49eb3975a405be7ac91f76c83fbd2c5b\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/coast_diagnostic.py\": \"eef6551783af3df0cefae2b039d3f5541fb1aaf452c59e67e5edbc8a25439ff5\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/ephemeris.py\": \"70535eb56881ffbc197903e53b675716128ea4630fb4d377bcf63b1a5d56bfea\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/errors.py\": \"ac5dc35b2953346e0f7b53973761b844e5a1572cfc753d5563975932e7feb5a7\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/explorer.py\": \"0e151f806a8467adc11f88aa86b9721330e20c140c89d7583fbdfbf74b3b81b1\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/explorer_help.py\": \"1ffc03c954a5e15c4f5641937b4189548fc7b2471e1d6352f34c4d86354ea5b2\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/explorer_ui.py\": \"14da24cdb5802ebcb3cc775a31ef0b6da1af229a6aa887e7946258095906eb0b\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/local_burn.py\": \"2ccc39a486bb71f0b9ae4e0c75c4453a440f76611967b278df25e7abec31bd01\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/local_targeting.py\": \"8c8b596800b4fd310dd5fe66e0a792147b0e46dd82cde9541440bc7973aa5cc7\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/lunar_departure.py\": \"7f17240c063ad72eed484e2f2d75547b701751e7da70b8f499cd7d35a7b6dffb\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/models.py\": \"2a6817fa0f26b1275264af1a20af798464c651ba1142114f27402ea8441123f8\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research.py\": \"e8d829d7b1ee0bf3084c9f294fee1fa94c87469a2f27c836bf5d39a433769e51\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_response.py\": \"dcf24b1f0fd003cae9f44ee9bfb23d6a646cf209e08a0fbb9be3bfbbacf42d8f\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_response_audit.py\": \"f1bb9e2911f06bbc907cf679bec20c39b90c539a2e51be44f49b57d1632ecc08\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_response_cli.py\": \"54ea0035e89db478278df5213caef32916cf0026328497548209871efcb57c5b\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_trial.py\": \"54f7e586f8732d90108ec31687c83fe981208ad52fed4fb66a28749383c2d002\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_trial_audit.py\": \"a0269f7b48e77237182a78bf69929c18eed38764c842405f8058561193e0703e\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_trial_cli.py\": \"8ad4dc99bb1bdd2caccc9421fe45add6cdf4d6c9b1a94dbdfd0d03460f12ca5e\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_central_trial_native.py\": \"f5ab39fcef8ea612cb30191309469089a603c133b70cebb22ce40ccd2dc93cb5\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_columns.py\": \"c012e3485d708dd7e593030ce3ba7e2b73d72815320d5147fe703f05d2480530\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_continuous_audit.py\": \"bc0ff57dc3717413618465689ce97341986674f1ecb1e3f31cb99edbf2f85410\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_continuous_cli.py\": \"b6314e014e9f633c22e1344d980009a06f2bda7bfb77d4947dc600506632d385\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_continuous_shooting.py\": \"12010121f6a3448b78c15308e35e6e3101f129d680c63fe2fb0a402ab948acbe\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_correction.py\": \"fbd502e1818f632ea9574fc2548331a3567f25e509f0df4132343a1e1cbca1b1\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_experiment.py\": \"4c37dc5d90c25ee45b49192b00b4d38e2ff1e1cad1fa675e70d73173fe5e859a\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_export.py\": \"4c4001539f4169de7e32c833ded8eb5fc9a9e22e007e86391b6a73d117470eb2\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_closure.py\": \"0484220730efcd5c936e823bb2b64bbaf27d7dfde8856baf7a0efc32fa54a2d9\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_closure_audit.py\": \"44deff1bff44d39b1a5ecfac81649109bd35a8fcedd44ee13a71c96fd086c5b2\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_closure_cli.py\": \"1d5be20824783547d410cdde1659c6e296ecfbd9f4458d0cc3c539b256c1ba97\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_orbit_audit.py\": \"3ef78c4e62748e45ac0158bb55652e45e8d5fac21de3754e8b815001d4d4e356\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_orbit_campaign.py\": \"6b2c4a7a4269d686704dfc75cd3706353125ba9267706e7c686cd1ef2fd85078\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_orbit_cli.py\": \"0f95c709d322f30156df05146e7792c3744c29ae18f862c309480f02bf87a769\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_orbit_closure.py\": \"261279182cad0391665c50697aa111a00cf1ac37cf4d0c9e6b6acc82fb8f3b25\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_orbit_goal.py\": \"432d0c5ab56532285926af6f7f623e79b8d3a00b0f64f9999036c5195e40626f\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_precision_audit.py\": \"34bd2f57688f567bfce6ac0e290acff7cd16109ed0fae7c45e392b63bf0d7130\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_precision_campaign.py\": \"d5e27c1afdced34f1352a814e47aac3af4d348fc075f6da93baaeca8f35e04d5\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_precision_profiles.py\": \"cbbd2dea6ea813f57781663fdf52ed9ce1c352e0a01c38206bc2c781049be140\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_propagation.py\": \"161a1fb2e8364d64eaa7179c937e52a876d004b4933a502a6a46eec9d2035b82\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_response.py\": \"533e735b99cbc3ca18181b84d3808a4e6c6a990f802a094ec4960166e211cc69\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity.py\": \"af8cc12cf3ae86abc757d72f30c6381edd5c3f4f046745a864e8a2b9a9fa402b\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity_archive.py\": \"a1d74386fcfb9733c3a11e35e72e51d620f7aca8bb471647f2ebc535937a7968\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity_audit.py\": \"1b8218c6e0ec95f5fa38cf49584a95cfd2cf175d4aa203c4276cc70bfa4e968d\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity_cli.py\": \"226c0b0d20753098a47e5754692da220d540eb574d28472f43bc68e64d4aaf84\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity_derived.py\": \"e3f26563f5191d68d7b9d2dc5c0c4548e1e53887d10bb8f3dda7f2cfd7b50be7\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity_lineage.py\": \"6131c711bf17619de7e623399833f5081f9bbf76178124b31018bada958a1f54\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_sensitivity_native.py\": \"64bc655f32fda3fee5647d44621538f034b7cdb073ff7f26ddfb4f728bf44454\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/scenario.py\": \"2564e84a756aabde9a3d387ebb6b2d9cbf845ff54fceff5215ff6a3d8397f16d\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/targeting_experiment.py\": \"4e7bd91c3e2a0afdbf172fd8313a6ef159a4316c8909653063d41dd727340e99\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/trajectory.py\": \"485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a\", \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/transfer.py\": \"92ca8779a6d2077750c4953260c26b20be3395579d72ed27bca24faa37be0cdb\"}, \"start_s\": 483.519493938}\\n', stderr='').returncode"
+      },
+      "skips": [],
+      "printed_audit_receipt_scalars": {
+        "deadline_s": 543.519493938,
+        "episode_deadline_s": 633.363486086,
+        "finished_s": 483.544097935,
+        "first_error": "ValueError: E23 successful producer evidence required",
+        "passed": false,
+        "phase": "audit",
+        "report_sha256": null,
+        "request_sha256": "20743087c5afa4f247b789ad78001428838087e563628a8792921dbbdaa8b302",
+        "schema": "ariadna-e23-phase-v1",
+        "start_s": 483.519493938
+      },
+      "printed_audit_clock": {
+        "start_hex": "0x1.e384fd8e022e2p+8",
+        "deadline_hex": "0x1.0fc27ec701171p+9",
+        "deadline_minus_start_s": 60.0
+      },
+      "clock_evidence_limit": "This is the printed AUDIT receipt. The producer receipt timestamps were not printed; no failing producer predicate is inferred."
+    },
+    {
+      "index": 6,
+      "target": "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]",
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[central-slsqp-interior-two-block-v1]"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]",
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[central-slsqp-interior-two-block-v1]"
+      ],
+      "returncode": 1,
+      "elapsed_s": 0.5128754579999963,
+      "complete_selected_group": false,
+      "incomplete_nodeids": [
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[central-slsqp-interior-two-block-v1]"
+      ],
+      "phase_outcomes": {
+        "call:failed": 1,
+        "setup:passed": 1,
+        "teardown:passed": 1
+      },
+      "outcome": "failed",
+      "first_failure": {
+        "duration_s": 0.14697157599999855,
+        "event": "report",
+        "nodeid": "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]",
+        "outcome": "failed",
+        "phase": "call",
+        "traceback": "tests/test_research_central_trial_cli.py:89: in test_full_cold_three_row_nine_arc_proposal_and_audits\n    path, _ = _episode_fixture(tmp_path, method)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_research_central_trial_cli.py:53: in _episode_fixture\n    assert completed['passed'], completed\nE   AssertionError: {'deadline_s': 633.946669744, 'finished_s': 484.074030019, 'first_error': 'ValueError: E23 produce successful on-time receipt', 'model_adopted': False, ...}\nE   assert False"
+      },
+      "skips": []
+    },
+    {
+      "index": 7,
+      "target": "tests/test_native_terminal_workflow.py::test_current_checkpoint_sources_cannot_enter_consumed_terminal_scope",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_sources_cannot_enter_consumed_terminal_scope"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_sources_cannot_enter_consumed_terminal_scope"
+      ],
+      "returncode": 0,
+      "elapsed_s": 2.428295969999965,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "phase_outcomes": {
+        "call:passed": 1,
+        "setup:passed": 1,
+        "teardown:passed": 1
+      },
+      "outcome": "passed-selected-diagnostic",
+      "first_failure": null,
+      "skips": []
+    },
+    {
+      "index": 8,
+      "target": "tests/test_native_terminal_workflow.py::test_current_checkpoint_saved_entry_is_cold_and_native_free",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_saved_entry_is_cold_and_native_free"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_saved_entry_is_cold_and_native_free"
+      ],
+      "returncode": 0,
+      "elapsed_s": 1.6256703260000336,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "phase_outcomes": {
+        "call:passed": 1,
+        "setup:passed": 1,
+        "teardown:passed": 1
+      },
+      "outcome": "passed-selected-diagnostic",
+      "first_failure": null,
+      "skips": []
+    },
+    {
+      "index": 9,
+      "target": "tests/test_research_checkpoint_contract.py::test_actual_static_admission_is_native_free_and_constructor_complete",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_checkpoint_contract.py::test_actual_static_admission_is_native_free_and_constructor_complete"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_checkpoint_contract.py::test_actual_static_admission_is_native_free_and_constructor_complete"
+      ],
+      "returncode": 0,
+      "elapsed_s": 1.5704824240000335,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "phase_outcomes": {
+        "call:passed": 1,
+        "setup:passed": 1,
+        "teardown:passed": 1
+      },
+      "outcome": "passed-selected-diagnostic",
+      "first_failure": null,
+      "skips": []
+    },
+    {
+      "index": 10,
+      "target": "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_native_fixture_is_explicit_and_separate",
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_native_fixture_is_explicit_and_separate"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_native_fixture_is_explicit_and_separate"
+      ],
+      "returncode": 0,
+      "elapsed_s": 1.7900968359999752,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "phase_outcomes": {
+        "call:passed": 1,
+        "setup:passed": 1,
+        "teardown:passed": 1
+      },
+      "outcome": "passed-selected-diagnostic",
+      "first_failure": null,
+      "skips": []
+    }
+  ],
+  "limits": [
+    "The always-red status is not evidence that every selected target passed: E23/E24 actually fail here.",
+    "The failing group05 selected5 cases but stops after affine passes and zero fails; remaining3 are unexecuted.",
+    "The failing group06 stops after None fails; its second selected case is unexecuted.",
+    "The full required portable/live and exact make acceptance runs remain separate and were still running at this report."
+  ]
+}

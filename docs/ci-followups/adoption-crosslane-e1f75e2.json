@@ -1,0 +1,95 @@
+{
+  "all3_inventory_bytes_live_portable_identical": true,
+  "all3_lane_before_after_identical": true,
+  "all3_lane_frozen_snapshots_byte_identical": true,
+  "all3_lane_frozen_snapshots_content_identical": true,
+  "all3_lane_results_success": true,
+  "artifacts": {
+    "live": {
+      "bytes": 1520849,
+      "members": 55,
+      "path": "/private/tmp/ariadna-production-followups-20261223/full-e1f75e2-live/validation-live-51636754113-1.zip",
+      "sha256": "7b8dc35d78df499ff491b55ca068d1913cf474e31e1920bff63e87739d790bfd",
+      "zip_crc_pass": true
+    },
+    "portable": {
+      "bytes": 3562988,
+      "members": 55,
+      "path": "/private/tmp/ariadna-production-followups-20261223/full-e1f75e2-portable/validation-portable-51636754113-1.zip",
+      "sha256": "9fb2b4ca80c6313573e080f8b3939d4d4aafb1083acca108aa3598a3daa20249",
+      "zip_crc_pass": true
+    },
+    "quality": {
+      "bytes": 355938,
+      "members": 26,
+      "path": "/private/tmp/ariadna-production-followups-20261223/full-e1f75e2-quality/artifact.zip",
+      "sha256": "d081fb2ff6538d663a5e7d1f8e138daddb8b41237f03f4dbcac9876c2c8d890f",
+      "zip_crc_pass": true
+    }
+  },
+  "environments": {
+    "live": {
+      "architecture": "x86_64",
+      "executable": "/home/runner/miniconda3/envs/space-nav-ci-live/bin/python",
+      "head": "e1f75e2824568e8a89682631591316e847403e72",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "prefix": "/home/runner/miniconda3/envs/space-nav-ci-live",
+      "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+    },
+    "portable": {
+      "architecture": "x86_64",
+      "executable": "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+      "head": "e1f75e2824568e8a89682631591316e847403e72",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "prefix": "/home/runner/miniconda3/envs/space-nav-ci-portable",
+      "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+    },
+    "quality": {
+      "architecture": "x86_64",
+      "executable": "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+      "head": "e1f75e2824568e8a89682631591316e847403e72",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "prefix": "/home/runner/miniconda3/envs/space-nav-ci-quality",
+      "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+    }
+  },
+  "frozen_files": 3919,
+  "full_acceptance_complete": true,
+  "inventories": {
+    "archive": {
+      "live_portable_bytes_identical": true,
+      "nodes": 52,
+      "sha256": "cbf2c2acfd3414f6cdcc80511e83d101d5eb108cdcf787342c1d0429948c3e8e"
+    },
+    "live": {
+      "live_portable_bytes_identical": true,
+      "nodes": 531,
+      "sha256": "cd0a7728c8729ed7aa1292684027dd6d3df71c4e2878599fae3beb99655c85f4"
+    },
+    "portable": {
+      "live_portable_bytes_identical": true,
+      "nodes": 11857,
+      "sha256": "31439e544aabcf4a069183b92271a7619ab651e330dcc65a40cd4eac33cc0596"
+    }
+  },
+  "measured_sha": "e1f75e2824568e8a89682631591316e847403e72",
+  "quality_has_actual_nodeid_inventory": false,
+  "quality_macro_crosscheck_from_independent_quality_owner": {
+    "artifact_digest": "sha256:7b8dc35d78df499ff491b55ca068d1913cf474e31e1920bff63e87739d790bfd",
+    "artifact_id": 17788479964,
+    "counts": {
+      "archive": 52,
+      "live": 531,
+      "portable": 11857
+    },
+    "inventory_sha256": {
+      "archive": "cbf2c2acfd3414f6cdcc80511e83d101d5eb108cdcf787342c1d0429948c3e8e",
+      "live": "cd0a7728c8729ed7aa1292684027dd6d3df71c4e2878599fae3beb99655c85f4",
+      "portable": "31439e544aabcf4a069183b92271a7619ab651e330dcc65a40cd4eac33cc0596"
+    },
+    "source": "/private/tmp/ariadna-production-followups-20261223/full-e1f75e2-live/validation-live-51636754113-1.zip"
+  },
+  "recorded_at_utc": "2026-12-24T19:21:27.983261+00:00",
+  "run_id": 51636754113,
+  "schema": "ariadna-independent-crosslane-e1-v1"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "ariadna-final-upstream-readonly-check-v1",
+  "recorded_at_utc": "2026-12-24T19:31:29.950601+00:00",
+  "measured_revision": "e1f75e2824568e8a89682631591316e847403e72",
+  "previous_projection_revision": "f78e1ef4ab3d77a6c9d65244a49dd88256b2321e",
+  "latest_upstream_revision": "fb627311d750ae4e7182b147f1996473387fe6a5",
+  "latest_delta_paths": [
+    "CURRENT_STATE.md",
+    "examples/payload_planning/README.md",
+    "examples/payload_planning/app.py",
+    "examples/payload_planning/planner.py",
+    "examples/payload_planning/reference.json",
+    "examples/payload_planning/view.py",
+    "tests/test_payload_planning.py"
+  ],
+  "latest_delta_is_separate_payload_prototype": true,
+  "latest_delta_runtime_environment_tools_workflow_openspec_unchanged": true,
+  "full_base_to_measured_patch_sha256": "697c2f2e16bba8a1db790eee8c0a3862c152fe1ad83cc0e6688e3228ae2923a5",
+  "full_patch_cached_apply_check_except_current_state": true,
+  "temporary_index_only_no_worktree_patch_or_merge": true,
+  "latest_prototype_and_added_test_not_in_measured_tree": true,
+  "integrated_latest_upstream_runtime_qualification": false,
+  "scope": "Read-only conflict check at latest dev only. The f78 projection retains its original scope. New upstream example/test additions have not been executed or integrated by this branch."
+}

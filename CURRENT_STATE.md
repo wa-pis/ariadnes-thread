@@ -1,6 +1,7 @@
 # Current State
 
-Updated: 2026-12-23 (Europe/Samara). Keep under 60 lines.
+Updated: 2026-12-24 (Europe/Samara). Keep under 60 lines.
+CI recovery and three production follow-ups are being integrated into `dev` from `f61b012`, preserving current upstream research and payload prototype. The branch qualified at `e1f75e2` (portable 11804/53, LIVE 484/47, exact Make; four original historical positives and four current artificial native checks). That result does not qualify the merge: full push CI must measure the merged revision. [Integration scope](docs/ci-followups/dev-integration.md), [prior evidence](docs/ci-followups/adoption.md).
 
 ## Current: E45 accepted ignition-seam rebaseline in design
 

@@ -1,0 +1,925 @@
+{
+  "schema": "ariadna-ci-independent-final-acceptance-audit-v2",
+  "reported_at_utc": "2026-12-23T21:12:41.128194+00:00",
+  "measured_sha": "65f476e858035df1aef0f2e1c2d58736a951082d",
+  "documentation_head": "ddc825bed29ccd0d88836ba5d988d0c8a82470a4",
+  "documents_reviewed": [
+    "/Users/agrudin/Downloads/Ariadna-CI-Recovery-Codex.md",
+    "/Users/agrudin/Downloads/Ariadna-CI-689-690.md"
+  ],
+  "all3_inventories_byte_equal_measured_full_diagnostic_and_c73": true,
+  "inventories": {
+    "portable": {
+      "count": 11689,
+      "sha256": "e491fd08fbcc99a0d15115520b49536c3d92cdff1542ef734a4389369df2e600"
+    },
+    "live": {
+      "count": 531,
+      "sha256": "cd0a7728c8729ed7aa1292684027dd6d3df71c4e2878599fae3beb99655c85f4"
+    },
+    "archive": {
+      "count": 52,
+      "sha256": "cbf2c2acfd3414f6cdcc80511e83d101d5eb108cdcf787342c1d0429948c3e8e"
+    }
+  },
+  "original_1cf_to_65f4": {
+    "portable": {
+      "original_count": 11283,
+      "current_count": 11689,
+      "missing": [],
+      "retained_relative_order_preserved": true
+    },
+    "live": {
+      "original_count": 530,
+      "current_count": 531,
+      "missing": [],
+      "retained_relative_order_preserved": true
+    },
+    "archive": {
+      "original_count": 42,
+      "current_count": 52,
+      "missing": [],
+      "retained_relative_order_preserved": true
+    }
+  },
+  "base684_to_65f4": {
+    "portable": {
+      "original_count": 11557,
+      "current_count": 11689,
+      "missing": [],
+      "retained_relative_order_preserved": true
+    },
+    "live": {
+      "original_count": 531,
+      "current_count": 531,
+      "missing": [],
+      "retained_relative_order_preserved": true
+    },
+    "archive": {
+      "original_count": 43,
+      "current_count": 52,
+      "missing": [
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free"
+      ],
+      "retained_relative_order_preserved": true
+    }
+  },
+  "only_explained_lane_migration": {
+    "nodeid": "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free",
+    "change": "archive in684 restored to required portable per original1cf user classification; strict historical positive added separately"
+  },
+  "all150_document_positions_match_actual_original_and_remain_required_portable": true,
+  "all150_actual_nodeids": [
+    {
+      "document_position": 1494,
+      "actual_original_nodeid": "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 1500,
+      "actual_original_nodeid": "tests/test_e38_mars_approach.py::test_archive_tangent_and_cold_unqualified_dispatch",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 1501,
+      "actual_original_nodeid": "tests/test_e38_mars_approach.py::test_archive_phase_mass_and_resource_drift",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 1505,
+      "actual_original_nodeid": "tests/test_e39_mars_capture.py::test_archive_and_cold_unqualified_entry",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 1507,
+      "actual_original_nodeid": "tests/test_e39_mars_capture.py::test_bounded_order_same_cutoff_and_no_fallback[none]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 1508,
+      "actual_original_nodeid": "tests/test_e39_mars_capture.py::test_bounded_order_same_cutoff_and_no_fallback[all-guard]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 1509,
+      "actual_original_nodeid": "tests/test_e39_mars_capture.py::test_bounded_order_same_cutoff_and_no_fallback[gate]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 1510,
+      "actual_original_nodeid": "tests/test_e39_mars_capture.py::test_bounded_order_same_cutoff_and_no_fallback[T3-parity]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 1513,
+      "actual_original_nodeid": "tests/test_e40_seam.py::test_cold_saved_domain_and_unqualified_run",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 1514,
+      "actual_original_nodeid": "tests/test_e40_seam.py::test_duration_changes_actual_epoch_and_carried_mass",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 1519,
+      "actual_original_nodeid": "tests/test_e40_seam.py::test_cold_gate_audits_first_refusal_and_denies_an_extra_pair",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 3434,
+      "actual_original_nodeid": "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5092,
+      "actual_original_nodeid": "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[affine]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5093,
+      "actual_original_nodeid": "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5095,
+      "actual_original_nodeid": "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[coupled]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5109,
+      "actual_original_nodeid": "tests/test_research_central_response_cli.py::test_cold_auditor_refuses_modified_report_and_retains_failure",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5110,
+      "actual_original_nodeid": "tests/test_research_central_response_cli.py::test_actual_cold_run_preserves_both_process_and_evidence_outcomes",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5111,
+      "actual_original_nodeid": "tests/test_research_central_response_cli.py::test_actual_cold_run_stops_after_failed_producer",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5114,
+      "actual_original_nodeid": "tests/test_research_central_response_cli.py::test_audit_rejects_reidentified_producer_receipt[schema-wrong]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5125,
+      "actual_original_nodeid": "tests/test_research_central_response_cli.py::test_active_phase_timer_covers_parent_receipt_readback",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5126,
+      "actual_original_nodeid": "tests/test_research_central_response_cli.py::test_active_parent_timer_covers_final_episode_readback",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5128,
+      "actual_original_nodeid": "tests/test_research_central_response_cli.py::test_parent_rejects_receipt_changed_by_artificial_writer[episode-completion.json]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5185,
+      "actual_original_nodeid": "tests/test_research_central_trial_audit.py::test_complete_negative_or_imperfect_response_keeps_evidence_success[0.0]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5188,
+      "actual_original_nodeid": "tests/test_research_central_trial_audit.py::test_complete_negative_or_imperfect_response_keeps_evidence_success[2.0]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5258,
+      "actual_original_nodeid": "tests/test_research_central_trial_audit.py::test_result_uses_exact_first_baseline_and_original_replay_thresholds",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5309,
+      "actual_original_nodeid": "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5310,
+      "actual_original_nodeid": "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[central-slsqp-interior-two-block-v1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5313,
+      "actual_original_nodeid": "tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[source]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5322,
+      "actual_original_nodeid": "tests/test_research_central_trial_cli.py::test_actual_cold_native_failure_keeps_first_error_without_retry[partial]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5324,
+      "actual_original_nodeid": "tests/test_research_central_trial_cli.py::test_actual_cold_native_failure_keeps_first_error_without_retry[import]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5330,
+      "actual_original_nodeid": "tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[native]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5336,
+      "actual_original_nodeid": "tests/test_research_central_trial_cli.py::test_unknown_or_null_method_never_falls_back_to_legacy[False]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5393,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_audit.py::test_audit_refuses_rehashed_false_coepoch",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5394,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[gate-equality]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5395,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[position-fails]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5396,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[velocity-fails]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5397,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-drift]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5398,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-in-gate]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5399,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[noncoeval]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5400,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[archive-epoch-mismatch]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5401,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_retains_failures_without_retry[prepare-fail-0]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5402,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_retains_failures_without_retry[first-fail-1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5403,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_retains_failures_without_retry[second-fail-2]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5404,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_retains_failures_without_retry[origin-tamper-1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5405,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_retains_failures_without_retry[entry-tamper-1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5406,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_retains_failures_without_retry[epoch-tamper-1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5407,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_retains_failures_without_retry[mass-tamper-1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5408,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_retains_failures_without_retry[trace-tamper-1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5409,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_retains_failures_without_retry[thrust-tamper-1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5410,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_retains_failures_without_retry[native-time-tamper-1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5411,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_retains_failures_without_retry[verify-fail-2]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5412,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_refuses_bad_admission_before_evaluator[archive-tamper]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5413,
+      "actual_original_nodeid": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_refuses_bad_admission_before_evaluator[qualification]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5482,
+      "actual_original_nodeid": "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5483,
+      "actual_original_nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[native]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5484,
+      "actual_original_nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[import]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5485,
+      "actual_original_nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[terminate]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5486,
+      "actual_original_nodeid": "tests/test_research_continuous_cli.py::test_cold_failures_preserve_actual_process_and_first_error[mutate]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5487,
+      "actual_original_nodeid": "tests/test_research_continuous_cli.py::test_cold_supervisor_forwards_user_interrupt_without_restart",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5488,
+      "actual_original_nodeid": "tests/test_research_continuous_cli.py::test_invalid_admission_refuses_before_factory[hash]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5489,
+      "actual_original_nodeid": "tests/test_research_continuous_cli.py::test_invalid_admission_refuses_before_factory[method]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5490,
+      "actual_original_nodeid": "tests/test_research_continuous_cli.py::test_invalid_admission_refuses_before_factory[sources]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5491,
+      "actual_original_nodeid": "tests/test_research_continuous_cli.py::test_invalid_admission_refuses_before_factory[expired]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5492,
+      "actual_original_nodeid": "tests/test_research_continuous_cli.py::test_signalled_parent_without_return_refuses_before_factory",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5525,
+      "actual_original_nodeid": "tests/test_research_cutoff_state_coast.py::test_cold_cutoff_audits_response_and_residual[gate-edge-True-True]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5526,
+      "actual_original_nodeid": "tests/test_research_cutoff_state_coast.py::test_cold_cutoff_audits_response_and_residual[outside-gate-False-True]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5527,
+      "actual_original_nodeid": "tests/test_research_cutoff_state_coast.py::test_cold_cutoff_audits_response_and_residual[residual-fails-True-False]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5528,
+      "actual_original_nodeid": "tests/test_research_cutoff_state_coast.py::test_cold_cutoff_audits_response_and_residual[velocity-beyond-gate-False-True]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5529,
+      "actual_original_nodeid": "tests/test_research_cutoff_state_coast.py::test_cold_cutoff_audits_response_and_residual[noncoeval-None-None]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5530,
+      "actual_original_nodeid": "tests/test_research_cutoff_state_coast.py::test_cold_cutoff_preserves_first_failure_without_retry[replay-drift-roles0]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5531,
+      "actual_original_nodeid": "tests/test_research_cutoff_state_coast.py::test_cold_cutoff_preserves_first_failure_without_retry[partial-roles1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5532,
+      "actual_original_nodeid": "tests/test_research_cutoff_state_coast.py::test_cold_cutoff_preserves_first_failure_without_retry[entry-tamper-roles2]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5533,
+      "actual_original_nodeid": "tests/test_research_cutoff_state_coast.py::test_cold_cutoff_preserves_first_failure_without_retry[0411-tamper-roles3]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5534,
+      "actual_original_nodeid": "tests/test_research_cutoff_state_coast.py::test_cold_cutoff_preserves_first_failure_without_retry[qualification-roles4]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5535,
+      "actual_original_nodeid": "tests/test_research_cutoff_state_coast.py::test_cutoff_independent_audit_refuses_rehashed_false_coepoch",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5559,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_powered_departure_cold_pair_and_independent_audit[shared-interior-drift-True-False-True-bracket0]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5560,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_powered_departure_cold_pair_and_independent_audit[no-informative-interior-True-False-True-bracket1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5561,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_powered_departure_cold_pair_and_independent_audit[noncoeval-False-None-False-None]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5562,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_powered_departure_cold_pair_and_independent_audit[t3-drift-True-False-False-bracket3]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5563,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_powered_departure_cold_pair_and_independent_audit[gate-edge-True-True-False-bracket4]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5564,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_powered_departure_cold_pair_and_independent_audit[beyond-gate-True-False-False-bracket5]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5565,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_powered_departure_cold_pair_and_independent_audit[canonical-rounding-True-True-False-bracket6]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5566,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_powered_departure_preserves_first_failure_without_retry[replay-drift-1-1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5567,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_powered_departure_preserves_first_failure_without_retry[t2-late-1-1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5568,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_powered_departure_preserves_first_failure_without_retry[partial-2-1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5569,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_powered_departure_preserves_first_failure_without_retry[0413-tamper-0-0]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5570,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_powered_departure_preserves_first_failure_without_retry[qualification-tamper-0-0]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 5571,
+      "actual_original_nodeid": "tests/test_research_departure_campaign.py::test_departure_independent_audit_refuses_rehashed_false_terminal_merge",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6243,
+      "actual_original_nodeid": "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6244,
+      "actual_original_nodeid": "tests/test_research_orbit_campaign.py::test_terminal_block_is_retained_and_never_replayed[True-manufactured-failure]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6245,
+      "actual_original_nodeid": "tests/test_research_orbit_campaign.py::test_terminal_block_is_retained_and_never_replayed[False-nominal-closure]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6246,
+      "actual_original_nodeid": "tests/test_research_orbit_campaign.py::test_terminal_block_is_retained_and_never_replayed[False-nonpositive-weighted-cost-reduction]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6530,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_actual_cold_campaign_chains_distinct_latest_seeds_and_stops_at_stationarity",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6531,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[schema]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6532,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[missing-bundle]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6533,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[old-role-only]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6534,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[partial]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6535,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[probe]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6536,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[unrepeated]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6537,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[inputs]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6538,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[goal]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6539,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[policy]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6540,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[anchor]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6541,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[source]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6542,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[frozen]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6543,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[audit]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6544,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[native-receipt]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6545,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[owner-exit]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6546,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[owner-first-error]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6547,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[owner-cleanup]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6548,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[owner-finalization]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6549,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[owner-bundle-join]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6550,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[phase]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6551,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[declared-continuation]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6552,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_optional_continuation_is_epoch_only[native-trf-lsmr-free-mars-phase-v1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6553,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_optional_continuation_is_epoch_only[native-trf-lsmr-locality-span-v1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6554,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_optional_continuation_is_epoch_only[native-fixed-center-secant-locality-v1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6555,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_latest_capsule_remains_in_final_source_checks",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6556,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_truthful_campaign_owner_requires_successful_call_and_both_observed_children[failed-call]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6557,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_truthful_campaign_owner_requires_successful_call_and_both_observed_children[invented-exit]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6558,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_truthful_campaign_owner_requires_successful_call_and_both_observed_children[first-error]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6559,
+      "actual_original_nodeid": "tests/test_research_orbit_continuation_cli.py::test_truthful_campaign_owner_requires_successful_call_and_both_observed_children[failed-phase]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6593,
+      "actual_original_nodeid": "tests/test_research_orbit_epoch_span.py::test_actual_pinned_scipy_preserves_near_upper_root_excluded_by_old_inset",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6648,
+      "actual_original_nodeid": "tests/test_research_orbit_epoch_span_cli.py::test_actual_cold_epoch_span_full239_by717_or_retained_partial[]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6649,
+      "actual_original_nodeid": "tests/test_research_orbit_epoch_span_cli.py::test_actual_cold_epoch_span_full239_by717_or_retained_partial[native]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6650,
+      "actual_original_nodeid": "tests/test_research_orbit_epoch_span_cli.py::test_actual_cold_epoch_span_full239_by717_or_retained_partial[finalizer]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6651,
+      "actual_original_nodeid": "tests/test_research_orbit_epoch_span_cli.py::test_actual_cold_epoch_span_full239_by717_or_retained_partial[collection-deadline]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6652,
+      "actual_original_nodeid": "tests/test_research_orbit_epoch_span_cli.py::test_actual_cold_early_epoch_refusal_keeps_original_profile_and_error_without_factory_or_audit",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6653,
+      "actual_original_nodeid": "tests/test_research_orbit_epoch_span_cli.py::test_epoch_request_admission_remains_strict[restart]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6654,
+      "actual_original_nodeid": "tests/test_research_orbit_epoch_span_cli.py::test_epoch_request_admission_remains_strict[locality_evidence]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6655,
+      "actual_original_nodeid": "tests/test_research_orbit_epoch_span_cli.py::test_epoch_request_admission_remains_strict[unknown-method]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6656,
+      "actual_original_nodeid": "tests/test_research_orbit_epoch_span_cli.py::test_epoch_request_admission_remains_strict[expanded-clock]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6657,
+      "actual_original_nodeid": "tests/test_research_orbit_epoch_span_cli.py::test_actual_cold_epoch_parent_deadline_remains_smaller_only",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6793,
+      "actual_original_nodeid": "tests/test_research_orbit_locality_cli.py::test_actual_cold_parent_native_checker_full_or_partial_volume[]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6794,
+      "actual_original_nodeid": "tests/test_research_orbit_locality_cli.py::test_actual_cold_parent_native_checker_full_or_partial_volume[native]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6795,
+      "actual_original_nodeid": "tests/test_research_orbit_locality_cli.py::test_actual_cold_parent_native_checker_full_or_partial_volume[finalizer]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6899,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_old_to_padded_to_padded_chain_preserves_source_methods_and_anchor",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6900,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_padded_full239_717_and_retained_partial[]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6901,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_padded_full239_717_and_retained_partial[native]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6902,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_padded_full239_717_and_retained_partial[finalizer]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6903,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_padded_full239_717_and_retained_partial[collection-deadline]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6904,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_invalid_padded_return_is_retained_and_failed[residual = residual[:6]]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6905,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_invalid_padded_return_is_retained_and_failed[residual = list(residual); residual[6] = -0.]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6906,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_invalid_padded_return_is_retained_and_failed[residual = list(residual); residual[6] = 1.]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6907,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_legacy_or_unknown_continuation_request_refuses_before_factory[native-trf-lsmr-free-mars-phase-v1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6908,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_legacy_or_unknown_continuation_request_refuses_before_factory[native-trf-lsmr-locality-span-v1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6909,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_legacy_or_unknown_continuation_request_refuses_before_factory[native-fixed-center-secant-locality-v1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6910,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_legacy_or_unknown_continuation_request_refuses_before_factory[native-trf-exact-epoch-span-v1]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6911,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_legacy_or_unknown_continuation_request_refuses_before_factory[native-trf-padded-exact-epoch-span-v1-changed]",
+      "preserved_required_portable": true
+    },
+    {
+      "document_position": 6912,
+      "actual_original_nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_original_source_method_disagreement_refuses_before_factory[episode/request.json]",
+      "preserved_required_portable": true
+    }
+  ],
+  "prior_c73_node_audit_sha256": "7b1829cf7e4792e073b439090f5324b3ee05e6d2ed4835c656455f211c62a5a5",
+  "runtime_tests_workflow_contributing_equal_measured_65f4": true,
+  "protected_paths_unchanged_vs684": [
+    "src",
+    "environment.yml",
+    "pyproject.toml",
+    "Makefile",
+    "moon_to_mars.py",
+    "moon_to_mars.csv",
+    "moon_to_mars.svg",
+    "tests/conftest.py",
+    "tests/test_test_policy.py",
+    "docs/adr",
+    "openspec"
+  ],
+  "native_historical_admission_and_original_positive_test_files_equal_c73": true,
+  "existing47_skip_nodeids_reasons_function_bodies_and_markers_equal_baseline": true,
+  "e44_genuine_native_positive_body_and_original_abi_guard_equal684": true,
+  "source156_unchanged_no_allowed_or_source_admission_expansion": true,
+  "history": {
+    "15c743fe9530d9d737d5263fbca9b7ff67612946": 7,
+    "19e3b38064edebe98212d762228ae1949981de66": 8,
+    "1cf7073780c08d917bc3d5672885e562c3d35e9a": 1,
+    "c51cfc76d941f368ad1af9dab47bf68b609c5bdc": 5
+  },
+  "frozen_files": 3897,
+  "full_live": {
+    "selected": 531,
+    "passed": 484,
+    "unchanged_skipped": 47,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_s": 662.2661473559999,
+    "job_conclusion": "success"
+  },
+  "frozen_live_and_diagnostic_receipts_sha256": {
+    "final-65f4-live-receipt.json": "5fa450b0b6cc5fc11d3fabcd4e0e83b7faf6a90082e230cad35f07248926b3a3",
+    "diagnostic-65f4-live-receipt.json": "681f2250a64796e62e9f42fb97d411e3c9c1f593fabc8f594c0696f875f99603"
+  },
+  "documentation_copies_match_frozen_receipts_exactly": true,
+  "actual_environment_resolutions": {
+    "full_live_packages": 399,
+    "diagnostic_live_packages": 389,
+    "byte_equal": false,
+    "full_explicit_sha256": "b8493295b32201a5ac66c2703a2a108be3bb50fdfdaf4a91fd96ac002dd59452",
+    "diagnostic_explicit_sha256": "9e3edac094c7279e5d7869945ba2c4d3d53ce4cbde1c938a672c30c2c88a0122"
+  },
+  "documentation_correctly_distinguishes_full399_diagnostic389": true,
+  "documentation_no_false_full_acceptance_claim": true,
+  "exact_static_acceptance": {
+    "committed_receipt": "docs/ci-recovery-static-65f4.json",
+    "measured_sha": "65f476e858035df1aef0f2e1c2d58736a951082d",
+    "strict_openspec_returncode": 0,
+    "diff_check_returncode": 0,
+    "frozen_files": 3897,
+    "full_no_hardlinks_clone_and_index_unchanged": true
+  },
+  "read_only_latest_dev_compatibility": {
+    "committed_receipt": "docs/ci-recovery-compatibility-65f4.json",
+    "upstream_sha": "f78e1ef4ab3d77a6c9d65244a49dd88256b2321e",
+    "ci_sha": "65f476e858035df1aef0f2e1c2d58736a951082d",
+    "code_entries": 590,
+    "protected_upstream_entries": 3285,
+    "all_preserved": true,
+    "scope": "Entire base..CI patch except CURRENT_STATE.md, git apply --check only. No patch applied/merge/push/environment/install/application/native/test execution; projection is not executed integrated qualification.",
+    "current_dev_api_confirmation": {
+      "sha": "f78e1ef4ab3d77a6c9d65244a49dd88256b2321e",
+      "committed_at": "2026-12-23T16:51:13Z",
+      "checked_at_utc": "2026-12-23T21:13:26.054424+00:00",
+      "matches_committed_compatibility_upstream": true
+    }
+  },
+  "confirmed_contracts": [
+    "Actual all3 inventories retain all original1cf nodeids in lane and relative order, including full parameter strings.",
+    "Required E44 nodes and genuine native qualification body/ABI guard preserved; every original mandatory684 node retained.",
+    "Strict actual runtime/prefix/kernel admission remains authoritative; compatible positive paths automatic and supplementary archive positives cannot replace mandatory nodes.",
+    "Source156/environment spec/Make/moon/historical artifacts/OpenSpec and offline policy unchanged; production followup patches remain review-only.",
+    "Measured workflow identical to audited c73: independent Ruff/portable/live, fullSHA actions/read permissions/no credentials, event-separated concurrency, explicit-success final gate,14day always artifacts.",
+    "Actual original Make command still required independently; diagnostic green groups and LIVE do not establish full portable/Make or aggregate success."
+  ],
+  "pending_acceptance": [
+    "Full required portable at measured65f4",
+    "Exact make ENV=<isolated> check at measured65f4",
+    "Final Python quality and scientific tests gate explicit success and complete artifact verification"
+  ],
+  "historical_native_successes_not_claimed": [
+    "E42 armed native-clock positives on matching retained ABI",
+    "E43 historical saved admission on matching retained kernel/source checkout",
+    "Full strict E44 cold saved admission in complete historical environment"
+  ],
+  "code_or_contract_blockers_found": [],
+  "documentation_inaccuracies_found": [],
+  "audit_actions": {
+    "checkout_edits": false,
+    "index_edits": false,
+    "tests": false,
+    "application_scientific_native_imports": false,
+    "installs": false,
+    "compatibility_clone_writes": false,
+    "frozen_receipt_edits": false
+  }
+}

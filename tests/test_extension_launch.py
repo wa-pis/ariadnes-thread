@@ -8,6 +8,7 @@ import sys
 from typing import Any
 
 import pytest
+from test_post_cutoff_inputs import HISTORICAL_TEST, HISTORICAL_TEST_SHA, historical_input_view
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / "docs/adr/experiments/0194-extension-launch.py"
@@ -18,9 +19,20 @@ def no_work() -> None:
     pass
 
 
-def test_archived_restart_binds_without_science() -> None:
+def test_archived_restart_binds_without_science(tmp_path: Path) -> None:
     loaded = runpy.run_path(str(INPUTS))
-    _, bundle = loaded["design_inputs"](ROOT, no_work)
+    if sha256((ROOT / HISTORICAL_TEST).read_bytes()).hexdigest() != HISTORICAL_TEST_SHA:
+        with pytest.raises(ValueError, match=r"^input SHA256: tests/test_long_b_study\.py$"):
+            loaded["design_inputs"](ROOT, no_work)
+    else:
+        loaded["design_inputs"](ROOT, no_work)
+    artifacts = Path("docs/adr/experiments")
+    design = json.loads((ROOT / loaded["DESIGN"]).read_bytes())
+    extra = {loaded["DESIGN"], *(artifacts / name for name in loaded["PURE_PINS"]),
+             *(artifacts / name for name in design["source_sha256"])}
+    extra.update(path.relative_to(ROOT) for path in (ROOT / artifacts / "0190").rglob("*") if path.is_file())
+    view = historical_input_view(tmp_path, tuple(sorted(extra)))
+    _, bundle = loaded["design_inputs"](view, no_work)
     i = bundle["initial"]
     assert i["epoch_tdb_s"].hex() == "0x1.d2d2b41fb54adp+29"
     assert i["epoch_tdb_s"] == bundle["origin_cutoff"]["epoch_tdb_s"] + 600

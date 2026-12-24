@@ -1,0 +1,64 @@
+{
+  "schema": "ariadna-dev-integration-local-check-v1",
+  "recorded_at_utc": "2026-12-24T19:46:39.152442+00:00",
+  "upstream_parent": "fb627311d750ae4e7182b147f1996473387fe6a5",
+  "source_parent": "f61b012acbe743af1c2b2918b9f33b37397da67b",
+  "scope": "Pre-commit focused checks on resolved merge; no frozen full-acceptance claim. Actual post-merge push CI required.",
+  "environment": {
+    "executable": "/private/tmp/ariadna-dev-integration-20261224/env/bin/python",
+    "prefix": "/private/tmp/ariadna-dev-integration-20261224/env",
+    "module": "/Users/agrudin/ariadna/ci-dev-integration-20261224/src/space_nav/__init__.py"
+  },
+  "ruff_src_tests_scripts_examples": "passed",
+  "strict_openspec": "refine-physical-trajectory valid",
+  "resolved_merge_review": "pass;613 critical paths and156 runtime sources exact source parent;29upstream-onlypaths preserved;scientific CURRENT_STATE body preserved",
+  "focused": {
+    "isolated_nonui_passed": 242,
+    "ui_deselected_for_separate_diagnostic": 1,
+    "unchanged_ui_diagnostic_passed": 1,
+    "ui_diagnostic_elapsed_s": 0.75
+  },
+  "preserved_initial_attempt": {
+    "normal_payload_passed": 20,
+    "normal_payload_failed": 1,
+    "failure": "AppTest initial script exceeded unchanged15secondtimeout",
+    "exact_original_bottleneck_observed": false,
+    "unchanged_fresh_isolated_diagnostic_passed": true,
+    "source_or_timeout_changes": false,
+    "pre_test_cache_permission_failure": "External editable-install-cache-init-failed.log retained; install succeeded with task-owned UV_CACHE_DIR."
+  },
+  "evidence": [
+    {
+      "file": "dev-integration-initial-payload.json",
+      "sha256": "cc38af608b8171ed767f58780b7422bdddb39c5652027c7efe5a0c7bace08c4f",
+      "bytes": 5609,
+      "cases": 21,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "original_junit_sha256": "8cd085b216edc83daa53e166b6e05585f6e68c1d484ca68677c55ca7c6594c68",
+      "original_junit_bytes": 5008,
+      "container": "lossless JSON UTF8 string; decode raw_junit_xml to recover exact failed XML"
+    },
+    {
+      "file": "dev-integration-focused.junit.xml",
+      "sha256": "095c97de65cd53a973b0cb6485f4a5bbd694116c7ccb0625fb078d313a0dc9b7",
+      "bytes": 38555,
+      "cases": 242,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "dev-integration-ui-diagnostic.junit.xml",
+      "sha256": "e46df6900232a9c7f76c067a113bdd053e5c6a21fb79d8463cc6aaa796ac14ec",
+      "bytes": 346,
+      "cases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "full_ci_complete": false,
+  "scientific_execution_authority": false
+}

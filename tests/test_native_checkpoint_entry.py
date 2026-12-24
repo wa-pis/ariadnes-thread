@@ -2,13 +2,16 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from functools import wraps
 import gzip
 import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 from types import SimpleNamespace
-from typing import cast
+from typing import ParamSpec, cast
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -28,6 +31,49 @@ REPO = Path(__file__).resolve().parents[1]
 FLAGS = ("portable_passed", "live_passed", "armed_cold_passed", "static_domain_passed",
          "origin_reuse_passed", "controlled_ladder_passed")
 SCHEMA = "ariadna-e44-checkpoint-ladder-qualification-v1"
+Parameters = ParamSpec("Parameters")
+
+
+def isolated_main_case(test: Callable[Parameters, None]) -> Callable[Parameters, None]:
+    """Execute the unchanged direct-main body in a genuine isolated Python."""
+    @wraps(test)
+    def run(*args: Parameters.args, **kwargs: Parameters.kwargs) -> None:
+        if sys.flags.isolated:
+            test(*args, **kwargs)
+            return
+        current = os.environ["PYTEST_CURRENT_TEST"]
+        assert current.endswith(" (call)")
+        nodeid = current.removesuffix(" (call)")
+        assert nodeid.startswith("tests/test_native_checkpoint_entry.py::" + test.__name__)
+        environment = dict(os.environ)
+        for name in ("ARIADNA_CI_REPORT_DIR", "PYTEST_ADDOPTS", "PYTEST_PLUGINS",
+                     "PYTEST_CURRENT_TEST", "PYTHONPATH"):
+            environment.pop(name, None)
+        environment["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+        launcher = (
+            "import sys\nfrom importlib.abc import MetaPathFinder\n"
+            "assert sys.flags.isolated == 1\n"
+            "class ForbidScience(MetaPathFinder):\n"
+            " def find_spec(self,fullname:str,path:object=None,target:object=None)->None:\n"
+            "  if fullname.split('.')[0] in ('tudatpy','spiceypy','scipy','numpy'):\n"
+            "   raise AssertionError('isolated checkpoint body imported science: '+fullname)\n"
+            "sys.meta_path.insert(0,ForbidScience())\n"
+            "import pytest\nraise SystemExit(pytest.main(sys.argv[1:]))\n"
+        )
+        with tempfile.TemporaryDirectory(prefix="ariadna-checkpoint-main-") as name:
+            temporary = Path(name).resolve()
+            assert not temporary.is_relative_to(REPO)
+            junit = temporary / "junit.xml"
+            process = subprocess.run(
+                [sys.executable, "-IB", "-c", launcher, "--offline", "-q", "-p", "no:ci_report",
+                 "-o", f"cache_dir={temporary / 'cache'}", f"--basetemp={temporary / 'pytest'}",
+                 f"--junitxml={junit}", nodeid],
+                cwd=REPO, env=environment, stdin=subprocess.DEVNULL, capture_output=True, timeout=20.)
+            assert process.returncode == 0, process.stdout.decode() + process.stderr.decode()
+            cases = list(ET.parse(junit).getroot().iter("testcase"))
+            assert len(cases) == 1 and cases[0].get("name") == nodeid.split("::", 1)[1]
+            assert all(cases[0].find(outcome) is None for outcome in ("failure", "error", "skipped"))
+    return run
 
 
 def manufactured_arcs(base: CaseData, bundle: CaseData, profile: str) -> list[CaseData]:
@@ -686,6 +732,7 @@ def fail_main_publication(monkeypatch: pytest.MonkeyPatch, root: Path,
 
 @pytest.mark.parametrize("seam", ["first-error", "files", "stat", "process"])
 @pytest.mark.parametrize("kind", ["interruption", "ordinary"])
+@isolated_main_case
 def test_actual_main_preserves_exact_original_across_publication_failure(
     checkpoint_entry: Entry, monkeypatch: pytest.MonkeyPatch, seam: str, kind: str,
 ) -> None:
@@ -716,6 +763,7 @@ def test_actual_main_preserves_exact_original_across_publication_failure(
 
 
 @pytest.mark.parametrize("seam", ["files", "stat", "process"])
+@isolated_main_case
 def test_actual_main_preserves_unexpected_active_base_exception(
     checkpoint_entry: Entry, monkeypatch: pytest.MonkeyPatch, seam: str,
 ) -> None:
@@ -739,6 +787,7 @@ def test_actual_main_preserves_unexpected_active_base_exception(
 
 @pytest.mark.parametrize("seam", ["files", "stat", "process"])
 @pytest.mark.parametrize("kind", ["ordinary", "interruption"])
+@isolated_main_case
 def test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal(
     checkpoint_entry: Entry, monkeypatch: pytest.MonkeyPatch, seam: str, kind: str,
 ) -> None:
@@ -757,6 +806,7 @@ def test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal(
 
 
 @pytest.mark.parametrize("seam", ["first-error", "files", "stat", "process"])
+@isolated_main_case
 def test_actual_main_real_cancellation_survives_publication_failure(
     checkpoint_entry: Entry, monkeypatch: pytest.MonkeyPatch, seam: str,
 ) -> None:
@@ -778,6 +828,7 @@ def test_actual_main_real_cancellation_survives_publication_failure(
 
 
 @pytest.mark.parametrize("seam", ["files", "stat", "process"])
+@isolated_main_case
 def test_actual_main_caller_exception_cannot_hide_first_cleanup_failure(
     checkpoint_entry: Entry, monkeypatch: pytest.MonkeyPatch, seam: str,
 ) -> None:
@@ -797,3 +848,11 @@ def test_actual_main_caller_exception_cannot_hide_first_cleanup_failure(
     assert len(list(root.glob("T*/flight/arc-*.json.gz"))) == 50
     assert read(root / "first-error.json") == {"type": "OSError", "message": str(secondary)}
     assert not (root / "process.json").exists()
+
+
+def test_cold_main_nonisolated_guard_precedes_checkpoint_boundary(checkpoint_entry: Entry) -> None:
+    root = checkpoint_entry.tmp / "nonisolated-main"
+    process = checkpoint_entry.invoke("inventory", root, isolated=False)
+    assert process.returncode == 2
+    assert b"requires isolated Python and output outside the checkout" in process.stderr
+    assert not root.exists()

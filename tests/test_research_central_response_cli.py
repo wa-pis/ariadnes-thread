@@ -14,6 +14,7 @@ from typing import Any
 import zipfile
 
 import pytest
+from artificial_clock import ARTIFICIAL_COLD_BUDGET_S, bounded_deadline
 from space_nav import research_central_response_cli as response
 from space_nav import research_sensitivity as sensitivity
 from space_nav import research_sensitivity_archive as archive
@@ -172,7 +173,7 @@ def _fixtures(tmp_path: Path, variant: str = 'affine', *, history_count: int = 0
                    ('original', paths['original'], original_pin), ('derived', paths['derived'], derived_pin),
                    ('challenge', paths['challenge'], challenge_pin))},
                'source_sha256': archive._sources(), 'output': str((tmp_path / 'output').resolve()),
-               'start_s': now, 'deadline_s': now+150}
+               'start_s': now, 'deadline_s': bounded_deadline(now, ARTIFICIAL_COLD_BUDGET_S)}
     request_path = tmp_path / 'request.json'
     request_path.write_bytes(cli._bytes(request))
     return request_path, {'original': original, 'derived': derived, 'challenge': challenge}
@@ -192,7 +193,9 @@ def test_actual_cold_producer_and_auditor_accept_full_artificial_archives(tmp_pa
     produced = _invoke('produce', request_path, output)
     assert produced.returncode == 0, produced.stderr + produced.stdout
     checked = _invoke('audit', request_path, output)
-    assert checked.returncode == 0, checked.stderr + checked.stdout
+    producer_clock = {key: _read(output / 'produce-completion.json')[key]
+                      for key in ('start_s', 'finished_s', 'deadline_s', 'episode_deadline_s')}
+    assert checked.returncode == 0, checked.stderr + checked.stdout + repr(producer_clock)
     assert _read(output / 'produce-completion.json')['passed'] is True
     assert _read(output / 'audit-completion.json')['passed'] is True
     bundle = response.load_bundle(request_path)
@@ -467,20 +470,36 @@ def test_active_parent_timer_interrupts_claimed_source_read(tmp_path: Path, monk
     request_path, _ = _fixtures(tmp_path)
     output = Path(_read(request_path)['output'])
     sources = archive._sources
+    write = cli._write
     calls = 0
+    source_guard: tuple[float, float] | None = None
+
+    def write_claim_metadata(path: Path, value: object) -> None:
+        if path == output / 'episode-claim.json':
+            # This protocol fixture uses nondurable temporary claim metadata so
+            # fsync latency cannot consume the source-read timer before entry.
+            # Preserve canonical bytes/exclusive creation; all other writes stay durable.
+            with path.open('xb') as stream:
+                stream.write(cli._bytes(value))
+        else:
+            write(path, value)
 
     def block_source() -> dict[str, str]:
-        nonlocal calls
+        nonlocal calls, source_guard
         calls += 1
         if calls == 1:
+            source_guard = signal.getitimer(signal.ITIMER_REAL)
             time.sleep(2)
         return sources()
 
+    monkeypatch.setattr(cli, '_write', write_claim_metadata)
     monkeypatch.setattr(archive, '_sources', block_source)
     start = time.monotonic()
     with pytest.raises(TimeoutError):
         response.run_episode(request_path, output, limits={'total': .03})
     assert time.monotonic()-start < .5
+    assert calls >= 1
+    assert source_guard is not None and source_guard[0] > 0. and source_guard[1] == 0.
     assert (output / 'episode-claim.json').exists()
     assert _read(output / 'episode-completion.json')['passed'] is False
     assert (output / 'episode-veto.json').exists()

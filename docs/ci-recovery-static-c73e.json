@@ -1,0 +1,56 @@
+{
+  "schema": "ariadna-ci-c73-exact-static-acceptance-v1",
+  "measured_sha": "c73ef7a425c5f14e03d75b72dd5ca759aac3ca80",
+  "clone": "/private/tmp/ariadna-ci-recovery-20261223/static-c73-openspec-no4h2_8y/repo",
+  "clone_source": "/Users/agrudin/ariadna/ci-restore-validation-integration",
+  "full_history": true,
+  "detached_head": true,
+  "clone_options": [
+    "--no-hardlinks",
+    "--no-checkout"
+  ],
+  "copied_git_object_files_checked": 418,
+  "shared_git_object_inodes": [],
+  "strict_openspec": {
+    "command": [
+      "openspec",
+      "validate",
+      "refine-physical-trajectory",
+      "--strict"
+    ],
+    "returncode": 0,
+    "elapsed_s": 0.32904308400000004,
+    "budget_s": 25,
+    "stdout_file": "/private/tmp/ariadna-ci-recovery-20261223/static-c73-openspec-no4h2_8y/openspec-strict.stdout",
+    "stderr_file": "/private/tmp/ariadna-ci-recovery-20261223/static-c73-openspec-no4h2_8y/openspec-strict.stderr",
+    "stdout": "Change 'refine-physical-trajectory' is valid\n",
+    "stdout_sha256": "e100704efd79d707c2c8e21e8f643cd71afcf906342dc7ad0830859d153b0cf0",
+    "stderr": "",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "git_diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "returncode": 0,
+    "elapsed_s": 0.7124250840000002,
+    "budget_s": 10,
+    "stdout_file": "/private/tmp/ariadna-ci-recovery-20261223/static-c73-openspec-no4h2_8y/git-diff-check.stdout",
+    "stderr_file": "/private/tmp/ariadna-ci-recovery-20261223/static-c73-openspec-no4h2_8y/git-diff-check.stderr",
+    "stdout": "",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "before_after_exact": true,
+  "frozen_files": 3883,
+  "head_and_clean_status_unchanged": true,
+  "index_sha256_unchanged": true,
+  "snapshot_before_sha256": "26b5e34eabfa9fb3147f5e85747db1ac5fd584ded066d2fc74bc1c6687cdc18b",
+  "snapshot_after_sha256": "26b5e34eabfa9fb3147f5e85747db1ac5fd584ded066d2fc74bc1c6687cdc18b",
+  "scope": "Static OpenSpec/diff validation only; no Conda, installation, application/scientific import, tests or native execution.",
+  "success": true,
+  "source_receipt_sha256": "1a7179c797e080e4cc3c6a4637c7cb2da14178d18bfcaa64f6605459f1217c4c"
+}

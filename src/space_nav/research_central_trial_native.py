@@ -7,8 +7,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from copy import deepcopy
+from fractions import Fraction
 import hashlib
 import json
+import math
 import time
 from typing import Any
 
@@ -33,6 +35,21 @@ def _pin(value: Any) -> str:
 def _same(left: Any, right: Any, label: str) -> None:
     if _json(left) != _json(right):
         raise ValueError(f"E24 {label} differs")
+
+
+def _deadline(start: float, limit_s: float) -> float:
+    """Round a deadline inward under exact and binary64 elapsed-time caps."""
+    if not math.isfinite(start) or not math.isfinite(limit_s) or start < 0 or limit_s <= 0:
+        raise ValueError("finite nonnegative start and positive limit required")
+    deadline = start + limit_s
+    if not math.isfinite(deadline):
+        raise ValueError("finite deadline required")
+    while (deadline - start > limit_s
+           or Fraction(deadline) - Fraction(start) > Fraction(limit_s)):
+        deadline = math.nextafter(deadline, -math.inf)
+    if deadline <= start:
+        raise ValueError("no representable future deadline within limit")
+    return deadline
 
 
 def _check(deadline_s: float, label: str) -> float:
@@ -165,9 +182,9 @@ def collect(
         collection_limit = sensitivity.number(collection_limit_s, "collection_limit_s")
         if not 0 < prep_limit <= 60 or not 0 < collection_limit <= 120:
             raise ValueError("E24 preparation/collection caps are 60/120 seconds")
-        deadline = min(deadline, started + 180)
+        deadline = min(deadline, _deadline(started, 180.))
         state["deadline_s"] = deadline
-        preparation_deadline = min(deadline, started + prep_limit)
+        preparation_deadline = min(deadline, _deadline(started, prep_limit))
         state["preparation_deadline_s"] = preparation_deadline
         _check(preparation_deadline, "preparation")
         plan = _plan(bundle, proposal)
@@ -199,7 +216,7 @@ def collect(
         state.update(preparation_finished_monotonic_s=collection_started,
                      preparation_elapsed_s=collection_started - started,
                      collection_started_monotonic_s=collection_started,
-                     collection_deadline_s=min(deadline, collection_started + collection_limit),
+                     collection_deadline_s=min(deadline, _deadline(collection_started, collection_limit)),
                      status="partial-failed")
         collection_deadline = state["collection_deadline_s"]
         for point in plan:

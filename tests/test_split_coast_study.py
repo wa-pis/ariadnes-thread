@@ -9,7 +9,7 @@ import importlib.util
 import json
 import math
 from pathlib import Path
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
 from typing import Any
 
 import pytest
@@ -271,6 +271,10 @@ def test_parent_receipt_without_a_real_launch(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mode: str, expected: str,
 ) -> None:
     launch = study.load(ROOT, "0180-split-launch.py")
+    artificial_python = tmp_path / "artificial-python-boundary/space-nav/bin/python"
+    artificial_python.parent.mkdir(parents=True)
+    artificial_python.write_bytes(b"not executable; the child dispatch is mocked\n")
+    monkeypatch.setattr(launch, "sys", SimpleNamespace(executable=str(artificial_python)))
     manifest = tmp_path/"prep.json"
     helper = EVIDENCE/"0180-split-study.py"
     manifest.write_text(json.dumps({"preparation_complete": True, "design_input_sha256": {},
@@ -289,6 +293,7 @@ def test_parent_receipt_without_a_real_launch(
     now = [1.]
     monkeypatch.setattr(launch, "monotonic", lambda: now[0])
     def fake_child(command: list[str], deadline: float) -> dict[str, Any]:
+        assert command[0] == str(artificial_python)
         assert deadline == 65.
         started, name = command[-5:-3]
         output = Path(name)
@@ -307,6 +312,32 @@ def test_parent_receipt_without_a_real_launch(
     assert json.loads((tmp_path/"study.parent-receipt.json").read_bytes()) == result
     with pytest.raises(ValueError, match="once-only"):
         launch.launch("study", tmp_path, sha256(manifest.read_bytes()).hexdigest())
+
+
+def test_parent_rejects_an_actual_wrong_environment_name_before_dispatch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import sys
+
+    launch = study.load(ROOT, "0180-split-launch.py")
+    original_python = sys.executable
+    artificial_python = tmp_path / "artificial-python-boundary/wrong-environment/bin/python"
+    artificial_python.parent.mkdir(parents=True)
+    artificial_python.write_bytes(b"never executed\n")
+    monkeypatch.setattr(launch, "sys", SimpleNamespace(executable=str(artificial_python)))
+    calls = []
+
+    def forbidden(*args: Any) -> dict[str, Any]:
+        calls.append(args)
+        raise AssertionError("wrong interpreter dispatched a child")
+
+    monkeypatch.setattr(launch, "run_child", forbidden)
+    output = tmp_path / "evidence"
+    output.mkdir()
+    with pytest.raises(ValueError, match="^pinned space-nav Python required$"):
+        launch.launch("study", output, "a" * 64)
+    assert not calls and not list(output.iterdir())
+    assert sys.executable == original_python
 
 
 

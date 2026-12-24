@@ -1,0 +1,169 @@
+{
+  "schema": "ariadna-ci-observability-selftest-repair-v1",
+  "recorded_at_utc": "2026-12-23T18:40:22.716663+00:00",
+  "source_sha": "e6c2aafe8d4667eb1a39d40ce294a8561303aee3",
+  "changed_file": "tests/test_ci_observability.py",
+  "file_sha256": {
+    "e6_and88_exact_original": "1179adbf0b5d61edcf2c7623048a83f6cd4b8544b60295f0c7000137030ea975",
+    "first_local_literal150_only_derived_from_exact_blob": "6cd67db17b3e62c156a668a808e556a6297e4099931335ec89d1f651e3e974fa",
+    "final_actual": "4460c990797b8c9a2baaf455712f63ca47f356109aee036c13c3ea58cdc678ee"
+  },
+  "patch_file": "/private/tmp/ariadna-ci-recovery-20261223/observability-selftest-repair/final.patch",
+  "protected_runtime_source_files_changed": false,
+  "workflow_timeout_values_changed": false,
+  "test_caps_seconds_unchanged": {
+    "outer_command": 25,
+    "first_traceback_wait": 8,
+    "later_test_release_wait": 10
+  },
+  "remote_before": {
+    "source_sha": "88b2b546a49333a7a6d7e3cd4196dfced2c45f90",
+    "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51391406686",
+    "quality_job_id": 158786718612,
+    "full_make_record": "/private/tmp/ariadna-ci-recovery-20261223/completed-make-portable-results.json",
+    "make_result": {
+      "command": [
+        "make",
+        "ENV=space-nav-ci-quality",
+        "check"
+      ],
+      "elapsed_s": 4678.395799351,
+      "returncode": 2
+    },
+    "workflow_actual_minutes": [
+      150,
+      60
+    ],
+    "stale_test_literal_minutes": [
+      120,
+      60
+    ],
+    "first_failure_traceback_file": "/private/tmp/ariadna-ci-recovery-20261223/observability-selftest-repair/before-remote88-workflow-failure.txt",
+    "test_file_hash_matches_remote_snapshot": true,
+    "test_file_identical_in_e6": true
+  },
+  "local_before_race": {
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/test_ci_observability.py",
+      "--offline",
+      "-q",
+      "-o",
+      "cache_dir=/private/tmp/ariadna-ci-recovery-20261223/observability-budget-pytest-cache"
+    ],
+    "cwd": "/Users/agrudin/ariadna/ci-restore-validation-integration",
+    "timeout_s": 25,
+    "returncode": 1,
+    "elapsed_s": 10.864803374977782,
+    "pytest_summary": "1 failed, 25 passed in3.98s",
+    "first_failure_nodeid": "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[call]",
+    "observed_console_repr": "'CI start: test_example.py::test_first \\nF'",
+    "tool_transcript_excerpt_file": "/private/tmp/ariadna-ci-recovery-20261223/observability-selftest-repair/before-local-race.tool-transcript-excerpt.txt",
+    "raw_stdout_saved": false,
+    "cause": "Initial collection already named test_later; the wait could read after failure event flush but before console flush. That collection substring did not establish later-test start."
+  },
+  "final_change": [
+    "Expect the actual existing150-minute infrastructure budget, preserving60-minute live budget.",
+    "Wait for the real later-test CI start console line; assert that barrier was reached before existing process-running/first-traceback checks. The later test stays blocked until release."
+  ],
+  "local_after": {
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/test_ci_observability.py",
+      "--offline",
+      "-q",
+      "-o",
+      "cache_dir=/private/tmp/ariadna-ci-recovery-20261223/observability-selftest-repair/pytest-cache"
+    ],
+    "cwd": "/Users/agrudin/ariadna/ci-restore-validation-integration",
+    "timeout_s": 25,
+    "elapsed_s": 4.135002083028667,
+    "returncode": 0
+  },
+  "after_stdout_file": "/private/tmp/ariadna-ci-recovery-20261223/observability-selftest-repair/after.stdout",
+  "after_stderr_file": "/private/tmp/ariadna-ci-recovery-20261223/observability-selftest-repair/after.stderr",
+  "after_summary": "26 passed in3.82s",
+  "ruff": {
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+      "-m",
+      "ruff",
+      "check",
+      "tests/test_ci_observability.py",
+      "scripts/ci_runner.py"
+    ],
+    "returncode": 0,
+    "stdout_file": "/private/tmp/ariadna-ci-recovery-20261223/observability-selftest-repair/ruff.stdout"
+  },
+  "diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "tests/test_ci_observability.py"
+    ],
+    "returncode": 0,
+    "stdout_file": "/private/tmp/ariadna-ci-recovery-20261223/observability-selftest-repair/diff-check.stdout"
+  },
+  "independent_static_workflow_review": {
+    "independent_matrix_fail_fast_false": true,
+    "event_isolated_concurrency": true,
+    "pull_request_only_cancellation": true,
+    "mandatory_ruff_and_regression_gate": true,
+    "explicit_success_checks": true,
+    "no_continue_on_error_or_true_bypass": true,
+    "always_gate_and_artifacts": true,
+    "full_history_fetch": true,
+    "portable_step_job_minutes": [
+      150,
+      180
+    ],
+    "live_step_job_minutes": [
+      60,
+      90
+    ],
+    "make_step_quality_job_minutes": [
+      180,
+      210
+    ]
+  },
+  "workflow_reruns_or_cancellations_performed_by_this_repair": false,
+  "limits": [
+    "The first local raw stdout was not separately saved; its exact observed first-failure excerpt is transcribed from the tool output and labeled as such.",
+    "The final full26 command has directly saved stdout/stderr/result with a25-second hardcap.",
+    "The partial local integration prefix is not native-qualified; no native smoke or scientific suite was invoked for this repair.",
+    "This focused proof does not establish full Linux portable/live/Make acceptance."
+  ],
+  "final_expanded_diagnostics_validation": {
+    "result": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/test_ci_observability.py",
+        "--offline",
+        "-q",
+        "-o",
+        "cache_dir=/private/tmp/ariadna-ci-recovery-20261223/observability-selftest-repair/pytest-cache"
+      ],
+      "returncode": 0,
+      "elapsed_s": 4.079670625040308,
+      "timeout_s": 25
+    },
+    "stdout_file": "/private/tmp/ariadna-ci-recovery-20261223/observability-selftest-repair/expanded.stdout",
+    "stderr_file": "/private/tmp/ariadna-ci-recovery-20261223/observability-selftest-repair/expanded.stderr",
+    "groups": 23,
+    "expected_selected_cases": 57,
+    "runner_sha256": "d6f11743662abbe8c530d7e86e52cb0464a8b83fbda57116c560deec8e8e2881",
+    "ruff_returncode": 0,
+    "diff_check_returncode": 0
+  }
+}

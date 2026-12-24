@@ -1,0 +1,272 @@
+{
+  "schema": "ariadna-production-followup-full-acceptance-v1",
+  "measured_revision": "e1f75e2824568e8a89682631591316e847403e72",
+  "branch": "fix/ci-production-followups-65f4",
+  "run_id": 51636754113,
+  "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51636754113",
+  "full_acceptance_complete": true,
+  "all4_jobs_explicit_success": true,
+  "portable": {
+    "selected": 11857,
+    "passed": 11804,
+    "skipped": 53,
+    "failed": 0,
+    "errors": 0,
+    "elapsed_s": 5414.867799021,
+    "phase_events": 35519,
+    "all_150_original_positions_passed": true,
+    "both_corrected_clock_cases_passed": true
+  },
+  "live": {
+    "selected": 531,
+    "passed": 484,
+    "skipped": 47,
+    "failed": 0,
+    "errors": 0,
+    "elapsed_s": 656.707162018,
+    "phase_events": 1549
+  },
+  "exact_make": {
+    "command": [
+      "make",
+      "ENV=space-nav-ci-quality",
+      "check"
+    ],
+    "elapsed_s": 5665.815051336,
+    "returncode": 0
+  },
+  "exact_make_summaries": [
+    {
+      "passed": 11804,
+      "skipped": 53,
+      "deselected": 531,
+      "elapsed_s": 5008.61,
+      "summary": "11804 passed, 53 skipped, 531 deselected in 5008.61s (1:23:28)"
+    },
+    {
+      "passed": 484,
+      "skipped": 47,
+      "deselected": 11857,
+      "warnings": 3,
+      "elapsed_s": 650.83,
+      "summary": "484 passed, 47 skipped, 11857 deselected, 3 warnings in 650.83s (0:10:50)"
+    }
+  ],
+  "all3_actual_inventories": {
+    "portable": 11857,
+    "live": 531,
+    "archive": 52,
+    "byte_identical_across_regression_runners": true,
+    "unchanged_nodeids_after_test_correction": true
+  },
+  "frozen_files": 3919,
+  "protected_runtime_sources": 156,
+  "runtime_sources_changed_from_65f4": 4,
+  "runtime_sources_unchanged_from_6a0762f": true,
+  "remaining152_sources_unchanged": true,
+  "direct_dependency_pins_unchanged": 12,
+  "archive_positive_bodies_and_production_admission_predicates_unchanged": true,
+  "focused_corrected_checks": {
+    "passed": 598,
+    "archive_skipped": 5,
+    "live_deselected": 2
+  },
+  "historical_replay": {
+    "passed": 4,
+    "skipped": 0,
+    "original_revisions_only": true,
+    "receipt": "historical-replay.json",
+    "original_prefix_preservation_scope": "35 named files only"
+  },
+  "previous_failed_attempt": {
+    "revision": "6a0762fd8fe5e167848f8f126ef5d138135036d0",
+    "run_id": 51619786463,
+    "portable_passed": 11803,
+    "portable_failed": 1,
+    "portable_skipped": 53,
+    "make_returncode": 2,
+    "make_live_executed": false,
+    "gate": "failure",
+    "cause": "stale clock test expected the repaired overflow and audit refusal",
+    "all_attempt_evidence_preserved": true
+  },
+  "current_native_component_checks": {
+    "passed": 4,
+    "skipped": 0,
+    "failures": 0,
+    "timeouts": 0,
+    "measured_revision": "e1f75e2824568e8a89682631591316e847403e72",
+    "all_node_wall_elapsed_s": 72.47192291601095,
+    "checkout_frozen_files": 3919,
+    "genuine_native_pins": 27,
+    "genuine_conda_metadata_records": 6,
+    "original_prefix_verified_files_unchanged": 35,
+    "historical_copy_verified_files_unchanged": 35,
+    "scope": "Only unchanged ordinary manufactured native regression nodes and current-source saved-admission negative. No retained-case39 propagation, optimizer, native campaign, or physical validation.",
+    "receipt": "adoption-native-e1f75e2.json",
+    "checks": [
+      {
+        "nodeid": "tests/test_native_epoch_workflow.py::test_saved_admission_keeps_case39_and_historical_center_separate",
+        "elapsed_s": 3.815441666985862,
+        "scope": "Expected existing unrelated physical/source modification refusal; no native execution",
+        "junit": "current-native-current-saved-source-negative.junit.xml"
+      },
+      {
+        "nodeid": "tests/test_native_epoch_workflow.py::test_manufactured_native_two_arc_entry_and_independent_audit",
+        "elapsed_s": 27.549150041071698,
+        "scope": "2 unarmed + 2 genuinely armed manufactured arcs",
+        "junit": "current-native-e42-manufactured.junit.xml"
+      },
+      {
+        "nodeid": "tests/test_native_terminal_live.py::test_frozen_time_and_known_rollback_controls_qualify_bridge",
+        "elapsed_s": 1.7576312919845805,
+        "scope": "18 Time-only controls + 9 genuine zero-ODE controls",
+        "junit": "current-native-e43-manufactured.junit.xml"
+      },
+      {
+        "nodeid": "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_clock_and_actual_controller_qualification",
+        "elapsed_s": 31.940920708002523,
+        "scope": "24 Time controls + 24 zero-ODE controls; 50 manufactured thrust-only/empty-coast controller arcs",
+        "junit": "current-native-e44-manufactured.junit.xml"
+      }
+    ],
+    "historical_qualification_inheritance": false,
+    "independent_evidence_audit": {
+      "file": "adoption-native-evidence-e1f75e2.json",
+      "sha256": "50b0a4d21d893fa80f5f198f0ac4d846d09958feaa08a63a6b1a570c244e3f95",
+      "bytes": 5578
+    },
+    "source_binding_detail": {
+      "E42": "Exact checkout/import path and frozen external source inventory; manufactured record identity itself contains test/profile only.",
+      "E43": "Exact checkout/import path and frozen external source inventory; bridge record itself binds installed27pins and frozen inputs.",
+      "E44": "Full156current source inventory also embedded in both native-controls and all50controller observation identities."
+    },
+    "manufactured_native_evidence": {
+      "E42": {
+        "armed_arc_files": 2,
+        "armed_arcs": 2,
+        "armed_result": {
+          "arc_records": 2,
+          "attempted_arcs": 2,
+          "first_error": null,
+          "physical_validation": false,
+          "prefix_match": true,
+          "target_closure": false
+        },
+        "epoch_witness_files": 6,
+        "independent_original_auditor_assertions_passed": true,
+        "unarmed_arcs": 2,
+        "unarmed_evidence": "Unchanged test asserts complete2arc reference before armed collect; no standalone unarmed files retained."
+      },
+      "E43": {
+        "artifact_valid": true,
+        "audit_qualified": true,
+        "canonical_record_sha256": "0b2e785f967ce02d78721e6a2447ee790848f95549b508d576b0364bde3a3d02",
+        "controls_by_kind": {
+          "time": 18,
+          "zero-ode": 9
+        },
+        "direct_internal_observation": false,
+        "installed_pins": 27
+      },
+      "E44": {
+        "clock_audit_qualified": true,
+        "clock_controls_source_map_exact_current156": true,
+        "controller_attempted_returned_arcs": 50,
+        "controller_epoch_witness_files": 150,
+        "controller_observation_source_maps_exact_current156": true,
+        "controller_process": {
+          "attempted_native_arcs": 50,
+          "cpu_s": 27.172539999999998,
+          "dependency_capture_errors": [],
+          "elapsed_s": 27.243695541052148,
+          "first_error": null,
+          "maximum_process_rss_to_date_bytes": 905773056,
+          "returned_native_arcs": 50
+        },
+        "controller_profiles": {
+          "precision-fixed-origin-rkdp87-t2-v1": 25,
+          "precision-fixed-origin-rkdp87-t3-v1": 25
+        },
+        "controller_terminal_capsules": 50,
+        "native_dependency_records": 50,
+        "origin_identity_challenges": 4,
+        "original_controller_independent_endpoint_ballistic_profile_auditor_assertions_passed": true,
+        "outside_time_negatives": 2,
+        "time_controls": 24,
+        "zero_ode_controls": 24
+      }
+    },
+    "raw_evidence_manifest": {
+      "bytes": 104269711,
+      "exclusions": "Editable-install uv cache excluded; no raw test evidence excluded.",
+      "path": "/private/tmp/ariadna-production-followups-20261223/current-e1-native/raw-evidence-sha256.json",
+      "regular_files": 848,
+      "sha256": "524315bc8bc4e967554a3e06a5e9b3f930b839e9ddfda7f0f466ef6daf123ce1"
+    },
+    "per_node_pytest_subprocess_elapsed_s_sum": 65.06314370804466,
+    "campaign_wall_includes_verification_overhead": true
+  },
+  "scientific_execution_authority": false,
+  "limits": "No old qualification inheritance, retained-case39/E44/E45 campaign, physical validation or target closure; compatibility projection is not executed integrated qualification.",
+  "receipts": {
+    "adoption-portable-e1f75e2.json": {
+      "sha256": "a6cf9bdb1983613ac1d141208ce23593ed423b7f02d8b67197d6f4e6002f3ee2",
+      "bytes": 120845
+    },
+    "adoption-live-e1f75e2.json": {
+      "sha256": "944f000d538741eb4f0a95f7d26e58c8f8bceae44b73b64ca9ae9299e2207ae1",
+      "bytes": 130122
+    },
+    "adoption-quality-e1f75e2.json": {
+      "sha256": "d02bf93f1a2611278b4359ea94ad8694d19f13c3473d1cc7b731202178b62cdc",
+      "bytes": 89826
+    },
+    "adoption-quality-6a0762f.json": {
+      "sha256": "9bddfbbd873549d67ecc7020fd352a3ee7cf363bc508e56b5de9be01db5b73c0",
+      "bytes": 88568
+    },
+    "adoption-live-6a0762f.json": {
+      "sha256": "957c1f583863129b65165a8a08aed3e250ccc7bc6afdf015212047805e16fe60",
+      "bytes": 129315
+    },
+    "adoption-crosslane-e1f75e2.json": {
+      "sha256": "ec60092427a73691d47222059e4ea0372fe43c49274cfb27207d1696cc50194e",
+      "bytes": 3909
+    },
+    "adoption-gate-e1f75e2.json": {
+      "sha256": "c1956707a419c11be74faba78c97bb23c860e5a016c9fb879495903caaf13833",
+      "bytes": 17770
+    },
+    "adoption-gate-6a0762f.json": {
+      "sha256": "40b3fd1b1807d919e3deebf299ae5f85affaec98412db058011ac825d6e8b5aa",
+      "bytes": 17770
+    },
+    "adoption-static-e1f75e2.json": {
+      "sha256": "4914ed217445fdbe900f5623cd9e0aeec6f437036fb6251999cadfcf352cbf8e",
+      "bytes": 318
+    },
+    "adoption-compatibility-e1f75e2.json": {
+      "sha256": "e4f2d81c7fab35ed78c4b0b461b90c99b9ea8fa95a9166c9f65cc5cd013418b7",
+      "bytes": 875
+    },
+    "adoption-native-e1f75e2.json": {
+      "sha256": "c3cd795891348ff869e638034bdd84e97158fbf537d607b8ef1df0099ed5c7a5",
+      "bytes": 91752
+    },
+    "adoption-upstream-fb62731.json": {
+      "sha256": "f57fc6d34c9ed30d561de879cee816c5adadc6c19d3ca21ea68cab35bc2a1691",
+      "bytes": 1324
+    },
+    "adoption-native-evidence-e1f75e2.json": {
+      "sha256": "50b0a4d21d893fa80f5f198f0ac4d846d09958feaa08a63a6b1a570c244e3f95",
+      "bytes": 5578
+    }
+  },
+  "final_documentation_scope": "Only documentation, evidence JSON/JUnit and CURRENT_STATE change after the measured revision; runtime sources, tests, tools, workflows and environment pins are unchanged. Runtime tests are not rerun for this evidence-only stage.",
+  "latest_upstream_readonly_check": {
+    "receipt": "adoption-upstream-fb62731.json",
+    "latest_upstream_revision": "fb627311d750ae4e7182b147f1996473387fe6a5",
+    "integrated_qualification": false
+  }
+}

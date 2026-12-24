@@ -1,0 +1,503 @@
+{
+  "reported_at_utc": "2026-12-23T22:54:10.070327+00:00",
+  "source_sha": "65f476e858035df1aef0f2e1c2d58736a951082d",
+  "run_id": 51435138436,
+  "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436",
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
+  "all_four_mandatory_jobs_explicit_success": true,
+  "jobs": [
+    {
+      "job_id": 158937874092,
+      "name": "Python quality",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-23T20:50:41Z",
+      "completedAt": "2026-12-23T22:52:25Z"
+    },
+    {
+      "job_id": 158937874659,
+      "name": "live regression",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-23T20:50:41Z",
+      "completedAt": "2026-12-23T21:04:56Z"
+    },
+    {
+      "job_id": 158937874777,
+      "name": "portable regression",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-23T20:50:41Z",
+      "completedAt": "2026-12-23T22:39:43Z"
+    },
+    {
+      "job_id": 159014407285,
+      "name": "Python quality and scientific tests",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-23T22:52:28Z",
+      "completedAt": "2026-12-23T22:52:31Z"
+    }
+  ],
+  "raw_run_metadata": "/private/tmp/ariadna-ci-recovery-20261223/root-final-65f4-gate-9gkl962q/run.json",
+  "scope": "Direct GitHub status verification only. Artifact verification is recorded separately in the portable, live and exact Make receipts.",
+  "status_receipt_sha256": "d62d28d8ead7635c8d81567014596795345861a56c08a8df9a76b4bdf5de8ce0",
+  "github_run_metadata_sha256": "4d374697c4b87fe01d75568bddf54fbfb6b856b20a9910d8049f6d215850d8f0",
+  "github_run_metadata": {
+    "conclusion": "success",
+    "createdAt": "2026-12-23T20:50:36Z",
+    "databaseId": 51435138436,
+    "event": "workflow_dispatch",
+    "headSha": "65f476e858035df1aef0f2e1c2d58736a951082d",
+    "jobs": [
+      {
+        "completedAt": "2026-12-23T22:52:25Z",
+        "conclusion": "success",
+        "databaseId": 158937874092,
+        "name": "Python quality",
+        "startedAt": "2026-12-23T20:50:41Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-23T20:50:44Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-23T20:50:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:51:20Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 2,
+            "startedAt": "2026-12-23T20:50:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:52:48Z",
+            "conclusion": "success",
+            "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+            "number": 3,
+            "startedAt": "2026-12-23T20:51:20Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:52:49Z",
+            "conclusion": "success",
+            "name": "Lint",
+            "number": 4,
+            "startedAt": "2026-12-23T20:52:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:52:50Z",
+            "conclusion": "success",
+            "name": "Install package for requested developer acceptance",
+            "number": 5,
+            "startedAt": "2026-12-23T20:52:49Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:52:15Z",
+            "conclusion": "success",
+            "name": "Run exact developer acceptance on unchanged checkout",
+            "number": 6,
+            "startedAt": "2026-12-23T20:52:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:52:18Z",
+            "conclusion": "success",
+            "name": "Sanitize requested developer acceptance evidence",
+            "number": 7,
+            "startedAt": "2026-12-23T22:52:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:52:19Z",
+            "conclusion": "success",
+            "name": "Upload requested developer acceptance evidence",
+            "number": 8,
+            "startedAt": "2026-12-23T22:52:18Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:52:22Z",
+            "conclusion": "success",
+            "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+            "number": 15,
+            "startedAt": "2026-12-23T22:52:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:52:22Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 16,
+            "startedAt": "2026-12-23T22:52:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:52:22Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 17,
+            "startedAt": "2026-12-23T22:52:22Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436/job/158937874092"
+      },
+      {
+        "completedAt": "2026-12-23T21:04:56Z",
+        "conclusion": "success",
+        "databaseId": 158937874659,
+        "name": "live regression",
+        "startedAt": "2026-12-23T20:50:41Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-23T20:50:42Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-23T20:50:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:50:43Z",
+            "conclusion": "success",
+            "name": "Initialize external diagnostics directory",
+            "number": 2,
+            "startedAt": "2026-12-23T20:50:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:51:30Z",
+            "conclusion": "success",
+            "name": "Check out reporting tools",
+            "number": 3,
+            "startedAt": "2026-12-23T20:50:43Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:51:52Z",
+            "conclusion": "success",
+            "name": "Check out measured source and full history",
+            "number": 4,
+            "startedAt": "2026-12-23T20:51:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:53:06Z",
+            "conclusion": "success",
+            "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+            "number": 5,
+            "startedAt": "2026-12-23T20:51:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:53:07Z",
+            "conclusion": "success",
+            "name": "Install isolated editable package",
+            "number": 6,
+            "startedAt": "2026-12-23T20:53:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:53:09Z",
+            "conclusion": "success",
+            "name": "Record environment, isolated import and historical Git objects",
+            "number": 7,
+            "startedAt": "2026-12-23T20:53:07Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:53:10Z",
+            "conclusion": "success",
+            "name": "Verify installed CLI and real native runtime in separate processes",
+            "number": 8,
+            "startedAt": "2026-12-23T20:53:09Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:53:10Z",
+            "conclusion": "skipped",
+            "name": "Preserve diagnostic-only historical baseline",
+            "number": 9,
+            "startedAt": "2026-12-23T20:53:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:53:34Z",
+            "conclusion": "success",
+            "name": "Collect all three test inventories",
+            "number": 10,
+            "startedAt": "2026-12-23T20:53:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T21:04:42Z",
+            "conclusion": "success",
+            "name": "Run complete required lane",
+            "number": 11,
+            "startedAt": "2026-12-23T20:53:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T21:04:43Z",
+            "conclusion": "success",
+            "name": "Verify mandatory completion and reports",
+            "number": 12,
+            "startedAt": "2026-12-23T21:04:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T21:04:50Z",
+            "conclusion": "success",
+            "name": "Sanitize all published lane evidence",
+            "number": 13,
+            "startedAt": "2026-12-23T21:04:43Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T21:04:51Z",
+            "conclusion": "success",
+            "name": "Upload available lane evidence",
+            "number": 14,
+            "startedAt": "2026-12-23T21:04:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T21:04:54Z",
+            "conclusion": "success",
+            "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+            "number": 26,
+            "startedAt": "2026-12-23T21:04:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T21:04:54Z",
+            "conclusion": "success",
+            "name": "Post Check out measured source and full history",
+            "number": 27,
+            "startedAt": "2026-12-23T21:04:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T21:04:54Z",
+            "conclusion": "success",
+            "name": "Post Check out reporting tools",
+            "number": 28,
+            "startedAt": "2026-12-23T21:04:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T21:04:54Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 29,
+            "startedAt": "2026-12-23T21:04:54Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436/job/158937874659"
+      },
+      {
+        "completedAt": "2026-12-23T22:39:43Z",
+        "conclusion": "success",
+        "databaseId": 158937874777,
+        "name": "portable regression",
+        "startedAt": "2026-12-23T20:50:41Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-23T20:50:43Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-23T20:50:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:50:44Z",
+            "conclusion": "success",
+            "name": "Initialize external diagnostics directory",
+            "number": 2,
+            "startedAt": "2026-12-23T20:50:43Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:51:35Z",
+            "conclusion": "success",
+            "name": "Check out reporting tools",
+            "number": 3,
+            "startedAt": "2026-12-23T20:50:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:52:03Z",
+            "conclusion": "success",
+            "name": "Check out measured source and full history",
+            "number": 4,
+            "startedAt": "2026-12-23T20:51:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:53:37Z",
+            "conclusion": "success",
+            "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+            "number": 5,
+            "startedAt": "2026-12-23T20:52:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:53:38Z",
+            "conclusion": "success",
+            "name": "Install isolated editable package",
+            "number": 6,
+            "startedAt": "2026-12-23T20:53:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:53:40Z",
+            "conclusion": "success",
+            "name": "Record environment, isolated import and historical Git objects",
+            "number": 7,
+            "startedAt": "2026-12-23T20:53:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:53:41Z",
+            "conclusion": "success",
+            "name": "Verify installed CLI and real native runtime in separate processes",
+            "number": 8,
+            "startedAt": "2026-12-23T20:53:40Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:53:41Z",
+            "conclusion": "skipped",
+            "name": "Preserve diagnostic-only historical baseline",
+            "number": 9,
+            "startedAt": "2026-12-23T20:53:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T20:54:09Z",
+            "conclusion": "success",
+            "name": "Collect all three test inventories",
+            "number": 10,
+            "startedAt": "2026-12-23T20:53:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:38:26Z",
+            "conclusion": "success",
+            "name": "Run complete required lane",
+            "number": 11,
+            "startedAt": "2026-12-23T20:54:09Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:38:26Z",
+            "conclusion": "success",
+            "name": "Verify mandatory completion and reports",
+            "number": 12,
+            "startedAt": "2026-12-23T22:38:26Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:39:37Z",
+            "conclusion": "success",
+            "name": "Sanitize all published lane evidence",
+            "number": 13,
+            "startedAt": "2026-12-23T22:38:26Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:39:38Z",
+            "conclusion": "success",
+            "name": "Upload available lane evidence",
+            "number": 14,
+            "startedAt": "2026-12-23T22:39:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:39:41Z",
+            "conclusion": "success",
+            "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+            "number": 26,
+            "startedAt": "2026-12-23T22:39:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:39:41Z",
+            "conclusion": "success",
+            "name": "Post Check out measured source and full history",
+            "number": 27,
+            "startedAt": "2026-12-23T22:39:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:39:42Z",
+            "conclusion": "success",
+            "name": "Post Check out reporting tools",
+            "number": 28,
+            "startedAt": "2026-12-23T22:39:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:39:42Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 29,
+            "startedAt": "2026-12-23T22:39:42Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436/job/158937874777"
+      },
+      {
+        "completedAt": "2026-12-23T22:52:31Z",
+        "conclusion": "success",
+        "databaseId": 159014407285,
+        "name": "Python quality and scientific tests",
+        "startedAt": "2026-12-23T22:52:28Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-23T22:52:29Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-23T22:52:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:52:29Z",
+            "conclusion": "success",
+            "name": "Require explicit success of every mandatory job",
+            "number": 2,
+            "startedAt": "2026-12-23T22:52:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-23T22:52:29Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 3,
+            "startedAt": "2026-12-23T22:52:29Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436/job/159014407285"
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-12-23T22:52:31Z",
+    "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436"
+  }
+}

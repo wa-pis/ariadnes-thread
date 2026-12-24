@@ -1,0 +1,91 @@
+{
+  "schema": "ariadna-production-followup-local-checks-v1",
+  "base_revision": "a9745aca8930137c2560d862bf6be44592397681",
+  "branch": "fix/ci-production-followups-65f4",
+  "protected_sources_total": 156,
+  "changed_sources": {
+    "src/space_nav/research_orbit_campaign.py": {
+      "before_sha256": "6b2c4a7a4269d686704dfc75cd3706353125ba9267706e7c686cd1ef2fd85078",
+      "after_sha256": "ef00be0ffff2d290d9eba9eb490cca5009d67e62f964d4b9ba6e2696b02b9dc4"
+    },
+    "src/space_nav/research_central_trial_native.py": {
+      "before_sha256": "f5ab39fcef8ea612cb30191309469089a603c133b70cebb22ce40ccd2dc93cb5",
+      "after_sha256": "17040c4f31a168c8187ed3232d396c9b35cc7ce2866c46a423f682165c7d7b43"
+    },
+    "src/space_nav/research_central_response_cli.py": {
+      "before_sha256": "54ea0035e89db478278df5213caef32916cf0026328497548209871efcb57c5b",
+      "after_sha256": "1ae06c72da727f86dc24ec68aea653901e350b24211751dd9a23d5df7d1d7e53"
+    },
+    "src/space_nav/research_central_trial_cli.py": {
+      "before_sha256": "8ad4dc99bb1bdd2caccc9421fe45add6cdf4d6c9b1a94dbdfd0d03460f12ca5e",
+      "after_sha256": "105697d8aeba9ba969c8b97219101ef9b7379f67f0b58cfa553b2fe5f31fce3d"
+    }
+  },
+  "other_protected_paths_unchanged": [
+    "environment.yml",
+    "pyproject.toml",
+    "Makefile",
+    "moon_to_mars.py",
+    "moon_to_mars.csv",
+    "moon_to_mars.svg",
+    "docs/adr",
+    "openspec",
+    "tests/conftest.py",
+    "tests/test_test_policy.py",
+    "AGENTS.md"
+  ],
+  "local_environment": "task-owned COW copy of isolated CI Conda prefix; uv editable install of new clone; no Conda resource post-link",
+  "scientific_or_retained_runs": false,
+  "focused_checks": [
+    {
+      "junit": "/private/tmp/ariadna-production-followups-20261223/checkpoint-first.xml",
+      "sha256": "d275e92224f0c7ca22efd7ca66b99f0844c2e91dd5bdb803e52b5a4f3f460030",
+      "tests": 154,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 153,
+      "elapsed_s": 14.498
+    },
+    {
+      "junit": "/private/tmp/ariadna-production-followups-20261223/locks-and-custody-final.xml",
+      "sha256": "c77abcaabddb267331fa5084265e34c2b92213c942fc6354822977f45a6df07b",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4,
+      "passed": 12,
+      "elapsed_s": 7.324
+    },
+    {
+      "junit": "/private/tmp/ariadna-production-followups-20261223/applied-deadlines-2.junit.xml",
+      "sha256": "a7f308b603e1b617cdad523d637c344c58b3150a811b87269e56cffdaa0a822c",
+      "tests": 163,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 163,
+      "elapsed_s": 3.344
+    },
+    {
+      "junit": "/private/tmp/ariadna-production-followups-20261223/existing-deadline-families.junit.xml",
+      "sha256": "1720cc87e781d67472a87a41921d39fc2ebc967c82bbe426ad1e085e02f169a5",
+      "tests": 239,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 239,
+      "elapsed_s": 23.074
+    }
+  ],
+  "focused_passed_total": 567,
+  "ruff": "passed",
+  "strict_openspec": "passed",
+  "independent_review": "no material blocker; six historical archive-positive bodies and admission predicates unchanged",
+  "full_source_bound_qualification": "pending",
+  "historical_native_replay": "not performed; requires compatible independent macOS arm64 runtime and original source checkout",
+  "preserved_initial_test_harness_failures": [
+    "applied-deadlines.log",
+    "locks-and-custody.xml"
+  ]
+}

@@ -44,7 +44,7 @@ def _frozen(request: dict[str, Any]) -> dict[str, Any]:
 def _exclusive(request: dict[str, Any], root: Path) -> Iterator[None]:
     """Refuse a second retained campaign sharing this physical checkout."""
     key = str(Path(__file__).resolve().parent) if request['data_profile'] == 'retained' else str(root)
-    path = Path('/private/tmp')/('ariadna-orbit-'+sha256(key.encode()).hexdigest()+'.lock')
+    path = Path('/tmp')/('ariadna-orbit-'+sha256(key.encode()).hexdigest()+'.lock')
     descriptor = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
     with os.fdopen(descriptor, 'a+b') as stream:
         fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)

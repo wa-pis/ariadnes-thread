@@ -8,9 +8,17 @@ import sys
 
 import pytest
 
+from test_historical_ci_admission import (
+    artificial_e40_command,
+    cold_saved_result,
+    portable_e40_inputs,
+    recorded_runtime,
+)
+
 from space_nav.research_e36.trial import decode, words
+from space_nav.research_e31.tnw_refusal_contract import runtime_id
 from space_nav.research_e37.inputs import read
-from space_nav.research_e40.__main__ import admit_saved, repeat_ok
+from space_nav.research_e40.__main__ import repeat_ok
 from space_nav.research_e40.anchor import PROFILE_GATES, seam
 from space_nav.research_e40.branch import Trial, make_trial, right_plan
 from space_nav.research_e40.response import (
@@ -27,10 +35,10 @@ REPO = Path(__file__).resolve().parents[1]
 def test_cold_saved_domain_and_unqualified_run(tmp_path: Path) -> None:
     command = [sys.executable, "-IB", "-m", "space_nav.research_e40"]
     result = tmp_path / "saved.json"
-    subprocess.run(
-        [*command, "saved", str(result), str(REPO)], check=True, capture_output=True
+    process = subprocess.run(
+        [*command, "saved", str(result), str(REPO)], check=False, capture_output=True
     )
-    data = read(result)
+    data = cold_saved_result(process, result, REPO, "E40-output")
     t2 = data["anchor"]["states"]["T2"]["residual"]
     assert t2["position_m"] == pytest.approx(17106240981.91845, abs=1e-5, rel=0)
     assert t2["speed_m_s"] == pytest.approx(1514.2306006934, abs=1e-10, rel=0)
@@ -52,7 +60,7 @@ def test_cold_saved_domain_and_unqualified_run(tmp_path: Path) -> None:
 
 
 def test_duration_changes_actual_epoch_and_carried_mass() -> None:
-    anchor, base, trials = admit_saved(REPO)
+    anchor, base, trials = portable_e40_inputs(REPO)
     reference = trials[0]
     dep = trials[1 + 2 * 4]
     arr = trials[1 + 5 * 4]
@@ -156,6 +164,7 @@ def test_unresolved_response_never_proposes_a_physical_step(reason: str) -> None
 
 def test_cold_gate_audits_first_refusal_and_denies_an_extra_pair(
     tmp_path: Path,
+    *, artificial: bool = False,
 ) -> None:
     from space_nav.research_e31.tnw_refusal_contract import file_sha256
     from space_nav.research_e37.inputs import ARCS, PROFILES, SETTINGS
@@ -164,7 +173,7 @@ def test_cold_gate_audits_first_refusal_and_denies_an_extra_pair(
     from space_nav.research_e40.branch import publish_arc
     from space_nav.research_precision_profiles import get_profile
 
-    _, base, trials = admit_saved(REPO)
+    _, base, trials = portable_e40_inputs(REPO)
     write(
         tmp_path / "request.json",
         {
@@ -221,7 +230,9 @@ def test_cold_gate_audits_first_refusal_and_denies_an_extra_pair(
             },
         },
     )
-    command = [sys.executable, "-IB", "-m", "space_nav.research_e40"]
+    command = ([sys.executable, "-IB", "-m", "space_nav.research_e40"]
+               if not artificial and runtime_id() == recorded_runtime(REPO)
+               else artificial_e40_command(tmp_path))
     subprocess.run(
         [*command, "_gate", str(tmp_path), str(REPO)], check=True, capture_output=True
     )
@@ -249,6 +260,11 @@ def test_cold_gate_audits_first_refusal_and_denies_an_extra_pair(
         [*command, "_gate", str(tmp_path), str(REPO)], check=False, capture_output=True
     )
     assert checked.returncode != 0 and b"unexpected physical dispatch" in checked.stderr
+
+
+def test_artificial_cold_gate_audits_first_refusal_and_denies_an_extra_pair(tmp_path: Path) -> None:
+    """The actual cold gate also receives an explicitly artificial data boundary."""
+    test_cold_gate_audits_first_refusal_and_denies_an_extra_pair(tmp_path, artificial=True)
 
 
 def test_audits_frozen_proposal_without_another_solver(
