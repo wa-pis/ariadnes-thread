@@ -20,3 +20,8 @@ docs/adr/experiments/0386-algebra-first-failure.txt whitespace=-blank-at-eol
 
 # Preserve the byte-exact joined focused qualification logs.
 docs/adr/experiments/0396-focused.txt whitespace=-blank-at-eof
+
+# Preserve original E45 HTTP response bytes and raw CI warning padding.
+docs/adr/experiments/0455/execution/freshness-20261225T123240.863651Z/github-commit.http binary
+docs/adr/experiments/0455/execution/freshness-20261225T123240.863651Z/github-compare.http binary
+docs/adr/experiments/0455/ci-attempt1/failed-log.stdout whitespace=-blank-at-eol
