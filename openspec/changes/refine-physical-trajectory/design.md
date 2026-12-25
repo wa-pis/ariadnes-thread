@@ -1,6 +1,6 @@
 ## Current integration — E45.2 and CI repairs
 
-Local ADR0453 qualification now passes the complete portable/live lanes and guarded fresh receipt; the original evidence is immutable. Merge publication, actual remote and combined CI remain pending. E45.3 is excluded.
+ADR0453 local qualification passed and ordinary merge `380fbc5` is published with both histories. The first hosted CI failed; [ADR0454](../../../docs/adr/0454-recover-merged-e45-ci.md) preserves partial evidence and specifies a test/workflow-only recovery: exact foreign-prefix refusal with mandatory Mac positive, portable 300/330-minute scheduling, unchanged full completion gates. Final complete hosted portable/live qualification is pending; original source/collector/native evidence stays immutable and E45.3 is excluded.
 
 [ADR0453](../../../docs/adr/0453-integrate-ci-with-ignition-qualification.md)
 records the explicit user authorization to preserve both histories, bind only
@@ -80,12 +80,14 @@ closure; the old accepted case30 seam stays 14,393,288,539.423601 m /
 
 ### Design and qualification boundary
 
-E45.1 performs only authenticated saved-byte/source inspection, static plan
+E45.1 performed only authenticated saved-byte/source inspection, static plan
 arithmetic and constructor serialization: zero native imports/calls, SPICE,
-integration, optimizer or runtime tests. Source/API and independent arithmetic
-reviews pass; implementation and the reserved scientific run are
-unstarted. The last verified stage is `684f8f5`. Before retained dispatch,
-qualify exact static retained-domain admission, full-volume artificial error/
+integration, optimizer or runtime tests. Source/API and arithmetic reviews
+passed. E45.2 now retains original and integrated local qualifications under
+ADR0452/ADR0453; ordinary merge `380fbc5` is published. Final hosted recovery
+is pending under ADR0454; the reserved scientific run is unstarted.
+Before retained dispatch, qualify exact static retained-domain admission,
+full-volume artificial error/
 custody/cancellation cases, controlled actual endpoint/origin/accounting
 paths and independent saved arithmetic through the real cold entry/auditor.
 Then freeze the full checkout/status/HEAD through complete portable/live

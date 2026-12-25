@@ -19,6 +19,18 @@ its measured source tree.
 - **THEN** all original CI and E45 success/refusal assertions SHALL be preserved, historical full E44 controller execution SHALL remain archive-only, focused compatibility and full CI infrastructure tests SHALL pass, and both frozen complete portable/live lanes SHALL pass with new manufactured E45 evidence and honest resources
 - **AND** fresh controlled/collector/source authority and a guarded independent receipt replay SHALL pass; normal publication SHALL preserve both parents and verify actual remote and merged CI. Changed remote source SHALL invalidate carry-over qualification. E45.3 SHALL remain unstarted.
 
+#### Scenario: Preserve exact admission across qualification platforms
+
+- **WHEN** the merged cold static-admission test runs on a prefix different from the retained installed runtime
+- **THEN** the actual isolated original admission SHALL still execute with scientific imports blocked, independently authenticated saved operands and an exact independently predicted first installed-file refusal; no skip, repinning, fake prefix or production guard bypass SHALL replace the test
+- **AND** the pinned current Darwin arm64 prefix SHALL retain mandatory genuine positive admission and every original positive assertion; foreign-prefix refusal SHALL NOT count as native mission qualification
+
+#### Scenario: Recover an incomplete hosted qualification without changing science
+
+- **WHEN** merged portable CI reaches its 150-minute cancellation or a foreign-prefix expectation fails
+- **THEN** the original failed run, partial outcomes and absent completion SHALL remain losslessly retained; only portable scheduling MAY change to 300/330-minute step/job headroom, with live 60/90, all test nodes and every completion/order/JUnit/frozen-checkout/explicit-job-success gate preserved
+- **AND** focused test/workflow verification and unchanged 164 production/two collector pins SHALL precede publication; both complete frozen hosted lanes SHALL pass on the exact recovery commit before E45.2 claims completion. Old Mac full/native evidence SHALL remain scoped to its own unchanged source/collector/runtime and SHALL NOT be relabeled as a new exact-Make test of changed workflow/test bytes. No scientific threshold, installed authority, model, input or E45.3 scope SHALL change.
+
 ### Requirement: Rebaseline the accepted ignition seam with fixed commands
 
 E45 SHALL follow ADR0452 as a fresh numerical forward-baseline campaign for

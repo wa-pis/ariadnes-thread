@@ -1,0 +1,27 @@
+{
+  "base_revision": "380fbc5cbfe4c855c91471f5c5b50995cd1336b4",
+  "changed_non_documentation_paths": [
+    ".github/workflows/ci.yml",
+    "tests/test_ci_observability.py",
+    "tests/test_research_ignition_contract.py"
+  ],
+  "changed_sha256": {
+    ".github/workflows/ci.yml": "23556a32d778fb27506b6e994eb00c6f046697034c3db646ab423327aa5bbb1b",
+    "tests/test_ci_observability.py": "71ec32412287b5e06eb2c05ee35d7f573eff47a21bc481d9f880facf43f9539a",
+    "tests/test_research_ignition_contract.py": "53783b54d62682e98df7feb675184f618cc50927cd74a01f55b3491ff7d557ea"
+  },
+  "checked_local_links": 1200,
+  "checked_markdown_files": 9,
+  "ci_runner_completion_and_freeze_gates_unchanged": true,
+  "collectors": 2,
+  "immutable_Q_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+  "original_cold_child_and_test_names_unchanged": true,
+  "original_cold_child_sha256": "cbf8bb8cee8bc78cdb9b24f10d1d1fecd53a4d493feeee5bc8fb433b42145134",
+  "passed": true,
+  "physical_validation": false,
+  "production_and_collector_pins_unchanged": true,
+  "production_sources": 164,
+  "retained_E45_3_executed": false,
+  "schema": "ariadna-e45-ci-recovery-source-and-doc-review-v1",
+  "target_closure": false
+}

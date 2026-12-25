@@ -8,6 +8,7 @@ import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+import platform
 import subprocess
 import sys
 from typing import Any
@@ -282,6 +283,14 @@ def test_symlink_is_not_accepted_as_pinned_evidence(archive: ArtificialArchive) 
 
 
 def test_actual_retained_admission_is_cold_and_science_free() -> None:
+    """Authenticate saved operands and require actual admission or its exact refusal."""
+    from checkpoint_ci_admission import exception_line
+    from ignition_ci_admission import installed_ignition_refusal, static_ignition_operands
+
+    _, installed = static_ignition_operands(REPO)
+    refusal = installed_ignition_refusal(Path(sys.prefix), installed)
+    if (platform.system(), platform.machine()) == ("Darwin", "arm64"):
+        assert refusal is None
     code = """import sys
 from importlib.abc import MetaPathFinder
 from pathlib import Path
@@ -312,5 +321,10 @@ finally:
 """
     result = subprocess.run([sys.executable, "-IB", "-c", code, str(REPO)],
                             stdin=subprocess.DEVNULL, capture_output=True, check=False)
+    if refusal is not None:
+        assert result.returncode != 0
+        assert result.stderr.decode().splitlines()[-1] == exception_line(refusal)
+        assert result.stdout == b"science-imports:0\n"
+        return
     assert result.returncode == 0, result.stderr.decode()
     assert result.stdout == b"actual-retained-admission:4398/8796;installed:39\nscience-imports:0\n"

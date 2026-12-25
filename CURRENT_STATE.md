@@ -2,16 +2,15 @@
 
 Updated: 2026-12-25 (Europe/Samara). Keep under 60 lines.
 
-## Current: E45.2 / CI locally qualified, publication pending
+## Current: E45.2 merged; hosted CI recovery pending
 
-[ADR0453](docs/adr/0453-integrate-ci-with-ignition-qualification.md) integrates local `dff8d3d` and upstream `0e860d8` without rewriting either history. The exact four CI source replacements have an E45-only reviewed profile; physical helpers, commands, kernels, dates, masses, target, profiles, TNW, legacy authorities and all tolerances remain unchanged.
-[Fresh Q](docs/adr/experiments/0453-integrated-ignition-qualification.json) binds 164 current sources and both collectors. The old ADR0452 Q/archive/blocker remain immutable evidence for their original tree.
-Full Make check passed: 12,101 portable / 53 historical skips, then 531 live / no skips. All 4,086 files, status, HEAD/MERGE_HEAD and raw/semantic index identities remained frozen. [Suite evidence](docs/adr/experiments/0453-qualification/suite-summary.json).
-Manufactured native controls: 8,796 controller arcs, 17,590 primitives, nine origin controls; first error null. Maximum T2/T3: 0.009088955585391823 m / 2.0618730823235526e-11 m/s / 9.094947017729282e-13 kg. These are native-engine artificial controls, not physical mission validation.
-The passive observer failed on pytest's duplicate ori0/current names. [Separate saved verification](docs/adr/experiments/0453-qualification/full/completion-resolution.json) confirms one physical package and Make exit0; the observer refusal and both earlier partial attempts remain preserved. No successful full/native work was repeated.
-[Guarded receipt replay](docs/adr/experiments/0453-qualification/replay/e45-integration-qualification-replay-result.json) independently passes with science imports zero and retained claims unchanged. Fresh source/API and Make reviews pass; the lossless archive has 13 parts / 863,601,262 bytes.
-Next: final evidence/docs checks, ordinary merge commit, push, actual origin/dev and combined CI verification. Publication tasks remain open until those checks complete. Automation remains PAUSED.
-E45.3 is RESERVED/UNSTARTED and explicitly excluded. No retained mission, optimizer, reverse/arrival or resumed E41 work occurred. `physical_validation=false`, `target_closure=false`; M3/task 3.9 remains open. Last accepted case30 seam: 14,393,288.539 km / 978.865870 m/s.
+[ADR0453](docs/adr/0453-integrate-ci-with-ignition-qualification.md) preserves both histories in published merge `380fbc5` (parents `dff8d3d` / `0e860d8`); actual origin/dev was verified.
+[Fresh Q](docs/adr/experiments/0453-integrated-ignition-qualification.json) and all original ADR0452/0453 evidence remain immutable. Its 164 production sources, two collectors, physical helpers, commands, kernels, dates, masses, target, profiles, guards and tolerances remain unchanged.
+Local complete Make passed: 12,101 portable / 53 historical skips, then 531 live / no skips, frozen 4,086 files/index/status. Manufactured native controls: 8,796 controller arcs, 17,590 primitives, nine origin controls; cold receipt/source reviews passed. This is numerical/artificial qualification, not mission validation.
+[First merged CI](docs/adr/experiments/0453-merged-ci-attempt1/result.json) failed: portable 150-minute cancellation, 7,741 passed / one failed / 25 skipped, one interrupted and 4,386 unstarted; no complete portable result. Ruff passed; Ubuntu live completed 484 passes / 47 explicit platform skips with clean snapshots.
+[ADR0454](docs/adr/0454-recover-merged-e45-ci.md) corrects the test's unconditional Darwin-prefix expectation using the actual original first-refusal guard; the pinned Mac positive remains mandatory. Only portable CI scheduling changes to 300/330 minutes; live 60/90 and all full/report/freeze/success gates remain.
+Recovery checks passed: 43 focused / no skips, 27 full CI-infrastructure tests through parent Make, Ruff/strict; 164 sources/two collectors and Q unchanged. Next: independent final review, commit/push, then both complete frozen hosted CI lanes on that exact commit. Do not repeat the successful Mac native package for a test/workflow-only correction. E45.2/integration stay open; automation remains PAUSED.
+E45.3 is RESERVED/UNSTARTED and excluded. `physical_validation=false`, `target_closure=false`; M3/task 3.9 remains open. Last accepted case30 seam: 14,393,288.539 km / 978.865870 m/s.
 
 ## Prior: E40.3 independently audited and pushed
 

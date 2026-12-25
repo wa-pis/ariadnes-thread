@@ -1,0 +1,434 @@
+{
+  "E45_3_started": false,
+  "code_references_at_report_generation": {
+    ".github/workflows/ci.yml": {
+      "identity": {
+        "bytes": 6855,
+        "path": "/Users/agrudin/dev/my/ariadna/.github/workflows/ci.yml",
+        "sha256": "23556a32d778fb27506b6e994eb00c6f046697034c3db646ab423327aa5bbb1b"
+      },
+      "lines": {
+        "live_matrix": [
+          85,
+          87
+        ],
+        "portable_matrix": [
+          80,
+          84
+        ],
+        "step_timeout": [
+          132,
+          135
+        ]
+      }
+    },
+    "CONTRIBUTING.md": {
+      "identity": {
+        "bytes": 9173,
+        "path": "/Users/agrudin/dev/my/ariadna/CONTRIBUTING.md",
+        "sha256": "80a094db02cfa15dc7b573429016f712ebc16968ac6dca24137da834d6683b73"
+      },
+      "lines": {
+        "infrastructure_verification": [
+          81,
+          93
+        ]
+      }
+    },
+    "scripts/ci_runner.py": {
+      "identity": {
+        "bytes": 20001,
+        "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_runner.py",
+        "sha256": "263bf142a7cb37887e9a1d5d7a77147bb818d9d285c163cf90d13d51c6146917"
+      },
+      "lines": {
+        "completion_gates_and_lane": [
+          234,
+          271
+        ],
+        "snapshot": [
+          143,
+          155
+        ]
+      }
+    },
+    "src/space_nav/research_continuous_cli.py": {
+      "identity": {
+        "bytes": 15500,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_continuous_cli.py",
+        "sha256": "b6314e014e9f633c22e1344d980009a06f2bda7bfb77d4947dc600506632d385"
+      },
+      "lines": {
+        "full_checkout_freeze": [
+          90,
+          102
+        ]
+      }
+    },
+    "src/space_nav/research_orbit_campaign.py": {
+      "identity": {
+        "bytes": 13854,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_orbit_campaign.py",
+        "sha256": "ef00be0ffff2d290d9eba9eb490cca5009d67e62f964d4b9ba6e2696b02b9dc4"
+      },
+      "lines": {
+        "retained_git_freeze": [
+          34,
+          41
+        ],
+        "synthetic_source_only_freeze": [
+          27,
+          33
+        ]
+      }
+    },
+    "tests/ignition_entry_data.py": {
+      "identity": {
+        "bytes": 25064,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/ignition_entry_data.py",
+        "sha256": "3b8849314d97a7fb875eebdf71efac4067f1c6edbb4269742542f582939a46fb"
+      },
+      "lines": {
+        "full_manufactured_pack": [
+          285,
+          395
+        ]
+      }
+    },
+    "tests/test_ci_observability.py": {
+      "identity": {
+        "bytes": 25396,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_ci_observability.py",
+        "sha256": "71ec32412287b5e06eb2c05ee35d7f573eff47a21bc481d9f880facf43f9539a"
+      },
+      "lines": {
+        "budget_assertion": [
+          441,
+          451
+        ]
+      }
+    },
+    "tests/test_native_ignition_entry.py": {
+      "identity": {
+        "bytes": 22528,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_native_ignition_entry.py",
+        "sha256": "0412495361dd675289ea8949feeeee14cce8d88d7ebc7a52935b91563f501ce8"
+      },
+      "lines": {
+        "independent_failure_cancel_audits": [
+          237,
+          270
+        ],
+        "per_test_pack_copy": [
+          175,
+          179
+        ],
+        "template_copy_scope": [
+          133,
+          143
+        ]
+      }
+    }
+  },
+  "findings": [
+    "The partial 149.2074-minute flushed phase sum is dominated by test_native_ignition_entry.py at 67.509 minutes, not by padded-chain checkout hashing.",
+    "The padded old-to-padded-to-padded chain completed setup/call/teardown successfully; cancellation occurred during the next padded cold invocation.",
+    "Hypothesis that new multi-GB retained archives cause repeated whole-checkout hashing in these E45/padded fixtures is not supported by source or timings. E45 templates copy src plus two collectors, and the synthetic padded campaign freeze hashes only declared source_sha256 paths.",
+    "The continuous supervisor hashes all checkout files on invocation, but its complete module accounts for only 5.269 minutes in this partial run; CI runner whole-checkout snapshots occur only before/after the lane.",
+    "Historical matching remainder sums are 38.1965 and 49.8083 minutes, yielding conditional approximately 187\u2013199-minute totals. They are not a measured current final duration or upper bound.",
+    "No caching optimization is recommended: independent current pack authentication, mutation and cold-audit assertions are deliberately exercised. Sharding changes report/collection semantics and has larger scope than operational timeout configuration."
+  ],
+  "historical_remaining_references": [
+    {
+      "all_junit_time_s_exact_decimal": "6120.021",
+      "conditional_current_partial_plus_historical_remainder_min": 187.4039321077663,
+      "head": "65f476e858035df1aef0f2e1c2d58736a951082d",
+      "historical_nodes_outside_current_completed_or_remaining": [
+        "tests/test_ci_observability.py::test_make_directory_variable_collision_is_cleared_at_ci_boundary",
+        "tests/test_e33_full_grid/ScreenTests.py::test_full_size_report_and_six_maps",
+        "tests/test_e33_full_grid/ScreenTests.py::test_independent_analytic_geometry_and_signed_reserve",
+        "tests/test_e33_full_grid/ScreenTests.py::test_joint_goal_neighbors_over_single_cell_extremum",
+        "tests/test_e33_full_grid/AuditTests.py::test_artificial_cold_audit_and_tamper",
+        "tests/test_research_central_trial_audit.py::test_fractional_clock_collector_receipt_keeps_original_audit_refusal"
+      ],
+      "junit_case_count": 11689,
+      "matched_completed_junit_time_s_exact_decimal": "3825.913",
+      "matched_remaining_count": 4387,
+      "matched_remaining_junit_time_minutes": 38.196533333333335,
+      "matched_remaining_junit_time_s_exact_decimal": "2291.792",
+      "matching_node_manifest": {
+        "bytes": 701840,
+        "path": "/private/tmp/e45-integration-ci-budget-post-push-v1-full-65f4-remaining.json",
+        "sha256": "d6c0f87fc1ccd4011b4aa1f2fdc73f157ecb99e18f0115e4baf9cafd89977603"
+      },
+      "matching_nodes_canonical_json_sha256": "d11306cadafa12b0eb9c93bb9546bd5f542e270f790560ce83b8cd825a72de34",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "reference": "full-65f4",
+      "reported_complete_success": true,
+      "reported_lane_elapsed_s": 6240.76452074,
+      "sources": {
+        "environment.json": {
+          "bytes": 360,
+          "path": "/private/tmp/ariadna-ci-recovery-20261223/full-65f4/portable/environment.json",
+          "sha256": "a2b6c76f4674576c4c0e8124e5028c0bb27d47e9cbcd7f869519319780871d40"
+        },
+        "junit.xml": {
+          "bytes": 4370436,
+          "path": "/private/tmp/ariadna-ci-recovery-20261223/full-65f4/portable/junit.xml",
+          "sha256": "adf4f85b7e24b32159a0309a2bdabb0cc0b772ec049dc3927de8979d397a14c7"
+        },
+        "pytest.result.json": {
+          "bytes": 345,
+          "path": "/private/tmp/ariadna-ci-recovery-20261223/full-65f4/portable/pytest.result.json",
+          "sha256": "dd02ba6d5bd881ecb90a9612fbac22b1fa8a6ce0c13729622a0b564b9a6acb15"
+        },
+        "result.json": {
+          "bytes": 393,
+          "path": "/private/tmp/ariadna-ci-recovery-20261223/full-65f4/portable/result.json",
+          "sha256": "9049a4df97eb4edd5a510e90c4fe9dc549350d3192991c4e61539b931be8264f"
+        }
+      },
+      "unmatched_current_remaining_count": 0
+    },
+    {
+      "all_junit_time_s_exact_decimal": "7977.822",
+      "conditional_current_partial_plus_historical_remainder_min": 199.015698774433,
+      "head": "c73ef7a425c5f14e03d75b72dd5ca759aac3ca80",
+      "historical_nodes_outside_current_completed_or_remaining": [
+        "tests/test_ci_observability.py::test_make_directory_variable_collision_is_cleared_at_ci_boundary",
+        "tests/test_e33_full_grid/ScreenTests.py::test_full_size_report_and_six_maps",
+        "tests/test_e33_full_grid/ScreenTests.py::test_independent_analytic_geometry_and_signed_reserve",
+        "tests/test_e33_full_grid/ScreenTests.py::test_joint_goal_neighbors_over_single_cell_extremum",
+        "tests/test_e33_full_grid/AuditTests.py::test_artificial_cold_audit_and_tamper",
+        "tests/test_research_central_trial_audit.py::test_fractional_clock_collector_receipt_keeps_original_audit_refusal"
+      ],
+      "junit_case_count": 11689,
+      "matched_completed_junit_time_s_exact_decimal": "4986.455",
+      "matched_remaining_count": 4387,
+      "matched_remaining_junit_time_minutes": 49.8083,
+      "matched_remaining_junit_time_s_exact_decimal": "2988.498",
+      "matching_node_manifest": {
+        "bytes": 701859,
+        "path": "/private/tmp/e45-integration-ci-budget-post-push-v1-full-c73e-remaining.json",
+        "sha256": "83f944031ba762f0293efc37cd01e4d7f346c715f791a9d7aa94010019b781bc"
+      },
+      "matching_nodes_canonical_json_sha256": "6e782cd514617d6cfcb190836bdd2cd19d01d47ae4b73437343c9bf0ab4bfeb9",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "reference": "full-c73e",
+      "reported_complete_success": true,
+      "reported_lane_elapsed_s": 8137.402288130999,
+      "sources": {
+        "environment.json": {
+          "bytes": 360,
+          "path": "/private/tmp/ariadna-ci-recovery-20261223/full-c73e/portable/environment.json",
+          "sha256": "a48ce5d25abd901c765f35f1eb5675e6d7116e464519ca4306f47695eb0a3c61"
+        },
+        "junit.xml": {
+          "bytes": 4370459,
+          "path": "/private/tmp/ariadna-ci-recovery-20261223/full-c73e/portable/junit.xml",
+          "sha256": "1c3e2f9ebf64c4ddb087807d4264993e8b98d1ae1be4acd05cf83ec2dddd3d1b"
+        },
+        "pytest.result.json": {
+          "bytes": 349,
+          "path": "/private/tmp/ariadna-ci-recovery-20261223/full-c73e/portable/pytest.result.json",
+          "sha256": "1c9775a46b4751c65ed2970bd628b13c3ad2cbad170ccb7ebca79c6488693899"
+        },
+        "result.json": {
+          "bytes": 397,
+          "path": "/private/tmp/ariadna-ci-recovery-20261223/full-c73e/portable/result.json",
+          "sha256": "c2e5592d8753b52a106d26ffe805fa8cce7bd12eda810e8da2a700ded4b1793c"
+        }
+      },
+      "unmatched_current_remaining_count": 0
+    }
+  ],
+  "method": {
+    "completed": "A current node is complete only if its teardown report exists; remaining=current collection minus those nodes.",
+    "partial": "Sum duration_s for every flushed report event (setup/call/teardown); no inferred duration for the interrupted call.",
+    "projection": "Current flushed phase sum plus historical matching remainder. It combines different executable revisions/runners and is conditional engineering context, not a measured final completion, bound or scientific claim.",
+    "reference_mapping": "Convert each historical JUnit classname dots to slashes, append .py:: and testcase name; retain its time iff that exact nodeid is in current remaining.",
+    "reference_sum": "Add matching JUnit time attributes as Decimal seconds. JUnit time includes the phases recorded by that historical run.",
+    "unmatched_nodes": "Unmatched historical/current node counts are explicit; no duration is invented for new or unmatched nodes."
+  },
+  "minimal_change_and_verification": {
+    "changed_configuration": "Only portable pytest_minutes, portable job_minutes and matching static expectation/comment; separate test-only exact-prefix-refusal correction addresses the real platform digest failure.",
+    "final_required": "Require genuine full portable/live CI on the exact final commit with complete selected node inventories, JUnit, frozen snapshots and explicit all-job success.",
+    "focused_required": "Run the entire tests/test_ci_observability.py module, as CONTRIBUTING requires, plus appropriate focused admission test checks, Ruff/static YAML/diff checks.",
+    "preserved": "All 164 production source pins, native collectors, runtime/Q/native evidence, native inputs, test selection, scientific deadlines/tolerances, installed dependency pins and completion gates remain unchanged.",
+    "prior_local_receipt_scope": "Existing successful Mac full03/native/Q proves its recorded unchanged executable and runtime inventory; it is not relabeled as an exact whole-checkout test of subsequent YAML/test edits."
+  },
+  "partial_report": {
+    "completed_teardown_node_count": 7767,
+    "failed_reports": [
+      {
+        "duration_s": 4.05283335599961,
+        "event": "report",
+        "nodeid": "tests/test_research_ignition_contract.py::test_actual_retained_admission_is_cold_and_science_free",
+        "outcome": "failed",
+        "phase": "call",
+        "traceback": "tests/test_research_ignition_contract.py:315: in test_actual_retained_admission_is_cold_and_science_free\n    assert result.returncode == 0, result.stderr.decode()\nE   AssertionError: Traceback (most recent call last):\nE       File \"<string>\", line 11, in <module>\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_epoch/ignition_contract.py\", line 411, in admit_static\nE         _pin(Path(sys.prefix), name, pin)\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_epoch/ignition_contract.py\", line 215, in _pin\nE         _need(_file_sha256(path) == pin, f\"saved digest differs: {name}\")\nE       File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_epoch/ignition_contract.py\", line 68, in _need\nE         raise IgnitionContractError(f\"E45: {message}\")\nE     space_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: saved digest differs: lib/python3.12/site-packages/tudatpy/kernel.so\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python', '-IB', '-c', \"import sys\\nfrom importlib.abc import MetaPathFinder\\nfrom pathlib import Path\\nclass Guard(MetaPathFinder):\\n def find_spec(self,fullname,path=None,target=None):\\n  if fullname.split('.')[0] in ('tudatpy','spiceypy','numpy','scipy'):\\n   raise AssertionError('forbidden import '+fullname)\\nsys.meta_path.insert(0,Guard())\\ntry:\\n from space_nav.research_native_epoch.ignition_contract import admit_static, CONTROL_INPUTS_SHA256\\n bundle=admit_static(Path(sys.argv[1]))\\n assert len(bundle['plan']['segments'])==4398\\n assert bundle['plan']['native_attempts_if_both_profiles_complete']==8796\\n assert bundle['trial']==bundle['plan']['trial']\\n assert bundle['trial']['controls_hex']!=bundle['original_base']['seed']['controls_hex']\\n assert bundle['trial']['epochs']!=bundle['original_base']['seed']['epochs_tdb_s_hex']\\n assert bundle['original_base']==bundle['reference_contexts']['T2']==bundle['reference_contexts']['T3']\\n assert bundle['original_base']['cutoff']!=bundle['archived_rights']['T2']['entry']\\n assert bundle['archived_rights']['T2']['entry']==bundle['archived_rights']['T3']['entry']\\n assert bundle['archived_rights']['T2']['settings']['initial_step_s']==-0.0625\\n assert bundle['archived_rights']['T3']['settings']['initial_step_s']==-0.03125\\n assert bundle['native_control_inputs_sha256']==CONTROL_INPUTS_SHA256\\n assert len(bundle['native_control_installed_sha256'])==39\\n print('actual-retained-admission:4398/8796;installed:39')\\nfinally:\\n assert not any(k.split('.')[0] in ('tudatpy','spiceypy','numpy','scipy') for k in sys.modules)\\n print('science-imports:0')\\n\", '/home/runner/work/ariadnes-thread/ariadnes-thread/source'], returncode=1, stdout=b'science-imports:0\\n', stderr=b'Traceback (most recent call last):\\n  File \"<string>\", line 11, in <module>\\n  File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_epoch/ignition_contract.py\", line 411, in admit_static\\n    _pin(Path(sys.prefix), name, pin)\\n  File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_epoch/ignition_contract.py\", line 215, in _pin\\n    _need(_file_sha256(path) == pin, f\"saved digest differs: {name}\")\\n  File \"/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/research_native_epoch/ignition_contract.py\", line 68, in _need\\n    raise IgnitionContractError(f\"E45: {message}\")\\nspace_nav.research_native_epoch.ignition_contract.IgnitionContractError: E45: saved digest differs: lib/python3.12/site-packages/tudatpy/kernel.so\\n').returncode"
+      }
+    ],
+    "last_report_records": [
+      {
+        "duration_s": 3.421320643999934,
+        "event": "report",
+        "nodeid": "tests/test_research_orbit_padded_exact_audit.py::test_old_epoch_fun_stays_unpadded_and_cannot_accept_a_new_tail",
+        "outcome": "passed",
+        "phase": "call"
+      },
+      {
+        "duration_s": 0.0038292089993774425,
+        "event": "report",
+        "nodeid": "tests/test_research_orbit_padded_exact_audit.py::test_old_epoch_fun_stays_unpadded_and_cannot_accept_a_new_tail",
+        "outcome": "passed",
+        "phase": "teardown"
+      },
+      {
+        "duration_s": 430.4041021159992,
+        "event": "report",
+        "nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_old_to_padded_to_padded_chain_preserves_source_methods_and_anchor",
+        "outcome": "passed",
+        "phase": "setup"
+      },
+      {
+        "duration_s": 1.028312732001723,
+        "event": "report",
+        "nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_old_to_padded_to_padded_chain_preserves_source_methods_and_anchor",
+        "outcome": "passed",
+        "phase": "call"
+      },
+      {
+        "duration_s": 0.00011668099978123792,
+        "event": "report",
+        "nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_old_to_padded_to_padded_chain_preserves_source_methods_and_anchor",
+        "outcome": "passed",
+        "phase": "teardown"
+      },
+      {
+        "duration_s": 0.002557867999712471,
+        "event": "report",
+        "nodeid": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_padded_full239_717_and_retained_partial[]",
+        "outcome": "passed",
+        "phase": "setup"
+      }
+    ],
+    "last_started_nodes": [
+      "tests/test_research_orbit_padded_exact_audit.py::test_old_epoch_fun_stays_unpadded_and_cannot_accept_a_new_tail",
+      "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_old_to_padded_to_padded_chain_preserves_source_methods_and_anchor",
+      "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_padded_full239_717_and_retained_partial[]"
+    ],
+    "phase_outcomes": {
+      "failed": 1,
+      "passed": 23251,
+      "skipped": 25
+    },
+    "remaining_node_count": 4387,
+    "reported_call_count": 7742,
+    "reported_phase_sum_min": 149.207398774433,
+    "reported_phase_sum_s": 8952.44392646598,
+    "selected_node_count": 12154,
+    "slowest_modules": [
+      {
+        "module": "tests/test_native_ignition_entry.py",
+        "reported_calls": 28,
+        "reported_phase_sum_min": 67.50885148088337,
+        "reported_phase_sum_s": 4050.5310888530016
+      },
+      {
+        "module": "tests/test_research_orbit_epoch_span_cli.py",
+        "reported_calls": 10,
+        "reported_phase_sum_min": 10.111278156683404,
+        "reported_phase_sum_s": 606.6766894010043
+      },
+      {
+        "module": "tests/test_research_orbit_continuation_cli.py",
+        "reported_calls": 30,
+        "reported_phase_sum_min": 7.617968885966775,
+        "reported_phase_sum_s": 457.0781331580065
+      },
+      {
+        "module": "tests/test_research_orbit_padded_exact_cli.py",
+        "reported_calls": 1,
+        "reported_phase_sum_min": 7.1905848232833405,
+        "reported_phase_sum_s": 431.4350893970004
+      },
+      {
+        "module": "tests/test_native_checkpoint_entry.py",
+        "reported_calls": 80,
+        "reported_phase_sum_min": 5.7765647671166676,
+        "reported_phase_sum_s": 346.59388602700005
+      },
+      {
+        "module": "tests/test_research_continuous_cli.py",
+        "reported_calls": 13,
+        "reported_phase_sum_min": 5.2692350122166465,
+        "reported_phase_sum_s": 316.1541007329988
+      },
+      {
+        "module": "tests/test_research_orbit_cli.py",
+        "reported_calls": 101,
+        "reported_phase_sum_min": 3.7974012264167567,
+        "reported_phase_sum_s": 227.8440735850054
+      },
+      {
+        "module": "tests/test_research_common_entry_coast_campaign.py",
+        "reported_calls": 20,
+        "reported_phase_sum_min": 3.493611981633315,
+        "reported_phase_sum_s": 209.6167188979989
+      },
+      {
+        "module": "tests/test_research_departure_campaign.py",
+        "reported_calls": 13,
+        "reported_phase_sum_min": 3.3387447655666773,
+        "reported_phase_sum_s": 200.32468593400063
+      },
+      {
+        "module": "tests/test_research_cutoff_state_coast.py",
+        "reported_calls": 11,
+        "reported_phase_sum_min": 2.683448872600047,
+        "reported_phase_sum_s": 161.00693235600284
+      }
+    ],
+    "source": {
+      "bytes": 20640691,
+      "path": "/private/tmp/e45-integration-ci-artifact-portable/pytest/events.jsonl",
+      "sha256": "3114583370c86611d07c68bb400fe35ae7a4d5b614fca6b28208b5f4e7f18ca5"
+    },
+    "started_node_count": 7768
+  },
+  "physical_validation": false,
+  "prior_prospective_review_preserved": {
+    "bytes": 8725,
+    "path": "/private/tmp/e45-integration-ci-budget-review.json",
+    "sha256": "e2f09afd961802b9a59290c4cb7afa2eb9d4223d97ca4f667c088e3887270d3f"
+  },
+  "recommended_operational_caps_minutes": {
+    "live_job_unchanged": 90,
+    "live_step_unchanged": 60,
+    "optional_exact_make_step_unchanged": 180,
+    "optional_quality_job_unchanged": 210,
+    "portable_job": 330,
+    "portable_step": 300,
+    "selection": "300/330 is conservative operational headroom of approximately 50% over the 199-minute conditional estimate; 240/270 would have approximately 20%, but no smaller setting is demonstrably safe from the incomplete data."
+  },
+  "repository_head_at_report_generation": "380fbc5cbfe4c855c91471f5c5b50995cd1336b4",
+  "reproducer": {
+    "bytes": 12524,
+    "path": "/private/tmp/e45-integration-ci-budget-review.py",
+    "sha256": "b635805b2204a78c0e998ee50414e0cc65cc8af874d7ac7ceaa4fdc8e60a92d0"
+  },
+  "reviewed_at_utc": "2026-12-25T03:34:47.548516+00:00",
+  "reviewer": "independent child agent /root/ci_timeout_source_review",
+  "reviewer_actions": {
+    "native_or_science": false,
+    "raw_archive_scans": false,
+    "repository_edits": false,
+    "saved_review_and_reproduction_artifacts_only": true,
+    "spice": false,
+    "tests": false
+  },
+  "schema": "ariadna-e45-integration-ci-budget-review-v2",
+  "scope": "Read-only operational CI budget review; saved report generation only.",
+  "target_closure": false
+}

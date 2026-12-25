@@ -447,7 +447,8 @@ def test_workflow_independence_and_event_groups_are_explicit() -> None:
     assert 'test "$RUFF_RESULT" = success' in text and 'test "$REGRESSION_RESULT" = success' in text
     assert "continue-on-error" not in text and "|| true" not in text
     assert "if: always()\n    needs: [ruff, regression]" in text
-    assert "pytest_minutes: 150" in text and "pytest_minutes: 60" in text
+    assert "pytest_minutes: 300" in text and "job_minutes: 330" in text
+    assert "pytest_minutes: 60" in text and "job_minutes: 90" in text
     assert "fetch-depth: 0" in text
 
 

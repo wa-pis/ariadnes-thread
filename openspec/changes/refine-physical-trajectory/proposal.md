@@ -1,6 +1,6 @@
 ## Current integration — E45.2 and CI repairs
 
-Local ADR0453 qualification now passes the complete portable/live lanes and guarded fresh receipt; the original evidence is immutable. Merge publication, actual remote and combined CI remain pending. E45.3 is excluded.
+ADR0453 local qualification passed and ordinary merge `380fbc5` is published with both histories. The first hosted CI failed; [ADR0454](../../../docs/adr/0454-recover-merged-e45-ci.md) preserves partial evidence and specifies a test/workflow-only recovery: exact foreign-prefix refusal with mandatory Mac positive, portable 300/330-minute scheduling, unchanged full completion gates. Final complete hosted portable/live qualification is pending; original source/collector/native evidence stays immutable and E45.3 is excluded.
 
 [ADR0453](../../../docs/adr/0453-integrate-ci-with-ignition-qualification.md)
 records the explicit user authorization to preserve both histories, bind only
@@ -41,11 +41,13 @@ quotas. Legacy 32-arcs/evaluation and 228-total accounting and fixed-slot1
 binding cannot support this recipe unchanged: a separate plan-bound research
 path and validated slot3 reuse must be qualified without changing defaults.
 
-E45.1 is source/static design only, with independent source/math reviews passed and zero
-native/SPICE/integration/optimizer/runtime tests. Implementation is unstarted.
-Fresh E45 maintained authority, cold entry/audit, full-volume artificial and
-controlled qualification, both frozen full lanes, Ruff and strict OpenSpec
-must precede the reserved scientific run. No reverse/arrival branch, optimizer,
+E45.1 performed only source/static design with independent source/math reviews
+and zero native/SPICE/integration/optimizer/runtime tests. E45.2 now retains
+original and integrated local qualifications in ADR0452/ADR0453; merge
+`380fbc5` is published. Final hosted recovery remains pending under ADR0454;
+the reserved scientific run is unstarted. Fresh maintained authority, cold
+entry/audit, full-volume artificial/controlled evidence, both complete frozen
+lanes, Ruff and strict OpenSpec must precede that run. No reverse/arrival branch, optimizer,
 resumed E41 or automatic retry is selected. M3/task 3.9 remains open.
 
 ## Prior — continue the independently verified seam correction

@@ -15,9 +15,11 @@ independent agreement for an ideal coast does not validate finite burns.
 locally qualifies the CI/E45.2 integration: 12,101 portable passes / 53
 historical skips, 531 live passes, unchanged 4,086-file/index freeze and
 fresh manufactured controls plus guarded receipt replay. Both histories,
-old evidence and scientific gates are preserved. Normal merge publication,
-actual remote and combined CI are pending; E45.3 stays excluded. Physical
-validation and target closure remain false.
+old evidence and scientific gates are preserved in published merge `380fbc5`.
+The first hosted CI failed. [ADR0454](../docs/adr/0454-recover-merged-e45-ci.md)
+retains its incomplete portable lane and corrects only a foreign-prefix test
+expectation and portable scheduling; final complete hosted CI remains pending.
+E45.3 stays excluded; physical validation and target closure remain false.
 
 [ADR0451](../docs/adr/0451-retain-exact-hour-checkpoint-coast.md) retains E44's
 one-day numerical construction: 50 native arcs, all 25 endpoints accepted per
@@ -49,7 +51,7 @@ improvement, target closure or physical validation is inferred.
 
 E45.1 is design-only: source/saved-byte/static constructor work, zero native,
 SPICE, integration, optimizer or runtime tests; independent source/math reviews pass.
-E45.1 was published at `f78e1ef`. E45.2 is locally qualified on the frozen working tree:
+E45.1 was published at `f78e1ef`. Original E45.2 at `1bd6e32` was qualified on its frozen tree:
 11,755 portable passes (45 opt-in historical skips), 531 live passes and all
 3,884 files/status/HEAD unchanged. Separate plan-bound accounting preserves
 legacy 32-arcs/evaluation and 228-total limits. The full manufactured native
@@ -57,13 +59,14 @@ package has 8,796 controller arcs, 17,590 primitives and nine origin controls;
 its authenticated lossless archive and fresh source/API receipt pass separate
 guarded cold replay. See [qualification](../docs/adr/experiments/0452-ignition-qualification.json)
 and [verification](../docs/adr/experiments/0452-qualification-verification.json).
-Publication of local `1bd6e32` is blocked by 30 newer origin/dev commits,
-including four runtime changes outside the current exact source authority.
-See [publication blocker](../docs/adr/experiments/0452-publication-blocker/publication-blocker.json).
-The combined tree needs explicit compatibility review and fresh qualification;
-existing evidence qualifies only its measured local tree. Automation is PAUSED.
-E45.3 remains reserved/unstarted and still requires qualified publication,
-separate execution authorization and preflight.
+The original publication of local `1bd6e32` was blocked by 30 newer origin/dev
+commits; preserve that [blocker](../docs/adr/experiments/0452-publication-blocker/publication-blocker.json).
+ADR0453 resolves the history/source integration with fresh local qualification
+and ordinary published merge `380fbc5`. ADR0454 preserves the first hosted CI
+failure and its minimal test/workflow recovery; final complete hosted CI is
+pending. Each original qualification stays scoped to its own measured tree.
+Automation is PAUSED. E45.3 remains reserved/unstarted and still requires
+qualified publication, separate execution authorization and preflight.
 No new reverse, arrival burn, optimizer or resumed E41 is selected.
 This establishes implementation qualification, not physical accuracy or
 target closure. M3/task 3.9 remains open.

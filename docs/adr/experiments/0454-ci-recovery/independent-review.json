@@ -1,0 +1,213 @@
+{
+  "base_revision": "380fbc5cbfe4c855c91471f5c5b50995cd1336b4",
+  "blockers": [],
+  "changed_non_documentation_paths": [
+    ".github/workflows/ci.yml",
+    "tests/test_ci_observability.py",
+    "tests/test_research_ignition_contract.py"
+  ],
+  "evidence_identities": [
+    {
+      "bytes": 1220,
+      "path": "/private/tmp/e45-ci-recovery-verification-v2.json",
+      "sha256": "faf0ce24fdab9135d555f9951982610707cc16d3f84b734e21aa6ddb4d370768"
+    },
+    {
+      "bytes": 6425,
+      "path": "/private/tmp/e45-ci-repair-contract-v2.junit.xml",
+      "sha256": "471ee941575b85c6c8417b60daceb24049169c32b13faa7bf4dc92e611cbb943"
+    },
+    {
+      "bytes": 180,
+      "path": "/private/tmp/e45-ci-repair-contract-v2.stdout",
+      "sha256": "d6155592c9779f800de1c4a33c3d0e37e95fbd7d8751070272aede8a83c5be16"
+    },
+    {
+      "bytes": 0,
+      "path": "/private/tmp/e45-ci-repair-contract-v2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 245,
+      "path": "/private/tmp/e45-ci-repair-observability.stdout",
+      "sha256": "0d926fec889c5b296f0cded3d8a759c1759ddaf1f0e8cc6f409d77dfc3869d46"
+    },
+    {
+      "bytes": 0,
+      "path": "/private/tmp/e45-ci-repair-observability.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 19,
+      "path": "/private/tmp/e45-ci-recovery-ruff.stdout",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "bytes": 0,
+      "path": "/private/tmp/e45-ci-recovery-ruff.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 45,
+      "path": "/private/tmp/e45-ci-recovery-strict.stdout",
+      "sha256": "e100704efd79d707c2c8e21e8f643cd71afcf906342dc7ad0830859d153b0cf0"
+    },
+    {
+      "bytes": 0,
+      "path": "/private/tmp/e45-ci-recovery-strict.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 22900,
+      "path": "/private/tmp/e45-integration-ci-budget-review-post-push-v1.json",
+      "sha256": "b57b2e43552014201c37bae12e1aad7cc4ab7b932a3811b3d35cd5b95b91202e"
+    },
+    {
+      "bytes": 13459,
+      "path": "/private/tmp/e45-integration-ci-live-review.json",
+      "sha256": "f96f58a89c407dced92edaf93960ec6372fb61ac19c93d73800bb4c707f33246"
+    }
+  ],
+  "findings": [
+    "Cold contract test executes the exact original isolated child with the scientific import blocker and every original positive assertion unchanged. The parent independently authenticates saved operands and predicts the original installed-file first refusal using already reviewed unchanged helpers.",
+    "Darwin arm64 explicitly requires no installed-prefix refusal. For mismatching foreign prefixes the actual child must fail with exactly the predicted exception line and science-imports:0; unrelated failures remain failures. No skip, fake prefix, installed repin, admission mutation or production bypass was added.",
+    "Workflow changes only portable pytest/job scheduling from150/180 to300/330 plus explanatory comments. Static workflow test additionally binds unchanged live60/90. Existing matrix isolation, runner source/freeze, collection/order, mandatory reports/JUnit and explicit all-job-success gates remain intact.",
+    "Independent budget review supports conservative operational headroom; 187\u2013199 minutes is only a conditional estimate from historical matching remainder times. No caching, sharding, scientific deadline or tolerance change is introduced.",
+    "Prospective OpenSpec/ADR recipe requires both complete frozen final hosted lanes on the exact recovery commit, keeps E45.2/integration/recovery open, and scopes retained Mac full/native results to their own unchanged164-source/two-collector/runtime inventory. It explicitly forbids claiming a new Mac exact-Make run of changed test/workflow bytes.",
+    "Failed first hosted CI and original local qualification remain evidence. Live Ubuntu484passes/47platformskips is distinguished from Mac531passes/no skips. E45.3 remains unstarted and excluded."
+  ],
+  "head_at_review": "380fbc5cbfe4c855c91471f5c5b50995cd1336b4",
+  "independent_static_checks": {
+    "Q_byte_identical_to_published_merge": true,
+    "Q_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+    "all_164_production_hashes_equal_immutable_Q": true,
+    "all_original_contract_test_names_and_order_preserved": true,
+    "both_native_collector_hashes_equal_immutable_Q": true,
+    "ci_runner_byte_identical": true,
+    "cold_child_sha256": "cbf8bb8cee8bc78cdb9b24f10d1d1fecd53a4d493feeee5bc8fb433b42145134",
+    "collectors": {
+      "tests/test_research_checkpoint_native.py": "aca7312d37d513a9757a2798753d016082955468c6a5e1edd9ee93c617eec71c",
+      "tests/test_research_ignition_native.py": "188737546baffc7ec2876f2703cffe8899d317a5acddb2121eb4d43289030f68"
+    },
+    "existing_static_admission_helpers_and_production_guard_byte_identical": true,
+    "focused_junit_43_passes_zero_skips_failures_errors": true,
+    "live_60_90_unchanged": true,
+    "original_cold_child_byte_identical": true,
+    "parent_source_and_links_verification_matches_reviewed_non_doc_hashes": true,
+    "production_inventory_canonical_json_sha256": "55fe68cc6598eb06461ab67045a13263322df8611c59bf6854c94d887a7433c3",
+    "reviewed_parent_link_check_count": 1198,
+    "whole_ci_infrastructure_log_27_passes": true,
+    "workflow_only_portable_two_numbers_and_comments_changed": true
+  },
+  "passed": true,
+  "physical_validation": false,
+  "remaining_requirements": [
+    "Parent to retain review/verification and accurate focused-check status, commit and ordinary push, verify actual remote.",
+    "Both complete frozen hosted portable/live lanes and mandatory aggregate quality gate must pass on the exact published recovery commit before claiming E45.2/integration completion.",
+    "No successful old Mac native package or receipt replay should be repeated solely for this unchanged-production/collector operational correction; no new native mission or E45.3 authority is conferred."
+  ],
+  "retained_E45_3_executed": false,
+  "reviewed_at_utc": "2026-12-25T03:39:42.135332+00:00",
+  "reviewed_file_identities": {
+    ".github/workflows/ci.yml": {
+      "bytes": 6855,
+      "path": "/Users/agrudin/dev/my/ariadna/.github/workflows/ci.yml",
+      "sha256": "23556a32d778fb27506b6e994eb00c6f046697034c3db646ab423327aa5bbb1b"
+    },
+    "CURRENT_STATE.md": {
+      "bytes": 4034,
+      "path": "/Users/agrudin/dev/my/ariadna/CURRENT_STATE.md",
+      "sha256": "33832f631680afb06864b39f22dff50a2d1aa4033a4a3f86d6568ba0c7a83ffa"
+    },
+    "docs/adr/0453-integrate-ci-with-ignition-qualification.md": {
+      "bytes": 9439,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/0453-integrate-ci-with-ignition-qualification.md",
+      "sha256": "2177945896e350fc5f602818164e7766f8092964986238d2da65172800f62e3f"
+    },
+    "docs/adr/0454-recover-merged-e45-ci.md": {
+      "bytes": 6529,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/0454-recover-merged-e45-ci.md",
+      "sha256": "5f2e53862c9ef95e6842736ddc85ff8e3074828a90af22e7fc08254b00dcae4d"
+    },
+    "docs/adr/experiments/0454-merged-ci-recovery-plan.json": {
+      "bytes": 2072,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0454-merged-ci-recovery-plan.json",
+      "sha256": "707da1ab605ac9ed974726781e5747e8fbf788862f539f81517cc9c0878d0bc6"
+    },
+    "openspec/ROADMAP.md": {
+      "bytes": 14299,
+      "path": "/Users/agrudin/dev/my/ariadna/openspec/ROADMAP.md",
+      "sha256": "92c4c06307863fbc91ce0e4193e04b6986dc1d387b145a17631fb2d31e4e27b7"
+    },
+    "openspec/changes/refine-physical-trajectory/design.md": {
+      "bytes": 134443,
+      "path": "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/design.md",
+      "sha256": "0030a22092d2f47aee443a49f33db33bbd1e8cdd6bbeed19009486432ea8af32"
+    },
+    "openspec/changes/refine-physical-trajectory/proposal.md": {
+      "bytes": 17389,
+      "path": "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/proposal.md",
+      "sha256": "d8491d20b70ca65297e6d7e7aeb20e2915274ad2f0f577aee43f16cd7671819e"
+    },
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+      "bytes": 446461,
+      "path": "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md",
+      "sha256": "31b61df2e06ad91953e32cef1165edeb5ea84329378ce6fae050c93f9bbad0d2"
+    },
+    "openspec/changes/refine-physical-trajectory/tasks.md": {
+      "bytes": 136476,
+      "path": "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/tasks.md",
+      "sha256": "8084489ded4f763a2b853ac0903123767a105a60a01d5f9c677aaff2f5c27860"
+    },
+    "scripts/ci_runner.py": {
+      "bytes": 20001,
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_runner.py",
+      "sha256": "263bf142a7cb37887e9a1d5d7a77147bb818d9d285c163cf90d13d51c6146917"
+    },
+    "src/space_nav/research_native_epoch/ignition_contract.py": {
+      "bytes": 22589,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_contract.py",
+      "sha256": "75a86e186fd5a4ec9bb2de48cdb0f6aba318bec98de56adcb4ad04195bc729ee"
+    },
+    "tests/checkpoint_ci_admission.py": {
+      "bytes": 7318,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/checkpoint_ci_admission.py",
+      "sha256": "eacfee04e33eee8cd692651a7c007cbdc6698af76f85f947b9fa53b0cdd166f7"
+    },
+    "tests/ignition_ci_admission.py": {
+      "bytes": 5974,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/ignition_ci_admission.py",
+      "sha256": "548ebcfcfaf89744d002e84622803d515f2884a2b4d10c3f848bc31d7e0e96f9"
+    },
+    "tests/test_ci_observability.py": {
+      "bytes": 25396,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_ci_observability.py",
+      "sha256": "71ec32412287b5e06eb2c05ee35d7f573eff47a21bc481d9f880facf43f9539a"
+    },
+    "tests/test_research_ignition_contract.py": {
+      "bytes": 17525,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_research_ignition_contract.py",
+      "sha256": "53783b54d62682e98df7feb675184f618cc50927cd74a01f55b3491ff7d557ea"
+    }
+  },
+  "reviewer": "independent child agent /root/ci_timeout_source_review",
+  "reviewer_actions": {
+    "native_or_SPICE": false,
+    "raw_multiGB_archive_scan": false,
+    "repository_edits": false,
+    "saved_review_artifact_only": true,
+    "scientific_imports_or_execution": false,
+    "tests": false
+  },
+  "schema": "ariadna-e45-ci-recovery-independent-review-v1",
+  "scope": "Read-only final code/workflow/requirements recovery review against published merge; report creation only.",
+  "target_closure": false,
+  "verdict": "pass_for_publication_to_full_hosted_CI",
+  "verification_evidence_reviewed_not_executed_by_reviewer": {
+    "focused_static_current_entry_predictor_cases": "43 passed in5.61s; JUnit independently inspected",
+    "local_links": "Parent v2 artifact reports1198links/9Markdown; not rerun by reviewer",
+    "ruff": "All checks passed!",
+    "strict_OpenSpec": "Change 'refine-physical-trajectory' is valid",
+    "whole_CI_infrastructure_through_parent_Make_transport": "27 passed in2.71s; captured command/log inspected"
+  }
+}

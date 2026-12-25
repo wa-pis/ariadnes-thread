@@ -2,7 +2,7 @@
 
 Date: 2026-12-25
 Decision status: accepted by explicit user integration authorization.
-Implementation: locally implemented and qualified; merge publication and combined CI pending.
+Implementation: locally qualified and published at `380fbc5`; hosted recovery pending under ADR0454.
 Scope / milestone: E45.2 integration and qualification, M3/task 3.9.
 Base revisions: local `dff8d3d5e5ce3d30b54fb3cf3a27b97cbdc87ab8` and remote `0e860d850690db991dd342afef86ff899a315836`; common base `f78e1ef`.
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e45--rebaseline-the-accepted-ignition-seam), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-integrate-ci-repairs-with-exact-e45-source-authority).
@@ -87,7 +87,7 @@ mission search, retained propagation or new payload work is selected.
   index identities agree before/after. Portable pytest took 6,215.74 s;
   live took 1,258.13 s. Aggregate Make elapsed/CPU were 7,493.952/7,436.367 s;
   maximum reported RSS was 2,129,969,152 bytes. Per-lane CPU/RSS were not
-  separately measured. Existing CI timeouts remain unchanged.
+  separately measured. CI timeouts were unchanged at that local stage; [ADR0454](0454-recover-merged-e45-ci.md) records the later hosted failure and prospective scheduling correction.
 - The fresh manufactured native package completed 8,796 controller arcs,
   17,590 primitives and nine origin controls; first error is null. Maximum
   T2/T3 differences remain 0.009088955585391823 m,
@@ -137,6 +137,9 @@ preserves the completed log under a new filename and restores the original
 capture from the unchanged external staging. The original retention index,
 Q, source bytes and native archive are unchanged.
 
-Normal merge publication, actual remote verification and the combined
-commit's CI still remain pending. E45.3 remains unstarted and excluded.
+Normal merge publication and actual remote verification succeeded at `380fbc5`.
+The first combined hosted CI failed; [ADR0454](0454-recover-merged-e45-ci.md)
+preserves its incomplete portable lane and separate installed-prefix test
+failure, and specifies minimal recovery. Final CI remains pending. E45.3
+remains unstarted and excluded.
 Physical validation and target closure remain false; M3/task 3.9 stays open.

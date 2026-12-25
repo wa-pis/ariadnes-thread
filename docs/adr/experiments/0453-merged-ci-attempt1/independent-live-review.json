@@ -1,0 +1,261 @@
+{
+  "artifact_root": "/private/tmp/e45-integration-ci-artifact-live",
+  "artifact_sha256": {
+    "environment.json": "8471e2853c79aa2055d4c768e35f7ccd9737311d1d5c65c744e8367d9fd385e0",
+    "history.json": "552a3aadac4c4f274ee92eca3c2d3a0bce335435c317fc735afde2b6c565dacf",
+    "junit.xml": "cc3e703dfd50e9592a4474fb930f2f9a8fe1e9e9f939e73c4e76572931847351",
+    "live.after": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b",
+    "pytest.result.json": "bf330b8019a0de8073575330a7eaa77697a85b82313d63af2e4e76243564a4c2",
+    "pytest/nodeids.txt": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b",
+    "pytest/summary.json": "affda9bb9e65d9ebc8929edeccc92e90e23994a6195850011ff0594726c3e0be",
+    "result.json": "6299f324afeae71dd93a48d278ac8dd1e31909536a404a70c931c4baef20f1a2",
+    "snapshot.after.json": "8ee2a75b15eeeb930a9b0ff975537ee8cbf8a9247d81e5cb8b808f14a8ad9a97",
+    "snapshot.before.json": "8ee2a75b15eeeb930a9b0ff975537ee8cbf8a9247d81e5cb8b808f14a8ad9a97"
+  },
+  "checks": {
+    "531_unique_selected": true,
+    "all_inventories_equal_selected": true,
+    "all_runner_checks_true": true,
+    "all_three_collections_success": true,
+    "clean_frozen_checkout": true,
+    "complete_pytest": true,
+    "dynamic_CSPICE_case_requests_same_guarded_fixture": true,
+    "exact_484_pass_47_skip_partition": true,
+    "exact_merge_head": true,
+    "five_expected_platform_skip_reasons": true,
+    "isolated_editable_CLI_native_smoke_success": true,
+    "junit_nodes_match_selected": true,
+    "linux_x86_64_does_not_match_inspected_Darwin_arm64": true,
+    "original_CI_policy_allows_platform_skips": true,
+    "platform_guards_unchanged_from_applicable_parents": true,
+    "report_keys_match_selected": true,
+    "skip_nodeids_match_junit": true,
+    "skipped_source_files_match_CI_snapshot": true,
+    "zero_junit_failures_errors": true
+  },
+  "ci_run_id": 51697084219,
+  "counts": {
+    "errors": 0,
+    "failed": 0,
+    "frozen_files": 4187,
+    "passed": 484,
+    "selected": 531,
+    "skipped": 47
+  },
+  "dynamic_CSPICE_fixture_requests": [
+    "request.getfixturevalue('cspice')"
+  ],
+  "elapsed_pytest_s": 792.3186103609999,
+  "environment": {
+    "architecture": "x86_64",
+    "executable": "/home/runner/miniconda3/envs/space-nav-ci-live/bin/python",
+    "head": "380fbc5cbfe4c855c91471f5c5b50995cd1336b4",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "prefix": "/home/runner/miniconda3/envs/space-nav-ci-live",
+    "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+  },
+  "limitations": [
+    "Ubuntu CI does not independently execute the Darwin/arm64-only controls.",
+    "The 531 selected count must not be reported as 531 Ubuntu passes.",
+    "This review does not close pending portable regression or final aggregate CI."
+  ],
+  "merge_sha": "380fbc5cbfe4c855c91471f5c5b50995cd1336b4",
+  "original_CI_policy": {
+    "0e860d8": {
+      "existing_platform_dependency_skips_explicitly_permitted": true
+    },
+    "dff8d3d": {
+      "existing_platform_dependency_skips_explicitly_permitted": true
+    }
+  },
+  "platform_guard_lineage": [
+    {
+      "guard": "pytest.mark.skipif(platform.system() != 'Darwin' or platform.machine() != 'arm64', reason='pinned native Time ABI')",
+      "line": 211,
+      "path": "tests/test_native_terminal_live.py",
+      "test": "test_frozen_time_and_known_rollback_controls_qualify_bridge",
+      "unchanged_in_parents": {
+        "0e860d8": true,
+        "dff8d3d": true
+      }
+    },
+    {
+      "guard": "pytest.mark.skipif(platform.system() != 'Darwin' or platform.machine() != 'arm64', reason='pinned native Time ABI')",
+      "line": 737,
+      "path": "tests/test_research_ignition_native.py",
+      "test": "test_frozen_ignition_clock_origin_and_actual_controller_qualification",
+      "unchanged_in_parents": {
+        "dff8d3d": true
+      }
+    },
+    {
+      "guard": "pytest.mark.skipif(platform.system() != 'Darwin' or platform.machine() != 'arm64', reason='pinned native Time ABI')",
+      "line": 365,
+      "path": "tests/test_research_native_epoch_capture.py",
+      "test": "test_constructed_pinned_native_time_exact_alias_rollover_and_zero",
+      "unchanged_in_parents": {
+        "0e860d8": true,
+        "dff8d3d": true
+      }
+    },
+    {
+      "guard": "pytest.mark.skipif(platform.system() != 'Darwin' or platform.machine() != 'arm64', reason='pinned native Time ABI')",
+      "line": 408,
+      "path": "tests/test_research_native_epoch_capture.py",
+      "test": "test_constructed_native_normalization_subtraction_and_projection_match_independent_oracle",
+      "unchanged_in_parents": {
+        "0e860d8": true,
+        "dff8d3d": true
+      }
+    },
+    {
+      "guard": "_PINNED_TIME_TARGET = pytest.mark.skipif(sys.platform != 'darwin' or platform.machine() != 'arm64', reason='constructed Time qualification targets only the retained osx-arm64 build')",
+      "line": 17,
+      "path": "tests/test_research_departure_grid_time.py",
+      "unchanged_in_parents": {
+        "0e860d8": true,
+        "dff8d3d": true
+      }
+    },
+    {
+      "guard": "if (platform.system(), platform.machine()) != ('Darwin', 'arm64'):\n    pytest.skip('Only the Darwin/arm64 fenv ABI has been inspected')",
+      "line": 42,
+      "path": "tests/test_trajectory_ephemeris.py",
+      "unchanged_in_parents": {
+        "0e860d8": true,
+        "dff8d3d": true
+      }
+    },
+    {
+      "guard": "if (platform.system(), platform.machine()) != (observation['system'], observation['machine']):\n    pytest.skip('No static native arithmetic observation for this platform')",
+      "line": 99,
+      "path": "tests/test_trajectory_ephemeris.py",
+      "unchanged_in_parents": {
+        "0e860d8": true,
+        "dff8d3d": true
+      }
+    },
+    {
+      "guard": "if (platform.system(), platform.machine()) != ('Darwin', 'arm64'):\n    pytest.skip('Only the installed Darwin/arm64 CSPICE ABI was inspected')",
+      "line": 7133,
+      "path": "tests/test_trajectory_spk.py",
+      "unchanged_in_parents": {
+        "0e860d8": true,
+        "dff8d3d": true
+      }
+    }
+  ],
+  "required_publication_wording": "Ubuntu merged live lane: 484 passed, 47 platform/ABI skips, 531 selected, no failures or errors. Separate local macOS qualification: 531 passed, no skips.",
+  "review_scope": "Saved CI artifacts and source/platform guards only; no tests, native calls or repository mutations.",
+  "schema": "ariadna-e45-independent-merged-ci-live-review-v1",
+  "skip_groups": [
+    {
+      "count": 4,
+      "nodeids": [
+        "tests/test_native_terminal_live.py::test_frozen_time_and_known_rollback_controls_qualify_bridge",
+        "tests/test_research_ignition_native.py::test_frozen_ignition_clock_origin_and_actual_controller_qualification",
+        "tests/test_research_native_epoch_capture.py::test_constructed_pinned_native_time_exact_alias_rollover_and_zero",
+        "tests/test_research_native_epoch_capture.py::test_constructed_native_normalization_subtraction_and_projection_match_independent_oracle"
+      ],
+      "reason": "pinned native Time ABI"
+    },
+    {
+      "count": 7,
+      "nodeids": [
+        "tests/test_research_departure_grid_time.py::test_pinned_clock_abi_and_source_build_without_loading_trajectory",
+        "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[same-hour]",
+        "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[rollover]",
+        "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[0.01-1.99]",
+        "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[1e-18-1.000000000000001]",
+        "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[3598.75-3599.875]",
+        "tests/test_research_departure_grid_time.py::test_native_rollover_error_can_exceed_rounding_of_the_short_word"
+      ],
+      "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+    },
+    {
+      "count": 1,
+      "nodeids": [
+        "tests/test_trajectory_ephemeris.py::test_native_queries_preserve_sampled_fpcr"
+      ],
+      "reason": "Only the Darwin/arm64 fenv ABI has been inspected"
+    },
+    {
+      "count": 1,
+      "nodeids": [
+        "tests/test_trajectory_ephemeris.py::test_native_arithmetic_binary_matches_static_observation"
+      ],
+      "reason": "No static native arithmetic observation for this platform"
+    },
+    {
+      "count": 34,
+      "nodeids": [
+        "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-0]",
+        "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-1]",
+        "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-2]",
+        "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-19]",
+        "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-0]",
+        "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-1]",
+        "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-2]",
+        "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-19]",
+        "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-0]",
+        "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-1]",
+        "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-2]",
+        "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-19]",
+        "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-1.0]",
+        "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-32.0]",
+        "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-1.0]",
+        "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-32.0]",
+        "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-1.0]",
+        "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-32.0]",
+        "tests/test_trajectory_spk.py::test_spk_position_replay_distinguishes_fused_rounding",
+        "tests/test_trajectory_spk.py::test_loaded_spk_chain_coverage_contains_candidate_interval[native-readback]",
+        "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Sun-10-expected_chain0]",
+        "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mercury-1-expected_chain1]",
+        "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Venus-2-expected_chain2]",
+        "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Earth-399-expected_chain3]",
+        "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Moon-301-expected_chain4]",
+        "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mars-499-expected_chain5]",
+        "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Jupiter-599-expected_chain6]",
+        "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Saturn-699-expected_chain7]",
+        "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[300.0]",
+        "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[150.0]",
+        "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[75.0]",
+        "tests/test_trajectory_spk.py::test_saturn_junction_query_order_is_repeatable",
+        "tests/test_trajectory_spk.py::test_saturn_source_file_segment_inventory",
+        "tests/test_trajectory_spk.py::test_unknown_spk_body_has_no_descriptor"
+      ],
+      "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+    }
+  ],
+  "source_checks": {
+    "tests/test_native_terminal_live.py": {
+      "matches_exact_CI_snapshot": true,
+      "sha256": "f47fb12422cfbed70ef58473514bad730f26becae1e78a6379f747bb7bd72f7d"
+    },
+    "tests/test_research_departure_grid_time.py": {
+      "matches_exact_CI_snapshot": true,
+      "sha256": "c58417492c2924c36d06a37d21a03156a02fa12c4efc1ab72fddf9b9dd278dc1"
+    },
+    "tests/test_research_ignition_native.py": {
+      "matches_exact_CI_snapshot": true,
+      "sha256": "188737546baffc7ec2876f2703cffe8899d317a5acddb2121eb4d43289030f68"
+    },
+    "tests/test_research_native_epoch_capture.py": {
+      "matches_exact_CI_snapshot": true,
+      "sha256": "fd9229585896ffcbd1324b9548b961c849583b9a480895b3483ac0683acb4b76"
+    },
+    "tests/test_trajectory_ephemeris.py": {
+      "matches_exact_CI_snapshot": true,
+      "sha256": "0ff49b622fa8c703cab6fec3d64d0d454a44d5c97eb261b353382d2cdabfb697"
+    },
+    "tests/test_trajectory_spk.py": {
+      "matches_exact_CI_snapshot": true,
+      "sha256": "459dd01f625131928c5ff02b6b43a56157bac3dd9df8286df4e8b7ce1926e047"
+    }
+  },
+  "source_observation_platform": {
+    "machine": "arm64",
+    "system": "Darwin"
+  },
+  "verdict": "pass"
+}
