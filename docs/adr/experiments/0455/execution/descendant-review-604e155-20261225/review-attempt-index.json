@@ -1,0 +1,53 @@
+{
+  "attempts": [
+    {
+      "number": 1,
+      "outcome": "external-checker-blocker",
+      "reason": "Assumed d9 had only the test path; actual d9 also updates CURRENT_STATE. Wrong first path was then parsed as Python. No project execution occurred."
+    },
+    {
+      "checks": 57,
+      "correction": "Admit exact CURRENT_STATE documentation plus one test path and explicitly select the unchanged-scope Python test file. No other review gates changed.",
+      "number": 2,
+      "outcome": "pass_for_exact_descendant_scope_and_saved_local_Make_only"
+    }
+  ],
+  "files": {
+    "independent-descendant-review-v2.json": {
+      "bytes": 34307,
+      "sha256": "260d2264481adac066ce2e4a182ef1a16ced14fa1990c6eb0b1db2e001da5dc8"
+    },
+    "independent-descendant-review.json": {
+      "bytes": 25969,
+      "sha256": "9f9704d56461f3e3f93395613e1e6da243c9ef41c783347333dc3241c11c6e64"
+    },
+    "independent-descendant-verifier-v2.py": {
+      "bytes": 27912,
+      "sha256": "b4f70901eb272d8041a80a1b55ad40060ce6d7ae33993b945902eb13c49bdbcd"
+    },
+    "independent-descendant-verifier-v2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent-descendant-verifier-v2.stdout": {
+      "bytes": 272,
+      "sha256": "8bfe9ae5cd5218f2c4f042212562dd062f605ea06626d629d3fe24124556e479"
+    },
+    "independent-descendant-verifier.py": {
+      "bytes": 27514,
+      "sha256": "8c4ce0d9de2bd7037baad72bf8dd3eb737990f42f4e92a604d4dc1888ccd9919"
+    },
+    "independent-descendant-verifier.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent-descendant-verifier.stdout": {
+      "bytes": 472,
+      "sha256": "dce217955e54d234bc03b5d79dd03aed7066519aed5c307fa379e0caa2bb8072"
+    }
+  },
+  "final_report": "independent-descendant-review-v2.json",
+  "project_or_scientific_work_repeated": false,
+  "recorded_at_utc": "2026-12-25T12:41:48.451915+00:00",
+  "schema": "ariadna-e45-descendant-saved-review-attempt-index-v1"
+}

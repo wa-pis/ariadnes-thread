@@ -1,0 +1,41 @@
+{
+  "actual_origin_dev": "604e155adc3dd5a4b22b68d849668072650c402c\trefs/heads/dev",
+  "at_utc": "2026-12-25T13:52:20.858952+00:00",
+  "automation_status": "PAUSED",
+  "checks": {
+    "all_original_claims_still_absent": true,
+    "independent_exact_CI_review_exists": true,
+    "output_fresh": true,
+    "plan_exact": true,
+    "preflight_attempted_zero_arcs": true,
+    "preflight_authority_matches_clean_actual_remote": true,
+    "preflight_process_exit_zero_observed": true,
+    "preflight_qualification_exact": true
+  },
+  "claims": {
+    "audit": "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/ariadna-e45-de8f6ac84ab3c08a-bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c-audit.claim",
+    "run": "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/ariadna-e45-de8f6ac84ab3c08a-bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c-run.claim"
+  },
+  "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+  "independent_CI_review_sha256": "6670af72e2d30a704a6b3d704ece6d283817472a6ba96fa0e38bdd59aff70cf8",
+  "model_commands_masses_epochs_profiles_tolerances_unchanged": true,
+  "preflight": {
+    "attempted_arcs": 0,
+    "force_resources_sha256": "e8fbbd23deeb7536cf18be088c9fe667255166fd6b22048e6d8bd7e5d4d51248",
+    "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+    "plan_sha256": "dbff439062c31509fc693f2377a61b4736448020b18f11efd1382c0d475da8cb",
+    "qualification_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+    "resources": {
+      "disk_free_bytes": 179317080064,
+      "disk_total_bytes": 994662584320,
+      "logical_cpus": 14,
+      "physical_memory_bytes": 38654705664
+    }
+  },
+  "preflight_exit_code": 0,
+  "preflight_exit_observation": "unified exec session22152 collected exit_code0, chunkd2f1e9",
+  "preflight_stderr_sha256": "ec172a0864221572b24d4b39407e84070d1495257ece84ab816e65ca92f19a80",
+  "retained_audit_attempts_before_dispatch": 0,
+  "retained_run_attempts_before_dispatch": 0,
+  "schema": "ariadna-e45-before-sole-retained-dispatch-v1"
+}

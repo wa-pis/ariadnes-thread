@@ -93,6 +93,12 @@ constitute dispatch authority, numerical success, physical validation or closure
 - **THEN** one exclusive fresh T2 forward half SHALL precede conditional fresh T3, ending at original ignition or the first native/domain/guard/prefix/carry/origin/comparison/custody/compatibility/oracle/cancellation refusal, followed by one separate isolated guarded stdlib-only cold audit
 - **AND** complete/partial raw evidence, actual counts/resources, unavailable query metrics and every first error SHALL remain distinct; no consumed-phase replay, automatic retry/resume/fit or changed model/tolerance SHALL occur. Numerical baseline agreement SHALL NOT establish physical validation, mission safety, target closure or M3/task3.9 completion.
 
+#### Scenario: Recover a technical pre-dispatch failure without changing science
+
+- **WHEN** the sole E45.3 fails before any arc because runtime dataclass tuples differ from equivalent archived JSON arrays
+- **THEN** its raw process/audit refusals and consumed claims SHALL remain immutable; E45.4 SHALL compare the existing filtered manifest through canonical JSON bytes and apply that same admission during preflight, preserving numeric types, signed zeros, order, field presence and every physical value/hash
+- **AND** authenticated saved contexts and artificial actual runtime shapes/physical tampering SHALL be checked before fresh frozen full qualification. A newly qualified committed Q, independently reviewed source/receipt authority, new exclusive claims/output and exact preflight SHALL precede one distinct fixed-command recovery and cold audit; no consumed-phase replay or old-Q reuse SHALL occur. Model, commands, profile/plan words and all scientific tolerances SHALL remain unchanged.
+
 ### Requirement: Construct native coast endpoints through fixed gated checkpoints
 
 E44 SHALL follow ADR0450 as a distinct prospective numerical restart method,

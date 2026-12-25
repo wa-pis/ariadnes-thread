@@ -11,21 +11,9 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-[ADR0453](../docs/adr/0453-integrate-ci-with-ignition-qualification.md)
-locally qualifies the CI/E45.2 integration: 12,101 portable passes / 53
-historical skips, 531 live passes, unchanged 4,086-file/index freeze and
-fresh manufactured controls plus guarded receipt replay. Both histories,
-old evidence and scientific gates are preserved in published merge `380fbc5`.
-The first hosted CI failed. [ADR0454](../docs/adr/0454-recover-merged-e45-ci.md)
-retains its incomplete portable lane and corrects only a foreign-prefix test
-expectation and portable scheduling. Final [CI51718719995](https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995)
-passes at exact recovery `fafdaf5`: 12,100 portable / 54 explicit skips,
-484 live / 47 explicit platform skips, both clean/frozen at 4,241 files.
-[Independent verification](../docs/adr/experiments/0454-merged-ci-result/independent-verification.json)
-confirms exact order/completeness and unchanged scientific source/collector/Q
-identities. E45.2/integration/recovery are complete. Preserve docs-only
-`ded19ba` as an unchanged-code descendant, not a measured CI head.
-E45.3 stays excluded; automation is PAUSED, physical validation and target closure remain false.
+[ADR0455](../docs/adr/0455-retain-zero-arc-ignition-refusal.md) preserves the consumed E45.3 technical refusal at `604e155`: preflight passed, but raw tuple/list manifest comparison stopped before any native arc; the sole cold audit refused the incomplete process. Exact requested `2a57e25` CI passed on attempt 2, with both CI attempts and preserved remote descendants independently verified. No trajectory improvement or numerical baseline is claimed.
+
+E45.4 repairs the existing canonical comparison/preflight boundary and requires fresh complete frozen qualification, its native controlled package, source review and new Q before one distinct same-command recovery and cold audit. Preserve old claims/failures and every physical input/tolerance. After a successful baseline, continue the existing E41 mathematical method in one coherent prospective campaign using measured costs and exact reuse. No arbitrary research quotas, consumed E41 replay or periodic automation. M3/task 3.9, physical validation and target closure remain open.
 
 [ADR0451](../docs/adr/0451-retain-exact-hour-checkpoint-coast.md) retains E44's
 one-day numerical construction: 50 native arcs, all 25 endpoints accepted per
@@ -72,8 +60,7 @@ and ordinary published merge `380fbc5`. ADR0454 preserves the first hosted CI
 failure and its minimal test/workflow recovery; both complete hosted lanes
 now pass at `fafdaf5`. Each original qualification stays scoped to its own
 measured tree; the successful Mac native package was not repeated for unchanged
-production/collector bytes. Automation is PAUSED. E45.3 remains reserved/unstarted
-and still requires separate execution authorization and fresh preflight.
+production/collector bytes. Automation is PAUSED. E45.3 is consumed with the technical refusal preserved in ADR0455; E45.4 requires fresh qualification and exact preflight.
 No new reverse, arrival burn, optimizer or resumed E41 is selected.
 This establishes implementation qualification, not physical accuracy or
 target closure. M3/task 3.9 remains open.

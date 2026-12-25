@@ -1,0 +1,45 @@
+{
+  "CI_outcome": {
+    "attempt": 2,
+    "exact_CI_success": true,
+    "final_observation": "observation-000216.stdout",
+    "head": "2a57e25cf0ce5ec83a9699c367845edfcb0dc3ff",
+    "observations": 217,
+    "run_id": 51746786608,
+    "scientific_dispatch": false
+  },
+  "actual_origin_dev": "604e155adc3dd5a4b22b68d849668072650c402c\trefs/heads/dev",
+  "at_utc": "2026-12-25T13:46:19.117142+00:00",
+  "automation_status": "PAUSED",
+  "checks": {
+    "actual_remote_matches_head": true,
+    "all_164_sources_and_two_collectors_exact": true,
+    "clean_dev": true,
+    "committed_Q_exact": true,
+    "expected_preserved_descendant": true,
+    "original_temp_directory": true,
+    "output_paths_absent": true,
+    "requested_exact_CI_success": true,
+    "run_and_audit_claims_absent": true
+  },
+  "claims": {
+    "audit": "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/ariadna-e45-de8f6ac84ab3c08a-bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c-audit.claim",
+    "run": "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/ariadna-e45-de8f6ac84ab3c08a-bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c-run.claim"
+  },
+  "collector_count": 2,
+  "disk": {
+    "free_bytes": 179402895360,
+    "total_bytes": 994662584320,
+    "used_bytes": 815259688960
+  },
+  "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+  "process_observation": [
+    "23057 88650       00:04   0.9 .venv/bin/python -m pytest --collect-only -q"
+  ],
+  "qualification_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+  "research_quotas_introduced": false,
+  "schema": "ariadna-e45-immediate-execution-admission-v1",
+  "scientific_dispatch": false,
+  "source_count": 164,
+  "temp_directory": "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T"
+}

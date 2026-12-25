@@ -1,12 +1,6 @@
-## Current integration — E45.2 and CI repairs
+## Current — practical M3 and fixed-command admission recovery
 
-ADR0453 local qualification passed and ordinary merge `380fbc5` preserves both histories. [ADR0454](../../../docs/adr/0454-recover-merged-e45-ci.md) retains the first failed CI and its test/workflow-only recovery: exact foreign-prefix refusal with mandatory Mac positive, portable 300/330-minute scheduling, unchanged completion gates. Final [CI51718719995](https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995) passes at exact `fafdaf5`: 12,100 portable / 54 explicit skips and 484 live / 47 explicit platform skips, both clean/frozen at 4,241 files. [Independent verification](../../../docs/adr/experiments/0454-merged-ci-result/independent-verification.json) confirms exact order/completeness, source identity and docs-only descendant `ded19ba`. E45.2/integration/recovery are complete; original source/collector/native evidence stays immutable, E45.3 is excluded and automation is PAUSED.
-
-[ADR0453](../../../docs/adr/0453-integrate-ci-with-ignition-qualification.md)
-records the explicit user authorization to preserve both histories, bind only
-four exact CI source replacements and freshly qualify the combined tree.
-All ADR0452 physics/tolerances and historical authorities remain unchanged;
-old qualification is immutable and E45.3 is excluded. No new milestone work.
+[ADR0455](../../../docs/adr/0455-retain-zero-arc-ignition-refusal.md) retains E45.3's zero-arc technical failure and both consumed claims. Exact `2a57e25` CI passed; actual measured head was the preserved `604e155` descendant. Canonical saved physics matches: runtime tuples versus JSON arrays caused raw manifest equality to refuse before propagation. E45.4 repairs that existing comparison and runs the same admission during preflight, without changing scientific inputs, exclusions or gates. Verify authentic saved and artificial runtime shapes/refusals, fresh complete frozen Make and its controlled package, source review, new Q and cold receipt replay; publish before one distinct fixed-command recovery. Old failure/Q/claims remain immutable. After successful baseline, design and execute a coherent continuation of existing E41 math with measured cost and independently verified corrections. Automation stays PAUSED; M3/task 3.9 and physical validation remain open.
 
 ## E45 — rebaseline the accepted ignition seam with fixed commands
 
@@ -85,7 +79,7 @@ arithmetic and constructor serialization: zero native imports/calls, SPICE,
 integration, optimizer or runtime tests. Source/API and arithmetic reviews
 passed. E45.2 now retains original and integrated local qualifications under
 ADR0452/ADR0453; ordinary merge `380fbc5` is published. Final hosted recovery
-passes at `fafdaf5` under ADR0454; the reserved scientific run is unstarted.
+passes at `fafdaf5` under ADR0454; E45.3 is now consumed with a zero-arc technical refusal; ADR0455 defines distinct recovery.
 Static retained-domain admission, full-volume artificial error/custody/cancellation
 cases, controlled actual endpoint/origin/accounting paths and independent saved
 arithmetic through the real cold entry/auditor have passed. Full frozen

@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "/private/tmp/ariadna-e45-retained-2a57e25-20261225/e45-retained-cold-audit-guard-v2.py", line 29, in <module>
+    runpy.run_module('space_nav.research_native_epoch', run_name='__main__')
+  File "<frozen runpy>", line 229, in run_module
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/__main__.py", line 258, in <module>
+    main()
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/__main__.py", line 182, in main
+    ignition_main(selected, boundary=boundary)
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_entry.py", line 195, in main
+    write(root.parent/f"{root.name}-audit.json", audit(root, repo, boundary))
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_entry.py", line 154, in audit
+    require(process["status"] == "returned"
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 34, in require
+    raise ValueError(f"E37: {message}")
+ValueError: E37: E45 process incomplete or evidence changed
+real 0.13
+user 0.09
+sys 0.01
+            35487744  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2854  page reclaims
+                   6  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 105  voluntary context switches
+                  29  involuntary context switches
+          1269834359  instructions retired
+           433863946  cycles elapsed
+            28295696  peak memory footprint

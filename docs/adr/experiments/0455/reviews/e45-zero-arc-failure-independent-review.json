@@ -1,0 +1,815 @@
+{
+  "check_count": 32,
+  "checks": [
+    {
+      "name": "isolated_bytecode_disabled_stdlib_reader",
+      "passed": true
+    },
+    {
+      "name": "exactly_five_regular_files_no_arc_profile_or_other_directories",
+      "passed": true
+    },
+    {
+      "name": "process_error_and_exact_original_first_error",
+      "passed": true
+    },
+    {
+      "name": "four_process_pins_match_actual_bytes_and_no_unpinned_preprocess_files",
+      "passed": true
+    },
+    {
+      "name": "process_retained_bytes_exactly_preprocess_files",
+      "passed": true
+    },
+    {
+      "name": "fivefile_total_including_final_process_json",
+      "passed": true
+    },
+    {
+      "name": "qualification_exact_recorded_pin_and_committed_authority",
+      "passed": true
+    },
+    {
+      "name": "head_stage_and_method_are_exact",
+      "passed": true
+    },
+    {
+      "name": "manifest_runtime_and_164_source_map_match_Q_exactly",
+      "passed": true
+    },
+    {
+      "name": "all_164_scientific_source_blobs_match_qualified_604_authority",
+      "passed": true
+    },
+    {
+      "name": "both_collector_blobs_match_qualified_604_authority",
+      "passed": true
+    },
+    {
+      "name": "source_compatibility_new_map_matches_manifest",
+      "passed": false
+    },
+    {
+      "name": "saved_mass_runtime_tangent_and_cutoff_match_correct_accepted_T2_context",
+      "passed": true
+    },
+    {
+      "name": "physical_seed_matches_correct_accepted_T2_context",
+      "passed": true
+    },
+    {
+      "name": "zero_saved_JSON_differences_after_exact_allowed_resource_and_manifest_filters",
+      "passed": true
+    },
+    {
+      "name": "fresh_and_historical_force_canonical_bytes_match_exact_resource_fingerprint",
+      "passed": true
+    },
+    {
+      "name": "source_inferred_synthetic_restoration_has_exactly_18_type_only_differences",
+      "passed": true
+    },
+    {
+      "name": "source_inferred_synthetic_original_raw_manifest_equality_refuses",
+      "passed": true
+    },
+    {
+      "name": "same_synthetic_operands_have_exact_canonical_manifest_equality",
+      "passed": true
+    },
+    {
+      "name": "canonical_manifest_comparison_still_detects_synthetic_physical_value_change",
+      "passed": true
+    },
+    {
+      "name": "run_stderr_records_exact_original_exception_and_preprofile_admit_stack",
+      "passed": true
+    },
+    {
+      "name": "audit_stderr_records_expected_incomplete_process_refusal",
+      "passed": true
+    },
+    {
+      "name": "audit_guard_reports_no_blocked_or_loaded_scientific_imports",
+      "passed": true
+    },
+    {
+      "name": "no_successful_maintained_audit_artifact_published",
+      "passed": true
+    },
+    {
+      "name": "saved_immediate_before_record_reports_zero_prior_run_and_audit_attempts",
+      "passed": true
+    },
+    {
+      "name": "consumed_audit_claim_matches_original_Q_and_run_root",
+      "passed": true
+    },
+    {
+      "name": "consumed_run_claim_matches_original_Q_and_run_root",
+      "passed": true
+    },
+    {
+      "name": "exactly_original_run_and_audit_claims_were_observed",
+      "passed": true
+    },
+    {
+      "name": "both_outer_time_records_complete",
+      "passed": true
+    },
+    {
+      "name": "outer_run_rss_matches_inner_final_process_rss",
+      "passed": true
+    },
+    {
+      "name": "historical_604_admit_used_raw_filtered_manifest_dict_equality",
+      "passed": true
+    },
+    {
+      "name": "exact_historical_ignition_audit_source_hash_matches_saved_Q",
+      "passed": true
+    }
+  ],
+  "correct_reference": {
+    "path": "docs/adr/experiments/0445/campaign/observations/case-00000030/context.json",
+    "reason": "ignition_contract._reference selects accepted case30 T2; admit_static binds original_base to that context.",
+    "sha256": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f"
+  },
+  "created_at_utc": "2026-12-25T14:07:24.674186+00:00",
+  "first_error": {
+    "message": "E37: E45 physical resources changed",
+    "type": "ValueError"
+  },
+  "immutable_source_evidence": [
+    {
+      "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+      "matching_lines": [
+        {
+          "line": 31,
+          "text": "TRIAL_PATH = \"docs/adr/experiments/0445/campaign/observations/case-00000030/pair/trial.json\""
+        },
+        {
+          "line": 240,
+          "text": "def _reference("
+        },
+        {
+          "line": 244,
+          "text": "    case = 30 if role == \"T2\" else 31"
+        },
+        {
+          "line": 245,
+          "text": "    root = f\"docs/adr/experiments/0445/campaign/observations/case-{case:08d}\""
+        },
+        {
+          "line": 419,
+          "text": "            \"original_base\": refs[\"T2\"][\"context\"],"
+        }
+      ],
+      "path": "src/space_nav/research_native_epoch/ignition_contract.py",
+      "sha256": "75a86e186fd5a4ec9bb2de48cdb0f6aba318bec98de56adcb4ad04195bc729ee"
+    },
+    {
+      "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+      "matching_lines": [
+        {
+          "line": 83,
+          "text": "def admit(base: CaseData, bundle: CaseData, compatibility: CaseData) -> None:"
+        },
+        {
+          "line": 85,
+          "text": "    old = bundle[\"original_base\"]"
+        },
+        {
+          "line": 95,
+          "text": "    excluded = {\"resources\", \"resources_sha256\"}"
+        },
+        {
+          "line": 98,
+          "text": "    allowed = {\"source_sha256\", \"qualification_sha256\"}"
+        },
+        {
+          "line": 101,
+          "text": "            and {k: v for k, v in base[\"manifest\"].items()"
+        },
+        {
+          "line": 102,
+          "text": "                 if k not in {\"head\", \"sources\", \"qualification_sha256\"}}"
+        },
+        {
+          "line": 104,
+          "text": "                if k not in {\"head\", \"sources\", \"qualification_sha256\"}}, \"E45 physical resources changed\")"
+        }
+      ],
+      "path": "src/space_nav/research_native_epoch/ignition_audit.py",
+      "sha256": "4fcfcedf93f512d57ac6a87614b84045644ef1b4d5091f11650a2a4569e67136"
+    },
+    {
+      "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+      "matching_lines": [
+        {
+          "line": 32,
+          "text": "    def prepare(self, manifest: CaseData, archive: ArchiveAdmission,"
+        },
+        {
+          "line": 55,
+          "text": "    def prepare(manifest: CaseData, archive: ArchiveAdmission,"
+        },
+        {
+          "line": 58,
+          "text": "        old = bundle[\"original_base\"]"
+        },
+        {
+          "line": 59,
+          "text": "        base = evidence.freeze(old[\"saved\"], setup.seed.as_record(), setup.manifest,"
+        }
+      ],
+      "path": "src/space_nav/research_native_epoch/workflow.py",
+      "sha256": "32f76d589994036ee22aeb589c984821aacf717759693f0956e5a5636aa75cc0"
+    },
+    {
+      "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+      "matching_lines": [
+        {
+          "line": 143,
+          "text": "        \"srp\": asdict(environment.solar_radiation_pressure), \"relativity\": asdict(environment.relativity),"
+        },
+        {
+          "line": 144,
+          "text": "        \"collision\": asdict(environment.collision_resource),"
+        },
+        {
+          "line": 157,
+          "text": "    return NativeSetup(seed, environment, manifest | {\"forces\": forces})"
+        }
+      ],
+      "path": "src/space_nav/research_e33/native.py",
+      "sha256": "258013071c33fa50addef63dcef4ffcbc22460478bd37382429ba327ede939f7"
+    },
+    {
+      "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+      "matching_lines": [
+        {
+          "line": 240,
+          "text": "class _SolarRadiationPressureResource:"
+        },
+        {
+          "line": 247,
+          "text": "    occulting_bodies: tuple[str, ...]"
+        },
+        {
+          "line": 274,
+          "text": "class _CollisionSurfaceResource:"
+        },
+        {
+          "line": 276,
+          "text": "    expected_radius_vector_m: tuple[float, float, float]"
+        },
+        {
+          "line": 277,
+          "text": "    actual_radius_vector_m: tuple[float, float, float]"
+        },
+        {
+          "line": 282,
+          "text": "class _CollisionResource:"
+        },
+        {
+          "line": 287,
+          "text": "    surfaces: tuple[_CollisionSurfaceResource, ...]"
+        },
+        {
+          "line": 854,
+          "text": "        surfaces=tuple(surfaces),"
+        }
+      ],
+      "path": "src/space_nav/trajectory.py",
+      "sha256": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a"
+    },
+    {
+      "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+      "matching_lines": [
+        {
+          "line": 128,
+          "text": "def freeze(saved: CaseData, seed: CaseData, manifest: CaseData, rate: float, runtime_tangent: float) -> CaseData:"
+        },
+        {
+          "line": 131,
+          "text": "    return {\"saved\": saved, \"seed\": seed, \"manifest\": manifest,"
+        },
+        {
+          "line": 145,
+          "text": "         and encode(manifest[\"forces\"]) == encode(saved[\"forces\"])"
+        }
+      ],
+      "path": "src/space_nav/research_e38/evidence.py",
+      "sha256": "2f46738f4396d62138ff5bd11b6fe696db3a83a68a3fe418d0b81f6e3ed9b4e6"
+    },
+    {
+      "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+      "matching_lines": [
+        {
+          "line": 40,
+          "text": "def encode(data: object) -> bytes:"
+        },
+        {
+          "line": 42,
+          "text": "    return (json.dumps(data, sort_keys=True, indent=2, allow_nan=False) + \"\\n\").encode("
+        }
+      ],
+      "path": "src/space_nav/research_e31/tnw_refusal_contract.py",
+      "sha256": "4b8874b573904d031798d73c0c97e68efe57f1ce63530263b311925928ac7bf9"
+    },
+    {
+      "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+      "matching_lines": [
+        {
+          "line": 151,
+          "text": "def audit(root: Path, repo: Path, boundary: workflow.Boundary) -> CaseData:"
+        },
+        {
+          "line": 154,
+          "text": "    require(process[\"status\"] == \"returned\""
+        },
+        {
+          "line": 156,
+          "text": "            \"E45 process incomplete or evidence changed\")"
+        },
+        {
+          "line": 194,
+          "text": "        claim(repo, request[\"qualification_sha256\"], \"audit\", root)"
+        },
+        {
+          "line": 220,
+          "text": "    start, cpu = time.monotonic(), time.process_time()"
+        },
+        {
+          "line": 241,
+          "text": "        claim(repo, args.pin, \"run\", root)"
+        },
+        {
+          "line": 253,
+          "text": "        workflow.collect(root, bundle, base, setup, boundary, request, manifest, authority, archive)"
+        }
+      ],
+      "path": "src/space_nav/research_native_epoch/ignition_entry.py",
+      "sha256": "0c7701562697560945261a8935ddeeb7a38270313f9d2e12642fb9fc1d05a741"
+    },
+    {
+      "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+      "matching_lines": [
+        {
+          "line": 251,
+          "text": "def collect(root: Path, bundle: CaseData, base: CaseData, setup: Any,"
+        },
+        {
+          "line": 255,
+          "text": "    admit(base, bundle, request[\"source_compatibility\"])"
+        },
+        {
+          "line": 269,
+          "text": "            folder.mkdir()"
+        }
+      ],
+      "path": "src/space_nav/research_native_epoch/ignition_workflow.py",
+      "sha256": "00b9b871ba69dcb23303f6dec87dac67e3a6ed38128e031a887b6a5d3fe4062f"
+    }
+  ],
+  "limitations": [
+    "No completed numerical operands exist; this review proves refusal custody, not numerical success.",
+    "Current worktree may contain root recovery edits; all scientific source conclusions here use immutable recorded604 Git blobs, never those edits.",
+    "Claim existence and saved before-dispatch records corroborate one consumed authorized route; this reader does not independently reconstruct every historical process invocation.",
+    "The completed cold auditor refused at process integrity before scientific evidence audit; no successful audit report exists."
+  ],
+  "passed": false,
+  "passed_count": 31,
+  "physical_comparison": {
+    "classification": "No saved physical value or filtered resource/runtime/hash drift. Expected excluded receipt/source metadata differs. The inferred tuple/list mismatch is a representation defect in raw equality, not evidence of changed physics.",
+    "force_canonical_sha256": "e8fbbd23deeb7536cf18be088c9fe667255166fd6b22048e6d8bd7e5d4d51248",
+    "full_saved_JSON_difference_paths": [
+      {
+        "actual": "604e155adc3dd5a4b22b68d849668072650c402c",
+        "historical": "c00fe578b1a0510c07b5375537f0cd809caa823e",
+        "path": "/manifest/head"
+      },
+      {
+        "actual": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+        "historical": "996ede32ff7304693221d2a77272f57b2b06d16d652fa816f2e3eaec62067342",
+        "path": "/manifest/qualification_sha256"
+      },
+      {
+        "actual": "1ae06c72da727f86dc24ec68aea653901e350b24211751dd9a23d5df7d1d7e53",
+        "historical": "54ea0035e89db478278df5213caef32916cf0026328497548209871efcb57c5b",
+        "path": "/manifest/sources/src~1space_nav~1research_central_response_cli.py"
+      },
+      {
+        "actual": "105697d8aeba9ba969c8b97219101ef9b7379f67f0b58cfa553b2fe5f31fce3d",
+        "historical": "8ad4dc99bb1bdd2caccc9421fe45add6cdf4d6c9b1a94dbdfd0d03460f12ca5e",
+        "path": "/manifest/sources/src~1space_nav~1research_central_trial_cli.py"
+      },
+      {
+        "actual": "17040c4f31a168c8187ed3232d396c9b35cc7ce2866c46a423f682165c7d7b43",
+        "historical": "f5ab39fcef8ea612cb30191309469089a603c133b70cebb22ce40ccd2dc93cb5",
+        "path": "/manifest/sources/src~1space_nav~1research_central_trial_native.py"
+      },
+      {
+        "actual": "140791a32d78ccfd97e8edf88be1a5702d9097bb3867a8b6c8445e80e81cf269",
+        "historical": "121c05e9c9588d4a730e6f4c958fc149e649a6dee2c88265076a13924a5bd073",
+        "path": "/manifest/sources/src~1space_nav~1research_e37~1flight.py"
+      },
+      {
+        "actual": "4262a2e2024a3ca7ceab9d82ba211ec26ff72e86a830d9db5dc1e29dc344cbff",
+        "historical": "631658bf9c93dd9062f1e17358fb172259b060dd926e2af21f5cb283e5aea648",
+        "path": "/manifest/sources/src~1space_nav~1research_e37~1verify.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1__init__.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1__main__.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1audit.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1capture.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ignition_audit.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ignition_budget.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ignition_contract.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ignition_controls_audit.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ignition_entry.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ignition_flight.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ignition_qualification.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ignition_workflow.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1inputs.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ladder_arithmetic.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ladder_contract.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ladder_controls_audit.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ladder_entry.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1ladder_workflow.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1terminal.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1terminal_audit.py"
+      },
+      {
+        "missing": "historical",
+        "path": "/manifest/sources/src~1space_nav~1research_native_epoch~1workflow.py"
+      },
+      {
+        "actual": "ef00be0ffff2d290d9eba9eb490cca5009d67e62f964d4b9ba6e2696b02b9dc4",
+        "historical": "6b2c4a7a4269d686704dfc75cd3706353125ba9267706e7c686cd1ef2fd85078",
+        "path": "/manifest/sources/src~1space_nav~1research_orbit_campaign.py"
+      },
+      {
+        "actual": "0b72c01464a3aa24eba768d47509d666337eb7195301bc7abf341d9a73f63f47",
+        "historical": "e529d2dfd2fa0683c429135c7ff66397846cf2cce88444e8537c89d51f2d44bd",
+        "path": "/manifest/sources/src~1space_nav~1research_propagation.py"
+      },
+      {
+        "actual": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+        "historical": "996ede32ff7304693221d2a77272f57b2b06d16d652fa816f2e3eaec62067342",
+        "path": "/seed/resources/qualification_sha256"
+      },
+      {
+        "actual": "15eb608f4abf51e04b2e880d39d808e1c0a233d72ec342e5196ae352f120a292",
+        "historical": "3425291beb6fd804f6b914620f7c6d30a25c2045169b79cd3122aabaf16efb9b",
+        "path": "/seed/resources/source_sha256"
+      },
+      {
+        "actual": "5c14a0919ad9c1bc4240b0c2e7060a7b4863929a8f330c4d2fbbe7124000192f",
+        "historical": "faeaf041bed02fd33890a62d8703294855f2333880af54e1ebe49fd13e625b6c",
+        "path": "/seed/resources_sha256"
+      }
+    ],
+    "inference_limit": "The failed process did not save runtime Python types; 18 paths are deduced from exact604 dataclass fields/asdict and illustrated synthetically, not directly observed runtime objects.",
+    "saved_JSON_filtered_manifest_differences": [],
+    "saved_JSON_filtered_resource_differences": [],
+    "source_inferred_runtime_type_paths": [
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/0/actual_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/0/expected_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/1/actual_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/1/expected_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/2/actual_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/2/expected_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/3/actual_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/3/expected_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/4/actual_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/4/expected_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/5/actual_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/5/expected_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/6/actual_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/6/expected_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/7/actual_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/collision/surfaces/7/expected_radius_vector_m"
+      },
+      {
+        "actual_type": "tuple",
+        "historical_type": "list",
+        "path": "/manifest/forces/srp/occulting_bodies"
+      }
+    ]
+  },
+  "process": {
+    "cpu_s": 2.029771000000011,
+    "digests": {
+      "base.json": "f1f9bcdf84209453ef1ffc86cd86068958d18b14cf6eecaabd42125a6e78378e",
+      "first-error.json": "eee5d36419ae4c57ba5fe4b0eaa8968ed52bdb91759eb2e77c379c7b7e576c05",
+      "qualification.json": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+      "request.json": "1a0b80ec36e071e515f1644b871f600a95b2729c8ea685cb1b98717e6ca146f9"
+    },
+    "elapsed_s": 2.4120863750576973,
+    "maximum_resident_set_size": 1182793728,
+    "retained_bytes": 952795,
+    "status": "process-error"
+  },
+  "qualification_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+  "recorded_actual_head": "604e155adc3dd5a4b22b68d849668072650c402c",
+  "request_identity": {
+    "method_id": "hour-checkpoint-ignition-rebaseline-v1",
+    "plan_sha256": "dbff439062c31509fc693f2377a61b4736448020b18f11efd1382c0d475da8cb",
+    "qualification_path": "docs/adr/experiments/0453-integrated-ignition-qualification.json",
+    "qualification_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+    "qualified_head": "604e155adc3dd5a4b22b68d849668072650c402c",
+    "resources": {
+      "disk_free_bytes": 179229835264,
+      "disk_total_bytes": 994662584320,
+      "logical_cpus": 14,
+      "physical_memory_bytes": 38654705664
+    },
+    "stage": "E45.3",
+    "terminal_bridge_sha256": "0b2e785f967ce02d78721e6a2447ee790848f95549b508d576b0364bde3a3d02"
+  },
+  "retained_bytes_before_final_process_json": 952795,
+  "retained_total_bytes_including_final_process_json": 953341,
+  "retention_and_attempts": {
+    "attempted_arc_evidence": "collect calls admit before creating T2/T3 or dispatch; exact five root files and traceback at that admit show no retained arc or profile was reached.",
+    "attempted_arcs": 0,
+    "audit_completed": false,
+    "audit_import_guard": {
+      "blocked_import_attempts": [],
+      "bytecode_writes": false,
+      "forbidden_roots": [
+        "numpy",
+        "scipy",
+        "spiceypy",
+        "tudatpy"
+      ],
+      "isolated_process": true,
+      "loaded_scientific_modules": [],
+      "maintained_entry": "space_nav.research_native_epoch",
+      "maintained_entry_returned": false,
+      "mode": "audit",
+      "schema": "ariadna-e45-retained-cold-import-guard-v1",
+      "selector": "--ignition-rebaseline"
+    },
+    "claims": {
+      "audit": {
+        "bytes": 186,
+        "path": "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/ariadna-e45-de8f6ac84ab3c08a-bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c-audit.claim",
+        "record": {
+          "kind": "audit",
+          "output": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/run",
+          "qualification_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c"
+        },
+        "sha256": "a7eaf0adbac7770d294047e87477eccc14676880cac59febfd5392cc20b6b88f"
+      },
+      "run": {
+        "bytes": 184,
+        "path": "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/ariadna-e45-de8f6ac84ab3c08a-bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c-run.claim",
+        "record": {
+          "kind": "run",
+          "output": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/run",
+          "qualification_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c"
+        },
+        "sha256": "92db3af855f1f8278d3713b43e08effe4fe960739ee53654de43fc12f61edd20"
+      }
+    },
+    "logs_and_observations": {
+      "audit-import-guard.json": {
+        "bytes": 421,
+        "sha256": "ccafea89f43799358d497a051197db00cff373e88a9ba788798ab5104c33bde2"
+      },
+      "audit.stderr": {
+        "bytes": 1974,
+        "sha256": "6ffd93764b3ba906e6590a1ed52d7a1c9e014f83a07df7268a9839d24268629b"
+      },
+      "audit.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "before-sole-retained-dispatch.json": {
+        "bytes": 2039,
+        "sha256": "80de1e9334bbaab1a476b56ef39bd75ab951a2713ef2bbb6cb08d3c832e81a8f"
+      },
+      "e45-retained-cold-audit-guard-v2.py": {
+        "bytes": 2207,
+        "sha256": "ab72311c2ba872b6a2b3e904476a4d40ab5d28379c363de7bc41313742dd527a"
+      },
+      "preflight.stderr": {
+        "bytes": 758,
+        "sha256": "ec172a0864221572b24d4b39407e84070d1495257ece84ab816e65ca92f19a80"
+      },
+      "preflight.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run.stderr": {
+        "bytes": 1938,
+        "sha256": "c8b59661dae55ea355d15ae73c57bf5a1e0e81323c68fc3840c371d4b5ecdc2f"
+      },
+      "run.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "outer_time_records": {
+      "audit": {
+        "maximum_resident_set_size_bytes": 35487744,
+        "peak_memory_footprint_bytes": 28295696,
+        "real_s": 0.13,
+        "sys_s": 0.01,
+        "user_s": 0.09
+      },
+      "run": {
+        "maximum_resident_set_size_bytes": 1182793728,
+        "peak_memory_footprint_bytes": 773129680,
+        "real_s": 198.6,
+        "sys_s": 33.34,
+        "user_s": 161.34
+      }
+    },
+    "retained_audit_claims_consumed": 1,
+    "retained_run_claims_consumed": 1,
+    "returncode_evidence_limit": "Exit1 values were observed by root orchestration and supplied to reviewer; saved stderr alone authenticates refusal and timing, not an OS exit status.",
+    "root_observed_audit_returncode": 1,
+    "root_observed_run_returncode": 1,
+    "timing_limit": "Outer time covers the whole CLI process; inner process.json measures only its explicitly timed run block. No native hotspot attribution is inferred."
+  },
+  "reviewer_python": {
+    "bytecode_disabled": true,
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "isolated": true,
+    "version": "3.12.14 (main, Sep  3 2026, 03:46:19) [Clang 21.1.8 ]"
+  },
+  "schema": "ariadna-e45-independent-saved-refusal-review-v1",
+  "scientific_disposition": {
+    "E45_3_single_attempt_consumed": true,
+    "M3_and_task_3_9_closed": false,
+    "numerical_baseline_established": false,
+    "outcome": "ignition-baseline-refused-before-first-arc",
+    "physical_validation": false,
+    "target_closure": false
+  },
+  "scope": "Saved bytes and immutable Git objects only; no project execution or imports, tests, native, SPICE, scientific admission or audit invocation.",
+  "script_sha256": "a96cb9997a515335f471e0d83761adbaeffe0af3d0e72587d574b8f427e2aaa3",
+  "sealed_run_directories": [],
+  "sealed_run_files": {
+    "base.json": {
+      "bytes": 83450,
+      "sha256": "f1f9bcdf84209453ef1ffc86cd86068958d18b14cf6eecaabd42125a6e78378e"
+    },
+    "first-error.json": {
+      "bytes": 79,
+      "sha256": "eee5d36419ae4c57ba5fe4b0eaa8968ed52bdb91759eb2e77c379c7b7e576c05"
+    },
+    "process.json": {
+      "bytes": 546,
+      "sha256": "80b1af375931e646579f4a1b73da9049fff75fb677bd705225dc8dcdb6b6225d"
+    },
+    "qualification.json": {
+      "bytes": 865113,
+      "sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c"
+    },
+    "request.json": {
+      "bytes": 4153,
+      "sha256": "1a0b80ec36e071e515f1644b871f600a95b2729c8ea685cb1b98717e6ca146f9"
+    }
+  },
+  "technical_recovery_recommendation": {
+    "next_stage": "Preserve E45.3 failure and sole cold refusal in ADR0455; changed scientific source requires fresh Q/native-package validation and fresh output/claims for an explicitly designed E45.4. Do not retry or resume consumed E45.3.",
+    "scientific_effect": "No field/value/order/hash or tolerance is removed or changed. JSON arrays intentionally represent both tuple and list. Canonical encoding still refuses NaN/Infinity and detects changed physical values.",
+    "smallest_fix": "In ignition_audit.admit keep all existing field exclusions and seed/resource gates; compare the two filtered manifests with maintained encode(...) canonical bytes, following existing E38 verify_context forces comparison.",
+    "tests_to_run_by_root": [
+      "Use a realistic tuple-bearing fresh SRP/collision manifest against its immutable JSON reference in maintained admit; require pass with canonical equality.",
+      "Mutate physical SRP/collision/order/radius/guard/runtime/hash values separately; each must still refuse under the same allowed metadata exclusions.",
+      "Ensure zero retained arc dispatch when input/preflight refuses; use existing full Make output for the fixed source once available, without counting this reader as a test or receipt audit."
+    ]
+  }
+}

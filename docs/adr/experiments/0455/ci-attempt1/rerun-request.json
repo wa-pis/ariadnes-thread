@@ -1,0 +1,13 @@
+{
+  "at_utc": "2026-12-25T10:38:01.130476+00:00",
+  "command": [
+    "/opt/homebrew/bin/gh",
+    "run",
+    "rerun",
+    "51746786608",
+    "--failed"
+  ],
+  "rationale": "All required jobs failed before tests during Curl28 package download; one unchanged same-commit operational rerun.",
+  "returncode": 0,
+  "scientific_dispatch": false
+}

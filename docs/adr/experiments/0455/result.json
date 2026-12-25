@@ -1,0 +1,460 @@
+{
+  "CI_run": 51746786608,
+  "CI_successful_attempt": 2,
+  "M3_task_3_9_closed": false,
+  "T2_T3_difference": null,
+  "attempted_native_arcs": 0,
+  "automation": "PAUSED; no periodic restart",
+  "cold_audit_error": "E37: E45 process incomplete or evidence changed",
+  "cold_audit_exit_code": 1,
+  "cold_audit_outer": {
+    "cpu_system_s": 0.01,
+    "cpu_user_s": 0.09,
+    "peak_rss_bytes": 35487744,
+    "wall_s": 0.13
+  },
+  "cold_audit_scientific_imports": 0,
+  "consumed_audit_claim": true,
+  "consumed_run_claim": true,
+  "diagnosis": "Source-inferred dataclasses.asdict tuples versus archived JSON arrays; filtered saved scientific bytes equal. No live in-memory capture was made.",
+  "files": {
+    "ci-attempt1/failed-log.command.json": {
+      "bytes": 157,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/failed-log.command.json",
+      "sha256": "365b7d5a91029792d18207d5fffc6802b92fbe87f0bc8472dc8b015b3eb2228a"
+    },
+    "ci-attempt1/failed-log.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/failed-log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-attempt1/failed-log.stdout": {
+      "bytes": 652841,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/failed-log.stdout",
+      "sha256": "49c4fbe4b13bedbbd02b76621e6fecff6dcf5383937c31fa7246e2ed0a82879c"
+    },
+    "ci-attempt1/jobs.command.json": {
+      "bytes": 170,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/jobs.command.json",
+      "sha256": "25edebb762a7b3bb1fd726fa36c26f2d934bf995ee402ead0de3ad87fa307771"
+    },
+    "ci-attempt1/jobs.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/jobs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-attempt1/jobs.stdout": {
+      "bytes": 12735,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/jobs.stdout",
+      "sha256": "7cc93138432cb1bdbe49ac613158fc1e05184eb1cd26f0516e5c0e94a6e72930"
+    },
+    "ci-attempt1/local-channel-HEAD-probe.json": {
+      "bytes": 674,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/local-channel-HEAD-probe.json",
+      "sha256": "cbfea746a8fa6d44e3352d0c42681150bef295b9ee0164e17431c116f9d36757"
+    },
+    "ci-attempt1/rerun-request.json": {
+      "bytes": 341,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/rerun-request.json",
+      "sha256": "b4291e7211064b5d3f81ad5077ceef247550f2568eb13f297320be50d5fb9318"
+    },
+    "ci-attempt1/rerun-request.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/rerun-request.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-attempt1/rerun-request.stdout": {
+      "bytes": 0,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/rerun-request.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-attempt1/run.command.json": {
+      "bytes": 152,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/run.command.json",
+      "sha256": "58ce3ec6a22cfe4a1c0ce0c005788c9aae65f565bb8c64eba929091d49132bb3"
+    },
+    "ci-attempt1/run.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/run.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-attempt1/run.stdout": {
+      "bytes": 13163,
+      "original_path": "/private/tmp/e45-2a57e25-ci-failure-attempt1/run.stdout",
+      "sha256": "5598e142932690fab8ea828972dc9d73801fd3b8d4c9f2a7b88f96f290232108"
+    },
+    "ci-attempt2/final-ci-independent-review-script.py": {
+      "bytes": 12602,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/final-ci-independent-review-script.py",
+      "sha256": "e1e03b4b0e1b8509082e93f5a6e1b3b73701264323ee123e6a24661c716d941b"
+    },
+    "ci-attempt2/final-ci-independent-review.json": {
+      "bytes": 38428,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/final-ci-independent-review.json",
+      "sha256": "6670af72e2d30a704a6b3d704ece6d283817472a6ba96fa0e38bdd59aff70cf8"
+    },
+    "ci-attempt2/final-ci-independent-review.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/final-ci-independent-review.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-attempt2/final-ci-independent-review.stdout": {
+      "bytes": 231,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/final-ci-independent-review.stdout",
+      "sha256": "f0ddf504a7f3575c2cc6f008532532c73beaf05d5cb413ec081593420ffe7700"
+    },
+    "ci-attempt2/github-artifact-metadata-final.json": {
+      "bytes": 1439,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/github-artifact-metadata-final.json",
+      "sha256": "65989f881f1f6a6e30df1aa962b9bd5ce2f35bde1c67ba90309f00f3015b2168"
+    },
+    "ci-attempt2/github-artifact-metadata-final.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/github-artifact-metadata-final.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-attempt2/live-independent-review.json": {
+      "bytes": 44835,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/live-independent-review.json",
+      "sha256": "c19ccfd9cdd76efd9d75e4c0f130e6c7637865dc5a35351381b2d2549cc6829d"
+    },
+    "ci-attempt2/live-independent-verifier.py": {
+      "bytes": 23569,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/live-independent-verifier.py",
+      "sha256": "aa52c4bb9900afddcf7c3def5b4adc349f31d1c125ae5d0cf8353b504997cbc6"
+    },
+    "ci-attempt2/live-independent-verifier.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/live-independent-verifier.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-attempt2/live-independent-verifier.stdout": {
+      "bytes": 213,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/live-independent-verifier.stdout",
+      "sha256": "553731e4921da2cdf37f4cf1d797ae634c3c42284265370e2aab29168d0b392b"
+    },
+    "ci-attempt2/portable-independent-review.json": {
+      "bytes": 45213,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/portable-independent-review.json",
+      "sha256": "5179ae508748d5f8071896154397a51055f4a76d63ed51fd0fca8dcb0ca70484"
+    },
+    "ci-attempt2/portable-independent-verifier.py": {
+      "bytes": 25824,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/portable-independent-verifier.py",
+      "sha256": "cc6c37240f37b85e61235915967f388b2315e778d15fb7b386ae5419fab145a4"
+    },
+    "ci-attempt2/portable-independent-verifier.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/portable-independent-verifier.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-attempt2/portable-independent-verifier.stdout": {
+      "bytes": 221,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/portable-independent-verifier.stdout",
+      "sha256": "c6f1d08ddb7542a222943691d7aa3898a43421284ad603b914dd9f927af389ed"
+    },
+    "ci-attempt2/portable-verifier-preparation.json": {
+      "bytes": 3423,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/portable-verifier-preparation.json",
+      "sha256": "86de282b66e0feb006b7d660c62d04da79cab43e04541c4ffda9b252dd49d8d1"
+    },
+    "ci-attempt2/validation-live-51746786608-2.zip": {
+      "bytes": 1573013,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/validation-live-51746786608-2.zip",
+      "sha256": "693ab21944e253a9e3d30a620fc980cfd15f9c17d06e50d55b1c1f254b2cb0b0"
+    },
+    "ci-attempt2/validation-live-download.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/validation-live-download.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-attempt2/validation-portable-51746786608-2.zip": {
+      "bytes": 3676356,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/validation-portable-51746786608-2.zip",
+      "sha256": "1b0d630250c248ddcee2aa37cda33fa4c3162a96e4f9d30c0cb788edcd769448"
+    },
+    "ci-attempt2/validation-portable-download.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/validation-portable-download.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-observer.tar.gz": {
+      "bytes": 37131,
+      "original_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-20261225",
+      "sha256": "4509d16c3166c610b75efdb2aacea24811c385c3feb3eff4083b9c6de16dcfaf"
+    },
+    "claims/ariadna-e45-de8f6ac84ab3c08a-bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c-audit.claim": {
+      "bytes": 186,
+      "original_path": "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/ariadna-e45-de8f6ac84ab3c08a-bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c-audit.claim",
+      "sha256": "a7eaf0adbac7770d294047e87477eccc14676880cac59febfd5392cc20b6b88f"
+    },
+    "claims/ariadna-e45-de8f6ac84ab3c08a-bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c-run.claim": {
+      "bytes": 184,
+      "original_path": "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/ariadna-e45-de8f6ac84ab3c08a-bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c-run.claim",
+      "sha256": "92db3af855f1f8278d3713b43e08effe4fe960739ee53654de43fc12f61edd20"
+    },
+    "execution/audit-import-guard.json": {
+      "bytes": 421,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/audit-import-guard.json",
+      "sha256": "ccafea89f43799358d497a051197db00cff373e88a9ba788798ab5104c33bde2"
+    },
+    "execution/audit.stderr": {
+      "bytes": 1974,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/audit.stderr",
+      "sha256": "6ffd93764b3ba906e6590a1ed52d7a1c9e014f83a07df7268a9839d24268629b"
+    },
+    "execution/audit.stdout": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/audit.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution/authorization-envelope.json": {
+      "bytes": 1313,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/authorization-envelope.json",
+      "sha256": "f8cc2feb9fb3501e57b8ddd08151016699e9ca6eadf6db73a2fcdf011a21ecc2"
+    },
+    "execution/before-sole-retained-dispatch.json": {
+      "bytes": 2039,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/before-sole-retained-dispatch.json",
+      "sha256": "80de1e9334bbaab1a476b56ef39bd75ab951a2713ef2bbb6cb08d3c832e81a8f"
+    },
+    "execution/descendant-review-604e155-20261225/independent-descendant-review-v2.json": {
+      "bytes": 34307,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/descendant-review-604e155-20261225/independent-descendant-review-v2.json",
+      "sha256": "260d2264481adac066ce2e4a182ef1a16ced14fa1990c6eb0b1db2e001da5dc8"
+    },
+    "execution/descendant-review-604e155-20261225/independent-descendant-review.json": {
+      "bytes": 25969,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/descendant-review-604e155-20261225/independent-descendant-review.json",
+      "sha256": "9f9704d56461f3e3f93395613e1e6da243c9ef41c783347333dc3241c11c6e64"
+    },
+    "execution/descendant-review-604e155-20261225/independent-descendant-verifier-v2.py": {
+      "bytes": 27912,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/descendant-review-604e155-20261225/independent-descendant-verifier-v2.py",
+      "sha256": "b4f70901eb272d8041a80a1b55ad40060ce6d7ae33993b945902eb13c49bdbcd"
+    },
+    "execution/descendant-review-604e155-20261225/independent-descendant-verifier-v2.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/descendant-review-604e155-20261225/independent-descendant-verifier-v2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution/descendant-review-604e155-20261225/independent-descendant-verifier-v2.stdout": {
+      "bytes": 272,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/descendant-review-604e155-20261225/independent-descendant-verifier-v2.stdout",
+      "sha256": "8bfe9ae5cd5218f2c4f042212562dd062f605ea06626d629d3fe24124556e479"
+    },
+    "execution/descendant-review-604e155-20261225/independent-descendant-verifier.py": {
+      "bytes": 27514,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/descendant-review-604e155-20261225/independent-descendant-verifier.py",
+      "sha256": "8c4ce0d9de2bd7037baad72bf8dd3eb737990f42f4e92a604d4dc1888ccd9919"
+    },
+    "execution/descendant-review-604e155-20261225/independent-descendant-verifier.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/descendant-review-604e155-20261225/independent-descendant-verifier.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution/descendant-review-604e155-20261225/independent-descendant-verifier.stdout": {
+      "bytes": 472,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/descendant-review-604e155-20261225/independent-descendant-verifier.stdout",
+      "sha256": "dce217955e54d234bc03b5d79dd03aed7066519aed5c307fa379e0caa2bb8072"
+    },
+    "execution/descendant-review-604e155-20261225/review-attempt-index.json": {
+      "bytes": 2081,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/descendant-review-604e155-20261225/review-attempt-index.json",
+      "sha256": "dd0661dc76a31cc72dc64b0712420f440a013a3c3acbf65b418fc54d2c77df15"
+    },
+    "execution/e45-retained-cold-audit-guard-v2.py": {
+      "bytes": 2207,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/e45-retained-cold-audit-guard-v2.py",
+      "sha256": "ab72311c2ba872b6a2b3e904476a4d40ab5d28379c363de7bc41313742dd527a"
+    },
+    "execution/e45-retained-cold-audit-guard.py": {
+      "bytes": 1876,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/e45-retained-cold-audit-guard.py",
+      "sha256": "f187ef90603343d961ce5439c8519b2e5c4d8cba24180890abe9efe59d9cbf5e"
+    },
+    "execution/e45-retained-measure-stage.py": {
+      "bytes": 1830,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/e45-retained-measure-stage.py",
+      "sha256": "2746189cd4c83bec67b882ff2f586e47800824552406418bf1fe6e4642af8157"
+    },
+    "execution/freshness-20261225T123240.863651Z/actual-origin-dev.txt": {
+      "bytes": 56,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/freshness-20261225T123240.863651Z/actual-origin-dev.txt",
+      "sha256": "85547cc8076d7708231bc9ec1d68207df1bc005babd1fc9e0060f3c50319e693"
+    },
+    "execution/freshness-20261225T123240.863651Z/freshness-review.json": {
+      "bytes": 98941,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/freshness-20261225T123240.863651Z/freshness-review.json",
+      "sha256": "4aedbc12ea71a8e8e01a78b716f90aa6ecf95250ddad7e96be19e64bba147132"
+    },
+    "execution/freshness-20261225T123240.863651Z/github-commit.http": {
+      "bytes": 73150,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/freshness-20261225T123240.863651Z/github-commit.http",
+      "sha256": "42caa485041499f850c9cc95081d72ea17c7115150ccb9f09a3a93e303b94bb8"
+    },
+    "execution/freshness-20261225T123240.863651Z/github-commit.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/freshness-20261225T123240.863651Z/github-commit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution/freshness-20261225T123240.863651Z/github-compare.http": {
+      "bytes": 86532,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/freshness-20261225T123240.863651Z/github-compare.http",
+      "sha256": "0bd0bbadf08e65e60625f3b7c30b4320c0ab907b4d3f0e362963a12d8801dc2a"
+    },
+    "execution/freshness-20261225T123240.863651Z/github-compare.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/freshness-20261225T123240.863651Z/github-compare.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution/immediate-execution-admission-604e155.json": {
+      "bytes": 1773,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/immediate-execution-admission-604e155.json",
+      "sha256": "5901f06bad7b5a0ac6b501b1fe6aef9a1691d3437a5fb9ef37e92edc2597a172"
+    },
+    "execution/independent-static-preflight.json": {
+      "bytes": 41183,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/independent-static-preflight.json",
+      "sha256": "97ae9e1330a5c4809941aa014e394fcfac424c6e0e1b32dcc8fe4b2229d8e03c"
+    },
+    "execution/preflight-process-clearance.json": {
+      "bytes": 1021,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/preflight-process-clearance.json",
+      "sha256": "d42ae5e45e891b294ba7a33f5a14376e2a855194274125eed39faeae357f8ce8"
+    },
+    "execution/preflight.json": {
+      "bytes": 517,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/preflight.json",
+      "sha256": "2b4da6c11dea8a9e864ce567082386c72398aa6bbb0aba94cca1ffe076427aba"
+    },
+    "execution/preflight.stderr": {
+      "bytes": 758,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/preflight.stderr",
+      "sha256": "ec172a0864221572b24d4b39407e84070d1495257ece84ab816e65ca92f19a80"
+    },
+    "execution/preflight.stdout": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/preflight.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution/preserve-604e155.stderr": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/preserve-604e155.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution/preserve-604e155.stdout": {
+      "bytes": 442,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/preserve-604e155.stdout",
+      "sha256": "7ce30aecd4e73e5ba53573bdecc6ed88354382a8648e69c86d5cf6cad3da5055"
+    },
+    "execution/run.stderr": {
+      "bytes": 1938,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/run.stderr",
+      "sha256": "c8b59661dae55ea355d15ae73c57bf5a1e0e81323c68fc3840c371d4b5ecdc2f"
+    },
+    "execution/run.stdout": {
+      "bytes": 0,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/run.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution/run/base.json": {
+      "bytes": 83450,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/run/base.json",
+      "sha256": "f1f9bcdf84209453ef1ffc86cd86068958d18b14cf6eecaabd42125a6e78378e"
+    },
+    "execution/run/first-error.json": {
+      "bytes": 79,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/run/first-error.json",
+      "sha256": "eee5d36419ae4c57ba5fe4b0eaa8968ed52bdb91759eb2e77c379c7b7e576c05"
+    },
+    "execution/run/process.json": {
+      "bytes": 546,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/run/process.json",
+      "sha256": "80b1af375931e646579f4a1b73da9049fff75fb677bd705225dc8dcdb6b6225d"
+    },
+    "execution/run/qualification.json": {
+      "bytes": 865113,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/run/qualification.json",
+      "sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c"
+    },
+    "execution/run/request.json": {
+      "bytes": 4153,
+      "original_path": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/run/request.json",
+      "sha256": "1a0b80ec36e071e515f1644b871f600a95b2729c8ea685cb1b98717e6ca146f9"
+    },
+    "retention.py": {
+      "bytes": 4712,
+      "original_path": "/private/tmp/ariadna-e45-record-result.py",
+      "sha256": "44b9d90c134810d89c3ce12dcb504e41d88c342ee3563766efcdc1e222b6353f"
+    },
+    "reviews/e41-saved-review-20261225-c.json": {
+      "bytes": 48714,
+      "original_path": "/private/tmp/ariadna-practical-m3-20261225/e41-saved-review-20261225-c.json",
+      "sha256": "4b01ec2c800f84b06f3feef6457f14224847bb2d716aa817069802b3f5b44821"
+    },
+    "reviews/e41-saved-review-20261225-c.py": {
+      "bytes": 4302,
+      "original_path": "/private/tmp/ariadna-practical-m3-20261225/e41-saved-review-20261225-c.py",
+      "sha256": "0ad2f839b2c3c62f3c17c5d19d76b9f1b05587e3575a2f323733876efbfcddb8"
+    },
+    "reviews/e41-saved-review-20261225.md": {
+      "bytes": 6996,
+      "original_path": "/private/tmp/ariadna-practical-m3-20261225/e41-saved-review-20261225.md",
+      "sha256": "4a81c3409cb7164f28b5517654f1aebb2c3b8a3e2e898ec98121a3d855fe01fe"
+    },
+    "reviews/e45-recovery-qualification-review-01.md": {
+      "bytes": 9127,
+      "original_path": "/private/tmp/ariadna-practical-m3-20261225/e45-recovery-qualification-review-01.md",
+      "sha256": "af265f217025922d5293416975d3bb813f6f3ffdcb106c801ab81b37a16e254d"
+    },
+    "reviews/e45-zero-arc-failure-independent-review.json": {
+      "bytes": 30618,
+      "original_path": "/private/tmp/ariadna-practical-m3-20261225/e45-zero-arc-failure-independent-review.json",
+      "sha256": "c6b812535c1227211dc5710198200691575f973250db3b56cc541cb417de8ad3"
+    },
+    "reviews/e45-zero-arc-failure-independent-review.py": {
+      "bytes": 21981,
+      "original_path": "/private/tmp/ariadna-practical-m3-20261225/e45-zero-arc-failure-independent-review.py",
+      "sha256": "a96cb9997a515335f471e0d83761adbaeffe0af3d0e72587d574b8f427e2aaa3"
+    },
+    "reviews/m3-compute-strategy-review-01.md": {
+      "bytes": 14084,
+      "original_path": "/private/tmp/ariadna-practical-m3-20261225/m3-compute-strategy-review-01.md",
+      "sha256": "0af02850d10c2a0722a4286a624fb8766e0713ea0203ebad3d9769523ddb969f"
+    }
+  },
+  "first_error": {
+    "message": "E37: E45 physical resources changed",
+    "type": "ValueError"
+  },
+  "measured_head": "604e155adc3dd5a4b22b68d849668072650c402c",
+  "numerical_baseline_confirmed": false,
+  "outer_time_precision_s": 0.01,
+  "physical_validation": false,
+  "preflight_exit_code": 0,
+  "preflight_outer": {
+    "cpu_system_s": 31.91,
+    "cpu_user_s": 154.69,
+    "peak_rss_bytes": 1198424064,
+    "wall_s": 192.86
+  },
+  "process_status": "process-error",
+  "recovery": "E45.4: corrected canonical manifest comparison and same admission in preflight; freshly qualified Q/output/claims, same frozen scientific recipe; preserve this consumed failure.",
+  "requested_CI_head": "2a57e25cf0ce5ec83a9699c367845edfcb0dc3ff",
+  "run_exit_code": 1,
+  "run_outer": {
+    "cpu_system_s": 33.34,
+    "cpu_user_s": 161.34,
+    "peak_rss_bytes": 1182793728,
+    "wall_s": 198.6
+  },
+  "schema": "ariadna-e45-zero-arc-result-v1",
+  "sealed_collection": {
+    "actual_five_file_bytes": 953341,
+    "bytes_before_process_json": 952795,
+    "cpu_s": 2.029771000000011,
+    "wall_s": 2.4120863750576973
+  },
+  "target_closure": false
+}

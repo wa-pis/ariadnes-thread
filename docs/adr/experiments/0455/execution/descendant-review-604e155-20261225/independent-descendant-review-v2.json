@@ -1,0 +1,632 @@
+{
+  "base_revision": "2a57e25cf0ce5ec83a9699c367845edfcb0dc3ff",
+  "checks": {
+    "39_copied_native_files_and61_original_protected_files_still_match_recorded_pins": true,
+    "604_tip_changes_exactly_three_documentation_paths": true,
+    "UI_patch_is_exact_one_wait_policy_replacement_and_comment": true,
+    "actual_Make_lanes_have_exact12101_53_and531_0_outcomes": true,
+    "all164_runtime_sources_and_two_collectors_match_Q_and_frozen_tested_tree": true,
+    "all_597_executable_test_tool_config_blob_bytes_modes_match_frozen_snapshot": true,
+    "all_committed_receipt_and_both_saved_audit_evidence_file_hashes_match": true,
+    "all_three_before_after_collection_inventories_exactly_identical_in_order": true,
+    "all_tracked_blob_modes_and_bytes_outside_three_docs_identical_d9_to_604": true,
+    "collections-after-02:archive:exact_unique_complete_collection": true,
+    "collections-after-02:live:exact_unique_complete_collection": true,
+    "collections-after-02:portable:exact_unique_complete_collection": true,
+    "collections-before-02:archive:exact_unique_complete_collection": true,
+    "collections-before-02:live:exact_unique_complete_collection": true,
+    "collections-before-02:portable:exact_unique_complete_collection": true,
+    "collections-before:archive:exact_unique_complete_collection": true,
+    "collections-before:live:exact_unique_complete_collection": true,
+    "collections-before:portable:exact_unique_complete_collection": true,
+    "committed_receipt_and_worktree_exact_expected_SHA": true,
+    "d9_commit_changes_exact_UI_test_plus_current_state_documentation": true,
+    "direct_actual_Make_child_wait4_normal_exit_zero_is_independently_captured": true,
+    "every_original_assertion_is_AST_identical": true,
+    "exact_linear_two_commit_descendant_history": true,
+    "exact_new_UI_test_edit_is_covered_and_passed_in_full_Make": true,
+    "final_current_JUnit_is_exact_completed_live_XML": true,
+    "first_failed_attempt_stays_negative_with_unknown_actual_Make_exit_and_unstarted_live": true,
+    "freeze_and_nine_external_input_digests_are_exact_and_unchanged": true,
+    "frozen_4259_files_HEAD_status_raw_and_semantic_index_identical_before_after": true,
+    "full-01:portable:JUnit_exact_ordered_class_method_parameter_identities": true,
+    "full-01:portable:JUnit_outcomes_and_exact_archive_reasons_match_every_summary_node": true,
+    "full-01:portable:actual_Make_pytest_options_targets_and_observer_provenance_match": true,
+    "full-01:portable:every_selected_phase_matches_exact_pass_skip_failure_partition": true,
+    "full-01:portable:exact_full_combined_event_order_without_duplicates_or_missing_phases": true,
+    "full-01:portable:first_failure_is_exact_retained_15_second_UI_timeout": true,
+    "full-01:portable:observer_completion_and_raw_summary_JUnit_hashes_match": true,
+    "full-01:portable:selected_unique_order_and_complete_summary": true,
+    "full-02:live:JUnit_exact_ordered_class_method_parameter_identities": true,
+    "full-02:live:JUnit_outcomes_and_exact_archive_reasons_match_every_summary_node": true,
+    "full-02:live:actual_Make_pytest_options_targets_and_observer_provenance_match": true,
+    "full-02:live:every_selected_phase_matches_exact_pass_skip_failure_partition": true,
+    "full-02:live:exact_full_combined_event_order_without_duplicates_or_missing_phases": true,
+    "full-02:live:observer_completion_and_raw_summary_JUnit_hashes_match": true,
+    "full-02:live:selected_unique_order_and_complete_summary": true,
+    "full-02:portable:JUnit_exact_ordered_class_method_parameter_identities": true,
+    "full-02:portable:JUnit_outcomes_and_exact_archive_reasons_match_every_summary_node": true,
+    "full-02:portable:actual_Make_pytest_options_targets_and_observer_provenance_match": true,
+    "full-02:portable:every_selected_phase_matches_exact_pass_skip_failure_partition": true,
+    "full-02:portable:exact_full_combined_event_order_without_duplicates_or_missing_phases": true,
+    "full-02:portable:observer_completion_and_raw_summary_JUnit_hashes_match": true,
+    "full-02:portable:selected_unique_order_and_complete_summary": true,
+    "immutable_Q_identical_across_2a_d9_604_and_frozen_snapshot": true,
+    "original_protected_model_and_environment_Make_workflows_unchanged": true,
+    "portable_live_disjoint_with_all53_archive_nodes_in_portable": true,
+    "positive_and_preserved_negative_audits_exact_expected_SHAs": true,
+    "positive_receipt_and_audit_make_identity_and_acceptance_claim_agree": true,
+    "receipt_authenticates_the_actual_positive_and_negative_audits": true,
+    "semantic_index_independently_reconstructed_from_exact_tested_Git_tree": true
+  },
+  "conclusion": {
+    "604_documentation_only_descendant_preserves_tested_executable_tree": true,
+    "canonical_installed_runtime_requires_fresh_actual_preflight": true,
+    "full_local_Make_evidence_covers_exact_d9d9_UI_test_edit": true,
+    "hosted_CI_for604_established": false,
+    "no_additional_native_qualification_needed_due_to_this_test_or_docs_delta_alone": true,
+    "requested_exact2a_CI_condition_established_here": false,
+    "scientific_runtime_Q_source_collector_model_and_input_authority_remains_byte_applicable": true
+  },
+  "descendant_change": {
+    "all_original_assertions_preserved": 33,
+    "documentation_commit_paths": [
+      "CURRENT_STATE.md",
+      "docs/checks/2026-12-25-main-checks.json",
+      "docs/checks/2026-12-25-main-checks.md"
+    ],
+    "exact_UI_patch": "diff --git a/tests/test_payload_planning.py b/tests/test_payload_planning.py\nindex d0dd0bd..44a809b 100644\n--- a/tests/test_payload_planning.py\n+++ b/tests/test_payload_planning.py\n@@ -142,7 +142,8 @@ def test_app(monkeypatch: pytest.MonkeyPatch) -> None:\n     from streamlit.testing.v1 import AppTest\n \n     monkeypatch.syspath_prepend(str(ROOT.parents[1]))\n-    t = AppTest.from_file(str(ROOT / \"app.py\")).run(timeout=15)\n+    # Use the same bounded wait for cold startup and every widget rerun.\n+    t = AppTest.from_file(str(ROOT / \"app.py\"), default_timeout=60).run()\n     assert not t.exception and t.metric[2].value == \"50 \u043a\u0433\"\n     t.sidebar.checkbox[0].check().run()\n     assert not t.exception and len(t.warning) == 1\n",
+    "test_commit_paths": [
+      "CURRENT_STATE.md",
+      "tests/test_payload_planning.py"
+    ]
+  },
+  "evidence_hash_failures": {
+    "committed_receipt": [],
+    "negative_audit": [],
+    "positive_audit": []
+  },
+  "external_verifier_correction": "V1 assumed d9 changed only the test file and selected CURRENT_STATE as Python. V2 admits the observed CURRENT_STATE documentation plus the one exact test path; original refusal/script/log are preserved. No project data or test/scientific invocation changed.",
+  "failed_checks": [],
+  "limitations": [
+    "Local full Make evidence measures exact d9d9e8a, not hosted CI on 604e155 or completion of the separately requested 2a57e25 CI.",
+    "The new 604e155 commit adds only documentation; no full Make run on that later documentation commit is claimed.",
+    "Both complete frozen snapshots cover4259 paths. Executable/test/tool/config blob bytes and modes are independently hashed; old documentation/archive blob bytes are not rescanned.",
+    "Raw index bytes are not retained separately; their equal before/after hashes and independently reconstructed semantic index are checked.",
+    "Historical raw native qualification archives are not replayed; canonical runtime/input admission remains a separate immediate preflight obligation.",
+    "Original failed Make child status remains unknown; the stored first outer time-wrapper status is not substituted for it."
+  ],
+  "local_full_Make": {
+    "all_committed_receipt_evidence_files": 110,
+    "command": {
+      "command": [
+        "make",
+        "CONDA=/Users/agrudin/ariadna/main-checks-20261225T063000Z/conda-task",
+        "ENV=space-nav-main-20261225T063000Z",
+        "check"
+      ],
+      "elapsed_s": 7724.02693641698,
+      "finished_at_utc": "2026-12-25T11:29:53.992366+00:00",
+      "returncode": 0,
+      "rusage": {
+        "maxrss": 1843675136,
+        "maxrss_units": "Darwin bytes",
+        "system_s": 770.530657,
+        "user_s": 6831.206325
+      },
+      "status_capture_method": "os.wait4",
+      "wait_status": 0,
+      "waited_pid": 89980
+    },
+    "frozen_files": 4259,
+    "head": "d9d9e8a281a75b73a73731410da434a96e9b14cb",
+    "independently_hashed_executable_test_tool_config_paths": 597,
+    "lanes": {
+      "live": {
+        "UI_test_passed": false,
+        "class_method_cases": 0,
+        "event_records": 2125,
+        "junit_sha256": "e0c0abd83a85f98a061b710f23a0d5ef81e80a491739fe188218c0053319947c",
+        "outcomes": {
+          "passed": 531
+        },
+        "phase_events": 1593,
+        "pytest_exitstatus": 0,
+        "selected": 531
+      },
+      "portable": {
+        "UI_test_passed": true,
+        "class_method_cases": 4,
+        "event_records": 48564,
+        "junit_sha256": "0f3536810775ba22f61a167123790c547b9cac47fd7f7e3f85adc9fbfb8bb10c",
+        "outcomes": {
+          "passed": 12101,
+          "skipped": 53
+        },
+        "phase_events": 36409,
+        "pytest_exitstatus": 0,
+        "selected": 12154
+      }
+    },
+    "negative_audit_sha256": "8f849786a568fb8ca64905ad0665da3a4e838c4c51905ed053637f66160450f7",
+    "positive_audit_sha256": "a9447f231253178de6bf1350029691284e5c4e7fcb84278045d4afb619605af0",
+    "preserved_first_portable": {
+      "UI_test_passed": false,
+      "class_method_cases": 4,
+      "event_records": 48564,
+      "junit_sha256": "1ff88138f89c63c79573d9ed186c8eca488eafc5e7df76ec3e48444eb7d1e454",
+      "outcomes": {
+        "failed": 1,
+        "passed": 12100,
+        "skipped": 53
+      },
+      "phase_events": 36409,
+      "pytest_exitstatus": 1,
+      "selected": 12154
+    },
+    "receipt_sha256": "859f5cbafe365ca37b7809d060beb002e6b4c0ab54f5ef3d790a233ccf97ed0b"
+  },
+  "locally_tested_revision": "d9d9e8a281a75b73a73731410da434a96e9b14cb",
+  "new_hosted_CI_success_established": false,
+  "physical_validation": false,
+  "preserved_remote_tip": "604e155adc3dd5a4b22b68d849668072650c402c",
+  "raw_evidence_root": "/Users/agrudin/ariadna/main-checks-20261225T063000Z",
+  "retained_E45_3_execution_authorized_by_this_review": false,
+  "retained_file_hashes": {
+    "/Users/agrudin/ariadna/ariadnes-thread/docs/adr/experiments/0453-integrated-ignition-qualification.json": {
+      "bytes": 865113,
+      "sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c"
+    },
+    "/Users/agrudin/ariadna/ariadnes-thread/docs/adr/experiments/0453-qualification/full/snapshot-before.json": {
+      "bytes": 548846,
+      "sha256": "9b8e7a175e5c779b81d060ca238167aedc1f09f873ab83f87be8e1d379fdd673"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/audit-full-01-negative.json": {
+      "bytes": 19657,
+      "sha256": "8f849786a568fb8ca64905ad0665da3a4e838c4c51905ed053637f66160450f7"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/audit-full-02-positive.json": {
+      "bytes": 18447,
+      "sha256": "a9447f231253178de6bf1350029691284e5c4e7fcb84278045d4afb619605af0"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-after-02/archive.after": {
+      "bytes": 4395,
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-after-02/collect-archive.after.result.json": {
+      "bytes": 311,
+      "sha256": "4f8bf0434ba6980aae600bcfcd3e916e88bfbab82c2bfec4f35913b2931ba5db"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-after-02/collect-archive.after/nodeids.txt": {
+      "bytes": 4395,
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-after-02/collect-archive.after/summary.json": {
+      "bytes": 9661,
+      "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-after-02/collect-live.after.result.json": {
+      "bytes": 287,
+      "sha256": "67a01c16f84ff5f046bd1e4fcbc6e85de17908a8ffa39456fa85b8842157203c"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-after-02/collect-live.after/nodeids.txt": {
+      "bytes": 57583,
+      "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-after-02/collect-live.after/summary.json": {
+      "bytes": 122753,
+      "sha256": "685a681c502559296555c76834ebb0e1b41585ef034b30e68d45555e7f333e31"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-after-02/collect-portable.after.result.json": {
+      "bytes": 282,
+      "sha256": "a67ce6e6d2d003c282d1876384fc6c3510a5f279a2f3718833baaa73688e2003"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-after-02/collect-portable.after/nodeids.txt": {
+      "bytes": 3931069,
+      "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-after-02/collect-portable.after/summary.json": {
+      "bytes": 8033129,
+      "sha256": "6c7cf29d74b406b91c56096a8f3dbf555436bb32926fb47f112a7e41a21e6886"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-after-02/live.after": {
+      "bytes": 57583,
+      "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-after-02/portable.after": {
+      "bytes": 3931069,
+      "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before-02/archive.after": {
+      "bytes": 4395,
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before-02/collect-archive.after.result.json": {
+      "bytes": 312,
+      "sha256": "9ae3e8fb3faf1b65a22a76e499959145fa92f13af4d33ae4f9d8680a8fe84d0f"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before-02/collect-archive.after/nodeids.txt": {
+      "bytes": 4395,
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before-02/collect-archive.after/summary.json": {
+      "bytes": 9661,
+      "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before-02/collect-live.after.result.json": {
+      "bytes": 288,
+      "sha256": "2f57de12c2ef924974c2ab6c6e8853defd0a8e608e012482f4828a82bc513221"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before-02/collect-live.after/nodeids.txt": {
+      "bytes": 57583,
+      "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before-02/collect-live.after/summary.json": {
+      "bytes": 122753,
+      "sha256": "685a681c502559296555c76834ebb0e1b41585ef034b30e68d45555e7f333e31"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before-02/collect-portable.after.result.json": {
+      "bytes": 282,
+      "sha256": "0299055258209c083f754460f981549a570d06a517a876333be928558af8c06b"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before-02/collect-portable.after/nodeids.txt": {
+      "bytes": 3931069,
+      "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before-02/collect-portable.after/summary.json": {
+      "bytes": 8033129,
+      "sha256": "6c7cf29d74b406b91c56096a8f3dbf555436bb32926fb47f112a7e41a21e6886"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before-02/live.after": {
+      "bytes": 57583,
+      "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before-02/portable.after": {
+      "bytes": 3931069,
+      "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before/archive.after": {
+      "bytes": 4395,
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before/collect-archive.after.result.json": {
+      "bytes": 311,
+      "sha256": "44482e7734600b3aea0da86ac59f5b5c32772685fdbeb4d1cd18c8a8cd9ada3d"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before/collect-archive.after/nodeids.txt": {
+      "bytes": 4395,
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before/collect-archive.after/summary.json": {
+      "bytes": 9661,
+      "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before/collect-live.after.result.json": {
+      "bytes": 287,
+      "sha256": "45596ff1e363814cb6c5a1a0d34fa977341edfca3ea528e4b186beb113af1c31"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before/collect-live.after/nodeids.txt": {
+      "bytes": 57583,
+      "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before/collect-live.after/summary.json": {
+      "bytes": 122753,
+      "sha256": "685a681c502559296555c76834ebb0e1b41585ef034b30e68d45555e7f333e31"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before/collect-portable.after.result.json": {
+      "bytes": 283,
+      "sha256": "2be5f66e224a26b478a049473f3bc9e39eef90c68ef934ce5e6e3cd15a829dfd"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before/collect-portable.after/nodeids.txt": {
+      "bytes": 3931069,
+      "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before/collect-portable.after/summary.json": {
+      "bytes": 8033129,
+      "sha256": "6c7cf29d74b406b91c56096a8f3dbf555436bb32926fb47f112a7e41a21e6886"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before/live.after": {
+      "bytes": 57583,
+      "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/collections-before/portable.after": {
+      "bytes": 3931069,
+      "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/direct-exit7.json": {
+      "bytes": 165,
+      "sha256": "b9f4c473a8666dcc4996a389ea8acee7fdaf4eb2f273609b55858be47b3a6de4"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/environment-overrides-02.json": {
+      "bytes": 678,
+      "sha256": "debe68133273f1217ef6c41c0037e5be6bcd70d357507d38b50c76f5f436f35c"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/environment-overrides.json": {
+      "bytes": 712,
+      "sha256": "75f47a2bc5396d2f9b3972eaeea63427e5f08e98bd61745fd1e360e26732f78b"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/current-junit.xml": {
+      "bytes": 4445515,
+      "sha256": "1ff88138f89c63c79573d9ed186c8eca488eafc5e7df76ec3e48444eb7d1e454"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/external.after.json": {
+      "bytes": 450,
+      "sha256": "d2fbd8712d1a8999253b25f1d5a3d2c13db153189d51829d03d7d6efac15a385"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/external.before.json": {
+      "bytes": 450,
+      "sha256": "d2fbd8712d1a8999253b25f1d5a3d2c13db153189d51829d03d7d6efac15a385"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/freeze-result.json": {
+      "bytes": 160,
+      "sha256": "32357a39d930b4041a627c42eb13592b28a0e4de838393aa872f41e87a405adf"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/make.result.json": {
+      "bytes": 308,
+      "sha256": "85654d142d8458a794211613dd43ac50a0161a8174365bffdc3eae4f455ca0ab"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/make.stderr": {
+      "bytes": 235,
+      "sha256": "80397db710aac4649add3cfdd67eccc79ce005074f9a5c9126973e70bddf726c"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/make.stdout": {
+      "bytes": 4086987,
+      "sha256": "32db26e829f5d827e1a581cf59a9a14cab6d437ac0ce313c70a3269ac45278d8"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/prefixes.after.json": {
+      "bytes": 5655,
+      "sha256": "4382e8bf7d756c0bc4166e73d002833387f5e6146bd270d776ed69ad5ceb2c94"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/prefixes.before.json": {
+      "bytes": 5655,
+      "sha256": "4382e8bf7d756c0bc4166e73d002833387f5e6146bd270d776ed69ad5ceb2c94"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/reports/portable/events.jsonl": {
+      "bytes": 24080484,
+      "sha256": "434d2811be0cdd8fd6552572464203f06902a8d0dad43c5576ef284779504a98"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/reports/portable/junit.xml": {
+      "bytes": 4445515,
+      "sha256": "1ff88138f89c63c79573d9ed186c8eca488eafc5e7df76ec3e48444eb7d1e454"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/reports/portable/nodeids.txt": {
+      "bytes": 3931069,
+      "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/reports/portable/observer.finish.json": {
+      "bytes": 669,
+      "sha256": "34edb5144ee912ca2e9c4105d56d06d9ff32eedf583fbfe3680ea7606fb6f24f"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/reports/portable/observer.start.json": {
+      "bytes": 1035,
+      "sha256": "0739e345a3fd00cbb16f1052fd6475587bfe72b5725dcf473a0f6c73eb120598"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/reports/portable/summary.json": {
+      "bytes": 9064999,
+      "sha256": "6636901ed74c6237111ac9538f09f942681a4499a5848e43e36790dc9de04455"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/snapshot.after.json": {
+      "bytes": 848997,
+      "sha256": "c329ef882b71df75eb5b383b5893860066d2f1b7609606ac16052d0269469029"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/snapshot.before.json": {
+      "bytes": 848997,
+      "sha256": "c329ef882b71df75eb5b383b5893860066d2f1b7609606ac16052d0269469029"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/start.json": {
+      "bytes": 1665,
+      "sha256": "fd3971d514be6f54a8d70b12597c71bc658cf46134632c27caafe620aa4c7997"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-01/status-custody-note.json": {
+      "bytes": 839,
+      "sha256": "566c611c36f5d354c88b37d7f4766ebfe13f2f7e7f6f521cd8e32d669b0c89fe"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/current-junit.xml": {
+      "bytes": 123438,
+      "sha256": "e0c0abd83a85f98a061b710f23a0d5ef81e80a491739fe188218c0053319947c"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/external.after.json": {
+      "bytes": 819,
+      "sha256": "2071c260fb3e51a784363806971c1e3992a7c16f97243d55f284a2ccdd36d4c3"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/external.before.json": {
+      "bytes": 819,
+      "sha256": "2071c260fb3e51a784363806971c1e3992a7c16f97243d55f284a2ccdd36d4c3"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/freeze-result.json": {
+      "bytes": 160,
+      "sha256": "a0a5f886b8e9685fdc43386880ce2d2e4a8f8fc9279ecea6c58d123bc8b1e256"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/make.result.json": {
+      "bytes": 492,
+      "sha256": "053c3e564f417ed98d3f8c1a9803d6cb2d13ca4dd678ca9314e055324e775189"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/make.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/make.stdout": {
+      "bytes": 4145279,
+      "sha256": "a96b4edd393b0a3b3fc7caf1dc8b7421c452935d660b94d63c967d07eaa6fcc4"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/power.result.json": {
+      "bytes": 446,
+      "sha256": "0445b946571c77ead5320be8c62659d39168eab08c2deb45452854dc0215ccde"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/power.start.json": {
+      "bytes": 243,
+      "sha256": "be2681a36d2f05b1630461c97aa08a8d35df3b57428ee7ff60e3c6cc6aa496e0"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/prefixes.after.json": {
+      "bytes": 5655,
+      "sha256": "4382e8bf7d756c0bc4166e73d002833387f5e6146bd270d776ed69ad5ceb2c94"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/prefixes.before.json": {
+      "bytes": 5655,
+      "sha256": "4382e8bf7d756c0bc4166e73d002833387f5e6146bd270d776ed69ad5ceb2c94"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/process.json": {
+      "bytes": 82,
+      "sha256": "da0efddb632d85d31fe1e0157e22addce84a0c12394816cdc6c2d7e148083aec"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/live/events.jsonl": {
+      "bytes": 480875,
+      "sha256": "c53b839e40d5feb93eb15d2e21d21546b1715b7662ca5d55e85646c872273a01"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/live/junit.preexisting.xml": {
+      "bytes": 4442645,
+      "sha256": "0f3536810775ba22f61a167123790c547b9cac47fd7f7e3f85adc9fbfb8bb10c"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/live/junit.xml": {
+      "bytes": 123438,
+      "sha256": "e0c0abd83a85f98a061b710f23a0d5ef81e80a491739fe188218c0053319947c"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/live/nodeids.txt": {
+      "bytes": 57583,
+      "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/live/observer.finish.json": {
+      "bytes": 661,
+      "sha256": "29510bff64411221be8fc3cca1f1a9b2d150a43f21ad019145d9eb63a6150970"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/live/observer.start.json": {
+      "bytes": 1034,
+      "sha256": "d1fc5148423a4bd0065469bd33a3bdc06531d5f99d20dd808318043f4835bc46"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/live/summary.json": {
+      "bytes": 167887,
+      "sha256": "26b0c5e97a47ecd8f6b33baa72bfa03804f993bd94b8ab1daf82743a0e6471f8"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/portable/events.jsonl": {
+      "bytes": 24077609,
+      "sha256": "b27490663aac3140132aa1d78d5bcd733c8547baec506d88b255be4ed02f3ac0"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/portable/junit.xml": {
+      "bytes": 4442645,
+      "sha256": "0f3536810775ba22f61a167123790c547b9cac47fd7f7e3f85adc9fbfb8bb10c"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/portable/nodeids.txt": {
+      "bytes": 3931069,
+      "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/portable/observer.finish.json": {
+      "bytes": 669,
+      "sha256": "8bd6797986acd2413d0b0e7548b1e7306f5767116340385d71b2f8ab262da73f"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/portable/observer.start.json": {
+      "bytes": 1035,
+      "sha256": "84fe715b4a69b2a3d494b7651bdea55130d1b6a1c10d2ad800d02770836cc43f"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/reports/portable/summary.json": {
+      "bytes": 9064999,
+      "sha256": "ff08cd74db5017c4d91b9dd6ece16d903140565ac986b658d22bfed60e11523a"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/snapshot.after.json": {
+      "bytes": 852745,
+      "sha256": "c14d6eff68e066b63dd7ba330754f13fbf73626b4913ccf520b7e318e7fc65bb"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/snapshot.before.json": {
+      "bytes": 852745,
+      "sha256": "c14d6eff68e066b63dd7ba330754f13fbf73626b4913ccf520b7e318e7fc65bb"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/full-02/start.json": {
+      "bytes": 2215,
+      "sha256": "1de58ed75f8baf126259a005dd152b2ac1a21910da8687a6beb8f9dfde3c9f05"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/installed-pins.json": {
+      "bytes": 5493,
+      "sha256": "2a74874c6cdfb0dd37999d7d6277abd9f514f90b79cb0402ccb880db3b63b10e"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/observer-proof-01/root-audit.json": {
+      "bytes": 199,
+      "sha256": "073b07f3f3bf7d956d7ef5eb7c1e6260035da40f98a5bbcc2de434927ab0bb7d"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/original-prefix.before.json": {
+      "bytes": 8579,
+      "sha256": "8c3f48b98d4148dd15d4c7946ee066295092efb945e5e17e4202fee827d6d3c6"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/payload-timeout-readonly-review.json": {
+      "bytes": 2560,
+      "sha256": "540fc31dd40e348a4556f4b378c4adf0c9706ce04755161bd2df98ff8e6c1889"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/preflight/focused-ui-02.result.json": {
+      "bytes": 444,
+      "sha256": "e7ed6f5b4578087799b1f52cd48e5c0eeea74f8a0c920b51053d4155dc7aab57"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/preflight/identity-02/environment.json": {
+      "bytes": 422,
+      "sha256": "aed251dec907e4b7e7c60e8b549292f037265c88fcbacff5b12b8cb212051c9d"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/preflight/identity-02/history.json": {
+      "bytes": 1180,
+      "sha256": "552a3aadac4c4f274ee92eca3c2d3a0bce335435c317fc735afde2b6c565dacf"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/preflight/identity/cli.result.json": {
+      "bytes": 108,
+      "sha256": "30b5007cf32897d84437a9fb96e506975d2a38df4eea25ffe911429b179e517e"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/preflight/identity/native-smoke.result.json": {
+      "bytes": 373,
+      "sha256": "9897c9c892df53bae0dff7ef18056a98cb2fe794b7052bd3747664484ea4c634"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/preflight/observer-proof-27.result.json": {
+      "bytes": 343,
+      "sha256": "6d787eb9755a6b3d376ffd398e2109216e5cbc57450238992a442df50726b374"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/preflight/openspec-all-03.log": {
+      "bytes": 1401,
+      "sha256": "1f07e58b2a30fc835c55efa46cb16d75424dc27abb857c626a997604a9e5dd23"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/preflight/openspec-all-03.result.json": {
+      "bytes": 156,
+      "sha256": "bb3c6cfbca0fb312e4eb82406148cad6d233b6b596ac23a46fbc928f73ebff7f"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/preflight/prepare-03.result.json": {
+      "bytes": 397,
+      "sha256": "fa377f06639bb3cab6ba619ad077e0b0570ac26cd83e0b08f644c59c5ea2ba33"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/preflight/ruff-ui-fix.log": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/preflight/ruff-ui-fix.result.json": {
+      "bytes": 313,
+      "sha256": "8c2e7cb9e91e8cd9f6d4d7dbf56093270f69a7efabff2393abe9d10f45e6a945"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/preflight/saved-static-43-02.result.json": {
+      "bytes": 681,
+      "sha256": "fdd3828b6bd2a9ad2c5e98fa0aba772f52909b68b6c56fa3d03f6f4cb7d1d9c4"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/task-full-02.json": {
+      "bytes": 1825,
+      "sha256": "74f07e1219e8934fabcfcd9d6b92bb03b59bc1a75a1a73e4621d0ab0c985b162"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/timed-exit0.json": {
+      "bytes": 283,
+      "sha256": "65adc8fee89e822ce424ca52348df37e5f33b7d59ba3b7d43b3b0297b838e01c"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/timed-exit7.json": {
+      "bytes": 283,
+      "sha256": "3be0a681bb53244ae92cd524c75b99d1845619c3998332d5acb169fd2354b7e5"
+    },
+    "/Users/agrudin/ariadna/main-checks-20261225T063000Z/wait4-exit7.json": {
+      "bytes": 279,
+      "sha256": "c1aba911f8a76c8871a8062b3def37988db127e4e465986720a220dbe7b14a7c"
+    }
+  },
+  "reviewed_at_utc": "2026-12-25T12:41:15.162738+00:00",
+  "schema": "ariadna-e45-independent-remote-descendant-engineering-review-v2",
+  "scope": "Stdlib-only saved evidence and Git blobs; no execution of saved auditors, project code, tests, native libraries or science.",
+  "source_binding": {
+    "Q_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+    "collector_source_sha256": {
+      "tests/test_research_checkpoint_native.py": "aca7312d37d513a9757a2798753d016082955468c6a5e1edd9ee93c617eec71c",
+      "tests/test_research_ignition_native.py": "188737546baffc7ec2876f2703cffe8899d317a5acddb2121eb4d43289030f68"
+    },
+    "production_sources": 164,
+    "source_and_collector_Q_identity_unchanged": true
+  },
+  "target_closure": false,
+  "verdict": "pass_for_exact_descendant_scope_and_saved_local_Make_only",
+  "verifier_sha256": "b4f70901eb272d8041a80a1b55ad40060ce6d7ae33993b945902eb13c49bdbcd"
+}

@@ -1,0 +1,24 @@
+{
+  "active_project_or_test_Python_processes": [],
+  "actual_remote": "604e155adc3dd5a4b22b68d849668072650c402c\trefs/heads/dev",
+  "at_utc": "2026-12-25T13:47:55.997716+00:00",
+  "cause": "A separate Python pytest collect-only process was observed; no project preflight or retained invocation was launched. It has now exited. No process was killed.",
+  "checks": {
+    "clean_matching_actual_remote_dev": true,
+    "no_active_Python_pytest_or_E45": true,
+    "preflight_and_run_paths_still_absent": true,
+    "prior_collector_pid_exited": true,
+    "prior_static_source_CI_qualification_guards_all_pass": true
+  },
+  "head": "604e155adc3dd5a4b22b68d849668072650c402c",
+  "model_and_scientific_tolerances_unchanged": true,
+  "pid23057": {
+    "returncode": 1,
+    "stderr": "",
+    "stdout": ""
+  },
+  "prior_guard_exit_code": 1,
+  "prior_static_record_sha256": "5901f06bad7b5a0ac6b501b1fe6aef9a1691d3437a5fb9ef37e92edc2597a172",
+  "schema": "ariadna-e45-preflight-process-clearance-v1",
+  "scientific_dispatch": false
+}

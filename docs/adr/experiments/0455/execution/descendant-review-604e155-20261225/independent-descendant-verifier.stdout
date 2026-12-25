@@ -1,0 +1,14 @@
+{
+  "verdict": "blocker",
+  "checks": 9,
+  "failed_checks": [
+    "test_commit_changes_exactly_one_test_path",
+    "UI_patch_is_exact_one_wait_policy_replacement_and_comment",
+    "all_required_input_shapes_and_processing_succeeded"
+  ],
+  "error": {
+    "type": "SyntaxError",
+    "message": "invalid syntax (<unknown>, line 3)"
+  },
+  "output": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/descendant-review-604e155-20261225/independent-descendant-review.json"
+}

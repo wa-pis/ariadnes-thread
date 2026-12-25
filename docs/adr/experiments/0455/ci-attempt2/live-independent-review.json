@@ -1,0 +1,1426 @@
+{
+  "checks": {
+    "JUnit_aggregate_tests_skips_errors_failures_match_phase_partition": true,
+    "JUnit_exact_selected_address_identity_and_order_without_failure_error": true,
+    "Q_stays_qualification_only_with_false_physical_and_target_flags": true,
+    "Ubuntu_runtime_is_distinct_from_qualified_Darwin_runtime": true,
+    "actual_start_and_collection_order_exactly_matches_selected": true,
+    "all_164_exact_head_production_sources_match_Q": true,
+    "all_47_skip_nodeids_and_guard_sources_exactly_match_prior_review": true,
+    "all_47_skips_have_exact_explicit_platform_reasons": true,
+    "all_lane_identity_records_exact_expected_head": true,
+    "all_original_inventory_fields_match_Q": true,
+    "all_runner_checks_and_verified_explicitly_succeed": true,
+    "all_saved_historical_objects_and_paths_exist_readonly": true,
+    "all_snapshot_production_test_tool_workflow_config_bytes_match_exact_Git_blobs": true,
+    "authenticated_source_review_matches_sources_collectors_compatibility": true,
+    "both_exact_head_collectors_match_Q": true,
+    "clean_equal_checkout_snapshots": true,
+    "every_selected_test_has_independently_complete_phase_structure": true,
+    "exact_published_Q_sha256": true,
+    "full_snapshot_inventory_exactly_matches_all_4259_tracked_paths": true,
+    "hosted_live_required_execution_verification_and_upload_steps_successful": true,
+    "no_aggregate_or_portable_success_inferred_from_partial_workflow_observation": true,
+    "nonempty_unique_selected_and_exact_report_keys": true,
+    "pass_skip_partition_has_no_missing_or_failed_outcomes": true,
+    "portable_live_inventories_disjoint": true,
+    "prior_independent_platform_guard_review_authenticated": true,
+    "pytest_complete_zero_exit_no_incomplete_or_collection_errors": true,
+    "raw_ZIP_unchanged_after_review": true,
+    "result_count_exactly_matches_531_selected_reports_and_JUnit": true,
+    "saved_isolated_editable_CLI_native_smoke_conda_commands_succeeded": true,
+    "saved_observation_exact_run_attempt_head_and_successful_live_job": true,
+    "selected_order_exactly_matches_live_inventory_and_saved_nodeids": true,
+    "snapshot_Q_source_review_sources_collectors_all_exact": true,
+    "source_compatibility_digest_matches_exact_published_map": true,
+    "unique_flushed_phase_events_exactly_match_complete_summary": true,
+    "valid_archive_collection_inventory": true,
+    "valid_live_collection_inventory": true,
+    "valid_portable_collection_inventory": true,
+    "zip_CRC_and_length_valid_for_every_member": true,
+    "zip_unique_safe_regular_members": true
+  },
+  "ci_attempt": 2,
+  "ci_run_id": 51746786608,
+  "expected_head": "2a57e25cf0ce5ec83a9699c367845edfcb0dc3ff",
+  "failed_checks": [],
+  "historical_verifier_adaptation": {
+    "exact_identity_changes": {
+      "attempt": 2,
+      "head": "2a57e25cf0ce5ec83a9699c367845edfcb0dc3ff",
+      "input": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/validation-live-51746786608-2.zip",
+      "lane": "live",
+      "run_id": 51746786608
+    },
+    "executed_historical_verifier": false,
+    "out_of_scope": "Historical head/remote ancestry/recovery change assumptions and whole-workflow/two-lane success.",
+    "read_source_path": "docs/adr/experiments/0454-merged-ci-result/independent-verifier.py",
+    "read_source_sha256": "86872d154d3c8efa13478036e1535062bf4e95ae0b369d4b4715c2ae8fa003b7",
+    "retained_checks": "Exact JUnit address mapping/order, selected/start/phase/event and frozen/source/Q checks."
+  },
+  "lane": {
+    "class_based_JUnit_cases": 0,
+    "elapsed_pytest_s": 982.619172695,
+    "environment": {
+      "architecture": "x86_64",
+      "executable": "/home/runner/miniconda3/envs/space-nav-ci-live/bin/python",
+      "head": "2a57e25cf0ce5ec83a9699c367845edfcb0dc3ff",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "prefix": "/home/runner/miniconda3/envs/space-nav-ci-live",
+      "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+    },
+    "errors": 0,
+    "event_types": {
+      "collection": 1,
+      "report": 1549,
+      "start": 531
+    },
+    "exact_ordered_JUnit_key_sha256": "566e2de1ef419f66a7d92ed337795a49032a51b72860e458807c9d8d1754c8bc",
+    "failures": 0,
+    "frozen_files": 4259,
+    "history_object_count": 4,
+    "history_path_count": 21,
+    "independently_hashed_executable_test_tool_config_paths": 597,
+    "inventory_counts": {
+      "archive": 53,
+      "live": 531,
+      "portable": 12154
+    },
+    "passed": 484,
+    "phase_events": 1549,
+    "selected": 531,
+    "selected_order_sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b",
+    "skip_groups": [
+      {
+        "count": 4,
+        "nodeids": [
+          "tests/test_native_terminal_live.py::test_frozen_time_and_known_rollback_controls_qualify_bridge",
+          "tests/test_research_ignition_native.py::test_frozen_ignition_clock_origin_and_actual_controller_qualification",
+          "tests/test_research_native_epoch_capture.py::test_constructed_pinned_native_time_exact_alias_rollover_and_zero",
+          "tests/test_research_native_epoch_capture.py::test_constructed_native_normalization_subtraction_and_projection_match_independent_oracle"
+        ],
+        "reason": "pinned native Time ABI"
+      },
+      {
+        "count": 7,
+        "nodeids": [
+          "tests/test_research_departure_grid_time.py::test_pinned_clock_abi_and_source_build_without_loading_trajectory",
+          "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[same-hour]",
+          "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[rollover]",
+          "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[0.01-1.99]",
+          "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[1e-18-1.000000000000001]",
+          "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[3598.75-3599.875]",
+          "tests/test_research_departure_grid_time.py::test_native_rollover_error_can_exceed_rounding_of_the_short_word"
+        ],
+        "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+      },
+      {
+        "count": 1,
+        "nodeids": [
+          "tests/test_trajectory_ephemeris.py::test_native_queries_preserve_sampled_fpcr"
+        ],
+        "reason": "Only the Darwin/arm64 fenv ABI has been inspected"
+      },
+      {
+        "count": 1,
+        "nodeids": [
+          "tests/test_trajectory_ephemeris.py::test_native_arithmetic_binary_matches_static_observation"
+        ],
+        "reason": "No static native arithmetic observation for this platform"
+      },
+      {
+        "count": 34,
+        "nodeids": [
+          "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-0]",
+          "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-1]",
+          "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-2]",
+          "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-19]",
+          "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-0]",
+          "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-1]",
+          "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-2]",
+          "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-19]",
+          "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-0]",
+          "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-1]",
+          "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-2]",
+          "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-19]",
+          "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-1.0]",
+          "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-32.0]",
+          "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-1.0]",
+          "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-32.0]",
+          "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-1.0]",
+          "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-32.0]",
+          "tests/test_trajectory_spk.py::test_spk_position_replay_distinguishes_fused_rounding",
+          "tests/test_trajectory_spk.py::test_loaded_spk_chain_coverage_contains_candidate_interval[native-readback]",
+          "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Sun-10-expected_chain0]",
+          "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mercury-1-expected_chain1]",
+          "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Venus-2-expected_chain2]",
+          "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Earth-399-expected_chain3]",
+          "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Moon-301-expected_chain4]",
+          "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mars-499-expected_chain5]",
+          "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Jupiter-599-expected_chain6]",
+          "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Saturn-699-expected_chain7]",
+          "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[300.0]",
+          "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[150.0]",
+          "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[75.0]",
+          "tests/test_trajectory_spk.py::test_saturn_junction_query_order_is_repeatable",
+          "tests/test_trajectory_spk.py::test_saturn_source_file_segment_inventory",
+          "tests/test_trajectory_spk.py::test_unknown_spk_body_has_no_descriptor"
+        ],
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      }
+    ],
+    "skipped": 47
+  },
+  "limitations": [
+    "This review establishes only the saved completed LIVE lane, not portable or aggregate CI success.",
+    "The saved CI observation reports the portable lane still running and aggregate CI in_progress.",
+    "Ubuntu x86_64 is distinct from the retained Darwin arm64 native mission runtime.",
+    "Explicit platform skips are not executed native qualification.",
+    "No raw native archive, Q receipt replay, mission input admission, cold mission audit or scientific invocation occurred.",
+    "Every snapshot path is matched to Git inventory; production/test/tool/config blob bytes are independently hashed. Historical docs/archive bytes are not independently reread here.",
+    "No GitHub artifact API response was supplied to this review; actual raw ZIP/member metadata is preserved without invented API digest or ID."
+  ],
+  "live_only": true,
+  "no_project_imports_tests_native_science_receipt_replay_or_retained_claims": true,
+  "portable_completion_established": false,
+  "raw_zip": {
+    "bytes": 1573013,
+    "comment_hex": "",
+    "member_manifest": [
+      {
+        "CRC32": "703849c8",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 4395,
+        "compress_type": 8,
+        "compressed_bytes": 660,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "archive.after",
+        "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+      },
+      {
+        "CRC32": "d769d451",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 364,
+        "compress_type": 8,
+        "compressed_bytes": 206,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "cli.log",
+        "sha256": "e4901b9ddcd75422056ed7fb9cff4ad15aaeee2ed979ac5ef2a622a9bdb79d4a"
+      },
+      {
+        "CRC32": "00000000",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 0,
+        "compress_type": 8,
+        "compressed_bytes": 2,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "cli.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "CRC32": "e95ba512",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 108,
+        "compress_type": 8,
+        "compressed_bytes": 95,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "cli.result.json",
+        "sha256": "abae16fd458a7babd20c628c265956f39270f8db9cb198decb8402655b26796b"
+      },
+      {
+        "CRC32": "d769d451",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 364,
+        "compress_type": 8,
+        "compressed_bytes": 206,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "cli.stdout",
+        "sha256": "e4901b9ddcd75422056ed7fb9cff4ad15aaeee2ed979ac5ef2a622a9bdb79d4a"
+      },
+      {
+        "CRC32": "87944a9a",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 4591,
+        "compress_type": 8,
+        "compressed_bytes": 706,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-archive.after/events.jsonl",
+        "sha256": "40161b967cb30cb886babaff3a401147525290601ab9d91a5d41398ccfdb56cf"
+      },
+      {
+        "CRC32": "703849c8",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 4395,
+        "compress_type": 8,
+        "compressed_bytes": 660,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-archive.after/nodeids.txt",
+        "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+      },
+      {
+        "CRC32": "2a5803d1",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 9661,
+        "compress_type": 8,
+        "compressed_bytes": 811,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-archive.after/summary.json",
+        "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf"
+      },
+      {
+        "CRC32": "7bfcfacc",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 4449,
+        "compress_type": 8,
+        "compressed_bytes": 706,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-archive.after.log",
+        "sha256": "ac74bb9cc7773dbf6f755d8890dbd7aa9d3a30261d58fabef8ade89f97250999"
+      },
+      {
+        "CRC32": "de30e55d",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 270,
+        "compress_type": 8,
+        "compressed_bytes": 169,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-archive.after.result.json",
+        "sha256": "4e089b29c36932a60c7a1bd64320a4035e818b5f93043856ab2b968223c8c848"
+      },
+      {
+        "CRC32": "00000000",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 0,
+        "compress_type": 8,
+        "compressed_bytes": 2,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-archive.after.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "CRC32": "7bfcfacc",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 4449,
+        "compress_type": 8,
+        "compressed_bytes": 706,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-archive.after.stdout",
+        "sha256": "ac74bb9cc7773dbf6f755d8890dbd7aa9d3a30261d58fabef8ade89f97250999"
+      },
+      {
+        "CRC32": "da9b821e",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 59225,
+        "compress_type": 8,
+        "compressed_bytes": 7058,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-live.after/events.jsonl",
+        "sha256": "57afb7d2c6d1feec16dd6350b8463f45b75de00085e66f58328418ce4084fda5"
+      },
+      {
+        "CRC32": "b6828fed",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 57583,
+        "compress_type": 8,
+        "compressed_bytes": 6932,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-live.after/nodeids.txt",
+        "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+      },
+      {
+        "CRC32": "e4772ed8",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 122753,
+        "compress_type": 8,
+        "compressed_bytes": 13852,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-live.after/summary.json",
+        "sha256": "685a681c502559296555c76834ebb0e1b41585ef034b30e68d45555e7f333e31"
+      },
+      {
+        "CRC32": "c8a84a4a",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 57638,
+        "compress_type": 8,
+        "compressed_bytes": 6976,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-live.after.log",
+        "sha256": "8f9f5f7b596819b034762f14aaf9bc561f3f137517c69f8554b789774c50dd86"
+      },
+      {
+        "CRC32": "00000000",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 0,
+        "compress_type": 8,
+        "compressed_bytes": 2,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-live.after.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "CRC32": "26d15794",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 245,
+        "compress_type": 8,
+        "compressed_bytes": 160,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-live.after.result.json",
+        "sha256": "9b1ce9dd3701f8dfa25a3f7226f1885f1efd0f8f06cc8f342bfba4b55640a3dc"
+      },
+      {
+        "CRC32": "c8a84a4a",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          4
+        ],
+        "bytes": 57638,
+        "compress_type": 8,
+        "compressed_bytes": 6976,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-live.after.stdout",
+        "sha256": "8f9f5f7b596819b034762f14aaf9bc561f3f137517c69f8554b789774c50dd86"
+      },
+      {
+        "CRC32": "9508c94e",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          6
+        ],
+        "bytes": 3967921,
+        "compress_type": 8,
+        "compressed_bytes": 146895,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-portable.after/events.jsonl",
+        "sha256": "d3aab3597e25fdaef8cacc6642b4df7cd504617732201f06051aba6c71e5e674"
+      },
+      {
+        "CRC32": "f7ec3ac6",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          6
+        ],
+        "bytes": 3931069,
+        "compress_type": 8,
+        "compressed_bytes": 145559,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-portable.after/nodeids.txt",
+        "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+      },
+      {
+        "CRC32": "67d3dfc6",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 8033129,
+        "compress_type": 8,
+        "compressed_bytes": 295388,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-portable.after/summary.json",
+        "sha256": "6c7cf29d74b406b91c56096a8f3dbf555436bb32926fb47f112a7e41a21e6886"
+      },
+      {
+        "CRC32": "fed82313",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 3931125,
+        "compress_type": 8,
+        "compressed_bytes": 145602,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-portable.after.log",
+        "sha256": "f647a8a203f0562861c30a538800b9c93ad7320b20955ecb88510ec32f55d773"
+      },
+      {
+        "CRC32": "5ec70ad5",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 240,
+        "compress_type": 8,
+        "compressed_bytes": 162,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-portable.after.result.json",
+        "sha256": "b4413dc5eea373731719499b05a89a213cea2691dfc8a8b764dbe342492eb277"
+      },
+      {
+        "CRC32": "00000000",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 0,
+        "compress_type": 8,
+        "compressed_bytes": 2,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-portable.after.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "CRC32": "fed82313",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 3931125,
+        "compress_type": 8,
+        "compressed_bytes": 145602,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "collect-portable.after.stdout",
+        "sha256": "f647a8a203f0562861c30a538800b9c93ad7320b20955ecb88510ec32f55d773"
+      },
+      {
+        "CRC32": "2e9d7dc7",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 32669,
+        "compress_type": 8,
+        "compressed_bytes": 5661,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "conda-explicit.log",
+        "sha256": "aa4926d2d5b00c0af36e5154450001016e42b5abe616964821174dbee5e2c3ed"
+      },
+      {
+        "CRC32": "962ec31a",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 112,
+        "compress_type": 8,
+        "compressed_bytes": 95,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "conda-explicit.result.json",
+        "sha256": "aa17879b6ea3f341b1b819353a581b2a6ffad425b3ee3f71c100425b247616b6"
+      },
+      {
+        "CRC32": "00000000",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 0,
+        "compress_type": 8,
+        "compressed_bytes": 2,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "conda-explicit.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "CRC32": "2e9d7dc7",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 32669,
+        "compress_type": 8,
+        "compressed_bytes": 5661,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "conda-explicit.stdout",
+        "sha256": "aa4926d2d5b00c0af36e5154450001016e42b5abe616964821174dbee5e2c3ed"
+      },
+      {
+        "CRC32": "2e9d7dc7",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 32669,
+        "compress_type": 8,
+        "compressed_bytes": 5661,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "conda-explicit.txt",
+        "sha256": "aa4926d2d5b00c0af36e5154450001016e42b5abe616964821174dbee5e2c3ed"
+      },
+      {
+        "CRC32": "c2e25e00",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 352,
+        "compress_type": 8,
+        "compressed_bytes": 231,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "environment.json",
+        "sha256": "964925b7eba8764d5b6aa6ad2339f4784563ab541d25465c847ae757bc538e13"
+      },
+      {
+        "CRC32": "e14b6282",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 1180,
+        "compress_type": 8,
+        "compressed_bytes": 330,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "history.json",
+        "sha256": "552a3aadac4c4f274ee92eca3c2d3a0bce335435c317fc735afde2b6c565dacf"
+      },
+      {
+        "CRC32": "fcaeb4ad",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 83,
+        "compress_type": 8,
+        "compressed_bytes": 65,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "installed-package.log",
+        "sha256": "b2669528d2a8bfa4b3ef400f5a2b5dfa08c7ee105c4cbff6293988f5035c5445"
+      },
+      {
+        "CRC32": "d6396da3",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 354,
+        "compress_type": 8,
+        "compressed_bytes": 246,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "installed-package.result.json",
+        "sha256": "25eb650e0dd8097cb8ee57c3b0c80ecc0ec38b1a6e8f3491096969da2b68b7c2"
+      },
+      {
+        "CRC32": "00000000",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 0,
+        "compress_type": 8,
+        "compressed_bytes": 2,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "installed-package.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "CRC32": "fcaeb4ad",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 83,
+        "compress_type": 8,
+        "compressed_bytes": 65,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "installed-package.stdout",
+        "sha256": "b2669528d2a8bfa4b3ef400f5a2b5dfa08c7ee105c4cbff6293988f5035c5445"
+      },
+      {
+        "CRC32": "7b519940",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 135806,
+        "compress_type": 8,
+        "compressed_bytes": 16121,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "junit.xml",
+        "sha256": "9c3f8acd1e8acbb4ed678e31e7a7209b9953fd08516498489e49e4d75d1b2b5e"
+      },
+      {
+        "CRC32": "b6828fed",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 57583,
+        "compress_type": 8,
+        "compressed_bytes": 6932,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "live.after",
+        "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+      },
+      {
+        "CRC32": "226cd701",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 53,
+        "compress_type": 8,
+        "compressed_bytes": 55,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "native-smoke.log",
+        "sha256": "5f73f8967d72c27f00021ddcb8d284970ad7fde28c2992286242b240a3a38077"
+      },
+      {
+        "CRC32": "76fd3039",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 333,
+        "compress_type": 8,
+        "compressed_bytes": 232,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "native-smoke.result.json",
+        "sha256": "2a36a62e0dedbae2e01d4eff09ea5d5212b58dcaad7d9d85a30392a09ca2ae5d"
+      },
+      {
+        "CRC32": "00000000",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 0,
+        "compress_type": 8,
+        "compressed_bytes": 2,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "native-smoke.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "CRC32": "226cd701",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 53,
+        "compress_type": 8,
+        "compressed_bytes": 55,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "native-smoke.stdout",
+        "sha256": "5f73f8967d72c27f00021ddcb8d284970ad7fde28c2992286242b240a3a38077"
+      },
+      {
+        "CRC32": "f7ec3ac6",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          10
+        ],
+        "bytes": 3931069,
+        "compress_type": 8,
+        "compressed_bytes": 145559,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "portable.after",
+        "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+      },
+      {
+        "CRC32": "5bb1ed0a",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          12
+        ],
+        "bytes": 480856,
+        "compress_type": 8,
+        "compressed_bytes": 39326,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "pytest/events.jsonl",
+        "sha256": "f8b302e6b147f2248dc5be5535d6921fd0a458b8136c752eb336e0b3e652fb0f"
+      },
+      {
+        "CRC32": "b6828fed",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          12
+        ],
+        "bytes": 57583,
+        "compress_type": 8,
+        "compressed_bytes": 6932,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "pytest/nodeids.txt",
+        "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+      },
+      {
+        "CRC32": "b599d46a",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          14
+        ],
+        "bytes": 166878,
+        "compress_type": 8,
+        "compressed_bytes": 14323,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "pytest/summary.json",
+        "sha256": "affda9bb9e65d9ebc8929edeccc92e90e23994a6195850011ff0594726c3e0be"
+      },
+      {
+        "CRC32": "ab3c521b",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          14
+        ],
+        "bytes": 203051,
+        "compress_type": 8,
+        "compressed_bytes": 18303,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "pytest.log",
+        "sha256": "6bcb896aa1c8b3ca56db801be2692e14bbc9a8f74dc97ddc5d1599383b67359a"
+      },
+      {
+        "CRC32": "e7995ea6",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          14
+        ],
+        "bytes": 342,
+        "compress_type": 8,
+        "compressed_bytes": 210,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "pytest.result.json",
+        "sha256": "86f07929f4804929f4fd691f4d69b48c48661c738f6163f3900cc611440bd743"
+      },
+      {
+        "CRC32": "00000000",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          14
+        ],
+        "bytes": 0,
+        "compress_type": 8,
+        "compressed_bytes": 2,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "pytest.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "CRC32": "ab3c521b",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          14
+        ],
+        "bytes": 203051,
+        "compress_type": 8,
+        "compressed_bytes": 18303,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "pytest.stdout",
+        "sha256": "6bcb896aa1c8b3ca56db801be2692e14bbc9a8f74dc97ddc5d1599383b67359a"
+      },
+      {
+        "CRC32": "02ce8a90",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          14
+        ],
+        "bytes": 567207,
+        "compress_type": 8,
+        "compressed_bytes": 177328,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "snapshot.after.json",
+        "sha256": "01c1ca68e97144f2d8bdcbae4259a80238cc5992000f532c102f756bed857054"
+      },
+      {
+        "CRC32": "fd72a0ff",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          14
+        ],
+        "bytes": 387,
+        "compress_type": 8,
+        "compressed_bytes": 203,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "result.json",
+        "sha256": "272da1e026b644aecd471f3604996850fdfe3b09cd50c9ed711bb34b9e6c4a95"
+      },
+      {
+        "CRC32": "02ce8a90",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          16
+        ],
+        "bytes": 567207,
+        "compress_type": 8,
+        "compressed_bytes": 177328,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "snapshot.before.json",
+        "sha256": "01c1ca68e97144f2d8bdcbae4259a80238cc5992000f532c102f756bed857054"
+      },
+      {
+        "CRC32": "fd72a0ff",
+        "ZIP_date_time": [
+          2026,
+          12,
+          25,
+          10,
+          59,
+          16
+        ],
+        "bytes": 387,
+        "compress_type": 8,
+        "compressed_bytes": 203,
+        "create_system": 3,
+        "external_attr": 2175008800,
+        "flag_bits": 8,
+        "path": "verified.json",
+        "sha256": "272da1e026b644aecd471f3604996850fdfe3b09cd50c9ed711bb34b9e6c4a95"
+      }
+    ],
+    "members": 55,
+    "path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/validation-live-51746786608-2.zip",
+    "sha256": "693ab21944e253a9e3d30a620fc980cfd15f9c17d06e50d55b1c1f254b2cb0b0",
+    "uncompressed_bytes": 30654754
+  },
+  "reviewed_at_utc": "2026-12-25T11:08:43.724781+00:00",
+  "saved_workflow_observation": {
+    "at_utc": "2026-12-25T11:04:35.626017+00:00",
+    "live_job": {
+      "completedAt": "2026-12-25T10:59:22Z",
+      "conclusion": "success",
+      "databaseId": 160050475379,
+      "name": "live regression",
+      "startedAt": "2026-12-25T10:38:05Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-25T10:38:07Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-25T10:38:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:38:08Z",
+          "conclusion": "success",
+          "name": "Initialize external diagnostics directory",
+          "number": 2,
+          "startedAt": "2026-12-25T10:38:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:39:43Z",
+          "conclusion": "success",
+          "name": "Check out reporting tools",
+          "number": 3,
+          "startedAt": "2026-12-25T10:38:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:40:34Z",
+          "conclusion": "success",
+          "name": "Check out measured source and full history",
+          "number": 4,
+          "startedAt": "2026-12-25T10:39:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:41:56Z",
+          "conclusion": "success",
+          "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+          "number": 5,
+          "startedAt": "2026-12-25T10:40:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:41:57Z",
+          "conclusion": "success",
+          "name": "Install isolated editable package",
+          "number": 6,
+          "startedAt": "2026-12-25T10:41:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:42:00Z",
+          "conclusion": "success",
+          "name": "Record environment, isolated import and historical Git objects",
+          "number": 7,
+          "startedAt": "2026-12-25T10:41:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:42:01Z",
+          "conclusion": "success",
+          "name": "Verify installed CLI and real native runtime in separate processes",
+          "number": 8,
+          "startedAt": "2026-12-25T10:42:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:42:01Z",
+          "conclusion": "skipped",
+          "name": "Preserve diagnostic-only historical baseline",
+          "number": 9,
+          "startedAt": "2026-12-25T10:42:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:42:29Z",
+          "conclusion": "success",
+          "name": "Collect all three test inventories",
+          "number": 10,
+          "startedAt": "2026-12-25T10:42:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:59:03Z",
+          "conclusion": "success",
+          "name": "Run complete required lane",
+          "number": 11,
+          "startedAt": "2026-12-25T10:42:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:59:04Z",
+          "conclusion": "success",
+          "name": "Verify mandatory completion and reports",
+          "number": 12,
+          "startedAt": "2026-12-25T10:59:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:59:16Z",
+          "conclusion": "success",
+          "name": "Sanitize all published lane evidence",
+          "number": 13,
+          "startedAt": "2026-12-25T10:59:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:59:17Z",
+          "conclusion": "success",
+          "name": "Upload available lane evidence",
+          "number": 14,
+          "startedAt": "2026-12-25T10:59:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:59:20Z",
+          "conclusion": "success",
+          "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+          "number": 26,
+          "startedAt": "2026-12-25T10:59:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:59:20Z",
+          "conclusion": "success",
+          "name": "Post Check out measured source and full history",
+          "number": 27,
+          "startedAt": "2026-12-25T10:59:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:59:20Z",
+          "conclusion": "success",
+          "name": "Post Check out reporting tools",
+          "number": 28,
+          "startedAt": "2026-12-25T10:59:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-25T10:59:21Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 29,
+          "startedAt": "2026-12-25T10:59:20Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51746786608/job/160050475379"
+    },
+    "metadata_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-20261225/observation-000030.json",
+    "metadata_sha256": "c9a99d1c2137bb01be4fed850c2c1cd0c5501e044755b001ef2eb13ae9a3162c",
+    "portable_conclusion": "",
+    "portable_status": "in_progress",
+    "stdout_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-20261225/observation-000030.stdout",
+    "stdout_sha256": "6a8c4314348337231408401ed9ec449682b0fd8ffdfe857b30cad1e8d4103ca2",
+    "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51746786608/attempts/2",
+    "workflow_conclusion": "",
+    "workflow_status": "in_progress"
+  },
+  "schema": "ariadna-e45-exact-head-hosted-live-independent-review-v1",
+  "scope": "Saved LIVE ZIP and saved CI observation; read-only Git blobs; stdlib only.",
+  "source_binding": {
+    "collector_source_sha256": {
+      "tests/test_research_checkpoint_native.py": "aca7312d37d513a9757a2798753d016082955468c6a5e1edd9ee93c617eec71c",
+      "tests/test_research_ignition_native.py": "188737546baffc7ec2876f2703cffe8899d317a5acddb2121eb4d43289030f68"
+    },
+    "production_sources": 164,
+    "qualification_path": "docs/adr/experiments/0453-integrated-ignition-qualification.json",
+    "qualification_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+    "qualified_Darwin_runtime_id": "CPython 3.12.14 (darwin; arm64)",
+    "source_review_path": "docs/adr/experiments/0453-qualification/source-api-review.json",
+    "source_review_sha256": "5e38cc33a9e87f702657d3cf848123623a1c9e3ee5907f8e2dc30494b4d61f43"
+  },
+  "verdict": "pass_for_saved_live_lane_only",
+  "verifier_sha256": "aa52c4bb9900afddcf7c3def5b4adc349f31d1c125ae5d0cf8353b504997cbc6",
+  "workflow_success_established": false
+}

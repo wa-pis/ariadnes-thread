@@ -1,0 +1,928 @@
+{
+  "accepted_iteration_table": [
+    {
+      "cutoff_reserve_kg": 198.21969738475934,
+      "mass_residual_kg": 1.6302692529279739e-10,
+      "position_m": 17106240981.91845,
+      "profile": "T2",
+      "speed_m_s": 1514.2306006934073,
+      "stage": "E40 baseline"
+    },
+    {
+      "cutoff_reserve_kg": 193.78361041683388,
+      "mass_residual_kg": 1.6416379367001355e-10,
+      "position_m": 15663230377.587221,
+      "profile": "T2",
+      "speed_m_s": 1239.5425136584613,
+      "stage": "E40 accepted / E41 anchor"
+    },
+    {
+      "cutoff_reserve_kg": 189.25153835915376,
+      "mass_residual_kg": 1.6484591469634324e-10,
+      "position_m": 14393288539.423601,
+      "profile": "T2",
+      "speed_m_s": 978.8658704760733,
+      "stage": "E41 accepted case30"
+    },
+    {
+      "cutoff_reserve_kg": 189.25153835915376,
+      "mass_residual_kg": 1.9258550310041755e-10,
+      "position_m": 14393288536.86498,
+      "profile": "T3",
+      "speed_m_s": 978.8658700196405,
+      "stage": "E41 accepted-point confirmation case31"
+    }
+  ],
+  "accepted_step": {
+    "all_seven_trust_box_bounds_active_to_1e-12": true,
+    "decision": {
+      "candidate": "case-00000030",
+      "native_refusal": false,
+      "result": {
+        "action": "accept",
+        "actual_block_closed": [
+          false,
+          false
+        ],
+        "actual_norms": [
+          1439328853.9423602,
+          9788658.704760734
+        ],
+        "block_pass": [
+          true,
+          true
+        ],
+        "confirmed": true,
+        "cutoff_reserve_kg": 189.25153835915376,
+        "fraction_of_prediction": [
+          0.9492384740820817,
+          1.007216654203773
+        ],
+        "initial_block_closed": [
+          false,
+          false
+        ],
+        "initial_norms": [
+          1566323037.758722,
+          12395425.136584612
+        ],
+        "local_capture_eligible": true,
+        "mass_gate_pass": true,
+        "refusal": null,
+        "scaled_actual_reductions": [
+          126994183.8163619,
+          2606766.4318238776
+        ],
+        "seam_closed": false
+      },
+      "transition": {
+        "action": "continue",
+        "changed": true,
+        "radius": 2.0,
+        "radius_hex": "0x1.0000000000000p+1",
+        "reason": null
+      }
+    },
+    "domain_margins": {
+      "analytic_reserve_kg": 189.25153836297994,
+      "controls_and_phase_hex": [
+        "0x1.41b2f769cf0e0p-2",
+        "0x1.d0ad2c80276eap-3",
+        "0x1.4950850577bb1p+11",
+        "-0x1.9697583f3dd51p+1",
+        "-0x1.d0ad62325447ep-3",
+        "0x1.89b9d2107f326p+11",
+        "0x1.8da7ff24b2942p+1"
+      ],
+      "elevation_margins_rad": [
+        1.3439035239261006,
+        1.3439031238597483
+      ],
+      "epochs_tdb_s_hex": [
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.d3de71bf16ec2p+29",
+        "0x1.d3e8ab6af5aacp+29",
+        "0x1.db69bbe53b553p+29",
+        "0x1.db6a1e53afd95p+29"
+      ],
+      "feasible": true,
+      "represented_reserve_kg": 189.2515383591506,
+      "time_margins_s": [
+        2634.516237974167,
+        83765.48376202583,
+        15737359.28401649,
+        3149.806892633438
+      ]
+    },
+    "linear_constraint_values": [
+      0.9903846153851956,
+      1.0131578947379287,
+      1.013157898706439,
+      0.990384617504474,
+      1.0038102259972213,
+      0.9998806333362585,
+      1.003184909245045,
+      0.9999993645697817,
+      0.9766127174127803,
+      2.0,
+      0.0,
+      2.0,
+      0.0,
+      0.0,
+      2.0,
+      2.0,
+      0.0,
+      6.428191312579656e-14,
+      1.9999999999999356,
+      1.7319479184152442e-14,
+      1.9999999999999827,
+      1.9999999999999947,
+      5.329070518200751e-15
+    ],
+    "model_quality": [
+      {
+        "actual_after": 14393288539.423601,
+        "actual_over_prediction": 0.9492384740820824,
+        "actual_reduction": 1269941838.16362,
+        "before": 15663230377.587221,
+        "block": "position_m",
+        "fine_predicted_after": 14325377063.759356,
+        "improvement_percent": 8.107790076182503,
+        "predicted_reduction": 1337853313.8278651,
+        "remaining_gate_factor": 1439328853.9423602
+      },
+      {
+        "actual_after": 978.8658704760733,
+        "actual_over_prediction": 1.0072166542037742,
+        "actual_reduction": 260.67664318238803,
+        "before": 1239.5425136584613,
+        "block": "speed_m_s",
+        "fine_predicted_after": 980.7336048756151,
+        "improvement_percent": 21.030068780215622,
+        "predicted_reduction": 258.8089087828461,
+        "remaining_gate_factor": 9788658.704760732
+      }
+    ],
+    "prediction_bytes_identical": true,
+    "selected_offset": [
+      -1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      0.9999999999999357,
+      0.9999999999999827,
+      -0.9999999999999947
+    ],
+    "solver_function_evaluations": 39,
+    "solver_iterations": 39,
+    "solver_status": 0
+  },
+  "fuel": {
+    "dry_mass_kg": 500.0,
+    "extra_thrust_duration_at_current_mass_flow_s": 835.1656193924076,
+    "final_cutoff_mass_kg": 689.2515383591538,
+    "initial_mass_kg": 2000.0,
+    "limitation": "Positive local reserve is observed; it does not prove sufficient energy to close the remaining seam. The trust radius, rather than total fuel or elevation, constrained this accepted local step.",
+    "mass_flow_kg_s": 0.2266036028839841,
+    "propellant_used_kg": 1310.7484616408462,
+    "reserve_change_from_e41_anchor_kg": -4.532072057680125,
+    "reserve_fraction_initial_usable_propellant": 0.12616769223943583,
+    "reserve_kg": 189.25153835915376
+  },
+  "norm_reconstruction_note": "Scientific seam norms use exact represented binary64 LEFT minus RIGHT endpoint operands before squaring. Using the stored already-rounded signed velocity differences shifts each accepted speed norm by one ULP. Version a external reviewer initially asserted equality to rounded-vector hypot and stopped; version b replaced only the reviewer oracle with Fraction endpoint subtraction plus Decimal square root. No project source/artifact changed or native calculation was invoked.",
+  "prior_external_verification": {
+    "failure": "Incorrect external norm oracle applied math.hypot after rounded subtraction; corrected to the project scientific contract, with failed script preserved.",
+    "first_refused_script": "/private/tmp/ariadna-practical-m3-20261225/e41-saved-review-20261225-a.py",
+    "numerical_report": "/private/tmp/ariadna-practical-m3-20261225/e41-saved-review-20261225-b.json",
+    "sha256": "387546f3ddeeb9701854750f2f937f3df2d2db371602b2442de5d303f680f1c0"
+  },
+  "raw_verified_cases": [
+    {
+      "analytic_duration_reserve_kg": 193.78361042065964,
+      "candidate_id": "d0004-t0001",
+      "case": "case-00000000",
+      "controls_rad_s": [
+        0.33161255787892263,
+        0.24434609538873933,
+        2624.516237958764,
+        3.1241449255360405,
+        -0.24434649545509038,
+        3139.806892631942
+      ],
+      "cutoff_mass_kg": 693.7836104168339,
+      "cutoff_phase_rad": 3.1241426435242925,
+      "cutoff_reserve_kg": 193.78361041683388,
+      "decimal60_exact_binary64_endpoint_norms": {
+        "position_m": "15663230377.5872215542197299596865763482725988062469184157544",
+        "speed_m_s": "1239.54251365846128010906678541668456399197237947117685385259"
+      },
+      "eligible_saved": true,
+      "epochs_tdb_s": [
+        981189613.3699546,
+        981192237.8861926,
+        981276013.3699546,
+        997013382.6539711,
+        997016522.4608637
+      ],
+      "geometry_saved": {
+        "altitude_above_orbit_reference_m": 10845381.924266089,
+        "angular_momentum_m2_s": [
+          3384703966.096841,
+          -7194397431.583937,
+          55505053803.81521
+        ],
+        "eccentricity": 4.500839002648742,
+        "energy_j_kg": 5617564.650565341,
+        "epoch": "0x1.db69bc353b553p+29",
+        "height_above_guard_m": 10838691.924266089,
+        "inclination_rad": 0.1422771493751288,
+        "incoming_vinf_m_s": [
+          -1609.3685989211049,
+          -2926.7691402631563,
+          -281.2195113086348
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.08398267797676374,
+        "m2_vinf_speed_miss_m_s": 2211.7652859104414,
+        "mars_relative_position_m": [
+          -11127092.552118301,
+          8692571.386688232,
+          1805236.1124572754
+        ],
+        "mars_relative_velocity_m_s": [
+          -1415.0852233644873,
+          -3882.8044504084573,
+          -416.9853411777719
+        ],
+        "mass_kg": 1405.2751646477018,
+        "osculating_periapsis_m": 13345217.883768182,
+        "plane_angle_rad": 0.3131264861757429,
+        "radial_m_s": -1317.7859649468924,
+        "radius_m": 14234881.924266089,
+        "speed_m_s": 4153.6144939381875,
+        "thrust_only_power_w_kg": -2867.4957463784613
+      },
+      "left_ignition_mass_kg": 1405.2751646475376,
+      "norms_recomputed_from_raw_endpoints": {
+        "mass_kg": 1.6416379367001355e-10,
+        "position_m": 15663230377.587221,
+        "speed_m_s": 1239.5425136584613
+      },
+      "profile": "T2",
+      "raw_history_rows": [
+        17294,
+        1349,
+        2930,
+        1688
+      ],
+      "raw_pair_sha256": {
+        "left/arc-0.json.gz": "80dca1fd4a2575f4405fd55b7ff24511b48ebe501e67246062ce5d298859cff4",
+        "left/arc-1.json.gz": "ab18b7bb45f9ded81c3233b6ed1d8733212de812461934241ebadb058a131ab7",
+        "left/arc-2.json.gz": "5a15cc6e08013691da27e812ef0e7db7cc5628e3456dcbd9181094ebbc526757",
+        "left/profile.json": "8620a18dc178dbfba3753c110d2c3f03b390a7de55f7d6ef491986ee4637c58f",
+        "right/arc.json.gz": "f69e9f4232eddc27a3e05abe90b0eb3a714ff0bd9ad6368cb1c29bad110b5586",
+        "trial.json": "1b03af94d675f36cb945bdedcd329c9cacce1d76582dc7f5ab97eaadcd4abcd7"
+      },
+      "raw_sampled_checks": [
+        34587,
+        2697,
+        5859,
+        3375
+      ],
+      "raw_signed_difference_hex": [
+        "0x1.3c0b7f67acbd6p+33",
+        "0x1.e31870eafe660p+32",
+        "0x1.e88fce08482b0p+32",
+        "-0x1.d234881e12440p+8",
+        "0x1.1e4516040519bp+10",
+        "-0x1.63c88b3a09f3cp+6",
+        "-0x1.6900000000000p-33"
+      ],
+      "represented_span_reserve_exact_kg": "7320937814095267359595929/37778931862957161709568",
+      "represented_span_reserve_kg": 193.7836104168303,
+      "right_ignition_mass_kg": 1405.2751646477018,
+      "rounded_signed_vector_hypot": {
+        "position_m": 15663230377.587221,
+        "speed_m_s": 1239.5425136584613
+      },
+      "seam_pass_saved": false
+    },
+    {
+      "analytic_duration_reserve_kg": 189.25153836297994,
+      "candidate_id": "d0004-t0001",
+      "case": "case-00000030",
+      "controls_rad_s": [
+        0.3141592653589793,
+        0.22689280286879604,
+        2634.516237958764,
+        3.1066916330160974,
+        -0.2268932029351482,
+        3149.806892631942
+      ],
+      "cutoff_mass_kg": 689.2515383591538,
+      "cutoff_phase_rad": 3.1066893510043494,
+      "cutoff_reserve_kg": 189.25153835915376,
+      "decimal60_exact_binary64_endpoint_norms": {
+        "position_m": "14393288539.4236007762098259451863860431010575536762461662912",
+        "speed_m_s": "978.865870476073319477750730320109291175443504993944839009286"
+      },
+      "eligible_saved": true,
+      "epochs_tdb_s": [
+        981189613.3699546,
+        981192247.8861926,
+        981276013.3699546,
+        997013372.6539711,
+        997016522.4608637
+      ],
+      "geometry_saved": {
+        "altitude_above_orbit_reference_m": 10555201.050021809,
+        "angular_momentum_m2_s": [
+          3456039991.931168,
+          -8500782076.953778,
+          55437072032.36165
+        ],
+        "eccentricity": 4.575921068863421,
+        "energy_j_kg": 5791587.65419959,
+        "epoch": "0x1.db69bbe53b553p+29",
+        "height_above_guard_m": 10548511.050021809,
+        "inclination_rad": 0.16404193778492532,
+        "incoming_vinf_m_s": [
+          -1834.5007471549945,
+          -2848.477803242446,
+          -322.42289236658553
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.10417303629748015,
+        "m2_vinf_speed_miss_m_s": 2160.2432990563675,
+        "mars_relative_position_m": [
+          -10577725.687368393,
+          8859691.355621338,
+          2017988.042678833
+        ],
+        "mars_relative_velocity_m_s": [
+          -1688.6661149532665,
+          -3826.5325314225897,
+          -481.4904639645898
+        ],
+        "mass_kg": 1403.0091286188622,
+        "osculating_periapsis_m": 13221840.069511013,
+        "plane_angle_rad": 0.2905878505512768,
+        "radial_m_s": -1219.9108598342177,
+        "radius_m": 13944701.050021809,
+        "speed_m_s": 4210.199226724973,
+        "thrust_only_power_w_kg": -2922.1431436113685
+      },
+      "left_ignition_mass_kg": 1403.0091286186973,
+      "norms_recomputed_from_raw_endpoints": {
+        "mass_kg": 1.6484591469634324e-10,
+        "position_m": 14393288539.423601,
+        "speed_m_s": 978.8658704760733
+      },
+      "profile": "T2",
+      "raw_history_rows": [
+        17002,
+        1200,
+        2930,
+        1696
+      ],
+      "raw_pair_sha256": {
+        "left/arc-0.json.gz": "2609feaee7a800a86ccb1b511d420bb11355a9409c3ad63dea498ec30de23ce4",
+        "left/arc-1.json.gz": "c30e135a6ec5b1af70492903494ea8b237cb62c38982c8ce765976135e75fbac",
+        "left/arc-2.json.gz": "f55823cc986b98b3284a4b3368eafb5f4c34344468f5d83dfc2ee4def08aa983",
+        "left/profile.json": "bb4b7bb94e5c0b7a49bc6f116f62acfb110baab42ad5bac3885fd2d4ebd928ef",
+        "right/arc.json.gz": "a31dee04aaaca808127109089e2ac435f21809490d380154bf122e57e42f4ee9",
+        "trial.json": "e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78"
+      },
+      "raw_sampled_checks": [
+        34003,
+        2399,
+        5859,
+        3391
+      ],
+      "raw_signed_difference_hex": [
+        "0x1.13f35cb10e0a7p+33",
+        "0x1.bf5ec461756e0p+32",
+        "0x1.e0e789029d580p+32",
+        "-0x1.cd2b6c97f5780p+7",
+        "0x1.d8aab01e19cecp+9",
+        "-0x1.aa369a8990d14p+6",
+        "-0x1.6a80000000000p-33"
+      ],
+      "represented_span_reserve_exact_kg": "7149720972630174597094809/37778931862957161709568",
+      "represented_span_reserve_kg": 189.2515383591506,
+      "right_ignition_mass_kg": 1403.0091286188622,
+      "rounded_signed_vector_hypot": {
+        "position_m": 14393288539.423601,
+        "speed_m_s": 978.8658704760734
+      },
+      "seam_pass_saved": false
+    },
+    {
+      "analytic_duration_reserve_kg": 189.25153836297994,
+      "candidate_id": "d0004-t0001",
+      "case": "case-00000031",
+      "controls_rad_s": [
+        0.3141592653589793,
+        0.22689280286879604,
+        2634.516237958764,
+        3.1066916330160974,
+        -0.2268932029351482,
+        3149.806892631942
+      ],
+      "cutoff_mass_kg": 689.2515383591538,
+      "cutoff_phase_rad": 3.1066893510043494,
+      "cutoff_reserve_kg": 189.25153835915376,
+      "decimal60_exact_binary64_endpoint_norms": {
+        "position_m": "14393288536.8649798487323870219624521227561945837032127330551",
+        "speed_m_s": "978.865870019640495206502003254386269523484207116736583818602"
+      },
+      "eligible_saved": true,
+      "epochs_tdb_s": [
+        981189613.3699546,
+        981192247.8861926,
+        981276013.3699546,
+        997013372.6539711,
+        997016522.4608637
+      ],
+      "geometry_saved": {
+        "altitude_above_orbit_reference_m": 10555201.049665626,
+        "angular_momentum_m2_s": [
+          3456039991.881165,
+          -8500782076.819776,
+          55437072031.640434
+        ],
+        "eccentricity": 4.575921068757385,
+        "energy_j_kg": 5791587.654069201,
+        "epoch": "0x1.db69bbe53b553p+29",
+        "height_above_guard_m": 10548511.049665626,
+        "inclination_rad": 0.16404193778451123,
+        "incoming_vinf_m_s": [
+          -1834.5007473487974,
+          -2848.4778030762277,
+          -322.42289232797935
+        ],
+        "local_approach": "incoming-positive-energy",
+        "m2_vinf_angle_rad": 0.1041730363575842,
+        "m2_vinf_speed_miss_m_s": 2160.2432990946777,
+        "mars_relative_position_m": [
+          -10577725.687009811,
+          8859691.355499268,
+          2017988.0426330566
+        ],
+        "mars_relative_velocity_m_s": [
+          -1688.6661151816297,
+          -3826.532531312341,
+          -481.4904639319852
+        ],
+        "mass_kg": 1403.009128618862,
+        "osculating_periapsis_m": 13221840.069416614,
+        "plane_angle_rad": 0.2905878505516623,
+        "radial_m_s": -1219.9108596257342,
+        "radius_m": 13944701.049665626,
+        "speed_m_s": 4210.199226712637,
+        "thrust_only_power_w_kg": -2922.143143602807
+      },
+      "left_ignition_mass_kg": 1403.0091286186694,
+      "norms_recomputed_from_raw_endpoints": {
+        "mass_kg": 1.9258550310041755e-10,
+        "position_m": 14393288536.86498,
+        "speed_m_s": 978.8658700196405
+      },
+      "profile": "T3",
+      "raw_history_rows": [
+        16502,
+        1296,
+        5843,
+        3369
+      ],
+      "raw_pair_sha256": {
+        "left/arc-0.json.gz": "880cf6da60e1a7d45cd790681250d15a3c36115078f220f15f6083c9b0cb4843",
+        "left/arc-1.json.gz": "a332359fba5f7b07797eefc12062337aff44d013fec6c637e15bdd72e75c7d49",
+        "left/arc-2.json.gz": "59b21b05b119907c576bfed33517035467d63d82cd4e33d3eabcbf4055945651",
+        "left/profile.json": "34ca9280b34abdb6656a4efb4a19a9ab3ec05de500ccbf4bf6223f66b1ff66fe",
+        "right/arc.json.gz": "fc4aa19381edbc7ca48fdb17927786032b1c7c105609239e3770d7d40d8190bf",
+        "trial.json": "e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78"
+      },
+      "raw_sampled_checks": [
+        33003,
+        2591,
+        11685,
+        6737
+      ],
+      "raw_signed_difference_hex": [
+        "0x1.13f35cb035aebp+33",
+        "0x1.bf5ec45f9e580p+32",
+        "0x1.e0e78901b3af0p+32",
+        "-0x1.cd2b6c9496b80p+7",
+        "0x1.d8aab01a2d3b2p+9",
+        "-0x1.aa369a95468c4p+6",
+        "-0x1.a780000000000p-33"
+      ],
+      "represented_span_reserve_exact_kg": "7149720972630174597094809/37778931862957161709568",
+      "represented_span_reserve_kg": 189.2515383591506,
+      "right_ignition_mass_kg": 1403.009128618862,
+      "rounded_signed_vector_hypot": {
+        "position_m": 14393288536.86498,
+        "speed_m_s": 978.8658700196404
+      },
+      "seam_pass_saved": false
+    }
+  ],
+  "response": {
+    "column_sensitivities": [
+      {
+        "control_unit": "lunar_azimuth_deg",
+        "fine_position_m_per_unit": 623053368.731841,
+        "fine_speed_m_s_per_unit": 71.68219586694258,
+        "relative_coarse_fine_column_difference": 2.539197211572142e-05
+      },
+      {
+        "control_unit": "lunar_elevation_deg",
+        "fine_position_m_per_unit": 517075537.6068084,
+        "fine_speed_m_s_per_unit": 50.49822964185813,
+        "relative_coarse_fine_column_difference": 1.2791533123206932e-05
+      },
+      {
+        "control_unit": "lunar_duration_10s",
+        "fine_position_m_per_unit": 429722279.576418,
+        "fine_speed_m_s_per_unit": 53.03479793391828,
+        "relative_coarse_fine_column_difference": 4.774973696106479e-07
+      },
+      {
+        "control_unit": "mars_azimuth_deg",
+        "fine_position_m_per_unit": 151056.76197182917,
+        "fine_speed_m_s_per_unit": 98.28214942301801,
+        "relative_coarse_fine_column_difference": 8.025506717751941e-06
+      },
+      {
+        "control_unit": "mars_elevation_deg",
+        "fine_position_m_per_unit": 149291.32370697876,
+        "fine_speed_m_s_per_unit": 93.29508298981192,
+        "relative_coarse_fine_column_difference": 8.582070813500422e-06
+      },
+      {
+        "control_unit": "mars_duration_10s",
+        "fine_position_m_per_unit": 25456.804750974028,
+        "fine_speed_m_s_per_unit": 13.43491585120547,
+        "relative_coarse_fine_column_difference": 2.3230843310176032e-07
+      },
+      {
+        "control_unit": "mars_cutoff_phase_deg",
+        "fine_position_m_per_unit": 405862.2878447927,
+        "fine_speed_m_s_per_unit": 173.66585438216444,
+        "relative_coarse_fine_column_difference": 1.7366509610393407e-05
+      }
+    ],
+    "current_accepted_point_complete_stencil_observations": 8,
+    "current_accepted_point_full_response_available": false,
+    "current_accepted_point_last_case": "case-00000039",
+    "current_accepted_point_partial_stencil_count": 9,
+    "current_accepted_point_rank_condition_unknown": true,
+    "independent_stdlib_empirical_svd_floor": 1701.3140463889852,
+    "independent_stdlib_jacobi_singular_values": [
+      90300808.54931189,
+      12400444.87404081,
+      9761365.15275513,
+      1995911.04759588,
+      931980.1512402449,
+      132369.49764138955
+    ],
+    "independent_stdlib_resolved_condition": 682.1874386344763,
+    "limitation": "The complete 6x7 matrix and rank/condition values belong to the E41 anchor before the accepted correction. The accepted point has only lunar azimuth coarse/fine and lunar elevation coarse complete; missing fine negative lunar elevation and all later axes prevent a current full Jacobian claim.",
+    "location": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/nodes/node-00000000/attempts/attempt-00000000/gate.json",
+    "matrix_reconstruction_exact_binary64": true,
+    "saved_diagnostics": {
+      "admitted": true,
+      "effective_rank": 6,
+      "empirical_svd_floor": 1701.3140463889854,
+      "noise": [
+        0.0804471899353353,
+        0.0024419326337448716
+      ],
+      "resolved_blocks": [
+        true,
+        true
+      ],
+      "resolved_condition": 682.1874386344722,
+      "resolved_signs_agree": true,
+      "singular_values": [
+        90300808.54931188,
+        12400444.874040801,
+        9761365.152755134,
+        1995911.0475958793,
+        931980.1512402443,
+        132369.49764139034
+      ],
+      "widths": [
+        0.25,
+        0.125
+      ]
+    }
+  },
+  "retention": {
+    "audit_saved": {
+      "accepted_steps": 1,
+      "cpu_s": 4360.694052,
+      "elapsed_s": 4362.544915999984,
+      "last_accepted": "case-00000030",
+      "last_center_hex": [
+        "0x1.41b2f769cf0e0p-2",
+        "0x1.d0ad2c80276eap-3",
+        "0x1.4950850577bb1p+11",
+        "-0x1.9697583f3dd51p+1",
+        "-0x1.d0ad62325447ep-3",
+        "0x1.89b9d2107f326p+11",
+        "0x1.8da7ff24b2942p+1"
+      ],
+      "new_confirmation_native_arcs": 0,
+      "new_native_arcs": 154,
+      "new_pair_native_arcs": 154,
+      "nodes": 2,
+      "observations": 40,
+      "orbit_closure": false,
+      "outcome": "native-refused",
+      "physical_validation": false,
+      "retained_bytes": 288736209,
+      "reused_confirmation_native_arcs": 0
+    },
+    "audit_sha256": "3eb608c15fa15fa804fcbfe8a9a201b2cca312bbc7f4db2983b5bdd3f98aacd4",
+    "declared_files": 399,
+    "mismatches": [],
+    "original_process_pinned_files": 386,
+    "process_digests_verified": 386,
+    "process_summary": {
+      "cpu_s": 4360.694052,
+      "elapsed_s": 4362.544915999984,
+      "files": 386,
+      "retained_bytes": 288736209,
+      "status": "returned"
+    },
+    "result_saved": {
+      "accepted_steps": 1,
+      "last_accepted": "case-00000030",
+      "last_center_hex": [
+        "0x1.41b2f769cf0e0p-2",
+        "0x1.d0ad2c80276eap-3",
+        "0x1.4950850577bb1p+11",
+        "-0x1.9697583f3dd51p+1",
+        "-0x1.d0ad62325447ep-3",
+        "0x1.89b9d2107f326p+11",
+        "0x1.8da7ff24b2942p+1"
+      ],
+      "orbit_closure": false,
+      "outcome": "native-refused",
+      "physical_validation": false
+    },
+    "retention_sha256": "1258c686886de592781d6fc4621d06cf9dd255b07bc9616983b7521b62736c86",
+    "verified_hashed_bytes": 288790046,
+    "verified_hashed_files": 399
+  },
+  "reuse_observations": {
+    "all": {
+      "compressed_arc_files": 158,
+      "distinct_compressed_arc_hashes": 114,
+      "duplicate_file_occurrences": 44,
+      "repeated_groups": {
+        "5a15cc6e08013691da27e812ef0e7db7cc5628e3456dcbd9181094ebbc526757": [
+          "case-00000000/left/arc-2.json.gz",
+          "case-00000014/left/arc-2.json.gz",
+          "case-00000015/left/arc-2.json.gz",
+          "case-00000016/left/arc-2.json.gz",
+          "case-00000017/left/arc-2.json.gz",
+          "case-00000018/left/arc-2.json.gz",
+          "case-00000019/left/arc-2.json.gz",
+          "case-00000020/left/arc-2.json.gz",
+          "case-00000021/left/arc-2.json.gz",
+          "case-00000026/left/arc-2.json.gz",
+          "case-00000027/left/arc-2.json.gz",
+          "case-00000028/left/arc-2.json.gz",
+          "case-00000029/left/arc-2.json.gz"
+        ],
+        "80dca1fd4a2575f4405fd55b7ff24511b48ebe501e67246062ce5d298859cff4": [
+          "case-00000000/left/arc-0.json.gz",
+          "case-00000014/left/arc-0.json.gz",
+          "case-00000015/left/arc-0.json.gz",
+          "case-00000016/left/arc-0.json.gz",
+          "case-00000017/left/arc-0.json.gz",
+          "case-00000018/left/arc-0.json.gz",
+          "case-00000019/left/arc-0.json.gz",
+          "case-00000020/left/arc-0.json.gz",
+          "case-00000021/left/arc-0.json.gz",
+          "case-00000022/left/arc-0.json.gz",
+          "case-00000023/left/arc-0.json.gz",
+          "case-00000024/left/arc-0.json.gz",
+          "case-00000025/left/arc-0.json.gz",
+          "case-00000026/left/arc-0.json.gz",
+          "case-00000027/left/arc-0.json.gz",
+          "case-00000028/left/arc-0.json.gz",
+          "case-00000029/left/arc-0.json.gz"
+        ],
+        "ab18b7bb45f9ded81c3233b6ed1d8733212de812461934241ebadb058a131ab7": [
+          "case-00000000/left/arc-1.json.gz",
+          "case-00000014/left/arc-1.json.gz",
+          "case-00000015/left/arc-1.json.gz",
+          "case-00000016/left/arc-1.json.gz",
+          "case-00000017/left/arc-1.json.gz",
+          "case-00000018/left/arc-1.json.gz",
+          "case-00000019/left/arc-1.json.gz",
+          "case-00000020/left/arc-1.json.gz",
+          "case-00000021/left/arc-1.json.gz",
+          "case-00000022/left/arc-1.json.gz",
+          "case-00000023/left/arc-1.json.gz",
+          "case-00000024/left/arc-1.json.gz",
+          "case-00000025/left/arc-1.json.gz",
+          "case-00000026/left/arc-1.json.gz",
+          "case-00000027/left/arc-1.json.gz",
+          "case-00000028/left/arc-1.json.gz",
+          "case-00000029/left/arc-1.json.gz"
+        ]
+      }
+    },
+    "first_stencil_T2": {
+      "compressed_arc_files": 112,
+      "distinct_compressed_arc_hashes": 71,
+      "duplicate_file_occurrences": 41,
+      "repeated_groups": {
+        "5a15cc6e08013691da27e812ef0e7db7cc5628e3456dcbd9181094ebbc526757": [
+          "case-00000014/left/arc-2.json.gz",
+          "case-00000015/left/arc-2.json.gz",
+          "case-00000016/left/arc-2.json.gz",
+          "case-00000017/left/arc-2.json.gz",
+          "case-00000018/left/arc-2.json.gz",
+          "case-00000019/left/arc-2.json.gz",
+          "case-00000020/left/arc-2.json.gz",
+          "case-00000021/left/arc-2.json.gz",
+          "case-00000026/left/arc-2.json.gz",
+          "case-00000027/left/arc-2.json.gz",
+          "case-00000028/left/arc-2.json.gz",
+          "case-00000029/left/arc-2.json.gz"
+        ],
+        "80dca1fd4a2575f4405fd55b7ff24511b48ebe501e67246062ce5d298859cff4": [
+          "case-00000014/left/arc-0.json.gz",
+          "case-00000015/left/arc-0.json.gz",
+          "case-00000016/left/arc-0.json.gz",
+          "case-00000017/left/arc-0.json.gz",
+          "case-00000018/left/arc-0.json.gz",
+          "case-00000019/left/arc-0.json.gz",
+          "case-00000020/left/arc-0.json.gz",
+          "case-00000021/left/arc-0.json.gz",
+          "case-00000022/left/arc-0.json.gz",
+          "case-00000023/left/arc-0.json.gz",
+          "case-00000024/left/arc-0.json.gz",
+          "case-00000025/left/arc-0.json.gz",
+          "case-00000026/left/arc-0.json.gz",
+          "case-00000027/left/arc-0.json.gz",
+          "case-00000028/left/arc-0.json.gz",
+          "case-00000029/left/arc-0.json.gz"
+        ],
+        "ab18b7bb45f9ded81c3233b6ed1d8733212de812461934241ebadb058a131ab7": [
+          "case-00000014/left/arc-1.json.gz",
+          "case-00000015/left/arc-1.json.gz",
+          "case-00000016/left/arc-1.json.gz",
+          "case-00000017/left/arc-1.json.gz",
+          "case-00000018/left/arc-1.json.gz",
+          "case-00000019/left/arc-1.json.gz",
+          "case-00000020/left/arc-1.json.gz",
+          "case-00000021/left/arc-1.json.gz",
+          "case-00000022/left/arc-1.json.gz",
+          "case-00000023/left/arc-1.json.gz",
+          "case-00000024/left/arc-1.json.gz",
+          "case-00000025/left/arc-1.json.gz",
+          "case-00000026/left/arc-1.json.gz",
+          "case-00000027/left/arc-1.json.gz",
+          "case-00000028/left/arc-1.json.gz",
+          "case-00000029/left/arc-1.json.gz"
+        ]
+      }
+    },
+    "first_stencil_potential_prefix_reuse_with_available_anchor": {
+      "already_identical_left_arcs": 44,
+      "fraction_avoided_if_correctly_reused": 0.39285714285714285,
+      "limitation": "Historical E41 original 3-left/1-right topology only. Reusing these authenticated byte-identical physical prefixes prospectively requires a new adapter/custody design. This does not supply E45 per-hour cost or prove a corresponding wall-time reduction.",
+      "naive_arcs": 112,
+      "remaining_arcs": 68
+    }
+  },
+  "reuse_options": [
+    {
+      "item": "Reuse E41 affine differential correction, 7-axis continuous chart, two separate block gates, exact coupled mass constraints, SLSQP analytic derivatives, independent prediction and trust-radius rules. Do not call consumed E41 run.",
+      "status": "existing qualified method to adapt under new campaign authority"
+    },
+    {
+      "item": "NativeObservations caches the whole trial/profile/frozen cutoff and reuses the archived original anchor. New-trial branch.fly always recomputes left and right branches. Confirmation separately reuses the exact forward prefix. No derivative branch cache exists in the current E41 dispatcher.",
+      "status": "existing whole-observation cache and final-confirmation prefix reuse only"
+    },
+    {
+      "item": "For Mars azimuth/elevation/cutoff-phase changes with unchanged lunar controls and Mars duration, the entire forward lunar/coast branch is mathematically identical. Saved first-stencil raw files independently confirm all 12 such left branches equal the anchor byte-for-byte. Four Mars-duration probes share the exact burn/day prefix but shift the ignition endpoint. A branch cache bound to actual commands, epochs, source/resources, native state and mass can therefore avoid these duplicates. Lunar angle probes can share a reverse branch only if actual cutoff mass and complete right context match exactly; that must be verified, not assumed from the analytic mass law.",
+      "status": "mathematical structural opportunity, needs prospective verification"
+    },
+    {
+      "item": "Reuse exact native endpoint construction only where required for admitted coast endpoints; assess a coarse, differentiable response model plus full strict T2/T3 validation of every accepted point. Do not silently drop mandatory hourly construction or profiles under existing E45 authority.",
+      "status": "lower-cost first adaptation, hypothesis"
+    },
+    {
+      "item": "Variational equations, automatic derivatives or state-transition matrices could reduce repeated propagation; no existing E41 sensitivity implementation was found. These need derivation for moving ignition epoch, TNW law, thrust and mass, and independent finite-difference parity. They are more intrusive than branch/prefix reuse.",
+      "status": "possible later optimization, unimplemented"
+    }
+  ],
+  "review_elapsed_s": 0.8619840419851243,
+  "schema": "ariadna-independent-saved-e41-review-v1",
+  "scientific_interpretation": {
+    "hypothesis": "Continuation of the existing method from the exact accepted point is warranted after the E45 numerical construction is accepted and a new campaign is specified. The complete historical matrix can inform scaling and costs but cannot substitute for a fresh accepted-point response.",
+    "observed": "Two successive accepted corrections across E40/E41 improve both blocks, with fine local prediction explaining approximately 95% of position gain and 101% of speed gain. No nonlinear stall, fuel exhaustion or physical infeasibility is demonstrated. E41 stops on native epoch admission before a second complete local response.",
+    "unknown": "Current accepted-point complete Jacobian, future convergence rate, true external physical accuracy, target-orbit closure, full forward two-burn confirmation and sufficient global reachability. Cost of one accepted correction is not isolated: E41 aggregate includes its initial response, accepted point/profile check and partial next response. Peak RSS and per-observation durations are not present in the E41 process ledger."
+  },
+  "scope": "Read-only original saved-data verification. No project imports, tests, native calls, SPICE, optimizer, propagation, receipt admission or consumed campaign/audit invocation. External report files only.",
+  "source_sha256": {
+    "/Users/agrudin/dev/my/ariadna/AGENTS.md": "49df8dbc317ae406330a73c738b0b0ff10cd651f31f78e8fedfc0c6d01f935ba",
+    "/Users/agrudin/dev/my/ariadna/CURRENT_STATE.md": "fd1a0d1f3c23a393a0bbabdec39fcc918e0d358c32589fd8b7151374666c5b7e",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0440-design-mars-capture-seed-search.md": "478fd4ce174b9481428ce70b5702d767c2b0e21387eb858a6e935f94b73cefe2",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0441-retain-mars-capture-screen.md": "407e2d187c622ff506a6376450e5fd087b556c6f6881bb03850e1c2879ff9199",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0442-design-a9-p06-a2-seam.md": "3b6fb979809125f3a09041fe5e7314ebd5d8c9368cc263d2dd7394ac0acd57b4",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0443-retain-a9-p06-a2-seam.md": "0f3ba45b82fcbd37c4bab593d85543e93ce0015490f0ce76324b28bf3cb9f401",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0444-design-adaptive-seam-correction.md": "365710c29754f25c05e97939a7b3fd48186e23001e3198450d9f82da8944a208",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0445-retain-adaptive-seam-correction.md": "c58e73a7328f7ce7477ef9b74ddee1bb468324f96a2ae488fd4c513fd2ab8b40",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0446-design-native-epoch-refusal-capture.md": "a1396952f535f7773522d28faff82c825e9d9c98c0d75b368ab793a198c8a9ae",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0447-retain-native-epoch-refusal-witness.md": "e4d15c7ec40c9bf9e9ba95d79718c73980f4dcc46821559f59a58848181f7e7b",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0448-design-native-terminal-time-roundtrip.md": "9709350907e4c45113eb6b30d98f3882e0e3b152031023875839b596d701fa6b",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0449-retain-native-terminal-time-roundtrip.md": "fe42b4b50862da6f7d007121cc9e33808ee72bbf348670ba0dd82fb48c5bde9d",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0450-design-exact-hour-checkpoint-coast.md": "863b047183f8955b29ac51c781f03619deaf38ea113a642623b499f16d51bb91",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0451-retain-exact-hour-checkpoint-coast.md": "c9d912fef7c26dcf3c60bff8965b0377c12f9059ab5a1b3673b568a9f4287e08",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0452-design-accepted-ignition-rebaseline.md": "ac5542f4c89af48b5917e487c834cf0c5ed42be4d88d1234e08742670299fb07",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0453-integrate-ci-with-ignition-qualification.md": "c441bb919b1ab6f44628c43beb7f529deb3d718545633a1ca279458e45c29781",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/0454-recover-merged-e45-ci.md": "4408d317b11f6ed40a536d865f1c24b2f276e05dc71f7332b5dd8ccada811b94",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0443/audit.json": "c6ebcf5d5aaea202a79b5c9938f954d6b4049b4066745772a208b202b85b7c47",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/audit.json": "3eb608c15fa15fa804fcbfe8a9a201b2cca312bbc7f4db2983b5bdd3f98aacd4",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/base.json": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/nodes/node-00000000/attempts/attempt-00000000/decision.json": "c0adff8bbe4602eacb6a597f9dd6adbe4dea1b7c4f59563111bc3c2722b7476f",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/nodes/node-00000000/attempts/attempt-00000000/gate.json": "f3221514918443b3a8f5b277e1783924767ca394d3ba551e2ea9f26696e9d9b8",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/nodes/node-00000000/attempts/attempt-00000000/prediction-audit.json": "f3221514918443b3a8f5b277e1783924767ca394d3ba551e2ea9f26696e9d9b8",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/nodes/node-00000000/attempts/attempt-00000000/solver/return-00000000.json": "1fb8e01d3e21ba4c8b98a0cb3867f5cf0239385ee5ca4f148c084add71445e94",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/nodes/node-00000000/stencil.json": "38056ff3fa0314736e43380155440204b9e43c98f7bf368aac777d4e3e908a78",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/nodes/node-00000001/node.json": "2d14bd3a1e2fb275bead263da6f715af98a0a0fb20b75ee1c3db489f9d8d5dd8",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/nodes/node-00000001/stencil.json": "272d4d7068ac28408089a15f21b7e4e32ba5eac9fa0754f4c8258f8bf79129c0",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000000/observation.json": "52fb1dc570c24629dc427e8ddee0b3a2c728ff42c932f8dbeefcd67a0596d68b",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000000/pair/left/arc-0.json.gz": "80dca1fd4a2575f4405fd55b7ff24511b48ebe501e67246062ce5d298859cff4",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000000/pair/left/arc-1.json.gz": "ab18b7bb45f9ded81c3233b6ed1d8733212de812461934241ebadb058a131ab7",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000000/pair/left/arc-2.json.gz": "5a15cc6e08013691da27e812ef0e7db7cc5628e3456dcbd9181094ebbc526757",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000000/pair/right/arc.json.gz": "f69e9f4232eddc27a3e05abe90b0eb3a714ff0bd9ad6368cb1c29bad110b5586",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000000/pair/trial.json": "1b03af94d675f36cb945bdedcd329c9cacce1d76582dc7f5ab97eaadcd4abcd7",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000002/observation.json": "8f6c4030aee4a2bbb754cb809e7755cbbde1d068965678da1b889f4b6313094c",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000003/observation.json": "762d1652d1f79a50ab489dc16b8303bb161f5fcfd9f2b1c80b9722920a71a9c4",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000004/observation.json": "e1e88fd0c431e95c54d87f97edfaa4aa551f3a87c53df5f993c96d6679847de2",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000005/observation.json": "6f5b1fec1b448a9dbe6540e324a7aec2a19ee107a1e459aa67cd1503c46bc4af",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000006/observation.json": "ddf1540a83c4ba2cd6f31d321780031d36ce8ab1a26d6e0131a3a292867ada72",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000007/observation.json": "1d0b705b01d7d24f4cf3d94abcad309a49e686f0e4e42df76d3dafb7cb8a060e",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000008/observation.json": "76fc4c3e7512e1756e7a299f2882dfb4fe27bb806c538f31f9b7cc79c9adccf0",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000009/observation.json": "9d8762331a1736221947414ee0d22dfe0f8cf25f4c903213c7b5951e07ade4de",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000010/observation.json": "c5106eefd52589bc227a20d7b1f027a37e9597406e53e9dd794363ce4b241b81",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000011/observation.json": "a5733ca875a43396eb9c63ed843bbc834e4af37d355b6d573eb1d53d9349240e",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000012/observation.json": "50b346d7066e96598b5b7f732b29a0c5f829aa7c2a9595af2105dd69fa670dd3",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000013/observation.json": "3142ef83b17a59e4b03bf8e88b65c21fa114ec23e84919e8cfa6a3757e5fc463",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000014/observation.json": "feae8db679640fefa9b3ab5665f316fd413dfa28036aadff61a15b8245568022",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000015/observation.json": "4b47bbf055d43f697ac0e2f156dbae60cde1b29ee4e2a18df230d36db07c5ef9",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000016/observation.json": "c698881a72100aab8af9978de7a30c4b0f9f7d9ef9542d4515795f4009d472c9",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000017/observation.json": "48bbdd26e252459611601b6539f8aabf0f54f68750f26ecd7bf10eb7aa64c9fb",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000018/observation.json": "d57502ed1dc67705e180fa433a5c630a06c833d552c9779a6d3edcafb85de9ea",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000019/observation.json": "546826e46aafcc5ca447e22878e32986d7ad9101282d730f574e152929193ec2",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000020/observation.json": "8c7d670b3d0238858232c1c548049dea926454298e8702bb04de94fbf704737e",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000021/observation.json": "b155b583acde08c785a8c55b8f173200212922fc54b2dcc939c76749916f5bd4",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000022/observation.json": "2048076c3a650ecd37f44a0742f8890950f8a995fe04e6f772315a40c95de0cc",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000023/observation.json": "f127dc0fd095646c77b430e8742650f27dda633a74d7b8acd70bb2edfa0b5ecd",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000024/observation.json": "8a9ccce157f63cec3824de0d24d790c423d02e02117a8ac6c18b3dd01ae1fb8c",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000025/observation.json": "c74c1be366192e531cde7dcee82830e4f69739aab5601b34d2cfd826755359ac",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000026/observation.json": "00966a3dc3cc94569ee6896adbb16e2ae247fe82891f551b6a49588c7ca3720d",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000027/observation.json": "f008ffde8093d8d7dc2bb18f7d99ecc97666c0367442976b4ce9918f953cf23b",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000028/observation.json": "a1cf69cf2e0a9171b7bd722c21050415fc58c51429873b4f6002d1045dbc39a1",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000029/observation.json": "7bbe7a6d3b45a9c5c9f1de13102a28cdd0f94cec32bda1acfdb8a163c4179384",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/observation.json": "055959f567dffbe2261520459ae11f293e55f5cec3227c1265613f074a06eeba",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/arc-0.json.gz": "2609feaee7a800a86ccb1b511d420bb11355a9409c3ad63dea498ec30de23ce4",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/arc-1.json.gz": "c30e135a6ec5b1af70492903494ea8b237cb62c38982c8ce765976135e75fbac",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/arc-2.json.gz": "f55823cc986b98b3284a4b3368eafb5f4c34344468f5d83dfc2ee4def08aa983",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/pair/right/arc.json.gz": "a31dee04aaaca808127109089e2ac435f21809490d380154bf122e57e42f4ee9",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/pair/trial.json": "e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/observation.json": "bfcf27de71b26d65f182f9704cbf933dbf91992190bdc23053c954a254d5d498",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/arc-0.json.gz": "880cf6da60e1a7d45cd790681250d15a3c36115078f220f15f6083c9b0cb4843",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/arc-1.json.gz": "a332359fba5f7b07797eefc12062337aff44d013fec6c637e15bdd72e75c7d49",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/arc-2.json.gz": "59b21b05b119907c576bfed33517035467d63d82cd4e33d3eabcbf4055945651",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/pair/right/arc.json.gz": "fc4aa19381edbc7ca48fdb17927786032b1c7c105609239e3770d7d40d8190bf",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/pair/trial.json": "e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000032/observation.json": "f745923dc479269035f946d3be406f9686acd9b81f1e03bbba334d92b472b281",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000033/observation.json": "85453bcf8bda6de911ff5cb4c36042bffa429a0efb27f814ee3d426f6262dfd1",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000034/observation.json": "e86650ffd8c7c9f48ebc645e4abdf644ea21de2f09009c28fbf1b3fc553851c9",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000035/observation.json": "f8f4f84192ba7d11b2f6cbebe00a2de9a20b6c950ad51f1a3ff09dd60ee440ac",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000036/observation.json": "743ca83cce7efa7a9b7aa9b8ac5c4fe84f4f4c4b7f145738a6119084af78fa77",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000037/observation.json": "b42d3850a77f4398ff16c3642d38a6926e47b45ed16b261728c43b4bbfa4a371",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000038/observation.json": "c28e026c5627b7eb51e9c1d07a5ca640ab4b70faf1ff691d0f101d82c05c9ed0",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000039/observation.json": "cf395ac8a7712a025a37f2821f3893ca8eecde098c3c0e43624f608ba2587cf9",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/process.json": "fff040ba45ce3c85b1f38ae828dc08893bfb35dbeae29190e3364005ca040293",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/result.json": "3dbe2bd5e9a558ca647a7c6cd1fb8850b14cd6782166318eb094e3ed5a92c6ff",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/retention.json": "1258c686886de592781d6fc4621d06cf9dd255b07bc9616983b7521b62736c86",
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/branch.py": "4d79403bfdc981a077c346773a419fc53ac602c8f525aba4c931cd8fc7c511c5",
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/campaign.py": "8bca9c63cc9f76c0256ef5f397a48b7ce872cfa1d6b9367470c16f6cc6059c2c",
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/numerics.py": "45ec8e61b4e7a3cab972be2c4d1fcd0ac3834a84baa9e51bae6e319917371e93",
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/storage.py": "f5dc2df37f6b5dea592da8c0f6768686e747c6943034d6baa137a1d152616f11"
+  },
+  "verifier_path": "/private/tmp/ariadna-practical-m3-20261225/e41-saved-review-20261225-c.py",
+  "verifier_sha256": "0ad2f839b2c3c62f3c17c5d19d76b9f1b05587e3575a2f323733876efbfcddb8"
+}

@@ -1,0 +1,66 @@
+{
+  "adapted_from_preserved_live_verifier": {
+    "path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/live-independent-verifier.py",
+    "sha256": "aa52c4bb9900afddcf7c3def5b4adc349f31d1c125ae5d0cf8353b504997cbc6"
+  },
+  "attempt": 2,
+  "exact_head": "2a57e25cf0ce5ec83a9699c367845edfcb0dc3ff",
+  "expected_frozen_paths": 4259,
+  "expected_selected_tests": 12154,
+  "expected_skip_reasons": {
+    "No static SPK reader observation for this platform": 1,
+    "exact historical-environment check; enable with --run-archive": 52,
+    "pinned native Time ABI": 1
+  },
+  "historical_logic_source": "docs/adr/experiments/0454-merged-ci-result/independent-verifier.py",
+  "imports": [
+    "__future__",
+    "argparse",
+    "collections",
+    "datetime",
+    "hashlib",
+    "json",
+    "math",
+    "pathlib",
+    "stat",
+    "subprocess",
+    "sys",
+    "xml.etree.ElementTree",
+    "zipfile"
+  ],
+  "invocation_argv_template": [
+    "/usr/bin/python3",
+    "-IB",
+    "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/portable-independent-verifier.py",
+    "--zip",
+    "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/validation-portable-51746786608-2.zip",
+    "--observation",
+    "<saved-final-gh-run-view.stdout>",
+    "--observation-meta",
+    "<saved-observation-metadata.json>",
+    "--output",
+    "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/portable-independent-review.json"
+  ],
+  "portable_ZIP_opened": false,
+  "portable_outcome_established": false,
+  "portable_verifier_executed": false,
+  "prepared_at_utc": "2026-12-25T12:19:14.133764+00:00",
+  "review_notes": [
+    "Selected expected count is prospective, grounded in the saved exact-head LIVE job portable collection; actual outcomes must be reconstructed from the later PORTABLE artifact.",
+    "Retains ordered selected/nodeids/start/JUnit equality, class-method normalization and unique event-phase identities; no set comparison replaces an order gate.",
+    "All selected report structures, JUnit outcome partition and explicit skips must pass. Archive inventory plus exactly one named SPK skip is required.",
+    "Both clean snapshots must match and their full4259path inventory must equal exact-head Git. All production/test/tool/workflow/config byte hashes and164sources/two collectors/Q/source review are checked.",
+    "Raw ZIP and all actual member metadata/CRC/size/SHA256 are captured without extraction. No GitHub API artifact identity is invented.",
+    "Requires a saved exact-run/attempt/head observation with the portable job and its execution/verification/upload steps completed successfully.",
+    "Caller must separately check aggregate CI and allfour required jobs; this script never establishes whole-workflow success.",
+    "Output is exclusive. A blocker report must be preserved; use a new reviewed script/output name if external verifier repair is required."
+  ],
+  "run_id": 51746786608,
+  "schema": "ariadna-e45-prospective-portable-verifier-preparation-v1",
+  "science_project_tests_native_receipt_replay_or_retained_claims_executed": false,
+  "script_bytes": 25824,
+  "script_path": "/private/tmp/ariadna-e45-ci-2a57e25-attempt2-artifacts-20261225/portable-independent-verifier.py",
+  "script_sha256": "cc6c37240f37b85e61235915967f388b2315e778d15fb7b386ae5419fab145a4",
+  "static_syntax_compilation_passed": true,
+  "syntax_host": "/usr/bin/python3 3.9.6"
+}

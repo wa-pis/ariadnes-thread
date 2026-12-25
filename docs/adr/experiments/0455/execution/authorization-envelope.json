@@ -1,0 +1,23 @@
+{
+  "automation_status": "PAUSED",
+  "no_scientific_work_before_required_CI_success": true,
+  "preflight_output": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/preflight.json",
+  "qualification_path": "docs/adr/experiments/0453-integrated-ignition-qualification.json",
+  "qualification_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+  "repo": "/Users/agrudin/dev/my/ariadna",
+  "requested_head": "2a57e25cf0ce5ec83a9699c367845edfcb0dc3ff",
+  "required_CI_run_id": 51746786608,
+  "required_CI_success_observed": false,
+  "retained_audit_attempts": 0,
+  "retained_run_attempts": 0,
+  "run_root": "/private/tmp/ariadna-e45-retained-2a57e25-20261225/run",
+  "schema": "ariadna-e45-retained-authorization-envelope-v1",
+  "scientific_model_and_tolerances_unchanged": true,
+  "selected_cold_audit_guard": "e45-retained-cold-audit-guard-v2.py",
+  "selected_measurement": "/usr/bin/time -lp around direct pinned Python, exclusive stdout/stderr outside sealed run root",
+  "unexecuted_superseded_orchestration": [
+    "e45-retained-cold-audit-guard.py",
+    "e45-retained-measure-stage.py"
+  ],
+  "user_instruction": "Check CI of 2a57e25; only after success and input preflight execute E45.3 once and independent audit, preserve model/tolerances, record ADR/OpenSpec and commit/push."
+}

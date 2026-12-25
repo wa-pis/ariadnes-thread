@@ -2,55 +2,24 @@
 
 Updated: 2026-12-25 (Europe/Samara). Keep under 60 lines.
 
-## Current: CI/E45.2 integration qualified and published
+## Current: restore practical M3 through fixed-command baseline recovery
 
-[ADR0453](docs/adr/0453-integrate-ci-with-ignition-qualification.md) preserves both histories in published merge `380fbc5` (parents `dff8d3d` / `0e860d8`); actual origin/dev was verified.
-[Fresh Q](docs/adr/experiments/0453-integrated-ignition-qualification.json) and all original ADR0452/0453 evidence remain immutable. Its 164 production sources, two collectors, physical helpers, commands, kernels, dates, masses, target, profiles, guards and tolerances remain unchanged.
-Local complete Make passed: 12,101 portable / 53 historical skips, then 531 live / no skips, frozen 4,086 files/index/status. Manufactured native controls: 8,796 controller arcs, 17,590 primitives, nine origin controls; cold receipt/source reviews passed. This is numerical/artificial qualification, not mission validation.
-[First merged CI](docs/adr/experiments/0453-merged-ci-attempt1/result.json) failed: portable 150-minute cancellation, 7,741 passed / one failed / 25 skipped, one interrupted and 4,386 unstarted; no complete portable result. Ruff passed; Ubuntu live completed 484 passes / 47 explicit platform skips with clean snapshots.
-[ADR0454](docs/adr/0454-recover-merged-e45-ci.md) corrects the test's unconditional Darwin-prefix expectation using the actual original first-refusal guard; the pinned Mac positive remains mandatory. Only portable CI scheduling changes to 300/330 minutes; live 60/90 and all full/report/freeze/success gates remain.
-Recovery checks passed: 43 focused / no skips, 27 full CI-infrastructure tests through parent Make, Ruff/strict; 164 sources/two collectors and Q unchanged. [Final CI](https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995) passed all four required jobs at `fafdaf5`: 12,100 portable passes / 54 explicit skips and 484 live passes / 47 explicit platform skips, both frozen at 4,241 files. [Independent verification](docs/adr/experiments/0454-merged-ci-result/independent-verification.json) confirms exact test order/completeness and source identity. E45.2/integration/recovery are complete; automation remains PAUSED.
-E45.3 is RESERVED/UNSTARTED and excluded. `physical_validation=false`, `target_closure=false`; M3/task 3.9 remains open. Last accepted case30 seam: 14,393,288.539 km / 978.865870 m/s.
-User-requested [main-checkout checks](docs/checks/2026-12-25-main-checks.md) passed at `d9d9e8a`: complete Make exit 0, 12,101 portable passes / 53 historical skips, then 531 live passes / no skips; 4,259 files/index/status and native/source pins remained unchanged. Ruff, CLI/native smoke, 43 saved-input, 27 infrastructure, 21 payload and six strict OpenSpec checks passed. The Purpose fix and 60-second AppTest startup/rerun budget preserve requirements/assertions; the [receipt](docs/checks/2026-12-25-main-checks.json) preserves the failed first attempt and its unknown raw Make exit. Ordinary engineering acceptance only; E45.3 remains RESERVED/UNSTARTED.
+[ADR0455](docs/adr/0455-retain-zero-arc-ignition-refusal.md) preserves the sole E45.3 process failure at `604e155`: preflight passed, then context admission refused before any native arc; the sole cold audit refused the incomplete process with zero scientific imports. Both claims are consumed; no retry/resume or T2/T3 result.
+Exact requested `2a57e25` [CI51746786608](https://github.com/wa-pis/ariadnes-thread/actions/runs/51746786608) passed all four jobs on attempt 2 (12,100 portable / 54 explicit skips; 484 live / 47 platform skips). Attempt 1 Curl28 setup failure remains preserved. Ordinary fast-forward preserved `d9d9e8a`/`604e155` and independently verified their unchanged scientific sources/collectors/Q; their separate full-Make evidence remains distinct from hosted CI.
+The blocker is raw tuple-versus-JSON-list manifest equality; saved scientific bytes match. E45.4 fixes that existing comparison and adds the same admission to preflight. Artificial/static checks, fresh frozen full Make, source review, new Q and guarded receipt replay precede publication and the distinct one-shot recovery. Model, commands, kernels, epochs, masses, profiles and tolerances stay fixed; no arbitrary research quotas or duplicate native collection.
+After a successful numerical baseline, design/qualify/run a coherent continuation of the existing E41 optimizer under the user's sustained-work authorization. Use measured costs and exact reuse; no naive automatic 28-pair ladder batch. No consumed E41 restart, later milestone, UI or payload work.
 
-## Prior: E40.3 independently audited and pushed
+## Accepted scientific point remains unchanged
 
-[ADR0443](docs/adr/0443-retain-a9-p06-a2-seam.md): 120 native arcs,
-`first-step-confirmed`; 8.44% position and 18.14% speed improvement.
-Remaining seam: 15,663,230.378 km / 1239.542514 m/s. M3/task 3.9 open.
+Candidate `d0004-t0001`, [ADR0445](docs/adr/0445-retain-adaptive-seam-correction.md) case30 T2 / case31 T3. Independently authenticated all 399 saved files and raw endpoints: 14,393,288,539.423601 m / 978.8658704760733 m/s, reserve 189.25153835915376 kg. E41's single accepted step improved position/speed 8.10779% / 21.03007%; current full Jacobian rank is still unknown.
+Seam gates remain 10 m / 0.0001 m/s / 1e-6 kg; final unreset orbit confirmation remains 1,000 m / 0.01 m/s. `physical_validation=false`, `target_closure=false`; M3/task 3.9 open.
 
-## Prior: E39.3 consumed and independently audited
+## Preserved numerical qualification and prior results
 
-[ADR0441](docs/adr/0441-retain-mars-capture-screen.md): 35 native arcs,
-23 locally eligible T2 rows; `p06-a2` confirmed locally.
+[ADR0451](docs/adr/0451-retain-exact-hour-checkpoint-coast.md): consumed E44 day ladder, 50 native arcs, all endpoint/profile gates and independent cold audit passed; this is numerical construction evidence, not physical accuracy.
+[ADR0452](docs/adr/0452-design-accepted-ignition-rebaseline.md), [ADR0453](docs/adr/0453-integrate-ci-with-ignition-qualification.md) and [ADR0454](docs/adr/0454-recover-merged-e45-ci.md) preserve original/integrated qualifications, merge history and all CI failures/recovery. Old Q is immutable and cannot qualify changed production sources.
+Earlier E31 TNW, E29 brackets, E33 rejection and E36–E43 evidence remain in the ADR journal; no consumed replay is queued.
 
-## Prior: E38.3 consumed and independently audited
+## Automation and scope
 
-[ADR0439](docs/adr/0439-retain-backward-mars-approach-check.md) preserves
-4 native arc attempts, numerical round trip passed, guards
-complete for both profiles, and local screen `not-incoming-positive-energy`.
-Original E37 arrival command is prograde. No fit or follow-on is queued.
-
-## Prior: E37.3 consumed
-
-[ADR0437](docs/adr/0437-retain-first-a9-transfer-to-mars.md): both endpoints
-measured at `2f26522`; numerical gates pass; orbit target not met.
-
-## Prior: E36.3 consumed, confirmed lunar departure initializer
-
-[ADR0435](docs/adr/0435-retain-lunar-departure-seed-campaign.md) retains
-the E36 campaign at `7d44be7`: 18 T2, 1 T3 row records,
-38 arc attempts in returned rows. Evidence status: independently audited.
-No Mars propagation occurred in E36, and no repeat is queued.
-
-## Earlier reference evidence
-
-[ADR0433](docs/adr/0433-retain-e33-lunar-departure-rejection.md) records
-the first sampled Moon-guard refusal at 643.252 s. Preserve the earlier
-[E31 TNW attribution gap](docs/adr/0422-retain-e31-450-kg-result.md) and
-[E29 empirical bracket](docs/adr/0419-retain-directional-screen-result.md).
-The scheduler is the source of automation status.
-
-## Deferred standalone prototype
-
-[Payload planner](examples/payload_planning/README.md) remains deferred after M3 archival; its existing tests are included in the combined portable suite. No later milestone was adopted.
+Automation remains PAUSED; the user explicitly forbids periodic restart for this task. Work is foreground, autonomous within fixed physics. [Payload planner](examples/payload_planning/README.md) remains deferred after M3 archival; no later milestone is adopted.

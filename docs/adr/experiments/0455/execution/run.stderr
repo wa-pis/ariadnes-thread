@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/__main__.py", line 258, in <module>
+    main()
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/__main__.py", line 182, in main
+    ignition_main(selected, boundary=boundary)
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_entry.py", line 253, in main
+    workflow.collect(root, bundle, base, setup, boundary, request, manifest, authority, archive)
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_workflow.py", line 255, in collect
+    admit(base, bundle, request["source_compatibility"])
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_audit.py", line 99, in admit
+    require({k: v for k, v in base["seed"]["resources"].items() if k not in allowed}
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 34, in require
+    raise ValueError(f"E37: {message}")
+ValueError: E37: E45 physical resources changed
+real 198.60
+user 161.34
+sys 33.34
+          1182793728  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              203726  page reclaims
+                3528  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               28402  voluntary context switches
+               90875  involuntary context switches
+       3317910511909  instructions retired
+        775319287567  cycles elapsed
+           773129680  peak memory footprint
