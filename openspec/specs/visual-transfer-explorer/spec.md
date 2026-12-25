@@ -1,7 +1,7 @@
 # visual-transfer-explorer Specification
 
 ## Purpose
-TBD - created by archiving change refine-physical-trajectory. Update Purpose after archive.
+Provide an explicitly invoked interactive explorer for visible mission inputs, M2 transfer candidates and their approximate two-body trajectories, with scientific units, model limits and propellant feasibility shown alongside the results.
 
 ## Requirements
 
