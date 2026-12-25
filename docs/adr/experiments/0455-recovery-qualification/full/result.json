@@ -1,0 +1,32 @@
+{
+  "actual_remote_head": "7ba3fdf2145e83bf0a859254b1b78f0e7b2d3ac9",
+  "checkout_and_index_identical": true,
+  "checkout_clean": false,
+  "command": [
+    "make",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "check"
+  ],
+  "complete_ordered_portable_and_live_summaries": true,
+  "cpu_s": 8569.788658,
+  "elapsed_s": 8669.58196925011,
+  "excluded_native_fixture_symlinks": [
+    "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-785/test_frozen_ignition_clock_oricurrent"
+  ],
+  "exit_code": 0,
+  "frozen_files": 4352,
+  "interruption": null,
+  "maximum_resident_set_size_bytes": 2069413888,
+  "native_fixture_directories": [
+    "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-785/test_frozen_ignition_clock_ori0"
+  ],
+  "physical_validation": false,
+  "retained_mission_dispatch": false,
+  "rss_definition": "wait4 rusage of directly awaited Make; Darwin RSS bytes, Linux KiB converted; per-lane resources unmeasured",
+  "suite_summaries": [
+    "12116 passed, 53 skipped, 531 deselected in 7229.46s (2:00:29)",
+    "531 passed, 12169 deselected in 1418.66s (0:23:38)"
+  ],
+  "target_closure": false
+}

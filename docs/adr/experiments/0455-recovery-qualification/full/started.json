@@ -1,0 +1,40 @@
+{
+  "actual_remote_head": "7ba3fdf2145e83bf0a859254b1b78f0e7b2d3ac9",
+  "artificial_resource_quota": null,
+  "checkout_clean": false,
+  "command": [
+    "make",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "check"
+  ],
+  "environment_adjustments": {
+    "CONDA_env_removed": true,
+    "GIT_OPTIONAL_LOCKS": "0",
+    "PYTEST_ADDOPTS": "-p no:cacheprovider",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "expected_remote_head": "7ba3fdf2145e83bf0a859254b1b78f0e7b2d3ac9",
+  "make_pid": 39196,
+  "observer_sha256": "5a1bbb68dcccbc4297259d35b900c4a1d0ccdbbccf7a56ee18cd0dc66b5585d8",
+  "prior_pytest_directories": [
+    "pytest-714",
+    "pytest-731",
+    "pytest-745",
+    "pytest-779",
+    "pytest-780",
+    "pytest-781"
+  ],
+  "prior_resolved_pytest_directories": [
+    "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-714",
+    "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-731",
+    "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-745",
+    "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-779",
+    "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-780",
+    "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-781"
+  ],
+  "pytest_temporary_root": "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin",
+  "qualified_local_head": "7ba3fdf2145e83bf0a859254b1b78f0e7b2d3ac9",
+  "retained_mission_dispatch": false,
+  "runner_pid": 39181
+}

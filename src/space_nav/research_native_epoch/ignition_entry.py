@@ -211,6 +211,7 @@ def main(argv: list[str] | None = None, *, boundary: workflow.Boundary | None = 
     if args.mode == "preflight":
         _, base = boundary.prepare(manifest, archive, bundle)
         verify_context(base, bundle["original_base"]["saved"], args.pin)
+        workflow.admit(base, bundle, reviewed)
         write(root, {"head": manifest["head"], "qualification_sha256": args.pin,
                      "plan_sha256": digest(bundle["plan"]), "attempted_arcs": 0,
                      "force_resources_sha256": base["seed"]["resources"]["force_resources_sha256"],

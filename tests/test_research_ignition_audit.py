@@ -3,14 +3,18 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from dataclasses import asdict, dataclass
 from fractions import Fraction
+from hashlib import sha256
+import json
+import math
 from pathlib import Path
 
 import pytest
 
 from space_nav.research_e36.trial import CaseData
 from space_nav.research_e37.inputs import read
-from space_nav.research_native_epoch.ignition_audit import audit_endpoint, compare, metadata, seam
+from space_nav.research_native_epoch.ignition_audit import admit, audit_endpoint, compare, metadata, seam
 from space_nav.research_native_epoch.ignition_contract import PLAN_PATH, PROFILE_IDS
 from test_research_checkpoint_contract import _digest, _encoded, _endpoint, _native, _scalar
 
@@ -145,3 +149,143 @@ def test_original_trial_and_published_plan_are_data_only() -> None:
     saved = read(REPO/TRIAL_PATH)
     assert len(plan(saved)["segments"]) == 4398
     assert saved["controls_hex"][1] == "0x1.d0ad2c80276eap-3"
+
+
+@dataclass(frozen=True, slots=True)
+class _ManifestSurface:
+    body: str
+    expected_radius_vector_m: tuple[float, float, float]
+    actual_radius_vector_m: tuple[float, float, float]
+    guard_radius_m: float
+
+
+@dataclass(frozen=True, slots=True)
+class _ManifestCollision:
+    radius_tolerance_m: float
+    surfaces: tuple[_ManifestSurface, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class _ManifestSrp:
+    occulting_bodies: tuple[str, ...]
+    reference_area_m2: float
+    uses_current_body_mass: bool
+
+
+def _physical_admission_inputs(base: CaseData, old: CaseData) -> tuple[CaseData, CaseData, CaseData]:
+    previous_sources = {"src/space_nav/artificial.py": "a" * 64}
+    bundle: CaseData = {
+        "original_base": old,
+        "prior_E44_qualification": {"inputs": {"sources": previous_sources}},
+    }
+    compatibility = {
+        "reviewed": True,
+        "review_required": True,
+        "new_sources_sha256": sha256(_encoded(base["manifest"]["sources"])).hexdigest(),
+        "old_sources_sha256": sha256(_encoded(previous_sources)).hexdigest(),
+        "historical_case_sources_sha256": sha256(_encoded(old["manifest"]["sources"])).hexdigest(),
+    }
+    return base, bundle, compatibility
+
+
+def _runtime_manifest_inputs() -> tuple[CaseData, CaseData, CaseData]:
+    """Independent asdict reproducer of native tuple-bearing force resources."""
+    surfaces = (
+        _ManifestSurface("Moon", (2.0, 3.0, 4.0), (2.0, 3.0, 4.0), 4.0),
+        _ManifestSurface("Mars", (5.0, 6.0, 7.0), (5.0, 6.0, 7.0), 7.0),
+    )
+    forces = {
+        "srp": asdict(_ManifestSrp(("Moon", "Earth", "Mars"), 1.0, True)),
+        "collision": asdict(_ManifestCollision(0.0, surfaces)),
+    }
+    base: CaseData = {
+        "saved": {}, "mass_rate": 0.25.hex(), "runtime_tangent": (-1.0).hex(),
+        "cutoff": [600.0.hex()],
+        "seed": {"initial_mass_kg_hex": 2000.0.hex(), "resources_sha256": "b" * 64,
+                 "resources": {"force_resources_sha256": sha256(_encoded(forces)).hexdigest()}},
+        "manifest": {"head": "c" * 40, "sources": {"artificial.py": "d" * 64},
+                     "qualification_sha256": "e" * 64, "forces": forces},
+    }
+    old = json.loads(_encoded(base))
+    return _physical_admission_inputs(base, old)
+
+
+def test_runtime_asdict_manifest_matches_saved_json_without_mutating_inputs() -> None:
+    inputs = _runtime_manifest_inputs()
+    base, bundle, _ = inputs
+    actual = base["manifest"]["forces"]
+    saved = bundle["original_base"]["manifest"]["forces"]
+    assert type(actual["srp"]["occulting_bodies"]) is tuple
+    assert type(actual["collision"]["surfaces"]) is tuple
+    assert type(actual["collision"]["surfaces"][0]["actual_radius_vector_m"]) is tuple
+    assert type(saved["srp"]["occulting_bodies"]) is list
+    assert type(saved["collision"]["surfaces"]) is list
+    assert type(saved["collision"]["surfaces"][0]["expected_radius_vector_m"]) is list
+    assert actual != saved
+    before = deepcopy(inputs)
+    encoded_before = _encoded(inputs)
+    admit(*inputs)
+    assert inputs == before and _encoded(inputs) == encoded_before
+    assert type(actual["collision"]["surfaces"]) is tuple
+    assert type(saved["collision"]["surfaces"]) is list
+
+
+@pytest.mark.parametrize("damage", [
+    "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+    "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+])
+def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+    inputs = _runtime_manifest_inputs()
+    forces = inputs[0]["manifest"]["forces"]
+    collision, srp = forces["collision"], forces["srp"]
+    surface = collision["surfaces"][0]
+    if damage == "radius":
+        surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+    elif damage == "radius-vector":
+        surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+    elif damage == "threshold":
+        collision["radius_tolerance_m"] = 0.001
+    elif damage == "surface-order":
+        collision["surfaces"] = collision["surfaces"][::-1]
+    elif damage == "occulting-order":
+        srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+    elif damage == "missing-field":
+        del surface["expected_radius_vector_m"]
+    elif damage == "float-bool":
+        srp["reference_area_m2"] = True
+    elif damage == "bool-integer":
+        srp["uses_current_body_mass"] = 1
+    elif damage == "float-integer":
+        srp["reference_area_m2"] = 1
+    else:
+        collision["radius_tolerance_m"] = -0.0
+    before = _encoded(inputs)
+    with pytest.raises(ValueError, match="E45 physical resources changed"):
+        admit(*inputs)
+    assert _encoded(inputs) == before
+
+
+@pytest.mark.parametrize("case", [30, 31])
+def test_authenticated_saved_manifest_accepts_explicit_native_tuple_fields(case: int) -> None:
+    """Exercise real retained values without importing or preparing native physics."""
+    from space_nav.research_native_epoch.ignition_contract import DESIGN_PATH
+
+    design = read(REPO / DESIGN_PATH)
+    relative = f"docs/adr/experiments/0445/campaign/observations/case-{case:08d}/context.json"
+    raw = (REPO / relative).read_bytes()
+    assert sha256(raw).hexdigest() == design["pins"][relative]
+    old = read(REPO / relative)
+    base = deepcopy(old)
+    forces = base["manifest"]["forces"]
+    forces["srp"]["occulting_bodies"] = tuple(forces["srp"]["occulting_bodies"])
+    surfaces = forces["collision"]["surfaces"]
+    for surface in surfaces:
+        for field in ("expected_radius_vector_m", "actual_radius_vector_m"):
+            surface[field] = tuple(surface[field])
+    forces["collision"]["surfaces"] = tuple(surfaces)
+    assert base["manifest"] != old["manifest"]
+    inputs = _physical_admission_inputs(base, old)
+    before = _encoded(inputs)
+    admit(*inputs)
+    assert _encoded(inputs) == before
+    assert (REPO / relative).read_bytes() == raw

@@ -98,10 +98,13 @@ def admit(base: CaseData, bundle: CaseData, compatibility: CaseData) -> None:
     allowed = {"source_sha256", "qualification_sha256"}
     require({k: v for k, v in base["seed"]["resources"].items() if k not in allowed}
             == {k: v for k, v in old["seed"]["resources"].items() if k not in allowed}
-            and {k: v for k, v in base["manifest"].items()
-                 if k not in {"head", "sources", "qualification_sha256"}}
-            == {k: v for k, v in old["manifest"].items()
-                if k not in {"head", "sources", "qualification_sha256"}}, "E45 physical resources changed")
+            # asdict retains runtime tuples; the immutable JSON stores arrays.
+            # Compare the same canonical bytes used by resource fingerprints.
+            and encode({k: v for k, v in base["manifest"].items()
+                        if k not in {"head", "sources", "qualification_sha256"}})
+            == encode({k: v for k, v in old["manifest"].items()
+                       if k not in {"head", "sources", "qualification_sha256"}}),
+            "E45 physical resources changed")
 
 
 def _cross(a: tuple[float, ...], b: tuple[float, ...]) -> tuple[float, ...]:

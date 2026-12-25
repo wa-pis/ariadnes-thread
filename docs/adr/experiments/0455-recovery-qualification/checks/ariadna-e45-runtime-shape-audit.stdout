@@ -1,0 +1,1061 @@
+............................FFFFFFFFFFFFF                                [100%]
+=================================== FAILURES ===================================
+___ test_runtime_asdict_manifest_matches_saved_json_without_mutating_inputs ____
+
+    def test_runtime_asdict_manifest_matches_saved_json_without_mutating_inputs() -> None:
+        inputs = _runtime_manifest_inputs()
+        base, bundle, _ = inputs
+        actual = base["manifest"]["forces"]
+        saved = bundle["original_base"]["manifest"]["forces"]
+        assert type(actual["srp"]["occulting_bodies"]) is tuple
+        assert type(actual["collision"]["surfaces"]) is tuple
+        assert type(actual["collision"]["surfaces"][0]["actual_radius_vector_m"]) is tuple
+        assert type(saved["srp"]["occulting_bodies"]) is list
+        assert type(saved["collision"]["surfaces"]) is list
+        assert type(saved["collision"]["surfaces"][0]["expected_radius_vector_m"]) is list
+        assert actual != saved
+        before = deepcopy(inputs)
+        encoded_before = _encoded(inputs)
+>       admit(*inputs)
+
+tests/test_research_ignition_audit.py:227: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+_ test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[radius] _
+
+damage = 'radius'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+        with pytest.raises(ValueError, match="E45 physical resources changed"):
+>           admit(*inputs)
+
+tests/test_research_ignition_audit.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+damage = 'radius'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+>       with pytest.raises(ValueError, match="E45 physical resources changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'E45 physical resources changed'
+E        Input: 'E37: E45 lacks reviewed current source compatibility'
+
+tests/test_research_ignition_audit.py:263: AssertionError
+_ test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[radius-vector] _
+
+damage = 'radius-vector'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+        with pytest.raises(ValueError, match="E45 physical resources changed"):
+>           admit(*inputs)
+
+tests/test_research_ignition_audit.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+damage = 'radius-vector'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+>       with pytest.raises(ValueError, match="E45 physical resources changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'E45 physical resources changed'
+E        Input: 'E37: E45 lacks reviewed current source compatibility'
+
+tests/test_research_ignition_audit.py:263: AssertionError
+_ test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[threshold] _
+
+damage = 'threshold'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+        with pytest.raises(ValueError, match="E45 physical resources changed"):
+>           admit(*inputs)
+
+tests/test_research_ignition_audit.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+damage = 'threshold'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+>       with pytest.raises(ValueError, match="E45 physical resources changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'E45 physical resources changed'
+E        Input: 'E37: E45 lacks reviewed current source compatibility'
+
+tests/test_research_ignition_audit.py:263: AssertionError
+_ test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[surface-order] _
+
+damage = 'surface-order'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+        with pytest.raises(ValueError, match="E45 physical resources changed"):
+>           admit(*inputs)
+
+tests/test_research_ignition_audit.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+damage = 'surface-order'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+>       with pytest.raises(ValueError, match="E45 physical resources changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'E45 physical resources changed'
+E        Input: 'E37: E45 lacks reviewed current source compatibility'
+
+tests/test_research_ignition_audit.py:263: AssertionError
+_ test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[occulting-order] _
+
+damage = 'occulting-order'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+        with pytest.raises(ValueError, match="E45 physical resources changed"):
+>           admit(*inputs)
+
+tests/test_research_ignition_audit.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+damage = 'occulting-order'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+>       with pytest.raises(ValueError, match="E45 physical resources changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'E45 physical resources changed'
+E        Input: 'E37: E45 lacks reviewed current source compatibility'
+
+tests/test_research_ignition_audit.py:263: AssertionError
+_ test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[missing-field] _
+
+damage = 'missing-field'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+        with pytest.raises(ValueError, match="E45 physical resources changed"):
+>           admit(*inputs)
+
+tests/test_research_ignition_audit.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+damage = 'missing-field'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+>       with pytest.raises(ValueError, match="E45 physical resources changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'E45 physical resources changed'
+E        Input: 'E37: E45 lacks reviewed current source compatibility'
+
+tests/test_research_ignition_audit.py:263: AssertionError
+_ test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[float-bool] _
+
+damage = 'float-bool'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+        with pytest.raises(ValueError, match="E45 physical resources changed"):
+>           admit(*inputs)
+
+tests/test_research_ignition_audit.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+damage = 'float-bool'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+>       with pytest.raises(ValueError, match="E45 physical resources changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'E45 physical resources changed'
+E        Input: 'E37: E45 lacks reviewed current source compatibility'
+
+tests/test_research_ignition_audit.py:263: AssertionError
+_ test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[bool-integer] _
+
+damage = 'bool-integer'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+        with pytest.raises(ValueError, match="E45 physical resources changed"):
+>           admit(*inputs)
+
+tests/test_research_ignition_audit.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+damage = 'bool-integer'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+>       with pytest.raises(ValueError, match="E45 physical resources changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'E45 physical resources changed'
+E        Input: 'E37: E45 lacks reviewed current source compatibility'
+
+tests/test_research_ignition_audit.py:263: AssertionError
+_ test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[float-integer] _
+
+damage = 'float-integer'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+        with pytest.raises(ValueError, match="E45 physical resources changed"):
+>           admit(*inputs)
+
+tests/test_research_ignition_audit.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+damage = 'float-integer'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+>       with pytest.raises(ValueError, match="E45 physical resources changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'E45 physical resources changed'
+E        Input: 'E37: E45 lacks reviewed current source compatibility'
+
+tests/test_research_ignition_audit.py:263: AssertionError
+_ test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[signed-zero] _
+
+damage = 'signed-zero'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+        with pytest.raises(ValueError, match="E45 physical resources changed"):
+>           admit(*inputs)
+
+tests/test_research_ignition_audit.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+damage = 'signed-zero'
+
+    @pytest.mark.parametrize("damage", [
+        "radius", "radius-vector", "threshold", "surface-order", "occulting-order",
+        "missing-field", "float-bool", "bool-integer", "float-integer", "signed-zero",
+    ])
+    def test_runtime_manifest_equivalence_preserves_physical_values_types_and_order(damage: str) -> None:
+        inputs = _runtime_manifest_inputs()
+        forces = inputs[0]["manifest"]["forces"]
+        collision, srp = forces["collision"], forces["srp"]
+        surface = collision["surfaces"][0]
+        if damage == "radius":
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        elif damage == "radius-vector":
+            surface["actual_radius_vector_m"] = (2.0, 3.0, math.nextafter(4.0, math.inf))
+        elif damage == "threshold":
+            collision["radius_tolerance_m"] = 0.001
+        elif damage == "surface-order":
+            collision["surfaces"] = collision["surfaces"][::-1]
+        elif damage == "occulting-order":
+            srp["occulting_bodies"] = srp["occulting_bodies"][::-1]
+        elif damage == "missing-field":
+            del surface["expected_radius_vector_m"]
+        elif damage == "float-bool":
+            srp["reference_area_m2"] = True
+        elif damage == "bool-integer":
+            srp["uses_current_body_mass"] = 1
+        elif damage == "float-integer":
+            srp["reference_area_m2"] = 1
+        else:
+            collision["radius_tolerance_m"] = -0.0
+        before = _encoded(inputs)
+>       with pytest.raises(ValueError, match="E45 physical resources changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'E45 physical resources changed'
+E        Input: 'E37: E45 lacks reviewed current source compatibility'
+
+tests/test_research_ignition_audit.py:263: AssertionError
+__ test_authenticated_saved_manifest_accepts_explicit_native_tuple_fields[30] __
+
+case = 30
+
+    @pytest.mark.parametrize("case", [30, 31])
+    def test_authenticated_saved_manifest_accepts_explicit_native_tuple_fields(case: int) -> None:
+        """Exercise real retained values without importing or preparing native physics."""
+        from space_nav.research_native_epoch.ignition_contract import DESIGN_PATH
+    
+        design = read(REPO / DESIGN_PATH)
+        relative = f"docs/adr/experiments/0445/campaign/observations/case-{case:08d}/context.json"
+        raw = (REPO / relative).read_bytes()
+        assert sha256(raw).hexdigest() == design["pins"][relative]
+        old = read(REPO / relative)
+        base = deepcopy(old)
+        forces = base["manifest"]["forces"]
+        forces["srp"]["occulting_bodies"] = tuple(forces["srp"]["occulting_bodies"])
+        surfaces = forces["collision"]["surfaces"]
+        for surface in surfaces:
+            for field in ("expected_radius_vector_m", "actual_radius_vector_m"):
+                surface[field] = tuple(surface[field])
+        forces["collision"]["surfaces"] = tuple(surfaces)
+        assert base["manifest"] != old["manifest"]
+        inputs = _physical_admission_inputs(base, old)
+        before = _encoded(inputs)
+>       admit(*inputs)
+
+tests/test_research_ignition_audit.py:289: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+__ test_authenticated_saved_manifest_accepts_explicit_native_tuple_fields[31] __
+
+case = 31
+
+    @pytest.mark.parametrize("case", [30, 31])
+    def test_authenticated_saved_manifest_accepts_explicit_native_tuple_fields(case: int) -> None:
+        """Exercise real retained values without importing or preparing native physics."""
+        from space_nav.research_native_epoch.ignition_contract import DESIGN_PATH
+    
+        design = read(REPO / DESIGN_PATH)
+        relative = f"docs/adr/experiments/0445/campaign/observations/case-{case:08d}/context.json"
+        raw = (REPO / relative).read_bytes()
+        assert sha256(raw).hexdigest() == design["pins"][relative]
+        old = read(REPO / relative)
+        base = deepcopy(old)
+        forces = base["manifest"]["forces"]
+        forces["srp"]["occulting_bodies"] = tuple(forces["srp"]["occulting_bodies"])
+        surfaces = forces["collision"]["surfaces"]
+        for surface in surfaces:
+            for field in ("expected_radius_vector_m", "actual_radius_vector_m"):
+                surface[field] = tuple(surface[field])
+        forces["collision"]["surfaces"] = tuple(surfaces)
+        assert base["manifest"] != old["manifest"]
+        inputs = _physical_admission_inputs(base, old)
+        before = _encoded(inputs)
+>       admit(*inputs)
+
+tests/test_research_ignition_audit.py:289: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_native_epoch/ignition_audit.py:86: in admit
+    require(type(compatibility) is dict and compatibility.get("reviewed") is True
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E45 lacks reviewed current source compatibility'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E45 lacks reviewed current source compatibility
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_research_ignition_audit.py::test_runtime_asdict_manifest_matches_saved_json_without_mutating_inputs
+FAILED tests/test_research_ignition_audit.py::test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[radius]
+FAILED tests/test_research_ignition_audit.py::test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[radius-vector]
+FAILED tests/test_research_ignition_audit.py::test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[threshold]
+FAILED tests/test_research_ignition_audit.py::test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[surface-order]
+FAILED tests/test_research_ignition_audit.py::test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[occulting-order]
+FAILED tests/test_research_ignition_audit.py::test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[missing-field]
+FAILED tests/test_research_ignition_audit.py::test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[float-bool]
+FAILED tests/test_research_ignition_audit.py::test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[bool-integer]
+FAILED tests/test_research_ignition_audit.py::test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[float-integer]
+FAILED tests/test_research_ignition_audit.py::test_runtime_manifest_equivalence_preserves_physical_values_types_and_order[signed-zero]
+FAILED tests/test_research_ignition_audit.py::test_authenticated_saved_manifest_accepts_explicit_native_tuple_fields[30]
+FAILED tests/test_research_ignition_audit.py::test_authenticated_saved_manifest_accepts_explicit_native_tuple_fields[31]
+13 failed, 28 passed in 0.52s

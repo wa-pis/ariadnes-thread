@@ -2,7 +2,7 @@
 
 Date: 2026-12-25
 Decision status: accepted within the user's practical-M3 authorization.
-Implementation: E45.3 consumed with a technical process error; E45.4 repair and fresh qualification pending.
+Implementation: E45.3 consumed with a technical process error; E45.4 repair and fresh full qualification complete, guarded receipt and independent 21/21 review complete, publication pending; retained recovery unstarted.
 Scope / milestone: fixed-command E45 numerical baseline, M3/task 3.9.
 Base revision: `604e155adc3dd5a4b22b68d849668072650c402c`.
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e45--rebaseline-the-accepted-ignition-seam), [contract](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-rebaseline-the-accepted-ignition-seam-with-fixed-commands).
@@ -23,6 +23,10 @@ fast-forward preserved both commits. Only the Streamlit test's startup/rerun
 wait and status/check evidence changed. Its separately verified full Make had
 12,101 portable passes / 53 skips and 531 live passes / no skips. All 164
 scientific sources, two collectors, physical data and original Q stayed fixed.
+
+Normal publication `7ba3fdf` restored two original raw HTTP response blobs
+with their CRLF bytes after the first publication normalized them. All 81
+original evidence pins are preserved; no Git history was rewritten.
 
 One fresh preflight passed. The sole retained run then failed in
 `ignition_audit.admit`, before profile directories or any native arc dispatch:
@@ -84,7 +88,9 @@ Publish/verify the qualified repair before any retained recovery dispatch.
 The user's current sustained-work authorization covers one distinct E45.4
 recovery with newly committed Q, exclusive new claims and fresh output, after
 exact-input/runtime/resource preflight. It is not a replay/resume of consumed
-E45.3. Preserve the old process and audit refusals unchanged. Run the same
+E45.3. Preserve the old process and audit refusals unchanged. The distinct external episode is E45.4; its existing machine-stage selector
+remains `E45.3` by design. Fresh qualification, exclusive claims and output
+identify the recovery, while old claims remain immutable. Run the same
 fixed T2 and conditional T3 recipe once, followed by one separate cold audit.
 Any scientific refusal stops it. No arbitrary research quotas are added.
 
@@ -117,8 +123,48 @@ unknown. Do not start that campaign before its prerequisite succeeds.
 [Final saved review](experiments/0455/independent-review-completion.json) retains the initial verifier 31/32 refusal and corrected 32/32 pass: the first verifier confused eight added sources with the complete 164-source inventory. Only that verifier assumption changed; no experiment was repeated.
 
 The evidence inventory retains independent saved trajectory, CI, source-type
-and qualification-path reviews. Original full runtime suites were not repeated
-for this negative-result record. The technical repair requires fresh complete
-qualification because two production files change. This record never counts
-tests/documents as scientific improvement. `physical_validation=false`,
-`target_closure=false`; M3/task 3.9 stays open. Automation stays PAUSED.
+and qualification-path reviews. The initial negative-result publication did
+not repeat full runtime suites. The subsequent repair changes only
+`ignition_audit.py` and `ignition_entry.py`: encode both filtered manifests
+with the existing canonical encoder, and invoke the same admission during
+preflight. Metadata exclusions and all physical predicates remain fixed.
+
+Focused checks pass: 41 saved-audit cases and 11 actual cold-entry cases.
+Preserve the first 13 new fixture failures: those test helpers used compact
+JSON hashes rather than the existing indented/newline canonical encoding.
+Only the new fixture hashes were corrected; the original failure remains,
+and no scientific run was repeated.
+
+[Fresh full qualification](experiments/0455-recovery-qualification/suite-summary.json)
+passes on the frozen repair worktree based at `7ba3fdf`: 12,116 portable
+passes / 53 explicit historical skips, then 531 live passes / no skips.
+All 4,352 files, status, HEAD and raw/semantic index identities remain
+unchanged through both lanes, including the four declared source/test edits.
+This measured worktree was not clean and is not relabeled as the committed
+base tree. Aggregate Make elapsed/CPU are 8,669.581969/8,569.788658 s;
+maximum reported RSS is 2,069,413,888 bytes (directly awaited Make, Darwin
+bytes). Per-lane CPU/RSS were not separately measured.
+
+That live suite produced one fresh manufactured native package: 8,796
+controller arcs, 17,590 primitives and nine origin controls, with no first
+error. Its [lossless archive](experiments/0455-recovery-qualification/controlled-evidence.json)
+has 13 fresh chunks / 870,999,715 compressed bytes. No duplicate native
+collection occurred during retention. This qualifies artificial numerical
+controls, not a retained mission trajectory.
+
+The [new qualification receipt](experiments/0455-recovery-qualification.json),
+SHA256 `fe1374f866c512739451809d0f57125634d6e23b3ea674c1ecc2d8eca6aa9fb8`,
+binds the changed consumers and fresh full/native evidence. The exact
+[source/API review](experiments/0455-recovery-qualification/source-api-review.json)
+passes; its first revision-only refusal remains in the attempt index.
+[Guarded saved-only receipt replay](experiments/0455-recovery-qualification/checks/e45-recovery-qualification-replay-result.json) passes: 190.870360375 s elapsed,
+187.687226 CPU s and 1,155,907,584 peak RSS bytes. No scientific imports,
+new native collection, retained dispatch or claim changes occurred. The [independent final review](experiments/0455-recovery-qualification/checks/e45-recovery-qualification-independent-review-01.json)
+passes 21/21. Publication checks remain pending. No new retained recovery dispatch has occurred;
+E45.4 remains incomplete until its once-only run and separate audit.
+
+[Exact focused logs and preservation scripts](experiments/0455-recovery-qualification/checks/index.json) retain the fixture failures and corrected checks without overwriting history.
+
+This record never counts tests/documents as scientific improvement.
+`physical_validation=false`, `target_closure=false`; M3/task 3.9 stays
+open. Automation stays PAUSED.

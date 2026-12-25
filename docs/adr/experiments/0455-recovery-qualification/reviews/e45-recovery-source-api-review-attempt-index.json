@@ -1,0 +1,53 @@
+{
+  "attempts": [
+    {
+      "checks": 28,
+      "passed": 27,
+      "reader_exit": 1,
+      "reason": "Expected HEAD7d86; actual7ba docs-only HTTP restoration descendant. Source/AST/inventory checks pass; preserve original.",
+      "report": "e45-recovery-source-api-review.json"
+    },
+    {
+      "checks": 30,
+      "passed": 30,
+      "reader_exit": 0,
+      "reason": "Pinned actual7ba; independently verifies exact parent7d86 and only two retained HTTP documents changed. No physical/source criterion relaxed. GIT_OPTIONAL_LOCKS=0 for all Git reads.",
+      "report": "e45-recovery-source-api-review-v2.json"
+    }
+  ],
+  "files": {
+    "e45-recovery-source-api-review-v2.json": {
+      "bytes": 35736,
+      "sha256": "97f2cc9ba84dc91d95b98f644b27ef756eb476a7afb7693af4f113b184c3fc61"
+    },
+    "e45-recovery-source-api-review-v2.py": {
+      "bytes": 19301,
+      "sha256": "4ea5f797652bdf19b68769aaa0feb0fd46ccc5097214dfb05b30e15e6d889279"
+    },
+    "e45-recovery-source-api-review-v2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e45-recovery-source-api-review-v2.stdout": {
+      "bytes": 228,
+      "sha256": "22b39b484e98233abdcc33b8d321c0d5f9efa5bcbc6935a917fb9c25c6fcc116"
+    },
+    "e45-recovery-source-api-review.json": {
+      "bytes": 35236,
+      "sha256": "cb0a2bdae18a63a50f355e500e02aed4996d7cce7d8208cf4b8fc860ca9aa20c"
+    },
+    "e45-recovery-source-api-review.py": {
+      "bytes": 18376,
+      "sha256": "6ed5d96899c8e5bf60fca0a4ab10125effba55dbc49450a5d6cbbccad518e321"
+    },
+    "e45-recovery-source-api-review.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e45-recovery-source-api-review.stdout": {
+      "bytes": 255,
+      "sha256": "9274020b730bd7a6b33811573119c2f211c502c4afce028da370d5192e46a69a"
+    }
+  },
+  "schema": "ariadna-e45-source-api-review-attempt-index-v1"
+}

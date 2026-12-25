@@ -45,7 +45,14 @@ class IgnitionBoundary(EntryBoundary):
 
     def prepare(self, manifest: CaseData, archive: Any, bundle: CaseData) -> tuple[Any, CaseData]:
         print(f"ignition-prepare-pid:{os.getpid()}", flush=True)
-        return super().prepare(manifest, archive, bundle)
+        setup, base = super().prepare(manifest, archive, bundle)
+        # Real dataclass.asdict retains tuples until JSON publication. Exercise
+        # that boundary in every cold entry, including both complete profiles.
+        collision = base["manifest"]["forces"]["collision"]
+        collision["surfaces"] = tuple(collision["surfaces"])
+        if bundle["fixture"] == "physical-resource-mismatch":
+            collision["surfaces"][0]["guard_radius_m"] += 1.0
+        return setup, base
 
     def evaluate(self, setup: Any, saved: CaseData, profile: str, directory: Path,
                  retain: Callable[[int, CaseData], None], *, prefix_check: Any,
@@ -308,6 +315,27 @@ def test_authority_refusal_precedes_preparation_and_native(ignition_entry_case: 
     assert process.returncode != 0 and not root.exists()
     assert b"ignition-prepare-pid:" not in process.stdout and b"ignition-evaluator-pid:" not in process.stdout
     assert b"science-imports:0" in process.stdout
+
+
+@pytest.mark.parametrize("changed", [False, True])
+def test_preflight_applies_dispatch_resource_admission_before_any_arc(
+    ignition_entry_case: Entry, changed: bool,
+) -> None:
+    entry = ignition_entry_case
+    if changed:
+        select(entry, "physical-resource-mismatch")
+    output = entry.tmp/"preflight.json"
+    process = entry.invoke("preflight", output, *qualified(entry.repo))
+    assert b"ignition-prepare-pid:" in process.stdout
+    assert b"ignition-evaluator-pid:" not in process.stdout
+    assert b"science-imports:0" in process.stdout
+    assert not (entry.tmp/"run").exists()
+    if changed:
+        assert process.returncode != 0 and not output.exists()
+        assert b"physical resources or environment drift" in process.stderr
+    else:
+        assert process.returncode == 0, process.stderr.decode()
+        assert read(output)["attempted_arcs"] == 0
 
 
 def repack_manifest(entry: Entry, mutate: Callable[[CaseData], None]) -> None:

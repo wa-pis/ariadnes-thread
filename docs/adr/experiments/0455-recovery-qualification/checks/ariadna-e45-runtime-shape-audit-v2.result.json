@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "-m",
+    "pytest",
+    "--offline",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "/private/tmp/ariadna-e45-runtime-shape-audit-v2-tmp",
+    "tests/test_research_ignition_audit.py"
+  ],
+  "returncode": 0,
+  "elapsed_s": 0.43796854198444635,
+  "test_sha256": "5701e614164e39157b676f83fdf5280fc39d96e13adc0ac8badc55e965c0fa1c",
+  "stdout_sha256": "14ccc40b087ee0c85c6c3975d200f67fa7349830956540aa62219046f466d62c",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "prior_stdout_sha256": "463c66737421a433f704121fffd52e7119958b0d3127aa5c0d5796f36f5a6ba2"
+}
