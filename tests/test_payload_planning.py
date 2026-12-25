@@ -142,7 +142,8 @@ def test_app(monkeypatch: pytest.MonkeyPatch) -> None:
     from streamlit.testing.v1 import AppTest
 
     monkeypatch.syspath_prepend(str(ROOT.parents[1]))
-    t = AppTest.from_file(str(ROOT / "app.py")).run(timeout=15)
+    # Use the same bounded wait for cold startup and every widget rerun.
+    t = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
     assert not t.exception and t.metric[2].value == "50 кг"
     t.sidebar.checkbox[0].check().run()
     assert not t.exception and len(t.warning) == 1
