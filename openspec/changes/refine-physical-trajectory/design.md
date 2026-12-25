@@ -1,6 +1,18 @@
-## Current — practical M3 and fixed-command admission recovery
+## Current — E46 coherent verified continuation
 
-[ADR0455](../../../docs/adr/0455-retain-zero-arc-ignition-refusal.md) retains the successful distinct [E45.4 numerical baseline](../../../docs/adr/experiments/0455-recovery-result/result.json) at qualified/published `6b3e7aa`: preflight, one retained run and one guarded cold audit pass, outcome `ignition-baseline-confirmed`, with 8,796 forward arcs, 26,388 original epoch checks, 8,796 capsules and zero cold scientific imports. The canonical manifest/preflight repair, complete frozen qualification, fresh Q, guarded receipt replay and 21/21 independent review passed before dispatch. Original E45.3 stays a consumed zero-arc failure with immutable claims; external E45.4 retains machine selector `E45.3`, distinguished by fresh Q/claims/output. Commands and every physical input/gate are unchanged; accepted control changes are zero. T2/T3 seams remain open at 14,393,288,539.23319 / 14,393,288,536.748672 m and 978.8658704565202 / 978.865870006911 m/s, reserve 189.25153835915376 kg; final profile differences pass at 2.585195633228574 m / 3.953004407604928e-7 m/s / 2.7966962079517543e-11 kg. [Independent endpoint algebra](../../../docs/adr/experiments/0455-recovery-result/reviews/e45-recovery-scientific-endpoint-review-01.json) passes 32/32. Run/audit wall times are 1,106.09/259.63 s; per-profile timing and query counts are unavailable. Result publication is pending the current logical commit. The authorized coherent optimization-campaign design is now underway, continuing existing E41 math with measured costs, exact reuse and independently verified corrections; no default full 28-point ladder stencil, arbitrary research quotas or consumed E41 replay. Automation stays PAUSED; M3/task 3.9, target closure and physical validation remain open.
+[ADR0456](../../../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md) defines the authorized E46 campaign from the
+published E45.4 baseline at `d3a8121`: reuse E41's affine solver and acceptance
+rules, saved-data good Broyden proposals anchored at the actual full-model seam,
+then full T2 and conditional full T3. Current physical rank remains unknown;
+surrogate conditioning is labeled separately. The first proposal costs zero
+native samples. Refresh the actual response only on declared model-resolution,
+forecast or closure-scale events, reusing exact dependencies. No arbitrary
+research quotas, consumed E41/E45 restart, changed vehicle/mission/gates or
+periodic automation. Shared dynamic hour-plan propagation and existing reverse/
+unreset-arrival machinery require fresh cold/native/full qualification before
+retained execution. Seam 10 m / 1e-4 m/s / 1e-6 kg and final orbit 1000 m /
+0.01 m/s remain mandatory. Implementation and execution are pending; M3/task
+3.9 and independent physical validation remain open.
 
 ## E45 — rebaseline the accepted ignition seam with fixed commands
 

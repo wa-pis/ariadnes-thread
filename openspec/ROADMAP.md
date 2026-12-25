@@ -11,13 +11,19 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-[ADR0455](../docs/adr/0455-retain-zero-arc-ignition-refusal.md) now retains the successful distinct [E45.4 numerical baseline](../docs/adr/experiments/0455-recovery-result/result.json) at qualified/published `6b3e7aa`: preflight, one retained run and one guarded cold audit pass, outcome `ignition-baseline-confirmed`. Both profiles complete 4,398 forward arcs, 8,796 total, with 26,388 original epoch checks and 8,796 capsules; the cold audit imports no science. The original E45.3 zero-arc technical failure and both consumed claims remain immutable and unchecked; E45.4 keeps the existing machine selector `E45.3` with fresh Q/claims/output.
-
-Fixed commands and all scientific inputs/gates remain unchanged. T2/T3 seam norms are 14,393,288,539.23319 / 14,393,288,536.748672 m and 978.8658704565202 / 978.865870006911 m/s; cutoff reserve is 189.25153835915376 kg, with zero accepted control changes. Profile differences pass at 2.585195633228574 m / 3.953004407604928e-7 m/s / 2.7966962079517543e-11 kg. [Independent endpoint review](../docs/adr/experiments/0455-recovery-result/reviews/e45-recovery-scientific-endpoint-review-01.json) passes 32/32. This is numerical-method confirmation, not trajectory improvement, physical validation or orbit closure.
-
-The [fresh full qualification](../docs/adr/experiments/0455-recovery-qualification/suite-summary.json) passed 41/11 focused checks, 12,116 portable / 53 historical skips and 531 live / no skips; all 4,352 files/status/index stayed frozen on the repair worktree based at `7ba3fdf`. Its fresh 13-chunk native package and [new Q](../docs/adr/experiments/0455-recovery-qualification.json), guarded receipt replay and independent 21/21 review pass. Preserve the first 13 fixture failures, all 81 original evidence pins and restored HTTP CRLF bytes. Result publication is pending the current logical commit; no new runtime qualification is needed solely for retention.
-
-Measured retained-run wall/CPU user+system are 1,106.09 / 1,019.72+73.35 s, RSS 1,345,060,864 bytes; separate cold audit is 259.63 / 220.77+35.86 s, RSS 1,224,720,384 bytes. The sealed lossless result contains 52,791 files / 1,460,088,717 bytes in four parts / 221,434,669 compressed bytes. Per-profile timing and ephemeris query counts are unavailable. The next coherent optimization-campaign design is authorized and underway, continuing existing E41 math using these costs, saved sensitivities and exact reuse. No default full 28-point ladder stencil, arbitrary research quotas, consumed E41 replay or periodic automation. M3/task 3.9, physical validation and target closure remain open.
+The E45.4 numerical baseline is independently audited and published at `d3a8121`;
+commands are unchanged, seam 14.393 million km / 978.866 m/s, reserve 189.252 kg.
+Its measured two-profile forward collection costs 911.553 s; outer run/audit
+1106.09/259.63 s. This confirms numerical construction, not target closure.
+[ADR0456](../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md)
+defines the authorized E46 coherent continuation: saved-data Broyden proposals
+with existing E41 solver/strict physical acceptance, full T2 plus conditional
+T3, event-driven actual-response refresh and exact reuse. First proposal has
+zero native samples. Shared dynamic-plan implementation and fresh full/cold
+qualification are pending, then execution continues to confirmed unreset orbit
+closure or justified scientific/representability refusal. No arbitrary research
+quotas, mission/vehicle/gate changes, consumed replay or periodic automation.
+M3/task3.9 and independent physical validation remain open.
 
 [ADR0451](../docs/adr/0451-retain-exact-hour-checkpoint-coast.md) retains E44's
 one-day numerical construction: 50 native arcs, all 25 endpoints accepted per

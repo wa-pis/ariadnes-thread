@@ -1,5 +1,37 @@
 ## ADDED Requirements
 
+### Requirement: Continue the accepted full-model seam with independently verified surrogate proposals
+
+E46 SHALL follow ADR0456 from the published E45.4 accepted controls, reusing
+existing E41 optimization and physical acceptance. It SHALL preserve candidate,
+vehicle, forces, kernels, fixed mission dates, profiles and every scientific
+gate. It SHALL retain actual resource use without arbitrary research quotas.
+
+#### Scenario: Consistent-fidelity initialization without native samples
+
+- **WHEN** the first predictor is constructed from authenticated saved response data
+- **THEN** coarse/fine good Broyden updates SHALL use the actual L-to-L secant in existing control/gate units and re-anchor at the H baseline; no SPICE/native integration SHALL occur, surrogate rank SHALL be labeled separately and current physical rank SHALL remain unknown.
+
+#### Scenario: Admit only an actually verified correction
+
+- **WHEN** an independently replayed proposal earns full T2 dispatch
+- **THEN** full T2 SHALL start at the original mission state, use its actual coupled mass and pass unchanged two-block forecast/progress, eligibility and fuel gates before full T3; only a pair passing all common-checkpoint and ignition gates at 10 m / 1e-4 m/s / 1e-6 kg SHALL advance the center.
+
+#### Scenario: Refresh unresolved predictions without duplicate center work
+
+- **WHEN** surrogate resolution, robust prediction, actual forecast or closure-scale resolution fails
+- **THEN** the campaign SHALL trigger the declared current coarse/fine response refresh using exact baseline/dependency reuse; an unresolved complete unchanged refresh or first native/domain/guard/TNW/profile/custody failure SHALL stop with immutable partial evidence rather than retrying or claiming global infeasibility.
+
+#### Scenario: Dynamic plan and source authority remain exact
+
+- **WHEN** trial durations move checkpoint boundaries or current source pins change
+- **THEN** static exact hour/domain/origin/mass plan admission and fresh current-source cold/full native qualification SHALL precede dispatch, without widening historical E45 compatibility or resetting actual carried state.
+
+#### Scenario: Confirm an unreset complete trajectory
+
+- **WHEN** both seam profiles pass
+- **THEN** the actual authenticated forward ignition state and mass SHALL continue through the existing arrival burn; terminal orbit SHALL pass 1000 m / 0.01 m/s and original profile gates before numerical closure is reported, separately from independent physical validation and task3.9.
+
 ### Requirement: Integrate CI repairs with exact E45 source authority
 
 E45.2 SHALL follow ADR0453 for the authorized merge of local `dff8d3d` and

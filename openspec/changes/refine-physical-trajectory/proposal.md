@@ -1,6 +1,18 @@
-## Current — practical M3 and fixed-command admission recovery
+## Current — E46 coherent verified continuation
 
-[ADR0455](../../../docs/adr/0455-retain-zero-arc-ignition-refusal.md) retains E45.3's zero-arc technical failure and both consumed claims. Exact `2a57e25` CI passed; actual measured head was the preserved `604e155` descendant. Canonical saved physics matches: runtime tuples versus JSON arrays caused raw manifest equality to refuse before propagation. E45.4 repairs that existing comparison and runs the same admission during preflight, without changing scientific inputs, exclusions or gates. Verify authentic saved and artificial runtime shapes/refusals, fresh complete frozen Make and its controlled package, source review, new Q and cold receipt replay; publish before one distinct fixed-command recovery. Old failure/Q/claims remain immutable. After successful baseline, design and execute a coherent continuation of existing E41 math with measured cost and independently verified corrections. Automation stays PAUSED; M3/task 3.9 and physical validation remain open.
+[ADR0456](../../../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md) defines the authorized E46 campaign from the
+published E45.4 baseline at `d3a8121`: reuse E41's affine solver and acceptance
+rules, saved-data good Broyden proposals anchored at the actual full-model seam,
+then full T2 and conditional full T3. Current physical rank remains unknown;
+surrogate conditioning is labeled separately. The first proposal costs zero
+native samples. Refresh the actual response only on declared model-resolution,
+forecast or closure-scale events, reusing exact dependencies. No arbitrary
+research quotas, consumed E41/E45 restart, changed vehicle/mission/gates or
+periodic automation. Shared dynamic hour-plan propagation and existing reverse/
+unreset-arrival machinery require fresh cold/native/full qualification before
+retained execution. Seam 10 m / 1e-4 m/s / 1e-6 kg and final orbit 1000 m /
+0.01 m/s remain mandatory. Implementation and execution are pending; M3/task
+3.9 and independent physical validation remain open.
 
 ## Current — rebaseline the accepted ignition seam with fixed commands
 
