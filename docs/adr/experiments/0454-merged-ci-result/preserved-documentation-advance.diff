@@ -1,0 +1,25 @@
+diff --git a/CURRENT_STATE.md b/CURRENT_STATE.md
+index 5f0cd56..fadff6d 100644
+--- a/CURRENT_STATE.md
++++ b/CURRENT_STATE.md
+@@ -11,6 +11,7 @@ Local complete Make passed: 12,101 portable / 53 historical skips, then 531 live
+ [ADR0454](docs/adr/0454-recover-merged-e45-ci.md) corrects the test's unconditional Darwin-prefix expectation using the actual original first-refusal guard; the pinned Mac positive remains mandatory. Only portable CI scheduling changes to 300/330 minutes; live 60/90 and all full/report/freeze/success gates remain.
+ Recovery checks passed: 43 focused / no skips, 27 full CI-infrastructure tests through parent Make, Ruff/strict; 164 sources/two collectors and Q unchanged. Next: independent final review, commit/push, then both complete frozen hosted CI lanes on that exact commit. Do not repeat the successful Mac native package for a test/workflow-only correction. E45.2/integration stay open; automation remains PAUSED.
+ E45.3 is RESERVED/UNSTARTED and excluded. `physical_validation=false`, `target_closure=false`; M3/task 3.9 remains open. Last accepted case30 seam: 14,393,288.539 km / 978.865870 m/s.
++Requested main-checkout sweep: Ruff, genuine installed CLI/native smoke and strict active-change validation passed at `fafdaf5`. Strict all-item OpenSpec validation exposed a placeholder Purpose in `visual-transfer-explorer`; its description is corrected without changing requirements. Complete Make acceptance is pending; this documentation fix does not qualify the runtime or close hosted CI recovery.
+ 
+ ## Prior: E40.3 independently audited and pushed
+ 
+diff --git a/openspec/specs/visual-transfer-explorer/spec.md b/openspec/specs/visual-transfer-explorer/spec.md
+index cb06706..934d5a7 100644
+--- a/openspec/specs/visual-transfer-explorer/spec.md
++++ b/openspec/specs/visual-transfer-explorer/spec.md
+@@ -1,7 +1,7 @@
+ # visual-transfer-explorer Specification
+ 
+ ## Purpose
+-TBD - created by archiving change refine-physical-trajectory. Update Purpose after archive.
++Provide an explicitly invoked interactive explorer for visible mission inputs, M2 transfer candidates and their approximate two-body trajectories, with scientific units, model limits and propellant feasibility shown alongside the results.
+ 
+ ## Requirements
+ 

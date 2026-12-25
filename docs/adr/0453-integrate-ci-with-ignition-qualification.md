@@ -2,7 +2,7 @@
 
 Date: 2026-12-25
 Decision status: accepted by explicit user integration authorization.
-Implementation: locally qualified and published at `380fbc5`; hosted recovery pending under ADR0454.
+Implementation: integrated qualification complete; ordinary merge `380fbc5` and test/workflow recovery `fafdaf5` published, both required hosted lanes passed under ADR0454.
 Scope / milestone: E45.2 integration and qualification, M3/task 3.9.
 Base revisions: local `dff8d3d5e5ce3d30b54fb3cf3a27b97cbdc87ab8` and remote `0e860d850690db991dd342afef86ff899a315836`; common base `f78e1ef`.
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e45--rebaseline-the-accepted-ignition-seam), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-integrate-ci-repairs-with-exact-e45-source-authority).
@@ -140,6 +140,10 @@ Q, source bytes and native archive are unchanged.
 Normal merge publication and actual remote verification succeeded at `380fbc5`.
 The first combined hosted CI failed; [ADR0454](0454-recover-merged-e45-ci.md)
 preserves its incomplete portable lane and separate installed-prefix test
-failure, and specifies minimal recovery. Final CI remains pending. E45.3
-remains unstarted and excluded.
+failure, and records the minimal recovery. Final [CI51718719995](https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995)
+passed all four required jobs at `fafdaf5`: 12,100 portable passes / 54 explicit
+skips, 484 live passes / 47 explicit platform skips, both clean and frozen at
+4,241 files. [Independent publication verification](experiments/0454-merged-ci-result/independent-verification.json)
+confirms exact order/completeness, unchanged sources/collectors/Q and preservation
+of both histories. E45.2/integration are complete. E45.3 remains unstarted and excluded.
 Physical validation and target closure remain false; M3/task 3.9 stays open.

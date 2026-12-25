@@ -2,7 +2,7 @@
 
 Date: 2026-12-25
 Decision status: accepted within the user's CI/E45.2 integration authorization.
-Implementation: test/workflow recovery and focused verification complete; final complete hosted CI pending.
+Implementation: test/workflow recovery published at `fafdaf5`; complete frozen hosted CI and independent publication verification passed.
 Scope / milestone: operational E45.2 qualification recovery, M3/task 3.9.
 Base revision: published merge `380fbc5cbfe4c855c91471f5c5b50995cd1336b4`, preserving `dff8d3d` and `0e860d8`.
 Related OpenSpec: [integration task](../../openspec/changes/refine-physical-trajectory/tasks.md#e45--rebaseline-the-accepted-ignition-seam), [requirement](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-integrate-ci-repairs-with-exact-e45-source-authority).
@@ -72,8 +72,9 @@ or repeat that successful native package solely for this operational repair.
 ## Consequences and revisit conditions
 
 This changes test expectation and operational scheduling, not scientific
-acceptance. Retain the failed hosted run losslessly and keep E45.2/integration
-open until final CI succeeds. An unexpected source/collector/input change or
+acceptance. Retain the failed hosted run losslessly. Completion requires both
+final frozen CI lanes and remote verification; those gates are now satisfied
+by the evidence below. An unexpected source/collector/input change or
 new scientific failure invalidates carry-over claims and requires new review.
 A new timeout would require fresh measurement, not a silent success or omitted
 nodes. E45.3 remains unstarted and excluded; automation stays PAUSED.
@@ -96,5 +97,55 @@ Physical validation, target closure and M3/task 3.9 remain open.
   explicit; the corrected V2 checks pass.
 - [Independent budget review](experiments/0454-ci-recovery/budget-review.json)
   preserves exact matched-node duration sums and conditional limitations.
-  Final complete hosted portable/live qualification and recovery publication
-  remain pending. No retained mission was executed.
+  Complete hosted qualification and recovery publication now pass. No retained
+  mission was executed.
+
+
+## Final hosted result and publication
+
+[CI51718719995](https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995)
+measured exactly `fafdaf5e30372dbe53cc26d85ef24c84b3c50680` and completed all
+four required jobs successfully. [Lossless result and artifact inventory](experiments/0454-merged-ci-result/result.json)
+retain the actual runner reports, event streams, JUnit, environments, full
+collections, source snapshots and GitHub metadata:
+
+- Portable: 12,100 passes / 54 explicit skips, all 12,154 selected tests complete,
+  zero failures/errors, pytest elapsed 12,006.803 s. Skips are 52 opt-in
+  historical-environment checks, one pinned native Time ABI check and one
+  unchanged SPK-inspection platform restriction.
+- Ubuntu live: 484 passes / 47 explicit platform skips, all 531 selected tests
+  complete, zero failures/errors, pytest elapsed 832.304 s. These 47 skips
+  are not counted as executed tests or as the Mac qualification's 531 passes.
+- Both jobs preserve identical clean before/after snapshots of 4,241 files;
+  all 164 production sources, two collectors, immutable Q and reviewed recovery
+  test/workflow bytes match their intended identities. Collection, actual start
+  order, unique completed phase events and JUnit all agree exactly.
+
+The [independent verifier](experiments/0454-merged-ci-result/independent-verifier.py)
+and [passing review](experiments/0454-merged-ci-result/independent-verification.json)
+read only saved reports and Git blobs, without tests, native calls or receipt
+replay. Its earlier [V2 refusal](experiments/0454-merged-ci-result/prior-verification-v2.json)
+is preserved: four class-method nodeids were incorrectly reconstructed as
+directory paths from JUnit `classname`. V3 instead maps selected nodeids
+forward to `(classname, name)` keys, preserving class/parameter components,
+uniqueness and the original mandatory exact order. No completion gate is relaxed.
+
+During CI, origin/dev advanced by documentation-only `ded19ba`, whose sole
+parent is `fafdaf5`. Preserve that commit by fast-forward: its two changes are
+the explorer Purpose description and a status note, with no requirement or
+executable change. Saved actual-remote evidence, exact ancestry and unchanged
+non-documentation bytes are verified separately. `ded19ba` and this final
+documentation publication are not relabeled as measured CI heads. Original
+Mac full Make/native evidence stays scoped to its own checkout/runtime; no
+successful native package was repeated for this test/workflow recovery.
+
+The default staged whitespace check flags five literal blank context lines,
+including the final line, in the retained raw Git patch. Preserve its exact bytes
+and indexed hash; read-only patch parsing reproduces the two original document
+deltas. The standard staged whitespace check passes for every other path.
+No authored source or document formatting exception is introduced.
+
+E45.2, its integration and CI recovery are complete. E45.3 remains reserved,
+unstarted and excluded; automation remains PAUSED. Separate execution
+instruction and fresh input/runtime preflight still precede retained work.
+No physical accuracy, target closure or M3/task 3.9 completion is claimed.

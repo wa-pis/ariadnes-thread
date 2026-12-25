@@ -18,8 +18,14 @@ fresh manufactured controls plus guarded receipt replay. Both histories,
 old evidence and scientific gates are preserved in published merge `380fbc5`.
 The first hosted CI failed. [ADR0454](../docs/adr/0454-recover-merged-e45-ci.md)
 retains its incomplete portable lane and corrects only a foreign-prefix test
-expectation and portable scheduling; final complete hosted CI remains pending.
-E45.3 stays excluded; physical validation and target closure remain false.
+expectation and portable scheduling. Final [CI51718719995](https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995)
+passes at exact recovery `fafdaf5`: 12,100 portable / 54 explicit skips,
+484 live / 47 explicit platform skips, both clean/frozen at 4,241 files.
+[Independent verification](../docs/adr/experiments/0454-merged-ci-result/independent-verification.json)
+confirms exact order/completeness and unchanged scientific source/collector/Q
+identities. E45.2/integration/recovery are complete. Preserve docs-only
+`ded19ba` as an unchanged-code descendant, not a measured CI head.
+E45.3 stays excluded; automation is PAUSED, physical validation and target closure remain false.
 
 [ADR0451](../docs/adr/0451-retain-exact-hour-checkpoint-coast.md) retains E44's
 one-day numerical construction: 50 native arcs, all 25 endpoints accepted per
@@ -63,10 +69,11 @@ The original publication of local `1bd6e32` was blocked by 30 newer origin/dev
 commits; preserve that [blocker](../docs/adr/experiments/0452-publication-blocker/publication-blocker.json).
 ADR0453 resolves the history/source integration with fresh local qualification
 and ordinary published merge `380fbc5`. ADR0454 preserves the first hosted CI
-failure and its minimal test/workflow recovery; final complete hosted CI is
-pending. Each original qualification stays scoped to its own measured tree.
-Automation is PAUSED. E45.3 remains reserved/unstarted and still requires
-qualified publication, separate execution authorization and preflight.
+failure and its minimal test/workflow recovery; both complete hosted lanes
+now pass at `fafdaf5`. Each original qualification stays scoped to its own
+measured tree; the successful Mac native package was not repeated for unchanged
+production/collector bytes. Automation is PAUSED. E45.3 remains reserved/unstarted
+and still requires separate execution authorization and fresh preflight.
 No new reverse, arrival burn, optimizer or resumed E41 is selected.
 This establishes implementation qualification, not physical accuracy or
 target closure. M3/task 3.9 remains open.

@@ -1,0 +1,10 @@
+{
+  "output": "/private/tmp/e45-ci-recovery-publication-review-v2.json",
+  "verdict": "blocker",
+  "checks": 74,
+  "failed_checks": [
+    "portable:exact_JUnit_nodeids_and_order_without_failure_error",
+    "saved_actual_origin_dev_equals_qualified_recovery"
+  ],
+  "error": null
+}

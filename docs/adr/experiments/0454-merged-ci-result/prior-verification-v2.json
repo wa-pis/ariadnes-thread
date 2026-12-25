@@ -1,0 +1,843 @@
+{
+  "checks": {
+    "Q_retains_qualification_only_scope": true,
+    "Q_unchanged_from_original_published_merge": true,
+    "all_164_published_production_sources_match_Q": true,
+    "all_four_required_jobs_explicitly_completed_successfully": true,
+    "all_original_science_blocked_cold_child_assertions_byte_unchanged": true,
+    "all_preexisting_evidence_and_Q_preserved_without_reading_archives": true,
+    "all_recorded_inventory_fields_match_Q": true,
+    "all_three_collections_identical_across_independent_jobs": true,
+    "all_three_non_documentation_bytes_match_independent_review": true,
+    "authenticated_independent_live_platform_guard_review": true,
+    "authenticated_saved_and_published_independent_recovery_review": true,
+    "authenticated_source_review_matches_published_sources_and_collectors": true,
+    "both_lanes_measured_identical_clean_published_checkout": true,
+    "both_published_collectors_match_Q": true,
+    "exact_completed_successful_push_workflow": true,
+    "exact_published_Q_sha256": true,
+    "first_failed_workflow_is_preserved_as_failed_and_incomplete": true,
+    "historical_merge_is_ancestor_of_qualified_recovery": true,
+    "historical_ordinary_merge_preserves_both_exact_parents": true,
+    "live:JUnit_aggregate_counts_match_report_partition": true,
+    "live:Ubuntu_runtime_distinct_from_qualified_Darwin_runtime": true,
+    "live:actual_start_order_and_event_collection_match_every_selected_test": true,
+    "live:all_47_skip_nodeids_match_source_reviewed_platform_restrictions": true,
+    "live:all_runner_checks_and_verified_explicitly_succeed": true,
+    "live:all_skip_nodeids_and_reasons_explicit": true,
+    "live:clean_equal_checkout_snapshots": true,
+    "live:complete_successful_pytest": true,
+    "live:every_selected_test_has_independently_complete_phase_structure": true,
+    "live:every_unique_flushed_phase_event_matches_complete_summary": true,
+    "live:exact_JUnit_nodeids_and_order_without_failure_error": true,
+    "live:exact_qualified_recovery_identity": true,
+    "live:exact_reviewed_recovery_paths_present_in_CI_snapshot": true,
+    "live:isolated_editable_CLI_and_native_smoke_succeeded": true,
+    "live:nonempty_unique_selected_and_exact_report_keys": true,
+    "live:pass_skip_partition_has_no_unreported_outcomes": true,
+    "live:published_Q_sources_collectors_source_review_match_CI_snapshot": true,
+    "live:result_count_matches_all_selected_reports": true,
+    "live:selected_order_matches_lane_inventories": true,
+    "live:valid_archive_collection": true,
+    "live:valid_live_collection": true,
+    "live:valid_portable_collection": true,
+    "only_three_exact_reviewed_non_documentation_paths_changed": true,
+    "portable:JUnit_aggregate_counts_match_report_partition": true,
+    "portable:Ubuntu_runtime_distinct_from_qualified_Darwin_runtime": true,
+    "portable:actual_start_order_and_event_collection_match_every_selected_test": true,
+    "portable:all_runner_checks_and_verified_explicitly_succeed": true,
+    "portable:all_skip_nodeids_and_reasons_explicit": true,
+    "portable:clean_equal_checkout_snapshots": true,
+    "portable:complete_successful_pytest": true,
+    "portable:every_selected_test_has_independently_complete_phase_structure": true,
+    "portable:every_unique_flushed_phase_event_matches_complete_summary": true,
+    "portable:exact_JUnit_nodeids_and_order_without_failure_error": false,
+    "portable:exact_qualified_recovery_identity": true,
+    "portable:exact_reviewed_recovery_paths_present_in_CI_snapshot": true,
+    "portable:isolated_editable_CLI_and_native_smoke_succeeded": true,
+    "portable:nonempty_unique_selected_and_exact_report_keys": true,
+    "portable:pass_skip_partition_has_no_unreported_outcomes": true,
+    "portable:published_Q_sources_collectors_source_review_match_CI_snapshot": true,
+    "portable:result_count_matches_all_selected_reports": true,
+    "portable:selected_order_matches_lane_inventories": true,
+    "portable:valid_archive_collection": true,
+    "portable:valid_live_collection": true,
+    "portable:valid_portable_collection": true,
+    "portable_SPK_inspection_is_explicitly_Darwin_arm64": true,
+    "portable_SPK_platform_guard_and_observation_unchanged": true,
+    "portable_live_inventories_disjoint": true,
+    "portable_skips_are_exact_archive_inventory_plus_one_named_inspection_platform_skip": true,
+    "recovery_commit_has_only_the_historical_merge_parent": true,
+    "reporting_runtime_and_admission_helpers_unchanged": true,
+    "required_history_checks_identical_in_both_jobs": true,
+    "saved_actual_origin_dev_equals_qualified_recovery": false,
+    "source_compatibility_digest_matches_exact_published_map": true,
+    "workflow_assertion_test_only_updates_and_binds_expected_operational_caps": true,
+    "workflow_only_portable_scheduling_numbers_changed_besides_comments": true
+  },
+  "ci_run_id": 51718719995,
+  "failed_checks": [
+    "portable:exact_JUnit_nodeids_and_order_without_failure_error",
+    "saved_actual_origin_dev_equals_qualified_recovery"
+  ],
+  "history_merge_sha": "380fbc5cbfe4c855c91471f5c5b50995cd1336b4",
+  "input_sha256": {
+    "independent_live_review": "f96f58a89c407dced92edaf93960ec6372fb61ac19c93d73800bb4c707f33246",
+    "independent_recovery_review": "dd5b10744c435b1075ab949bb244f16286d2faa8f21829ca8ce75aaafc377268",
+    "workflow_json": "bc1293bac13cbb8bf9c9fce452dd778ba6e72a27d0fd6d61b9222888f3d9d222"
+  },
+  "lanes": {
+    "live": {
+      "artifact_root": "/private/tmp/e45-ci-recovery-artifact-live",
+      "artifact_sha256": {
+        "environment.json": "e78fc7e02676c64c698f0eb6cdd0b455b25d14fc5b654ac43fdfe3e972052c49",
+        "history.json": "552a3aadac4c4f274ee92eca3c2d3a0bce335435c317fc735afde2b6c565dacf",
+        "junit.xml": "72fade65f8b390b8edbf0238681e4403fc051ede71dd5acd8c8ea6e297b7a2ec",
+        "live.after": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b",
+        "pytest.result.json": "2ed4262b0c39ff1b78f78a9a86fde928de202a770c5cea3b9fda6470e9976815",
+        "pytest/events.jsonl": "9dc5e939f0e541fbc65c030a8d4efb8e06d6fe2c4eb5c2d76460ba4337c17b7c",
+        "pytest/nodeids.txt": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b",
+        "pytest/summary.json": "affda9bb9e65d9ebc8929edeccc92e90e23994a6195850011ff0594726c3e0be",
+        "result.json": "9b8f02b72d2e4d40b8770f6f4389e4ec811fa36d2cb26c0b77867ef9b58f740b",
+        "snapshot.after.json": "bcf0bf19ecb5c03a82fdb1b285e69bd693104095a3436fe1cb64c44cee985e12",
+        "snapshot.before.json": "bcf0bf19ecb5c03a82fdb1b285e69bd693104095a3436fe1cb64c44cee985e12",
+        "verified.json": "9b8f02b72d2e4d40b8770f6f4389e4ec811fa36d2cb26c0b77867ef9b58f740b"
+      },
+      "elapsed_pytest_s": 832.3037484759999,
+      "environment": {
+        "architecture": "x86_64",
+        "executable": "/home/runner/miniconda3/envs/space-nav-ci-live/bin/python",
+        "head": "fafdaf5e30372dbe53cc26d85ef24c84b3c50680",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "prefix": "/home/runner/miniconda3/envs/space-nav-ci-live",
+        "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+      },
+      "errors": 0,
+      "failures": 0,
+      "frozen_files": 4241,
+      "passed": 484,
+      "selected": 531,
+      "skip_groups": [
+        {
+          "count": 4,
+          "nodeids": [
+            "tests/test_native_terminal_live.py::test_frozen_time_and_known_rollback_controls_qualify_bridge",
+            "tests/test_research_ignition_native.py::test_frozen_ignition_clock_origin_and_actual_controller_qualification",
+            "tests/test_research_native_epoch_capture.py::test_constructed_pinned_native_time_exact_alias_rollover_and_zero",
+            "tests/test_research_native_epoch_capture.py::test_constructed_native_normalization_subtraction_and_projection_match_independent_oracle"
+          ],
+          "reason": "pinned native Time ABI"
+        },
+        {
+          "count": 7,
+          "nodeids": [
+            "tests/test_research_departure_grid_time.py::test_pinned_clock_abi_and_source_build_without_loading_trajectory",
+            "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[same-hour]",
+            "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[rollover]",
+            "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[0.01-1.99]",
+            "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[1e-18-1.000000000000001]",
+            "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[3598.75-3599.875]",
+            "tests/test_research_departure_grid_time.py::test_native_rollover_error_can_exceed_rounding_of_the_short_word"
+          ],
+          "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+        },
+        {
+          "count": 1,
+          "nodeids": [
+            "tests/test_trajectory_ephemeris.py::test_native_queries_preserve_sampled_fpcr"
+          ],
+          "reason": "Only the Darwin/arm64 fenv ABI has been inspected"
+        },
+        {
+          "count": 1,
+          "nodeids": [
+            "tests/test_trajectory_ephemeris.py::test_native_arithmetic_binary_matches_static_observation"
+          ],
+          "reason": "No static native arithmetic observation for this platform"
+        },
+        {
+          "count": 34,
+          "nodeids": [
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-0]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-1]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-2]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-19]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-0]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-1]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-2]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-19]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-0]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-1]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-2]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-19]",
+            "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-1.0]",
+            "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-32.0]",
+            "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-1.0]",
+            "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-32.0]",
+            "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-1.0]",
+            "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-32.0]",
+            "tests/test_trajectory_spk.py::test_spk_position_replay_distinguishes_fused_rounding",
+            "tests/test_trajectory_spk.py::test_loaded_spk_chain_coverage_contains_candidate_interval[native-readback]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Sun-10-expected_chain0]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mercury-1-expected_chain1]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Venus-2-expected_chain2]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Earth-399-expected_chain3]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Moon-301-expected_chain4]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mars-499-expected_chain5]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Jupiter-599-expected_chain6]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Saturn-699-expected_chain7]",
+            "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[300.0]",
+            "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[150.0]",
+            "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[75.0]",
+            "tests/test_trajectory_spk.py::test_saturn_junction_query_order_is_repeatable",
+            "tests/test_trajectory_spk.py::test_saturn_source_file_segment_inventory",
+            "tests/test_trajectory_spk.py::test_unknown_spk_body_has_no_descriptor"
+          ],
+          "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+        }
+      ],
+      "skipped": 47
+    },
+    "portable": {
+      "artifact_root": "/private/tmp/e45-ci-recovery-artifact-portable",
+      "artifact_sha256": {
+        "environment.json": "cb23134233e6fbc9118683704fc25e9e2a0f1deef6d96cad59ff59d811cf4550",
+        "history.json": "552a3aadac4c4f274ee92eca3c2d3a0bce335435c317fc735afde2b6c565dacf",
+        "junit.xml": "d49a73c8ebcc82f7b33fb7225e3b3c03b794d0c0db2f011590b7670657549d91",
+        "portable.after": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518",
+        "pytest.result.json": "f201b4510a9dc06c956756c4c3bae23570dee7446c26768a858e124478411f1e",
+        "pytest/events.jsonl": "cc69486113733efc942e13c66810f663841a51608f34a96d47363ebbe8528d6a",
+        "pytest/nodeids.txt": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518",
+        "pytest/summary.json": "57868e936263784d0f1289c84df43e01dc24a85278858a8513b21e700801f041",
+        "result.json": "78dc9bb3b2bf4da9755607c3d6444a85367aa85b760efc713a8f32de21f56221",
+        "snapshot.after.json": "bcf0bf19ecb5c03a82fdb1b285e69bd693104095a3436fe1cb64c44cee985e12",
+        "snapshot.before.json": "bcf0bf19ecb5c03a82fdb1b285e69bd693104095a3436fe1cb64c44cee985e12",
+        "verified.json": "78dc9bb3b2bf4da9755607c3d6444a85367aa85b760efc713a8f32de21f56221"
+      },
+      "elapsed_pytest_s": 12006.802563860001,
+      "environment": {
+        "architecture": "x86_64",
+        "executable": "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "head": "fafdaf5e30372dbe53cc26d85ef24c84b3c50680",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "prefix": "/home/runner/miniconda3/envs/space-nav-ci-portable",
+        "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+      },
+      "errors": 0,
+      "failures": 0,
+      "frozen_files": 4241,
+      "passed": 12100,
+      "selected": 12154,
+      "skip_groups": [
+        {
+          "count": 52,
+          "nodeids": [
+            "tests/test_bezier_local_targeting.py::test_retained_pinned_binding_selects_accepted_158_without_native_work",
+            "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[endpoint]",
+            "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[residual]",
+            "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[mass]",
+            "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[seed]",
+            "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[accepted]",
+            "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[command]",
+            "tests/test_corrected_inputs.py::test_metadata_loader_matches_frozen_contract",
+            "tests/test_corrected_inputs.py::test_clean_process_imports_no_scientific_package",
+            "tests/test_corrected_integrator.py::test_pinned_controller_and_coefficients_without_native_setup[exact-runtime]",
+            "tests/test_earth_coast_study.py::test_saved_a_baselines_validate_without_physics",
+            "tests/test_fixed_gravity_inputs.py::test_current_pinned_interpreter_identity",
+            "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E37]",
+            "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E38]",
+            "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E39]",
+            "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E40]",
+            "tests/test_moving_inputs.py::test_hash_bound_input_loader_exposes_saved_zero_reference",
+            "tests/test_moving_inputs.py::test_real_metadata_preflight_stays_stdlib_only",
+            "tests/test_native_epoch_workflow.py::test_strict_historical_saved_epoch_positive",
+            "tests/test_native_epoch_workflow.py::test_strict_historical_manufactured_native_epoch_positive",
+            "tests/test_native_terminal_workflow.py::test_strict_historical_terminal_saved_positive",
+            "tests/test_native_terminal_workflow.py::test_strict_historical_checkpoint_saved_positive",
+            "tests/test_research_checkpoint_contract.py::test_strict_historical_checkpoint_static_admission_positive",
+            "tests/test_research_checkpoint_native.py::test_strict_historical_checkpoint_native_fixture_positive",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[0]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[1]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[2]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[3]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[4]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[5]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[6]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[7]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[8]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[9]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[10]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[11]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[12]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[13]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[14]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[15]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[16]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[17]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[18]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[19]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[20]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[21]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[22]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[23]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[24]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[25]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[26]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[27]"
+          ],
+          "reason": "exact historical-environment check; enable with --run-archive"
+        },
+        {
+          "count": 1,
+          "nodeids": [
+            "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_clock_and_actual_controller_qualification"
+          ],
+          "reason": "pinned native Time ABI"
+        },
+        {
+          "count": 1,
+          "nodeids": [
+            "tests/test_trajectory_spk.py::test_spk_record_selector_matches_inspected_binary"
+          ],
+          "reason": "No static SPK reader observation for this platform"
+        }
+      ],
+      "skipped": 54
+    }
+  },
+  "limitations": [
+    "Ubuntu runtime is distinct from the qualified Darwin arm64 runtime.",
+    "CI platform skips are explicit and do not count as executed qualification.",
+    "This review does not grant E45.3 execution authority or claim physical validation/target closure.",
+    "Raw native archives and original full qualification are not replayed or rescanned."
+  ],
+  "prior_unused_verifier_sha256": "a070e00884f24f09413624ec290c6c9cc2367ed7743e060137ece7abca3381c2",
+  "qualified_Darwin_runtime_record": {
+    "id": "CPython 3.12.14 (darwin; arm64)",
+    "packages": {
+      "numpy": {
+        "build": "numpy-1.26.4-py312h8442bc7_0",
+        "sha256": "6d744345532cde670532e62b9bb7764cb4523d4e13553fac0c856ae5d6229642"
+      },
+      "python": {
+        "build": "python-3.12.14-hd05a0c4_3_cpython",
+        "sha256": "1ac066bc02e3b470f5e7fa74b0f91f9cfe21a8c87d76417f2a8c7531f38e5201"
+      },
+      "scipy": {
+        "build": "scipy-1.17.1-py312h4519d97_1",
+        "sha256": "dfa871d30291cb51ada809623a668e1dfee292fd10057016924f1a4200fdbd23"
+      },
+      "spiceypy": {
+        "build": "spiceypy-8.2.0-py312hf57c059_0",
+        "sha256": "c5f76727768f4e5aa937585f394426c02c3d6163394960a363e75d61e2fd0ea8"
+      },
+      "tudat-resources": {
+        "build": "tudat-resources-2.4-h947b425_5",
+        "sha256": "e4f61d504a68b7e47cc211d59124e8e35adfb73b3c4506dae7a175f29605e14d"
+      },
+      "tudatpy": {
+        "build": "tudatpy-1.0.0-py312h2196d89_3",
+        "sha256": "26b84d68ee96cc430a708bd90d42d574954abfa79145c6fe12aed517a4390cc9"
+      }
+    },
+    "python_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+  },
+  "qualified_head": "fafdaf5e30372dbe53cc26d85ef24c84b3c50680",
+  "recovery_binding": {
+    "changed_non_documentation_sha256": {
+      ".github/workflows/ci.yml": "23556a32d778fb27506b6e994eb00c6f046697034c3db646ab423327aa5bbb1b",
+      "tests/test_ci_observability.py": "71ec32412287b5e06eb2c05ee35d7f573eff47a21bc481d9f880facf43f9539a",
+      "tests/test_research_ignition_contract.py": "53783b54d62682e98df7feb675184f618cc50927cd74a01f55b3491ff7d557ea"
+    },
+    "first_failed_run_conclusion": "failure",
+    "first_failed_run_id": 51697084219,
+    "history_merge_parents": [
+      "dff8d3d5e5ce3d30b54fb3cf3a27b97cbdc87ab8",
+      "0e860d850690db991dd342afef86ff899a315836"
+    ],
+    "old_evidence_paths_protected": 2967,
+    "review_sha256": "dd5b10744c435b1075ab949bb244f16286d2faa8f21829ca8ce75aaafc377268"
+  },
+  "remote_evidence": {
+    "lines": [
+      [
+        "ded19ba6460419d8530656d7b075140afefc4d75",
+        "refs/heads/dev"
+      ]
+    ],
+    "path": "/private/tmp/e45-ci-recovery-remote-final.txt",
+    "sha256": "b6750034defa1692f7d8f57daa61cf3a7fc18318b18829930723b3d4455987bf"
+  },
+  "reviewed_at_utc": "2026-12-25T07:10:44.219494+00:00",
+  "schema": "ariadna-e45-independent-recovery-ci-publication-review-v2",
+  "scope": "Saved artifacts and read-only Git blobs only; no tests, native calls, receipt replay or retained work.",
+  "source_binding": {
+    "collector_source_sha256": {
+      "tests/test_research_checkpoint_native.py": "aca7312d37d513a9757a2798753d016082955468c6a5e1edd9ee93c617eec71c",
+      "tests/test_research_ignition_native.py": "188737546baffc7ec2876f2703cffe8899d317a5acddb2121eb4d43289030f68"
+    },
+    "production_sources": 164,
+    "qualification_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+    "source_review_sha256": "5e38cc33a9e87f702657d3cf848123623a1c9e3ee5907f8e2dc30494b4d61f43"
+  },
+  "verdict": "blocker",
+  "verifier_sha256": "70b9b10d68604e69c19d75155c387c473e441c50dcf44521442f9f0175f5a6ad",
+  "workflow": {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-25T03:40:54Z",
+    "databaseId": 51718719995,
+    "event": "push",
+    "headSha": "fafdaf5e30372dbe53cc26d85ef24c84b3c50680",
+    "jobs": [
+      {
+        "completedAt": "2026-12-25T07:07:25Z",
+        "conclusion": "success",
+        "databaseId": 159879937673,
+        "name": "portable regression",
+        "startedAt": "2026-12-25T03:40:57Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-25T03:40:59Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-25T03:40:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:40:59Z",
+            "conclusion": "success",
+            "name": "Initialize external diagnostics directory",
+            "number": 2,
+            "startedAt": "2026-12-25T03:40:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:42:19Z",
+            "conclusion": "success",
+            "name": "Check out reporting tools",
+            "number": 3,
+            "startedAt": "2026-12-25T03:40:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:43:16Z",
+            "conclusion": "success",
+            "name": "Check out measured source and full history",
+            "number": 4,
+            "startedAt": "2026-12-25T03:42:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:44:44Z",
+            "conclusion": "success",
+            "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+            "number": 5,
+            "startedAt": "2026-12-25T03:43:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:44:45Z",
+            "conclusion": "success",
+            "name": "Install isolated editable package",
+            "number": 6,
+            "startedAt": "2026-12-25T03:44:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:44:47Z",
+            "conclusion": "success",
+            "name": "Record environment, isolated import and historical Git objects",
+            "number": 7,
+            "startedAt": "2026-12-25T03:44:45Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:44:49Z",
+            "conclusion": "success",
+            "name": "Verify installed CLI and real native runtime in separate processes",
+            "number": 8,
+            "startedAt": "2026-12-25T03:44:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:44:49Z",
+            "conclusion": "skipped",
+            "name": "Preserve diagnostic-only historical baseline",
+            "number": 9,
+            "startedAt": "2026-12-25T03:44:49Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:45:21Z",
+            "conclusion": "success",
+            "name": "Collect all three test inventories",
+            "number": 10,
+            "startedAt": "2026-12-25T03:44:49Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T07:05:50Z",
+            "conclusion": "success",
+            "name": "Run complete required lane",
+            "number": 11,
+            "startedAt": "2026-12-25T03:45:21Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T07:05:50Z",
+            "conclusion": "success",
+            "name": "Verify mandatory completion and reports",
+            "number": 12,
+            "startedAt": "2026-12-25T07:05:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T07:07:18Z",
+            "conclusion": "success",
+            "name": "Sanitize all published lane evidence",
+            "number": 13,
+            "startedAt": "2026-12-25T07:05:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T07:07:20Z",
+            "conclusion": "success",
+            "name": "Upload available lane evidence",
+            "number": 14,
+            "startedAt": "2026-12-25T07:07:18Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T07:07:23Z",
+            "conclusion": "success",
+            "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+            "number": 26,
+            "startedAt": "2026-12-25T07:07:20Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T07:07:23Z",
+            "conclusion": "success",
+            "name": "Post Check out measured source and full history",
+            "number": 27,
+            "startedAt": "2026-12-25T07:07:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T07:07:23Z",
+            "conclusion": "success",
+            "name": "Post Check out reporting tools",
+            "number": 28,
+            "startedAt": "2026-12-25T07:07:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T07:07:23Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 29,
+            "startedAt": "2026-12-25T07:07:23Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995/job/159879937673"
+      },
+      {
+        "completedAt": "2026-12-25T03:59:42Z",
+        "conclusion": "success",
+        "databaseId": 159879938005,
+        "name": "live regression",
+        "startedAt": "2026-12-25T03:40:58Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-25T03:41:00Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-25T03:40:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:41:01Z",
+            "conclusion": "success",
+            "name": "Initialize external diagnostics directory",
+            "number": 2,
+            "startedAt": "2026-12-25T03:41:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:42:22Z",
+            "conclusion": "success",
+            "name": "Check out reporting tools",
+            "number": 3,
+            "startedAt": "2026-12-25T03:41:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:43:12Z",
+            "conclusion": "success",
+            "name": "Check out measured source and full history",
+            "number": 4,
+            "startedAt": "2026-12-25T03:42:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:44:48Z",
+            "conclusion": "success",
+            "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+            "number": 5,
+            "startedAt": "2026-12-25T03:43:12Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:44:49Z",
+            "conclusion": "success",
+            "name": "Install isolated editable package",
+            "number": 6,
+            "startedAt": "2026-12-25T03:44:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:44:51Z",
+            "conclusion": "success",
+            "name": "Record environment, isolated import and historical Git objects",
+            "number": 7,
+            "startedAt": "2026-12-25T03:44:49Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:44:52Z",
+            "conclusion": "success",
+            "name": "Verify installed CLI and real native runtime in separate processes",
+            "number": 8,
+            "startedAt": "2026-12-25T03:44:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:44:52Z",
+            "conclusion": "skipped",
+            "name": "Preserve diagnostic-only historical baseline",
+            "number": 9,
+            "startedAt": "2026-12-25T03:44:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:45:21Z",
+            "conclusion": "success",
+            "name": "Collect all three test inventories",
+            "number": 10,
+            "startedAt": "2026-12-25T03:44:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:59:23Z",
+            "conclusion": "success",
+            "name": "Run complete required lane",
+            "number": 11,
+            "startedAt": "2026-12-25T03:45:21Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:59:24Z",
+            "conclusion": "success",
+            "name": "Verify mandatory completion and reports",
+            "number": 12,
+            "startedAt": "2026-12-25T03:59:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:59:34Z",
+            "conclusion": "success",
+            "name": "Sanitize all published lane evidence",
+            "number": 13,
+            "startedAt": "2026-12-25T03:59:24Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:59:36Z",
+            "conclusion": "success",
+            "name": "Upload available lane evidence",
+            "number": 14,
+            "startedAt": "2026-12-25T03:59:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:59:39Z",
+            "conclusion": "success",
+            "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+            "number": 26,
+            "startedAt": "2026-12-25T03:59:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:59:39Z",
+            "conclusion": "success",
+            "name": "Post Check out measured source and full history",
+            "number": 27,
+            "startedAt": "2026-12-25T03:59:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:59:39Z",
+            "conclusion": "success",
+            "name": "Post Check out reporting tools",
+            "number": 28,
+            "startedAt": "2026-12-25T03:59:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:59:39Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 29,
+            "startedAt": "2026-12-25T03:59:39Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995/job/159879938005"
+      },
+      {
+        "completedAt": "2026-12-25T03:43:35Z",
+        "conclusion": "success",
+        "databaseId": 159879938072,
+        "name": "Python quality",
+        "startedAt": "2026-12-25T03:40:58Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-25T03:41:00Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-25T03:40:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:41:54Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 2,
+            "startedAt": "2026-12-25T03:41:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:43:29Z",
+            "conclusion": "success",
+            "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+            "number": 3,
+            "startedAt": "2026-12-25T03:41:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:43:30Z",
+            "conclusion": "success",
+            "name": "Lint",
+            "number": 4,
+            "startedAt": "2026-12-25T03:43:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:43:30Z",
+            "conclusion": "skipped",
+            "name": "Install package for requested developer acceptance",
+            "number": 5,
+            "startedAt": "2026-12-25T03:43:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:43:30Z",
+            "conclusion": "skipped",
+            "name": "Run exact developer acceptance on unchanged checkout",
+            "number": 6,
+            "startedAt": "2026-12-25T03:43:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:43:30Z",
+            "conclusion": "skipped",
+            "name": "Sanitize requested developer acceptance evidence",
+            "number": 7,
+            "startedAt": "2026-12-25T03:43:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:43:30Z",
+            "conclusion": "skipped",
+            "name": "Upload requested developer acceptance evidence",
+            "number": 8,
+            "startedAt": "2026-12-25T03:43:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:43:33Z",
+            "conclusion": "success",
+            "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+            "number": 15,
+            "startedAt": "2026-12-25T03:43:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:43:33Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 16,
+            "startedAt": "2026-12-25T03:43:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T03:43:33Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 17,
+            "startedAt": "2026-12-25T03:43:33Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995/job/159879938072"
+      },
+      {
+        "completedAt": "2026-12-25T07:07:32Z",
+        "conclusion": "success",
+        "databaseId": 159963721243,
+        "name": "Python quality and scientific tests",
+        "startedAt": "2026-12-25T07:07:28Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-25T07:07:29Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-25T07:07:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T07:07:29Z",
+            "conclusion": "success",
+            "name": "Require explicit success of every mandatory job",
+            "number": 2,
+            "startedAt": "2026-12-25T07:07:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-25T07:07:29Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 3,
+            "startedAt": "2026-12-25T07:07:29Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995/job/159963721243"
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-12-25T07:07:32Z",
+    "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995",
+    "workflowName": "CI"
+  }
+}

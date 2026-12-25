@@ -2,16 +2,16 @@
 
 Updated: 2026-12-25 (Europe/Samara). Keep under 60 lines.
 
-## Current: E45.2 merged; hosted CI recovery pending
+## Current: CI/E45.2 integration qualified and published
 
 [ADR0453](docs/adr/0453-integrate-ci-with-ignition-qualification.md) preserves both histories in published merge `380fbc5` (parents `dff8d3d` / `0e860d8`); actual origin/dev was verified.
 [Fresh Q](docs/adr/experiments/0453-integrated-ignition-qualification.json) and all original ADR0452/0453 evidence remain immutable. Its 164 production sources, two collectors, physical helpers, commands, kernels, dates, masses, target, profiles, guards and tolerances remain unchanged.
 Local complete Make passed: 12,101 portable / 53 historical skips, then 531 live / no skips, frozen 4,086 files/index/status. Manufactured native controls: 8,796 controller arcs, 17,590 primitives, nine origin controls; cold receipt/source reviews passed. This is numerical/artificial qualification, not mission validation.
 [First merged CI](docs/adr/experiments/0453-merged-ci-attempt1/result.json) failed: portable 150-minute cancellation, 7,741 passed / one failed / 25 skipped, one interrupted and 4,386 unstarted; no complete portable result. Ruff passed; Ubuntu live completed 484 passes / 47 explicit platform skips with clean snapshots.
 [ADR0454](docs/adr/0454-recover-merged-e45-ci.md) corrects the test's unconditional Darwin-prefix expectation using the actual original first-refusal guard; the pinned Mac positive remains mandatory. Only portable CI scheduling changes to 300/330 minutes; live 60/90 and all full/report/freeze/success gates remain.
-Recovery checks passed: 43 focused / no skips, 27 full CI-infrastructure tests through parent Make, Ruff/strict; 164 sources/two collectors and Q unchanged. Next: independent final review, commit/push, then both complete frozen hosted CI lanes on that exact commit. Do not repeat the successful Mac native package for a test/workflow-only correction. E45.2/integration stay open; automation remains PAUSED.
+Recovery checks passed: 43 focused / no skips, 27 full CI-infrastructure tests through parent Make, Ruff/strict; 164 sources/two collectors and Q unchanged. [Final CI](https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995) passed all four required jobs at `fafdaf5`: 12,100 portable passes / 54 explicit skips and 484 live passes / 47 explicit platform skips, both frozen at 4,241 files. [Independent verification](docs/adr/experiments/0454-merged-ci-result/independent-verification.json) confirms exact test order/completeness and source identity. E45.2/integration/recovery are complete; automation remains PAUSED.
 E45.3 is RESERVED/UNSTARTED and excluded. `physical_validation=false`, `target_closure=false`; M3/task 3.9 remains open. Last accepted case30 seam: 14,393,288.539 km / 978.865870 m/s.
-Requested main-checkout sweep: Ruff, genuine installed CLI/native smoke and strict active-change validation passed at `fafdaf5`. Strict all-item OpenSpec validation exposed a placeholder Purpose in `visual-transfer-explorer`; its description is corrected without changing requirements. Complete Make acceptance is pending; this documentation fix does not qualify the runtime or close hosted CI recovery.
+Parallel main-checkout sweep at `fafdaf5` passed Ruff, installed CLI/native smoke and active-change validation. Preserve docs-only `ded19ba`: it corrects the `visual-transfer-explorer` Purpose without changing requirements. It is an unchanged-code descendant of the measured CI head, not a new qualified runtime. The successful earlier Mac full Make/native package was not repeated for test/workflow or documentation changes.
 
 ## Prior: E40.3 independently audited and pushed
 

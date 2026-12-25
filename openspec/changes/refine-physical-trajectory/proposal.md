@@ -1,6 +1,6 @@
 ## Current integration — E45.2 and CI repairs
 
-ADR0453 local qualification passed and ordinary merge `380fbc5` is published with both histories. The first hosted CI failed; [ADR0454](../../../docs/adr/0454-recover-merged-e45-ci.md) preserves partial evidence and specifies a test/workflow-only recovery: exact foreign-prefix refusal with mandatory Mac positive, portable 300/330-minute scheduling, unchanged full completion gates. Final complete hosted portable/live qualification is pending; original source/collector/native evidence stays immutable and E45.3 is excluded.
+ADR0453 local qualification passed and ordinary merge `380fbc5` preserves both histories. [ADR0454](../../../docs/adr/0454-recover-merged-e45-ci.md) retains the first failed CI and its test/workflow-only recovery: exact foreign-prefix refusal with mandatory Mac positive, portable 300/330-minute scheduling, unchanged completion gates. Final [CI51718719995](https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995) passes at exact `fafdaf5`: 12,100 portable / 54 explicit skips and 484 live / 47 explicit platform skips, both clean/frozen at 4,241 files. [Independent verification](../../../docs/adr/experiments/0454-merged-ci-result/independent-verification.json) confirms exact order/completeness, source identity and docs-only descendant `ded19ba`. E45.2/integration/recovery are complete; original source/collector/native evidence stays immutable, E45.3 is excluded and automation is PAUSED.
 
 [ADR0453](../../../docs/adr/0453-integrate-ci-with-ignition-qualification.md)
 records the explicit user authorization to preserve both histories, bind only
@@ -44,10 +44,11 @@ path and validated slot3 reuse must be qualified without changing defaults.
 E45.1 performed only source/static design with independent source/math reviews
 and zero native/SPICE/integration/optimizer/runtime tests. E45.2 now retains
 original and integrated local qualifications in ADR0452/ADR0453; merge
-`380fbc5` is published. Final hosted recovery remains pending under ADR0454;
-the reserved scientific run is unstarted. Fresh maintained authority, cold
-entry/audit, full-volume artificial/controlled evidence, both complete frozen
-lanes, Ruff and strict OpenSpec must precede that run. No reverse/arrival branch, optimizer,
+`380fbc5` is published. Final hosted recovery passes at `fafdaf5` under ADR0454;
+the reserved scientific run is unstarted. Maintained authority, cold entry/audit,
+full-volume artificial/controlled evidence, complete frozen portable/live lanes,
+Ruff and strict OpenSpec have passed within their recorded source/runtime scopes.
+Separate execution authorization and fresh preflight still precede that run. No reverse/arrival branch, optimizer,
 resumed E41 or automatic retry is selected. M3/task 3.9 remains open.
 
 ## Prior — continue the independently verified seam correction

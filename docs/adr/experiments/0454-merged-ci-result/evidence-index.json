@@ -1,0 +1,73 @@
+{
+  "files": {
+    "actual-origin-dev.txt": {
+      "bytes": 56,
+      "sha256": "b6750034defa1692f7d8f57daa61cf3a7fc18318b18829930723b3d4455987bf"
+    },
+    "fetch-after-ci.stderr": {
+      "bytes": 139,
+      "sha256": "dbce42056876b3105dff3528afb9e2bcf349046d9071bc89fe2728e4ec6b2c23"
+    },
+    "fetch-after-ci.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "github-artifacts.json": {
+      "bytes": 1439,
+      "sha256": "7b81fd342b221273ee92ca7df009a40775bac4883495dcc0fc17cd40ec04fb13"
+    },
+    "independent-verification.json": {
+      "bytes": 42896,
+      "sha256": "c899d60085bf0dc8bebc2ff015b50837575666d059d20786ed7acc84f2f8f19e"
+    },
+    "independent-verification.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent-verification.stdout": {
+      "bytes": 151,
+      "sha256": "8f89eff19bc9b42b7f72bc2d18e8e7231e6c368ad5d2dec01b68e745c11db46e"
+    },
+    "independent-verifier.py": {
+      "bytes": 35470,
+      "sha256": "86872d154d3c8efa13478036e1535062bf4e95ae0b369d4b4715c2ae8fa003b7"
+    },
+    "live.tar.gz": {
+      "bytes": 1554239,
+      "sha256": "083df6926c86bc497e2c130112e6e3e50e6db79ad7e1bd9ff95126802f262e46"
+    },
+    "portable.tar.gz": {
+      "bytes": 3627168,
+      "sha256": "0ea2504cb812f54a8e36fce475e76153632e024226a450e049e1fa74fee88f5e"
+    },
+    "preserved-documentation-advance.diff": {
+      "bytes": 2268,
+      "sha256": "f24f4b58d620798e75d64a95d06b4c14e433d302dc49e5203310025ef3a1e6cc"
+    },
+    "prior-verification-v2.json": {
+      "bytes": 40932,
+      "sha256": "db341dda91afab2bf65672c6b8340a18f24bff968c94cecb6442cf782c8b17dc"
+    },
+    "prior-verification-v2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prior-verification-v2.stdout": {
+      "bytes": 281,
+      "sha256": "395d85bcc50337bfa7e67c368ce64daf6ea6e65776066bd45ac4c89ae9089d89"
+    },
+    "prior-verifier-v2.py": {
+      "bytes": 28873,
+      "sha256": "70b9b10d68604e69c19d75155c387c473e441c50dcf44521442f9f0175f5a6ad"
+    },
+    "result.json": {
+      "bytes": 33457,
+      "sha256": "27d47b0687033d008b2c73b81c56bc00b81933f06f6bda53c1aa75285b2bdda6"
+    },
+    "run.json": {
+      "bytes": 10446,
+      "sha256": "bc1293bac13cbb8bf9c9fce452dd778ba6e72a27d0fd6d61b9222888f3d9d222"
+    }
+  },
+  "schema": "ariadna-e45-ci-recovery-result-retention-v1"
+}

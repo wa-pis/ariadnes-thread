@@ -1,0 +1,703 @@
+{
+  "actual_origin_dev_at_review": "ded19ba6460419d8530656d7b075140afefc4d75",
+  "artifacts": {
+    "live": {
+      "archive": "live.tar.gz",
+      "bytes": 1554239,
+      "files": {
+        "archive.after": {
+          "bytes": 4395,
+          "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+        },
+        "cli.log": {
+          "bytes": 364,
+          "sha256": "e4901b9ddcd75422056ed7fb9cff4ad15aaeee2ed979ac5ef2a622a9bdb79d4a"
+        },
+        "cli.result.json": {
+          "bytes": 108,
+          "sha256": "e178f8741f52c28d4cb6753c84edada93395de6f13ce26db5e4d215e74676d61"
+        },
+        "cli.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "cli.stdout": {
+          "bytes": 364,
+          "sha256": "e4901b9ddcd75422056ed7fb9cff4ad15aaeee2ed979ac5ef2a622a9bdb79d4a"
+        },
+        "collect-archive.after.log": {
+          "bytes": 4449,
+          "sha256": "3f67b2ef31b94752e5e15c18fb24ea0050faae64d6169e24eaf2dc353752fc5c"
+        },
+        "collect-archive.after.result.json": {
+          "bytes": 270,
+          "sha256": "000d14d11820e4b9605b57d52006b56c3314a33614430107b94752bc0a2572e5"
+        },
+        "collect-archive.after.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "collect-archive.after.stdout": {
+          "bytes": 4449,
+          "sha256": "3f67b2ef31b94752e5e15c18fb24ea0050faae64d6169e24eaf2dc353752fc5c"
+        },
+        "collect-archive.after/events.jsonl": {
+          "bytes": 4591,
+          "sha256": "40161b967cb30cb886babaff3a401147525290601ab9d91a5d41398ccfdb56cf"
+        },
+        "collect-archive.after/nodeids.txt": {
+          "bytes": 4395,
+          "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+        },
+        "collect-archive.after/summary.json": {
+          "bytes": 9661,
+          "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf"
+        },
+        "collect-live.after.log": {
+          "bytes": 57638,
+          "sha256": "f18474df662bb75efd614ecd1904e76c769b93e22896d86ad5eae340fcac4340"
+        },
+        "collect-live.after.result.json": {
+          "bytes": 245,
+          "sha256": "8a37fd2db9a0ede14c3afa16e5abb870f4ef9e2c92da88696ce56f179b709359"
+        },
+        "collect-live.after.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "collect-live.after.stdout": {
+          "bytes": 57638,
+          "sha256": "f18474df662bb75efd614ecd1904e76c769b93e22896d86ad5eae340fcac4340"
+        },
+        "collect-live.after/events.jsonl": {
+          "bytes": 59225,
+          "sha256": "57afb7d2c6d1feec16dd6350b8463f45b75de00085e66f58328418ce4084fda5"
+        },
+        "collect-live.after/nodeids.txt": {
+          "bytes": 57583,
+          "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+        },
+        "collect-live.after/summary.json": {
+          "bytes": 122753,
+          "sha256": "685a681c502559296555c76834ebb0e1b41585ef034b30e68d45555e7f333e31"
+        },
+        "collect-portable.after.log": {
+          "bytes": 3931125,
+          "sha256": "d0c50d0dc6313a2feedbdb248bea00fe78704d7ff2edc2a31057bcfdeb7e08c7"
+        },
+        "collect-portable.after.result.json": {
+          "bytes": 241,
+          "sha256": "896de2904c6fc270a6f35ff3f42edfccf073976b8db8ce3f88e1dfce8a9a30f1"
+        },
+        "collect-portable.after.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "collect-portable.after.stdout": {
+          "bytes": 3931125,
+          "sha256": "d0c50d0dc6313a2feedbdb248bea00fe78704d7ff2edc2a31057bcfdeb7e08c7"
+        },
+        "collect-portable.after/events.jsonl": {
+          "bytes": 3967921,
+          "sha256": "d3aab3597e25fdaef8cacc6642b4df7cd504617732201f06051aba6c71e5e674"
+        },
+        "collect-portable.after/nodeids.txt": {
+          "bytes": 3931069,
+          "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+        },
+        "collect-portable.after/summary.json": {
+          "bytes": 8033129,
+          "sha256": "6c7cf29d74b406b91c56096a8f3dbf555436bb32926fb47f112a7e41a21e6886"
+        },
+        "conda-explicit.log": {
+          "bytes": 32669,
+          "sha256": "aa4926d2d5b00c0af36e5154450001016e42b5abe616964821174dbee5e2c3ed"
+        },
+        "conda-explicit.result.json": {
+          "bytes": 119,
+          "sha256": "59ad75646f0031bbf7e5bdb46816f7169eb597e2baac2e319c8cc2f2f291c838"
+        },
+        "conda-explicit.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "conda-explicit.stdout": {
+          "bytes": 32669,
+          "sha256": "aa4926d2d5b00c0af36e5154450001016e42b5abe616964821174dbee5e2c3ed"
+        },
+        "conda-explicit.txt": {
+          "bytes": 32669,
+          "sha256": "aa4926d2d5b00c0af36e5154450001016e42b5abe616964821174dbee5e2c3ed"
+        },
+        "environment.json": {
+          "bytes": 352,
+          "sha256": "e78fc7e02676c64c698f0eb6cdd0b455b25d14fc5b654ac43fdfe3e972052c49"
+        },
+        "history.json": {
+          "bytes": 1180,
+          "sha256": "552a3aadac4c4f274ee92eca3c2d3a0bce335435c317fc735afde2b6c565dacf"
+        },
+        "installed-package.log": {
+          "bytes": 83,
+          "sha256": "b2669528d2a8bfa4b3ef400f5a2b5dfa08c7ee105c4cbff6293988f5035c5445"
+        },
+        "installed-package.result.json": {
+          "bytes": 354,
+          "sha256": "22d9f8700c3a21353c0c76e2b5a3447b3559406c599fe7bb6add3189ced4b992"
+        },
+        "installed-package.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "installed-package.stdout": {
+          "bytes": 83,
+          "sha256": "b2669528d2a8bfa4b3ef400f5a2b5dfa08c7ee105c4cbff6293988f5035c5445"
+        },
+        "junit.xml": {
+          "bytes": 135803,
+          "sha256": "72fade65f8b390b8edbf0238681e4403fc051ede71dd5acd8c8ea6e297b7a2ec"
+        },
+        "live.after": {
+          "bytes": 57583,
+          "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+        },
+        "native-smoke.log": {
+          "bytes": 53,
+          "sha256": "5f73f8967d72c27f00021ddcb8d284970ad7fde28c2992286242b240a3a38077"
+        },
+        "native-smoke.result.json": {
+          "bytes": 333,
+          "sha256": "d373ace0a90a7a90ba4c9c3287eb866aa04a0ac7de4676967dd4b864335049be"
+        },
+        "native-smoke.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "native-smoke.stdout": {
+          "bytes": 53,
+          "sha256": "5f73f8967d72c27f00021ddcb8d284970ad7fde28c2992286242b240a3a38077"
+        },
+        "portable.after": {
+          "bytes": 3931069,
+          "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+        },
+        "pytest.log": {
+          "bytes": 203051,
+          "sha256": "a4f7198fafe498717de0f1f89237059d1034e1fbd3187d650503399ef5326705"
+        },
+        "pytest.result.json": {
+          "bytes": 346,
+          "sha256": "2ed4262b0c39ff1b78f78a9a86fde928de202a770c5cea3b9fda6470e9976815"
+        },
+        "pytest.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "pytest.stdout": {
+          "bytes": 203051,
+          "sha256": "a4f7198fafe498717de0f1f89237059d1034e1fbd3187d650503399ef5326705"
+        },
+        "pytest/events.jsonl": {
+          "bytes": 480857,
+          "sha256": "9dc5e939f0e541fbc65c030a8d4efb8e06d6fe2c4eb5c2d76460ba4337c17b7c"
+        },
+        "pytest/nodeids.txt": {
+          "bytes": 57583,
+          "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+        },
+        "pytest/summary.json": {
+          "bytes": 166878,
+          "sha256": "affda9bb9e65d9ebc8929edeccc92e90e23994a6195850011ff0594726c3e0be"
+        },
+        "result.json": {
+          "bytes": 391,
+          "sha256": "9b8f02b72d2e4d40b8770f6f4389e4ec811fa36d2cb26c0b77867ef9b58f740b"
+        },
+        "snapshot.after.json": {
+          "bytes": 564665,
+          "sha256": "bcf0bf19ecb5c03a82fdb1b285e69bd693104095a3436fe1cb64c44cee985e12"
+        },
+        "snapshot.before.json": {
+          "bytes": 564665,
+          "sha256": "bcf0bf19ecb5c03a82fdb1b285e69bd693104095a3436fe1cb64c44cee985e12"
+        },
+        "verified.json": {
+          "bytes": 391,
+          "sha256": "9b8f02b72d2e4d40b8770f6f4389e4ec811fa36d2cb26c0b77867ef9b58f740b"
+        }
+      },
+      "sha256": "083df6926c86bc497e2c130112e6e3e50e6db79ad7e1bd9ff95126802f262e46"
+    },
+    "portable": {
+      "archive": "portable.tar.gz",
+      "bytes": 3627168,
+      "files": {
+        "archive.after": {
+          "bytes": 4395,
+          "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+        },
+        "cli.log": {
+          "bytes": 364,
+          "sha256": "e4901b9ddcd75422056ed7fb9cff4ad15aaeee2ed979ac5ef2a622a9bdb79d4a"
+        },
+        "cli.result.json": {
+          "bytes": 108,
+          "sha256": "d6ec6fdb8b9aa4620ed93ff7809b174fc409c234216356475432a7f7bdbfb550"
+        },
+        "cli.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "cli.stdout": {
+          "bytes": 364,
+          "sha256": "e4901b9ddcd75422056ed7fb9cff4ad15aaeee2ed979ac5ef2a622a9bdb79d4a"
+        },
+        "collect-archive.after.log": {
+          "bytes": 4449,
+          "sha256": "e6d8371d2b1032b57802e9b427998abb38b604f3cbbfe5dbc86965d93f4ab61f"
+        },
+        "collect-archive.after.result.json": {
+          "bytes": 273,
+          "sha256": "a486ee9a0f3b01a41028600810b9991b6afd60d833719b0d789b70489a06abea"
+        },
+        "collect-archive.after.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "collect-archive.after.stdout": {
+          "bytes": 4449,
+          "sha256": "e6d8371d2b1032b57802e9b427998abb38b604f3cbbfe5dbc86965d93f4ab61f"
+        },
+        "collect-archive.after/events.jsonl": {
+          "bytes": 4591,
+          "sha256": "40161b967cb30cb886babaff3a401147525290601ab9d91a5d41398ccfdb56cf"
+        },
+        "collect-archive.after/nodeids.txt": {
+          "bytes": 4395,
+          "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+        },
+        "collect-archive.after/summary.json": {
+          "bytes": 9661,
+          "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf"
+        },
+        "collect-live.after.log": {
+          "bytes": 57638,
+          "sha256": "503f74d730d893a6e884ab7b83092123b5b5beb93bc61874cbcc51e0e4f230ec"
+        },
+        "collect-live.after.result.json": {
+          "bytes": 249,
+          "sha256": "6ad6f75f40c874c2a524e65499195c4408a085195ceeca64e6c9a671285cae34"
+        },
+        "collect-live.after.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "collect-live.after.stdout": {
+          "bytes": 57638,
+          "sha256": "503f74d730d893a6e884ab7b83092123b5b5beb93bc61874cbcc51e0e4f230ec"
+        },
+        "collect-live.after/events.jsonl": {
+          "bytes": 59225,
+          "sha256": "57afb7d2c6d1feec16dd6350b8463f45b75de00085e66f58328418ce4084fda5"
+        },
+        "collect-live.after/nodeids.txt": {
+          "bytes": 57583,
+          "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+        },
+        "collect-live.after/summary.json": {
+          "bytes": 122753,
+          "sha256": "685a681c502559296555c76834ebb0e1b41585ef034b30e68d45555e7f333e31"
+        },
+        "collect-portable.after.log": {
+          "bytes": 3931125,
+          "sha256": "004877e566027374ef38cbcc70ea858a8e616dd51e72bf9c308604a88fceed95"
+        },
+        "collect-portable.after.result.json": {
+          "bytes": 244,
+          "sha256": "51a9ccdcd83c8ec6f76e6388a450eb75db5fc4e911bf03e3b791a405688c60ea"
+        },
+        "collect-portable.after.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "collect-portable.after.stdout": {
+          "bytes": 3931125,
+          "sha256": "004877e566027374ef38cbcc70ea858a8e616dd51e72bf9c308604a88fceed95"
+        },
+        "collect-portable.after/events.jsonl": {
+          "bytes": 3967921,
+          "sha256": "d3aab3597e25fdaef8cacc6642b4df7cd504617732201f06051aba6c71e5e674"
+        },
+        "collect-portable.after/nodeids.txt": {
+          "bytes": 3931069,
+          "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+        },
+        "collect-portable.after/summary.json": {
+          "bytes": 8033129,
+          "sha256": "6c7cf29d74b406b91c56096a8f3dbf555436bb32926fb47f112a7e41a21e6886"
+        },
+        "conda-explicit.log": {
+          "bytes": 32669,
+          "sha256": "aa4926d2d5b00c0af36e5154450001016e42b5abe616964821174dbee5e2c3ed"
+        },
+        "conda-explicit.result.json": {
+          "bytes": 119,
+          "sha256": "376a91ce4761daf9af0a5fb365c9909932126c9430df75c81347bb4778b18aee"
+        },
+        "conda-explicit.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "conda-explicit.stdout": {
+          "bytes": 32669,
+          "sha256": "aa4926d2d5b00c0af36e5154450001016e42b5abe616964821174dbee5e2c3ed"
+        },
+        "conda-explicit.txt": {
+          "bytes": 32669,
+          "sha256": "aa4926d2d5b00c0af36e5154450001016e42b5abe616964821174dbee5e2c3ed"
+        },
+        "environment.json": {
+          "bytes": 360,
+          "sha256": "cb23134233e6fbc9118683704fc25e9e2a0f1deef6d96cad59ff59d811cf4550"
+        },
+        "history.json": {
+          "bytes": 1180,
+          "sha256": "552a3aadac4c4f274ee92eca3c2d3a0bce335435c317fc735afde2b6c565dacf"
+        },
+        "installed-package.log": {
+          "bytes": 83,
+          "sha256": "b2669528d2a8bfa4b3ef400f5a2b5dfa08c7ee105c4cbff6293988f5035c5445"
+        },
+        "installed-package.result.json": {
+          "bytes": 358,
+          "sha256": "f67b45d8322b56398f92e9068ff83b6dc5fbfc24221163d2a631ab8fbb64cc8c"
+        },
+        "installed-package.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "installed-package.stdout": {
+          "bytes": 83,
+          "sha256": "b2669528d2a8bfa4b3ef400f5a2b5dfa08c7ee105c4cbff6293988f5035c5445"
+        },
+        "junit.xml": {
+          "bytes": 4443816,
+          "sha256": "d49a73c8ebcc82f7b33fb7225e3b3c03b794d0c0db2f011590b7670657549d91"
+        },
+        "live.after": {
+          "bytes": 57583,
+          "sha256": "2ba1bc7c4a91b5b9386dd7b8ade4b40352f7a34d8c20417e6a7d1313cd55602b"
+        },
+        "native-smoke.log": {
+          "bytes": 53,
+          "sha256": "5f73f8967d72c27f00021ddcb8d284970ad7fde28c2992286242b240a3a38077"
+        },
+        "native-smoke.result.json": {
+          "bytes": 337,
+          "sha256": "db8d9f4edbdaab33030080824d401a1754594bab7e24f612afaf43958d568379"
+        },
+        "native-smoke.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "native-smoke.stdout": {
+          "bytes": 53,
+          "sha256": "5f73f8967d72c27f00021ddcb8d284970ad7fde28c2992286242b240a3a38077"
+        },
+        "portable.after": {
+          "bytes": 3931069,
+          "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+        },
+        "pytest.log": {
+          "bytes": 12187459,
+          "sha256": "f86d62ee796029dbe73c26efc848aed3b13c4210f8a49baaeeb717129bdb14f5"
+        },
+        "pytest.result.json": {
+          "bytes": 350,
+          "sha256": "f201b4510a9dc06c956756c4c3bae23570dee7446c26768a858e124478411f1e"
+        },
+        "pytest.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "pytest.stdout": {
+          "bytes": 12187459,
+          "sha256": "f86d62ee796029dbe73c26efc848aed3b13c4210f8a49baaeeb717129bdb14f5"
+        },
+        "pytest/events.jsonl": {
+          "bytes": 24082353,
+          "sha256": "cc69486113733efc942e13c66810f663841a51608f34a96d47363ebbe8528d6a"
+        },
+        "pytest/nodeids.txt": {
+          "bytes": 3931069,
+          "sha256": "3fcf186731ad157d84a4f6adda8e8e0ef3cd328cc1dff1241f65e46606c2a518"
+        },
+        "pytest/summary.json": {
+          "bytes": 9065000,
+          "sha256": "57868e936263784d0f1289c84df43e01dc24a85278858a8513b21e700801f041"
+        },
+        "result.json": {
+          "bytes": 398,
+          "sha256": "78dc9bb3b2bf4da9755607c3d6444a85367aa85b760efc713a8f32de21f56221"
+        },
+        "snapshot.after.json": {
+          "bytes": 564665,
+          "sha256": "bcf0bf19ecb5c03a82fdb1b285e69bd693104095a3436fe1cb64c44cee985e12"
+        },
+        "snapshot.before.json": {
+          "bytes": 564665,
+          "sha256": "bcf0bf19ecb5c03a82fdb1b285e69bd693104095a3436fe1cb64c44cee985e12"
+        },
+        "verified.json": {
+          "bytes": 398,
+          "sha256": "78dc9bb3b2bf4da9755607c3d6444a85367aa85b760efc713a8f32de21f56221"
+        }
+      },
+      "sha256": "0ea2504cb812f54a8e36fce475e76153632e024226a450e049e1fa74fee88f5e"
+    }
+  },
+  "automation_status": "PAUSED",
+  "ci_conclusion": "success",
+  "collectors": 2,
+  "history_merge_parents": [
+    "dff8d3d5e5ce3d30b54fb3cf3a27b97cbdc87ab8",
+    "0e860d850690db991dd342afef86ff899a315836"
+  ],
+  "history_merge_sha": "380fbc5cbfe4c855c91471f5c5b50995cd1336b4",
+  "independent_verification": {
+    "checks": 83,
+    "path": "independent-verification.json",
+    "sha256": "c899d60085bf0dc8bebc2ff015b50837575666d059d20786ed7acc84f2f8f19e",
+    "verdict": "pass",
+    "verifier_sha256": "86872d154d3c8efa13478036e1535062bf4e95ae0b369d4b4715c2ae8fa003b7"
+  },
+  "lanes": {
+    "live": {
+      "complete": true,
+      "elapsed_pytest_s": 832.3037484759999,
+      "errors": 0,
+      "failures": 0,
+      "frozen_files": 4241,
+      "passed": 484,
+      "selected": 531,
+      "skip_groups": [
+        {
+          "count": 4,
+          "nodeids": [
+            "tests/test_native_terminal_live.py::test_frozen_time_and_known_rollback_controls_qualify_bridge",
+            "tests/test_research_ignition_native.py::test_frozen_ignition_clock_origin_and_actual_controller_qualification",
+            "tests/test_research_native_epoch_capture.py::test_constructed_pinned_native_time_exact_alias_rollover_and_zero",
+            "tests/test_research_native_epoch_capture.py::test_constructed_native_normalization_subtraction_and_projection_match_independent_oracle"
+          ],
+          "reason": "pinned native Time ABI"
+        },
+        {
+          "count": 7,
+          "nodeids": [
+            "tests/test_research_departure_grid_time.py::test_pinned_clock_abi_and_source_build_without_loading_trajectory",
+            "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[same-hour]",
+            "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[rollover]",
+            "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[0.01-1.99]",
+            "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[1e-18-1.000000000000001]",
+            "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[3598.75-3599.875]",
+            "tests/test_research_departure_grid_time.py::test_native_rollover_error_can_exceed_rounding_of_the_short_word"
+          ],
+          "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+        },
+        {
+          "count": 1,
+          "nodeids": [
+            "tests/test_trajectory_ephemeris.py::test_native_queries_preserve_sampled_fpcr"
+          ],
+          "reason": "Only the Darwin/arm64 fenv ABI has been inspected"
+        },
+        {
+          "count": 1,
+          "nodeids": [
+            "tests/test_trajectory_ephemeris.py::test_native_arithmetic_binary_matches_static_observation"
+          ],
+          "reason": "No static native arithmetic observation for this platform"
+        },
+        {
+          "count": 34,
+          "nodeids": [
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-0]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-1]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-2]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-19]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-0]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-1]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-2]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-19]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-0]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-1]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-2]",
+            "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-19]",
+            "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-1.0]",
+            "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-32.0]",
+            "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-1.0]",
+            "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-32.0]",
+            "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-1.0]",
+            "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-32.0]",
+            "tests/test_trajectory_spk.py::test_spk_position_replay_distinguishes_fused_rounding",
+            "tests/test_trajectory_spk.py::test_loaded_spk_chain_coverage_contains_candidate_interval[native-readback]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Sun-10-expected_chain0]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mercury-1-expected_chain1]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Venus-2-expected_chain2]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Earth-399-expected_chain3]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Moon-301-expected_chain4]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mars-499-expected_chain5]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Jupiter-599-expected_chain6]",
+            "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Saturn-699-expected_chain7]",
+            "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[300.0]",
+            "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[150.0]",
+            "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[75.0]",
+            "tests/test_trajectory_spk.py::test_saturn_junction_query_order_is_repeatable",
+            "tests/test_trajectory_spk.py::test_saturn_source_file_segment_inventory",
+            "tests/test_trajectory_spk.py::test_unknown_spk_body_has_no_descriptor"
+          ],
+          "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+        }
+      ],
+      "skipped": 47
+    },
+    "portable": {
+      "complete": true,
+      "elapsed_pytest_s": 12006.802563860001,
+      "errors": 0,
+      "failures": 0,
+      "frozen_files": 4241,
+      "passed": 12100,
+      "selected": 12154,
+      "skip_groups": [
+        {
+          "count": 52,
+          "nodeids": [
+            "tests/test_bezier_local_targeting.py::test_retained_pinned_binding_selects_accepted_158_without_native_work",
+            "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[endpoint]",
+            "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[residual]",
+            "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[mass]",
+            "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[seed]",
+            "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[accepted]",
+            "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[command]",
+            "tests/test_corrected_inputs.py::test_metadata_loader_matches_frozen_contract",
+            "tests/test_corrected_inputs.py::test_clean_process_imports_no_scientific_package",
+            "tests/test_corrected_integrator.py::test_pinned_controller_and_coefficients_without_native_setup[exact-runtime]",
+            "tests/test_earth_coast_study.py::test_saved_a_baselines_validate_without_physics",
+            "tests/test_fixed_gravity_inputs.py::test_current_pinned_interpreter_identity",
+            "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E37]",
+            "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E38]",
+            "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E39]",
+            "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E40]",
+            "tests/test_moving_inputs.py::test_hash_bound_input_loader_exposes_saved_zero_reference",
+            "tests/test_moving_inputs.py::test_real_metadata_preflight_stays_stdlib_only",
+            "tests/test_native_epoch_workflow.py::test_strict_historical_saved_epoch_positive",
+            "tests/test_native_epoch_workflow.py::test_strict_historical_manufactured_native_epoch_positive",
+            "tests/test_native_terminal_workflow.py::test_strict_historical_terminal_saved_positive",
+            "tests/test_native_terminal_workflow.py::test_strict_historical_checkpoint_saved_positive",
+            "tests/test_research_checkpoint_contract.py::test_strict_historical_checkpoint_static_admission_positive",
+            "tests/test_research_checkpoint_native.py::test_strict_historical_checkpoint_native_fixture_positive",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[0]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[1]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[2]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[3]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[4]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[5]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[6]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[7]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[8]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[9]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[10]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[11]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[12]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[13]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[14]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[15]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[16]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[17]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[18]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[19]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[20]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[21]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[22]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[23]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[24]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[25]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[26]",
+            "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[27]"
+          ],
+          "reason": "exact historical-environment check; enable with --run-archive"
+        },
+        {
+          "count": 1,
+          "nodeids": [
+            "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_clock_and_actual_controller_qualification"
+          ],
+          "reason": "pinned native Time ABI"
+        },
+        {
+          "count": 1,
+          "nodeids": [
+            "tests/test_trajectory_spk.py::test_spk_record_selector_matches_inspected_binary"
+          ],
+          "reason": "No static SPK reader observation for this platform"
+        }
+      ],
+      "skipped": 54
+    }
+  },
+  "limitations": [
+    "Ubuntu live has 47 explicit platform skips; they do not count as executed qualification.",
+    "The earlier failed hosted attempt and V2 verifier refusal are immutable.",
+    "No optimizer, new SPICE/trajectory study or retained E45.3 was launched.",
+    "This documentation publication does not rerun or relabel the successful Mac full Make/native package."
+  ],
+  "physical_validation": false,
+  "preserved_documentation_descendant": "ded19ba6460419d8530656d7b075140afefc4d75",
+  "prior_verifier_refusal": {
+    "cause": "Four class-method nodeids were incorrectly converted from JUnit classname into directory components; separately, origin/dev advanced by two documentation-only files while exact-faf CI ran. V3 retains exact test order and qualifies only faf, verifies descendant ancestry and unchanged non-documentation bytes.",
+    "failed_checks": [
+      "portable:exact_JUnit_nodeids_and_order_without_failure_error",
+      "saved_actual_origin_dev_equals_qualified_recovery"
+    ],
+    "path": "prior-verification-v2.json",
+    "sha256": "db341dda91afab2bf65672c6b8340a18f24bff968c94cecb6442cf782c8b17dc"
+  },
+  "production_sources": 164,
+  "qualification_complete": true,
+  "qualification_scope": "Original Mac full Make/native evidence stays bound to its unchanged 164 production sources, two collectors, checkout and runtime. Exact recovery test/workflow bytes are qualified by both complete frozen Ubuntu lanes at fafdaf5. Documentation descendants are not reported as measured CI heads.",
+  "qualified_recovery_sha": "fafdaf5e30372dbe53cc26d85ef24c84b3c50680",
+  "recovery_profile": "ariadna-e45-ci-integration-0e860d8-v1",
+  "required_jobs": [
+    {
+      "conclusion": "success",
+      "name": "portable regression",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "name": "live regression",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "name": "Python quality",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "name": "Python quality and scientific tests",
+      "status": "completed"
+    }
+  ],
+  "retained_E45_3_executed": false,
+  "retained_at_utc": "2026-12-25T07:18:23.138599+00:00",
+  "run_id": 51718719995,
+  "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995",
+  "schema": "ariadna-e45-merged-ci-recovery-result-v1",
+  "target_closure": false,
+  "unchanged_qualification": {
+    "path": "docs/adr/experiments/0453-integrated-ignition-qualification.json",
+    "sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c"
+  }
+}

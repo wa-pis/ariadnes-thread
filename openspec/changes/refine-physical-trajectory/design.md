@@ -1,6 +1,6 @@
 ## Current integration — E45.2 and CI repairs
 
-ADR0453 local qualification passed and ordinary merge `380fbc5` is published with both histories. The first hosted CI failed; [ADR0454](../../../docs/adr/0454-recover-merged-e45-ci.md) preserves partial evidence and specifies a test/workflow-only recovery: exact foreign-prefix refusal with mandatory Mac positive, portable 300/330-minute scheduling, unchanged full completion gates. Final complete hosted portable/live qualification is pending; original source/collector/native evidence stays immutable and E45.3 is excluded.
+ADR0453 local qualification passed and ordinary merge `380fbc5` preserves both histories. [ADR0454](../../../docs/adr/0454-recover-merged-e45-ci.md) retains the first failed CI and its test/workflow-only recovery: exact foreign-prefix refusal with mandatory Mac positive, portable 300/330-minute scheduling, unchanged completion gates. Final [CI51718719995](https://github.com/wa-pis/ariadnes-thread/actions/runs/51718719995) passes at exact `fafdaf5`: 12,100 portable / 54 explicit skips and 484 live / 47 explicit platform skips, both clean/frozen at 4,241 files. [Independent verification](../../../docs/adr/experiments/0454-merged-ci-result/independent-verification.json) confirms exact order/completeness, source identity and docs-only descendant `ded19ba`. E45.2/integration/recovery are complete; original source/collector/native evidence stays immutable, E45.3 is excluded and automation is PAUSED.
 
 [ADR0453](../../../docs/adr/0453-integrate-ci-with-ignition-qualification.md)
 records the explicit user authorization to preserve both histories, bind only
@@ -85,14 +85,14 @@ arithmetic and constructor serialization: zero native imports/calls, SPICE,
 integration, optimizer or runtime tests. Source/API and arithmetic reviews
 passed. E45.2 now retains original and integrated local qualifications under
 ADR0452/ADR0453; ordinary merge `380fbc5` is published. Final hosted recovery
-is pending under ADR0454; the reserved scientific run is unstarted.
-Before retained dispatch, qualify exact static retained-domain admission,
-full-volume artificial error/
-custody/cancellation cases, controlled actual endpoint/origin/accounting
-paths and independent saved arithmetic through the real cold entry/auditor.
-Then freeze the full checkout/status/HEAD through complete portable/live
-lanes, Ruff, strict OpenSpec and independent reviews; commit/push and verify
-actual remote authority. Preserve all old failures and distinct source
+passes at `fafdaf5` under ADR0454; the reserved scientific run is unstarted.
+Static retained-domain admission, full-volume artificial error/custody/cancellation
+cases, controlled actual endpoint/origin/accounting paths and independent saved
+arithmetic through the real cold entry/auditor have passed. Full frozen
+portable/live, Ruff, strict OpenSpec, independent review and normal publication
+with actual remote verification satisfy implementation qualification, with
+separate Mac and Ubuntu evidence scopes. Retained dispatch still requires its
+separate execution authorization and fresh exact input/runtime preflight. Preserve all old failures and distinct source
 identities. No resumed E41, automatic retry or changed model/tolerance.
 Physical validation, target closure and M3/task 3.9 remain open.
 
