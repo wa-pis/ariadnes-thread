@@ -18,6 +18,7 @@ import pytest
 
 from test_earth_coast_native import Array
 from test_split_coast_study import artificial_bundle, artificial_state
+from test_post_cutoff_inputs import HISTORICAL_TEST, pinned_archive_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "docs/adr/experiments"
@@ -229,6 +230,10 @@ def test_parent_watchdog_and_receipts_without_launching_a_child(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, exit_mode: str,
 ) -> None:
     launch = load("launch")
+    artificial_python = tmp_path / "artificial-python-boundary/space-nav/bin/python"
+    artificial_python.parent.mkdir(parents=True)
+    artificial_python.write_bytes(b"not executable; the child dispatch is mocked\n")
+    monkeypatch.setattr(launch, "sys", SimpleNamespace(executable=str(artificial_python)))
     checkout = tmp_path/"checkout"
     helpers = checkout/"docs/adr/experiments"
     helpers.mkdir(parents=True)
@@ -252,6 +257,7 @@ def test_parent_watchdog_and_receipts_without_launching_a_child(
     monkeypatch.setattr(launch,"monotonic",lambda:next(ticks))
     commands = []
     def mocked_run(command: list[str], watchdog_s: float) -> Row:
+        assert command[0] == str(artificial_python)
         assert 0 < watchdog_s < 60. and float(command[-5]) == 5.
         commands.append(command)
         if exit_mode == "watchdog":
@@ -277,6 +283,30 @@ def test_parent_watchdog_and_receipts_without_launching_a_child(
     with pytest.raises(ValueError,match="once-only"):
         launch.launch("study",directory,pin)
     assert len(commands) == 1
+
+
+def test_parent_rejects_an_actual_wrong_environment_name_before_dispatch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    launch = load("launch")
+    original_python = sys.executable
+    artificial_python = tmp_path / "artificial-python-boundary/wrong-environment/bin/python"
+    artificial_python.parent.mkdir(parents=True)
+    artificial_python.write_bytes(b"never executed\n")
+    monkeypatch.setattr(launch, "sys", SimpleNamespace(executable=str(artificial_python)))
+    calls = []
+
+    def forbidden(*args: Any) -> Row:
+        calls.append(args)
+        raise AssertionError("wrong interpreter dispatched a child")
+
+    monkeypatch.setattr(launch, "run_child", forbidden)
+    output = tmp_path / "evidence"
+    output.mkdir()
+    with pytest.raises(ValueError, match="^pinned space-nav Python required$"):
+        launch.launch("study", output, "a" * 64)
+    assert not calls and not list(output.iterdir())
+    assert sys.executable == original_python
 
 
 def test_native_telemetry_failure_is_independently_audited_without_later_work(tmp_path: Path) -> None:
@@ -314,6 +344,13 @@ def test_preparation_requires_all_sources_and_actual_frozen_bytes(tmp_path: Path
         manifest.write_bytes(raw)
         return sha256(raw).hexdigest()
 
+    historical_test = tmp_path / HISTORICAL_TEST
+    expected_test = tested[HISTORICAL_TEST]
+    if sha256(historical_test.read_bytes()).hexdigest() != expected_test:
+        with pytest.raises(ValueError, match=r"^preparation file digest: tests/test_long_b_study\.py$"):
+            prepare.verify(tmp_path, store(), lambda:None)
+        historical_test.unlink()
+        historical_test.write_bytes(pinned_archive_bytes(ROOT, HISTORICAL_TEST, expected_test))
     assert prepare.verify(tmp_path, store(), lambda:None) == tested
     tested.pop(str(prepare.SCRIPTS[-1]))
     with pytest.raises(ValueError, match="incomplete preparation"):

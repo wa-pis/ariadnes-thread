@@ -1,0 +1,40 @@
+{
+  "allowed_post_full_edits": [
+    "CURRENT_STATE.md",
+    "docs/adr/0453-integrate-ci-with-ignition-qualification.md",
+    "openspec/ROADMAP.md",
+    "openspec/changes/refine-physical-trajectory/design.md",
+    "openspec/changes/refine-physical-trajectory/proposal.md",
+    "openspec/changes/refine-physical-trajectory/tasks.md"
+  ],
+  "anchors": 531,
+  "evidence_files": 98,
+  "finite_json_files": 38,
+  "frozen_file_count": 4086,
+  "full_suites_rerun_after_documentation": false,
+  "local_links": 766,
+  "local_parent": "dff8d3d5e5ce3d30b54fb3cf3a27b97cbdc87ab8",
+  "make_exit_code": 0,
+  "passive_observer_exit_code": 1,
+  "physical_validation": false,
+  "post_full_documents_sha256": {
+    "CURRENT_STATE.md": "30adc5e300f7e36aa542d5f931c14f6a963ae157002e2ada7831ada1130dae9b",
+    "docs/adr/0453-integrate-ci-with-ignition-qualification.md": "a153819674f222f9be0d710edacff4f362b7d3e5f282ef04a51bbbd96d82f44f",
+    "openspec/ROADMAP.md": "3ed60dfe7bdd40ab846e599ae509bef7ae872224930d9e2ee89ff2c54617e95c",
+    "openspec/changes/refine-physical-trajectory/design.md": "212b0d3ff2219b17ae1f20e7d641be21f59d1cf8f44fcf5800c8053fc5ff5f10",
+    "openspec/changes/refine-physical-trajectory/proposal.md": "03efc7a19a86e814c5f13e34689b3f942776675fc9ce7819fe874e58e706aaf1",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "7873e16237223e27dcaad9ffd5e7123be83dcbdd739baaa47d676145457b6cdb"
+  },
+  "publication_and_merged_ci_pending": true,
+  "qualification_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+  "qualified_sources": 164,
+  "remote_parent": "0e860d850690db991dd342afef86ff899a315836",
+  "retained_archive_bytes": 863601262,
+  "retained_archive_sha256": "44c695f1b7069abae3c2c8441b2d90c13d41d3faf90111d9bf69878369ee8a18",
+  "retained_mission_dispatch": false,
+  "schema": "ariadna-e45-integrated-local-verification-v1",
+  "separate_alias_resolution_verified": true,
+  "source_test_and_prior_evidence_unchanged": true,
+  "target_closure": false,
+  "verifier_sha256": "017d43aec068a1705d905d358513920e7ccab899abc0f6061cc3aa2dcac69507"
+}

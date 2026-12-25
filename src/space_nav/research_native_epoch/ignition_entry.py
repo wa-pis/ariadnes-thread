@@ -30,6 +30,21 @@ _ALLOWED = frozenset({"src/space_nav/research_propagation.py",
                       "src/space_nav/research_native_epoch/capture.py",
                       "src/space_nav/research_native_epoch/terminal.py",
                       "src/space_nav/research_native_epoch/__main__.py"})
+_CI_PROFILE = "ariadna-e45-ci-integration-0e860d8-v1"
+_CI_REPLACEMENTS: dict[str, tuple[str, str]] = {
+    "src/space_nav/research_central_response_cli.py": (
+        "54ea0035e89db478278df5213caef32916cf0026328497548209871efcb57c5b",
+        "1ae06c72da727f86dc24ec68aea653901e350b24211751dd9a23d5df7d1d7e53"),
+    "src/space_nav/research_central_trial_cli.py": (
+        "8ad4dc99bb1bdd2caccc9421fe45add6cdf4d6c9b1a94dbdfd0d03460f12ca5e",
+        "105697d8aeba9ba969c8b97219101ef9b7379f67f0b58cfa553b2fe5f31fce3d"),
+    "src/space_nav/research_central_trial_native.py": (
+        "f5ab39fcef8ea612cb30191309469089a603c133b70cebb22ce40ccd2dc93cb5",
+        "17040c4f31a168c8187ed3232d396c9b35cc7ce2866c46a423f682165c7d7b43"),
+    "src/space_nav/research_orbit_campaign.py": (
+        "6b2c4a7a4269d686704dfc75cd3706353125ba9267706e7c686cd1ef2fd85078",
+        "ef00be0ffff2d290d9eba9eb490cca5009d67e62f964d4b9ba6e2696b02b9dc4"),
+}
 
 
 def compatibility(current: CaseData, bundle: CaseData) -> CaseData:
@@ -39,14 +54,19 @@ def compatibility(current: CaseData, bundle: CaseData) -> CaseData:
             "E45 historical executable source removed")
     changed = {p: {"old": h, "new": current[p]} for p, h in previous.items() if current[p] != h}
     new = {p: h for p, h in current.items() if p not in previous}
-    require(set(changed) <= _ALLOWED and all(
+    extra = set(changed) - _ALLOWED
+    ci_profile = bool(extra)
+    require((not ci_profile or extra == set(_CI_REPLACEMENTS) and all(
+        changed[p] == {"old": old, "new": replacement}
+        for p, (old, replacement) in _CI_REPLACEMENTS.items())) and all(
         p.startswith("src/space_nav/research_native_epoch/ignition_") and p.endswith(".py") for p in new),
         "E45 unrelated executable source change")
     require(all(is_sha256(h) for h in current.values()), "E45 invalid current source pin")
     original = bundle["original_base"]["manifest"]["sources"]
-    return {"old_sources_sha256": digest(previous), "new_sources_sha256": digest(current),
-            "historical_case_sources_sha256": digest(original), "changed": changed,
-            "new": new, "review_required": True}
+    value = {"old_sources_sha256": digest(previous), "new_sources_sha256": digest(current),
+             "historical_case_sources_sha256": digest(original), "changed": changed,
+             "new": new, "review_required": True}
+    return value | {"ci_profile": _CI_PROFILE} if ci_profile else value
 
 
 def inventory(repo: Path, boundary: workflow.Boundary, bundle: CaseData) -> CaseData:

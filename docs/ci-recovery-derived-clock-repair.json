@@ -1,0 +1,99 @@
+{
+  "schema": "ariadna-ci-derived-manufactured-clock-repair-v1",
+  "source_sha": "e6c2aafe8d4667eb1a39d40ce294a8561303aee3",
+  "changed_file": "tests/test_research_sensitivity_derived.py",
+  "seed": 8185.385673828,
+  "seed_hex": "0x1.ff962bb851e2fp+12",
+  "before": {
+    "first_delta": 60.00000000000091,
+    "second_delta": 60.00000000000091,
+    "parent": {
+      "schema": "ariadna-e22-derived-episode-v1",
+      "status": "failed",
+      "passed": false,
+      "first_error": "ValueError: ValueError: derive child failed; see retained stderr",
+      "start_s": 671522.187535,
+      "finished_s": 671522.242012541,
+      "deadline_s": 671672.187535,
+      "scientific_acceptance": false,
+      "model_adopted": false
+    },
+    "actual_child_stderr": "E22: original failed audit evidence required\n",
+    "full_receipt": "/private/tmp/ariadna-ci-recovery-20261223/derived-clock-repair/before/result.json"
+  },
+  "after": {
+    "first_delta": 59.99999999999909,
+    "second_delta": 59.99999999999909,
+    "parent": {
+      "deadline_s": 671764.404603125,
+      "finished_s": 671614.558447958,
+      "first_error": null,
+      "model_adopted": false,
+      "passed": true,
+      "schema": "ariadna-e22-derived-episode-v1",
+      "scientific_acceptance": false,
+      "start_s": 671614.404603125,
+      "status": "passed-derived-comparison-only"
+    },
+    "actual_child_stderr": "",
+    "derive_passed": true,
+    "audit_passed": true,
+    "all_original_cold_positive_assertions_executed": true,
+    "full_receipt": "/private/tmp/ariadna-ci-recovery-20261223/derived-clock-repair/after/result.json",
+    "command_result": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+        "-B",
+        "/private/tmp/ariadna-ci-recovery-20261223/derived-clock-repair/controlled-after.py"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.5536428750492632,
+      "timeout_s": 25
+    }
+  },
+  "module_test": {
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/test_research_sensitivity_derived.py",
+      "--offline",
+      "-q",
+      "-o",
+      "cache_dir=/private/tmp/ariadna-ci-recovery-20261223/derived-clock-repair/pytest-cache"
+    ],
+    "returncode": 0,
+    "elapsed_s": 4.557046000030823,
+    "timeout_s": 25
+  },
+  "module_stdout": "/private/tmp/ariadna-ci-recovery-20261223/derived-clock-repair/module.stdout",
+  "module_stderr": "/private/tmp/ariadna-ci-recovery-20261223/derived-clock-repair/module.stderr",
+  "ruff_returncode": 0,
+  "diff_check_returncode": 0,
+  "file_sha256": {
+    "before": "9f3bbfca32fed2758f18b025d66930ed6c1d9b540aefe003a2862654ab64ba2c",
+    "after": "7b26dfa678f5cb2ae0583f51dbcfe5f1a98217a8b190b862a5a1a1082e7c2340"
+  },
+  "patch_file": "/private/tmp/ariadna-ci-recovery-20261223/derived-clock-repair/fix.patch",
+  "unchanged": [
+    "All existing test names, assertions and negative tamper bodies",
+    "All production source and caps(derive60/audit60/total150)",
+    "Real monotonic clock and actual cold subprocesses",
+    "Native/runtime identities and scientific acceptance flags"
+  ],
+  "controlled_change": "Only manufactured historical failed-audit seed was selected for the controlled proof; genuine producer/derive/audit clocks remained real. Both fixture deadlines now round inward separately from their own start words.",
+  "remote_evidence": {
+    "source_sha": "cd90abfd58f5e89260216f8a85862137cbeef195",
+    "new_derived_failed_nodeids": 19,
+    "tracebacks": "/private/tmp/ariadna-ci-recovery-20261223/full-cd90abf-quality/new-derived-failures.json",
+    "printed_first_fixture_deadline_s": 8245.385673828001,
+    "original_child_stderr_available": false
+  },
+  "limits": [
+    "The seed is a controlled value compatible with the printed remote deadline, not a claim that the original unprinted start word was recovered.",
+    "The original remote child exception is unknown because childstderr was not uploaded; this proof retains the independently reproduced genuine first refusal.",
+    "Local focused pure/cold checks do not establish full Linux portable/live/Make acceptance."
+  ],
+  "reruns_or_cancellations_performed": false
+}

@@ -28,6 +28,7 @@ _CAPS = {'construct': 60., 'proposal-audit': 60., 'native': 180., 'result-audit'
 _FILES = dict(zip(_PHASES, ('proposal.json', 'proposal-audit.json', 'result.json', 'result-audit.json')))
 _ERRORS = (ValueError, TypeError, KeyError, ArithmeticError, OSError, ImportError, RuntimeError, zipfile.BadZipFile)
 _same = response._same
+_deadline = response._deadline
 _require = response._require
 
 
@@ -225,7 +226,7 @@ def run_phase(phase: str, request_path: Path, output: Path) -> dict[str, Any]:
     _require(phase in _PHASES, 'unknown E24 phase')
     start = time.monotonic()
     request = _request(request_path)
-    deadline = min(start+_CAPS[phase], request['deadline_s'])
+    deadline = min(_deadline(start, _CAPS[phase]), request['deadline_s'])
     _same(str(output.resolve()), request['output'], 'canonical output')
     request_pin = cli._digest(request_path)
     if phase == 'construct' and output.exists():
@@ -283,7 +284,7 @@ def run_episode(request_path: Path, output: Path, *, limits: dict[str, float] | 
         value = sensitivity.number(raw, 'phase cap')
         _require(key in caps and 0 < value <= caps[key], 'only smaller phase caps permitted')
         caps[key] = value
-    state: dict[str, Any] = {'deadline_s': start+caps['total'], 'claimed': False}
+    state: dict[str, Any] = {'deadline_s': _deadline(start, caps['total']), 'claimed': False}
     try:
         with _episode_watchdog(state['deadline_s']):
             return _run_episode(request_path, output, start, caps, state)
@@ -314,7 +315,7 @@ def _run_episode(request_path: Path, output: Path, start: float,
         cli._check(deadline)
         for phase in _PHASES:
             phase_start = time.monotonic()
-            phase_deadline = min(phase_start+caps[phase], deadline)
+            phase_deadline = min(_deadline(phase_start, caps[phase]), deadline)
             observed: dict[str, Any] = {'phase': phase, 'start_s': phase_start, 'deadline_s': phase_deadline, 'process': None}
             phases.append(observed)
             signal.setitimer(signal.ITIMER_REAL, max(1e-9, phase_deadline-time.monotonic()))

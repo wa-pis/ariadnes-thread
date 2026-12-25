@@ -20,6 +20,7 @@ from space_nav.research_native_epoch.ladder_contract import (
     CheckpointContractError, DESIGN_PATH, DESIGN_SHA256, METHOD_ID, PROFILE_IDS,
     TRIAL_PATH, TRIAL_SHA256, admit_static, plan, profile_settings, validate_segment,
 )
+from checkpoint_ci_admission import exception_line, checkpoint_installed_refusal, static_checkpoint_bundle
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -141,7 +142,8 @@ def _endpoint(index: int, role: str = "T2", *, refused: bool = False) -> dict[st
                      "expected_epoch_witness": epoch, "bridge_qualification": bridge})
 
 
-def test_actual_static_admission_is_native_free_and_constructor_complete() -> None:
+def cold_static_admission() -> subprocess.CompletedProcess[bytes]:
+    """Keep the original cold native-free admission and constructor assertions."""
     code = """import sys
 from importlib.abc import MetaPathFinder
 from pathlib import Path
@@ -152,13 +154,34 @@ class Guard(MetaPathFinder):
 sys.meta_path.insert(0,Guard())
 from space_nav.research_native_epoch.ladder_contract import admit_static
 from space_nav.research_native_epoch.ladder_arithmetic import source_domain
-bundle=admit_static(Path(sys.argv[1]))
-assert len(bundle['plan']['segments'])==25
-assert not any(k.split('.')[0] in ('tudatpy','spiceypy','numpy','scipy') for k in sys.modules)
+try:
+ bundle=admit_static(Path(sys.argv[1]))
+ assert len(bundle['plan']['segments'])==25
+finally:
+ assert not any(k.split('.')[0] in ('tudatpy','spiceypy','numpy','scipy') for k in sys.modules)
+ print('static-science-imports:0',flush=True)
 """
-    result = subprocess.run([sys.executable, "-IB", "-c", code, str(REPO)],
-                            capture_output=True, check=False)
+    return subprocess.run([sys.executable, "-IB", "-c", code, str(REPO)], capture_output=True, check=False)
+
+
+def test_actual_static_admission_is_native_free_and_constructor_complete() -> None:
+    bundle = static_checkpoint_bundle(REPO)
+    assert len(bundle['plan']['segments']) == 25
+    refusal = checkpoint_installed_refusal(bundle)
+    result = cold_static_admission()
+    assert result.stdout == b'static-science-imports:0\n'
+    if refusal is None:
+        assert result.returncode == 0, result.stderr.decode()
+    else:
+        assert result.returncode != 0
+        assert result.stderr.decode().splitlines()[-1] == exception_line(refusal)
+
+
+@pytest.mark.archive
+def test_strict_historical_checkpoint_static_admission_positive() -> None:
+    result = cold_static_admission()
     assert result.returncode == 0, result.stderr.decode()
+    assert result.stdout == b'static-science-imports:0\n'
 
 
 def test_plan_binds_actual_case39_and_unchanged_profile_words() -> None:

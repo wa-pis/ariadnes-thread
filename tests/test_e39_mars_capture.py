@@ -6,9 +6,10 @@ import sys
 
 import pytest
 
+from test_historical_ci_admission import admitted_or_static, cold_saved_result
+
 from space_nav.research_e39 import screen as research_e39
 from space_nav.research_e36.trial import CaseData, decode, words
-from space_nav.research_e37.inputs import read
 from space_nav.research_e39.screen import Case, anchor, campaign, conic, context_for
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,9 +19,8 @@ def test_archive_and_cold_unqualified_entry(tmp_path: Path) -> None:
     out = tmp_path/"saved.json"
     proc = subprocess.run([sys.executable,"-IB","-m","space_nav.research_e39","saved",str(out),str(ROOT)],
                           capture_output=True, check=False)
-    assert proc.returncode == 0, proc.stderr
-    old = anchor(ROOT)
-    data = read(out)
+    data = cold_saved_result(proc, out, ROOT, "E39-output")
+    old = admitted_or_static(ROOT, "E39", anchor)
     assert len(data["cutoffs"]) == 13 and len({c["phase_rad"] for c in data["case_centers"]}) == 13
     assert data["cutoffs"][0] == old["cutoff"]
     ctx = context_for(old,Case("test",math.pi/6,160,-15))
@@ -51,7 +51,7 @@ def test_incoming_asymptote_uses_velocity_not_the_opposite_ray() -> None:
 
 @pytest.mark.parametrize("negative", ["none","all-guard","gate","T3-parity"])
 def test_bounded_order_same_cutoff_and_no_fallback(negative: str) -> None:
-    old = anchor(ROOT)
+    old = admitted_or_static(ROOT, "E39", anchor)
     trace: list[tuple[str,str,str]] = []
     left = words((10.,20.,30.,1.,2.,3.,1407.))
     coast = words((1e6,2e5,3e4,1.,2.,3.,1407.))

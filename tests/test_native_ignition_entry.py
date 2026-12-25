@@ -7,6 +7,7 @@ from hashlib import sha256
 import io
 import os
 from pathlib import Path
+import platform
 import shutil
 import subprocess
 import sys
@@ -374,17 +375,66 @@ def test_authenticated_saved_right_mismatch_cannot_be_joined_after_success(
             report_path.write_bytes(report)
 
 
-def test_current_actual_saved_entry_is_isolated_and_science_free(tmp_path: Path) -> None:
-    wrapper, output = tmp_path/"current_saved.py", tmp_path/"saved.json"
-    cold_wrapper(wrapper, fake=False)
-    process = subprocess.run([sys.executable, "-IB", str(wrapper), "saved", str(output), str(REPO),
-        "--ignition-rebaseline"], stdin=subprocess.DEVNULL, capture_output=True, check=False)
-    assert process.returncode == 0, process.stderr.decode()
-    value = read(output)
+def assert_saved_ignition_plan(value: CaseData) -> None:
+    """Keep all original positive plan assertions on saved and actual output."""
     assert value["schema"] == "ariadna-e45-ignition-rebaseline-plan-design-v1"
     assert value["segments_per_complete_profile"] == 4398 and len(value["segments"]) == 4398
     assert value["native_attempts_if_both_profiles_complete"] == 8796
     assert value["execution_authority"] is value["physical_validation"] is value["target_closure"] is False
     assert value["compatibility"]["review_required"] is True
+
+
+def test_current_actual_saved_entry_is_isolated_and_science_free(tmp_path: Path) -> None:
+    from checkpoint_ci_admission import exception_line
+    from ignition_ci_admission import installed_ignition_refusal, static_ignition_operands
+
+    wrapper, output = tmp_path/"current_saved.py", tmp_path/"saved.json"
+    cold_wrapper(wrapper, fake=False)
+    process = subprocess.run([sys.executable, "-IB", str(wrapper), "saved", str(output), str(REPO),
+        "--ignition-rebaseline"], stdin=subprocess.DEVNULL, capture_output=True, check=False)
     assert process.stdout == b"science-imports:0\n"
-    assert set(p.name for p in tmp_path.iterdir()) == {"current_saved.py", "saved.json"}
+    saved, installed = static_ignition_operands(REPO)
+    assert_saved_ignition_plan(saved)
+    refusal = installed_ignition_refusal(Path(sys.prefix), installed)
+    if sys.platform == "darwin" and platform.machine() == "arm64":
+        assert refusal is None, "the pinned current Mac must retain genuine positive saved admission"
+    if refusal is not None:
+        assert process.returncode != 0
+        assert process.stderr.decode().splitlines()[-1] == exception_line(refusal)
+        assert not output.exists()
+        assert {p.name for p in tmp_path.iterdir()} == {"current_saved.py"}
+        return
+    assert process.returncode == 0, process.stderr.decode()
+    value = read(output)
+    assert_saved_ignition_plan(value)
+    assert value == saved
+    assert {p.name for p in tmp_path.iterdir()} == {"current_saved.py", "saved.json"}
+
+
+@pytest.mark.parametrize("damage", ["matching", "changed", "missing", "linked"])
+def test_installed_ignition_refusal_predicts_exact_original_guard(tmp_path: Path, damage: str) -> None:
+    from ignition_ci_admission import installed_ignition_refusal
+    from space_nav.research_native_epoch import ignition_contract as contract
+
+    name = "artificial-header"
+    path = tmp_path/name
+    raw = b"explicit artificial installed source\n"
+    installed = {name: sha256(raw).hexdigest()}
+    if damage == "matching":
+        path.write_bytes(raw)
+    elif damage == "changed":
+        path.write_bytes(raw+b"changed")
+    elif damage == "linked":
+        target = tmp_path/"target"
+        target.write_bytes(raw)
+        path.symlink_to(target)
+    refusal = installed_ignition_refusal(tmp_path, installed)
+    if refusal is None:
+        assert damage == "matching"
+        assert contract._pin(tmp_path, name, installed[name]) == path
+    else:
+        assert damage != "matching"
+        with pytest.raises(refusal.error_type) as caught:
+            contract._pin(tmp_path, name, installed[name])
+        assert type(caught.value) is refusal.error_type
+        assert str(caught.value) == refusal.message

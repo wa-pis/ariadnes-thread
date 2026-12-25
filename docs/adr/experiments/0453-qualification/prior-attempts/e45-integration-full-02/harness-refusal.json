@@ -1,0 +1,10 @@
+{
+  "schema": "ariadna-e45-integration-harness-refusal-v1",
+  "qualification_passed": false,
+  "first_observed_failure": "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[call]",
+  "cause": "Observer v2 added -x in PYTEST_ADDOPTS. The artificial nested pytest inherited it and stopped before the later test, contradicting the streaming-diagnostics control's intended behavior.",
+  "repair": "Observer v3 removes -x and restores original full pytest behavior. No repository source or test change follows this failure.",
+  "pytest_summary": "1 failed, 651 passed, 7 skipped, 531 deselected in 28.20s",
+  "full_live_started": false,
+  "retained_mission_dispatch": false
+}

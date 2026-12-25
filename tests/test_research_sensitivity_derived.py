@@ -13,6 +13,7 @@ from typing import Any
 import zipfile
 
 import pytest
+from artificial_clock import bounded_deadline
 from space_nav import research_sensitivity_archive as archive
 from space_nav import research_sensitivity_cli as cli
 from test_research_sensitivity_archive import EPISODE, _capsule, _json_member, _pin_request
@@ -58,13 +59,14 @@ def manufactured_pair(tmp_path_factory: pytest.TempPathFactory) -> tuple[dict[st
         members["sources/space_nav/" + Path(source).name] = Path(source).read_bytes()
     members["sources/space_nav/" + evaluator.name] = evaluator.read_bytes()
     started = packet(output / "parent.json")["finished_s"]
+    first_deadline = bounded_deadline(started, 60.)
     old_failure = {"schema": "ariadna-e22-audit-completion-v1", "exit_code": 2,
-                   "start_s": started, "finished_s": started + 0.01, "deadline_s": started + 60,
+                   "start_s": started, "finished_s": started + 0.01, "deadline_s": first_deadline,
                    "first_error": "manufactured original metadata refusal", "passed": False,
                    "audit_sha256": None}
     members[EPISODE + "audit-completion.json"] = cli._bytes(old_failure)
     members[EPISODE + "audit-claim.json"] = cli._bytes(
-        {"request_sha256": "", "start_s": started, "deadline_s": started + 60})
+        {"request_sha256": "", "start_s": started, "deadline_s": first_deadline})
     members[EPISODE + "audit.stderr.log"] = b"manufactured original metadata refusal\n"
     # Archived sources are authenticated bytes and must never be imported.
     old_auditor = next(p for p in request["source_sha256"]
@@ -75,14 +77,16 @@ def manufactured_pair(tmp_path_factory: pytest.TempPathFactory) -> tuple[dict[st
     _pin_request(members, request)
     evaluator.write_text('raise AssertionError("evaluator executed again")\n')
     # The first hash is filled per test; all other historical fields are fixed.
+    second_started = started + 1
+    second_deadline = bounded_deadline(second_started, 60.)
     second_request = {"schema": "ariadna-e22-archive-audit-request-v1", "capsule": "/obsolete/first.zip",
-                      "capsule_sha256": "FIRST_PIN", "start_s": started + 1,
-                      "deadline_s": started + 61, "source_sha256": archive._sources()}
-    second_failure = {**old_failure, "start_s": started + 1, "finished_s": started + 1.01,
-                      "deadline_s": started + 61, "first_error": "manufactured contrast refusal"}
+                      "capsule_sha256": "FIRST_PIN", "start_s": second_started,
+                      "deadline_s": second_deadline, "source_sha256": archive._sources()}
+    second_failure = {**old_failure, "start_s": second_started, "finished_s": started + 1.01,
+                      "deadline_s": second_deadline, "first_error": "manufactured contrast refusal"}
     second = {"episode/audit/archive-request.json": cli._bytes(second_request),
               "episode/audit/audit-claim.json": cli._bytes(
-                  {"request_sha256": "REQUEST_PIN", "start_s": started + 1, "deadline_s": started + 61}),
+                  {"request_sha256": "REQUEST_PIN", "start_s": second_started, "deadline_s": second_deadline}),
               "episode/audit/audit-completion.json": cli._bytes(second_failure),
               "episode/audit/audit.stderr.log": b"manufactured contrast refusal\n",
               "episode/stdout.log": cli._bytes(second_failure), "episode/stderr.log": b"",
@@ -97,6 +101,33 @@ def manufactured_pair(tmp_path_factory: pytest.TempPathFactory) -> tuple[dict[st
     for source in second_request["source_sha256"]:
         second["sources/space_nav/" + Path(source).name] = Path(source).read_bytes()
     return members, second, trace
+
+
+@pytest.mark.parametrize("started", [8185.385673828, 8186.385673828])
+def test_manufactured_failed_audit_clock_retains_strict_original_cap(
+        tmp_path: Path, started: float) -> None:
+    from space_nav.research_sensitivity_lineage import _failure
+
+    overflowing = started + 60.
+    assert overflowing - started == 60.00000000000091
+    for label, deadline in (("overflowing", overflowing),
+                            ("inward", bounded_deadline(started, 60.))):
+        claim = {"start_s": started, "deadline_s": deadline}
+        completion = {"schema": "ariadna-e22-audit-completion-v1", "exit_code": 2,
+                      **claim, "finished_s": started + 0.01,
+                      "first_error": "manufactured original metadata refusal",
+                      "passed": False, "audit_sha256": None}
+        with zipfile.ZipFile(tmp_path / (label + ".zip"), "w") as stream:
+            stream.writestr("audit-claim.json", cli._bytes(claim))
+            stream.writestr("audit-completion.json", cli._bytes(completion))
+        with zipfile.ZipFile(tmp_path / (label + ".zip")) as stream:
+            if label == "overflowing":
+                with pytest.raises(ValueError, match="^original failed audit evidence required$"):
+                    _failure(zipfile.Path(stream))
+            else:
+                assert 0 < deadline - started <= 60
+                assert Fraction(deadline) - Fraction(started) <= 60
+                assert _failure(zipfile.Path(stream)) == (claim, completion)
 
 
 def _pair(tmp_path: Path, fixture: tuple[dict[str, bytes], dict[str, bytes], Path],

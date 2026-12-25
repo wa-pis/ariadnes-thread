@@ -1,0 +1,146 @@
+{
+  "scope": "test-only deterministic protocol metadata boundary; no production clock/writer mutation",
+  "file": "tests/test_research_central_response_cli.py",
+  "before_sha256": "2c38d9e776e1dbcfe910690f0deaa56e76837080164516231103043a7792a8ff",
+  "candidate_sha256": "72e0d3b376017b1d128f1a3bc07e72de81782fe77726c9c7e82a584ec0041518",
+  "original_assertions": 6,
+  "candidate_assertions": 8,
+  "original_assertions_retained_exact_ast": true,
+  "original_assertion_source": [
+    "assert time.monotonic() - start < 0.5",
+    "assert (output / 'episode-claim.json').exists()",
+    "assert _read(output / 'episode-completion.json')['passed'] is False",
+    "assert (output / 'episode-veto.json').exists()",
+    "assert not (output / 'produce-claim.json').exists()",
+    "assert signal.getitimer(signal.ITIMER_REAL) == (0.0, 0.0)"
+  ],
+  "new_assertion_source": [
+    "assert calls >= 1",
+    "assert source_guard is not None and source_guard[0] > 0.0 and (source_guard[1] == 0.0)"
+  ],
+  "all_other_function_class_ast_unchanged": true,
+  "first_request_timer_function_ast_unchanged": true,
+  "all_changed_function_annotations": {
+    "test_active_parent_timer_interrupts_claimed_source_read": {
+      "return": true,
+      "parameters": true
+    },
+    "write_claim_metadata": {
+      "return": true,
+      "parameters": true
+    },
+    "block_source": {
+      "return": true,
+      "parameters": true
+    }
+  },
+  "protected_source_count": 156,
+  "protected_source_hashes_unchanged": true,
+  "head": "59a7e5b3fe4ef45fc9ad2a539572ec1c61a0f9fe",
+  "controlled_original_proof": {
+    "scope": "controlled original real writer with an injected post-write delay; remote interception location is unknown",
+    "scientific_imports_forbidden": true,
+    "source_calls": 0,
+    "post_claim_tail_entered": true,
+    "total_cap_s": 0.03,
+    "timer_at_post_claim_tail_s": [
+      0.029709,
+      0.0
+    ],
+    "claim_canonical_bytes_match": true,
+    "exception_type": "TimeoutError",
+    "exception_message": "outer derived phase/episode deadline exhausted",
+    "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/prove-original.py\", line 62, in <module>\n    fixture.response.run_episode(request, output, limits={'total': .03})\n  File \"/Users/agrudin/ariadna/ci-restore-validation-integration/src/space_nav/research_central_response_cli.py\", line 374, in run_episode\n    return _run_episode(request_path, output, start, caps, state)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/agrudin/ariadna/ci-restore-validation-integration/src/space_nav/research_central_response_cli.py\", line 394, in _run_episode\n    cli._write(output / 'episode-claim.json',\n  File \"/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/prove-original.py\", line 50, in delayed_claim\n    time.sleep(2)\n  File \"/Users/agrudin/ariadna/ci-restore-validation-integration/src/space_nav/research_sensitivity_derived.py\", line 310, in expired\n    raise TimeoutError('outer derived phase/episode deadline exhausted')\nTimeoutError: outer derived phase/episode deadline exhausted\n",
+    "elapsed_s": 0.04086262499913573,
+    "claim_exists": true,
+    "completion_exists": false,
+    "veto_exists": false,
+    "produce_claim_exists": false,
+    "timer_after_s": [
+      0.0,
+      0.0
+    ],
+    "handler_restored": true,
+    "original_readback_exception": "FileNotFoundError"
+  },
+  "focused_supervisor": {
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+      "-IB",
+      "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/run-focused.py",
+      "/Users/agrudin/ariadna/ci-restore-validation-integration",
+      "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4"
+    ],
+    "returncode": 0,
+    "elapsed_s": 0.49682945800000006,
+    "hard_budget_s": 25,
+    "cancelled": false,
+    "scientific_imports_forbidden": true
+  },
+  "independent_review": "review_recovery: approved exact diff read-only; six original assertions, first-request AST, real .03/.5/2s/watchdog and canonical exclusive writer boundary verified",
+  "qualification_limitation": "Original remote interception site is unknown. This local pure focused result does not qualify the new candidate full lanes; fresh SHA GitHub full qualification required.",
+  "focused_junit": {
+    "path": "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/focused.junit.xml",
+    "testcases": 2,
+    "passed": 2,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "nodeids": [
+      "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_first_request_read",
+      "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read"
+    ],
+    "pytest_summary": "2 passed in 0.15s"
+  },
+  "static_checks": [
+    {
+      "command": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/ruff check tests/test_research_central_response_cli.py",
+      "returncode": 0,
+      "stdout": "All checks passed!"
+    },
+    {
+      "command": "git diff --check",
+      "returncode": 0,
+      "stdout": ""
+    }
+  ],
+  "proof_files": {
+    "test_research_central_response_cli.before.py": "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/test_research_central_response_cli.before.py",
+    "test_research_central_response_cli.candidate.py": "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/test_research_central_response_cli.candidate.py",
+    "timer-fixture.diff": "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/timer-fixture.diff",
+    "original-controlled-proof.json": "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/original-controlled-proof.json",
+    "original-supervisor.json": "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/original-supervisor.json",
+    "focused-supervisor.json": "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/focused-supervisor.json",
+    "focused.stdout": "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/focused.stdout",
+    "focused.stderr": "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/focused.stderr",
+    "focused.junit.xml": "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/focused.junit.xml",
+    "protected-source-before.json": "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/protected-source-before.json",
+    "protected-source-after.json": "/private/tmp/ariadna-ci-recovery-20261223/e23-claimed-source-boundary-b32utmp4/protected-source-after.json"
+  },
+  "original_receipt_sha256": "d41d08913860c70a18ec63dcc2c1f7ad0bc5f83c02178a43cc1c820dfbbd384c",
+  "controlled_reproduction_script": "from __future__ import annotations\n\nimport importlib.abc\nimport json\nfrom pathlib import Path\nimport signal\nimport sys\nimport time\nimport traceback\nfrom types import ModuleType\nfrom typing import Any\n\nREPO = Path(sys.argv[1]).resolve()\nOUT = Path(sys.argv[2]).resolve()\n\n\nclass NoScience(importlib.abc.MetaPathFinder):\n    def find_spec(self, fullname: str, path: object = None, target: ModuleType | None = None) -> None:\n        if fullname.split('.')[0] in {'tudatpy', 'spiceypy', 'scipy', 'numpy'}:\n            raise AssertionError('scientific imports forbidden: ' + fullname)\n        return None\n\n\nsys.meta_path.insert(0, NoScience())\nsys.path.insert(0, str(REPO / 'tests'))\nimport test_research_central_response_cli as fixture\n\ncase = OUT / 'original-delayed-claim'\ncase.mkdir()\nrequest, _ = fixture._fixtures(case)\noutput = Path(fixture._read(request)['output'])\nwrite = fixture.cli._write\nsources = fixture.archive._sources\nhandler = signal.getsignal(signal.SIGALRM)\nrecord: dict[str, Any] = {\n    'scope': 'controlled original real writer with an injected post-write delay; remote interception location is unknown',\n    'scientific_imports_forbidden': True,\n    'source_calls': 0,\n    'post_claim_tail_entered': False,\n    'total_cap_s': .03,\n}\n\n\ndef delayed_claim(path: Path, value: object) -> None:\n    write(path, value)\n    if path == output / 'episode-claim.json':\n        record['post_claim_tail_entered'] = True\n        record['timer_at_post_claim_tail_s'] = list(signal.getitimer(signal.ITIMER_REAL))\n        record['claim_canonical_bytes_match'] = path.read_bytes() == fixture.cli._bytes(value)\n        time.sleep(2)\n\n\ndef count_sources() -> dict[str, str]:\n    record['source_calls'] += 1\n    return sources()\n\n\nfixture.cli._write = delayed_claim\nfixture.archive._sources = count_sources\nstart = time.monotonic()\ntry:\n    fixture.response.run_episode(request, output, limits={'total': .03})\nexcept TimeoutError as exc:\n    record['exception_type'] = type(exc).__name__\n    record['exception_message'] = str(exc)\n    record['traceback'] = traceback.format_exc()\nelse:\n    raise AssertionError('original controlled run must hit the actual outer timer')\nfinally:\n    fixture.cli._write = write\n    fixture.archive._sources = sources\nrecord['elapsed_s'] = time.monotonic() - start\nrecord['claim_exists'] = (output / 'episode-claim.json').exists()\nrecord['completion_exists'] = (output / 'episode-completion.json').exists()\nrecord['veto_exists'] = (output / 'episode-veto.json').exists()\nrecord['produce_claim_exists'] = (output / 'produce-claim.json').exists()\nrecord['timer_after_s'] = list(signal.getitimer(signal.ITIMER_REAL))\nrecord['handler_restored'] = signal.getsignal(signal.SIGALRM) == handler\ntry:\n    fixture._read(output / 'episode-completion.json')\nexcept FileNotFoundError as exc:\n    record['original_readback_exception'] = type(exc).__name__\nelse:\n    raise AssertionError('controlled claim-write alarm must precede completion publication')\nassert record['post_claim_tail_entered']\nassert record['claim_canonical_bytes_match']\nassert record['timer_at_post_claim_tail_s'][0] > 0\nassert record['timer_at_post_claim_tail_s'][1] == 0\nassert record['source_calls'] == 0\nassert record['elapsed_s'] < .5\nassert record['claim_exists'] and not record['completion_exists']\nassert record['original_readback_exception'] == 'FileNotFoundError'\nassert record['timer_after_s'] == [0., 0.]\nassert record['handler_restored']\n(OUT / 'original-controlled-proof.json').write_text(json.dumps(record, indent=2) + '\\n')\nprint(json.dumps({key: value for key, value in record.items() if key != 'traceback'}, indent=2))\n",
+  "infrastructure_26_preflight": {
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "--offline",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp",
+      "/private/tmp/ariadna-ci-recovery-20261223/root-preflight-24groups-nm_dme7f/pytest-tmp",
+      "tests/test_ci_observability.py"
+    ],
+    "returncode": 0,
+    "elapsed_s": 4.0913401250727475,
+    "budget_s": 25,
+    "timed_out": false,
+    "stdout": "..........................                                               [100%]\n26 passed in 3.70s\n",
+    "stderr": "",
+    "scope": "Pure infrastructure tests only; no install or native smoke."
+  },
+  "complete_ruff": "ruff check src tests scripts: exit0, All checks passed",
+  "fresh_full_qualification_required": true
+}

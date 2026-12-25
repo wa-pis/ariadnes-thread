@@ -1,0 +1,7 @@
+{
+  "chunk_id": "7798f0",
+  "wall_time_seconds": 0.00001325,
+  "exit_code": 1,
+  "original_token_count": 288,
+  "output": "Traceback (most recent call last):\n  File \"/private/tmp/e45-integration-full-observer-v3.py\", line 96, in <module>\n    assert len(summaries)==2 and len(native)==1,result\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'command': ['make', 'CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda', 'ENV=space-nav', 'check'], 'exit_code': 0, 'interruption': None, 'checkout_and_index_identical': True, 'frozen_files': 4086, 'elapsed_s': 7493.95224362507, 'cpu_s': 7436.367195, 'maximum_resident_set_size_bytes': 2129969152, 'rss_definition': 'Darwin wait4 rusage of directly awaited make process; per-lane CPU/RSS not separately measured', 'suite_summaries': ['12101 passed, 53 skipped, 531 deselected in 6215.74s (1:43:35)', '531 passed, 12154 deselected in 1258.13s (0:20:58)'], 'native_fixture_directories': ['/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-769/test_frozen_ignition_clock_ori0', '/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-769/test_frozen_ignition_clock_oricurrent'], 'retained_mission_dispatch': False, 'physical_validation': False, 'target_closure': False}\n"
+}

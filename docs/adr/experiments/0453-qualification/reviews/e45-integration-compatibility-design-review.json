@@ -1,0 +1,128 @@
+{
+  "E45_3_started": false,
+  "approved_upstream_parent": "0e860d850690db991dd342afef86ff899a315836",
+  "blocking_guards": [
+    {
+      "change_required": "Implement the exact separate profile, not a path-only whitelist.",
+      "guard": "Current changed paths must be <= original _ALLOWED; the four CI replacements fail before inventory publication.",
+      "location": "src/space_nav/research_native_epoch/ignition_entry.py:42"
+    },
+    {
+      "change_required": "No weakening. Collect a new inventory after all integration code/test edits.",
+      "guard": "Fresh inventory binds all runtime source files, exact two collector files, archive/runtime/installed/design/control inputs.",
+      "location": "src/space_nav/research_native_epoch/ignition_entry.py:52"
+    },
+    {
+      "change_required": "No weakening. New canonical review at a new path and pin.",
+      "guard": "Source review bytes/schema/compatibility exact equality.",
+      "location": "src/space_nav/research_native_epoch/ignition_entry.py:65"
+    },
+    {
+      "change_required": "No weakening. Old receipt must reject the integrated tree.",
+      "guard": "Receipt expected fields, flags, retained_executed=false and cold controlled audit exact equality.",
+      "location": "src/space_nav/research_native_epoch/ignition_entry.py:81"
+    },
+    {
+      "change_required": "No relabeling or mutation of old raw evidence. Fresh full manufactured capture/package and audit.",
+      "guard": "Controlled raw manifest exact source, installed and collector pins.",
+      "location": "src/space_nav/research_native_epoch/ignition_controls_audit.py:263"
+    },
+    {
+      "change_required": "No bypass. Normal integrated commit/push before any separately authorized retained dispatch.",
+      "guard": "Actual canonical clean pushed dev checkout and committed qualification bytes.",
+      "location": "src/space_nav/research_native_epoch/ignition_entry.py:104"
+    },
+    {
+      "change_required": "No weakening; new named profile is already bound through exact compatibility and source-review pins.",
+      "guard": "Reviewed full old/new/historical source digests and unchanged physical context/seed/resource settings.",
+      "location": "src/space_nav/research_native_epoch/ignition_audit.py:83"
+    },
+    {
+      "change_required": "No weakening; no E45.3 run/audit claim may be consumed during qualification.",
+      "guard": "Cold retained audit revalidates fresh inventory/receipt and recorded Git/qualification/source identity.",
+      "location": "src/space_nav/research_native_epoch/ignition_entry.py:138"
+    }
+  ],
+  "exact_ci_source_replacements": {
+    "src/space_nav/research_central_response_cli.py": {
+      "new": "1ae06c72da727f86dc24ec68aea653901e350b24211751dd9a23d5df7d1d7e53",
+      "old": "54ea0035e89db478278df5213caef32916cf0026328497548209871efcb57c5b"
+    },
+    "src/space_nav/research_central_trial_cli.py": {
+      "new": "105697d8aeba9ba969c8b97219101ef9b7379f67f0b58cfa553b2fe5f31fce3d",
+      "old": "8ad4dc99bb1bdd2caccc9421fe45add6cdf4d6c9b1a94dbdfd0d03460f12ca5e"
+    },
+    "src/space_nav/research_central_trial_native.py": {
+      "new": "17040c4f31a168c8187ed3232d396c9b35cc7ce2866c46a423f682165c7d7b43",
+      "old": "f5ab39fcef8ea612cb30191309469089a603c133b70cebb22ce40ccd2dc93cb5"
+    },
+    "src/space_nav/research_orbit_campaign.py": {
+      "new": "ef00be0ffff2d290d9eba9eb490cca5009d67e62f964d4b9ba6e2696b02b9dc4",
+      "old": "6b2c4a7a4269d686704dfc75cd3706353125ba9267706e7c686cd1ef2fd85078"
+    }
+  },
+  "guard_chain_finding": "E45 NativeBoundary.saved calls ignition_contract.admit_static directly; it does not call historical inputs.admit or inputs.admit_terminal. E45 prepare reuses NativeBoundary.prepare only for native preparation/freeze; it does not borrow old saved admission. Historical guard refusals are intentional current-source negative tests, not blockers to be broadened.",
+  "historical_guards_to_preserve": [
+    {
+      "location": "src/space_nav/research_native_epoch/inputs.py:48",
+      "scope": "E42 source_compatibility/ALLOWED"
+    },
+    {
+      "location": "src/space_nav/research_native_epoch/inputs.py:75",
+      "scope": "E42 original Git source pins and unchanged current source outside original ALLOWED"
+    },
+    {
+      "location": "src/space_nav/research_native_epoch/inputs.py:206",
+      "scope": "E43 original Git source pins/current hashes outside TERMINAL_ALLOWED"
+    },
+    {
+      "location": "src/space_nav/research_native_epoch/inputs.py:228",
+      "scope": "E43 exact terminal new-module and changed-path policy"
+    },
+    {
+      "location": "src/space_nav/research_native_epoch/ladder_entry.py:41",
+      "scope": "E44 ladder source compatibility"
+    },
+    {
+      "location": "src/space_nav/research_native_epoch/ignition_contract.py:315",
+      "scope": "E45 static immutable original archive/design/reference/prior qualification/installed-input authentication"
+    }
+  ],
+  "historical_qualification": {
+    "path": "docs/adr/experiments/0452-ignition-qualification.json",
+    "sha256": "b82cbb04bd5ccf5b3a34462bfb2d1546f881f7b765f27a65a7907f535390410b",
+    "valid_for_integrated_tree": false
+  },
+  "implementation_ownership_update": "Parent subsequently delegated only ignition_entry.py and new test_research_ignition_integration.py; tests and all scientific execution remain parent-owned/not run by this reviewer.",
+  "minimal_policy": [
+    "Keep ignition_entry._ALLOWED exactly its original four E45 paths.",
+    "In ignition_entry.compatibility admit a separate named E45-only CI profile only when the extra changed-path set equals these four paths and every old/new SHA pair matches exactly.",
+    "Reject missing old/current paths, unknown changed paths, wrong old/new pins and partial CI replacement sets. Preserve existing legacy E45-only behavior when no CI extension is present.",
+    "Return every old/new CI pair in compatibility.changed and the explicit profile identity. Continue binding complete historical/current source digests and every new ignition source pin.",
+    "The runtime constants are covered by the fresh complete source inventory. Independently compare their exact pairs to prospective ADR0453 plan inputs.",
+    "A new source/API review must canonically equal the complete fresh compatibility value, with literal reviewed/passed/scientific_helpers_settings_and_gates_unchanged true only after actual review.",
+    "Avoid a self-referential hash cycle: a runtime-pinned profile descriptor must not contain the fresh inventory hash of the same runtime file. Complete fresh inventory belongs in the independent review/qualification, not in the constant descriptor."
+  ],
+  "physical_validation": false,
+  "repository": "/Users/agrudin/dev/my/ariadna",
+  "reviewer": "independent child agent /root/e45_review",
+  "reviewer_checkout_writes_before_delegation": false,
+  "schema": "ariadna-e45-integration-compatibility-design-review-v1",
+  "scope": "Static exact source/API integration design; no qualification or scientific claim.",
+  "source_api_review_recipe": [
+    "Review old locally qualified 1bd6e32 -> final integrated production/test diff, including exact four upstream pairs, final ignition_entry policy and whole-file checkpoint collector resolution.",
+    "Bind new inventory and prospective profile, unchanged physical helpers/settings/gates, both exact collector hashes and independent evidence. Existing review schema can remain v1 because compatibility exact-equality binds added profile metadata.",
+    "Preserve old review, inventory, qualification, package, failures, claims and Git parents unchanged. Write fresh review/inventory/package/qualification under distinct ADR0453 paths.",
+    "After focused checks and cheap authenticated saved-domain admission, freeze actual final files/index/status/HEAD through complete portable/live lanes. Fresh package carries final source/collector pins and unchanged installed/frozen controls.",
+    "Replay final qualification through receipt API in isolated stdlib-only process with scientific roots blocked, not the retained audit CLI; recheck real remote dev before publication and after normal push."
+  ],
+  "target_closure": false,
+  "tests_native_spice_audit_or_science_invoked": false,
+  "tests_required_not_run_here": [
+    "Exact prospective plan/runtime constant agreement and positive all-four CI profile with complete changed list.",
+    "Each wrong old/new SHA, partial profile, deletion, unknown changed/added path rejected; no wildcard admits another version.",
+    "Original four E45 allowed paths and existing legacy-only compatibility shape preserved.",
+    "Fresh review accepts only exact complete compatibility; old review rejects new profile/source inventory.",
+    "Historical E42/E43/E44 cold/static/refusal assertions preserved; no consumed replay via loosened historical admission."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "ariadna-adoption-clock-test-fix-v1",
+  "base_revision": "6a0762fd8fe5e167848f8f126ef5d138135036d0",
+  "changed_test": "tests/test_artificial_clock.py::test_actual_phase_receipt_keeps_exact_cap_with_artificial_caller_budget",
+  "runtime_sources_changed": false,
+  "original_nodeids_preserved": true,
+  "strict_cap_and_auditor_unchanged": true,
+  "outward_and_expiry_negatives_unchanged": true,
+  "focused_passed": 598,
+  "archive_skipped": 5,
+  "live_deselected": 2,
+  "junit_sha256": "58c05d1981d5819d1ae153682b0f709deca8ddb79a870b1382ed5a46e6279f8d",
+  "junit_elapsed_s": 66.48,
+  "independent_review": "passed; only stale expectation corrected, no material issue",
+  "full_qualification": "pending new measured revision",
+  "failed_full_attempt_retained": "adoption-portable-6a0762f.json"
+}

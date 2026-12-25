@@ -1,0 +1,60 @@
+{
+  "schema": "ariadna-ci-make-preflight-failure-v1",
+  "source_sha": "65e2aa3d3ab38130bf724fe92693b9878e815a6c",
+  "run_id": 51395928114,
+  "job_id": 158802402942,
+  "job_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51395928114/job/158802402942",
+  "conclusion": "failure",
+  "started_at": "2026-12-23T17:34:55Z",
+  "completed_at": "2026-12-23T17:36:53Z",
+  "ruff": {
+    "name": "Lint",
+    "status": "completed",
+    "conclusion": "success",
+    "number": 4,
+    "started_at": "2026-12-23T17:36:44Z",
+    "completed_at": "2026-12-23T17:36:45Z"
+  },
+  "native_smoke": {
+    "command": [
+      "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+      "-IB",
+      "-c",
+      "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+    ],
+    "elapsed_s": 0.21814532600001257,
+    "returncode": -6
+  },
+  "cli": {
+    "command": [
+      "space-nav",
+      "--help"
+    ],
+    "elapsed_s": 0.07202848800000083,
+    "returncode": 0
+  },
+  "package": {
+    "command": [
+      "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+      "-IB",
+      "-c",
+      "from pathlib import Path; import space_nav; p=Path(space_nav.__file__).resolve(); print(p); assert p.is_relative_to(Path('src').resolve()), 'editable import is outside measured clone'"
+    ],
+    "elapsed_s": 0.051097397000035016,
+    "returncode": 0
+  },
+  "first_failure": "std::runtime_error: Data file could not be opened: /home/runner/.tudat/resource/quadrature/gaussianNodes.txt",
+  "setup_cause": "tudat-resources2.4 post-link download reset/truncated; tar Unexpected EOF; Conda setup still returned success",
+  "make_launched": false,
+  "portable_executed": false,
+  "live_executed": false,
+  "snapshots_present": false,
+  "checkout_freeze_verified": false,
+  "artifact": {
+    "id": 17689611492,
+    "name": "validation-make-check-51395928114-1",
+    "size_bytes": 21934,
+    "sha256": "7da39fe797843216b097fbac5bfa556afc6880a48eab565e812ebc6185ddce46"
+  },
+  "evidence_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-65e2aa3-quality"
+}

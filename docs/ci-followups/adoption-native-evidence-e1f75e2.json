@@ -1,0 +1,137 @@
+{
+  "E42": {
+    "armed_arc_files": 2,
+    "armed_arcs": 2,
+    "armed_result": {
+      "arc_records": 2,
+      "attempted_arcs": 2,
+      "first_error": null,
+      "physical_validation": false,
+      "prefix_match": true,
+      "target_closure": false
+    },
+    "epoch_witness_files": 6,
+    "independent_original_auditor_assertions_passed": true,
+    "unarmed_arcs": 2,
+    "unarmed_evidence": "Unchanged test asserts complete2arc reference before armed collect; no standalone unarmed files retained."
+  },
+  "E43": {
+    "artifact_valid": true,
+    "audit_qualified": true,
+    "canonical_record_sha256": "0b2e785f967ce02d78721e6a2447ee790848f95549b508d576b0364bde3a3d02",
+    "controls_by_kind": {
+      "time": 18,
+      "zero-ode": 9
+    },
+    "direct_internal_observation": false,
+    "installed_pins": 27
+  },
+  "E44": {
+    "clock_audit_qualified": true,
+    "clock_controls_source_map_exact_current156": true,
+    "controller_attempted_returned_arcs": 50,
+    "controller_epoch_witness_files": 150,
+    "controller_observation_source_maps_exact_current156": true,
+    "controller_process": {
+      "attempted_native_arcs": 50,
+      "cpu_s": 27.172539999999998,
+      "dependency_capture_errors": [],
+      "elapsed_s": 27.243695541052148,
+      "first_error": null,
+      "maximum_process_rss_to_date_bytes": 905773056,
+      "returned_native_arcs": 50
+    },
+    "controller_profiles": {
+      "precision-fixed-origin-rkdp87-t2-v1": 25,
+      "precision-fixed-origin-rkdp87-t3-v1": 25
+    },
+    "controller_terminal_capsules": 50,
+    "native_dependency_records": 50,
+    "origin_identity_challenges": 4,
+    "original_controller_independent_endpoint_ballistic_profile_auditor_assertions_passed": true,
+    "outside_time_negatives": 2,
+    "time_controls": 24,
+    "zero_ode_controls": 24
+  },
+  "all27_native_pins_6_conda_records_python_bytes_verified_each_stage": true,
+  "all4_nodes_passed_no_skip_failure_error_or_retry": true,
+  "exact156_current_runtime_sources_bound_to_execution": true,
+  "exact3919_checkout_frozen_before_after": true,
+  "frozen_historical_copy35_named_files_unchanged": true,
+  "historical_authority_transferred_to_current_sources": false,
+  "limitations": "Artificial regression qualification only; no retained-case39 dispatch, scientific accuracy, target closure, or authority to run retained native campaign.",
+  "maintained_source_admission_refusal_preserved": {
+    "ALLOWED_or_production_admission_changes": false,
+    "actual_body_requires_exact_refusal": "ValueError: E37: unrelated physical/source modification",
+    "nodeid": "tests/test_native_epoch_workflow.py::test_saved_admission_keeps_case39_and_historical_center_separate",
+    "passed": true
+  },
+  "measured_sha": "e1f75e2824568e8a89682631591316e847403e72",
+  "original_researcher35_named_files_unchanged_against_frozen_historical_receipt": true,
+  "original_scope": "35 named files only; no whole-prefix identity claim.",
+  "raw_evidence_manifest": {
+    "bytes": 104269711,
+    "exclusions": "Editable-install uv cache excluded; no raw test evidence excluded.",
+    "path": "/private/tmp/ariadna-production-followups-20261223/current-e1-native/raw-evidence-sha256.json",
+    "regular_files": 848,
+    "sha256": "524315bc8bc4e967554a3e06a5e9b3f930b839e9ddfda7f0f466ef6daf123ce1"
+  },
+  "receipt": {
+    "path": "/private/tmp/ariadna-production-followups-20261223/current-e1-native/current-native-receipt.json",
+    "sha256": "c3cd795891348ff869e638034bdd84e97158fbf537d607b8ef1df0099ed5c7a5"
+  },
+  "recorded_at_utc": "2026-12-24T19:26:29.418651+00:00",
+  "schema": "ariadna-current-native-independent-evidence-audit-v1",
+  "source_binding_detail": {
+    "E42": "Exact checkout/import path and frozen external source inventory; manufactured record identity itself contains test/profile only.",
+    "E43": "Exact checkout/import path and frozen external source inventory; bridge record itself binds installed27pins and frozen inputs.",
+    "E44": "Full156current source inventory also embedded in both native-controls and all50controller observation identities."
+  },
+  "test_results": [
+    {
+      "elapsed_s": 3.815441666985862,
+      "junit_cases": 1,
+      "junit_errors": 0,
+      "junit_failures": 0,
+      "junit_skips": 0,
+      "nodeid": "tests/test_native_epoch_workflow.py::test_saved_admission_keeps_case39_and_historical_center_separate",
+      "returncode": 0,
+      "stage": "current-saved-source-negative",
+      "timed_out": false
+    },
+    {
+      "elapsed_s": 27.549150041071698,
+      "junit_cases": 1,
+      "junit_errors": 0,
+      "junit_failures": 0,
+      "junit_skips": 0,
+      "nodeid": "tests/test_native_epoch_workflow.py::test_manufactured_native_two_arc_entry_and_independent_audit",
+      "returncode": 0,
+      "stage": "E42-manufactured",
+      "timed_out": false
+    },
+    {
+      "elapsed_s": 1.7576312919845805,
+      "junit_cases": 1,
+      "junit_errors": 0,
+      "junit_failures": 0,
+      "junit_skips": 0,
+      "nodeid": "tests/test_native_terminal_live.py::test_frozen_time_and_known_rollback_controls_qualify_bridge",
+      "returncode": 0,
+      "stage": "E43-manufactured",
+      "timed_out": false
+    },
+    {
+      "elapsed_s": 31.940920708002523,
+      "junit_cases": 1,
+      "junit_errors": 0,
+      "junit_failures": 0,
+      "junit_skips": 0,
+      "nodeid": "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_clock_and_actual_controller_qualification",
+      "returncode": 0,
+      "stage": "E44-manufactured",
+      "timed_out": false
+    }
+  ],
+  "total_node_wall_s": 72.47192291601095
+}

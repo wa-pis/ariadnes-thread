@@ -238,6 +238,10 @@ def test_saved_b_loads_only_metadata_and_detects_hash_drift(monkeypatch: pytest.
 def test_mock_parent_watchdog_and_receipt_binding(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
                                                  tampered: bool) -> None:
     launcher = load("launch")
+    artificial_python = tmp_path / "artificial-python-boundary/space-nav/bin/python"
+    artificial_python.parent.mkdir(parents=True)
+    artificial_python.write_text("explicit artificial interpreter; child execution is mocked\n")
+    monkeypatch.setattr(launcher, "sys", SimpleNamespace(executable=str(artificial_python)))
     checkout = tmp_path/"repo"
     child = checkout/"docs/adr/experiments/0186-long-b-study.py"
     child.parent.mkdir(parents=True)
@@ -259,6 +263,7 @@ def test_mock_parent_watchdog_and_receipt_binding(tmp_path: Path, monkeypatch: p
     invoked = []
 
     def fake_child(command: list[str], watchdog_s: float) -> Row:
+        assert command[0] == str(artificial_python)
         assert watchdog_s == 58. and float(command[-5]) == 5.
         invoked.append(command)
         out = evidence/"study.json"
@@ -277,3 +282,23 @@ def test_mock_parent_watchdog_and_receipt_binding(tmp_path: Path, monkeypatch: p
     with pytest.raises(ValueError,match="once-only"):
         launcher.launch("study",evidence,pin)
     assert len(invoked) == 1
+
+
+def test_parent_refuses_artificial_python_with_wrong_environment_name(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    launcher = load("launch")
+    artificial_python = tmp_path / "artificial-python-boundary/wrong-environment/bin/python"
+    artificial_python.parent.mkdir(parents=True)
+    artificial_python.write_text("explicit artificial interpreter; must never execute\n")
+    monkeypatch.setattr(launcher, "sys", SimpleNamespace(executable=str(artificial_python)))
+    evidence = tmp_path / "evidence"
+    evidence.mkdir()
+
+    def unexpected_child(*args: object, **kwargs: object) -> Row:
+        pytest.fail("environment refusal dispatched an artificial child")
+
+    monkeypatch.setattr(launcher, "run_child", unexpected_child)
+    with pytest.raises(ValueError, match="^pinned space-nav Python required$"):
+        launcher.launch("study", evidence, "a" * 64)
+    assert not list(evidence.iterdir())

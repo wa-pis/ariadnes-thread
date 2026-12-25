@@ -1,3 +1,13 @@
+## Current integration — E45.2 and CI repairs
+
+Local ADR0453 qualification now passes the complete portable/live lanes and guarded fresh receipt; the original evidence is immutable. Merge publication, actual remote and combined CI remain pending. E45.3 is excluded.
+
+[ADR0453](../../../docs/adr/0453-integrate-ci-with-ignition-qualification.md)
+records the explicit user authorization to preserve both histories, bind only
+four exact CI source replacements and freshly qualify the combined tree.
+All ADR0452 physics/tolerances and historical authorities remain unchanged;
+old qualification is immutable and E45.3 is excluded. No new milestone work.
+
 ## E45 — rebaseline the accepted ignition seam with fixed commands
 
 [ADR0452](../../../docs/adr/0452-design-accepted-ignition-rebaseline.md) defines

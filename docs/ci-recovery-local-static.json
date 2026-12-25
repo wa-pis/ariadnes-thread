@@ -1,0 +1,21 @@
+{
+  "head": "cd90abfd58f5e89260216f8a85862137cbeef195",
+  "returncode": 1,
+  "elapsed_s": 3.0680522919865325,
+  "budget_s": 25,
+  "native_imports_forbidden": true,
+  "native_execution": false,
+  "kind": "bounded-pure-historical-checks-not-full-qualification",
+  "passed": [
+    "tests/test_research_checkpoint_contract.py::test_strict_historical_checkpoint_static_admission_positive",
+    "tests/test_research_checkpoint_native.py::test_strict_historical_checkpoint_native_fixture_positive"
+  ],
+  "strict_positive_refused": {
+    "nodeid": "tests/test_native_terminal_workflow.py::test_strict_historical_checkpoint_saved_positive",
+    "first_error": "ValueError: unique pinned Conda record required for python=3.12.14"
+  },
+  "parent_static_science_imports": 0,
+  "raw_output_directory": "/private/tmp/ariadna-ci-recovery-20261223/checkpoint-pure-strict",
+  "research_prefix_read_only": true,
+  "current_environment_complete": false
+}

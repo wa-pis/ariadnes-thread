@@ -1,0 +1,58 @@
+--- a/src/space_nav/research_central_trial_native.py
++++ b/src/space_nav/research_central_trial_native.py
+@@ -9,0 +10 @@
++from fractions import Fraction
+@@ -11,0 +13 @@
++import math
+@@ -35,0 +38,15 @@
++
++
++def _deadline(start: float, limit_s: float) -> float:
++    """Round a deadline inward under exact and binary64 elapsed-time caps."""
++    if not math.isfinite(start) or not math.isfinite(limit_s) or start < 0 or limit_s <= 0:
++        raise ValueError("finite nonnegative start and positive limit required")
++    deadline = start + limit_s
++    if not math.isfinite(deadline):
++        raise ValueError("finite deadline required")
++    while (deadline - start > limit_s
++           or Fraction(deadline) - Fraction(start) > Fraction(limit_s)):
++        deadline = math.nextafter(deadline, -math.inf)
++    if deadline <= start:
++        raise ValueError("no representable future deadline within limit")
++    return deadline
+@@ -168 +185 @@
+-        deadline = min(deadline, started + 180)
++        deadline = min(deadline, _deadline(started, 180.))
+@@ -170 +187 @@
+-        preparation_deadline = min(deadline, started + prep_limit)
++        preparation_deadline = min(deadline, _deadline(started, prep_limit))
+@@ -202 +219 @@
+-                     collection_deadline_s=min(deadline, collection_started + collection_limit),
++                     collection_deadline_s=min(deadline, _deadline(collection_started, collection_limit)),
+--- a/tests/test_research_central_trial_audit.py
++++ b/tests/test_research_central_trial_audit.py
+@@ -95,7 +95,17 @@
+-def test_fractional_clock_collector_receipt_keeps_original_audit_refusal() -> None:
+-    """Expose the unchanged collector/auditor mismatch separately from fixtures."""
+-    bundle = _bundle()
+-    proposal = _proposal(bundle)
+-    result = _result(bundle, proposal, clock_start=500.000000014)
+-    with pytest.raises(ValueError, match='native60/120/180 caps'):
+-        audit_result(bundle, proposal, result)
++@pytest.mark.parametrize('clock_start', [500., 500.000000014,
++                                        math.nextafter(500., -math.inf),
++                                        math.nextafter(500., math.inf)])
++def test_fractional_clock_collector_receipt_preserves_exact_caps(clock_start: float) -> None:
++    """The actual collector and unchanged independent auditor agree on strict caps."""
++    bundle = _bundle()
++    proposal = _proposal(bundle)
++    result = _result(bundle, proposal, clock_start=clock_start)
++    checked = audit_result(bundle, proposal, result)
++    assert checked['passed'] and checked['rows_checked'] == 3
++    for end, start, cap in [
++        ('deadline_s', 'started_monotonic_s', 180.),
++        ('preparation_deadline_s', 'preparation_started_monotonic_s', 60.),
++        ('collection_deadline_s', 'collection_started_monotonic_s', 120.),
++    ]:
++        assert 0 < result[end]-result[start] <= cap
++        assert 0 < Fraction(result[end])-Fraction(result[start]) <= Fraction(cap)

@@ -1,0 +1,13 @@
+{
+  "schema": "ariadna-e45-integration-failed-suite-interruption-v1",
+  "qualification_passed": false,
+  "first_observed_failure": "tests/test_ci_observability.py::test_make_directory_variable_collision_is_cleared_at_ci_boundary",
+  "reason": "Portable pytest had already failed. SIGINT requested its failure summary before spending the previous approximately 100-minute portable duration on a tree requiring repair.",
+  "signal": "SIGINT",
+  "target_pid": 17351,
+  "target_command_verified_before_signal": "python -m pytest -q -ra --offline",
+  "pytest_summary": "1 failed, 3444 passed, 20 skipped, 531 deselected in 501.72s",
+  "observer_interruption_field": "null: observer was not signalled; the pytest child was deliberately interrupted and Make returned exit 2",
+  "full_live_started": false,
+  "retained_mission_dispatch": false
+}

@@ -1,0 +1,17 @@
+{
+  "cause": "The post-retention documentation copier reused the retention stdout filename after the process completed. The retained inventory described its original in-progress empty capture.",
+  "original_capture_restored_from_unchanged_external_staging": true,
+  "original_record": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "preserved_completed_capture": {
+    "bytes": 1293,
+    "path": "docs/adr/experiments/0453-qualification/focused/e45-integration-retain.completed.stdout",
+    "sha256": "f6d992289d965feee3f6bea43942b076c1442647b9b54f37765c396b8ef6b6cb"
+  },
+  "qualified_receipt_changed": false,
+  "retention_inventory_rewritten": false,
+  "schema": "ariadna-e45-retained-log-copy-correction-v1",
+  "scientific_or_source_changes": false
+}

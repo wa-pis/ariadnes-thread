@@ -1,0 +1,29 @@
+{
+  "actual_remote_head": "0e860d850690db991dd342afef86ff899a315836",
+  "artificial_resource_quota": null,
+  "command": [
+    "make",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "check"
+  ],
+  "environment_adjustments": {
+    "CONDA_env_removed": true,
+    "GIT_OPTIONAL_LOCKS": "0",
+    "PYTEST_ADDOPTS": "-p no:cacheprovider",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "make_pid": 23276,
+  "observer_sha256": "77a6bebea2b892443c0fbba06426cea652eb36c972e76994a99d7a42c923310b",
+  "prior_pytest_directories": [
+    "pytest-714",
+    "pytest-731",
+    "pytest-745",
+    "pytest-761",
+    "pytest-762",
+    "pytest-763"
+  ],
+  "pytest_temporary_root": "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin",
+  "retained_mission_dispatch": false,
+  "runner_pid": 23263
+}

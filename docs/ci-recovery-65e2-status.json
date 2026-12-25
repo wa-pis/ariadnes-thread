@@ -1,0 +1,77 @@
+{
+  "schema": "ariadna-ci-current-validation-status-v1",
+  "source_sha": "65e2aa3d3ab38130bf724fe92693b9878e815a6c",
+  "full_run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51395928114",
+  "full_portable_status": "completed_failure_verified",
+  "full_live_status": "success_verified",
+  "exact_make_acceptance": {
+    "status": "not_started",
+    "quality_job_id": 158802402942,
+    "quality_artifact_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51395928114/artifacts/17689611492",
+    "native_smoke_returncode": -6,
+    "cause": "Official tudat-resources2.4 post-link curl56 connection reset while downloading1419MB; tar Unexpected EOF; genuine native import aborts missing /home/runner/.tudat/resource/quadrature/gaussianNodes.txt.",
+    "cli_returncode": 0,
+    "import_returncode": 0,
+    "retry": "The only targeted rerun request was rejected while active. No quality rerun will be attempted at65: later fullcd90 exposes25 still-unfixed-at65 cases. A fresh code candidate will receive new complete acceptance.",
+    "logs": "/private/tmp/ariadna-ci-recovery-20261223/full-65e2/quality/job.log",
+    "receipt": "ci-recovery-current-quality.json"
+  },
+  "passing_diagnostic_receipt": "ci-recovery-candidate-diagnostic-65e2.json",
+  "prior_failing_diagnostic_receipt": "ci-recovery-candidate-diagnostic-88b2.json",
+  "completed_portable_evidence": "ci-recovery-portable.json",
+  "f78_readonly_compatibility": "ci-recovery-compatibility.json",
+  "full_acceptance_complete": false,
+  "reported_at_utc": "2026-12-23T18:27:31.340400+00:00",
+  "earlier_incomplete_portable_attempts": [
+    {
+      "run_id": 51360687630,
+      "portable_job_id": 158679879521,
+      "api_conclusion": "cancelled",
+      "started_at": "2026-12-23T14:49:53Z",
+      "completed_at": "2026-12-23T17:24:54Z",
+      "portable_artifact_present": false,
+      "required_portable_complete": false,
+      "metadata_file": "/private/tmp/ariadna-ci-recovery-20261223/full-346cde/portable-job.json",
+      "limit": "No complete portable result or pass claim is available from this attempt."
+    },
+    {
+      "run_id": 51362670391,
+      "portable_job_id": 158686801779,
+      "api_conclusion": "cancelled",
+      "started_at": "2026-12-23T14:59:24Z",
+      "completed_at": "2026-12-23T17:34:25Z",
+      "portable_artifact_present": false,
+      "required_portable_complete": false,
+      "metadata_file": "/private/tmp/ariadna-ci-recovery-20261223/full-1f95/portable-job.json",
+      "limit": "No complete portable result or pass claim is available from this attempt."
+    }
+  ],
+  "original_superseded_baseline": {
+    "run_id": 51355802913,
+    "root_force_cancelled": true,
+    "artifacts_available": false,
+    "preserved_logs_and_metadata": "/private/tmp/ariadna-ci-recovery-20261223/baseline-original",
+    "limit": "No cause is inferred from cancellation; old fixed-scheme redaction of the actual huge nodeid was independently measured at0.00808275s."
+  },
+  "full_live_receipt": "ci-recovery-final-live.json",
+  "full_live_result": {
+    "selected": 531,
+    "passed": 484,
+    "skipped": 47,
+    "failed": 0,
+    "errors": 0,
+    "elapsed_s": 791.561040676,
+    "artifact_id": 17691112274,
+    "source_sha": "65e2aa3d3ab38130bf724fe92693b9878e815a6c"
+  },
+  "full_portable_receipt": "ci-recovery-current-portable-65e2.json",
+  "full_portable_result": {
+    "selected": 11683,
+    "passed": 11603,
+    "failed": 27,
+    "skipped": 53,
+    "errors": 0,
+    "elapsed_s": 5116.548
+  },
+  "archived_status": true
+}

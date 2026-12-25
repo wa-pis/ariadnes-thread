@@ -1,0 +1,21 @@
+{
+  "checkout_and_index_identical": true,
+  "command": [
+    "make",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "check"
+  ],
+  "cpu_s": 494.965599,
+  "elapsed_s": 507.3070046249777,
+  "exit_code": 2,
+  "frozen_files": 4086,
+  "interruption": null,
+  "maximum_resident_set_size_bytes": 1244397568,
+  "native_fixture_directories": [],
+  "physical_validation": false,
+  "retained_mission_dispatch": false,
+  "rss_definition": "Darwin wait4 rusage of directly awaited make process; per-lane CPU/RSS not separately measured",
+  "suite_summaries": [],
+  "target_closure": false
+}

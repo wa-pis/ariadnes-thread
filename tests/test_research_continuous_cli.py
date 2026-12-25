@@ -20,6 +20,7 @@ from test_research_orbit_epoch_span_cli import empirical as _empirical
 from test_research_orbit_locality_cli import put
 from test_research_orbit_padded_exact_cli import _request as _padded_request
 from test_research_orbit_restart import _close
+from portable_artificial_inputs import continuous_command
 
 _SOLVER = '''
 def qualification_solver(fun, initial, **kw):
@@ -116,7 +117,7 @@ def request(tmp_path: Path, latest: dict[str, Any], *, mode: str = 'complete',
 
 
 def invoke(path: Path, output: Path) -> subprocess.CompletedProcess[str]:
-    command = [sys.executable, '-I', '-B', '-m', 'space_nav.research_continuous_cli', str(path), str(output)]
+    command = continuous_command(output.parent / 'synthetic-locks', path, output)
     actual = subprocess.run(command, capture_output=True, text=True)
     sequence = len(list(output.parent.glob('actual-outer-*-process.json'))) + 1
     put(output.parent / f'actual-outer-{sequence:02d}-process.json', {'argv': command, 'exit_code': actual.returncode})
@@ -149,7 +150,8 @@ def test_cold_continuous_crosses_old_objective_and_native_quotas(
     admission = Path(saved._read(path)['admission_request']['path'])
     admission_bytes = admission.read_bytes()
     actual = invoke(path, output)
-    assert actual.returncode == 0, actual.stdout + actual.stderr + (output / 'worker.stderr.log').read_text()
+    worker_stderr = output / 'worker.stderr.log'
+    assert actual.returncode == 0, actual.stdout + actual.stderr + (worker_stderr.read_text() if worker_stderr.exists() else '')
     owner = saved._read(output / 'owner-completion.json')
     assert owner['passed'] and owner['child_exit_code'] == 0 and owner['frozen_checkout_unchanged']
     assert owner['first_error'] is None and owner['interrupted_signal'] is None
@@ -222,7 +224,7 @@ def test_cold_supervisor_forwards_user_interrupt_without_restart(
     tmp_path: Path, latest: dict[str, Any],
 ) -> None:
     path, output, _ = request(tmp_path, latest, mode='wait')
-    command = [sys.executable, '-I', '-B', '-m', 'space_nav.research_continuous_cli', str(path), str(output)]
+    command = continuous_command(output.parent / 'synthetic-locks', path, output)
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     waiting = tmp_path / 'native-waiting'
     try:

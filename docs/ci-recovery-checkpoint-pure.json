@@ -1,0 +1,471 @@
+{
+  "schema": "ariadna-ci-checkpoint-test-boundaries-v1",
+  "recorded_at_utc": "2026-12-23T18:27:31.309738+00:00",
+  "precommit_base": "85c384f655d67d635d37342c29165a8b891ae131",
+  "scope": "Bounded local pure tests/collection only. No native/scientific execution, retained qualification or full-lane acceptance.",
+  "main_boundary": {
+    "classification": "Local pure protocol proof only; no native/scientific execution or qualification. Original aggregate run incomplete and retained.",
+    "initial_incomplete_result": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+        "-IB",
+        "/private/tmp/ariadna-ci-recovery-20261223/checkpoint-main-all-isolated/proof.py",
+        "/Users/agrudin/ariadna/ci-restore-validation-integration",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure",
+        "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary"
+      ],
+      "returncode": -9,
+      "elapsed_s": 29.00850854103919,
+      "cancellation": "Own pure focused 25-case command exceeded the prospectively declared25s limit; SIGINT sent only to its new process group."
+    },
+    "incomplete_run_passed_calls": [
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-first-error]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-files]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-stat]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-process]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-first-error]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-files]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-stat]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-process]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[files]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[stat]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[process]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-files]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-stat]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-files]"
+    ],
+    "incomplete_body_interrupt": {
+      "complete": false,
+      "attempted_arcs": 50,
+      "profile_status": [
+        {
+          "complete": true,
+          "accepted_endpoints": 25,
+          "first_error": null
+        },
+        {
+          "complete": false,
+          "accepted_endpoints": 24,
+          "first_error": {
+            "message": "",
+            "type": "KeyboardInterrupt"
+          }
+        }
+      ]
+    },
+    "timing_evidence": {
+      "failed_call_cumulative_pytest_report_durations_s": 24.60049212584272,
+      "supervisor_declared_interrupt_budget_s": 25,
+      "observation": "The recorded empty KeyboardInterrupt at the last T3 arc aligns with supervisor SIGINT; incomplete result is not counted as a pass. Separate subsequently completed target passes."
+    },
+    "fresh_remaining_groups": [
+      {
+        "group": 1,
+        "selected": 6,
+        "passed": 6,
+        "elapsed_s": 13.606835,
+        "cancellation": null
+      },
+      {
+        "group": 2,
+        "selected": 5,
+        "passed": 5,
+        "elapsed_s": 10.423257875000001,
+        "cancellation": null
+      }
+    ],
+    "unique_original_and_guard_controls_passed": 25,
+    "all_original24_param_nodeids_preserved": true,
+    "original28_assertions_unchanged": true,
+    "genuine_ordinary_outer_child_proof": "/private/tmp/ariadna-ci-recovery-20261223/checkpoint-main-first/report-integrity.json",
+    "selected_nodeids": [
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-first-error]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-files]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-stat]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-process]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-first-error]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-files]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-stat]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-process]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[files]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[stat]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[process]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-files]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-stat]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-process]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-files]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-stat]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-process]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[first-error]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[files]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[stat]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[process]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[files]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[stat]",
+      "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[process]",
+      "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary"
+    ],
+    "ordinary_outer_report_preserved": {
+      "outer_nodeids": [
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-first-error]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[files]",
+        "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary"
+      ],
+      "complete": true,
+      "all4passed": true,
+      "outer_report_not_overwritten": true,
+      "ordinary_outer_isolated_flag": 0,
+      "child_invocation": "actual python -IB, exact same nodeid, independent external JUnit/cache/basetemp"
+    }
+  },
+  "original_main_ast": {
+    "test_actual_main_preserves_exact_original_across_publication_failure": {
+      "original_body_and_arguments_exact": true,
+      "original_parametrization_exact": true,
+      "original_assertions": 7
+    },
+    "test_actual_main_preserves_unexpected_active_base_exception": {
+      "original_body_and_arguments_exact": true,
+      "original_parametrization_exact": true,
+      "original_assertions": 4
+    },
+    "test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal": {
+      "original_body_and_arguments_exact": true,
+      "original_parametrization_exact": true,
+      "original_assertions": 5
+    },
+    "test_actual_main_real_cancellation_survives_publication_failure": {
+      "original_body_and_arguments_exact": true,
+      "original_parametrization_exact": true,
+      "original_assertions": 6
+    },
+    "test_actual_main_caller_exception_cannot_hide_first_cleanup_failure": {
+      "original_body_and_arguments_exact": true,
+      "original_parametrization_exact": true,
+      "original_assertions": 6
+    }
+  },
+  "source_cancellation_body": {
+    "scope": "Original cancellation body with an explicit static archived-operand boundary only; no recorded installed-prefix admission attempted. Its actual isolated-current-prefix refusal and all original cancellation assertions execute.",
+    "passed": true,
+    "scientific_imports": [],
+    "native_execution": false,
+    "elapsed_s": 0.7328089170623571
+  },
+  "collections_compared_to_measured65_linux": {
+    "portable": {
+      "old_count": 11683,
+      "new_count": 11687,
+      "removed": [],
+      "added": [
+        "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[changed]",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[matching]",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[missing]"
+      ],
+      "old_relative_order_preserved": true,
+      "new_nodeids_sha256": "c5fbc574ea2e6c85aa38f101b980d182b04d929ce551c81e872a126826b8d13f"
+    },
+    "live": {
+      "old_count": 531,
+      "new_count": 531,
+      "removed": [],
+      "added": [],
+      "old_relative_order_preserved": true,
+      "new_nodeids_sha256": "cd0a7728c8729ed7aa1292684027dd6d3df71c4e2878599fae3beb99655c85f4"
+    },
+    "archive": {
+      "old_count": 52,
+      "new_count": 52,
+      "removed": [],
+      "added": [],
+      "old_relative_order_preserved": true,
+      "new_nodeids_sha256": "cbf2c2acfd3414f6cdcc80511e83d101d5eb108cdcf787342c1d0429948c3e8e"
+    }
+  },
+  "full_acceptance_complete": false,
+  "candidate_file_sha256": {
+    "scripts/ci_runner.py": "6adeafa378f584c9bc95f78be53049761e87e12aa82704e442ae8ab27c66d740",
+    "tests/test_native_checkpoint_entry.py": "88c682e7d0c29314ce819e5dee8f4158caef91d3c35d53be2d35ea37ebe87143",
+    "tests/test_research_checkpoint_native.py": "0c4b77a39448e87c079db5945af5f0d8bd1368b1b1c9aa7d4244059170c4ff23"
+  },
+  "collection_commands": {
+    "portable": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--collect-only",
+        "-q",
+        "--offline"
+      ],
+      "elapsed_s": 11.693870958988555,
+      "returncode": 0
+    },
+    "live": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--collect-only",
+        "-q",
+        "-m",
+        "live"
+      ],
+      "elapsed_s": 2.462579624960199,
+      "returncode": 0
+    },
+    "archive": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--collect-only",
+        "-q",
+        "--run-archive",
+        "-m",
+        "archive"
+      ],
+      "elapsed_s": 2.393773957970552,
+      "returncode": 0
+    }
+  },
+  "diagnostic_groups": [
+    {
+      "target": "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run",
+      "selected": [
+        "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run"
+      ]
+    },
+    {
+      "target": "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free",
+      "selected": [
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free"
+      ]
+    },
+    {
+      "target": "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents",
+      "selected": [
+        "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents"
+      ]
+    },
+    {
+      "target": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts",
+      "selected": [
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[gate-equality]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[position-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[velocity-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-drift]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-in-gate]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[noncoeval]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[archive-epoch-mismatch]"
+      ]
+    },
+    {
+      "target": "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+      "selected": [
+        "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas"
+      ]
+    },
+    {
+      "target": "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives",
+      "selected": [
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[affine]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[quadratic]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[coupled]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[cancellation]"
+      ]
+    },
+    {
+      "target": "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits",
+      "selected": [
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]",
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[central-slsqp-interior-two-block-v1]"
+      ]
+    },
+    {
+      "target": "tests/test_native_terminal_workflow.py::test_current_checkpoint_sources_cannot_enter_consumed_terminal_scope",
+      "selected": [
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_sources_cannot_enter_consumed_terminal_scope"
+      ]
+    },
+    {
+      "target": "tests/test_native_terminal_workflow.py::test_current_checkpoint_saved_entry_is_cold_and_native_free",
+      "selected": [
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_saved_entry_is_cold_and_native_free"
+      ]
+    },
+    {
+      "target": "tests/test_research_checkpoint_contract.py::test_actual_static_admission_is_native_free_and_constructor_complete",
+      "selected": [
+        "tests/test_research_checkpoint_contract.py::test_actual_static_admission_is_native_free_and_constructor_complete"
+      ]
+    },
+    {
+      "target": "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_native_fixture_is_explicit_and_separate",
+      "selected": [
+        "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_native_fixture_is_explicit_and_separate"
+      ]
+    },
+    {
+      "target": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure",
+      "selected": [
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-first-error]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-process]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-first-error]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-process]"
+      ]
+    },
+    {
+      "target": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception",
+      "selected": [
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[process]"
+      ]
+    },
+    {
+      "target": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal",
+      "selected": [
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-process]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-process]"
+      ]
+    },
+    {
+      "target": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure",
+      "selected": [
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[first-error]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[process]"
+      ]
+    },
+    {
+      "target": "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure",
+      "selected": [
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[process]"
+      ]
+    },
+    {
+      "target": "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary",
+      "selected": [
+        "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary"
+      ]
+    },
+    {
+      "target": "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges",
+      "selected": [
+        "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges"
+      ]
+    },
+    {
+      "target": "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal",
+      "selected": [
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[matching]",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[changed]",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[missing]"
+      ]
+    }
+  ],
+  "diagnostic_recipe": "Nineteen groups/51 locally collected cases; actual complete remote execution pending. The eight additions are optional only for historical checkouts where absent.",
+  "source_guard_fix": {
+    "schema": "ariadna-ci-checkpoint-current-prefix-guard-proof-v1",
+    "source_head": "85c384f655d67d635d37342c29165a8b891ae131",
+    "test_file": "tests/test_research_checkpoint_native.py",
+    "before_sha256": "4129d2d5b0cdc2dd5b971f4d4fbcb106899d4f8647a2f8f608e1981c74b43349",
+    "candidate_sha256": "0c4b77a39448e87c079db5945af5f0d8bd1368b1b1c9aa7d4244059170c4ff23",
+    "baseline": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+        "-m",
+        "pytest",
+        "--offline",
+        "-q",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[changed]"
+      ],
+      "returncode": 1,
+      "summary": "1 failed in 0.12s",
+      "stdout": "/private/tmp/ariadna-ci-recovery-20261223/checkpoint-source-guard-before-exact.stdout",
+      "first_cause": "pytest rewritten AssertionError appends actual hash comparison details after the original artificial-header message"
+    },
+    "candidate_controls": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+        "-m",
+        "pytest",
+        "--offline",
+        "-q",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal"
+      ],
+      "observed_summary": "3 passed in 0.10s",
+      "observed_exit_code": 0,
+      "raw_output_capture": "Tool exec output; no separate raw passing stdout file retained",
+      "cases": [
+        "matching",
+        "changed",
+        "missing"
+      ]
+    },
+    "cancellation_body": {
+      "function": "test_clock_control_cancellation_stops_before_later_origin_challenges",
+      "ast_identical": true,
+      "original_assertions": 8,
+      "original_and_candidate_ast_sha256": "8b31bd1631cae41568fa5098d545c9c0c49e67f22a375d74e4c4281e0cbde9b5",
+      "pure_proof": {
+        "scope": "Original cancellation body with an explicit static archived-operand boundary only; no recorded installed-prefix admission attempted. Its actual isolated-current-prefix refusal and all original cancellation assertions execute.",
+        "passed": true,
+        "scientific_imports": [],
+        "native_execution": false,
+        "elapsed_s": 0.7328089170623571
+      },
+      "stdout": "/private/tmp/ariadna-ci-recovery-20261223/checkpoint-cancellation-pure.stdout",
+      "stderr": "/private/tmp/ariadna-ci-recovery-20261223/checkpoint-cancellation-pure.stderr"
+    },
+    "ruff": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "tests/test_research_checkpoint_native.py"
+      ],
+      "observed_exit_code": 0,
+      "observed_stdout": "All checks passed!"
+    },
+    "diff_check": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "observed_exit_code": 0
+    },
+    "limits": [
+      "No native/resource/full-suite execution.",
+      "Pure original cancellation body used an explicit static archived-operand boundary to avoid recorded researcher-prefix admission.",
+      "Default current-prefix byte predicate, exception type and original name are preserved; pytest rendering is removed from the message contract."
+    ]
+  }
+}

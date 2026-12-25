@@ -1,0 +1,74 @@
+/opt/homebrew/Caskroom/miniforge/base/bin/conda run --no-capture-output -n space-nav ruff check src tests
+All checks passed!
+/opt/homebrew/Caskroom/miniforge/base/bin/conda run --no-capture-output -n space-nav python -m pytest -q -ra --offline
+........................................................................ [  0%]
+........................................................................ [  1%]
+........................................................................ [  1%]
+.....................................................................s.. [  2%]
+...ssssss............................................................... [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+..........F
+=================================== FAILURES ===================================
+______ test_first_traceback_is_flushed_while_later_test_still_runs[call] _______
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-763/test_first_traceback_is_flushe0')
+phase = 'call'
+
+    @pytest.mark.parametrize("phase", ["call", "setup"])
+    def test_first_traceback_is_flushed_while_later_test_still_runs(tmp_path: Path, phase: str) -> None:
+        root, output = tmp_path / "project", tmp_path / "report"
+        fixture = "@pytest.fixture\ndef broken(): raise RuntimeError('first-setup-failure')\n"
+        first = ("def test_first(broken): pass\n" if phase == "setup" else
+                 "def test_first(): raise RuntimeError('first-call-failure')\n")
+        release = tmp_path / "release"
+        project(root, "import pytest, time\nfrom pathlib import Path\n" + fixture + first +
+                "def test_later():\n deadline=time.monotonic()+10\n"
+                f" while not Path({str(release)!r}).exists():\n"
+                "  assert time.monotonic()<deadline\n  time.sleep(0.01)\n")
+        with (tmp_path / "console").open("w") as console:
+            process = subprocess.Popen([sys.executable, "-m", "pytest", "-p", "ci_report", "-q"],
+                                       cwd=root, env=plugin_environment(output), stdout=console,
+                                       stderr=subprocess.STDOUT)
+            try:
+                deadline = time.monotonic() + 8
+                started_later = False
+                while time.monotonic() < deadline:
+                    events = (output / "events.jsonl").read_text() if (output / "events.jsonl").exists() else ""
+                    started_later = "CI start: test_example.py::test_later" in (tmp_path / "console").read_text()
+                    if f"first-{phase}-failure" in events and started_later:
+                        break
+                    time.sleep(0.01)
+>               assert started_later, (tmp_path / "console").read_text()
+E               AssertionError: CI start: test_example.py::test_first 
+E                 FCI report: test_example.py::test_first call
+E                 >   def test_first(): raise RuntimeError('first-call-failure')
+E                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                 E   RuntimeError: first-call-failure
+E                 
+E                 test_example.py:5: RuntimeError
+E                 
+E                 =================================== FAILURES ===================================
+E                 __________________________________ test_first __________________________________
+E                 
+E                 >   def test_first(): raise RuntimeError('first-call-failure')
+E                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                 E   RuntimeError: first-call-failure
+E                 
+E                 test_example.py:5: RuntimeError
+E                 =========================== short test summary info ============================
+E                 FAILED test_example.py::test_first - RuntimeError: first-call-failure
+E                 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+E                 1 failed in 0.01s
+E                 
+E               assert False
+
+tests/test_ci_observability.py:186: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_bezier_local_targeting.py:602: exact historical-environment check; enable with --run-archive
+SKIPPED [6] tests/test_bezier_local_targeting.py:621: exact historical-environment check; enable with --run-archive
+FAILED tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[call]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 651 passed, 7 skipped, 531 deselected in 28.20s

@@ -16,6 +16,7 @@ from space_nav import research_precision_campaign as campaign
 from space_nav.research_precision_profiles import EXPLICIT_PROFILE_IDS
 from space_nav.research_sensitivity_native import expected_settings
 from test_research_precision_audit import _campaign, _put, _raw, _zip, _recipe
+from portable_artificial_inputs import source_snapshot
 
 REPO = Path(campaign.__file__).resolve().parents[2]
 
@@ -34,19 +35,28 @@ def _legacy_artificial_request(tmp_path: Path, *, case: str = 'success', p3: boo
     inputs['flight_time_s'] = 10.
     inputs['settings'] = expected_settings()
     inputs['native']['repository'] = str(REPO)
-    old_meta = json.loads((REPO/'docs/adr/experiments/0402-qualification.json').read_bytes())
     with zipfile.ZipFile(REPO/'docs/adr/experiments/0403-continuous-retained-evidence.zip') as archive:
-        ancestry = json.loads(archive.read('run/science/input.json'))['inputs']['native']['prior']['source_sha256']
-    inputs['native']['prior']['source_sha256'] = ancestry
-    physical = {str(REPO/'src/space_nav'/name): digest for name, digest in ancestry.items()}
+        physical_roles = json.loads(archive.read('run/science/input.json'))['inputs']['native']['prior']['source_sha256']
+    # Reuse only the declared role names, never historical bytes or identities.
+    current = source_snapshot(REPO, [path.relative_to(REPO).as_posix()
+        for path in sorted((REPO/'src/space_nav').glob('*.py'))])
+    new_modules = {'research_precision_profiles.py', 'research_precision_campaign.py', 'research_precision_audit.py'}
+    old = {name: digest for name, digest in current.items() if Path(name).name not in new_modules}
+    for name in old:
+        if Path(name).name in {'research.py', 'research_propagation.py', 'research_sensitivity_native.py',
+                               'trajectory.py', '_owner_endpoint_run.py'}:
+            old[name] = sha256(('artificial prior source '+Path(name).relative_to(REPO).as_posix()).encode()).hexdigest()
+    physical_paths = source_snapshot(REPO, ['src/space_nav/'+name for name in physical_roles])
+    physical = {name: old[name] for name in physical_paths}
+    inputs['native']['prior']['source_sha256'] = {Path(name).relative_to(REPO/'src/space_nav').as_posix(): digest
+                                                for name, digest in physical.items()}
     inputs['native']['preflight']['physical_source_sha256'] = physical
     selected['row']['id'] = selected['row']['index'] = 7
     selected['row']['role'] = 'objective'
-    current = campaign._runtime_sources(REPO)
     qualification = data['qualification']
+    qualification['artificial_provenance'] = 'fresh portable fixture; no historical machine or qualification claim'
     qualification.update(runtime_source_sha256=current,
-        qualified_scipy_source_sha256=old_meta['qualified_scipy_source_sha256'],
-        ancestral_runtime_source_sha256=old_meta['runtime_source_sha256'],
+        ancestral_runtime_source_sha256=old,
         numerical_source_sha256={path: digest for path, digest in current.items()
             if Path(path).name in ('research.py', 'research_propagation.py')},
         p3_qualified=p3, qualified_profile_ids=list(EXPLICIT_PROFILE_IDS if p3 else EXPLICIT_PROFILE_IDS[:3]))
@@ -169,10 +179,12 @@ def artificial_request(tmp_path: Path, *, case: str = 'success', p3: bool = Fals
     ssb = next(ast.literal_eval(node.value) for node in parsed.body if isinstance(node, ast.Assign)
                and any(isinstance(target, ast.Name) and target.id == 'ROWS' for target in node.targets))
     current = campaign._runtime_sources(REPO)
-    prior_path = REPO/'docs/adr/experiments/0404-precision-qualification.json'
-    prior = json.loads(prior_path.read_bytes())
     qpath = Path(request['qualification']['path'])
     qualification = json.loads(qpath.read_bytes())
+    prior_path = tmp_path/'artificial-prior-qualification.json'
+    prior = deepcopy(qualification)
+    prior['artificial_provenance'] = 'fresh artificial prior; no historical machine or qualification claim'
+    _put(prior_path, prior)
     qualification.update(method=campaign.TRANSLATED_METHOD, origin_mode=campaign.ORIGIN_MODE,
         prior_qualification=_reference(prior_path), prior_qualified_runtime_source_sha256=prior['runtime_source_sha256'],
         numerical_source_sha256={name: digest for name, digest in current.items()
@@ -547,6 +559,10 @@ def test_actual_published_ssb_unit_domain_joins_without_current_qualification(mo
     qpath = exp/'0406-fixed-origin-qualification.json'
     assert sha256(qpath.read_bytes()).hexdigest() == '7e05fce2be93f135e6e6bf97906d5538dbce071a4b03d6f8b9308dbefb1e6152'
     qualification = json.loads(qpath.read_bytes())
+    prior = qualification['prior_qualification']
+    portable_prior = exp / '0404-precision-qualification.json'
+    assert sha256(portable_prior.read_bytes()).hexdigest() == prior['sha256']
+    qualification['prior_qualification'] = {**prior, 'path': str(portable_prior)}
     values = campaign._saved_ssb(request, selected, archived, pins)
     data = {'request': request, 'selected': selected, 'saved_p0': archived, 'ssb_profiles': values}
     independent._translated_anchors(data, qualification)

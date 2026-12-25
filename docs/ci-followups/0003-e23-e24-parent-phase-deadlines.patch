@@ -1,0 +1,44 @@
+--- a/src/space_nav/research_central_response_cli.py
++++ b/src/space_nav/research_central_response_cli.py
+@@ -11,0 +12 @@
++from fractions import Fraction
+@@ -12,0 +14 @@
++import math
+@@ -39,0 +42,15 @@
++
++
++def _deadline(start: float, limit_s: float) -> float:
++    """Round a deadline inward under both exact and float subtraction."""
++    if not math.isfinite(start) or not math.isfinite(limit_s) or start < 0 or limit_s <= 0:
++        raise ValueError("finite nonnegative start and positive limit required")
++    deadline = start + limit_s
++    if not math.isfinite(deadline):
++        raise ValueError("finite deadline required")
++    while (deadline - start > limit_s
++           or Fraction(deadline) - Fraction(start) > Fraction(limit_s)):
++        deadline = math.nextafter(deadline, -math.inf)
++    if deadline <= start:
++        raise ValueError("no representable future deadline within limit")
++    return deadline
+@@ -270 +287 @@
+-    deadline = min(start + 60, request['deadline_s'])
++    deadline = min(_deadline(start, 60.), request['deadline_s'])
+@@ -371 +388 @@
+-    state: dict[str, Any] = {'deadline_s': start + caps['total'], 'claimed': False}
++    state: dict[str, Any] = {'deadline_s': _deadline(start, caps['total']), 'claimed': False}
+@@ -405 +422 @@
+-            phase_deadline = min(phase_start + caps[phase], deadline)
++            phase_deadline = min(_deadline(phase_start, caps[phase]), deadline)
+--- a/src/space_nav/research_central_trial_cli.py
++++ b/src/space_nav/research_central_trial_cli.py
+@@ -30,0 +31 @@
++_deadline = response._deadline
+@@ -228 +229 @@
+-    deadline = min(start+_CAPS[phase], request['deadline_s'])
++    deadline = min(_deadline(start, _CAPS[phase]), request['deadline_s'])
+@@ -286 +287 @@
+-    state: dict[str, Any] = {'deadline_s': start+caps['total'], 'claimed': False}
++    state: dict[str, Any] = {'deadline_s': _deadline(start, caps['total']), 'claimed': False}
+@@ -317 +318 @@
+-            phase_deadline = min(phase_start+caps[phase], deadline)
++            phase_deadline = min(_deadline(phase_start, caps[phase]), deadline)

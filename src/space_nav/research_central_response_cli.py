@@ -9,7 +9,9 @@ import argparse
 from collections.abc import Sequence
 from contextlib import ExitStack
 from copy import deepcopy
+from fractions import Fraction
 from hashlib import sha256
+import math
 from pathlib import Path
 import signal
 import sys
@@ -37,6 +39,21 @@ _CONTEXT = ('candidate', 'environment', 'initial_state', 'orientation', 'origin'
             'target_state', 'time_scale')
 _UNITS = {'position': 'm', 'velocity': 'm/s', 'mass': 'kg',
           'angular_parameter': 'rad', 'burn_parameter': 'fraction'}
+
+
+def _deadline(start: float, limit_s: float) -> float:
+    """Round a deadline inward under both exact and float subtraction."""
+    if not math.isfinite(start) or not math.isfinite(limit_s) or start < 0 or limit_s <= 0:
+        raise ValueError("finite nonnegative start and positive limit required")
+    deadline = start + limit_s
+    if not math.isfinite(deadline):
+        raise ValueError("finite deadline required")
+    while (deadline - start > limit_s
+           or Fraction(deadline) - Fraction(start) > Fraction(limit_s)):
+        deadline = math.nextafter(deadline, -math.inf)
+    if deadline <= start:
+        raise ValueError("no representable future deadline within limit")
+    return deadline
 
 
 def _same(left: Any, right: Any, label: str) -> None:
@@ -267,7 +284,7 @@ def run_phase(mode: str, request_path: Path, output: Path) -> dict[str, Any]:
     _require(mode in ('produce', 'audit'), 'phase must be produce or audit')
     start = time.monotonic()
     request = _request(request_path)
-    deadline = min(start + 60, request['deadline_s'])
+    deadline = min(_deadline(start, 60.), request['deadline_s'])
     _same(str(output.resolve()), request['output'], 'canonical output location')
     request_pin = cli._digest(request_path)
     if mode == 'produce' and output.exists():
@@ -368,7 +385,7 @@ def run_episode(request_path: Path, output: Path, *,
         value = sensitivity.number(raw, 'phase cap')
         _require(key in caps and 0 < value <= caps[key], 'only smaller phase caps permitted')
         caps[key] = value
-    state: dict[str, Any] = {'deadline_s': start + caps['total'], 'claimed': False}
+    state: dict[str, Any] = {'deadline_s': _deadline(start, caps['total']), 'claimed': False}
     try:
         with _episode_watchdog(state['deadline_s']):
             return _run_episode(request_path, output, start, caps, state)
@@ -402,7 +419,7 @@ def _run_episode(request_path: Path, output: Path, start: float,
         cli._check(deadline)
         for phase in ('produce', 'audit'):
             phase_start = time.monotonic()
-            phase_deadline = min(phase_start + caps[phase], deadline)
+            phase_deadline = min(_deadline(phase_start, caps[phase]), deadline)
             observed: dict[str, Any] = {'phase': phase, 'start_s': phase_start,
                                         'deadline_s': phase_deadline, 'process': None}
             phases.append(observed)

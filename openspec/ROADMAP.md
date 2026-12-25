@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-24. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-25. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -11,13 +11,21 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
+[ADR0453](../docs/adr/0453-integrate-ci-with-ignition-qualification.md)
+locally qualifies the CI/E45.2 integration: 12,101 portable passes / 53
+historical skips, 531 live passes, unchanged 4,086-file/index freeze and
+fresh manufactured controls plus guarded receipt replay. Both histories,
+old evidence and scientific gates are preserved. Normal merge publication,
+actual remote and combined CI are pending; E45.3 stays excluded. Physical
+validation and target closure remain false.
+
 [ADR0451](../docs/adr/0451-retain-exact-hour-checkpoint-coast.md) retains E44's
 one-day numerical construction: 50 native arcs, all 25 endpoints accepted per
 profile, unchanged original gates and passing independent cold audit/review.
 Maximum T2/T3 position difference is 0.0044823975240341 m. This verifies the
 fixed case39 day ladder, not a universal endpoint fix or physical accuracy.
 E44's qualification, failed attempts and original E41/E42/E43 refusals remain
-immutable; the latest verified stage is `684f8f5`.
+immutable; that historical verified stage is `684f8f5`.
 
 [ADR0452](../docs/adr/0452-design-accepted-ignition-rebaseline.md) selects E45:
 a fixed-command numerical ignition-seam rebaseline of the accepted case30 T2 /

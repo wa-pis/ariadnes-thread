@@ -1,0 +1,51 @@
+{
+  "original_producer_start_s": 500.000000014,
+  "original_producer_deadline_s": 560.0000000140001,
+  "original_producer_float_cap_s": 60.00000000000006,
+  "original_exact_overflow_refusal": "ValueError: E23 successful producer evidence required",
+  "candidate_actual_e23_producer_auditor_passed": true,
+  "tampered_outward_receipt_still_refused": "ValueError: E23 successful producer evidence required",
+  "original_e24_actual_previous_guard_refusal": "E23 successful prior phase required",
+  "candidate_e24_phase_data_boundary_previous_guard_passed": true,
+  "parents_with_artificial_worker_receipts": {
+    "E23": {
+      "original_refusal": "ValueError: E23 produce successful on-time receipt",
+      "original_dispatched": [
+        "produce"
+      ],
+      "candidate_dispatched": [
+        "produce",
+        "audit"
+      ],
+      "candidate_parent_passed": true,
+      "original_outer_exact_cap_s": "2638827906662401/17592186044416",
+      "candidate_outer_exact_cap_s": "2638827906662399/17592186044416"
+    },
+    "E24": {
+      "original_refusal": "ValueError: E23 successful on-time child receipt",
+      "original_dispatched": [
+        "construct"
+      ],
+      "candidate_dispatched": [
+        "construct",
+        "proposal-audit",
+        "native",
+        "result-audit"
+      ],
+      "candidate_parent_passed": true,
+      "original_outer_exact_cap_s": "7388718138654721/17592186044416",
+      "candidate_outer_exact_cap_s": "7388718138654719/17592186044416"
+    }
+  },
+  "constructor_cases": 28,
+  "invalid_constructor_inputs_refused": 6,
+  "unchanged_admission_guards_ast": true,
+  "scientific_imports": [],
+  "source_mutations": false,
+  "editable_install": false,
+  "full_qualification": false,
+  "boundary": "Only clocks and explicitly marked protocol/worker data are artificial; actual E23 predictor/auditor and E24 previous-receipt guards, parent source/hash/claim/stdout joins, timers and durable parent writes execute.",
+  "elapsed_s": 0.46833416703157127,
+  "protected_source_files_unchanged": 156,
+  "checkout_head": "65e2aa3d3ab38130bf724fe92693b9878e815a6c"
+}

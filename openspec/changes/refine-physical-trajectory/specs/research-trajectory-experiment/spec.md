@@ -1,5 +1,24 @@
 ## ADDED Requirements
 
+### Requirement: Integrate CI repairs with exact E45 source authority
+
+E45.2 SHALL follow ADR0453 for the authorized merge of local `dff8d3d` and
+remote `0e860d8`, preserving both Git histories and every ADR0452 scientific
+gate. Previous qualification evidence SHALL remain immutable and scoped to
+its measured source tree.
+
+#### Scenario: Admit only the four reviewed production replacements
+
+- **WHEN** combined-tree E45 source compatibility admits a CI production change
+- **THEN** each of the four paths SHALL match the exact old and new SHA256 pair in `0453-ci-integration-plan.json`; a wrong old/new hash, unknown source, deletion or altered scientific helper SHALL refuse before native dispatch
+- **AND** default/legacy E42/E43/E44 admission SHALL remain unchanged; a fresh independent source/API review SHALL bind all actual executable and collector pins without wildcard approval or ignored context mismatches
+
+#### Scenario: Qualify and publish the actual combined tree
+
+- **WHEN** integrated E45.2 claims completion
+- **THEN** all original CI and E45 success/refusal assertions SHALL be preserved, historical full E44 controller execution SHALL remain archive-only, focused compatibility and full CI infrastructure tests SHALL pass, and both frozen complete portable/live lanes SHALL pass with new manufactured E45 evidence and honest resources
+- **AND** fresh controlled/collector/source authority and a guarded independent receipt replay SHALL pass; normal publication SHALL preserve both parents and verify actual remote and merged CI. Changed remote source SHALL invalidate carry-over qualification. E45.3 SHALL remain unstarted.
+
 ### Requirement: Rebaseline the accepted ignition seam with fixed commands
 
 E45 SHALL follow ADR0452 as a fresh numerical forward-baseline campaign for

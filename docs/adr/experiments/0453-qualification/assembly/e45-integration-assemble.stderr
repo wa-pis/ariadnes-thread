@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/private/tmp/e45-integration-assemble-qualification-v2.py", line 50, in <module>
+    assert summary['full_observer_result']['exit_code'] == 0
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'full_observer_result'

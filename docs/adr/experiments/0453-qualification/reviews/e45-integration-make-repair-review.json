@@ -1,0 +1,105 @@
+{
+  "E45_3_authorized": false,
+  "added_helper": "_isolated_make_environment",
+  "blockers": [],
+  "changed_function": "test_make_directory_variable_collision_is_cleared_at_ci_boundary",
+  "collector_source_sha256": {
+    "tests/test_research_checkpoint_native.py": "aca7312d37d513a9757a2798753d016082955468c6a5e1edd9ee93c617eec71c",
+    "tests/test_research_ignition_native.py": "188737546baffc7ec2876f2703cffe8899d317a5acddb2121eb4d43289030f68"
+  },
+  "failed_full01": {
+    "first_observed_failure": "tests/test_ci_observability.py::test_make_directory_variable_collision_is_cleared_at_ci_boundary",
+    "full_live_started": false,
+    "operator_record": "/private/tmp/e45-integration-full-01/operator-interruption.json",
+    "operator_record_sha256": "3555de816a2cd677fcfccf6ffd04bb19ac30eced52f966fee95786d758aef72f",
+    "pytest_summary": "1 failed, 3444 passed, 20 skipped, 531 deselected in 501.72s",
+    "qualification_passed": false
+  },
+  "full01_snapshot_comparison": {
+    "added_nonignored_paths": [],
+    "changed_paths": [
+      "tests/test_ci_observability.py"
+    ],
+    "missing_paths": [],
+    "snapshot_path": "/private/tmp/e45-integration-full-01/snapshot-before.json",
+    "snapshot_sha256": "98f123f454c2e94e353fdf0758243c6ecbccbdd3f9bc3001b1b0c2c44ded4973"
+  },
+  "full02_qualification_directory": "/private/tmp/e45-integration-full-02",
+  "full02_snapshot_comparison": {
+    "all_164_source_pins_match_prior_source_api_review": true,
+    "all_19_reviewed_test_helpers_match_prior_source_api_review": true,
+    "both_collector_pins_match_prior_source_api_review": true,
+    "frozen_file_count": 4086,
+    "head": "dff8d3d5e5ce3d30b54fb3cf3a27b97cbdc87ab8",
+    "merge_head": "0e860d850690db991dd342afef86ff899a315836",
+    "raw_index_matches_full02_start": true,
+    "raw_index_sha256": "eed2e71936c6806ddc9cbf59e2c49fdb3b2f23950dc39e5acb4d9c7b671af2b3",
+    "repaired_ci_observability_pin_matches": true,
+    "snapshot_path": "/private/tmp/e45-integration-full-02/snapshot-before.json",
+    "snapshot_sha256": "9b8e7a175e5c779b81d060ca238167aedc1f09f873ab83f87be8e1d379fdd673"
+  },
+  "limitations": [
+    "This is a narrow static repair review, not an independently rerun test result or full qualification.",
+    "The reported 27-case, Ruff and strict OpenSpec results came from root; this reviewer did not execute them.",
+    "The new full02 snapshot pins the repaired test file and matches all reviewed source/collector/helper bytes. Full02 still must complete both required lanes, fresh manufactured package and guarded receipt replay. Full01 cannot be relabeled as passing.",
+    "No checkout, index, docs, refs or commits were written by this reviewer; this report is external only."
+  ],
+  "make_environment_transport_removed": [
+    "GNUMAKEFLAGS",
+    "MAKEFLAGS",
+    "MAKELEVEL",
+    "MAKEOVERRIDES",
+    "MFLAGS"
+  ],
+  "native_or_spice_calls_by_reviewer": 0,
+  "passed": true,
+  "physical_validation": false,
+  "prior_source_api_receipt": {
+    "path": "/private/tmp/e45-integration-final-source-review.json",
+    "reviewed_test_helper_identity_still_matches": true,
+    "sha256": "5e38cc33a9e87f702657d3cf848123623a1c9e3ee5907f8e2dc30494b4d61f43",
+    "source_and_collector_identity_still_matches": true
+  },
+  "qualification_status": "pending",
+  "remote_parent": "0e860d850690db991dd342afef86ff899a315836",
+  "reported_verification_from_root": {
+    "context": "Actual parent Make invocation with CLI CONDA",
+    "independently_executed_by_reviewer": false,
+    "ruff_src_tests_scripts_passed": true,
+    "strict_openspec_passed": true,
+    "whole_observability_module_cases_passed": 27
+  },
+  "repository": "/Users/agrudin/dev/my/ariadna",
+  "reviewed": true,
+  "reviewed_at_utc": "2026-12-24T21:34:28.825386+00:00",
+  "reviewed_file": {
+    "new_sha256": "7dfa768fadb981ecbff23152503b7bbe15cca2745fc1c1a79aea0945b640175e",
+    "old_remote_and_full01_sha256": "4460c990797b8c9a2baaf455712f63ca47f356109aee036c13c3ea58cdc678ee",
+    "path": "tests/test_ci_observability.py"
+  },
+  "reviewer": "integration_science_review independent read-only child agent",
+  "schema": "ariadna-e45-integration-make-repair-review-v1",
+  "scope": "Narrow static source/AST review of the Make environment regression test repair; no tests, native/science code or qualification audits executed.",
+  "static_findings": [
+    "The only checkout-file change after failed full01 is tests/test_ci_observability.py. The only modified existing function is the directory-CONDA collision test; every other function and test is unchanged and no test name was removed.",
+    "The helper removes only GNU Make transport variables from subprocess environment dictionaries. It preserves the deliberately colliding CONDA directory operand, PATH and all unrelated environment values; the outer process environment is not mutated.",
+    "The direct case still requires Make with directory-valued CONDA to fail with Permission denied, then requires env -u CONDA to use the artificial PATH conda executable successfully with exactly the original command operands. The original expected output literal is factored unchanged into expected.",
+    "The additional outer-cli-override case obtains actual Make transport by invoking a manufactured outer Makefile with an explicit executable-valued CONDA and Python path. It captures only Make transport plus CONDA, asserts that the real override was exported, reproduces the former false-negative by demanding the inherited override succeeds, then strips transport and executes both original negative and positive checks.",
+    "The fix does not add skip/xfail, weaken subprocess return-code or output predicates, suppress failure evidence, edit production CI scripts, change suite selection, alter science guards, or change any numerical tolerance.",
+    "All 164 production source pins, both collector pins and all 19 test/helper pins in the preceding source/API receipt are unchanged. That exact source/API receipt remains applicable; this supplemental review binds the new infrastructural test bytes for a fresh full02 checkout snapshot.",
+    "Full01 remains immutable failed/interrupted evidence; its recorded qualification_passed=false, first failing test and partial pytest summary are preserved. Fresh full02 completion remains required and is not inferred from this review."
+  ],
+  "target_closure": false,
+  "tests_or_audits_run_by_reviewer": false,
+  "verified_counts": {
+    "collector_files_rechecked": 2,
+    "existing_functions_unchanged": 18,
+    "full01_checkout_file_hashes_compared": 4086,
+    "new_parameterized_test_case_count": 2,
+    "new_test_function_count": 16,
+    "old_test_function_count": 16,
+    "previous_reviewed_test_helpers_rechecked": 19,
+    "production_source_files_rechecked": 164
+  },
+  "verified_source_map_sha256": "15eb608f4abf51e04b2e880d39d808e1c0a233d72ec342e5196ae352f120a292"
+}

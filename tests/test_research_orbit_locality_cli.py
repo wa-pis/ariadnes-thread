@@ -139,7 +139,7 @@ def test_actual_cold_parent_native_checker_full_or_partial_volume(
         else:
             assert len(raw["rows"]) == 172 and len(raw["diagnostics"]["columns"]) == 84
     # Keep only useful named evidence paths for the owner's qualification archive.
-    marker = Path("/private/tmp") / (
+    marker = tmp_path / (
         "ariadna-e29-locality-cold-" + (failure or "complete") + "-path.txt"
     )
     marker.write_text(str(output) + "\n")

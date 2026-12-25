@@ -1,0 +1,83 @@
+{
+  "scope": "Local pure collection after final repairs; compared to genuine65 Linux artifact. Does not substitute full remote execution.",
+  "comparisons": {
+    "portable": {
+      "before": 11683,
+      "after": 11689,
+      "removed": [],
+      "old_relative_order_preserved": true,
+      "added": [
+        "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[changed]",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[matching]",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[missing]",
+        "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap[8185.385673828]",
+        "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap[8186.385673828]"
+      ],
+      "sha256": "e491fd08fbcc99a0d15115520b49536c3d92cdff1542ef734a4389369df2e600"
+    },
+    "live": {
+      "before": 531,
+      "after": 531,
+      "removed": [],
+      "old_relative_order_preserved": true,
+      "added": [],
+      "sha256": "cd0a7728c8729ed7aa1292684027dd6d3df71c4e2878599fae3beb99655c85f4"
+    },
+    "archive": {
+      "before": 52,
+      "after": 52,
+      "removed": [],
+      "old_relative_order_preserved": true,
+      "added": [],
+      "sha256": "cbf2c2acfd3414f6cdcc80511e83d101d5eb108cdcf787342c1d0429948c3e8e"
+    }
+  },
+  "commands": {
+    "portable": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--collect-only",
+        "-q",
+        "--offline"
+      ],
+      "elapsed_s": 5.212120916927233,
+      "returncode": 0
+    },
+    "live": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--collect-only",
+        "-q",
+        "-m",
+        "live"
+      ],
+      "elapsed_s": 2.008951000054367,
+      "returncode": 0
+    },
+    "archive": {
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav-ci-integration-20261223/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--collect-only",
+        "-q",
+        "--run-archive",
+        "-m",
+        "archive"
+      ],
+      "elapsed_s": 1.91420991695486,
+      "returncode": 0
+    }
+  }
+}

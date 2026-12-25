@@ -1,0 +1,93 @@
+/opt/homebrew/Caskroom/miniforge/base/bin/conda run --no-capture-output -n space-nav ruff check src tests
+All checks passed!
+/opt/homebrew/Caskroom/miniforge/base/bin/conda run --no-capture-output -n space-nav python -m pytest -q -ra --offline
+........................................................................ [  0%]
+........................................................................ [  1%]
+........................................................................ [  1%]
+.....................................................................s.. [  2%]
+...ssssss............................................................... [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+...................F.................................................... [  5%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+.................................................................s...... [  7%]
+........................................................................ [  8%]
+..s...........................................s......................... [  8%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 13%]
+................................................s....................... [ 14%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+....................................s................................... [ 17%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+ssss.................................................................... [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+................s....................................................... [ 24%]
+............s........................................................... [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+.......ss
+=================================== FAILURES ===================================
+_______ test_make_directory_variable_collision_is_cleared_at_ci_boundary _______
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-758/test_make_directory_variable_c0')
+
+    def test_make_directory_variable_collision_is_cleared_at_ci_boundary(tmp_path: Path) -> None:
+        """The setup action's directory variable must not become Make's executable."""
+        prefix, binary = tmp_path / "artificial-conda-prefix", tmp_path / "bin"
+        prefix.mkdir()
+        binary.mkdir()
+        executable = binary / "conda"
+        executable.write_text("#!/bin/sh\nprintf 'artificial-conda-command:%s\\n' \"$*\"\n")
+        executable.chmod(0o755)
+        (tmp_path / "Makefile").write_text("CONDA ?= conda\ncheck:\n\t@$(CONDA) run -n $(ENV) echo fixture\n")
+        env = {**os.environ, "CONDA": str(prefix), "PATH": str(binary) + os.pathsep + os.environ["PATH"]}
+        command = ["make", "ENV=space-nav-artificial-check", "check"]
+        inherited = subprocess.run(command, cwd=tmp_path, env=env, capture_output=True, text=True, check=False)
+>       assert inherited.returncode != 0 and "Permission denied" in inherited.stderr
+E       AssertionError: assert (2 != 0 and 'Permission denied' in '\nEnvironmentLocationNotFound: Not a conda environment: /opt/homebrew/Caskroom/miniforge/base/envs/space-nav-artificial-check\n\nmake[1]: *** [check] Error 1\n')
+E        +  where 2 = CompletedProcess(args=['make', 'ENV=space-nav-artificial-check', 'check'], returncode=2, stdout='', stderr='\nEnvironm... environment: /opt/homebrew/Caskroom/miniforge/base/envs/space-nav-artificial-check\n\nmake[1]: *** [check] Error 1\n').returncode
+E        +  and   '\nEnvironmentLocationNotFound: Not a conda environment: /opt/homebrew/Caskroom/miniforge/base/envs/space-nav-artificial-check\n\nmake[1]: *** [check] Error 1\n' = CompletedProcess(args=['make', 'ENV=space-nav-artificial-check', 'check'], returncode=2, stdout='', stderr='\nEnvironm... environment: /opt/homebrew/Caskroom/miniforge/base/envs/space-nav-artificial-check\n\nmake[1]: *** [check] Error 1\n').stderr
+
+tests/test_ci_observability.py:301: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_bezier_local_targeting.py:602: exact historical-environment check; enable with --run-archive
+SKIPPED [6] tests/test_bezier_local_targeting.py:621: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_corrected_inputs.py:42: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_corrected_inputs.py:221: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_corrected_integrator.py:197: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_earth_coast_study.py:171: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_fixed_gravity_inputs.py:300: exact historical-environment check; enable with --run-archive
+SKIPPED [4] tests/test_historical_ci_admission.py:377: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_moving_inputs.py:52: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_moving_inputs.py:222: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_native_epoch_workflow.py:209: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_native_epoch_workflow.py:217: exact historical-environment check; enable with --run-archive
+FAILED tests/test_ci_observability.py::test_make_directory_variable_collision_is_cleared_at_ci_boundary
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/gzip.py:629: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+1 failed, 3444 passed, 20 skipped, 531 deselected in 501.72s (0:08:21)

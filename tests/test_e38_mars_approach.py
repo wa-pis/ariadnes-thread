@@ -10,6 +10,8 @@ from typing import Any
 
 import pytest
 
+from test_historical_ci_admission import admitted_or_static, cold_saved_result
+
 from space_nav import trajectory as physical
 from space_nav.research_e33.admission import load_archive
 from space_nav.research_e36.trial import decode, digest, mass_rate, words
@@ -28,8 +30,7 @@ def test_archive_tangent_and_cold_unqualified_dispatch(tmp_path: Path) -> None:
 
     output = tmp_path/"saved.json"
     status = launch("saved", str(output), str(ROOT))
-    assert status.returncode == 0, status.stderr.decode()
-    saved = read(output)
+    saved = cold_saved_result(status, output, ROOT, "E38-output")
     assert saved["tangential_fraction"] == pytest.approx(0.856008, abs=1e-6)
     thrust = float.fromhex(saved["original"]["thrust_n_hex"])
     old = ev.measure(saved["left"]["T2"], saved["original"]["goal"], 0.0, saved["tangential_fraction"], thrust)
@@ -42,7 +43,7 @@ def test_archive_tangent_and_cold_unqualified_dispatch(tmp_path: Path) -> None:
 
 
 def test_archive_phase_mass_and_resource_drift() -> None:
-    saved = ev.anchor(ROOT)
+    saved = admitted_or_static(ROOT, "E38", ev.anchor)
     prior = read(ROOT/"docs/adr/experiments/0437/inputs.json")
     vehicle = load_archive(ROOT).scenario.spacecraft
     direction = physical._direction_tnw_from_angles(*decode(saved["saved"]["controls_hex"][3:5], 2))

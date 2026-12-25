@@ -1,0 +1,462 @@
+{
+  "51381769636": {
+    "mode": "candidate-full",
+    "head": "cd90abfd58f5e89260216f8a85862137cbeef195",
+    "actual_collected531": true,
+    "collection_order_matches": true,
+    "snapshots_identical": true,
+    "snapshots_clean": true,
+    "frozen_files": 3862,
+    "protected_source_files": 156,
+    "all156_sources_equal684": true,
+    "CLI": 0,
+    "native_smoke": 0,
+    "isolated_import": 0,
+    "history": {
+      "15c743fe9530d9d737d5263fbca9b7ff67612946": 7,
+      "19e3b38064edebe98212d762228ae1949981de66": 8,
+      "c51cfc76d941f368ad1af9dab47bf68b609c5bdc": 5
+    },
+    "native_stdout": "Real standard TudatPy kernels loaded; SpiceyPy 8.2.0",
+    "installed_stdout": "/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/__init__.py",
+    "result": {
+      "checks": {
+        "at_least_one_pass": true,
+        "checkout_unchanged": true,
+        "complete": true,
+        "junit_complete": true,
+        "junit_success": true,
+        "nonempty": true,
+        "pytest_success": true,
+        "same_order_and_collection": true
+      },
+      "elapsed_s": 839.6661983839999,
+      "head": "cd90abfd58f5e89260216f8a85862137cbeef195",
+      "lane": "live",
+      "success": true,
+      "tests": 531
+    },
+    "actual_order_and_summary_match": true,
+    "report_nodeids_match": true,
+    "summary_complete": true,
+    "collection_errors": [],
+    "incomplete": [],
+    "phase_counts": {
+      "call:passed": 484,
+      "setup:passed": 487,
+      "teardown:passed": 531,
+      "setup:skipped": 44,
+      "call:skipped": 3
+    },
+    "outcomes": {
+      "passed": 484,
+      "skipped": 47
+    },
+    "junit_count": 531,
+    "junit_nodeids_exact": true,
+    "junit_failures": 0,
+    "junit_errors": 0,
+    "junit_skips": 47,
+    "skipped": [
+      {
+        "nodeid": "tests/test_native_terminal_live.py::test_frozen_time_and_known_rollback_controls_qualify_bridge",
+        "reason": "pinned native Time ABI"
+      },
+      {
+        "nodeid": "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_clock_and_actual_controller_qualification",
+        "reason": "pinned native Time ABI"
+      },
+      {
+        "nodeid": "tests/test_research_departure_grid_time.py::test_pinned_clock_abi_and_source_build_without_loading_trajectory",
+        "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+      },
+      {
+        "nodeid": "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[same-hour]",
+        "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+      },
+      {
+        "nodeid": "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[rollover]",
+        "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+      },
+      {
+        "nodeid": "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[0.01-1.99]",
+        "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+      },
+      {
+        "nodeid": "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[1e-18-1.000000000000001]",
+        "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+      },
+      {
+        "nodeid": "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[3598.75-3599.875]",
+        "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+      },
+      {
+        "nodeid": "tests/test_research_departure_grid_time.py::test_native_rollover_error_can_exceed_rounding_of_the_short_word",
+        "reason": "constructed Time qualification targets only the retained osx-arm64 build"
+      },
+      {
+        "nodeid": "tests/test_research_native_epoch_capture.py::test_constructed_pinned_native_time_exact_alias_rollover_and_zero",
+        "reason": "pinned native Time ABI"
+      },
+      {
+        "nodeid": "tests/test_research_native_epoch_capture.py::test_constructed_native_normalization_subtraction_and_projection_match_independent_oracle",
+        "reason": "pinned native Time ABI"
+      },
+      {
+        "nodeid": "tests/test_trajectory_ephemeris.py::test_native_queries_preserve_sampled_fpcr",
+        "reason": "Only the Darwin/arm64 fenv ABI has been inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_ephemeris.py::test_native_arithmetic_binary_matches_static_observation",
+        "reason": "No static native arithmetic observation for this platform"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-1]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-2]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-19]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-1]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-2]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-19]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-1]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-2]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-19]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-1.0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-32.0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-1.0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-32.0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-1.0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-32.0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_spk_position_replay_distinguishes_fused_rounding",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_loaded_spk_chain_coverage_contains_candidate_interval[native-readback]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Sun-10-expected_chain0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mercury-1-expected_chain1]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Venus-2-expected_chain2]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Earth-399-expected_chain3]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Moon-301-expected_chain4]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mars-499-expected_chain5]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Jupiter-599-expected_chain6]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Saturn-699-expected_chain7]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[300.0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[150.0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[75.0]",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_saturn_junction_query_order_is_repeatable",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_saturn_source_file_segment_inventory",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      },
+      {
+        "nodeid": "tests/test_trajectory_spk.py::test_unknown_spk_body_has_no_descriptor",
+        "reason": "Only the installed Darwin/arm64 CSPICE ABI was inspected"
+      }
+    ],
+    "original46_skip_nodeid_reasons_retained": true,
+    "additional_existing684_skip": [
+      [
+        "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_clock_and_actual_controller_qualification",
+        "pinned native Time ABI"
+      ]
+    ],
+    "phase_failures": [],
+    "pytest_result": {
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-live/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "-vv",
+        "-rA",
+        "--tb=short",
+        "--show-capture=no",
+        "-m",
+        "live",
+        "--junitxml=/home/runner/work/_temp/ariadna-ci/live/junit.xml"
+      ],
+      "elapsed_s": 839.6661983839999,
+      "returncode": 0
+    },
+    "genuine_checkpoint_native_body_and_markers_ast_equal684": true,
+    "actual_runner_checkpoint_test_file_equals_cd90": true
+  },
+  "51381788082": {
+    "mode": "baseline-diagnostic",
+    "head": "684f8f5a97c3ad73d42d0c178634a27d6c39f77e",
+    "actual_collected531": true,
+    "collection_order_matches": true,
+    "snapshots_identical": true,
+    "snapshots_clean": true,
+    "frozen_files": 3840,
+    "protected_source_files": 156,
+    "all156_sources_equal684": true,
+    "CLI": 0,
+    "native_smoke": 0,
+    "isolated_import": 0,
+    "history": {
+      "15c743fe9530d9d737d5263fbca9b7ff67612946": 7,
+      "19e3b38064edebe98212d762228ae1949981de66": 8,
+      "c51cfc76d941f368ad1af9dab47bf68b609c5bdc": 5
+    },
+    "native_stdout": "Real standard TudatPy kernels loaded; SpiceyPy 8.2.0",
+    "installed_stdout": "/home/runner/work/ariadnes-thread/ariadnes-thread/source/src/space_nav/__init__.py",
+    "result": {
+      "any_failure": false,
+      "complete": false,
+      "mode": "diagnostic-only",
+      "targets": []
+    }
+  },
+  "comparison": {
+    "portable": {
+      "baseline": 11557,
+      "candidate": 11676,
+      "missing": [],
+      "added": [
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[500.0-60.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[500.0-120.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[500.0-150.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[500.0-180.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[500.0-420.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[500.000000014-60.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[500.000000014-120.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[500.000000014-150.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[500.000000014-180.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[500.000000014-420.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[511.99999999999994-60.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[511.99999999999994-120.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[511.99999999999994-150.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[511.99999999999994-180.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[511.99999999999994-420.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[1000000.0-60.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[1000000.0-120.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[1000000.0-150.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[1000000.0-180.0]",
+        "tests/test_artificial_clock.py::test_artificial_deadline_rounds_inward_exactly[1000000.0-420.0]",
+        "tests/test_artificial_clock.py::test_actual_request_admission_retains_exact_cap[-1-150.0]",
+        "tests/test_artificial_clock.py::test_actual_request_admission_retains_exact_cap[-1-420.0]",
+        "tests/test_artificial_clock.py::test_actual_request_admission_retains_exact_cap[0-150.0]",
+        "tests/test_artificial_clock.py::test_actual_request_admission_retains_exact_cap[0-420.0]",
+        "tests/test_artificial_clock.py::test_actual_request_admission_retains_exact_cap[1-150.0]",
+        "tests/test_artificial_clock.py::test_actual_request_admission_retains_exact_cap[1-420.0]",
+        "tests/test_artificial_clock.py::test_actual_request_admission_rejects_expired_deadline[150.0]",
+        "tests/test_artificial_clock.py::test_actual_request_admission_rejects_expired_deadline[420.0]",
+        "tests/test_artificial_clock.py::test_unrounded_artificial_request_reproduces_original_refusal",
+        "tests/test_checkpoint_ci_admission.py::test_static_archive_custody_has_no_current_clock_authority",
+        "tests/test_checkpoint_ci_admission.py::test_actual_recorded_prefix_selector_refuses_each_distinct_damage[missing-root]",
+        "tests/test_checkpoint_ci_admission.py::test_actual_recorded_prefix_selector_refuses_each_distinct_damage[missing-header]",
+        "tests/test_checkpoint_ci_admission.py::test_actual_recorded_prefix_selector_refuses_each_distinct_damage[changed-header]",
+        "tests/test_checkpoint_ci_admission.py::test_actual_recorded_prefix_selector_refuses_each_distinct_damage[linked-root]",
+        "tests/test_checkpoint_ci_admission.py::test_actual_recorded_prefix_selector_refuses_each_distinct_damage[linked-header]",
+        "tests/test_checkpoint_ci_admission.py::test_controlled_guard_follows_a_successful_static_prefix_guard[missing]",
+        "tests/test_checkpoint_ci_admission.py::test_controlled_guard_follows_a_successful_static_prefix_guard[changed]",
+        "tests/test_checkpoint_ci_admission.py::test_controlled_guard_follows_a_successful_static_prefix_guard[linked]",
+        "tests/test_checkpoint_ci_admission.py::test_matching_prefix_requires_every_original_pin",
+        "tests/test_ci_observability.py::test_reporting_preserves_actual_order_selection_outcomes",
+        "tests/test_ci_observability.py::test_history_checks_design_pin_fields_and_names_the_missing_git_object[commit]",
+        "tests/test_ci_observability.py::test_history_checks_design_pin_fields_and_names_the_missing_git_object[path]",
+        "tests/test_ci_observability.py::test_diagnostics_use_collected_optional_groups_and_remain_incomplete[False-False-0]",
+        "tests/test_ci_observability.py::test_diagnostics_use_collected_optional_groups_and_remain_incomplete[True-False-0]",
+        "tests/test_ci_observability.py::test_diagnostics_use_collected_optional_groups_and_remain_incomplete[True-False-7]",
+        "tests/test_ci_observability.py::test_diagnostics_use_collected_optional_groups_and_remain_incomplete[False-True-0]",
+        "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[call]",
+        "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[setup]",
+        "tests/test_ci_observability.py::test_collection_and_interruptions_remain_incomplete[raise RuntimeError('first-collection-failure')\\n-collect]",
+        "tests/test_ci_observability.py::test_collection_and_interruptions_remain_incomplete[def test_interrupted(): raise KeyboardInterrupt\\ndef test_unreached(): pass\\n-start]",
+        "tests/test_ci_observability.py::test_missing_empty_incomplete_and_changed_reports_cannot_pass",
+        "tests/test_ci_observability.py::test_stream_runner_preserves_exit_code_and_separate_pipes",
+        "tests/test_ci_observability.py::test_developer_macro_runs_real_make_and_detects_failure_or_mutation[pass]",
+        "tests/test_ci_observability.py::test_developer_macro_runs_real_make_and_detects_failure_or_mutation[failure]",
+        "tests/test_ci_observability.py::test_developer_macro_runs_real_make_and_detects_failure_or_mutation[mutation]",
+        "tests/test_ci_observability.py::test_make_directory_variable_collision_is_cleared_at_ci_boundary",
+        "tests/test_ci_observability.py::test_published_diagnostics_remove_secrets_and_private_urls",
+        "tests/test_ci_observability.py::test_redaction_is_bounded_for_realistic_two_megabyte_nodeids",
+        "tests/test_ci_observability.py::test_quiet_collection_keeps_exact_artifact_and_immediate_errors",
+        "tests/test_ci_observability.py::test_console_parts_preserve_actual_two_megabyte_nodeid_and_unicode_error[]",
+        "tests/test_ci_observability.py::test_console_parts_preserve_actual_two_megabyte_nodeid_and_unicode_error[\\n]",
+        "tests/test_ci_observability.py::test_sanitize_includes_junit_and_preserves_structured_artifacts",
+        "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit",
+        "tests/test_ci_observability.py::test_external_interrupt_is_not_a_passing_session",
+        "tests/test_e40_seam.py::test_artificial_cold_gate_audits_first_refusal_and_denies_an_extra_pair",
+        "tests/test_earth_coast_study.py::test_parent_refuses_artificial_python_with_wrong_environment_name",
+        "tests/test_historical_ci_admission.py::test_actual_cold_saved_entry_accepts_fresh_artificial_data_boundary[E37]",
+        "tests/test_historical_ci_admission.py::test_actual_cold_saved_entry_accepts_fresh_artificial_data_boundary[E38]",
+        "tests/test_historical_ci_admission.py::test_actual_cold_saved_entry_accepts_fresh_artificial_data_boundary[E39]",
+        "tests/test_historical_ci_admission.py::test_saved_chain_authenticates_original_bytes_and_profile_state_links",
+        "tests/test_historical_ci_admission.py::test_historical_fixture_digest_rejects_a_changed_byte",
+        "tests/test_historical_ci_admission.py::test_actual_cold_tnw_rejects_artificial_mutations[runtime]",
+        "tests/test_historical_ci_admission.py::test_actual_cold_tnw_rejects_artificial_mutations[profile]",
+        "tests/test_historical_ci_admission.py::test_actual_cold_tnw_rejects_artificial_mutations[state]",
+        "tests/test_historical_ci_admission.py::test_actual_cold_tnw_rejects_artificial_mutations[digest]",
+        "tests/test_historical_ci_admission.py::test_actual_cold_tnw_accepts_fresh_artificial_current_runtime",
+        "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E37]",
+        "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E38]",
+        "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E39]",
+        "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E40]",
+        "tests/test_long_b_study.py::test_parent_refuses_artificial_python_with_wrong_environment_name",
+        "tests/test_native_epoch_clock_contract.py::test_abi_refusal_precedes_any_installed_file_access[runtime0]",
+        "tests/test_native_epoch_clock_contract.py::test_abi_refusal_precedes_any_installed_file_access[runtime1]",
+        "tests/test_native_epoch_clock_contract.py::test_abi_refusal_precedes_any_installed_file_access[runtime2]",
+        "tests/test_native_epoch_clock_contract.py::test_abi_refusal_precedes_any_installed_file_access[runtime3]",
+        "tests/test_native_epoch_clock_contract.py::test_abi_refusal_precedes_any_installed_file_access[runtime4]",
+        "tests/test_native_epoch_clock_contract.py::test_abi_refusal_precedes_any_installed_file_access[runtime5]",
+        "tests/test_native_epoch_clock_contract.py::test_pin_refusal_identifies_the_exact_first_guard[missing-metadata]",
+        "tests/test_native_epoch_clock_contract.py::test_pin_refusal_identifies_the_exact_first_guard[invalid-json]",
+        "tests/test_native_epoch_clock_contract.py::test_pin_refusal_identifies_the_exact_first_guard[wrong-package]",
+        "tests/test_native_epoch_clock_contract.py::test_pin_refusal_identifies_the_exact_first_guard[missing-header]",
+        "tests/test_native_epoch_clock_contract.py::test_pin_refusal_identifies_the_exact_first_guard[changed-header]",
+        "tests/test_native_epoch_clock_contract.py::test_pin_refusal_identifies_the_exact_first_guard[changed-binary]",
+        "tests/test_native_epoch_clock_contract.py::test_pin_refusal_identifies_the_exact_first_guard[missing-binding]",
+        "tests/test_native_epoch_clock_contract.py::test_pin_refusal_identifies_the_exact_first_guard[changed-binding]",
+        "tests/test_native_epoch_clock_contract.py::test_predictor_admits_only_all_matching_manufactured_operands",
+        "tests/test_native_epoch_clock_contract.py::test_actual_installed_qualification_matches_its_predicted_result",
+        "tests/test_native_epoch_clock_contract.py::test_refusal_assertion_never_accepts_an_unrelated_failure[fault0]",
+        "tests/test_native_epoch_clock_contract.py::test_refusal_assertion_never_accepts_an_unrelated_failure[fault1]",
+        "tests/test_native_epoch_workflow.py::test_strict_historical_saved_epoch_positive",
+        "tests/test_native_epoch_workflow.py::test_strict_historical_manufactured_native_epoch_positive",
+        "tests/test_native_terminal_workflow.py::test_strict_historical_terminal_saved_positive",
+        "tests/test_native_terminal_workflow.py::test_actual_cold_terminal_saved_accepts_artificial_boundary",
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_authentication_reports_distinct_first_faults[archive]",
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_authentication_reports_distinct_first_faults[history]",
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_authentication_reports_distinct_first_faults[binary]",
+        "tests/test_native_terminal_workflow.py::test_strict_historical_checkpoint_saved_positive",
+        "tests/test_portable_artificial_inputs.py::test_snapshot_uses_complete_paths_under_each_checkout[checkout-a]",
+        "tests/test_portable_artificial_inputs.py::test_snapshot_uses_complete_paths_under_each_checkout[checkout-b]",
+        "tests/test_portable_artificial_inputs.py::test_snapshot_refuses_unsafe_source_inventory[missing]",
+        "tests/test_portable_artificial_inputs.py::test_snapshot_refuses_unsafe_source_inventory[duplicate]",
+        "tests/test_portable_artificial_inputs.py::test_snapshot_refuses_unsafe_source_inventory[outside]",
+        "tests/test_portable_artificial_inputs.py::test_snapshot_refuses_unsafe_source_inventory[absolute]",
+        "tests/test_portable_artificial_inputs.py::test_snapshot_refuses_unsafe_source_inventory[symlink]",
+        "tests/test_research_central_trial_audit.py::test_fractional_clock_collector_receipt_keeps_original_audit_refusal",
+        "tests/test_research_checkpoint_contract.py::test_strict_historical_checkpoint_static_admission_positive",
+        "tests/test_research_checkpoint_native.py::test_strict_historical_checkpoint_native_fixture_positive",
+        "tests/test_research_orbit_campaign.py::test_real_campaign_locks_conflict_across_tmpdir_and_release",
+        "tests/test_research_orbit_campaign.py::test_real_campaign_lock_refuses_symlink_without_modifying_target"
+      ],
+      "retained_relative_order_same": true
+    },
+    "live": {
+      "baseline": 531,
+      "candidate": 531,
+      "missing": [],
+      "added": [],
+      "retained_relative_order_same": true
+    },
+    "archive": {
+      "baseline": 43,
+      "candidate": 52,
+      "missing": [
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free"
+      ],
+      "added": [
+        "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E37]",
+        "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E38]",
+        "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E39]",
+        "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E40]",
+        "tests/test_native_epoch_workflow.py::test_strict_historical_saved_epoch_positive",
+        "tests/test_native_epoch_workflow.py::test_strict_historical_manufactured_native_epoch_positive",
+        "tests/test_native_terminal_workflow.py::test_strict_historical_terminal_saved_positive",
+        "tests/test_native_terminal_workflow.py::test_strict_historical_checkpoint_saved_positive",
+        "tests/test_research_checkpoint_contract.py::test_strict_historical_checkpoint_static_admission_positive",
+        "tests/test_research_checkpoint_native.py::test_strict_historical_checkpoint_native_fixture_positive"
+      ],
+      "retained_relative_order_same": true
+    }
+  }
+}

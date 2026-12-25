@@ -81,7 +81,7 @@ def empirical(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
     members['episode/owner-completion.json'] = cli._bytes(owner)
     record = _close(root / 'manufactured-locality.zip', members,
                     schema='ariadna-e29-locality-closed-evidence-v1')
-    Path('/private/tmp/ariadna-e29-span-artificial-basis-path.txt').write_text(record['path'] + '\n')
+    (root/'artificial-basis-path.txt').write_text(record['path'] + '\n')
     return {'evidence': evidence, 'restart': restart, 'seed': seed,
             'locality_evidence': record, 'locality_members': members, 'locality': local_raw}
 
@@ -177,7 +177,7 @@ def test_actual_cold_span_parent_native_checker_complete_or_retained_partial(
                 assert 'TimeoutError: manufactured final-row collection deadline' in raw['first_error']
                 assert raw['rows'][-1]['error']
     entry._data_budget(output)
-    Path('/private/tmp/ariadna-e29-span-cold-' + (failure or 'complete') + '-path.txt').write_text(str(output) + '\n')
+    (tmp_path/('span-cold-' + (failure or 'complete') + '-path.txt')).write_text(str(output) + '\n')
 
 
 @pytest.mark.parametrize('damage', ['missing-evidence', 'missing-restart', 'wrong-hash',
@@ -262,4 +262,4 @@ def test_actual_cold_short_parent_deadline_preserves_first_failure(
     assert not (output / 'orbit-audit-claim.json').exists()
     assert not (output / entry.ADMISSION).exists()
     assert cli._read(output / 'episode-completion.json') == result
-    Path('/private/tmp/ariadna-e29-span-cold-parent-deadline-path.txt').write_text(str(output) + '\n')
+    (tmp_path/'span-cold-parent-deadline-path.txt').write_text(str(output) + '\n')

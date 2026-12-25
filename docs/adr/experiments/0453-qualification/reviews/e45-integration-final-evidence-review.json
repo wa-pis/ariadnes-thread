@@ -1,0 +1,423 @@
+{
+  "E45_3_authorized": false,
+  "blockers": [],
+  "collector_source_sha256": {
+    "tests/test_research_checkpoint_native.py": "aca7312d37d513a9757a2798753d016082955468c6a5e1edd9ee93c617eec71c",
+    "tests/test_research_ignition_native.py": "188737546baffc7ec2876f2703cffe8899d317a5acddb2121eb4d43289030f68"
+  },
+  "controlled_package": {
+    "all_13_part_hashes_and_sizes_independently_verified_before_final_retention_rescan": true,
+    "concatenated_archive_bytes": 863601262,
+    "concatenated_archive_sha256": "44c695f1b7069abae3c2c8441b2d90c13d41d3faf90111d9bf69878369ee8a18",
+    "controlled_audit": {
+      "artifact_valid": true,
+      "capture_complete": true,
+      "controller_arcs": 8796,
+      "direct_internal_observation": false,
+      "errors": [],
+      "first_error": null,
+      "manifest_sha256": "dc0547f16ec01809609d94918e4acecbc6e038de8ca226b3fd7a6be2fb445fde",
+      "maximum_ballistic_position_m": 0.00021316487702076358,
+      "maximum_ballistic_velocity_m_s": 0.0,
+      "maximum_profile_mass_kg": 9.094947017729282e-13,
+      "maximum_profile_position_m": 0.009088955585391823,
+      "maximum_profile_velocity_m_s": 2.0618730823235526e-11,
+      "origin_controls": 9,
+      "physical_validation": false,
+      "plan_sha256": "dbff439062c31509fc693f2377a61b4736448020b18f11efd1382c0d475da8cb",
+      "primitive_controls": 17590,
+      "qualified": true,
+      "schema": "ariadna-e45-controlled-native-audit-v1",
+      "target_closure": false
+    },
+    "controller_arcs": 8796,
+    "descriptor": {
+      "manifest_sha256": "dc0547f16ec01809609d94918e4acecbc6e038de8ca226b3fd7a6be2fb445fde",
+      "parts": [
+        {
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-000",
+          "sha256": "9baa319c57ddce90973d57fbdeb57ec1b3fe03e9982fcdae250588c96b558983"
+        },
+        {
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-001",
+          "sha256": "a0fcd7d968762b63ad8115b554dedf14c5ce7c27e228c73b0431351cebaae23e"
+        },
+        {
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-002",
+          "sha256": "c80a640a552520cb3cd3212a0d3ce697b268ab9700992564f4a7e549a6e2e5a2"
+        },
+        {
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-003",
+          "sha256": "7693095dd85658d56d91d0c3fab397af334e6c064f7f5315838a3870ff136f98"
+        },
+        {
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-004",
+          "sha256": "0ef9ce7d20fc9f057c99fdfd1a8daf197dbebd1178390c9910b985f1aaf44232"
+        },
+        {
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-005",
+          "sha256": "4a358e4ab40ff5bb962de42a8e8805e1fb8505776eac345968b17be1e435d93d"
+        },
+        {
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-006",
+          "sha256": "c285710269ce695aa032c4359088f1ea0fa12a0e0d1ffaacb2f82f791dcde713"
+        },
+        {
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-007",
+          "sha256": "1b264921ad10022a58a17147d1e019ff4d519dac7103827bd50e42c33feadd0c"
+        },
+        {
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-008",
+          "sha256": "04876c62c85a48cf042d250607035f1716c95df6dad33dd26e242955c75390e0"
+        },
+        {
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-009",
+          "sha256": "4d9256cf4afaf6fcb9d8f3f37ffc128e8741deef66a9eda846fb2eae333d9460"
+        },
+        {
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-010",
+          "sha256": "604d82626c5d13273277128785aaf14549eb7c7db9d410a0395c76eb6d8863a0"
+        },
+        {
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-011",
+          "sha256": "c72086575b5242a464a39c2b2070deb3cbe67536ec0bd425d985faad017bdf54"
+        },
+        {
+          "bytes": 58294894,
+          "path": "docs/adr/experiments/0453-qualification/native-controls/controls.tar.gz.part-012",
+          "sha256": "944abdad83a11adf879dd1535d19d20cbe38cb9f55791a25adb5080887d9b35a"
+        }
+      ],
+      "schema": "ariadna-e45-qualified-controls-archive-v1"
+    },
+    "first_error": null,
+    "first_member_is_manifest_json": true,
+    "full_archive_member_or_scientific_audit_executed_by_reviewer": false,
+    "indexed_raw_files": 211107,
+    "manifest_bytes": 47472292,
+    "manifest_sha256": "dc0547f16ec01809609d94918e4acecbc6e038de8ca226b3fd7a6be2fb445fde",
+    "manifest_source_collector_plan_and_frozen_input_maps_match": true,
+    "native_process": {
+      "attempted_native_arcs": 8796,
+      "cpu_s": 390.109021,
+      "dependency_capture_errors": [],
+      "elapsed_s": 394.4185024999315,
+      "first_error": null,
+      "maximum_process_rss_to_date_bytes": 1155973120,
+      "primitive_controls": 17590,
+      "returned_native_arcs": 8796
+    },
+    "origin_controls": 9,
+    "original_frozen_installed_map_matches": true,
+    "original_frozen_installed_pin_count": 39,
+    "part_count": 13,
+    "primitive_controls": 17590,
+    "profile_count": 2
+  },
+  "direct_internal_observation": false,
+  "frozen_checkout": {
+    "after": {
+      "bytes": 548846,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/full/snapshot-after.json",
+      "sha256": "9b8e7a175e5c779b81d060ca238167aedc1f09f873ab83f87be8e1d379fdd673"
+    },
+    "before": {
+      "bytes": 548846,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/full/snapshot-before.json",
+      "sha256": "9b8e7a175e5c779b81d060ca238167aedc1f09f873ab83f87be8e1d379fdd673"
+    },
+    "equal": true,
+    "files": 4086,
+    "head": "dff8d3d5e5ce3d30b54fb3cf3a27b97cbdc87ab8",
+    "merge_head": "0e860d850690db991dd342afef86ff899a315836",
+    "raw_index_sha256": "eed2e71936c6806ddc9cbf59e2c49fdb3b2f23950dc39e5acb4d9c7b671af2b3",
+    "semantic_index_sha256": "99d823922648e64da48d64d70463dabb8acea135d0c83d9a8ecb339787d52c47",
+    "status_HEAD_MERGE_and_index_identical": true
+  },
+  "full_suites": {
+    "aggregate_make_resources": {
+      "cpu_s": 7436.367195,
+      "elapsed_s": 7493.95224362507,
+      "maximum_resident_set_size_bytes": 2129969152,
+      "rss_definition": "Darwin wait4 rusage of directly awaited make process; per-lane CPU/RSS not separately measured"
+    },
+    "all_53_skips_explicit_historical_archive_opt_in": true,
+    "live": {
+      "cpu_s": null,
+      "deselected": 12154,
+      "errors": 0,
+      "failed": 0,
+      "maximum_resident_set_size_bytes": null,
+      "passed": 531,
+      "pytest_reported_elapsed_s": 1258.13,
+      "raw_summary": "531 passed, 12154 deselected in 1258.13s (0:20:58)",
+      "resource_scope": "pytest summary elapsed only; per-lane CPU/RSS were not measured",
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0
+    },
+    "live_within_unchanged_60_minute_CI_timeout": true,
+    "make_exit_code": 0,
+    "make_interruption": null,
+    "per_lane_CPU_and_RSS_measured": false,
+    "portable": {
+      "cpu_s": null,
+      "deselected": 531,
+      "errors": 0,
+      "failed": 0,
+      "maximum_resident_set_size_bytes": null,
+      "passed": 12101,
+      "pytest_reported_elapsed_s": 6215.74,
+      "raw_summary": "12101 passed, 53 skipped, 531 deselected in 6215.74s (1:43:35)",
+      "resource_scope": "pytest summary elapsed only; per-lane CPU/RSS were not measured",
+      "skipped": 53,
+      "xfailed": 0,
+      "xpassed": 0
+    },
+    "portable_within_unchanged_150_minute_CI_timeout": true,
+    "raw_make_stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/full/make.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw_make_stdout": {
+      "bytes": 16777,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/full/make.stdout",
+      "sha256": "28a9333a8ae709027114b38b578132502103daf523b1baee30ae82f4a6000489"
+    },
+    "raw_result": {
+      "bytes": 989,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/full/result.json",
+      "sha256": "ef7c21aaa01be3c0663f7fc55bd3dd5faac81d7284827f305a26aa9fc73c8248"
+    },
+    "workflow_bytes_equal_remote_parent": true
+  },
+  "guarded_replay": {
+    "actual_result": {
+      "artifact_valid": true,
+      "bytecode_writes": false,
+      "claims_unchanged": true,
+      "controlled_audit": {
+        "artifact_valid": true,
+        "capture_complete": true,
+        "controller_arcs": 8796,
+        "direct_internal_observation": false,
+        "errors": [],
+        "first_error": null,
+        "manifest_sha256": "dc0547f16ec01809609d94918e4acecbc6e038de8ca226b3fd7a6be2fb445fde",
+        "maximum_ballistic_position_m": 0.00021316487702076358,
+        "maximum_ballistic_velocity_m_s": 0.0,
+        "maximum_profile_mass_kg": 9.094947017729282e-13,
+        "maximum_profile_position_m": 0.009088955585391823,
+        "maximum_profile_velocity_m_s": 2.0618730823235526e-11,
+        "origin_controls": 9,
+        "physical_validation": false,
+        "plan_sha256": "dbff439062c31509fc693f2377a61b4736448020b18f11efd1382c0d475da8cb",
+        "primitive_controls": 17590,
+        "qualified": true,
+        "schema": "ariadna-e45-controlled-native-audit-v1",
+        "target_closure": false
+      },
+      "cpu_s": 180.079851,
+      "elapsed_s": 184.6452577910386,
+      "isolated_process": true,
+      "maximum_resident_set_size_bytes": 1197539328,
+      "physical_validation": false,
+      "qualification_sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c",
+      "qualified": true,
+      "replay_script_sha256": "faa49aa77d1165845451108bca9cecd94a8f7ca668bd5957cda3a1e67c37eee2",
+      "retained_audit_claim_consumed": false,
+      "retained_mission_dispatch": false,
+      "rss_definition": "RUSAGE_SELF on Darwin, bytes",
+      "schema": "ariadna-e45-guarded-qualification-replay-v1",
+      "science_imports": 0,
+      "scientific_import_guard_roots": [
+        "tudatpy",
+        "spiceypy",
+        "numpy",
+        "scipy"
+      ],
+      "source_review_sha256": "5e38cc33a9e87f702657d3cf848123623a1c9e3ee5907f8e2dc30494b4d61f43",
+      "target_closure": false,
+      "terminal_bridge_sha256": "0b2e785f967ce02d78721e6a2447ee790848f95549b508d576b0364bde3a3d02"
+    },
+    "actual_saved_result_passed": true,
+    "executed_by_this_reviewer": false,
+    "receipt_only_no_E45_run_audit_preflight_route": true,
+    "result": {
+      "bytes": 1842,
+      "path": "/private/tmp/e45-integration-qualification-replay-result.json",
+      "sha256": "4e452286013d18aa612c54dc34558ab7ce0b607f1e6bb776fc25e8976f807bce"
+    },
+    "scientific_import_guards_statically_reviewed": true,
+    "script": {
+      "bytes": 2902,
+      "path": "/private/tmp/e45-integration-qualification-replay.py",
+      "sha256": "faa49aa77d1165845451108bca9cecd94a8f7ca668bd5957cda3a1e67c37eee2"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/private/tmp/e45-integration-qualification-replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 192,
+      "path": "/private/tmp/e45-integration-qualification-replay.stdout",
+      "sha256": "62f23b7778481f84d43605f9390132dcd4644dbd96181429eb23ab6235cd20f0"
+    }
+  },
+  "inventory": {
+    "bytes": 32441,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/inventory.json",
+    "sha256": "92899b0ad2e294116609e9f798a4085edc689d347d8853a2a2c14200cecfca42"
+  },
+  "limitations": [
+    "This is an independent static evidence/source/collector review. The reviewer did not rerun tests, the controlled native collector or any project qualification/scientific audit; execution claims are bound to reviewed saved logs and actual guarded replay output.",
+    "Archive hashing and first-member manifest inspection verify custody and identity. Complete raw-member and semantic reconstruction were performed by the separately executed guarded receipt replay, whose actual saved verdict is pinned here.",
+    "The full frozen snapshot predates added qualification/result documentation. Source, collector and reviewed executable/test bytes match it; no claim is made that later publication documentation was included in the original full-suite snapshot.",
+    "Make resources are aggregate wait4 observations; per-lane CPU/RSS and SPICE query count were not measured and must not be invented.",
+    "Final ADR/OpenSpec/result documentation, normal merge commit/push, actual remote hash and combined CI verification remain root publication actions. Upstream green CI alone is not combined-tree CI evidence.",
+    "No retained E45.3 execution authority, physical accuracy or target closure is asserted. Later source/collector changes invalidate this exact source/qualification chain."
+  ],
+  "narrow_findings": [
+    "Raw uninterrupted Make exit 0 and complementary complete portable/live summaries establish success on the same 4,086-file/status/HEAD/MERGE/index snapshot. All 53 skips are explicit opt-in historical replay checks; portable 6215.74 s and live 1258.13 s fit the unchanged 150/60 minute CI limits.",
+    "The passive observer remains a failed process with exit 1 and preserved unmodified traceback. Its raw two fixture names are an actual directory and pytest current symlink to the same device/inode. The exact pinned append-only verifier checks Make exit 0, full summaries, freeze and alias identity without creating complete.json, qualification authority or a successful observer process.",
+    "The 13 independently hashed lossless parts total 863,601,262 bytes and concatenate to 44c695f1b7069abae3c2c8441b2d90c13d41d3faf90111d9bf69878369ee8a18, matching the original fresh native pack. First-member inspection confirms the pinned manifest and exact current source/collector/frozen input/plan/installed authority. No project audit code was executed by this reviewer.",
+    "Manufactured native process and retained audit report 8,796 attempted/returned controller arcs, 17,590 primitive controls and 9 origin controls with no first error. This qualifies the native engine using artificial dynamics and establishes no real mission accuracy or target closure.",
+    "New Q bee4c039 matches the complete fresh inventory and exact source/API review. Source map 15eb608f and both collector pins remain unchanged from independent review and equal the tested frozen tree. Runtime, original scientific design/plan/inputs and terminal bridge equal immutable oldQ.",
+    "Old 0452 qualification bytes and all preexisting 0452 evidence are unchanged. Publication-blocker files were already added in the preserved local parent rather than rewritten by this integration; prior full 01/full 02 failed attempts remain preserved.",
+    "Actual separate cold receipt replay passed for exactly new Q bee4c039 in 184.645257791 s with zero science imports, isolated process, no bytecode writes, unchanged claims and no retained audit claim or mission dispatch. Its saved controlled verdict equals the qualified raw native audit.",
+    "The post-retention log-copy mismatch was resolved without rewriting retention inventory: the original empty capture was restored from unchanged external staging, the completed 1,293-byte stdout remains separately pinned, and an explicit correction record preserves the reason. All 78 original retention entries match again.",
+    "All reviewed authorities keep physical_validation=false, target_closure=false, retained_executed=false and qualification_only=true. E45.3 remains unstarted; normal publication and actual combined remote CI remain separate pending actions."
+  ],
+  "native_or_spice_calls_by_reviewer": 0,
+  "observer_resolution": {
+    "actual_alias_same_inode_rechecked": true,
+    "actual_physical_fixture_count": 1,
+    "alias": "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-769/test_frozen_ignition_clock_oricurrent",
+    "complete_json_created": false,
+    "device": 16777230,
+    "executed_observer": {
+      "bytes": 4832,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/observer/executed-full-observer.py",
+      "sha256": "77a6bebea2b892443c0fbba06426cea652eb36c972e76994a99d7a42c923310b"
+    },
+    "exit": {
+      "bytes": 574,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/full/observer-exit.json",
+      "sha256": "7c323290aa4cee34fb533c056f5aa50d4e7d34d75b3459e54a6c7f64d9aeb05f"
+    },
+    "failed_predicate": "len(summaries)==2 and len(native)==1",
+    "inode": 64508413,
+    "link_text": "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-769/test_frozen_ignition_clock_ori0",
+    "observer_exit_code": 1,
+    "observer_process_success": false,
+    "passive_verifier_only": true,
+    "raw_name_count": 2,
+    "raw_result_rewritten": false,
+    "raw_tool_result": {
+      "bytes": 1283,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/full/observer-tool-result.json",
+      "sha256": "e045b0b2af11757dcf2588e6dd7f105bc17b0f0a9e76e9a689d967b9cef19e49"
+    },
+    "real_fixture": "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-769/test_frozen_ignition_clock_ori0",
+    "resolution": {
+      "bytes": 4407,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/full/completion-resolution.json",
+      "sha256": "4081dcc32d8afec133d62889e103446ef8c9d5b5c8be3e852651d988f382969c"
+    },
+    "stderr": {
+      "bytes": 1149,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/full/observer.stderr",
+      "sha256": "ef369d650022b8965d56a2162716d572e2534854ca171a8d395061a1a0db379f"
+    },
+    "verifier": {
+      "bytes": 10274,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/observer/completion-resolution-verifier.py",
+      "sha256": "fab33307587231aa551775406840e851be952b6d551251551e8ed678dfbca926"
+    }
+  },
+  "old_history": {
+    "all_0452_evidence_including_publication_blocker_unchanged_since_local_parent": true,
+    "old_0452_Q": {
+      "bytes": 864041,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-ignition-qualification.json",
+      "sha256": "b82cbb04bd5ccf5b3a34462bfb2d1546f881f7b765f27a65a7907f535390410b"
+    },
+    "old_Q_source_and_collector_identity_differs_from_current": true,
+    "old_qualification_tree_plan_design_and_controls_unchanged_since_qualified_commit": true,
+    "old_retained_claim_not_consumed_by_guarded_replay": true,
+    "prior_01_02_failures_retained": true,
+    "publication_blocker_already_present_in_preserved_local_parent": true
+  },
+  "passed": true,
+  "physical_validation": false,
+  "publication_status": "pending normal merge commit/push and actual combined CI verification",
+  "qualification": {
+    "bytes": 865113,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-integrated-ignition-qualification.json",
+    "sha256": "bee4c0399c2dca8c9d1ee38b062f4ebf01fa22c9d84275beef3352187079271c"
+  },
+  "qualification_evidence_passed": true,
+  "repository": "/Users/agrudin/dev/my/ariadna",
+  "retained_mission_dispatch": false,
+  "retention_at_review": {
+    "all_recorded_hashes_and_sizes_independently_verified": true,
+    "completed_stdout_preserved_separately": {
+      "bytes": 1293,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/focused/e45-integration-retain.completed.stdout",
+      "sha256": "f6d992289d965feee3f6bea43942b076c1442647b9b54f37765c396b8ef6b6cb"
+    },
+    "inventory_unchanged": true,
+    "original_zero_byte_capture_matches_unchanged_external_staging": true,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/retention.json",
+    "post_retention_stdout_correction": {
+      "bytes": 813,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/assembly/post-retention-log-copy-correction.json",
+      "sha256": "a7810ce9bf115e50a68a6030d8c5ba94fe70ca4d6a6d32816aaec09b11926793"
+    },
+    "recorded_files": 78,
+    "sha256": "e86c0384255a70afee5bbb14911f8aea968c9f6bb7d6426ee6abf5d276e7a549"
+  },
+  "reviewed": true,
+  "reviewed_at_utc": "2026-12-25T00:34:51.405785+00:00",
+  "reviewer": "integration_science_review independent read-only child agent",
+  "schema": "ariadna-e45-integration-final-evidence-review-v1",
+  "source_and_collector_inventory_checks": {
+    "Make_repaired_test_matches_frozen_snapshot": true,
+    "all_19_previously_reviewed_test_helpers_match_frozen_snapshot": true,
+    "current_maps_equal_inventory_Q_review_manifest_and_frozen_snapshot": true,
+    "exact_four_CI_pairs_equal_qualified_old_plan_and_remote_new": true,
+    "old_runtime_and_scientific_inputs_unchanged": true,
+    "unchanged_old_Q_fields": [
+      "archive_sha256",
+      "design_sha256",
+      "installed_source_binary_sha256",
+      "native_control_inputs_sha256",
+      "plan_sha256",
+      "retained_inputs_sha256",
+      "terminal_bridge"
+    ]
+  },
+  "source_api_review": {
+    "bytes": 40414,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0453-qualification/source-api-review.json",
+    "sha256": "5e38cc33a9e87f702657d3cf848123623a1c9e3ee5907f8e2dc30494b4d61f43"
+  },
+  "source_map_sha256": "15eb608f4abf51e04b2e880d39d808e1c0a233d72ec342e5196ae352f120a292",
+  "target_closure": false,
+  "tests_or_audits_run_by_reviewer": false,
+  "verified_source_count": 164
+}

@@ -7,6 +7,7 @@ from decimal import Decimal, localcontext
 from hashlib import sha256
 from pathlib import Path
 import runpy
+import subprocess
 import sys
 from typing import Any
 
@@ -15,6 +16,57 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 A = runpy.run_path(str(ROOT / "docs/adr/experiments/0189-post-cutoff-inputs.py"))
 type Row = dict[str, Any]
+HISTORICAL_REVISION = "1cf7073780c08d917bc3d5672885e562c3d35e9a"
+HISTORICAL_TEST = "tests/test_long_b_study.py"
+HISTORICAL_TEST_SHA = "6577193b2f68a83c18bad6aa194ca0b93f59c4bfb7202a5670d0bd5a9bed3544"
+
+
+def historical_test_blob(root: Path) -> bytes:
+    return subprocess.check_output(
+        ["git", "-C", str(root), "show", f"{HISTORICAL_REVISION}:{HISTORICAL_TEST}"],
+        stderr=subprocess.PIPE,
+    )
+
+
+def pinned_archive_bytes(
+    root: Path, name: str, expected: str,
+    read_blob: Callable[[Path], bytes] = historical_test_blob,
+) -> bytes:
+    """Keep old pinned test bytes separate from changed current regression tests."""
+    raw = (root / name).read_bytes()
+    if sha256(raw).hexdigest() == expected:
+        return raw
+    assert name == HISTORICAL_TEST and expected == HISTORICAL_TEST_SHA, name
+    historical = read_blob(root)
+    if sha256(historical).hexdigest() != expected:
+        raise AssertionError("historical test operand SHA256 differs")
+    return historical
+
+
+def historical_input_view(tmp_path: Path, extra_paths: tuple[Path, ...] = ()) -> Path:
+    """Materialize only authenticated saved operands; never qualify current source bytes."""
+    design_raw = A["read"](ROOT, A["DESIGN"], A["DESIGN_SHA"])
+    design = A["parse"](design_raw)
+    previous_name = str(A["PREVIOUS_PREPARATION"])
+    previous = A["parse"](A["read"](ROOT, previous_name, design["immutable_input_sha256"][previous_name]))
+    pins: dict[str, str] = {str(A["DESIGN"]): A["DESIGN_SHA"]}
+    for group in (design["immutable_input_sha256"], previous["design_input_sha256"],
+                  previous["tested_source_sha256"]):
+        for name, pin in group.items():
+            assert name not in pins or pins[name] == pin
+            pins[name] = pin
+    view = tmp_path / "historical-input-view"
+    for name, expected in pins.items():
+        target = view / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(pinned_archive_bytes(ROOT, name, expected))
+    for name in extra_paths:
+        assert not name.is_absolute() and ".." not in name.parts
+        target = view / name
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT / name).read_bytes())
+    return view
 
 
 def samples() -> tuple[Row, Row, Row, Row]:
@@ -145,7 +197,7 @@ def test_read_rejects_changed_hash_and_checkout_escape(tmp_path: Path) -> None:
         A["read"](root, "linked.json", sha)
 
 
-def test_archive_read_checks_inherited_profiles_and_guard_metadata_only() -> None:
+def test_archive_read_checks_inherited_profiles_and_guard_metadata_only(tmp_path: Path) -> None:
     native = {"space_nav", "tudatpy", "spiceypy", "scipy", "numpy"}
 
     def imported() -> set[str]:
@@ -159,7 +211,12 @@ def test_archive_read_checks_inherited_profiles_and_guard_metadata_only() -> Non
         calls += 1
 
     loader: Callable[[Path, Callable[[], None]], Row] = A["load"]
-    bundle = loader(ROOT, check)
+    if sha256((ROOT / HISTORICAL_TEST).read_bytes()).hexdigest() != HISTORICAL_TEST_SHA:
+        with pytest.raises(ValueError, match=r"^input SHA256: tests/test_long_b_study\.py$"):
+            loader(ROOT, check)
+    else:
+        loader(ROOT, check)
+    bundle = loader(historical_input_view(tmp_path), check)
     assert bundle["initial"]["epoch_tdb_s"] == float.fromhex("0x1.d2d2a15fb54adp+29")
     assert bundle["cutoff"]["label"] == "departure-cutoff"
     assert bundle["mass_kg"] == 1351.7475727997967
@@ -180,3 +237,24 @@ def test_archive_read_checks_inherited_profiles_and_guard_metadata_only() -> Non
         A["_coverage"](stale, template, boundary)
     with pytest.raises(ValueError, match="unique pinned"):
         A["_coverage"]([*stale, stale[0]], template, boundary)
+
+
+def test_historical_test_operand_requires_its_exact_git_object(tmp_path: Path) -> None:
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    target = tmp_path / HISTORICAL_TEST
+    target.parent.mkdir()
+    target.write_bytes(b"explicit changed current test operand\n")
+    with pytest.raises(subprocess.CalledProcessError) as caught:
+        pinned_archive_bytes(tmp_path, HISTORICAL_TEST, HISTORICAL_TEST_SHA)
+    assert caught.value.returncode == 128
+    assert caught.value.cmd[-1] == f"{HISTORICAL_REVISION}:{HISTORICAL_TEST}"
+    assert HISTORICAL_REVISION.encode() in caught.value.stderr
+
+
+def test_historical_test_operand_refuses_a_mismatched_blob(tmp_path: Path) -> None:
+    target = tmp_path / HISTORICAL_TEST
+    target.parent.mkdir()
+    target.write_bytes(b"explicit changed current test operand\n")
+    with pytest.raises(AssertionError, match="^historical test operand SHA256 differs$"):
+        pinned_archive_bytes(tmp_path, HISTORICAL_TEST, HISTORICAL_TEST_SHA,
+                             read_blob=lambda _: b"explicitly altered historical blob\n")

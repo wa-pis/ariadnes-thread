@@ -1,0 +1,278 @@
+{
+  "job": {
+    "id": 158937874092,
+    "run_id": 51435138436,
+    "workflow_name": "CI",
+    "head_branch": "ci/restore-validation-dev-684f8f5",
+    "run_url": "https://api.github.com/repos/wa-pis/ariadnes-thread/actions/runs/51435138436",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOUOnj9M8AAAAlAW9-rA",
+    "head_sha": "65f476e858035df1aef0f2e1c2d58736a951082d",
+    "url": "https://api.github.com/repos/wa-pis/ariadnes-thread/actions/jobs/158937874092",
+    "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436/job/158937874092",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-23T20:50:38Z",
+    "started_at": "2026-12-23T20:50:41Z",
+    "completed_at": "2026-12-23T22:52:25Z",
+    "name": "Python quality",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-23T20:50:42Z",
+        "completed_at": "2026-12-23T20:50:44Z"
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-23T20:50:44Z",
+        "completed_at": "2026-12-23T20:51:20Z"
+      },
+      {
+        "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-23T20:51:20Z",
+        "completed_at": "2026-12-23T20:52:48Z"
+      },
+      {
+        "name": "Lint",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-23T20:52:48Z",
+        "completed_at": "2026-12-23T20:52:49Z"
+      },
+      {
+        "name": "Install package for requested developer acceptance",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-23T20:52:49Z",
+        "completed_at": "2026-12-23T20:52:50Z"
+      },
+      {
+        "name": "Run exact developer acceptance on unchanged checkout",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-23T20:52:50Z",
+        "completed_at": "2026-12-23T22:52:15Z"
+      },
+      {
+        "name": "Sanitize requested developer acceptance evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-23T22:52:15Z",
+        "completed_at": "2026-12-23T22:52:18Z"
+      },
+      {
+        "name": "Upload requested developer acceptance evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-23T22:52:18Z",
+        "completed_at": "2026-12-23T22:52:19Z"
+      },
+      {
+        "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-23T22:52:19Z",
+        "completed_at": "2026-12-23T22:52:22Z"
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-23T22:52:22Z",
+        "completed_at": "2026-12-23T22:52:22Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-23T22:52:22Z",
+        "completed_at": "2026-12-23T22:52:22Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/wa-pis/ariadnes-thread/check-runs/158937874092",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000064576,
+    "runner_name": "GitHub Actions 1000064576",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "run_id": 51435138436,
+  "quality_job_id": 158937874092,
+  "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435138436",
+  "source_sha": "65f476e858035df1aef0f2e1c2d58736a951082d",
+  "job_conclusion": "success",
+  "job_completed_at": "2026-12-23T22:52:25Z",
+  "developer_check": {
+    "checkout_unchanged": true,
+    "environment": "space-nav-ci-quality",
+    "head": "65f476e858035df1aef0f2e1c2d58736a951082d",
+    "returncode": 0,
+    "success": true
+  },
+  "make": {
+    "command": [
+      "make",
+      "ENV=space-nav-ci-quality",
+      "check"
+    ],
+    "elapsed_s": 7157.8530861869995,
+    "returncode": 0
+  },
+  "actual_make_subcommands": [
+    "conda run --no-capture-output -n space-nav-ci-quality ruff check src tests",
+    "conda run --no-capture-output -n space-nav-ci-quality python -m pytest -q -ra --offline",
+    "conda run --no-capture-output -n space-nav-ci-quality python -m pytest -q -ra -m live"
+  ],
+  "portable_summary": "11636 passed, 53 skipped, 531 deselected in 6326.69s (1:45:26)",
+  "portable_elapsed_s": 6326.69,
+  "live_executed": true,
+  "live_summary": "484 passed, 47 skipped, 11689 deselected, 3 warnings in 824.52s (0:13:44)",
+  "live_elapsed_s": 824.52,
+  "ruff": {
+    "command": [
+      "conda",
+      "run",
+      "--no-capture-output",
+      "-n",
+      "space-nav-ci-quality",
+      "ruff",
+      "check",
+      "src",
+      "tests"
+    ],
+    "returncode": 0,
+    "stdout_confirmation": true
+  },
+  "cli": {
+    "command": [
+      "space-nav",
+      "--help"
+    ],
+    "elapsed_s": 0.07691405799999984,
+    "returncode": 0
+  },
+  "native_smoke": {
+    "command": [
+      "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+      "-IB",
+      "-c",
+      "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+    ],
+    "elapsed_s": 0.2457766480000032,
+    "returncode": 0
+  },
+  "installed_package": {
+    "command": [
+      "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+      "-IB",
+      "-c",
+      "from pathlib import Path; import space_nav; p=Path(space_nav.__file__).resolve(); print(p); assert p.is_relative_to(Path('src').resolve()), 'editable import is outside measured clone'"
+    ],
+    "elapsed_s": 0.05330096499997694,
+    "returncode": 0
+  },
+  "installed_package_stdout": "/home/runner/work/ariadnes-thread/ariadnes-thread/src/space_nav/__init__.py",
+  "environment": {
+    "architecture": "x86_64",
+    "executable": "/home/runner/miniconda3/envs/space-nav-ci-quality/bin/python",
+    "head": "65f476e858035df1aef0f2e1c2d58736a951082d",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "prefix": "/home/runner/miniconda3/envs/space-nav-ci-quality",
+    "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+  },
+  "conda_explicit": {
+    "result": {
+      "command": [
+        "conda",
+        "list",
+        "--explicit"
+      ],
+      "elapsed_s": 1.4821704930000124,
+      "returncode": 0
+    },
+    "sha256": "9e3edac094c7279e5d7869945ba2c4d3d53ce4cbde1c938a672c30c2c88a0122",
+    "artifact_path": "conda-explicit.stdout",
+    "package_url_count": 389,
+    "unique_package_url_count": 389,
+    "critical_actual_builds": {
+      "python": {
+        "version": "3.12.14",
+        "build": "h5f976f7_3_cpython",
+        "url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.12.14-h5f976f7_3_cpython.conda"
+      },
+      "numpy": {
+        "version": "1.26.4",
+        "build": "py312heda63a1_0",
+        "url": "https://conda.anaconda.org/conda-forge/linux-64/numpy-1.26.4-py312heda63a1_0.conda"
+      },
+      "spiceypy": {
+        "version": "8.2.0",
+        "build": "py312h0ec8046_1",
+        "url": "https://conda.anaconda.org/conda-forge/linux-64/spiceypy-8.2.0-py312h0ec8046_1.conda"
+      },
+      "tudat-resources": {
+        "version": "2.4",
+        "build": "h68c723b_5",
+        "url": "https://conda.anaconda.org/tudat-team/linux-64/tudat-resources-2.4-h68c723b_5.conda"
+      },
+      "tudatpy": {
+        "version": "1.0.0",
+        "build": "py312h3558349_3",
+        "url": "https://conda.anaconda.org/tudat-team/linux-64/tudatpy-1.0.0-py312h3558349_3.conda"
+      }
+    },
+    "scope": "Quality job own actual resolution; not copied from LIVE399 or DIAG389."
+  },
+  "required_history": {
+    "revision_count": 4,
+    "object_count": 21,
+    "artifact_path": "history.json"
+  },
+  "freeze": {
+    "file_count_before": 3897,
+    "file_count_after": 3897,
+    "head_equal": true,
+    "status_before": "",
+    "status_after": "",
+    "snapshots_equal": true,
+    "file_hash_maps_equal": true,
+    "before_snapshot_sha256": "d4125791e15009a9c1528108681251f6239afddb11e70180c4adf40c2e334bd8",
+    "after_snapshot_sha256": "d4125791e15009a9c1528108681251f6239afddb11e70180c4adf40c2e334bd8",
+    "all_snapshot_paths_equal_measured_git_tree": true,
+    "measured_git_file_count": 3897,
+    "protected_source_count": 156,
+    "protected_source_matches_measured_git_sha": true
+  },
+  "failures": [],
+  "raw_artifact_directory": "/private/tmp/ariadna-ci-recovery-20261223/full-65f476e-quality",
+  "artifact": {
+    "id": 17715143299,
+    "name": "validation-make-check-51435138436-1",
+    "size_in_bytes": 353404,
+    "github_digest": "sha256:1b3ccca7781e02fbc355cd4797a7e94286a0ef01f8aabbfa80f0844bc50c230b",
+    "downloaded_archive_sha256": "1b3ccca7781e02fbc355cd4797a7e94286a0ef01f8aabbfa80f0844bc50c230b",
+    "archive_crc_test_pass": true,
+    "archive_members_equal_downloaded_files": true,
+    "archive_file_count": 26
+  },
+  "scope": "Current measured65f4 exact-Make positive; full required portable/LIVE/diagnostic/gate receipts are separate evidence on the same SHA."
+}

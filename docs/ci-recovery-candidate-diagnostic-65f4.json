@@ -1,0 +1,2735 @@
+{
+  "schema": "ariadna-ci-candidate-diagnostic-v1",
+  "run_id": 51435210422,
+  "run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435210422",
+  "job_id": 158938117516,
+  "tooling_sha": "65f476e858035df1aef0f2e1c2d58736a951082d",
+  "measured_sha": "65f476e858035df1aef0f2e1c2d58736a951082d",
+  "baseline_ref": "65f476e858035df1aef0f2e1c2d58736a951082d",
+  "artifact_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51435210422/artifacts/17706761370",
+  "diagnostic_only": true,
+  "full_suite_complete": false,
+  "always_red_command_returncode": 1,
+  "any_actual_failure": false,
+  "passed_target_groups": 24,
+  "failed_target_groups": 0,
+  "skipped_target_groups": 0,
+  "selected_cases": 58,
+  "selected_and_executed_cases": 58,
+  "environment": {
+    "architecture": "x86_64",
+    "executable": "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+    "head": "65f476e858035df1aef0f2e1c2d58736a951082d",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "prefix": "/home/runner/miniconda3/envs/space-nav-ci-portable",
+    "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+  },
+  "inventories": {
+    "portable": {
+      "count": 11689,
+      "sha256": "e491fd08fbcc99a0d15115520b49536c3d92cdff1542ef734a4389369df2e600",
+      "collection_returncode": 0,
+      "three_artifact_copies_match": true,
+      "collection_errors": [],
+      "equal_on_both_diagnostic_runners": true
+    },
+    "live": {
+      "count": 531,
+      "sha256": "cd0a7728c8729ed7aa1292684027dd6d3df71c4e2878599fae3beb99655c85f4",
+      "collection_returncode": 0,
+      "three_artifact_copies_match": true,
+      "collection_errors": [],
+      "equal_on_both_diagnostic_runners": true
+    },
+    "archive": {
+      "count": 52,
+      "sha256": "cbf2c2acfd3414f6cdcc80511e83d101d5eb108cdcf787342c1d0429948c3e8e",
+      "collection_returncode": 0,
+      "three_artifact_copies_match": true,
+      "collection_errors": [],
+      "equal_on_both_diagnostic_runners": true
+    }
+  },
+  "inventory_comparisons": {
+    "portable": {
+      "1cf": {
+        "before_count": 11283,
+        "after_count": 11689,
+        "retained_relative_order": true,
+        "missing": [],
+        "added_count": 406,
+        "added_nodeids": null
+      },
+      "684": {
+        "before_count": 11557,
+        "after_count": 11689,
+        "retained_relative_order": true,
+        "missing": [],
+        "added_count": 132,
+        "added_nodeids": null
+      },
+      "e6": {
+        "before_count": 11687,
+        "after_count": 11689,
+        "retained_relative_order": true,
+        "missing": [],
+        "added_count": 2,
+        "added_nodeids": [
+          "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap[8185.385673828]",
+          "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap[8186.385673828]"
+        ]
+      },
+      "c73": {
+        "before_count": 11689,
+        "after_count": 11689,
+        "retained_relative_order": true,
+        "missing": [],
+        "added_count": 0,
+        "added_nodeids": []
+      }
+    },
+    "live": {
+      "1cf": {
+        "before_count": 530,
+        "after_count": 531,
+        "retained_relative_order": true,
+        "missing": [],
+        "added_count": 1,
+        "added_nodeids": [
+          "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_clock_and_actual_controller_qualification"
+        ]
+      },
+      "684": {
+        "before_count": 531,
+        "after_count": 531,
+        "retained_relative_order": true,
+        "missing": [],
+        "added_count": 0,
+        "added_nodeids": []
+      },
+      "e6": {
+        "before_count": 531,
+        "after_count": 531,
+        "retained_relative_order": true,
+        "missing": [],
+        "added_count": 0,
+        "added_nodeids": []
+      },
+      "c73": {
+        "before_count": 531,
+        "after_count": 531,
+        "retained_relative_order": true,
+        "missing": [],
+        "added_count": 0,
+        "added_nodeids": []
+      }
+    },
+    "archive": {
+      "1cf": {
+        "before_count": 42,
+        "after_count": 52,
+        "retained_relative_order": true,
+        "missing": [],
+        "added_count": 10,
+        "added_nodeids": [
+          "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E37]",
+          "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E38]",
+          "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E39]",
+          "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E40]",
+          "tests/test_native_epoch_workflow.py::test_strict_historical_saved_epoch_positive",
+          "tests/test_native_epoch_workflow.py::test_strict_historical_manufactured_native_epoch_positive",
+          "tests/test_native_terminal_workflow.py::test_strict_historical_terminal_saved_positive",
+          "tests/test_native_terminal_workflow.py::test_strict_historical_checkpoint_saved_positive",
+          "tests/test_research_checkpoint_contract.py::test_strict_historical_checkpoint_static_admission_positive",
+          "tests/test_research_checkpoint_native.py::test_strict_historical_checkpoint_native_fixture_positive"
+        ]
+      },
+      "684": {
+        "before_count": 43,
+        "after_count": 52,
+        "retained_relative_order": true,
+        "missing": [
+          "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free"
+        ],
+        "added_count": 10,
+        "added_nodeids": [
+          "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E37]",
+          "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E38]",
+          "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E39]",
+          "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E40]",
+          "tests/test_native_epoch_workflow.py::test_strict_historical_saved_epoch_positive",
+          "tests/test_native_epoch_workflow.py::test_strict_historical_manufactured_native_epoch_positive",
+          "tests/test_native_terminal_workflow.py::test_strict_historical_terminal_saved_positive",
+          "tests/test_native_terminal_workflow.py::test_strict_historical_checkpoint_saved_positive",
+          "tests/test_research_checkpoint_contract.py::test_strict_historical_checkpoint_static_admission_positive",
+          "tests/test_research_checkpoint_native.py::test_strict_historical_checkpoint_native_fixture_positive"
+        ]
+      },
+      "e6": {
+        "before_count": 52,
+        "after_count": 52,
+        "retained_relative_order": true,
+        "missing": [],
+        "added_count": 0,
+        "added_nodeids": []
+      },
+      "c73": {
+        "before_count": 52,
+        "after_count": 52,
+        "retained_relative_order": true,
+        "missing": [],
+        "added_count": 0,
+        "added_nodeids": []
+      }
+    }
+  },
+  "historical_git_objects": {
+    "15c743fe9530d9d737d5263fbca9b7ff67612946": [
+      "src/space_nav/research_departure_grid/time.py",
+      "src/space_nav/research_e37/flight.py",
+      "src/space_nav/research_e41/branch.py",
+      "src/space_nav/research_precision_profiles.py",
+      "src/space_nav/research_propagation.py",
+      "src/space_nav/trajectory.py",
+      "tests/test_research_departure_grid_time.py"
+    ],
+    "19e3b38064edebe98212d762228ae1949981de66": [
+      "src/space_nav/research_e37/flight.py",
+      "src/space_nav/research_native_epoch/__main__.py",
+      "src/space_nav/research_native_epoch/audit.py",
+      "src/space_nav/research_native_epoch/capture.py",
+      "src/space_nav/research_native_epoch/workflow.py",
+      "src/space_nav/research_precision_profiles.py",
+      "src/space_nav/research_propagation.py",
+      "src/space_nav/trajectory.py"
+    ],
+    "1cf7073780c08d917bc3d5672885e562c3d35e9a": [
+      "tests/test_long_b_study.py"
+    ],
+    "c51cfc76d941f368ad1af9dab47bf68b609c5bdc": [
+      "src/space_nav/research_e37/flight.py",
+      "src/space_nav/research_e37/inputs.py",
+      "src/space_nav/research_precision_profiles.py",
+      "src/space_nav/research_propagation.py",
+      "src/space_nav/trajectory.py"
+    ]
+  },
+  "historical_source_paths": 21,
+  "resolved_conda": {
+    "package_count": 389,
+    "sha256": "9e3edac094c7279e5d7869945ba2c4d3d53ce4cbde1c938a672c30c2c88a0122",
+    "direct_dependency_builds": {
+      "uv": {
+        "version": "0.12.9",
+        "build": "h86a270d_0"
+      },
+      "python": {
+        "version": "3.12.14",
+        "build": "h5f976f7_3_cpython"
+      },
+      "ruff": {
+        "version": "0.15.2",
+        "build": "h40fa522_0"
+      },
+      "setuptools": {
+        "version": "83.0.0",
+        "build": "pyh332efcf_0"
+      },
+      "plotly": {
+        "version": "6.3.0",
+        "build": "pyhd8ed1ab_0"
+      },
+      "numpy": {
+        "version": "1.26.4",
+        "build": "py312heda63a1_0"
+      },
+      "pytest": {
+        "version": "8.4.2",
+        "build": "pyhcf101f3_1"
+      },
+      "scipy": {
+        "version": "1.17.1",
+        "build": "py312h54fa4ab_1"
+      },
+      "spiceypy": {
+        "version": "8.2.0",
+        "build": "py312h0ec8046_1"
+      },
+      "tudat-resources": {
+        "version": "2.4",
+        "build": "h68c723b_5"
+      },
+      "streamlit": {
+        "version": "1.49.1",
+        "build": "pyhd8ed1ab_0"
+      },
+      "tudatpy": {
+        "version": "1.0.0",
+        "build": "py312h3558349_3"
+      }
+    },
+    "comparison_with_c73_actual": {
+      "baseline": "c73 diagnostic actual Conda explicit",
+      "current": "65f4 diagnostic actual Conda explicit",
+      "before_count": 399,
+      "after_count": 389,
+      "removed": {
+        "gst-plugins-base": {
+          "version": "1.24.11",
+          "build": "h651a532_0"
+        },
+        "lame": {
+          "version": "4.0",
+          "build": "h8e310b3_2"
+        },
+        "mysql-common": {
+          "version": "8.3.0",
+          "build": "h70512c7_5"
+        },
+        "libcap": {
+          "version": "2.78",
+          "build": "h084b8d7_1"
+        },
+        "sip": {
+          "version": "6.7.12",
+          "build": "py312h30efb56_0"
+        },
+        "gstreamer": {
+          "version": "1.24.11",
+          "build": "hc37bda9_0"
+        },
+        "qt-main": {
+          "version": "5.15.8",
+          "build": "h320f8da_24"
+        },
+        "xz-gpl-tools": {
+          "version": "5.8.5",
+          "build": "h82af818_0"
+        },
+        "libllvm19": {
+          "version": "19.1.2",
+          "build": "ha7bfdaf_0"
+        },
+        "liblzma-devel": {
+          "version": "5.8.5",
+          "build": "h7cc23a3_0"
+        },
+        "pyqt5-sip": {
+          "version": "12.12.2",
+          "build": "py312h30efb56_5"
+        },
+        "libsystemd0": {
+          "version": "263",
+          "build": "h26e0ef7_0"
+        },
+        "glib-tools": {
+          "version": "2.90.1",
+          "build": "hafe2f62_2"
+        },
+        "xz-tools": {
+          "version": "5.8.5",
+          "build": "h7cc23a3_0"
+        },
+        "mysql-libs": {
+          "version": "8.3.0",
+          "build": "ha479ceb_5"
+        },
+        "nss": {
+          "version": "3.118",
+          "build": "h445c969_0"
+        },
+        "ply": {
+          "version": "3.11",
+          "build": "pyhd8ed1ab_3"
+        },
+        "glib": {
+          "version": "2.90.1",
+          "build": "h25ed769_2"
+        },
+        "libvorbis": {
+          "version": "1.3.7",
+          "build": "hfd37b1b_3"
+        },
+        "libogg": {
+          "version": "1.3.5",
+          "build": "hebe6cf0_2"
+        },
+        "pyqt": {
+          "version": "5.15.9",
+          "build": "py312h949fe66_5"
+        },
+        "mpg123": {
+          "version": "1.34.1",
+          "build": "h877a99e_0"
+        },
+        "nspr": {
+          "version": "4.41",
+          "build": "h76ac25a_0"
+        },
+        "libflac": {
+          "version": "1.5.0",
+          "build": "h83007cd_2"
+        },
+        "pulseaudio-client": {
+          "version": "17.0",
+          "build": "hb10c1b2_4"
+        },
+        "libsndfile": {
+          "version": "1.2.2",
+          "build": "ha73b389_5"
+        },
+        "libopus": {
+          "version": "1.6.1",
+          "build": "hebe6cf0_1"
+        },
+        "libclang-cpp15": {
+          "version": "15.0.7",
+          "build": "default_h127d8a8_5"
+        },
+        "xz": {
+          "version": "5.8.5",
+          "build": "h82af818_0"
+        },
+        "xorg-xf86vidmodeproto": {
+          "version": "2.3.1",
+          "build": "h7cc23a3_1006"
+        },
+        "xorg-libxshmfence": {
+          "version": "1.3.3",
+          "build": "h9a0b17f_1"
+        },
+        "libllvm15": {
+          "version": "15.0.7",
+          "build": "hb3ce162_4"
+        }
+      },
+      "added": {
+        "openldap": {
+          "version": "2.6.10",
+          "build": "he970967_0"
+        },
+        "libntlm": {
+          "version": "1.8",
+          "build": "hebe6cf0_3"
+        },
+        "xorg-libxcomposite": {
+          "version": "0.4.7",
+          "build": "h7cc23a3_1"
+        },
+        "libopengl": {
+          "version": "1.7.1",
+          "build": "ha4b6fd6_0"
+        },
+        "xorg-libxtst": {
+          "version": "1.2.6",
+          "build": "h7cc23a3_0"
+        },
+        "xcb-util-cursor": {
+          "version": "0.1.6",
+          "build": "h7cc23a3_1"
+        },
+        "libxml2-16": {
+          "version": "2.15.1",
+          "build": "ha9997c6_0"
+        },
+        "xorg-libxi": {
+          "version": "1.8.4",
+          "build": "h7cc23a3_0"
+        },
+        "libxslt": {
+          "version": "1.1.43",
+          "build": "h711ed8c_1"
+        },
+        "libclang-cpp21.1": {
+          "version": "21.1.8",
+          "build": "default_h6209e06_8"
+        },
+        "libllvm22": {
+          "version": "22.1.8",
+          "build": "hf7376ad_1"
+        },
+        "libvulkan-loader": {
+          "version": "1.4.370.0",
+          "build": "h0e34353_0"
+        },
+        "libllvm21": {
+          "version": "21.1.8",
+          "build": "hf7376ad_0"
+        },
+        "pyside6": {
+          "version": "6.10.1",
+          "build": "py312h9da60e5_0"
+        },
+        "cyrus-sasl": {
+          "version": "2.1.28",
+          "build": "hd9c7081_0"
+        },
+        "qt6-main": {
+          "version": "6.10.1",
+          "build": "h6f76662_3"
+        },
+        "xorg-libxrandr": {
+          "version": "1.5.5",
+          "build": "h7cc23a3_1"
+        },
+        "wayland": {
+          "version": "1.26.0",
+          "build": "hc1c935e_2"
+        },
+        "double-conversion": {
+          "version": "3.4.0",
+          "build": "hd2095e1_1"
+        },
+        "libarrow-compute": {
+          "version": "23.0.1",
+          "build": "h53684a4_4_cpu"
+        },
+        "libclang-cpp22.1": {
+          "version": "22.1.8",
+          "build": "default_h12ff6da_7"
+        },
+        "xorg-libxcursor": {
+          "version": "1.2.3",
+          "build": "h7cc23a3_1"
+        }
+      },
+      "changed": {
+        "aws-c-event-stream": {
+          "before": {
+            "version": "0.5.5",
+            "build": "h0c2b49e_1"
+          },
+          "after": {
+            "version": "0.5.9",
+            "build": "h841be55_2"
+          }
+        },
+        "libabseil": {
+          "before": {
+            "version": "20250512.1",
+            "build": "cxx17_hba17884_0"
+          },
+          "after": {
+            "version": "20260107.1",
+            "build": "cxx17_h7b12aa8_0"
+          }
+        },
+        "matplotlib-base": {
+          "before": {
+            "version": "3.9.1",
+            "build": "py312h854627b_2"
+          },
+          "after": {
+            "version": "3.10.9",
+            "build": "py312he3d6523_0"
+          }
+        },
+        "libopentelemetry-cpp": {
+          "before": {
+            "version": "1.21.0",
+            "build": "hb9b0907_1"
+          },
+          "after": {
+            "version": "1.21.0",
+            "build": "h9692893_2"
+          }
+        },
+        "harfbuzz": {
+          "before": {
+            "version": "9.0.0",
+            "build": "hfac3d4d_0"
+          },
+          "after": {
+            "version": "12.2.0",
+            "build": "h15599e2_0"
+          }
+        },
+        "pyarrow": {
+          "before": {
+            "version": "20.0.0",
+            "build": "py312h7900ff3_2"
+          },
+          "after": {
+            "version": "23.0.1",
+            "build": "py312h7900ff3_1"
+          }
+        },
+        "libpq": {
+          "before": {
+            "version": "16.12",
+            "build": "hc183893_0"
+          },
+          "after": {
+            "version": "18.1",
+            "build": "h5c52fec_2"
+          }
+        },
+        "s2n": {
+          "before": {
+            "version": "1.5.22",
+            "build": "h96f233e_0"
+          },
+          "after": {
+            "version": "1.7.1",
+            "build": "h1cbb8d7_1"
+          }
+        },
+        "libgrpc": {
+          "before": {
+            "version": "1.73.1",
+            "build": "h3288cfb_1"
+          },
+          "after": {
+            "version": "1.78.2",
+            "build": "hc7adcc0_0"
+          }
+        },
+        "aws-c-compression": {
+          "before": {
+            "version": "0.3.1",
+            "build": "h92c474e_6"
+          },
+          "after": {
+            "version": "0.3.2",
+            "build": "h8b1a151_0"
+          }
+        },
+        "libfreetype6": {
+          "before": {
+            "version": "2.15.0",
+            "build": "h287fe76_1"
+          },
+          "after": {
+            "version": "2.15.0",
+            "build": "h2c64f3f_2"
+          }
+        },
+        "libthrift": {
+          "before": {
+            "version": "0.21.0",
+            "build": "h0e7cc3e_0"
+          },
+          "after": {
+            "version": "0.22.0",
+            "build": "h64ffe93_3"
+          }
+        },
+        "libboost-devel": {
+          "before": {
+            "version": "1.84.0",
+            "build": "h00ab1b0_3"
+          },
+          "after": {
+            "version": "1.84.0",
+            "build": "h1a2810e_7"
+          }
+        },
+        "aws-checksums": {
+          "before": {
+            "version": "0.2.7",
+            "build": "h92c474e_2"
+          },
+          "after": {
+            "version": "0.2.10",
+            "build": "h8b1a151_0"
+          }
+        },
+        "libre2-11": {
+          "before": {
+            "version": "2025.11.05",
+            "build": "h7b12aa8_0"
+          },
+          "after": {
+            "version": "2025.11.05",
+            "build": "h0dc7533_1"
+          }
+        },
+        "aws-c-io": {
+          "before": {
+            "version": "0.21.0",
+            "build": "h1d8da38_1"
+          },
+          "after": {
+            "version": "0.26.1",
+            "build": "hc87160b_2"
+          }
+        },
+        "libfreetype": {
+          "before": {
+            "version": "2.15.0",
+            "build": "hfc2019e_1"
+          },
+          "after": {
+            "version": "2.15.0",
+            "build": "hfc2019e_2"
+          }
+        },
+        "re2": {
+          "before": {
+            "version": "2025.11.05",
+            "build": "h5301d42_0"
+          },
+          "after": {
+            "version": "2025.11.05",
+            "build": "h5301d42_1"
+          }
+        },
+        "libopentelemetry-cpp-headers": {
+          "before": {
+            "version": "1.21.0",
+            "build": "ha770c72_1"
+          },
+          "after": {
+            "version": "1.21.0",
+            "build": "ha770c72_2"
+          }
+        },
+        "libprotobuf": {
+          "before": {
+            "version": "6.31.1",
+            "build": "hfb7daa7_5"
+          },
+          "after": {
+            "version": "6.33.5",
+            "build": "h538a264_2"
+          }
+        },
+        "icu": {
+          "before": {
+            "version": "73.2",
+            "build": "h59595ed_0"
+          },
+          "after": {
+            "version": "75.1",
+            "build": "he02047a_0"
+          }
+        },
+        "libbrotlienc": {
+          "before": {
+            "version": "1.1.1",
+            "build": "h018ffa1_0"
+          },
+          "after": {
+            "version": "1.2.1",
+            "build": "h018ffa1_1"
+          }
+        },
+        "libboost-headers": {
+          "before": {
+            "version": "1.84.0",
+            "build": "ha770c72_3"
+          },
+          "after": {
+            "version": "1.84.0",
+            "build": "ha770c72_7"
+          }
+        },
+        "azure-identity-cpp": {
+          "before": {
+            "version": "1.10.0",
+            "build": "h113e628_0"
+          },
+          "after": {
+            "version": "1.13.3",
+            "build": "hed0cdb0_1"
+          }
+        },
+        "libarrow-acero": {
+          "before": {
+            "version": "20.0.0",
+            "build": "h635bf11_9_cpu"
+          },
+          "after": {
+            "version": "23.0.1",
+            "build": "h635bf11_4_cpu"
+          }
+        },
+        "freetype": {
+          "before": {
+            "version": "2.15.0",
+            "build": "h83a4d98_1"
+          },
+          "after": {
+            "version": "2.15.0",
+            "build": "h7804f48_2"
+          }
+        },
+        "aws-c-s3": {
+          "before": {
+            "version": "0.8.3",
+            "build": "h9cdc349_1"
+          },
+          "after": {
+            "version": "0.11.5",
+            "build": "h9b5df67_3"
+          }
+        },
+        "boost-cpp": {
+          "before": {
+            "version": "1.84.0",
+            "build": "h44aadfe_3"
+          },
+          "after": {
+            "version": "1.84.0",
+            "build": "ha9f02ad_7"
+          }
+        },
+        "aws-c-auth": {
+          "before": {
+            "version": "0.9.0",
+            "build": "h92a005d_16"
+          },
+          "after": {
+            "version": "0.9.6",
+            "build": "hb9c0fe4_1"
+          }
+        },
+        "pyarrow-core": {
+          "before": {
+            "version": "20.0.0",
+            "build": "py312hc195796_2_cpu"
+          },
+          "after": {
+            "version": "23.0.1",
+            "build": "py312hc1c460d_1_cpu"
+          }
+        },
+        "libparquet": {
+          "before": {
+            "version": "20.0.0",
+            "build": "h02a38c9_9_cpu"
+          },
+          "after": {
+            "version": "23.0.1",
+            "build": "h7376487_4_cpu"
+          }
+        },
+        "orc": {
+          "before": {
+            "version": "2.1.2",
+            "build": "hea4217d_1"
+          },
+          "after": {
+            "version": "2.3.0",
+            "build": "h21090e2_0"
+          }
+        },
+        "azure-storage-files-datalake-cpp": {
+          "before": {
+            "version": "12.12.0",
+            "build": "ha633028_1"
+          },
+          "after": {
+            "version": "12.14.0",
+            "build": "h539c000_2"
+          }
+        },
+        "libgoogle-cloud-storage": {
+          "before": {
+            "version": "2.36.0",
+            "build": "h0121fbd_2"
+          },
+          "after": {
+            "version": "2.39.0",
+            "build": "hdbdcf42_1"
+          }
+        },
+        "libgoogle-cloud": {
+          "before": {
+            "version": "2.36.0",
+            "build": "hdff3010_2"
+          },
+          "after": {
+            "version": "2.39.0",
+            "build": "h9d11ab5_1"
+          }
+        },
+        "aws-sdk-cpp": {
+          "before": {
+            "version": "1.11.510",
+            "build": "h379b65b_14"
+          },
+          "after": {
+            "version": "1.11.747",
+            "build": "h133b1ee_1"
+          }
+        },
+        "cairo": {
+          "before": {
+            "version": "1.18.0",
+            "build": "hbb29018_2"
+          },
+          "after": {
+            "version": "1.18.4",
+            "build": "h3394656_0"
+          }
+        },
+        "libbrotlicommon": {
+          "before": {
+            "version": "1.1.1",
+            "build": "h39a168f_0"
+          },
+          "after": {
+            "version": "1.2.1",
+            "build": "h39a168f_1"
+          }
+        },
+        "protobuf": {
+          "before": {
+            "version": "6.31.1",
+            "build": "py312hb8af0ac_2"
+          },
+          "after": {
+            "version": "6.33.5",
+            "build": "py312ha7b3241_2"
+          }
+        },
+        "azure-storage-blobs-cpp": {
+          "before": {
+            "version": "12.13.0",
+            "build": "h3cf044e_1"
+          },
+          "after": {
+            "version": "12.16.0",
+            "build": "hf824e48_2"
+          }
+        },
+        "aws-c-sdkutils": {
+          "before": {
+            "version": "0.2.4",
+            "build": "h92c474e_1"
+          },
+          "after": {
+            "version": "0.2.4",
+            "build": "h8b1a151_4"
+          }
+        },
+        "azure-core-cpp": {
+          "before": {
+            "version": "1.14.0",
+            "build": "h5cfcd09_0"
+          },
+          "after": {
+            "version": "1.16.2",
+            "build": "h206d751_0"
+          }
+        },
+        "libclang13": {
+          "before": {
+            "version": "19.1.2",
+            "build": "default_h9c6a7e4_1"
+          },
+          "after": {
+            "version": "22.1.8",
+            "build": "default_h96bbd2b_7"
+          }
+        },
+        "libarrow": {
+          "before": {
+            "version": "20.0.0",
+            "build": "hc7fa404_9_cpu"
+          },
+          "after": {
+            "version": "23.0.1",
+            "build": "hf605819_4_cpu"
+          }
+        },
+        "libutf8proc": {
+          "before": {
+            "version": "2.10.0",
+            "build": "h202a827_0"
+          },
+          "after": {
+            "version": "2.11.3",
+            "build": "hfe17d71_0"
+          }
+        },
+        "libxml2": {
+          "before": {
+            "version": "2.12.7",
+            "build": "h4c95cb1_3"
+          },
+          "after": {
+            "version": "2.15.1",
+            "build": "h26afc86_0"
+          }
+        },
+        "aws-c-mqtt": {
+          "before": {
+            "version": "0.13.1",
+            "build": "h46c1de9_4"
+          },
+          "after": {
+            "version": "0.14.0",
+            "build": "ha25ca29_1"
+          }
+        },
+        "brotli-bin": {
+          "before": {
+            "version": "1.1.1",
+            "build": "h9908984_0"
+          },
+          "after": {
+            "version": "1.2.1",
+            "build": "h9908984_1"
+          }
+        },
+        "azure-storage-common-cpp": {
+          "before": {
+            "version": "12.8.0",
+            "build": "h736e048_1"
+          },
+          "after": {
+            "version": "12.13.0",
+            "build": "ha7a2c86_0"
+          }
+        },
+        "libarrow-dataset": {
+          "before": {
+            "version": "20.0.0",
+            "build": "h635bf11_9_cpu"
+          },
+          "after": {
+            "version": "23.0.1",
+            "build": "h635bf11_4_cpu"
+          }
+        },
+        "libxkbcommon": {
+          "before": {
+            "version": "1.7.0",
+            "build": "h2c5496b_1"
+          },
+          "after": {
+            "version": "1.13.2",
+            "build": "h51789e4_1"
+          }
+        },
+        "libarrow-substrait": {
+          "before": {
+            "version": "20.0.0",
+            "build": "h3f74fd7_9_cpu"
+          },
+          "after": {
+            "version": "23.0.1",
+            "build": "hb4dd7c2_4_cpu"
+          }
+        },
+        "libbrotlidec": {
+          "before": {
+            "version": "1.1.1",
+            "build": "ha411449_0"
+          },
+          "after": {
+            "version": "1.2.1",
+            "build": "ha411449_1"
+          }
+        },
+        "matplotlib": {
+          "before": {
+            "version": "3.9.1",
+            "build": "py312h7900ff3_1"
+          },
+          "after": {
+            "version": "3.10.9",
+            "build": "py312h7900ff3_0"
+          }
+        },
+        "brotli": {
+          "before": {
+            "version": "1.1.1",
+            "build": "h505cf86_0"
+          },
+          "after": {
+            "version": "1.2.1",
+            "build": "h505cf86_1"
+          }
+        },
+        "aws-c-common": {
+          "before": {
+            "version": "0.12.4",
+            "build": "hb03c661_0"
+          },
+          "after": {
+            "version": "0.12.6",
+            "build": "hb03c661_0"
+          }
+        },
+        "aws-c-http": {
+          "before": {
+            "version": "0.10.2",
+            "build": "hee85082_3"
+          },
+          "after": {
+            "version": "0.10.10",
+            "build": "hf621c6d_0"
+          }
+        },
+        "aws-crt-cpp": {
+          "before": {
+            "version": "0.32.10",
+            "build": "h186f887_3"
+          },
+          "after": {
+            "version": "0.37.3",
+            "build": "hb153662_0"
+          }
+        },
+        "aws-c-cal": {
+          "before": {
+            "version": "0.9.2",
+            "build": "he7b75e1_1"
+          },
+          "after": {
+            "version": "0.9.13",
+            "build": "h2c9d079_1"
+          }
+        },
+        "libboost": {
+          "before": {
+            "version": "1.84.0",
+            "build": "hba137d9_3"
+          },
+          "after": {
+            "version": "1.84.0",
+            "build": "h6c02f8c_7"
+          }
+        }
+      }
+    }
+  },
+  "frozen_checkout": {
+    "files": 3897,
+    "before_after_equal": true,
+    "head_before": "65f476e858035df1aef0f2e1c2d58736a951082d",
+    "head_after": "65f476e858035df1aef0f2e1c2d58736a951082d",
+    "status_before": "",
+    "status_after": "",
+    "before_sha256": "d4125791e15009a9c1528108681251f6239afddb11e70180c4adf40c2e334bd8",
+    "after_sha256": "d4125791e15009a9c1528108681251f6239afddb11e70180c4adf40c2e334bd8"
+  },
+  "runtime_sources": {
+    "count": 156,
+    "baseline_sha": "684f8f5a97c3ad73d42d0c178634a27d6c39f77e",
+    "equal_to_684_baseline": true
+  },
+  "smokes": {
+    "cli": {
+      "command": [
+        "space-nav",
+        "--help"
+      ],
+      "elapsed_s": 0.06105694199999334,
+      "returncode": 0
+    },
+    "native-smoke": {
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-IB",
+        "-c",
+        "from tudatpy.interface import spice; import spiceypy; spice.load_standard_kernels(); print('Real standard TudatPy kernels loaded; SpiceyPy', spiceypy.__version__)"
+      ],
+      "elapsed_s": 0.21572901800001887,
+      "returncode": 0
+    },
+    "installed-package": {
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-IB",
+        "-c",
+        "from pathlib import Path; import space_nav; p=Path(space_nav.__file__).resolve(); print(p); assert p.is_relative_to(Path('src').resolve()), 'editable import is outside measured clone'"
+      ],
+      "elapsed_s": 0.0455534719999946,
+      "returncode": 0
+    }
+  },
+  "groups": [
+    {
+      "index": 0,
+      "target": "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run",
+      "optional": false,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run"
+      ],
+      "selected_nodeids": [
+        "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 3.0009739939999918,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_e37_a9_transfer.py::test_cold_saved_entry_and_unqualified_run": {
+          "setup": 0.0012781670000094891,
+          "call": 2.699268647000025,
+          "teardown": 0.00019072799997843504
+        }
+      }
+    },
+    {
+      "index": 1,
+      "target": "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free",
+      "optional": false,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 1.6637153869999963,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_native_terminal_workflow.py::test_retained_terminal_saved_admission_is_cold_and_native_free": {
+          "setup": 0.001049250999983542,
+          "call": 1.3857803930000046,
+          "teardown": 0.0001829360000158431
+        }
+      }
+    },
+    {
+      "index": 2,
+      "target": "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents",
+      "optional": false,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 0.6640828870000064,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_research_orbit_campaign.py::test_serial_campaign_keeps_anchor_and_chains_closed_direct_parents": {
+          "setup": 0.0012387270000147055,
+          "call": 0.42261267599999996,
+          "teardown": 0.0001700660000096832
+        }
+      }
+    },
+    {
+      "index": 3,
+      "target": "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts",
+      "optional": false,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[gate-equality]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[position-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[velocity-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-drift]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-in-gate]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[noncoeval]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[archive-epoch-mismatch]"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[gate-equality]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[position-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[velocity-fails]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-drift]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-in-gate]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[noncoeval]",
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[archive-epoch-mismatch]"
+      ],
+      "selected_count": 7,
+      "executed_calls": 7,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 34.466638805,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[archive-epoch-mismatch]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[gate-equality]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[noncoeval]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[position-fails]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-drift]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-in-gate]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[velocity-fails]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[gate-equality]": {
+          "setup": 7.596184534999992,
+          "call": 3.7622416110000074,
+          "teardown": 0.00013157800000840325
+        },
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[position-fails]": {
+          "setup": 0.00042965800000160925,
+          "call": 3.8131637950000083,
+          "teardown": 0.00010971499997936007
+        },
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[velocity-fails]": {
+          "setup": 0.00047903199998700075,
+          "call": 3.812872975999994,
+          "teardown": 0.0001060999999822343
+        },
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-drift]": {
+          "setup": 0.00045617699998956596,
+          "call": 3.814122973000025,
+          "teardown": 0.00010206300001414093
+        },
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[restart-in-gate]": {
+          "setup": 0.00044179100001429106,
+          "call": 3.8106680479999966,
+          "teardown": 0.0001045879999992394
+        },
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[noncoeval]": {
+          "setup": 0.0004941450000046643,
+          "call": 3.814293045999989,
+          "teardown": 0.00010515799999666342
+        },
+        "tests/test_research_common_entry_coast_campaign.py::test_cold_common_entry_audits_two_coasts[archive-epoch-mismatch]": {
+          "setup": 0.00043300299998350056,
+          "call": 3.766474346999985,
+          "teardown": 0.00020561899998483568
+        }
+      }
+    },
+    {
+      "index": 4,
+      "target": "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas",
+      "optional": false,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 145.18085375899997,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_research_continuous_cli.py::test_cold_continuous_crosses_old_objective_and_native_quotas": {
+          "setup": 136.76114653299996,
+          "call": 8.081494210000017,
+          "teardown": 0.00021338199996989715
+        }
+      }
+    },
+    {
+      "index": 5,
+      "target": "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives",
+      "optional": false,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[affine]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[quadratic]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[coupled]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[cancellation]"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[affine]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[quadratic]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[coupled]",
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[cancellation]"
+      ],
+      "selected_count": 5,
+      "executed_calls": 5,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 1.2385189500000138,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[affine]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[cancellation]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[coupled]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[quadratic]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[affine]": {
+          "setup": 0.0012004079999883288,
+          "call": 0.20166040700001986,
+          "teardown": 0.00012627999996084327
+        },
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]": {
+          "setup": 0.0004188510000062706,
+          "call": 0.18819165399997928,
+          "teardown": 0.0001364149999858455
+        },
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[quadratic]": {
+          "setup": 0.0005009749999658197,
+          "call": 0.19148668799999768,
+          "teardown": 0.00012050100002625186
+        },
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[coupled]": {
+          "setup": 0.0004529130000037185,
+          "call": 0.19413044099997023,
+          "teardown": 0.00010240399996064298
+        },
+        "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[cancellation]": {
+          "setup": 0.0004106189999788512,
+          "call": 0.1910064850000026,
+          "teardown": 0.00018270599997549652
+        }
+      }
+    },
+    {
+      "index": 6,
+      "target": "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits",
+      "optional": false,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]",
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[central-slsqp-interior-two-block-v1]"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]",
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[central-slsqp-interior-two-block-v1]"
+      ],
+      "selected_count": 2,
+      "executed_calls": 2,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 2.351189545000011,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[central-slsqp-interior-two-block-v1]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]": {
+          "setup": 0.0010937180000496483,
+          "call": 1.034022030000017,
+          "teardown": 0.00017873000001600303
+        },
+        "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[central-slsqp-interior-two-block-v1]": {
+          "setup": 0.0005110100000251805,
+          "call": 1.0096099819999722,
+          "teardown": 0.0001896550000424213
+        }
+      }
+    },
+    {
+      "index": 7,
+      "target": "tests/test_native_terminal_workflow.py::test_current_checkpoint_sources_cannot_enter_consumed_terminal_scope",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_sources_cannot_enter_consumed_terminal_scope"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_sources_cannot_enter_consumed_terminal_scope"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 2.0543488389999993,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_sources_cannot_enter_consumed_terminal_scope": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_sources_cannot_enter_consumed_terminal_scope": {
+          "setup": 0.0014260689999900933,
+          "call": 1.3792846729999724,
+          "teardown": 0.00018238500001643843
+        }
+      }
+    },
+    {
+      "index": 8,
+      "target": "tests/test_native_terminal_workflow.py::test_current_checkpoint_saved_entry_is_cold_and_native_free",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_saved_entry_is_cold_and_native_free"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_saved_entry_is_cold_and_native_free"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 1.3041231670000002,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_saved_entry_is_cold_and_native_free": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_native_terminal_workflow.py::test_current_checkpoint_saved_entry_is_cold_and_native_free": {
+          "setup": 0.001289663000022756,
+          "call": 1.0124728380000079,
+          "teardown": 0.0001775580000185073
+        }
+      }
+    },
+    {
+      "index": 9,
+      "target": "tests/test_research_checkpoint_contract.py::test_actual_static_admission_is_native_free_and_constructor_complete",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_checkpoint_contract.py::test_actual_static_admission_is_native_free_and_constructor_complete"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_checkpoint_contract.py::test_actual_static_admission_is_native_free_and_constructor_complete"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 1.2234487750000085,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_research_checkpoint_contract.py::test_actual_static_admission_is_native_free_and_constructor_complete": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_research_checkpoint_contract.py::test_actual_static_admission_is_native_free_and_constructor_complete": {
+          "setup": 0.00014251499999318185,
+          "call": 0.9552054029999795,
+          "teardown": 0.0001423539999905188
+        }
+      }
+    },
+    {
+      "index": 10,
+      "target": "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_native_fixture_is_explicit_and_separate",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_native_fixture_is_explicit_and_separate"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_native_fixture_is_explicit_and_separate"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 1.353076993000002,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_native_fixture_is_explicit_and_separate": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_native_fixture_is_explicit_and_separate": {
+          "setup": 0.00014604999995526668,
+          "call": 0.9444592290000173,
+          "teardown": 0.00011820800000350573
+        }
+      }
+    },
+    {
+      "index": 11,
+      "target": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-first-error]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-process]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-first-error]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-process]"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-first-error]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-process]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-first-error]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-process]"
+      ],
+      "selected_count": 8,
+      "executed_calls": 8,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 25.556327908000014,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-files]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-first-error]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-process]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-stat]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-files]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-first-error]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-process]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-stat]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-first-error]": {
+          "setup": 1.2300484440000332,
+          "call": 1.915199183000027,
+          "teardown": 0.00013953000001265536
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-files]": {
+          "setup": 1.118860920999964,
+          "call": 1.9946199560000082,
+          "teardown": 0.00013316099995108743
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-stat]": {
+          "setup": 1.1895052309999983,
+          "call": 1.986848933000033,
+          "teardown": 0.00012606000001369466
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[interruption-process]": {
+          "setup": 1.187491716000011,
+          "call": 1.9880504129999963,
+          "teardown": 0.00012602999998989617
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-first-error]": {
+          "setup": 1.1328731099999914,
+          "call": 1.9540498869999965,
+          "teardown": 0.00012209400000529058
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-files]": {
+          "setup": 1.1703836730000035,
+          "call": 1.9680005069999993,
+          "teardown": 0.00012192399998411929
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-stat]": {
+          "setup": 1.1658102699999517,
+          "call": 2.0238908750000064,
+          "teardown": 0.00014620000001741573
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_exact_original_across_publication_failure[ordinary-process]": {
+          "setup": 1.2108598920000304,
+          "call": 1.986340418999987,
+          "teardown": 0.00020438699999658638
+        }
+      }
+    },
+    {
+      "index": 12,
+      "target": "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[process]"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[process]"
+      ],
+      "selected_count": 3,
+      "executed_calls": 3,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 10.682430399999987,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[files]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[process]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[stat]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[files]": {
+          "setup": 1.2096296059999645,
+          "call": 2.718378689000019,
+          "teardown": 0.00014113299999962692
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[stat]": {
+          "setup": 1.1858158769999818,
+          "call": 2.142562293000026,
+          "teardown": 0.0001310669999838865
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_preserves_unexpected_active_base_exception[process]": {
+          "setup": 1.1678558680000037,
+          "call": 1.9581927000000405,
+          "teardown": 0.00016766200002393816
+        }
+      }
+    },
+    {
+      "index": 13,
+      "target": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-process]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-process]"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-process]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-process]"
+      ],
+      "selected_count": 6,
+      "executed_calls": 6,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 24.493254194999963,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-files]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-process]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-stat]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-files]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-process]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-stat]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-files]": {
+          "setup": 1.2218578559999855,
+          "call": 2.7902415990000122,
+          "teardown": 0.000144678000026488
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-stat]": {
+          "setup": 1.2039947730000335,
+          "call": 2.7999282530000187,
+          "teardown": 0.00019278000002032059
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[ordinary-process]": {
+          "setup": 1.182865961999994,
+          "call": 2.79694738500001,
+          "teardown": 0.00017232999999805543
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-files]": {
+          "setup": 1.247184692000019,
+          "call": 2.700199517000044,
+          "teardown": 0.00012505800003737022
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-stat]": {
+          "setup": 1.1525927060000072,
+          "call": 3.040386598999987,
+          "teardown": 0.000161273000003348
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-process]": {
+          "setup": 1.2447894210000072,
+          "call": 2.8028247380000266,
+          "teardown": 0.00022195399998281573
+        }
+      }
+    },
+    {
+      "index": 14,
+      "target": "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[first-error]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[process]"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[first-error]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[process]"
+      ],
+      "selected_count": 4,
+      "executed_calls": 4,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 13.70900466300003,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[files]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[first-error]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[process]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[stat]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[first-error]": {
+          "setup": 1.2517959310000037,
+          "call": 2.010709826999971,
+          "teardown": 0.0001613830000337657
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[files]": {
+          "setup": 1.193447727999967,
+          "call": 2.095711752999989,
+          "teardown": 0.00012963599999693542
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[stat]": {
+          "setup": 1.1881391969999981,
+          "call": 2.1229444859999944,
+          "teardown": 0.00015529399996694337
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_real_cancellation_survives_publication_failure[process]": {
+          "setup": 1.2012710949999814,
+          "call": 2.0733948639999653,
+          "teardown": 0.00017495399998779249
+        }
+      }
+    },
+    {
+      "index": 15,
+      "target": "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[process]"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[files]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[stat]",
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[process]"
+      ],
+      "selected_count": 3,
+      "executed_calls": 3,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 12.628214001000003,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[files]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[process]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[stat]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[files]": {
+          "setup": 1.2064601430000153,
+          "call": 2.887926816999993,
+          "teardown": 0.00019456299997955284
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[stat]": {
+          "setup": 1.2651099240000008,
+          "call": 2.961908730999994,
+          "teardown": 0.0001733710000166866
+        },
+        "tests/test_native_checkpoint_entry.py::test_actual_main_caller_exception_cannot_hide_first_cleanup_failure[process]": {
+          "setup": 1.1992157370000314,
+          "call": 2.7236128010000016,
+          "teardown": 0.0001715489999583042
+        }
+      }
+    },
+    {
+      "index": 16,
+      "target": "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary"
+      ],
+      "selected_nodeids": [
+        "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 1.8893384589999869,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_native_checkpoint_entry.py::test_cold_main_nonisolated_guard_precedes_checkpoint_boundary": {
+          "setup": 1.2784442519999857,
+          "call": 0.15102676899999778,
+          "teardown": 0.00017089700003225516
+        }
+      }
+    },
+    {
+      "index": 17,
+      "target": "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 1.607481742999994,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_research_checkpoint_native.py::test_clock_control_cancellation_stops_before_later_origin_challenges": {
+          "setup": 0.0010727259999612215,
+          "call": 1.0484048399999892,
+          "teardown": 0.00017602600001964674
+        }
+      }
+    },
+    {
+      "index": 18,
+      "target": "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[matching]",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[changed]",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[missing]"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[matching]",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[changed]",
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[missing]"
+      ],
+      "selected_count": 3,
+      "executed_calls": 3,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 0.3717844439999567,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[changed]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[matching]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[missing]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[matching]": {
+          "setup": 0.0010929759999953603,
+          "call": 0.00018270600003233994,
+          "teardown": 8.917499997096456e-05
+        },
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[changed]": {
+          "setup": 0.00032419799998706367,
+          "call": 0.00018711199999188466,
+          "teardown": 8.07420000228376e-05
+        },
+        "tests/test_research_checkpoint_native.py::test_installed_control_source_guard_matches_exact_predicted_refusal[missing]": {
+          "setup": 0.0002886649999709334,
+          "call": 0.00012209400000529058,
+          "teardown": 9.726599995474317e-05
+        }
+      }
+    },
+    {
+      "index": 19,
+      "target": "tests/test_research_sensitivity_derived.py::test_actual_cold_derived_pair_is_distinct_and_independently_verified",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_sensitivity_derived.py::test_actual_cold_derived_pair_is_distinct_and_independently_verified"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_sensitivity_derived.py::test_actual_cold_derived_pair_is_distinct_and_independently_verified"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 0.7289999239999929,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_research_sensitivity_derived.py::test_actual_cold_derived_pair_is_distinct_and_independently_verified": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_research_sensitivity_derived.py::test_actual_cold_derived_pair_is_distinct_and_independently_verified": {
+          "setup": 0.15396337700002505,
+          "call": 0.30431924000004074,
+          "teardown": 0.00017440300001680953
+        }
+      }
+    },
+    {
+      "index": 20,
+      "target": "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap[8185.385673828]",
+        "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap[8186.385673828]"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap[8185.385673828]",
+        "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap[8186.385673828]"
+      ],
+      "selected_count": 2,
+      "executed_calls": 2,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 0.24393895299999713,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap[8185.385673828]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap[8186.385673828]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap[8185.385673828]": {
+          "setup": 0.0010901320000016312,
+          "call": 0.0013550220000411173,
+          "teardown": 9.461199999805103e-05
+        },
+        "tests/test_research_sensitivity_derived.py::test_manufactured_failed_audit_clock_retains_strict_original_cap[8186.385673828]": {
+          "setup": 0.000322836999998799,
+          "call": 0.0006367689999819959,
+          "teardown": 0.00010421700000051715
+        }
+      }
+    },
+    {
+      "index": 21,
+      "target": "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit"
+      ],
+      "selected_nodeids": [
+        "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 0.2340609929999573,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit": {
+          "setup": 0.00015122700000347322,
+          "call": 0.00018389699999943332,
+          "teardown": 8.556900002076873e-05
+        }
+      }
+    },
+    {
+      "index": 22,
+      "target": "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[call]",
+        "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[setup]"
+      ],
+      "selected_nodeids": [
+        "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[call]",
+        "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[setup]"
+      ],
+      "selected_count": 2,
+      "executed_calls": 2,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 0.6802566949999687,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[call]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        },
+        "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[setup]": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[call]": {
+          "setup": 0.001218074999997043,
+          "call": 0.2258545199999844,
+          "teardown": 0.00012558899999248752
+        },
+        "tests/test_ci_observability.py::test_first_traceback_is_flushed_while_later_test_still_runs[setup]": {
+          "setup": 0.0004564980000054675,
+          "call": 0.22605997900001285,
+          "teardown": 0.0001507669999796235
+        }
+      }
+    },
+    {
+      "index": 23,
+      "target": "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read",
+      "optional": true,
+      "command": [
+        "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "ci_report",
+        "--offline",
+        "-vv",
+        "-x",
+        "--tb=short",
+        "-rA",
+        "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read"
+      ],
+      "selected_nodeids": [
+        "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read"
+      ],
+      "selected_count": 1,
+      "executed_calls": 1,
+      "outcome": "passed",
+      "returncode": 0,
+      "elapsed_s": 0.2892048690000024,
+      "complete_selected_group": true,
+      "incomplete_nodeids": [],
+      "collection_errors": [],
+      "phase_outcomes": {
+        "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read": {
+          "call": "passed",
+          "setup": "passed",
+          "teardown": "passed"
+        }
+      },
+      "first_failure": null,
+      "all_failure_events": [],
+      "skips": [],
+      "started_nodeids_match_selected_order": true,
+      "phase_durations_s": {
+        "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read": {
+          "setup": 0.001084063000007518,
+          "call": 0.04849842499999113,
+          "teardown": 0.00015179799999032184
+        }
+      }
+    }
+  ],
+  "previous_attempts_preserved": {
+    "c73_diagnostic": "/private/tmp/ariadna-ci-recovery-20261223/ci-recovery-candidate-diagnostic-c73e.json",
+    "e6_diagnostic": "/private/tmp/ariadna-ci-recovery-20261223/ci-recovery-candidate-diagnostic-e6c2.json",
+    "all_completed_portable": "/private/tmp/ariadna-ci-recovery-20261223/ci-recovery-portable.candidate.json"
+  },
+  "limits": [
+    "Selected diagnostic groups are separate from full-suite acceptance; overall diagnostic remains deliberately red/incomplete.",
+    "All original1cf nodes retain relative order; raw inventories remain external GitHub artifacts.",
+    "Actual failed and skipped phases are recorded without inferring the cause from run status."
+  ],
+  "reported_at_utc": "2026-12-23T21:00:20.983849+00:00",
+  "artifact_integrity": {
+    "zip_path": "/private/tmp/ariadna-ci-recovery-20261223/diagnostic-65f4/validation-portable-51435210422-1.zip",
+    "zip_bytes": 1460637,
+    "sha256": "1161aa920f2ceb05134975e6f0e34966536b9c14e2e2579ba197afea0ad3816b",
+    "crc_all_entries_valid": true,
+    "entry_count": 214,
+    "uncompressed_bytes": 29097859,
+    "all_extracted_entry_bytes_equal_zip": true,
+    "matches_github_artifact_digest": true,
+    "github_digest": "sha256:1161aa920f2ceb05134975e6f0e34966536b9c14e2e2579ba197afea0ad3816b"
+  },
+  "cross_runner_inventory_zip": "/private/tmp/ariadna-ci-recovery-20261223/final-live-65f4-monitor/validation-live-51435210422-1.zip",
+  "all58_selected_cases_are_unique": true,
+  "whole_diagnostic_workflow": {
+    "status": "completed",
+    "conclusion": "failure",
+    "head": "65f476e858035df1aef0f2e1c2d58736a951082d",
+    "jobs": [
+      {
+        "id": 158938116860,
+        "name": "Python quality",
+        "conclusion": "success"
+      },
+      {
+        "id": 158938117516,
+        "name": "portable regression",
+        "conclusion": "failure"
+      },
+      {
+        "id": 158938117911,
+        "name": "live regression",
+        "conclusion": "failure"
+      },
+      {
+        "id": 158943243502,
+        "name": "Python quality and scientific tests",
+        "conclusion": "failure"
+      }
+    ]
+  },
+  "all_actual_phases_passed": true
+}

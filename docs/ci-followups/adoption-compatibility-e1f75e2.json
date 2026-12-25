@@ -1,0 +1,17 @@
+{
+  "schema": "ariadna-production-followup-readonly-compatibility-v1",
+  "base_revision": "684f8f5a97c3ad73d42d0c178634a27d6c39f77e",
+  "measured_revision": "e1f75e2824568e8a89682631591316e847403e72",
+  "upstream_revision": "f78e1ef4ab3d77a6c9d65244a49dd88256b2321e",
+  "full_patch_apply_check_except_current_state": true,
+  "no_patch_applied_or_merge": true,
+  "virtual_executable_tree_equals_measured": true,
+  "virtual_executable_entries": 592,
+  "upstream_runtime_unchanged_from_base": true,
+  "upstream_research_entries_preserved": 3284,
+  "all_upstream_changed_paths_preserved": 30,
+  "upstream_checkout_frozen_files": 3863,
+  "upstream_snapshot_unchanged": true,
+  "patch_sha256": "697c2f2e16bba8a1db790eee8c0a3862c152fe1ad83cc0e6688e3228ae2923a5",
+  "scope": "Read-only apply-check and virtual Git tree projection only; no integrated runtime/native qualification."
+}
