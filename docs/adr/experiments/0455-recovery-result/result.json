@@ -1,0 +1,346 @@
+{
+  "M3_task_3_9_closed": false,
+  "T2_T3_difference": {
+    "mass_kg": 2.7966962079517543e-11,
+    "passed": true,
+    "position_m": 2.585195633228574,
+    "velocity_m_s": 3.953004407604928e-07
+  },
+  "accepted_control_changes": 0,
+  "archive": {
+    "all_process_file_digests_verified": true,
+    "archive_header_metadata": "sorted regular files; mtime/uid/gid zero, mode0600; original file bytes exact",
+    "archive_path": "/private/tmp/ariadna-e45-recovery-retained-20261225/run.tar.gz",
+    "archive_sha256": "24d9b5d69f36a82215fa206b7e9d99411d4bcfa2463f7d80f396eafb796c459d",
+    "compressed_bytes": 221434669,
+    "files": 52791,
+    "native_arcs_dispatched": 0,
+    "original_file_bytes": 1460088717,
+    "parts": [
+      {
+        "bytes": 67108864,
+        "path": "archive/run.tar.gz.part-000",
+        "sha256": "6c84ee19f50ac68c827fff22c732a4106ad742f082106da690cf0fe8f8d0d896"
+      },
+      {
+        "bytes": 67108864,
+        "path": "archive/run.tar.gz.part-001",
+        "sha256": "f0f5e154687be8ae788a0b17995b0ee83cb63008e1ab04359ed288016459751e"
+      },
+      {
+        "bytes": 67108864,
+        "path": "archive/run.tar.gz.part-002",
+        "sha256": "239cac9225bdd119517b02e88ecd7d707cae7e92404656185aec431fccf9d76c"
+      },
+      {
+        "bytes": 20108077,
+        "path": "archive/run.tar.gz.part-003",
+        "sha256": "f8dad9329321c5ffe416314eb6635c1d60b8dd7174546195c331de178ca906d8"
+      }
+    ],
+    "process_sha256": "f7e8e30beae7240504ab9c0b17f9ffef30d76bad782ecc7a811fbc2340a5c975",
+    "schema": "ariadna-e45-recovery-run-archive-v1",
+    "source_files_modified": false
+  },
+  "automation": "PAUSED",
+  "candidate_id": "d0004-t0001",
+  "cold_audit_exit_code": 0,
+  "cold_scientific_imports": 0,
+  "collection_inner": {
+    "cpu_s": 901.445552,
+    "elapsed_s": 911.5531684580492,
+    "maximum_resident_set_size": 1345060864,
+    "retained_bytes": 1454009251
+  },
+  "endpoint_review_check_count": 32,
+  "endpoint_review_timing_note": "the immutable limited endpoint review was written before the subsequently successful full cold audit",
+  "ephemeris_query_count": null,
+  "ephemeris_query_count_status": "unavailable",
+  "episode": "E45.4",
+  "files": {
+    "archive/run.tar.gz.part-000": {
+      "bytes": 67108864,
+      "sha256": "6c84ee19f50ac68c827fff22c732a4106ad742f082106da690cf0fe8f8d0d896"
+    },
+    "archive/run.tar.gz.part-001": {
+      "bytes": 67108864,
+      "sha256": "f0f5e154687be8ae788a0b17995b0ee83cb63008e1ab04359ed288016459751e"
+    },
+    "archive/run.tar.gz.part-002": {
+      "bytes": 67108864,
+      "sha256": "239cac9225bdd119517b02e88ecd7d707cae7e92404656185aec431fccf9d76c"
+    },
+    "archive/run.tar.gz.part-003": {
+      "bytes": 20108077,
+      "sha256": "f8dad9329321c5ffe416314eb6635c1d60b8dd7174546195c331de178ca906d8"
+    },
+    "claims/audit.json": {
+      "bytes": 187,
+      "sha256": "facb3c8ee5b271684b7edc39c1b4b80c7618e1c75291db06f16c573fd40c4c1e"
+    },
+    "claims/run.json": {
+      "bytes": 185,
+      "sha256": "cf8db62b0816fe2552ca9b0b4f98aef949748ba45557f601db5930226940430f"
+    },
+    "execution/audit-import-guard.json": {
+      "bytes": 420,
+      "sha256": "568c7151cec91c537be7fd94482dfa4342dbe0478defcc42023abe8939abcbfd"
+    },
+    "execution/audit.stderr": {
+      "bytes": 758,
+      "sha256": "9f0ca10168daa92fef21de7f144208775035d7108654f701d7234c400ccb0925"
+    },
+    "execution/audit.stdout": {
+      "bytes": 18,
+      "sha256": "3b83d4fad55de509e754856e2aa09abc1bf1938500ef1263949017e2a4ef690c"
+    },
+    "execution/cold-audit-guard.py": {
+      "bytes": 2207,
+      "sha256": "ab72311c2ba872b6a2b3e904476a4d40ab5d28379c363de7bc41313742dd527a"
+    },
+    "execution/preflight-completion.json": {
+      "bytes": 663,
+      "sha256": "22a31de36da09bdf2a03ed03ba57b1937818c0ee99ad9b2f70f27268489595dd"
+    },
+    "execution/preflight.json": {
+      "bytes": 517,
+      "sha256": "b287b8ab412cacacb2ebf85af0980c5618265adcd183d5f9f2287e5bbbafd12a"
+    },
+    "execution/preflight.stderr": {
+      "bytes": 758,
+      "sha256": "eb3963ebffaf638a9180e0836c4c5ab44fc5bf394b18c290bc2e5d40c4af3010"
+    },
+    "execution/preflight.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution/publication-preflight.json": {
+      "bytes": 1258,
+      "sha256": "f1985758c3f0040389af71a502b25403404a5966190abd8c4442f9b046fd5452"
+    },
+    "execution/run-archive.json": {
+      "bytes": 622,
+      "sha256": "cde109c9fe4c8f4a52fbaa1c8e79f55d61079ab4cf2cbc29ebabb27537fe8796"
+    },
+    "execution/run-audit.json": {
+      "bytes": 1298,
+      "sha256": "c5639c5c884c244230a30c665b0c665914c312b7ef8bc1c809841f8356fdf775"
+    },
+    "execution/run.stderr": {
+      "bytes": 999,
+      "sha256": "1d532f5df43b0fe66730da26a09fb7af142a4f691794a0cc53fba4b520553c0d"
+    },
+    "execution/run.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reviews/e45-recovery-archive-run.py": {
+      "bytes": 2459,
+      "sha256": "8b23a2df30937f9522a611d5add361ffd2e4d089a4280ddd3b02586f3795a415"
+    },
+    "reviews/e45-recovery-retain-result.py": {
+      "bytes": 8525,
+      "sha256": "c03f6038387da681bf47e0eecc4f7f77e8018bbe61de0f0f68384f6c76021f46"
+    },
+    "reviews/e45-recovery-scientific-endpoint-review-01.json": {
+      "bytes": 15351,
+      "sha256": "a2a51a7aa82fd64e546b7df0e114d3e5047975fdebcae97864764246d3aafdd5"
+    },
+    "reviews/e45-recovery-scientific-endpoint-review-01.py": {
+      "bytes": 8860,
+      "sha256": "c21ff2c496e7ef6ee65f9f32b4c09c8fb65a576ccaf5b265dcdd7803b2b8d714"
+    },
+    "reviews/m3-measured-baseline-supplement-01.md": {
+      "bytes": 2523,
+      "sha256": "7de2d9918aa41f5655d512c05ce829fdbeb1d374583008094434871fd03ee0e0"
+    },
+    "reviews/m3-multifidelity-strategy-review-01.md": {
+      "bytes": 12539,
+      "sha256": "393250e591ecb8576e99d50fe72ec3721e6075e459e498c6d71d519e806c85e5"
+    },
+    "run/T2/indices/segment-00004397.json": {
+      "bytes": 14195,
+      "sha256": "57d5e863dbcbe5fe6f8668b8a89d40df6cf30ca0c0ded15ede627a6573bd8e67"
+    },
+    "run/T2/result.json": {
+      "bytes": 3865,
+      "sha256": "8f13deb3f29cf0a0d7bd443edb628766c588df9483b6e8c51d1bbd3d6ccbf992"
+    },
+    "run/T3/indices/segment-00004397.json": {
+      "bytes": 14314,
+      "sha256": "a8c7fc9e4af4089c801fc09950288e0cb63ade5edc48ad3e9ed1ff62e6fa154d"
+    },
+    "run/T3/result.json": {
+      "bytes": 3865,
+      "sha256": "9a6c0531490264e70aeac4b4114c2c779388c0221394fe51bdaee753b01b8a1d"
+    },
+    "run/base.json": {
+      "bytes": 83450,
+      "sha256": "76497250badf0c60965808271d5d2655f4c85d3aca22dd7a39aaf9e0ed70c60c"
+    },
+    "run/process.json": {
+      "bytes": 6079466,
+      "sha256": "f7e8e30beae7240504ab9c0b17f9ffef30d76bad782ecc7a811fbc2340a5c975"
+    },
+    "run/qualification.json": {
+      "bytes": 865136,
+      "sha256": "fe1374f866c512739451809d0f57125634d6e23b3ea674c1ecc2d8eca6aa9fb8"
+    },
+    "run/request.json": {
+      "bytes": 4142,
+      "sha256": "7a181904c0f90ca245eabb6bff32abde1afdbb2cba19be173c9b33cff9b4493e"
+    },
+    "run/result.json": {
+      "bytes": 8887,
+      "sha256": "dee910099c511a6f61fe75d90af607398064efc05226eb112e21ee146435fcd3"
+    }
+  },
+  "independent_cold_audit": {
+    "artifact_valid": true,
+    "attempted_arcs": 8796,
+    "attempted_arcs_status": "returned-evaluators",
+    "capture_complete": true,
+    "complete": true,
+    "cpu_s": 901.445552,
+    "direct_internal_observation": false,
+    "elapsed_s": 911.5531684580492,
+    "outcome": "ignition-baseline-confirmed",
+    "physical_validation": false,
+    "profiles": [
+      {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      }
+    ],
+    "retained_bytes": 1454009251,
+    "schema": "ariadna-e45-ignition-audit-v1",
+    "target_closure": false
+  },
+  "inner_resources_scope": "collection after authorization/preparation boundary; outer includes qualification authentication/preparation; no separately measured per-profile cost",
+  "maintained_machine_stage": "E45.3",
+  "measured_head": "6b3e7aa3ae8e643ffccab6794d7ba8128be780d2",
+  "native_arc_propagations": 8796,
+  "native_arc_scope": "4398 forward per profile; zero new reverse/arrival/optimizer integrations",
+  "next_action": "prospective coherent E41 mathematical continuation, saved-J/Broyden proposal before any new stencil, strict physical acceptance unchanged",
+  "numerical_baseline_confirmed": true,
+  "old_failure_and_claims_preserved": true,
+  "original_epoch_checks": 26388,
+  "phase_outer_resources": {
+    "audit": {
+      "cpu_system_s": 35.86,
+      "cpu_user_s": 220.77,
+      "maximum_resident_set_size_bytes": 1224720384,
+      "precision_s": 0.01,
+      "source": "execution/audit.stderr",
+      "wall_s": 259.63
+    },
+    "preflight": {
+      "cpu_system_s": 34.08,
+      "cpu_user_s": 160.89,
+      "maximum_resident_set_size_bytes": 1196113920,
+      "precision_s": 0.01,
+      "source": "execution/preflight.stderr",
+      "wall_s": 201.21
+    },
+    "run": {
+      "cpu_system_s": 73.35,
+      "cpu_user_s": 1019.72,
+      "maximum_resident_set_size_bytes": 1345060864,
+      "precision_s": 0.01,
+      "source": "execution/run.stderr",
+      "wall_s": 1106.09
+    }
+  },
+  "physical_validation": false,
+  "preflight_exit_code": 0,
+  "profiles": {
+    "T2": {
+      "archived_reference_comparison": {
+        "mass_kg": 0.0,
+        "passed": true,
+        "position_m": 0.21006492268699048,
+        "velocity_m_s": 2.6661082691271092e-08
+      },
+      "cutoff_reserve_kg": 189.25153835915376,
+      "ephemeris_words_match": true,
+      "seam": {
+        "mass_kg": 1.6484591469634324e-10,
+        "position_m": 14393288539.23319,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.13f35cb0f706fp+33",
+          "0x1.bf5ec4615b7a0p+32",
+          "0x1.e0e78902935a0p+32",
+          "-0x1.cd2b6c982ff00p+7",
+          "0x1.d8aab01de8084p+9",
+          "-0x1.aa369a8a529bcp+6",
+          "-0x1.6a80000000000p-33"
+        ],
+        "speed_m_s": 978.8658704565202
+      },
+      "seam_pass": false
+    },
+    "T3": {
+      "archived_reference_comparison": {
+        "mass_kg": 0.0,
+        "passed": true,
+        "position_m": 0.12519093270012738,
+        "velocity_m_s": 1.655280826350792e-08
+      },
+      "cutoff_reserve_kg": 189.25153835915376,
+      "ephemeris_words_match": true,
+      "seam": {
+        "mass_kg": 1.9258550310041755e-10,
+        "position_m": 14393288536.748672,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.13f35cb029583p+33",
+          "0x1.bf5ec45f8b160p+32",
+          "0x1.e0e78901accd0p+32",
+          "-0x1.cd2b6c94b5980p+7",
+          "0x1.d8aab01a0d77cp+9",
+          "-0x1.aa369a95b64a8p+6",
+          "-0x1.a780000000000p-33"
+        ],
+        "speed_m_s": 978.865870006911
+      },
+      "seam_pass": false
+    }
+  },
+  "qualification_sha256": "fe1374f866c512739451809d0f57125634d6e23b3ea674c1ecc2d8eca6aa9fb8",
+  "retained_at_utc": "2026-12-25T18:23:22.402259+00:00",
+  "run_exit_code": 0,
+  "schema": "ariadna-e45-recovery-result-v1",
+  "target_closure": false,
+  "terminal_capsules": 8796,
+  "units": {
+    "epoch": "TDB seconds since J2000",
+    "mass": "kg",
+    "orientation": "J2000",
+    "origin": "SSB",
+    "position": "m",
+    "speed": "m/s"
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "arc": {
+    "path": "flight/arc-00004397.json.gz",
+    "sha256": "bde7bb6917d3e7b0d7afc6ebd7db5aaa4b4dabb76c5b6d52d6b548e43a28dbda"
+  },
+  "capture": {
+    "arc_ordinal": 4397,
+    "checks": [
+      {
+        "capture_status": "complete",
+        "ordinal": 13191,
+        "path": "epoch-check-00013191.json",
+        "sha256": "a93a9671126d464483c96402df7baa9269b1dbee8c4f7003e233b42c338ac8c1",
+        "verdict": "passed"
+      },
+      {
+        "capture_status": "complete",
+        "ordinal": 13192,
+        "path": "epoch-check-00013192.json",
+        "sha256": "a3e28d1bc56f83598fbd3789378d6ed9c57394fb44881acdda3ce35cba5d6ff6",
+        "verdict": "passed"
+      },
+      {
+        "capture_status": "complete",
+        "ordinal": 13193,
+        "path": "epoch-check-00013193.json",
+        "sha256": "01fa75c48bafecd4aaf5edca4fbbf96b91d6ad2e4023b783a8dfd6316afeba52",
+        "verdict": "passed"
+      }
+    ],
+    "terminal": {
+      "capsules": [
+        {
+          "capture_status": "complete",
+          "epoch_ordinal": 13193,
+          "ordinal": 4397,
+          "path": "terminal-capsule-00004397.json",
+          "sha256": "1ebcd3fe67599080f4e9ce63811e5b5afc52f9b548535adc9190813af68de4b9"
+        }
+      ]
+    }
+  },
+  "decision": {
+    "accepted": true,
+    "archived_reference_comparison": {
+      "mass_kg": 0.0,
+      "passed": true,
+      "position_m": 0.12519093270012738,
+      "velocity_m_s": 1.655280826350792e-08
+    },
+    "comparison": {
+      "mass_kg": 2.7966962079517543e-11,
+      "passed": true,
+      "position_m": 2.585195633228574,
+      "velocity_m_s": 3.953004407604928e-07
+    },
+    "index": 4397,
+    "prefix_match": null,
+    "proof": {
+      "artifact_valid": true,
+      "capture_complete": true,
+      "direct_internal_observation": false,
+      "domain": {
+        "artifact_valid": true,
+        "direct_internal_observation": false,
+        "domain_valid": true,
+        "endpoint_kind": "final-same-hour-even",
+        "errors": [],
+        "model": {
+          "copy_stable": true,
+          "inplace_result": {
+            "full_periods": 276948,
+            "seconds_into_period_hex": "0x1.1e53b55300000p+9",
+            "total_s_rational": "8363554353952083/8388608"
+          },
+          "internal_difference": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0a1dd1c3ca000p+0",
+            "total_s_rational": "571480793573/549755813888"
+          },
+          "mathematical_step_s_rational": "571480793573/549755813888",
+          "predecessor": {
+            "full_periods": 276948,
+            "seconds_into_period_hex": "0x1.1dcea66a1e1b0p+9",
+            "total_s_rational": "548113897569122917915/549755813888"
+          },
+          "result_minus_target_s_rational": "0",
+          "saved_after_copy": {
+            "full_periods": 276948,
+            "seconds_into_period_hex": "0x1.1e53b55300000p+9",
+            "total_s_rational": "8363554353952083/8388608"
+          },
+          "scalar_rounding_error_s_rational": "0",
+          "scalar_step_hex": "0x1.0a1dd1c3ca000p+0",
+          "step_time": {
+            "full_periods": 0,
+            "seconds_into_period_hex": "0x1.0a1dd1c3ca000p+0",
+            "total_s_rational": "571480793573/549755813888"
+          },
+          "sterbenz_subdomain": true,
+          "target": {
+            "full_periods": 276948,
+            "seconds_into_period_hex": "0x1.1e53b55300000p+9",
+            "total_s_rational": "8363554353952083/8388608"
+          },
+          "target_even_significand": true
+        },
+        "modeled_endpoint_matches_target": true,
+        "modeled_not_observed": true,
+        "reason": "observed-even-same-hour-domain",
+        "schema": "ariadna-e44-source-domain-v1"
+      },
+      "qualified_for_next_dispatch": true,
+      "schema": "ariadna-e45-endpoint-audit-v1",
+      "terminal_audit": {
+        "artifact_valid": true,
+        "canonical_record_sha256": "b9df1678be885bd8b69dbbb717db184c23d0913ad391c1d6271257d161fc18ac",
+        "capture_complete": true,
+        "classification": "source-consistent",
+        "clone_replay_valid": true,
+        "conditional_internal_attribution": true,
+        "direct_internal_observation": false,
+        "epoch_gate_passed": true,
+        "epoch_witness_bound": true,
+        "errors": [],
+        "first_error": null,
+        "history_bound": true,
+        "receipt_valid": true,
+        "schema": "ariadna-native-terminal-audit-v1",
+        "source_sequence_consistent": true,
+        "witnesses": {
+          "conditional_bridge_assumption": "the hidden copy/rollback path remains in the qualified lossless domain; a saved key is not directly observed internal state",
+          "local_full_rows_independently_bound": true,
+          "observed_clone_inplace_matches_model": true,
+          "observed_iadd_return": {
+            "is_clone": false,
+            "type": "builtins.NoneType"
+          },
+          "observed_minus_modeled_s_rational": "0",
+          "observed_terminal": {
+            "full_periods": 276948,
+            "seconds_into_period_hex": "0x1.1e53b55300000p+9",
+            "total_s_rational": "8363554353952083/8388608"
+          },
+          "original_saved_keys_unchanged": true,
+          "saved_predecessor_is_direct_internal_observation": false,
+          "source_sequence": {
+            "bound_difference": {
+              "full_periods": 0,
+              "seconds_into_period_hex": "0x1.0a1dd1c3ca000p+0",
+              "total_s_rational": "571480793573/549755813888"
+            },
+            "inplace_copy_stable": true,
+            "inplace_minus_scheduled_s_rational": "0",
+            "inplace_native_equal_scheduled": true,
+            "inplace_result": {
+              "full_periods": 276948,
+              "seconds_into_period_hex": "0x1.1e53b55300000p+9",
+              "total_s_rational": "8363554353952083/8388608"
+            },
+            "internal_difference": {
+              "full_periods": 0,
+              "seconds_into_period_hex": "0x1.0a1dd1c3ca000p+0",
+              "total_s_rational": "571480793573/549755813888"
+            },
+            "mathematical_step_s_rational": "571480793573/549755813888",
+            "modeled_not_observed": true,
+            "predecessor": {
+              "full_periods": 276948,
+              "seconds_into_period_hex": "0x1.1dcea66a1e1b0p+9",
+              "total_s_rational": "548113897569122917915/549755813888"
+            },
+            "saved_after_copy": {
+              "full_periods": 276948,
+              "seconds_into_period_hex": "0x1.1e53b55300000p+9",
+              "total_s_rational": "8363554353952083/8388608"
+            },
+            "saved_copy_stable": true,
+            "scalar_rounding_error_s_rational": "0",
+            "scalar_step_hex": "0x1.0a1dd1c3ca000p+0",
+            "scheduled": {
+              "full_periods": 276948,
+              "seconds_into_period_hex": "0x1.1e53b55300000p+9",
+              "total_s_rational": "8363554353952083/8388608"
+            },
+            "schema": "ariadna-native-terminal-source-sequence-v1",
+            "step_time": {
+              "full_periods": 0,
+              "seconds_into_period_hex": "0x1.0a1dd1c3ca000p+0",
+              "total_s_rational": "571480793573/549755813888"
+            }
+          }
+        }
+      },
+      "unavailable_publications": []
+    },
+    "reverse_oracle": {
+      "common_cutoff7_hex": [
+        "0x1.6cb168bbb488ep+33",
+        "-0x1.6db6067c49cd0p+37",
+        "-0x1.50b69a3cdd45bp+36",
+        "0x1.8698f5ab9a251p+14",
+        "0x1.25d1750c6f9cfp+11",
+        "0x1.8978edf4853eep+8",
+        "0x1.58a03268b120ap+9"
+      ],
+      "cutoff_reserve_kg": 189.25153835915376,
+      "eccentricity": 4.575921068757385,
+      "eligible": true,
+      "energy_j_kg": 5791587.654069201,
+      "ephemeris_words_match": true,
+      "incoming_vinf_m_s": [
+        -1834.5007473487972,
+        -2848.4778030762277,
+        -322.42289232797935
+      ],
+      "mass_pass": true,
+      "physical_validation": false,
+      "radial_m_s": -1219.9108596257342,
+      "residual": {
+        "mass_kg": 1.9258550310041755e-10,
+        "position_m": 14393288536.748672,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.13f35cb029583p+33",
+          "0x1.bf5ec45f8b160p+32",
+          "0x1.e0e78901accd0p+32",
+          "-0x1.cd2b6c94b5980p+7",
+          "0x1.d8aab01a0d77cp+9",
+          "-0x1.aa369a95b64a8p+6",
+          "-0x1.a780000000000p-33"
+        ],
+        "speed_m_s": 978.865870006911
+      },
+      "role": "T3",
+      "seam_pass": false,
+      "source_compatibility_sha256": "ff367d11af7584b841ce4b084421c61062558db862df65c527d7d7efa83c3e44",
+      "target_closure": false
+    }
+  },
+  "endpoint": {
+    "attempted": true,
+    "complete": true,
+    "end": [
+      "0x1.3f2f87243a268p+34",
+      "-0x1.5fbc29cd98114p+37",
+      "-0x1.32a90fd64273ep+36",
+      "0x1.6a19d029d6643p+14",
+      "0x1.069ac3386d035p+9",
+      "0x1.29d5446062a21p+8",
+      "0x1.5ec0959033a92p+10"
+    ],
+    "entry": [
+      "0x1.3efce72f48d10p+34",
+      "-0x1.5fbc4e7605ce6p+37",
+      "-0x1.32a9396d64f52p+36",
+      "0x1.6a1a8df0928d8p+14",
+      "0x1.05cc850b6c083p+9",
+      "0x1.29216f21b9f75p+8",
+      "0x1.5ec0959033a92p+10"
+    ],
+    "local_end_si_hex": [
+      "0x1.d898cf21f1b85p+36",
+      "-0x1.08d615dfc856dp+38",
+      "-0x1.ccdb250b3dbc6p+36",
+      "0x1.6a19d029d6643p+14",
+      "0x1.069ac3386d035p+9",
+      "0x1.29d5446062a21p+8",
+      "0x1.5ec0959033a92p+10"
+    ],
+    "name": "transit-coast-4373",
+    "native_epochs": [
+      {
+        "actual": "0x1.db69aa0000000p+29",
+        "scheduled": "0x1.db69aa0000000p+29"
+      },
+      {
+        "actual": "0x1.db69bbe53b553p+29",
+        "scheduled": "0x1.db69bbe53b553p+29"
+      }
+    ],
+    "native_handoff": {
+      "components_equal": true,
+      "current_end": {
+        "full_periods": 276948,
+        "roundtrip": {
+          "equal": {
+            "status": "value",
+            "type": "builtins.bool",
+            "value": true
+          },
+          "zero_native_equal": {
+            "status": "value",
+            "type": "builtins.bool",
+            "value": true
+          },
+          "zero_projected": {
+            "hex": "0x0.0p+0",
+            "status": "finite",
+            "type": "builtins.float"
+          }
+        },
+        "seconds_into_period_hex": "0x1.1e53b55300000p+9",
+        "status": "exact",
+        "type": "tudatpy.kernel.astro.time_representation.Time"
+      },
+      "current_first": {
+        "full_periods": 276948,
+        "roundtrip": {
+          "equal": {
+            "status": "value",
+            "type": "builtins.bool",
+            "value": true
+          },
+          "zero_native_equal": {
+            "status": "value",
+            "type": "builtins.bool",
+            "value": true
+          },
+          "zero_projected": {
+            "hex": "0x0.0p+0",
+            "status": "finite",
+            "type": "builtins.float"
+          }
+        },
+        "seconds_into_period_hex": "0x0.0p+0",
+        "status": "exact",
+        "type": "tudatpy.kernel.astro.time_representation.Time"
+      },
+      "equal": {
+        "status": "value",
+        "type": "builtins.bool",
+        "value": true
+      },
+      "previous_end": {
+        "full_periods": 276948,
+        "roundtrip": {
+          "equal": {
+            "status": "value",
+            "type": "builtins.bool",
+            "value": true
+          },
+          "zero_native_equal": {
+            "status": "value",
+            "type": "builtins.bool",
+            "value": true
+          },
+          "zero_projected": {
+            "hex": "0x0.0p+0",
+            "status": "finite",
+            "type": "builtins.float"
+          }
+        },
+        "seconds_into_period_hex": "0x0.0p+0",
+        "status": "exact",
+        "type": "tudatpy.kernel.astro.time_representation.Time"
+      }
+    },
+    "sample": {
+      "epoch": "0x1.db69bbe53b553p+29",
+      "kind": "history",
+      "mars": [
+        "0x1.6abc653722e4cp+33",
+        "-0x1.6dbb5971ef420p+37",
+        "-0x1.50b975129def5p+36",
+        "0x1.8816d11d18f14p+14",
+        "0x1.a9cd0f46b3361p+11",
+        "0x1.baf03d0891f99p+9"
+      ],
+      "moon": [
+        "0x1.8151992a6e48fp+36",
+        "-0x1.7b38d0eeb0204p+36",
+        "-0x1.486f989cbd09fp+35",
+        "0x1.4fe6420715ef5p+14",
+        "0x1.305a97bf42e9ap+14",
+        "0x1.067d6c5d7782ep+13"
+      ],
+      "positions": {
+        "Earth": [
+          "0x1.7ff411efdeeecp+36",
+          "-0x1.7b09d665dce38p+36",
+          "-0x1.48819b01e7fcbp+35"
+        ],
+        "Jupiter": [
+          "-0x1.bef551afe4f43p+34",
+          "-0x1.50c21078baf23p+39",
+          "-0x1.1fff8d7ef44f9p+38"
+        ],
+        "Mars": [
+          "0x1.6abc653722e4cp+33",
+          "-0x1.6dbb5971ef420p+37",
+          "-0x1.50b975129def5p+36"
+        ],
+        "Mercury": [
+          "0x1.c801f066be648p+34",
+          "-0x1.70f8ed740d772p+35",
+          "-0x1.ba052f7a5c37fp+34"
+        ],
+        "Moon": [
+          "0x1.8151992a6e48fp+36",
+          "-0x1.7b38d0eeb0204p+36",
+          "-0x1.486f989cbd09fp+35"
+        ],
+        "Saturn": [
+          "0x1.53e351e0abd08p+38",
+          "0x1.1974fe4969438p+40",
+          "0x1.c261ac2a51cbep+38"
+        ],
+        "Sun": [
+          "-0x1.2c2e90c8b9e9dp+28",
+          "0x1.5856213da982cp+27",
+          "0x1.60119ce53eb06p+26"
+        ],
+        "Venus": [
+          "0x1.020b97ef5dc73p+36",
+          "-0x1.159fb4dfa18e9p+36",
+          "-0x1.1a91a66c2a508p+35"
+        ]
+      },
+      "vehicle": [
+        "0x1.3f2f87243a268p+34",
+        "-0x1.5fbc29cd98114p+37",
+        "-0x1.32a90fd64273ep+36",
+        "0x1.6a19d029d6643p+14",
+        "0x1.069ac3386d035p+9",
+        "0x1.29d5446062a21p+8",
+        "0x1.5ec0959033a92p+10"
+      ]
+    },
+    "segment": {
+      "coast_ordinal": 4373,
+      "end_epoch_tdb_s_hex": "0x1.db69bbe53b553p+29",
+      "endpoint_kind": "final-same-hour-even",
+      "index": 4397,
+      "logical_arc": "transit-coast",
+      "name": "transit-coast-4373",
+      "origin_slot": 3,
+      "start_epoch_tdb_s_hex": "0x1.db69aa0000000p+29",
+      "target_native": {
+        "full_hours": 276948,
+        "seconds_into_hour_hex": "0x1.1e53b55300000p+9"
+      }
+    }
+  },
+  "index": 4397,
+  "schema": "ariadna-e45-sealed-arc-v1"
+}

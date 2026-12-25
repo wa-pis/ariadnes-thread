@@ -2,9 +2,10 @@
 
 Date: 2026-12-25
 Decision status: accepted within the user's practical-M3 authorization.
-Implementation: E45.3 consumed with a technical process error; E45.4 repair and fresh full qualification complete, guarded receipt and independent 21/21 review complete, publication pending; retained recovery unstarted.
+Implementation: original E45.3 consumed with a technical process error; distinct E45.4 numerical baseline and independent cold audit complete at `6b3e7aa`; result publication pending the current logical commit.
 Scope / milestone: fixed-command E45 numerical baseline, M3/task 3.9.
 Base revision: `604e155adc3dd5a4b22b68d849668072650c402c`.
+Qualified recovery revision: `6b3e7aa3ae8e643ffccab6794d7ba8128be780d2`.
 Related OpenSpec: [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e45--rebaseline-the-accepted-ignition-seam), [contract](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-rebaseline-the-accepted-ignition-seam-with-fixed-commands).
 Supersedes: none. Original ADR0452–0454 authority and consumed claims remain immutable.
 
@@ -32,7 +33,8 @@ One fresh preflight passed. The sole retained run then failed in
 `ignition_audit.admit`, before profile directories or any native arc dispatch:
 `E37: E45 physical resources changed`. The sole cold audit refused the
 incomplete process, with zero scientific imports. Both claims are consumed.
-There is no T2/T3 result or new trajectory; no numerical-baseline success.
+That consumed attempt supplied no T2/T3 result or numerical baseline; its
+failure remains separate from the successful E45.4 episode below.
 
 ## Observations and diagnosis
 
@@ -48,8 +50,8 @@ independent reviews and the source of each retained artifact.
 
 Outer Darwin time reports hundredths of seconds. The inner collection lasted
 2.412086375 s / 2.029771 CPU s, retaining 952,795 bytes before `process.json`.
-The outer interval also includes pre-collection authentication/preparation; their costs were not separately profiled. Mission
-cost per arc and T2/T3 differences remain unavailable.
+The outer interval also includes pre-collection authentication/preparation; their costs were not separately profiled. That zero-arc episode supplies no
+mission cost per arc or T2/T3 differences.
 
 Independent saved comparison against the correct case30 context finds no
 filtered scientific value/hash differences. Source inspection identifies a
@@ -94,6 +96,60 @@ identify the recovery, while old claims remain immutable. Run the same
 fixed T2 and conditional T3 recipe once, followed by one separate cold audit.
 Any scientific refusal stops it. No arbitrary research quotas are added.
 
+## E45.4 numerical baseline and resources
+
+The qualified repair was published and independently preflighted at `6b3e7aa`.
+The distinct E45.4 [result](experiments/0455-recovery-result/result.json) is
+**`ignition-baseline-confirmed`**: both forward profiles complete all 4,398
+arcs, for 8,796 native arcs, 26,388 original epoch checks and 8,796 terminal
+capsules. The one separate [guarded cold audit](experiments/0455-recovery-result/execution/run-audit.json)
+returns zero with zero scientific imports. Original native/domain/local7/
+origin/mass/guard/profile/reference gates pass; no first error is present.
+No new reverse propagation, arrival-burn integration or optimization occurred.
+
+The independently reconstructed seam remains open in both profiles (SI,
+SSB/J2000, TDB seconds since J2000):
+
+| Fixed-command baseline | Position seam m | Speed seam m/s | Mass seam kg | Cutoff reserve kg |
+| --- | ---: | ---: | ---: | ---: |
+| E45.4 T2 | 14,393,288,539.23319 | 978.8658704565202 | 1.6484591469634324e-10 | 189.25153835915376 |
+| E45.4 T3 | 14,393,288,536.748672 | 978.865870006911 | 1.9258550310041755e-10 | 189.25153835915376 |
+
+Final T2/T3 forward-state differences are 2.585195633228574 m,
+3.953004407604928e-7 m/s and 2.7966962079517543e-11 kg, within the unchanged
+10 m / 0.0001 m/s / 1e-6 kg numerical-profile gates. Same-profile final
+positions differ from archived case30/31 by 0.21006492268699048 m and
+0.12519093270012738 m respectively; velocity differences are
+2.6661082691271092e-8 and 1.655280826350792e-8 m/s, with zero mass differences.
+
+The [independent endpoint algebra review](experiments/0455-recovery-result/reviews/e45-recovery-scientific-endpoint-review-01.json)
+passes 32/32 using exact Fraction differences and Decimal100 norms. It is
+preserved unchanged with its pre-audit pending note; the final result wrapper
+records the subsequently successful full cold audit. Commands, forces, kernels,
+vehicle, epochs, goal, profiles and tolerances are unchanged; accepted control
+changes are zero. Sub-metre differences from E41 are numerical-method
+comparisons, not trajectory improvement or orbit closure.
+
+| E45.4 operation | Wall s | CPU user + system s | Peak RSS bytes | New native arcs |
+| --- | ---: | ---: | ---: | ---: |
+| Fresh preflight | 201.21 | 160.89 + 34.08 | 1,196,113,920 | 0 |
+| Sole retained run | 1,106.09 | 1,019.72 + 73.35 | 1,345,060,864 | 8,796 |
+| Separate guarded cold audit | 259.63 | 220.77 + 35.86 | 1,224,720,384 | 0 |
+
+Outer Darwin timing has 0.01 s precision. The inner collection measures
+911.553168458 s / 901.445552 CPU s and 1,454,009,251 bytes before sealing.
+Outer run time includes qualification authentication/preparation; per-profile
+costs were not separately measured. Ephemeris query counts remain unavailable;
+arc count is not query count.
+
+The sealed run preserves 52,791 original files / 1,460,088,717 bytes in four
+archive parts totaling 221,434,669 compressed bytes; joined SHA256 is
+`24d9b5d69f36a82215fa206b7e9d99411d4bcfa2463f7d80f396eafb796c459d`.
+All original process pins are verified. No native dispatch occurred during
+retention. Numerical-baseline execution/audit is complete; publication of
+this result is pending the current logical commit. Physical validation,
+target closure and M3/task 3.9 remain open.
+
 ## Practical trajectory evidence and consequences
 
 The independently authenticated E41 archives still give:
@@ -109,14 +165,16 @@ fuel. Its prior-center full Jacobian had rank six / condition 682.18744;
 current-center full rank is unknown because the later probe stopped. The
 local failure does not prove mission infeasibility.
 
-After a successful E45 baseline, use these saved sensitivity/conditioning and
-cost reviews to design the separately authorized coherent optimization campaign
-using the existing E41 controller, not a new optimizer. A safeguarded Broyden
-predictor is a candidate, not qualified physical truth. Naive 28 × 4,398 forward
-arcs is 123,144. Exact dependency-aware reuse could reduce that to 52,780,
-but it requires qualified exact lineage; reverse independence cannot be
-assumed because fresh cutoff mass words change. Actual E45 cost remains
-unknown. Do not start that campaign before its prerequisite succeeds.
+The successful E45.4 baseline now satisfies the numerical prerequisite for
+the separately authorized coherent optimization-campaign design, which is
+underway. Reuse the E41 controller and saved sensitivity/conditioning evidence;
+a safeguarded Broyden predictor remains a prospective method, not qualified
+physical truth. Naive 28 × 4,398 forward arcs is 123,144. Exact dependency-aware
+reuse could reduce that to 52,780, but requires qualified exact lineage;
+reverse independence cannot be assumed because fresh cutoff mass words change.
+Use the measured E45.4 costs above before selecting new native work. No full
+28-point ladder stencil is the default, no consumed E41 recipe is resumed,
+and no arbitrary research quotas or physical changes are adopted.
 
 ## Evidence and verification
 
@@ -160,8 +218,10 @@ passes; its first revision-only refusal remains in the attempt index.
 [Guarded saved-only receipt replay](experiments/0455-recovery-qualification/checks/e45-recovery-qualification-replay-result.json) passes: 190.870360375 s elapsed,
 187.687226 CPU s and 1,155,907,584 peak RSS bytes. No scientific imports,
 new native collection, retained dispatch or claim changes occurred. The [independent final review](experiments/0455-recovery-qualification/checks/e45-recovery-qualification-independent-review-01.json)
-passes 21/21. Publication checks remain pending. No new retained recovery dispatch has occurred;
-E45.4 remains incomplete until its once-only run and separate audit.
+passes 21/21. The qualified repair was published at `6b3e7aa` before fresh
+preflight and the one E45.4 run/audit above. No full-suite or manufactured-native
+qualification was repeated for this result retention. Publication of the
+retained result remains pending the current logical commit.
 
 [Exact focused logs and preservation scripts](experiments/0455-recovery-qualification/checks/index.json) retain the fixture failures and corrected checks without overwriting history.
 

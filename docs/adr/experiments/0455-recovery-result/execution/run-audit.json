@@ -1,0 +1,45 @@
+{
+  "artifact_valid": true,
+  "attempted_arcs": 8796,
+  "attempted_arcs_status": "returned-evaluators",
+  "capture_complete": true,
+  "complete": true,
+  "cpu_s": 901.445552,
+  "direct_internal_observation": false,
+  "elapsed_s": 911.5531684580492,
+  "outcome": "ignition-baseline-confirmed",
+  "physical_validation": false,
+  "profiles": [
+    {
+      "accepted_endpoints": 4398,
+      "artifact_valid": true,
+      "attempted_arcs": 4398,
+      "attempted_arcs_status": "returned-evaluator",
+      "capture_complete": true,
+      "complete": true,
+      "direct_internal_observation": false,
+      "first_error": null,
+      "original_epoch_checks": 13194,
+      "physical_validation": false,
+      "target_closure": false,
+      "terminal_capsules": 4398
+    },
+    {
+      "accepted_endpoints": 4398,
+      "artifact_valid": true,
+      "attempted_arcs": 4398,
+      "attempted_arcs_status": "returned-evaluator",
+      "capture_complete": true,
+      "complete": true,
+      "direct_internal_observation": false,
+      "first_error": null,
+      "original_epoch_checks": 13194,
+      "physical_validation": false,
+      "target_closure": false,
+      "terminal_capsules": 4398
+    }
+  ],
+  "retained_bytes": 1454009251,
+  "schema": "ariadna-e45-ignition-audit-v1",
+  "target_closure": false
+}

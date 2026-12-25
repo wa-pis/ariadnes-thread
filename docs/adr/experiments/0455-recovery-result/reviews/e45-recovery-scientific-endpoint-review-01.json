@@ -1,0 +1,397 @@
+{
+  "T2_T3_left_full7_difference": {
+    "decimal100_position_m": "2.585195633228573939774911448100217171120099682700978006897408885608804133716509530172502550735103714",
+    "decimal100_speed_m_s": "3.953004407604928411352089001151174307509944732914279657056051547733907659155086458168801713850647180E-7",
+    "exact_signed_components": [
+      "-52643/32768",
+      "-29723/16384",
+      "-3689/4096",
+      "-34281/274877906944",
+      "-1535603/4398046511104",
+      "-301509/2199023255552",
+      "-123/4398046511104"
+    ],
+    "mass_kg": 2.7966962079517543e-11,
+    "position_m": 2.585195633228574,
+    "signed_hex": [
+      "-0x1.9b46000000000p+0",
+      "-0x1.d06c000000000p+0",
+      "-0x1.cd20000000000p-1",
+      "-0x1.0bd2000000000p-23",
+      "-0x1.76e7300000000p-22",
+      "-0x1.2671400000000p-23",
+      "-0x1.ec00000000000p-36"
+    ],
+    "speed_m_s": 3.953004407604928e-07
+  },
+  "accepted_control_changes": 0,
+  "checks": {
+    "T2_T3_full7_profile_gates": true,
+    "T2_common_cutoff_and_reserve": true,
+    "T2_final_index_process_pin": true,
+    "T2_original_reverse_endpoint": true,
+    "T2_recorded_endpoint": true,
+    "T2_reported_reference_comparison": true,
+    "T2_reported_seam": true,
+    "T2_same_profile_reference_gates": true,
+    "T2_same_recorded_command_digest": true,
+    "T2_strict_seam_remains_open": true,
+    "T2_unchanged_arc.json.gz": true,
+    "T2_unchanged_observation.json": true,
+    "T3_common_cutoff_and_reserve": true,
+    "T3_final_index_process_pin": true,
+    "T3_original_reverse_endpoint": true,
+    "T3_recorded_endpoint": true,
+    "T3_reported_reference_comparison": true,
+    "T3_reported_seam": true,
+    "T3_same_profile_reference_gates": true,
+    "T3_same_recorded_command_digest": true,
+    "T3_strict_seam_remains_open": true,
+    "T3_unchanged_arc.json.gz": true,
+    "T3_unchanged_observation.json": true,
+    "base_process_pin": true,
+    "candidate": true,
+    "common_frozen_T2_cutoff": true,
+    "fresh_T2_reproduces_common_cutoff_mass": true,
+    "prior_review_hash": true,
+    "reported_T2_T3_full7_comparison": true,
+    "result_process_pin": true,
+    "same_original_accepted_trial": true,
+    "saved_complete_result": true
+  },
+  "full_maintained_cold_audit_gate": "PENDING; separate root-owned process not assessed by this limited review",
+  "interpretation": "A same-command numerical baseline with small profile/reference differences. The tiny seam changes are numerical-method differences, not accepted control improvement. Seam and orbit closure and independent physical validation remain false; no new optimization is assessed.",
+  "limits_inclusive_SI": {
+    "mass_kg": 1e-06,
+    "position_m": 10.0,
+    "speed_m_s": 0.0001
+  },
+  "outer_timing_supplied_by_root": {
+    "rss_bytes": 1345060864,
+    "system_s": 73.35,
+    "user_s": 1019.72,
+    "wall_s": 1106.09
+  },
+  "passed": true,
+  "physical_validation": false,
+  "profile_norm_comparison_rounding_allowance": "one ULP only, because original profile comparator uses math.dist",
+  "profiles": {
+    "T2": {
+      "command_sha256": "f13857ec9238377fc00355f03d87cbd26ed6b263337d97c6687d531f7d56be9b",
+      "common_cutoff7_hex": [
+        "0x1.6cb168bbb488ep+33",
+        "-0x1.6db6067c49cd0p+37",
+        "-0x1.50b69a3cdd45bp+36",
+        "0x1.8698f5ab9a251p+14",
+        "0x1.25d1750c6f9cfp+11",
+        "0x1.8978edf4853eep+8",
+        "0x1.58a03268b120ap+9"
+      ],
+      "cutoff_reserve_kg": 189.25153835915376,
+      "epoch_tdb_s_hex": "0x1.db69bbe53b553p+29",
+      "left7_hex": [
+        "0x1.3f2f8724a0f80p+34",
+        "-0x1.5fbc29cd898dep+37",
+        "-0x1.32a90fd6340aep+36",
+        "0x1.6a19d029dec2cp+14",
+        "0x1.069ac33b5ad1bp+9",
+        "0x1.29d54462af849p+8",
+        "0x1.5ec0959033b0dp+10"
+      ],
+      "original_left7_hex": [
+        "0x1.3f2f8724ac79cp+34",
+        "-0x1.5fbc29cd88be4p+37",
+        "-0x1.32a90fd6336b0p+36",
+        "0x1.6a19d029df37bp+14",
+        "0x1.069ac33b8c983p+9",
+        "0x1.29d54462dff73p+8",
+        "0x1.5ec0959033b0dp+10"
+      ],
+      "reported_old_reference_comparison": {
+        "mass_kg": 0.0,
+        "passed": true,
+        "position_m": 0.21006492268699048,
+        "velocity_m_s": 2.6661082691271092e-08
+      },
+      "reported_seam": {
+        "mass_kg": 1.6484591469634324e-10,
+        "position_m": 14393288539.23319,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.13f35cb0f706fp+33",
+          "0x1.bf5ec4615b7a0p+32",
+          "0x1.e0e78902935a0p+32",
+          "-0x1.cd2b6c982ff00p+7",
+          "0x1.d8aab01de8084p+9",
+          "-0x1.aa369a8a529bcp+6",
+          "-0x1.6a80000000000p-33"
+        ],
+        "speed_m_s": 978.8658704565202
+      },
+      "same_profile_old_reference_difference": {
+        "decimal100_position_m": "0.2100649226869904903205613756407285049815316744288796145114740849823703023166256902978982927595197753",
+        "decimal100_speed_m_s": "2.666108269127109254975212455351294162945025503807802138658885869819997947707100482770331409119792748E-8",
+        "exact_signed_components": [
+          "-11783/65536",
+          "-1661/16384",
+          "-1279/32768",
+          "-1871/274877906944",
+          "-25485/1099511627776",
+          "-99221/8796093022208",
+          "0"
+        ],
+        "mass_kg": 0.0,
+        "position_m": 0.21006492268699048,
+        "signed_hex": [
+          "-0x1.7038000000000p-3",
+          "-0x1.9f40000000000p-4",
+          "-0x1.3fc0000000000p-5",
+          "-0x1.d3c0000000000p-28",
+          "-0x1.8e34000000000p-26",
+          "-0x1.8395000000000p-27",
+          "0x0.0p+0"
+        ],
+        "speed_m_s": 2.6661082691271092e-08
+      },
+      "seam": {
+        "decimal100_position_m": "14393288539.23319143293068947245147908960263795020408371846064667693017076701196276042373944539682096",
+        "decimal100_speed_m_s": "978.8658704565201400548513025939917057799404164856366848341025219036618711136386291700711367364187545",
+        "exact_signed_components": [
+          "4854574876684399/524288",
+          "245944359628221/32768",
+          "264380008712621/32768",
+          "-31691335369471/137438953472",
+          "16630482800017671/17592186044416",
+          "-1874505897691759/17592186044416",
+          "-725/4398046511104"
+        ],
+        "mass_kg": 1.6484591469634324e-10,
+        "position_m": 14393288539.23319,
+        "signed_hex": [
+          "0x1.13f35cb0f706fp+33",
+          "0x1.bf5ec4615b7a0p+32",
+          "0x1.e0e78902935a0p+32",
+          "-0x1.cd2b6c982ff00p+7",
+          "0x1.d8aab01de8084p+9",
+          "-0x1.aa369a8a529bcp+6",
+          "-0x1.6a80000000000p-33"
+        ],
+        "speed_m_s": 978.8658704565202
+      },
+      "seam_norm_difference_from_original_m_and_m_s": {
+        "position_m": -0.19041061401367188,
+        "speed_m_s": -1.9553112906578463e-08
+      },
+      "shared_trial": {
+        "analytic_reserve_kg": 189.25153836297994,
+        "controls_hex": [
+          "0x1.41b2f769cf0e0p-2",
+          "0x1.d0ad2c80276eap-3",
+          "0x1.4950850577bb1p+11",
+          "0x1.8da8124947cdfp+1",
+          "-0x1.d0ad62325447ep-3",
+          "0x1.89b9d2107f326p+11"
+        ],
+        "elevation_margins_rad": [
+          1.3439035239261006,
+          1.3439031238597483
+        ],
+        "epochs": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de71bf16ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbe53b553p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "phase_hex": "0x1.8da7ff24b2942p+1",
+        "time_margins_s": [
+          2634.516237974167,
+          83765.48376202583,
+          15737359.28401649,
+          3149.806892633438
+        ]
+      },
+      "unchanged_reverse_ignition7_hex": [
+        "0x1.6a6bb1984ae91p+33",
+        "-0x1.6db71ff09469bp+37",
+        "-0x1.50b788665d408p+36",
+        "0x1.6db427030f22ap+14",
+        "-0x1.a41fd9c51a6d1p+8",
+        "0x1.9462eb05442b8p+8",
+        "0x1.5ec0959033de2p+10"
+      ]
+    },
+    "T3": {
+      "command_sha256": "f13857ec9238377fc00355f03d87cbd26ed6b263337d97c6687d531f7d56be9b",
+      "common_cutoff7_hex": [
+        "0x1.6cb168bbb488ep+33",
+        "-0x1.6db6067c49cd0p+37",
+        "-0x1.50b69a3cdd45bp+36",
+        "0x1.8698f5ab9a251p+14",
+        "0x1.25d1750c6f9cfp+11",
+        "0x1.8978edf4853eep+8",
+        "0x1.58a03268b120ap+9"
+      ],
+      "cutoff_reserve_kg": 189.25153835915376,
+      "epoch_tdb_s_hex": "0x1.db69bbe53b553p+29",
+      "left7_hex": [
+        "0x1.3f2f87243a268p+34",
+        "-0x1.5fbc29cd98114p+37",
+        "-0x1.32a90fd64273ep+36",
+        "0x1.6a19d029d6643p+14",
+        "0x1.069ac3386d035p+9",
+        "0x1.29d5446062a21p+8",
+        "0x1.5ec0959033a92p+10"
+      ],
+      "original_left7_hex": [
+        "0x1.3f2f87244051cp+34",
+        "-0x1.5fbc29cd97773p+37",
+        "-0x1.32a90fd64205cp+36",
+        "0x1.6a19d029d6a1fp+14",
+        "0x1.069ac3388cc6bp+9",
+        "0x1.29d544607e91ap+8",
+        "0x1.5ec0959033a92p+10"
+      ],
+      "reported_old_reference_comparison": {
+        "mass_kg": 0.0,
+        "passed": true,
+        "position_m": 0.12519093270012738,
+        "velocity_m_s": 1.655280826350792e-08
+      },
+      "reported_seam": {
+        "mass_kg": 1.9258550310041755e-10,
+        "position_m": 14393288536.748672,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.13f35cb029583p+33",
+          "0x1.bf5ec45f8b160p+32",
+          "0x1.e0e78901accd0p+32",
+          "-0x1.cd2b6c94b5980p+7",
+          "0x1.d8aab01a0d77cp+9",
+          "-0x1.aa369a95b64a8p+6",
+          "-0x1.a780000000000p-33"
+        ],
+        "speed_m_s": 978.865870006911
+      },
+      "same_profile_old_reference_difference": {
+        "decimal100_position_m": "0.1251909327001273713966548720456066790979754021188653410684608217385926961050355850688267208316289486",
+        "decimal100_speed_m_s": "1.655280826350791958339373456923150512144837995995663621716701957771618170694890356950871493306919832E-8",
+        "exact_signed_components": [
+          "-6317/65536",
+          "-2465/32768",
+          "-881/32768",
+          "-247/68719476736",
+          "-65051/4398046511104",
+          "-114425/17592186044416",
+          "0"
+        ],
+        "mass_kg": 0.0,
+        "position_m": 0.12519093270012738,
+        "signed_hex": [
+          "-0x1.8ad0000000000p-4",
+          "-0x1.3420000000000p-4",
+          "-0x1.b880000000000p-6",
+          "-0x1.ee00000000000p-29",
+          "-0x1.fc36000000000p-27",
+          "-0x1.bef9000000000p-28",
+          "0x0.0p+0"
+        ],
+        "speed_m_s": 1.655280826350792e-08
+      },
+      "seam": {
+        "decimal100_position_m": "14393288536.74867232674115269615806961514761716939931401331552154817123616978138137108638412493494117",
+        "decimal100_speed_m_s": "978.8658700069110013621171610098254326678644314471865636672947020933404612026706897316353279186584445",
+        "exact_signed_components": [
+          "4854574875841923/524288",
+          "245944359568779/32768",
+          "528760017366221/65536",
+          "-63382670710451/274877906944",
+          "16630482791935737/17592186044416",
+          "-937252950338709/8796093022208",
+          "-847/4398046511104"
+        ],
+        "mass_kg": 1.9258550310041755e-10,
+        "position_m": 14393288536.748672,
+        "signed_hex": [
+          "0x1.13f35cb029583p+33",
+          "0x1.bf5ec45f8b160p+32",
+          "0x1.e0e78901accd0p+32",
+          "-0x1.cd2b6c94b5980p+7",
+          "0x1.d8aab01a0d77cp+9",
+          "-0x1.aa369a95b64a8p+6",
+          "-0x1.a780000000000p-33"
+        ],
+        "speed_m_s": 978.865870006911
+      },
+      "seam_norm_difference_from_original_m_and_m_s": {
+        "position_m": -0.11630821228027344,
+        "speed_m_s": -1.2729515219689347e-08
+      },
+      "shared_trial": {
+        "analytic_reserve_kg": 189.25153836297994,
+        "controls_hex": [
+          "0x1.41b2f769cf0e0p-2",
+          "0x1.d0ad2c80276eap-3",
+          "0x1.4950850577bb1p+11",
+          "0x1.8da8124947cdfp+1",
+          "-0x1.d0ad62325447ep-3",
+          "0x1.89b9d2107f326p+11"
+        ],
+        "elevation_margins_rad": [
+          1.3439035239261006,
+          1.3439031238597483
+        ],
+        "epochs": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de71bf16ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbe53b553p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "phase_hex": "0x1.8da7ff24b2942p+1",
+        "time_margins_s": [
+          2634.516237974167,
+          83765.48376202583,
+          15737359.28401649,
+          3149.806892633438
+        ]
+      },
+      "unchanged_reverse_ignition7_hex": [
+        "0x1.6a6bb1984af4dp+33",
+        "-0x1.6db71ff09469fp+37",
+        "-0x1.50b788665d40bp+36",
+        "0x1.6db42702ffcf6p+14",
+        "-0x1.a41fd9c340e8fp+8",
+        "0x1.9462eb05d034bp+8",
+        "0x1.5ec0959033de1p+10"
+      ]
+    }
+  },
+  "reported_T2_T3_comparison": {
+    "mass_kg": 2.7966962079517543e-11,
+    "passed": true,
+    "position_m": 2.585195633228574,
+    "velocity_m_s": 3.953004407604928e-07
+  },
+  "run_resources_saved": {
+    "cpu_s": 901.445552,
+    "elapsed_s": 911.5531684580492,
+    "maximum_resident_set_size": 1345060864,
+    "retained_bytes": 1454009251,
+    "status": "returned"
+  },
+  "schema": "ariadna-limited-e45-endpoint-algebra-v1",
+  "scope": "Only final T2/T3 indices, base/result/process and original case30/31 endpoint files. Reuses prior 399-file E41 authentication; no whole old-archive rehash, full-data audit, project/scientific import, propagation, receipt or consumed audit invocation.",
+  "script_sha256": "c21ff2c496e7ef6ee65f9f32b4c09c8fb65a576ccaf5b265dcdd7803b2b8d714",
+  "source_sha256": {
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/observation.json": "055959f567dffbe2261520459ae11f293e55f5cec3227c1265613f074a06eeba",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/pair/right/arc.json.gz": "a31dee04aaaca808127109089e2ac435f21809490d380154bf122e57e42f4ee9",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/observation.json": "bfcf27de71b26d65f182f9704cbf933dbf91992190bdc23053c954a254d5d498",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/pair/right/arc.json.gz": "fc4aa19381edbc7ca48fdb17927786032b1c7c105609239e3770d7d40d8190bf",
+    "/private/tmp/ariadna-e45-recovery-retained-20261225/run/T2/indices/segment-00004397.json": "57d5e863dbcbe5fe6f8668b8a89d40df6cf30ca0c0ded15ede627a6573bd8e67",
+    "/private/tmp/ariadna-e45-recovery-retained-20261225/run/T3/indices/segment-00004397.json": "a8c7fc9e4af4089c801fc09950288e0cb63ade5edc48ad3e9ed1ff62e6fa154d",
+    "/private/tmp/ariadna-e45-recovery-retained-20261225/run/base.json": "76497250badf0c60965808271d5d2655f4c85d3aca22dd7a39aaf9e0ed70c60c",
+    "/private/tmp/ariadna-e45-recovery-retained-20261225/run/process.json": "f7e8e30beae7240504ab9c0b17f9ffef30d76bad782ecc7a811fbc2340a5c975",
+    "/private/tmp/ariadna-e45-recovery-retained-20261225/run/result.json": "dee910099c511a6f61fe75d90af607398064efc05226eb112e21ee146435fcd3",
+    "/private/tmp/ariadna-practical-m3-20261225/e41-saved-review-20261225-c.json": "4b01ec2c800f84b06f3feef6457f14224847bb2d716aa817069802b3f5b44821"
+  },
+  "target_closure": false
+}
