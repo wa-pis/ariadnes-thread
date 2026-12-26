@@ -9,6 +9,18 @@ open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
 
 
+## Next implementation — balance existing proposal objective
+
+[ADR0457](../docs/adr/0457-balance-proposal-blocks-with-strict-physical-gates.md)
+selects the smallest successful saved-model policy: relative block objective
+only, existing SLSQP and unchanged physical gates. Prototype predicts joint
+2,438,324,162.714 m / 428.543099097 m/s reductions, not an actual trajectory
+result. E46.4 implements/qualifies legacy-default parity, exact recipe/cold
+replay and narrow current-source review; E46.5 then runs a distinct physical
+continuation with full T2/conditional T3/unreset confirmation. No added
+component/norm constraints, new optimizer, changed mission/vehicle/gates,
+arbitrary quota or automation. Current physical rank remains unknown.
+
 ## Current result and next step
 
 [ADR0456](../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md) / [audited partial E46 result](../docs/adr/experiments/0456-cancelled-run/result.json):

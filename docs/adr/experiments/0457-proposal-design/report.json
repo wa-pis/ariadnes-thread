@@ -1,0 +1,1199 @@
+{
+  "scope": "Temporary saved-data mathematical SLSQP prototype only; no trajectory/physical or qualification audit, native/SPICE call, tests, repo edits or claims. Variant A invokes unchanged n.solve including its intrinsic pure prediction-ledger path; B/C/D are explicitly labeled genuine optimizer returns with original physical prediction predicates calculated separately, not fabricated formal proposal receipts.",
+  "source_and_input_sha256": {
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/numerics.py": "45ec8e61b4e7a3cab972be2c4d1fcd0ac3834a84baa9e51bae6e319917371e93",
+    "/private/tmp/ariadna-e46-recovery-retained-20261226/run/initial.json": "d4d13f28f04b56982d4598320d3b25ec1f121ae3533f44fc6949fcf9d499339b",
+    "/private/tmp/ariadna-e46-recovery-retained-20261226/run/observations/case-00000000/case.json": "2079c52e194df2ca69a04b936488ea35d5995317e8409c994666be0a47530b3b",
+    "/private/tmp/ariadna-e46-recovery-retained-20261226/run/observations/case-00000000/left/base.json": "85aa0a2e4ad1a9950a9e84402e844c10f2da8987e752c8a8fda96eee5abe2818",
+    "/private/tmp/e46-two-block-math-prototype-01.py": "f1dc35b47917d7d4a46123ec04d6efd9ae4e3808ada3407887440d14d21193a2"
+  },
+  "python": "3.12.14 (main, Sep  3 2026, 03:46:19) [Clang 21.1.8 ]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "options": {
+    "method": "SLSQP",
+    "analytic_gradient": true,
+    "bounds_radius_D": 2.0,
+    "ftol": 1e-14,
+    "initial_maxiter": 64,
+    "continuation": "same existing status9 plus32ULPprogress, doubling batch; no global iteration/time quota",
+    "block_scales_gate_units": [
+      1439328853.923319,
+      9788658.704565201
+    ],
+    "threads": 1
+  },
+  "forbidden_import_attempts": [],
+  "loaded_forbidden_modules": [],
+  "results": [
+    {
+      "variant": "A-unchanged-solve-four-directional-halfspaces",
+      "elapsed_s": 0.8607598750386387,
+      "cpu_s": 0.261173,
+      "maintained_solve_return": {
+        "offset_hex": [
+          "-0x1.fffffffffffffp-26",
+          "-0x1.ffffffffffffep-26",
+          "0x1.ffffffffffff1p-26",
+          "0x1.fffffffffffd9p-26",
+          "-0x1.fffffffffffd8p-26",
+          "-0x1.ffffffffffff3p-26",
+          "0x1.f5297b88b6276p-26"
+        ],
+        "original_offset_hex": [
+          "-0x1.fffffffffffffp+0",
+          "-0x1.ffffffffffffep+0",
+          "0x1.ffffffffffff1p+0",
+          "0x1.fffffffffffd9p+0",
+          "-0x1.fffffffffffd8p+0",
+          "-0x1.ffffffffffff3p+0",
+          "0x1.f5297b88b6276p+0"
+        ],
+        "ray_factor_hex": "0x1.0000000000000p-26",
+        "radius": 2.0,
+        "objective_common_hex": "0x1.b985611b24d7ep+29",
+        "initial_batch": 64,
+        "solver_returns": [
+          {
+            "maxiter": 64,
+            "x_hex": [
+              "-0x1.fffffffffffffp+0",
+              "-0x1.ffffffffffffep+0",
+              "0x1.ffffffffffff1p+0",
+              "0x1.fffffffffffd9p+0",
+              "-0x1.fffffffffffd8p+0",
+              "-0x1.ffffffffffff3p+0",
+              "0x1.f5297b88b6276p+0"
+            ],
+            "jac_hex": [
+              "0x1.e3292f82286acp-5",
+              "0x1.a1ceab9db8836p-5",
+              "-0x1.a4fd0fe10d2b2p-5",
+              "-0x1.4b6c7613a5f08p-10",
+              "0x1.4ba23e9c55b70p-10",
+              "0x1.504d5ae3a88adp-10",
+              "-0x1.3f6daab29e8c0p-10"
+            ],
+            "fun_hex": "0x1.a36a454aa1071p-1",
+            "status": 0,
+            "success": true,
+            "message": "Optimization terminated successfully",
+            "multipliers_hex": [
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x1.3f6daab29e8e9p-10",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ],
+            "nit": 18,
+            "nfev": 18,
+            "njev": 18,
+            "finite": true,
+            "objective_hex": "0x1.a36a454aa1071p-1",
+            "analytic_gradient_hex": [
+              "0x1.e3292f82286acp-5",
+              "0x1.a1ceab9db8836p-5",
+              "-0x1.a4fd0fe10d2b2p-5",
+              "-0x1.4b6c7613a5f08p-10",
+              "0x1.4ba23e9c55b70p-10",
+              "0x1.504d5ae3a88adp-10",
+              "-0x1.3f6daab29e8c0p-10"
+            ],
+            "constraint_values_hex": [
+              "0x1.f60ee9a190458p-1",
+              "0x1.06a63bd81cecdp+0",
+              "0x1.f2b3880d5ada4p-1",
+              "0x1.04f88b1ca8977p+0",
+              "0x1.01f184ae501f3p+0",
+              "0x1.ffe0b47b84619p-1",
+              "0x1.fcbfbeed12b04p-1",
+              "0x1.000015524eb72p+0",
+              "0x1.0000000000000p+0",
+              "0x1.5fd7e8387fb56p+2",
+              "0x1.c000000000000p-48",
+              "0x1.5fd73b2959856p+2",
+              "0x1.ef7584b0bd000p-14",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p-53",
+              "0x1.fffffffffffffp+0",
+              "0x1.0000000000000p-52",
+              "0x1.e000000000000p-50",
+              "0x1.ffffffffffff8p+0",
+              "0x1.3800000000000p-48",
+              "0x1.fffffffffffecp+0",
+              "0x1.fffffffffffecp+0",
+              "0x1.4000000000000p-48",
+              "0x1.ffffffffffffap+0",
+              "0x1.a000000000000p-50",
+              "0x1.5ad08ee93b140p-6",
+              "0x1.fa94bdc45b13bp+0"
+            ],
+            "violation_hex": "0x0.0p+0",
+            "domain_margins": {
+              "feasible": false,
+              "controls_and_phase_hex": [
+                "0x1.1df46a2529d39p-2",
+                "0x1.893011f6dcf9cp-3",
+                "0x1.4bd0850577bb1p+11",
+                "-0x1.921f8696a92dcp+1",
+                "-0x1.0c153e5dcf5e3p-2",
+                "0x1.8739d2107f326p+11",
+                "0x1.92079a786c526p+1"
+              ],
+              "epochs_tdb_s_hex": [
+                "0x1.d3de1f6af5aacp+29",
+                "0x1.d3de725f16ec2p+29",
+                "0x1.d3e8ab6af5aacp+29",
+                "0x1.db69bc853b553p+29",
+                "0x1.db6a1e53afd95p+29"
+              ],
+              "time_margins_s": [
+                2654.516237974167,
+                83745.48376202583,
+                15737379.28401649,
+                3129.806892633438
+              ],
+              "elevation_margins_rad": [
+                1.378810108965987,
+                1.3089965388198619
+              ],
+              "analytic_reserve_kg": 189.25153836297994,
+              "represented_reserve_kg": 189.2515383591506,
+              "proposal_norms": [
+                [
+                  1185115364.8103254,
+                  12121711.448337447
+                ],
+                [
+                  1185110420.5692637,
+                  12121619.829020977
+                ]
+              ],
+              "proposal_norm_limits": [
+                1439328853.923319,
+                9788658.704565201
+              ],
+              "proposal_norms_nonworsening": [
+                false,
+                false
+              ]
+            },
+            "continue": false
+          }
+        ],
+        "solver_status": 0,
+        "solver_calls": 18,
+        "solver_iterations": 18,
+        "admitted": false,
+        "action": "contract",
+        "reason": "no-robust-two-block-prediction",
+        "fine_reductions": [
+          3.9530203342437744,
+          0.0
+        ],
+        "coarse_reductions": [
+          3.953094005584717,
+          1.3951212167739868e-06
+        ],
+        "fine_norms": [
+          1439328849.9702988,
+          9788658.704565201
+        ],
+        "coarse_norms": [
+          1439328849.970225,
+          9788658.704563806
+        ],
+        "initial_norms": [
+          1439328853.923319,
+          9788658.704565201
+        ],
+        "block_predictions_pass": [
+          true,
+          false
+        ],
+        "domain_margins": {
+          "feasible": true,
+          "controls_and_phase_hex": [
+            "0x1.41b2f760df6abp-2",
+            "0x1.d0ad2c6e48280p-3",
+            "0x1.4950850617bb1p+11",
+            "-0x1.9697583e1fe0ap+1",
+            "-0x1.d0ad6244338e8p-3",
+            "0x1.89b9d20fdf326p+11",
+            "0x1.8da7ff25ca7afp+1"
+          ],
+          "epochs_tdb_s_hex": [
+            "0x1.d3de1f6af5aacp+29",
+            "0x1.d3de71bf16ec4p+29",
+            "0x1.d3e8ab6af5aacp+29",
+            "0x1.db69bbe53b556p+29",
+            "0x1.db6a1e53afd95p+29"
+          ],
+          "time_margins_s": [
+            2634.5162382125854,
+            83765.48376178741,
+            15737359.284016848,
+            3149.8068922758102
+          ],
+          "elevation_margins_rad": [
+            1.3439035244462492,
+            1.3439031233395997
+          ],
+          "analytic_reserve_kg": 189.25153836297994,
+          "represented_reserve_kg": 189.25153838616387,
+          "proposal_norms": [
+            [
+              1439328849.9702988,
+              9788658.704565201
+            ],
+            [
+              1439328849.970225,
+              9788658.704563806
+            ]
+          ],
+          "proposal_norm_limits": [
+            1439328853.923319,
+            9788658.704565201
+          ],
+          "proposal_norms_nonworsening": [
+            true,
+            true
+          ]
+        }
+      },
+      "prediction": {
+        "offset_hex": [
+          "-0x1.fffffffffffffp-26",
+          "-0x1.ffffffffffffep-26",
+          "0x1.ffffffffffff1p-26",
+          "0x1.fffffffffffd9p-26",
+          "-0x1.fffffffffffd8p-26",
+          "-0x1.ffffffffffff3p-26",
+          "0x1.f5297b88b6276p-26"
+        ],
+        "offset_D": [
+          -2.980232238769531e-08,
+          -2.9802322387695306e-08,
+          2.9802322387695263e-08,
+          2.9802322387695183e-08,
+          -2.980232238769518e-08,
+          -2.980232238769527e-08,
+          2.9171470158599397e-08
+        ],
+        "physical_domain": {
+          "feasible": true,
+          "controls_and_phase_hex": [
+            "0x1.41b2f760df6abp-2",
+            "0x1.d0ad2c6e48280p-3",
+            "0x1.4950850617bb1p+11",
+            "-0x1.9697583e1fe0ap+1",
+            "-0x1.d0ad6244338e8p-3",
+            "0x1.89b9d20fdf326p+11",
+            "0x1.8da7ff25ca7afp+1"
+          ],
+          "epochs_tdb_s_hex": [
+            "0x1.d3de1f6af5aacp+29",
+            "0x1.d3de71bf16ec4p+29",
+            "0x1.d3e8ab6af5aacp+29",
+            "0x1.db69bbe53b556p+29",
+            "0x1.db6a1e53afd95p+29"
+          ],
+          "time_margins_s": [
+            2634.5162382125854,
+            83765.48376178741,
+            15737359.284016848,
+            3149.8068922758102
+          ],
+          "elevation_margins_rad": [
+            1.3439035244462492,
+            1.3439031233395997
+          ],
+          "analytic_reserve_kg": 189.25153836297994,
+          "represented_reserve_kg": 189.25153838616387
+        },
+        "selected_domain_feasible": true,
+        "initial_norms": [
+          1439328853.923319,
+          9788658.704565201
+        ],
+        "fine_norms": [
+          1439328849.9702988,
+          9788658.704565201
+        ],
+        "coarse_norms": [
+          1439328849.970225,
+          9788658.704563806
+        ],
+        "fine_reductions": [
+          3.9530203342437744,
+          0.0
+        ],
+        "coarse_reductions": [
+          3.953094005584717,
+          1.3951212167739868e-06
+        ],
+        "fine_reductions_physical": [
+          39.530203342437744,
+          0.0
+        ],
+        "coarse_reductions_physical": [
+          39.53094005584717,
+          1.395121216773987e-10
+        ],
+        "fine_pass": [
+          true,
+          false
+        ],
+        "coarse_pass": [
+          true,
+          true
+        ],
+        "strict_original_prediction_predicates_pass": false
+      },
+      "qualification_or_physical_admission": false
+    },
+    {
+      "variant": "B-relative-block-objective-alone",
+      "balanced_objective_only": true,
+      "exact_blocknorm_optimizer_constraints": false,
+      "block_scales_gate_units": [
+        1439328853.923319,
+        9788658.704565201
+      ],
+      "objective_common_hex": "0x1.0000000000000p+0",
+      "elapsed_s": 0.002060666913166642,
+      "cpu_s": 0.0020609999999999795,
+      "solver_status": 0,
+      "solver_success": true,
+      "solver_message": "Optimization terminated successfully",
+      "solver_returns": [
+        {
+          "maxiter": 64,
+          "x_hex": [
+            "-0x1.0000000000000p+1",
+            "-0x1.fffffffffffffp+0",
+            "0x1.ffffffffffffep+0",
+            "-0x1.0000000000000p+1",
+            "0x1.0000000000000p+1",
+            "-0x1.ffffffffffff7p+0",
+            "-0x1.661743ce4b159p+0"
+          ],
+          "jac_hex": [
+            "0x1.9f77e9cc348adp-5",
+            "0x1.6fd41119c5249p-5",
+            "-0x1.705a449d711fap-5",
+            "0x1.4308056e2b80bp-12",
+            "-0x1.4a23fbe6f79b1p-7",
+            "0x1.09c2267ea1a52p-7",
+            "0x1.3e00000000000p-56"
+          ],
+          "fun_hex": "0x1.0186801b5246ep-1",
+          "status": 0,
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "multipliers_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "nit": 28,
+          "nfev": 28,
+          "njev": 28,
+          "finite": true,
+          "objective_hex": "0x1.0186801b5246ep-1",
+          "analytic_gradient_hex": [
+            "0x1.9f77e9cc348adp-5",
+            "0x1.6fd41119c5249p-5",
+            "-0x1.705a449d711fap-5",
+            "0x1.4308056e2b80bp-12",
+            "-0x1.4a23fbe6f79b1p-7",
+            "0x1.09c2267ea1a52p-7",
+            "0x1.3e00000000000p-56"
+          ],
+          "constraint_values_hex": [
+            "0x1.f60ee9a190458p-1",
+            "0x1.06a63bd81cecdp+0",
+            "0x1.06a63bf95292ep+0",
+            "0x1.f60ee9c6aed10p-1",
+            "0x1.01f184ae501f3p+0",
+            "0x1.ffe0b47b84619p-1",
+            "0x1.fcbfbeed12b04p-1",
+            "0x1.000015524eb72p+0",
+            "0x1.0000000000000p+0",
+            "0x1.0000000000000p+1",
+            "0x0.0p+0",
+            "0x1.0000000000000p+1",
+            "0x1.0000000000000p-53",
+            "0x1.0000000000000p-52",
+            "0x1.fffffffffffffp+0",
+            "0x1.0000000000000p+1",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.0000000000000p+1",
+            "0x1.ffffffffffffcp+0",
+            "0x1.2000000000000p-50",
+            "0x1.b30ba1e7258acp+0",
+            "0x1.33d1786369d4ep-2"
+          ],
+          "violation_hex": "0x0.0p+0",
+          "domain_margins": {
+            "feasible": true,
+            "controls_and_phase_hex": [
+              "0x1.1df46a2529d39p-2",
+              "0x1.893011f6dcf9cp-3",
+              "0x1.4bd0850577bb1p+11",
+              "-0x1.9b0f29e7d27c6p+1",
+              "-0x1.893047a909d30p-3",
+              "0x1.8739d2107f326p+11",
+              "0x1.8a8803926cc3dp+1"
+            ],
+            "epochs_tdb_s_hex": [
+              "0x1.d3de1f6af5aacp+29",
+              "0x1.d3de725f16ec2p+29",
+              "0x1.d3e8ab6af5aacp+29",
+              "0x1.db69bc853b553p+29",
+              "0x1.db6a1e53afd95p+29"
+            ],
+            "time_margins_s": [
+              2654.516237974167,
+              83745.48376202583,
+              15737379.28401649,
+              3129.806892633438
+            ],
+            "elevation_margins_rad": [
+              1.378810108965987,
+              1.378809708899635
+            ],
+            "analytic_reserve_kg": 189.25153836297994,
+            "represented_reserve_kg": 189.2515383591506
+          },
+          "continue": false,
+          "combined_violation_hex": "0x0.0p+0",
+          "exact_block_constraint_values": null,
+          "exact_block_constraint_jacobian": null
+        }
+      ],
+      "solver_nfev": 28,
+      "solver_nit": 28,
+      "physical_ray_factor_hex": "0x1.0000000000000p+0",
+      "prediction": {
+        "offset_hex": [
+          "-0x1.0000000000000p+1",
+          "-0x1.fffffffffffffp+0",
+          "0x1.ffffffffffffep+0",
+          "-0x1.0000000000000p+1",
+          "0x1.0000000000000p+1",
+          "-0x1.ffffffffffff7p+0",
+          "-0x1.661743ce4b159p+0"
+        ],
+        "offset_D": [
+          -2.0,
+          -1.9999999999999998,
+          1.9999999999999996,
+          -2.0,
+          2.0,
+          -1.999999999999998,
+          -1.3987924936910388
+        ],
+        "physical_domain": {
+          "feasible": true,
+          "controls_and_phase_hex": [
+            "0x1.1df46a2529d39p-2",
+            "0x1.893011f6dcf9cp-3",
+            "0x1.4bd0850577bb1p+11",
+            "-0x1.9b0f29e7d27c6p+1",
+            "-0x1.893047a909d30p-3",
+            "0x1.8739d2107f326p+11",
+            "0x1.8a8803926cc3dp+1"
+          ],
+          "epochs_tdb_s_hex": [
+            "0x1.d3de1f6af5aacp+29",
+            "0x1.d3de725f16ec2p+29",
+            "0x1.d3e8ab6af5aacp+29",
+            "0x1.db69bc853b553p+29",
+            "0x1.db6a1e53afd95p+29"
+          ],
+          "time_margins_s": [
+            2654.516237974167,
+            83745.48376202583,
+            15737379.28401649,
+            3129.806892633438
+          ],
+          "elevation_margins_rad": [
+            1.378810108965987,
+            1.378809708899635
+          ],
+          "analytic_reserve_kg": 189.25153836297994,
+          "represented_reserve_kg": 189.2515383591506
+        },
+        "selected_domain_feasible": true,
+        "initial_norms": [
+          1439328853.923319,
+          9788658.704565201
+        ],
+        "fine_norms": [
+          1195496437.6519375,
+          5503227.713591954
+        ],
+        "coarse_norms": [
+          1195495011.626306,
+          5503211.666988743
+        ],
+        "fine_reductions": [
+          243832416.27138162,
+          4285430.990973247
+        ],
+        "coarse_reductions": [
+          243833842.29701304,
+          4285447.037576458
+        ],
+        "fine_reductions_physical": [
+          2438324162.713816,
+          428.5430990973247
+        ],
+        "coarse_reductions_physical": [
+          2438338422.9701304,
+          428.54470375764583
+        ],
+        "fine_pass": [
+          true,
+          true
+        ],
+        "coarse_pass": [
+          true,
+          true
+        ],
+        "strict_original_prediction_predicates_pass": true
+      },
+      "finite_step_block_constraints": [
+        0.31011530657008446,
+        0.6839261299397514,
+        0.31011695240128556,
+        0.6839279731869685
+      ],
+      "qualification_or_formal_prediction_or_physical_admission": false
+    },
+    {
+      "variant": "C-original-objective-four-exact-blocknorm-constraints",
+      "balanced_objective_only": false,
+      "exact_blocknorm_optimizer_constraints": true,
+      "block_scales_gate_units": [
+        1439328853.923319,
+        9788658.704565201
+      ],
+      "objective_common_hex": "0x1.b985611b24d7ep+29",
+      "elapsed_s": 0.0031932080164551735,
+      "cpu_s": 0.0030629999999999824,
+      "solver_status": 0,
+      "solver_success": true,
+      "solver_message": "Optimization terminated successfully",
+      "solver_returns": [
+        {
+          "maxiter": 64,
+          "x_hex": [
+            "-0x1.0000000000000p+1",
+            "-0x1.ffffffffffffbp+0",
+            "0x1.ffffffffffff2p+0",
+            "0x1.0000000000000p+1",
+            "-0x1.fffffffffffe5p+0",
+            "-0x1.0000000000000p+1",
+            "0x1.28ad030c54e02p-3"
+          ],
+          "jac_hex": [
+            "0x1.e418bf8b45118p-5",
+            "0x1.a28e7fe53404ep-5",
+            "-0x1.a5b0b7bf6770bp-5",
+            "-0x1.4cea7420cc322p-10",
+            "0x1.4c23ff969c6c2p-10",
+            "0x1.50ddcc98741fdp-10",
+            "-0x1.41a1d0227319dp-10"
+          ],
+          "fun_hex": "0x1.a48cccbc85afap-1",
+          "status": 0,
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "multipliers_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.535a96608534fp-8",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "nit": 28,
+          "nfev": 28,
+          "njev": 28,
+          "finite": true,
+          "objective_hex": "0x1.a48cccbc85afap-1",
+          "analytic_gradient_hex": [
+            "0x1.e418bf8b45118p-5",
+            "0x1.a28e7fe53404ep-5",
+            "-0x1.a5b0b7bf6770bp-5",
+            "-0x1.4cea7420cc322p-10",
+            "0x1.4c23ff969c6c2p-10",
+            "0x1.50ddcc98741fdp-10",
+            "-0x1.41a1d0227319dp-10"
+          ],
+          "constraint_values_hex": [
+            "0x1.f60ee9a190458p-1",
+            "0x1.06a63bd81cecdp+0",
+            "0x1.f2b3880d5ada4p-1",
+            "0x1.04f88b1ca8978p+0",
+            "0x1.01f184ae501f3p+0",
+            "0x1.ffe0b47b84619p-1",
+            "0x1.fcbfbeed12b04p-1",
+            "0x1.000015524eb72p+0",
+            "0x1.0000000000000p+0",
+            "0x1.0000000000000p+1",
+            "0x0.0p+0",
+            "0x1.ffffffffffffep+0",
+            "0x1.4000000000000p-51",
+            "0x1.c000000000000p-50",
+            "0x1.ffffffffffff9p+0",
+            "0x0.0p+0",
+            "0x1.0000000000000p+1",
+            "0x1.ffffffffffff2p+0",
+            "0x1.b000000000000p-49",
+            "0x1.0000000000000p+1",
+            "0x0.0p+0",
+            "0x1.daea5f9e75640p-1",
+            "0x1.128ad030c54e0p+0"
+          ],
+          "violation_hex": "0x0.0p+0",
+          "domain_margins": {
+            "feasible": true,
+            "controls_and_phase_hex": [
+              "0x1.1df46a2529d39p-2",
+              "0x1.893011f6dcf9cp-3",
+              "0x1.4bd0850577bb1p+11",
+              "-0x1.921f8696a92dcp+1",
+              "-0x1.0c153e5dcf5e4p-2",
+              "0x1.8739d2107f326p+11",
+              "0x1.8dfad81bc629ep+1"
+            ],
+            "epochs_tdb_s_hex": [
+              "0x1.d3de1f6af5aacp+29",
+              "0x1.d3de725f16ec2p+29",
+              "0x1.d3e8ab6af5aacp+29",
+              "0x1.db69bc853b553p+29",
+              "0x1.db6a1e53afd95p+29"
+            ],
+            "time_margins_s": [
+              2654.516237974167,
+              83745.48376202583,
+              15737379.28401649,
+              3129.806892633438
+            ],
+            "elevation_margins_rad": [
+              1.378810108965987,
+              1.3089965388198619
+            ],
+            "analytic_reserve_kg": 189.25153836297994,
+            "represented_reserve_kg": 189.2515383591506
+          },
+          "continue": false,
+          "combined_violation_hex": "0x1.3000000000000p-48",
+          "exact_block_constraint_values": [
+            0.3201851706618071,
+            -4.218847493575595e-15,
+            0.32019019150573436,
+            1.0930769647865546e-05
+          ],
+          "exact_block_constraint_jacobian": [
+            [
+              -0.04891096014235852,
+              -0.04228817167504189,
+              0.04260533834886944,
+              0.001057480439383778,
+              -0.0010528928674270206,
+              -0.0010630075235950496,
+              0.0010264871503647965
+            ],
+            [
+              -0.020626513584187045,
+              -0.03765891956891503,
+              0.025788077186112354,
+              -0.13674729437943742,
+              0.0904809778339776,
+              -0.013442840218551397,
+              -0.23694447214121045
+            ],
+            [
+              -0.04891220190762664,
+              -0.04228833024324348,
+              0.04260483887491649,
+              0.0010578311806012796,
+              -0.0010532436615670877,
+              -0.0010633582089841244,
+              0.0010268384698284313
+            ],
+            [
+              -0.020628407917163916,
+              -0.037659597757822724,
+              0.025787836595896226,
+              -0.13674574006234783,
+              0.09048081817316225,
+              -0.013442353042327201,
+              -0.2369394395816563
+            ]
+          ]
+        }
+      ],
+      "solver_nfev": 28,
+      "solver_nit": 28,
+      "physical_ray_factor_hex": "0x1.0000000000000p+0",
+      "prediction": {
+        "offset_hex": [
+          "-0x1.0000000000000p+1",
+          "-0x1.ffffffffffffbp+0",
+          "0x1.ffffffffffff2p+0",
+          "0x1.0000000000000p+1",
+          "-0x1.fffffffffffe5p+0",
+          "-0x1.0000000000000p+1",
+          "0x1.28ad030c54e02p-3"
+        ],
+        "offset_D": [
+          -2.0,
+          -1.999999999999999,
+          1.999999999999997,
+          2.0,
+          -1.999999999999994,
+          -2.0,
+          0.14486124402411354
+        ],
+        "physical_domain": {
+          "feasible": true,
+          "controls_and_phase_hex": [
+            "0x1.1df46a2529d39p-2",
+            "0x1.893011f6dcf9cp-3",
+            "0x1.4bd0850577bb1p+11",
+            "-0x1.921f8696a92dcp+1",
+            "-0x1.0c153e5dcf5e4p-2",
+            "0x1.8739d2107f326p+11",
+            "0x1.8dfad81bc629ep+1"
+          ],
+          "epochs_tdb_s_hex": [
+            "0x1.d3de1f6af5aacp+29",
+            "0x1.d3de725f16ec2p+29",
+            "0x1.d3e8ab6af5aacp+29",
+            "0x1.db69bc853b553p+29",
+            "0x1.db6a1e53afd95p+29"
+          ],
+          "time_margins_s": [
+            2654.516237974167,
+            83745.48376202583,
+            15737379.28401649,
+            3129.806892633438
+          ],
+          "elevation_margins_rad": [
+            1.378810108965987,
+            1.3089965388198619
+          ],
+          "analytic_reserve_kg": 189.25153836297994,
+          "represented_reserve_kg": 189.2515383591506
+        },
+        "selected_domain_feasible": true,
+        "initial_norms": [
+          1439328853.923319,
+          9788658.704565201
+        ],
+        "fine_norms": [
+          1186739365.559851,
+          9788658.704565221
+        ],
+        "coarse_norms": [
+          1186734983.1575544,
+          9788605.205632273
+        ],
+        "fine_reductions": [
+          252589488.36346817,
+          -2.0489096641540527e-08
+        ],
+        "coarse_reductions": [
+          252593870.7657647,
+          53.49893292784691
+        ],
+        "fine_reductions_physical": [
+          2525894883.6346817,
+          -2.048909664154053e-12
+        ],
+        "coarse_reductions_physical": [
+          2525938707.657647,
+          0.005349893292784691
+        ],
+        "fine_pass": [
+          true,
+          false
+        ],
+        "coarse_pass": [
+          true,
+          true
+        ],
+        "strict_original_prediction_predicates_pass": false
+      },
+      "finite_step_block_constraints": [
+        0.3201851706618071,
+        -4.218847493575595e-15,
+        0.32019019150573436,
+        1.0930769647865546e-05
+      ],
+      "qualification_or_formal_prediction_or_physical_admission": false
+    },
+    {
+      "variant": "D-relative-block-objective-four-exact-blocknorm-constraints",
+      "balanced_objective_only": true,
+      "exact_blocknorm_optimizer_constraints": true,
+      "block_scales_gate_units": [
+        1439328853.923319,
+        9788658.704565201
+      ],
+      "objective_common_hex": "0x1.0000000000000p+0",
+      "elapsed_s": 0.0029617500258609653,
+      "cpu_s": 0.0029629999999999934,
+      "solver_status": 0,
+      "solver_success": true,
+      "solver_message": "Optimization terminated successfully",
+      "solver_returns": [
+        {
+          "maxiter": 64,
+          "x_hex": [
+            "-0x1.0000000000000p+1",
+            "-0x1.fffffffffffffp+0",
+            "0x1.fffffffffffffp+0",
+            "-0x1.ffffffffffff9p+0",
+            "0x1.0000000000000p+1",
+            "-0x1.0000000000000p+1",
+            "-0x1.661743ce4b15cp+0"
+          ],
+          "jac_hex": [
+            "0x1.9f77e9cc348adp-5",
+            "0x1.6fd41119c5249p-5",
+            "-0x1.705a449d711fap-5",
+            "0x1.4308056e2b88bp-12",
+            "-0x1.4a23fbe6f79b1p-7",
+            "0x1.09c2267ea1a52p-7",
+            "0x1.fe00000000000p-56"
+          ],
+          "fun_hex": "0x1.0186801b5246ep-1",
+          "status": 0,
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "multipliers_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "nit": 28,
+          "nfev": 28,
+          "njev": 28,
+          "finite": true,
+          "objective_hex": "0x1.0186801b5246ep-1",
+          "analytic_gradient_hex": [
+            "0x1.9f77e9cc348adp-5",
+            "0x1.6fd41119c5249p-5",
+            "-0x1.705a449d711fap-5",
+            "0x1.4308056e2b88bp-12",
+            "-0x1.4a23fbe6f79b1p-7",
+            "0x1.09c2267ea1a52p-7",
+            "0x1.fe00000000000p-56"
+          ],
+          "constraint_values_hex": [
+            "0x1.f60ee9a190458p-1",
+            "0x1.06a63bd81cecdp+0",
+            "0x1.06a63bf95292ep+0",
+            "0x1.f60ee9c6aed10p-1",
+            "0x1.01f184ae501f3p+0",
+            "0x1.ffe0b47b84619p-1",
+            "0x1.fcbfbeed12b04p-1",
+            "0x1.000015524eb72p+0",
+            "0x1.0000000000000p+0",
+            "0x1.0000000000000p+1",
+            "0x0.0p+0",
+            "0x1.0000000000000p+1",
+            "0x1.0000000000000p-53",
+            "0x1.0000000000000p-53",
+            "0x1.0000000000000p+1",
+            "0x1.ffffffffffffcp+0",
+            "0x1.c000000000000p-51",
+            "0x0.0p+0",
+            "0x1.0000000000000p+1",
+            "0x1.0000000000000p+1",
+            "0x0.0p+0",
+            "0x1.b30ba1e7258aep+0",
+            "0x1.33d1786369d48p-2"
+          ],
+          "violation_hex": "0x0.0p+0",
+          "domain_margins": {
+            "feasible": true,
+            "controls_and_phase_hex": [
+              "0x1.1df46a2529d39p-2",
+              "0x1.893011f6dcf9cp-3",
+              "0x1.4bd0850577bb1p+11",
+              "-0x1.9b0f29e7d27c6p+1",
+              "-0x1.893047a909d30p-3",
+              "0x1.8739d2107f326p+11",
+              "0x1.8a8803926cc3dp+1"
+            ],
+            "epochs_tdb_s_hex": [
+              "0x1.d3de1f6af5aacp+29",
+              "0x1.d3de725f16ec2p+29",
+              "0x1.d3e8ab6af5aacp+29",
+              "0x1.db69bc853b553p+29",
+              "0x1.db6a1e53afd95p+29"
+            ],
+            "time_margins_s": [
+              2654.516237974167,
+              83745.48376202583,
+              15737379.28401649,
+              3129.806892633438
+            ],
+            "elevation_margins_rad": [
+              1.378810108965987,
+              1.378809708899635
+            ],
+            "analytic_reserve_kg": 189.25153836297994,
+            "represented_reserve_kg": 189.2515383591506
+          },
+          "continue": false,
+          "combined_violation_hex": "0x0.0p+0",
+          "exact_block_constraint_values": [
+            0.31011530657008446,
+            0.6839261299397514,
+            0.31011695240128556,
+            0.6839279731869685
+          ],
+          "exact_block_constraint_jacobian": [
+            [
+              -0.04942516297408048,
+              -0.04270018865999548,
+              0.04298901832010379,
+              0.0010666951535567594,
+              -0.00106214286849445,
+              -0.0010722892020958072,
+              0.0010354278958867584
+            ],
+            [
+              -0.05200755460878881,
+              -0.047101663375021884,
+              0.0469408179791941,
+              -0.0016828285246440126,
+              0.021212323683483057,
+              -0.015148316259440176,
+              -0.0010354278958868198
+            ],
+            [
+              -0.04942654855855504,
+              -0.042700455288128165,
+              0.042988628402866755,
+              0.0010670514760181846,
+              -0.001062499235404832,
+              -0.001072645477872066,
+              0.0010357847187403735
+            ],
+            [
+              -0.05200888334450983,
+              -0.047101864372207994,
+              0.04694016261439327,
+              -0.0016823648305551318,
+              0.02121199639925074,
+              -0.015148691951388371,
+              -0.0010351773924285376
+            ]
+          ]
+        }
+      ],
+      "solver_nfev": 28,
+      "solver_nit": 28,
+      "physical_ray_factor_hex": "0x1.0000000000000p+0",
+      "prediction": {
+        "offset_hex": [
+          "-0x1.0000000000000p+1",
+          "-0x1.fffffffffffffp+0",
+          "0x1.fffffffffffffp+0",
+          "-0x1.ffffffffffff9p+0",
+          "0x1.0000000000000p+1",
+          "-0x1.0000000000000p+1",
+          "-0x1.661743ce4b15cp+0"
+        ],
+        "offset_D": [
+          -2.0,
+          -1.9999999999999998,
+          1.9999999999999998,
+          -1.9999999999999984,
+          2.0,
+          -2.0,
+          -1.3987924936910394
+        ],
+        "physical_domain": {
+          "feasible": true,
+          "controls_and_phase_hex": [
+            "0x1.1df46a2529d39p-2",
+            "0x1.893011f6dcf9cp-3",
+            "0x1.4bd0850577bb1p+11",
+            "-0x1.9b0f29e7d27c6p+1",
+            "-0x1.893047a909d30p-3",
+            "0x1.8739d2107f326p+11",
+            "0x1.8a8803926cc3dp+1"
+          ],
+          "epochs_tdb_s_hex": [
+            "0x1.d3de1f6af5aacp+29",
+            "0x1.d3de725f16ec2p+29",
+            "0x1.d3e8ab6af5aacp+29",
+            "0x1.db69bc853b553p+29",
+            "0x1.db6a1e53afd95p+29"
+          ],
+          "time_margins_s": [
+            2654.516237974167,
+            83745.48376202583,
+            15737379.28401649,
+            3129.806892633438
+          ],
+          "elevation_margins_rad": [
+            1.378810108965987,
+            1.378809708899635
+          ],
+          "analytic_reserve_kg": 189.25153836297994,
+          "represented_reserve_kg": 189.2515383591506
+        },
+        "selected_domain_feasible": true,
+        "initial_norms": [
+          1439328853.923319,
+          9788658.704565201
+        ],
+        "fine_norms": [
+          1195496437.6519375,
+          5503227.713591954
+        ],
+        "coarse_norms": [
+          1195495011.626306,
+          5503211.666988743
+        ],
+        "fine_reductions": [
+          243832416.27138162,
+          4285430.990973247
+        ],
+        "coarse_reductions": [
+          243833842.29701304,
+          4285447.037576458
+        ],
+        "fine_reductions_physical": [
+          2438324162.713816,
+          428.5430990973247
+        ],
+        "coarse_reductions_physical": [
+          2438338422.9701304,
+          428.54470375764583
+        ],
+        "fine_pass": [
+          true,
+          true
+        ],
+        "coarse_pass": [
+          true,
+          true
+        ],
+        "strict_original_prediction_predicates_pass": true
+      },
+      "finite_step_block_constraints": [
+        0.31011530657008446,
+        0.6839261299397514,
+        0.31011695240128556,
+        0.6839279731869685
+      ],
+      "qualification_or_formal_prediction_or_physical_admission": false
+    }
+  ],
+  "maximum_resident_set_size_process_highwater_bytes": 68911104,
+  "new_trajectory_arcs": 0,
+  "physical_validation": false,
+  "target_closure": false,
+  "observed_current_physical_rank": null
+}

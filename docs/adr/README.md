@@ -1,3 +1,5 @@
+- [0457 — Balance proposal blocks while preserving strict physical acceptance](0457-balance-proposal-blocks-with-strict-physical-gates.md) — E46.4–5: adapt existing objective only; saved-model prediction passes, production qualification and execution pending.
+
 - [0456 — Continue the accepted seam with verified surrogate proposals](0456-continue-accepted-seam-with-verified-surrogate.md) — coherent E46 design accepted; implementation/qualification/execution pending, fixed physics and gates.
 - [0454 — Recover merged E45 qualification on Ubuntu](0454-recover-merged-e45-ci.md) — exact-prefix test/operational recovery published at `fafdaf5`; complete hosted portable/live and independent verification pass, failed attempt retained.
 - [0453 — Integrate CI repairs with the E45 ignition implementation](0453-integrate-ci-with-ignition-qualification.md) — both histories preserved in `380fbc5`; local/native and final hosted recovery qualification pass under ADR0454; E45.3 excluded.

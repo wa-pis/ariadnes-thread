@@ -1,0 +1,302 @@
+{
+  "accounting_review": {
+    "new_trajectory_arcs_in_prototype": 0,
+    "optimizer_raw_return_batches": 4,
+    "process_highwater_rss_bytes": 68911104,
+    "solver_evaluations_per_variant": {
+      "A-unchanged-solve-four-directional-halfspaces": 18,
+      "B-relative-block-objective-alone": 28,
+      "C-original-objective-four-exact-blocknorm-constraints": 28,
+      "D-relative-block-objective-four-exact-blocknorm-constraints": 28
+    },
+    "timing_caveat": "A includes first NumPy/SciPy imports; B/C/D are warm call timings. No comparative speed or native cost claim follows."
+  },
+  "checks": {
+    "all_13_indexed_prototype_files_match_hash_and_size": true,
+    "all_4_fine_coarse_prediction_vectors_norms_and_predicates_reconstructed": true,
+    "all_4_result_and_single_raw_return_files_match_embedded_report": true,
+    "all_5_report_source_and_input_hashes_match_actual_files": true,
+    "all_ADR_local_links_resolve": true,
+    "no_production_or_test_implementation_diff_at_review": true,
+    "prospective_implementation_and_execution_remain_uncompleted": true,
+    "prototype_records_zero_native_arcs_without_physical_or_rank_claim": true,
+    "selected_B_actual_fun_and_jac_words_equal_reconstruction": true,
+    "selected_B_all_four_original_prediction_predicates_pass": true,
+    "selected_B_objective_and_analytic_gradient_reconstructed_exactly": true,
+    "selected_B_trust_box_and_retained_linear_constraint_values_feasible": true,
+    "selected_B_uses_no_extra_exact_block_constraints": true,
+    "strict_new_requirement_has_measurable_when_then_scenarios": true
+  },
+  "compatibility_and_integrity_obligations": [
+    "Default False/absent recipe must preserve original arithmetic, callback ledgers and receipt shape exactly; bool keyword and recipe values need strict type checks.",
+    "Current E46 producer and separate cold replay must require the exact balanced tag before every early stop or ledger branch, so tag deletion cannot downgrade a current record to legacy semantics.",
+    "Objective scales derive from the frozen original physical baseline supplied to each proposal. Physical observations, matrices, noise, D scales, constraints, forecasts and acceptance remain untouched.",
+    "Independent replay must distinguish the retained raw fun/jac from independently evaluated objective/gradient fields and test their intended tamper semantics, including actual status9 continuation behavior, without retroactive legacy arithmetic changes.",
+    "Current source review must bind the exact changed numerics.py bytes and all other current sources; only current E46 compatibility may add that path. Historical E45 whitelist and admission remain unchanged.",
+    "Fresh static retained-domain checks, focused artificial cases and complete frozen portable/live/native/source/guarded-receipt qualification precede publication, fresh claim/output preflight and distinct physical execution."
+  ],
+  "design_consistent": true,
+  "findings": [],
+  "implementation_qualified": false,
+  "limitations": [
+    "The optimizer was not rerun and no new solver ledger or formal production admission was minted by this review.",
+    "The genuine stored prototype and exact mathematical receipts support this saved instance only; they do not prove future joint progress or physical accuracy.",
+    "Prototype native epoch/dynamic constructor admission was not performed; recorded physical Domain feasibility is not full native readiness.",
+    "Implementation, malformed/unknown/tampered recipe cases, legacy byte parity, objective/gradient independent oracles, cold paths and complete fresh qualification remain pending.",
+    "The E46.4-design checkbox should remain complete at publication only after root finishes required links/diff/strict checks; this review does not run OpenSpec validation.",
+    "No full current response exists; physical rank remains unknown and old failed/cancelled campaigns remain immutable."
+  ],
+  "physical_validation": false,
+  "prototype_files_index_sha256": "7be515de95dee054fd0e4d6ac1a16a5d2df0dfa869999d1e474257ec455f3021",
+  "prototype_report_sha256": "98281e572f545d0e0ca2cfbfce7aa1eb0db87aa9fb10460c1c002efffedb590f",
+  "prototype_source_and_inputs": {
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/numerics.py": "45ec8e61b4e7a3cab972be2c4d1fcd0ac3834a84baa9e51bae6e319917371e93",
+    "/private/tmp/ariadna-e46-recovery-retained-20261226/run/initial.json": "d4d13f28f04b56982d4598320d3b25ec1f121ae3533f44fc6949fcf9d499339b",
+    "/private/tmp/ariadna-e46-recovery-retained-20261226/run/observations/case-00000000/case.json": "2079c52e194df2ca69a04b936488ea35d5995317e8409c994666be0a47530b3b",
+    "/private/tmp/ariadna-e46-recovery-retained-20261226/run/observations/case-00000000/left/base.json": "85aa0a2e4ad1a9950a9e84402e844c10f2da8987e752c8a8fda96eee5abe2818",
+    "/private/tmp/e46-two-block-math-prototype-01.py": "f1dc35b47917d7d4a46123ec04d6efd9ae4e3808ada3407887440d14d21193a2"
+  },
+  "review_actions": {
+    "audits_started": 0,
+    "claims_consumed": 0,
+    "native_calls": 0,
+    "optimizer_calls": 0,
+    "project_imports": 0,
+    "repository_or_index_writes": 0,
+    "scientific_imports": 0,
+    "tests_started": 0
+  },
+  "review_scope": "Independent read-only prospective ADR/OpenSpec design and saved prototype integrity/arithmetic review. No optimizer, native call, test, qualification, project import, claim or repository mutation.",
+  "reviewed_at_utc": "2026-12-26T07:49:36.907632+00:00",
+  "reviewed_document_sha256": {
+    "CURRENT_STATE.md": "fd3f9a999a072ab637ccb030723691dda74e1a80eac643113e31701029a3d274",
+    "docs/adr/0457-balance-proposal-blocks-with-strict-physical-gates.md": "f2bfa47ff595b628584cd93e8abc7eecb9cd21ef11ba364f42ec02b361753d8a",
+    "openspec/ROADMAP.md": "c4c090b7dd4a565f3801bc83a80c7d056776da735875d6c480c0127f323b5ec1",
+    "openspec/changes/refine-physical-trajectory/design.md": "50f951673956ad1bb0da89993c2f2fac0414e980373356ace985d01f7069bab4",
+    "openspec/changes/refine-physical-trajectory/proposal.md": "201ec7b3c9d953b7b39f638dc75134c1e0cfedc2973a176746d66943c9083f3e",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": "66013fbeede7541b487d9c31547febe1ca205556af4a8429f98a3e85df34ced6",
+    "openspec/changes/refine-physical-trajectory/tasks.md": "a586788eda9c524e38e02a5ad93ebad7f249a0a4008dfb83523ee2e6fae6709f"
+  },
+  "reviewed_source_sha256": {
+    "src/space_nav/research_e41/continuation.py": "f1859d9339cf2d1e4873ee0e21c34fc2fcfb7c6bc17e313e1afbee902d82a4e2",
+    "src/space_nav/research_e41/continuation_entry.py": "cc780987e9d2223bb024567df02a4192c551ee8e9295f080f6ab46faaa77fc22",
+    "src/space_nav/research_e41/numerics.py": "45ec8e61b4e7a3cab972be2c4d1fcd0ac3834a84baa9e51bae6e319917371e93",
+    "src/space_nav/research_native_epoch/ignition_entry.py": "7c45757214eaebcf671305709571d2a4267ad0201a5165324f2f8d5a8958e70e"
+  },
+  "schema": "ariadna-e46-balanced-design-review-v1",
+  "scientific_criterion_review": [
+    "Both original fine/coarse prediction blocks remain strict; an objective improvement alone cannot admit a trade-off or reopen a closed block.",
+    "Actual two-block closure/progress, eligibility, positive reserve, mass lineage, T2-before-T3 common cutoff, every checkpoint/profile gate and unreset arrival remain mandatory.",
+    "The selected saved forecast requires actual improvements of approximately 609581040.678 m and107.135774774 m/s merely for the quarter-forecast component unless closure occurs; no physical success has been shown.",
+    "A passing sensitivity direction is not an accepted correction, complete response/rank, global-convergence result or mission-feasibility proof."
+  ],
+  "selected_recipe": {
+    "block_scale_formula": "max(1, norm(original signed gate-normalized baseline block))",
+    "block_scales_gate_units": [
+      1439328853.923319,
+      9788658.704565201
+    ],
+    "coarse_forecast_reductions_physical": [
+      2438338422.9701304,
+      428.54470375764583
+    ],
+    "current_E46_selection": true,
+    "fine_forecast_reductions_physical": [
+      2438324162.713816,
+      428.5430990973247
+    ],
+    "keyword_only": "balance_blocks=False",
+    "minimum_quarter_fine_forecast_actual_reductions_unless_closure": [
+      609581040.678454,
+      107.13577477433118
+    ],
+    "objective_kind": "relative-block-v1",
+    "recorded_gradient_hex": [
+      "0x1.9f77e9cc348adp-5",
+      "0x1.6fd41119c5249p-5",
+      "-0x1.705a449d711fap-5",
+      "0x1.4308056e2b80bp-12",
+      "-0x1.4a23fbe6f79b1p-7",
+      "0x1.09c2267ea1a52p-7",
+      "0x1.3e00000000000p-56"
+    ],
+    "recorded_objective_hex": "0x1.0186801b5246ep-1",
+    "weighted_common_hex": "0x1.0000000000000p+0"
+  },
+  "supports_selected_objective_on_this_saved_model": true,
+  "target_closure": false,
+  "variant_comparison": [
+    {
+      "maxiter": 64,
+      "nfev": 18,
+      "nit": 18,
+      "njev": 18,
+      "raw_return_sha256": "9107c88bd0dc23cebe370ff9ccbdcfbce02ddf7dcbe81d0c977a12d6e7d13d93",
+      "reconstructed_predictions": {
+        "coarse": {
+          "norms_gate_units": [
+            1439328849.970225,
+            9788658.704563806
+          ],
+          "reductions_physical": [
+            39.53094005584717,
+            1.395121216773987e-10
+          ],
+          "strict_predicates": [
+            true,
+            true
+          ]
+        },
+        "fine": {
+          "norms_gate_units": [
+            1439328849.9702988,
+            9788658.704565201
+          ],
+          "reductions_physical": [
+            39.530203342437744,
+            0.0
+          ],
+          "strict_predicates": [
+            true,
+            false
+          ]
+        }
+      },
+      "recorded_cpu_s": 0.261173,
+      "recorded_elapsed_s": 0.8607598750386387,
+      "status": 0,
+      "strict_original_prediction_predicates_pass": false,
+      "success": true,
+      "variant": "A-unchanged-solve-four-directional-halfspaces"
+    },
+    {
+      "maxiter": 64,
+      "nfev": 28,
+      "nit": 28,
+      "njev": 28,
+      "raw_return_sha256": "4c045d0b4f03bb1a7db08f2c23537fbb9745f06e14f540df8f7e7118d09267ef",
+      "reconstructed_predictions": {
+        "coarse": {
+          "norms_gate_units": [
+            1195495011.626306,
+            5503211.666988743
+          ],
+          "reductions_physical": [
+            2438338422.9701304,
+            428.54470375764583
+          ],
+          "strict_predicates": [
+            true,
+            true
+          ]
+        },
+        "fine": {
+          "norms_gate_units": [
+            1195496437.6519375,
+            5503227.713591954
+          ],
+          "reductions_physical": [
+            2438324162.713816,
+            428.5430990973247
+          ],
+          "strict_predicates": [
+            true,
+            true
+          ]
+        }
+      },
+      "recorded_cpu_s": 0.0020609999999999795,
+      "recorded_elapsed_s": 0.002060666913166642,
+      "status": 0,
+      "strict_original_prediction_predicates_pass": true,
+      "success": true,
+      "variant": "B-relative-block-objective-alone"
+    },
+    {
+      "maxiter": 64,
+      "nfev": 28,
+      "nit": 28,
+      "njev": 28,
+      "raw_return_sha256": "708a48899f12025a6270b49c98c3a2c98da684cdd542c238d4ac3acce33339c2",
+      "reconstructed_predictions": {
+        "coarse": {
+          "norms_gate_units": [
+            1186734983.1575544,
+            9788605.205632273
+          ],
+          "reductions_physical": [
+            2525938707.657647,
+            0.005349893292784691
+          ],
+          "strict_predicates": [
+            true,
+            true
+          ]
+        },
+        "fine": {
+          "norms_gate_units": [
+            1186739365.559851,
+            9788658.704565221
+          ],
+          "reductions_physical": [
+            2525894883.6346817,
+            -2.048909664154053e-12
+          ],
+          "strict_predicates": [
+            true,
+            false
+          ]
+        }
+      },
+      "recorded_cpu_s": 0.0030629999999999824,
+      "recorded_elapsed_s": 0.0031932080164551735,
+      "status": 0,
+      "strict_original_prediction_predicates_pass": false,
+      "success": true,
+      "variant": "C-original-objective-four-exact-blocknorm-constraints"
+    },
+    {
+      "maxiter": 64,
+      "nfev": 28,
+      "nit": 28,
+      "njev": 28,
+      "raw_return_sha256": "a64e0a1786dc8c790be1858e6afb06ce98ef1fa7068f39f8b337166e8a7c8e28",
+      "reconstructed_predictions": {
+        "coarse": {
+          "norms_gate_units": [
+            1195495011.626306,
+            5503211.666988743
+          ],
+          "reductions_physical": [
+            2438338422.9701304,
+            428.54470375764583
+          ],
+          "strict_predicates": [
+            true,
+            true
+          ]
+        },
+        "fine": {
+          "norms_gate_units": [
+            1195496437.6519375,
+            5503227.713591954
+          ],
+          "reductions_physical": [
+            2438324162.713816,
+            428.5430990973247
+          ],
+          "strict_predicates": [
+            true,
+            true
+          ]
+        }
+      },
+      "recorded_cpu_s": 0.0029629999999999934,
+      "recorded_elapsed_s": 0.0029617500258609653,
+      "status": 0,
+      "strict_original_prediction_predicates_pass": true,
+      "success": true,
+      "variant": "D-relative-block-objective-four-exact-blocknorm-constraints"
+    }
+  ]
+}

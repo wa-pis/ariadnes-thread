@@ -1,12 +1,13 @@
 # 0456 — Continue the accepted seam with verified surrogate proposals
 
 Date: 2026-12-25
-Decision status: accepted
+Decision status: superseded (proposal objective only; remaining campaign decisions retained)
 Implementation: corrected execution cold-audited; three complete sensitivity probes, zero accepted corrections; proposal-selection revision pending
 Scope / milestone: E46 / M3, coherent finite-burn Moon-to-Mars continuation
 Base revision: d3a8121fd251e64a0c6e1d02a32bd97b9c57403c (clean published dev)
 Related OpenSpec: [active design](../../openspec/changes/refine-physical-trajectory/design.md), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
-Supersedes / Superseded by: none; extends the verified construction, never resumes consumed E41/E45
+Supersedes: none; extends the verified construction, never resumes consumed E41/E45
+Superseded by: [ADR0457](0457-balance-proposal-blocks-with-strict-physical-gates.md), proposal-objective choice only; all other campaign decisions retained
 
 ## Context and constraints
 

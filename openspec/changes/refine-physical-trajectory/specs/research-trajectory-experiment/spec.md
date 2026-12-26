@@ -32,6 +32,27 @@ gate. It SHALL retain actual resource use without arbitrary research quotas.
 - **WHEN** both seam profiles pass
 - **THEN** the actual authenticated forward ignition state and mass SHALL continue through the existing arrival burn; terminal orbit SHALL pass 1000 m / 0.01 m/s and original profile gates before numerical closure is reported, separately from independent physical validation and task3.9.
 
+### Requirement: Balance proposal selection without rescaling physical acceptance
+
+E46 SHALL follow ADR0457 with the existing SLSQP backend, original seven-control
+physical model and strict gates. Only its temporary objective workview SHALL
+normalize each gate-unit baseline/response block by max(1, baseline block norm).
+
+#### Scenario: Preserve default arithmetic and require the current recipe
+
+- **WHEN** a legacy/default solver call or current E46 call produces a proposal
+- **THEN** the default SHALL retain original operand arithmetic and absent-tag receipt shape, while E46 SHALL record and independently require objective_kind=relative-block-v1 on all returns, including early stops; no physical model, observation, control scale, noise or acceptance threshold SHALL be rewritten.
+
+#### Scenario: Independently replay the balanced objective
+
+- **WHEN** a balanced proposal ledger is checked without an optimizer
+- **THEN** the checker SHALL derive block scales from the frozen original baseline and reconstruct objective, analytic gradient, common normalization and continuation; malformed/unknown recipe or altered arithmetic SHALL refuse, including in an isolated cold process with zero scientific imports.
+
+#### Scenario: Let original physical evidence decide
+
+- **WHEN** relative weighting predicts joint progress or later selects a trade-off
+- **THEN** original fine/coarse prediction predicates and actual two-block progress SHALL decide unchanged; only passing full T2 SHALL earn T3, only a fully passing pair SHALL advance the center, and actual unreset final orbit SHALL pass original gates before closure. Saved prediction alone SHALL NOT count as a correction.
+
 ### Requirement: Integrate CI repairs with exact E45 source authority
 
 E45.2 SHALL follow ADR0453 for the authorized merge of local `dff8d3d` and

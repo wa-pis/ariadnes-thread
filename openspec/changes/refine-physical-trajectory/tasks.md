@@ -4,6 +4,12 @@ M3/task3.9 remains open. E28.3 is consumed in ADR0382; its exact affine-box
 exclusion does not establish nonlinear infeasibility. ADR0383 selects the orbit goal; ADR0384 now defines its bounded first method.
 All historical unresolved obligations remain unchanged.
 
+## E46.4–5 — balance the existing proposal objective
+
+- [x] E46.4-design: under [ADR0457](../../../docs/adr/0457-balance-proposal-blocks-with-strict-physical-gates.md), compare existing-SLSQP proposal policies on authentic saved inputs with genuine raw returns and original prediction predicates; select relative block objective alone. Verify input/source pins, zero native calls, independent decision review, links/diff and strict OpenSpec. Saved prediction is not physical progress.
+- [ ] E46.4: implement optional objective workview/tag and optimizer-free ledger reconstruction, preserved legacy default, maintained balanced E46 caller/cold policy, and narrow current-source review. Verify independent artificial objective/gradient and 147:1 trade-off, closed/zero blocks, default receipt parity, every tag/arithmetic/cold/entry/source refusal; static authentic retained domain, focused checks, Ruff/strict and frozen full portable/live qualification with fresh source/native/guarded receipt evidence. Reuse its same live generation. Publish/verify before native execution.
+- [ ] E46.5: after qualified publication and fresh preflight, execute a distinct balanced continuation from the unchanged accepted center, full T2/conditional T3 and actual unreset confirmation under all original gates and event-driven Broyden/refresh/reuse. Independently audit saved decisions/physical evidence; retain actual residuals/accepted iterations/fuel/forecasts/rank scope/resources and every failure. Continue to useful actual progress/confirmed closure or justified measured refusal; no arbitrary quotas, consumed replay or automatic failed-point retry. Update ADR/OpenSpec/CURRENT, commit/push/verify. Numerical closure is separate from physical validation/task3.9.
+
 ## E46 — coherent continuation from the confirmed full-model seam
 
 - [x] E46.1: define predictor fidelity/units, exact physical acceptance, refresh/stall events, shared dynamic plan/native audit, right-mass lineage, unreset confirmation and fresh qualification in [ADR0456](../../../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md). Verify saved/source-contract review, actual remote/clean state, local links/diff and strict OpenSpec; no calculations during design.

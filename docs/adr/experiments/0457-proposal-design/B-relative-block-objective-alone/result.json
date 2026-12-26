@@ -1,0 +1,241 @@
+{
+  "variant": "B-relative-block-objective-alone",
+  "balanced_objective_only": true,
+  "exact_blocknorm_optimizer_constraints": false,
+  "block_scales_gate_units": [
+    1439328853.923319,
+    9788658.704565201
+  ],
+  "objective_common_hex": "0x1.0000000000000p+0",
+  "elapsed_s": 0.002060666913166642,
+  "cpu_s": 0.0020609999999999795,
+  "solver_status": 0,
+  "solver_success": true,
+  "solver_message": "Optimization terminated successfully",
+  "solver_returns": [
+    {
+      "maxiter": 64,
+      "x_hex": [
+        "-0x1.0000000000000p+1",
+        "-0x1.fffffffffffffp+0",
+        "0x1.ffffffffffffep+0",
+        "-0x1.0000000000000p+1",
+        "0x1.0000000000000p+1",
+        "-0x1.ffffffffffff7p+0",
+        "-0x1.661743ce4b159p+0"
+      ],
+      "jac_hex": [
+        "0x1.9f77e9cc348adp-5",
+        "0x1.6fd41119c5249p-5",
+        "-0x1.705a449d711fap-5",
+        "0x1.4308056e2b80bp-12",
+        "-0x1.4a23fbe6f79b1p-7",
+        "0x1.09c2267ea1a52p-7",
+        "0x1.3e00000000000p-56"
+      ],
+      "fun_hex": "0x1.0186801b5246ep-1",
+      "status": 0,
+      "success": true,
+      "message": "Optimization terminated successfully",
+      "multipliers_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "nit": 28,
+      "nfev": 28,
+      "njev": 28,
+      "finite": true,
+      "objective_hex": "0x1.0186801b5246ep-1",
+      "analytic_gradient_hex": [
+        "0x1.9f77e9cc348adp-5",
+        "0x1.6fd41119c5249p-5",
+        "-0x1.705a449d711fap-5",
+        "0x1.4308056e2b80bp-12",
+        "-0x1.4a23fbe6f79b1p-7",
+        "0x1.09c2267ea1a52p-7",
+        "0x1.3e00000000000p-56"
+      ],
+      "constraint_values_hex": [
+        "0x1.f60ee9a190458p-1",
+        "0x1.06a63bd81cecdp+0",
+        "0x1.06a63bf95292ep+0",
+        "0x1.f60ee9c6aed10p-1",
+        "0x1.01f184ae501f3p+0",
+        "0x1.ffe0b47b84619p-1",
+        "0x1.fcbfbeed12b04p-1",
+        "0x1.000015524eb72p+0",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+1",
+        "0x0.0p+0",
+        "0x1.0000000000000p+1",
+        "0x1.0000000000000p-53",
+        "0x1.0000000000000p-52",
+        "0x1.fffffffffffffp+0",
+        "0x1.0000000000000p+1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+1",
+        "0x1.ffffffffffffcp+0",
+        "0x1.2000000000000p-50",
+        "0x1.b30ba1e7258acp+0",
+        "0x1.33d1786369d4ep-2"
+      ],
+      "violation_hex": "0x0.0p+0",
+      "domain_margins": {
+        "feasible": true,
+        "controls_and_phase_hex": [
+          "0x1.1df46a2529d39p-2",
+          "0x1.893011f6dcf9cp-3",
+          "0x1.4bd0850577bb1p+11",
+          "-0x1.9b0f29e7d27c6p+1",
+          "-0x1.893047a909d30p-3",
+          "0x1.8739d2107f326p+11",
+          "0x1.8a8803926cc3dp+1"
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de725f16ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bc853b553p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "time_margins_s": [
+          2654.516237974167,
+          83745.48376202583,
+          15737379.28401649,
+          3129.806892633438
+        ],
+        "elevation_margins_rad": [
+          1.378810108965987,
+          1.378809708899635
+        ],
+        "analytic_reserve_kg": 189.25153836297994,
+        "represented_reserve_kg": 189.2515383591506
+      },
+      "continue": false,
+      "combined_violation_hex": "0x0.0p+0",
+      "exact_block_constraint_values": null,
+      "exact_block_constraint_jacobian": null
+    }
+  ],
+  "solver_nfev": 28,
+  "solver_nit": 28,
+  "physical_ray_factor_hex": "0x1.0000000000000p+0",
+  "prediction": {
+    "offset_hex": [
+      "-0x1.0000000000000p+1",
+      "-0x1.fffffffffffffp+0",
+      "0x1.ffffffffffffep+0",
+      "-0x1.0000000000000p+1",
+      "0x1.0000000000000p+1",
+      "-0x1.ffffffffffff7p+0",
+      "-0x1.661743ce4b159p+0"
+    ],
+    "offset_D": [
+      -2.0,
+      -1.9999999999999998,
+      1.9999999999999996,
+      -2.0,
+      2.0,
+      -1.999999999999998,
+      -1.3987924936910388
+    ],
+    "physical_domain": {
+      "feasible": true,
+      "controls_and_phase_hex": [
+        "0x1.1df46a2529d39p-2",
+        "0x1.893011f6dcf9cp-3",
+        "0x1.4bd0850577bb1p+11",
+        "-0x1.9b0f29e7d27c6p+1",
+        "-0x1.893047a909d30p-3",
+        "0x1.8739d2107f326p+11",
+        "0x1.8a8803926cc3dp+1"
+      ],
+      "epochs_tdb_s_hex": [
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.d3de725f16ec2p+29",
+        "0x1.d3e8ab6af5aacp+29",
+        "0x1.db69bc853b553p+29",
+        "0x1.db6a1e53afd95p+29"
+      ],
+      "time_margins_s": [
+        2654.516237974167,
+        83745.48376202583,
+        15737379.28401649,
+        3129.806892633438
+      ],
+      "elevation_margins_rad": [
+        1.378810108965987,
+        1.378809708899635
+      ],
+      "analytic_reserve_kg": 189.25153836297994,
+      "represented_reserve_kg": 189.2515383591506
+    },
+    "selected_domain_feasible": true,
+    "initial_norms": [
+      1439328853.923319,
+      9788658.704565201
+    ],
+    "fine_norms": [
+      1195496437.6519375,
+      5503227.713591954
+    ],
+    "coarse_norms": [
+      1195495011.626306,
+      5503211.666988743
+    ],
+    "fine_reductions": [
+      243832416.27138162,
+      4285430.990973247
+    ],
+    "coarse_reductions": [
+      243833842.29701304,
+      4285447.037576458
+    ],
+    "fine_reductions_physical": [
+      2438324162.713816,
+      428.5430990973247
+    ],
+    "coarse_reductions_physical": [
+      2438338422.9701304,
+      428.54470375764583
+    ],
+    "fine_pass": [
+      true,
+      true
+    ],
+    "coarse_pass": [
+      true,
+      true
+    ],
+    "strict_original_prediction_predicates_pass": true
+  },
+  "finite_step_block_constraints": [
+    0.31011530657008446,
+    0.6839261299397514,
+    0.31011695240128556,
+    0.6839279731869685
+  ],
+  "qualification_or_formal_prediction_or_physical_admission": false
+}

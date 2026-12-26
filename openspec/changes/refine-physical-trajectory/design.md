@@ -1,4 +1,20 @@
-## Current — E46 measured proposal-selection mismatch
+## Current — balanced E46 proposals, unchanged physical gates
+
+[ADR0457](../../../docs/adr/0457-balance-proposal-blocks-with-strict-physical-gates.md)
+selects objective-only relative block normalization in the existing SLSQP.
+On the authentic saved model it predicts joint improvement where the original
+position-dominated objective selected speed worsening. This changes neither
+physical residuals nor strict prediction/actual acceptance. Legacy solver
+default remains exact; current E46 records and cold replay require the explicit
+relative-block-v1 recipe. E46.4 implementation/fresh qualification precedes
+E46.5 distinct native execution from the unchanged accepted baseline. No
+extra norm/component constraints, new optimizer/backend, consumed resumption,
+mission/vehicle/gate change or arbitrary quota. All ADR0456 dynamic physical
+construction, Broyden/refresh/reuse and actual unreset confirmation remain.
+Actual T2/conditional T3 still decide; saved prediction is not trajectory
+progress. Physical rank unknown; M3/task3.9/physical validation remain open.
+
+## Evidence — audited partial E46 execution
 
 [ADR0456](../../../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md)
 and [audited corrected partial execution](../../../docs/adr/experiments/0456-cancelled-run/result.json)
