@@ -19,18 +19,19 @@ Its measured two-profile forward collection costs 911.553 s; outer run/audit
 defines the authorized E46 coherent continuation: saved-data Broyden proposals
 with existing E41 solver/strict physical acceptance, full T2 plus conditional
 T3, event-driven actual-response refresh and exact reuse. First proposal has
-zero native samples. Shared dynamic-plan implementation is freshly qualified: 12,283 portable
-passes / 53 historical skips, 532 live passes, frozen checkout and both native
-packages; independent guarded receipt and metadata review pass. The original
-failed full and timing-wrapper caveat remain retained. Published `33ad44a`
-and fresh preflight pass; original E46.3 then stops after 4,398 forward arcs
-and one reverse on live tuple versus saved JSON context equality. Its original
-cold audit correctly refuses the incomplete process. [Failure evidence](../docs/adr/experiments/0456-refused-run/result.json)
-retains all raw data; no correction is accepted. Qualify the narrow serialized-context
-repair and native-shaped hot/cold regression, then execute a distinct corrected
-campaign to confirmed unreset orbit closure or justified scientific/representability refusal. No arbitrary research
-quotas, mission/vehicle/gate changes, consumed replay or periodic automation.
-M3/task3.9 and independent physical validation remain open.
+zero native samples. Shared dynamic-plan implementation and narrow expected-JSON-context repair are
+freshly qualified in [new Q](../docs/adr/experiments/0456-recovery-qualification.json):
+12,289 portable passes / 53 historical skips, 532 live passes / no skips,
+4,579 frozen entries/index/status/HEAD, same-generation native packages and one
+guarded actual receipt replay (zero scientific imports/unchanged claims/outer exit 0).
+All 169 other production pins and all physical helpers/gates remain unchanged.
+Original `33ad44a` qualification and [consumed context refusal](../docs/adr/experiments/0456-refused-run/result.json)
+remain immutable; separate saved-component verification does not admit that
+failed process. Publish/verify the corrected authority, then execute a distinct
+corrected campaign to confirmed unreset orbit closure or justified measured
+scientific/representability refusal. No accepted correction yet, arbitrary
+research quotas, mission/vehicle/gate changes, consumed replay or automation.
+M3/task 3.9 and independent physical validation remain open.
 
 [ADR0451](../docs/adr/0451-retain-exact-hour-checkpoint-coast.md) retains E44's
 one-day numerical construction: 50 native arcs, all 25 endpoints accepted per

@@ -1,0 +1,196 @@
+{
+  "accepted_source_api_review": {
+    "path": "docs/adr/experiments/0456-recovery-qualification/source-api-review.json",
+    "sha256": "0b25e1a93938c0520c63b47a5fa9820819239c857bd372c7743c69447a8392cb"
+  },
+  "aggregate_make_resources": {
+    "cpu_s": 9040.534297,
+    "elapsed_s": 9115.03048891609,
+    "maximum_resident_set_size_bytes": 1771257856,
+    "rss_definition": "wait4 rusage of directly awaited Make; Darwin RSS bytes, Linux KiB converted; per-lane resources unmeasured"
+  },
+  "checkout_and_index_frozen_through_both_suites": true,
+  "completion": {
+    "path": "docs/adr/experiments/0456-recovery-qualification/full/complete.json",
+    "sha256": "7c6321b003661ba116554f467e0ea304061eb0ef09127d110eb30a0254088879"
+  },
+  "controlled_fixture": "manufactured dynamics in the actual pinned native engine",
+  "dynamic_archive": {
+    "archive_bytes": 4567315,
+    "archive_sha256": "5657ccd2a15752cf0c3b5777219be11cb092f70e3dba1fac4821db28ce3f7d72",
+    "chunk_bytes_maximum": 67108864,
+    "parts": 1,
+    "raw_indexed_bytes": 27273611,
+    "raw_manifest_indexed_files": 491
+  },
+  "dynamic_control_audit": {
+    "artifact_valid": true,
+    "capture_complete": true,
+    "controller_arcs": 50,
+    "direct_internal_observation": false,
+    "errors": [],
+    "first_error": null,
+    "full_mission_claim": false,
+    "manifest_sha256": "824eaa0dd6df7d34288c1bf8a23f0b31b2dc4c52dcd688c4a88da7f1c353b442",
+    "physical_validation": false,
+    "plan_sha256": "7fd4dcb4549bd2374b4ff4ff234c8b3db06be9a9f1fe34b9d216e58ea045da45",
+    "primitive_controls": 4,
+    "qualified": true,
+    "schema": "ariadna-e46-dynamic-controls-audit-v1",
+    "target_closure": false,
+    "zero_ode_native_calls": 2
+  },
+  "dynamic_excluded_symlinks": [
+    "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-828/test_dynamic_native_prefix_oricurrent"
+  ],
+  "dynamic_fixture": "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-828/test_dynamic_native_prefix_ori0",
+  "dynamic_native_fixture_count": 1,
+  "dynamic_process_resources": {
+    "attempted_native_arcs": 50,
+    "cpu_s": 13.849369000000003,
+    "dependency_capture_errors": [],
+    "elapsed_s": 13.859104207949713,
+    "first_error": {
+      "message": "manufactured dynamic-prefix stop after admitted endpoint",
+      "stage": "transit-coast-0001",
+      "type": "ValueError"
+    },
+    "maximum_process_rss_to_date_bytes": 1300119552,
+    "primitive_controls": 4,
+    "returned_native_arcs": 50,
+    "unexpected_error": null
+  },
+  "failed_full_attempts": [],
+  "fixed_archive": {
+    "archive_bytes": 887306493,
+    "archive_sha256": "859ae96417dbad334f6aa9d7a8de932cb53155973774b843b74230e1bc399c82",
+    "chunk_bytes_maximum": 67108864,
+    "parts": 14,
+    "raw_indexed_bytes": 4020014805,
+    "raw_manifest_indexed_files": 211107
+  },
+  "fixed_native_fixture_count": 1,
+  "frozen_worktree_file_count": 4579,
+  "full_suites_rerun_after_documentation": false,
+  "legacy_observer_count_scope": "the one complete fixed-plan package only",
+  "live": {
+    "cpu_s": null,
+    "deselected": 12342,
+    "errors": 0,
+    "failed": 0,
+    "maximum_resident_set_size_bytes": null,
+    "passed": 532,
+    "pytest_reported_elapsed_s": 1252.68,
+    "raw_summary": "532 passed, 12342 deselected in 1252.68s (0:20:52)",
+    "resource_scope": "pytest summary elapsed only; per-lane CPU/RSS unmeasured",
+    "skipped": 0,
+    "warnings": 0,
+    "xfailed": 0,
+    "xpassed": 0
+  },
+  "measured_base_revision": "231fece9847cc5542bdf307f26fc38a0013d5e6b",
+  "native_collection_repeated_during_retention": false,
+  "native_control_audit": {
+    "artifact_valid": true,
+    "capture_complete": true,
+    "controller_arcs": 8796,
+    "direct_internal_observation": false,
+    "errors": [],
+    "first_error": null,
+    "manifest_sha256": "a217cd81cfdd7826b7310a26e79ac8d9e8d24aac7fb44577f802f840fc6d7643",
+    "maximum_ballistic_position_m": 0.00021316487702076358,
+    "maximum_ballistic_velocity_m_s": 0.0,
+    "maximum_profile_mass_kg": 9.094947017729282e-13,
+    "maximum_profile_position_m": 0.009088955585391823,
+    "maximum_profile_velocity_m_s": 2.0618730823235526e-11,
+    "origin_controls": 9,
+    "physical_validation": false,
+    "plan_sha256": "dbff439062c31509fc693f2377a61b4736448020b18f11efd1382c0d475da8cb",
+    "primitive_controls": 17590,
+    "qualified": true,
+    "schema": "ariadna-e45-controlled-native-audit-v1",
+    "target_closure": false
+  },
+  "native_fixture": "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-828/test_frozen_ignition_clock_ori0",
+  "native_process_resources": {
+    "attempted_native_arcs": 8796,
+    "cpu_s": 355.55771500000003,
+    "dependency_capture_errors": [],
+    "elapsed_s": 359.46715466608293,
+    "first_error": null,
+    "maximum_process_rss_to_date_bytes": 1303117824,
+    "primitive_controls": 17590,
+    "returned_native_arcs": 8796
+  },
+  "physical_validation": false,
+  "portable": {
+    "cpu_s": null,
+    "deselected": 532,
+    "errors": 0,
+    "failed": 0,
+    "maximum_resident_set_size_bytes": null,
+    "passed": 12289,
+    "pytest_reported_elapsed_s": 7856.31,
+    "raw_summary": "12289 passed, 53 skipped, 532 deselected in 7856.31s (2:10:56)",
+    "resource_scope": "pytest summary elapsed only; per-lane CPU/RSS unmeasured",
+    "skipped": 53,
+    "warnings": 0,
+    "xfailed": 0,
+    "xpassed": 0
+  },
+  "prior_0455_qualification": {
+    "path": "docs/adr/experiments/0455-recovery-qualification.json",
+    "sha256": "fe1374f866c512739451809d0f57125634d6e23b3ea674c1ecc2d8eca6aa9fb8"
+  },
+  "qualification_flags": [
+    "portable_passed",
+    "live_passed",
+    "armed_cold_passed",
+    "static_domain_passed",
+    "controlled_ladder_passed",
+    "dynamic_native_passed",
+    "frozen_checkout_passed",
+    "continuation_cold_passed"
+  ],
+  "qualified_checkout_clean": false,
+  "qualified_checkout_status": " M CURRENT_STATE.md\n M docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md\n M src/space_nav/research_e41/continuation_store.py\n M tests/test_e46_store.py\n?? docs/adr/experiments/0456-refused-run/reviews/e46-completed-probe-cold-review-01.json\n?? docs/adr/experiments/0456-refused-run/reviews/e46-completed-probe-cold-review-01.py\n?? docs/adr/experiments/0456-refused-run/reviews/e46-completed-probe-cold-review-01.stderr\n?? docs/adr/experiments/0456-refused-run/reviews/e46-completed-probe-cold-review-01.stdout\n",
+  "raw_index_sha256": "c7f1d51d249f8ca42b550132bf0becb5ea114c567c0b5db3b9e8129fffb8d608",
+  "raw_make_result": {
+    "actual_remote_head": "231fece9847cc5542bdf307f26fc38a0013d5e6b",
+    "checkout_and_index_identical": true,
+    "checkout_clean": false,
+    "command": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "ENV=space-nav",
+      "check"
+    ],
+    "complete_ordered_portable_and_live_summaries": true,
+    "cpu_s": 9040.534297,
+    "elapsed_s": 9115.03048891609,
+    "excluded_native_fixture_symlinks": [
+      "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-828/test_frozen_ignition_clock_oricurrent"
+    ],
+    "exit_code": 0,
+    "frozen_files": 4579,
+    "interruption": null,
+    "maximum_resident_set_size_bytes": 1771257856,
+    "native_fixture_directories": [
+      "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-828/test_frozen_ignition_clock_ori0"
+    ],
+    "physical_validation": false,
+    "retained_mission_dispatch": false,
+    "rss_definition": "wait4 rusage of directly awaited Make; Darwin RSS bytes, Linux KiB converted; per-lane resources unmeasured",
+    "suite_summaries": [
+      "12289 passed, 53 skipped, 532 deselected in 7856.31s (2:10:56)",
+      "532 passed, 12342 deselected in 1252.68s (0:20:52)"
+    ],
+    "target_closure": false
+  },
+  "retained_mission_dispatch": false,
+  "same_full_make_and_live_pytest_generation": true,
+  "schema": "ariadna-e46-full-qualification-suites-v1",
+  "semantic_index_sha256": "55b46b3c50663f94506373b901450d5800b6694c9d8f846b0e4d10076a5aa675",
+  "spice_query_count": null,
+  "target_closure": false
+}

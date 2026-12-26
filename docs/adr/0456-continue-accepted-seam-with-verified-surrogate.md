@@ -315,3 +315,79 @@ The separate cold refusal cost 0.77 s. SPICE query count remains unavailable.
 No campaign result or completed observation was published; seam/target closure,
 physical validation and task 3.9 remain open. No unchanged full suite was rerun
 for this evidence-only stage.
+
+
+### Narrow repair and saved-component preparation
+
+Production repair is a stdlib `json` import and one
+`json.loads(encode(self.base))` expected-base argument in `FullObservations._audit_fresh`.
+The live base, original native preparation equality, shared auditor and every
+physical helper remain unchanged. Independent source/API review verifies all 169
+other production pins and all fixed/dynamic collector pins; no helper/gate or
+old source whitelist is widened. The corrected source still requires fresh
+complete qualification before any new native campaign.
+
+Focused offline store tests pass 38/38; related artificial ignition checks
+pass 51/51 (two full-volume fixtures deferred to complete Make), Ruff and diff
+checks pass. Retain the first 34-pass/4-test-setup-failure logs: deliberate fixture
+corruption originally used the append-only publication helper, so the tamper
+setup failed before reaching its assertion; use direct temporary-file byte
+corruption instead. Six new cases cover 18 native-style tuple containers, hot
+preparation, exact persisted-context comparison, cold no-dispatch replay, scalar/
+type tampering and the genuine unchanged shared auditor on artificial arcs.
+
+Before expensive qualification, one [separate component review](experiments/0456-refused-run/reviews/e46-completed-probe-cold-review-01.json)
+replays the already completed raw first probe with the original JSON-loaded base
+and identity through unchanged shared forward/reverse checks. It verifies
+4,398 forward arcs / 13,194 original epoch witnesses / 4,398 terminal capsules and
+one reverse, with zero scientific imports/native calls. The saved probe is
+eligible and has seam 14,498,634,466.290937 m / 988.0574055726411 m/s /
+1.6484591469634324e-10 kg; reserve 189.25153835914966 kg. This is the +0.25 degree
+departure-azimuth response sample, not a proposed/accepted correction. Component
+verification does not change the original `process-error`, failed cold campaign
+audit or absent observation/campaign result. The original process/claims and all
+raw files remain untouched. Review wall/CPU 34.448319625/34.433576 s, RSS 791,937,024
+bytes (outer 35.15 s). It uses the original source identity, explicitly documents
+the current narrow store change, and does not qualify retained execution.
+
+
+### Corrected executable qualification — 2026-12-26
+
+The expected-context serialization repair is freshly qualified by
+[new Q](experiments/0456-recovery-qualification.json), SHA256
+`4b22f2858f25d5efdcd1bf4c4f630eef1b17df38b0f969721bac8c32c533a43d`.
+[Complete Make evidence](experiments/0456-recovery-qualification/suite-summary.json)
+records 12,289 portable passes / 53 explicit historical skips / 532 live-deselected;
+532 live passes / 12,342 portable-deselected / no live skips. All 4,579 entries,
+raw/semantic index, status and HEAD stayed frozen through both suites. Wall/CPU
+were 9,115.030488916 / 9,040.534297 s, RSS 1,771,257,856 bytes. This qualifies the
+prospective corrected tree measured from published `231fece`; uncommitted source
+bytes are explicitly bound by the snapshot rather than attributed to that base.
+
+Reuse both packages from this single new live pytest generation. Fixed controls
+cover 8,796 controller arcs / 17,590 primitives / nine origin controls; exact raw
+index 211,107 files / 4,020,014,805 bytes, compressed 887,306,493 bytes in 14 parts.
+Changed-plan controls cover 50 prefix arcs / four primitives / two zero-ODE calls,
+491 raw indexed files / 27,273,611 bytes, compressed 4,567,315 bytes in one part.
+Its explicit known partial stop does not claim complete changed-mission
+propagation. No package was recollected during retention; original evidence and
+old Q remain unchanged. Every part is at most 64 MiB. Production settings,
+runtime and all 169 other production pins and all collector pins are unchanged,
+as the independent [source review](experiments/0456-recovery-qualification/source-api-review.md)
+records. Its pre-full chronology is preserved rather than rewritten.
+
+One [guarded actual receipt replay](experiments/0456-recovery-qualification/replay/receipt-replay.json)
+passes both unchanged raw audits with zero scientific imports and all 1,522 claims
+unchanged; its outer time command returns 0. Own elapsed/CPU are 201.407145584 /
+196.705589 s, RSS 1,187,905,536 bytes; these scopes differ from full-Make wait4
+resources. Independent [metadata review](experiments/0456-recovery-qualification/reviews/metadata-review.md)
+passes with no findings, including the underlying inventory versus entry-added
+field scopes. [Verification index](experiments/0456-recovery-qualification/verification-index.json)
+retains focused failures/passes and exact full/source/review/replay evidence.
+The successful full suites are not repeated for later documentation edits.
+
+Publish and verify actual origin/dev, then run fresh preflight and one distinct
+corrected E46 campaign with this new authority/output/claims. Do not resume or
+relabel original E46.3, repeat consumed E41/E45, or treat qualification/component
+checks as accepted corrections, target closure or physical validation. All
+scientific gates and open M3/task 3.9 remain unchanged; automation stays paused.

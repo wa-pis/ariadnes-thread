@@ -1,0 +1,196 @@
+{
+  "changed_from_original_E46": {
+    "src/space_nav/research_e41/continuation_store.py": {
+      "new": "ceb1b63a3fb1082e3742572d078262eee5f9c0ff2697a3941bfe956c15a90de7",
+      "old": "779a760a46fd00fa56bc4c2d83f2db41a95dc0d2bd2f6033584b78c6001dfe0f"
+    }
+  },
+  "checks": {
+    "all_53_skip_lines_are_exact_historical_environment_checks": true,
+    "all_copied_observer_files_match_original": true,
+    "all_current_source_bytes_match_qualification": true,
+    "all_current_source_pins_match_both_frozen_snapshots": true,
+    "all_qualified_inventory_fields_match": true,
+    "collector_source_bytes_match_both_frozen_snapshots": true,
+    "frozen_snapshots_byte_identical": true,
+    "guarded_replay_exact_inventory_and_source_review_match": true,
+    "guarded_replay_qualified_and_claims_unchanged": true,
+    "native_audit_summaries_match_qualification_and_guarded_replay": true,
+    "only_declared_store_source_changed_from_original_E46": true,
+    "original_qualification_unchanged_from_frozen_head": true,
+    "qualification_sha_matches_requested_and_guarded_receipt": true,
+    "scope_explicitly_excludes_new_mission_execution_physical_validation_and_target_closure": true,
+    "scoped_current_inventory_hash_matches_review": true,
+    "source_review_compatibility_matches_qualification": true,
+    "source_review_map_matches_qualification": true,
+    "source_review_suite_and_snapshot_descriptor_hashes_match": true,
+    "suite_partition_same_12874_nodes": true
+  },
+  "chronology": {
+    "basis": "Original observer filesystem mtimes and receipt completion; copied metadata mtimes are retention times.",
+    "guarded_receipt_written_utc": "2026-12-26T05:54:55.672694+00:00",
+    "new_qualification_written_utc": "2026-12-26T05:51:09.687159+00:00",
+    "original_completed_utc": "2026-12-26T05:50:36.973590+00:00",
+    "original_started_utc": "2026-12-26T03:18:38.795638+00:00"
+  },
+  "findings": [],
+  "freeze": {
+    "branch": "dev",
+    "files": 4579,
+    "head": "231fece9847cc5542bdf307f26fc38a0013d5e6b",
+    "post_suite_documentation_changes_allowed": true,
+    "qualified_checkout_clean": false,
+    "raw_index_sha256": "c7f1d51d249f8ca42b550132bf0becb5ea114c567c0b5db3b9e8129fffb8d608",
+    "semantic_index_sha256": "55b46b3c50663f94506373b901450d5800b6694c9d8f846b0e4d10076a5aa675",
+    "snapshot_sha256": "5a00e78cd0d977cf9c738c1640cdefe20a07260e4afb320617c89b0b4df82349"
+  },
+  "guarded_receipt": {
+    "bytecode_writes": false,
+    "claim_count_after": 1522,
+    "claim_count_before": 1522,
+    "claims_after_sha256": "d4c14255c30e6740f1802f8a5258b75e6bb80d9287ad849ea27a44f57bcf4278",
+    "claims_before_sha256": "d4c14255c30e6740f1802f8a5258b75e6bb80d9287ad849ea27a44f57bcf4278",
+    "claims_unchanged": true,
+    "cpu_s": 196.705589,
+    "elapsed_s": 201.40714558400214,
+    "isolated_process": true,
+    "maximum_resident_set_size_bytes": 1187905536,
+    "native_packages_recollected": false,
+    "outer_wrapper_exit_code": 0,
+    "outer_wrapper_exit_evidence": "Parent root observed the sole time-wrapped receipt process exit 0; time resource footer exists in retained stderr.",
+    "path": "/private/tmp/e46-recovery-guarded-qualification-replay-01.json",
+    "qualified": true,
+    "resource_scope": "RUSAGE_SELF; Darwin bytes, Linux KiB converted to bytes",
+    "scientific_imports": 0,
+    "sha256": "dd647485d82fbdb00edcd1d98e64c1e9d1f6038775e3a647194658c1abc9a811"
+  },
+  "inventory_scope_reconciliation": {
+    "entry_added_fields_excluded_from_review_hash": [
+      "baseline_process_sha256",
+      "baseline_sha256",
+      "model_retention_sha256",
+      "source_compatibility"
+    ],
+    "note": "The review hashes continuation_inventory.current_inventory; retained entry.inventory adds exactly these four fields. They are distinct declared scopes, with matching values.",
+    "retained_full_inventory_file_sha256": "86ffb87b5076981233eaabb19ff29dc9cbde087bb5dc490843e452cc4db894be",
+    "review_current_inventory_sha256": "0bce4b7ed07787b386e3afc2706c180a5e717a1fbef366e3bbcef5198ad21ccd"
+  },
+  "limitations": [
+    "Part hashes and raw capture replay were not independently recomputed here; the sole separately guarded receipt records exact raw replay and matches the qualification audit summaries.",
+    "Full suite aggregate resources are measured for Make; per-lane CPU and RSS are not measured.",
+    "Dynamic native qualification covers a changed-duration prefix and isolated final partial controls, not a second full changed mission.",
+    "Qualification does not validate mission physics, close the target, authorize or execute a new retained scientific run, or rehabilitate the original refused E46 run.",
+    "The original qualification and original failed mission remain immutable; this review only covers the newly qualified source bytes and new qualification metadata."
+  ],
+  "metadata_consistent": true,
+  "native_scope": {
+    "dynamic": {
+      "controller_arcs": 50,
+      "full_mission_claim": false,
+      "known_stop": {
+        "message": "manufactured dynamic-prefix stop after admitted endpoint",
+        "stage": "transit-coast-0001",
+        "type": "ValueError"
+      },
+      "primitive_controls": 4,
+      "zero_ode_native_calls": 2
+    },
+    "fixed": {
+      "controller_arcs": 8796,
+      "origin_controls": 9,
+      "primitive_controls": 17590
+    },
+    "manufactured_dynamics_in_actual_pinned_native_engine": true,
+    "physical_validation": false,
+    "target_closure": false
+  },
+  "original_qualification_sha256": "6cf7a1795b76b14a8584445d75231b8fc0703817bb36e8e9b4b8763b80c6fd59",
+  "parts_metadata": {
+    "controlled_evidence": {
+      "all_actual_sizes_equal_declared_sizes": true,
+      "all_regular_nonsymlink_files_exist": true,
+      "declared_total_bytes": 887306493,
+      "descriptor_equals_retained_metadata": true,
+      "manifest_pin_equals_original_pack": true,
+      "original_pack_and_summary_archive_sha_match": true,
+      "original_pack_and_summary_total_bytes_match": true,
+      "part_content_hashes_recomputed_by_this_review": false,
+      "part_count": 14
+    },
+    "dynamic_controlled_evidence": {
+      "all_actual_sizes_equal_declared_sizes": true,
+      "all_regular_nonsymlink_files_exist": true,
+      "declared_total_bytes": 4567315,
+      "descriptor_equals_retained_metadata": true,
+      "manifest_pin_equals_original_pack": true,
+      "original_pack_and_summary_archive_sha_match": true,
+      "original_pack_and_summary_total_bytes_match": true,
+      "part_content_hashes_recomputed_by_this_review": false,
+      "part_count": 1
+    }
+  },
+  "qualification": {
+    "path": "docs/adr/experiments/0456-recovery-qualification.json",
+    "sha256": "4b22f2858f25d5efdcd1bf4c4f630eef1b17df38b0f969721bac8c32c533a43d"
+  },
+  "review_actions": {
+    "audits_started": 0,
+    "claims_consumed": 0,
+    "native_runs_started": 0,
+    "project_imports": 0,
+    "raw_archive_or_chunk_content_rereads": 0,
+    "repository_or_index_writes": 0,
+    "scientific_imports": 0,
+    "tests_started": 0
+  },
+  "review_scope": "Independent read-only metadata, exact source pins, frozen snapshots, part sizes and recorded guarded receipt review; no raw archive replay or scientific execution.",
+  "reviewed_at_utc": "2026-12-26T05:57:38.285902+00:00",
+  "schema": "ariadna-e46-qualification-metadata-review-v1",
+  "source_count": 170,
+  "source_review": {
+    "path": "docs/adr/experiments/0456-recovery-qualification/source-api-review.json",
+    "sha256": "0b25e1a93938c0520c63b47a5fa9820819239c857bd372c7743c69447a8392cb"
+  },
+  "store_test_sha256": "cf06bee6d6adf21d74d25d97967cd22410d59c376dd1eb8873fe3bbc6c46a289",
+  "suites": {
+    "aggregate_make_resources": {
+      "cpu_s": 9040.534297,
+      "elapsed_s": 9115.03048891609,
+      "maximum_resident_set_size_bytes": 1771257856,
+      "rss_definition": "wait4 rusage of directly awaited Make; Darwin RSS bytes, Linux KiB converted; per-lane resources unmeasured"
+    },
+    "historical_skip_count": 53,
+    "live": {
+      "cpu_s": null,
+      "deselected": 12342,
+      "errors": 0,
+      "failed": 0,
+      "maximum_resident_set_size_bytes": null,
+      "passed": 532,
+      "pytest_reported_elapsed_s": 1252.68,
+      "raw_summary": "532 passed, 12342 deselected in 1252.68s (0:20:52)",
+      "resource_scope": "pytest summary elapsed only; per-lane CPU/RSS unmeasured",
+      "skipped": 0,
+      "warnings": 0,
+      "xfailed": 0,
+      "xpassed": 0
+    },
+    "portable": {
+      "cpu_s": null,
+      "deselected": 532,
+      "errors": 0,
+      "failed": 0,
+      "maximum_resident_set_size_bytes": null,
+      "passed": 12289,
+      "pytest_reported_elapsed_s": 7856.31,
+      "raw_summary": "12289 passed, 53 skipped, 532 deselected in 7856.31s (2:10:56)",
+      "resource_scope": "pytest summary elapsed only; per-lane CPU/RSS unmeasured",
+      "skipped": 53,
+      "warnings": 0,
+      "xfailed": 0,
+      "xpassed": 0
+    },
+    "total_partition_nodes": 12874
+  },
+  "unchanged_other_production_sources_from_original_E46": 169
+}

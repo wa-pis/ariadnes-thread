@@ -16,9 +16,14 @@ passes complete frozen portable/live/native and one guarded receipt replay;
 original qualification was published at `33ad44a` and preflight passed. Original
 E46.3 then stopped on hot native-tuple versus saved-JSON context equality after
 4,398 forward arcs and one reverse. Preserve the [incomplete process and refused cold audit](../../../docs/adr/experiments/0456-refused-run/result.json).
-Qualify the narrow expected-JSON-context repair and genuine hot/cold artificial
-regression before distinct corrected execution; no accepted correction yet.
-M3/task3.9 and independent physical validation remain open.
+The narrow expected-JSON-context repair and genuine hot/cold regressions pass
+[fresh complete qualification](../../../docs/adr/experiments/0456-recovery-qualification/verification-index.json):
+12,289 portable / 532 live passes, frozen checkout, both native packages and
+one guarded receipt replay with zero scientific imports, unchanged claims and
+outer exit 0. All 169 other production pins and physical gates remain unchanged.
+Publish/verify new authority before distinct corrected execution; no accepted
+correction yet.
+M3/task 3.9 and independent physical validation remain open.
 
 ## Prior — rebaseline the accepted ignition seam with fixed commands
 

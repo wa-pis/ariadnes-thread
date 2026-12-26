@@ -1,0 +1,40 @@
+.................................FF.FF                                   [100%]
+=================================== FAILURES ===================================
+_____ test_native_tuple_context_does_not_hide_saved_context_tamper[scalar] _____
+tests/test_e46_store.py:655: in test_native_tuple_context_does_not_hide_saved_context_tamper
+    write(path, changed)
+src/space_nav/research_e38/__main__.py:29: in write
+    _publish(path, encode(payload))
+src/space_nav/research_e31/tnw_refusal_capture.py:57: in _publish
+    os.link(temporary, path, follow_symlinks=False)
+E   FileExistsError: [Errno 17] File exists: '/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-824/test_native_tuple_context_does0/observations/case-00000000/left/.tnw-refusal-073hw6lt.tmp' -> '/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-824/test_native_tuple_context_does0/observations/case-00000000/left/base.json'
+____ test_native_tuple_context_does_not_hide_saved_context_tamper[hex-type] ____
+tests/test_e46_store.py:655: in test_native_tuple_context_does_not_hide_saved_context_tamper
+    write(path, changed)
+src/space_nav/research_e38/__main__.py:29: in write
+    _publish(path, encode(payload))
+src/space_nav/research_e31/tnw_refusal_capture.py:57: in _publish
+    os.link(temporary, path, follow_symlinks=False)
+E   FileExistsError: [Errno 17] File exists: '/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-824/test_native_tuple_context_does1/observations/case-00000000/left/.tnw-refusal-4zoytmtm.tmp' -> '/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-824/test_native_tuple_context_does1/observations/case-00000000/left/base.json'
+_______ test_shared_profile_auditor_keeps_original_context_gate[scalar] ________
+tests/test_e46_store.py:696: in test_shared_profile_auditor_keeps_original_context_gate
+    write(root/"base.json", changed)
+src/space_nav/research_e38/__main__.py:29: in write
+    _publish(path, encode(payload))
+src/space_nav/research_e31/tnw_refusal_capture.py:57: in _publish
+    os.link(temporary, path, follow_symlinks=False)
+E   FileExistsError: [Errno 17] File exists: '/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-824/test_shared_profile_auditor_ke1/T2/.tnw-refusal-hh05k4x7.tmp' -> '/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-824/test_shared_profile_auditor_ke1/T2/base.json'
+______ test_shared_profile_auditor_keeps_original_context_gate[hex-type] _______
+tests/test_e46_store.py:696: in test_shared_profile_auditor_keeps_original_context_gate
+    write(root/"base.json", changed)
+src/space_nav/research_e38/__main__.py:29: in write
+    _publish(path, encode(payload))
+src/space_nav/research_e31/tnw_refusal_capture.py:57: in _publish
+    os.link(temporary, path, follow_symlinks=False)
+E   FileExistsError: [Errno 17] File exists: '/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-824/test_shared_profile_auditor_ke2/T2/.tnw-refusal-ui161hb9.tmp' -> '/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-824/test_shared_profile_auditor_ke2/T2/base.json'
+=========================== short test summary info ============================
+FAILED tests/test_e46_store.py::test_native_tuple_context_does_not_hide_saved_context_tamper[scalar]
+FAILED tests/test_e46_store.py::test_native_tuple_context_does_not_hide_saved_context_tamper[hex-type]
+FAILED tests/test_e46_store.py::test_shared_profile_auditor_keeps_original_context_gate[scalar]
+FAILED tests/test_e46_store.py::test_shared_profile_auditor_keeps_original_context_gate[hex-type]
+4 failed, 34 passed in 13.14s

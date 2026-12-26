@@ -10,6 +10,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from copy import deepcopy
 from hashlib import sha256
+import json
+import math
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -28,8 +30,18 @@ import test_research_ignition_workflow as manufactured
 class StoreBoundary:
     """Independent scripted straight-state observations, with actual mass coupling."""
 
-    def __init__(self, monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
+    def __init__(self, monkeypatch: pytest.MonkeyPatch, root: Path, *, native_style: bool = False) -> None:
         self.bundle, self.base, invocation, bridge = manufactured.fixture_data()
+        if native_style:
+            # Same 18 tuple containers produced by native dataclass manifests,
+            # with explicit artificial radii and stationary body states.
+            forces = self.base["manifest"]["forces"]
+            forces["srp"] = {"occulting_bodies": ("Moon", "Mars")}
+            forces["collision"]["surfaces"] = tuple(
+                {"body": body, "guard_radius_m": 1.0,
+                 "actual_radius_vector_m": (1.0, 1.0, 1.0),
+                 "expected_radius_vector_m": (1.0, 1.0, 1.0)}
+                for body in ("Sun", "Mercury", "Venus", "Earth", "Moon", "Mars", "Jupiter", "Saturn"))
         self.bundle["anchor"] = {
             "controls_and_phase_hex": self.bundle["trial"]["controls_hex"]+[self.bundle["trial"]["phase_hex"]],
             "epochs_tdb_s_hex": self.bundle["trial"]["epochs"],
@@ -73,7 +85,9 @@ class StoreBoundary:
     def sample(self, epoch: str, vehicle: list[str]) -> CaseData:
         zero = 0.0.hex()
         return {"epoch": epoch, "vehicle": vehicle, "moon": [zero]*6, "mars": [zero]*6,
-                "positions": {"Moon": [zero]*3, "Mars": [zero]*3}, "kind": "history"}
+                "positions": {surface["body"]: [zero]*3
+                    for surface in self.base["manifest"]["forces"]["collision"]["surfaces"]},
+                "kind": "history"}
 
     def collect(self, root: Path, campaign: Path, bundle: CaseData, base: CaseData,
                 setup: object, boundary: Any, invocation: CaseData, bridge: CaseData,
@@ -107,6 +121,9 @@ class StoreBoundary:
               decision_policy: Callable[..., CaseData]) -> CaseData:
         self.events.append(("audit-forward", "", None))
         assert decision_policy is store_module.endpoint_decision
+        # Preserve the shared auditor's exact persisted-context check even
+        # though the scripted native-proof boundary below is manufactured.
+        store_module.require(read(root/"base.json") == base, "E45 profile context differs")
         complete = read(root/"index.json")["manufactured_complete"]
         return {"artifact_valid": True, "capture_complete": True,
                 "complete": complete, "attempted_arcs": self.boundary_count,
@@ -578,3 +595,105 @@ def test_partial_arrival_refusal_preserves_actual_profiles_and_cold_replays(
         baseline_rows={}, baseline_report={})
     monkeypatch.setattr(store_module.arrival, "evaluate", lambda *a, **k: pytest.fail("cold arrival dispatch"))
     assert cold.confirmation(t2, t3) == result
+
+
+def test_native_tuple_context_keeps_live_preparation_and_cold_json_replay(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
+) -> None:
+    f = StoreBoundary(monkeypatch, tmp_path, native_style=True)
+    live = f.base
+    before = encode(live)
+    persisted = json.loads(before)
+    forces = live["manifest"]["forces"]
+    surfaces = forces["collision"]["surfaces"]
+    assert type(forces["srp"]["occulting_bodies"]) is type(surfaces) is tuple
+    assert len(surfaces) == 8 and all(
+        type(surface[key]) is tuple for surface in surfaces
+        for key in ("actual_radius_vector_m", "expected_radius_vector_m"))
+    assert live != persisted
+    t2, t3 = f.pair()
+    expected_rows = {ref: f.store.row(ref) for ref in (t2, t3)}
+    expected_profiles = f.store.profiles(t2, t3)
+    assert all(row["status"] == "complete" for row in expected_rows.values())
+    assert f.store.base is live and encode(live) == before
+    assert type(live["manifest"]["forces"]["collision"]["surfaces"]) is tuple
+    assert all(read(f.store.path(ref)/"left/base.json") == persisted for ref in (t2, t3))
+    dispatch = [event for event in f.events if event[0] in ("prepare", "forward", "reverse")]
+    assert [kind for kind, _, _ in dispatch].count("prepare") == 4
+
+    def no_dispatch(*args: Any, **kwargs: Any) -> Any:
+        pytest.fail("cold tuple-context replay attempted preparation or propagation")
+
+    monkeypatch.setattr(store_module.native, "prepare", no_dispatch)
+    monkeypatch.setattr(store_module.ignition_workflow, "collect_trial_profile", no_dispatch)
+    monkeypatch.setattr(store_module.arrival, "evaluate", no_dispatch)
+    cold = store_module.FullObservations(f.store.root, f.bundle, persisted, f.store.archive,
+        repo=f.store.repo, invocation=f.store.invocation, bridge=f.store.bridge,
+        baseline_rows={}, baseline_report={})
+    assert cold.checked(t2, f.raw, "T2") == expected_rows[t2]
+    assert cold.checked(t3, f.raw, "T3", expected_rows[t2]["cutoff"]) == expected_rows[t3]
+    assert cold.profiles(t2, t3) == expected_profiles
+    assert [event for event in f.events if event[0] in ("prepare", "forward", "reverse")] == dispatch
+    assert encode(live) == before
+
+
+@pytest.mark.parametrize("damage", ["scalar", "hex-type"])
+def test_native_tuple_context_does_not_hide_saved_context_tamper(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, damage: str,
+) -> None:
+    f = StoreBoundary(monkeypatch, tmp_path, native_style=True)
+    before = encode(f.base)
+    ref = f.store.observe(f.raw, "T2")
+    path = f.store.path(ref)/"left/base.json"
+    changed = read(path)
+    if damage == "scalar":
+        surface = changed["manifest"]["forces"]["collision"]["surfaces"][0]
+        surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+    else:
+        # Same numerical value, forbidden replacement of an exact hex word.
+        changed["mass_rate"] = float.fromhex(changed["mass_rate"])
+    path.write_bytes(encode(changed))
+    dispatch = [event for event in f.events if event[0] in ("prepare", "forward", "reverse")]
+    cold = store_module.FullObservations(f.store.root, f.bundle, json.loads(before), f.store.archive,
+        repo=f.store.repo, invocation=f.store.invocation, bridge=f.store.bridge,
+        baseline_rows={}, baseline_report={})
+    with pytest.raises(ValueError, match="E45 profile context differs"):
+        cold.checked(ref, f.raw, "T2")
+    assert [event for event in f.events if event[0] in ("prepare", "forward", "reverse")] == dispatch
+    assert encode(f.base) == before
+    with pytest.raises(ValueError, match="original forward bytes or identity changed"):
+        f.store._left(ref)
+
+
+@pytest.mark.parametrize("damage", [None, "scalar", "hex-type"])
+def test_shared_profile_auditor_keeps_original_context_gate(
+    tmp_path: Path, damage: str | None,
+) -> None:
+    # Reuse actual shared capture/endpoint/domain/profile replay on a three-arc
+    # artificial prefix, replacing neither its receipt nor its admission path.
+    bundle, base, invocation, bridge, _ = manufactured.collected(tmp_path, count=3)
+    root = tmp_path/"T2"
+    live = deepcopy(base)
+    live["manifest"]["forces"]["collision"]["surfaces"] = tuple(
+        live["manifest"]["forces"]["collision"]["surfaces"])
+    before = encode(live)
+    assert live != read(root/"base.json") and before == encode(read(root/"base.json"))
+    with pytest.raises(ValueError, match="E45 profile context differs"):
+        store_module.ignition_audit.audit_profile(root, bundle, live, invocation, bridge, None)
+    serialized = json.loads(before)
+    report = store_module.ignition_audit.audit_profile(root, bundle, serialized, invocation, bridge, None)
+    assert report["artifact_valid"] is report["capture_complete"] is True
+    assert report["attempted_arcs"] == report["terminal_capsules"] == 3
+    assert report["original_epoch_checks"] == 9
+    assert report["physical_validation"] is report["target_closure"] is False
+    if damage is not None:
+        changed = read(root/"base.json")
+        if damage == "scalar":
+            surface = changed["manifest"]["forces"]["collision"]["surfaces"][0]
+            surface["guard_radius_m"] = math.nextafter(surface["guard_radius_m"], math.inf)
+        else:
+            changed["mass_rate"] = float.fromhex(changed["mass_rate"])
+        (root/"base.json").write_bytes(encode(changed))
+        with pytest.raises(ValueError, match="E45 profile context differs"):
+            store_module.ignition_audit.audit_profile(root, bundle, serialized, invocation, bridge, None)
+    assert encode(live) == before

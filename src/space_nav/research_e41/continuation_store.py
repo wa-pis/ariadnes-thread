@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable
 from copy import deepcopy
+import json
 import math
 from pathlib import Path
 import re
@@ -415,8 +416,10 @@ class FullObservations:
             checked = deepcopy(original["native_audit"])
             self._reused_profile_reference(ref, reference)
         else:
+            # The strict auditor compares persisted JSON. Keep the live tuple
+            # manifest unchanged for native preparation/resource admission.
             checked = ignition_audit.audit_trial_profile(
-                left_folder, bundle, self.base, self._identity(bundle, profile),
+                left_folder, bundle, json.loads(encode(self.base)), self._identity(bundle, profile),
                 self.bridge, reference, decision_policy=endpoint_decision)
         self._profile_reports[ref] = checked
         if source is None:
