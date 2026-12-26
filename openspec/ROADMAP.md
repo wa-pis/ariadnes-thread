@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-25. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-26. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -19,9 +19,12 @@ Its measured two-profile forward collection costs 911.553 s; outer run/audit
 defines the authorized E46 coherent continuation: saved-data Broyden proposals
 with existing E41 solver/strict physical acceptance, full T2 plus conditional
 T3, event-driven actual-response refresh and exact reuse. First proposal has
-zero native samples. Shared dynamic-plan implementation and fresh full/cold
-qualification are pending, then execution continues to confirmed unreset orbit
-closure or justified scientific/representability refusal. No arbitrary research
+zero native samples. Shared dynamic-plan implementation is freshly qualified: 12,283 portable
+passes / 53 historical skips, 532 live passes, frozen checkout and both native
+packages; independent guarded receipt and metadata review pass. The original
+failed full and timing-wrapper caveat remain retained. Publish/verify the
+qualified stage, then execution continues to confirmed unreset orbit closure
+or justified scientific/representability refusal. No arbitrary research
 quotas, mission/vehicle/gate changes, consumed replay or periodic automation.
 M3/task3.9 and independent physical validation remain open.
 
@@ -70,7 +73,7 @@ and ordinary published merge `380fbc5`. ADR0454 preserves the first hosted CI
 failure and its minimal test/workflow recovery; both complete hosted lanes
 now pass at `fafdaf5`. Each original qualification stays scoped to its own
 measured tree; the successful Mac native package was not repeated for unchanged
-production/collector bytes. Automation is PAUSED. Original E45.3 remains a consumed technical refusal; distinct E45.4's full/native qualification, fresh preflight, numerical baseline and separate cold audit are complete. Retained-result publication is pending the current logical commit.
+production/collector bytes. Automation is PAUSED. Original E45.3 remains a consumed technical refusal; distinct E45.4's full/native qualification, fresh preflight, numerical baseline and separate cold audit are complete. Retained-result publication completed at `d3a8121`.
 No new reverse, arrival burn, optimizer or resumed E41 is selected.
 This establishes implementation qualification, not physical accuracy or
 target closure. M3/task 3.9 remains open.

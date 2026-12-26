@@ -1,0 +1,78 @@
+{
+  "active_processes": [],
+  "actual_entry_modes_verified": [
+    "saved",
+    "inventory",
+    "preflight",
+    "run",
+    "audit"
+  ],
+  "additional_cold_audit_direct_test_assertions_passed": 2,
+  "additional_cold_preflight_direct_test_assertions_passed": 13,
+  "cold_saved_inventory_preflight_audit_forbid_scientific_imports": [
+    "numpy",
+    "scipy",
+    "tudatpy",
+    "spiceypy"
+  ],
+  "final_optimized_fixture_assembly_passed": true,
+  "final_pytest_cases_pending_full_make": 32,
+  "git_diff_check_passed": true,
+  "logs": {
+    "/private/tmp/e46-cold-entry-complete.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/private/tmp/e46-cold-entry-complete.stdout": {
+      "bytes": 111,
+      "sha256": "1d030d8276d11371b9a4c63267d05653341f3350522de0b015b5f6e3dec70063"
+    },
+    "/private/tmp/e46-cold-entry-extra-audit.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/private/tmp/e46-cold-entry-extra-audit.stdout": {
+      "bytes": 96,
+      "sha256": "bb1a003860781623b531e7c72d0b9e6997efdc1eb9f1adea4752cbb52f9511ff"
+    },
+    "/private/tmp/e46-cold-entry-extra-preflight.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/private/tmp/e46-cold-entry-extra-preflight.stdout": {
+      "bytes": 365,
+      "sha256": "c3f82757707ec194ee801a2882e260ffc3c65aa2d2aed03f69357c3a04867702"
+    },
+    "/private/tmp/e46-cold-entry-reuse-assembly.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/private/tmp/e46-cold-entry-reuse-assembly.stdout": {
+      "bytes": 170,
+      "sha256": "dcee9c2f13d9b9d894c215aa22fee1ae3530490f77f7d66ae5aeee282179f33c"
+    },
+    "/private/tmp/e46-cold-entry-ruff.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/private/tmp/e46-cold-entry-ruff.stdout": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    }
+  },
+  "new_native_spice_integration_optimizer_calls": 0,
+  "production_mac_nativeboundary_saved_inventory_guarded_passed": true,
+  "pytest_initial_collected_cases": 17,
+  "pytest_passed": 17,
+  "pytest_seconds": 693.23,
+  "ruff_passed": true,
+  "schema": "ariadna-e46-child-cold-entry-implementation-checks-v1",
+  "scientific_or_mission_validation_claim": false,
+  "sources_sha256": {
+    "tests/test_e46_entry.py": "3aaa3b2d31967cf6b7a1b2eb04105a45bbcdb3d06996b2e5d426527a7ef32c6b",
+    "tests/test_e46_inventory.py": "03598fe581d5a1bc094d4232966b8337d7678b1ac1d0e03502bfd1b541c33d1f"
+  },
+  "synthetic_run_allowed_scientific_imports": [
+    "numpy"
+  ]
+}

@@ -78,8 +78,12 @@ def static_ignition_operands(repo: Path) -> tuple[CaseData, dict[str, str]]:
         for name, pin in inventory.items():
             assert name not in installed or installed[name] == pin
             installed[name] = pin
-    sources = {path.relative_to(repo).as_posix(): sha256(path.read_bytes()).hexdigest()
-               for path in sorted((repo / "src/space_nav").rglob("*.py"))}
+    # The published E45 inventory is immutable historical source evidence. A
+    # later continuation must not relabel its sources as this old mission scope.
+    qualification = json.loads(_checked(
+        repo, "docs/adr/experiments/0455-recovery-qualification.json",
+        "fe1374f866c512739451809d0f57125634d6e23b3ea674c1ecc2d8eca6aa9fb8"))
+    sources = qualification["inputs"]["sources"]
     bundle = {"prior_E44_qualification": prior44,
               "original_base": {"manifest": {"sources": design["references"]["T2"]["old_source_pins"]}}}
     return plan | {"design_sha256": contract.DESIGN_SHA256,
@@ -107,3 +111,17 @@ def installed_ignition_refusal(prefix: Path, installed: dict[str, str]) -> Refus
         if sha256(raw).hexdigest() != pin:
             return Refusal(contract.IgnitionContractError, f"E45: saved digest differs: {name}")
     return None
+
+
+def continuation_source_refusal(repo: Path) -> Refusal:
+    """Predict the legacy entry's refusal of the distinct E46 source addition.
+
+    This independent counterexample does not call mission compatibility and
+    does not replace the earlier installed-prefix refusal in entry ordering.
+    """
+    prior = json.loads(_checked(repo, contract.PRIOR_E44_PATH, contract.PRIOR_E44_SHA256))
+    name = "src/space_nav/research_native_epoch/continuation_inventory.py"
+    assert name not in prior["inputs"]["sources"]
+    assert (repo / name).is_file() and not (repo / name).is_symlink()
+    assert not name.startswith("src/space_nav/research_native_epoch/ignition_")
+    return Refusal(ValueError, "E37: E45 unrelated executable source change")

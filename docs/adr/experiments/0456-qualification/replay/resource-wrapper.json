@@ -1,0 +1,15 @@
+{
+  "child_exit_code_separately_observed": false,
+  "claims_consumed": false,
+  "failure_scope": "outer timing metadata; actual isolated replay returned and recorded its own wall/CPU/RUSAGE_SELF RSS",
+  "first_error": "time: sysctl kern.clockrate: Operation not permitted",
+  "maintained_receipt_returned": true,
+  "outer_wrapper": "/usr/bin/time -lp",
+  "outer_wrapper_exit_code": 1,
+  "qualification_sha256": "6cf7a1795b76b14a8584445d75231b8fc0703817bb36e8e9b4b8763b80c6fd59",
+  "replay_repeated": false,
+  "replay_result_sha256": "39565de51a5b96d73838f4ec2a6d810a4fae42b30f3c3200455e0b926b9fae58",
+  "schema": "ariadna-e46-qualification-replay-resource-wrapper-v1",
+  "scientific_imports": 0,
+  "semantic_replay_qualified": true
+}

@@ -36,8 +36,69 @@ def assert_saved_plan(bundle: dict[str, Any]) -> None:
         expected, refusal = epoch_source_compatibility()
         assert bundle['compatibility'] == expected
         assert bundle['current_source_refusal'] == refusal
+        assert_saved_source_refusal(bundle['compatibility'], refusal)
+
+
+def assert_saved_source_refusal(compatibility: dict[str, Any], refusal: str | None) -> None:
+    """Keep the original first source guard; additions precede existing changes."""
+    disallowed_additions = {name for name in compatibility['new']
+                            if not name.startswith('src/space_nav/research_native_epoch/')}
+    if disallowed_additions:
+        assert refusal == 'ValueError: E37: unrelated new source'
+    else:
         assert refusal == 'ValueError: E37: unrelated physical/source modification'
-        assert not set(bundle['compatibility']['changed']) <= inputs.ALLOWED
+        assert not set(compatibility['changed']) <= inputs.ALLOWED
+
+
+@pytest.mark.parametrize('addition, changed, expected', [
+    ('src/space_nav/research_e41/continuation.py', 'src/space_nav/trajectory.py',
+     'ValueError: E37: unrelated new source'),
+    ('src/space_nav/research_e41/continuation.py', 'src/space_nav/research_e37/flight.py',
+     'ValueError: E37: unrelated new source'),
+    ('src/space_nav/research_native_epoch/allowed_probe.py', 'src/space_nav/trajectory.py',
+     'ValueError: E37: unrelated physical/source modification'),
+])
+def test_saved_source_refusal_preserves_first_actual_guard_and_rejects_wrong_reason(
+    tmp_path: Path, addition: str, changed: str, expected: str,
+) -> None:
+    """Compare independent delta operands with the unchanged production guard."""
+    for name in ('src/space_nav/trajectory.py', 'src/space_nav/research_e37/flight.py'):
+        path = tmp_path/name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b'original manufactured source\n')
+    original = {p.relative_to(tmp_path).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in (tmp_path/'src/space_nav').rglob('*.py')}
+    (tmp_path/changed).write_bytes(b'changed manufactured source\n')
+    added = tmp_path/addition
+    added.parent.mkdir(parents=True, exist_ok=True)
+    added.write_bytes(b'added manufactured source\n')
+    delta = {'new': {addition: hashlib.sha256(added.read_bytes()).hexdigest()},
+             'changed': {changed: {'old': original[changed],
+                                  'new': hashlib.sha256((tmp_path/changed).read_bytes()).hexdigest()}}}
+    with pytest.raises(ValueError) as caught:
+        inputs.source_compatibility(tmp_path, original)
+    actual = f'{type(caught.value).__name__}: {caught.value}'
+    assert actual == expected
+    assert_saved_source_refusal(delta, actual)
+    # The other original message must fail even when both source categories
+    # violate the historical scope: a later refusal cannot replace the first.
+    wrong = ('ValueError: E37: unrelated physical/source modification'
+             if expected.endswith('unrelated new source') else 'ValueError: E37: unrelated new source')
+    with pytest.raises(AssertionError):
+        assert_saved_source_refusal(delta, wrong)
+
+
+def test_saved_source_refusal_cannot_claim_changed_existing_failure_for_allowed_delta(tmp_path: Path) -> None:
+    name = 'src/space_nav/research_e37/flight.py'
+    path = tmp_path/name
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b'original manufactured source\n')
+    original = {name: hashlib.sha256(path.read_bytes()).hexdigest()}
+    path.write_bytes(b'changed manufactured source\n')
+    delta = inputs.source_compatibility(tmp_path, original)
+    assert set(delta['changed']) <= inputs.ALLOWED and not delta['new']
+    with pytest.raises(AssertionError):
+        assert_saved_source_refusal(delta, 'ValueError: E37: unrelated physical/source modification')
 
 
 def static_saved_bundle() -> dict[str, Any]:

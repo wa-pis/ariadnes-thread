@@ -179,6 +179,108 @@ def validate_plan(value: Mapping[str, Any]) -> CaseData:
     return expected
 
 
+CONTINUATION_METHOD_ID = "verified-control-hour-checkpoint-continuation-v1"
+
+
+def trial_plan(trial: Mapping[str, Any]) -> CaseData:
+    """Construct an exact variable-control hour plan within the fixed mission.
+
+    This is static clock/topology admission, not physical source authority or
+    a substitute for the actual native predecessor-domain and force guards.
+    Epochs are canonical binary64 TDB seconds since J2000; controls use SI.
+    """
+    item = _map(trial, "continuation trial")
+    _need(set(item) == set(_TRIAL), "continuation trial fields differ")
+    epoch_words = _words(item["epochs"], 5)
+    controls = tuple(_word(w) for w in _words(item["controls_hex"], 6))
+    epochs = tuple(_word(w) for w in epoch_words)
+    start, cutoff, day, ignition, finish = epochs
+    _need(all(a < b for a, b in zip(epochs, epochs[1:], strict=False)),
+          "continuation mission epochs are not strictly ordered")
+    _need([epoch_words[k] for k in (0, 2, 4)] == [_TRIAL["epochs"][k] for k in (0, 2, 4)],
+          "continuation fixed mission dates differ")
+    _need(start + controls[2] == cutoff and finish - controls[5] == ignition
+          and controls[2] > 0 and controls[5] > 0,
+          "continuation represented burn boundaries differ")
+    _need(all(-math.pi <= controls[k] < math.pi for k in (0, 3))
+          and all(abs(controls[k]) <= math.pi/2 for k in (1, 4))
+          and 0 <= _word(item["phase_hex"]) < math.tau,
+          "continuation angle domain differs")
+    for key, size in (("time_margins_s", 4), ("elevation_margins_rad", 2)):
+        value = item[key]
+        _need(type(value) is list and len(value) == size
+              and all(type(x) in (int, float) and math.isfinite(x) for x in value),
+              f"continuation {key} must contain finite values")
+    _need(_same(item["time_margins_s"], [b-a for a, b in zip(epochs, epochs[1:], strict=False)])
+          and _same(item["elevation_margins_rad"], [math.pi/2-abs(controls[k]) for k in (1, 4)]),
+          "continuation represented margins differ")
+    reserve = item["analytic_reserve_kg"]
+    _need(type(reserve) in (int, float) and math.isfinite(reserve) and reserve > 0,
+          "continuation analytic reserve is not positive finite")
+    for word in epoch_words:
+        _constructor(word)
+    segments: list[CaseData] = []
+
+    def append(logical: str, ordinal: int, slot: int, at: float, end: float, kind: str) -> None:
+        native = _constructor(end.hex())
+        if kind == "final-same-hour-even":
+            remainder = _word(native["seconds_into_hour_hex"])
+            _need(0 < remainder < 3600 and struct.unpack(">Q", struct.pack(">d", remainder))[0] % 2 == 0
+                  and _constructor(at.hex())["full_hours"] == native["full_hours"],
+                  "continuation partial native endpoint is outside same-hour even domain")
+        elif kind == "exact-hour":
+            _need(native["seconds_into_hour_hex"] == 0.0.hex(), "continuation hour endpoint differs")
+        _need(at < end, "continuation nonpositive segment")
+        segments.append({"index": len(segments), "logical_arc": logical,
+            "name": logical if ordinal == 0 else f"{logical}-{ordinal:04d}",
+            "coast_ordinal": ordinal, "origin_slot": slot,
+            "start_epoch_tdb_s_hex": at.hex(), "end_epoch_tdb_s_hex": end.hex(),
+            "endpoint_kind": kind, "target_native": native})
+
+    append("departure-burn", 0, 0, start, cutoff, "original-burn")
+    for logical, slot, at, end in (("day-coast", 1, cutoff, day), ("transit-coast", 3, day, ignition)):
+        cursor = at
+        next_hour = Fraction(at)//3600+1
+        ordinal = 1
+        while Fraction(next_hour*3600) < Fraction(end):
+            stop = float(next_hour*3600)
+            _need(Fraction(stop) == next_hour*3600, "continuation hour endpoint is not representable")
+            append(logical, ordinal, slot, cursor, stop, "exact-hour")
+            cursor, next_hour, ordinal = stop, next_hour+1, ordinal+1
+        kind = "exact-hour" if Fraction(end) % 3600 == 0 else "final-same-hour-even"
+        append(logical, ordinal, slot, cursor, end, kind)
+    size = len(segments)
+    return {"execution_authority": False, "method_id": CONTINUATION_METHOD_ID,
+            "native_attempts_if_both_profiles_complete": 2*size,
+            "physical_validation": False, "profiles": list(PROFILE_IDS),
+            "schema": "ariadna-e46-control-hour-plan-v1", "segments": segments,
+            "segments_per_complete_profile": size, "target_closure": False,
+            "trial": deepcopy(item)}
+
+
+def validate_trial_plan(value: Mapping[str, Any]) -> CaseData:
+    """Independently rebuild the variable-control clock plan before dispatch."""
+    item = _map(value, "continuation plan")
+    expected = trial_plan(item.get("trial"))
+    _need(_same(item, expected), "continuation plan differs from its trial")
+    return expected
+
+
+def validate_trial_segment(value: Mapping[str, Any], admitted_plan: Mapping[str, Any]) -> CaseData:
+    """Compare one row in constant work to an already admitted immutable plan.
+
+    The caller must bind the full plan with ``validate_trial_plan`` once before
+    iterating, retain it privately, and never mutate its admitted row inventory.
+    """
+    item = _map(value, "continuation segment")
+    index = item.get("index")
+    _need(type(index) is int and 0 <= index < len(admitted_plan["segments"]),
+          "continuation segment index differs")
+    expected = admitted_plan["segments"][index]
+    _need(_same(item, expected), "continuation segment differs from admitted plan")
+    return deepcopy(expected)
+
+
 def profile_settings(profile: str, *, coast: bool) -> CaseData:
     """Return the exact original profile words for burn or either logical coast."""
     roles = {"T2": PROFILE_IDS[0], "T3": PROFILE_IDS[1]}

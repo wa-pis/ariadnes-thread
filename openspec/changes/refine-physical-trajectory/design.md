@@ -11,8 +11,10 @@ research quotas, consumed E41/E45 restart, changed vehicle/mission/gates or
 periodic automation. Shared dynamic hour-plan propagation and existing reverse/
 unreset-arrival machinery require fresh cold/native/full qualification before
 retained execution. Seam 10 m / 1e-4 m/s / 1e-6 kg and final orbit 1000 m /
-0.01 m/s remain mandatory. Implementation and execution are pending; M3/task
-3.9 and independent physical validation remain open.
+0.01 m/s remain mandatory. [Implementation qualification](../../../docs/adr/experiments/0456-qualification/verification-index.json)
+passes complete frozen portable/live/native and one guarded receipt replay;
+retained execution follows qualified publication/preflight. M3/task3.9 and
+independent physical validation remain open.
 
 ## E45 — rebaseline the accepted ignition seam with fixed commands
 

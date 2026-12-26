@@ -28,3 +28,6 @@ docs/adr/experiments/0455/ci-attempt1/failed-log.stdout whitespace=-blank-at-eol
 
 # Preserve raw pytest assertion padding in the first E45 shape-fixture failure.
 docs/adr/experiments/0455-recovery-qualification/checks/ariadna-e45-runtime-shape-audit.stdout whitespace=-blank-at-eol
+
+# Preserve original pytest assertion padding in the first E46 full qualification.
+docs/adr/experiments/0456-qualification/failed-full/000-ariadna-e46-full-20261225/make.stdout whitespace=-blank-at-eol

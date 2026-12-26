@@ -2,7 +2,7 @@
 
 Date: 2026-12-25
 Decision status: accepted
-Implementation: not started; qualification and execution pending
+Implementation: complete and freshly qualified; retained campaign execution pending
 Scope / milestone: E46 / M3, coherent finite-burn Moon-to-Mars continuation
 Base revision: d3a8121fd251e64a0c6e1d02a32bd97b9c57403c (clean published dev)
 Related OpenSpec: [active design](../../openspec/changes/refine-physical-trajectory/design.md), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
@@ -99,7 +99,12 @@ No observed checkpoint becomes a replacement mission initial state.
 ### Refresh and stop events
 
 After accepted progress, update Broyden from the actual H-to-H secant and use
-existing trust-radius rules. Completed poor prediction contracts the radius
+existing trust-radius rules. A fully closed actual pair proceeds directly to
+unreset arrival confirmation without requiring an unused response update. A
+finite H displacement unresolved at the existing represented secant threshold
+retains that reason and the accepted physical anchor, then requires a current-H
+refresh before another proposal; the old predictor is not relabeled as current.
+Malformed/source/SVD errors remain hard refusals. Completed poor prediction contracts the radius
 and triggers current-response refresh before another expensive proposal.
 Unresolved surrogate conditioning, absence of robust two-block prediction, or
 unresolved closure-scale changes also trigger refresh. Use the existing actual
@@ -127,7 +132,13 @@ Use existing plan-prefix accounting without widening legacy/E45 policies.
 Use existing E41 right-plan/E38 reverse machinery. Changed candidates normally
 need a fresh same-profile right. Reuse requires exact command, phase, epoch,
 profile, target7 including actual mass, context/source and ephemeris lineage;
-tolerance agreement is insufficient. New H and old L observations have distinct
+tolerance agreement is insufficient. Forward reuse separately binds exact departure
+chart words, arrival duration, all epochs/segments, profile, immutable context/source
+and authority. Its pointer retains original raw trial/plan receipts and hashes;
+the independent audit reads them under their original identity. Changed arrival
+direction or anomaly still gets a fresh reverse. Every reused T3 checkpoint must
+agree with that trial's actual T2. Mutation of context, authority, original command
+or raw bytes refuses before another physical dispatch. New H and old L observations have distinct
 cache identities. Never rewrite another trial's metadata to make it reusable.
 When both seams close, adapt the existing forward-arrival confirmation to the
 actual authenticated full-ladder prefix; continue its actual ignition state and
@@ -156,6 +167,12 @@ This spends full propagation on an independently reviewed candidate before
 buying a complete response. A surrogate can fail; strict actual checks prevent
 that from becoming an accepted correction. Refresh may still be expensive.
 Actual accepted progress and error resolution determine the next action.
+For a complete seven-axis coarse/fine refresh, the dependency topology permits
+16 distinct new forward ladders when a fresh accepted-center left already exists,
+or 17 when only the historical H certificate exists (the first arrival-only probe
+must establish its original prefix), rather than 28. This is a dependency count,
+not a measured runtime forecast. Every reverse still needs exact coupled mass.
+
 A measured unresolved response, depleted admissible control/fuel direction,
 repeated represented-domain failure or unclosed unreset arrival is reported
 with evidence. Changing mission or vehicle requires a user decision; no such
@@ -170,5 +187,77 @@ milestones do not advance this goal and remain outside this campaign.
 - Prospective independent design review retained alongside this ADR.
 - Design checks: current actual remote/clean checkout/no active calculations,
   source-contract review, links/diff and strict OpenSpec. No new optimizer,
-  native, SPICE or integration calls during design. Implementation, complete
-  qualification, campaign and final physical validation are not yet completed.
+  native, SPICE or integration calls during design. At design time implementation and qualification were pending; the later
+  verified implementation is recorded below. Campaign and physical validation remain open.
+- Integrated artificial checks include every long-ladder checkpoint, conditional
+  T3 forward/arrival refusal and cold replay, exact forward dependency reuse,
+  pre-dispatch source/context mutation refusal, actual cold-process entry and
+  exact observation/dispatch consumption. These are implementation checks, not
+  evidence of improved mission residuals. Complete fresh qualification is retained below.
+
+The first frozen complete Make at `b43328a` (prospective implementation tree)
+passed 12,279 portable tests / 53 historical skips, then 531 live tests passed
+and one historical test assertion failed. Its independently authenticated source
+delta and original admission both reported the earlier `unrelated new source`
+refusal, while a redundant literal still expected the later
+`unrelated physical/source modification` refusal. The old source whitelist and
+actual refusal remain unchanged; repair only the assertion and challenge both
+first-refusal branches with artificial source trees. Both native packages passed
+(8,796 fixed controller arcs / 17,590 primitives and 50 changed-plan prefix arcs /
+4 primitives / 2 zero-ODE calls), but this failed Make is not qualification.
+All 4,460 files, index, status and HEAD stayed frozen; aggregate elapsed/CPU
+9,064.378809375 / 8,977.393109 s, RSS 2,114,846,720 bytes. Preserve the completed
+failed logs/snapshots and resources in the qualification evidence; require a new
+complete successful Make after the test repair. No E46 mission was dispatched.
+
+The narrow test repair passes 15 targeted portable checks / 4 explicit historical
+skips (2 live deselected), and the originally failing live node passes separately.
+Four artificial source-tree cases independently exercise unchanged production
+admission, first-refusal precedence and wrong-reason rejection. All 170 reviewed
+production pins and both native collector inventories remain unchanged. Whole
+Ruff, diff and strict OpenSpec pass; complete successful Make was still required at that point.
+
+### Qualified implementation — 2026-12-26
+
+[Fresh Q](experiments/0456-qualification.json), SHA256
+`6cf7a1795b76b14a8584445d75231b8fc0703817bb36e8e9b4b8763b80c6fd59`,
+binds the exact 170 production sources, two original collectors, dynamic
+collector, runtime/installed inputs, reviewed compatibility and both native
+packages. [Suite evidence](experiments/0456-qualification/suite-summary.json)
+records 12,283 portable passes / 53 explicit historical skips and 532 live
+passes / no live skips. The complementary exclusions are 532 and 12,336;
+they are test partitions, not skipped live checks. All 4,460 files, Git status,
+raw/semantic index and HEAD remained frozen. Full Make wall/CPU were
+9,134.873737875 / 9,059.368402 s, RSS 1,960,493,056 bytes.
+
+The complete fixed native package contains 8,796 controller arcs / 17,590
+primitives / nine origin controls; its lossless 886,483,612-byte archive has
+14 parts. The separate changed-plan package contains 50 prefix arcs / four
+final primitives / two zero-ODE calls, 4,566,162 bytes in one part; its declared
+partial scope does not claim complete changed-mission propagation. Both
+packages are from the same new live pytest generation; none was recollected
+during retention. Every part is at most 64 MiB. The initial failed Make remains
+[separate](experiments/0456-qualification/failed-full/000-ariadna-e46-full-20261225/result.json),
+including its raw failure, snapshots and resources; no failed pass is promoted.
+Only the legacy test and two current documents changed between full snapshots.
+
+The actual maintained receipt was independently replayed once under an isolated
+scientific import guard. Both raw audits qualify; scientific imports are zero
+and all 1,423 claims are unchanged. Own wall/CPU/RSS are 187.302210 s /
+184.534824 s / 1,174,028,288 bytes. Its outer timing wrapper returned1 because
+its clockrate query was denied after the Python result was published; preserve
+that [separate scope](experiments/0456-qualification/replay/resource-wrapper.json)
+without inventing a separately measured child exit or repeating the replay.
+[Independent metadata review](experiments/0456-qualification/reviews/metadata-review.md)
+passes with no blocking findings. [Verification index](experiments/0456-qualification/verification-index.json)
+retains focused/static/source/replay evidence and this resource caveat.
+
+These are implementation and qualification results, not accepted corrections,
+mission closure or physical validation. Publish and verify the actual remote,
+then execute the already authorized E46 recipe with fresh preflight/output/claims.
+No physical model, tolerances, command baseline, mission or vehicle changed.
+
+The retained initial pytest failure has three original trailing-padding lines.
+Its exact-file Git whitespace attribute follows the existing raw-log policy;
+the log bytes and original digest are preserved rather than normalized. Source
+and documentation formatting checks remain active.

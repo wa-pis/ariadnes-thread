@@ -1,0 +1,90 @@
+{
+  "actions": {
+    "claims_created_or_consumed": false,
+    "production_imports": 0,
+    "raw_archive_or_chunk_bodies_opened": false,
+    "repo_files_edited": false,
+    "science_or_tests_run": false
+  },
+  "archives": {
+    "dynamic-native-controls": {
+      "archive_bytes": 4566162,
+      "chunk_contents_rehashed_by_this_review": false,
+      "chunks": 1,
+      "largest_chunk_bytes": 4566162,
+      "manifest_sha256": "01abaeed7bdb88ce3b13e6d298e37d2383dd88c5958bdc111d549220a57562dc"
+    },
+    "native-controls": {
+      "archive_bytes": 886483612,
+      "chunk_contents_rehashed_by_this_review": false,
+      "chunks": 14,
+      "largest_chunk_bytes": 67108864,
+      "manifest_sha256": "64c295acb3bf26d5a09a24ffd0c53fa1456a69a1f458da3438cad13782745655"
+    }
+  },
+  "artifact_metadata_valid": true,
+  "blocking_findings": [],
+  "caveats": [
+    "Chunk bytes/joined SHA were not independently recomputed here; the one guarded maintained receipt replay separately passed both raw audits.",
+    "Per-lane CPU/RSS and SPICE query counts remain unmeasured; Make wait4, native fixture process-to-date RSS and replay RUSAGE_SELF are distinct scopes.",
+    "Source review predates full Make and honestly retains its pending-full field; completed qualification is evidenced by the later full result, not a rewritten review.",
+    "Outer /usr/bin/time exit1 is preserved separately from semantic replay success; no independently observed child exit code is claimed."
+  ],
+  "failed_full": {
+    "actual_failed_live_test_preserved": true,
+    "all_seven_files_hash_match_originals": true,
+    "changed_snapshot_files_before_success": [
+      "CURRENT_STATE.md",
+      "docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md",
+      "tests/test_native_epoch_workflow.py"
+    ],
+    "original_exit_code": 2,
+    "retained_attempts": 1
+  },
+  "guarded_replay": {
+    "child_exit_code_separately_observed": false,
+    "claims_unchanged_count": 1423,
+    "cpu_s": 184.534824,
+    "elapsed_s": 187.30220999999437,
+    "outer_failure_scope": "timing wrapper sysctl permission after child result publication",
+    "outer_time_exit_code": 1,
+    "own_RUSAGE_SELF_RSS_bytes": 1174028288,
+    "result_sha256": "39565de51a5b96d73838f4ec2a6d810a4fae42b30f3c3200455e0b926b9fae58",
+    "scientific_imports": 0,
+    "semantic_replay_qualified": true
+  },
+  "positive_full": {
+    "aggregate_make_resources": {
+      "cpu_s": 9059.368402,
+      "elapsed_s": 9134.873737875023,
+      "maximum_resident_set_size_bytes": 1960493056,
+      "rss_definition": "wait4 rusage of directly awaited Make; Darwin RSS bytes, Linux KiB converted; per-lane resources unmeasured"
+    },
+    "base_revision": "b43328a0dfc348b20ac30b982169f3548220b948",
+    "dirty_tree_and_index_freeze_preserved": true,
+    "frozen_files": 4460,
+    "historical_skips": 53,
+    "live_passed": 532,
+    "live_skipped": 0,
+    "partition_consistent": true,
+    "portable_passed": 12283
+  },
+  "qualification_scope": {
+    "dynamic_final_primitives": 4,
+    "dynamic_prefix_arcs": 50,
+    "fixed_complete_arcs": 8796,
+    "full_changed_mission_claim": false,
+    "physical_validation": false,
+    "target_closure": false
+  },
+  "qualification_sha256": "6cf7a1795b76b14a8584445d75231b8fc0703817bb36e8e9b4b8763b80c6fd59",
+  "schema": "ariadna-e46-retained-qualification-metadata-review-v1",
+  "scope": "independent read-only metadata, snapshot, source/collector pins and logs; no raw archive/chunk reread or audit execution",
+  "source_review": {
+    "actual_full_completion_is_separately_retained": true,
+    "current_sources": 170,
+    "gates_unchanged": true,
+    "source_and_collectors_match_frozen_snapshot_and_current_bytes": true,
+    "source_review_prior_full_pending_flag_is_historical": true
+  }
+}

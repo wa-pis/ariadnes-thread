@@ -15,9 +15,11 @@ from . import workflow as original
 from .capture import CaptureSession
 from .ignition_audit import (
     admit, audit_arc, audit_records, compact, decision, identity, metadata,
-    scientific_prefix, scope,
+    scientific_prefix, scope, endpoint, compare,
 )
-from .ignition_contract import METHOD_ID, PROFILE_IDS
+from .ignition_contract import (
+    CONTINUATION_METHOD_ID, METHOD_ID, PROFILE_IDS, validate_trial_plan,
+)
 from ..research_e31.tnw_refusal_contract import encode, file_sha256
 from ..research_e36.trial import CaseData
 from ..research_e37.inputs import read, require
@@ -86,8 +88,16 @@ def _publish(path: Path, value: CaseData) -> None:
 
 def collect_profile(root: Path, campaign_root: Path, bundle: CaseData, base: CaseData,
                     setup: Any, boundary: Boundary, invocation: CaseData,
-                    bridge: CaseData, reference: list[CaseData] | None) -> CaseData:
+                    bridge: CaseData, reference: list[CaseData] | None, *,
+                    decision_policy: Callable[..., CaseData] | None = None,
+                    admitted_plan: CaseData | None = None) -> CaseData:
     """Retain one raw arc, one active scope and compact sealed endpoint entries."""
+    require((decision_policy is None) is (admitted_plan is None),
+            "dynamic collection needs both admitted plan and decision policy")
+    if admitted_plan is not None:
+        require(encode(bundle["plan"]) == encode(admitted_plan)
+                and invocation["method_id"] == CONTINUATION_METHOD_ID,
+                "dynamic collection plan/method differs")
     for name in ("flight", "epoch-capture", "indices"):
         (root/name).mkdir()
     plan, profile = bundle["plan"]["segments"], invocation["profile"]
@@ -129,7 +139,7 @@ def collect_profile(root: Path, campaign_root: Path, bundle: CaseData, base: Cas
             # Original logical installation only: burn, first day, first transit.
             origins[slot] = incoming[:3]
         manager = session.bind_arc(segment["name"], incoming=incoming, origin=origins[slot],
-                                   metadata=metadata(segment, profile))
+                                   metadata=metadata(segment, profile, method_id=invocation["method_id"]))
         manager.__enter__()
 
     def seal(chosen: CaseData | None) -> None:
@@ -168,14 +178,25 @@ def collect_profile(root: Path, campaign_root: Path, bundle: CaseData, base: Cas
                            if prior is not None and slot != plan[index]["origin_slot"]}
         if prior is not None and prior["segment"]["origin_slot"] == plan[index]["origin_slot"]:
             checked_origins[plan[index]["origin_slot"]] = origins[plan[index]["origin_slot"]]
-        audit_arc(arc, plan[index], base, profile, prior, checked_origins)
+        audit_arc(arc, plan[index], base, profile, prior, checked_origins, admitted_plan=admitted_plan)
         if index == 0:
             burn_mass = arc["end"][-1]
         require(burn_mass is not None, "E45 original fresh burn mass unavailable")
         other = None if reference is None else reference[index]["endpoint"]
         common_mass = burn_mass if reference is None else reference[0]["endpoint"]["end"][-1]
-        chosen = decision(root, session.sealed_arc(index), arc, plan[index], invocation, bridge,
-                          bundle, base, other, common_mass)
+        if decision_policy is None:
+            chosen = decision(root, session.sealed_arc(index), arc, plan[index], invocation, bridge,
+                              bundle, base, other, common_mass)
+        else:
+            proof, _, _ = endpoint(root, session.sealed_arc(index), arc, plan[index], invocation,
+                                   bridge, admitted_plan=admitted_plan)
+            chosen = decision_policy(root, session.sealed_arc(index), arc, plan[index], invocation,
+                                     bridge, bundle, base, other, common_mass, proof=proof)
+            # A campaign policy may add checks, never bypass shared native or
+            # full-profile gates even if its own implementation is defective.
+            require(chosen["accepted"] is not True or proof["qualified_for_next_dispatch"] is True
+                    and (other is None or compare(arc["end"], other["end"])["passed"] is True),
+                    "continuation policy bypasses native/domain/profile gate")
         seal(chosen)
         require(chosen["accepted"] is True, "E45 endpoint domain/prefix/reference/profile/oracle refused")
         accepted += 1
@@ -302,3 +323,21 @@ def collect(root: Path, bundle: CaseData, base: CaseData, setup: Any,
         _note(primary, fault)
     if primary is not None:
         raise primary
+
+
+def collect_trial_profile(
+    root: Path, campaign_root: Path, bundle: CaseData, base: CaseData,
+    setup: Any, boundary: Boundary, invocation: CaseData, bridge: CaseData,
+    reference: list[CaseData] | None, *, decision_policy: Callable[..., CaseData],
+) -> CaseData:
+    """Collect one full trial forward half using the original streaming engine.
+
+    Caller must independently admit current sources/physics and provide a
+    boundary whose evaluate method is ``ignition_flight.evaluate_trial``. The
+    declared policy owns per-trial comparisons; native/custody/domain/guard and
+    mass checks cannot be replaced by that policy.
+    """
+    admitted = validate_trial_plan(bundle["plan"])
+    return collect_profile(root, campaign_root, bundle, base, setup, boundary,
+                           invocation, bridge, reference,
+                           decision_policy=decision_policy, admitted_plan=admitted)

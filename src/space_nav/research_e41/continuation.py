@@ -1,0 +1,451 @@
+"""E46 verified continuation using the existing E41 solver and physical gates.
+
+Public observations are SI/SSB/J2000, TDB seconds since J2000. The injected
+store alone dispatches native work. Cold audit calls neither it nor a solver.
+"""
+from __future__ import annotations
+
+from collections.abc import Callable
+from copy import deepcopy
+import inspect
+from pathlib import Path
+from typing import Any
+
+from . import campaign, continuation_model as models, numerics as n
+from .storage import Observations, trial_at
+from ..research_e31.tnw_refusal_contract import encode
+from ..research_e36.trial import digest
+from ..research_e37.inputs import read
+from ..research_e38.__main__ import write
+
+Record = dict[str, Any]
+Solver = Callable[[Record, Record, n.Domain, float], Record]
+SCHEMA = "ariadna-e46-continuation-v1"
+
+
+def _initial(value: Record, store: Observations) -> None:
+    n.need(set(value) == {"center_hex", "t2", "t3", "model", "radius_hex"}, "E46 initial fields differ")
+    models.audit(value["model"])
+    n.need(value["radius_hex"] == (2.0).hex(), "E46 initial radius differs")
+    current = store.checked(value["t2"], value["center_hex"], "T2")
+    n.need(value["model"]["baseline_scaled"] == list(n.scaled(current)), "E46 initial H anchor differs")
+    if "center_hex" in value["model"]["inputs"]:
+        n.need(value["model"]["inputs"]["center_hex"] == value["center_hex"], "E46 model center differs")
+
+
+def _domain(center: list[str], bundle: Record, base: Record) -> n.Domain:
+    trial = trial_at(center, bundle["anchor"], base)
+    n.need(trial is not None, "E46 accepted center inadmissible")
+    return n.domain(center, base, n.words(trial.epochs))
+
+
+def _checked_pair(store: Observations, state: Record) -> tuple[Record, Record, Record]:
+    t2 = store.checked(state["t2"], state["center_hex"], "T2")
+    t3 = store.checked(state["t3"], state["center_hex"], "T3", t2["cutoff"])
+    review = store.profiles(state["t2"], state["t3"])
+    return t2, t3, review
+
+
+def _pair_failure(t2: Record, t3: Record, profile: Record) -> str | None:
+    if t2["status"] != "complete" or t3["status"] != "complete":
+        return "native-refused"
+    if profile["admitted"] is not True:
+        return "profile-refused"
+    if not all(campaign.physically_admitted(row) for row in (t2, t3)):
+        return "physical-center-refused"
+    return None
+
+
+def _summary(state: Record, outcome: str, accepted: int) -> Record:
+    return {"schema": SCHEMA, "outcome": outcome, "last_center_hex": state["center_hex"],
+            "last_t2": state["t2"], "last_t3": state["t3"], "accepted_steps": accepted,
+            "orbit_closure": outcome == "numerical-orbit-closed", "physical_validation": False,
+            "current_physical_rank": None}
+
+
+def _transition(radius: float, proposal: Record, actual: Record, domain: n.Domain) -> Record:
+    return n.update_radius(radius, proposal, actual, domain)
+
+
+def _controls(state: Record, proposal: Record, bundle: Record, base: Record) -> list[str]:
+    return campaign.selected(state["center_hex"], proposal, bundle, base)
+
+
+def _solve(solver: Solver, root: Path, index: int, model: Record, baseline: Record,
+           domain: n.Domain, radius: float) -> tuple[Record, str]:
+    """Publish each actual solver return before any next batch or exception."""
+    relative = f"solver/attempt-{index:08d}"
+    directory = root/relative
+    directory.mkdir(parents=True)
+    count = 0
+
+    def returned(value: Record) -> None:
+        nonlocal count
+        write(directory/f"return-{count:08d}.json", value)
+        count += 1
+
+    parameters = inspect.signature(solver).parameters
+    callback = ("record_return" in parameters or any(
+        parameter.kind is inspect.Parameter.VAR_KEYWORD for parameter in parameters.values()))
+    if callback:
+        proposal = solver(model, baseline, domain, radius, record_return=returned)
+    else:
+        # Narrow four-argument artificial evaluators remain injectable. The
+        # maintained solver takes the per-return callback above.
+        proposal = solver(model, baseline, domain, radius)
+        for value in proposal.get("solver_returns", []):
+            returned(value)
+    _solver_returns(root, relative, index, proposal)
+    return proposal, relative
+
+
+def _solver_returns(root: Path, relative: str, index: int, proposal: Record) -> None:
+    n.need(relative == f"solver/attempt-{index:08d}", "E46 solver receipt path differs")
+    directory = root/relative
+    ledger = proposal.get("solver_returns", [])
+    n.need(type(ledger) is list and directory.is_dir() and not directory.is_symlink(),
+           "E46 solver returns missing")
+    expected = {f"return-{i:08d}.json" for i in range(len(ledger))}
+    n.need({path.name for path in directory.iterdir()} == expected, "E46 unaccounted solver return")
+    for i, value in enumerate(ledger):
+        path = directory/f"return-{i:08d}.json"
+        n.need(not path.is_symlink() and path.read_bytes() == encode(value), "E46 raw solver return differs")
+
+
+def drive(root: Path, bundle: Record, base: Record, store: Observations, initial: Record,
+          *, solver: Solver = n.solve) -> Record:
+    """Progress to strict confirmation or a retained measured stop, without quotas."""
+    n.need(not (root/"initial.json").exists(), "E46 campaign cannot be resumed")
+    _initial(initial, store)
+    state = deepcopy(initial)
+    root.mkdir(exist_ok=True)
+    (root/"events").mkdir()
+    write(root/"initial.json", state)
+    count = accepted = 0
+    refresh = not state["model"]["admitted"]
+    current_response = state["model"]["kind"] == "observed"
+    outcome = "not-started"
+
+    def retain(event: Record) -> None:
+        nonlocal count
+        write(root/"events"/f"event-{count:08d}.json", event)
+        count += 1
+
+    while True:
+        if (root/"cancel.request").exists():
+            retain({"kind": "cancel", "state_sha256": digest(state)})
+            outcome = "cancelled"
+            break
+        current, t3, profile = _checked_pair(store, state)
+        failure = _pair_failure(current, t3, profile)
+        if failure is not None:
+            retain({"kind": "center-stop", "state_sha256": digest(state), "reason": failure})
+            outcome = failure
+            break
+        if campaign.closed(current):
+            if not campaign.closed(t3):
+                outcome = "profile-dependent-seam-refused"
+            else:
+                store.confirm(state["t2"], state["t3"])
+                confirmation = store.confirmation(state["t2"], state["t3"])
+                outcome = "numerical-orbit-closed" if confirmation["confirmed"] else "forward-confirmation-refused"
+            retain({"kind": "confirmation", "state_sha256": digest(state), "outcome": outcome,
+                    "confirmation": None if not campaign.closed(t3) else confirmation})
+            break
+        domain = _domain(state["center_hex"], bundle, base)
+        radius = float.fromhex(state["radius_hex"])
+        if refresh:
+            plan = n.plan(domain)
+            if not plan["admitted"]:
+                retain({"kind": "refresh-stop", "state_sha256": digest(state), "reason": plan["reason"]})
+                outcome = plan["reason"]
+                break
+            refs, rows = [state["t2"]], [current]
+            for probe in plan["trials"][1:]:
+                if (root/"cancel.request").exists():
+                    break
+                raw = n.words(probe.controls(state["center_hex"]))
+                ref = store.observe(raw, "T2")
+                refs.append(ref)
+                row = store.checked(ref, raw, "T2")
+                rows.append(row)
+                if row["status"] != "complete":
+                    break
+            event: Record = {"kind": "refresh", "state_sha256": digest(state), "refs": refs,
+                             "evidence": store.evidence(refs), "model": None}
+            if len(rows) != 29 or any(row["status"] != "complete" for row in rows):
+                outcome = "cancelled" if (root/"cancel.request").exists() else "native-refused"
+            else:
+                event["model"] = models.observed(profile["profile_anchor"], rows, plan["widths"],
+                    provenance={"evidence": event["evidence"]}, noise_floor=state["model"]["noise"])
+                outcome = "not-started" if event["model"]["admitted"] else "unresolved-current-response"
+            event["outcome"] = outcome
+            retain(event)
+            if outcome != "not-started":
+                break
+            state["model"] = event["model"]
+            current_response, refresh = True, False
+            continue
+        frozen_prediction = digest({"model": state["model"], "baseline": current})
+        proposed, solver_directory = _solve(solver, root, count, state["model"], current, domain, radius)
+        n.need(digest({"model": state["model"], "baseline": current}) == frozen_prediction,
+               "E46 solver changed frozen predictor operands")
+        prediction = n.audit_prediction(state["model"], current, proposed, domain)
+        n.need(encode(prediction) == encode(proposed), "E46 independent prediction audit differs")
+        event = {"kind": "attempt", "state_sha256": digest(state), "proposal": proposed,
+                 "candidate": None, "t3": None, "profile": None, "result": {"confirmed": False},
+                 "next_model": None, "deferred_update_reason": None, "evidence": {}, "transition": None,
+                 "cancelled_before_t2": (root/"cancel.request").exists(), "cancelled_before_t3": False,
+                 "solver_directory": solver_directory}
+        accepted_pair = False
+        if event["cancelled_before_t2"]:
+            outcome = "cancelled"
+        if proposed["admitted"] and outcome != "cancelled":
+            raw = _controls(state, proposed, bundle, base)
+            candidate = store.observe(raw, "T2")
+            event["candidate"] = candidate
+            actual = store.checked(candidate, raw, "T2")
+            result = n.step_result(current, actual, state["model"], proposed)
+            event["result"] = result
+            refs = [candidate]
+            if actual["status"] != "complete":
+                outcome = "native-refused"
+            elif result["confirmed"] and (root/"cancel.request").exists():
+                event["cancelled_before_t3"] = True
+                outcome = "cancelled"
+            elif result["confirmed"]:
+                ref3 = store.observe(raw, "T3", actual["cutoff"])
+                refs.append(ref3)
+                actual3 = store.checked(ref3, raw, "T3", actual["cutoff"])
+                paired = store.profiles(candidate, ref3)
+                event["t3"], event["profile"] = ref3, paired
+                outcome = _pair_failure(actual, actual3, paired) or "not-started"
+                if outcome == "not-started":
+                    accepted_pair = True
+                    if campaign.closed(actual) and campaign.closed(actual3):
+                        event["deferred_update_reason"] = "closed-actual-pair"
+                    elif not models.secant_resolution(state["center_hex"], raw)["resolved"]:
+                        event["deferred_update_reason"] = "unresolved-H-secant"
+                    else:
+                        event["next_model"] = models.accepted_update(state["model"], current, actual,
+                            state["center_hex"], raw, paired["profile_anchor"])
+            event["evidence"] = store.evidence(refs)
+        transition = _transition(radius, proposed, event["result"], domain)
+        event["transition"] = transition
+        surrogate_stop = proposed["action"] == "stop" and not current_response
+        if outcome == "not-started" and proposed["action"] == "stop" and not surrogate_stop:
+            outcome = proposed["reason"]
+        if (outcome == "not-started" and transition["action"] == "stop" and not surrogate_stop
+                and event["deferred_update_reason"] is None):
+            outcome = transition["reason"]
+        event["outcome"] = outcome
+        retain(event)
+        if outcome != "not-started":
+            break
+        state["radius_hex"] = transition["radius_hex"]
+        if accepted_pair:
+            state.update(center_hex=raw, t2=event["candidate"], t3=event["t3"])
+            accepted += 1
+            current_response = False
+            if event["next_model"] is not None:
+                state["model"] = event["next_model"]
+                refresh = not state["model"]["admitted"]
+            else:
+                # The retained old predictor remains labeled by its old operands.
+                # It is unused until closed-pair confirmation or mandatory refresh.
+                refresh = event["deferred_update_reason"] == "unresolved-H-secant"
+        elif not current_response:
+            refresh = True
+    final = _summary(state, outcome, accepted)
+    write(root/"result.json", final)
+    return final
+
+
+def audit(root: Path, bundle: Record, base: Record, store: Observations,
+          *, expected_initial: Record | None = None) -> Record:
+    """Independently replay saved transitions; never observe, confirm or solve."""
+    state = read(root/"initial.json")
+    if expected_initial is not None:
+        n.need(encode(state) == encode(expected_initial), "E46 authenticated initial model differs")
+    _initial(state, store)
+    accepted, outcome = 0, "not-started"
+    consumed: set[str] = set()
+    baseline = {"baseline-T2", "baseline-T3"}
+
+    def consume(refs: list[str]) -> None:
+        for ref in refs:
+            if ref in consumed:
+                continue
+            n.need(ref in baseline or ref == f"case-{len(consumed-baseline):08d}",
+                   "E46 physical observation first-consumption order differs")
+            consumed.add(ref)
+
+    consume([state["t2"], state["t3"]])
+    confirmation_consumed = False
+    events = sorted((root/"events").iterdir())
+    refresh = not state["model"]["admitted"]
+    current_response = state["model"]["kind"] == "observed"
+    for index, path in enumerate(events):
+        n.need(path.name == f"event-{index:08d}.json" and outcome == "not-started" and not path.is_symlink(),
+               "E46 unexpected event or dispatch after stop")
+        event = read(path)
+        fields = {
+            "cancel": {"kind", "state_sha256"},
+            "center-stop": {"kind", "state_sha256", "reason"},
+            "confirmation": {"kind", "state_sha256", "outcome", "confirmation"},
+            "refresh-stop": {"kind", "state_sha256", "reason"},
+            "refresh": {"kind", "state_sha256", "refs", "evidence", "model", "outcome"},
+            "attempt": {"kind", "state_sha256", "proposal", "candidate", "t3", "profile", "result",
+                        "next_model", "deferred_update_reason", "evidence", "transition", "cancelled_before_t2", "cancelled_before_t3", "outcome",
+                        "solver_directory"},
+        }
+        n.need(event.get("kind") in fields and set(event) == fields[event["kind"]], "E46 event fields differ")
+        n.need(event["state_sha256"] == digest(state), "E46 event accepted state differs")
+        current, t3, profile = _checked_pair(store, state)
+        kind = event["kind"]
+        if kind == "cancel":
+            n.need((root/"cancel.request").exists(), "E46 missing cancellation")
+            outcome = "cancelled"
+            continue
+        if kind == "center-stop":
+            n.need(event["reason"] == _pair_failure(current, t3, profile), "E46 center refusal differs")
+            outcome = event["reason"]
+            continue
+        n.need(_pair_failure(current, t3, profile) is None, "E46 dispatch after center refusal")
+        if kind == "confirmation":
+            n.need(campaign.closed(current), "E46 confirmation before seam closure")
+            confirmation = None if not campaign.closed(t3) else store.confirmation(state["t2"], state["t3"])
+            confirmation_consumed = confirmation is not None
+            expected = ("profile-dependent-seam-refused" if confirmation is None else
+                        "numerical-orbit-closed" if confirmation["confirmed"] else "forward-confirmation-refused")
+            n.need(event["confirmation"] == confirmation and event["outcome"] == expected,
+                   "E46 confirmation differs")
+            outcome = expected
+            continue
+        n.need(not campaign.closed(current), "E46 dispatch after seam closure")
+        domain = _domain(state["center_hex"], bundle, base)
+        if kind in ("refresh", "refresh-stop"):
+            n.need(refresh, "E46 untriggered response refresh")
+            plan = n.plan(domain)
+            if kind == "refresh-stop":
+                n.need(not plan["admitted"] and event["reason"] == plan["reason"], "E46 refresh stop differs")
+                outcome = event["reason"]
+                continue
+            refs = event["refs"]
+            n.need(plan["admitted"] and refs and refs[0] == state["t2"] and len(refs) <= 29,
+                   "E46 refreshed baseline/plan differs")
+            consume(refs)
+            rows = [current]
+            for ref, probe in zip(refs[1:], plan["trials"][1:], strict=False):
+                rows.append(store.checked(ref, n.words(probe.controls(state["center_hex"])), "T2"))
+                n.need(rows[-1]["status"] == "complete" or len(rows) == len(refs), "E46 refresh after refusal")
+            n.need(event["evidence"] == store.evidence(refs), "E46 refreshed evidence differs")
+            if len(rows) != 29 or any(row["status"] != "complete" for row in rows):
+                expected = "cancelled" if (root/"cancel.request").exists() else "native-refused"
+                n.need(event["model"] is None, "E46 fabricated refreshed model")
+            else:
+                actual_model = models.observed(profile["profile_anchor"], rows, plan["widths"],
+                    provenance={"evidence": event["evidence"]}, spectra=event["model"]["spectra"],
+                    noise_floor=state["model"]["noise"])
+                n.need(encode(actual_model) == encode(event["model"]), "E46 observed response differs")
+                expected = "not-started" if actual_model["admitted"] else "unresolved-current-response"
+                state["model"] = actual_model
+                current_response, refresh = True, False
+            n.need(event["outcome"] == expected, "E46 response outcome differs")
+            outcome = expected
+            continue
+        n.need(kind == "attempt" and not refresh, "E46 proposal before required refresh")
+        _solver_returns(root, event["solver_directory"], index, event["proposal"])
+        n.need(type(event["cancelled_before_t2"]) is type(event["cancelled_before_t3"]) is bool,
+               "E46 cancellation flags differ")
+        if event["cancelled_before_t2"] or event["cancelled_before_t3"]:
+            n.need(event["t3"] is event["profile"] is event["next_model"] is None,
+                   "E46 T3 evidence after cancellation")
+        proposal = n.audit_prediction(state["model"], current, event["proposal"], domain)
+        n.need(encode(proposal) == encode(event["proposal"]), "E46 frozen prediction differs")
+        result: Record = {"confirmed": False}
+        refs = []
+        next_model = None
+        deferred_update_reason = None
+        accepted_pair = False
+        expected = "not-started"
+        if event["cancelled_before_t2"]:
+            n.need((root/"cancel.request").exists() and event["candidate"] is None,
+                   "E46 missing pre-T2 cancellation")
+            expected = "cancelled"
+        if proposal["admitted"] and not event["cancelled_before_t2"]:
+            raw = _controls(state, proposal, bundle, base)
+            refs.append(event["candidate"])
+            actual = store.checked(event["candidate"], raw, "T2")
+            result = n.step_result(current, actual, state["model"], proposal)
+            if actual["status"] != "complete":
+                expected = "native-refused"
+            elif result["confirmed"] and event["cancelled_before_t3"]:
+                n.need((root/"cancel.request").exists() and event["t3"] is None,
+                       "E46 missing pre-T3 cancellation")
+                expected = "cancelled"
+            elif result["confirmed"]:
+                n.need(event["t3"] is not None, "E46 accepted T2 missing T3")
+                refs.append(event["t3"])
+                actual3 = store.checked(event["t3"], raw, "T3", actual["cutoff"])
+                paired = store.profiles(event["candidate"], event["t3"])
+                n.need(encode(paired) == encode(event["profile"]), "E46 profile audit differs")
+                expected = _pair_failure(actual, actual3, paired) or "not-started"
+                if expected == "not-started":
+                    accepted_pair = True
+                    if campaign.closed(actual) and campaign.closed(actual3):
+                        deferred_update_reason = "closed-actual-pair"
+                    elif not models.secant_resolution(state["center_hex"], raw)["resolved"]:
+                        deferred_update_reason = "unresolved-H-secant"
+                    else:
+                        next_model = models.accepted_update(state["model"], current, actual,
+                            state["center_hex"], raw, paired["profile_anchor"], spectra=event["next_model"]["spectra"])
+        consume(refs)
+        n.need(event["evidence"] == store.evidence(refs) and encode(event["result"]) == encode(result)
+               and encode(event["next_model"]) == encode(next_model)
+               and event["deferred_update_reason"] == deferred_update_reason, "E46 actual decision/model differs")
+        if not proposal["admitted"]:
+            n.need(event["candidate"] is None, "E46 dispatch after declined prediction")
+        if not result["confirmed"]:
+            n.need(event["t3"] is None and event["profile"] is None, "E46 T3 after rejected T2")
+        transition = _transition(float.fromhex(state["radius_hex"]), proposal, result, domain)
+        n.need(encode(transition) == encode(event["transition"]), "E46 radius transition differs")
+        surrogate_stop = proposal["action"] == "stop" and not current_response
+        if expected == "not-started" and proposal["action"] == "stop" and not surrogate_stop:
+            expected = proposal["reason"]
+        if (expected == "not-started" and transition["action"] == "stop" and not surrogate_stop
+                and deferred_update_reason is None):
+            expected = transition["reason"]
+        n.need(event["outcome"] == expected, "E46 attempt outcome differs")
+        outcome = expected
+        if outcome == "not-started":
+            state["radius_hex"] = transition["radius_hex"]
+            if accepted_pair:
+                state.update(center_hex=raw, t2=event["candidate"], t3=event["t3"])
+                accepted += 1
+                current_response = False
+                if next_model is not None:
+                    state["model"] = next_model
+                    refresh = not next_model["admitted"]
+                else:
+                    refresh = deferred_update_reason == "unresolved-H-secant"
+            elif not current_response:
+                refresh = True
+    references = store.references()
+    n.need(type(references) is set and all(type(ref) is str for ref in references)
+           and references-baseline == consumed-baseline,
+           "E46 unconsumed or missing physical observation")
+    confirmation_root = root/"confirmation"
+    n.need(confirmation_consumed or not (confirmation_root.exists() or confirmation_root.is_symlink()),
+           "E46 unconsumed confirmation evidence")
+    final = _summary(state, outcome, accepted)
+    expected_solver_dirs = {read(path)["solver_directory"].split('/')[-1] for path in events
+                            if read(path)["kind"] == "attempt"}
+    solver_root = root/"solver"
+    n.need((not expected_solver_dirs and not solver_root.exists()) or
+           solver_root.is_dir() and not solver_root.is_symlink()
+           and {path.name for path in solver_root.iterdir()} == expected_solver_dirs,
+           "E46 solver attempt without retained event")
+    n.need(outcome != "not-started" and encode(final) == encode(read(root/"result.json")),
+           "E46 final decision differs or incomplete event ledger")
+    return final

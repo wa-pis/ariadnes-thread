@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .ignition_budget import IgnitionBudget
 
 from .. import research_propagation as propagation, trajectory as physical
 from ..errors import EphemerisError, TrajectoryRefinementError
@@ -31,12 +35,47 @@ def evaluate(
     state is used as an integration initial condition.
     """
     from .ignition_budget import IgnitionBudget
-    from .ignition_contract import plan, profile_settings
+    from .ignition_contract import plan
+
+    frozen = plan(saved)
+    budget = IgnitionBudget(setup.seed.candidate.candidate_id, plan=frozen,
+                            profile=profile, cancelled=cancelled)
+    return _evaluate_plan(setup, saved, profile, directory, save_arc, frozen=frozen,
+        budget=budget, prefix_check=prefix_check, endpoint_check=endpoint_check,
+        cancelled=cancelled)
+
+
+def evaluate_trial(
+    setup: NativeSetup, saved: CaseData, profile: IntegrationProfileId, directory: Path,
+    save_arc: Callable[[int, CaseData], None], *,
+    prefix_check: Callable[[CaseData], None] | None = None,
+    endpoint_check: Callable[[int, CaseData], None] | None = None,
+    cancelled: Callable[[], None] | None = None,
+) -> CaseData:
+    """Run one trial's whole forward half through the shared guarded arc engine."""
+    from .ignition_budget import TrialIgnitionBudget
+    from .ignition_contract import trial_plan
+
+    frozen = trial_plan(saved)
+    budget = TrialIgnitionBudget(setup.seed.candidate.candidate_id, plan=frozen,
+                                 profile=profile, cancelled=cancelled)
+    return _evaluate_plan(setup, saved, profile, directory, save_arc, frozen=frozen,
+        budget=budget, prefix_check=prefix_check, endpoint_check=endpoint_check,
+        cancelled=cancelled)
+
+
+def _evaluate_plan(
+    setup: NativeSetup, saved: CaseData, profile: IntegrationProfileId, directory: Path,
+    save_arc: Callable[[int, CaseData], None], *, frozen: CaseData,
+    budget: "IgnitionBudget", prefix_check: Callable[[CaseData], None] | None,
+    endpoint_check: Callable[[int, CaseData], None] | None,
+    cancelled: Callable[[], None] | None,
+) -> CaseData:
+    from .ignition_contract import profile_settings
 
     require(callable(save_arc) and callable(endpoint_check), "ignition publication and endpoint checks are required")
     require(prefix_check is None or callable(prefix_check), "ignition prefix check must be callable")
     require(cancelled is None or callable(cancelled), "ignition cancellation check must be callable")
-    frozen = plan(saved)
     segments = frozen["segments"]
     seed, env = setup.seed, setup.environment
     candidate, vehicle = seed.candidate.candidate_id, seed.scenario.spacecraft
@@ -53,7 +92,6 @@ def evaluate(
                               command_sha256=command_digest(controls), qualification_sha256=pin,
                               binding_probe=native_binding_probe(pin))
     capture.begin_trial()
-    budget = IgnitionBudget(candidate, plan=frozen, profile=profile, cancelled=cancelled)
     budget.begin_control()
     state, mass = seed.initial_state_si, seed.initial_mass_kg
     local: tuple[float, ...] | None = None
@@ -77,8 +115,9 @@ def evaluate(
         require(settings == profile_settings(profile, coast=engine is None),
                 "ignition profile settings differ from the admitted plan")
         slot = segment["origin_slot"]
-        install = index in (1, 25)
-        require(slot == (0 if index == 0 else 1 if index <= 24 else 3),
+        install = index > 0 and slot not in origins
+        require(slot == (0 if index == 0 else 1 if segment["logical_arc"] == "day-coast" else 3)
+                and (index == 0 or segment["logical_arc"] in ("day-coast", "transit-coast")),
                 "ignition original logical origin slot differs")
         origin = state[:3] if index == 0 or install else origins.get(slot)
         if index == 0 or install:

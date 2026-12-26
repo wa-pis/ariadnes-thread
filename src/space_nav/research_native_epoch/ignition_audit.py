@@ -6,13 +6,17 @@ an environment, imports a scientific backend, or evaluates a native arc.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from decimal import Decimal, localcontext
 import gzip
 import math
 from pathlib import Path
 
 from .audit import _scalar, _snapshot, audit_capture
-from .ignition_contract import METHOD_ID, PROFILE_IDS, profile_settings, validate_segment
+from .ignition_contract import (
+    CONTINUATION_METHOD_ID, METHOD_ID, PROFILE_IDS, profile_settings,
+    validate_segment, validate_trial_plan, validate_trial_segment,
+)
 from .ladder_arithmetic import source_domain
 from .terminal_audit import audit_terminal
 from ..research_e31.tnw_refusal_contract import encode, file_sha256
@@ -23,17 +27,18 @@ from ..research_native_epoch import inputs
 from ..research_orbit_audit import _binary_target, oracle_target
 
 
-def metadata(segment: CaseData, profile: str) -> CaseData:
+def metadata(segment: CaseData, profile: str, *, method_id: str = METHOD_ID) -> CaseData:
     """The exact method scope, distinct from each original logical origin slot."""
+    require(method_id in (METHOD_ID, CONTINUATION_METHOD_ID), "unknown ignition method scope")
     return {key: segment[key] for key in (
         "index", "start_epoch_tdb_s_hex", "end_epoch_tdb_s_hex", "logical_arc",
-        "coast_ordinal", "origin_slot")} | {"profile": profile, "method_id": METHOD_ID}
+        "coast_ordinal", "origin_slot")} | {"profile": profile, "method_id": method_id}
 
 
 def scope(segment: CaseData, profile: str, arc: CaseData, origin: list[str],
-          boundary: str) -> CaseData:
+          boundary: str, *, method_id: str = METHOD_ID) -> CaseData:
     return {"arc": segment["name"], "arc_ordinal": segment["index"], "boundary": boundary,
-            "incoming": arc["entry"], "origin": origin, "metadata": metadata(segment, profile)}
+            "incoming": arc["entry"], "origin": origin, "metadata": metadata(segment, profile, method_id=method_id)}
 
 
 def identity(request: CaseData, base: CaseData, bundle: CaseData, profile: str) -> CaseData:
@@ -182,9 +187,13 @@ def reverse_oracle(sample: CaseData, burn_mass: str, role: str, base: CaseData,
 
 
 def audit_arc(arc: CaseData, segment: CaseData, base: CaseData, profile: str,
-              previous: CaseData | None, origins: dict[int, list[str]]) -> None:
+              previous: CaseData | None, origins: dict[int, list[str]], *,
+              admitted_plan: CaseData | None = None) -> None:
     """Reconstruct guards, settings, origin lifecycle, raw carry and mass."""
-    validate_segment(segment)
+    if admitted_plan is None:
+        validate_segment(segment)
+    else:
+        validate_trial_segment(segment, admitted_plan)
     seed, index = base["seed"], segment["index"]
     entry = ([*seed["initial_state_si_hex"], seed["initial_mass_kg_hex"]]
              if previous is None else previous["end"])
@@ -289,7 +298,8 @@ def _arc(path: Path) -> CaseData:
 def audit_endpoint(record: CaseData, *, segment: CaseData, expected_scope: CaseData,
                    expected_identity: CaseData, expected_history: list[CaseData],
                    expected_epoch_witness: CaseData,
-                   bridge_qualification: CaseData) -> CaseData:
+                   bridge_qualification: CaseData,
+                   admitted_plan: CaseData | None = None) -> CaseData:
     """Pure E45 source-domain proof after the authoritative original end gate."""
     report: CaseData = {"schema": "ariadna-e45-endpoint-audit-v1", "artifact_valid": False,
         "capture_complete": False, "qualified_for_next_dispatch": False,
@@ -298,12 +308,14 @@ def audit_endpoint(record: CaseData, *, segment: CaseData, expected_scope: CaseD
         "conditional_internal_attribution": False, "first_error": None, "classification": "invalid-endpoint",
         "errors": []}
     try:
-        chosen = validate_segment(segment)
+        chosen = (validate_segment(segment) if admitted_plan is None
+                  else validate_trial_segment(segment, admitted_plan))
+        method = METHOD_ID if admitted_plan is None else CONTINUATION_METHOD_ID
         profile = expected_scope["metadata"]["profile"]
         require(profile in PROFILE_IDS and expected_scope["arc"] == chosen["name"]
                 and type(expected_scope["arc_ordinal"]) is int and expected_scope["arc_ordinal"] == chosen["index"]
                 and expected_scope["boundary"] == "end"
-                and encode(expected_scope["metadata"]) == encode(metadata(chosen, profile))
+                and encode(expected_scope["metadata"]) == encode(metadata(chosen, profile, method_id=method))
                 and expected_epoch_witness["ordinal"] == 3*chosen["index"]+2,
                 "E45 endpoint scope/ordinal differs")
         terminal = audit_terminal(record, expected_scope=expected_scope, expected_identity=expected_identity,
@@ -355,8 +367,17 @@ def audit_endpoint(record: CaseData, *, segment: CaseData, expected_scope: CaseD
 
 
 def endpoint(root: Path, view: CaseData, arc: CaseData, segment: CaseData,
-             invocation: CaseData, bridge: CaseData) -> tuple[CaseData, set[str], list[CaseData]]:
+             invocation: CaseData, bridge: CaseData, *, admitted_plan: CaseData | None = None,
+             ) -> tuple[CaseData, set[str], list[CaseData]]:
     """Audit only this ordinal's sealed receipts; no global ledger search."""
+    if admitted_plan is None:
+        validate_segment(segment)
+        method = METHOD_ID
+    else:
+        validate_trial_segment(segment, admitted_plan)
+        method = CONTINUATION_METHOD_ID
+    if admitted_plan is not None:
+        require(invocation.get("method_id") == method, "endpoint invocation method differs")
     index = segment["index"]
     require(set(view) == {"arc_ordinal", "checks", "terminal"} and type(view["arc_ordinal"]) is int
             and view["arc_ordinal"] == index and set(view["terminal"]) == {"capsules"},
@@ -386,7 +407,7 @@ def endpoint(root: Path, view: CaseData, arc: CaseData, segment: CaseData,
         path = _file(root/"epoch-capture", receipt["path"], receipt["sha256"])
         raw = read(path)
         kind, bound = (("native-start", "start"), ("exact-receipt", "start"), ("exact-receipt", "end"))[offset]
-        verdict = audit_capture(raw, expected_scope=scope(segment, invocation["profile"], arc, origin, bound),
+        verdict = audit_capture(raw, expected_scope=scope(segment, invocation["profile"], arc, origin, bound, method_id=method),
                                 expected_identity=invocation)
         require(raw["kind"] == kind and raw["ordinal"] == ordinal and verdict["artifact_valid"] is True
                 and receipt["verdict"] == raw["verdict"] and receipt["capture_status"] == raw["capture"]["status"],
@@ -416,7 +437,7 @@ def endpoint(root: Path, view: CaseData, arc: CaseData, segment: CaseData,
             continue
         raw = read(_file(root/"epoch-capture", receipt["path"], receipt["sha256"]))
         if 2 not in by_offset:
-            require(raw["identity"] == invocation and raw["scope"] == scope(segment, invocation["profile"], arc, origin, "end")
+            require(raw["identity"] == invocation and raw["scope"] == scope(segment, invocation["profile"], arc, origin, "end", method_id=method)
                     and raw["ordinal"] == index and raw["capture"]["status"] == receipt["capture_status"] == "incomplete"
                     and raw["epoch_witness"]["ordinal"] == 3*index+2 and raw["epoch_witness"]["sha256"] is None,
                     "E45 missing original witness cannot support a complete terminal claim")
@@ -425,9 +446,9 @@ def endpoint(root: Path, view: CaseData, arc: CaseData, segment: CaseData,
             unavailable.append({"path": receipt["path"], "trusted": False, "reason": "original-end-witness-unavailable"})
             continue
         terminal_report = audit_endpoint(raw, segment=segment,
-            expected_scope=scope(segment, invocation["profile"], arc, origin, "end"),
+            expected_scope=scope(segment, invocation["profile"], arc, origin, "end", method_id=method),
             expected_identity=invocation, expected_history=arc["history"], expected_epoch_witness=by_offset[2],
-            bridge_qualification=bridge)
+            bridge_qualification=bridge, admitted_plan=admitted_plan)
         require(terminal_report["artifact_valid"] is True
                 and receipt["capture_status"] == raw["capture"]["status"], "E45 invalid terminal custody")
         terminal, domain = terminal_report["terminal_audit"], terminal_report["domain"]
@@ -504,8 +525,17 @@ def audit_budget(row: CaseData, base: CaseData, plan: CaseData,
 
 
 def audit_profile(root: Path, bundle: CaseData, base: CaseData, invocation: CaseData,
-                  bridge: CaseData, reference: list[CaseData] | None) -> CaseData:
+                  bridge: CaseData, reference: list[CaseData] | None, *,
+                  decision_policy: Callable[..., CaseData] | None = None,
+                  admitted_plan: CaseData | None = None) -> CaseData:
     """One numeric-ordinal pass; retain one raw arc and compact carry only."""
+    require((decision_policy is None) is (admitted_plan is None),
+            "dynamic audit needs both admitted plan and decision policy")
+    if admitted_plan is not None:
+        require(encode(bundle["plan"]) == encode(admitted_plan)
+                and invocation["method_id"] == CONTINUATION_METHOD_ID,
+                "dynamic profile audit plan/method differs")
+    choose = decision if decision_policy is None else decision_policy
     result, manifest, capture = (read(root/name) for name in ("result.json", "index.json", "capture.json"))
     require(read(root/"base.json") == base and result["profile"] == invocation["profile"]
             and capture["identity"] == invocation, "E45 profile context differs")
@@ -533,12 +563,12 @@ def audit_profile(root: Path, bundle: CaseData, base: CaseData, invocation: Case
                 and entry["arc"]["path"] == f"flight/arc-{index:08d}.json.gz", "E45 sealed arc scope differs")
         arc = _arc(_file(root, entry["arc"]["path"], entry["arc"]["sha256"]))
         require(previous is None or previous["complete"] and accepted == index, "E45 dispatch after first refusal")
-        audit_arc(arc, plan[index], base, invocation["profile"], previous, origins)
+        audit_arc(arc, plan[index], base, invocation["profile"], previous, origins, admitted_plan=admitted_plan)
         require(encode(entry["endpoint"]) == encode(item["endpoint"]) == encode(compact(arc)), "E45 compact endpoint differs from raw")
         attempted += int(arc["attempted"])
         if index == 0:
             burn, burn_mass = arc, arc["end"][-1] if arc["complete"] else None
-        proof, reached, checks = endpoint(root, entry["capture"], arc, plan[index], invocation, bridge)
+        proof, reached, checks = endpoint(root, entry["capture"], arc, plan[index], invocation, bridge, admitted_plan=admitted_plan)
         require(not names & reached, "E45 receipt alias across ordinals")
         names.update(reached)
         checks_count += len(entry["capture"]["checks"])
@@ -555,8 +585,12 @@ def audit_profile(root: Path, bundle: CaseData, base: CaseData, invocation: Case
             require(arc["complete"] and burn_mass is not None, "E45 decision without complete endpoint")
             other = None if reference is None else reference[index]["endpoint"]
             mass = burn_mass if reference is None else reference[0]["endpoint"]["end"][-1]
-            rebuilt = decision(root, entry["capture"], arc, plan[index], invocation, bridge, bundle, base, other, mass, proof=proof)
+            rebuilt = choose(root, entry["capture"], arc, plan[index], invocation, bridge, bundle, base, other, mass, proof=proof)
             require(encode(chosen) == encode(rebuilt), "E45 endpoint proof/comparison/oracle decision differs")
+            if decision_policy is not None:
+                require(chosen["accepted"] is not True or proof["qualified_for_next_dispatch"] is True
+                        and (other is None or compare(arc["end"], other["end"])["passed"] is True),
+                        "continuation policy bypasses native/domain/profile gate")
             decisions += 1
             accepted += int(chosen["accepted"])
         require(chosen is not None and chosen["accepted"] is True or index == len(entries)-1,
@@ -671,3 +705,19 @@ def audit_records(root: Path, bundle: CaseData, base: CaseData, request: CaseDat
             "outcome": "ignition-baseline-confirmed" if complete else "ignition-baseline-refused-or-incomplete",
             "profiles": reports, "attempted_arcs": result["attempted_arcs"], "attempted_arcs_status": status,
             "direct_internal_observation": False, "target_closure": False, "physical_validation": False}
+
+
+def audit_trial_profile(
+    root: Path, bundle: CaseData, base: CaseData, invocation: CaseData,
+    bridge: CaseData, reference: list[CaseData] | None, *,
+    decision_policy: Callable[..., CaseData],
+) -> CaseData:
+    """Cold-replay a trial's native/physical ledger with its declared endpoint policy.
+
+    This is forward-half verification, not source compatibility admission,
+    reverse-branch lineage or terminal mission closure. The campaign owns those
+    independently checked boundaries.
+    """
+    admitted = validate_trial_plan(bundle["plan"])
+    return audit_profile(root, bundle, base, invocation, bridge, reference,
+                         decision_policy=decision_policy, admitted_plan=admitted)

@@ -1,0 +1,158 @@
+{
+  "full_make_passed": true,
+  "guarded_receipt_qualified": true,
+  "outer_replay_resource_wrapper_exit_code": 1,
+  "physical_validation": false,
+  "qualification": {
+    "bytes": 866870,
+    "path": "docs/adr/experiments/0456-qualification.json",
+    "sha256": "6cf7a1795b76b14a8584445d75231b8fc0703817bb36e8e9b4b8763b80c6fd59"
+  },
+  "replay_repeated": false,
+  "retained_mission_dispatched": false,
+  "schema": "ariadna-e46-implementation-verification-index-v1",
+  "scientific_imports_in_replay": 0,
+  "suite_summary": {
+    "bytes": 10829,
+    "path": "docs/adr/experiments/0456-qualification/suite-summary.json",
+    "sha256": "4777f9ade7136f37c0c8263910801100209a5f68cb211b00d14a4c0272568049"
+  },
+  "supplementary_files": {
+    "focused/e46-cold-entry-implementation-checks.json": {
+      "bytes": 2835,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-cold-entry-implementation-checks.json",
+      "sha256": "ce3cb3c164b9410551b67f64a9b4293db8a8e58699d856d970e1e86187aaca07"
+    },
+    "focused/e46-continuation-closure-artificial.stderr": {
+      "bytes": 0,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-continuation-closure-artificial.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused/e46-continuation-closure-artificial.stdout": {
+      "bytes": 99,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-continuation-closure-artificial.stdout",
+      "sha256": "5306a5bbb79376062d39b305eef47f4650886661403a1f0292514bc7acfac7e5"
+    },
+    "focused/e46-final-integration-focused-01.stderr": {
+      "bytes": 0,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-final-integration-focused-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused/e46-final-integration-focused-01.stdout": {
+      "bytes": 195,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-final-integration-focused-01.stdout",
+      "sha256": "dd59b692c5517cf429c5943c30cb5c000e456a5b3124d4556c6a53da97143d9d"
+    },
+    "focused/e46-final-integration-ruff-01.stderr": {
+      "bytes": 0,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-final-integration-ruff-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused/e46-final-integration-ruff-01.stdout": {
+      "bytes": 19,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-final-integration-ruff-01.stdout",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "focused/e46-final-integration-strict-01.stderr": {
+      "bytes": 0,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-final-integration-strict-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused/e46-final-integration-strict-01.stdout": {
+      "bytes": 45,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-final-integration-strict-01.stdout",
+      "sha256": "e100704efd79d707c2c8e21e8f643cd71afcf906342dc7ad0830859d153b0cf0"
+    },
+    "focused/e46-source-refusal-live-node.stderr": {
+      "bytes": 0,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-source-refusal-live-node.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused/e46-source-refusal-live-node.stdout": {
+      "bytes": 98,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-source-refusal-live-node.stdout",
+      "sha256": "bfb7345c62d7938734a2b10c1060fea3a9f5cff4ddb9e980aeabaf0904e7e05e"
+    },
+    "focused/e46-source-refusal-portable.stderr": {
+      "bytes": 0,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-source-refusal-portable.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused/e46-source-refusal-portable.stdout": {
+      "bytes": 124,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-source-refusal-portable.stdout",
+      "sha256": "567d03ab783eea7a3960fbe66b43ae24519c892c56e292942b36e3d0be75feca"
+    },
+    "focused/e46-source-refusal-ruff.stderr": {
+      "bytes": 0,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-source-refusal-ruff.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused/e46-source-refusal-ruff.stdout": {
+      "bytes": 19,
+      "path": "docs/adr/experiments/0456-qualification/focused/e46-source-refusal-ruff.stdout",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "focused/physical-reuse-v2.stderr": {
+      "bytes": 0,
+      "path": "docs/adr/experiments/0456-qualification/focused/physical-reuse-v2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused/physical-reuse-v2.stdout": {
+      "bytes": 100,
+      "path": "docs/adr/experiments/0456-qualification/focused/physical-reuse-v2.stdout",
+      "sha256": "db6de228c120b2915ea1fcff06ade618db24818a5995bc06b487416cc935e232"
+    },
+    "replay/guarded-receipt-replay.py": {
+      "bytes": 5335,
+      "path": "docs/adr/experiments/0456-qualification/replay/guarded-receipt-replay.py",
+      "sha256": "0dc6a0a74b4819c3b67cb5478216f685bf25e671f79132ac1cb3775d0650b8db"
+    },
+    "replay/receipt-replay.json": {
+      "bytes": 2815,
+      "path": "docs/adr/experiments/0456-qualification/replay/receipt-replay.json",
+      "sha256": "39565de51a5b96d73838f4ec2a6d810a4fae42b30f3c3200455e0b926b9fae58"
+    },
+    "replay/receipt-replay.stderr": {
+      "bytes": 87,
+      "path": "docs/adr/experiments/0456-qualification/replay/receipt-replay.stderr",
+      "sha256": "cdd9ba9d672a67322fe857dde28ebe2cfb7b421623a5a3592fa89e314ac8e406"
+    },
+    "replay/receipt-replay.stdout": {
+      "bytes": 196,
+      "path": "docs/adr/experiments/0456-qualification/replay/receipt-replay.stdout",
+      "sha256": "6c49c22e699644741a04a3c298191df95cb9011bb39466d4cca743e09d617f58"
+    },
+    "replay/resource-wrapper.json": {
+      "bytes": 734,
+      "path": "docs/adr/experiments/0456-qualification/replay/resource-wrapper.json",
+      "sha256": "749716ad0984966aa57cdcded3f88e701c335d47ea05ecf994373ba946a5b0b1"
+    },
+    "retention.stderr": {
+      "bytes": 753,
+      "path": "docs/adr/experiments/0456-qualification/retention.stderr",
+      "sha256": "d7bd6811e04a4647b6e99efa0297670c275dbe5988cbcbace17184bee6bc0e73"
+    },
+    "retention.stdout": {
+      "bytes": 1039,
+      "path": "docs/adr/experiments/0456-qualification/retention.stdout",
+      "sha256": "982d9ad7ca5356fc8c2f5bf34cc0a3734529d377a275177d708f68de622e5b47"
+    },
+    "reviews/metadata-review.json": {
+      "bytes": 3762,
+      "path": "docs/adr/experiments/0456-qualification/reviews/metadata-review.json",
+      "sha256": "aaf4482ee6ac2cb0976711183e97cd81347ba06a37c692eb3cff51d0798464a6"
+    },
+    "reviews/metadata-review.md": {
+      "bytes": 2210,
+      "path": "docs/adr/experiments/0456-qualification/reviews/metadata-review.md",
+      "sha256": "e93b26e5a6c577fa226803b4f080a4ffe0fe5c8eb2fe374638b452acf9b6812e"
+    },
+    "source-api-review.md": {
+      "bytes": 6861,
+      "path": "docs/adr/experiments/0456-qualification/source-api-review.md",
+      "sha256": "57217e19066f1c254c1d82ffde6939b143a94f06a231690c1c9084fd6da6a725"
+    }
+  },
+  "target_closure": false
+}

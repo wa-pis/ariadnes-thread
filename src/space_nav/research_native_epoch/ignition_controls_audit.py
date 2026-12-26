@@ -29,7 +29,8 @@ CLOCK_METHOD = "e45-constant-seven-clock-control-v1"
 
 def audit_primitive(item: CaseData, *, kind: str, ordinal: int, segment: CaseData | None,
                     outside: CaseData | None, profile: str, frozen: CaseData,
-                    frozen_sha256: str, sources: CaseData, bridge: CaseData) -> CaseData:
+                    frozen_sha256: str, sources: CaseData, bridge: CaseData,
+                    admitted_plan: CaseData | None = None) -> CaseData:
     """Reconstruct one primitive before the next dispatch; never execute native code."""
     require(kind in ("time", "zero-ode") and profile in PROFILE_IDS
             and type(ordinal) is int and ordinal >= 0, "E45 primitive scope invalid")
@@ -40,10 +41,16 @@ def audit_primitive(item: CaseData, *, kind: str, ordinal: int, segment: CaseDat
                 "source_sha256": sources, "terminal_bridge_sha256": bridge["canonical_record_sha256"]}
     require(item["identity"] == identity, "E45 primitive identity differs")
     if segment is not None:
-        validate_segment(segment)
+        if admitted_plan is None:
+            validate_segment(segment)
+        else:
+            from .ignition_contract import validate_trial_segment
+
+            validate_trial_segment(segment, admitted_plan)
         start, stop, index = segment["start_epoch_tdb_s_hex"], segment["end_epoch_tdb_s_hex"], segment["index"]
         name = f"{kind}-{segment['name']}"
-        require(outside is None and ordinal == index-1, "E45 primitive ordinal differs")
+        require(outside is None and (admitted_plan is not None or ordinal == index-1),
+                "E45 primitive ordinal differs")
     else:
         require(type(outside) is dict and kind == "time" and ordinal == 0, "E45 missing outside input")
         previous = outside["predecessor_constructor"]
@@ -219,10 +226,11 @@ def _dependency(item: CaseData, frozen: CaseData, profile: str, index: int,
 
 
 def _tnw(row: CaseData, burn: CaseData, frozen: CaseData, pin: str,
-         trial: CaseData, profile: str, sources: CaseData) -> None:
+         trial: CaseData, profile: str, sources: CaseData, *,
+         expected_first_error: CaseData | None = None) -> None:
     """Original startup attestation bound to the explicit manufactured seed digest."""
     custody = row["capture"]
-    require(custody["status"] == "armed" and custody["first_error"] is None
+    require(custody["status"] == "armed" and custody["first_error"] == expected_first_error
             and custody["sidecar_sha256"] is None and len(custody["admissions"]) == 1,
             "E45 original TNW startup attestation missing/refused")
     admission, = custody["admissions"]

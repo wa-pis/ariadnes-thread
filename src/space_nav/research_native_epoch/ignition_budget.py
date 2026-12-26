@@ -9,7 +9,10 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping
 from typing import Any, Protocol
 
-from .ignition_contract import PROFILE_IDS, digest, validate_plan, validate_segment
+from .ignition_contract import (
+    PROFILE_IDS, digest, validate_plan, validate_segment, validate_trial_plan,
+    validate_trial_segment,
+)
 
 
 class IgnitionBudgetError(ValueError):
@@ -42,12 +45,20 @@ class IgnitionBudget:
     __slots__ = (
         "_candidate", "_profile", "_plan_sha256", "_length", "_cancelled",
         "_controls", "_evaluations", "_attempted", "_accepted", "_pending",
-        "_dispatched", "_stopped",
+        "_dispatched", "_stopped", "_segment_validator",
     )
 
     def __init__(
         self, candidate_id: str, *, plan: Mapping[str, Any], profile: str,
         cancelled: Callable[[], None] | None = None,
+    ) -> None:
+        self._initialize(candidate_id, admitted=validate_plan(plan), profile=profile,
+                         cancelled=cancelled, segment_validator=validate_segment)
+
+    def _initialize(
+        self, candidate_id: str, *, admitted: Mapping[str, Any], profile: str,
+        cancelled: Callable[[], None] | None,
+        segment_validator: Callable[[Mapping[str, Any]], dict[str, Any]],
     ) -> None:
         if type(candidate_id) is not str or candidate_id != "d0004-t0001":
             raise IgnitionBudgetError("E45 budget: candidate differs")
@@ -56,7 +67,7 @@ class IgnitionBudget:
             raise IgnitionBudgetError("E45 budget: profile differs")
         if cancelled is not None and not callable(cancelled):
             raise IgnitionBudgetError("E45 budget: cancellation must be callable")
-        admitted = validate_plan(plan)
+        self._segment_validator = segment_validator
         self._candidate = candidate_id
         self._profile = profiles.get(profile, profile)
         self._plan_sha256 = digest(admitted)
@@ -115,7 +126,7 @@ class IgnitionBudget:
         """Bind the exact next ordinal/name/epoch/origin before shared dispatch."""
         self.check()
         try:
-            admitted = validate_segment(segment)
+            admitted = self._segment_validator(segment)
         except (TypeError, ValueError):
             self._stopped = True
             raise
@@ -145,7 +156,7 @@ class IgnitionBudget:
         """Close one fully accepted/published attempt without copying a ledger."""
         self.check()
         try:
-            admitted = validate_segment(segment)
+            admitted = self._segment_validator(segment)
         except (TypeError, ValueError):
             self._stopped = True
             raise
@@ -171,3 +182,18 @@ class IgnitionBudget:
             "pending_dispatched": self._dispatched, "stopped": self._stopped,
             "complete": self._accepted == self._length and not self._stopped,
         }
+
+
+class TrialIgnitionBudget(IgnitionBudget):
+    """The same monotonic dispatch accounting bound to one admitted trial plan."""
+
+    __slots__ = ()
+
+    def __init__(
+        self, candidate_id: str, *, plan: Mapping[str, Any], profile: str,
+        cancelled: Callable[[], None] | None = None,
+    ) -> None:
+        admitted = validate_trial_plan(plan)
+        self._initialize(candidate_id, admitted=admitted, profile=profile,
+            cancelled=cancelled,
+            segment_validator=lambda segment: validate_trial_segment(segment, admitted))

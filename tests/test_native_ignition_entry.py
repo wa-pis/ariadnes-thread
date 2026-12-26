@@ -414,7 +414,9 @@ def assert_saved_ignition_plan(value: CaseData) -> None:
 
 def test_current_actual_saved_entry_is_isolated_and_science_free(tmp_path: Path) -> None:
     from checkpoint_ci_admission import exception_line
-    from ignition_ci_admission import installed_ignition_refusal, static_ignition_operands
+    from ignition_ci_admission import (
+        continuation_source_refusal, installed_ignition_refusal, static_ignition_operands,
+    )
 
     wrapper, output = tmp_path/"current_saved.py", tmp_path/"saved.json"
     cold_wrapper(wrapper, fake=False)
@@ -432,11 +434,13 @@ def test_current_actual_saved_entry_is_isolated_and_science_free(tmp_path: Path)
         assert not output.exists()
         assert {p.name for p in tmp_path.iterdir()} == {"current_saved.py"}
         return
-    assert process.returncode == 0, process.stderr.decode()
-    value = read(output)
-    assert_saved_ignition_plan(value)
-    assert value == saved
-    assert {p.name for p in tmp_path.iterdir()} == {"current_saved.py", "saved.json"}
+    # E46 introduces a distinct executable policy. The frozen E45 mission
+    # entry must reject it; saved contract positives above remain mandatory.
+    refusal = continuation_source_refusal(REPO)
+    assert process.returncode != 0
+    assert process.stderr.decode().splitlines()[-1] == exception_line(refusal)
+    assert not output.exists()
+    assert {p.name for p in tmp_path.iterdir()} == {"current_saved.py"}
 
 
 @pytest.mark.parametrize("damage", ["matching", "changed", "missing", "linked"])

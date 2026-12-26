@@ -1,4 +1,7 @@
-"""Frozen full-volume E45 manufactured qualification; native execution is explicit.
+"""Fixed-plan full-volume manufactured qualification; native execution is explicit.
+
+Current-source inventory is descriptive. Historical E45 mission admission stays
+separately restrictive when a later campaign changes executable sources.
 
 Constant-seven clock controls and the actual nonzero-thrust controller are
 separate.  Every raw observation is a lossless per-ordinal file; only one
@@ -351,9 +354,13 @@ def _record_constructor(
 
 def _controller_profiles(root: Path, data: dict[str, Any], bundle: dict[str, Any], sources: dict[str, str],
                          authority: dict[str, Any], process: dict[str, Any],
-                         profiles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+                         profiles: list[dict[str, Any]], *, dynamic: bool = False,
+                         stop_after: int | None = None) -> list[dict[str, Any]]:
     from tudatpy.dynamics import propagation_setup
+    from space_nav.research_native_epoch.ignition_contract import CONTINUATION_METHOD_ID
 
+    assert stop_after is None or dynamic and type(stop_after) is int and 0 < stop_after < len(bundle["plan"]["segments"])
+    expected_count = len(bundle["plan"]["segments"]) if stop_after is None else stop_after
     reference: list[dict[str, Any]] = []
     pending: dict[str, Any] = {}
     active_profile, active_index = "", 0
@@ -405,6 +412,8 @@ def _controller_profiles(root: Path, data: dict[str, Any], bundle: dict[str, Any
             invocation = {"stage": "E45.2", "kind": data["fixture"]["model_id"], "profile": profile,
                 "frozen_inputs_sha256": CONTROL_SHA, "source_sha256": sources, "clock": bundle["clock"],
                 "plan_sha256": digest(bundle["plan"]), "terminal_bridge_sha256": authority["canonical_record_sha256"]}
+            if dynamic:
+                invocation["method_id"] = CONTINUATION_METHOD_ID
             profile_item = {"profile": profile, "identity": invocation, "controller_row": None, "observations": []}
             profiles.append(profile_item)
             session = capture.CaptureSession(epoch_dir, invocation, qualifier=lambda: bundle["clock"], terminal=True)
@@ -420,11 +429,13 @@ def _controller_profiles(root: Path, data: dict[str, Any], bundle: dict[str, Any
                 active_index = index
                 segment = bundle["plan"]["segments"][index]
                 slot = segment["origin_slot"]
-                if index in (0, 1, 25):
-                    assert slot not in origins
+                if slot not in origins:
                     origins[slot] = incoming[:3]
+                metadata = ignition_audit.metadata(segment, profile)
+                if dynamic:
+                    metadata = ignition_audit.metadata(segment, profile, method_id=CONTINUATION_METHOD_ID)
                 current_scope = session.bind_arc(segment["name"], incoming=incoming, origin=origins[slot],
-                                                metadata=ignition_audit.metadata(segment, profile))
+                                                metadata=metadata)
                 current_scope.__enter__()
 
             def dependency(index: int) -> dict[str, Any]:
@@ -459,7 +470,8 @@ def _controller_profiles(root: Path, data: dict[str, Any], bundle: dict[str, Any
                 published = _write_gzip(path, item)
                 profile_item["observations"].append({"index": index, "path": str(path.relative_to(root)),
                                                       "sha256": published["sha256"]})
-                proof, _, _ = ignition_audit.endpoint(folder, view, record, segment, invocation, authority)
+                proof, _, _ = ignition_audit.endpoint(folder, view, record, segment, invocation, authority,
+                    **({"admitted_plan": bundle["plan"]} if dynamic else {}))
                 decision: dict[str, Any] = {"proof": proof}
                 assert proof["qualified_for_next_dispatch"] is True, proof
                 if index:
@@ -474,13 +486,16 @@ def _controller_profiles(root: Path, data: dict[str, Any], bundle: dict[str, Any
                     reference.append({"index": index, "path": str(path.relative_to(root)),
                                       "sha256": published["sha256"], "end": list(record["end"])})
                 _write(folder / f"decision-{index:04d}.json", decision)
+                if stop_after is not None and index + 1 == stop_after:
+                    raise ValueError("manufactured dynamic-prefix stop after admitted endpoint")
                 if index + 1 < len(bundle["plan"]["segments"]):
                     bind(index + 1, record["end"])
 
             with session:
                 try:
                     bind(0, words((*setup.seed.initial_state_si, setup.seed.initial_mass_kg)))
-                    row = ignition_flight.evaluate(setup, bundle["trial"], profile, flight_dir,
+                    evaluator = ignition_flight.evaluate_trial if dynamic else ignition_flight.evaluate
+                    row = evaluator(setup, bundle["trial"], profile, flight_dir,
                         retain, prefix_check=None, endpoint_check=checked, cancelled=lambda: None)
                     profile_item["controller_row"] = row
                     _write(folder / "profile.json", row)
@@ -503,9 +518,14 @@ def _controller_profiles(root: Path, data: dict[str, Any], bundle: dict[str, Any
                         if current_scope is not None:
                             current_scope.__exit__(None, None, None)
                             current_scope = None
-            assert row is not None and row["status"] == "complete" and row["attempted_arcs"] == 4398, row
-            assert count == len(profile_item["observations"]) == 4398
-    assert process["attempted_native_arcs"] == process["returned_native_arcs"] == 8796
+            assert row is not None and row["attempted_arcs"] == expected_count, row
+            if stop_after is None:
+                assert row["status"] == "complete", row
+            else:
+                assert row["status"] == "blocked" and row["error"]["type"] == "ValueError", row
+                assert row["error"]["message"] == "manufactured dynamic-prefix stop after admitted endpoint", row
+            assert count == len(profile_item["observations"]) == expected_count
+    assert process["attempted_native_arcs"] == process["returned_native_arcs"] == 2*expected_count
     return profiles
 
 
@@ -737,11 +757,12 @@ def test_pack_seals_manifest_first_and_verifies_all_member_digests(tmp_path: Pat
 @pytest.mark.skipif(platform.system() != "Darwin" or platform.machine() != "arm64", reason="pinned native Time ABI")
 def test_frozen_ignition_clock_origin_and_actual_controller_qualification(tmp_path: Path) -> None:
     from space_nav.research_native_epoch import ignition_entry, ignition_workflow
+    from space_nav.research_native_epoch.continuation_inventory import current_inventory
     from space_nav.research_native_epoch.ignition_controls_audit import audit_controls
 
     bundle = ignition_workflow.NativeBoundary.saved(ROOT)
     data = controls(bundle)
-    expected = ignition_entry.inventory(ROOT, ignition_workflow.NativeBoundary(), bundle)
+    expected = current_inventory(ROOT, ignition_workflow.NativeBoundary(), bundle)
     authority = ignition_entry.bridge(bundle["prior_E43_qualification"]["terminal_bridge"], bundle)
     root = tmp_path / "native-controls"
     manifest = collect(root, data, expected=expected, bundle=bundle, authority=authority)
