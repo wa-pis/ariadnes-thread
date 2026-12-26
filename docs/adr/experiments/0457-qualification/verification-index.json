@@ -1,0 +1,270 @@
+{
+  "adjunct_copy_elapsed_s_before_index": 0.007376416004262865,
+  "claims_unchanged_in_replay": true,
+  "focused_artifact_manifest": {
+    "bytes": 11744,
+    "path": "docs/adr/experiments/0457-qualification/focused-artifacts.json",
+    "sha256": "3815803d053fe7293204c5d93ba087b6b25800e5c8fe5ba66bc887ec66e01d5d"
+  },
+  "focused_artifacts_recopied": false,
+  "full_make_passed": true,
+  "guarded_receipt_qualified": true,
+  "native_packages_recollected": false,
+  "outer_exit_scope": "Caller-supplied actual completed wrapper exit; distinct from saved child qualification result",
+  "outer_replay_resource_wrapper_exit_code": 0,
+  "physical_validation": false,
+  "qualification": {
+    "bytes": 867094,
+    "path": "docs/adr/experiments/0457-qualification.json",
+    "sha256": "0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d"
+  },
+  "qualification_rewritten": false,
+  "replay_executed_by_this_archiver": false,
+  "replay_repeated": false,
+  "resources": {
+    "full_make": {
+      "cpu_s": 9040.582451,
+      "elapsed_s": 9108.576532709063,
+      "maximum_resident_set_size_bytes": 1943699456,
+      "rss_definition": "wait4 rusage of directly awaited Make; Darwin RSS bytes, Linux KiB converted; per-lane resources unmeasured"
+    },
+    "guarded_replay": {
+      "cpu_s": 181.469708,
+      "elapsed_s": 184.79351112502627,
+      "maximum_resident_set_size_bytes": 1178992640,
+      "rss_definition": "RUSAGE_SELF; Darwin bytes, Linux KiB converted to bytes"
+    },
+    "outer_replay_resources": "See copied qualification-guard.stderr; no missing metric inferred",
+    "retention": {
+      "cpu_s": 6.6508590000000005,
+      "elapsed_s": 6.857352874940261,
+      "maximum_resident_set_size_bytes": 989773824,
+      "resource_scope": "Directly awaited retainer child; hashing/prelaunch validation excluded; not fullMake or science resources"
+    }
+  },
+  "retained_mission_dispatched": false,
+  "schema": "ariadna-e46-implementation-verification-index-v1",
+  "scientific_imports_in_replay": 0,
+  "source_review": {
+    "path": "docs/adr/experiments/0457-qualification/source-api-review.json",
+    "sha256": "3b1f5003c024388698b954699c26a136d258ba0c421f379ddfd1a47fea577c52"
+  },
+  "suite_summary": {
+    "bytes": 12514,
+    "path": "docs/adr/experiments/0457-qualification/suite-summary.json",
+    "sha256": "f5edb044b42909ffeb53be52b5c26c3e6255690ce941b852ac16a9e0f3548b55"
+  },
+  "supplementary_files": [
+    {
+      "bytes": 6165,
+      "label": "retainer-launcher.py",
+      "original_path": "/private/tmp/e46-balanced-retain-launcher-01.py",
+      "path": "docs/adr/experiments/0457-qualification/verification/retainer-launcher.py",
+      "sha256": "02507c305523a5a872880d4061ac76c6882a4097a9622c99b117e266c14fcd38"
+    },
+    {
+      "bytes": 19495,
+      "label": "retainer-command.json",
+      "original_path": "/private/tmp/e46-balanced-retain-command-01.json",
+      "path": "docs/adr/experiments/0457-qualification/verification/retainer-command.json",
+      "sha256": "5f18fff7cd34c069327de80e1185b4979918eacb0d2a6c9be5d03ff24e983a36"
+    },
+    {
+      "bytes": 3461,
+      "label": "retainer-command.txt",
+      "original_path": "/private/tmp/e46-balanced-retain-command-01.txt",
+      "path": "docs/adr/experiments/0457-qualification/verification/retainer-command.txt",
+      "sha256": "559c8c684b88790f2449039747d90c1db24d899c3f3eed431a3cb676e5c7f50e"
+    },
+    {
+      "bytes": 4507,
+      "label": "retainer-instructions.md",
+      "original_path": "/private/tmp/e46-balanced-retain-qualification-01.md",
+      "path": "docs/adr/experiments/0457-qualification/verification/retainer-instructions.md",
+      "sha256": "b596707fb4a9184875849a6777cfb656883cb45fdc3e731bc4b78d442de73a25"
+    },
+    {
+      "bytes": 4102,
+      "label": "retainer-review.json",
+      "original_path": "/private/tmp/e46-balanced-retainer-review-01.json",
+      "path": "docs/adr/experiments/0457-qualification/verification/retainer-review.json",
+      "sha256": "ce8d3c6f5cc1dbfbcede8866e92c463eaa1b621be1fb98e159a9b392660ba3db"
+    },
+    {
+      "bytes": 3761,
+      "label": "retainer-review.md",
+      "original_path": "/private/tmp/e46-balanced-retainer-review-01.md",
+      "path": "docs/adr/experiments/0457-qualification/verification/retainer-review.md",
+      "sha256": "b58017c734142d2f3649699160c20e84da6e204f6bb16c58ebcec5d197f5365e"
+    },
+    {
+      "bytes": 7565,
+      "label": "qualification-guard.py",
+      "original_path": "/private/tmp/e46-relative-qualification-replay-01.py",
+      "path": "docs/adr/experiments/0457-qualification/verification/qualification-guard.py",
+      "sha256": "c2726f8b6653411e3fa81d3167bc4ae182b8b75d9340a70008b9feff6095f2bd"
+    },
+    {
+      "bytes": 4539,
+      "label": "qualification-guard-review.json",
+      "original_path": "/private/tmp/e46-relative-qualification-guard-review-01.json",
+      "path": "docs/adr/experiments/0457-qualification/verification/qualification-guard-review.json",
+      "sha256": "c733bc10caa69ece72981e435f375b0000a60b5eba3a1288c423ecdef6b0a617"
+    },
+    {
+      "bytes": 4040,
+      "label": "qualification-guard-review.md",
+      "original_path": "/private/tmp/e46-relative-qualification-guard-review-01.md",
+      "path": "docs/adr/experiments/0457-qualification/verification/qualification-guard-review.md",
+      "sha256": "a4f497480ce3b625be98a0466b2439274a3cf4100c09acf1adade1f64cf0010c"
+    },
+    {
+      "bytes": 6855,
+      "label": "qualification-and-execution-procedure.md",
+      "original_path": "/private/tmp/e46-relative-qualification-and-execution-procedure-01.md",
+      "path": "docs/adr/experiments/0457-qualification/verification/qualification-and-execution-procedure.md",
+      "sha256": "7861d9e244994426a9b83f2cd47f2b5a0cbef4f6cccaf266482a51cd8b8b8173"
+    },
+    {
+      "bytes": 1128,
+      "label": "full-observer.stdout",
+      "original_path": "/private/tmp/e46-balanced-full-observer-01.stdout",
+      "path": "docs/adr/experiments/0457-qualification/verification/full-observer.stdout",
+      "sha256": "07b810a1fe4088bbd1533a64f64af4ae05f5ecdeba927fb16bba7a3a2ca95471"
+    },
+    {
+      "bytes": 762,
+      "label": "full-observer.stderr",
+      "original_path": "/private/tmp/e46-balanced-full-observer-01.stderr",
+      "path": "docs/adr/experiments/0457-qualification/verification/full-observer.stderr",
+      "sha256": "18ccde6278a12788fdf039ed03287558c2bb2427776acabce4837206848eb8c0"
+    },
+    {
+      "bytes": 8013,
+      "label": "retention-run/started.json",
+      "original_path": "/private/tmp/e46-balanced-retention-run-01/started.json",
+      "path": "docs/adr/experiments/0457-qualification/verification/retention-run/started.json",
+      "sha256": "6ff7dcd61f835fd9b69556667eb9796dab042f999dec3f419aaa6fedc2a0fe95"
+    },
+    {
+      "bytes": 4945,
+      "label": "retention-run/result.json",
+      "original_path": "/private/tmp/e46-balanced-retention-run-01/result.json",
+      "path": "docs/adr/experiments/0457-qualification/verification/retention-run/result.json",
+      "sha256": "d4c6e65660c2e092a8d8fd8d1ac06a93e886e3ac053a216cb3137ab4868acd75"
+    },
+    {
+      "bytes": 1115,
+      "label": "retention-run/stdout",
+      "original_path": "/private/tmp/e46-balanced-retention-run-01/stdout",
+      "path": "docs/adr/experiments/0457-qualification/verification/retention-run/stdout",
+      "sha256": "b8e984d266dfad659855f4335231d75fdc71d73b6efd518617f10b4ec169647f"
+    },
+    {
+      "bytes": 0,
+      "label": "retention-run/stderr",
+      "original_path": "/private/tmp/e46-balanced-retention-run-01/stderr",
+      "path": "docs/adr/experiments/0457-qualification/verification/retention-run/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2943,
+      "label": "qualification-guard-result.json",
+      "original_path": "/private/tmp/e46-relative-guarded-qualification-replay-01.json",
+      "path": "docs/adr/experiments/0457-qualification/verification/qualification-guard-result.json",
+      "sha256": "222bd16da322e72c004fe711ee1d3379e916e51ea28d2ab83b3fb418a04f3150"
+    },
+    {
+      "bytes": 196,
+      "label": "qualification-guard.stdout",
+      "original_path": "/private/tmp/e46-relative-guarded-qualification-replay-01.stdout",
+      "path": "docs/adr/experiments/0457-qualification/verification/qualification-guard.stdout",
+      "sha256": "296d72b0b892f1ed958a7a144137467622c7ca63d208bd232b4696030136a610"
+    },
+    {
+      "bytes": 758,
+      "label": "qualification-guard.stderr",
+      "original_path": "/private/tmp/e46-relative-guarded-qualification-replay-01.stderr",
+      "path": "docs/adr/experiments/0457-qualification/verification/qualification-guard.stderr",
+      "sha256": "3683fad09d476cbb89c24d5f40b165aeb3aa3e750262d6d20a254871139b1e21"
+    },
+    {
+      "bytes": 33244,
+      "label": "post-documentation-inventory.json",
+      "original_path": "/private/tmp/e46-balanced-post-documentation-inventory-01.json",
+      "path": "docs/adr/experiments/0457-qualification/verification/post-documentation-inventory.json",
+      "sha256": "ed38fa82beec07946966ce4e1d4b59645633c764c40a712dd0d6a56d6267ca6a"
+    },
+    {
+      "bytes": 0,
+      "label": "post-documentation-inventory.stdout",
+      "original_path": "/private/tmp/e46-balanced-post-documentation-inventory-01.stdout",
+      "path": "docs/adr/experiments/0457-qualification/verification/post-documentation-inventory.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "label": "post-documentation-inventory.stderr",
+      "original_path": "/private/tmp/e46-balanced-post-documentation-inventory-01.stderr",
+      "path": "docs/adr/experiments/0457-qualification/verification/post-documentation-inventory.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 19386,
+      "label": "qualification-metadata-review.json",
+      "original_path": "/private/tmp/e46-balanced-qualification-metadata-review-01.json",
+      "path": "docs/adr/experiments/0457-qualification/verification/qualification-metadata-review.json",
+      "sha256": "ac76aa34bc1b2e49022327f8f682c2b491044cd1e829f02b2d5ea0f60a7f8dcc"
+    },
+    {
+      "bytes": 2647,
+      "label": "qualification-metadata-review.md",
+      "original_path": "/private/tmp/e46-balanced-qualification-metadata-review-01.md",
+      "path": "docs/adr/experiments/0457-qualification/verification/qualification-metadata-review.md",
+      "sha256": "47aef65b5169185be0f9fdb2bacada3cac204f45555e1416772831ce201336bf"
+    },
+    {
+      "bytes": 4190,
+      "label": "source-api-review.md",
+      "original_path": "/private/tmp/e46-balanced-source-api-review-01.md",
+      "path": "docs/adr/experiments/0457-qualification/verification/source-api-review.md",
+      "sha256": "e2900e146d37b251d2995bad5af44068420124b608e5b3faac4d9df26bd96822"
+    },
+    {
+      "bytes": 45,
+      "label": "publication-strict.stdout",
+      "original_path": "/private/tmp/e46-balanced-publication-strict-01.stdout",
+      "path": "docs/adr/experiments/0457-qualification/verification/publication-strict.stdout",
+      "sha256": "e100704efd79d707c2c8e21e8f643cd71afcf906342dc7ad0830859d153b0cf0"
+    },
+    {
+      "bytes": 0,
+      "label": "publication-strict.stderr",
+      "original_path": "/private/tmp/e46-balanced-publication-strict-01.stderr",
+      "path": "docs/adr/experiments/0457-qualification/verification/publication-strict.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 19,
+      "label": "publication-ruff.stdout",
+      "original_path": "/private/tmp/e46-balanced-publication-ruff-01.stdout",
+      "path": "docs/adr/experiments/0457-qualification/verification/publication-ruff.stdout",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "bytes": 0,
+      "label": "publication-ruff.stderr",
+      "original_path": "/private/tmp/e46-balanced-publication-ruff-01.stderr",
+      "path": "docs/adr/experiments/0457-qualification/verification/publication-ruff.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12046,
+      "label": "adjunct-retention-script.py",
+      "original_path": "/private/tmp/e46-balanced-retain-verification-01.py",
+      "path": "docs/adr/experiments/0457-qualification/verification/adjunct-retention-script.py",
+      "sha256": "e9fc78bb5682802d16d380efcfa31c2dac6d683bab422b089955dbf222cef358"
+    }
+  ],
+  "target_closure": false
+}

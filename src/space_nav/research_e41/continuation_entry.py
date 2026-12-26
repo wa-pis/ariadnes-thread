@@ -40,7 +40,8 @@ PRIOR_Q = "docs/adr/experiments/0455-recovery-qualification.json"
 PRIOR_SHA256 = "fe1374f866c512739451809d0f57125634d6e23b3ea674c1ecc2d8eca6aa9fb8"
 _ALLOWED = frozenset(f"src/space_nav/research_native_epoch/{name}.py" for name in (
     "ignition_contract", "ignition_flight", "ignition_budget", "ignition_audit",
-    "ignition_workflow", "ignition_controls_audit"))
+    "ignition_workflow", "ignition_controls_audit")) | frozenset({
+    "src/space_nav/research_e41/numerics.py"})
 
 
 class Boundary(Protocol):

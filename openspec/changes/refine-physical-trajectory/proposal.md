@@ -6,8 +6,7 @@ On the authentic saved model it predicts joint improvement where the original
 position-dominated objective selected speed worsening. This changes neither
 physical residuals nor strict prediction/actual acceptance. Legacy solver
 default remains exact; current E46 records and cold replay require the explicit
-relative-block-v1 recipe. E46.4 implementation/fresh qualification precedes
-E46.5 distinct native execution from the unchanged accepted baseline. No
+relative-block-v1 recipe. E46.4 is qualified: [fresh Q](../../../docs/adr/experiments/0457-qualification.json) and [verification](../../../docs/adr/experiments/0457-qualification/verification-index.json) bind 12,329 portable / 532 live passes, frozen checkout and same-generation native packages; guarded receipt passes with zero science imports and unchanged claims. Publish/verify before E46.5 distinct native execution from the unchanged accepted baseline. No
 extra norm/component constraints, new optimizer/backend, consumed resumption,
 mission/vehicle/gate change or arbitrary quota. All ADR0456 dynamic physical
 construction, Broyden/refresh/reuse and actual unreset confirmation remain.

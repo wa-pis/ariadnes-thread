@@ -112,8 +112,21 @@ def _solver_returns(root: Path, relative: str, index: int, proposal: Record) -> 
         n.need(not path.is_symlink() and path.read_bytes() == encode(value), "E46 raw solver return differs")
 
 
+def _balanced_solve(model: Record, baseline: Record, domain: n.Domain, radius: float,
+                    *, record_return: Callable[[Record], None] | None = None) -> Record:
+    """Use relative block weights only for the existing solver's objective."""
+    return n.solve(model, baseline, domain, radius, balance_blocks=True,
+                   record_return=record_return)
+
+
+def _prediction(model: Record, baseline: Record, proposed: Record, domain: n.Domain) -> Record:
+    n.need(proposed.get("objective_kind") == "relative-block-v1",
+           "E46 proposal objective differs")
+    return n.audit_prediction(model, baseline, proposed, domain)
+
+
 def drive(root: Path, bundle: Record, base: Record, store: Observations, initial: Record,
-          *, solver: Solver = n.solve) -> Record:
+          *, solver: Solver = _balanced_solve) -> Record:
     """Progress to strict confirmation or a retained measured stop, without quotas."""
     n.need(not (root/"initial.json").exists(), "E46 campaign cannot be resumed")
     _initial(initial, store)
@@ -190,7 +203,7 @@ def drive(root: Path, bundle: Record, base: Record, store: Observations, initial
         proposed, solver_directory = _solve(solver, root, count, state["model"], current, domain, radius)
         n.need(digest({"model": state["model"], "baseline": current}) == frozen_prediction,
                "E46 solver changed frozen predictor operands")
-        prediction = n.audit_prediction(state["model"], current, proposed, domain)
+        prediction = _prediction(state["model"], current, proposed, domain)
         n.need(encode(prediction) == encode(proposed), "E46 independent prediction audit differs")
         event = {"kind": "attempt", "state_sha256": digest(state), "proposal": proposed,
                  "candidate": None, "t3": None, "profile": None, "result": {"confirmed": False},
@@ -361,7 +374,7 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
         if event["cancelled_before_t2"] or event["cancelled_before_t3"]:
             n.need(event["t3"] is event["profile"] is event["next_model"] is None,
                    "E46 T3 evidence after cancellation")
-        proposal = n.audit_prediction(state["model"], current, event["proposal"], domain)
+        proposal = _prediction(state["model"], current, event["proposal"], domain)
         n.need(encode(proposal) == encode(event["proposal"]), "E46 frozen prediction differs")
         result: Record = {"confirmed": False}
         refs = []

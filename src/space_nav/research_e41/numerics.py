@@ -347,6 +347,24 @@ def _violation(rows: Matrix, limits: Vector, offset: Vector) -> float:
     return max(0.0, *(-v for v in _margins(rows, limits, offset)))
 
 
+def _balanced_objective(raw: Record) -> bool:
+    if "objective_kind" not in raw:
+        return False
+    need(type(raw["objective_kind"]) is str and raw["objective_kind"] == "relative-block-v1",
+         "unknown affine objective kind")
+    return True
+
+
+def _objective_workview(matrix: Matrix, base: Vector, balance_blocks: bool) -> tuple[Matrix, Vector]:
+    """Scale only objective operands; physical residuals and gates stay unchanged."""
+    if not balance_blocks:
+        return matrix, base
+    scales = tuple(max(1.0, value) for value in norms(base))
+    return (tuple(tuple(value / scales[i // 3] for value in row)
+                  for i, row in enumerate(matrix)),
+            tuple(value / scales[i // 3] for i, value in enumerate(base)))
+
+
 def _objective(matrix: Matrix, base: Vector, common: float) -> tuple[
     Callable[[Vector], float], Callable[[Vector], Vector]
 ]:
@@ -421,23 +439,26 @@ def _capture(result: Any, batch: int, rows: Matrix, limits: Vector,
 
 def solve(model: Record, baseline: Record, dom: Domain, radius: float,
           feasible: Callable[[Vector], bool] | None = None, *, initial_batch: int = 64,
-          record_return: Callable[[Record], None] | None = None) -> Record:
-    """Solve the constrained affine problem; retain every SLSQP batch verbatim."""
+          record_return: Callable[[Record], None] | None = None,
+          balance_blocks: bool = False) -> Record:
+    """Solve the affine problem; optionally balance only its objective workview."""
+    need(type(balance_blocks) is bool, "balance_blocks must be boolean")
+    recipe = {"objective_kind": "relative-block-v1"} if balance_blocks else {}
     import numpy as np
     from scipy.optimize import minimize
 
     matrix, _, _ = _model(model)
-    base = scaled(baseline)
+    matrix, base = _objective_workview(matrix, scaled(baseline), balance_blocks)
     radius = _number(radius, "trust radius")
     need(radius > 0.0, "trust radius must be positive")
     need(type(initial_batch) is int and initial_batch > 0, "invalid SLSQP iteration batch")
     need(record_return is None or callable(record_return), "invalid solver return recorder")
     if not model["admitted"]:
         return {"admitted": False, "action": "stop", "reason": "unresolved-response",
-                "solver_returns": [], "radius": radius}
+                "solver_returns": [], "radius": radius} | recipe
     if not _distinct(dom, radius):
         return {"admitted": False, "action": "stop", "reason": "represented-radius-collapse",
-                "solver_returns": [], "radius": radius}
+                "solver_returns": [], "radius": radius} | recipe
     rows, limits = _constraints(dom, radius)
     common = _common(matrix, base, radius)
     objective, gradient = _objective(matrix, base, common)
@@ -460,7 +481,7 @@ def solve(model: Record, baseline: Record, dom: Domain, radius: float,
                 record_return(deepcopy(returned))
             return {"admitted": False, "action": "stop", "reason": "solver-nonfinite",
                     "solver_returns": ledger, "radius": radius,
-                    "objective_common_hex": common.hex(), "initial_batch": initial_batch}
+                    "objective_common_hex": common.hex(), "initial_batch": initial_batch} | recipe
         current = decode(returned["x_hex"], 7)
         violation = _word(returned["violation_hex"], "violation")
         value = _word(returned["objective_hex"], "objective")
@@ -480,7 +501,7 @@ def solve(model: Record, baseline: Record, dom: Domain, radius: float,
         "solver_returns": ledger, "solver_status": returned["status"],
         "solver_calls": sum(row["nfev"] for row in ledger),
         "solver_iterations": sum(row["nit"] for row in ledger),
-    }
+    } | recipe
     if returned["status"] != 0 or returned["success"] is not True:
         return audit_prediction(model, baseline, raw, dom)
     factor = 1.0
@@ -506,12 +527,14 @@ def solve(model: Record, baseline: Record, dom: Domain, radius: float,
 
 def _audit_ledger(model: Record, baseline: Record, raw: Record, dom: Domain) -> tuple[bool, str | None]:
     matrix, _, _ = _model(model)
+    matrix, base = _objective_workview(matrix, scaled(baseline), _balanced_objective(raw))
     radius = _number(raw["radius"], "trust radius")
     need(radius > 0.0, "nonpositive trust radius")
     rows, limits = _constraints(dom, radius)
-    objective, gradient = _objective(matrix, scaled(baseline), _common(matrix, scaled(baseline), radius))
+    common = _common(matrix, base, radius)
+    objective, gradient = _objective(matrix, base, common)
     need(_word(raw["objective_common_hex"], "objective normalization")
-         == _common(matrix, scaled(baseline), radius), "objective normalization differs")
+         == common, "objective normalization differs")
     ledger = raw["solver_returns"]
     need(isinstance(ledger, list) and bool(ledger), "missing solver returns")
     batch = raw["initial_batch"]
@@ -571,6 +594,7 @@ def audit_prediction(model: Record, baseline: Record, rawproposal: Record, dom: 
     """
     fine, coarse, noise = _model(model)
     raw = dict(rawproposal)
+    _balanced_objective(raw)
     if not model["admitted"]:
         return raw | {"admitted": False, "action": "stop", "reason": "unresolved-response"}
     if not raw.get("solver_returns"):

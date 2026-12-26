@@ -2,7 +2,7 @@
 
 Date: 2026-12-26
 Decision status: accepted
-Implementation: not started; saved-model prototype verified, production qualification pending
+Implementation: qualified E46.4; complete frozen portable/live/native qualification and guarded receipt pass; distinct E46.5 physical execution pending
 Scope / milestone: E46.4–E46.5 / M3, existing seven-control continuation
 Base revision: 7eb0a548a0c1400f0ebae3446e475958b1dcdd83 (audited partial-result commit)
 Related OpenSpec: [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md), [design](../../openspec/changes/refine-physical-trajectory/design.md), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md)
@@ -120,3 +120,62 @@ from actual proposal/trajectory evidence, without changing mission or gates.
   saved results independently. Continue to actual accepted progress/confirmed
   unreset closure or measured justified refusal. Preserve every partial/failure
   and report actual resources; physical validation/task3.9 remain separate.
+
+
+### Implementation preparation and focused checks
+
+At published design `3f4918b`, only `numerics.py`, `continuation.py` and
+`continuation_entry.py` change production behavior. Independent AST/source
+review confirms the original physical forecast body, progress/profile/domain
+checks, raw SciPy retention semantics and all 167 other production files remain
+unchanged. Current source compatibility matches the actual static inventory;
+historical E45 whitelist is byte identical. The saved prototype command also
+passes the actual pure 4,398-segment trial-plan domain without an optimizer,
+SPICE or integration.
+
+The 32 artificial/default/cold tests pass. Its first 31-pass/one-failure run had
+an incorrect zero-baseline test expectation; the corrected test preserves
+legacy admission. The first scoped Ruff encountered an ordinary cache-write
+permission error; no-cache Ruff passes. A broad integration attempt passed 42
+cases before intentional interruption during an unchanged full-volume detached
+entry path; defer its remaining expensive cases to the single mandatory full
+Make, not an arbitrary research quota or a scientific failure. It is partial,
+not a passing full suite. Two new source-scope tests then pass after correcting
+one expected-message assertion to the existing earlier descriptor guard.
+Preserve all original logs and declared interruption. No production/gate change
+was needed for those test expectations. Global no-cache Ruff, diff and strict
+OpenSpec pass. Freeze all checkout bytes/index/status/HEAD through the complete
+portable/live run before calling this implementation qualified.
+
+
+### Completed E46.4 qualification
+
+[Qualification](experiments/0457-qualification.json), SHA256
+`0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d`,
+and [verification](experiments/0457-qualification/verification-index.json)
+retain the exact complete Make: 12,329 portable passes, 53 historical skips,
+532 live passes with no skips; all 4,724 checkout entries, index, status and
+HEAD are identical through both lanes. Independent source/API review and
+current inventory agree: exactly three production files changed from the
+previous E46 qualification, 167 unchanged; historical E45 admission remains
+unchanged. No physical helper, forecast, gate, kernel or vehicle change.
+
+The same fresh live pytest-832 generation supplies the complete fixed native
+package (8,796 arcs / 17,590 controls / nine origin controls) and partial
+dynamic package (50 arcs / four controls / two zero-ODE calls). Both saved
+independent audits pass; the dynamic manufactured-prefix stop is intentional,
+not full-mission evidence. Native packages are retained losslessly, not
+recollected. One guarded actual receipt replay passes with zero scientific
+imports and all 1,623 claims unchanged; actual outer exit is zero.
+
+Measured aggregate Make wall/CPU is 9108.576532709063 / 9040.582451 s, peak
+RSS 1,943,699,456 B; lane CPU/RSS and SPICE query count are unmeasured.
+Separate receipt replay wall/CPU is 184.79351112502627 / 181.469708 s,
+RSS 1,178,992,640 B (outer real 184.95 s). These are qualification costs,
+not physical progress. Original failed focused assertions/cache warning and
+the declared 42-pass partial integration interruption remain retained beside
+the successful full checks. No full suite was repeated for this prose.
+
+Publish and verify this qualified implementation/Q before the distinct E46.5
+preflight and actual continuation. Accepted center/fuel and all mission/gate
+conditions remain unchanged; no native mission result or closure is claimed.

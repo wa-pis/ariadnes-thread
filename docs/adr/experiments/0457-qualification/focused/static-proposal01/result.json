@@ -1,0 +1,53 @@
+{
+  "native_imports": 0,
+  "new_trajectory_arcs": 0,
+  "optimizer_calls": 0,
+  "plan_sha256": "d89345ed98777f23e960a9ecbbc460f76be8bb8c30c3ac53d39a2ceb677593e0",
+  "raw_hex": [
+    "0x1.1df46a2529d39p-2",
+    "0x1.893011f6dcf9cp-3",
+    "0x1.4bd0850577bb1p+11",
+    "-0x1.9b0f29e7d27c6p+1",
+    "-0x1.893047a909d30p-3",
+    "0x1.8739d2107f326p+11",
+    "0x1.8a8803926cc3dp+1"
+  ],
+  "schema": "ariadna-e46-balanced-static-proposal-v1",
+  "scope": "static preview of saved prototype commands only; not a new qualified proposal or physical result",
+  "segments": 4398,
+  "source_inputs_sha256": {
+    "base": "85aa0a2e4ad1a9950a9e84402e844c10f2da8987e752c8a8fda96eee5abe2818",
+    "prototype": "d8b6c4023a4e1bed5ffbfda5be2158720fce6ba8d304e38b8bbc6eaa92cf6979",
+    "saved": "cb88fb4d45cb04152d5ec9b28ae4f4a387ea16f5ca94c5b0a3b0c66958652b4f"
+  },
+  "static_domain_passed": true,
+  "trial": {
+    "analytic_reserve_kg": 189.25153836297994,
+    "controls_hex": [
+      "0x1.1df46a2529d39p-2",
+      "0x1.893011f6dcf9cp-3",
+      "0x1.4bd0850577bb1p+11",
+      "0x1.893040a0b326ap+1",
+      "-0x1.893047a909d30p-3",
+      "0x1.8739d2107f326p+11"
+    ],
+    "elevation_margins_rad": [
+      1.378810108965987,
+      1.378809708899635
+    ],
+    "epochs": [
+      "0x1.d3de1f6af5aacp+29",
+      "0x1.d3de725f16ec2p+29",
+      "0x1.d3e8ab6af5aacp+29",
+      "0x1.db69bc853b553p+29",
+      "0x1.db6a1e53afd95p+29"
+    ],
+    "phase_hex": "0x1.8a8803926cc3dp+1",
+    "time_margins_s": [
+      2654.516237974167,
+      83745.48376202583,
+      15737379.28401649,
+      3129.806892633438
+    ]
+  }
+}

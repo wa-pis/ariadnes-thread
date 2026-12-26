@@ -1,0 +1,54 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___ test_current_objective_delta_still_requires_explicit_independent_review ____
+
+compatibility_operands = (PosixPath('/private/tmp/e46-balanced-source-focused-02/test_current_objective_delta_s0'), {'src/space_nav/__init__.py...ication': {'inputs': {'sources': {'historical': 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'}}}})
+
+    def test_current_objective_delta_still_requires_explicit_independent_review(
+            compatibility_operands: tuple[Path, dict[str, Any], dict[str, Any]]) -> None:
+        repo, sources, bundle = compatibility_operands
+        path = "src/space_nav/research_e41/numerics.py"
+        sources[path] = "e"*64
+        description = entry.compatibility(repo, sources, bundle)
+        assert description["changed_from_E45"][path]["new"] == "e"*64
+        assert description["review_required"] is True
+        with pytest.raises(ValueError, match="not independently reviewed"):
+>           entry.reviewed_sources(repo, None, description)
+
+tests/test_e46_entry.py:428: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_e41/continuation_entry.py:119: in reviewed_sources
+    require(type(descriptor) is dict and set(descriptor) == {"path", "sha256"}
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, message = 'E46 source review descriptor differs'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E46 source review descriptor differs
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+compatibility_operands = (PosixPath('/private/tmp/e46-balanced-source-focused-02/test_current_objective_delta_s0'), {'src/space_nav/__init__.py...ication': {'inputs': {'sources': {'historical': 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'}}}})
+
+    def test_current_objective_delta_still_requires_explicit_independent_review(
+            compatibility_operands: tuple[Path, dict[str, Any], dict[str, Any]]) -> None:
+        repo, sources, bundle = compatibility_operands
+        path = "src/space_nav/research_e41/numerics.py"
+        sources[path] = "e"*64
+        description = entry.compatibility(repo, sources, bundle)
+        assert description["changed_from_E45"][path]["new"] == "e"*64
+        assert description["review_required"] is True
+>       with pytest.raises(ValueError, match="not independently reviewed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'not independently reviewed'
+E        Input: 'E37: E46 source review descriptor differs'
+
+tests/test_e46_entry.py:427: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e46_entry.py::test_current_objective_delta_still_requires_explicit_independent_review
+1 failed, 1 passed, 32 deselected in 0.27s

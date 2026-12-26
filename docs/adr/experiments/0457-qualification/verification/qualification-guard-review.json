@@ -1,0 +1,96 @@
+{
+  "checks": {
+    "Q_binds_suite_summary_hash": true,
+    "actual_claims_equality_and_zero_scientific_imports_final_assertions": true,
+    "actual_maintained_receipt_called_exactly_once": true,
+    "all_legacy_current_claim_names_and_bytes_captured_before_after": true,
+    "both_consumed_0456_Q_and_campaign_roots_excluded_from_guard": true,
+    "claim_creation_or_native_collection_or_optimizer_call_absent": true,
+    "cold_campaign_audit_uses_new_run_archived_pin_and_one_new_audit_claim": true,
+    "current_inventory_checked_before_and_after": true,
+    "exclusive_new_result_and_primary_failure_preservation": true,
+    "external_E46_5_and_internal_E46_3_labels_explicit": true,
+    "fixed_dynamic_same_new_pytest_generation_checked": true,
+    "isolated_no_bytecode_no_optimization_required": true,
+    "maintained_cli_argument_shapes_correct": true,
+    "maintained_entry_calls": [
+      "entry.NativeBoundary",
+      "entry.inventory",
+      "entry.receipt",
+      "entry.inventory"
+    ],
+    "maintained_entry_source_pin_matches_independent_source_review": true,
+    "new_0457_qualification_and_evidence_paths_fixed": true,
+    "new_campaign_parent_and_new_Q_claims_only": true,
+    "old_initial_observations_events_cancel_claims_never_copied": true,
+    "original_directory_symlink_source_snapshot_checks_delegated_to_reviewed_retainer": true,
+    "procedure_actual_remote_verification_explicit": true,
+    "procedure_publication_precedes_new_preflight_run": true,
+    "scientific_import_guard_installed_before_project_imports": true,
+    "scientific_model_and_physical_gate_changes_proposed": false,
+    "separate_own_resource_scope_recorded": true,
+    "successful_frozen_two_lane_count_partition_checked": true,
+    "zero_arc_preflight_inspection_required_before_run": true
+  },
+  "claims_created": 0,
+  "findings": [],
+  "full_session_polls": 0,
+  "helper_execution_authorized_by_this_review": false,
+  "limitations": [
+    "Static source/AST/API review only; guard/procedure not executed.",
+    "No test, receipt/audit replay, scientific/project import, solver, native call or claim was performed.",
+    "Original native fixture symlink/source/freeze authentication remains the separately reviewed retainer responsibility.",
+    "Root must preserve all outputs/exits, use exact approved helper bytes and fresh paths, publish/verify dev and separately authorize dispatch.",
+    "No full-suite pass, qualification completion, physical accepted step, current physical rank or target closure is established."
+  ],
+  "native_or_optimizer_calls": 0,
+  "one_shot_health_observation": {
+    "active_artificial_node": "tests/test_native_checkpoint_entry.py::test_actual_main_first_cleanup_failure_after_complete_body_remains_fatal[interruption-process]",
+    "active_child_cpu_percent": 90.6,
+    "active_child_pid": 93110,
+    "as_of_utc": "2026-12-26T08:31:58Z",
+    "available_disk_bytes": 150323200000,
+    "complete_present": false,
+    "lane": "offline",
+    "make_pid": 92132,
+    "make_stderr_bytes": 0,
+    "make_stdout_bytes": 4249,
+    "make_stdout_mtime_utc": "2026-12-26T08:31:58.041871Z",
+    "observer_pid": 92118,
+    "progress_percent": 29,
+    "pytest_pid": 92174,
+    "result_present": false,
+    "stall_evidence": false
+  },
+  "passed": true,
+  "qualified_result_claimed": false,
+  "repository_mutations": 0,
+  "review_notes_sha256": "a4f497480ce3b625be98a0466b2439274a3cf4100c09acf1adade1f64cf0010c",
+  "reviewed": true,
+  "reviewed_at_utc": "2026-12-26T08:33:35.428372+00:00",
+  "reviewed_inputs": {
+    "maintained_campaign_audit_guard": {
+      "bytes": 2175,
+      "path": "/private/tmp/e46-retained-cold-audit-guard.py",
+      "sha256": "02d82f9eaf33535690cf511c39e597e6647daa5edf79315e9dd684bdd2a2c19b"
+    },
+    "maintained_entry": {
+      "bytes": 17305,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_entry.py",
+      "sha256": "eff8f7700bc67365000ca9f6f68e7f0392d779ddb89e63d3399aa67679cd0d39"
+    },
+    "procedure": {
+      "bytes": 6855,
+      "path": "/private/tmp/e46-relative-qualification-and-execution-procedure-01.md",
+      "sha256": "7861d9e244994426a9b83f2cd47f2b5a0cbef4f6cccaf266482a51cd8b8b8173"
+    },
+    "qualification_guard": {
+      "bytes": 7565,
+      "path": "/private/tmp/e46-relative-qualification-replay-01.py",
+      "sha256": "c2726f8b6653411e3fa81d3167bc4ae182b8b75d9340a70008b9feff6095f2bd"
+    }
+  },
+  "schema": "ariadna-e46-guarded-qualification-procedure-static-review-v1",
+  "scientific_imports": 0,
+  "tests_run": false
+}

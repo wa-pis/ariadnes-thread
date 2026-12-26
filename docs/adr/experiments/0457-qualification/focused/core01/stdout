@@ -1,0 +1,28 @@
+....F...........................                                         [100%]
+=================================== FAILURES ===================================
+_ test_zero_and_closed_blocks_use_unit_floor_without_redefining_closure[values0] _
+
+values = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+
+    @pytest.mark.parametrize("values", [(0.0,)*6, (0.0, 0.0, 0.0, 10.0, 0.0, 0.0),
+                                       (0.3, 0.4, 0.0, 0.0, 0.0, 0.25)])
+    def test_zero_and_closed_blocks_use_unit_floor_without_redefining_closure(
+        values: tuple[float, ...],
+    ) -> None:
+        response, baseline, dom = model(), row(values), domain()
+        matrix, _, _ = n._model(response)
+        work, target = n._objective_workview(matrix, n.scaled(baseline), True)
+        scales = tuple(max(1.0, math.hypot(*values[3*i:3*i+3])) for i in range(2))
+        assert target == pytest.approx(tuple(v / scales[i//3] for i, v in enumerate(values)))
+        assert all(math.isfinite(v) for line in work for v in line)
+        proposed = n.solve(response, baseline, dom, 1.0, balance_blocks=True)
+        assert proposed["objective_kind"] == TAG
+        assert n.audit_prediction(response, baseline, proposed, dom) == proposed
+        if not any(values):
+>           assert proposed["reason"] == "represented-command-stall" and proposed["fine_norms"] == [0.0, 0.0]
+E           AssertionError: assert (None == 'represented-command-stall')
+
+tests/test_e46_relative_objective.py:157: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e46_relative_objective.py::test_zero_and_closed_blocks_use_unit_floor_without_redefining_closure[values0]
+1 failed, 31 passed in 0.41s

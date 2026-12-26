@@ -404,3 +404,25 @@ def test_actual_cold_audit_refuses_resealed_invocation_or_false_resource_claim(
     assert b'science-imports:0' in result.stdout
     expected = 'archived invocation differs' if damage == 'baseline' else 'process incomplete or evidence changed'
     assert expected in result.stderr.decode()
+
+
+
+def test_current_proposal_source_delta_is_separate_from_frozen_e45_scope() -> None:
+    from space_nav.research_native_epoch import ignition_entry
+
+    path = "src/space_nav/research_e41/numerics.py"
+    assert path in entry._ALLOWED
+    assert path not in ignition_entry._ALLOWED
+    assert path not in ignition_entry._CI_REPLACEMENTS
+
+
+def test_current_objective_delta_still_requires_explicit_independent_review(
+        compatibility_operands: tuple[Path, dict[str, Any], dict[str, Any]]) -> None:
+    repo, sources, bundle = compatibility_operands
+    path = "src/space_nav/research_e41/numerics.py"
+    sources[path] = "e"*64
+    description = entry.compatibility(repo, sources, bundle)
+    assert description["changed_from_E45"][path]["new"] == "e"*64
+    assert description["review_required"] is True
+    with pytest.raises(ValueError, match="E46 source review descriptor differs"):
+        entry.reviewed_sources(repo, None, description)

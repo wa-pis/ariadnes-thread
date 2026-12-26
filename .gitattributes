@@ -37,3 +37,6 @@ docs/adr/experiments/0456-refused-run/execution/publication-push.stderr whitespa
 
 # Preserve exact GitHub warning padding in the corrected E46 publication.
 docs/adr/experiments/0456-cancelled-run/execution/publication-push.stderr whitespace=-blank-at-eol
+
+# Preserve byte-exact pytest padding in the first E46 source-scope assertion.
+docs/adr/experiments/0457-qualification/focused/source-failed02/stdout whitespace=-blank-at-eol

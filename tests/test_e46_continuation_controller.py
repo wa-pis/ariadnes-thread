@@ -94,6 +94,7 @@ def analytic_solver(model: dict[str, Any], baseline: dict[str, Any], dom: n.Doma
     values = n.scaled(baseline)
     offset = tuple(max(-radius, min(radius, -values[i]/matrix[i][i]))
                    if i < 6 and not zero else 0.0 for i in range(7))
+    matrix, values = n._objective_workview(matrix, values, True)
     rows, limits = n._constraints(dom, radius)
     common = n._common(matrix, values, radius)
     objective, gradient = n._objective(matrix, values, common)
@@ -104,7 +105,7 @@ def analytic_solver(model: dict[str, Any], baseline: dict[str, Any], dom: n.Doma
     raw = {'offset_hex': n.words(offset), 'original_offset_hex': n.words(offset),
            'ray_factor_hex': (1.0).hex(), 'radius': radius, 'objective_common_hex': common.hex(),
            'initial_batch': 64, 'solver_returns': [captured], 'solver_status': 0,
-           'solver_calls': 1, 'solver_iterations': 1}
+           'solver_calls': 1, 'solver_iterations': 1, 'objective_kind': 'relative-block-v1'}
     return n.audit_prediction(model, baseline, raw, dom)
 
 
@@ -356,3 +357,42 @@ def test_invalid_resolved_model_update_is_not_hidden_by_refresh(
         c.drive(tmp_path, bundle, base, store, value, solver=analytic_solver)
     assert [role for role, _ in store.calls] == ["T2", "T3"]
     assert not (tmp_path/"result.json").exists()
+
+
+
+def test_maintained_default_solver_selects_relative_objective(tmp_path: Path) -> None:
+    bundle, base, value, store = setup()
+    result = c.drive(tmp_path, bundle, base, store, value)
+    event = c.read(tmp_path/"events/event-00000000.json")
+    assert event["proposal"]["objective_kind"] == "relative-block-v1"
+    assert result["outcome"] == "numerical-orbit-closed"
+    assert c.audit(tmp_path, bundle, base, store) == result
+
+
+def test_legacy_proposal_recipe_cannot_dispatch_in_current_controller(tmp_path: Path) -> None:
+    bundle, base, value, store = setup()
+
+    def legacy(model: dict[str, Any], baseline: dict[str, Any], dom: n.Domain,
+               radius: float) -> dict[str, Any]:
+        proposed = analytic_solver(model, baseline, dom, radius)
+        proposed.pop("objective_kind")
+        return proposed
+
+    with pytest.raises(ValueError, match="E46 proposal objective differs"):
+        c.drive(tmp_path, bundle, base, store, value, solver=legacy)
+    assert not store.calls
+
+
+@pytest.mark.parametrize("recipe", [None, "gate-v1", True, "relative-block-v2"])
+def test_cold_controller_requires_declared_current_objective(tmp_path: Path, recipe: object) -> None:
+    bundle, base, value, store = setup()
+    c.drive(tmp_path, bundle, base, store, value, solver=analytic_solver)
+    path = tmp_path/"events/event-00000000.json"
+    event = c.read(path)
+    if recipe is None:
+        event["proposal"].pop("objective_kind")
+    else:
+        event["proposal"]["objective_kind"] = recipe
+    path.write_bytes(c.encode(event))
+    with pytest.raises(ValueError, match="E46 proposal objective differs"):
+        c.audit(tmp_path, bundle, base, store)

@@ -1,0 +1,304 @@
+{
+  "artifacts": [
+    {
+      "group": "core01",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-relative-objective-focused-01.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/core01/stdout",
+        "sha256": "35539f8fed12fc1dd4fdd09c4c326f240bf1b767622b791aa46da6ae1ed60db9"
+      }
+    },
+    {
+      "group": "core01",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-relative-objective-focused-01.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/core01/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "ruff-cache-warning",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-relative-objective-ruff-01.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/ruff-cache-warning/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "ruff-cache-warning",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-relative-objective-ruff-01.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/ruff-cache-warning/stderr",
+        "sha256": "05a644cba74346e69678f65533bf6e657d112f87f52ae9454fdd8144bda20895"
+      }
+    },
+    {
+      "group": "focused02",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-relative-objective-focused-02.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/focused02/stdout",
+        "sha256": "985a77cd5e3ba85d28469039845e439d7a867b6873de01c3dfa1bbf66cd469e2"
+      }
+    },
+    {
+      "group": "focused02",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-relative-objective-focused-02.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/focused02/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "core-ruff02",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-relative-objective-ruff-02.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/core-ruff02/stdout",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    },
+    {
+      "group": "core-ruff02",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-relative-objective-ruff-02.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/core-ruff02/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "integrated-partial01",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-balanced-focused-01.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/integrated-partial01/stdout",
+        "sha256": "992f047b84107420b7189d191f081f068f17497e8736e4112c5c0092b5890f57"
+      }
+    },
+    {
+      "group": "integrated-partial01",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-balanced-focused-01.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/integrated-partial01/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "integrated-partial01",
+      "label": "scope-defer.json",
+      "original_path": "/private/tmp/e46-balanced-focused-scope-defer-01.json",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/integrated-partial01/scope-defer.json",
+        "sha256": "5d203c0ebde4712b5a72f03e8008d27f179283aeea29fbd8fc80e4ad1ccf9056"
+      }
+    },
+    {
+      "group": "source-failed02",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-balanced-source-focused-02.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/source-failed02/stdout",
+        "sha256": "08912653066c804d8a087c26bc4f80faaa28cc03c4d908ad0f6481cf6716e212"
+      }
+    },
+    {
+      "group": "source-failed02",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-balanced-source-focused-02.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/source-failed02/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "source-passed03",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-balanced-source-focused-03.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/source-passed03/stdout",
+        "sha256": "886d97e651b347773c7a28cefba7bb7e4a318c686fa4055a23d03ddc4eaf3ad2"
+      }
+    },
+    {
+      "group": "source-passed03",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-balanced-source-focused-03.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/source-passed03/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "global-ruff01",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-balanced-ruff-01.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/global-ruff01/stdout",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    },
+    {
+      "group": "global-ruff01",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-balanced-ruff-01.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/global-ruff01/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "global-ruff02",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-balanced-ruff-02.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/global-ruff02/stdout",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    },
+    {
+      "group": "global-ruff02",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-balanced-ruff-02.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/global-ruff02/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "strict01",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-balanced-strict-01.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/strict01/stdout",
+        "sha256": "e100704efd79d707c2c8e21e8f643cd71afcf906342dc7ad0830859d153b0cf0"
+      }
+    },
+    {
+      "group": "strict01",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-balanced-strict-01.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/strict01/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "strict02",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-balanced-strict-02.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/strict02/stdout",
+        "sha256": "e100704efd79d707c2c8e21e8f643cd71afcf906342dc7ad0830859d153b0cf0"
+      }
+    },
+    {
+      "group": "strict02",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-balanced-strict-02.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/strict02/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "static-saved01",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-balanced-static-saved-01.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/static-saved01/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "static-saved01",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-balanced-static-saved-01.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/static-saved01/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "static-saved01",
+      "label": "result.json",
+      "original_path": "/private/tmp/e46-balanced-static-saved-01.json",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/static-saved01/result.json",
+        "sha256": "cb88fb4d45cb04152d5ec9b28ae4f4a387ea16f5ca94c5b0a3b0c66958652b4f"
+      }
+    },
+    {
+      "group": "static-inventory01",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-balanced-static-inventory-01.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/static-inventory01/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "static-inventory01",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-balanced-static-inventory-01.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/static-inventory01/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "static-inventory01",
+      "label": "result.json",
+      "original_path": "/private/tmp/e46-balanced-static-inventory-01.json",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/static-inventory01/result.json",
+        "sha256": "ed38fa82beec07946966ce4e1d4b59645633c764c40a712dd0d6a56d6267ca6a"
+      }
+    },
+    {
+      "group": "static-proposal01",
+      "label": "stdout",
+      "original_path": "/private/tmp/e46-balanced-static-proposal-01.stdout",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/static-proposal01/stdout",
+        "sha256": "89b33bb4250a6670af134645f7917bfac3e7afea9ddd890654f4a9f890fca59e"
+      }
+    },
+    {
+      "group": "static-proposal01",
+      "label": "stderr",
+      "original_path": "/private/tmp/e46-balanced-static-proposal-01.stderr",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/static-proposal01/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "static-proposal01",
+      "label": "result.json",
+      "original_path": "/private/tmp/e46-balanced-static-proposal-01.json",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/static-proposal01/result.json",
+        "sha256": "6d6279b918fa83cd43fe5c51291800ffe46303dcf94931a771247b0674c04b25"
+      }
+    },
+    {
+      "group": "static-proposal01",
+      "label": "script.py",
+      "original_path": "/private/tmp/e46-balanced-static-proposal-01.py",
+      "retained": {
+        "path": "docs/adr/experiments/0457-qualification/focused/static-proposal01/script.py",
+        "sha256": "67f89310aca1ee1d148deeba577d919a96c62059fd4047c5e46cb595dba97b14"
+      }
+    }
+  ],
+  "counts_or_pass_status_inferred": false,
+  "ruff_cache_warning_is_full_suite_failure": false,
+  "scope": "Preserved raw focused/check attempts; full Make result determines qualification suite counts"
+}

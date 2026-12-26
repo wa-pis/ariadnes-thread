@@ -1,0 +1,30 @@
+{
+  "full_qualification_still_required": true,
+  "processes": [
+    {
+      "command": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python -IB -m pytest -q -ra --offline -p no:cacheprovider --basetemp=/private/tmp/e46-balanced-focused-01 tests/test_e46_continuation_controller.py tests/test_e46_entry.py tests/test_e46_continuation_model.py",
+      "pid": 91557,
+      "ppid": 88650
+    },
+    {
+      "command": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python -IB /private/tmp/e46-balanced-focused-01/continuation-complete-entry0/cold.py audit /private/tmp/e46-balanced-focused-01/continuation-complete-entry0/run /private/tmp/e46-balanced-focused-01/continuation-complete-entry0/repo",
+      "pid": 92056,
+      "ppid": 91557
+    }
+  ],
+  "reason": "Defer unchanged full-volume detached-package entry paths to the single mandatory full Make; targeted balanced solver/controller and static authority checks have passed. Do not duplicate the remaining expensive cold-volume cases before full qualification.",
+  "requested_utc": "2026-12-26T08:11:55.741751+00:00",
+  "research_quota_added": false,
+  "schema": "ariadna-e46-focused-scope-defer-v1",
+  "science_or_native_run_cancelled": false,
+  "signals": [
+    {
+      "pid": 91557,
+      "signal": "SIGINT"
+    },
+    {
+      "pid": 92056,
+      "signal": "SIGINT"
+    }
+  ]
+}
