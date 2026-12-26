@@ -11,26 +11,26 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Current result and next step
 
-The E45.4 numerical baseline is independently audited and published at `d3a8121`;
-commands are unchanged, seam 14.393 million km / 978.866 m/s, reserve 189.252 kg.
-Its measured two-profile forward collection costs 911.553 s; outer run/audit
-1106.09/259.63 s. This confirms numerical construction, not target closure.
-[ADR0456](../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md)
-defines the authorized E46 coherent continuation: saved-data Broyden proposals
-with existing E41 solver/strict physical acceptance, full T2 plus conditional
-T3, event-driven actual-response refresh and exact reuse. First proposal has
-zero native samples. Shared dynamic-plan implementation and narrow expected-JSON-context repair are
-freshly qualified in [new Q](../docs/adr/experiments/0456-recovery-qualification.json):
-12,289 portable passes / 53 historical skips, 532 live passes / no skips,
-4,579 frozen entries/index/status/HEAD, same-generation native packages and one
-guarded actual receipt replay (zero scientific imports/unchanged claims/outer exit 0).
-All 169 other production pins and all physical helpers/gates remain unchanged.
-Original `33ad44a` qualification and [consumed context refusal](../docs/adr/experiments/0456-refused-run/result.json)
-remain immutable; separate saved-component verification does not admit that
-failed process. Publish/verify the corrected authority, then execute a distinct
-corrected campaign to confirmed unreset orbit closure or justified measured
-scientific/representability refusal. No accepted correction yet, arbitrary
-research quotas, mission/vehicle/gate changes, consumed replay or automation.
+[ADR0456](../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md) / [audited partial E46 result](../docs/adr/experiments/0456-cancelled-run/result.json):
+corrected authority published/remote-verified at `a0fdafa`; one execution and
+separate zero-scientific-import cold audit passed, outcome `cancelled` after
+three complete T2 sensitivity probes. Zero accepted corrections; current
+physical rank and full response remain unknown. The -0.25-degree azimuth
+probe improves the actual seam by 100,364,384.015172 m / 8.568515958943 m/s,
+but is not a T3-confirmed correction. Initial surrogate already predicts this
+joint improvement; the scalar position-dominated optimizer selected speed
+worsening. Prospectively adapt the existing SLSQP proposal objective/selection
+before buying more full response rows; preserve every physical gate. A fresh
+Jacobian may still help. No consumed replay, arbitrary quota or automation.
+
+Measured partial work: 13,194 forward + three reverse arcs; outer run wall 1855.67 s,
+RSS 1,331,658,752B; separate cold audit wall 323.83 s. All 79,201 raw files/
+2,202,574,427 bytes are losslessly retained and verified. Published E45.4 remains
+the accepted baseline 14,393,288,539.23319 m / 978.8658704565202 m/s,
+reserve 189.25153835915376 kg. Seam/profile gates 10 m / 1e-4 m/s / 1e-6 kg;
+final actual unreset orbit 1000 m / .01 m/s. No physical change or closure claim.
+Corrected Q `4b22f285…` retains 12,289 portable / 532 live passes and frozen current
+source/native/receipt evidence; unchanged successful suites were not repeated.
 M3/task 3.9 and independent physical validation remain open.
 
 [ADR0451](../docs/adr/0451-retain-exact-hour-checkpoint-coast.md) retains E44's

@@ -1,0 +1,65 @@
+{
+  "all_process_file_digests_verified": true,
+  "archive_header_metadata": "sorted regular files; mtime/uid/gid zero, mode0600; original file bytes exact",
+  "archive_path": "/private/tmp/e46-cancelled-result-retention-01/archive/run.tar.gz",
+  "archive_sha256": "dc24c8682fba22a706677b3401b9102ac3f5df309e0975afe6af15790954293c",
+  "compressed_bytes": 333440179,
+  "files": 79201,
+  "native_arcs_dispatched": 0,
+  "original_file_bytes": 2202574427,
+  "part_size_bytes": 67108864,
+  "parts": [
+    {
+      "bytes": 67108864,
+      "path": "archive/run.tar.gz.part-000",
+      "sha256": "d22fce32d0a785069c9ae769c268431651f529b78b8e7342d464ae0096abf9ee"
+    },
+    {
+      "bytes": 67108864,
+      "path": "archive/run.tar.gz.part-001",
+      "sha256": "7fd9af730bbaa261c9002b38d8948f23581f0fa7c3e9244a0b6a02166c46bb00"
+    },
+    {
+      "bytes": 67108864,
+      "path": "archive/run.tar.gz.part-002",
+      "sha256": "1dfc9306fafdc96571a6d82cdab740bf7fe7024eff1af58accdd3535648fa975"
+    },
+    {
+      "bytes": 67108864,
+      "path": "archive/run.tar.gz.part-003",
+      "sha256": "2c5fb013c2e4fd5fed394af3dde2cc76ce93f7c010508352976383a071904995"
+    },
+    {
+      "bytes": 65004723,
+      "path": "archive/run.tar.gz.part-004",
+      "sha256": "98665bfcc277681878a5968c142feb1c55223b49b70b7d4f9e2c2140bbe56aec"
+    }
+  ],
+  "process_sha256": "c6241e1bd4722be1722b5bf88e8376cb938ff7cb334b849412b4a1f96b94db5e",
+  "raw_file_manifest": {
+    "bytes": 15047424,
+    "path": "raw-file-manifest.json",
+    "sha256": "cdaf6529c8662e6fc2858b74e543cf595111fd15fc9761f04a79babd50607aeb"
+  },
+  "repository_written": false,
+  "resources": {
+    "cpu_s": 36.622612000000004,
+    "elapsed_s": 43.02084237500094,
+    "maximum_resident_set_size": 415137792
+  },
+  "schema": "ariadna-e46-cancelled-process-archive-v1",
+  "scientific_imports": 0,
+  "source_files_modified": false,
+  "source_root": "/private/tmp/ariadna-e46-recovery-retained-20261226/run",
+  "verification": {
+    "all_split_archive_members_read_and_hashed": true,
+    "archive_member_bytes": 2202574427,
+    "archive_member_count": 79201,
+    "deterministic_header_metadata": true,
+    "exact_sorted_member_inventory": true,
+    "gzip_stream_complete": true,
+    "joined_parts_sha256_matches_archive": true,
+    "process_bytes_unchanged": true,
+    "source_inventory_and_file_stats_unchanged": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "blocked_import_attempts": [],
+  "bytecode_writes": false,
+  "forbidden_roots": [
+    "numpy",
+    "scipy",
+    "spiceypy",
+    "tudatpy"
+  ],
+  "isolated_process": true,
+  "loaded_scientific_modules": [],
+  "maintained_entry": "space_nav.research_e41.continuation_entry",
+  "maintained_entry_returned": true,
+  "mode": "audit",
+  "schema": "ariadna-e46-retained-cold-import-guard-v1"
+}

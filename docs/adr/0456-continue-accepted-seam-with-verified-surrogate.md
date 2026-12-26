@@ -2,7 +2,7 @@
 
 Date: 2026-12-25
 Decision status: accepted
-Implementation: original and narrow serialized-context repair qualified; corrected campaign execution pending
+Implementation: corrected execution cold-audited; three complete sensitivity probes, zero accepted corrections; proposal-selection revision pending
 Scope / milestone: E46 / M3, coherent finite-burn Moon-to-Mars continuation
 Base revision: d3a8121fd251e64a0c6e1d02a32bd97b9c57403c (clean published dev)
 Related OpenSpec: [active design](../../openspec/changes/refine-physical-trajectory/design.md), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
@@ -391,3 +391,67 @@ corrected E46 campaign with this new authority/output/claims. Do not resume or
 relabel original E46.3, repeat consumed E41/E45, or treat qualification/component
 checks as accepted corrections, target closure or physical validation. All
 scientific gates and open M3/task 3.9 remain unchanged; automation stays paused.
+
+
+### Corrected execution: audited partial result and selection mismatch
+
+The corrected authority was published and actual `origin/dev` verified at
+`a0fdafafd30aa62616aef293af5e701eeb69e550`. Fresh preflight passed. One
+corrected execution returned cleanly after a deliberate scientific redirect;
+its separate cold audit passed with zero scientific imports. The
+[result and lossless raw evidence](experiments/0456-cancelled-run/result.json)
+retain all three complete T2 sensitivity observations, both event records,
+original optimizer returns, cancellation request and original claims.
+Outcome is `cancelled`, accepted corrections zero; do not resume this consumed
+output, promote a probe, or infer a completed current response/rank.
+
+| Observation | Position mismatch (m) | Speed mismatch (m/s) | Classification |
+| --- | ---: | ---: | --- |
+| Confirmed baseline | 14,393,288,539.23319 | 978.8658704565202 | unchanged accepted center |
+| Departure azimuth +0.25 degree | 14,498,634,466.290937 | 988.0574055726411 | sensitivity only |
+| Departure azimuth -0.25 degree | 14,292,924,155.21802 | 970.2973544975766 | sensitivity only |
+| Departure azimuth +0.125 degree | 14,445,335,718.111172 | 983.3828559507418 | sensitivity only |
+
+The negative probe improves position by 100,364,384.015172 m and speed by
+8.568515958943 m/s. Initial fine prediction already forecast joint reductions
+120,321,567.499974 m / 11.060893801660 m/s, passing both original robust
+prediction predicates; actual reductions are 83.413461% / 77.466759% of those
+forecasts. This is measured T2 response, not an accepted correction: no formal
+proposal/T3 pair exists for that probe. Accepted commands and fuel remain
+unchanged; its reserve is 189.25153835911397 kg.
+
+The returned scalar SLSQP proposal instead forecast position improvement
+2,542,514,109.3714976 m but speed worsening 239.19713482811434 m/s and was
+correctly rejected. Initial position/speed norms have ratio 147.040457 in gate
+units; squaring makes the objective strongly position-dominated. A good joint
+direction therefore existed in the original predictor. This measured selection
+mismatch warrants revising proposal selection before purchasing more full
+response rows. A fresh Jacobian could still help: remaining refresh work is
+not proven useless, and stale-predictor error is a separate issue.
+
+A proposed 24-component nonworsening box is rejected by a saved-data
+counterexample: the useful negative direction violates six component bounds,
+even though both block norms improve. Evaluate the smallest existing-SLSQP
+block-aware adaptation prospectively; no physical model, domain or acceptance
+gate is changed by this result. The earlier saved notes predate the final cold
+audit and keep that chronology; the independent final metadata review now
+confirms the completed observations and clean partial outcome.
+
+Actual work comprises 13,194 forward arcs plus three reverse arcs, 39,582
+original native epoch checks and 13,194 terminal capsules. Controller inner
+wall/CPU are 1677.377313 / 1668.578256 s; outer run wall/user/system are
+1855.67 / 1753.22 / 91.02 s, peak RSS 1,331,658,752 bytes. Separate cold audit
+wall/user/system are 323.83 / 273.50 / 39.84 s, RSS 1,199,161,344 bytes. The
+run-audit JSON copies controller timing; it is not a cold-audit timer. Preflight
+wall 2163.72 s versus user+system 174.90 s has an unmeasured gap; do not infer
+native cost or an identified host cause from it. SPICE query count is unknown.
+
+The archive preserves 79,201 raw files / 2,202,574,427 bytes including the
+process seal, compressed to 333,440,179 bytes in five lossless parts, joined
+SHA256 `dc24c8682fba22a706677b3401b9102ac3f5df309e0975afe6af15790954293c`.
+Every split-archive member and all original process digests were verified.
+An independent static comparison confirms all 4,398 first-probe scientific
+endpoint objects equal the original completed-but-refused probe; metadata file
+bytes differ and whole-byte identity is not claimed. No full test suite was
+repeated for this evidence-only stage. All original failures stay immutable;
+strict closure, physical validation and task 3.9 remain open. Automation paused.

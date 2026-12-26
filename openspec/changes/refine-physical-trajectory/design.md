@@ -1,20 +1,21 @@
-## Current — E46 coherent verified continuation
+## Current — E46 measured proposal-selection mismatch
 
-[ADR0456](../../../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md) defines the authorized E46 campaign from the
-published E45.4 baseline at `d3a8121`: reuse E41's affine solver and acceptance
-rules, saved-data good Broyden proposals anchored at the actual full-model seam,
-then full T2 and conditional full T3. Current physical rank remains unknown;
-surrogate conditioning is labeled separately. The first proposal costs zero
-native samples. Refresh the actual response only on declared model-resolution,
-forecast or closure-scale events, reusing exact dependencies. No arbitrary
-research quotas, consumed E41/E45 restart, changed vehicle/mission/gates or
-periodic automation. Shared dynamic hour-plan propagation and existing reverse/
-unreset-arrival machinery require fresh cold/native/full qualification before
-retained execution. Seam 10 m / 1e-4 m/s / 1e-6 kg and final orbit 1000 m /
-0.01 m/s remain mandatory. [Implementation qualification](../../../docs/adr/experiments/0456-qualification/verification-index.json)
-passes complete frozen portable/live/native and one guarded receipt replay;
-retained execution follows qualified publication/preflight. M3/task3.9 and
-independent physical validation remain open.
+[ADR0456](../../../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md)
+and [audited corrected partial execution](../../../docs/adr/experiments/0456-cancelled-run/result.json)
+retain three complete T2 sensitivity probes and a passing zero-scientific-import
+cold audit. Outcome `cancelled`, zero accepted corrections, unchanged baseline
+and no completed current-response/rank claim. The negative azimuth direction
+improves actual position/speed by 100,364,384.015172 m / 8.568515958943 m/s;
+initial surrogate already predicts robust joint progress. Scalar squarednorm
+selection instead worsens speed. Revise the smallest existing-SLSQP proposal
+policy prospectively and freshly qualify before distinct native execution;
+keep good-Broyden/exact-reuse construction, full T2/conditional T3 and unreset
+confirmation, fixed model/mission/vehicle/domain/profiles and original gates.
+No probe promotion, consumed resumption, arbitrary research quota or automation.
+Remaining refresh is not proven useless; current physical rank remains unknown.
+Corrected qualification `4b22f285…` was published at `a0fdafa` and its successful
+full suites were not repeated for this evidence-only result. M3/task 3.9,
+physical validation and target closure remain open.
 
 ## E45 — rebaseline the accepted ignition seam with fixed commands
 

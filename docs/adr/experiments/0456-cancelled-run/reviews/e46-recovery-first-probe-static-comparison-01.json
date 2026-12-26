@@ -1,0 +1,127 @@
+{
+  "scope": "One read-only stdlib structural comparison of saved first-probe commands, scientific observations and all checkpoint endpoints. No existing auditor/replay/optimizer/native/SPICE/test executed. No raw or repository writes.",
+  "old_case": "/private/tmp/ariadna-e46-retained-20261226/run/observations/case-00000000",
+  "new_case": "/private/tmp/ariadna-e46-recovery-retained-20261226/run/observations/case-00000000",
+  "trusted_original_component_review": "/private/tmp/e46-completed-probe-cold-review-01.json",
+  "original_process_status_unchanged": "process-error",
+  "original_cold_audit_refused_unchanged": true,
+  "command": {
+    "raw_hex_equal": true,
+    "raw_hex": [
+      "0x1.462ac91263b55p-2",
+      "0x1.d0ad2c80276eap-3",
+      "0x1.4950850577bb1p+11",
+      "-0x1.9697583f3dd51p+1",
+      "-0x1.d0ad62325447ep-3",
+      "0x1.89b9d2107f326p+11",
+      "0x1.8da7ff24b2942p+1"
+    ],
+    "trial_equal": true,
+    "frozen_equal": true,
+    "plan_sha256_equal": true,
+    "plan_sha256": "e71385d0e75897c26d6fedcff0bec35a5d55c248929d9626915a1b46f7bc8605"
+  },
+  "checkpoint_comparison": {
+    "joined_by": "left/index.json entries[*].index",
+    "old_entries": 4398,
+    "new_entries": 4398,
+    "old_unique_indices": 4398,
+    "new_unique_indices": 4398,
+    "indices_both_exactly_0_through_4397": true,
+    "entire_endpoint_objects_equal_count": 4398,
+    "field_equal_counts": {
+      "end": 4398,
+      "entry": 4398,
+      "local_end_si_hex": 4398,
+      "sample": 4398,
+      "segment": 4398,
+      "native_epochs": 4398,
+      "native_handoff": 4398,
+      "name": 4398,
+      "complete": 4398,
+      "attempted": 4398
+    },
+    "old_sealed_index_file_count": 4398,
+    "new_sealed_index_file_count": 4398,
+    "old_boundary_count": 4399,
+    "new_boundary_count": 4399,
+    "all_initial_plus_endpoint_boundaries_equal": true,
+    "scope_limit": "Endpoint objects embedded in the saved aggregate index were compared, including entry/end/local seven-state words, full ephemeris sample and epochs/native handoff. Individual native arc histories and every sealed capsule file were not decompressed or re-audited."
+  },
+  "observation_scientific_field_equality": {
+    "trial": true,
+    "epoch": true,
+    "profile": true,
+    "role": true,
+    "frozen_cutoff_hex": true,
+    "cutoff": true,
+    "cutoff_reserve_kg": true,
+    "residual": true,
+    "left_state_hex": true,
+    "right_state_hex": true,
+    "left_sample": true,
+    "left_boundaries": true,
+    "geometry": true,
+    "eligible": true,
+    "mass_pass": true,
+    "seam_pass": true,
+    "status": true,
+    "error": true,
+    "attempted_arcs": true,
+    "reused_native_arcs": true,
+    "forward_source": true
+  },
+  "observation_top_level_differing_fields": [
+    "exact_context_sha256"
+  ],
+  "identity_metadata": {
+    "case_top_level_differing_fields": [
+      "context_sha256",
+      "key"
+    ],
+    "old_context_sha256": "373fe9e3ea1410c56bc0eea2b8630685cd9803b1a1e7d3553124482c10b3f7b7",
+    "new_context_sha256": "85aa0a2e4ad1a9950a9e84402e844c10f2da8987e752c8a8fda96eee5abe2818",
+    "old_key": "e900a09a497717935e4cbf7d11002524f13c046ed069f492af7fdac0e1a412e3",
+    "new_key": "ae8d6fe9e505b8ac81db61b1bfb8f80195ba7c7af59f5acadc5f477b737d2970",
+    "observation_engine_sha256_equal": true,
+    "observation_resource_sha256_equal": true,
+    "observation_exact_context_sha256_equal": false,
+    "index_entry_metadata_hashes_equal_count": 0,
+    "explanation": "Source/context qualification identities may intentionally differ; equality of scientific words does not imply equality of whole raw artifacts or admission of the original failed process."
+  },
+  "completed_result_counts": {
+    "old": {
+      "accepted_endpoints": 4398,
+      "attempted_arcs": 4398,
+      "arc_records": 4398,
+      "complete": true,
+      "first_error": null
+    },
+    "new": {
+      "accepted_endpoints": 4398,
+      "attempted_arcs": 4398,
+      "arc_records": 4398,
+      "complete": true,
+      "first_error": null
+    }
+  },
+  "resources": {
+    "original": {
+      "cpu_s": 468.64579899999995,
+      "elapsed_s": 470.13905970810447,
+      "ephemeris_query_count": null,
+      "ephemeris_query_count_status": "unavailable",
+      "maximum_resident_set_size": 1185480704
+    },
+    "corrected": {
+      "cpu_s": 452.34418199999993,
+      "elapsed_s": 453.8802146250382,
+      "ephemeris_query_count": null,
+      "ephemeris_query_count_status": "unavailable",
+      "maximum_resident_set_size": 1247313920
+    },
+    "scope": "continuation_store.observe timer starts after case identity/clock admission and ends in finally after forward+reverse collection, _audit_fresh and observation.json publication. Corrected case completed that path; original failed during _audit_fresh. Subsequent controller.checked, campaign-wide work, preflight and independent cold campaign audit are outside this per-case timer. RSS is process high-water, not an incremental case allocation; ephemeris query count is unavailable. The observed timings do not establish a performance effect of the representation fix."
+  },
+  "conclusion_scientific_values_unchanged_in_compared_scope": true,
+  "conclusion_limit": "This verifies deterministic equality of the compared saved scientific data across the representation-only repair. It is not a new scientific gate audit, full-run audit, accepted correction or physical-validation claim."
+}
