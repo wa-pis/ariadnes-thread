@@ -2,12 +2,13 @@
 
 Updated: 2026-12-26 (Europe/Samara). Keep under 60 lines.
 
-## Current: qualified E46 physical optimization
+## Current: E46 serialized-context recovery
 
 [ADR0456](docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md) implements the authorized continuation from published E45.4. Reuse E41 solver/strict acceptance with saved-data good Broyden proposals anchored at actual H; the first prediction has zero native samples. Full T2 then conditional T3 verify actual corrections; only accepted H-to-H secants update the model. Current physical rank is unknown; surrogate rank is labeled separately. Exact identical forward evidence is reused under its original identity; changed reverse halves remain fresh. No arbitrary research quotas/new optimizer/backend.
 [Fresh E46 qualification](docs/adr/experiments/0456-qualification.json), SHA `6cf7a1795b76b14a8584445d75231b8fc0703817bb36e8e9b4b8763b80c6fd59`: 12,283 portable passes / 53 explicit historical skips; 532 live passes / no live skips. All 4,460 files/index/status/HEAD frozen; full wall/CPU 9,134.873738 / 9,059.368402 s, RSS 1,960,493,056 bytes. Both native packages, current-source/API review and independent metadata review pass. [Verification](docs/adr/experiments/0456-qualification/verification-index.json) retains the original failed full and repaired exact first-refusal assertion.
 One guarded actual receipt replay passes both raw audits with zero scientific imports and all 1,423 claims unchanged: wall/CPU 187.302210 / 184.534824 s, RSS 1,174,028,288 bytes. Its outer timing wrapper separately returned1 (denied clockrate query); raw logs and own resource record are retained. The successful replay was not repeated.
-Next: publish/verify actual origin/dev, fresh preflight, then execute E46 to confirmed unreset closure or measured blocker and independently audit its saved evidence. No E46 mission calculation or accepted correction yet. Automation stays PAUSED.
+Published `33ad44a` and actual remote verified. Fresh preflight passed. [Original E46.3](docs/adr/experiments/0456-refused-run/result.json) then returned1 after 4,398 forward arcs plus one reverse: hot audit rejected native tuple containers against JSON lists (`E45 profile context differs`). All 13 identity fields agree; canonical context is unchanged. Original cold audit correctly refused the incomplete process with zero scientific imports. No accepted correction/closure; run wall/CPU 659.27 / 654.06 s, RSS 1,185,480,704 bytes. Preserve all 26,404 raw files / 729,463,676 bytes in two lossless archive parts.
+Next: qualify the narrow expected-JSON-context correction and native-shaped hot/cold artificial regression, retaining this failure; then continue a distinct corrected campaign under fresh authority. Do not relabel/resume the consumed run or weaken physical gates. Automation stays PAUSED.
 
 ## Verified baseline and open scientific gates
 

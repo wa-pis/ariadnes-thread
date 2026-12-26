@@ -31,3 +31,6 @@ docs/adr/experiments/0455-recovery-qualification/checks/ariadna-e45-runtime-shap
 
 # Preserve original pytest assertion padding in the first E46 full qualification.
 docs/adr/experiments/0456-qualification/failed-full/000-ariadna-e46-full-20261225/make.stdout whitespace=-blank-at-eol
+
+# Preserve original GitHub padding in the qualified E46 publication receipt.
+docs/adr/experiments/0456-refused-run/execution/publication-push.stderr whitespace=-blank-at-eol

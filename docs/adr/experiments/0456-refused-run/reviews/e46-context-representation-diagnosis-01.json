@@ -1,0 +1,270 @@
+{
+  "actions": {
+    "audit_or_claim_consumed": false,
+    "full_raw_index_read": false,
+    "native_or_spice_called": false,
+    "original_run_written": false,
+    "production_modules_imported": false,
+    "repository_written": false,
+    "scientific_imports": [],
+    "small_json_and_published_source_only": true,
+    "tests_run": false
+  },
+  "cause": {
+    "context_preserves_runtime_shape": "research_e38/evidence.py:128-133 freeze returns manifest directly; research_native_epoch/workflow.py:55-62 returns this live base.",
+    "diagnosis": "The hot E46 audit compares persisted JSON array containers with native-prepared Python tuples using literal Python equality. These source-declared container representation differences are sufficient to trigger the gate without changes in physical operands, canonical bytes, context SHA, profile or capture identity.",
+    "existing_canonical_policy": "ignition_audit.py:106-111 explicitly compares canonical encoded resource JSON because asdict retains runtime tuples.",
+    "failing_gate": "src/space_nav/research_native_epoch/ignition_audit.py:540-541: read(root/base.json) == base",
+    "hot_join": "continuation_entry.py:271-272 writes base.json but passes live base to store; continuation_store.py:419-421 passes self.base to audit_trial_profile.",
+    "identity_preserved": "continuation_store.py:232-235 overlays E46 stage/method; ignition_workflow.py collect_trial_profile passes invocation unchanged and collector publishes it as capture.identity.",
+    "native_tuple_creation": "research_e33/native.py:141-144 uses dataclasses.asdict on force dataclasses; trajectory.py:240-287 declares tuple containers and constructs them explicitly."
+  },
+  "context_checks": {
+    "base_sha256": "373fe9e3ea1410c56bc0eea2b8630685cd9803b1a1e7d3553124482c10b3f7b7",
+    "capture_identity_equals_independent_pure_expected": true,
+    "capture_identity_sha256": "150028cbab4e9d45e46a0c3b35ecfdb0fb175e0747229427d7815c15e342426c",
+    "case_context_sha256_matches": true,
+    "case_plan_sha256_matches_capture": true,
+    "collector_identity_stage_overwrite": false,
+    "identity_differing_fields": [],
+    "identity_field_count": 13,
+    "identity_matched_fields": [
+      "clock",
+      "context_sha256",
+      "design_sha256",
+      "force_resources_sha256",
+      "method_id",
+      "plan_sha256",
+      "profile",
+      "qualification_sha256",
+      "qualified_head",
+      "source_compatibility",
+      "source_sha256",
+      "stage",
+      "terminal_bridge_sha256"
+    ],
+    "method_id": "verified-control-hour-checkpoint-continuation-v1",
+    "result_profile": "precision-fixed-origin-rkdp87-t2-v1",
+    "result_profile_matches_identity": true,
+    "root_and_profile_base_byte_identical": true,
+    "stage": "E46.3"
+  },
+  "erratum": {
+    "correct_identity_count": 13,
+    "earlier_prose_identity_count": 14,
+    "statement": "An earlier message and derivative prose incorrectly counted 14 top-level identity fields. There are exactly 13, all matching. This counting correction does not change the equality result or root cause."
+  },
+  "inputs": {
+    "base.json": {
+      "bytes": 84230,
+      "sha256": "373fe9e3ea1410c56bc0eea2b8630685cd9803b1a1e7d3553124482c10b3f7b7"
+    },
+    "first-error.json": {
+      "bytes": 76,
+      "sha256": "efb0309f4904570872f2205ae171aa72eb559de844c577041cd009338a51807f"
+    },
+    "observations/case-00000000/case.json": {
+      "bytes": 1278,
+      "sha256": "64de07e91b1aa1dafdff01ff6d13ac017f6f93b0c7ca9e03129aaf8bed7a25cf"
+    },
+    "observations/case-00000000/left/base.json": {
+      "bytes": 84230,
+      "sha256": "373fe9e3ea1410c56bc0eea2b8630685cd9803b1a1e7d3553124482c10b3f7b7"
+    },
+    "observations/case-00000000/left/capture.json": {
+      "bytes": 25196,
+      "sha256": "b3c321a07fe26869c0b52574f1dbf2f4cce0946a2900e51ea3f1580b5f2f7da0"
+    },
+    "observations/case-00000000/left/result.json": {
+      "bytes": 3865,
+      "sha256": "a6884cadfd0cf30f694952c1efdffcca834261003182501953f20ac0fcf698cb"
+    },
+    "qualification.json": {
+      "bytes": 866870,
+      "sha256": "6cf7a1795b76b14a8584445d75231b8fc0703817bb36e8e9b4b8763b80c6fd59"
+    },
+    "request.json": {
+      "bytes": 3451,
+      "sha256": "f6c41611624cb5bb83ae57fdb0a7088f4f47883a1f6a0f21e3b1f8383522485e"
+    }
+  },
+  "observed_first_error": {
+    "message": "E37: E45 profile context differs",
+    "type": "ValueError"
+  },
+  "outcome_limits": {
+    "full_raw_arc_audit_performed_for_this_diagnosis": false,
+    "observation_published": false,
+    "original_live_python_object_retained": false,
+    "saved_forward_attempted_arcs": 4398,
+    "saved_forward_profile_reports_complete": true,
+    "saved_reverse_file_exists": true,
+    "target_closure_established": false
+  },
+  "published_revision": "33ad44afcfd8c377d725c9dcc8a4fb8aaef71221",
+  "qualification_gap": {
+    "fixed_profile_collection": "Fixed E45 collect publishes profiles and later cold audit consumes JSON-loaded base; it does not exercise the new hot live-base comparison.",
+    "injected_store_fixture": "tests/test_e46_store.py:51-52 replaces collect_trial_profile and audit_trial_profile and uses JSON-shaped fixture base.",
+    "regression_needed": "Exercise real shared context gate from native-shaped tuple resource containers, followed by cold replay, unchanged live containers and genuine scalar tamper refusal."
+  },
+  "representation_reproduction": {
+    "canonical_context_sha256_equal": true,
+    "canonical_json_bytes_equal": true,
+    "kind": "Standard-library-only reconstruction of source-declared tuple containers from saved JSON operands, not a native preparation or a dump of the original live object.",
+    "literal_saved_json_vs_runtime_shape_equal": false,
+    "reconstructed_runtime_context_sha256": "373fe9e3ea1410c56bc0eea2b8630685cd9803b1a1e7d3553124482c10b3f7b7",
+    "surface_order": [
+      "Sun",
+      "Mercury",
+      "Venus",
+      "Earth",
+      "Moon",
+      "Mars",
+      "Jupiter",
+      "Saturn"
+    ],
+    "tuple_path_count": 18,
+    "tuple_paths": [
+      {
+        "path": "base.manifest.forces.collision.surfaces",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[0].actual_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[0].expected_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[1].actual_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[1].expected_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[2].actual_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[2].expected_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[3].actual_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[3].expected_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[4].actual_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[4].expected_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[5].actual_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[5].expected_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[6].actual_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[6].expected_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[7].actual_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.collision.surfaces[7].expected_radius_vector_m",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      },
+      {
+        "path": "base.manifest.forces.srp.occulting_bodies",
+        "saved_json_type": "list",
+        "source_declared_runtime_type": "tuple"
+      }
+    ]
+  },
+  "run_root": "/private/tmp/ariadna-e46-retained-20261226/run",
+  "schema": "ariadna-e46-context-representation-diagnosis-v1",
+  "scope": "Read-only diagnosis of immutable saved context; not scientific audit admission or target closure.",
+  "source_pins": {
+    "src/space_nav/research_e33/native.py": {
+      "matches_run_manifest": true,
+      "revision": "33ad44afcfd8c377d725c9dcc8a4fb8aaef71221",
+      "sha256": "258013071c33fa50addef63dcef4ffcbc22460478bd37382429ba327ede939f7"
+    },
+    "src/space_nav/research_e38/evidence.py": {
+      "matches_run_manifest": true,
+      "revision": "33ad44afcfd8c377d725c9dcc8a4fb8aaef71221",
+      "sha256": "2f46738f4396d62138ff5bd11b6fe696db3a83a68a3fe418d0b81f6e3ed9b4e6"
+    },
+    "src/space_nav/research_e41/continuation_entry.py": {
+      "matches_run_manifest": true,
+      "revision": "33ad44afcfd8c377d725c9dcc8a4fb8aaef71221",
+      "sha256": "cc780987e9d2223bb024567df02a4192c551ee8e9295f080f6ab46faaa77fc22"
+    },
+    "src/space_nav/research_e41/continuation_store.py": {
+      "matches_run_manifest": true,
+      "revision": "33ad44afcfd8c377d725c9dcc8a4fb8aaef71221",
+      "sha256": "779a760a46fd00fa56bc4c2d83f2db41a95dc0d2bd2f6033584b78c6001dfe0f"
+    },
+    "src/space_nav/research_native_epoch/audit.py": {
+      "matches_run_manifest": true,
+      "revision": "33ad44afcfd8c377d725c9dcc8a4fb8aaef71221",
+      "sha256": "e32025f5842f0db045b4b3462c2bea63494f8a9859d18f28cd7387407141ad1d"
+    },
+    "src/space_nav/research_native_epoch/ignition_audit.py": {
+      "matches_run_manifest": true,
+      "revision": "33ad44afcfd8c377d725c9dcc8a4fb8aaef71221",
+      "sha256": "effb7a847b3ef69244d0b6dd563e3f49d12c4930e32bd68748b3efc7b5d0d365"
+    },
+    "src/space_nav/research_native_epoch/ignition_workflow.py": {
+      "matches_run_manifest": true,
+      "revision": "33ad44afcfd8c377d725c9dcc8a4fb8aaef71221",
+      "sha256": "20f0ca39dafea6de0ff7a249a7789415614d60e55dee9939b3c73738d6628cbd"
+    },
+    "src/space_nav/research_native_epoch/workflow.py": {
+      "matches_run_manifest": true,
+      "revision": "33ad44afcfd8c377d725c9dcc8a4fb8aaef71221",
+      "sha256": "32f76d589994036ee22aeb589c984821aacf717759693f0956e5a5636aa75cc0"
+    },
+    "src/space_nav/trajectory.py": {
+      "matches_run_manifest": true,
+      "revision": "33ad44afcfd8c377d725c9dcc8a4fb8aaef71221",
+      "sha256": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a"
+    }
+  }
+}

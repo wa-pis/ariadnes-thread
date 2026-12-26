@@ -1,0 +1,339 @@
+{
+  "M3_task_3_9_closed": false,
+  "accepted_control_changes": 0,
+  "archive": {
+    "all_process_file_digests_verified": true,
+    "archive_header_metadata": "sorted regular files; mtime/uid/gid zero, mode0600; original file bytes exact",
+    "archive_path": "/private/tmp/ariadna-e46-retained-20261226/run.tar.gz",
+    "archive_sha256": "fa1fd1de2c515b75f77ffd710f6abd907436edd15b3d4c3924edacb9236fdb30",
+    "compressed_bytes": 109849587,
+    "files": 26404,
+    "native_arcs_dispatched": 0,
+    "original_file_bytes": 729463676,
+    "parts": [
+      {
+        "bytes": 67108864,
+        "path": "archive/run.tar.gz.part-000",
+        "sha256": "98b803065972d1722db3918e6fcd5063dd38f4298f558e2e2892e688a6fea041"
+      },
+      {
+        "bytes": 42740723,
+        "path": "archive/run.tar.gz.part-001",
+        "sha256": "e6016f5ec96081830a492976a1c1381ec42bd49fc851627b83cf09d87a7bf164"
+      }
+    ],
+    "process_sha256": "a7c4d90454dad4013abfcac7ff4769d45026b07fb8667deedc8d16677a8d4f13",
+    "schema": "ariadna-e46-refused-process-archive-v1",
+    "source_files_modified": false
+  },
+  "automation": "PAUSED",
+  "campaign_result_published": false,
+  "candidate_id": "d0004-t0001",
+  "cold_audit_exit_code": 1,
+  "cold_scientific_imports": 0,
+  "collection_inner": {
+    "cpu_s": 472.989918,
+    "elapsed_s": 476.31535625003744,
+    "maximum_resident_set_size": 1185480704,
+    "retained_bytes": 725657529
+  },
+  "complete_forward_claim": {
+    "accepted_endpoints": 4398,
+    "arc_records": 4398,
+    "attempted_arcs": 4398,
+    "attempted_arcs_status": "returned-evaluator",
+    "complete": true,
+    "first_error": null,
+    "physical_validation": false,
+    "profile": "precision-fixed-origin-rkdp87-t2-v1",
+    "retained_attempted_arcs": 4398,
+    "row": {
+      "arc_records": 4398,
+      "attempted_arcs": 4398,
+      "budget": {
+        "accepted_segments": 4398,
+        "candidate_id": "d0004-t0001",
+        "complete": true,
+        "control_attempts": 1,
+        "native_arc_propagations": 4398,
+        "pending_dispatched": false,
+        "pending_index": null,
+        "plan_sha256": "e71385d0e75897c26d6fedcff0bec35a5d55c248929d9626915a1b46f7bc8605",
+        "profile": "precision-fixed-origin-rkdp87-t2-v1",
+        "propagation_evaluations": 1,
+        "schema": "ariadna-e45-plan-budget-v1",
+        "stopped": false
+      },
+      "capture": {
+        "admissions": [
+          {
+            "arc": "departure-burn",
+            "binding": {
+              "central_getter_si_hex": [
+                "-0x1.80f19bf6916d5p+36",
+                "0x1.6a3d1e239edd0p+36",
+                "0x1.39fc7a38ce15fp+35",
+                "-0x1.63414eee33cb1p+14",
+                "-0x1.2ce4e639dedbcp+14",
+                "-0x1.0757fee4047b5p+13"
+              ],
+              "central_reference_si_hex": [
+                "-0x1.80f19bf6916d5p+36",
+                "0x1.6a3d1e239edd0p+36",
+                "0x1.39fc7a38ce15fp+35",
+                "-0x1.63414eee33cb1p+14",
+                "-0x1.2ce4e639dedbcp+14",
+                "-0x1.0757fee4047b5p+13"
+              ],
+              "epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+              "initial_local_si_hex": [
+                "0x0.0p+0",
+                "0x0.0p+0",
+                "0x0.0p+0",
+                "-0x1.63414eee33cb1p+14",
+                "-0x1.2ce4e639dedbcp+14",
+                "-0x1.a897ecd87f419p+12"
+              ],
+              "initial_ssb_si_hex": [
+                "-0x1.80efdb61116d5p+36",
+                "0x1.6a3d1e239edd0p+36",
+                "0x1.39fc7a38ce15fp+35",
+                "-0x1.63414eee33cb1p+14",
+                "-0x1.2ce4e639dedbcp+14",
+                "-0x1.a897ecd87f419p+12"
+              ],
+              "origin_name": "AriadnaResearchOrigin0",
+              "origin_si_hex": [
+                "-0x1.80efdb61116d5p+36",
+                "0x1.6a3d1e239edd0p+36",
+                "0x1.39fc7a38ce15fp+35",
+                "0x0.0p+0",
+                "0x0.0p+0",
+                "0x0.0p+0"
+              ],
+              "qualification_sha256": "6cf7a1795b76b14a8584445d75231b8fc0703817bb36e8e9b4b8763b80c6fd59",
+              "spacecraft_getter_si_hex": [
+                "-0x1.80efdb61116d5p+36",
+                "0x1.6a3d1e239edd0p+36",
+                "0x1.39fc7a38ce15fp+35",
+                "-0x1.63414eee33cb1p+14",
+                "-0x1.2ce4e639dedbcp+14",
+                "-0x1.a897ecd87f419p+12"
+              ],
+              "startup_epoch_tdb_s_hex": "0x1.d3de1f6af5aacp+29",
+              "startup_ordinal": 2
+            },
+            "candidate_id": "d0004-t0001",
+            "command_sha256": "362e782cdd308034693d68132d024ec1bf5fc67f0c637b79f4a8ad7ca16e8bf0",
+            "evaluation_ordinal": 0,
+            "guidance_sha256": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a",
+            "inputs_sha256": "a021ea8bd25dd7a168ef2bde86158b3f403431d833df473a9e9cd9a3eef6dc17",
+            "profile": "precision-fixed-origin-rkdp87-t2-v1",
+            "recorder_sha256": "f64e177304048d0c7e5ac78800309ffefd372a87dbe93fe08b4a45892c695912",
+            "runtime": "CPython 3.12.14 (darwin; arm64)",
+            "schema": "ariadna-e33-tnw-admission-v2"
+          }
+        ],
+        "first_error": null,
+        "sidecar_sha256": null,
+        "status": "armed"
+      },
+      "error": null,
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "publication_errors": [],
+      "status": "complete"
+    },
+    "secondary_errors": [],
+    "target_closure": false
+  },
+  "diagnosis": "Live native-prepared manifest retains 18 tuple containers; persisted JSON has arrays. Shared strict audit compares literal base equality. Saved identity/profile agree. Canonical JSON context bytes are unchanged. This is a technical representation refusal, not physical infeasibility.",
+  "ephemeris_query_count": null,
+  "ephemeris_query_count_status": "unavailable",
+  "episode": "E46.3",
+  "files": {
+    "archive/run.tar.gz.part-000": {
+      "bytes": 67108864,
+      "sha256": "98b803065972d1722db3918e6fcd5063dd38f4298f558e2e2892e688a6fea041"
+    },
+    "archive/run.tar.gz.part-001": {
+      "bytes": 42740723,
+      "sha256": "e6016f5ec96081830a492976a1c1381ec42bd49fc851627b83cf09d87a7bf164"
+    },
+    "claims/audit.json": {
+      "bytes": 178,
+      "sha256": "648cc1400fd5cbbf192177cdc869cd2bba991882b3c2dfebdcaa2c0ac5e56fd4"
+    },
+    "claims/run.json": {
+      "bytes": 176,
+      "sha256": "2c17f806b3937ac1b50203f22bf725c589db50fc24d290f1fb7747673ba68068"
+    },
+    "execution/archive-script.py": {
+      "bytes": 2458,
+      "sha256": "e809f3f1d381679491a97648a81bce3b086253ad8f12e09c7188c25e2e954d84"
+    },
+    "execution/archive.stderr": {
+      "bytes": 753,
+      "sha256": "22ecba0d463eea535aa378a49f94824bb3648a4b7824a8295d7986cca22b5ed2"
+    },
+    "execution/archive.stdout": {
+      "bytes": 591,
+      "sha256": "ca04139b54c4ed0e0567334354e23b6c2675de78479a95035484dd5cace530aa"
+    },
+    "execution/audit.stderr": {
+      "bytes": 1872,
+      "sha256": "dc5753139706fcedbf992da50648486396f466b9be7e44fbdafdc8bcc48bcfb3"
+    },
+    "execution/audit.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution/cold-audit-guard.py": {
+      "bytes": 2175,
+      "sha256": "02d82f9eaf33535690cf511c39e597e6647daa5edf79315e9dd684bdd2a2c19b"
+    },
+    "execution/cold-audit-imports.json": {
+      "bytes": 392,
+      "sha256": "3b11ea858d8c65927f4b5f03813c84bd6615c1e88688593d28b0d40e1697e567"
+    },
+    "execution/preflight.json": {
+      "bytes": 425,
+      "sha256": "039b7dadc3ee24fe290f42572025eaf295edc6a2d2dcfe71e2c38d051383c707"
+    },
+    "execution/preflight.stderr": {
+      "bytes": 758,
+      "sha256": "c1f947e38709a2d15378d07c02051ca3207d494520a5c95045e4c8c9422b327e"
+    },
+    "execution/preflight.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution/publication-push.stderr": {
+      "bytes": 2812,
+      "sha256": "0f63538bc9d6b88b831054ac864c0e28ee2a83e4b9da96c2c24119f1bd5f2994"
+    },
+    "execution/publication-push.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution/publication.json": {
+      "bytes": 483,
+      "sha256": "069183512cc903955f1512458b3754c7cd0228dc46a42897e7f091db9d748670"
+    },
+    "execution/retention-script.py": {
+      "bytes": 6194,
+      "sha256": "5656d6b14fc10f349168e916fea3aaa92497f5479843813048722297ae4056c1"
+    },
+    "execution/run-archive.json": {
+      "bytes": 615,
+      "sha256": "bd6c07fe5324ca712a611ab7d1e06dc67216815531c4581b2fac5a99531db408"
+    },
+    "execution/run.stderr": {
+      "bytes": 2660,
+      "sha256": "e5b80bcb1b3106ed91c06e3674a6f491e66f8e69490b6a5d3d94433a2430daf2"
+    },
+    "execution/run.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/base.json": {
+      "bytes": 84230,
+      "sha256": "373fe9e3ea1410c56bc0eea2b8630685cd9803b1a1e7d3553124482c10b3f7b7"
+    },
+    "run/events/event-00000000.json": {
+      "bytes": 6293,
+      "sha256": "ea30ca01c853db0714b47cb29a558adcace6283616d4a4af94ffd3ff429af08c"
+    },
+    "run/first-error.json": {
+      "bytes": 76,
+      "sha256": "efb0309f4904570872f2205ae171aa72eb559de844c577041cd009338a51807f"
+    },
+    "run/initial.json": {
+      "bytes": 32804,
+      "sha256": "d4d13f28f04b56982d4598320d3b25ec1f121ae3533f44fc6949fcf9d499339b"
+    },
+    "run/observations/case-00000000/case.json": {
+      "bytes": 1278,
+      "sha256": "64de07e91b1aa1dafdff01ff6d13ac017f6f93b0c7ca9e03129aaf8bed7a25cf"
+    },
+    "run/observations/case-00000000/left/base.json": {
+      "bytes": 84230,
+      "sha256": "373fe9e3ea1410c56bc0eea2b8630685cd9803b1a1e7d3553124482c10b3f7b7"
+    },
+    "run/observations/case-00000000/left/capture.json": {
+      "bytes": 25196,
+      "sha256": "b3c321a07fe26869c0b52574f1dbf2f4cce0946a2900e51ea3f1580b5f2f7da0"
+    },
+    "run/observations/case-00000000/left/indices/segment-00004397.json": {
+      "bytes": 12752,
+      "sha256": "aebacc5ebfcfacf2f80c6cc7a88b37c4d35e56dcdca438c4feef2c8bb552b5cd"
+    },
+    "run/observations/case-00000000/left/result.json": {
+      "bytes": 3865,
+      "sha256": "a6884cadfd0cf30f694952c1efdffcca834261003182501953f20ac0fcf698cb"
+    },
+    "run/observations/case-00000000/resources.json": {
+      "bytes": 194,
+      "sha256": "2c8fb583e71fa8ad4ad10fc4147ced9ae895d4db77752aee231fc120b24e14e4"
+    },
+    "run/process.json": {
+      "bytes": 3806147,
+      "sha256": "a7c4d90454dad4013abfcac7ff4769d45026b07fb8667deedc8d16677a8d4f13"
+    },
+    "run/qualification.json": {
+      "bytes": 866870,
+      "sha256": "6cf7a1795b76b14a8584445d75231b8fc0703817bb36e8e9b4b8763b80c6fd59"
+    },
+    "run/request.json": {
+      "bytes": 3451,
+      "sha256": "f6c41611624cb5bb83ae57fdb0a7088f4f47883a1f6a0f21e3b1f8383522485e"
+    },
+    "run/solver/attempt-00000000/return-00000000.json": {
+      "bytes": 2801,
+      "sha256": "d191c031bfdda2dab1f9e252e70c9dbd4ccc31ef3d27954103943ee2cd6ea2c0"
+    }
+  },
+  "first_error": {
+    "message": "E37: E45 profile context differs",
+    "type": "ValueError"
+  },
+  "full_campaign_artifact_valid": false,
+  "measured_head": "33ad44afcfd8c377d725c9dcc8a4fb8aaef71221",
+  "native_attempts_observed": 4399,
+  "native_attempts_scope": "4398 collected forward arcs plus saved attempted reverse; complete campaign audit refused before reading them",
+  "next_action": "Qualify a narrow in-process serialized-context correction with native-shaped artificial regressions; preserve consumed run/audit and negative evidence. Any corrected execution must use fresh source qualification and distinct invocation/output; do not relabel or resume this process.",
+  "original_cold_audit_refusal": "E37: E46 process incomplete or evidence changed",
+  "phase_outer_resources": {
+    "audit": {
+      "cpu_system_s": 0.07,
+      "cpu_user_s": 0.66,
+      "maximum_resident_set_size_bytes": 56934400,
+      "precision_s": 0.01,
+      "raw_log": "execution/audit.stderr",
+      "wall_s": 0.77
+    },
+    "preflight": {
+      "cpu_system_s": 26.8,
+      "cpu_user_s": 153.58,
+      "maximum_resident_set_size_bytes": 1168687104,
+      "precision_s": 0.01,
+      "raw_log": "execution/preflight.stderr",
+      "wall_s": 187.78
+    },
+    "run": {
+      "cpu_system_s": 43.85,
+      "cpu_user_s": 610.21,
+      "maximum_resident_set_size_bytes": 1185480704,
+      "precision_s": 0.01,
+      "raw_log": "execution/run.stderr",
+      "wall_s": 659.27
+    }
+  },
+  "physical_validation": false,
+  "preflight_exit_code": 0,
+  "process_status": "process-error",
+  "qualification_sha256": "6cf7a1795b76b14a8584445d75231b8fc0703817bb36e8e9b4b8763b80c6fd59",
+  "retained_at_utc": "2026-12-26T03:05:07.740638+00:00",
+  "run_exit_code": 1,
+  "schema": "ariadna-e46-refused-process-result-v1",
+  "target_closure": false
+}

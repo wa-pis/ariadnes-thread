@@ -13,8 +13,12 @@ unreset-arrival machinery require fresh cold/native/full qualification before
 retained execution. Seam 10 m / 1e-4 m/s / 1e-6 kg and final orbit 1000 m /
 0.01 m/s remain mandatory. [Implementation qualification](../../../docs/adr/experiments/0456-qualification/verification-index.json)
 passes complete frozen portable/live/native and one guarded receipt replay;
-retained execution follows qualified publication/preflight. M3/task3.9 and
-independent physical validation remain open.
+original qualification was published at `33ad44a` and preflight passed. Original
+E46.3 then stopped on hot native-tuple versus saved-JSON context equality after
+4,398 forward arcs and one reverse. Preserve the [incomplete process and refused cold audit](../../../docs/adr/experiments/0456-refused-run/result.json).
+Qualify the narrow expected-JSON-context repair and genuine hot/cold artificial
+regression before distinct corrected execution; no accepted correction yet.
+M3/task3.9 and independent physical validation remain open.
 
 ## Prior — rebaseline the accepted ignition seam with fixed commands
 

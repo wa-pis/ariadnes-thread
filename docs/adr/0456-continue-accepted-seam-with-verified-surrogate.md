@@ -2,7 +2,7 @@
 
 Date: 2026-12-25
 Decision status: accepted
-Implementation: complete and freshly qualified; retained campaign execution pending
+Implementation: original qualified; narrow serialized-context repair requires fresh qualification
 Scope / milestone: E46 / M3, coherent finite-burn Moon-to-Mars continuation
 Base revision: d3a8121fd251e64a0c6e1d02a32bd97b9c57403c (clean published dev)
 Related OpenSpec: [active design](../../openspec/changes/refine-physical-trajectory/design.md), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
@@ -261,3 +261,57 @@ The retained initial pytest failure has three original trailing-padding lines.
 Its exact-file Git whitespace attribute follows the existing raw-log policy;
 the log bytes and original digest are preserved rather than normalized. Source
 and documentation formatting checks remain active.
+
+
+### Original E46.3 — preserve hot-context refusal, 2026-12-26
+
+The qualified stage was published and actual `origin/dev` verified at
+`33ad44afcfd8c377d725c9dcc8a4fb8aaef71221`. Fresh preflight returned 0
+in 187.78 s with zero propagations. The [original run and refused audit](experiments/0456-refused-run/result.json)
+are consumed and remain immutable; this is a technical failure, not a local
+physical infeasibility result. Periodic automation remains paused.
+
+The initial saved surrogate had rank 6 / condition 737.00885, not an observed
+current physical rank. Its first scalar least-squares forecast improved position
+17.6646% but worsened velocity 24.4362%, so the unchanged two-block prediction
+gate correctly prevented any candidate dispatch and requested a current response.
+All seven offsets reached their trust-box faces; analytic fuel/domain constraints
+were feasible. No physical correction was accepted.
+
+The first response probe completed 4,398 forward arcs and one reverse. Original
+forward collection reports all 4,398 endpoints accepted and no first error.
+Before observation publication, the in-process strict shared audit raised
+`E37: E45 profile context differs`. Both saved context files are byte-identical;
+all 13 capture identity fields and the expected profile agree ([prose count correction](experiments/0456-refused-run/result-correction.json); original report preserved). Native
+`dataclasses.asdict` preserves 18 tuple containers in the resource manifest
+(SRP occulting bodies, collision surfaces, and actual/expected radius vectors
+for each of eight bodies), whereas JSON arrays load as lists. Literal hot-base
+equality fails although canonical JSON bytes/context hash are identical.
+The original cold process audit correctly refuses `process-error` before
+reading physical evidence; it loaded no scientific modules. Do not describe
+that refused audit as a verified trajectory or complete campaign artifact.
+
+[Independent saved-context diagnosis](experiments/0456-refused-run/reviews/e46-context-representation-diagnosis-01.md) records all 13 matching fields, exact tuple paths and source pins. Original GitHub push-log padding is preserved under the existing exact-path whitespace policy; no raw bytes were normalized.
+
+The qualification gap is specific: fixed native controls collect then cold-audit
+a JSON-loaded context; the artificial E46 store replaced the shared auditor and
+did not exercise its hot-base equality guard. The minimal correction is to
+pass the canonical JSON representation of the expected live base only to that
+strict audit. Preserve the live base for unchanged native setup comparisons;
+normalizing it globally would instead move the failure into `require_setup`.
+Do not change the old auditor, force resources, floats, identity or any numerical
+gate. Add native-shaped tuple hot/cold and tamper regressions including the real
+shared context gate, then freshly qualify the corrected executable tree. This
+is an ordinary representation fix within this campaign, not a new scientific
+model or architecture decision. Any corrected execution needs fresh authority
+and distinct output/claims; it must not resume or relabel the consumed process.
+
+Original run outer wall/user/system are 659.27/610.21/43.85 s; internal
+collection wall/CPU 476.315356250/472.989918 s, maximum RSS 1,185,480,704 bytes.
+Preserve 26,404 exact raw files / 729,463,676 bytes, compressed 109,849,587 bytes
+in two 64 MiB-or-smaller parts, joined SHA256
+`fa1fd1de2c515b75f77ffd710f6abd907436edd15b3d4c3924edacb9236fdb30`.
+The separate cold refusal cost 0.77 s. SPICE query count remains unavailable.
+No campaign result or completed observation was published; seam/target closure,
+physical validation and task 3.9 remain open. No unchanged full suite was rerun
+for this evidence-only stage.

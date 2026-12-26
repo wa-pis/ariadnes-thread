@@ -1,0 +1,45 @@
+Warning, the function tudatpy.dynamics.propagation_setup.mass_rate.custom is deprecated, and will be removed in a future version. Please use the functionally equivalent tudatpy.dynamics.propagation_setup.mass_rate.custom_mass_rate instead
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_entry.py", line 300, in <module>
+    main()
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_entry.py", line 275, in main
+    continuation.drive(root, bundle, base, store, initial)
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation.py", line 168, in drive
+    ref = store.observe(raw, "T2")
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_store.py", line 365, in observe
+    row = self._audit_fresh(ref)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_store.py", line 418, in _audit_fresh
+    checked = ignition_audit.audit_trial_profile(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_audit.py", line 722, in audit_trial_profile
+    return audit_profile(root, bundle, base, invocation, bridge, reference,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_audit.py", line 540, in audit_profile
+    require(read(root/"base.json") == base and result["profile"] == invocation["profile"]
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 34, in require
+    raise ValueError(f"E37: {message}")
+ValueError: E37: E45 profile context differs
+real 659.27
+user 610.21
+sys 43.85
+          1185480704  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              333478  page reclaims
+                4432  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               39650  voluntary context switches
+               11203  involuntary context switches
+      14448718902606  instructions retired
+       2437238675564  cycles elapsed
+           774817112  peak memory footprint

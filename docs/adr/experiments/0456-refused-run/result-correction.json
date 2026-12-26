@@ -1,0 +1,25 @@
+{
+  "actual_identity_field_count": 13,
+  "earlier_identity_field_count": 14,
+  "field": "diagnosis",
+  "note": "Correct only the prose count. All expected identity fields matched; context serialization diagnosis and refusal are unchanged.",
+  "original_result_preserved": true,
+  "original_result_sha256": "3a1e5a6fd9649e45b42433e53f5a58e121523da250118cf9e378a3f9fc611e39",
+  "schema": "ariadna-e46-refusal-prose-correction-v1",
+  "scientific_values_or_status_changed": false,
+  "stored_identity_fields": [
+    "clock",
+    "context_sha256",
+    "design_sha256",
+    "force_resources_sha256",
+    "method_id",
+    "plan_sha256",
+    "profile",
+    "qualification_sha256",
+    "qualified_head",
+    "source_compatibility",
+    "source_sha256",
+    "stage",
+    "terminal_bridge_sha256"
+  ]
+}
