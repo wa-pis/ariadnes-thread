@@ -2,7 +2,7 @@
 
 Date: 2026-12-25
 Decision status: accepted
-Implementation: original qualified; narrow serialized-context repair requires fresh qualification
+Implementation: original and narrow serialized-context repair qualified; corrected campaign execution pending
 Scope / milestone: E46 / M3, coherent finite-burn Moon-to-Mars continuation
 Base revision: d3a8121fd251e64a0c6e1d02a32bd97b9c57403c (clean published dev)
 Related OpenSpec: [active design](../../openspec/changes/refine-physical-trajectory/design.md), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md)
