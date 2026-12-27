@@ -541,3 +541,13 @@ episodes; current work is defined above. Old incomplete gates remain open.
 ## 6. Completion gate
 
 [Retained historical section](tasks.history-through-e21.md#6-completion-gate).
+
+## CI performance isolation
+
+Operational repair under ADR0458; does not advance M3 or authorize a mission run.
+
+- [x] CI-P1 Preserve and independently compare runs 730/732/734/735, exact source/environment identities, node phases and unfinished coverage. Verified original API/logs and all 93 retained small-artifact members; see ADR0458 evidence, without causal attribution from timing alone.
+- [ ] CI-P2 Measure original and repaired cold synthetic paths on an independent Linux runner: timing, CPU, RSS, I/O, hash/read/subprocess counts, pytest phases and isolated size/file-count scaling; retain unsuccessful measurements and cache-state limitations.
+- [ ] CI-P3 Isolate genuine synthetic cold source checkouts and redundant immutable parent construction without production changes. Verify original assertions/nodeids plus content-tamper, same-size/mtime, added/deleted data, wrong-root, large-data and fixture-independence regressions.
+- [ ] CI-P4 Pass focused failures, complete CI infrastructure tests, full portable/live on one executable revision, Ruff and strict OpenSpec; verify complete inventory and repeat unchanged hosted success before claiming stability.
+- [ ] CI-P5 Publish only fix/ci-performance with normal push, verify actual branch SHA and compatibility with current dev, and retain evidence of untouched E46.5 researcher checkout/runtime/claims.

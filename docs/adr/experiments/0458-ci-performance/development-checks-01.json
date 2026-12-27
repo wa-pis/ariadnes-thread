@@ -1,0 +1,25 @@
+{
+  "base": "7ab4ec64bf8cd1c2abcbbb391792894710b15055",
+  "evidence": "development-checks-01-manifest.json",
+  "failed": 0,
+  "full_linux_qualification": "pending",
+  "initial_failed_test_expectation_and_priority_warning_retained": true,
+  "original_production_dependency_metadata_and_educational_model_changes": [],
+  "pytest_wall_s": 10.64,
+  "recorded_at_utc": "2026-12-27T19:34:23.892730+00:00",
+  "reviewed_implementation_sha256": {
+    ".github/workflows/ci-performance.yml": "b6431b06a8a9f0ad3f8c7aae19a1d1b88f8e4689558f2b16f3c6d773b42ff72d",
+    "scripts/ci_performance.py": "bb423014c91f5b79a86de0a26ca1b3baa5957164b39725e8ab66a8a62258697f",
+    "scripts/ci_performance_scaling.py": "71b8f984a2859deff532d7487aeffde189b9be08fe77af48aef4daab7fa8a5ed",
+    "tests/precision_test_checkout.py": "af3fc7829f02843ba4aa1421cb7c413dce327169fcc3aed693e10a8d6118bed9",
+    "tests/test_ci_performance.py": "186e293b9a47becf6166b5f53b8e1c189e94ac439fa86859d976ce8aae37c481",
+    "tests/test_ci_performance_scaling.py": "65e4ab7acae466df0d8806572d9a52c44c1042f40ab54e6982189136c69b9f1f",
+    "tests/test_precision_test_checkout.py": "17cf6c22e192647343c893fae98a3283daadcbd7468177a45fff3730a3274cc3",
+    "tests/test_research_precision_campaign.py": "e14720bea8e5ea1ef8fbc9ed811e1b7ed351d0d681efa0a690abeab852972b1a",
+    "tests/test_research_step_refinement_campaign.py": "061fac670e6f2976afd7aac8f01837252a174bcba2a74482861ed2ae2747e56d"
+  },
+  "scientific_environment_installed_on_research_host": false,
+  "skipped": 0,
+  "stage": "prepublication development infrastructure only",
+  "tests": 59
+}

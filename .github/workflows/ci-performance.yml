@@ -1,0 +1,149 @@
+name: CI performance diagnostic
+
+on:
+  # Bootstrap only this explicitly authorized repair branch. A new workflow
+  # cannot initially rely on workflow_dispatch registration on the default branch.
+  push:
+    branches: [fix/ci-performance]
+  workflow_dispatch:
+    inputs:
+      baseline_ref:
+        description: Exact original revision for the paired diagnostic
+        required: true
+        default: 7ab4ec64bf8cd1c2abcbbb391792894710b15055
+        type: string
+      candidate_ref:
+        description: Candidate revision (empty uses this workflow revision)
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-performance-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  paired-pilot:
+    name: Diagnostic only, paired representative cold entries
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      GIT_OPTIONAL_LOCKS: '0'
+      RESULTS: ${{ runner.temp }}/ariadna-ci-performance
+      BEFORE: ${{ runner.temp }}/ariadna-ci-performance-before
+      AFTER: ${{ runner.temp }}/ariadna-ci-performance-after
+      BASELINE_REF: ${{ inputs.baseline_ref || '7ab4ec64bf8cd1c2abcbbb391792894710b15055' }}
+      CANDIDATE_REF: ${{ inputs.candidate_ref || github.sha }}
+    steps:
+      - name: Check out profiling tools and complete source history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Create immutable paired source checkouts
+        run: |
+          mkdir -p "$RESULTS"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          git cat-file -e "$BASELINE_REF^{commit}"
+          git cat-file -e "$CANDIDATE_REF^{commit}"
+          python - <<'PY'
+          import json, os, shutil, subprocess
+          from pathlib import Path
+          estimates = {}
+          for name in ('BASELINE_REF', 'CANDIDATE_REF'):
+              raw = subprocess.check_output(['git', 'ls-tree', '-r', '-l', os.environ[name]], text=True)
+              estimates[name] = sum(int(parts[3]) for line in raw.splitlines()
+                                   if (parts := line.split(None, 4))[3].isdigit())
+          reserve = 10 * 1024**3
+          free = shutil.disk_usage(os.environ['RESULTS']).free
+          required = sum(estimates.values()) + reserve
+          Path(os.environ['RESULTS'], 'disk-preflight.json').write_text(json.dumps({
+              'available_bytes_after_tooling_checkout': free,
+              'estimated_additional_worktree_blob_bytes': estimates,
+              'environment_and_evidence_reserve_bytes': reserve,
+              'estimated_required_bytes': required, 'sufficient_estimate': free >= required,
+              'limits': 'Logical blob sizes plus reserve; actual environment usage can differ.'}, indent=2))
+          if free < required:
+              raise SystemExit('Insufficient runner space estimate; preserved diagnostics, no cleanup attempted')
+          PY
+          git worktree add --detach "$BEFORE" "$BASELINE_REF"
+          git worktree add --detach "$AFTER" "$CANDIDATE_REF"
+          cmp "$BEFORE/environment.yml" "$AFTER/environment.yml"
+          git -C "$BEFORE" rev-parse HEAD > "$RESULTS/before-head.txt"
+          git -C "$AFTER" rev-parse HEAD > "$RESULTS/after-head.txt"
+          uname -a > "$RESULTS/uname.txt"
+          lscpu > "$RESULTS/lscpu.txt"
+          cat /proc/meminfo > "$RESULTS/meminfo-before.txt"
+          df -B1 > "$RESULTS/df-before.txt"
+      - name: Resolve one shared pinned scientific environment on this independent runner
+        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        with:
+          miniforge-version: latest
+          environment-file: ${{ runner.temp }}/ariadna-ci-performance-after/environment.yml
+          activate-environment: space-nav-ci-performance
+          auto-activate-base: false
+          channel-priority: strict
+      - name: Install Linux diagnostic syscall observer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y strace
+          strace --version > "$RESULTS/strace-version.txt"
+          conda list --explicit > "$RESULTS/resolved-conda-explicit.txt"
+      - name: Ordinary first/repeat and separate instrumented passes
+        # A failed original node remains failed; continue only to measure the
+        # separate candidate and diagnostic passes, never retry a consumed test.
+        run: |
+          tools="$GITHUB_WORKSPACE/scripts"
+          failed=0
+          for variant in before after; do
+            if [ "$variant" = before ]; then measured="$BEFORE"; else measured="$AFTER"; fi
+            cd "$measured"
+            uv pip install --no-deps --no-build-isolation --editable .
+            python "$tools/ci_runner.py" prepare --output "$RESULTS/$variant/environment"
+            cmp "$RESULTS/resolved-conda-explicit.txt" "$RESULTS/$variant/environment/conda-explicit.txt"
+            for mode in ordinary counters cprofile syscalls; do
+              repetitions=1
+              if [ "$mode" = ordinary ]; then repetitions=2; fi
+              set +e
+              python "$tools/ci_performance.py" run --source "$measured" \
+                --output "$RESULTS/$variant/$mode" --mode "$mode" \
+                --repetitions "$repetitions" --timeout-s 900
+              code=$?
+              set -e
+              printf '%s %s %s\n' "$variant" "$mode" "$code" >> "$RESULTS/exit-codes.txt"
+              if [ "$code" -ne 0 ]; then failed=1; fi
+            done
+          done
+          exit "$failed"
+      - name: Complete ordinary candidate focus on previously affected modules
+        if: always()
+        timeout-minutes: 60
+        run: |
+          cd "$AFTER"
+          uv pip install --no-deps --no-build-isolation --editable .
+          python "$GITHUB_WORKSPACE/scripts/ci_performance.py" focused \
+            --source "$AFTER" --output "$RESULTS/candidate-focused" --timeout-s 3300
+      - name: Separate manufactured repository scaling diagnostic
+        if: always()
+        run: |
+          cd "$AFTER"
+          python "$GITHUB_WORKSPACE/scripts/ci_performance_scaling.py" \
+            --source "$AFTER" --output "$RESULTS/scaling"
+      - name: Sanitize all available diagnostic evidence
+        if: always()
+        run: python scripts/ci_runner.py sanitize --output "$RESULTS"
+      - name: Upload available evidence including failed and incomplete attempts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: performance-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ariadna-ci-performance/
+          if-no-files-found: error
+          retention-days: 14

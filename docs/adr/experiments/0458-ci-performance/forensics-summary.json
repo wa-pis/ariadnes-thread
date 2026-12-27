@@ -1,0 +1,412 @@
+{
+  "kind": "summary_of_existing_remote_api_artifact_and_log_results",
+  "generated_at_utc": "2026-12-27T19:13:32.123354+00:00",
+  "repository": "wa-pis/ariadnes-thread",
+  "measured_heads": {
+    "730": "33ad44afcfd8c377d725c9dcc8a4fb8aaef71221",
+    "732": "a0fdafafd30aa62616aef293af5e701eeb69e550",
+    "734": "3f4918b93fd12b6a4c7dcf0f8e61d70ff0ff098e",
+    "735": "7ab4ec64bf8cd1c2abcbbb391792894710b15055"
+  },
+  "portable_inventory": {
+    "730": {
+      "selected_count": 12336,
+      "started_count": 12336,
+      "report_counts": {
+        "call:passed": 12282,
+        "call:skipped": 1,
+        "setup:passed": 12283,
+        "setup:skipped": 53,
+        "teardown:passed": 12336
+      },
+      "e46_observed": {
+        "call_passed": 163,
+        "incomplete": [],
+        "nodes": 163,
+        "setup_failed": 0
+      },
+      "final_artifact_members_present": {
+        "junit.xml": true,
+        "pytest.result.json": true,
+        "pytest/summary.json": true,
+        "result.json": true,
+        "snapshot.after.json": true
+      },
+      "incomplete_count": 0,
+      "unstarted_count": 0
+    },
+    "732": {
+      "selected_count": 12342,
+      "started_count": 12342,
+      "report_counts": {
+        "call:failed": 19,
+        "call:passed": 12269,
+        "call:skipped": 1,
+        "setup:passed": 12289,
+        "setup:skipped": 53,
+        "teardown:passed": 12342
+      },
+      "e46_observed": {
+        "call_passed": 169,
+        "incomplete": [],
+        "nodes": 169,
+        "setup_failed": 0
+      },
+      "final_artifact_members_present": {
+        "junit.xml": true,
+        "pytest.result.json": true,
+        "pytest/summary.json": true,
+        "result.json": true,
+        "snapshot.after.json": true
+      },
+      "incomplete_count": 0,
+      "unstarted_count": 0
+    },
+    "734": {
+      "selected_count": 12342,
+      "started_count": 12342,
+      "report_counts": {
+        "call:passed": 12288,
+        "call:skipped": 1,
+        "setup:passed": 12289,
+        "setup:skipped": 53,
+        "teardown:passed": 12342
+      },
+      "e46_observed": {
+        "call_passed": 169,
+        "incomplete": [],
+        "nodes": 169,
+        "setup_failed": 0
+      },
+      "final_artifact_members_present": {
+        "junit.xml": true,
+        "pytest.result.json": true,
+        "pytest/summary.json": true,
+        "result.json": true,
+        "snapshot.after.json": true
+      },
+      "incomplete_count": 0,
+      "unstarted_count": 0
+    },
+    "735": {
+      "selected_count": 12382,
+      "started_count": 8709,
+      "report_counts": {
+        "call:failed": 26,
+        "call:passed": 8644,
+        "setup:failed": 13,
+        "setup:passed": 8671,
+        "setup:skipped": 25,
+        "teardown:passed": 8708
+      },
+      "e46_observed": {
+        "call_passed": 209,
+        "incomplete": [],
+        "nodes": 209,
+        "setup_failed": 0
+      },
+      "final_artifact_members_present": {
+        "junit.xml": false,
+        "pytest.result.json": false,
+        "pytest/summary.json": false,
+        "result.json": false,
+        "snapshot.after.json": false
+      },
+      "incomplete_count": 1,
+      "unstarted_count": 3673
+    }
+  },
+  "live_inventory": {
+    "730": {
+      "selected_count": 532,
+      "started_count": 532,
+      "report_counts": {
+        "call:passed": 484,
+        "call:skipped": 3,
+        "setup:passed": 487,
+        "setup:skipped": 45,
+        "teardown:passed": 532
+      },
+      "e46_observed": {
+        "call_passed": 0,
+        "incomplete": [],
+        "nodes": 1,
+        "setup_failed": 0
+      },
+      "final_artifact_members_present": {
+        "junit.xml": true,
+        "pytest.result.json": true,
+        "pytest/summary.json": true,
+        "result.json": true,
+        "snapshot.after.json": true
+      },
+      "incomplete_count": 0,
+      "unstarted_count": 0
+    },
+    "732": {
+      "selected_count": 532,
+      "started_count": 532,
+      "report_counts": {
+        "call:passed": 484,
+        "call:skipped": 3,
+        "setup:passed": 487,
+        "setup:skipped": 45,
+        "teardown:passed": 532
+      },
+      "e46_observed": {
+        "call_passed": 0,
+        "incomplete": [],
+        "nodes": 1,
+        "setup_failed": 0
+      },
+      "final_artifact_members_present": {
+        "junit.xml": true,
+        "pytest.result.json": true,
+        "pytest/summary.json": true,
+        "result.json": true,
+        "snapshot.after.json": true
+      },
+      "incomplete_count": 0,
+      "unstarted_count": 0
+    },
+    "734": {
+      "selected_count": 532,
+      "started_count": 532,
+      "report_counts": {
+        "call:passed": 484,
+        "call:skipped": 3,
+        "setup:passed": 487,
+        "setup:skipped": 45,
+        "teardown:passed": 532
+      },
+      "e46_observed": {
+        "call_passed": 0,
+        "incomplete": [],
+        "nodes": 1,
+        "setup_failed": 0
+      },
+      "final_artifact_members_present": {
+        "junit.xml": true,
+        "pytest.result.json": true,
+        "pytest/summary.json": true,
+        "result.json": true,
+        "snapshot.after.json": true
+      },
+      "incomplete_count": 0,
+      "unstarted_count": 0
+    },
+    "735": {
+      "selected_count": 532,
+      "started_count": 532,
+      "report_counts": {
+        "call:passed": 484,
+        "call:skipped": 3,
+        "setup:passed": 487,
+        "setup:skipped": 45,
+        "teardown:passed": 532
+      },
+      "e46_observed": {
+        "call_passed": 0,
+        "incomplete": [],
+        "nodes": 1,
+        "setup_failed": 0
+      },
+      "final_artifact_members_present": {
+        "junit.xml": true,
+        "pytest.result.json": true,
+        "pytest/summary.json": true,
+        "result.json": true,
+        "snapshot.after.json": true
+      },
+      "incomplete_count": 0,
+      "unstarted_count": 0
+    }
+  },
+  "matched_node_timings": {
+    "generated_at_utc": "2026-12-27T19:11:57.575020+00:00",
+    "matched_node_groups": {
+      "precision_25_failed_735": {
+        "selection_definition": "All 25 precision-campaign nodes whose call failed in #735, matched by exact node ID across four runs.",
+        "nodes": [
+          "tests/test_research_precision_campaign.py::test_actual_cold_entry_scientific_stops[success-point-consistency-6]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_entry_scientific_stops[floor-qualified-floor-6]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_entry_scientific_stops[noncontraction-noncontraction-6]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[prepare-fail-0]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[eval-fail-2]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[interrupt-2]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[bad-counter-2]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[verify-fail-6]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[p0-mismatch-1]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[repeat-mismatch-2]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[partial-first-1]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[partial-second-1]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[partial-terminal-1]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[origin-1]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[frame-1]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[missing-ledger-1]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[phase-1]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_failures_preserve_first_tail[settings-1]",
+          "tests/test_research_precision_campaign.py::test_actual_cold_bad_qualification_stops_before_factory",
+          "tests/test_research_precision_campaign.py::test_old_two_extension_current_trajectory_refuses_before_factory",
+          "tests/test_research_precision_campaign.py::test_rehashed_translated_ledger_only_repeat_cannot_continue",
+          "tests/test_research_precision_campaign.py::test_cold_engineering_qualification_refused_before_factory[missing]",
+          "tests/test_research_precision_campaign.py::test_cold_engineering_qualification_refused_before_factory[extra]",
+          "tests/test_research_precision_campaign.py::test_cold_engineering_qualification_refused_before_factory[wrong]",
+          "tests/test_research_precision_campaign.py::test_cold_engineering_qualification_refused_before_factory[numerical]"
+        ],
+        "runs": {
+          "730": {
+            "median_call_s": 14.91005424099967,
+            "node_count": 25,
+            "outcomes": {
+              "passed": 25
+            }
+          },
+          "732": {
+            "median_call_s": 30.03849461400023,
+            "node_count": 25,
+            "outcomes": {
+              "failed": 19,
+              "passed": 6
+            }
+          },
+          "734": {
+            "median_call_s": 17.079144641998937,
+            "node_count": 25,
+            "outcomes": {
+              "passed": 25
+            }
+          },
+          "735": {
+            "median_call_s": 30.069879291997495,
+            "node_count": 25,
+            "outcomes": {
+              "failed": 25
+            }
+          }
+        }
+      },
+      "step_campaign_10_matched_slow_completed": {
+        "selection_definition": "All fully reported step-refinement campaign nodes with #730 call duration greater than 10 seconds, matched by exact node ID across all four runs; exact node list retained.",
+        "nodes": [
+          "tests/test_research_step_refinement_campaign.py::test_step_cold_only_two_fresh_rows[success-point-consistency]",
+          "tests/test_research_step_refinement_campaign.py::test_step_cold_only_two_fresh_rows[tuples-point-consistency]",
+          "tests/test_research_step_refinement_campaign.py::test_step_cold_only_two_fresh_rows[floor-qualified-floor]",
+          "tests/test_research_step_refinement_campaign.py::test_step_cold_only_two_fresh_rows[noncontraction-noncontraction]",
+          "tests/test_research_step_refinement_campaign.py::test_step_cold_accepts_legacy_manifest_shape",
+          "tests/test_research_step_refinement_campaign.py::test_step_cold_preserves_failure_tail[prepare-fail-0]",
+          "tests/test_research_step_refinement_campaign.py::test_step_cold_preserves_failure_tail[eval-fail-2]",
+          "tests/test_research_step_refinement_campaign.py::test_step_cold_preserves_failure_tail[interrupt-2]",
+          "tests/test_research_step_refinement_campaign.py::test_step_cold_preserves_failure_tail[bad-counter-2]",
+          "tests/test_research_step_refinement_campaign.py::test_step_cold_preserves_failure_tail[verify-fail-2]"
+        ],
+        "runs": {
+          "730": {
+            "median_call_s": 29.466912028999104,
+            "node_count": 10,
+            "outcomes": {
+              "passed": 10
+            }
+          },
+          "732": {
+            "median_call_s": 80.56243697850005,
+            "node_count": 10,
+            "outcomes": {
+              "passed": 10
+            }
+          },
+          "734": {
+            "median_call_s": 33.65813412050011,
+            "node_count": 10,
+            "outcomes": {
+              "passed": 10
+            }
+          },
+          "735": {
+            "median_call_s": 98.69906706149959,
+            "node_count": 10,
+            "outcomes": {
+              "passed": 10
+            }
+          }
+        }
+      }
+    },
+    "warning": "Failed subprocess calls are right-censored by the timeout; the reported duration is not completion time."
+  },
+  "source_identity_732_734": {
+    "732": {
+      ".github": "77b5af8c6c5c7319372c5eddfb0823f6033a7547",
+      "docs": "1d0b3f2b4e89a2e3963f92e600a68066f4296a4b",
+      "scripts": "f3603ba1b88c53d69d642c6792b2c16284ee7500",
+      "src": "4bd071b9d1f165247a245bc936e75236d8cd88de",
+      "tests": "fc97a0350634af43f2d30141c79f54430dd28629"
+    },
+    "734": {
+      ".github": "77b5af8c6c5c7319372c5eddfb0823f6033a7547",
+      "docs": "2b7e0e4e67ed7b471a7443bf7e831e0a8c856f7a",
+      "scripts": "f3603ba1b88c53d69d642c6792b2c16284ee7500",
+      "src": "4bd071b9d1f165247a245bc936e75236d8cd88de",
+      "tests": "fc97a0350634af43f2d30141c79f54430dd28629"
+    }
+  },
+  "archive_growth_734_735": {
+    "from_blob_count": 4723,
+    "from_blob_bytes": 6999842127,
+    "to_blob_count": 4830,
+    "to_blob_bytes": 7944802287,
+    "added_blob_count": 107,
+    "added_blob_bytes": 944950595,
+    "added_archive_part_bytes": 891978578,
+    "added_manifest_bytes": 47684504
+  },
+  "observed_735_timeout": {
+    "job_id": 160687224654,
+    "timestamp_utc": "2026-12-26T21:09:06.2468174Z",
+    "message": "The action 'Run complete required lane' has timed out after 300 minutes.",
+    "step_started_at": "2026-12-26T16:08:53Z",
+    "step_completed_at": "2026-12-26T21:09:06Z"
+  },
+  "observed_failure_classification": {
+    "732": {
+      "call_failures": 19,
+      "fixture_errors": 0,
+      "all_19_junit_failures_are_precision_campaign_subprocess_TimeoutExpired": true
+    },
+    "735": {
+      "call_failures": 26,
+      "fixture_setup_errors": 13,
+      "all_39_observed_blocks_are_precision_campaign_subprocess_TimeoutExpired": true,
+      "setup_tracebacks_identical_after_per_node_header": true,
+      "shared_fixture_request": "/tmp/pytest-of-runner/pytest-0/common-entry-history3/step/baseline/request.json",
+      "shared_fixture_timeout_s": 59.9339080209993
+    }
+  },
+  "environment": {
+    "actual_python": "3.12.14",
+    "all_runner_image_version": "20261129.29.1",
+    "all_runner_version": "2.338.2",
+    "environment_yml_identical": true,
+    "pyproject_toml_identical": true,
+    "core_runtime_package_builds_identical": true,
+    "732_portable_explicit_package_count": 389,
+    "other_explicit_package_count": 399,
+    "732_portable_URLs_only_there_vs_730": 82,
+    "URLs_only_730_vs_732_portable": 92,
+    "735_only_pin_change_vs_734": {
+      "before": "turbohtml-1.17.5-py312h1b36aeb_0.conda",
+      "after": "turbohtml-1.18.1-py312h1b36aeb_0.conda"
+    }
+  },
+  "remote_mutations": [],
+  "protected_local_mutations": [],
+  "local_scientific_or_pytest_runs": [],
+  "downloads": "Eight selected small validation artifacts and existing CI logs; no scientific archive-pack payloads.",
+  "causal_limits": [
+    "Events and logs establish wall-clock timeouts, not per-function CPU/I/O costs.",
+    "Archive growth, runtime variation, and #732 solved-package variation are controls/confounders, not experimentally isolated causes.",
+    "Thirty-second failed calls are right-censored at the timeout.",
+    "The #735 run/job conclusion is failure due to step timeout, not a workflow conclusion of cancelled; final reports are absent.",
+    "All 209 executed portable E46 nodes passed; this does not replace the 3673 unstarted tests or certify the active physical experiment."
+  ]
+}
