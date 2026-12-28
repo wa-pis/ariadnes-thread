@@ -48,6 +48,10 @@ jobs:
           channel-priority: strict
       - name: Lint
         run: ruff check src tests scripts
+      - name: Validate every OpenSpec change and specification strictly
+        env:
+          OPENSPEC_TELEMETRY: '0'
+        run: npm exec --yes --package=@fission-ai/openspec@1.12.0 -- openspec validate --all --strict --no-interactive
       - name: Install package for requested developer acceptance
         if: ${{ inputs.verify_make_check }}
         run: uv pip install --no-deps --no-build-isolation --editable .
@@ -126,7 +130,7 @@ jobs:
         if: ${{ inputs.baseline_ref != '' }}
         timeout-minutes: 30
         run: python "$CI_RUNNER" diagnose --lane "${{ matrix.lane }}" --output "$CI_RESULTS"
-      - name: Collect all three test inventories
+      - name: Collect and verify all four test inventories
         if: ${{ inputs.baseline_ref == '' }}
         run: python "$CI_RUNNER" collect --output "$CI_RESULTS"
       - name: Run complete required lane

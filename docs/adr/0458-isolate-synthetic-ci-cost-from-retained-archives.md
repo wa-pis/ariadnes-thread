@@ -193,3 +193,17 @@ Read-only inspection also finds a remaining whole-checkout hash path in
 determine whether further repair is needed. It is not silently optimized or
 excluded. The repeated hash cost is test count times checkout bytes, not a
 proven intrinsically quadratic algorithm. Full qualification remains pending.
+
+## Standalone coverage and hosted strict validation
+
+[Standalone guard qualification](experiments/0458-ci-performance/standalone-coverage-repair-01.json)
+adds the same collection precondition to direct lane execution and rechecks it
+in final report validation. Missing/omitted/overlapping inventories refuse
+before pytest; a genuine artificial collection and portable run retain the
+existing archive skip. All83 infrastructure tests pass in13.76s in a separate
+development-only Python3.12.14 prefix. Global Ruff, strict OpenSpec1.12.0
+(all six changes/specifications) and both workflow semantics pass locally.
+The regular hosted CI also runs that pinned strict OpenSpec command.
+No production sources, environment pins, original test identities, timeouts,
+scientific gates or historical evidence changed. Hosted measurements and full
+unchanged-revision qualification remain required.

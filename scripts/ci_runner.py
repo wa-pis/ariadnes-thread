@@ -282,7 +282,9 @@ def validate_reports(output: Path, lane: str, suffix: str = "after") -> dict[str
     after = json.loads((output / "snapshot.after.json").read_text())
     expected = (output / f"{lane}.{suffix}").read_text().splitlines()
     cases = ET.parse(output / "junit.xml").findall(".//testcase")
+    collections = validate_collections(output, suffix)
     checks = {
+        "collection_partition": collections["success"],
         "pytest_success": result["returncode"] == summary["exitstatus"] == 0,
         "complete": summary["complete"] is True,
         "nonempty": bool(expected), "same_order_and_collection": expected == summary["selected"],
@@ -293,13 +295,22 @@ def validate_reports(output: Path, lane: str, suffix: str = "after") -> dict[str
         "at_least_one_pass": any(phases.get("call") == "passed"
                                  for phases in summary["reports"].values()),
     }
-    return {"lane": lane, "head": before["head"], "checks": checks,
+    return {"lane": lane, "head": before["head"], "checks": checks, "collections": collections,
             "success": all(checks.values()), "tests": len(expected),
             "elapsed_s": result["elapsed_s"]}
 
 
 def lane_run(output: Path, lane: str) -> int:
     """Run one complete mandatory lane, preserving failed and interrupted evidence."""
+    collections = validate_collections(output, "after")
+    write_json(output / "collections.pre-lane.json", collections)
+    if not collections["success"]:
+        write_json(output / "result.json", {
+            "lane": lane, "success": False, "tests_started": False,
+            "checks": {"collection_partition": False}, "collections": collections,
+        })
+        print("Required collection partition is invalid; no lane tests were started.", flush=True)
+        return 1
     before = snapshot()
     write_json(output / "snapshot.before.json", before)
     code = 1

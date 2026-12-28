@@ -110,6 +110,46 @@ def pytest_collection_modifyitems(config, items):
         assert result["command"] == [sys.executable, "-m", "pytest", "-p", "ci_report",
                                      "--collect-only", "-q", *options]
         assert (output / f"collect-{name}.after/nodeids.txt").read_text() == (output / f"{name}.after").read_text()
+    if not omit_archive:
+        monkeypatch.setattr(runner, "snapshot", lambda: {"head": "artificial-fixed", "files": {}})
+        assert runner.lane_run(output, "portable") == 0
+        assert json.loads((output / "collections.pre-lane.json").read_text()) == validation
+        result = json.loads((output / "result.json").read_text())
+        assert result["success"] is True and result["checks"]["collection_partition"] is True
+        assert result["collections"] == validation and result["tests"] == len(expected_portable)
+        summary = json.loads((output / "pytest/summary.json").read_text())
+        assert summary["selected"] == expected_portable
+        assert summary["reports"][prefix + "archive"]["setup"] == "skipped"
+
+
+@pytest.mark.parametrize("mutation", ["missing", "omitted", "overlap"])
+def test_standalone_lane_refuses_invalid_partition_before_starting_any_tests(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mutation: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    portable, live, archive = (f"test_fixture.py::test_{name}" for name in ("portable", "live", "archive"))
+    inventories = {"all": [portable, live, archive], "portable": [portable, archive],
+                   "live": [live], "archive": [archive]}
+    if mutation == "omitted":
+        inventories["portable"].remove(archive)
+    elif mutation == "overlap":
+        inventories["live"].append(portable)
+    for name, nodes in inventories.items():
+        if mutation != "missing" or name != "all":
+            (tmp_path / f"{name}.after").write_text("\n".join(nodes) + "\n")
+
+    def unexpected_execution(*args: Any, **kwargs: Any) -> Any:
+        pytest.fail("invalid partition must fail before snapshot or pytest execution")
+
+    monkeypatch.setattr(runner, "snapshot", unexpected_execution)
+    monkeypatch.setattr(runner, "run", unexpected_execution)
+    assert runner.lane_run(tmp_path, "portable") == 1
+    validation = json.loads((tmp_path / "collections.pre-lane.json").read_text())
+    assert validation["success"] is False and validation["errors"]
+    result = json.loads((tmp_path / "result.json").read_text())
+    assert result["success"] is False and result["tests_started"] is False
+    assert result["checks"]["collection_partition"] is False and result["collections"] == validation
+    assert not (tmp_path / "pytest").exists()
 
 
 @pytest.mark.parametrize("inventory,mutation,error", [
@@ -354,8 +394,17 @@ def test_missing_empty_incomplete_and_changed_reports_cannot_pass(
     (output / "snapshot.before.json").write_text('{"head": "measured", "files": {}}')
     (output / "snapshot.after.json").write_text('{"head": "measured", "files": {}}')
     (output / "portable.after").write_text("test_x.py::test_pass\n")
+    (output / "live.after").write_text("test_x.py::test_live\n")
+    (output / "all.after").write_text("test_x.py::test_pass\ntest_x.py::test_live\n")
+    (output / "archive.after").write_text("test_x.py::test_pass\n")
     (output / "junit.xml").write_text('<testsuites><testsuite><testcase name="test_pass"/></testsuite></testsuites>')
     assert runner.validate_reports(output, "portable")["success"] is True
+    (output / "all.after").write_text("test_x.py::test_pass\ntest_x.py::test_live\ntest_x.py::test_omitted\n")
+    incomplete_partition = runner.validate_reports(output, "portable")
+    assert incomplete_partition["success"] is False
+    assert incomplete_partition["checks"]["collection_partition"] is False
+    assert incomplete_partition["collections"]["errors"] == {"omitted_nodes": ["test_x.py::test_omitted"]}
+    (output / "all.after").write_text("test_x.py::test_pass\ntest_x.py::test_live\n")
     for changed in ({"complete": False}, {"selected": []}, {"exitstatus": 2}):
         (output / "pytest/summary.json").write_text(json.dumps(summary | changed))
         assert runner.validate_reports(output, "portable")["success"] is False
