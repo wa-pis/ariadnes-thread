@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator, Mapping
 import importlib
 import json
 import os
@@ -528,6 +529,34 @@ def test_published_diagnostics_remove_secrets_and_private_urls(
                           "https://user:pass@github.com/org/repo https://github.com/org/repo")
     assert "artificial-secret" not in value and "private.example" not in value and "user:pass" not in value
     assert "https://github.com/org/repo" in value
+
+
+def test_redaction_tolerates_environment_keys_disappearing_during_value_lookup(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    common = importlib.import_module("ci_common")
+    secret = 'artificial-secret-"<&-for-redaction'
+    values = {"PYTEST_CURRENT_TEST": "artificial test phase",
+              "ARTIFICIAL_TEST_TOKEN": secret}
+
+    class VanishingEnvironment(Mapping[str, str]):
+        def __iter__(self) -> Iterator[str]:
+            return iter(tuple(values))
+
+        def __len__(self) -> int:
+            return len(values)
+
+        def __getitem__(self, name: str) -> str:
+            if name == "PYTEST_CURRENT_TEST":
+                values.pop(name, None)
+            return values[name]
+
+    with monkeypatch.context() as context:
+        context.setattr(common.os, "environ", VanishingEnvironment())
+        value = common.redact(secret + " " + json.dumps(secret)[1:-1] +
+                              " https://private.example/path https://github.com/org/repo")
+    assert "PYTEST_CURRENT_TEST" not in values
+    assert value == "[redacted-secret] [redacted-secret] [redacted-url] https://github.com/org/repo"
 
 
 def test_redaction_is_bounded_for_realistic_two_megabyte_nodeids(tmp_path: Path) -> None:

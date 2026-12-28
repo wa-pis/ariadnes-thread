@@ -1,0 +1,49 @@
+{
+  "actionlint": "both workflows passed; shellcheck/pyflakes disabled",
+  "archive": "observer-redaction-repair-01.zip",
+  "archive_sha256": "b068b6c56394d0722db3b64e18e20109ee8fb97acb352dd4ee35b20de2ca42f3",
+  "base": "d00ed187ea5773ebebe99e4e7619d7f2bc6350a3",
+  "failed": 0,
+  "fix": "public tuple(os.environ) key snapshot and get(name, empty) for disappeared values; secret and URL redaction retained",
+  "full_qualification": "pending on corrected immutable revision",
+  "integrated_infrastructure_tests": 93,
+  "members": {
+    "infrastructure-final.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "infrastructure-final.stdout": {
+      "bytes": 292,
+      "sha256": "2e94f259a85e7e04e239a19dfa99575a4dc86a8faca136a1258cd199d6bfd8b8"
+    },
+    "infrastructure-final.xml": {
+      "bytes": 14237,
+      "sha256": "2c7dc93faf92f9fa1fb92122ccb12b1bee58951f1b4364dc4235815d66efb8b5"
+    },
+    "openspec-final.stderr": {
+      "bytes": 1166,
+      "sha256": "b7ad77cbd92bebc4164808f7ef53fbca732898c4319a0ed4923ad9771cba4138"
+    },
+    "openspec-final.stdout": {
+      "bytes": 219,
+      "sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86"
+    },
+    "redaction-race-observability.xml": {
+      "bytes": 8252,
+      "sha256": "d313b7446b63e906644ea6f116989ff25fb8167cc12dabdb79ff84fc5768d854"
+    }
+  },
+  "observed_warning": "PytestUnhandledThreadExceptionWarning: periodic snapshot redaction os.environ.items() KeyError PYTEST_CURRENT_TEST",
+  "ordinary_measurements_affected": false,
+  "original_diagnostics": [
+    52373683370,
+    52374394374
+  ],
+  "original_instrumented_profiles": "retained with warning; incomplete periodic observation disclosed",
+  "production_environment_timeouts": "unchanged",
+  "pytest_wall_s": 12.72,
+  "regression": "deterministic disappearing-key Mapping still redacts real raw/JSON secret and private URL",
+  "ruff": "src tests scripts passed",
+  "skipped": 0,
+  "strict_openspec": "all6 passed"
+}

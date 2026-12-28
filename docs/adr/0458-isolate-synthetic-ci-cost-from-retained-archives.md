@@ -227,3 +227,20 @@ at63eb71c. The measured source, full history, environments and all tests remain
 complete. Network/runner timing and the parent construction saving are not yet
 isolated measurements; they will be reported separately from archive-hash
 attribution. Existing63eb71c runs cannot qualify these additional changes.
+
+## Diagnostic observer race
+
+The first corrected pinned diagnostics completed all candidate passes,
+115/115 focused nodes and manufactured scaling. Baseline precision retains
+its original30-second timeout and failed process status. Their cProfile
+observer also exposed a periodic publication warning: pytest can delete
+`PYTEST_CURRENT_TEST` during `os.environ.items()` redaction. Ordinary timing
+is unaffected; incomplete periodic observation is disclosed rather than
+represented as warning-free evidence.
+
+[Observer qualification](experiments/0458-ci-performance/observer-redaction-repair-01.json)
+uses a public snapshot of key names and tolerant value lookup, preserving
+secret/JSON/URL removal. A deterministic disappearing-key regression proves
+the failure and correction. All93 infrastructure tests pass in12.72s; Ruff,
+strict all6 and workflow semantic checks pass. Corrected-revision Linux
+profiling, complete lanes and unchanged repeated success remain required.

@@ -18,7 +18,9 @@ URL = re.compile(r"(?<![a-zA-Z0-9+.-])(?:[a-zA-Z][a-zA-Z0-9+.-]*://|git@)[^\s\"'
 
 def redact(value: str) -> str:
     """Remove credential values and URLs outside the public dependency services."""
-    for name, secret in os.environ.items():
+    # Pytest can remove phase keys while a diagnostic observer publishes.
+    for name in tuple(os.environ):
+        secret = os.environ.get(name, "")
         if len(secret) >= 8 and re.search(r"TOKEN|SECRET|PASSWORD|CREDENTIAL|PRIVATE_KEY", name, re.I):
             spellings = {secret, json.dumps(secret)[1:-1], html.escape(secret),
                          html.escape(secret, quote=False)}
