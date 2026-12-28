@@ -106,6 +106,7 @@ jobs:
         with:
           path: tooling
           persist-credentials: false
+          sparse-checkout: scripts
       - name: Check out measured source and full history
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:

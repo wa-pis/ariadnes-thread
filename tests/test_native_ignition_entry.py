@@ -28,6 +28,7 @@ from space_nav.research_native_epoch.ignition_contract import PROFILE_IDS
 from space_nav.research_native_epoch.ignition_qualification import audit_qualification
 from space_nav.research_native_epoch.ladder_entry import bridge
 from ignition_entry_data import COLLECTORS, build_pack, put, synthetic_bundle
+from immutable_test_template import copy_template
 from test_native_checkpoint_entry import emit
 from test_native_epoch_entry import Entry, EntryBoundary, qualified, replace, tnw_admission
 from test_research_ignition_workflow import artificial_arc
@@ -136,8 +137,8 @@ def entry_at(repo: Path, temporary: Path) -> Entry:
     return Entry(repo, temporary, invoke)
 
 
-@pytest.fixture(scope="module")
-def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+def build_ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Construct and independently audit the full immutable artificial parent."""
     temporary = tmp_path_factory.mktemp("ignition-qualified-template")
     repo = temporary/"repo"
     shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
@@ -182,7 +183,7 @@ def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
 @pytest.fixture
 def ignition_entry_case(ignition_template: Path, tmp_path: Path) -> Entry:
     repo = tmp_path/"repo"
-    shutil.copytree(ignition_template, repo)
+    copy_template(ignition_template, repo)
     return entry_at(repo, tmp_path)
 
 
@@ -204,7 +205,7 @@ def execute(entry: Entry) -> tuple[Path, subprocess.CompletedProcess[bytes]]:
 def full_ignition(ignition_template: Path, tmp_path_factory: pytest.TempPathFactory) -> tuple[Entry, Path]:
     temporary = tmp_path_factory.mktemp("ignition-complete-cold")
     repo = temporary/"repo"
-    shutil.copytree(ignition_template, repo)
+    copy_template(ignition_template, repo)
     entry = entry_at(repo, temporary)
     root, process = execute(entry)
     assert process.stdout.count(b"ignition-evaluator-pid:") == 2

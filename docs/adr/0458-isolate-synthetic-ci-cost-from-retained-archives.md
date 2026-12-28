@@ -207,3 +207,23 @@ The regular hosted CI also runs that pinned strict OpenSpec command.
 No production sources, environment pins, original test identities, timeouts,
 scientific gates or historical evidence changed. Hosted measurements and full
 unchanged-revision qualification remain required.
+
+## Independent artificial parent reuse
+
+[Shared-template qualification](experiments/0458-ci-performance/shared-template-repair-01.json)
+removes the duplicate ignition parent construction across native-ignition and
+E46 test modules. One lazy session fixture retains the exact original builder
+and independent qualification audit. Every consumer still copies the tree;
+all preflight, run and audit operations replay the complete controlled pack.
+A whole-content initial/final inventory guards the shared parent, including
+stat-preserving changes, additions, deletions, directories and links. Tiny
+cross-module subprocess regressions demonstrate one construction, independent
+consumer inodes and fatal teardown after template corruption. The integrated
+development-only suite passes92 tests in13.07s; global Ruff passes.
+
+Regular CI's separate reporting-tool checkout now uses the pinned checkout
+action's scripts-only sparse cone:223762 logical bytes rather than7971495368
+at63eb71c. The measured source, full history, environments and all tests remain
+complete. Network/runner timing and the parent construction saving are not yet
+isolated measurements; they will be reported separately from archive-hash
+attribution. Existing63eb71c runs cannot qualify these additional changes.

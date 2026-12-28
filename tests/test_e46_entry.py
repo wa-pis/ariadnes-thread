@@ -17,7 +17,8 @@ from space_nav.research_e41 import continuation_entry as entry
 from ignition_ci_admission import installed_ignition_refusal, static_ignition_operands
 from checkpoint_ci_admission import exception_line
 from ignition_entry_data import put
-from test_native_ignition_entry import IgnitionBoundary, ignition_template as ignition_template
+from immutable_test_template import copy_template
+from test_native_ignition_entry import IgnitionBoundary
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -255,7 +256,7 @@ def continuation_template(request: pytest.FixtureRequest, tmp_path_factory: pyte
 
     temporary = tmp_path_factory.mktemp('continuation-qualified-template')
     repo = temporary/'repo'
-    shutil.copytree(request.getfixturevalue('ignition_template'), repo)
+    copy_template(request.getfixturevalue('ignition_template'), repo)
     prior = repo/entry.PRIOR_Q
     prior.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(REPO/entry.PRIOR_Q, prior)
@@ -302,10 +303,9 @@ def continuation_template(request: pytest.FixtureRequest, tmp_path_factory: pyte
 @pytest.fixture(scope='module')
 def complete_entry(continuation_template: Path, tmp_path_factory: pytest.TempPathFactory
                    ) -> tuple[Path, Path, Path, Path]:
-    import shutil
     temporary = tmp_path_factory.mktemp('continuation-complete-entry')
     repo, wrapper, root = temporary/'repo', temporary/'cold.py', temporary/'run'
-    shutil.copytree(continuation_template, repo)
+    copy_template(continuation_template, repo)
     cold_wrapper(wrapper, artificial=True)
     q, pin = repo/'qualification.json', file_sha256(repo/'qualification.json')
     for mode, output, arguments in (
@@ -349,9 +349,8 @@ def test_actual_cold_entry_all_modes_use_complete_raw_qualification_and_independ
 @pytest.mark.parametrize('damage', ['dirty', 'unpushed', 'branch', 'uncommitted', 'wrong-digest', *entry.FLAGS])
 def test_actual_cold_preflight_rejects_git_or_incomplete_qualification_before_preparation(
         continuation_template: Path, tmp_path: Path, damage: str) -> None:
-    import shutil
     repo, wrapper, output = tmp_path/'repo', tmp_path/'cold.py', tmp_path/'preflight.json'
-    shutil.copytree(continuation_template, repo)
+    copy_template(continuation_template, repo)
     cold_wrapper(wrapper, artificial=True)
     q, pin = repo/'qualification.json', file_sha256(repo/'qualification.json')
     if damage in ('dirty', 'unpushed', 'branch'):
