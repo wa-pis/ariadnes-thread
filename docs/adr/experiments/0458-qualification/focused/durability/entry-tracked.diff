@@ -1,0 +1,343 @@
+diff --git a/src/space_nav/research_e41/continuation_entry.py b/src/space_nav/research_e41/continuation_entry.py
+index 0b5a93d..0677b31 100644
+--- a/src/space_nav/research_e41/continuation_entry.py
++++ b/src/space_nav/research_e41/continuation_entry.py
+@@ -7,21 +7,21 @@ import hashlib
+ import json
+ import os
+ from pathlib import Path
++import re
+ import resource
+ import subprocess
+ import sys
+-import tempfile
+ import time
+ from typing import Any, Protocol
+ 
+-from . import continuation, continuation_model
++from . import continuation, continuation_model, continuation_recovery as recovery
+ from .continuation_store import BASELINE_SHA256, FullObservations, baseline
+ from .storage import files
+ from ..research_e31.tnw_refusal_contract import encode, file_sha256, is_sha256
+ from ..research_e33 import native
+ from ..research_e36.trial import CaseData, digest
+ from ..research_e37.inputs import read, require
+-from ..research_e38.__main__ import FAILURES, write
++from ..research_e38.__main__ import FAILURES
+ from ..research_e38.evidence import verify_context
+ from ..research_native_epoch import ignition_audit, ignition_workflow
+ from ..research_native_epoch.continuation_inventory import current_inventory
+@@ -36,6 +36,7 @@ SCHEMA = "ariadna-e46-verified-continuation-qualification-v1"
+ FLAGS = ("portable_passed", "live_passed", "armed_cold_passed", "static_domain_passed",
+          "controlled_ladder_passed", "dynamic_native_passed", "frozen_checkout_passed",
+          "continuation_cold_passed")
++write = recovery.durable_write
+ PRIOR_Q = "docs/adr/experiments/0455-recovery-qualification.json"
+ PRIOR_SHA256 = "fe1374f866c512739451809d0f57125634d6e23b3ea674c1ecc2d8eca6aa9fb8"
+ _ALLOWED = frozenset(f"src/space_nav/research_native_epoch/{name}.py" for name in (
+@@ -55,6 +56,8 @@ class Boundary(Protocol):
+     def baseline(self, repo: Path, bundle: CaseData) -> tuple[CaseData, dict[str, CaseData]]: ...
+     def observations(self, root: Path, bundle: CaseData, base: CaseData, archive: Any,
+                      manifest: CaseData | None, **kwargs: Any) -> Any: ...
++    def recovery_registry(self, repo: Path) -> Path: ...
++    def recovery_parent(self, repo: Path) -> str: ...
+ 
+ 
+ class NativeBoundary:
+@@ -66,6 +69,16 @@ class NativeBoundary:
+     baseline = staticmethod(baseline)
+     observations = staticmethod(FullObservations)
+ 
++    @staticmethod
++    def recovery_registry(repo: Path) -> Path:
++        """Use the permanent registry shared by retained local checkouts."""
++        return recovery.state_root()
++
++    @staticmethod
++    def recovery_parent(repo: Path) -> str:
++        """Bind recovery to the consumed balanced-continuation authority."""
++        return recovery.PARENT_Q
++
+     @staticmethod
+     def saved(repo: Path) -> CaseData:
+         bundle = admit_static(repo)
+@@ -110,6 +123,8 @@ def inventory(repo: Path, boundary: Boundary, bundle: CaseData) -> CaseData:
+     expected = current_inventory(repo, boundary, bundle)
+     report, _ = boundary.baseline(repo, bundle)
+     return expected | {"baseline_sha256": BASELINE_SHA256,
++        "execution_protocol": recovery.PROTOCOL,
++        "recovery_parent_qualification_sha256": boundary.recovery_parent(repo),
+         "baseline_process_sha256": report["archive"]["process_sha256"],
+         "model_retention_sha256": continuation_model.RETENTION_SHA256,
+         "source_compatibility": compatibility(repo, expected["inputs"]["sources"], bundle)}
+@@ -165,28 +180,35 @@ def authorize(repo: Path, path: Path, pin: str, boundary: Boundary,
+             "qualification_sha256": pin, **q["inputs"]}, authority, reviewed
+ 
+ 
+-def claim(repo: Path, pin: str, kind: str, root: Path) -> None:
+-    require(kind in ("run", "audit") and is_sha256(pin), "E46 invalid exclusive claim")
+-    domain = hashlib.sha256(str(repo).encode()).hexdigest()[:16]
+-    path = Path(tempfile.gettempdir()) / f"ariadna-e46-{domain}-{pin}-{kind}.claim"
+-    with path.open("xb") as stream:
+-        stream.write(encode({"kind": kind, "qualification_sha256": pin, "output": str(root)}))
++def claim(repo: Path, pin: str, kind: str, root: Path, *, registry: Path | None = None) -> None:
++    """Consume the permanent exclusive execution or completed-audit right."""
++    recovery.claim(repo, pin, kind, root, registry=registry)
+ 
+ 
+ def observation_store(root: Path, repo: Path, boundary: Boundary, bundle: CaseData,
+                       base: CaseData, archive: Any, manifest: CaseData | None,
+-                      request: CaseData, authority: CaseData) -> Any:
++                      request: CaseData, authority: CaseData, *, prefix: bool = False) -> Any:
+     report, rows = boundary.baseline(repo, bundle)
++    options = {"allow_incomplete_tail": True} if prefix else {}
+     return boundary.observations(root, bundle, base, archive, manifest, repo=repo,
+-        invocation=request, bridge=authority, baseline_rows=rows, baseline_report=report)
++        invocation=request, bridge=authority, baseline_rows=rows, baseline_report=report, **options)
+ 
+ 
+-def audit(root: Path, repo: Path, boundary: Boundary) -> CaseData:
+-    process, request, base = (read(root / name) for name in ("process.json", "request.json", "base.json"))
++def _process_seal(root: Path) -> CaseData:
++    process = read(root / "process.json")
+     require(process["status"] == "returned" and files(root, except_names=("process.json",)) == process["digests"]
+             and type(process["retained_bytes"]) is int
+             and process["retained_bytes"] == sum((root / p).stat().st_size for p in process["digests"]),
+             "E46 process incomplete or evidence changed")
++    return process
++
++
++def audit(root: Path, repo: Path, boundary: Boundary, *, prefix: bool = False) -> CaseData:
++    """Verify saved evidence without consuming a right or dispatching science."""
++    for name in ("request.json", "base.json", "qualification.json", "initial.json"):
++        safe_file(root, name)
++    process = None if prefix else _process_seal(root)
++    request, base = (read(root / name) for name in ("request.json", "base.json"))
+     require(request["baseline_sha256"] == BASELINE_SHA256, "E46 archived invocation differs")
+     bundle = boundary.saved(repo)
+     raw = (root / "qualification.json").read_bytes()
+@@ -200,25 +222,56 @@ def audit(root: Path, repo: Path, boundary: Boundary) -> CaseData:
+             and {k: base["manifest"][k] for k in ("sources", "runtime")} == q["inputs"]
+             and request["stage"] == "E46.3" and request["baseline_sha256"] == BASELINE_SHA256
+             and request["source_compatibility"] == reviewed
++            and request.get("execution_protocol") == q["execution_protocol"] == recovery.PROTOCOL
++            and request.get("recovery_parent_qualification_sha256")
++            == q["recovery_parent_qualification_sha256"]
+             and request["terminal_bridge_sha256"] == authority["canonical_record_sha256"],
+             "E46 archived invocation differs")
+     verify_context(base, bundle["original_base"]["saved"], request["qualification_sha256"])
+     ignition_audit.admit(base, bundle, reviewed)
+-    store = observation_store(root, repo, boundary, bundle, base, boundary.archive(repo), None, request, authority)
++    store = observation_store(root, repo, boundary, bundle, base, boundary.archive(repo), None,
++                              request, authority, prefix=prefix)
+     recorded = read(root / "initial.json")
+     anchor = store.profiles("baseline-T2", "baseline-T3")["profile_anchor"]
+     initial = continuation_model.saved_initial(repo, store.row("baseline-T2"), anchor,
+                                                spectra=recorded["model"]["spectra"])
+-    result = continuation.audit(root, bundle, base, store, expected_initial=initial)
++    result = continuation.audit(root, bundle, base, store, expected_initial=initial, prefix=prefix)
++    if prefix:
++        return result
++    require(process is not None, "E46 missing completed process seal")
+     return result | {"artifact_valid": True, "physical_validation": False,
+         "elapsed_s": process["elapsed_s"], "cpu_s": process["cpu_s"],
+         "retained_bytes": process["retained_bytes"]}
+ 
+ 
++def inspect(root: Path) -> CaseData:
++    """Report cheap saved progress without claiming scientific verification."""
++    require(root.is_dir() and not root.is_symlink(), "E46 invalid inspection root")
++    observations = root / "observations"
++    cases = sorted(path for path in observations.iterdir()
++                   if re.fullmatch(r"case-[0-9]{8,}", path.name)) if observations.exists() else []
++    events = root / "events"
++    entries = sorted(events.iterdir()) if events.exists() else []
++    records = [path for path in entries if re.fullmatch(r"event-[0-9]{8,}\.json", path.name)]
++    sealed = sum(1 for path in observations.glob("case-*/left/indices/segment-*.json"))
++    complete = sum((path / "observation.json").is_file() for path in cases)
++    result_path, process_path = root / "result.json", root / "process.json"
++    result = (read(result_path) if result_path.is_file() and not result_path.is_symlink()
++              and result_path.stat().st_size <= 65536 else None)
++    return {"schema": "ariadna-e46-inspection-v1", "scientifically_verified": False,
++            "execution_authority": False, "root": str(root), "observations": len(cases),
++            "completed_observation_markers": complete, "sealed_forward_arcs": sealed,
++            "committed_events": len(records), "reported_result": result,
++            "process_seal_present": process_path.is_file(),
++            "uncommitted_event_files": [path.name for path in entries if path not in records],
++            "last_event": None if not records else {"name": records[-1].name,
++                "bytes": records[-1].stat().st_size}}
++
++
+ def main(argv: list[str] | None = None, *, boundary: Boundary | None = None) -> None:
+     """One cold executable route, including manufactured evaluator-boundary tests."""
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("mode", choices=("saved", "inventory", "preflight", "run", "audit"))
++    parser.add_argument("mode", choices=("saved", "inventory", "preflight", "run", "audit", "inspect", "check"))
+     parser.add_argument("output", type=Path)
+     parser.add_argument("repo", type=Path)
+     parser.add_argument("qualification", nargs="?", type=Path)
+@@ -228,10 +281,26 @@ def main(argv: list[str] | None = None, *, boundary: Boundary | None = None) ->
+     if not sys.flags.isolated or root.is_relative_to(repo) or args.output.is_symlink():
+         parser.error("requires isolated Python and output outside the checkout")
+     boundary = NativeBoundary() if boundary is None else boundary
+-    if args.mode == "audit":
++    if args.mode == "inspect":
++        sys.stdout.buffer.write(encode(inspect(root)))
++        return
++    if args.mode in ("audit", "check"):
++        if (root / "process.json").exists() or (root / "process.json").is_symlink():
++            safe_file(root, "process.json")
++        process_pin = file_sha256(root / "process.json") if (root / "process.json").is_file() else None
++        prefix = (args.mode == "check" and (process_pin is None
++                  or read(root / "process.json").get("status") != "returned"))
++        verdict = audit(root, repo, boundary, prefix=prefix)
++        if args.mode == "check":
++            sys.stdout.buffer.write(encode(verdict))
++            return
++        require(file_sha256(root / "process.json") == process_pin,
++                "E46 process seal changed during independent check")
++        _process_seal(root)
+         request = read(root / "request.json")
+-        claim(repo, request["qualification_sha256"], "audit", root)
+-        write(root.parent / f"{root.name}-audit.json", audit(root, repo, boundary))
++        claim(repo, request["qualification_sha256"], "audit", root,
++              registry=boundary.recovery_registry(repo))
++        write(root.parent / f"{root.name}-audit.json", verdict)
+         return
+     bundle = boundary.saved(repo)
+     expected = inventory(repo, boundary, bundle)
+@@ -245,29 +314,52 @@ def main(argv: list[str] | None = None, *, boundary: Boundary | None = None) ->
+         parser.error("explicit E46 qualification receipt and digest required")
+     qualification = args.qualification.resolve(strict=True)
+     manifest, authority, reviewed = authorize(repo, qualification, args.pin, boundary, bundle)
++    registry = boundary.recovery_registry(repo)
++    if isinstance(boundary, NativeBoundary):
++        recovery.require_persistent(args.output.absolute())
++        recovery.require_persistent(registry)
++    parent = recovery.consumed(boundary.recovery_parent(repo), registry=registry)
++    if isinstance(boundary, NativeBoundary):
++        recovery.require_persistent(Path(parent["evidence"]["path"]))
+     archive = boundary.archive(repo)
+     if args.mode == "preflight":
+-        _, base = boundary.prepare(manifest, archive, bundle)
+-        verify_context(base, bundle["original_base"]["saved"], args.pin)
+-        ignition_audit.admit(base, bundle, reviewed)
+-        write(root, {"head": manifest["head"], "qualification_sha256": args.pin,
+-            "baseline_sha256": BASELINE_SHA256, "attempted_arcs": 0, "resources": resources(root)})
++        with recovery.active_run(registry=registry):
++            recovery.sync_ancestors(root.parent)
++            _, base = boundary.prepare(manifest, archive, bundle)
++            verify_context(base, bundle["original_base"]["saved"], args.pin)
++            ignition_audit.admit(base, bundle, reviewed)
++            write(root, {"head": manifest["head"], "qualification_sha256": args.pin,
++                "baseline_sha256": BASELINE_SHA256, "attempted_arcs": 0, "resources": resources(root)})
+         return
++    with recovery.active_run(registry=registry):
++        _run(root, repo, qualification, args.pin, boundary, bundle, manifest, archive, authority, reviewed)
++
++
++def _run(root: Path, repo: Path, qualification: Path, pin: str, boundary: Boundary,
++         bundle: CaseData, manifest: CaseData, archive: Any, authority: CaseData,
++         reviewed: CaseData) -> None:
++    """Execute one newly qualified episode while the caller owns the global lease."""
+     root.mkdir()
+-    claim(repo, args.pin, "run", root)
++    recovery.sync_ancestors(root)
++    claim(repo, pin, "run", root, registry=boundary.recovery_registry(repo))
+     start, cpu = time.monotonic(), time.process_time()
+     status = "process-error"
+     primary: BaseException | None = None
+     try:
+-        request = {"stage": "E46.3", "qualified_head": manifest["head"], "qualification_sha256": args.pin,
++        request = {"stage": "E46.3", "qualified_head": manifest["head"], "qualification_sha256": pin,
+             "qualification_path": str(qualification.relative_to(repo)), "baseline_sha256": BASELINE_SHA256,
++            "execution_protocol": recovery.PROTOCOL,
++            "recovery_parent_qualification_sha256": boundary.recovery_parent(repo),
+             "source_compatibility": reviewed, "terminal_bridge_sha256": authority["canonical_record_sha256"],
+             "resources": resources(root)}
+         write(root / "request.json", request)
+         with (root / "qualification.json").open("xb") as stream:
+             stream.write(qualification.read_bytes())
++            stream.flush()
++            os.fsync(stream.fileno())
++        recovery.sync_directory(root)
+         _, base = boundary.prepare(manifest, archive, bundle)
+-        verify_context(base, bundle["original_base"]["saved"], args.pin)
++        verify_context(base, bundle["original_base"]["saved"], pin)
+         ignition_audit.admit(base, bundle, reviewed)
+         write(root / "base.json", base)
+         store = observation_store(root, repo, boundary, bundle, base, archive, manifest, request, authority)
+@@ -285,6 +377,7 @@ def main(argv: list[str] | None = None, *, boundary: Boundary | None = None) ->
+         raise
+     finally:
+         try:
++            recovery.sync_tree(root)
+             pins = files(root)
+             write(root / "process.json", {"status": status, "elapsed_s": time.monotonic() - start,
+                 "cpu_s": time.process_time() - cpu, "digests": pins,
+diff --git a/tests/test_e46_entry.py b/tests/test_e46_entry.py
+index 2d07e3a..8a19040 100644
+--- a/tests/test_e46_entry.py
++++ b/tests/test_e46_entry.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ 
+ from collections.abc import Iterable
+ from copy import deepcopy
++import json
+ from pathlib import Path
+ import platform
+ import subprocess
+@@ -26,7 +27,11 @@ def cold_wrapper(path: Path, *, artificial: bool = False) -> None:
+     """Use actual module main, with no preloaded scientific module substitutes."""
+     injection = (f"sys.path.insert(0,{str(REPO/'tests')!r})\n"
+         "from test_e46_entry import ContinuationBoundary\n"
+-        "boundary=ContinuationBoundary(Path(sys.argv[3]),Path(sys.argv[2]),sys.argv[1])\n") if artificial else "boundary=None\n"
++        "boundary=ContinuationBoundary(Path(sys.argv[3]),Path(sys.argv[2]),sys.argv[1])\n"
++        "from space_nav.research_e41 import continuation_recovery as recovery\n"
++        "recovery.mark_consumed(boundary.recovery_parent(Path(sys.argv[3])),"
++        "Path(sys.argv[3])/'fixture.json',registry=boundary.recovery_registry(Path(sys.argv[3])))\n"
++        ) if artificial else "boundary=None\n"
+     path.write_text("import sys\nfrom pathlib import Path\nfrom importlib.abc import MetaPathFinder\n"
+         "blocked={'tudatpy','spiceypy','scipy'}\n"
+         "if sys.argv[1]!='run': blocked.add('numpy')\n"
+@@ -213,6 +218,14 @@ class ClosedObservations:
+ class ContinuationBoundary(IgnitionBoundary):
+     """Inject data/observation only: actual entry receipt and cold audit remain."""
+ 
++    @staticmethod
++    def recovery_registry(repo: Path) -> Path:
++        return repo.parent / "manufactured-e46-state"
++
++    @staticmethod
++    def recovery_parent(repo: Path) -> str:
++        return "c" * 64
++
+     @staticmethod
+     def baseline(repo: Path, bundle: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+         from test_e46_continuation_model import row
+@@ -346,6 +359,25 @@ def test_actual_cold_entry_all_modes_use_complete_raw_qualification_and_independ
+     assert read(root/'initial.json')['model']['physical_rank'] is None
+ 
+ 
++def test_actual_cold_inspect_and_nonclaiming_check_preserve_consumed_audit(
++        complete_entry: tuple[Path, Path, Path, Path]) -> None:
++    repo, wrapper, root, _ = complete_entry
++    registry = ContinuationBoundary.recovery_registry(repo)
++    before = {path.name: path.read_bytes() for path in (registry/'claims').iterdir()}
++    for mode in ('inspect', 'check'):
++        process = invoke(wrapper, mode, root, repo)
++        assert process.returncode == 0, process.stderr.decode()
++        assert process.stdout.endswith(b'science-imports:0\n')
++        value = json.loads(process.stdout.removesuffix(b'science-imports:0\n'))
++        if mode == 'inspect':
++            assert value['scientifically_verified'] is False
++            assert value['committed_events'] == 1
++        else:
++            assert value['artifact_valid'] is True
++            assert value['outcome'] == 'numerical-orbit-closed'
++    assert {path.name: path.read_bytes() for path in (registry/'claims').iterdir()} == before
++
++
+ @pytest.mark.parametrize('damage', ['dirty', 'unpushed', 'branch', 'uncommitted', 'wrong-digest', *entry.FLAGS])
+ def test_actual_cold_preflight_rejects_git_or_incomplete_qualification_before_preparation(
+         continuation_template: Path, tmp_path: Path, damage: str) -> None:

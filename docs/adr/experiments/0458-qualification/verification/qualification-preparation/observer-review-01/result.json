@@ -1,0 +1,59 @@
+{
+  "actual_snapshot_files": 4836,
+  "actual_snapshot_head": "16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c",
+  "complete_summaries_positive_and_failure_cases_passed": true,
+  "home_and_process_environment_unchanged": true,
+  "make_started": false,
+  "native_collection_started": false,
+  "observer_sha256": "effc12ce2d0a69b90e004f109017581d12c669d2147bdc40510abc912c862f32",
+  "passed": true,
+  "persistent_pytest_parent": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01",
+  "pytest_started": false,
+  "read_only_git_commands": [
+    [
+      "git",
+      "ls-files",
+      "--cached",
+      "--others",
+      "--exclude-standard",
+      "-z"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "--git-path",
+      "index"
+    ],
+    [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "--verify",
+      "--quiet",
+      "MERGE_HEAD"
+    ],
+    [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    [
+      "git",
+      "ls-files",
+      "--stage",
+      "-z"
+    ]
+  ],
+  "snapshot_scope": "all tracked and all nonignored untracked entries",
+  "tempfile_claim_domain_unchanged": true
+}

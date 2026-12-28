@@ -1,0 +1,406 @@
+{
+  "created_utc": "2026-12-28T20:03:01.957823+00:00",
+  "inventory_scope": {
+    "prior_campaign_exists": false,
+    "raw_physical_E465_copy_found": false,
+    "searches": [
+      "both workspace roots recursively for ariadna-e46 names",
+      "/private/tmp names and current macOS user temp names",
+      "/Users/agrudin depth4 names excluding Library/node_modules/.git/.cache",
+      "relevant repository docs and historical public session calls/results",
+      "Trash depth2 e46 names",
+      "tmutil listlocalsnapshots /"
+    ],
+    "local_snapshots": [
+      "com.apple.TimeMachine.2026-12-28-231001.local"
+    ],
+    "snapshot_limitation": "Only listed snapshot is after reboot; no preboot local snapshot listed. No backup restoration attempted.",
+    "trash_E46_matches": 0
+  },
+  "origin": {
+    "published_head": "7ab4ec64bf8cd1c2abcbbb391792894710b15055",
+    "qualification_sha256": "0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d",
+    "prior_campaign": "/private/tmp/ariadna-e46-balanced-retained-20261226",
+    "native_temp_claim_domain": "de8f6ac84ab3c08a",
+    "run_claim_consumed": "Run entered and at least312 observations completed, so run right was used regardless of lost tempfile claim. Original claim bytes not recovered.",
+    "audit_claim_status": "Absent before dispatch; no completed later audit observed. Lost current temp claim absence cannot establish unconsumed authority. Do not execute old audit."
+  },
+  "last_logged_monitor": {
+    "utc": "2026-12-28T09:38:57.995183+00:00",
+    "completed_observation_file_count": 312,
+    "case_directory_count": 313,
+    "active_case": "case-00000312",
+    "active_role": "T2",
+    "observed_controller_event_count": 40,
+    "last_controller_event_name": "event-00000039.json",
+    "outer_result": null,
+    "pid": 97318,
+    "cpu_s_observed": 99964.44,
+    "elapsed_s_observed": 165115,
+    "stderr_bytes": 239
+  },
+  "scientific_evidence": {
+    "complete_observations_with_individual_numeric_excerpts": 291,
+    "individual_roles": {
+      "T3": 13,
+      "T2": 278
+    },
+    "physical_arcs_from_individual_excerpts_lower_bound": 822717,
+    "native_arcs_reused_from_individual_excerpts": 457392,
+    "total_completed_observations_known_exact": 312,
+    "total_T2_T3_split_at_last_monitor": "Not fully recoverable from logged scalar metadata. Individual excerpts give lower bounds; 13 confirmed accepted T2/T3 pairs logged.",
+    "accepted_corrections_logged": 13,
+    "accepted_events": [
+      {
+        "event": 0,
+        "candidate": "case-00000000",
+        "t3": "case-00000001",
+        "position_m": 12380917919.913485,
+        "speed_m_s": 561.3083445085629,
+        "reserve_kg": 189.25153835914193,
+        "fraction_of_prediction": [
+          0.8253088945646871,
+          0.9743653014772441
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+          "source_record_1based": 2343,
+          "timestamp": "2026-12-26T18:52:58.455Z"
+        }
+      },
+      {
+        "event": 1,
+        "candidate": "case-00000002",
+        "t3": "case-00000003",
+        "position_m": 10407320465.464323,
+        "speed_m_s": 304.5345420904587,
+        "reserve_kg": 173.87031547547713,
+        "fraction_of_prediction": [
+          0.5551955122824684,
+          0.5484365193613652
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+          "source_record_1based": 2343,
+          "timestamp": "2026-12-26T18:52:58.455Z"
+        },
+        "position_change_from_previous_logged_accepted_m": -1973597454.4491615,
+        "speed_change_from_previous_logged_accepted_m_s": -256.7738024181042
+      },
+      {
+        "event": 2,
+        "candidate": "case-00000004",
+        "t3": "case-00000005",
+        "position_m": 9777890449.714275,
+        "speed_m_s": 207.2619959650343,
+        "reserve_kg": 159.93371319719495,
+        "fraction_of_prediction": [
+          0.44467197251000684,
+          0.3293057758619008
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+          "source_record_1based": 2343,
+          "timestamp": "2026-12-26T18:52:58.455Z"
+        },
+        "position_change_from_previous_logged_accepted_m": -629430015.7500477,
+        "speed_change_from_previous_logged_accepted_m_s": -97.27254612542438
+      },
+      {
+        "event": 3,
+        "candidate": "case-00000006",
+        "t3": "case-00000007",
+        "position_m": 8918743382.35913,
+        "speed_m_s": 47.483507719436666,
+        "reserve_kg": 159.93371319725225,
+        "fraction_of_prediction": [
+          1.190799729186219,
+          0.7927788494955379
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+          "source_record_1based": 2343,
+          "timestamp": "2026-12-26T18:52:58.455Z"
+        },
+        "position_change_from_previous_logged_accepted_m": -859147067.3551445,
+        "speed_change_from_previous_logged_accepted_m_s": -159.77848824559763
+      },
+      {
+        "event": 7,
+        "candidate": "case-00000038",
+        "t3": "case-00000039",
+        "position_m": 8819161550.707382,
+        "speed_m_s": 31.98778479059199,
+        "reserve_kg": 159.61142764735882,
+        "fraction_of_prediction": [
+          0.3952160833612049,
+          0.33490575585071886
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+          "source_record_1based": 2343,
+          "timestamp": "2026-12-26T18:52:58.455Z"
+        },
+        "position_change_from_previous_logged_accepted_m": -99581831.65174866,
+        "speed_change_from_previous_logged_accepted_m_s": -15.495722928844675
+      },
+      {
+        "event": 10,
+        "candidate": "case-00000069",
+        "t3": "case-00000070",
+        "position_m": 8496805489.585999,
+        "speed_m_s": 7.435986821994531,
+        "reserve_kg": 155.3975588424712,
+        "fraction_of_prediction": [
+          0.9002780105409397,
+          0.7818528241642648
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+          "source_record_1based": 7443,
+          "timestamp": "2026-12-26T19:41:46.650Z"
+        },
+        "position_change_from_previous_logged_accepted_m": -322356061.12138367,
+        "speed_change_from_previous_logged_accepted_m_s": -24.551797968597462
+      },
+      {
+        "event": 14,
+        "candidate": "case-00000101",
+        "t3": "case-00000102",
+        "position_m": 8367194269.347539,
+        "speed_m_s": 2.0142867936234574,
+        "reserve_kg": 153.29752658315863,
+        "fraction_of_prediction": [
+          0.9313790498069389,
+          0.7325426663596946
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+          "source_record_1based": 8661,
+          "timestamp": "2026-12-26T22:39:22.773Z"
+        },
+        "position_change_from_previous_logged_accepted_m": -129611220.23845959,
+        "speed_change_from_previous_logged_accepted_m_s": -5.421700028371074
+      },
+      {
+        "event": 17,
+        "candidate": "case-00000132",
+        "t3": "case-00000133",
+        "position_m": 8308690572.901207,
+        "speed_m_s": 0.5177252919325523,
+        "reserve_kg": 152.22942403963975,
+        "fraction_of_prediction": [
+          0.9596111539284311,
+          0.7439546413090841
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+          "source_record_1based": 9714,
+          "timestamp": "2026-12-27T01:22:32.936Z"
+        },
+        "position_change_from_previous_logged_accepted_m": -58503696.44633198,
+        "speed_change_from_previous_logged_accepted_m_s": -1.496561501690905
+      },
+      {
+        "event": 20,
+        "candidate": "case-00000163",
+        "t3": "case-00000164",
+        "position_m": 8281531754.516244,
+        "speed_m_s": 0.13656055898323996,
+        "reserve_kg": 151.6947747349774,
+        "fraction_of_prediction": [
+          0.9774884072416782,
+          0.7364840764158596
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+          "source_record_1based": 10792,
+          "timestamp": "2026-12-27T04:06:39.915Z"
+        },
+        "position_change_from_previous_logged_accepted_m": -27158818.384963036,
+        "speed_change_from_previous_logged_accepted_m_s": -0.3811647329493124
+      },
+      {
+        "event": 23,
+        "candidate": "case-00000194",
+        "t3": "case-00000195",
+        "position_m": 8268430763.322784,
+        "speed_m_s": 0.034270834740819996,
+        "reserve_kg": 151.42677140152705,
+        "fraction_of_prediction": [
+          0.9881250983991943,
+          0.7491100875083684
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+          "source_record_1based": 11846,
+          "timestamp": "2026-12-27T11:19:38.173Z"
+        },
+        "position_change_from_previous_logged_accepted_m": -13100991.19345951,
+        "speed_change_from_previous_logged_accepted_m_s": -0.10228972424241997
+      },
+      {
+        "event": 26,
+        "candidate": "case-00000225",
+        "t3": "case-00000226",
+        "position_m": 8262019184.5531025,
+        "speed_m_s": 0.008572174641888083,
+        "reserve_kg": 151.29275367551247,
+        "fraction_of_prediction": [
+          0.993886837387753,
+          0.7498869172135818
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+          "source_record_1based": 12792,
+          "timestamp": "2026-12-27T13:54:21.404Z"
+        },
+        "position_change_from_previous_logged_accepted_m": -6411578.769681931,
+        "speed_change_from_previous_logged_accepted_m_s": -0.025698660098931913
+      },
+      {
+        "event": 27,
+        "candidate": "case-00000227",
+        "t3": "case-00000228",
+        "position_m": 8261978915.705179,
+        "speed_m_s": 2.007488226165881e-05,
+        "reserve_kg": 151.29254586252534,
+        "fraction_of_prediction": [
+          1.002536726702047,
+          0.9976631256536092
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+          "source_record_1based": 12913,
+          "timestamp": "2026-12-27T14:11:59.772Z"
+        },
+        "position_change_from_previous_logged_accepted_m": -40268.84792327881,
+        "speed_change_from_previous_logged_accepted_m_s": -0.008552099759626425
+      },
+      {
+        "event": 34,
+        "candidate": "case-00000257",
+        "t3": "case-00000258",
+        "position_m": 8261978882.487957,
+        "speed_m_s": 1.7312120806081918e-07,
+        "reserve_kg": 151.29254464693088,
+        "fraction_of_prediction": [
+          1.0160925851664968,
+          0.9921660935242861
+        ],
+        "profile_pass_observed": true,
+        "evidence": {
+          "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+          "source_record_1based": 13843,
+          "timestamp": "2026-12-27T16:34:50.641Z"
+        },
+        "position_change_from_previous_logged_accepted_m": -33.21722221374512,
+        "speed_change_from_previous_logged_accepted_m_s": -1.9901761053597988e-05
+      }
+    ],
+    "physical_rejections_logged": [
+      4,
+      6,
+      8,
+      11,
+      13,
+      15,
+      18,
+      21,
+      24
+    ],
+    "prediction_contractions_logged": [
+      28,
+      30,
+      31,
+      32,
+      33,
+      35
+    ],
+    "admitted_next_model_events_explicit": [
+      1,
+      2,
+      3,
+      7,
+      10,
+      14,
+      17,
+      20,
+      23,
+      26,
+      27,
+      34
+    ],
+    "Jacobian_refresh": "Raw refresh events oversized (>16MiB observer limit); at least8 completed 28-probe sequences are inferred from case gaps through accepted case258, not independently audited exact accounting. Last312+ cases show further refresh work.",
+    "last_logged_individual_probe": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 14831,
+        "timestamp": "2026-12-28T09:39:13.099Z"
+      },
+      "value": {
+        "attempted_arcs": 4399,
+        "case": "case-00000311",
+        "cutoff_reserve_kg": 151.00885860660514,
+        "eligible": true,
+        "error": null,
+        "mass_pass": true,
+        "native_audit": {
+          "artifact_valid": true,
+          "capture_complete": true,
+          "complete": true,
+          "first_error": null,
+          "physical_validation": false,
+          "target_closure": false
+        },
+        "residual": {
+          "mass_kg": 1.6552803572267294e-10,
+          "position_m": 8261955475.337608,
+          "speed_m_s": 1.7646574362937753
+        },
+        "reused_native_arcs": 0,
+        "role": "T2",
+        "seam_pass": false,
+        "status": "complete"
+      }
+    },
+    "latest_confirmed_accepted_log_metrics": {
+      "event": 34,
+      "candidate": "case-00000257",
+      "t3": "case-00000258",
+      "position_m": 8261978882.487957,
+      "speed_m_s": 1.7312120806081918e-07,
+      "reserve_kg": 151.29254464693088,
+      "fraction_of_prediction": [
+        1.0160925851664968,
+        0.9921660935242861
+      ],
+      "profile_pass_observed": true,
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 13843,
+        "timestamp": "2026-12-27T16:34:50.641Z"
+      },
+      "position_change_from_previous_logged_accepted_m": -33.21722221374512,
+      "speed_change_from_previous_logged_accepted_m_s": -1.9901761053597988e-05
+    },
+    "accepted_center_reusable": false,
+    "reason_not_reusable": "Raw controls/capsules/case provenance/Jacobian model bytes and independent campaign audit not recovered; scalar monitoring output preserves observations but cannot authenticate or promote a scientific accepted center.",
+    "target_closure": false,
+    "physical_validation": false
+  },
+  "stop_cause": "Process was observed active before reboot; reboot then old PID and temporary campaign absent. Exact process exit and final completed state unavailable.",
+  "preservation": "Public calls/results only in adjacent JSONL; original private session logs were not copied. Source paths, hashes, byte sizes and record indices retained in manifests."
+}

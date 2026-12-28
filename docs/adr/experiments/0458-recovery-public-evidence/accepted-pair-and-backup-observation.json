@@ -1,0 +1,90 @@
+{
+  "last_confirmed_logged_pair": {
+    "case-00000257": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 13777,
+        "timestamp": "2026-12-27T16:26:15.925Z"
+      },
+      "value": {
+        "attempted_arcs": 4399,
+        "case": "case-00000257",
+        "cutoff_reserve_kg": 151.29254464693088,
+        "eligible": true,
+        "error": null,
+        "mass_pass": true,
+        "native_audit": {
+          "artifact_valid": true,
+          "capture_complete": true,
+          "complete": true,
+          "first_error": null,
+          "physical_validation": false,
+          "target_closure": false
+        },
+        "residual": {
+          "mass_kg": 1.6575540939811617e-10,
+          "position_m": 8261978882.487957,
+          "speed_m_s": 1.7312120806081918e-07
+        },
+        "reused_native_arcs": 0,
+        "role": "T2",
+        "seam_pass": false,
+        "status": "complete"
+      }
+    },
+    "case-00000258": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 13843,
+        "timestamp": "2026-12-27T16:34:50.641Z"
+      },
+      "value": {
+        "attempted_arcs": 4399,
+        "case": "case-00000258",
+        "cutoff_reserve_kg": 151.29254464693088,
+        "eligible": true,
+        "error": null,
+        "mass_pass": true,
+        "native_audit": {
+          "artifact_valid": true,
+          "capture_complete": true,
+          "complete": true,
+          "first_error": null,
+          "physical_validation": false,
+          "target_closure": false
+        },
+        "residual": {
+          "mass_kg": 1.844000507844612e-10,
+          "position_m": 8261978880.929122,
+          "speed_m_s": 4.4829174548778793e-07
+        },
+        "reused_native_arcs": 0,
+        "role": "T3",
+        "seam_pass": false,
+        "status": "complete"
+      }
+    }
+  },
+  "change_from_published_E454_T2_baseline": {
+    "position_m": -6131309656.745234,
+    "speed_m_s": -978.865870283399,
+    "cutoff_reserve_kg": -37.95899371222288,
+    "position_reduction_fraction": 0.42598393272201307
+  },
+  "scope": "Metrics observed in prior public saved-file monitor outputs. Raw complete campaign package was not recovered; no independent post-reboot science audit or scientific state promotion is claimed.",
+  "request_origin": {
+    "path": "/Users/agrudin/Downloads/Ariadna-E46.5-Codex.md",
+    "bytes": 10963,
+    "sha256": "bbabc26199ea614bd80862d53914b0d54c5208993164cedb08ede2e8cdf69068",
+    "copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/user-E465-request.md"
+  },
+  "snapshot_check": {
+    "command": "tmutil listlocalsnapshots /",
+    "stdout": "Snapshots for disk /:\ncom.apple.TimeMachine.2026-12-28-231001.local\n",
+    "only_listed_snapshot_after_reboot": true
+  },
+  "trash_check": {
+    "command": "find /Users/agrudin/.Trash -maxdepth 2 -iname *e46* -print",
+    "matches": []
+  }
+}

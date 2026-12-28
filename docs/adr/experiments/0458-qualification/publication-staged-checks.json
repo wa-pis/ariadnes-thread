@@ -1,0 +1,46 @@
+{
+  "all_other_staged_paths_checked": true,
+  "exact_verbatim_raw_exclusions": [
+    "docs/adr/experiments/0458-qualification/focused/durability/cold-monitor-check.stderr",
+    "docs/adr/experiments/0458-qualification/focused/durability/entry-tracked.diff",
+    "docs/adr/experiments/0458-qualification/focused/progress/progress-01.stdout"
+  ],
+  "excluded_raw_bytes_identical_to_permanent_originals": true,
+  "files": [
+    {
+      "bytes": 1931,
+      "path": "docs/adr/experiments/0458-qualification/verification/publication-checks/publication-staged-full-01.stdout",
+      "sha256": "623be2500ad6b32e2eb912631b188b7df63205388c2d966318774833632b8649"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/adr/experiments/0458-qualification/verification/publication-checks/publication-staged-full-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/adr/experiments/0458-qualification/verification/publication-checks/publication-staged-scoped-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/adr/experiments/0458-qualification/verification/publication-checks/publication-staged-scoped-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 45,
+      "path": "docs/adr/experiments/0458-qualification/verification/publication-checks/publication-staged-strict-01.stdout",
+      "sha256": "e100704efd79d707c2c8e21e8f643cd71afcf906342dc7ad0830859d153b0cf0"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/adr/experiments/0458-qualification/verification/publication-checks/publication-staged-strict-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "full_whitespace_exit": 2,
+  "raw_evidence_normalized": false,
+  "schema": "ariadna-e46-staged-publication-checks-v1",
+  "scoped_whitespace_exit": 0,
+  "strict_openspec_exit": 0
+}

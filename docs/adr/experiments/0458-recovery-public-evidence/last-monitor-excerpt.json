@@ -1,0 +1,125 @@
+{
+  "evidence": {
+    "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+    "source_record_1based": 14831,
+    "timestamp": "2026-12-28T09:39:13.099Z"
+  },
+  "value": {
+    "active_cases": [
+      {
+        "case": "case-00000312",
+        "complete": false,
+        "latest_left_segment_index_filename": null,
+        "left": true,
+        "published_left_segment_index_files": 0,
+        "right": false,
+        "role": "T2"
+      }
+    ],
+    "case_directory_count": 313,
+    "completed_observation_file_count": 312,
+    "disk_free_bytes": 127179755520,
+    "latest_case": {
+      "case": "case-00000312",
+      "complete": false,
+      "latest_left_segment_index_filename": null,
+      "left": true,
+      "published_left_segment_index_files": 0,
+      "right": false,
+      "role": "T2"
+    },
+    "monitor_elapsed_s": 360.28468187502585,
+    "new_saved_metadata": [
+      {
+        "saved_observation": {
+          "attempted_arcs": 4399,
+          "case": "case-00000311",
+          "cutoff_reserve_kg": 151.00885860660514,
+          "eligible": true,
+          "error": null,
+          "mass_pass": true,
+          "native_audit": {
+            "artifact_valid": true,
+            "capture_complete": true,
+            "complete": true,
+            "first_error": null,
+            "physical_validation": false,
+            "target_closure": false
+          },
+          "residual": {
+            "mass_kg": 1.6552803572267294e-10,
+            "position_m": 8261955475.337608,
+            "speed_m_s": 1.7646574362937753
+          },
+          "reused_native_arcs": 0,
+          "role": "T2",
+          "seam_pass": false,
+          "status": "complete"
+        }
+      }
+    ],
+    "outer_result": null,
+    "process_columns": [
+      "pid",
+      "ppid",
+      "percent_cpu",
+      "rss_KiB_instantaneous",
+      "cpu_time",
+      "elapsed",
+      "state",
+      "command"
+    ],
+    "processes": [
+      "97317 97311   0.0     96   0:00.00 01-21:51:55 Ss   /usr/bin/time -lp /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python -IB -m space_nav.research_e41.continuation_entry run /private/tmp/ariadna-e46-balanced-retained-20261226/run /Users/agrudin/dev/my/ariadna /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0457-qualification.json 0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d",
+      "97318 97317 100.0 3079280 1666:04.44 01-21:51:55 R    /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python -IB -m space_nav.research_e41.continuation_entry run /private/tmp/ariadna-e46-balanced-retained-20261226/run /Users/agrudin/dev/my/ariadna /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0457-qualification.json 0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d"
+    ],
+    "relevant_entry_run_audit_processes": [
+      "97318 97317 100.0 3079280 1666:04.44 01-21:51:55 R    /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python -IB -m space_nav.research_e41.continuation_entry run /private/tmp/ariadna-e46-balanced-retained-20261226/run /Users/agrudin/dev/my/ariadna /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0457-qualification.json 0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d"
+    ],
+    "seen_controller_events": [
+      "event-00000000.json",
+      "event-00000001.json",
+      "event-00000002.json",
+      "event-00000003.json",
+      "event-00000004.json",
+      "event-00000005.json",
+      "event-00000006.json",
+      "event-00000007.json",
+      "event-00000008.json",
+      "event-00000009.json",
+      "event-00000010.json",
+      "event-00000011.json",
+      "event-00000012.json",
+      "event-00000013.json",
+      "event-00000014.json",
+      "event-00000015.json",
+      "event-00000016.json",
+      "event-00000017.json",
+      "event-00000018.json",
+      "event-00000019.json",
+      "event-00000020.json",
+      "event-00000021.json",
+      "event-00000022.json",
+      "event-00000023.json",
+      "event-00000024.json",
+      "event-00000025.json",
+      "event-00000026.json",
+      "event-00000027.json",
+      "event-00000028.json",
+      "event-00000029.json",
+      "event-00000030.json",
+      "event-00000031.json",
+      "event-00000032.json",
+      "event-00000033.json",
+      "event-00000034.json",
+      "event-00000035.json",
+      "event-00000036.json",
+      "event-00000037.json",
+      "event-00000038.json",
+      "event-00000039.json"
+    ],
+    "stderr_bytes": 239,
+    "terminal": {},
+    "utc": "2026-12-28T09:38:57.995183+00:00"
+  }
+}

@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e46-recovery-20261228/focused/verify-cold-monitor.py", line 13, in <module>
+    test_actual_cold_inspect_and_nonclaiming_check_preserve_consumed_audit(
+  File "/Users/agrudin/dev/my/ariadna/tests/test_e46_entry.py", line 369, in test_actual_cold_inspect_and_nonclaiming_check_preserve_consumed_audit
+    assert process.returncode == 0, process.stderr.decode()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Traceback (most recent call last):
+  File "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-24/continuation-complete-entry0/cold.py", line 18, in <module>
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_entry.py", line 293, in main
+    verdict = audit(root, repo, boundary, prefix=prefix)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_entry.py", line 215, in audit
+    q, authority, reviewed = receipt(raw, request["qualification_sha256"], inventory(repo, boundary, bundle), bundle, repo)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_entry.py", line 161, in receipt
+    require(verdict.get("artifact_valid") is True and verdict.get("qualified") is True
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 34, in require
+    raise ValueError(f"E37: {message}")
+ValueError: E37: E46 native controlled qualification changed or incomplete
+

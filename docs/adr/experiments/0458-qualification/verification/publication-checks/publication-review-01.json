@@ -1,0 +1,885 @@
+{
+  "frozen_executable_and_test_inputs_checked": [
+    "tests/test_e46_entry.py",
+    "tests/test_e46_progress.py",
+    "tests/test_e46_recovery.py",
+    "moon_to_mars.py",
+    "environment.yml",
+    "pyproject.toml",
+    "Makefile"
+  ],
+  "links": [
+    {
+      "document": "CURRENT_STATE.md",
+      "target": "docs/adr/0458-preserve-interrupted-balanced-continuation.md"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "target": "docs/adr/experiments/0458-recovery-public-evidence/scientific-loss-assessment.md"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "target": "docs/adr/experiments/0458-qualification.json"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "target": "docs/adr/experiments/0458-qualification/verification-index.json"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "target": "docs/adr/experiments/0455-recovery-result/result.json"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "target": "docs/adr/0457-balance-proposal-blocks-with-strict-physical-gates.md"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "target": "docs/adr/experiments/0457-qualification.json"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "target": "docs/adr/experiments/0456-cancelled-run/result.json"
+    },
+    {
+      "document": "docs/adr/0458-preserve-interrupted-balanced-continuation.md",
+      "target": "../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-preserve-interrupted-continuation-without-replaying-consumed-authority"
+    },
+    {
+      "document": "docs/adr/0458-preserve-interrupted-balanced-continuation.md",
+      "target": "../../openspec/changes/refine-physical-trajectory/tasks.md"
+    },
+    {
+      "document": "docs/adr/0458-preserve-interrupted-balanced-continuation.md",
+      "target": "experiments/0458-recovery-inventory-details.json"
+    },
+    {
+      "document": "docs/adr/0458-preserve-interrupted-balanced-continuation.md",
+      "target": "experiments/0458-recovery-public-evidence/scientific-loss-assessment.md"
+    },
+    {
+      "document": "docs/adr/0458-preserve-interrupted-balanced-continuation.md",
+      "target": "experiments/0458-recovery-inventory.json"
+    },
+    {
+      "document": "docs/adr/0458-preserve-interrupted-balanced-continuation.md",
+      "target": "experiments/0458-qualification/verification-index.json"
+    },
+    {
+      "document": "docs/adr/0458-preserve-interrupted-balanced-continuation.md",
+      "target": "experiments/0458-qualification.json"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0361-consolidate-research-and-test-sensitivities.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0458-preserve-interrupted-balanced-continuation.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/experiments/0458-qualification/verification-index.json"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0457-balance-proposal-blocks-with-strict-physical-gates.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/experiments/0457-qualification.json"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/experiments/0457-qualification/verification-index.json"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/experiments/0456-cancelled-run/result.json"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0451-retain-exact-hour-checkpoint-coast.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0452-design-accepted-ignition-rebaseline.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0445-retain-adaptive-seam-correction.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/experiments/0452-ignition-rebaseline-design.json"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/experiments/0452-ignition-plan.json.gz"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/experiments/0452-ignition-qualification.json"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/experiments/0452-qualification-verification.json"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/experiments/0452-publication-blocker/publication-blocker.json"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0421-design-450-kg-vehicle-variant.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/experiments/0421-e31-450-kg-qualification.json"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0422-retain-e31-450-kg-result.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0423-design-tnw-failure-attribution.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0424-design-synthetic-tnw-stability-screen.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0425-design-tnw-first-refusal-capture.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0419-retain-directional-screen-result.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "deferred/payload-load-planning/spec.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "deferred/payload-load-planning/spec.md#reference-case"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "ROADMAP.history-through-e21.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "ROADMAP.history-through-e21.md#ariadna-space-navigation-roadmap"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "ROADMAP.history-through-e21.md#retained-r5-history--short-coast-earth-gravity-sensitivity-and-follow-ups"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "ROADMAP.history-through-e21.md#completed-r4--define-finite-radius-interfaces-before-new-propagation"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "ROADMAP.history-through-e21.md#completed-r3--screen-omitted-gravity-before-propagation"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "ROADMAP.history-through-e21.md#delivered-foundation--r1-mission-first-demonstration-2026-10-29"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "ROADMAP.history-through-e21.md#completed-r2--retained-ideal-reference-coast-verified2026-11-01"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "ROADMAP.history-through-e21.md#integrated-verification-after-r2-2026-11-01"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "ROADMAP.history-through-e21.md#retained-research-history--not-the-current-schedule"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "ROADMAP.history-through-e21.md#earlier-bounded-research-sequence"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "ROADMAP.history-through-e21.md#engineering-milestones"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "target": "ROADMAP.history-through-e21.md#research-and-extensions"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0458-preserve-interrupted-balanced-continuation.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0458-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0458-qualification/verification-index.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0457-balance-proposal-blocks-with-strict-physical-gates.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0457-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0457-qualification/verification-index.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0456-qualification/verification-index.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0456-recovery-qualification/verification-index.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0456-cancelled-run/result.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0453-integrate-ci-with-ignition-qualification.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0453-qualification/suite-summary.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0454-recover-merged-e45-ci.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0454-merged-ci-result/independent-verification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0452-design-accepted-ignition-rebaseline.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0455-recovery-result/result.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0455-recovery-result/execution/run-audit.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0455-recovery-result/reviews/e45-recovery-scientific-endpoint-review-01.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0455-recovery-qualification/suite-summary.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0450-design-exact-hour-checkpoint-coast.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0450-checkpoint-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0450-checkpoint-verification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0450-checkpoint-evidence-index.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0451-retain-exact-hour-checkpoint-coast.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0451-checkpoint-outcome.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0448-design-native-terminal-time-roundtrip.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0448-native-terminal-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0449-retain-native-terminal-time-roundtrip.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0446-design-native-epoch-refusal-capture.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0446-native-epoch-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0447-retain-native-epoch-refusal-witness.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0444-design-adaptive-seam-correction.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0444-adaptive-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0445-retain-adaptive-seam-correction.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0442-design-a9-p06-a2-seam.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0443-retain-a9-p06-a2-seam.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0440-design-mars-capture-seed-search.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0441-retain-mars-capture-screen.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0438-design-a9-mars-approach-targeting.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0439-retain-backward-mars-approach-check.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0436-design-one-a9-transfer-to-mars.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0437-retain-first-a9-transfer-to-mars.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0434-design-lunar-departure-seed-search.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0435-retain-lunar-departure-seed-campaign.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0426-screen-saved-m2-alternatives.md#audited-comparison"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0427-screen-original-m2-grid.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0428-retain-original-m2-grid-screen.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0429-design-first-e33-physical-trial.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0430-verify-e33-tnw-capture-offline.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0430-verify-e33-tnw-capture-offline.md#full-portable-regression--2026-12-21"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0430-verify-e33-tnw-capture-offline.md#native-qualification--pre-dispatch-getter-refusal"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0431-bind-e33-getters-at-native-ignition.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0432-qualify-e33-native-ignition-and-entry.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0433-retain-e33-lunar-departure-rejection.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0421-design-450-kg-vehicle-variant.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0421-e31-450-kg-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0422-retain-e31-450-kg-result.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0423-design-tnw-failure-attribution.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0423-design-tnw-failure-attribution.md#e315-full-live-qualification"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0424-design-synthetic-tnw-stability-screen.md#e317-offline-verification--2026-12-20"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0424-e31-7-live-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0425-design-tnw-first-refusal-capture.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0425-design-tnw-first-refusal-capture.md#e319-offline-verification"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0425-e31-9-offline-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0425-e31-9-live-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0389-retain-first-real-free-phase-endpoint.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0390-continue-from-an-audited-orbit-return.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0391-record-orbit-restart-step-stagnation.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0392-measure-jacobian-locality-at-stagnated-return.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0393-retain-fixed-state-locality-and-profile-disagreement.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0394-fit-with-measured-anisotropic-secants.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0395-retain-real-epoch-domain-preflight-refusal.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0396-keep-burn-epochs-distinct-in-the-numerical-domain.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0397-retain-first-epoch-span-targeting-return.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0399-retain-serial-targeting-pilot-and-operator-stop.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0400-qualify-padded-dense-trf-on-the-fixed-problem.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0400-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0401-retain-padded-targeting-and-numerical-stop.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0402-run-one-continuous-centered-shooting-solve.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0402-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0403-retain-continuous-stop-and-check-current-precision.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0404-qualify-fixed-point-integration-precision.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0404-precision-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0405-retain-partial-precision-and-complete-observations.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0405-observer-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0405-remaining-precision-outcome.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0406-fixed-origin-qualification-02.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0407-retain-contracting-constant-origin-observations.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0408-design-step-only-precision-continuation.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0408-step-refinement-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0409-retain-step-only-precision-observations.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0410-design-common-entry-t2-t3-coast.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0410-common-entry-coast-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0411-retain-common-entry-t2-t3-coast-result.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0411-common-entry-coast-outcome.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0412-design-fixed-origin-cutoff-state-coast.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0412-design-fixed-origin-cutoff-state-coast.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0412-cutoff-state-coast-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0413-retain-fixed-origin-cutoff-state-result.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0413-cutoff-state-coast-outcome.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0414-design-common-entry-powered-departure-check.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0414-design-common-entry-powered-departure-check.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0414-powered-departure-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0415-retain-powered-departure-comparison.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0415-powered-departure-outcome.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0416-design-powered-departure-common-time-grid.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0416-powered-departure-grid-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0416-powered-departure-grid-full-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0417-retain-powered-departure-common-grid.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0417-powered-departure-grid-outcome.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0418-design-directional-screen-for-saved-departure-gap.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0418-directional-screen-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0418-directional-screen-full-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0419-retain-directional-screen-result.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0419-directional-screen-outcome.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0420-design-empirical-allowance-check-for-departure-anchors.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/experiments/0420-empirical-allowance-qualification.json"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0380-record-confirmed-native-continuation.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0378-record-bounded-native-central-targeting.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0369-record-derived-sensitivity-result.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0215-record-retained-phase-readback-failure.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0226-record-retained-trace-input-rejection.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0231-record-saved-lineage-result.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "../../../docs/adr/0236-record-saved-matched-norms.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#immediate-priority--direct-physical-exploration"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#current-planning-decision--coupled-mission-formulation"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#retained-p1p6-schedule--consumed-terminal-feasibility-outcome"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#verification-infrastructure-maintenance--2026-11-22"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#retained-r5-studies--consumed-attempts-and-unmet-scientific-gates"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#completed-r4--finite-radius-boundary-contract-2026-11-01"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#completed-r3--local-omitted-gravity-screening-2026-11-01"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#completed-r1--mission-first-demonstration-accepted-2026-10-29"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#completed-r2--actual-reference-coast-verification-selected2026-10-31"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#retained-work-packages-and-engineering-backlog"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d17--smooth-additional-steering-freedom-designed-2026-10-16"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d16--bound-aware-local-targeting-designed-2026-10-16"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d15--local-steering-and-ignition-targeting-designed-2026-10-16"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d14--local-finite-burn-designed-2026-10-16"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d13--consistent-lunar-departure-reference-designed-2026-10-16"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d12--retained-central-direction-damping-approved-2026-10-04"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d11--one-central-matrix-correction-specified-2026-10-04"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d10--central-columns-approved-2026-10-04"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d9--local-directional-response-specified-2026-10-03"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d8--retained-direction-damping-specified-2026-09-28"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d7--one-target-correction-attempt-specified-2026-09-27"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d6--bounded-maximum-step-study-specified-2026-09-27"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d5--identical-start-coast-diagnosis-specified-2026-09-27"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#research-d4--next-implementation-not-strict-m3-completion"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#1-public-contracts-and-candidate-handoff"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#explorer-usability-follow-up-delivered-independent-of-m3-physics"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#2-physical-boundary-states-and-resources"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#3-segmented-finite-burn-propagation"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#4-bounded-trajectory-correction-and-science-diagnostics"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#5-cli-provenance-and-compatibility"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "target": "tasks.history-through-e21.md#6-completion-gate"
+    },
+    {
+      "document": "docs/adr/experiments/0458-recovery-public-evidence/scientific-loss-assessment.md",
+      "target": "inventory-summary.json"
+    },
+    {
+      "document": "docs/adr/experiments/0458-recovery-public-evidence/scientific-loss-assessment.md",
+      "target": "accepted-corrections-log-table.json"
+    },
+    {
+      "document": "docs/adr/experiments/0458-recovery-public-evidence/scientific-loss-assessment.md",
+      "target": "accepted-pair-and-backup-observation.json"
+    },
+    {
+      "document": "docs/adr/experiments/0458-recovery-public-evidence/scientific-loss-assessment.md",
+      "target": "last-monitor-excerpt.json"
+    },
+    {
+      "document": "docs/adr/experiments/0458-recovery-public-evidence/scientific-loss-assessment.md",
+      "target": "controller-event-excerpts-v2.json"
+    }
+  ],
+  "local_markdown_file_targets": 215,
+  "native_calls": 0,
+  "new_requirement_anchor_exists": true,
+  "passed": true,
+  "post_documentation_inventory_identical": true,
+  "production_source_pins": 171,
+  "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+  "receipt_replayed": false,
+  "runtime_tests_rerun_after_documentation": false,
+  "scientific_imports": 0,
+  "supplementary_file_hashes_checked": 72,
+  "utc": "2026-12-28T23:12:47.663470+00:00"
+}

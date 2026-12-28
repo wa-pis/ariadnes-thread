@@ -1,0 +1,30 @@
+{
+  "actual_remote_head": "16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c",
+  "checkout_and_index_identical": true,
+  "checkout_clean": false,
+  "command": [
+    "make",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "check"
+  ],
+  "complete_ordered_portable_and_live_summaries": false,
+  "cpu_s": 1.7199769999999999,
+  "elapsed_s": 72.85415637499955,
+  "excluded_native_fixture_symlinks": [],
+  "exit_code": -2,
+  "frozen_files": 4836,
+  "interruption": {
+    "message": "",
+    "type": "KeyboardInterrupt"
+  },
+  "maximum_resident_set_size_bytes": 108855296,
+  "native_fixture_directories": [],
+  "physical_validation": false,
+  "retained_mission_dispatch": false,
+  "rss_definition": "wait4 rusage of directly awaited Make; Darwin RSS bytes, Linux KiB converted; per-lane resources unmeasured",
+  "suite_summaries": [
+    "1562 passed, 10 skipped, 532 deselected in 69.20s (0:01:09)"
+  ],
+  "target_closure": false
+}

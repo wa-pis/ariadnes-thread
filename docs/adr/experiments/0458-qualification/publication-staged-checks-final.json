@@ -1,0 +1,28 @@
+{
+  "all_other_staged_paths_checked": true,
+  "earlier_check_record": "docs/adr/experiments/0458-qualification/publication-staged-checks.json",
+  "exact_verbatim_raw_exclusions": [
+    {
+      "path": "docs/adr/experiments/0458-qualification/focused/durability/cold-monitor-check.stderr",
+      "sha256": "17359e0ff8894c1c7020e71b41936ccd8620c5a49cecac3c1c338afaef424acc"
+    },
+    {
+      "path": "docs/adr/experiments/0458-qualification/focused/durability/entry-tracked.diff",
+      "sha256": "47c5acc573acfc6b1ef82c956a1baa8928f0054fe5ed1409dfd26e8bc7bd405b"
+    },
+    {
+      "path": "docs/adr/experiments/0458-qualification/focused/progress/progress-01.stdout",
+      "sha256": "384cbaba43571998c2360d5579cfcec9881721c43088b71270db24416ed8aa97"
+    },
+    {
+      "path": "docs/adr/experiments/0458-qualification/verification/publication-checks/publication-staged-full-01.stdout",
+      "sha256": "623be2500ad6b32e2eb912631b188b7df63205388c2d966318774833632b8649"
+    }
+  ],
+  "raw_evidence_normalized": false,
+  "reason_fourth_path": "Verbatim diagnostic report includes the original raw whitespace it diagnoses",
+  "runtime_or_scientific_gate_changed": false,
+  "schema": "ariadna-e46-staged-publication-checks-v1",
+  "scoped_whitespace_exit": 0,
+  "strict_openspec_exit": 0
+}

@@ -1,0 +1,58 @@
+{
+  "nprint(json.dumps({'audit_argv':plan['commands']['audit']['argv'],'audit_stdout':plan['commands']['audit']['stdout'],'audit_stderr':plan['commands']['audit']['stderr'],'audit_environment':plan['commands']['audit']['environment_overrides'],'audit_claim_path':'/private/tmp/ariadna-e46-'+hashlib.sha256(repo.encode()).hexdigest()[:16]+'-'+pin+'-audit.claim": [
+    {
+      "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public.jsonl",
+      "source_record_1based": 2483
+    }
+  ],
+  "/private/tmp/ariadna-e46-de8f6ac84ab3c08a-0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d-audit.claim": [
+    {
+      "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public.jsonl",
+      "source_record_1based": 2486
+    }
+  ],
+  "ariadna-e46-{domain}-{plan['qualification_sha256']}-{kind}.claim": [
+    {
+      "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-27T16-28-11-01a2b779-0441-7a80-9e5b-7c325237b5a7.public.jsonl",
+      "source_record_1based": 350
+    },
+    {
+      "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-26T15-04-51-01a2b206-5c6d-76e0-9915-d78a8f935461.public.jsonl",
+      "source_record_1based": 273
+    }
+  ],
+  "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/ariadna-e46-de8f6ac84ab3c08a-0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d-audit.claim": [
+    {
+      "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+      "source_record_1based": 4073
+    },
+    {
+      "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-09-04T00-42-12-01a06901-f960-72e2-841b-672deb3eb02d.public.jsonl",
+      "source_record_1based": 269084
+    },
+    {
+      "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-09-04T00-42-12-01a06901-f960-72e2-841b-672deb3eb02d.public.jsonl",
+      "source_record_1based": 271993
+    }
+  ],
+  "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/ariadna-e46-de8f6ac84ab3c08a-0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d-run.claim": [
+    {
+      "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+      "source_record_1based": 4073
+    },
+    {
+      "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-09-04T00-42-12-01a06901-f960-72e2-841b-672deb3eb02d.public.jsonl",
+      "source_record_1based": 269084
+    },
+    {
+      "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-09-04T00-42-12-01a06901-f960-72e2-841b-672deb3eb02d.public.jsonl",
+      "source_record_1based": 271993
+    }
+  ],
+  "nclaims={kind:Path(tempfile.gettempdir())/f'ariadna-e46-{domain}-{pin}-{kind}.claim": [
+    {
+      "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-09-04T00-42-12-01a06901-f960-72e2-841b-672deb3eb02d.public.jsonl",
+      "source_record_1based": 269081
+    }
+  ]
+}
