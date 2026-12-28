@@ -17,6 +17,7 @@ import time
 from typing import Any
 
 from . import branch
+from .continuation_recovery import durable_write as write, sync_directory, sync_tree
 from .storage import files, trial_at
 from ..research_e31.tnw_refusal_contract import encode, file_sha256
 from ..research_e33 import native
@@ -26,7 +27,6 @@ from ..research_e36.trial import CaseData, decode, digest
 from ..research_e37 import verify
 from ..research_e37.inputs import PROFILES, read, require
 from ..research_e38 import evidence, flight as arrival
-from ..research_e38.__main__ import write
 from ..research_e39.screen import conic
 from ..research_e40.anchor import seam
 from ..research_e40.branch import publish_arc, require_setup
@@ -169,8 +169,28 @@ class FlightBoundary(ignition_workflow.NativeBoundary):
                  cancelled: Callable[[], None]) -> CaseData:
         from ..research_native_epoch.ignition_flight import evaluate_trial
 
+        def checked(index: int, arc: CaseData) -> None:
+            """Commit flat arc/capture/index names before any next dispatch."""
+            primary: BaseException | None = None
+            try:
+                endpoint_check(index, arc)
+            except BaseException as fault:
+                primary = fault
+                raise
+            finally:
+                try:
+                    # The shared publisher already fsyncs each raw file. These
+                    # three inventories are flat; no prior arc tree is scanned.
+                    for folder in (directory, directory.parent/"epoch-capture",
+                                   directory.parent/"indices", directory.parent):
+                        sync_directory(folder)
+                except BaseException as secondary:
+                    if primary is None:
+                        raise
+                    primary.add_note(f"E46 secondary endpoint durability: {secondary!r}")
+
         return evaluate_trial(setup, saved, profile, directory, retain,
-                              prefix_check=prefix_check, endpoint_check=endpoint_check,
+                              prefix_check=prefix_check, endpoint_check=checked,
                               cancelled=cancelled)
 
 
@@ -180,7 +200,11 @@ class FullObservations:
     def __init__(self, root: Path, bundle: CaseData, base: CaseData,
                  archive: ArchiveAdmission, manifest: CaseData | None = None, *,
                  repo: Path, invocation: CaseData, bridge: CaseData,
-                 baseline_rows: dict[str, CaseData], baseline_report: CaseData) -> None:
+                 baseline_rows: dict[str, CaseData], baseline_report: CaseData,
+                 allow_incomplete_tail: bool = False) -> None:
+        require(type(allow_incomplete_tail) is bool
+                and (not allow_incomplete_tail or manifest is None),
+                "E46 incomplete-tail inventory is read-only")
         self.root, self.bundle, self.base, self.archive = root, bundle, base, archive
         self.manifest, self.repo, self.invocation, self.bridge = manifest, repo, invocation, bridge
         self.baseline_rows, self.baseline_report = deepcopy(baseline_rows), deepcopy(baseline_report)
@@ -189,15 +213,24 @@ class FullObservations:
         self._profile_reports: dict[str, CaseData] = {}
         self._left_pins: dict[str, dict[str, str]] = {}
         self._case_pins: dict[str, str] = {}
+        self._incomplete_tail: set[str] = set()
         self._configuration_sha256 = self._configuration()
         folder = root / "observations"
+        require(not any(path.is_symlink() for path in (folder, *folder.parents)),
+                "E46 symbolic observation namespace")
         if manifest is not None:
             folder.mkdir(exist_ok=True)
+            sync_directory(root)
         paths = sorted(folder.iterdir()) if folder.exists() else []
         require([path.name for path in paths] == [f"case-{i:08d}" for i in range(len(paths))],
                 "E46 observation dispatch inventory is not canonical and contiguous")
         for path in paths:
             require(path.is_dir() and not path.is_symlink(), "E46 invalid observation path")
+            case = path / "case.json"
+            if allow_incomplete_tail and path == paths[-1] and not case.exists():
+                require(not case.is_symlink(), "E46 symbolic incomplete observation identity")
+                self._incomplete_tail.add(path.name)
+                continue
             item = read(path / "case.json")
             require(item["key"] not in self.cache, "E46 duplicate observation identity")
             self.cache[item["key"]] = path.name
@@ -325,6 +358,7 @@ class FullObservations:
         ref = f"case-{len(self.cache):08d}"
         folder = self.path(ref)
         folder.mkdir()
+        sync_directory(folder.parent)
         write(folder / "case.json", {"key": key, "raw_hex": raw, "role": role,
             "trial": trial.record(), "frozen": frozen, "method": METHOD,
             "plan_sha256": digest(bundle["plan"]), "context_sha256": digest(self.base)})
@@ -339,6 +373,7 @@ class FullObservations:
                 self._cancelled()
                 left = folder / "left"
                 left.mkdir()
+                sync_directory(folder)
                 write(left / "base.json", self.base)
                 profile = PROFILES[("T2", "T3").index(role)]
                 collected = ignition_workflow.collect_trial_profile(
@@ -361,9 +396,11 @@ class FullObservations:
                 self._cancelled()
                 right = folder / "right"
                 right.mkdir()
+                sync_directory(folder)
                 publish_arc(right / "arc.json.gz", arrival.evaluate(
                     setup, context, role, "reverse", context["cutoff"], right))
             row = self._audit_fresh(ref)
+            sync_tree(folder)
             write(folder / "observation.json", row)
             self.rows[ref] = deepcopy(row)
             return ref
@@ -552,7 +589,7 @@ class FullObservations:
         return {"admitted": passed, "pass": passed, "profile_anchor": anchor, "boundaries": checks}
 
     def references(self) -> set[str]:
-        return set(self.cache.values()) | set(self.baseline_rows)
+        return set(self.cache.values()) | set(self.baseline_rows) | self._incomplete_tail
 
     def evidence(self, refs: Iterable[str]) -> dict[str, str]:
         result: dict[str, str] = {}
@@ -582,6 +619,7 @@ class FullObservations:
                     "E46 arrival needs eligible closed actual full-forward seams")
         destination = self.root / "confirmation"
         destination.mkdir()
+        sync_directory(self.root)
         cutoff = self.row(t2)["cutoff"]
         for role, ref in (("T2", t2), ("T3", t3)):
             row = self.row(ref)
@@ -589,6 +627,7 @@ class FullObservations:
                     "E46 confirmation needs actual accepted full forward prefix")
             folder = destination / role
             folder.mkdir()
+            sync_directory(destination)
             trial = self._trial(read(self.path(ref) / "case.json")["raw_hex"])
             left = row["left_sample"]
             context = branch._confirmation_plan(trial, self.base, left, role, cutoff)

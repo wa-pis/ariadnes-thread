@@ -12,9 +12,11 @@ independent agreement for an ideal coast does not validate finite burns.
 ## Immediate priority — recover interrupted E46.5
 
 [ADR0458](../docs/adr/0458-preserve-interrupted-balanced-continuation.md)
-retains the lost temporary package and substantial historical logged progress.
-Qualify permanent custody/claims, single ownership and saved-only prefix
-inspection before a distinct authorized recovery. Logs alone do not requalify
+records the unavailable temporary package and substantial historical logged progress.
+Permanent custody/claims, single ownership and saved-only prefix inspection
+are [qualified](../docs/adr/experiments/0458-qualification/verification-index.json)
+by complete frozen portable/live suites and guarded saved replay. Publish and
+verify the distinct recovery Q before fresh preflight and science. Logs alone do not requalify
 missing raw T2/T3. Published E45.4 remains the authenticated reusable baseline;
 all ADR0457 physics/objective/gates remain fixed. CI repair stays separate.
 

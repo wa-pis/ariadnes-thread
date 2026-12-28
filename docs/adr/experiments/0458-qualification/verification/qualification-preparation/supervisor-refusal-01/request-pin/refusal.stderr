@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/no-child.py", line 6, in <module>
+    runpy.run_path(sys.argv[0],run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/scientific-supervisor-approved.py", line 58, in <module>
+    main()
+  File "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/scientific-supervisor-approved.py", line 39, in main
+    assert request['qualified_head']==head and request['qualification_sha256']==pin
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

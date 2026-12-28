@@ -1,0 +1,170 @@
+{
+  "findings": [],
+  "frozen_worktree": {
+    "base_revision": "16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c",
+    "before_after_identical": true,
+    "checkout_clean": false,
+    "distinction": "Qualified frozen dirty implementation worktree based at the stated revision; this is not a clean-commit qualification of that base revision.",
+    "files": 4836,
+    "final_cold_entry_test_matches_measured_snapshot": true,
+    "raw_index_sha256": "f8360be1eef83521d6dd9eb947647128d4dadee139d455570ad9de5220c42a62",
+    "semantic_index_sha256": "e0b25db3f37ee629b522219244d674a1a7980fc44889f30aa77e11cb251e97ae",
+    "snapshot_after_sha256": "a3d0dc0cad56645778092633aec26d38e06c8d4e3ec157fc1a9fb19a242add4d",
+    "snapshot_before_sha256": "a3d0dc0cad56645778092633aec26d38e06c8d4e3ec157fc1a9fb19a242add4d",
+    "status": " M CURRENT_STATE.md\n M docs/adr/0458-preserve-interrupted-balanced-continuation.md\n M src/space_nav/research_e41/continuation.py\n M src/space_nav/research_e41/continuation_entry.py\n M src/space_nav/research_e41/continuation_store.py\n M tests/test_e46_entry.py\n?? docs/adr/experiments/0458-recovery-inventory-details.json\n?? src/space_nav/research_e41/continuation_recovery.py\n?? tests/test_e46_progress.py\n?? tests/test_e46_recovery.py\n"
+  },
+  "guarded_receipt_replay_01_at_review": {
+    "qualification_publication_condition": "Require the successful retained guarded replay before publication readiness is claimed.",
+    "status": "pending/running as reported by root",
+    "verdict_inspected": false
+  },
+  "not_performed": [
+    "No entry.receipt or scientific audit invocation.",
+    "No native propagation, optimizer, preflight or retained mission dispatch.",
+    "No runtime tests rerun.",
+    "No large native archive-part content rehash, decompression or raw-package replay.",
+    "No checkout, index, source, specification or existing evidence mutations."
+  ],
+  "physical_validation": false,
+  "publication_conditions_remaining_at_review": [
+    "Successful guarded receipt replay01.",
+    "Preserve the exact qualified source pins through clean commit/push and actual remote verification.",
+    "Fresh scientific preflight before the distinct authorized recovery."
+  ],
+  "qualification": {
+    "execution_protocol": "ariadna-e46-durable-recovery-v1",
+    "path": "docs/adr/experiments/0458-qualification.json",
+    "recovery_parent_qualification_sha256": "0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d",
+    "schema": "ariadna-e46-verified-continuation-qualification-v1",
+    "sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d"
+  },
+  "retained_mission_dispatch": false,
+  "retained_packages": {
+    "dynamic_controller_arcs": 50,
+    "dynamic_primitive_controls": 4,
+    "dynamic_zero_ode_calls": 2,
+    "fixed_controller_arcs": 8796,
+    "fixed_origin_controls": 9,
+    "fixed_primitive_controls": 17590,
+    "native_collection_repeated_during_retention": false,
+    "part_metadata": {
+      "controlled_evidence": {
+        "all_descriptor_sizes_verified": true,
+        "bytes": 895585386,
+        "maximum_part_bytes": 67108864,
+        "part_contents_rehashed_in_this_review": false,
+        "parts": 14
+      },
+      "dynamic_controlled_evidence": {
+        "all_descriptor_sizes_verified": true,
+        "bytes": 4573490,
+        "maximum_part_bytes": 4573490,
+        "part_contents_rehashed_in_this_review": false,
+        "parts": 1
+      }
+    },
+    "same_live_generation": true,
+    "scope": "Manufactured native qualification; the dynamic 50-arc prefix is intentionally partial and is not full-mission evidence."
+  },
+  "review_grants_execution_authority": false,
+  "reviewed_at_utc": "2026-12-28T23:06:43.712326+00:00",
+  "schema": "ariadna-e46-qualification-metadata-review-v1",
+  "scope": "Read-only metadata/source-pin review; not a receipt replay, execution qualification, scientific run or physical validation.",
+  "status": "passed-with-publication-gates-pending",
+  "suites": {
+    "aggregate_make_resources": {
+      "cpu_s": 9549.546359999998,
+      "elapsed_s": 9735.044216999999,
+      "maximum_resident_set_size_bytes": 1606795264,
+      "rss_definition": "wait4 rusage of directly awaited Make; Darwin RSS bytes, Linux KiB converted; per-lane resources unmeasured"
+    },
+    "complete_ordered_lanes": true,
+    "exit_code": 0,
+    "interruption": null,
+    "live": {
+      "cpu_s": null,
+      "deselected": 12414,
+      "errors": 0,
+      "failed": 0,
+      "maximum_resident_set_size_bytes": null,
+      "passed": 532,
+      "pytest_reported_elapsed_s": 1300.82,
+      "raw_summary": "532 passed, 12414 deselected in 1300.82s (0:21:40)",
+      "resource_scope": "pytest summary elapsed only; per-lane CPU/RSS unmeasured",
+      "skipped": 0,
+      "warnings": 0,
+      "xfailed": 0,
+      "xpassed": 0
+    },
+    "portable": {
+      "cpu_s": null,
+      "deselected": 532,
+      "errors": 0,
+      "failed": 0,
+      "maximum_resident_set_size_bytes": null,
+      "passed": 12361,
+      "pytest_reported_elapsed_s": 8427.86,
+      "raw_summary": "12361 passed, 53 skipped, 532 deselected in 8427.86s (2:20:27)",
+      "resource_scope": "pytest summary elapsed only; per-lane CPU/RSS unmeasured",
+      "skipped": 53,
+      "warnings": 0,
+      "xfailed": 0,
+      "xpassed": 0
+    }
+  },
+  "target_closure": false,
+  "verified_small_descriptors": {
+    "qualified_worktree_snapshot": {
+      "path": "docs/adr/experiments/0458-qualification/full/snapshot-before.json",
+      "sha256": "a3d0dc0cad56645778092633aec26d38e06c8d4e3ec157fc1a9fb19a242add4d",
+      "verified": true
+    },
+    "source_review": {
+      "path": "docs/adr/experiments/0458-qualification/source-api-review.json",
+      "sha256": "35624a991c5aa1037c15a8c64f3bc41f0ff3fb2a224dcae0a718bcc78116a639",
+      "verified": true
+    },
+    "test_evidence": {
+      "path": "docs/adr/experiments/0458-qualification/suite-summary.json",
+      "sha256": "c46655aa94567c42a515f5a8f4717f02d9c3bed226a28674d11a59b8bbaaf4bb",
+      "verified": true
+    }
+  },
+  "verified_sources": {
+    "actual_files_match_all_pins": true,
+    "canonical_source_map_sha256": "3a4b3b102704b5bcb011a8f402cbd6092544faba338cc7a822b3ba980bb24ef7",
+    "count": 171,
+    "delta_from_previous_E46": {
+      "changed": {
+        "src/space_nav/research_e41/continuation.py": {
+          "current": "27c69998a76066ec9259326864e7c8fd3a27b0d61fe3694cb68308115532bb3c",
+          "previous": "2710576188ddc13e064789ffcae8ca25df6f5661ea6c1bf8737b9b2b39bf6233"
+        },
+        "src/space_nav/research_e41/continuation_entry.py": {
+          "current": "11684f652de19c144e5eaaca551c92dd561c6fcf808632ef0a566accfe0c3e42",
+          "previous": "eff8f7700bc67365000ca9f6f68e7f0392d779ddb89e63d3399aa67679cd0d39"
+        },
+        "src/space_nav/research_e41/continuation_recovery.py": {
+          "current": "ed5191b47ea52661d911cd9b85533f256d2cfcdd425d44ab24d9279f3ca69ef4",
+          "previous": null
+        },
+        "src/space_nav/research_e41/continuation_store.py": {
+          "current": "725cdaf79d234ab6a4cd9cb24b3e518a30dd011c46b47e54500d0042c7f20c72",
+          "previous": "ceb1b63a3fb1082e3742572d078262eee5f9c0ff2697a3941bfe956c15a90de7"
+        }
+      },
+      "collectors_unchanged": true,
+      "production_source_count": 171,
+      "scope": "Durable E46 custody/claims, prefix verification and atomic progress; unchanged scientific method and gates",
+      "unchanged_production_sources": 167
+    },
+    "independent_review_map_equals_qualification_map": true,
+    "independent_review_original_and_retained_copy_identical": true
+  },
+  "wording_cautions": [
+    "Make resources are aggregate qualification costs; per-lane CPU/RSS are unmeasured and no trajectory progress follows.",
+    "Manufactured native packages do not establish mission target closure or physical validation.",
+    "The frozen dirty worktree and its base commit must remain distinguished.",
+    "The interrupted full01 and standalone focused fixture-pruning refusals remain failures; do not describe all retained attempts as passing."
+  ]
+}

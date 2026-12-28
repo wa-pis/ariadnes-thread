@@ -1,0 +1,486 @@
+{
+  "claims_unchanged_in_replay": true,
+  "focused_artifact_manifest": {
+    "bytes": 16384,
+    "path": "docs/adr/experiments/0458-qualification/focused-artifacts.json",
+    "sha256": "e8b2c9bd7b48e515f22e3c6454847afe7715a24b1143ddb56f5f40594c962bb8"
+  },
+  "full_make_passed": true,
+  "guarded_receipt_qualified": true,
+  "native_packages_recollected": false,
+  "outer_exit_scope": "Actual completed subprocess wrapper, recorded in caller tool result",
+  "outer_guarded_replay_exit_code": 0,
+  "physical_validation": false,
+  "public_evidence_scope": "Selected public reconstruction and immutable manifests; filtered public exports remain at their permanent origin. No original lost physical raw files are reconstructed.",
+  "qualification": {
+    "bytes": 867521,
+    "path": "docs/adr/experiments/0458-qualification.json",
+    "sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d"
+  },
+  "qualification_checkout": "Frozen dirty worktree based at16c64a2; exact source pins qualified",
+  "qualification_rewritten": false,
+  "replay_repeated": false,
+  "resources": {
+    "full_make": {
+      "cpu_s": 9549.546359999998,
+      "elapsed_s": 9735.044216999999,
+      "maximum_resident_set_size_bytes": 1606795264,
+      "rss_definition": "wait4 rusage of directly awaited Make; Darwin RSS bytes, Linux KiB converted; per-lane resources unmeasured"
+    },
+    "guarded_replay": {
+      "cpu_s": 193.82693,
+      "elapsed_s": 200.79159837500265,
+      "maximum_resident_set_size_bytes": 1216118784,
+      "rss_definition": "RUSAGE_SELF; Darwin bytes, Linux KiB converted to bytes"
+    },
+    "retention": "Not separately measured; no metric inferred"
+  },
+  "retained_mission_dispatched": false,
+  "schema": "ariadna-e46-implementation-verification-index-v1",
+  "scientific_imports_in_replay": 0,
+  "source_review": {
+    "bytes": 38687,
+    "path": "docs/adr/experiments/0458-qualification/source-api-review.json",
+    "sha256": "35624a991c5aa1037c15a8c64f3bc41f0ff3fb2a224dcae0a718bcc78116a639"
+  },
+  "suite_summary": {
+    "bytes": 14997,
+    "path": "docs/adr/experiments/0458-qualification/suite-summary.json",
+    "sha256": "c46655aa94567c42a515f5a8f4717f02d9c3bed226a28674d11a59b8bbaaf4bb"
+  },
+  "supplementary_files": [
+    {
+      "bytes": 3108,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-replay-01.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-replay-01.json",
+      "sha256": "f338459167410e89ad22ddc2f3154075bd82ceae2e64cf660c3ae655e0ee9904"
+    },
+    {
+      "bytes": 196,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-replay-01.stdout",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-replay-01.stdout",
+      "sha256": "563340c1b379d9939385b467aacc9b77ce8f423775eafcc9c159561915e4c489"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-replay-01.stderr",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-replay-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1115,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/retainer-02.stdout",
+      "path": "docs/adr/experiments/0458-qualification/verification/retainer-02.stdout",
+      "sha256": "bcdc9f668f79125818dae57371b1b88292ddc6e97924002e2ae7e8737c77aead"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/retainer-02.stderr",
+      "path": "docs/adr/experiments/0458-qualification/verification/retainer-02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 461,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/full-launch-02.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/full-launch-02.json",
+      "sha256": "7a82471dc20975a450867fc7825a0fe4ccda3bcd8b66e5f83ca21b71ec853788"
+    },
+    {
+      "bytes": 1154,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/full-observer-02.stdout",
+      "path": "docs/adr/experiments/0458-qualification/verification/full-observer-02.stdout",
+      "sha256": "3526b4a69dd65efb564554d41e5788034896a68559558e115fb7226061dadcb8"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/full-observer-02.stderr",
+      "path": "docs/adr/experiments/0458-qualification/verification/full-observer-02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2512,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/independent-source-review/source-api-review.md",
+      "path": "docs/adr/experiments/0458-qualification/verification/source-api-review.md",
+      "sha256": "5324c72144a33ac5076289f16bea2d4eb7f5d8a1d7507a6b6228180cebf95b4d"
+    },
+    {
+      "bytes": 40950,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/independent-source-review/all-production-sources.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/all-production-sources.json",
+      "sha256": "5871c546cddeda7513754b86e0640357518ad8763152867abd249ba8dcdceae2"
+    },
+    {
+      "bytes": 650,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/independent-source-review/review-descriptor.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/review-descriptor.json",
+      "sha256": "31214525f7abd9b06ecaed27e2b7d1eb83daa185a413656dcf94e9410f61adf9"
+    },
+    {
+      "bytes": 720,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/audit-guard-final.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/audit-guard-final.py",
+      "sha256": "9e3ad0e1d441523e158e3c7d65cc5822ebd096f0d2155bd4d02640fb1a3ec5ad"
+    },
+    {
+      "bytes": 625,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/audit-guard.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/audit-guard.py",
+      "sha256": "a6b96612bd4ebd3b8c3f87a1d307bd2c7e0b8948bd6ca3fd776503e0d907edfc"
+    },
+    {
+      "bytes": 871,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/guard-entry.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/guard-entry.py",
+      "sha256": "609c459f0fa5c2082aff195421f65ffeff89e4a8abc25d99f78a8f4fd0faf959"
+    },
+    {
+      "bytes": 8137,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/guarded-receipt-replay.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/guarded-receipt-replay.py",
+      "sha256": "a513e5ab54cc79b5de69e8d3153567f10fdc65bb0ed9893a1b579f36ac8189d4"
+    },
+    {
+      "bytes": 1256,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/observer-review-01/result.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/observer-review-01/result.json",
+      "sha256": "a7d968648d0b16dd25835bb981b95750e91a720f182b83468ff8665bc7288d66"
+    },
+    {
+      "bytes": 654070,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/observer-review-01/snapshot-review.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/observer-review-01/snapshot-review.json",
+      "sha256": "4d1f722842af8c4d3542009be99bf711831898a3a2d21c747a2c0385356fc055"
+    },
+    {
+      "bytes": 3488,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/observer-review-01.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/observer-review-01.py",
+      "sha256": "4c835b56b01c7cf7f08f52cb4859ba7f7df2ad7c463c473c771ee35f8ba8ee51"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/observer-review-01.stderr",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/observer-review-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 980,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/observer-review-01.stdout",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/observer-review-01.stdout",
+      "sha256": "7fe4d1b952fd1b4aa3887ce5483bee8296181cdfbe1436c4bd6c7679b6053044"
+    },
+    {
+      "bytes": 10206,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/observer.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/observer.py",
+      "sha256": "effc12ce2d0a69b90e004f109017581d12c669d2147bdc40510abc912c862f32"
+    },
+    {
+      "bytes": 5643,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/retain-adjuncts-01.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/retain-adjuncts-01.py",
+      "sha256": "c25c796d7c7e067764cf4aa74dd502da1918f2ca736c6e661f7063d1a2f32b43"
+    },
+    {
+      "bytes": 6496,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/retainer-arguments-02.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/retainer-arguments-02.json",
+      "sha256": "97d221a1a8374ed08ba3b4c80a5b8729617e260028f8fc2fddc7ff61df7e89ba"
+    },
+    {
+      "bytes": 25399,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/retention-script-02.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/retention-script-02.py",
+      "sha256": "20b4cf37a0196fbd821ebeb3beb844948416b229d22be0604b622f56ac9c4aed"
+    },
+    {
+      "bytes": 25399,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/retention-script.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/retention-script.py",
+      "sha256": "14210e748703a462bf7bbe45d97873b9fb02548cb9c2e23b8a7122f1deb22826"
+    },
+    {
+      "bytes": 3585,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/scientific-supervisor-approved.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/scientific-supervisor-approved.py",
+      "sha256": "400e2f979cbfdca504af8b9e8e0e92efeab042182a967bd35aee1879ded4e037"
+    },
+    {
+      "bytes": 3502,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/scientific-supervisor-final.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/scientific-supervisor-final.py",
+      "sha256": "97942b4ce2ebeb4a2e8ad338264a096afac1e71a6a2bba42b5e37c2617ac9294"
+    },
+    {
+      "bytes": 2924,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/scientific-supervisor.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/scientific-supervisor.py",
+      "sha256": "527b2e9f6a6118b0e7976ef01c0dc08285e879c5406589b652ef25b54c16ff2c"
+    },
+    {
+      "bytes": 33671,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/static-inventory-final.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/static-inventory-final.json",
+      "sha256": "806ff4c21c4dbadd88deeb3b7b5dbbd624609679d3c452ae84464e0900da3b06"
+    },
+    {
+      "bytes": 33671,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/static-inventory.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/static-inventory.json",
+      "sha256": "1abcb4151678137610c5cda04e02a5cc3a6d0c92543705b9bed6d486962e405c"
+    },
+    {
+      "bytes": 35,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/archived-q/qualification.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/archived-q/qualification.json",
+      "sha256": "bbb4f751caacea4f25e0df64d35d31c269c00f8796a9602384b4906ebfdb014f"
+    },
+    {
+      "bytes": 838,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/archived-q/refusal.stderr",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/archived-q/refusal.stderr",
+      "sha256": "1182405cfee2a2ac71f708fe61c3499a24fde838624e5cd29e66ba1d2d580133"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/archived-q/refusal.stdout",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/archived-q/refusal.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 18,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/archived-q/run/qualification.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/archived-q/run/qualification.json",
+      "sha256": "0b8e92b1494ed44f461f581987e8fa1244b1af86c170f168bafa3b48acd06e1e"
+    },
+    {
+      "bytes": 154,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/archived-q/run/request.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/archived-q/run/request.json",
+      "sha256": "529c7c2f1db25aa9ff9ac92a54f725880571b3af66277fdda639bf20fa057d82"
+    },
+    {
+      "bytes": 213,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/no-child.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/no-child.py",
+      "sha256": "30cc5f6e725282c3f343f8bef23edefe443465a6d5f330e263ed84a3030956c4"
+    },
+    {
+      "bytes": 35,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/relative-prefix/qualification.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/relative-prefix/qualification.json",
+      "sha256": "bbb4f751caacea4f25e0df64d35d31c269c00f8796a9602384b4906ebfdb014f"
+    },
+    {
+      "bytes": 818,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/relative-prefix/refusal.stderr",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/relative-prefix/refusal.stderr",
+      "sha256": "ddfdf982eb5993695972d085b6c7018f9af09384ce54fd6162b212dc486bdccf"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/relative-prefix/refusal.stdout",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/relative-prefix/refusal.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/relative-prefix/run/qualification.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/relative-prefix/run/qualification.json",
+      "sha256": "bbb4f751caacea4f25e0df64d35d31c269c00f8796a9602384b4906ebfdb014f"
+    },
+    {
+      "bytes": 154,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/relative-prefix/run/request.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/relative-prefix/run/request.json",
+      "sha256": "529c7c2f1db25aa9ff9ac92a54f725880571b3af66277fdda639bf20fa057d82"
+    },
+    {
+      "bytes": 35,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/request-head/qualification.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/request-head/qualification.json",
+      "sha256": "bbb4f751caacea4f25e0df64d35d31c269c00f8796a9602384b4906ebfdb014f"
+    },
+    {
+      "bytes": 832,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/request-head/refusal.stderr",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/request-head/refusal.stderr",
+      "sha256": "d507aee7a3aa95715078aab8a8efc0eee8af0ff947243bf19768b19f29e001ac"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/request-head/refusal.stdout",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/request-head/refusal.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/request-head/run/qualification.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/request-head/run/qualification.json",
+      "sha256": "bbb4f751caacea4f25e0df64d35d31c269c00f8796a9602384b4906ebfdb014f"
+    },
+    {
+      "bytes": 154,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/request-head/run/request.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/request-head/run/request.json",
+      "sha256": "d85ea875e85c956c5311eee4033f70af9c186e2fc6fe5afd820f221b93876fd3"
+    },
+    {
+      "bytes": 35,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/request-pin/qualification.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/request-pin/qualification.json",
+      "sha256": "bbb4f751caacea4f25e0df64d35d31c269c00f8796a9602384b4906ebfdb014f"
+    },
+    {
+      "bytes": 832,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/request-pin/refusal.stderr",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/request-pin/refusal.stderr",
+      "sha256": "d507aee7a3aa95715078aab8a8efc0eee8af0ff947243bf19768b19f29e001ac"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/request-pin/refusal.stdout",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/request-pin/refusal.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/request-pin/run/qualification.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/request-pin/run/qualification.json",
+      "sha256": "bbb4f751caacea4f25e0df64d35d31c269c00f8796a9602384b4906ebfdb014f"
+    },
+    {
+      "bytes": 154,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/request-pin/run/request.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/request-pin/run/request.json",
+      "sha256": "da10d64a2a686bbc5bc014b1011848bfbac7f94d296c85ead2807151c5d6d5da"
+    },
+    {
+      "bytes": 2061,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-01/result.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-01/result.json",
+      "sha256": "e6fa5e6fce3475ed17bb4ba5bf3a6a6c6743af524bfb196eced57a7b4c4719ed"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-check.stderr",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-check.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1835,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/supervisor-refusal-check.stdout",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/supervisor-refusal-check.stdout",
+      "sha256": "e886f343c7cad668ec38539f58b2134a116ebaca3854a3f13415fcaeb791160b"
+    },
+    {
+      "bytes": 3140,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/verify-supervisor-refusals.py",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-preparation/verify-supervisor-refusals.py",
+      "sha256": "756ab267a28b8f4664f6a8091f66cbd38414da2551eee5bb081a9833b4e87aec"
+    },
+    {
+      "bytes": 8079,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-metadata-review/review.json",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-metadata-review/review.json",
+      "sha256": "05083e2a8c1b300eeb4f718aad53512e4ffb00714418e9fd0cf22aa6732393ae"
+    },
+    {
+      "bytes": 2463,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-metadata-review/review.md",
+      "path": "docs/adr/experiments/0458-qualification/verification/qualification-metadata-review/review.md",
+      "sha256": "a2ac37fcc7350638be92df848fac9db332e94ff9957393e67fb3f80e67d8cf7b"
+    },
+    {
+      "bytes": 6621,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/scientific-loss-assessment.md",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/scientific-loss-assessment.md",
+      "sha256": "69732bb670accad191cc2da4931f3b6ae1195618a34ae3d32c4558f71d8d0f22"
+    },
+    {
+      "bytes": 16396,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/inventory-summary.json",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/inventory-summary.json",
+      "sha256": "def9c2dca8411c51340334e87cb264d0c7418623005e37427a6e42ef565a7b7f"
+    },
+    {
+      "bytes": 9606,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/accepted-corrections-log-table.json",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/accepted-corrections-log-table.json",
+      "sha256": "d2da98214e6bdc7c51ae4c2711ac19d9baba2bb6cde3104e960808e5acd8ee89"
+    },
+    {
+      "bytes": 3185,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/accepted-pair-and-backup-observation.json",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/accepted-pair-and-backup-observation.json",
+      "sha256": "980da47e7c7133e62bc6c2400e1dc83e376e36f6708ba0096f5fcf504b607b45"
+    },
+    {
+      "bytes": 4604,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/last-monitor-excerpt.json",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/last-monitor-excerpt.json",
+      "sha256": "e836b779af4f81c6e3c933da8314909842f2ec2cf49b8d82e520e41491a3596e"
+    },
+    {
+      "bytes": 144864,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/controller-event-excerpts-v2.json",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/controller-event-excerpts-v2.json",
+      "sha256": "9b8ede1c53e5c1255cc6444a0e5e31687fb4251b2083a0d19fd2843d0a45e445"
+    },
+    {
+      "bytes": 281300,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/observation-excerpts-v2.json",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/observation-excerpts-v2.json",
+      "sha256": "9e0fe4b94d797eeaa09815ae78a157380e1ffcaf07886cc137081853a87d5a29"
+    },
+    {
+      "bytes": 3362,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/claim-path-excerpts.json",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/claim-path-excerpts.json",
+      "sha256": "7c4fcf4d0c490d7db84ae304fb13f0f1d5b2927c670f8330a10d279743c8ca41"
+    },
+    {
+      "bytes": 21616,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/public-evidence-manifest.json",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/public-evidence-manifest.json",
+      "sha256": "9a371c2bdbc76f5971cfbb5a4a0ac86fb0fa0179548c764f8c4dcfff2648fd8b"
+    },
+    {
+      "bytes": 5803,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/public-adjunct-manifest.json",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/public-adjunct-manifest.json",
+      "sha256": "0eb66a60b655ea002bb961748e98bc7881d660d0783cad68afa617fe0e828237"
+    },
+    {
+      "bytes": 4639,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/inventory-file-manifest-final.json",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/inventory-file-manifest-final.json",
+      "sha256": "568618c26b924982aa1c423dce7888c351406170d65c702c3731bb582b0375fa"
+    },
+    {
+      "bytes": 2111,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/host/backup-destinations-01.json",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/host/backup-destinations-01.json",
+      "sha256": "d190a5398dbd2f6c1728274bffc26b43d196f6346acfaa6ff793353874462a92"
+    },
+    {
+      "bytes": 76,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/host/boottime-01.txt",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/host/boottime-01.txt",
+      "sha256": "ef5ae34898e94802fd4e0d946bc2d3c1cd9bc4ebe01148476c05017dd45d218d"
+    },
+    {
+      "bytes": 467,
+      "original_path": "/Users/agrudin/ariadna/e46-recovery-20261228/host/relevant-processes-01.txt",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/host/relevant-processes-01.txt",
+      "sha256": "a8e148ecacaf59ab6b0b7ce9b563d8635af3e74bf97b1a9afb01a04432814698"
+    },
+    {
+      "bytes": 449,
+      "original_path": "/Users/agrudin/ariadna/e46-state/claims/0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d-run.claim",
+      "path": "docs/adr/experiments/0458-recovery-public-evidence/consumed-parent-run-claim.json",
+      "sha256": "5989dae121a442e83c25a22d5106c41dd3b085852836fea3000f5b5bd47d0ed0"
+    }
+  ],
+  "target_closure": false
+}

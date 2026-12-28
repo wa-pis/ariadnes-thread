@@ -1,0 +1,3247 @@
+{
+  "1": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000002\", \"deferred_update_reason\": null, \"event\": \"event-00000001.json\", \"kind\": \"attempt\", \"next_model\": {\"admitted\": true, \"physical_rank\": null, \"surrogate_condition\": 430.6289182003039, \"surrogate_rank\": 6}, \"outcome\": \"not-started\", \"profile\": {\"admitted\": true, \"pass\": true}, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [882611861.3686018, 931176.2089418253], \"coarse_reductions\": [355479930.6227467, 4681907.236143802], \"fine_norms\": [882613872.8101413, 931159.5878430782], \"fine_reductions\": [355477919.1812072, 4681923.85724255], \"initial_norms\": [1238091791.9913485, 5613083.445085628], \"objective_kind\": \"relative-block-v1\", \"radius\": 4.0, \"reason\": null, \"solver_calls\": 45, \"solver_iterations\": 45, \"solver_status\": 0}, \"result\": {\"action\": \"accept\", \"actual_block_closed\": [false, false], \"actual_norms\": [1040732046.5464323, 3045345.4209045866], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 173.87031547547713, \"fraction_of_prediction\": [0.5551955122824684, 0.5484365193613652], \"initial_block_closed\": [false, false], \"initial_norms\": [1238091791.9913485, 5613083.445085628], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": null, \"scaled_actual_reductions\": [197359745.44491625, 2567738.0241810414], \"seam_closed\": false}, \"t3\": \"case-00000003\", \"transition\": {\"action\": \"continue\", \"changed\": false, \"radius\": 4.0, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 4485,
+        "timestamp": "2026-12-26T12:46:49.218Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000002",
+        "deferred_update_reason": null,
+        "event": "event-00000001.json",
+        "kind": "attempt",
+        "next_model": {
+          "admitted": true,
+          "physical_rank": null,
+          "surrogate_condition": 430.6289182003039,
+          "surrogate_rank": 6
+        },
+        "outcome": "not-started",
+        "profile": {
+          "admitted": true,
+          "pass": true
+        },
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            882611861.3686018,
+            931176.2089418253
+          ],
+          "coarse_reductions": [
+            355479930.6227467,
+            4681907.236143802
+          ],
+          "fine_norms": [
+            882613872.8101413,
+            931159.5878430782
+          ],
+          "fine_reductions": [
+            355477919.1812072,
+            4681923.85724255
+          ],
+          "initial_norms": [
+            1238091791.9913485,
+            5613083.445085628
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 4.0,
+          "reason": null,
+          "solver_calls": 45,
+          "solver_iterations": 45,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "accept",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            1040732046.5464323,
+            3045345.4209045866
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 173.87031547547713,
+          "fraction_of_prediction": [
+            0.5551955122824684,
+            0.5484365193613652
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            1238091791.9913485,
+            5613083.445085628
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": null,
+          "scaled_actual_reductions": [
+            197359745.44491625,
+            2567738.0241810414
+          ],
+          "seam_closed": false
+        },
+        "t3": "case-00000003",
+        "transition": {
+          "action": "continue",
+          "changed": false,
+          "radius": 4.0,
+          "reason": null
+        }
+      }
+    },
+    "{\"T2\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 1.6552803572267294e-10, \"mass_pass\": true, \"observation_bytes\": 1706823, \"position_m\": 10407320465.464323, \"profile\": \"precision-fixed-origin-rkdp87-t2-v1\", \"ref\": \"case-00000002\", \"reserve_kg\": 173.87031547547713, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 460.433953, \"elapsed_s\": 462.4915291670477, \"maximum_resident_set_size\": 1410039808}, \"seam_pass\": false, \"speed_m_s\": 304.5345420904587, \"status\": \"complete\"}, \"T3\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 2.3169377527665347e-10, \"mass_pass\": true, \"observation_bytes\": 1707018, \"position_m\": 10407320468.210936, \"profile\": \"precision-fixed-origin-rkdp87-t3-v1\", \"ref\": \"case-00000003\", \"reserve_kg\": 173.87031547547713, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 516.4606640000002, \"elapsed_s\": 519.0908013340086, \"maximum_resident_set_size\": 1510014976}, \"seam_pass\": false, \"speed_m_s\": 304.5345425214147, \"status\": \"complete\"}, \"event\": 1, \"event_bytes\": 13532224, \"event_elapsed_s\": \"absent\", \"kind\": \"attempt\", \"outcome\": \"not-started\", \"profile_admitted\": true, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"coarse_norms\": [882611861.3686018, 931176.2089418253], \"coarse_reductions\": [355479930.6227467, 4681907.236143802], \"fine_norms\": [882613872.8101413, 931159.5878430782], \"fine_reductions\": [355477919.1812072, 4681923.85724255], \"initial_norms\": [1238091791.9913485, 5613083.445085628], \"objective_kind\": \"relative-block-v1\", \"reason\": null}, \"result\": {\"action\": \"accept\", \"actual_norms\": [1040732046.5464323, 3045345.4209045866], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 173.87031547547713, \"fraction_of_prediction\": [0.5551955122824684, 0.5484365193613652], \"initial_norms\": [1238091791.9913485, 5613083.445085628], \"refusal\": null, \"seam_closed\": false}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+        "source_record_1based": 2343,
+        "timestamp": "2026-12-26T18:52:58.455Z"
+      },
+      "value": {
+        "T2": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 1.6552803572267294e-10,
+          "mass_pass": true,
+          "observation_bytes": 1706823,
+          "position_m": 10407320465.464323,
+          "profile": "precision-fixed-origin-rkdp87-t2-v1",
+          "ref": "case-00000002",
+          "reserve_kg": 173.87031547547713,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 460.433953,
+            "elapsed_s": 462.4915291670477,
+            "maximum_resident_set_size": 1410039808
+          },
+          "seam_pass": false,
+          "speed_m_s": 304.5345420904587,
+          "status": "complete"
+        },
+        "T3": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 2.3169377527665347e-10,
+          "mass_pass": true,
+          "observation_bytes": 1707018,
+          "position_m": 10407320468.210936,
+          "profile": "precision-fixed-origin-rkdp87-t3-v1",
+          "ref": "case-00000003",
+          "reserve_kg": 173.87031547547713,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 516.4606640000002,
+            "elapsed_s": 519.0908013340086,
+            "maximum_resident_set_size": 1510014976
+          },
+          "seam_pass": false,
+          "speed_m_s": 304.5345425214147,
+          "status": "complete"
+        },
+        "event": 1,
+        "event_bytes": 13532224,
+        "event_elapsed_s": "absent",
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_admitted": true,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "coarse_norms": [
+            882611861.3686018,
+            931176.2089418253
+          ],
+          "coarse_reductions": [
+            355479930.6227467,
+            4681907.236143802
+          ],
+          "fine_norms": [
+            882613872.8101413,
+            931159.5878430782
+          ],
+          "fine_reductions": [
+            355477919.1812072,
+            4681923.85724255
+          ],
+          "initial_norms": [
+            1238091791.9913485,
+            5613083.445085628
+          ],
+          "objective_kind": "relative-block-v1",
+          "reason": null
+        },
+        "result": {
+          "action": "accept",
+          "actual_norms": [
+            1040732046.5464323,
+            3045345.4209045866
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 173.87031547547713,
+          "fraction_of_prediction": [
+            0.5551955122824684,
+            0.5484365193613652
+          ],
+          "initial_norms": [
+            1238091791.9913485,
+            5613083.445085628
+          ],
+          "refusal": null,
+          "seam_closed": false
+        }
+      }
+    }
+  },
+  "2": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000004\", \"deferred_update_reason\": null, \"event\": \"event-00000002.json\", \"kind\": \"attempt\", \"next_model\": {\"admitted\": true, \"physical_rank\": null, \"surrogate_condition\": 375.5521716203348, \"surrogate_rank\": 6}, \"outcome\": \"not-started\", \"profile\": {\"admitted\": true, \"pass\": true}, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [899184485.9961936, 91413.55455580703], \"coarse_reductions\": [141547560.5502386, 2953931.8663487798], \"fine_norms\": [899182757.4834964, 91478.42993455735], \"fine_reductions\": [141549289.06293583, 2953866.990970029], \"initial_norms\": [1040732046.5464323, 3045345.4209045866], \"objective_kind\": \"relative-block-v1\", \"radius\": 4.0, \"reason\": null, \"solver_calls\": 56, \"solver_iterations\": 56, \"solver_status\": 0}, \"result\": {\"action\": \"accept\", \"actual_block_closed\": [false, false], \"actual_norms\": [977789044.9714274, 2072619.9596503428], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 159.93371319719495, \"fraction_of_prediction\": [0.44467197251000684, 0.3293057758619008], \"initial_block_closed\": [false, false], \"initial_norms\": [1040732046.5464323, 3045345.4209045866], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": null, \"scaled_actual_reductions\": [62943001.575004816, 972725.4612542437], \"seam_closed\": false}, \"t3\": \"case-00000005\", \"transition\": {\"action\": \"continue\", \"changed\": false, \"radius\": 4.0, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 4615,
+        "timestamp": "2026-12-26T13:03:32.282Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000004",
+        "deferred_update_reason": null,
+        "event": "event-00000002.json",
+        "kind": "attempt",
+        "next_model": {
+          "admitted": true,
+          "physical_rank": null,
+          "surrogate_condition": 375.5521716203348,
+          "surrogate_rank": 6
+        },
+        "outcome": "not-started",
+        "profile": {
+          "admitted": true,
+          "pass": true
+        },
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            899184485.9961936,
+            91413.55455580703
+          ],
+          "coarse_reductions": [
+            141547560.5502386,
+            2953931.8663487798
+          ],
+          "fine_norms": [
+            899182757.4834964,
+            91478.42993455735
+          ],
+          "fine_reductions": [
+            141549289.06293583,
+            2953866.990970029
+          ],
+          "initial_norms": [
+            1040732046.5464323,
+            3045345.4209045866
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 4.0,
+          "reason": null,
+          "solver_calls": 56,
+          "solver_iterations": 56,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "accept",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            977789044.9714274,
+            2072619.9596503428
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 159.93371319719495,
+          "fraction_of_prediction": [
+            0.44467197251000684,
+            0.3293057758619008
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            1040732046.5464323,
+            3045345.4209045866
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": null,
+          "scaled_actual_reductions": [
+            62943001.575004816,
+            972725.4612542437
+          ],
+          "seam_closed": false
+        },
+        "t3": "case-00000005",
+        "transition": {
+          "action": "continue",
+          "changed": false,
+          "radius": 4.0,
+          "reason": null
+        }
+      }
+    },
+    "{\"T2\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 1.6621015674900264e-10, \"mass_pass\": true, \"observation_bytes\": 1706876, \"position_m\": 9777890449.714275, \"profile\": \"precision-fixed-origin-rkdp87-t2-v1\", \"ref\": \"case-00000004\", \"reserve_kg\": 159.93371319719495, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 442.8289639999998, \"elapsed_s\": 444.2801628749585, \"maximum_resident_set_size\": 1510014976}, \"seam_pass\": false, \"speed_m_s\": 207.2619959650343, \"status\": \"complete\"}, \"T3\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 1.9986146071460098e-10, \"mass_pass\": true, \"observation_bytes\": 1707075, \"position_m\": 9777890451.55627, \"profile\": \"precision-fixed-origin-rkdp87-t3-v1\", \"ref\": \"case-00000005\", \"reserve_kg\": 159.93371319719495, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 504.35910799999965, \"elapsed_s\": 505.97659575007856, \"maximum_resident_set_size\": 1578483712}, \"seam_pass\": false, \"speed_m_s\": 207.26199626311416, \"status\": \"complete\"}, \"event\": 2, \"event_bytes\": 13532475, \"event_elapsed_s\": \"absent\", \"kind\": \"attempt\", \"outcome\": \"not-started\", \"profile_admitted\": true, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"coarse_norms\": [899184485.9961936, 91413.55455580703], \"coarse_reductions\": [141547560.5502386, 2953931.8663487798], \"fine_norms\": [899182757.4834964, 91478.42993455735], \"fine_reductions\": [141549289.06293583, 2953866.990970029], \"initial_norms\": [1040732046.5464323, 3045345.4209045866], \"objective_kind\": \"relative-block-v1\", \"reason\": null}, \"result\": {\"action\": \"accept\", \"actual_norms\": [977789044.9714274, 2072619.9596503428], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 159.93371319719495, \"fraction_of_prediction\": [0.44467197251000684, 0.3293057758619008], \"initial_norms\": [1040732046.5464323, 3045345.4209045866], \"refusal\": null, \"seam_closed\": false}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+        "source_record_1based": 2343,
+        "timestamp": "2026-12-26T18:52:58.455Z"
+      },
+      "value": {
+        "T2": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 1.6621015674900264e-10,
+          "mass_pass": true,
+          "observation_bytes": 1706876,
+          "position_m": 9777890449.714275,
+          "profile": "precision-fixed-origin-rkdp87-t2-v1",
+          "ref": "case-00000004",
+          "reserve_kg": 159.93371319719495,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 442.8289639999998,
+            "elapsed_s": 444.2801628749585,
+            "maximum_resident_set_size": 1510014976
+          },
+          "seam_pass": false,
+          "speed_m_s": 207.2619959650343,
+          "status": "complete"
+        },
+        "T3": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 1.9986146071460098e-10,
+          "mass_pass": true,
+          "observation_bytes": 1707075,
+          "position_m": 9777890451.55627,
+          "profile": "precision-fixed-origin-rkdp87-t3-v1",
+          "ref": "case-00000005",
+          "reserve_kg": 159.93371319719495,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 504.35910799999965,
+            "elapsed_s": 505.97659575007856,
+            "maximum_resident_set_size": 1578483712
+          },
+          "seam_pass": false,
+          "speed_m_s": 207.26199626311416,
+          "status": "complete"
+        },
+        "event": 2,
+        "event_bytes": 13532475,
+        "event_elapsed_s": "absent",
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_admitted": true,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "coarse_norms": [
+            899184485.9961936,
+            91413.55455580703
+          ],
+          "coarse_reductions": [
+            141547560.5502386,
+            2953931.8663487798
+          ],
+          "fine_norms": [
+            899182757.4834964,
+            91478.42993455735
+          ],
+          "fine_reductions": [
+            141549289.06293583,
+            2953866.990970029
+          ],
+          "initial_norms": [
+            1040732046.5464323,
+            3045345.4209045866
+          ],
+          "objective_kind": "relative-block-v1",
+          "reason": null
+        },
+        "result": {
+          "action": "accept",
+          "actual_norms": [
+            977789044.9714274,
+            2072619.9596503428
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 159.93371319719495,
+          "fraction_of_prediction": [
+            0.44467197251000684,
+            0.3293057758619008
+          ],
+          "initial_norms": [
+            1040732046.5464323,
+            3045345.4209045866
+          ],
+          "refusal": null,
+          "seam_closed": false
+        }
+      }
+    }
+  },
+  "3": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000006\", \"deferred_update_reason\": null, \"event\": \"event-00000003.json\", \"kind\": \"attempt\", \"next_model\": {\"admitted\": true, \"physical_rank\": null, \"surrogate_condition\": 387.2791526218514, \"surrogate_rank\": 6, \"update_scalars\": {\"denominator\": 73.02371210883356, \"fidelity\": \"H-to-H\"}}, \"outcome\": \"not-started\", \"profile\": {\"admitted\": true, \"pass\": true}, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [905640628.2998046, 57192.05894377767], \"coarse_reductions\": [72148416.67162287, 2015427.9007065652], \"fine_norms\": [905640299.359747, 57196.76379606301], \"fine_reductions\": [72148745.61168039, 2015423.19585428], \"initial_norms\": [977789044.9714274, 2072619.9596503428], \"objective_kind\": \"relative-block-v1\", \"radius\": 4.0, \"reason\": null, \"solver_calls\": 59, \"solver_iterations\": 59, \"solver_status\": 0}, \"result\": {\"action\": \"accept\", \"actual_block_closed\": [false, false], \"actual_norms\": [891874338.235913, 474835.07719436666], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 159.93371319725225, \"fraction_of_prediction\": [1.190799729186219, 0.7927788494955379], \"initial_block_closed\": [false, false], \"initial_norms\": [977789044.9714274, 2072619.9596503428], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": null, \"scaled_actual_reductions\": [85914706.7355144, 1597784.8824559762], \"seam_closed\": false}, \"t3\": \"case-00000007\", \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 8.0, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 4762,
+        "timestamp": "2026-12-26T13:19:43.444Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000006",
+        "deferred_update_reason": null,
+        "event": "event-00000003.json",
+        "kind": "attempt",
+        "next_model": {
+          "admitted": true,
+          "physical_rank": null,
+          "surrogate_condition": 387.2791526218514,
+          "surrogate_rank": 6,
+          "update_scalars": {
+            "denominator": 73.02371210883356,
+            "fidelity": "H-to-H"
+          }
+        },
+        "outcome": "not-started",
+        "profile": {
+          "admitted": true,
+          "pass": true
+        },
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            905640628.2998046,
+            57192.05894377767
+          ],
+          "coarse_reductions": [
+            72148416.67162287,
+            2015427.9007065652
+          ],
+          "fine_norms": [
+            905640299.359747,
+            57196.76379606301
+          ],
+          "fine_reductions": [
+            72148745.61168039,
+            2015423.19585428
+          ],
+          "initial_norms": [
+            977789044.9714274,
+            2072619.9596503428
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 4.0,
+          "reason": null,
+          "solver_calls": 59,
+          "solver_iterations": 59,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "accept",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            891874338.235913,
+            474835.07719436666
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 159.93371319725225,
+          "fraction_of_prediction": [
+            1.190799729186219,
+            0.7927788494955379
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            977789044.9714274,
+            2072619.9596503428
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": null,
+          "scaled_actual_reductions": [
+            85914706.7355144,
+            1597784.8824559762
+          ],
+          "seam_closed": false
+        },
+        "t3": "case-00000007",
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 8.0,
+          "reason": null
+        }
+      }
+    },
+    "{\"T2\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 1.6393641999457031e-10, \"mass_pass\": true, \"observation_bytes\": 1706934, \"position_m\": 8918743382.35913, \"profile\": \"precision-fixed-origin-rkdp87-t2-v1\", \"ref\": \"case-00000006\", \"reserve_kg\": 159.93371319725225, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 478.648193, \"elapsed_s\": 480.0669952080352, \"maximum_resident_set_size\": 1578483712}, \"seam_pass\": false, \"speed_m_s\": 47.483507719436666, \"status\": \"complete\"}, \"T3\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 2.5352164811920375e-10, \"mass_pass\": true, \"observation_bytes\": 1707140, \"position_m\": 8918743383.945583, \"profile\": \"precision-fixed-origin-rkdp87-t3-v1\", \"ref\": \"case-00000007\", \"reserve_kg\": 159.93371319725225, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 533.0799339999999, \"elapsed_s\": 534.7597731250571, \"maximum_resident_set_size\": 1652342784}, \"seam_pass\": false, \"speed_m_s\": 47.483507431943956, \"status\": \"complete\"}, \"event\": 3, \"event_bytes\": 13532899, \"event_elapsed_s\": \"absent\", \"kind\": \"attempt\", \"outcome\": \"not-started\", \"profile_admitted\": true, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"coarse_norms\": [905640628.2998046, 57192.05894377767], \"coarse_reductions\": [72148416.67162287, 2015427.9007065652], \"fine_norms\": [905640299.359747, 57196.76379606301], \"fine_reductions\": [72148745.61168039, 2015423.19585428], \"initial_norms\": [977789044.9714274, 2072619.9596503428], \"objective_kind\": \"relative-block-v1\", \"reason\": null}, \"result\": {\"action\": \"accept\", \"actual_norms\": [891874338.235913, 474835.07719436666], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 159.93371319725225, \"fraction_of_prediction\": [1.190799729186219, 0.7927788494955379], \"initial_norms\": [977789044.9714274, 2072619.9596503428], \"refusal\": null, \"seam_closed\": false}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+        "source_record_1based": 2343,
+        "timestamp": "2026-12-26T18:52:58.455Z"
+      },
+      "value": {
+        "T2": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 1.6393641999457031e-10,
+          "mass_pass": true,
+          "observation_bytes": 1706934,
+          "position_m": 8918743382.35913,
+          "profile": "precision-fixed-origin-rkdp87-t2-v1",
+          "ref": "case-00000006",
+          "reserve_kg": 159.93371319725225,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 478.648193,
+            "elapsed_s": 480.0669952080352,
+            "maximum_resident_set_size": 1578483712
+          },
+          "seam_pass": false,
+          "speed_m_s": 47.483507719436666,
+          "status": "complete"
+        },
+        "T3": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 2.5352164811920375e-10,
+          "mass_pass": true,
+          "observation_bytes": 1707140,
+          "position_m": 8918743383.945583,
+          "profile": "precision-fixed-origin-rkdp87-t3-v1",
+          "ref": "case-00000007",
+          "reserve_kg": 159.93371319725225,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 533.0799339999999,
+            "elapsed_s": 534.7597731250571,
+            "maximum_resident_set_size": 1652342784
+          },
+          "seam_pass": false,
+          "speed_m_s": 47.483507431943956,
+          "status": "complete"
+        },
+        "event": 3,
+        "event_bytes": 13532899,
+        "event_elapsed_s": "absent",
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_admitted": true,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "coarse_norms": [
+            905640628.2998046,
+            57192.05894377767
+          ],
+          "coarse_reductions": [
+            72148416.67162287,
+            2015427.9007065652
+          ],
+          "fine_norms": [
+            905640299.359747,
+            57196.76379606301
+          ],
+          "fine_reductions": [
+            72148745.61168039,
+            2015423.19585428
+          ],
+          "initial_norms": [
+            977789044.9714274,
+            2072619.9596503428
+          ],
+          "objective_kind": "relative-block-v1",
+          "reason": null
+        },
+        "result": {
+          "action": "accept",
+          "actual_norms": [
+            891874338.235913,
+            474835.07719436666
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 159.93371319725225,
+          "fraction_of_prediction": [
+            1.190799729186219,
+            0.7927788494955379
+          ],
+          "initial_norms": [
+            977789044.9714274,
+            2072619.9596503428
+          ],
+          "refusal": null,
+          "seam_closed": false
+        }
+      }
+    }
+  },
+  "6": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000037\", \"deferred_update_reason\": null, \"event\": \"event-00000006.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [832512893.96202, 12983.695213551657], \"coarse_reductions\": [59361444.273893, 461851.38198081503], \"fine_norms\": [832507056.0548075, 13082.905695308444], \"fine_reductions\": [59367282.181105494, 461752.1714990582], \"initial_norms\": [891874338.235913, 474835.07719436666], \"objective_kind\": \"relative-block-v1\", \"radius\": 4.0, \"reason\": null, \"solver_calls\": 59, \"solver_iterations\": 59, \"solver_status\": 0}, \"result\": {\"action\": \"contract\", \"actual_block_closed\": [false, false], \"actual_norms\": [902349408.1196985, 1314189.012583553], \"block_pass\": [false, false], \"confirmed\": false, \"cutoff_reserve_kg\": 157.38428651794902, \"fraction_of_prediction\": [-0.176445164726091, -1.8177585016314286], \"initial_block_closed\": [false, false], \"initial_norms\": [891874338.235913, 474835.07719436666], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": \"physical-step-not-admitted\", \"scaled_actual_reductions\": [-10475069.883785486, -839353.9353891865], \"seam_closed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 2.0, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 6152,
+        "timestamp": "2026-12-26T16:01:48.137Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000037",
+        "deferred_update_reason": null,
+        "event": "event-00000006.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            832512893.96202,
+            12983.695213551657
+          ],
+          "coarse_reductions": [
+            59361444.273893,
+            461851.38198081503
+          ],
+          "fine_norms": [
+            832507056.0548075,
+            13082.905695308444
+          ],
+          "fine_reductions": [
+            59367282.181105494,
+            461752.1714990582
+          ],
+          "initial_norms": [
+            891874338.235913,
+            474835.07719436666
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 4.0,
+          "reason": null,
+          "solver_calls": 59,
+          "solver_iterations": 59,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "contract",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            902349408.1196985,
+            1314189.012583553
+          ],
+          "block_pass": [
+            false,
+            false
+          ],
+          "confirmed": false,
+          "cutoff_reserve_kg": 157.38428651794902,
+          "fraction_of_prediction": [
+            -0.176445164726091,
+            -1.8177585016314286
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            891874338.235913,
+            474835.07719436666
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": "physical-step-not-admitted",
+          "scaled_actual_reductions": [
+            -10475069.883785486,
+            -839353.9353891865
+          ],
+          "seam_closed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 2.0,
+          "reason": null
+        }
+      }
+    },
+    "{\"T2\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 1.6575540939811617e-10, \"mass_pass\": true, \"observation_bytes\": 1706868, \"position_m\": 9023494081.196985, \"profile\": \"precision-fixed-origin-rkdp87-t2-v1\", \"ref\": \"case-00000037\", \"reserve_kg\": 157.38428651794902, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 561.4474550000014, \"elapsed_s\": 564.3113663330441, \"maximum_resident_set_size\": 2869411840}, \"seam_pass\": false, \"speed_m_s\": 131.4189012583553, \"status\": \"complete\"}, \"T3\": {\"ref\": null, \"status\": \"not-dispatched\"}, \"event\": 6, \"event_bytes\": 3812401, \"event_elapsed_s\": \"absent\", \"kind\": \"attempt\", \"outcome\": \"not-started\", \"profile_admitted\": \"absent\", \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"coarse_norms\": [832512893.96202, 12983.695213551657], \"coarse_reductions\": [59361444.273893, 461851.38198081503], \"fine_norms\": [832507056.0548075, 13082.905695308444], \"fine_reductions\": [59367282.181105494, 461752.1714990582], \"initial_norms\": [891874338.235913, 474835.07719436666], \"objective_kind\": \"relative-block-v1\", \"reason\": null}, \"result\": {\"action\": \"contract\", \"actual_norms\": [902349408.1196985, 1314189.012583553], \"block_pass\": [false, false], \"confirmed\": false, \"cutoff_reserve_kg\": 157.38428651794902, \"fraction_of_prediction\": [-0.176445164726091, -1.8177585016314286], \"initial_norms\": [891874338.235913, 474835.07719436666], \"refusal\": \"physical-step-not-admitted\", \"seam_closed\": false}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+        "source_record_1based": 2343,
+        "timestamp": "2026-12-26T18:52:58.455Z"
+      },
+      "value": {
+        "T2": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 1.6575540939811617e-10,
+          "mass_pass": true,
+          "observation_bytes": 1706868,
+          "position_m": 9023494081.196985,
+          "profile": "precision-fixed-origin-rkdp87-t2-v1",
+          "ref": "case-00000037",
+          "reserve_kg": 157.38428651794902,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 561.4474550000014,
+            "elapsed_s": 564.3113663330441,
+            "maximum_resident_set_size": 2869411840
+          },
+          "seam_pass": false,
+          "speed_m_s": 131.4189012583553,
+          "status": "complete"
+        },
+        "T3": {
+          "ref": null,
+          "status": "not-dispatched"
+        },
+        "event": 6,
+        "event_bytes": 3812401,
+        "event_elapsed_s": "absent",
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_admitted": "absent",
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "coarse_norms": [
+            832512893.96202,
+            12983.695213551657
+          ],
+          "coarse_reductions": [
+            59361444.273893,
+            461851.38198081503
+          ],
+          "fine_norms": [
+            832507056.0548075,
+            13082.905695308444
+          ],
+          "fine_reductions": [
+            59367282.181105494,
+            461752.1714990582
+          ],
+          "initial_norms": [
+            891874338.235913,
+            474835.07719436666
+          ],
+          "objective_kind": "relative-block-v1",
+          "reason": null
+        },
+        "result": {
+          "action": "contract",
+          "actual_norms": [
+            902349408.1196985,
+            1314189.012583553
+          ],
+          "block_pass": [
+            false,
+            false
+          ],
+          "confirmed": false,
+          "cutoff_reserve_kg": 157.38428651794902,
+          "fraction_of_prediction": [
+            -0.176445164726091,
+            -1.8177585016314286
+          ],
+          "initial_norms": [
+            891874338.235913,
+            474835.07719436666
+          ],
+          "refusal": "physical-step-not-admitted",
+          "seam_closed": false
+        }
+      }
+    }
+  },
+  "7": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000038\", \"deferred_update_reason\": null, \"event\": \"event-00000007.json\", \"kind\": \"attempt\", \"next_model\": {\"admitted\": true, \"physical_rank\": null, \"surrogate_condition\": 329.6799979912428, \"surrogate_rank\": 6}, \"outcome\": \"not-started\", \"profile\": {\"admitted\": true, \"pass\": true}, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [866680275.3178008, 12096.163970229716], \"coarse_reductions\": [25194062.918112278, 462738.9132241369], \"fine_norms\": [866677531.768719, 12146.01741744979], \"fine_reductions\": [25196806.46719408, 462689.05977691687], \"initial_norms\": [891874338.235913, 474835.07719436666], \"objective_kind\": \"relative-block-v1\", \"radius\": 2.0, \"reason\": null, \"solver_calls\": 58, \"solver_iterations\": 58, \"solver_status\": 0}, \"result\": {\"action\": \"accept\", \"actual_block_closed\": [false, false], \"actual_norms\": [881916155.0707383, 319877.8479059199], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 159.61142764735882, \"fraction_of_prediction\": [0.3952160833612049, 0.33490575585071886], \"initial_block_closed\": [false, false], \"initial_norms\": [891874338.235913, 474835.07719436666], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": null, \"scaled_actual_reductions\": [9958183.165174723, 154957.22928844678], \"seam_closed\": false}, \"t3\": \"case-00000039\", \"transition\": {\"action\": \"continue\", \"changed\": false, \"radius\": 2.0, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 6327,
+        "timestamp": "2026-12-26T16:20:21.466Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000038",
+        "deferred_update_reason": null,
+        "event": "event-00000007.json",
+        "kind": "attempt",
+        "next_model": {
+          "admitted": true,
+          "physical_rank": null,
+          "surrogate_condition": 329.6799979912428,
+          "surrogate_rank": 6
+        },
+        "outcome": "not-started",
+        "profile": {
+          "admitted": true,
+          "pass": true
+        },
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            866680275.3178008,
+            12096.163970229716
+          ],
+          "coarse_reductions": [
+            25194062.918112278,
+            462738.9132241369
+          ],
+          "fine_norms": [
+            866677531.768719,
+            12146.01741744979
+          ],
+          "fine_reductions": [
+            25196806.46719408,
+            462689.05977691687
+          ],
+          "initial_norms": [
+            891874338.235913,
+            474835.07719436666
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 2.0,
+          "reason": null,
+          "solver_calls": 58,
+          "solver_iterations": 58,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "accept",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            881916155.0707383,
+            319877.8479059199
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 159.61142764735882,
+          "fraction_of_prediction": [
+            0.3952160833612049,
+            0.33490575585071886
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            891874338.235913,
+            474835.07719436666
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": null,
+          "scaled_actual_reductions": [
+            9958183.165174723,
+            154957.22928844678
+          ],
+          "seam_closed": false
+        },
+        "t3": "case-00000039",
+        "transition": {
+          "action": "continue",
+          "changed": false,
+          "radius": 2.0,
+          "reason": null
+        }
+      }
+    },
+    "{\"T2\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 1.6484591469634324e-10, \"mass_pass\": true, \"observation_bytes\": 1706905, \"position_m\": 8819161550.707382, \"profile\": \"precision-fixed-origin-rkdp87-t2-v1\", \"ref\": \"case-00000038\", \"reserve_kg\": 159.61142764735882, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 549.1463620000013, \"elapsed_s\": 550.9063774999231, \"maximum_resident_set_size\": 2885206016}, \"seam_pass\": false, \"speed_m_s\": 31.987784790591995, \"status\": \"complete\"}, \"T3\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 1.8712853488977998e-10, \"mass_pass\": true, \"observation_bytes\": 1707103, \"position_m\": 8819161550.88189, \"profile\": \"precision-fixed-origin-rkdp87-t3-v1\", \"ref\": \"case-00000039\", \"reserve_kg\": 159.61142764735882, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 600.9403739999998, \"elapsed_s\": 605.6310225839261, \"maximum_resident_set_size\": 3053535232}, \"seam_pass\": false, \"speed_m_s\": 31.987784718185008, \"status\": \"complete\"}, \"event\": 7, \"event_bytes\": 13535690, \"event_elapsed_s\": \"absent\", \"kind\": \"attempt\", \"outcome\": \"not-started\", \"profile_admitted\": true, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"coarse_norms\": [866680275.3178008, 12096.163970229716], \"coarse_reductions\": [25194062.918112278, 462738.9132241369], \"fine_norms\": [866677531.768719, 12146.01741744979], \"fine_reductions\": [25196806.46719408, 462689.05977691687], \"initial_norms\": [891874338.235913, 474835.07719436666], \"objective_kind\": \"relative-block-v1\", \"reason\": null}, \"result\": {\"action\": \"accept\", \"actual_norms\": [881916155.0707383, 319877.8479059199], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 159.61142764735882, \"fraction_of_prediction\": [0.3952160833612049, 0.33490575585071886], \"initial_norms\": [891874338.235913, 474835.07719436666], \"refusal\": null, \"seam_closed\": false}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+        "source_record_1based": 2343,
+        "timestamp": "2026-12-26T18:52:58.455Z"
+      },
+      "value": {
+        "T2": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 1.6484591469634324e-10,
+          "mass_pass": true,
+          "observation_bytes": 1706905,
+          "position_m": 8819161550.707382,
+          "profile": "precision-fixed-origin-rkdp87-t2-v1",
+          "ref": "case-00000038",
+          "reserve_kg": 159.61142764735882,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 549.1463620000013,
+            "elapsed_s": 550.9063774999231,
+            "maximum_resident_set_size": 2885206016
+          },
+          "seam_pass": false,
+          "speed_m_s": 31.987784790591995,
+          "status": "complete"
+        },
+        "T3": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 1.8712853488977998e-10,
+          "mass_pass": true,
+          "observation_bytes": 1707103,
+          "position_m": 8819161550.88189,
+          "profile": "precision-fixed-origin-rkdp87-t3-v1",
+          "ref": "case-00000039",
+          "reserve_kg": 159.61142764735882,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 600.9403739999998,
+            "elapsed_s": 605.6310225839261,
+            "maximum_resident_set_size": 3053535232
+          },
+          "seam_pass": false,
+          "speed_m_s": 31.987784718185008,
+          "status": "complete"
+        },
+        "event": 7,
+        "event_bytes": 13535690,
+        "event_elapsed_s": "absent",
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_admitted": true,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "coarse_norms": [
+            866680275.3178008,
+            12096.163970229716
+          ],
+          "coarse_reductions": [
+            25194062.918112278,
+            462738.9132241369
+          ],
+          "fine_norms": [
+            866677531.768719,
+            12146.01741744979
+          ],
+          "fine_reductions": [
+            25196806.46719408,
+            462689.05977691687
+          ],
+          "initial_norms": [
+            891874338.235913,
+            474835.07719436666
+          ],
+          "objective_kind": "relative-block-v1",
+          "reason": null
+        },
+        "result": {
+          "action": "accept",
+          "actual_norms": [
+            881916155.0707383,
+            319877.8479059199
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 159.61142764735882,
+          "fraction_of_prediction": [
+            0.3952160833612049,
+            0.33490575585071886
+          ],
+          "initial_norms": [
+            891874338.235913,
+            474835.07719436666
+          ],
+          "refusal": null,
+          "seam_closed": false
+        }
+      }
+    }
+  },
+  "8": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000040\", \"deferred_update_reason\": null, \"event\": \"event-00000008.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [830355900.7697352, 5965.129937710325], \"coarse_reductions\": [51560254.3010031, 313912.7179682096], \"fine_norms\": [830355364.8025322, 5974.04575539236], \"fine_reductions\": [51560790.26820612, 313903.80215052754], \"initial_norms\": [881916155.0707383, 319877.8479059199], \"objective_kind\": \"relative-block-v1\", \"radius\": 2.0, \"reason\": null, \"solver_calls\": 57, \"solver_iterations\": 56, \"solver_status\": 0}, \"result\": {\"action\": \"contract\", \"actual_block_closed\": [false, false], \"actual_norms\": [865801078.7929409, 700389.9398342776], \"block_pass\": [true, false], \"confirmed\": false, \"cutoff_reserve_kg\": 154.50997420908152, \"fraction_of_prediction\": [0.31254517616915745, -1.2121933194867427], \"initial_block_closed\": [false, false], \"initial_norms\": [881916155.0707383, 319877.8479059199], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": \"physical-step-not-admitted\", \"scaled_actual_reductions\": [16115076.27779746, -380512.0919283577], \"seam_closed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 1.0, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 6379,
+        "timestamp": "2026-12-26T16:29:12.504Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000040",
+        "deferred_update_reason": null,
+        "event": "event-00000008.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            830355900.7697352,
+            5965.129937710325
+          ],
+          "coarse_reductions": [
+            51560254.3010031,
+            313912.7179682096
+          ],
+          "fine_norms": [
+            830355364.8025322,
+            5974.04575539236
+          ],
+          "fine_reductions": [
+            51560790.26820612,
+            313903.80215052754
+          ],
+          "initial_norms": [
+            881916155.0707383,
+            319877.8479059199
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 2.0,
+          "reason": null,
+          "solver_calls": 57,
+          "solver_iterations": 56,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "contract",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            865801078.7929409,
+            700389.9398342776
+          ],
+          "block_pass": [
+            true,
+            false
+          ],
+          "confirmed": false,
+          "cutoff_reserve_kg": 154.50997420908152,
+          "fraction_of_prediction": [
+            0.31254517616915745,
+            -1.2121933194867427
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            881916155.0707383,
+            319877.8479059199
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": "physical-step-not-admitted",
+          "scaled_actual_reductions": [
+            16115076.27779746,
+            -380512.0919283577
+          ],
+          "seam_closed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 1.0,
+          "reason": null
+        }
+      }
+    },
+    "{\"T2\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 1.6621015674900264e-10, \"mass_pass\": true, \"observation_bytes\": 1706884, \"position_m\": 8658010787.929409, \"profile\": \"precision-fixed-origin-rkdp87-t2-v1\", \"ref\": \"case-00000040\", \"reserve_kg\": 154.50997420908152, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 526.3157220000012, \"elapsed_s\": 528.0347147089196, \"maximum_resident_set_size\": 3060711424}, \"seam_pass\": false, \"speed_m_s\": 70.03899398342777, \"status\": \"complete\"}, \"T3\": {\"ref\": null, \"status\": \"not-dispatched\"}, \"event\": 8, \"event_bytes\": 3812405, \"event_elapsed_s\": \"absent\", \"kind\": \"attempt\", \"outcome\": \"not-started\", \"profile_admitted\": \"absent\", \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"coarse_norms\": [830355900.7697352, 5965.129937710325], \"coarse_reductions\": [51560254.3010031, 313912.7179682096], \"fine_norms\": [830355364.8025322, 5974.04575539236], \"fine_reductions\": [51560790.26820612, 313903.80215052754], \"initial_norms\": [881916155.0707383, 319877.8479059199], \"objective_kind\": \"relative-block-v1\", \"reason\": null}, \"result\": {\"action\": \"contract\", \"actual_norms\": [865801078.7929409, 700389.9398342776], \"block_pass\": [true, false], \"confirmed\": false, \"cutoff_reserve_kg\": 154.50997420908152, \"fraction_of_prediction\": [0.31254517616915745, -1.2121933194867427], \"initial_norms\": [881916155.0707383, 319877.8479059199], \"refusal\": \"physical-step-not-admitted\", \"seam_closed\": false}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+        "source_record_1based": 2343,
+        "timestamp": "2026-12-26T18:52:58.455Z"
+      },
+      "value": {
+        "T2": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 1.6621015674900264e-10,
+          "mass_pass": true,
+          "observation_bytes": 1706884,
+          "position_m": 8658010787.929409,
+          "profile": "precision-fixed-origin-rkdp87-t2-v1",
+          "ref": "case-00000040",
+          "reserve_kg": 154.50997420908152,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 526.3157220000012,
+            "elapsed_s": 528.0347147089196,
+            "maximum_resident_set_size": 3060711424
+          },
+          "seam_pass": false,
+          "speed_m_s": 70.03899398342777,
+          "status": "complete"
+        },
+        "T3": {
+          "ref": null,
+          "status": "not-dispatched"
+        },
+        "event": 8,
+        "event_bytes": 3812405,
+        "event_elapsed_s": "absent",
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_admitted": "absent",
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "coarse_norms": [
+            830355900.7697352,
+            5965.129937710325
+          ],
+          "coarse_reductions": [
+            51560254.3010031,
+            313912.7179682096
+          ],
+          "fine_norms": [
+            830355364.8025322,
+            5974.04575539236
+          ],
+          "fine_reductions": [
+            51560790.26820612,
+            313903.80215052754
+          ],
+          "initial_norms": [
+            881916155.0707383,
+            319877.8479059199
+          ],
+          "objective_kind": "relative-block-v1",
+          "reason": null
+        },
+        "result": {
+          "action": "contract",
+          "actual_norms": [
+            865801078.7929409,
+            700389.9398342776
+          ],
+          "block_pass": [
+            true,
+            false
+          ],
+          "confirmed": false,
+          "cutoff_reserve_kg": 154.50997420908152,
+          "fraction_of_prediction": [
+            0.31254517616915745,
+            -1.2121933194867427
+          ],
+          "initial_norms": [
+            881916155.0707383,
+            319877.8479059199
+          ],
+          "refusal": "physical-step-not-admitted",
+          "seam_closed": false
+        }
+      }
+    }
+  },
+  "10": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000069\", \"deferred_update_reason\": null, \"event\": \"event-00000010.json\", \"kind\": \"attempt\", \"next_model\": {\"admitted\": true, \"physical_rank\": null, \"surrogate_condition\": 340.99837618484366, \"surrogate_rank\": 6}, \"outcome\": \"not-started\", \"profile\": {\"admitted\": true, \"pass\": true}, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [846111339.6191729, 5831.520075550172], \"coarse_reductions\": [35804815.451565385, 314046.3278303697], \"fine_norms\": [846109875.527412, 5857.13697683586], \"fine_reductions\": [35806279.54332626, 314020.71092908405], \"initial_norms\": [881916155.0707383, 319877.8479059199], \"objective_kind\": \"relative-block-v1\", \"radius\": 1.0, \"reason\": null, \"solver_calls\": 46, \"solver_iterations\": 46, \"solver_status\": 0}, \"result\": {\"action\": \"accept\", \"actual_block_closed\": [false, false], \"actual_norms\": [849680548.9585998, 74359.8682199453], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 155.3975588424712, \"fraction_of_prediction\": [0.9002780105409397, 0.7818528241642648], \"initial_block_closed\": [false, false], \"initial_norms\": [881916155.0707383, 319877.8479059199], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": null, \"scaled_actual_reductions\": [32235606.11213851, 245517.9796859746], \"seam_closed\": false}, \"t3\": \"case-00000070\", \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 2.0, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 7443,
+        "timestamp": "2026-12-26T19:41:46.650Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000069",
+        "deferred_update_reason": null,
+        "event": "event-00000010.json",
+        "kind": "attempt",
+        "next_model": {
+          "admitted": true,
+          "physical_rank": null,
+          "surrogate_condition": 340.99837618484366,
+          "surrogate_rank": 6
+        },
+        "outcome": "not-started",
+        "profile": {
+          "admitted": true,
+          "pass": true
+        },
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            846111339.6191729,
+            5831.520075550172
+          ],
+          "coarse_reductions": [
+            35804815.451565385,
+            314046.3278303697
+          ],
+          "fine_norms": [
+            846109875.527412,
+            5857.13697683586
+          ],
+          "fine_reductions": [
+            35806279.54332626,
+            314020.71092908405
+          ],
+          "initial_norms": [
+            881916155.0707383,
+            319877.8479059199
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 1.0,
+          "reason": null,
+          "solver_calls": 46,
+          "solver_iterations": 46,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "accept",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            849680548.9585998,
+            74359.8682199453
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 155.3975588424712,
+          "fraction_of_prediction": [
+            0.9002780105409397,
+            0.7818528241642648
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            881916155.0707383,
+            319877.8479059199
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": null,
+          "scaled_actual_reductions": [
+            32235606.11213851,
+            245517.9796859746
+          ],
+          "seam_closed": false
+        },
+        "t3": "case-00000070",
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 2.0,
+          "reason": null
+        }
+      }
+    }
+  },
+  "11": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000071\", \"deferred_update_reason\": null, \"event\": \"event-00000011.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [811004279.0683932, 348.71555477988625], \"coarse_reductions\": [38676269.890206575, 74011.15266516541], \"fine_norms\": [811003250.3649904, 361.4324102347281], \"fine_reductions\": [38677298.59360945, 73998.43580971057], \"initial_norms\": [849680548.9585998, 74359.8682199453], \"objective_kind\": \"relative-block-v1\", \"radius\": 2.0, \"reason\": null, \"solver_calls\": 51, \"solver_iterations\": 51, \"solver_status\": 0}, \"result\": {\"action\": \"contract\", \"actual_block_closed\": [false, false], \"actual_norms\": [839895670.7814685, 579351.5733975939], \"block_pass\": [true, false], \"confirmed\": false, \"cutoff_reserve_kg\": 149.19972560198244, \"fraction_of_prediction\": [0.25298763183910744, -6.824356483375561], \"initial_block_closed\": [false, false], \"initial_norms\": [849680548.9585998, 74359.8682199453], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": \"physical-step-not-admitted\", \"scaled_actual_reductions\": [9784878.177131295, -504991.70517764863], \"seam_closed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 1.0, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 7500,
+        "timestamp": "2026-12-26T19:50:37.689Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000071",
+        "deferred_update_reason": null,
+        "event": "event-00000011.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            811004279.0683932,
+            348.71555477988625
+          ],
+          "coarse_reductions": [
+            38676269.890206575,
+            74011.15266516541
+          ],
+          "fine_norms": [
+            811003250.3649904,
+            361.4324102347281
+          ],
+          "fine_reductions": [
+            38677298.59360945,
+            73998.43580971057
+          ],
+          "initial_norms": [
+            849680548.9585998,
+            74359.8682199453
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 2.0,
+          "reason": null,
+          "solver_calls": 51,
+          "solver_iterations": 51,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "contract",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            839895670.7814685,
+            579351.5733975939
+          ],
+          "block_pass": [
+            true,
+            false
+          ],
+          "confirmed": false,
+          "cutoff_reserve_kg": 149.19972560198244,
+          "fraction_of_prediction": [
+            0.25298763183910744,
+            -6.824356483375561
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            849680548.9585998,
+            74359.8682199453
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": "physical-step-not-admitted",
+          "scaled_actual_reductions": [
+            9784878.177131295,
+            -504991.70517764863
+          ],
+          "seam_closed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 1.0,
+          "reason": null
+        }
+      }
+    }
+  },
+  "13": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000100\", \"deferred_update_reason\": null, \"event\": \"event-00000013.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [826102756.195848, 329.79929030245324], \"coarse_reductions\": [23577792.762751818, 74030.06892964285], \"fine_norms\": [826101167.9100449, 351.8118130489036], \"fine_reductions\": [23579381.048554897, 74008.0564068964], \"initial_norms\": [849680548.9585998, 74359.8682199453], \"objective_kind\": \"relative-block-v1\", \"radius\": 1.0, \"reason\": null, \"solver_calls\": 55, \"solver_iterations\": 55, \"solver_status\": 0}, \"result\": {\"action\": \"contract\", \"actual_block_closed\": [false, false], \"actual_norms\": [830099999.1085931, 82302.34528738033], \"block_pass\": [true, false], \"confirmed\": false, \"cutoff_reserve_kg\": 151.547328287837, \"fraction_of_prediction\": [0.8304098317799876, -0.1073190873135119], \"initial_block_closed\": [false, false], \"initial_norms\": [849680548.9585998, 74359.8682199453], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": \"physical-step-not-admitted\", \"scaled_actual_reductions\": [19580549.8500067, -7942.477067435029], \"seam_closed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 0.5, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 8525,
+        "timestamp": "2026-12-26T22:20:59.007Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000100",
+        "deferred_update_reason": null,
+        "event": "event-00000013.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            826102756.195848,
+            329.79929030245324
+          ],
+          "coarse_reductions": [
+            23577792.762751818,
+            74030.06892964285
+          ],
+          "fine_norms": [
+            826101167.9100449,
+            351.8118130489036
+          ],
+          "fine_reductions": [
+            23579381.048554897,
+            74008.0564068964
+          ],
+          "initial_norms": [
+            849680548.9585998,
+            74359.8682199453
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 1.0,
+          "reason": null,
+          "solver_calls": 55,
+          "solver_iterations": 55,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "contract",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            830099999.1085931,
+            82302.34528738033
+          ],
+          "block_pass": [
+            true,
+            false
+          ],
+          "confirmed": false,
+          "cutoff_reserve_kg": 151.547328287837,
+          "fraction_of_prediction": [
+            0.8304098317799876,
+            -0.1073190873135119
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            849680548.9585998,
+            74359.8682199453
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": "physical-step-not-admitted",
+          "scaled_actual_reductions": [
+            19580549.8500067,
+            -7942.477067435029
+          ],
+          "seam_closed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 0.5,
+          "reason": null
+        }
+      }
+    }
+  },
+  "14": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000101\", \"deferred_update_reason\": null, \"event\": \"event-00000014.json\", \"kind\": \"attempt\", \"next_model\": {\"admitted\": true, \"physical_rank\": null, \"surrogate_condition\": 372.159183018358, \"surrogate_rank\": 6}, \"outcome\": \"not-started\", \"profile\": {\"admitted\": true, \"pass\": true}, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [835765279.1040813, 336.7768488690444], \"coarse_reductions\": [13915269.854518533, 74023.09137107625], \"fine_norms\": [835764494.0220704, 347.7966048716402], \"fine_reductions\": [13916054.936529398, 74012.07161507367], \"initial_norms\": [849680548.9585998, 74359.8682199453], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.5, \"reason\": null, \"solver_calls\": 42, \"solver_iterations\": 41, \"solver_status\": 0}, \"result\": {\"action\": \"accept\", \"actual_block_closed\": [false, false], \"actual_norms\": [836719426.9347539, 20142.867936234572], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 153.29752658315863, \"fraction_of_prediction\": [0.9313790498069389, 0.7325426663596946], \"initial_block_closed\": [false, false], \"initial_norms\": [849680548.9585998, 74359.8682199453], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": null, \"scaled_actual_reductions\": [12961122.023845911, 54217.00028371073], \"seam_closed\": false}, \"t3\": \"case-00000102\", \"transition\": {\"action\": \"continue\", \"changed\": false, \"radius\": 0.5, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 8661,
+        "timestamp": "2026-12-26T22:39:22.773Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000101",
+        "deferred_update_reason": null,
+        "event": "event-00000014.json",
+        "kind": "attempt",
+        "next_model": {
+          "admitted": true,
+          "physical_rank": null,
+          "surrogate_condition": 372.159183018358,
+          "surrogate_rank": 6
+        },
+        "outcome": "not-started",
+        "profile": {
+          "admitted": true,
+          "pass": true
+        },
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            835765279.1040813,
+            336.7768488690444
+          ],
+          "coarse_reductions": [
+            13915269.854518533,
+            74023.09137107625
+          ],
+          "fine_norms": [
+            835764494.0220704,
+            347.7966048716402
+          ],
+          "fine_reductions": [
+            13916054.936529398,
+            74012.07161507367
+          ],
+          "initial_norms": [
+            849680548.9585998,
+            74359.8682199453
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.5,
+          "reason": null,
+          "solver_calls": 42,
+          "solver_iterations": 41,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "accept",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            836719426.9347539,
+            20142.867936234572
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 153.29752658315863,
+          "fraction_of_prediction": [
+            0.9313790498069389,
+            0.7325426663596946
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            849680548.9585998,
+            74359.8682199453
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": null,
+          "scaled_actual_reductions": [
+            12961122.023845911,
+            54217.00028371073
+          ],
+          "seam_closed": false
+        },
+        "t3": "case-00000102",
+        "transition": {
+          "action": "continue",
+          "changed": false,
+          "radius": 0.5,
+          "reason": null
+        }
+      }
+    }
+  },
+  "15": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000103\", \"deferred_update_reason\": null, \"event\": \"event-00000015.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [825843907.7912987, 26.41798923939083], \"coarse_reductions\": [10875519.143455148, 20116.44994699518], \"fine_norms\": [825843888.9440551, 26.658088079023905], \"fine_reductions\": [10875537.990698814, 20116.209848155548], \"initial_norms\": [836719426.9347539, 20142.867936234572], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.5, \"reason\": null, \"solver_calls\": 52, \"solver_iterations\": 51, \"solver_status\": 0}, \"result\": {\"action\": \"contract\", \"actual_block_closed\": [false, false], \"actual_norms\": [827876925.3707213, 42035.80440395299], \"block_pass\": [true, false], \"confirmed\": false, \"cutoff_reserve_kg\": 151.35691409891115, \"fraction_of_prediction\": [0.8130633695174444, -1.088323130101259], \"initial_block_closed\": [false, false], \"initial_norms\": [836719426.9347539, 20142.867936234572], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": \"physical-step-not-admitted\", \"scaled_actual_reductions\": [8842501.564032555, -21892.93646771842], \"seam_closed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 0.25, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 8714,
+        "timestamp": "2026-12-26T22:47:14.806Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000103",
+        "deferred_update_reason": null,
+        "event": "event-00000015.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            825843907.7912987,
+            26.41798923939083
+          ],
+          "coarse_reductions": [
+            10875519.143455148,
+            20116.44994699518
+          ],
+          "fine_norms": [
+            825843888.9440551,
+            26.658088079023905
+          ],
+          "fine_reductions": [
+            10875537.990698814,
+            20116.209848155548
+          ],
+          "initial_norms": [
+            836719426.9347539,
+            20142.867936234572
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.5,
+          "reason": null,
+          "solver_calls": 52,
+          "solver_iterations": 51,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "contract",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            827876925.3707213,
+            42035.80440395299
+          ],
+          "block_pass": [
+            true,
+            false
+          ],
+          "confirmed": false,
+          "cutoff_reserve_kg": 151.35691409891115,
+          "fraction_of_prediction": [
+            0.8130633695174444,
+            -1.088323130101259
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            836719426.9347539,
+            20142.867936234572
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": "physical-step-not-admitted",
+          "scaled_actual_reductions": [
+            8842501.564032555,
+            -21892.93646771842
+          ],
+          "seam_closed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 0.25,
+          "reason": null
+        }
+      }
+    }
+  },
+  "17": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000132\", \"deferred_update_reason\": null, \"event\": \"event-00000017.json\", \"kind\": \"attempt\", \"next_model\": {\"admitted\": true, \"physical_rank\": null, \"surrogate_condition\": 390.20326787021463, \"surrogate_rank\": 6}, \"outcome\": \"not-started\", \"profile\": {\"admitted\": true, \"pass\": true}, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [830623221.1951079, 21.082542680548787], \"coarse_reductions\": [6096205.739645958, 20121.785393554022], \"fine_norms\": [830622822.4708697, 26.56757876234931], \"fine_reductions\": [6096604.463884234, 20116.300357472224], \"initial_norms\": [836719426.9347539, 20142.867936234572], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.25, \"reason\": null, \"solver_calls\": 45, \"solver_iterations\": 42, \"solver_status\": 0}, \"result\": {\"action\": \"accept\", \"actual_block_closed\": [false, false], \"actual_norms\": [830869057.2901207, 5177.252919325523], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 152.22942403963975, \"fraction_of_prediction\": [0.9596111539284311, 0.7439546413090841], \"initial_block_closed\": [false, false], \"initial_norms\": [836719426.9347539, 20142.867936234572], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": null, \"scaled_actual_reductions\": [5850369.644633174, 14965.615016909049], \"seam_closed\": false}, \"t3\": \"case-00000133\", \"transition\": {\"action\": \"continue\", \"changed\": false, \"radius\": 0.25, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 9714,
+        "timestamp": "2026-12-27T01:22:32.936Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000132",
+        "deferred_update_reason": null,
+        "event": "event-00000017.json",
+        "kind": "attempt",
+        "next_model": {
+          "admitted": true,
+          "physical_rank": null,
+          "surrogate_condition": 390.20326787021463,
+          "surrogate_rank": 6
+        },
+        "outcome": "not-started",
+        "profile": {
+          "admitted": true,
+          "pass": true
+        },
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            830623221.1951079,
+            21.082542680548787
+          ],
+          "coarse_reductions": [
+            6096205.739645958,
+            20121.785393554022
+          ],
+          "fine_norms": [
+            830622822.4708697,
+            26.56757876234931
+          ],
+          "fine_reductions": [
+            6096604.463884234,
+            20116.300357472224
+          ],
+          "initial_norms": [
+            836719426.9347539,
+            20142.867936234572
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.25,
+          "reason": null,
+          "solver_calls": 45,
+          "solver_iterations": 42,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "accept",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            830869057.2901207,
+            5177.252919325523
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 152.22942403963975,
+          "fraction_of_prediction": [
+            0.9596111539284311,
+            0.7439546413090841
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            836719426.9347539,
+            20142.867936234572
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": null,
+          "scaled_actual_reductions": [
+            5850369.644633174,
+            14965.615016909049
+          ],
+          "seam_closed": false
+        },
+        "t3": "case-00000133",
+        "transition": {
+          "action": "continue",
+          "changed": false,
+          "radius": 0.25,
+          "reason": null
+        }
+      }
+    }
+  },
+  "18": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000134\", \"deferred_update_reason\": null, \"event\": \"event-00000018.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [825683286.4865768, 1.69700356852126], \"coarse_reductions\": [5185770.803543925, 5175.555915757002], \"fine_norms\": [825683184.2831473, 1.7560466899783906], \"fine_reductions\": [5185873.006973386, 5175.496872635545], \"initial_norms\": [830869057.2901207, 5177.252919325523], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.25, \"reason\": null, \"solver_calls\": 35, \"solver_iterations\": 32, \"solver_status\": 0}, \"result\": {\"action\": \"contract\", \"actual_block_closed\": [false, false], \"actual_norms\": [826252613.7520238, 12437.145653186215], \"block_pass\": [true, false], \"confirmed\": false, \"cutoff_reserve_kg\": 151.21751260421888, \"fraction_of_prediction\": [0.890196025218748, -1.4027431399381176], \"initial_block_closed\": [false, false], \"initial_norms\": [830869057.2901207, 5177.252919325523], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": \"physical-step-not-admitted\", \"scaled_actual_reductions\": [4616443.538096905, -7259.892733860692], \"seam_closed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 0.125, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 9786,
+        "timestamp": "2026-12-27T01:30:18.280Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000134",
+        "deferred_update_reason": null,
+        "event": "event-00000018.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            825683286.4865768,
+            1.69700356852126
+          ],
+          "coarse_reductions": [
+            5185770.803543925,
+            5175.555915757002
+          ],
+          "fine_norms": [
+            825683184.2831473,
+            1.7560466899783906
+          ],
+          "fine_reductions": [
+            5185873.006973386,
+            5175.496872635545
+          ],
+          "initial_norms": [
+            830869057.2901207,
+            5177.252919325523
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.25,
+          "reason": null,
+          "solver_calls": 35,
+          "solver_iterations": 32,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "contract",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            826252613.7520238,
+            12437.145653186215
+          ],
+          "block_pass": [
+            true,
+            false
+          ],
+          "confirmed": false,
+          "cutoff_reserve_kg": 151.21751260421888,
+          "fraction_of_prediction": [
+            0.890196025218748,
+            -1.4027431399381176
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            830869057.2901207,
+            5177.252919325523
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": "physical-step-not-admitted",
+          "scaled_actual_reductions": [
+            4616443.538096905,
+            -7259.892733860692
+          ],
+          "seam_closed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 0.125,
+          "reason": null
+        }
+      }
+    }
+  },
+  "20": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000163\", \"deferred_update_reason\": null, \"event\": \"event-00000020.json\", \"kind\": \"attempt\", \"next_model\": {\"admitted\": true, \"physical_rank\": null, \"surrogate_condition\": 399.34031526241387, \"surrogate_rank\": 6}, \"outcome\": \"not-started\", \"profile\": {\"admitted\": true, \"pass\": true}, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [828090824.4609736, 1.5431945636099127], \"coarse_reductions\": [2778232.8291471004, 5175.709724761913], \"fine_norms\": [828090628.5963625, 1.788233051901922], \"fine_reductions\": [2778428.6937582493, 5175.464686273621], \"initial_norms\": [830869057.2901207, 5177.252919325523], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.125, \"reason\": null, \"solver_calls\": 39, \"solver_iterations\": 34, \"solver_status\": 0}, \"result\": {\"action\": \"accept\", \"actual_block_closed\": [false, false], \"actual_norms\": [828153175.4516244, 1365.6055898323996], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 151.6947747349774, \"fraction_of_prediction\": [0.9774884072416782, 0.7364840764158596], \"initial_block_closed\": [false, false], \"initial_norms\": [830869057.2901207, 5177.252919325523], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": null, \"scaled_actual_reductions\": [2715881.8384963274, 3811.647329493124], \"seam_closed\": false}, \"t3\": \"case-00000164\", \"transition\": {\"action\": \"continue\", \"changed\": false, \"radius\": 0.125, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 10792,
+        "timestamp": "2026-12-27T04:06:39.915Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000163",
+        "deferred_update_reason": null,
+        "event": "event-00000020.json",
+        "kind": "attempt",
+        "next_model": {
+          "admitted": true,
+          "physical_rank": null,
+          "surrogate_condition": 399.34031526241387,
+          "surrogate_rank": 6
+        },
+        "outcome": "not-started",
+        "profile": {
+          "admitted": true,
+          "pass": true
+        },
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            828090824.4609736,
+            1.5431945636099127
+          ],
+          "coarse_reductions": [
+            2778232.8291471004,
+            5175.709724761913
+          ],
+          "fine_norms": [
+            828090628.5963625,
+            1.788233051901922
+          ],
+          "fine_reductions": [
+            2778428.6937582493,
+            5175.464686273621
+          ],
+          "initial_norms": [
+            830869057.2901207,
+            5177.252919325523
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.125,
+          "reason": null,
+          "solver_calls": 39,
+          "solver_iterations": 34,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "accept",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            828153175.4516244,
+            1365.6055898323996
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 151.6947747349774,
+          "fraction_of_prediction": [
+            0.9774884072416782,
+            0.7364840764158596
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            830869057.2901207,
+            5177.252919325523
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": null,
+          "scaled_actual_reductions": [
+            2715881.8384963274,
+            3811.647329493124
+          ],
+          "seam_closed": false
+        },
+        "t3": "case-00000164",
+        "transition": {
+          "action": "continue",
+          "changed": false,
+          "radius": 0.125,
+          "reason": null
+        }
+      }
+    }
+  },
+  "21": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000165\", \"deferred_update_reason\": null, \"event\": \"event-00000021.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [825594073.8602655, 0.09700563442183878], \"coarse_reductions\": [2559101.5913589, 1365.5085841979778], \"fine_norms\": [825594071.9387339, 0.12523339092476135], \"fine_reductions\": [2559103.512890458, 1365.480356441475], \"initial_norms\": [828153175.4516244, 1365.6055898323996], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.125, \"reason\": null, \"solver_calls\": 37, \"solver_iterations\": 32, \"solver_status\": 0}, \"result\": {\"action\": \"contract\", \"actual_block_closed\": [false, false], \"actual_norms\": [825721464.9071409, 2758.471169968887], \"block_pass\": [true, false], \"confirmed\": false, \"cutoff_reserve_kg\": 151.17177208686212, \"fraction_of_prediction\": [0.9502196891351895, -1.0200553772639982], \"initial_block_closed\": [false, false], \"initial_norms\": [828153175.4516244, 1365.6055898323996], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": \"physical-step-not-admitted\", \"scaled_actual_reductions\": [2431710.5444835424, -1392.8655801364873], \"seam_closed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 0.0625, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 10846,
+        "timestamp": "2026-12-27T04:14:31.948Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000165",
+        "deferred_update_reason": null,
+        "event": "event-00000021.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            825594073.8602655,
+            0.09700563442183878
+          ],
+          "coarse_reductions": [
+            2559101.5913589,
+            1365.5085841979778
+          ],
+          "fine_norms": [
+            825594071.9387339,
+            0.12523339092476135
+          ],
+          "fine_reductions": [
+            2559103.512890458,
+            1365.480356441475
+          ],
+          "initial_norms": [
+            828153175.4516244,
+            1365.6055898323996
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.125,
+          "reason": null,
+          "solver_calls": 37,
+          "solver_iterations": 32,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "contract",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            825721464.9071409,
+            2758.471169968887
+          ],
+          "block_pass": [
+            true,
+            false
+          ],
+          "confirmed": false,
+          "cutoff_reserve_kg": 151.17177208686212,
+          "fraction_of_prediction": [
+            0.9502196891351895,
+            -1.0200553772639982
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            828153175.4516244,
+            1365.6055898323996
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": "physical-step-not-admitted",
+          "scaled_actual_reductions": [
+            2431710.5444835424,
+            -1392.8655801364873
+          ],
+          "seam_closed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 0.0625,
+          "reason": null
+        }
+      }
+    }
+  },
+  "23": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000194\", \"deferred_update_reason\": null, \"event\": \"event-00000023.json\", \"kind\": \"attempt\", \"next_model\": {\"admitted\": true, \"physical_rank\": null, \"surrogate_condition\": 404.4348664339316, \"surrogate_rank\": 6}, \"outcome\": \"not-started\", \"profile\": {\"admitted\": true, \"pass\": true}, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [826827430.4049284, 1.4531788946046118], \"coarse_reductions\": [1325745.0466959476, 1364.152410937795], \"fine_norms\": [826827332.0726147, 0.12238585302063179], \"fine_reductions\": [1325843.3790097237, 1365.483203979379], \"initial_norms\": [828153175.4516244, 1365.6055898323996], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.0625, \"reason\": null, \"solver_calls\": 34, \"solver_iterations\": 28, \"solver_status\": 0}, \"result\": {\"action\": \"accept\", \"actual_block_closed\": [false, false], \"actual_norms\": [826843076.3322785, 342.7083474081999], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 151.42677140152705, \"fraction_of_prediction\": [0.9881250983991943, 0.7491100875083684], \"initial_block_closed\": [false, false], \"initial_norms\": [828153175.4516244, 1365.6055898323996], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": null, \"scaled_actual_reductions\": [1310099.1193459034, 1022.8972424241997], \"seam_closed\": false}, \"t3\": \"case-00000195\", \"transition\": {\"action\": \"continue\", \"changed\": false, \"radius\": 0.0625, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 11846,
+        "timestamp": "2026-12-27T11:19:38.173Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000194",
+        "deferred_update_reason": null,
+        "event": "event-00000023.json",
+        "kind": "attempt",
+        "next_model": {
+          "admitted": true,
+          "physical_rank": null,
+          "surrogate_condition": 404.4348664339316,
+          "surrogate_rank": 6
+        },
+        "outcome": "not-started",
+        "profile": {
+          "admitted": true,
+          "pass": true
+        },
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            826827430.4049284,
+            1.4531788946046118
+          ],
+          "coarse_reductions": [
+            1325745.0466959476,
+            1364.152410937795
+          ],
+          "fine_norms": [
+            826827332.0726147,
+            0.12238585302063179
+          ],
+          "fine_reductions": [
+            1325843.3790097237,
+            1365.483203979379
+          ],
+          "initial_norms": [
+            828153175.4516244,
+            1365.6055898323996
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.0625,
+          "reason": null,
+          "solver_calls": 34,
+          "solver_iterations": 28,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "accept",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            826843076.3322785,
+            342.7083474081999
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 151.42677140152705,
+          "fraction_of_prediction": [
+            0.9881250983991943,
+            0.7491100875083684
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            828153175.4516244,
+            1365.6055898323996
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": null,
+          "scaled_actual_reductions": [
+            1310099.1193459034,
+            1022.8972424241997
+          ],
+          "seam_closed": false
+        },
+        "t3": "case-00000195",
+        "transition": {
+          "action": "continue",
+          "changed": false,
+          "radius": 0.0625,
+          "reason": null
+        }
+      }
+    }
+  },
+  "24": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000196\", \"deferred_update_reason\": null, \"event\": \"event-00000024.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [825714696.8174682, 0.10516181020586317], \"coarse_reductions\": [1128379.5148103237, 342.60318559799407], \"fine_norms\": [825714689.2027698, 0.007252365826181614], \"fine_reductions\": [1128387.1295087337, 342.70109504237377], \"initial_norms\": [826843076.3322785, 342.7083474081999], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.0625, \"reason\": null, \"solver_calls\": 29, \"solver_iterations\": 22, \"solver_status\": 0}, \"result\": {\"action\": \"contract\", \"actual_block_closed\": [false, false], \"actual_norms\": [825733722.479297, 410.1350214672316], \"block_pass\": [true, false], \"confirmed\": false, \"cutoff_reserve_kg\": 151.21346275008273, \"fraction_of_prediction\": [0.9831323168888215, -0.19675068167113557], \"initial_block_closed\": [false, false], \"initial_norms\": [826843076.3322785, 342.7083474081999], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": \"physical-step-not-admitted\", \"scaled_actual_reductions\": [1109353.8529814482, -67.42667405903165], \"seam_closed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 0.03125, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 11896,
+        "timestamp": "2026-12-27T11:25:58.311Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000196",
+        "deferred_update_reason": null,
+        "event": "event-00000024.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            825714696.8174682,
+            0.10516181020586317
+          ],
+          "coarse_reductions": [
+            1128379.5148103237,
+            342.60318559799407
+          ],
+          "fine_norms": [
+            825714689.2027698,
+            0.007252365826181614
+          ],
+          "fine_reductions": [
+            1128387.1295087337,
+            342.70109504237377
+          ],
+          "initial_norms": [
+            826843076.3322785,
+            342.7083474081999
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.0625,
+          "reason": null,
+          "solver_calls": 29,
+          "solver_iterations": 22,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "contract",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            825733722.479297,
+            410.1350214672316
+          ],
+          "block_pass": [
+            true,
+            false
+          ],
+          "confirmed": false,
+          "cutoff_reserve_kg": 151.21346275008273,
+          "fraction_of_prediction": [
+            0.9831323168888215,
+            -0.19675068167113557
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            826843076.3322785,
+            342.7083474081999
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": "physical-step-not-admitted",
+          "scaled_actual_reductions": [
+            1109353.8529814482,
+            -67.42667405903165
+          ],
+          "seam_closed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 0.03125,
+          "reason": null
+        }
+      }
+    }
+  },
+  "26": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000225\", \"deferred_update_reason\": null, \"event\": \"event-00000026.json\", \"kind\": \"attempt\", \"next_model\": {\"admitted\": true, \"physical_rank\": null, \"surrogate_condition\": 407.0142858459837, \"surrogate_rank\": 6}, \"outcome\": \"not-started\", \"profile\": {\"admitted\": true, \"pass\": true}, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [826198024.6173452, 0.7891921315253781], \"coarse_reductions\": [645051.7149332762, 341.91915527667453], \"fine_norms\": [826197974.8450172, 0.007874723297081257], \"fine_reductions\": [645101.4872612953, 342.7004726849028], \"initial_norms\": [826843076.3322785, 342.7083474081999], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.03125, \"reason\": null, \"solver_calls\": 37, \"solver_iterations\": 29, \"solver_status\": 0}, \"result\": {\"action\": \"accept\", \"actual_block_closed\": [false, false], \"actual_norms\": [826201918.4553102, 85.72174641888083], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 151.29275367551247, \"fraction_of_prediction\": [0.993886837387753, 0.7498869172135818], \"initial_block_closed\": [false, false], \"initial_norms\": [826843076.3322785, 342.7083474081999], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": null, \"scaled_actual_reductions\": [641157.8769682646, 256.9866009893191], \"seam_closed\": false}, \"t3\": \"case-00000226\", \"transition\": {\"action\": \"continue\", \"changed\": false, \"radius\": 0.03125, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 12792,
+        "timestamp": "2026-12-27T13:54:21.404Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000225",
+        "deferred_update_reason": null,
+        "event": "event-00000026.json",
+        "kind": "attempt",
+        "next_model": {
+          "admitted": true,
+          "physical_rank": null,
+          "surrogate_condition": 407.0142858459837,
+          "surrogate_rank": 6
+        },
+        "outcome": "not-started",
+        "profile": {
+          "admitted": true,
+          "pass": true
+        },
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            826198024.6173452,
+            0.7891921315253781
+          ],
+          "coarse_reductions": [
+            645051.7149332762,
+            341.91915527667453
+          ],
+          "fine_norms": [
+            826197974.8450172,
+            0.007874723297081257
+          ],
+          "fine_reductions": [
+            645101.4872612953,
+            342.7004726849028
+          ],
+          "initial_norms": [
+            826843076.3322785,
+            342.7083474081999
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.03125,
+          "reason": null,
+          "solver_calls": 37,
+          "solver_iterations": 29,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "accept",
+          "actual_block_closed": [
+            false,
+            false
+          ],
+          "actual_norms": [
+            826201918.4553102,
+            85.72174641888083
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 151.29275367551247,
+          "fraction_of_prediction": [
+            0.993886837387753,
+            0.7498869172135818
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            826843076.3322785,
+            342.7083474081999
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": null,
+          "scaled_actual_reductions": [
+            641157.8769682646,
+            256.9866009893191
+          ],
+          "seam_closed": false
+        },
+        "t3": "case-00000226",
+        "transition": {
+          "action": "continue",
+          "changed": false,
+          "radius": 0.03125,
+          "reason": null
+        }
+      }
+    }
+  },
+  "27": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000227\", \"deferred_update_reason\": null, \"event\": \"event-00000027.json\", \"kind\": \"attempt\", \"next_model\": {\"admitted\": true, \"physical_rank\": null, \"surrogate_condition\": 407.4445510863105, \"surrogate_rank\": 6}, \"outcome\": \"not-started\", \"profile\": {\"admitted\": true, \"pass\": true}, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [826197901.7123469, 0.0011907916690445794], \"coarse_reductions\": [4016.7429633140564, 85.72055562721178], \"fine_norms\": [826197901.7597767, 0.0004288747087917431], \"fine_reductions\": [4016.695533514023, 85.72131754417204], \"initial_norms\": [826201918.4553102, 85.72174641888083], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.03125, \"reason\": null, \"solver_calls\": 14, \"solver_iterations\": 5, \"solver_status\": 0}, \"result\": {\"action\": \"accept\", \"actual_block_closed\": [false, true], \"actual_norms\": [826197891.5705179, 0.20074882261658808], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 151.29254586252534, \"fraction_of_prediction\": [1.002536726702047, 0.9976631256536092], \"initial_block_closed\": [false, false], \"initial_norms\": [826201918.4553102, 85.72174641888083], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": null, \"scaled_actual_reductions\": [4026.884792327881, 85.52099759626424], \"seam_closed\": false}, \"t3\": \"case-00000228\", \"transition\": {\"action\": \"continue\", \"changed\": false, \"radius\": 0.03125, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 12913,
+        "timestamp": "2026-12-27T14:11:59.772Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000227",
+        "deferred_update_reason": null,
+        "event": "event-00000027.json",
+        "kind": "attempt",
+        "next_model": {
+          "admitted": true,
+          "physical_rank": null,
+          "surrogate_condition": 407.4445510863105,
+          "surrogate_rank": 6
+        },
+        "outcome": "not-started",
+        "profile": {
+          "admitted": true,
+          "pass": true
+        },
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            826197901.7123469,
+            0.0011907916690445794
+          ],
+          "coarse_reductions": [
+            4016.7429633140564,
+            85.72055562721178
+          ],
+          "fine_norms": [
+            826197901.7597767,
+            0.0004288747087917431
+          ],
+          "fine_reductions": [
+            4016.695533514023,
+            85.72131754417204
+          ],
+          "initial_norms": [
+            826201918.4553102,
+            85.72174641888083
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.03125,
+          "reason": null,
+          "solver_calls": 14,
+          "solver_iterations": 5,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "accept",
+          "actual_block_closed": [
+            false,
+            true
+          ],
+          "actual_norms": [
+            826197891.5705179,
+            0.20074882261658808
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 151.29254586252534,
+          "fraction_of_prediction": [
+            1.002536726702047,
+            0.9976631256536092
+          ],
+          "initial_block_closed": [
+            false,
+            false
+          ],
+          "initial_norms": [
+            826201918.4553102,
+            85.72174641888083
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": null,
+          "scaled_actual_reductions": [
+            4026.884792327881,
+            85.52099759626424
+          ],
+          "seam_closed": false
+        },
+        "t3": "case-00000228",
+        "transition": {
+          "action": "continue",
+          "changed": false,
+          "radius": 0.03125,
+          "reason": null
+        }
+      }
+    }
+  },
+  "28": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": null, \"deferred_update_reason\": null, \"event\": \"event-00000028.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"contract\", \"admitted\": false, \"block_predictions_pass\": [false, true], \"coarse_norms\": [826197901.0273201, 2.3486004523558927e-08], \"coarse_reductions\": [-9.456802248954773, 0.20074879913058355], \"fine_norms\": [826197901.0273175, 5.8725710566666014e-08], \"fine_reductions\": [-9.456799626350403, 0.2007487638908775], \"initial_norms\": [826197891.5705179, 0.20074882261658808], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.03125, \"reason\": \"no-robust-two-block-prediction\", \"solver_calls\": 13, \"solver_iterations\": 4, \"solver_status\": 0}, \"result\": {\"confirmed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 0.015625, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 12913,
+        "timestamp": "2026-12-27T14:11:59.772Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": null,
+        "deferred_update_reason": null,
+        "event": "event-00000028.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "contract",
+          "admitted": false,
+          "block_predictions_pass": [
+            false,
+            true
+          ],
+          "coarse_norms": [
+            826197901.0273201,
+            2.3486004523558927e-08
+          ],
+          "coarse_reductions": [
+            -9.456802248954773,
+            0.20074879913058355
+          ],
+          "fine_norms": [
+            826197901.0273175,
+            5.8725710566666014e-08
+          ],
+          "fine_reductions": [
+            -9.456799626350403,
+            0.2007487638908775
+          ],
+          "initial_norms": [
+            826197891.5705179,
+            0.20074882261658808
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.03125,
+          "reason": "no-robust-two-block-prediction",
+          "solver_calls": 13,
+          "solver_iterations": 4,
+          "solver_status": 0
+        },
+        "result": {
+          "confirmed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 0.015625,
+          "reason": null
+        }
+      }
+    }
+  },
+  "30": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": null, \"deferred_update_reason\": null, \"event\": \"event-00000030.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"contract\", \"admitted\": false, \"block_predictions_pass\": [false, true], \"coarse_norms\": [826197901.0163429, 1.1326334549320397e-06], \"coarse_reductions\": [-9.445824980735779, 0.20074768998313314], \"fine_norms\": [826197901.0162295, 1.8547755000695184e-06], \"fine_reductions\": [-9.445711612701416, 0.200746967841088], \"initial_norms\": [826197891.5705179, 0.20074882261658808], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.015625, \"reason\": \"no-robust-two-block-prediction\", \"solver_calls\": 15, \"solver_iterations\": 5, \"solver_status\": 0}, \"result\": {\"confirmed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 0.0078125, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 13717,
+        "timestamp": "2026-12-27T16:19:22.896Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": null,
+        "deferred_update_reason": null,
+        "event": "event-00000030.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "contract",
+          "admitted": false,
+          "block_predictions_pass": [
+            false,
+            true
+          ],
+          "coarse_norms": [
+            826197901.0163429,
+            1.1326334549320397e-06
+          ],
+          "coarse_reductions": [
+            -9.445824980735779,
+            0.20074768998313314
+          ],
+          "fine_norms": [
+            826197901.0162295,
+            1.8547755000695184e-06
+          ],
+          "fine_reductions": [
+            -9.445711612701416,
+            0.200746967841088
+          ],
+          "initial_norms": [
+            826197891.5705179,
+            0.20074882261658808
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.015625,
+          "reason": "no-robust-two-block-prediction",
+          "solver_calls": 15,
+          "solver_iterations": 5,
+          "solver_status": 0
+        },
+        "result": {
+          "confirmed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 0.0078125,
+          "reason": null
+        }
+      }
+    }
+  },
+  "31": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": null, \"deferred_update_reason\": null, \"event\": \"event-00000031.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"contract\", \"admitted\": false, \"block_predictions_pass\": [false, true], \"coarse_norms\": [826197901.0156707, 1.6476445389170695e-06], \"coarse_reductions\": [-9.445152759552002, 0.20074717497204916], \"fine_norms\": [826197901.0155572, 6.811104228956175e-07], \"fine_reductions\": [-9.44503927230835, 0.20074814150616518], \"initial_norms\": [826197891.5705179, 0.20074882261658808], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.0078125, \"reason\": \"no-robust-two-block-prediction\", \"solver_calls\": 17, \"solver_iterations\": 5, \"solver_status\": 0}, \"result\": {\"confirmed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 0.00390625, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 13717,
+        "timestamp": "2026-12-27T16:19:22.896Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": null,
+        "deferred_update_reason": null,
+        "event": "event-00000031.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "contract",
+          "admitted": false,
+          "block_predictions_pass": [
+            false,
+            true
+          ],
+          "coarse_norms": [
+            826197901.0156707,
+            1.6476445389170695e-06
+          ],
+          "coarse_reductions": [
+            -9.445152759552002,
+            0.20074717497204916
+          ],
+          "fine_norms": [
+            826197901.0155572,
+            6.811104228956175e-07
+          ],
+          "fine_reductions": [
+            -9.44503927230835,
+            0.20074814150616518
+          ],
+          "initial_norms": [
+            826197891.5705179,
+            0.20074882261658808
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.0078125,
+          "reason": "no-robust-two-block-prediction",
+          "solver_calls": 17,
+          "solver_iterations": 5,
+          "solver_status": 0
+        },
+        "result": {
+          "confirmed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 0.00390625,
+          "reason": null
+        }
+      }
+    }
+  },
+  "32": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": null, \"deferred_update_reason\": null, \"event\": \"event-00000032.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"contract\", \"admitted\": false, \"block_predictions_pass\": [false, true], \"coarse_norms\": [826197900.8931677, 1.9610347338600095e-06], \"coarse_reductions\": [-9.322649836540222, 0.20074686158185423], \"fine_norms\": [826197900.8930454, 5.8011115748713204e-08], \"fine_reductions\": [-9.322527527809143, 0.20074876460547234], \"initial_norms\": [826197891.5705179, 0.20074882261658808], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.00390625, \"reason\": \"no-robust-two-block-prediction\", \"solver_calls\": 19, \"solver_iterations\": 5, \"solver_status\": 0}, \"result\": {\"confirmed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 0.001953125, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 13717,
+        "timestamp": "2026-12-27T16:19:22.896Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": null,
+        "deferred_update_reason": null,
+        "event": "event-00000032.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "contract",
+          "admitted": false,
+          "block_predictions_pass": [
+            false,
+            true
+          ],
+          "coarse_norms": [
+            826197900.8931677,
+            1.9610347338600095e-06
+          ],
+          "coarse_reductions": [
+            -9.322649836540222,
+            0.20074686158185423
+          ],
+          "fine_norms": [
+            826197900.8930454,
+            5.8011115748713204e-08
+          ],
+          "fine_reductions": [
+            -9.322527527809143,
+            0.20074876460547234
+          ],
+          "initial_norms": [
+            826197891.5705179,
+            0.20074882261658808
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.00390625,
+          "reason": "no-robust-two-block-prediction",
+          "solver_calls": 19,
+          "solver_iterations": 5,
+          "solver_status": 0
+        },
+        "result": {
+          "confirmed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 0.001953125,
+          "reason": null
+        }
+      }
+    }
+  },
+  "33": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": null, \"deferred_update_reason\": null, \"event\": \"event-00000033.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"contract\", \"admitted\": false, \"block_predictions_pass\": [false, true], \"coarse_norms\": [826197898.4384259, 5.053220837167896e-06], \"coarse_reductions\": [-6.867908000946045, 0.20074376939575092], \"fine_norms\": [826197898.438113, 4.999917989192418e-08], \"fine_reductions\": [-6.867595076560974, 0.2007487726174082], \"initial_norms\": [826197891.5705179, 0.20074882261658808], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.001953125, \"reason\": \"no-robust-two-block-prediction\", \"solver_calls\": 19, \"solver_iterations\": 5, \"solver_status\": 0}, \"result\": {\"confirmed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 0.0009765625, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 13717,
+        "timestamp": "2026-12-27T16:19:22.896Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": null,
+        "deferred_update_reason": null,
+        "event": "event-00000033.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "contract",
+          "admitted": false,
+          "block_predictions_pass": [
+            false,
+            true
+          ],
+          "coarse_norms": [
+            826197898.4384259,
+            5.053220837167896e-06
+          ],
+          "coarse_reductions": [
+            -6.867908000946045,
+            0.20074376939575092
+          ],
+          "fine_norms": [
+            826197898.438113,
+            4.999917989192418e-08
+          ],
+          "fine_reductions": [
+            -6.867595076560974,
+            0.2007487726174082
+          ],
+          "initial_norms": [
+            826197891.5705179,
+            0.20074882261658808
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.001953125,
+          "reason": "no-robust-two-block-prediction",
+          "solver_calls": 19,
+          "solver_iterations": 5,
+          "solver_status": 0
+        },
+        "result": {
+          "confirmed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 0.0009765625,
+          "reason": null
+        }
+      }
+    }
+  },
+  "34": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": \"case-00000257\", \"deferred_update_reason\": null, \"event\": \"event-00000034.json\", \"kind\": \"attempt\", \"next_model\": {\"admitted\": true, \"physical_rank\": null, \"surrogate_condition\": 408.3908701732319, \"surrogate_rank\": 6}, \"outcome\": \"not-started\", \"profile\": {\"admitted\": true, \"pass\": true}, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"block_predictions_pass\": [true, true], \"coarse_norms\": [826197888.302718, 0.0001459696944206503], \"coarse_reductions\": [3.2677998542785645, 0.20060285292216742], \"fine_norms\": [826197888.3014042, 0.00015981656716058238], \"fine_reductions\": [3.2691136598587036, 0.2005890060494275], \"initial_norms\": [826197891.5705179, 0.20074882261658808], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.0009765625, \"reason\": null, \"solver_calls\": 18, \"solver_iterations\": 5, \"solver_status\": 0}, \"result\": {\"action\": \"accept\", \"actual_block_closed\": [false, true], \"actual_norms\": [826197888.2487957, 0.0017312120806081918], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 151.29254464693088, \"fraction_of_prediction\": [1.0160925851664968, 0.9921660935242861], \"initial_block_closed\": [false, true], \"initial_norms\": [826197891.5705179, 0.20074882261658808], \"local_capture_eligible\": true, \"mass_gate_pass\": true, \"refusal\": null, \"scaled_actual_reductions\": [3.321722149848938, 0.19901761053597988], \"seam_closed\": false}, \"t3\": \"case-00000258\", \"transition\": {\"action\": \"continue\", \"changed\": false, \"radius\": 0.0009765625, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 13843,
+        "timestamp": "2026-12-27T16:34:50.641Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": "case-00000257",
+        "deferred_update_reason": null,
+        "event": "event-00000034.json",
+        "kind": "attempt",
+        "next_model": {
+          "admitted": true,
+          "physical_rank": null,
+          "surrogate_condition": 408.3908701732319,
+          "surrogate_rank": 6
+        },
+        "outcome": "not-started",
+        "profile": {
+          "admitted": true,
+          "pass": true
+        },
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "block_predictions_pass": [
+            true,
+            true
+          ],
+          "coarse_norms": [
+            826197888.302718,
+            0.0001459696944206503
+          ],
+          "coarse_reductions": [
+            3.2677998542785645,
+            0.20060285292216742
+          ],
+          "fine_norms": [
+            826197888.3014042,
+            0.00015981656716058238
+          ],
+          "fine_reductions": [
+            3.2691136598587036,
+            0.2005890060494275
+          ],
+          "initial_norms": [
+            826197891.5705179,
+            0.20074882261658808
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.0009765625,
+          "reason": null,
+          "solver_calls": 18,
+          "solver_iterations": 5,
+          "solver_status": 0
+        },
+        "result": {
+          "action": "accept",
+          "actual_block_closed": [
+            false,
+            true
+          ],
+          "actual_norms": [
+            826197888.2487957,
+            0.0017312120806081918
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 151.29254464693088,
+          "fraction_of_prediction": [
+            1.0160925851664968,
+            0.9921660935242861
+          ],
+          "initial_block_closed": [
+            false,
+            true
+          ],
+          "initial_norms": [
+            826197891.5705179,
+            0.20074882261658808
+          ],
+          "local_capture_eligible": true,
+          "mass_gate_pass": true,
+          "refusal": null,
+          "scaled_actual_reductions": [
+            3.321722149848938,
+            0.19901761053597988
+          ],
+          "seam_closed": false
+        },
+        "t3": "case-00000258",
+        "transition": {
+          "action": "continue",
+          "changed": false,
+          "radius": 0.0009765625,
+          "reason": null
+        }
+      }
+    }
+  },
+  "35": {
+    "{\"cancelled_before_t2\": false, \"cancelled_before_t3\": false, \"candidate\": null, \"deferred_update_reason\": null, \"event\": \"event-00000035.json\", \"kind\": \"attempt\", \"next_model\": null, \"outcome\": \"not-started\", \"profile\": null, \"proposal\": {\"action\": \"contract\", \"admitted\": false, \"block_predictions_pass\": [false, true], \"coarse_norms\": [826197888.3210539, 0.00013229342632778236], \"coarse_reductions\": [-0.0722581148147583, 0.0015989186542804093], \"fine_norms\": [826197888.321054, 0.00013230663007368767], \"fine_reductions\": [-0.07225823402404785, 0.001598905450534504], \"initial_norms\": [826197888.2487957, 0.0017312120806081918], \"objective_kind\": \"relative-block-v1\", \"radius\": 0.0009765625, \"reason\": \"no-robust-two-block-prediction\", \"solver_calls\": 22, \"solver_iterations\": 4, \"solver_status\": 0}, \"result\": {\"confirmed\": false}, \"t3\": null, \"transition\": {\"action\": \"continue\", \"changed\": true, \"radius\": 0.00048828125, \"reason\": null}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 13843,
+        "timestamp": "2026-12-27T16:34:50.641Z"
+      },
+      "value": {
+        "cancelled_before_t2": false,
+        "cancelled_before_t3": false,
+        "candidate": null,
+        "deferred_update_reason": null,
+        "event": "event-00000035.json",
+        "kind": "attempt",
+        "next_model": null,
+        "outcome": "not-started",
+        "profile": null,
+        "proposal": {
+          "action": "contract",
+          "admitted": false,
+          "block_predictions_pass": [
+            false,
+            true
+          ],
+          "coarse_norms": [
+            826197888.3210539,
+            0.00013229342632778236
+          ],
+          "coarse_reductions": [
+            -0.0722581148147583,
+            0.0015989186542804093
+          ],
+          "fine_norms": [
+            826197888.321054,
+            0.00013230663007368767
+          ],
+          "fine_reductions": [
+            -0.07225823402404785,
+            0.001598905450534504
+          ],
+          "initial_norms": [
+            826197888.2487957,
+            0.0017312120806081918
+          ],
+          "objective_kind": "relative-block-v1",
+          "radius": 0.0009765625,
+          "reason": "no-robust-two-block-prediction",
+          "solver_calls": 22,
+          "solver_iterations": 4,
+          "solver_status": 0
+        },
+        "result": {
+          "confirmed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "radius": 0.00048828125,
+          "reason": null
+        }
+      }
+    }
+  },
+  "0": {
+    "{\"T2\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 1.6484591469634324e-10, \"mass_pass\": true, \"observation_bytes\": 1706647, \"position_m\": 12380917919.913485, \"profile\": \"precision-fixed-origin-rkdp87-t2-v1\", \"ref\": \"case-00000000\", \"reserve_kg\": 189.25153835914193, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 444.718072, \"elapsed_s\": 446.16416174999904, \"maximum_resident_set_size\": 1235419136}, \"seam_pass\": false, \"speed_m_s\": 561.3083445085629, \"status\": \"complete\"}, \"T3\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 1.8144419300369918e-10, \"mass_pass\": true, \"observation_bytes\": 1706851, \"position_m\": 12380917918.296062, \"profile\": \"precision-fixed-origin-rkdp87-t3-v1\", \"ref\": \"case-00000001\", \"reserve_kg\": 189.25153835914193, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 503.239553, \"elapsed_s\": 504.85021312499885, \"maximum_resident_set_size\": 1410039808}, \"seam_pass\": false, \"speed_m_s\": 561.3083443193684, \"status\": \"complete\"}, \"event\": 0, \"event_bytes\": 13537306, \"event_elapsed_s\": \"absent\", \"kind\": \"attempt\", \"outcome\": \"not-started\", \"profile_admitted\": true, \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"coarse_norms\": [1195495011.626306, 5503211.666988743], \"coarse_reductions\": [243833842.29701304, 4285447.037576458], \"fine_norms\": [1195496437.6519375, 5503227.713591954], \"fine_reductions\": [243832416.27138162, 4285430.990973247], \"initial_norms\": [1439328853.923319, 9788658.704565201], \"objective_kind\": \"relative-block-v1\", \"reason\": null}, \"result\": {\"action\": \"accept\", \"actual_norms\": [1238091791.9913485, 5613083.445085628], \"block_pass\": [true, true], \"confirmed\": true, \"cutoff_reserve_kg\": 189.25153835914193, \"fraction_of_prediction\": [0.8253088945646871, 0.9743653014772441], \"initial_norms\": [1439328853.923319, 9788658.704565201], \"refusal\": null, \"seam_closed\": false}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+        "source_record_1based": 2343,
+        "timestamp": "2026-12-26T18:52:58.455Z"
+      },
+      "value": {
+        "T2": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 1.6484591469634324e-10,
+          "mass_pass": true,
+          "observation_bytes": 1706647,
+          "position_m": 12380917919.913485,
+          "profile": "precision-fixed-origin-rkdp87-t2-v1",
+          "ref": "case-00000000",
+          "reserve_kg": 189.25153835914193,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 444.718072,
+            "elapsed_s": 446.16416174999904,
+            "maximum_resident_set_size": 1235419136
+          },
+          "seam_pass": false,
+          "speed_m_s": 561.3083445085629,
+          "status": "complete"
+        },
+        "T3": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 1.8144419300369918e-10,
+          "mass_pass": true,
+          "observation_bytes": 1706851,
+          "position_m": 12380917918.296062,
+          "profile": "precision-fixed-origin-rkdp87-t3-v1",
+          "ref": "case-00000001",
+          "reserve_kg": 189.25153835914193,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 503.239553,
+            "elapsed_s": 504.85021312499885,
+            "maximum_resident_set_size": 1410039808
+          },
+          "seam_pass": false,
+          "speed_m_s": 561.3083443193684,
+          "status": "complete"
+        },
+        "event": 0,
+        "event_bytes": 13537306,
+        "event_elapsed_s": "absent",
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_admitted": true,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "coarse_norms": [
+            1195495011.626306,
+            5503211.666988743
+          ],
+          "coarse_reductions": [
+            243833842.29701304,
+            4285447.037576458
+          ],
+          "fine_norms": [
+            1195496437.6519375,
+            5503227.713591954
+          ],
+          "fine_reductions": [
+            243832416.27138162,
+            4285430.990973247
+          ],
+          "initial_norms": [
+            1439328853.923319,
+            9788658.704565201
+          ],
+          "objective_kind": "relative-block-v1",
+          "reason": null
+        },
+        "result": {
+          "action": "accept",
+          "actual_norms": [
+            1238091791.9913485,
+            5613083.445085628
+          ],
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "cutoff_reserve_kg": 189.25153835914193,
+          "fraction_of_prediction": [
+            0.8253088945646871,
+            0.9743653014772441
+          ],
+          "initial_norms": [
+            1439328853.923319,
+            9788658.704565201
+          ],
+          "refusal": null,
+          "seam_closed": false
+        }
+      }
+    }
+  },
+  "4": {
+    "{\"T2\": {\"attempted_arcs\": 4399, \"eligible\": true, \"forward_source\": null, \"mass_kg\": 1.6439116734545678e-10, \"mass_pass\": true, \"observation_bytes\": 1707042, \"position_m\": 6648578385.846682, \"profile\": \"precision-fixed-origin-rkdp87-t2-v1\", \"ref\": \"case-00000008\", \"reserve_kg\": 141.71791990465454, \"reused_native_arcs\": 0, \"saved_resources\": {\"cpu_s\": 505.70253900000034, \"elapsed_s\": 507.258439707919, \"maximum_resident_set_size\": 1652342784}, \"seam_pass\": false, \"speed_m_s\": 473.34598749349266, \"status\": \"complete\"}, \"T3\": {\"ref\": null, \"status\": \"not-dispatched\"}, \"event\": 4, \"event_bytes\": 3812419, \"event_elapsed_s\": \"absent\", \"kind\": \"attempt\", \"outcome\": \"not-started\", \"profile_admitted\": \"absent\", \"proposal\": {\"action\": \"dispatch\", \"admitted\": true, \"coarse_norms\": [824752232.9694874, 4770.45095937312], \"coarse_reductions\": [67122105.26642561, 470064.6262349936], \"fine_norms\": [824743979.8281935, 4891.117363643701], \"fine_reductions\": [67130358.4077195, 469943.95983072295], \"initial_norms\": [891874338.235913, 474835.07719436666], \"objective_kind\": \"relative-block-v1\", \"reason\": null}, \"result\": {\"action\": \"contract\", \"actual_norms\": [664857838.5846682, 4733459.874934927], \"block_pass\": [true, false], \"confirmed\": false, \"cutoff_reserve_kg\": 141.71791990465454, \"fraction_of_prediction\": [3.3817263163180082, -9.061984325268371], \"initial_norms\": [891874338.235913, 474835.07719436666], \"refusal\": \"physical-step-not-admitted\", \"seam_closed\": false}}": {
+      "evidence": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-35-01a2ae99-0af1-7f23-bc25-b6c3093c6a72.public-adjunct.jsonl",
+        "source_record_1based": 2343,
+        "timestamp": "2026-12-26T18:52:58.455Z"
+      },
+      "value": {
+        "T2": {
+          "attempted_arcs": 4399,
+          "eligible": true,
+          "forward_source": null,
+          "mass_kg": 1.6439116734545678e-10,
+          "mass_pass": true,
+          "observation_bytes": 1707042,
+          "position_m": 6648578385.846682,
+          "profile": "precision-fixed-origin-rkdp87-t2-v1",
+          "ref": "case-00000008",
+          "reserve_kg": 141.71791990465454,
+          "reused_native_arcs": 0,
+          "saved_resources": {
+            "cpu_s": 505.70253900000034,
+            "elapsed_s": 507.258439707919,
+            "maximum_resident_set_size": 1652342784
+          },
+          "seam_pass": false,
+          "speed_m_s": 473.34598749349266,
+          "status": "complete"
+        },
+        "T3": {
+          "ref": null,
+          "status": "not-dispatched"
+        },
+        "event": 4,
+        "event_bytes": 3812419,
+        "event_elapsed_s": "absent",
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_admitted": "absent",
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "coarse_norms": [
+            824752232.9694874,
+            4770.45095937312
+          ],
+          "coarse_reductions": [
+            67122105.26642561,
+            470064.6262349936
+          ],
+          "fine_norms": [
+            824743979.8281935,
+            4891.117363643701
+          ],
+          "fine_reductions": [
+            67130358.4077195,
+            469943.95983072295
+          ],
+          "initial_norms": [
+            891874338.235913,
+            474835.07719436666
+          ],
+          "objective_kind": "relative-block-v1",
+          "reason": null
+        },
+        "result": {
+          "action": "contract",
+          "actual_norms": [
+            664857838.5846682,
+            4733459.874934927
+          ],
+          "block_pass": [
+            true,
+            false
+          ],
+          "confirmed": false,
+          "cutoff_reserve_kg": 141.71791990465454,
+          "fraction_of_prediction": [
+            3.3817263163180082,
+            -9.061984325268371
+          ],
+          "initial_norms": [
+            891874338.235913,
+            474835.07719436666
+          ],
+          "refusal": "physical-step-not-admitted",
+          "seam_closed": false
+        }
+      }
+    }
+  }
+}

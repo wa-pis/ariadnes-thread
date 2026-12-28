@@ -12,11 +12,11 @@ from pathlib import Path
 from typing import Any
 
 from . import campaign, continuation_model as models, numerics as n
+from .continuation_recovery import durable_write as write, sync_directory
 from .storage import Observations, trial_at
 from ..research_e31.tnw_refusal_contract import encode
 from ..research_e36.trial import digest
 from ..research_e37.inputs import read
-from ..research_e38.__main__ import write
 
 Record = dict[str, Any]
 Solver = Callable[[Record, Record, n.Domain, float], Record]
@@ -77,6 +77,8 @@ def _solve(solver: Solver, root: Path, index: int, model: Record, baseline: Reco
     relative = f"solver/attempt-{index:08d}"
     directory = root/relative
     directory.mkdir(parents=True)
+    sync_directory(directory.parent)
+    sync_directory(root)
     count = 0
 
     def returned(value: Record) -> None:
@@ -132,6 +134,7 @@ def drive(root: Path, bundle: Record, base: Record, store: Observations, initial
     _initial(initial, store)
     state = deepcopy(initial)
     root.mkdir(exist_ok=True)
+    sync_directory(root.parent)
     (root/"events").mkdir()
     write(root/"initial.json", state)
     count = accepted = 0
@@ -275,8 +278,19 @@ def drive(root: Path, bundle: Record, base: Record, store: Observations, initial
 
 
 def audit(root: Path, bundle: Record, base: Record, store: Observations,
-          *, expected_initial: Record | None = None) -> Record:
-    """Independently replay saved transitions; never observe, confirm or solve."""
+          *, expected_initial: Record | None = None, prefix: bool = False) -> Record:
+    """Replay committed transitions without dispatch, optionally checking a prefix.
+
+    A prefix verdict authenticates only the committed event chain. Trailing
+    observations and solver returns stay unconsumed and cannot advance its last
+    accepted state. It grants no resume or complete-process authority.
+    """
+    n.need(type(prefix) is bool, "E46 prefix mode is not boolean")
+    n.need(not any(path.is_symlink() for path in (root, *root.parents))
+           and not any((root/name).is_symlink()
+                       for name in ("events", "observations", "solver", "confirmation",
+                                    "initial.json", "cancel.request", "result.json")),
+           "E46 symbolic campaign evidence namespace")
     state = read(root/"initial.json")
     if expected_initial is not None:
         n.need(encode(state) == encode(expected_initial), "E46 authenticated initial model differs")
@@ -295,7 +309,14 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
 
     consume([state["t2"], state["t3"]])
     confirmation_consumed = False
-    events = sorted((root/"events").iterdir())
+    event_entries = sorted((root/"events").iterdir())
+    uncommitted_events = []
+    if prefix:
+        uncommitted_events = [path for path in event_entries
+                              if path.name.startswith(".tnw-refusal-") and path.name.endswith(".tmp")]
+        n.need(all(path.is_file() and not path.is_symlink() for path in uncommitted_events),
+               "E46 unsafe uncommitted event publication")
+    events = [path for path in event_entries if path not in uncommitted_events]
     refresh = not state["model"]["admitted"]
     current_response = state["model"]["kind"] == "observed"
     for index, path in enumerate(events):
@@ -445,8 +466,28 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
             elif not current_response:
                 refresh = True
     references = store.references()
-    n.need(type(references) is set and all(type(ref) is str for ref in references)
-           and references-baseline == consumed-baseline,
+    n.need(type(references) is set and all(type(ref) is str for ref in references),
+           "E46 invalid observation reference inventory")
+    if prefix:
+        n.need(consumed-baseline <= references-baseline,
+               "E46 missing committed physical observation")
+        solver_root = root/"solver"
+        expected_solver_dirs = {read(path)["solver_directory"].split('/')[-1] for path in events
+                                if read(path)["kind"] == "attempt"}
+        n.need(not solver_root.is_symlink() and (not solver_root.exists() or solver_root.is_dir()),
+               "E46 unsafe solver inventory")
+        solver_entries = {path.name for path in solver_root.iterdir()} if solver_root.exists() else set()
+        n.need(expected_solver_dirs <= solver_entries, "E46 missing committed solver evidence")
+        return {"schema": "ariadna-e46-progress-v1", "prefix_valid": True, "complete": False,
+                "committed_events": len(events), "last_state": state,
+                "last_state_sha256": digest(state), "summary": _summary(state, outcome, accepted),
+                "unconsumed_observations": sorted(references-consumed-baseline),
+                "unconsumed_solver_directories": sorted(solver_entries-expected_solver_dirs),
+                "uncommitted_event_files": [path.name for path in uncommitted_events],
+                "unconsumed_confirmation": not confirmation_consumed
+                    and ((root/"confirmation").exists() or (root/"confirmation").is_symlink()),
+                "physical_validation": False, "resume_authorized": False}
+    n.need(references-baseline == consumed-baseline,
            "E46 unconsumed or missing physical observation")
     confirmation_root = root/"confirmation"
     n.need(confirmation_consumed or not (confirmation_root.exists() or confirmation_root.is_symlink()),

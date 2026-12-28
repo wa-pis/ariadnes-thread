@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from copy import deepcopy
+import json
 from pathlib import Path
 import platform
 import subprocess
@@ -26,7 +27,11 @@ def cold_wrapper(path: Path, *, artificial: bool = False) -> None:
     """Use actual module main, with no preloaded scientific module substitutes."""
     injection = (f"sys.path.insert(0,{str(REPO/'tests')!r})\n"
         "from test_e46_entry import ContinuationBoundary\n"
-        "boundary=ContinuationBoundary(Path(sys.argv[3]),Path(sys.argv[2]),sys.argv[1])\n") if artificial else "boundary=None\n"
+        "boundary=ContinuationBoundary(Path(sys.argv[3]),Path(sys.argv[2]),sys.argv[1])\n"
+        "from space_nav.research_e41 import continuation_recovery as recovery\n"
+        "recovery.mark_consumed(boundary.recovery_parent(Path(sys.argv[3])),"
+        "Path(sys.argv[3])/'fixture.json',registry=boundary.recovery_registry(Path(sys.argv[3])))\n"
+        ) if artificial else "boundary=None\n"
     path.write_text("import sys\nfrom pathlib import Path\nfrom importlib.abc import MetaPathFinder\n"
         "blocked={'tudatpy','spiceypy','scipy'}\n"
         "if sys.argv[1]!='run': blocked.add('numpy')\n"
@@ -214,6 +219,14 @@ class ContinuationBoundary(IgnitionBoundary):
     """Inject data/observation only: actual entry receipt and cold audit remain."""
 
     @staticmethod
+    def recovery_registry(repo: Path) -> Path:
+        return repo.parent / "manufactured-e46-state"
+
+    @staticmethod
+    def recovery_parent(repo: Path) -> str:
+        return "c" * 64
+
+    @staticmethod
     def baseline(repo: Path, bundle: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
         from test_e46_continuation_model import row
         rows = {'baseline-'+role: row((0.0,)*6) | {'role': role, 'trial': bundle['trial']}
@@ -344,6 +357,31 @@ def test_actual_cold_entry_all_modes_use_complete_raw_qualification_and_independ
     assert not (root/'solver').exists() and not (root/'observations').exists()
     assert len(list((root/'events').iterdir())) == 1
     assert read(root/'initial.json')['model']['physical_rank'] is None
+
+
+def test_actual_cold_inspect_and_nonclaiming_check_preserve_consumed_audit(
+        complete_entry: tuple[Path, Path, Path, Path]) -> None:
+    repo, wrapper, root, _ = complete_entry
+    registry = ContinuationBoundary.recovery_registry(repo)
+    before = {path.name: path.read_bytes() for path in (registry/'claims').iterdir()}
+    for mode in ('inspect', 'check'):
+        process = invoke(wrapper, mode, root, repo)
+        assert process.returncode == 0, process.stderr.decode()
+        assert process.stdout.endswith(b'science-imports:0\n')
+        raw = process.stdout.removesuffix(b'science-imports:0\n')
+        if mode == 'check':
+            diagnostic, separator, raw = raw.partition(b'\n')
+            assert separator == b'\n' and diagnostic.startswith(b'cold-entry-pid:')
+            pid = diagnostic.removeprefix(b'cold-entry-pid:')
+            assert pid.isdigit() and int(pid) > 0
+        value = json.loads(raw)
+        if mode == 'inspect':
+            assert value['scientifically_verified'] is False
+            assert value['committed_events'] == 1
+        else:
+            assert value['artifact_valid'] is True
+            assert value['outcome'] == 'numerical-orbit-closed'
+    assert {path.name: path.read_bytes() for path in (registry/'claims').iterdir()} == before
 
 
 @pytest.mark.parametrize('damage', ['dirty', 'unpushed', 'branch', 'uncommitted', 'wrong-digest', *entry.FLAGS])

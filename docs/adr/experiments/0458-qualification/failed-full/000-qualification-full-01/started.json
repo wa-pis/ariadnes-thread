@@ -1,0 +1,28 @@
+{
+  "actual_remote_head": "16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c",
+  "artificial_resource_quota": null,
+  "checkout_clean": false,
+  "command": [
+    "make",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "check"
+  ],
+  "environment_adjustments": {
+    "CONDA_env_removed": true,
+    "GIT_OPTIONAL_LOCKS": "0",
+    "PYTEST_ADDOPTS": "-p no:cacheprovider",
+    "PYTEST_DEBUG_TEMPROOT": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "tempfile_claim_domain_unchanged": true
+  },
+  "expected_remote_head": "16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c",
+  "make_pid": 49207,
+  "observer_sha256": "effc12ce2d0a69b90e004f109017581d12c669d2147bdc40510abc912c862f32",
+  "prior_pytest_directories": [],
+  "prior_resolved_pytest_directories": [],
+  "pytest_temporary_root": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin",
+  "qualified_local_head": "16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c",
+  "retained_mission_dispatch": false,
+  "runner_pid": 49172
+}

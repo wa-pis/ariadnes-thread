@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e46-recovery-20261228/focused/verify-cold-monitor.py", line 11, in <module>
+    assert (base / "run-audit.json").is_file(), "The original cold audit must finish first"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: The original cold audit must finish first

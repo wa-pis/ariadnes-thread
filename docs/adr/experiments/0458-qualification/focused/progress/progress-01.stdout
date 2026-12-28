@@ -1,0 +1,71 @@
+.F...................................................................... [ 74%]
+.........................                                                [100%]
+=================================== FAILURES ===================================
+_ test_hard_exit_retains_only_independently_replayed_committed_state[refresh] __
+
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-15/test_hard_exit_retains_only_in1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106819ca0>
+phase = 'refresh'
+
+    @pytest.mark.parametrize("phase", ["t2", "refresh", "accepted-event"])
+    def test_hard_exit_retains_only_independently_replayed_committed_state(
+            tmp_path: Path, monkeypatch: pytest.MonkeyPatch, phase: str) -> None:
+        """Exit bypasses every finally block, as a killed worker would."""
+        root = tmp_path/"run"
+        tests = Path(__file__).resolve().parent
+        child = tmp_path/"killed.py"
+        child.write_text(
+            "import os,sys\nfrom pathlib import Path\n"
+            f"sys.path.insert(0,{str(tests)!r})\n"
+            "from test_e46_continuation_controller import setup,analytic_solver\n"
+            "from space_nav.research_e41 import continuation as c\n"
+            f"root=Path({str(root)!r})\nphase={phase!r}\n"
+            "bundle,base,initial,store=setup()\n"
+            "publish=c.write\n"
+            "def saved_store():\n publish(root/'artificial-store.json',store.records)\n"
+            "def committed(path,value):\n"
+            " publish(path,value)\n"
+            " if phase=='accepted-event' and path.name=='event-00000000.json':\n"
+            "  saved_store()\n  os._exit(91)\n"
+            "c.write=committed\n"
+            "observe=store.observe\n"
+            "def observed(*args,**kwargs):\n"
+            " ref=observe(*args,**kwargs)\n"
+            " if phase!='accepted-event':\n  saved_store()\n  os._exit(91)\n"
+            " return ref\n"
+            "store.observe=observed\n"
+            "def solve(model,baseline,domain,radius):\n"
+            " return analytic_solver(model,baseline,domain,radius,zero=phase=='refresh')\n"
+            "c.drive(root,bundle,base,store,initial,solver=solve)\n")
+        process = subprocess.run([sys.executable, "-IB", str(child)], capture_output=True, check=False)
+        assert process.returncode == 91, process.stderr.decode()
+        assert not (root/"result.json").exists()
+        bundle, base, initial, store = setup()
+        store.records = read(root/"artificial-store.json")
+        monkeypatch.setattr(store, "observe", lambda *a, **k: pytest.fail("prefix dispatched physics"))
+        monkeypatch.setattr(store, "confirm", lambda *a, **k: pytest.fail("prefix dispatched confirmation"))
+        monkeypatch.setattr(c, "_solve", lambda *a, **k: pytest.fail("prefix dispatched solver"))
+        progress = c.audit(root, bundle, base, store, expected_initial=initial, prefix=True)
+        assert progress["prefix_valid"] is True
+        assert progress["complete"] is progress["resume_authorized"] is False
+        assert progress["physical_validation"] is False
+        if phase == "accepted-event":
+            assert progress["committed_events"] == progress["summary"]["accepted_steps"] == 1
+            assert progress["last_state"]["t2"] == "case-00000000"
+            assert progress["last_state"]["t3"] == "case-00000001"
+            assert progress["last_state"]["center_hex"] != initial["center_hex"]
+            assert progress["unconsumed_observations"] == []
+        else:
+            assert progress["summary"]["accepted_steps"] == 0
+>           assert progress["last_state"] == initial
+E           AssertionError: assert {'center_hex'...line-T2', ...} == {'center_hex'...line-T2', ...}
+E             
+E             Omitting 4 identical items, use -vv to show
+E             Differing items:
+E             {'radius_hex': '0x1.0000000000000p+0'} != {'radius_hex': '0x1.0000000000000p+1'}
+E             Use -v to get more diff
+
+tests/test_e46_progress.py:68: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e46_progress.py::test_hard_exit_retains_only_independently_replayed_committed_state[refresh]
+1 failed, 96 passed in 38.04s

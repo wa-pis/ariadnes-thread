@@ -1,0 +1,2 @@
+33583  3480 Mon Dec 28 23:58:55 2026        00:00 /bin/zsh -c ps -axo pid,ppid,lstart,etime,command | rg -i 'ariadna|continuation|e46|space-nav|tudat|caffeinate|pytest|conda' > /Users/agrudin/ariadna/e46-recovery-20261228/host/relevant-processes-01.txt\012 sysctl kern.boottime > /Users/agrudin/ariadna/e46-recovery-20261228/host/boottime-01.txt
+33586 33583 Mon Dec 28 23:58:55 2026        00:00 rg -i ariadna|continuation|e46|space-nav|tudat|caffeinate|pytest|conda
