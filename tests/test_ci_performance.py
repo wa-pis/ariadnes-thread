@@ -233,3 +233,180 @@ def test_runner_paths_are_initialized_in_steps_before_first_use() -> None:
         assert steps.index(assignment) < steps.index('mkdir -p "$RESULTS"')
     assert "ci_performance.py\" focused" in workflow
     assert "--output \"$RESULTS/candidate-focused\"" in workflow
+
+
+def _paired_inventories() -> dict[str, list[str]]:
+    portable = ["tests/test_science.py::test_first", "tests/test_science.py::test_second",
+                "tests/test_archive.py::test_first", "tests/test_archive.py::test_second"]
+    live = ["tests/test_live.py::test_first", "tests/test_live.py::test_second"]
+    return {"all": portable + live, "portable": portable, "live": live, "archive": portable[-2:]}
+
+
+def _write_inventories(directory: Path, inventories: dict[str, list[str]]) -> None:
+    directory.mkdir()
+    for name, nodes in inventories.items():
+        (directory / f"{name}.after").write_text("\n".join(nodes) + ("\n" if nodes else ""))
+
+
+def test_paired_collections_accept_only_five_infrastructure_modules_with_original_order(
+    tmp_path: Path, performance: Any,
+) -> None:
+    before, after = tmp_path / "before", tmp_path / "after"
+    baseline, candidate = _paired_inventories(), _paired_inventories()
+    modules = ("tests/test_ci_observability.py", "tests/test_ci_performance.py",
+               "tests/test_ci_performance_scaling.py", "tests/test_immutable_test_template.py",
+               "tests/test_precision_test_checkout.py")
+    additions = [module + "::test_added" for module in modules]
+    for lane in ("all", "portable"):
+        candidate[lane][1:1] = additions
+    _write_inventories(before, baseline)
+    _write_inventories(after, candidate)
+    output = tmp_path / "comparison.json"
+    assert performance.compare_collections(before, after, output) == 0
+    report = json.loads(output.read_text())
+    assert report["success"] and all(report["checks"].values())
+    assert report["allowed_added_modules"] == list(modules)
+    assert report["comparison"]["portable"]["added"] == sorted(additions)
+    assert report["comparison"]["live"]["identical"] and report["comparison"]["archive"]["identical"]
+    assert all(value["sha256"] for files in report["inputs"].values() for value in files.values())
+
+
+@pytest.mark.parametrize("variant", ["before", "after"])
+@pytest.mark.parametrize("name", ["all", "portable", "live", "archive"])
+def test_paired_collections_refuse_missing_inventory_with_json_evidence(
+    tmp_path: Path, performance: Any, variant: str, name: str,
+) -> None:
+    before, after = tmp_path / "before", tmp_path / "after"
+    for directory in (before, after):
+        _write_inventories(directory, _paired_inventories())
+    (tmp_path / variant / f"{name}.after").unlink()
+    output = tmp_path / "comparison.json"
+    assert performance.compare_collections(before, after, output) == 1
+    report = json.loads(output.read_text())
+    assert report["success"] is False
+    assert report["checks"]["valid_partitions"] is False
+    assert f"{variant}.{name}" in report["read_errors"]
+
+
+@pytest.mark.parametrize("variant", ["before", "after"])
+@pytest.mark.parametrize("name", ["all", "portable", "live", "archive"])
+def test_paired_collections_refuse_duplicate_nodes_in_either_revision(
+    tmp_path: Path, performance: Any, variant: str, name: str,
+) -> None:
+    for side in ("before", "after"):
+        inventories = _paired_inventories()
+        if side == variant:
+            inventories[name].append(inventories[name][0])
+        _write_inventories(tmp_path / side, inventories)
+    output = tmp_path / "comparison.json"
+    assert performance.compare_collections(tmp_path / "before", tmp_path / "after", output) == 1
+    report = json.loads(output.read_text())
+    assert report["checks"]["valid_partitions"] is False
+    assert report["partitions"][variant]["errors"][f"duplicates_{name}"]
+
+
+@pytest.mark.parametrize("name", ["all", "portable", "live", "archive"])
+def test_paired_collections_refuse_reordered_original_nodes(
+    tmp_path: Path, performance: Any, name: str,
+) -> None:
+    candidate = _paired_inventories()
+    candidate[name].reverse()
+    _write_inventories(tmp_path / "before", _paired_inventories())
+    _write_inventories(tmp_path / "after", candidate)
+    output = tmp_path / "comparison.json"
+    assert performance.compare_collections(tmp_path / "before", tmp_path / "after", output) == 1
+    report = json.loads(output.read_text())
+    assert report["checks"]["valid_partitions"] is True
+    assert report["comparison"][name]["original_order_preserved"] is False
+
+
+@pytest.mark.parametrize("change", ["omission", "move", "science", "lookalike", "live", "archive"])
+def test_paired_collections_refuse_coverage_changes_even_with_valid_partitions(
+    tmp_path: Path, performance: Any, change: str,
+) -> None:
+    candidate = _paired_inventories()
+    original = candidate["portable"][0]
+    added = "tests/test_ci_performance.py::test_added"
+    if change == "omission":
+        candidate["all"].remove(original)
+        candidate["portable"].remove(original)
+    elif change == "move":
+        candidate["portable"].remove(original)
+        candidate["live"].append(original)
+    else:
+        if change == "science":
+            added = "tests/test_science.py::test_added"
+        elif change == "lookalike":
+            added = "tests/test_ci_performance.py_extra::test_added"
+        candidate["all"].append(added)
+        candidate["live" if change == "live" else "portable"].append(added)
+        if change == "archive":
+            candidate["archive"].append(added)
+    _write_inventories(tmp_path / "before", _paired_inventories())
+    _write_inventories(tmp_path / "after", candidate)
+    output = tmp_path / "comparison.json"
+    assert performance.compare_collections(tmp_path / "before", tmp_path / "after", output) == 1
+    report = json.loads(output.read_text())
+    assert report["success"] is False and report["checks"]["valid_partitions"] is True
+    if change == "omission":
+        assert report["comparison"]["all"]["omitted"] == [original]
+    elif change == "move":
+        assert report["moved_nodes"][original] == {"before": "portable", "after": "live"}
+    elif change in {"science", "lookalike"}:
+        assert report["unexpected_additions"] == [added]
+    else:
+        assert report["checks"][f"{change}_inventory_identical"] is False
+
+
+@pytest.mark.parametrize("change", ["omitted_lane_node", "overlap", "extra_lane_node", "archive_in_live", "empty", "blank"])
+def test_paired_collections_refuse_invalid_partition(
+    tmp_path: Path, performance: Any, change: str,
+) -> None:
+    candidate = _paired_inventories()
+    if change == "omitted_lane_node":
+        candidate["portable"].pop(0)
+    elif change == "overlap":
+        candidate["live"].append(candidate["portable"][0])
+    elif change == "extra_lane_node":
+        candidate["portable"].append("tests/test_science.py::test_not_in_all")
+    elif change == "archive_in_live":
+        candidate["archive"] = candidate["live"][:1]
+    elif change == "empty":
+        candidate["archive"] = []
+    else:
+        candidate["all"].append("")
+    _write_inventories(tmp_path / "before", _paired_inventories())
+    _write_inventories(tmp_path / "after", candidate)
+    output = tmp_path / "comparison.json"
+    assert performance.compare_collections(tmp_path / "before", tmp_path / "after", output) == 1
+    assert json.loads(output.read_text())["checks"]["valid_partitions"] is False
+
+
+def test_compare_collections_cli_accepts_identical_inventories_and_refuses_missing_inputs(tmp_path: Path) -> None:
+    for side in ("before", "after"):
+        _write_inventories(tmp_path / side, _paired_inventories())
+    output = tmp_path / "comparison.json"
+    command = [sys.executable, "-B", str(SCRIPTS / "ci_performance.py"), "compare-collections",
+               "--before", str(tmp_path / "before"), "--after", str(tmp_path / "after"), "--output", str(output)]
+    assert subprocess.run(command, capture_output=True, check=False).returncode == 0
+    assert json.loads(output.read_text())["success"] is True
+    (tmp_path / "before/all.after").unlink()
+    assert subprocess.run(command, capture_output=True, check=False).returncode == 1
+    assert json.loads(output.read_text())["success"] is False
+
+
+def test_workflow_compares_genuine_collections_before_paired_timings() -> None:
+    workflow = (SCRIPTS.parent / ".github/workflows/ci-performance.yml").read_text()
+    assert workflow.count("9e74fa07831fad3b283495308df186c7b9173f86") == 2
+    step = workflow.split("      - name: Collect both real partitions", 1)[1].split("      - name:", 1)[0]
+    assert "id: collection_comparison" in step and "if:" not in step
+    assert 'cd "$measured"' in step and "for variant in before after" in step
+    assert step.index("uv pip install --no-deps --no-build-isolation --editable .") < step.index('ci_runner.py" collect')
+    assert 'ci_runner.py" collect --output "$RESULTS/$variant/collections"' in step
+    assert 'cmp "$RESULTS/resolved-conda-explicit.txt"' in step
+    assert 'cmp "$RESULTS/before/collection-environment/conda-explicit.txt"' in step
+    assert 'ci_performance.py" compare-collections' in step
+    assert workflow.index("id: collection_comparison") < workflow.index("- name: Ordinary first/repeat")
+    assert "if: ${{ success() && steps.collection_comparison.outcome == 'success' }}" in workflow
+    assert workflow.count("if: ${{ always() && steps.scientific_environment.outcome == 'success' }}") == 2
+    assert workflow.count("if: always()") == 2

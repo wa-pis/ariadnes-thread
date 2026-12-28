@@ -9,6 +9,7 @@ import argparse
 import atexit
 import cProfile
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -23,6 +24,7 @@ from typing import Any
 import xml.etree.ElementTree as ET
 
 from ci_common import redact_value
+from ci_runner import validate_collections
 
 MODULE = "space_nav.research_precision_campaign"
 NODES = (
@@ -35,6 +37,13 @@ FOCUSED_MODULES = (
     "tests/test_research_common_entry_coast_campaign.py",
     "tests/test_research_cutoff_state_coast.py",
     "tests/test_research_departure_campaign.py",
+)
+CI_INFRASTRUCTURE_MODULES = (
+    "tests/test_ci_observability.py",
+    "tests/test_ci_performance.py",
+    "tests/test_ci_performance_scaling.py",
+    "tests/test_immutable_test_template.py",
+    "tests/test_precision_test_checkout.py",
 )
 ORIGINAL_POPEN = subprocess.Popen
 
@@ -360,6 +369,74 @@ def collection_inventory(directory: Path, modules: list[str]) -> list[str]:
     return nodes
 
 
+def compare_collections(before: Path, after: Path, output: Path) -> int:
+    """Require genuine lane inventories to preserve baseline coverage and order."""
+    names = ("all", "portable", "live", "archive")
+    inventories: dict[str, dict[str, list[str]]] = {}
+    partitions: dict[str, dict[str, Any]] = {}
+    inputs: dict[str, dict[str, Any]] = {}
+    read_errors: dict[str, str] = {}
+    for variant, directory in (("before", before.resolve()), ("after", after.resolve())):
+        inventories[variant], inputs[variant] = {}, {}
+        try:
+            partitions[variant] = validate_collections(directory, "after")
+        except (OSError, UnicodeError) as error:
+            partitions[variant] = {"success": False, "errors": {"read": str(error)}}
+        for name in names:
+            path = directory / f"{name}.after"
+            try:
+                raw = path.read_bytes()
+                inventories[variant][name] = raw.decode("utf-8").splitlines()
+                inputs[variant][name] = {"path": str(path), "bytes": len(raw),
+                                         "sha256": sha256(raw).hexdigest()}
+            except (OSError, UnicodeError) as error:
+                inventories[variant][name] = []
+                read_errors[f"{variant}.{name}"] = str(error)
+        misplaced_archive = (set(inventories[variant]["archive"])
+                             - set(inventories[variant]["portable"]))
+        if misplaced_archive:
+            partitions[variant]["errors"]["archive_outside_portable"] = sorted(misplaced_archive)
+            partitions[variant]["success"] = False
+    comparison: dict[str, dict[str, Any]] = {}
+    for name in names:
+        original, candidate = inventories["before"][name], inventories["after"][name]
+        original_set, candidate_set = set(original), set(candidate)
+        comparison[name] = {
+            "before_count": len(original), "after_count": len(candidate),
+            "omitted": sorted(original_set - candidate_set),
+            "added": sorted(candidate_set - original_set),
+            "original_order_preserved": [node for node in candidate if node in original_set] == original,
+            "identical": original == candidate,
+        }
+    original_lanes = {node: lane for lane in ("portable", "live")
+                      for node in inventories["before"][lane]}
+    candidate_lanes = {node: lane for lane in ("portable", "live")
+                       for node in inventories["after"][lane]}
+    moved = {node: {"before": lane, "after": candidate_lanes[node]}
+             for node, lane in original_lanes.items()
+             if node in candidate_lanes and candidate_lanes[node] != lane}
+    unexpected = [node for node in comparison["all"]["added"]
+                  if not any(node.startswith(module + "::") for module in CI_INFRASTRUCTURE_MODULES)]
+    checks = {
+        "valid_partitions": all(partition["success"] for partition in partitions.values()),
+        "inputs_readable": not read_errors,
+        "baseline_nodes_preserved": not any(row["omitted"] for row in comparison.values()),
+        "baseline_order_preserved": all(row["original_order_preserved"] for row in comparison.values()),
+        "baseline_lanes_preserved": not moved,
+        "live_inventory_identical": comparison["live"]["identical"],
+        "archive_inventory_identical": comparison["archive"]["identical"],
+        "additions_only_ci_infrastructure": not unexpected,
+    }
+    success = all(checks.values())
+    write_json(output.resolve(), {
+        "diagnostic_only": True, "success": success, "checks": checks,
+        "inputs": inputs, "read_errors": read_errors, "partitions": partitions,
+        "comparison": comparison, "moved_nodes": moved, "unexpected_additions": unexpected,
+        "allowed_added_modules": CI_INFRASTRUCTURE_MODULES,
+    })
+    return int(not success)
+
+
 def benchmark(args: argparse.Namespace) -> int:
     """Run the same two positive nodes; retain failures without retrying them."""
     source, output = args.source.resolve(), args.output.resolve()
@@ -454,6 +531,10 @@ def main() -> int:
     """Choose ordinary observation or an explicitly instrumented diagnostic."""
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="operation", required=True)
+    compare = sub.add_parser("compare-collections")
+    compare.add_argument("--before", type=Path, required=True)
+    compare.add_argument("--after", type=Path, required=True)
+    compare.add_argument("--output", type=Path, required=True)
     run = sub.add_parser("run")
     run.add_argument("--source", type=Path, required=True)
     run.add_argument("--output", type=Path, required=True)
@@ -472,6 +553,8 @@ def main() -> int:
     cold.add_argument("--mode", choices=["counters", "cprofile"], required=True)
     cold.add_argument("entry", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    if args.operation == "compare-collections":
+        return compare_collections(args.before, args.after, args.output)
     if args.operation == "child":
         child(args)
         return 0

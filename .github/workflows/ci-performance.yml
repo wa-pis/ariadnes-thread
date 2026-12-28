@@ -16,9 +16,9 @@ on:
   workflow_dispatch:
     inputs:
       baseline_ref:
-        description: Exact original revision for the paired diagnostic
+        description: Exact current target revision for the paired diagnostic
         required: true
-        default: 7ab4ec64bf8cd1c2abcbbb391792894710b15055
+        default: 9e74fa07831fad3b283495308df186c7b9173f86
         type: string
       candidate_ref:
         description: Candidate revision (empty uses this workflow revision)
@@ -44,7 +44,7 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       GIT_OPTIONAL_LOCKS: '0'
-      BASELINE_REF: ${{ inputs.baseline_ref || '7ab4ec64bf8cd1c2abcbbb391792894710b15055' }}
+      BASELINE_REF: ${{ inputs.baseline_ref || '9e74fa07831fad3b283495308df186c7b9173f86' }}
       CANDIDATE_REF: ${{ inputs.candidate_ref || github.sha }}
     steps:
       - name: Initialize isolated diagnostic paths on this runner
@@ -108,7 +108,25 @@ jobs:
           sudo apt-get install -y strace
           strace --version > "$RESULTS/strace-version.txt"
           conda list --explicit > "$RESULTS/resolved-conda-explicit.txt"
+      - name: Collect both real partitions and compare preserved baseline coverage
+        id: collection_comparison
+        run: |
+          tools="$GITHUB_WORKSPACE/scripts"
+          for variant in before after; do
+            if [ "$variant" = before ]; then measured="$BEFORE"; else measured="$AFTER"; fi
+            cd "$measured"
+            uv pip install --no-deps --no-build-isolation --editable .
+            python "$tools/ci_runner.py" prepare --output "$RESULTS/$variant/collection-environment"
+            cmp "$RESULTS/resolved-conda-explicit.txt" "$RESULTS/$variant/collection-environment/conda-explicit.txt"
+            python "$tools/ci_runner.py" collect --output "$RESULTS/$variant/collections"
+          done
+          cmp "$RESULTS/before/collection-environment/conda-explicit.txt" \
+            "$RESULTS/after/collection-environment/conda-explicit.txt"
+          python "$tools/ci_performance.py" compare-collections \
+            --before "$RESULTS/before/collections" --after "$RESULTS/after/collections" \
+            --output "$RESULTS/collection-comparison.json"
       - name: Ordinary first/repeat and separate instrumented passes
+        if: ${{ success() && steps.collection_comparison.outcome == 'success' }}
         # A failed original node remains failed; continue only to measure the
         # separate candidate and diagnostic passes, never retry a consumed test.
         run: |
