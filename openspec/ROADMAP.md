@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-26. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-29. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -8,6 +8,15 @@ Deliver one physically consistent Moon-to-Mars finite-burn example. M3 remains
 open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
 
+
+## Immediate priority — recover interrupted E46.5
+
+[ADR0458](../docs/adr/0458-preserve-interrupted-balanced-continuation.md)
+retains the lost temporary package and substantial historical logged progress.
+Qualify permanent custody/claims, single ownership and saved-only prefix
+inspection before a distinct authorized recovery. Logs alone do not requalify
+missing raw T2/T3. Published E45.4 remains the authenticated reusable baseline;
+all ADR0457 physics/objective/gates remain fixed. CI repair stays separate.
 
 ## Qualified method — next actual balanced continuation
 

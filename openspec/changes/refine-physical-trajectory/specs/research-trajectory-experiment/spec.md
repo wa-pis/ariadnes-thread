@@ -1,5 +1,34 @@
 ## ADDED Requirements
 
+### Requirement: Preserve interrupted continuation without replaying consumed authority
+
+E46 SHALL follow ADR0458 for the authorized post-reboot recovery, preserving
+ADR0456/ADR0457 physics, seven controls, balanced objective and all gates.
+
+#### Scenario: Preserve unavailable consumed execution
+
+- **WHEN** a reboot removes temporary claims or an execution package
+- **THEN** surviving evidence SHALL be retained with origin, size and SHA256 in permanent storage; missing claims/results SHALL NOT establish unused authority or zero completed work; a permanent consumed run tombstone SHALL prevent replay of the parent Q.
+- **AND** logged probes or accepted summaries without authenticated physical custody SHALL remain historical observations; only independently verified compatible raw computations MAY be reused under an explicit recovery contract.
+
+#### Scenario: Commit progress durably under one owner
+
+- **WHEN** a newly qualified recovery performs native work
+- **THEN** permanent output and one canonical permanent claim registry shared across checkouts SHALL be required; exclusive durable claims and one nonblocking active-run lease SHALL prevent duplicate launch across Qs, while process death SHALL NOT restore consumed authority.
+- **AND** sealed arc directory metadata SHALL be synchronized before next native dispatch, observation evidence before its commit marker, and ordered events before accepted-state advancement; partials and first errors SHALL survive without resetting state or resuming a consumed drive.
+
+#### Scenario: Inspect partial progress without consuming an audit
+
+- **WHEN** a saved-only observer checks an interrupted or active package
+- **THEN** it SHALL reconstruct the last accepted state from authenticated initial data and complete ordered events with unchanged independent scientific checks, list trailing observations/solver returns separately and perform no claims, scientific imports, propagation, optimizer calls or evidence mutation.
+- **AND** incomplete T2, orphan probes/returns and partial refreshes SHALL NOT earn T3 or accepted-state promotion; full saved verification SHALL precede acquiring the sole audit claim, and missing process/result SHALL remain incomplete rather than successful.
+
+#### Scenario: Qualify distinct recovery before science
+
+- **WHEN** the authorized successor is prepared
+- **THEN** its Q SHALL bind the durable protocol, consumed parent, actual source/runtime/collector pins and fresh qualification: artificial hard interruption/publication/duplicate/tamper/orphan/cold-entry tests, authenticated static retained domain, complete frozen portable/live Make, fresh same-generation native packages, independent source review, guarded receipt replay and strict OpenSpec.
+- **AND** published/remote-verified clean dev, pinned Conda/TudatPy/SPICE, space and scientific preflight SHALL precede one distinct recovery from authenticated E45.4; original full T2/conditional T3, progress and 10 m / 1e-4 m/s / 1e-6 kg gates and final actual unreset orbit SHALL remain unchanged, without consumed retry or arbitrary research quotas.
+
 ### Requirement: Continue the accepted full-model seam with independently verified surrogate proposals
 
 E46 SHALL follow ADR0456 from the published E45.4 accepted controls, reusing

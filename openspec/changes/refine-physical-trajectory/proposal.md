@@ -1,3 +1,16 @@
+## Current — durable recovery of interrupted E46.5
+
+[ADR0458](../../../docs/adr/0458-preserve-interrupted-balanced-continuation.md)
+preserves the consumed E46.5 interruption and surviving public progress
+without promoting missing raw evidence. Use the existing E46 method with
+permanent output/claims, atomic durable arc/observation/event commits, a single
+active run owner and nonclaiming saved-only prefix verification. Qualify the
+actual changed entry and publish a distinct recovery Q before science. The
+recovery starts from authenticated E45.4 unless complete original physical
+custody is recovered. ADR0457 balanced objective, physical construction,
+seven controls, T2/conditional T3 and every original gate remain unchanged.
+No consumed retry/resume, arbitrary research quota or periodic automation.
+
 ## Current — balanced E46 proposals, unchanged physical gates
 
 [ADR0457](../../../docs/adr/0457-balance-proposal-blocks-with-strict-physical-gates.md)
