@@ -604,3 +604,5 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 - [0331 — Qualify exactly bounded candidate construction](0331-qualify-strict-bound-candidate.md) — E17.10: 147 manufactured methods / nine groups PASS; independent bit/rational audit and v3 consumers, E17.11 unrun.
 
 - [0455 — Preserve the zero-arc ignition refusal and repair context admission](0455-retain-zero-arc-ignition-refusal.md) — E45.3 consumed before any native arc; fixed-science E45.4 recovery requires fresh qualification and authority.
+
+- [0458 — Preserve interrupted balanced continuation and qualify durable recovery](0458-preserve-interrupted-balanced-continuation.md) — post-reboot inventory preserved; permanent custody/claims and distinct qualified recovery pending, all scientific gates unchanged.
