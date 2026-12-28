@@ -204,11 +204,20 @@ def test_focused_collection_rejects_omitted_module_and_duplicate_or_failed_nodes
 def test_workflow_bootstrap_is_limited_and_environment_shared() -> None:
     workflow = (SCRIPTS.parent / ".github/workflows/ci-performance.yml").read_text()
     assert "branches: [fix/ci-performance]" in workflow
+    push = workflow.split("  push:\n", 1)[1].split("  workflow_dispatch:", 1)[0]
+    assert "    paths:\n" in push
+    assert "scripts/ci_*.py" in push
+    assert "docs/" not in push and "CURRENT_STATE.md" not in push
     assert "workflow_dispatch:" in workflow and "pull_request:" not in workflow
     assert "contents: read" in workflow and "cancel-in-progress: false" in workflow
     assert workflow.count("uses: conda-incubator/setup-miniconda@") == 1
     assert "for variant in before after" in workflow
     assert "cmp \"$BEFORE/environment.yml\" \"$AFTER/environment.yml\"" in workflow
+    assert 'cmp "$GITHUB_WORKSPACE/environment.yml" "$AFTER/environment.yml"' in workflow
+    assert "environment-file: environment.yml\n" in workflow
+    assert "environment-file: ${{ runner.temp }}" not in workflow
+    assert "id: scientific_environment" in workflow
+    assert workflow.count("if: ${{ always() && steps.scientific_environment.outcome == 'success' }}") == 2
     assert "if: always()" in workflow and "fetch-depth: 0" in workflow
     assert "sudo apt-get install -y strace" in workflow
 

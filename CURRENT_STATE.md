@@ -10,7 +10,7 @@ Updated: 2026-12-28. Scope: isolated `fix/ci-performance` branch.
 
 Static inspection finds repeated whole-checkout freezes/audit hashes and redundant synthetic cold parent construction. Compact genuine synthetic checkouts and remote before/after profiling are implemented. Integrated local infrastructure verification passed 59 tests in 10.64 s; runtime improvement and preserved required full-suite coverage remain unverified. No timeout or scientific gate is relaxed.
 
-Published3928a19 retained the initial repair and59-test check. Its first diagnostic failed before jobs because runner context was used at job-level env; corrected semantics and60 infrastructure tests now pass. Next: publish the startup correction only on this branch, measure on independent Linux, then complete focused and full portable/live verification plus unchanged repeat success. No merge or push to dev, remote cancellation or history rewrite is authorized.
+Published3928a19 retained the initial repair and59-test check. Its first diagnostic failed before jobs because runner context was used at job-level env; corrected semantics and60 infrastructure tests passed. The next diagnostic reached disk preflight but refused an absolute Conda environment path before paired measurements; its20 system-Python fallback scaling rows are unqualified. Relative-path/setup guards and an all/portable/live coverage partition now pass80 infrastructure tests. Next: publish the startup correction only on this branch, measure on independent Linux, then complete focused and full portable/live verification plus unchanged repeat success. No merge or push to dev, remote cancellation or history rewrite is authorized.
 
 ## Concurrent research is protected
 

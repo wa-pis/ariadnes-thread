@@ -59,6 +59,133 @@ def test_explicit_skip(): pass
                for event in events)
 
 
+@pytest.mark.parametrize("omit_archive", [False, True])
+def test_actual_collections_preserve_archive_selection_and_reject_an_omitted_node(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, omit_archive: bool) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    root, output = tmp_path / "project", tmp_path / "reports"
+    project(root, """import pytest
+@pytest.mark.parametrize('value', [3, 1])
+def test_portable(value): pass
+@pytest.mark.live
+def test_live(): pass
+@pytest.mark.archive
+def test_archive(): pass
+""")
+    (root / "pytest.ini").write_text("[pytest]\nmarkers =\n live: live lane\n archive: historical lane\n")
+    (root / "conftest.py").write_text("""import pytest
+def pytest_addoption(parser):
+    parser.addoption('--offline', action='store_true')
+    parser.addoption('--run-archive', action='store_true')
+def pytest_collection_modifyitems(config, items):
+    kept, excluded = [], []
+    for item in items:
+        archive = item.get_closest_marker('archive')
+        if archive and not config.getoption('--run-archive'):
+            item.add_marker(pytest.mark.skip(reason='artificial historical environment'))
+        if config.getoption('--offline') and (item.get_closest_marker('live')
+""" + f"                                               or ({omit_archive!r} and archive)):\n" + """            excluded.append(item)
+        else:
+            kept.append(item)
+    if excluded:
+        config.hook.pytest_deselected(items=excluded)
+        items[:] = kept
+""")
+    output.mkdir()
+    monkeypatch.chdir(root)
+    assert runner.collect(output, "after") == int(omit_archive)
+    prefix = "test_example.py::test_"
+    all_nodes = [prefix + name for name in ("portable[3]", "portable[1]", "live", "archive")]
+    assert (output / "all.after").read_text().splitlines() == all_nodes
+    assert (output / "live.after").read_text().splitlines() == [prefix + "live"]
+    assert (output / "archive.after").read_text().splitlines() == [prefix + "archive"]
+    expected_portable = [all_nodes[0], all_nodes[1], *([] if omit_archive else [all_nodes[3]])]
+    assert (output / "portable.after").read_text().splitlines() == expected_portable
+    validation = json.loads((output / "collections.after.json").read_text())
+    assert validation["success"] is (not omit_archive)
+    assert validation["errors"] == ({"omitted_nodes": [prefix + "archive"]} if omit_archive else {})
+    for name, options in {"all": [], **runner.LANES}.items():
+        result = json.loads((output / f"collect-{name}.after.result.json").read_text())
+        assert result["command"] == [sys.executable, "-m", "pytest", "-p", "ci_report",
+                                     "--collect-only", "-q", *options]
+        assert (output / f"collect-{name}.after/nodeids.txt").read_text() == (output / f"{name}.after").read_text()
+
+
+@pytest.mark.parametrize("inventory,mutation,error", [
+    ("all", "missing", "missing_all"),
+    ("portable", "missing", "missing_portable"),
+    ("live", "missing", "missing_live"),
+    ("archive", "missing", "missing_archive"),
+    ("all", "empty", "empty_all"),
+    ("portable", "empty", "empty_portable"),
+    ("live", "empty", "empty_live"),
+    ("archive", "empty", "empty_archive"),
+    ("all", "duplicate", "duplicates_all"),
+    ("portable", "duplicate", "duplicates_portable"),
+    ("live", "duplicate", "duplicates_live"),
+    ("archive", "duplicate", "duplicates_archive"),
+    ("live", "overlap", "overlapping_lanes"),
+    ("portable", "omit", "omitted_nodes"),
+    ("portable", "extra", "extra_nodes"),
+    ("archive", "extra", "extra_archive_nodes"),
+    ("all", "blank", "blank_all"),
+])
+def test_collection_validation_rejects_incomplete_or_ambiguous_inventories(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+        inventory: str, mutation: str, error: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    portable, live, archive = (f"test_fixture.py::test_{name}" for name in ("portable", "live", "archive"))
+    inventories = {"all": [portable, live, archive], "portable": [portable, archive],
+                   "live": [live], "archive": [archive]}
+    nodes = inventories[inventory]
+    if mutation == "empty":
+        nodes.clear()
+    elif mutation == "duplicate":
+        nodes.append(nodes[0])
+    elif mutation == "overlap":
+        nodes.append(portable)
+    elif mutation == "omit":
+        nodes.remove(archive)
+    elif mutation == "extra":
+        nodes.append("test_fixture.py::test_not_collected")
+    elif mutation == "blank":
+        nodes.append("")
+    for name, values in inventories.items():
+        if name != inventory or mutation != "missing":
+            (tmp_path / f"{name}.after").write_text("\n".join(values) + ("\n" if values else ""))
+    before = {path.name: path.read_bytes() for path in tmp_path.iterdir()}
+    result = runner.validate_collections(tmp_path, "after")
+    assert result["success"] is False and error in result["errors"]
+    assert {path.name: path.read_bytes() for path in tmp_path.iterdir()} == before
+
+
+def test_failed_collection_keeps_all_reports_without_validating_partial_inventories(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    labels = []
+
+    def failed_collect(command: list[str], output: Path, label: str, env: dict[str, str],
+                       *, quiet_collection: bool) -> int:
+        labels.append(label)
+        report = Path(env["ARIADNA_CI_REPORT_DIR"])
+        report.mkdir()
+        (report / "nodeids.txt").write_text("test_fixture.py::test_preserved\n")
+        return 7 if label == "collect-live.after" else 0
+
+    def unexpected_validation(output: Path, suffix: str) -> dict[str, Any]:
+        pytest.fail("failed collections must retain their own original failure")
+
+    monkeypatch.setattr(runner, "run", failed_collect)
+    monkeypatch.setattr(runner, "validate_collections", unexpected_validation)
+    assert runner.collect(tmp_path, "after") == 1
+    assert labels == [f"collect-{name}.after" for name in ("all", *runner.LANES)]
+    assert all((tmp_path / f"{name}.after").is_file() for name in ("all", *runner.LANES))
+    assert not (tmp_path / "collections.after.json").exists()
+
+
 @pytest.mark.parametrize("missing", ["commit", "path", "historical-input"])
 def test_history_checks_design_pin_fields_and_names_the_missing_git_object(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, missing: str,

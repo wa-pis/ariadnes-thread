@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 import os
@@ -213,9 +214,9 @@ def pytest_environment(report: Path) -> dict[str, str]:
 
 
 def collect(output: Path, suffix: str) -> int:
-    """Keep all three genuine collections, including parameterized nodeids."""
+    """Keep every genuine collection and verify the mandatory lane partition."""
     failed = False
-    for name, options in LANES.items():
+    for name, options in {"all": [], **LANES}.items():
         report = output / f"collect-{name}.{suffix}"
         code = run([sys.executable, "-m", "pytest", "-p", "ci_report", "--collect-only", "-q",
                     *options], output, f"collect-{name}.{suffix}", pytest_environment(report),
@@ -227,8 +228,50 @@ def collect(output: Path, suffix: str) -> int:
             count = sum(1 for _ in nodes.open(encoding="utf-8"))
             print(f"Collected {count} {name} nodeids (exit {code}); full list: {name}.{suffix}", flush=True)
         else:
+            print(f"Missing {name} collection report: {nodes}", flush=True)
             failed = True
-    return int(failed)
+    if failed:
+        return 1
+    result = validate_collections(output, suffix)
+    report = output / f"collections.{suffix}.json"
+    write_json(report, result)
+    if not result["success"]:
+        print(f"Collection inventory validation failed: {', '.join(result['errors'])}; "
+              f"details: {report}", flush=True)
+    return int(not result["success"])
+
+
+def validate_collections(output: Path, suffix: str) -> dict[str, Any]:
+    """Reject missing, duplicate or omitted nodes without changing selection."""
+    inventories: dict[str, list[str]] = {}
+    errors: dict[str, Any] = {}
+    for name in ("all", *LANES):
+        path = output / f"{name}.{suffix}"
+        if not path.is_file():
+            errors[f"missing_{name}"] = str(path)
+            inventories[name] = []
+            continue
+        nodes = path.read_text().splitlines()
+        inventories[name] = nodes
+        if not nodes:
+            errors[f"empty_{name}"] = True
+        if "" in nodes:
+            errors[f"blank_{name}"] = True
+        duplicates = sorted(node for node, count in Counter(nodes).items() if count > 1)
+        if duplicates:
+            errors[f"duplicates_{name}"] = duplicates
+    all_nodes, portable, live, archive = (set(inventories[name])
+                                           for name in ("all", "portable", "live", "archive"))
+    for name, nodes in {
+        "overlapping_lanes": portable & live,
+        "omitted_nodes": all_nodes - (portable | live),
+        "extra_nodes": (portable | live) - all_nodes,
+        "extra_archive_nodes": archive - all_nodes,
+    }.items():
+        if nodes:
+            errors[name] = sorted(nodes)
+    return {"counts": {name: len(nodes) for name, nodes in inventories.items()},
+            "errors": errors, "success": not errors}
 
 
 def validate_reports(output: Path, lane: str, suffix: str = "after") -> dict[str, Any]:

@@ -166,3 +166,30 @@ partial records remain in the new evidence; a distinct minimal prefix and
 private uv cache resolve preparation. The original researcher checkout,
 scientific environment, Q and automation are untouched; this task neither
 restarts E46 nor claims a newly audited outcome for its interrupted run.
+
+## Environment-path and inventory checks
+
+[Second startup evidence](experiments/0458-ci-performance/environment-path-repair-01.json)
+retains run52371775910 at ac81ce5. Checkout and disk preflight passed:
+79,863,365,632 available bytes against26,653,381,023 required. The pinned
+setup-miniconda implementation joins `environment-file` to the workspace;
+its absolute input therefore caused ENOENT before resolving an environment.
+Use workspace-relative `environment.yml` and require byte equality with both
+measured revisions. Focus/scaling now require successful environment setup;
+the original20 fallback system-Python scaling rows are retained but excluded
+from the planned controlled comparison. No scientific calculation occurred.
+
+CI now additionally collects the plain all inventory, preserving the existing
+portable/live/archive collections and selection flags. It rejects missing,
+empty, duplicate, overlapping, omitted or extra mandatory nodes and requires
+archive nodes to belong to all. Enforcement precedes lane execution in the
+workflow; standalone lane calls are not claimed to invoke this guard.
+The full small infrastructure suite passes80 tests in13.69s; global Ruff,
+strict validation and workflow semantics pass. Existing test identities are
+preserved. Documentation-only branch pushes no longer repeat the benchmark.
+
+Read-only inspection also finds a remaining whole-checkout hash path in
+`research_continuous_cli._frozen`; actual complete-lane measurements must
+determine whether further repair is needed. It is not silently optimized or
+excluded. The repeated hash cost is test count times checkout bytes, not a
+proven intrinsically quadratic algorithm. Full qualification remains pending.
