@@ -211,5 +211,16 @@ def test_workflow_bootstrap_is_limited_and_environment_shared() -> None:
     assert "cmp \"$BEFORE/environment.yml\" \"$AFTER/environment.yml\"" in workflow
     assert "if: always()" in workflow and "fetch-depth: 0" in workflow
     assert "sudo apt-get install -y strace" in workflow
+
+
+def test_runner_paths_are_initialized_in_steps_before_first_use() -> None:
+    workflow = (SCRIPTS.parent / ".github/workflows/ci-performance.yml").read_text()
+    before_steps, steps = workflow.split("    steps:\n", 1)
+    assert "runner.temp" not in before_steps
+    assert "Initialize isolated diagnostic paths on this runner" in steps
+    for name, suffix in (("RESULTS", ""), ("BEFORE", "-before"), ("AFTER", "-after")):
+        assignment = f'echo "{name}=$RUNNER_TEMP/ariadna-ci-performance{suffix}" >> "$GITHUB_ENV"'
+        assert assignment in steps
+        assert steps.index(assignment) < steps.index('mkdir -p "$RESULTS"')
     assert "ci_performance.py\" focused" in workflow
     assert "--output \"$RESULTS/candidate-focused\"" in workflow

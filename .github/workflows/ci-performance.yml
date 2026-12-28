@@ -36,12 +36,14 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       GIT_OPTIONAL_LOCKS: '0'
-      RESULTS: ${{ runner.temp }}/ariadna-ci-performance
-      BEFORE: ${{ runner.temp }}/ariadna-ci-performance-before
-      AFTER: ${{ runner.temp }}/ariadna-ci-performance-after
       BASELINE_REF: ${{ inputs.baseline_ref || '7ab4ec64bf8cd1c2abcbbb391792894710b15055' }}
       CANDIDATE_REF: ${{ inputs.candidate_ref || github.sha }}
     steps:
+      - name: Initialize isolated diagnostic paths on this runner
+        run: |
+          echo "RESULTS=$RUNNER_TEMP/ariadna-ci-performance" >> "$GITHUB_ENV"
+          echo "BEFORE=$RUNNER_TEMP/ariadna-ci-performance-before" >> "$GITHUB_ENV"
+          echo "AFTER=$RUNNER_TEMP/ariadna-ci-performance-after" >> "$GITHUB_ENV"
       - name: Check out profiling tools and complete source history
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:

@@ -1,0 +1,182 @@
+{
+  "all_members_verified": true,
+  "archive": "workflow-startup-repair-01.zip",
+  "archive_bytes": 74601,
+  "archive_sha256": "7149ca5182fb3ac5de86bebe78cfbe62331c6146c5e49d8147ce4d9533cb70d6",
+  "base": "3928a1963b7f76d4c2dbebdce2648d9c64b9b7f8",
+  "cause": "runner context unavailable at job-level env; three errors independently reproduced with actionlint1.7.12",
+  "environment": "runtime-02 minimal development only; no native provisioning",
+  "failed": 0,
+  "fix": "Initialize paths from RUNNER_TEMP through GITHUB_ENV in the first step",
+  "full_linux_performance_and_qualification": "pending",
+  "initial_recovery_failures_retained": true,
+  "isolated_editable_import_verified": true,
+  "members": {
+    "recovery/condarc.yml": {
+      "bytes": 169,
+      "sha256": "2a2018393885c52fdb18ce6fb93c6a9476690c2a246bb44f3cc2c7ae54f29751"
+    },
+    "recovery/development-env-create-02.json": {
+      "bytes": 199,
+      "sha256": "87168232d47b8c72cce6eec2268f226d3babc14f09a0b831b237a8a2be732621"
+    },
+    "recovery/development-env-create-02.stderr": {
+      "bytes": 484,
+      "sha256": "7cdeb6a63ea9772fbcd4022e17ae31620fbe7dd535ec2a39f5629ecf86eb9855"
+    },
+    "recovery/development-env-create-03.json": {
+      "bytes": 9430,
+      "sha256": "7a4838e48c6354338b5374be31b6048a7a1c4573af8dad0f2d69f0acfb71eabf"
+    },
+    "recovery/development-env-create-03.stderr": {
+      "bytes": 484,
+      "sha256": "7cdeb6a63ea9772fbcd4022e17ae31620fbe7dd535ec2a39f5629ecf86eb9855"
+    },
+    "recovery/development-env-create.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "recovery/development-env-dry-run.json": {
+      "bytes": 9443,
+      "sha256": "edbea263e842e37a580d2a56585b5f22ee3b77196a7405a1e56ecd24e09b90be"
+    },
+    "recovery/infrastructure-qualified-02.stderr": {
+      "bytes": 100,
+      "sha256": "d5271efd1d0a7d78c70a83441a8b94bcdae3b1d615cb5d1e8ef27a8e22dc4173"
+    },
+    "recovery/infrastructure-qualified-02.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "recovery/infrastructure-qualified-03.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "recovery/infrastructure-qualified-03.stdout": {
+      "bytes": 203,
+      "sha256": "579afc38551843c43441e64857c7dc28ba21685bf44d409b73763d149029226a"
+    },
+    "recovery/infrastructure-qualified-03.xml": {
+      "bytes": 8906,
+      "sha256": "49cbf7432b7def0fff8e333e2be0647be4e1f916597774a03479217ace2b7313"
+    },
+    "recovery/infrastructure-qualified-04.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "recovery/infrastructure-qualified-04.stdout": {
+      "bytes": 203,
+      "sha256": "7f402b6062588445ebfddda725c4b062791052a2fe32f47c74cac47f974f10b8"
+    },
+    "recovery/infrastructure-qualified-04.xml": {
+      "bytes": 8906,
+      "sha256": "b44045237f39edfdb247f3a407d372bfc46e4bea0e4a9c62eae759f7ed3eaeb9"
+    },
+    "review/actionlint-fixed.json": {
+      "bytes": 557,
+      "sha256": "06ffa34c21af4a6a3014e20f04bf80fb2982434676d7b72c8dff8a8e01d6cd85"
+    },
+    "review/actionlint-fixed.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "review/actionlint-fixed.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "review/actionlint-original.json": {
+      "bytes": 454,
+      "sha256": "ff61dfe62809483ba5df31d11ff4593e888d373acc07ca997f4633eb8cba7d25"
+    },
+    "review/actionlint-original.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "review/actionlint-original.stdout": {
+      "bytes": 927,
+      "sha256": "8ccb8ed12ccd3f833f008eac4e321f3d5abb6a983f18002e9698d59cc3ac65a3"
+    },
+    "review/actionlint-release.json": {
+      "bytes": 23693,
+      "sha256": "5f450ac8fe8b8db0d996730dfe02a8c54f97ac466e406929fc4174d1959a0218"
+    },
+    "review/ci_performance.py": {
+      "bytes": 25118,
+      "sha256": "bb423014c91f5b79a86de0a26ca1b3baa5957164b39725e8ab66a8a62258697f"
+    },
+    "review/ci_performance_scaling.py": {
+      "bytes": 14267,
+      "sha256": "71b8f984a2859deff532d7487aeffde189b9be08fe77af48aef4daab7fa8a5ed"
+    },
+    "review/forensics-summary.json": {
+      "bytes": 15534,
+      "sha256": "1c4c88c3f204ef04be0105a1072ecbd508a4f1af04a70ee6bf56d52f36a83811"
+    },
+    "review/forensics.base64": {
+      "bytes": 21059,
+      "sha256": "4975a5bb10b0551c06d33b04b359fca80c2c5eea0cfaa183c0e2a0448abb0bdb"
+    },
+    "review/helper.base64": {
+      "bytes": 5239,
+      "sha256": "7e55199d4fb14a0c6b19c1077c6b41086e4ba7853c97a38fac1f2bde521f9f26"
+    },
+    "review/jobs-52160615219.json": {
+      "bytes": 27,
+      "sha256": "b3dab5870ff3a8209160335de7c1077b89e461d875d9041ac9d8b8ed7c1666f6"
+    },
+    "review/latest-runs.json": {
+      "bytes": 270,
+      "sha256": "876593f44e587b4c01876630a76989007c9ed0a9a3baa0d889b13093627ad0e8"
+    },
+    "review/precision_test_checkout.py": {
+      "bytes": 3864,
+      "sha256": "af3fc7829f02843ba4aa1421cb7c413dce327169fcc3aed693e10a8d6118bed9"
+    },
+    "review/profiler.base64": {
+      "bytes": 34052,
+      "sha256": "e1bd1aa82cc959906f2502cbe6f641afb4d841b6febe4a1af299c5619b5055e9"
+    },
+    "review/repository.json": {
+      "bytes": 63,
+      "sha256": "f2e5eef615eae09a28c38d963bee1eed985ec785aa7807d1c327897f14217f0f"
+    },
+    "review/review-files-manifest.json": {
+      "bytes": 2912,
+      "sha256": "a6e2f7a6d9a8f932bd4af460248886179ecbd5a04c9aca3fe481560e7887f72d"
+    },
+    "review/review-summary.json": {
+      "bytes": 1747,
+      "sha256": "96459ae7eb2030671bd15f6168ae9b6061ae3488401905d5d0147957f1baf445"
+    },
+    "review/run-52160615219.json": {
+      "bytes": 12233,
+      "sha256": "94c8386cc549a69d8d6614bc0e9ca0271e71e5e4175d71e3f2d3e8f78656039a"
+    },
+    "review/scaling.base64": {
+      "bytes": 19343,
+      "sha256": "9e92a0c9fd4aef15752cec9b9aab67ef3061861e14caaebd23858f5dea688cc0"
+    },
+    "review/workflow.base64": {
+      "bytes": 9355,
+      "sha256": "e6e090a7e14d4af7c9db7391941d09261cf345d461fcf5e87c7c4086b16d3f1a"
+    },
+    "review/workflow.yml": {
+      "bytes": 6899,
+      "sha256": "b6431b06a8a9f0ad3f8c7aae19a1d1b88f8e4689558f2b16f3c6d773b42ff72d"
+    },
+    "tools/actionlint_1.7.12_checksums.txt": {
+      "bytes": 1130,
+      "sha256": "433028cf0ba3c42163ea1a668dedce30fcdbe84fe912b1a5e288c006eab8a4f5"
+    },
+    "tools/verification.json": {
+      "bytes": 558,
+      "sha256": "a8cea7eaf7cc440fdd16a06a5352213f4a12166a1971ad5abbc578af0bd7d544"
+    }
+  },
+  "original_jobs": 0,
+  "original_run": 52160615219,
+  "pytest_wall_s": 10.33,
+  "scientific_execution_in_original_run": false,
+  "skipped": 0,
+  "test_count": 60
+}

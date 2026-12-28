@@ -144,3 +144,25 @@ logical pin-stream bytes exclude additional archive/member hash constructors.
 Full required lanes, before/after Linux performance and unchanged repeat success
 remain pending. Publication to the isolated branch enables those remote checks
 and is not an implementation-completion or scientific-qualification claim.
+
+## Diagnostic startup correction and recovery
+
+[Workflow startup evidence](experiments/0458-ci-performance/workflow-startup-repair-01.json)
+preserves the original run52160615219 at3928a19: failure before any job or
+test started. Independent actionlint1.7.12, verified against official binary
+digests/checksums, reproduces three unavailable `runner` context errors in
+job-level environment definitions. The correction initializes paths from
+`RUNNER_TEMP` through `GITHUB_ENV` in the first step; a new regression checks
+context placement and initialization order. Corrected and existing workflows
+pass semantic validation. The integrated infrastructure run passes all60 tests
+in10.33s after an isolated editable import check. Full Linux measurements and
+required lanes remain pending; no earlier failed run is retried or rewritten.
+
+The Mac rebooted after the earlier session; the previous temporary CI clone
+and tracked E46 PID are absent. A self-contained clone recovered the published
+branch into a durable directory with verified source hashes and separate
+inodes. Initial development-environment registration/cache failures and their
+partial records remain in the new evidence; a distinct minimal prefix and
+private uv cache resolve preparation. The original researcher checkout,
+scientific environment, Q and automation are untouched; this task neither
+restarts E46 nor claims a newly audited outcome for its interrupted run.
