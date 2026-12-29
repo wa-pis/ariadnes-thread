@@ -228,6 +228,34 @@ def test_workflow_bootstrap_is_limited_and_environment_shared() -> None:
     assert workflow.count(verified) == 2
     assert "if: always()" in workflow and "fetch-depth: 0" in workflow
     assert "sudo apt-get install -y strace" in workflow
+    normal = (SCRIPTS.parent / ".github/workflows/ci.yml").read_text()
+    sanitizers = []
+    for current, expected_setups in ((workflow, 1), (normal, 2)):
+        setups = current.split("uses: conda-incubator/setup-miniconda@")[1:]
+        assert len(setups) == expected_setups
+        for setup in setups:
+            block = setup.split("\n      - ", 1)[0]
+            assert "\n        env:\n" in block
+            assert block.index("\n        env:") < block.index("\n        with:")
+            environment = block.split("\n        env:\n", 1)[1].split("\n        with:", 1)[0]
+            assert environment.splitlines().count("          CONDA_ENVIRONMENT_SPECIFIER: explicit") == 1
+            assert "miniconda-version: latest\n" in block
+            assert "miniforge-" not in block and "mamba-version:" not in block
+            assert "use-mamba: false\n" in block
+            assert "conda-version: '26.11.0'\n" in block
+            assert "auto-update-conda: false\n" in block
+            assert "channels: conda-forge\n" in block
+            assert "conda-remove-defaults: true\n" in block
+        sanitizers.extend(block for block in current.split("      - ")
+                          if block.startswith("name: Sanitize "))
+    assert len(sanitizers) == 4
+    for block in sanitizers:
+        # A failed environment can leave an activation command in the login
+        # profile. Preserve failure evidence with the host's available Python.
+        assert "shell: bash --noprofile --norc -e -o pipefail {0}\n" in block
+        assert "run: python3 " in block and " sanitize --output " in block
+        assert ("if: always()\n" in block
+                or "if: ${{ always() && inputs.verify_make_check }}\n" in block)
 
 
 def test_runner_paths_are_initialized_in_steps_before_first_use() -> None:

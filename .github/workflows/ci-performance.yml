@@ -107,10 +107,16 @@ jobs:
       - name: Create one shared recorded scientific environment on this independent runner
         id: scientific_environment
         uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        env:
+          # Keep the authenticated relative environment.yml; select its format explicitly.
+          CONDA_ENVIRONMENT_SPECIFIER: explicit
         with:
-          miniforge-version: latest
+          miniconda-version: latest
           conda-version: '26.11.0'
           auto-update-conda: false
+          use-mamba: false
+          channels: conda-forge
+          conda-remove-defaults: true
           environment-file: ${{ steps.ci_environment.outputs.environment_file }}
           activate-environment: space-nav-ci-performance
           auto-activate-base: false
@@ -190,7 +196,8 @@ jobs:
             --source "$AFTER" --output "$RESULTS/scaling"
       - name: Sanitize all available diagnostic evidence
         if: always()
-        run: python scripts/ci_runner.py sanitize --output "$RESULTS"
+        shell: bash --noprofile --norc -e -o pipefail {0}
+        run: python3 scripts/ci_runner.py sanitize --output "$RESULTS"
       - name: Upload available evidence including failed and incomplete attempts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

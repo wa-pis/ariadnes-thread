@@ -446,3 +446,33 @@ tests require staging/creation/verification order and both dependency guards.
 Independent review also required rejected report/output paths to leave every
 source file unchanged and authenticated lock bytes to be reused without a
 second unauthenticated read. No full scientific lane runs on the research host.
+
+
+### Explicit-file installer and failure-handler correction
+
+[Attempt52469411247](https://github.com/wa-pis/ariadnes-thread/actions/runs/52469411247)
+at9447eaf preserves a genuine setup failure. Staging and relative-path handling
+succeed, but the pinned action invokes `mamba create --file environment.yml`.
+Mamba selects its YAML parser from the filename and rejects `@EXPLICIT`.
+The action's Miniforge base-tool provider resets `useMamba=true` even when the
+input requests false; that input alone would not correct this pinned version.
+Use its supported fresh Miniconda installer path, `use-mamba: false`, no
+Mamba-version input, and Conda26.11.0. Configure conda-forge and remove defaults
+for the base-tool update. Conda26.11 also prioritizes filename detection; set
+its documented configuration parameter through step-scoped
+`CONDA_ENVIRONMENT_SPECIFIER: explicit` to select the explicit plugin before
+filename detection. Its omitted `--format` uses a NULL default that preserves
+the environment setting. This experimental parameter is coupled to the
+reviewed, pinned Conda version; a version update requires revalidation. The scientific environment still comes exclusively
+from the same authenticated389-package explicit listing; verify its complete
+raw export before running dependent work. The original source YAML and all
+12 direct builds/URLs remain unchanged.
+
+The failed setup also leaves a Conda activation in the login profile. The
+ordinary always-run sanitizer consequently fails before reaching Python;
+its raw artifact and full failure log are retained. Run all four always-run
+sanitizers with non-login Bash and host `python3`, retaining unconditional
+upload. The actual failed control proves all five dependent measurement,
+collection, focus and scaling steps skip. No measurement is inferred from
+this attempt. Fresh hosted provisioning, controlled comparisons and both
+full exact-HEAD qualification runs remain mandatory.
