@@ -550,6 +550,8 @@ episodes; current work is defined above. Old incomplete gates remain open.
 
 ## CI performance isolation
 
+- [ ] CI-P6 Investigate portable149–234min variance and all19 remaining continuous-CLI freezes using the [Linux observation plan](../../../docs/adr/experiments/0458-ci-performance/portable-variance-plan.md): authenticate old phase evidence, measure unchanged source on independent runners with ordinary versus separate hash observation, capture full-lane/per-phase CPU and reported capacity, preserve all19 content checks and original timeouts, and pass fresh portable/live/Ruff/strict qualification before publishing conclusions. Previous141a29 repeated success is distinct from this passive observer revision; no recovery run is authorized.
+
 Operational repair under [CI ADR0458](../../../docs/adr/0458-isolate-synthetic-ci-cost-from-retained-archives.md); does not advance M3 or authorize a mission run. Historical be8 completed two unchanged full-CI runs against its original7ab/16c source context. The checkboxes below record the publication-time snapshot of new9e74 integration with reproducible provisioning at1a21a50; be8 receipts cannot qualify changed recovery sources. Subsequent two exact final-HEAD normal Actions successes and external receipts determine terminal readiness without another self-including evidence commit. Preserve all independent recovery additions above.
 
 - [x] CI-P1 Preserve and independently compare runs 730/732/734/735, exact source/environment identities, node phases and unfinished coverage. Verified original API/logs and all 93 retained small-artifact members; see ADR0458 evidence, without causal attribution from timing alone.

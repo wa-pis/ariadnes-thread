@@ -13,6 +13,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import resource
 import runpy
 import signal
 import subprocess
@@ -27,6 +28,24 @@ from ci_common import redact_value
 from ci_runner import validate_collections
 
 MODULE = "space_nav.research_precision_campaign"
+CONTINUOUS_MODULE = "space_nav.research_continuous_cli"
+# This is the maintained artificial launcher, not an arbitrary substring match.
+# Keep its isolation flags, original argv and real supervisor/worker intact.
+CONTINUOUS_LAUNCHER = """
+import json
+from pathlib import Path
+import sys
+from space_nav import research_continuous_cli as entry
+from space_nav import research_orbit_campaign as campaign
+lock_root = Path(sys.argv[1])
+request, output = sys.argv[2:]
+wrapper = json.loads(Path(request).read_bytes())
+admission = json.loads(Path(wrapper['admission_request']['path']).read_bytes())
+assert admission['data_profile'] == 'synthetic-qualification'
+original_path = Path
+campaign.Path = lambda value: lock_root if str(value) == '/tmp' else original_path(value)
+raise SystemExit(entry.main([request, output]))
+"""
 NODES = (
     "tests/test_research_precision_campaign.py::test_actual_cold_entry_scientific_stops[success-point-consistency-6]",
     "tests/test_research_step_refinement_campaign.py::test_step_cold_only_two_fresh_rows[success-point-consistency]",
@@ -66,6 +85,11 @@ class Probe:
         self.active: dict[int, tuple[str, float, float]] = {}
         self.read_calls = self.read_bytes = self.pin_updates = self.pin_bytes = 0
         self.pin_paths: set[str] = set()
+        self.completed_continuous_pins = 0
+        self.frozen_calls: list[dict[str, Any]] = []
+        self.active_freezes: dict[int, tuple[dict[str, Any], resource.struct_rusage,
+                                            resource.struct_rusage]] = {}
+        self.c_operations: dict[tuple[int, str], tuple[float, float, dict[str, Any] | None]] = {}
         self.finished = Event()
         self.profiler = cProfile.Profile() if mode == "cprofile" else None
         self.thread = Thread(target=self.periodic, daemon=True)
@@ -73,9 +97,11 @@ class Probe:
     def trace(self, frame: FrameType, event: str, argument: Any) -> None:
         """Count returned Path bytes and the original _pin's hashed chunks."""
         code = frame.f_code
-        target = (code.co_name in {"_freeze", "_pin", "_runtime_sources"}
-                  and code.co_filename.endswith(("research_precision_campaign.py",
-                                                 "research_precision_audit.py")))
+        continuous = code.co_filename.endswith("/research_continuous_cli.py")
+        target = ((code.co_name in {"_freeze", "_pin", "_runtime_sources"}
+                   and code.co_filename.endswith(("research_precision_campaign.py",
+                                                  "research_precision_audit.py")))
+                  or continuous and code.co_name in {"_frozen", "_pin"})
         if target and event == "call":
             key = code.co_filename + ":" + code.co_name
             data = self.functions.setdefault(key, {"calls": 0, "completed": 0,
@@ -84,11 +110,60 @@ class Probe:
             self.active[id(frame)] = (key, time.monotonic(), time.process_time())
             if code.co_name == "_pin":
                 self.pin_paths.add(str(frame.f_locals.get("path")))
+            elif continuous and code.co_name == "_frozen":
+                row: dict[str, Any] = {
+                    "sequence": len(self.frozen_calls) + 1, "complete": False,
+                    "returned": False, "pid": os.getpid(),
+                    "module_file": code.co_filename,
+                    "repository": str(Path(code.co_filename).resolve().parents[2]),
+                    "pytest_current_test": os.environ.get("PYTEST_CURRENT_TEST"),
+                    "started_monotonic_s": time.monotonic(),
+                    "started_process_cpu_s": time.process_time(),
+                    "pin_updates_at_start": self.pin_updates,
+                    "pin_bytes_at_start": self.pin_bytes,
+                    "completed_pins_at_start": self.completed_continuous_pins,
+                    "hash_update_calls": 0, "hash_update_wall_s": 0., "hash_update_cpu_s": 0.,
+                    "buffered_read_calls": 0, "buffered_read_wall_s": 0., "buffered_read_cpu_s": 0.,
+                }
+                self.frozen_calls.append(row)
+                self.active_freezes[id(frame)] = (
+                    row, resource.getrusage(resource.RUSAGE_SELF),
+                    resource.getrusage(resource.RUSAGE_CHILDREN))
         elif target and event == "return":
             key, wall, cpu = self.active.pop(id(frame))
-            self.functions[key]["completed"] += 1
+            valid_return = not continuous or (
+                isinstance(argument, str) and len(argument) == 64 if code.co_name == "_pin"
+                else isinstance(argument, dict) and set(argument) == {"head", "status", "files"}
+                and isinstance(argument["files"], dict))
+            if valid_return:
+                self.functions[key]["completed"] += 1
             self.functions[key]["inclusive_wall_s"] += time.monotonic() - wall
             self.functions[key]["inclusive_cpu_s"] += time.process_time() - cpu
+            if continuous and code.co_name == "_pin" and isinstance(argument, str) and len(argument) == 64:
+                self.completed_continuous_pins += 1
+            elif continuous and code.co_name == "_frozen":
+                row, usage, children = self.active_freezes.pop(id(frame))
+                current = resource.getrusage(resource.RUSAGE_SELF)
+                current_children = resource.getrusage(resource.RUSAGE_CHILDREN)
+                row.update(
+                    returned=True, complete=valid_return,
+                    inclusive_wall_s=time.monotonic() - row["started_monotonic_s"],
+                    inclusive_process_cpu_s=time.process_time() - cpu,
+                    self_user_cpu_s=current.ru_utime - usage.ru_utime,
+                    self_system_cpu_s=current.ru_stime - usage.ru_stime,
+                    children_user_cpu_s=current_children.ru_utime - children.ru_utime,
+                    children_system_cpu_s=current_children.ru_stime - children.ru_stime,
+                    self_inblock=current.ru_inblock - usage.ru_inblock,
+                    self_oublock=current.ru_oublock - usage.ru_oublock,
+                    process_lifetime_maxrss_before_bytes=int(usage.ru_maxrss) * (1 if sys.platform == "darwin" else 1024),
+                    process_lifetime_maxrss_after_bytes=int(current.ru_maxrss) * (1 if sys.platform == "darwin" else 1024),
+                    pin_sha256_update_calls=self.pin_updates - row["pin_updates_at_start"],
+                    pin_sha256_update_logical_input_bytes=self.pin_bytes - row["pin_bytes_at_start"],
+                    completed_pin_calls=self.completed_continuous_pins - row["completed_pins_at_start"],
+                )
+                if row["complete"]:
+                    row.update(head=argument["head"], status=argument["status"],
+                               frozen_file_count=len(argument["files"]))
         elif (event == "return" and code.co_name == "read_bytes"
               and isinstance(frame.f_locals.get("self"), Path)
               and isinstance(argument, bytes)):
@@ -100,6 +175,27 @@ class Probe:
             if isinstance(block, bytes):
                 self.pin_updates += 1
                 self.pin_bytes += len(block)
+        # A chunk read occurs in _pin's tiny iterator lambda, while hash.update
+        # runs in _pin itself. Observe both original C operations, without
+        # replacing a file read, a hash object or the return value.
+        pin_frame = frame if continuous and code.co_name == "_pin" else frame.f_back
+        if (event in {"c_call", "c_return", "c_exception"} and pin_frame is not None
+                and pin_frame.f_code.co_name == "_pin"
+                and pin_frame.f_code.co_filename.endswith("/research_continuous_cli.py")
+                and (frame is pin_frame or code.co_name == "<lambda>")):
+            operation = {"update": "hash_update", "read": "buffered_read"}.get(
+                getattr(argument, "__name__", ""))
+            if operation is not None:
+                identifier = (id(frame), operation)
+                if event == "c_call":
+                    row = next((value[0] for value in reversed(list(self.active_freezes.values()))), None)
+                    self.c_operations[identifier] = (time.monotonic(), time.process_time(), row)
+                elif identifier in self.c_operations:
+                    wall, cpu, row = self.c_operations.pop(identifier)
+                    if row is not None:
+                        row[operation + "_calls"] += 1
+                        row[operation + "_wall_s"] += time.monotonic() - wall
+                        row[operation + "_cpu_s"] += time.process_time() - cpu
 
     def snapshot(self, complete: bool) -> None:
         """Save a bounded partial profile even if the child is later killed."""
@@ -112,6 +208,14 @@ class Probe:
                              "calls": entry.callcount, "recursive_calls": entry.reccallcount,
                              "self_s": entry.inlinetime, "inclusive_s": entry.totaltime})
             rows.sort(key=lambda row: row["inclusive_s"], reverse=True)
+        frozen_calls = [row.copy() for row in self.frozen_calls.copy()]
+        for row in frozen_calls:
+            if not row["returned"]:
+                row.update(inclusive_wall_s=time.monotonic() - row["started_monotonic_s"],
+                           inclusive_process_cpu_s=time.process_time() - row["started_process_cpu_s"],
+                           pin_sha256_update_calls=self.pin_updates - row["pin_updates_at_start"],
+                           pin_sha256_update_logical_input_bytes=self.pin_bytes - row["pin_bytes_at_start"],
+                           completed_pin_calls=self.completed_continuous_pins - row["completed_pins_at_start"])
         write_json(self.path, {
             "mode": self.mode, "instrumented": True, "complete": complete,
             "pid": os.getpid(), "elapsed_s": time.monotonic() - self.started,
@@ -123,7 +227,10 @@ class Probe:
             "pin_sha256_update_logical_input_bytes": self.pin_bytes,
             "pin_distinct_path_strings": len(self.pin_paths),
             "pin_counter_scope": ["research_precision_campaign.py:_pin chunk updates",
-                                  "research_precision_audit.py:_pin block updates"],
+                                  "research_precision_audit.py:_pin block updates",
+                                  "research_continuous_cli.py:_pin chunk updates"],
+            "continuous_frozen_calls": frozen_calls,
+            "continuous_frozen_observation_available": self.mode == "counters",
             "cprofile_timer": "default wall-clock; inclusive rows overlap",
             "cprofile_top_200": rows[:200],
             "cprofile_import_hash_rows": [r for r in rows if any(
@@ -133,6 +240,13 @@ class Probe:
                        "_pin counters omit sha256(raw) constructor/member hashing and other modules' hash bytes.",
                        "Logical input bytes are not unique physical reads or APFS extents.",
                        "Periodic partial cProfile excludes unfinished active-frame time."],
+            "continuous_frozen_limits": [
+                "Counter-mode observations only; cProfile and ordinary are separate passes.",
+                "Freeze time includes nested hashes and Git; C operation spans are subsets, not additive.",
+                "Profile callbacks add overhead; these spans are not uninstrumented ordinary timings.",
+                "RSS fields are process-lifetime maxima before/after, not an isolated freeze peak.",
+                "Logical hashed bytes can repeat and do not identify physical storage reads.",
+                "An exception-return or killed active freeze is incomplete, not a completed freeze."],
         })
 
     def periodic(self) -> None:
@@ -161,15 +275,24 @@ class Probe:
 
 
 def instrument_command(command: list[str], output: Path, mode: str) -> list[str]:
-    """Wrap only isolated precision entries; preserve the real launcher verbatim."""
-    if not all(isinstance(part, str) for part in command) or "-I" not in command or "-B" not in command:
+    """Wrap explicit isolated scientific test entries, preserving their launchers."""
+    if (not command or not all(isinstance(part, str) for part in command)
+            or command[0] != sys.executable):
         return command
     index = next((i for i, part in enumerate(command) if part in {"-m", "-c"}), -1)
     if index < 0 or index + 1 >= len(command):
         return command
+    flags = command[1:index]
+    if (not any(part in {"-I", "-IB", "-BI"} for part in flags)
+            or not any(part in {"-B", "-IB", "-BI"} for part in flags)):
+        return command
     entry = command[index + 1]
-    if not (command[index] == "-m" and entry == MODULE or
-            command[index] == "-c" and MODULE in entry and "run_module" in entry):
+    precision = (command[index] == "-m" and entry == MODULE or
+                 command[index] == "-c" and MODULE in entry and "run_module" in entry)
+    continuous = (command[index] == "-m" and entry == CONTINUOUS_MODULE
+                  and command[index + 2:index + 3] == ["--worker"] or
+                  command[index] == "-c" and entry.strip() == CONTINUOUS_LAUNCHER.strip())
+    if not (precision or continuous):
         return command
     script = str(Path(__file__).resolve())
     bootstrap = ("import runpy,sys; from pathlib import Path; p=sys.argv.pop(1); "
@@ -227,9 +350,10 @@ def pytest_configure(config: Any) -> None:
     """Optional diagnostic plugin, never loaded in the ordinary timing pass."""
     output = Path(os.environ["ARIADNA_PERFORMANCE_DIR"])
     mode = os.environ["ARIADNA_PERFORMANCE_MODE"]
-    probe = Probe(output / "pytest.profile.json", mode)
-    probe.start()
-    atexit.register(probe.stop)
+    if os.environ.get("ARIADNA_PERFORMANCE_CHILD_ONLY") != "1":
+        probe = Probe(output / "pytest.profile.json", mode)
+        probe.start()
+        atexit.register(probe.stop)
     install_child_observer(output, mode)
 
 
@@ -446,6 +570,7 @@ def benchmark(args: argparse.Namespace) -> int:
     os.chdir(source)
     env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parent),
                PYTHONDONTWRITEBYTECODE="1", PYTHONUNBUFFERED="1", GIT_OPTIONAL_LOCKS="0")
+    child_only = getattr(args, "child_only", False)
     before = checkout_identity(env)
     write_json(output / "checkout.before.json", before)
     write_json(output / "recipe.json", {
@@ -455,6 +580,7 @@ def benchmark(args: argparse.Namespace) -> int:
         "python": sys.version, "prefix": sys.prefix, "source": str(source),
         "repetitions": args.repetitions, "cache_policy": "No cache clearing; record first/repeat only.",
         "instrumentation_overhead": args.mode != "ordinary",
+        "instrument_children_only": child_only,
     })
     expected = args.node or list(NODES)
     codes = []
@@ -481,7 +607,8 @@ def benchmark(args: argparse.Namespace) -> int:
         directory.mkdir()
         child_env = dict(env, ARIADNA_CI_REPORT_DIR=str(directory / "pytest"),
                          ARIADNA_PERFORMANCE_DIR=str(directory / "profiles"),
-                         ARIADNA_PERFORMANCE_MODE=args.mode)
+                         ARIADNA_PERFORMANCE_MODE=args.mode,
+                         ARIADNA_PERFORMANCE_CHILD_ONLY="1" if child_only else "0")
         command = [sys.executable, "-B", "-m", "pytest", "-p", "ci_report", "--offline",
                    "-vv", "--tb=short", "-rA", "--junitxml=" + str(directory / "junit.xml")]
         if args.mode in {"counters", "cprofile"}:
@@ -542,6 +669,8 @@ def main() -> int:
     run.add_argument("--repetitions", type=int, choices=range(1, 4), default=2)
     run.add_argument("--timeout-s", type=float, default=900.)
     run.add_argument("--node", action="append")
+    run.add_argument("--child-only", action="store_true",
+                     help="Instrument only approved cold children, leaving pytest fixtures unprofiled")
     run.set_defaults(focused=False)
     focus = sub.add_parser("focused")
     focus.add_argument("--source", type=Path, required=True)

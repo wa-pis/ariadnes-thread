@@ -18,6 +18,7 @@ from typing import Any
 import xml.etree.ElementTree as ET
 
 from ci_common import redact, redact_value
+from ci_resources import capture_usage, host_interval, host_snapshot, usage_interval
 
 LANES = {"portable": ["--offline"], "live": ["-m", "live"],
          "archive": ["--run-archive", "-m", "archive"]}
@@ -90,6 +91,8 @@ def run(command: list[str], output: Path, label: str,
     """Stream both pipes without losing a failure status or waiting for pytest exit."""
     output.mkdir(parents=True, exist_ok=True)
     start = time.monotonic()
+    usage_before = capture_usage()
+    host_before = host_snapshot()
     lock = Lock()
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                text=True, errors="replace", env=env, start_new_session=True)
@@ -129,9 +132,13 @@ def run(command: list[str], output: Path, label: str,
         finally:
             for reader in readers:
                 reader.join()
+            usage_after = capture_usage()
+            host_after = host_snapshot()
             write_json(output / f"{label}.result.json", {
                 "command": command, "returncode": code,
                 "elapsed_s": time.monotonic() - start,
+                "resources": {"process": usage_interval(usage_before, usage_after),
+                              "host": host_interval(host_before, host_after)},
             })
     return code
 
@@ -182,6 +189,7 @@ def prepare(output: Path) -> None:
         "head": git("rev-parse", "HEAD").decode().strip(), "platform": platform.platform(),
         "architecture": platform.machine(), "python": sys.version, "prefix": sys.prefix,
         "executable": sys.executable,
+        "host": host_snapshot(),
     })
     if run(["conda", "list", "--explicit"], output, "conda-explicit"):
         raise RuntimeError("Cannot record resolved Conda builds")

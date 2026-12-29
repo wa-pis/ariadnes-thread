@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 import json
 import os
 from pathlib import Path
@@ -11,11 +12,13 @@ from typing import Any
 import pytest
 
 from ci_common import redact, redact_value
+from ci_resources import capture_usage, usage_interval
 
 _output: Path | None = None
 _selected: list[str] = []
 _reports: dict[str, dict[str, str]] = {}
 _collection_errors: list[str] = []
+_phase_resources: dict[tuple[str, str], dict[str, Any]] = {}
 
 
 def emit(event: dict[str, Any]) -> None:
@@ -35,10 +38,11 @@ def emit(event: dict[str, Any]) -> None:
 
 def pytest_configure(config: pytest.Config) -> None:
     """Create only external diagnostic state, leaving pytest options unchanged."""
-    global _output, _selected, _reports, _collection_errors
+    global _output, _selected, _reports, _collection_errors, _phase_resources
     _output = Path(os.environ["ARIADNA_CI_REPORT_DIR"])
     _output.mkdir(parents=True, exist_ok=True)
     _selected, _reports, _collection_errors = [], {}, []
+    _phase_resources = {}
     (_output / "events.jsonl").write_text("", encoding="utf-8")
 
 
@@ -56,12 +60,43 @@ def pytest_runtest_logstart(nodeid: str, location: tuple[str, int | None, str]) 
     emit({"event": "start", "nodeid": nodeid})
 
 
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_runtest_setup(item: pytest.Item) -> Iterator[None]:
+    """Observe setup CPU including completed fixture children without tuning it."""
+    before = capture_usage()
+    try:
+        yield
+    finally:
+        _phase_resources[item.nodeid, "setup"] = usage_interval(before, capture_usage())
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_runtest_call(item: pytest.Item) -> Iterator[None]:
+    """Observe actual call CPU, including failures and handled interruptions."""
+    before = capture_usage()
+    try:
+        yield
+    finally:
+        _phase_resources[item.nodeid, "call"] = usage_interval(before, capture_usage())
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_runtest_teardown(item: pytest.Item) -> Iterator[None]:
+    """Keep teardown CPU separate from setup and call."""
+    before = capture_usage()
+    try:
+        yield
+    finally:
+        _phase_resources[item.nodeid, "teardown"] = usage_interval(before, capture_usage())
+
+
 def pytest_runtest_logreport(report: pytest.TestReport) -> None:
     """Retain setup, call and teardown independently as soon as reported."""
     _reports.setdefault(report.nodeid, {})[report.when] = report.outcome
     event: dict[str, Any] = {
         "event": "report", "nodeid": report.nodeid, "phase": report.when,
         "outcome": report.outcome, "duration_s": report.duration,
+        "resources": _phase_resources.pop((report.nodeid, report.when), None),
     }
     if report.failed:
         event["traceback"] = str(report.longrepr)
