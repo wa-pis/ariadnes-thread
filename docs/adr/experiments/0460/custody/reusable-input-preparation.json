@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-29T17:31:10.211026+00:00",
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/custody/prepare-reusable-inputs.py",
+    "bytes": 8310,
+    "sha256": "01f5afc7f51a4b680b4055cd155cf5a535dffa720678f02c8cd1bd9b52ecc6c4"
+  },
+  "outputs": [
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/observed-e46.json",
+      "bytes": 161547,
+      "sha256": "88288ba6d7719e9d6db0c2e7c1e45521ed645328caf4de90c3325d7b8e4f6b63"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/independent-analysis-reference.json",
+      "bytes": 3284,
+      "sha256": "44bc76be76c5d85bc83f19e79058f1790d378a543f66b66093a03d43cb3af4c4"
+    }
+  ],
+  "observed_rows": 29,
+  "matrix_values": 84,
+  "analysis_comparisons": 328,
+  "all171_production_source_pins_match_original": true,
+  "retained_native_integrations": 0,
+  "optimizer_calls": 0,
+  "scientific_imports": 0,
+  "claims_acquired": 0
+}

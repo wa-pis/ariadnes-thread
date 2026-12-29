@@ -1,0 +1,83 @@
+{
+  "utc": "2026-12-29T17:27:36.407250+00:00",
+  "task_receipt": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/task-completed-141a29f.json",
+  "task_receipt_sha256": "1c576a96ff75ffa0f0232e76567187c71bb000fb891b6319bab516e9b060a1b6",
+  "qualified_revision": "141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2",
+  "normal_run_ids": [
+    52477183163,
+    52477303733
+  ],
+  "completion_claim": true,
+  "success_claim": true,
+  "verified_final_evidence": [
+    {
+      "path": "terminal-qualification-report-141a29f.md",
+      "bytes": 14247,
+      "sha256": "4329982b0f4773b31022f2c1072420d9456a6f974e91f67ae12ca69e9e4dfd1b",
+      "actual_bytes": 14247,
+      "actual_sha256": "4329982b0f4773b31022f2c1072420d9456a6f974e91f67ae12ca69e9e4dfd1b",
+      "pass": true
+    },
+    {
+      "path": "independent-terminal-qualification-141a29f.json",
+      "bytes": 78951,
+      "sha256": "6a561b8728796608f0712d03127c07069d2485061600e0253199797dad60deb2",
+      "actual_bytes": 78951,
+      "actual_sha256": "6a561b8728796608f0712d03127c07069d2485061600e0253199797dad60deb2",
+      "pass": true
+    },
+    {
+      "path": "terminal-coverage-141a29f.json",
+      "bytes": 33408,
+      "sha256": "a1a6524e52132f370b379663720f75df80490d2130cfaf851a00fb3bfcdcfe47",
+      "actual_bytes": 33408,
+      "actual_sha256": "a1a6524e52132f370b379663720f75df80490d2130cfaf851a00fb3bfcdcfe47",
+      "pass": true
+    },
+    {
+      "path": "terminal-timing-analysis/summary.json",
+      "bytes": 741986,
+      "sha256": "cb267f08b053afb8274481d66a4ef41f93504c21dfd5e9526a41b339ced7adb8",
+      "actual_bytes": 741986,
+      "actual_sha256": "cb267f08b053afb8274481d66a4ef41f93504c21dfd5e9526a41b339ced7adb8",
+      "pass": true
+    },
+    {
+      "path": "final-remote-identity-141a29f.json",
+      "bytes": 1703,
+      "sha256": "ffe3500ffd6b8a9e0e3976187d1a48a96297fe9b9fe27508c30501ad50509486",
+      "actual_bytes": 1703,
+      "actual_sha256": "ffe3500ffd6b8a9e0e3976187d1a48a96297fe9b9fe27508c30501ad50509486",
+      "pass": true
+    },
+    {
+      "path": "terminal-publication/terminal-linux-qualification-141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2.json",
+      "bytes": 382626,
+      "sha256": "41e2bc76989f27eb6a53f1b1d62068a9b535157ba21dcee2c8668d3bfef285a5",
+      "actual_bytes": 382626,
+      "actual_sha256": "41e2bc76989f27eb6a53f1b1d62068a9b535157ba21dcee2c8668d3bfef285a5",
+      "pass": true
+    },
+    {
+      "path": "terminal-publication/terminal-linux-qualification-141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2.zip",
+      "bytes": 46058677,
+      "sha256": "dbc03559b4b990467e34f001ff854fdac57e1686c8285acba1a7edf1cf37affb",
+      "actual_bytes": 46058677,
+      "actual_sha256": "dbc03559b4b990467e34f001ff854fdac57e1686c8285acba1a7edf1cf37affb",
+      "pass": true
+    },
+    {
+      "path": "terminal-publication/independent-terminal-capsule-review-141a29f.json",
+      "bytes": 4707,
+      "sha256": "14b9d2b5a1ca3a9ba6cc0783517a654ae5c9a7fd7ec4161c32586ca897c2e087",
+      "actual_bytes": 4707,
+      "actual_sha256": "14b9d2b5a1ca3a9ba6cc0783517a654ae5c9a7fd7ec4161c32586ca897c2e087",
+      "pass": true
+    }
+  ],
+  "all_final_evidence_matches": true,
+  "dev_now": "bc662f135d0fe88ef49eaa9d1893be103e7da135",
+  "ci_remote_now": "141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2",
+  "read_only": true,
+  "recommendation": "Merge the published141a29f history into currentdev with full requalification of final E47 sources. Currentdev delta since scientific target9e74 is documentation/evidence/OpenSpec only. Preserve separate dirty CI checkout edit; do not include it in merge by copying checkout files."
+}

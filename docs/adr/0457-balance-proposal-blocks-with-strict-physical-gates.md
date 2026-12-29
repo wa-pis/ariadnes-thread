@@ -1,13 +1,13 @@
 # 0457 — Balance proposal blocks while preserving strict physical acceptance
 
 Date: 2026-12-26
-Decision status: accepted
+Decision status: superseded (prospective E47 numerical policy only; historical E46 recipe retained)
 Implementation: qualified E46.4; complete frozen portable/live/native qualification and guarded receipt pass; distinct E46.5 physical execution pending
 Scope / milestone: E46.4–E46.5 / M3, existing seven-control continuation
 Base revision: 7eb0a548a0c1400f0ebae3446e475958b1dcdd83 (audited partial-result commit)
 Related OpenSpec: [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md), [design](../../openspec/changes/refine-physical-trajectory/design.md), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md)
 Supersedes: [ADR0456](0456-continue-accepted-seam-with-verified-surrogate.md), proposal-objective choice only; all physical construction, acceptance, refresh, reuse and confirmation decisions retained
-Superseded by: none
+Superseded by: [ADR0460](0460-constrain-closure-aware-trajectory-corrections.md), prospective E47 proposal policy only; E41–E46 receipts and all physical gates remain unchanged
 
 ## Context and constraints
 

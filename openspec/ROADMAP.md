@@ -9,7 +9,18 @@ open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
 
 
-## Immediate priority — recover interrupted E46.5
+## Immediate priority — implement and qualify E47
+
+[ADR0460](../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
+selects closure-aware constrained proposals, structured endpoint learning and
+measured trust decisions in the existing physical controller. Use complete
+E46 case6/7 and observed refresh; preserve every historical episode.
+Full frozen portable/live/native/cold qualification precedes a concrete first
+experiment; its first retained integration needs separate user confirmation.
+Mission, vehicle, seven controls, physics and gates remain. M3 stays open;
+no arbitrary quotas or automation.
+
+## Prior — checked interrupted E46.5
 
 [ADR0459](../docs/adr/0459-retain-coalition-terminated-recovery.md) retains the independently checked interrupted
 recovery: six events /37 complete observations /four accepted corrections.
@@ -23,7 +34,7 @@ artificial workers before any distinct reviewed scientific continuation.
 Do not restart consumed episodes. All171 production pins and original
 physics/objective/gates remain unchanged; M3/task3.9/closure stay open.
 
-## Qualified method — next actual balanced continuation
+## Historical qualified method — balanced E46 continuation
 
 [ADR0457](../docs/adr/0457-balance-proposal-blocks-with-strict-physical-gates.md)
 selects the smallest successful saved-model policy: relative block objective

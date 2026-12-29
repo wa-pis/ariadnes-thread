@@ -1,3 +1,5 @@
+- [0460 — Constrain closure-aware trajectory corrections](0460-constrain-closure-aware-trajectory-corrections.md) — E47 decision accepted; joint useful progress, symmetric closed-block caps, independent convex certificate, structured endpoints and measured trust handling; implementation/qualification pending, first retained physics requires separate confirmation.
+
 - [0459 — Retain the E46 recovery partial after application-coalition termination](0459-retain-coalition-terminated-recovery.md) — OS kill cause proven; six events/37 complete observations independently replayed, four accepted corrections retained; process incomplete, gates unchanged.
 
 - [0458 — Isolate synthetic CI cost from retained archives](0458-isolate-synthetic-ci-cost-from-retained-archives.md) — current9e74 integration has verified reproducible389-package Linux profiling and preserved coverage; exact final-HEAD repeated full CI is authenticated separately, independent E46.5 recovery preserved.

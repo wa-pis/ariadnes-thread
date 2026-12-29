@@ -1,5 +1,96 @@
 ## ADDED Requirements
 
+### Requirement: Align E47 optimization with open and closed physical blocks
+
+E47 SHALL follow ADR0460 using a distinct closure-aware constrained recipe,
+the existing seven controls and physical Domain, and unchanged SI gates.
+Historical E41–E46 recipes and receipts SHALL remain reproducible.
+
+#### Scenario: Make useful progress while both blocks remain open
+
+- **WHEN** both baseline position and speed exceed their unchanged SI scalar gates
+- **THEN** the affine problem SHALL constrain fine and coarse block norms to useful joint progress while minimizing the relative-block quadratic, subject to the original trust box, mass/fuel, elevation, duration and represented-epoch constraints; physical prediction/actual acceptance SHALL retain the original noise and progress rules.
+- **AND** a conflicting objective or uncertified solver return SHALL NOT cause a sequence of blind radius halvings or be reported as physical infeasibility.
+
+#### Scenario: Minimize position after speed closes
+
+- **WHEN** baseline speed is at most1e-4 m/s and position remains above10 m
+- **THEN** the objective SHALL minimize position alone while explicit fine AND coarse affine speed norms remain within an inner cap no larger than1e-4 m/s; retained observation noise and directional empirical model uncertainty SHALL be screened without representing them as rigorous curvature bounds.
+- **AND** insufficient margin SHALL refuse the proposal without weakening the original velocity tolerance or assigning physical validity to a linear prediction.
+
+#### Scenario: Preserve a closed position block symmetrically
+
+- **WHEN** baseline position is at most10 m while speed remains open
+- **THEN** the objective SHALL minimize speed alone while both position models remain within an inner cap no larger than10 m; classification SHALL use the original SI scalar gates before any objective or coordinate scaling.
+
+#### Scenario: Verify constrained numerical quality independently
+
+- **WHEN** an E47 constrained solution is considered for dispatch
+- **THEN** its receipt SHALL retain raw solver returns, represented controls, objective/constraint scales, analytic derivatives, conditioning, primal violation, stationarity and complementarity; independent standard-library exact-rational arithmetic SHALL certify nonnegative multipliers, primal feasibility and a convex trust-box dual gap no greater than1e-7*max(1, dimensionless objective).
+- **AND** solver success alone SHALL NOT admit a proposal, solver failure alone SHALL NOT prove infeasibility, and cold replay SHALL reject altered recipes, caps, operands, gradients, dual witnesses or controls without optimizer/native imports.
+
+### Requirement: Control E47 surrogate error against observed physical structure
+
+E47 SHALL construct and screen left/right endpoint responses separately using
+authenticated real observations, retain the last observed uncertainty envelope,
+and never learn a derivative from a rejected physical candidate.
+
+#### Scenario: Preserve endpoint dependencies without inventing residual zeros
+
+- **WHEN** a complete signed two-width29-row stencil is converted or an accepted H-to-H secant is learned
+- **THEN** left updates SHALL be restricted to controls0,1,2,5 and right updates to2,3,4,5,6, with residual response formed by subtraction; unsupported measured dependencies SHALL fit observation/roundoff noise, while genuine arrival-steering reverse-position derivatives SHALL remain.
+
+#### Scenario: Refuse directional defects and cumulative drift
+
+- **WHEN** secant defects, actual/predicted endpoint disagreement, absent-dependency errors or cumulative column changes exceed the original observed fine/coarse and observation/ULP envelope
+- **THEN** invalid learning and its reasons SHALL be retained, the actually accepted physical center SHALL remain authoritative, validation_required SHALL prevent another dispatch, and correlated fine/coarse agreement SHALL NOT reset the observed envelope or establish physical rank.
+
+#### Scenario: Select the cheapest justified validation before refresh
+
+- **WHEN** a model-validation screen fails
+- **THEN** unresolved represented secants SHALL first request a zero-integration representability check; identified suspect axes SHALL request their two-width signed column observations with exact accepted-center/dependency reuse; only all seven unresolved axes MAY justify a full stencil.
+- **AND** the plan SHALL record scope, observations and reason without automatically dispatching physical work; a numerical solver failure SHALL NOT by itself trigger a costly full refresh.
+
+### Requirement: Adapt E47 trust handling from measured prediction quality
+
+E47 SHALL retain the unchanged physical step acceptance while distinguishing
+optimization direction, numerical reliability, model reliability, conditional
+nonlinearity, physical inadmissibility and native/custody failures.
+
+#### Scenario: Retain radius for unmeasured optimization failures
+
+- **WHEN** a proposal has an unsuitable direction, uncertified numerical solution or untrusted linear response before new physical evidence
+- **THEN** the event SHALL preserve a distinct refusal category and radius, stop for the corresponding numerical/model validation and SHALL NOT manufacture measured nonlinearity or proven physical infeasibility.
+
+#### Scenario: Adapt only from complete physical forecast evidence
+
+- **WHEN** a complete candidate response exists
+- **THEN** the receipt SHALL retain signed actual-minus-predicted residuals, predicted movement, fine/coarse spread, observation noise and relative model error; accepted strong boundary agreement MAY enlarge the radius, while observed-model disagreement MAY suggest a contraction derived from measured error and require directional validation.
+- **AND** nonlinearity attribution SHALL remain conditional, first physical/native/profile/custody failures SHALL remain intact, and only a passing independent T2/T3 pair MAY advance the accepted center.
+
+### Requirement: Qualify E47 on the maintained durable physical path before a reserved first experiment
+
+E47 SHALL use ADR0458 permanent custody, atomic publications and committed
+events in the existing physical controller/store; preserve integrated
+CI-performance work; and keep all mission/model/vehicle/scientific gates fixed.
+
+#### Scenario: Qualify the actual entry and integrated source tree
+
+- **WHEN** E47 implementation readiness is claimed
+- **THEN** authenticated saved static-domain checks and independent analytic controls SHALL precede expensive qualification; identical-input saved E46/E47 comparisons, actual cold-process static/propose/check entry with injected evaluator/data boundaries, historical replay, focused tests, Ruff, strict OpenSpec and both complete frozen portable/live Make lanes SHALL pass on the integrated executable tree.
+- **AND** actual remote/source/runtime identities, failures, resources and independent review SHALL be retained; a separate preloaded module table or duplicated physical kernel SHALL NOT substitute for the maintained entry.
+
+#### Scenario: Preserve the interrupted E46 prefix without resumption
+
+- **WHEN** saved E46 observations are considered as E47 inputs
+- **THEN** a nonclaiming independent check SHALL establish the authentic committed prefix and compatible exact raw/source dependencies without restarting E46, consuming its audit claim, deleting data/claims or promoting orphan observations; missing historical raw data SHALL NOT be reconstructed from scalar logs.
+
+#### Scenario: Present a concrete experiment before the first retained integration
+
+- **WHEN** E47 qualification and a first physical proposal are prepared
+- **THEN** exact authenticated-center controls, fine/coarse predicted SI effects and uncertainty, numerical certificate, original acceptance criteria, static physical plan, exact saved-reuse compatibility, resource estimate and independent verification SHALL be presented for the user's separately reserved confirmation before any new retained physical E47 integration.
+- **AND** preparation SHALL continue autonomously without arbitrary research quotas or automation; actual full T2/conditional independent T3, seam/profile10 m /1e-4 m/s /1e-6 kg and final actual unreset orbit1000 m /0.01 m/s SHALL remain unchanged, with M3/task3.9 and physical validation open until their own gates pass.
+
 ### Requirement: Preserve interrupted continuation without replaying consumed authority
 
 E46 SHALL follow ADR0458 for the authorized post-reboot recovery, preserving

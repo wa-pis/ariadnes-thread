@@ -1,4 +1,28 @@
+## Current — implement and qualify E47 constrained correction
+
+[ADR0460](../../../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
+selects closure-aware constrained proposals, endpoint-structured Jacobian
+learning and measured trust handling in the existing durable physical
+controller. Both open blocks must make useful joint progress; a closed speed
+or position block becomes an explicit fine/coarse constraint while the other
+is minimized. Independent rational dual-gap verification is required.
+The preserved E46 investigation and328 offline comparisons supply the evidence;
+the authenticated accepted case6/7 and full refresh are reusable inputs only
+after integrity and source compatibility checks. Historical8.262-billion-m
+logs do not authenticate a closed-speed center or a current Jacobian.
+Preserve all seven controls, d0004-t0001, dates, engines/TudatPy/SPICE,
+2000/500 kg, full T2/independent T3 and every original gate. Preserve integrated
+CI-performance work and historical E41–E46 receipts. Complete static, analytic,
+saved-matrix, cold-entry, portable/live and strict qualification before presenting
+the first concrete retained physical proposal for separately reserved user
+confirmation. No E46 restart, consumed-claim reuse, arbitrary quota or automation.
+Implementation/qualification are in progress; physical validation and M3/task3.9
+remain open. [Current design](design.md#e47--closure-aware-constrained-correction),
+[tasks](tasks.md#e47--implement-and-qualify-closure-aware-corrections).
+
 ## Current — checked interrupted E46 recovery
+
+Historical E46 context below is retained; E47 above is the current work queue.
 
 [ADR0459](../../../docs/adr/0459-retain-coalition-terminated-recovery.md) retains the consumed qualified recovery
 from E45.4: all six committed events and37 complete observations independently
@@ -8,8 +32,8 @@ cleanup killed worker and observer; the process is incomplete, not a numerical
 refusal or target closure. Complete raw custody survives permanently, with
 the full member manifest and selected proof published in Git; raw archive
 parts remain local. No resume or new scientific execution follows.
-Next operational design is application-independent lifecycle qualification on
-artificial workers. ADR0458 qualification, ADR0457 objective, all171 production
+At ADR0459 publication the next operational design was application-independent
+lifecycle qualification on artificial workers. ADR0458 qualification, ADR0457 objective, all171 production
 pins, physical/numerical model and every scientific gate remain unchanged.
 M3/task3.9 and physical validation remain open; periodic automation stays paused.
 

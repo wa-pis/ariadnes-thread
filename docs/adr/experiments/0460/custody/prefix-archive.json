@@ -1,0 +1,28 @@
+{
+  "canonical_prefix": {
+    "bytes": 135733298,
+    "external_path": "/Users/agrudin/ariadna/e47-implementation-20261229/custody/prefix-verdict.json",
+    "sha256": "c2cdc6755712a6b4c5ffef1f2072cce743f94f9a459bb8aa33171aba4d61a7d8"
+  },
+  "claim_acquisition": false,
+  "decompressed_readback_sha256": "c2cdc6755712a6b4c5ffef1f2072cce743f94f9a459bb8aa33171aba4d61a7d8",
+  "fresh_scope": "All six committed decisions and complete observations replayed. Original process remains incomplete; partial case37/solver6 do not advance the accepted center. This is not a new full archive-member audit of the incomplete tail.",
+  "joined_gzip": {
+    "bytes": 38750812,
+    "parts": [
+      {
+        "bytes": 38750812,
+        "path": "prefix-verdict.json.gz.part-000",
+        "sha256": "4d6b787eb34b3ca41dd59f21b1d2f67061357fd3ee7305f4cdf967f89119ad5b"
+      }
+    ],
+    "sha256": "4d6b787eb34b3ca41dd59f21b1d2f67061357fd3ee7305f4cdf967f89119ad5b"
+  },
+  "old_complete_custody_reference": "../../0459-interruption/custody-verification.json",
+  "old_raw_package": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+  "raw_stdout_reconstruction": "canonical prefix bytes followed by UTF-8 scientific-imports:0 and newline",
+  "raw_stdout_sha256": "7c747077cc8306d9242c61b730b880f8c792c58cf3c24b078dd71894bee36cad",
+  "read_only": true,
+  "retained_integrations": 0,
+  "schema": "ariadna-e47-nonclaiming-prefix-custody-v1"
+}

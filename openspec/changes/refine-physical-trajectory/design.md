@@ -1,4 +1,54 @@
+## E47 — closure-aware constrained correction
+
+[ADR0460](../../../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
+defines the prospective recipe; E41–E46 replay keeps its existing defaults.
+Use one physical store/controller with explicit numerical policy hooks and
+ADR0458 durable atomic observations/events. Static/propose/check E47 entry
+must be exercised in an actual cold process with the data boundary injected.
+It consumes no retained claims and performs no propagation.
+
+For both open blocks, minimize their relative quadratic subject to useful
+fine/coarse norm reductions, existing physical Domain and trust box. Once one
+block closes at the original SI scalar gate, remove it from the objective and
+constrain its fine AND coarse norm at an inner cap; minimize only the open
+block. Speed cap is at most1e-4 m/s, position cap at most10 m. Retain five-noise
+margins and additionally screen direction-dependent uncertainty from measured
+endpoint columns; such empirical screening is not a rigorous curvature bound.
+Keep analytic derivatives, SLSQP and pinned dependencies; normalize closed
+normal/null coordinates. Retain all raw returns, scaling and conditioning.
+Independent Fraction arithmetic must certify primal feasibility and a convex
+box dual gap<=1e-7*max(1, dimensionless objective); status success is insufficient.
+
+Split measured endpoint responses: left support0,1,2,5 and right support2,3,4,5,6.
+Apply accepted H-to-H Broyden within each support, subtract endpoints, and screen
+secant/prediction defects and cumulative column drift against the last observed
+fine/coarse discrepancy plus observation/ULP noise. Genuine reverse-position
+arrival derivatives remain. Rejected learning retains actual accepted center,
+invalid model and minimal validation plan; stop before another dispatch.
+Unresolved secants first need a zero-integration representability check; suspect
+columns need their signed two-width observations. Full refresh needs a stated
+all-column justification and is never an automatic response to solver failure.
+
+Trust handling distinguishes unsuitable direction, numerical uncertainty,
+untrusted model, conditional physical nonlinearity, true physical inadmissibility
+and native/custody refusal. Change radius from complete measured forecast error;
+do not repeatedly halve it for a conflicting objective or uncertified solution.
+The original physical progress/profile/mass/fuel/T2/T3 and actual unreset final
+orbit checks decide acceptance. Proposals and linear gains are not physical results.
+
+Qualify on authenticated saved E46 matrices and independent analytic tasks,
+including default historical replay, exact derivative/dual oracles, symmetric
+closure, margin/refusal/lineage/tamper/cold cases, focused/Ruff/strict and frozen
+full portable/live Make on the integrated CI-performance tree. Publish verified
+stages. Before the first new retained integration, present exact controls,
+predicted SI effect, criteria, costs and independent check on the best authentic
+center for separate user confirmation. The authenticated case6 speed is still
+47.48 m/s; missing near8.262-billion-m raw data cannot be reconstructed from norms.
+No changed physics/gates, E46 restart, research quota, automation or later milestone.
+
 ## Current — checked interrupted E46 recovery
+
+Historical E46 context below is retained; E47 above is the current work queue.
 
 [ADR0459](../../../docs/adr/0459-retain-coalition-terminated-recovery.md) retains the consumed qualified recovery
 from E45.4: all six committed events and37 complete observations independently
@@ -8,8 +58,8 @@ cleanup killed worker and observer; the process is incomplete, not a numerical
 refusal or target closure. Complete raw custody survives permanently, with
 the full member manifest and selected proof published in Git; raw archive
 parts remain local. No resume or new scientific execution follows.
-Next operational design is application-independent lifecycle qualification on
-artificial workers. ADR0458 qualification, ADR0457 objective, all171 production
+At ADR0459 publication the next operational design was application-independent
+lifecycle qualification on artificial workers. ADR0458 qualification, ADR0457 objective, all171 production
 pins, physical/numerical model and every scientific gate remain unchanged.
 M3/task3.9 and physical validation remain open; periodic automation stays paused.
 
