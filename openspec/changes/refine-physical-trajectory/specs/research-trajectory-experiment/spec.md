@@ -3939,3 +3939,43 @@ run M3 integration, physical targeting, real TNW capture or E31.3.
   scenario, provenance, epoch, velocity, mass and model checks; the
   production handoff SHALL still reject even a valid off-front row.
   No ideal score SHALL establish physical feasibility or authorize a trial.
+
+### Requirement: Isolate synthetic CI cost without weakening integrity
+
+The system SHALL keep synthetic cold-test cost independent of unrelated retained
+archive growth while preserving real cold entry, scientific identity and complete
+required CI coverage. Infrastructure work SHALL remain isolated from E46.5.
+
+#### Scenario: Exercise the unchanged cold entry in an artificial checkout
+
+- **WHEN** a synthetic qualification case runs in a compact real Git checkout
+- **THEN** the actual byte-identical package SHALL execute from that checkout,
+  its request SHALL name the executing repository, and the original producer
+  and independent audit SHALL hash their complete owned file inventory; a
+  wrong root, changed content despite equal size/mtime, added or deleted input,
+  escaping path or substituted source SHALL fail the applicable original check.
+
+#### Scenario: Preserve global and historical verification
+
+- **WHEN** the required CI lanes use compact synthetic fixtures
+- **THEN** original historical validators and complete external checkout/history
+  hashes SHALL remain required, all original nodeids and assertions SHALL be
+  retained, and collection/start/completion/JUnit inventories SHALL establish
+  the exact full portable/live partition without new skips or hidden retries.
+
+#### Scenario: Measure and qualify isolated performance repair
+
+- **WHEN** a repair is proposed on fix/ci-performance
+- **THEN** comparable independent Linux before/after timing, CPU, RSS, I/O,
+  hash/read/subprocess counts and pytest phases SHALL be retained with resolved
+  environments and cache-state limitations; original failures and incomplete
+  runs SHALL remain explicit, and repeated full successful required lanes on
+  the same executable revision SHALL precede a claim of stable recovery.
+
+#### Scenario: Protect concurrent research
+
+- **WHEN** CI diagnosis, implementation, publication or qualification occurs
+- **THEN** the original E46.5 checkout, index, refs, runtime, shared resources,
+  claims, outputs and automation SHALL remain unchanged; heavy work SHALL use
+  independent runners and publication SHALL affect only the separate repair
+  branch without merging or pushing to dev.

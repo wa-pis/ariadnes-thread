@@ -1,0 +1,173 @@
+{
+  "auto_merged_tree": "e0d86f1091cdd251eed1a5921f37e2fe6d0b2d9c",
+  "dev_sha": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "files": {
+    "tests/test_e46_entry.py": {
+      "all_assertion_ast_identical": true,
+      "assertions": 75,
+      "byte_identical": false,
+      "case_count_static": 35,
+      "changed_test_function_ast": [
+        "test_actual_cold_preflight_rejects_git_or_incomplete_qualification_before_preparation"
+      ],
+      "dev_sha256": "efea17c1bd0afdbffeb32bf56d533796f3d64f58c7c29723fa4447151c433279",
+      "merged_sha256": "74bc40522a2005e73abc2cf862e71c6bbd38b4e1cd64ef7ca3060d04bc373dca",
+      "test_function_names_identical": true,
+      "test_functions": {
+        "test_actual_cold_audit_refuses_resealed_invocation_or_false_resource_claim": {
+          "ast_identical": true,
+          "static_cases": 2
+        },
+        "test_actual_cold_entry_all_modes_use_complete_raw_qualification_and_independent_audit": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_actual_cold_inspect_and_nonclaiming_check_preserve_consumed_audit": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_actual_cold_preflight_rejects_git_or_incomplete_qualification_before_preparation": {
+          "ast_identical": false,
+          "static_cases": 13
+        },
+        "test_actual_entry_refuses_unsafe_invocation_before_saved_data": {
+          "ast_identical": true,
+          "static_cases": 3
+        },
+        "test_current_objective_delta_still_requires_explicit_independent_review": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_current_production_entry_is_isolated_positive_or_exact_foreign_prefix_refusal": {
+          "ast_identical": true,
+          "static_cases": 2
+        },
+        "test_current_proposal_source_delta_is_separate_from_frozen_e45_scope": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_source_review_describes_declared_delta_without_minting_authority": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_source_review_requires_exact_canonical_explicit_review": {
+          "ast_identical": true,
+          "static_cases": 5
+        },
+        "test_undeclared_source_delta_cannot_be_qualified": {
+          "ast_identical": true,
+          "static_cases": 5
+        }
+      }
+    },
+    "tests/test_e46_progress.py": {
+      "all_assertion_ast_identical": true,
+      "assertions": 44,
+      "byte_identical": true,
+      "case_count_static": 19,
+      "changed_test_function_ast": [],
+      "dev_sha256": "f635bd740b162b6c8a8aba7576e35d2049873af7ad5ef58da9953c1d0b33664c",
+      "merged_sha256": "f635bd740b162b6c8a8aba7576e35d2049873af7ad5ef58da9953c1d0b33664c",
+      "test_function_names_identical": true,
+      "test_functions": {
+        "test_confirmation_directory_ancestry_is_committed_before_native_work": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_endpoint_directory_sync_precedes_next_dispatch_and_preserves_first_error": {
+          "ast_identical": true,
+          "static_cases": 2
+        },
+        "test_hard_exit_retains_only_independently_replayed_committed_state": {
+          "ast_identical": true,
+          "static_cases": 3
+        },
+        "test_observation_directory_ancestry_is_committed_before_native_work": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_observation_raw_tree_is_synced_before_complete_marker": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_only_read_only_prefix_inventory_accepts_unpublished_final_case": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_prefix_rejects_linked_campaign_namespace": {
+          "ast_identical": true,
+          "static_cases": 6
+        },
+        "test_prefix_rejects_tampered_committed_event_without_adopting_orphans": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_prefix_reports_uncommitted_publication_without_reading_it": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_read_only_store_rejects_linked_observation_namespace": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_solver_directory_ancestry_is_committed_before_solver_call": {
+          "ast_identical": true,
+          "static_cases": 1
+        }
+      }
+    },
+    "tests/test_e46_recovery.py": {
+      "all_assertion_ast_identical": true,
+      "assertions": 30,
+      "byte_identical": true,
+      "case_count_static": 12,
+      "changed_test_function_ast": [],
+      "dev_sha256": "f8877784aced7c4c2cbdaab0726ac8cc56d468ace314fe9e03eb3b555d3cadfd",
+      "merged_sha256": "f8877784aced7c4c2cbdaab0726ac8cc56d468ace314fe9e03eb3b555d3cadfd",
+      "test_function_names_identical": true,
+      "test_functions": {
+        "test_consumed_parent_requires_exact_preserved_evidence": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_durable_publication_is_exclusive_and_tree_refuses_symlinks": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_inspection_is_bounded_and_ignores_uncommitted_publication": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_native_output_cannot_use_mac_volatile_storage": {
+          "ast_identical": true,
+          "static_cases": 2
+        },
+        "test_permanent_claim_is_shared_across_checkouts_and_never_reissued": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_refused_preliminary_audit_never_consumes_claim": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_sigkill_never_exposes_partial_final_json": {
+          "ast_identical": true,
+          "static_cases": 2
+        },
+        "test_sigkill_releases_global_lease_but_preserves_consumed_claim_and_evidence": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_successful_preliminary_audit_is_evaluated_once_before_claim": {
+          "ast_identical": true,
+          "static_cases": 1
+        },
+        "test_visible_legacy_claim_is_preserved_and_blocks_any_checkout": {
+          "ast_identical": true,
+          "static_cases": 1
+        }
+      }
+    }
+  },
+  "scope": "read-only immutable Git-object AST/text comparison; no test/native execution"
+}

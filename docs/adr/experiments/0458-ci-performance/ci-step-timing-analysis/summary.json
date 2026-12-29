@@ -1,0 +1,1997 @@
+{
+  "generated_at_utc": "2026-12-29T00:18:56.436761+00:00",
+  "limits": [
+    "API timestamps have 1s granularity; small intervals and zeros are coarse, not precise microbenchmarks.",
+    "All durations require completed start/end timestamps. In-progress lane/job totals remain null/pending.",
+    "Hosted runners, hardware/load, storage/cache and network conditions differ; these are observed intervals, not isolated causal savings.",
+    "Reporting-tool sparse checkout affects preparation, separately from scientific source, pytest and immutable-parent reuse.",
+    "The measured-source checkout still obtains full source/history; environment/history recording and four test collections remain mandatory.",
+    "There are no separate API snapshot steps. ci_runner.lane_run performs full snapshot.before and snapshot.after inside the lane step.",
+    "Lane API elapsed minus recorded pytest process elapsed includes both snapshots, report validation and wrapper/scheduling overhead; it is not isolated SHA256 time.",
+    "Regular lane artifacts do not record per-snapshot monotonic timers or actual CPU model/storage throughput."
+  ],
+  "runs": [
+    {
+      "head": "63eb71c604b58c3ad24571ee8e4406d89eb1b52e",
+      "jobs_json_modified_at_utc": "2026-12-29T00:16:41.823695+00:00",
+      "jobs_json_retained_snapshot": "/Users/agrudin/ariadna/ci-performance-20261228/continuation-01/ci-step-timing-analysis/api-snapshots/52374394365-jobs-2fdeb776d62a369102f5cfbcf13069abb59c0806f76750b520013494ca499fe1.json",
+      "jobs_json_sha256": "2fdeb776d62a369102f5cfbcf13069abb59c0806f76750b520013494ca499fe1",
+      "lanes": {
+        "live": {
+          "completed_at": "2026-12-28T20:30:06Z",
+          "completed_job_elapsed_s": 1738.0,
+          "completed_preparation_elapsed_s": 650.0,
+          "conclusion": "success",
+          "job_id": 161998584012,
+          "non_pytest_lane_envelope_s": 42.28674853799998,
+          "pytest_process_elapsed_s": 1016.713251462,
+          "pytest_process_returncode": 0,
+          "runner_labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_name": "GitHub Actions 1000066293",
+          "snapshot_timing": {
+            "after_member_count": null,
+            "after_s": null,
+            "before_member_count": null,
+            "before_s": null,
+            "both_snapshot_s": null,
+            "full_snapshot_equal": true,
+            "recorded_head": "63eb71c604b58c3ad24571ee8e4406d89eb1b52e",
+            "separately_timed_in_api": false,
+            "source": "Previously independently verified parent-reuse audit cache; payload not reopened."
+          },
+          "started_at": "2026-12-28T20:01:08Z",
+          "status": "completed",
+          "steps": {
+            "Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:09:33Z",
+              "completed_elapsed_s": 103.0,
+              "conclusion": "success",
+              "name": "Check out measured source and full history",
+              "number": 4,
+              "started_at": "2026-12-28T20:07:50Z",
+              "status": "completed"
+            },
+            "Check out reporting tools": {
+              "completed_at": "2026-12-28T20:07:50Z",
+              "completed_elapsed_s": 400.0,
+              "conclusion": "success",
+              "name": "Check out reporting tools",
+              "number": 3,
+              "started_at": "2026-12-28T20:01:10Z",
+              "status": "completed"
+            },
+            "Collect and verify all four test inventories": {
+              "completed_at": "2026-12-28T20:11:58Z",
+              "completed_elapsed_s": 52.0,
+              "conclusion": "success",
+              "name": "Collect and verify all four test inventories",
+              "number": 10,
+              "started_at": "2026-12-28T20:11:06Z",
+              "status": "completed"
+            },
+            "Complete job": {
+              "completed_at": "2026-12-28T20:30:04Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 29,
+              "started_at": "2026-12-28T20:30:04Z",
+              "status": "completed"
+            },
+            "Initialize external diagnostics directory": {
+              "completed_at": "2026-12-28T20:01:10Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Initialize external diagnostics directory",
+              "number": 2,
+              "started_at": "2026-12-28T20:01:10Z",
+              "status": "completed"
+            },
+            "Install isolated editable package": {
+              "completed_at": "2026-12-28T20:11:02Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Install isolated editable package",
+              "number": 6,
+              "started_at": "2026-12-28T20:11:01Z",
+              "status": "completed"
+            },
+            "Post Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:30:04Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Post Check out measured source and full history",
+              "number": 27,
+              "started_at": "2026-12-28T20:30:03Z",
+              "status": "completed"
+            },
+            "Post Check out reporting tools": {
+              "completed_at": "2026-12-28T20:30:04Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out reporting tools",
+              "number": 28,
+              "started_at": "2026-12-28T20:30:04Z",
+              "status": "completed"
+            },
+            "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:30:03Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 26,
+              "started_at": "2026-12-28T20:30:01Z",
+              "status": "completed"
+            },
+            "Preserve diagnostic-only historical baseline": {
+              "completed_at": "2026-12-28T20:11:06Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "skipped",
+              "name": "Preserve diagnostic-only historical baseline",
+              "number": 9,
+              "started_at": "2026-12-28T20:11:06Z",
+              "status": "completed"
+            },
+            "Record environment, isolated import and historical Git objects": {
+              "completed_at": "2026-12-28T20:11:05Z",
+              "completed_elapsed_s": 3.0,
+              "conclusion": "success",
+              "name": "Record environment, isolated import and historical Git objects",
+              "number": 7,
+              "started_at": "2026-12-28T20:11:02Z",
+              "status": "completed"
+            },
+            "Run complete required lane": {
+              "completed_at": "2026-12-28T20:29:37Z",
+              "completed_elapsed_s": 1059.0,
+              "conclusion": "success",
+              "name": "Run complete required lane",
+              "number": 11,
+              "started_at": "2026-12-28T20:11:58Z",
+              "status": "completed"
+            },
+            "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:11:01Z",
+              "completed_elapsed_s": 88.0,
+              "conclusion": "success",
+              "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 5,
+              "started_at": "2026-12-28T20:09:33Z",
+              "status": "completed"
+            },
+            "Sanitize all published lane evidence": {
+              "completed_at": "2026-12-28T20:29:59Z",
+              "completed_elapsed_s": 21.0,
+              "conclusion": "success",
+              "name": "Sanitize all published lane evidence",
+              "number": 13,
+              "started_at": "2026-12-28T20:29:38Z",
+              "status": "completed"
+            },
+            "Set up job": {
+              "completed_at": "2026-12-28T20:01:10Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-28T20:01:09Z",
+              "status": "completed"
+            },
+            "Upload available lane evidence": {
+              "completed_at": "2026-12-28T20:30:01Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Upload available lane evidence",
+              "number": 14,
+              "started_at": "2026-12-28T20:29:59Z",
+              "status": "completed"
+            },
+            "Verify installed CLI and real native runtime in separate processes": {
+              "completed_at": "2026-12-28T20:11:06Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify installed CLI and real native runtime in separate processes",
+              "number": 8,
+              "started_at": "2026-12-28T20:11:05Z",
+              "status": "completed"
+            },
+            "Verify mandatory completion and reports": {
+              "completed_at": "2026-12-28T20:29:38Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify mandatory completion and reports",
+              "number": 12,
+              "started_at": "2026-12-28T20:29:37Z",
+              "status": "completed"
+            }
+          }
+        },
+        "portable": {
+          "completed_at": "2026-12-29T00:15:44Z",
+          "completed_job_elapsed_s": 15275.0,
+          "completed_preparation_elapsed_s": 828.0,
+          "conclusion": "success",
+          "job_id": 161998584039,
+          "non_pytest_lane_envelope_s": 42.587388349998946,
+          "pytest_process_elapsed_s": 14283.412611650001,
+          "pytest_process_returncode": 0,
+          "runner_labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_name": "GitHub Actions 1000066294",
+          "snapshot_timing": {
+            "after_member_count": null,
+            "after_s": null,
+            "before_member_count": null,
+            "before_s": null,
+            "both_snapshot_s": null,
+            "full_snapshot_equal": true,
+            "recorded_head": "63eb71c604b58c3ad24571ee8e4406d89eb1b52e",
+            "separately_timed_in_api": false,
+            "source": "Previously independently verified parent-reuse audit cache; payload not reopened."
+          },
+          "started_at": "2026-12-28T20:01:09Z",
+          "status": "completed",
+          "steps": {
+            "Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:12:29Z",
+              "completed_elapsed_s": 112.0,
+              "conclusion": "success",
+              "name": "Check out measured source and full history",
+              "number": 4,
+              "started_at": "2026-12-28T20:10:37Z",
+              "status": "completed"
+            },
+            "Check out reporting tools": {
+              "completed_at": "2026-12-28T20:10:37Z",
+              "completed_elapsed_s": 566.0,
+              "conclusion": "success",
+              "name": "Check out reporting tools",
+              "number": 3,
+              "started_at": "2026-12-28T20:01:11Z",
+              "status": "completed"
+            },
+            "Collect and verify all four test inventories": {
+              "completed_at": "2026-12-28T20:14:57Z",
+              "completed_elapsed_s": 55.0,
+              "conclusion": "success",
+              "name": "Collect and verify all four test inventories",
+              "number": 10,
+              "started_at": "2026-12-28T20:14:02Z",
+              "status": "completed"
+            },
+            "Complete job": {
+              "completed_at": "2026-12-29T00:15:41Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 29,
+              "started_at": "2026-12-29T00:15:41Z",
+              "status": "completed"
+            },
+            "Initialize external diagnostics directory": {
+              "completed_at": "2026-12-28T20:01:11Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Initialize external diagnostics directory",
+              "number": 2,
+              "started_at": "2026-12-28T20:01:11Z",
+              "status": "completed"
+            },
+            "Install isolated editable package": {
+              "completed_at": "2026-12-28T20:13:58Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Install isolated editable package",
+              "number": 6,
+              "started_at": "2026-12-28T20:13:56Z",
+              "status": "completed"
+            },
+            "Post Check out measured source and full history": {
+              "completed_at": "2026-12-29T00:15:40Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out measured source and full history",
+              "number": 27,
+              "started_at": "2026-12-29T00:15:40Z",
+              "status": "completed"
+            },
+            "Post Check out reporting tools": {
+              "completed_at": "2026-12-29T00:15:41Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Post Check out reporting tools",
+              "number": 28,
+              "started_at": "2026-12-29T00:15:40Z",
+              "status": "completed"
+            },
+            "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-29T00:15:40Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 26,
+              "started_at": "2026-12-29T00:15:38Z",
+              "status": "completed"
+            },
+            "Preserve diagnostic-only historical baseline": {
+              "completed_at": "2026-12-28T20:14:02Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "skipped",
+              "name": "Preserve diagnostic-only historical baseline",
+              "number": 9,
+              "started_at": "2026-12-28T20:14:02Z",
+              "status": "completed"
+            },
+            "Record environment, isolated import and historical Git objects": {
+              "completed_at": "2026-12-28T20:14:00Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Record environment, isolated import and historical Git objects",
+              "number": 7,
+              "started_at": "2026-12-28T20:13:58Z",
+              "status": "completed"
+            },
+            "Run complete required lane": {
+              "completed_at": "2026-12-29T00:13:43Z",
+              "completed_elapsed_s": 14326.0,
+              "conclusion": "success",
+              "name": "Run complete required lane",
+              "number": 11,
+              "started_at": "2026-12-28T20:14:57Z",
+              "status": "completed"
+            },
+            "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:13:56Z",
+              "completed_elapsed_s": 87.0,
+              "conclusion": "success",
+              "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 5,
+              "started_at": "2026-12-28T20:12:29Z",
+              "status": "completed"
+            },
+            "Sanitize all published lane evidence": {
+              "completed_at": "2026-12-29T00:15:35Z",
+              "completed_elapsed_s": 111.0,
+              "conclusion": "success",
+              "name": "Sanitize all published lane evidence",
+              "number": 13,
+              "started_at": "2026-12-29T00:13:44Z",
+              "status": "completed"
+            },
+            "Set up job": {
+              "completed_at": "2026-12-28T20:01:11Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-28T20:01:10Z",
+              "status": "completed"
+            },
+            "Upload available lane evidence": {
+              "completed_at": "2026-12-29T00:15:38Z",
+              "completed_elapsed_s": 3.0,
+              "conclusion": "success",
+              "name": "Upload available lane evidence",
+              "number": 14,
+              "started_at": "2026-12-29T00:15:35Z",
+              "status": "completed"
+            },
+            "Verify installed CLI and real native runtime in separate processes": {
+              "completed_at": "2026-12-28T20:14:02Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Verify installed CLI and real native runtime in separate processes",
+              "number": 8,
+              "started_at": "2026-12-28T20:14:00Z",
+              "status": "completed"
+            },
+            "Verify mandatory completion and reports": {
+              "completed_at": "2026-12-29T00:13:44Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify mandatory completion and reports",
+              "number": 12,
+              "started_at": "2026-12-29T00:13:43Z",
+              "status": "completed"
+            }
+          }
+        }
+      },
+      "run_id": "52374394365",
+      "run_json_retained_snapshot": "/Users/agrudin/ariadna/ci-performance-20261228/continuation-01/ci-step-timing-analysis/api-snapshots/52374394365-run-ef40c60f0457ce90cdeee1c6ce6327458f12996cd9437b76d3f0a1cb86d79509.json",
+      "run_json_sha256": "ef40c60f0457ce90cdeee1c6ce6327458f12996cd9437b76d3f0a1cb86d79509",
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52374394365",
+      "workflow_conclusion": "success",
+      "workflow_status": "completed"
+    },
+    {
+      "head": "d00ed187ea5773ebebe99e4e7619d7f2bc6350a3",
+      "jobs_json_modified_at_utc": "2026-12-29T00:05:20.880073+00:00",
+      "jobs_json_retained_snapshot": "/Users/agrudin/ariadna/ci-performance-20261228/continuation-01/ci-step-timing-analysis/api-snapshots/52376340236-jobs-856f424559282080d00e1d3eaa1b9d1bbe7a51f397af153dfacd3765d4ed15c1.json",
+      "jobs_json_sha256": "856f424559282080d00e1d3eaa1b9d1bbe7a51f397af153dfacd3765d4ed15c1",
+      "lanes": {
+        "live": {
+          "completed_at": "2026-12-28T20:29:29Z",
+          "completed_job_elapsed_s": 1041.0,
+          "completed_preparation_elapsed_s": 205.0,
+          "conclusion": "success",
+          "job_id": 162005235700,
+          "non_pytest_lane_envelope_s": 26.25135520899994,
+          "pytest_process_elapsed_s": 790.7486447910001,
+          "pytest_process_returncode": 0,
+          "runner_labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_name": "GitHub Actions 1000066305",
+          "snapshot_timing": {
+            "after_member_count": null,
+            "after_s": null,
+            "before_member_count": null,
+            "before_s": null,
+            "both_snapshot_s": null,
+            "full_snapshot_equal": true,
+            "recorded_head": "d00ed187ea5773ebebe99e4e7619d7f2bc6350a3",
+            "separately_timed_in_api": false,
+            "source": "Previously independently verified parent-reuse audit cache; payload not reopened."
+          },
+          "started_at": "2026-12-28T20:12:08Z",
+          "status": "completed",
+          "steps": {
+            "Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:13:41Z",
+              "completed_elapsed_s": 83.0,
+              "conclusion": "success",
+              "name": "Check out measured source and full history",
+              "number": 4,
+              "started_at": "2026-12-28T20:12:18Z",
+              "status": "completed"
+            },
+            "Check out reporting tools": {
+              "completed_at": "2026-12-28T20:12:18Z",
+              "completed_elapsed_s": 4.0,
+              "conclusion": "success",
+              "name": "Check out reporting tools",
+              "number": 3,
+              "started_at": "2026-12-28T20:12:14Z",
+              "status": "completed"
+            },
+            "Collect and verify all four test inventories": {
+              "completed_at": "2026-12-28T20:15:33Z",
+              "completed_elapsed_s": 36.0,
+              "conclusion": "success",
+              "name": "Collect and verify all four test inventories",
+              "number": 10,
+              "started_at": "2026-12-28T20:14:57Z",
+              "status": "completed"
+            },
+            "Complete job": {
+              "completed_at": "2026-12-28T20:29:28Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 29,
+              "started_at": "2026-12-28T20:29:28Z",
+              "status": "completed"
+            },
+            "Initialize external diagnostics directory": {
+              "completed_at": "2026-12-28T20:12:14Z",
+              "completed_elapsed_s": 3.0,
+              "conclusion": "success",
+              "name": "Initialize external diagnostics directory",
+              "number": 2,
+              "started_at": "2026-12-28T20:12:11Z",
+              "status": "completed"
+            },
+            "Install isolated editable package": {
+              "completed_at": "2026-12-28T20:14:54Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Install isolated editable package",
+              "number": 6,
+              "started_at": "2026-12-28T20:14:53Z",
+              "status": "completed"
+            },
+            "Post Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:29:28Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Post Check out measured source and full history",
+              "number": 27,
+              "started_at": "2026-12-28T20:29:27Z",
+              "status": "completed"
+            },
+            "Post Check out reporting tools": {
+              "completed_at": "2026-12-28T20:29:28Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out reporting tools",
+              "number": 28,
+              "started_at": "2026-12-28T20:29:28Z",
+              "status": "completed"
+            },
+            "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:29:27Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 26,
+              "started_at": "2026-12-28T20:29:26Z",
+              "status": "completed"
+            },
+            "Preserve diagnostic-only historical baseline": {
+              "completed_at": "2026-12-28T20:14:57Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "skipped",
+              "name": "Preserve diagnostic-only historical baseline",
+              "number": 9,
+              "started_at": "2026-12-28T20:14:57Z",
+              "status": "completed"
+            },
+            "Record environment, isolated import and historical Git objects": {
+              "completed_at": "2026-12-28T20:14:56Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Record environment, isolated import and historical Git objects",
+              "number": 7,
+              "started_at": "2026-12-28T20:14:54Z",
+              "status": "completed"
+            },
+            "Run complete required lane": {
+              "completed_at": "2026-12-28T20:29:10Z",
+              "completed_elapsed_s": 817.0,
+              "conclusion": "success",
+              "name": "Run complete required lane",
+              "number": 11,
+              "started_at": "2026-12-28T20:15:33Z",
+              "status": "completed"
+            },
+            "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:14:53Z",
+              "completed_elapsed_s": 72.0,
+              "conclusion": "success",
+              "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 5,
+              "started_at": "2026-12-28T20:13:41Z",
+              "status": "completed"
+            },
+            "Sanitize all published lane evidence": {
+              "completed_at": "2026-12-28T20:29:25Z",
+              "completed_elapsed_s": 14.0,
+              "conclusion": "success",
+              "name": "Sanitize all published lane evidence",
+              "number": 13,
+              "started_at": "2026-12-28T20:29:11Z",
+              "status": "completed"
+            },
+            "Set up job": {
+              "completed_at": "2026-12-28T20:12:11Z",
+              "completed_elapsed_s": 3.0,
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-28T20:12:08Z",
+              "status": "completed"
+            },
+            "Upload available lane evidence": {
+              "completed_at": "2026-12-28T20:29:26Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Upload available lane evidence",
+              "number": 14,
+              "started_at": "2026-12-28T20:29:25Z",
+              "status": "completed"
+            },
+            "Verify installed CLI and real native runtime in separate processes": {
+              "completed_at": "2026-12-28T20:14:57Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify installed CLI and real native runtime in separate processes",
+              "number": 8,
+              "started_at": "2026-12-28T20:14:56Z",
+              "status": "completed"
+            },
+            "Verify mandatory completion and reports": {
+              "completed_at": "2026-12-28T20:29:11Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify mandatory completion and reports",
+              "number": 12,
+              "started_at": "2026-12-28T20:29:10Z",
+              "status": "completed"
+            }
+          }
+        },
+        "portable": {
+          "completed_at": "2026-12-29T00:03:13Z",
+          "completed_job_elapsed_s": 13866.0,
+          "completed_preparation_elapsed_s": 246.0,
+          "conclusion": "success",
+          "job_id": 162005236121,
+          "non_pytest_lane_envelope_s": 38.17907657399883,
+          "pytest_process_elapsed_s": 13460.820923426001,
+          "pytest_process_returncode": 0,
+          "runner_labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_name": "GitHub Actions 1000066306",
+          "snapshot_timing": {
+            "after_member_count": null,
+            "after_s": null,
+            "before_member_count": null,
+            "before_s": null,
+            "both_snapshot_s": null,
+            "full_snapshot_equal": true,
+            "recorded_head": "d00ed187ea5773ebebe99e4e7619d7f2bc6350a3",
+            "separately_timed_in_api": false,
+            "source": "Previously independently verified parent-reuse audit cache; payload not reopened."
+          },
+          "started_at": "2026-12-28T20:12:07Z",
+          "status": "completed",
+          "steps": {
+            "Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:13:49Z",
+              "completed_elapsed_s": 98.0,
+              "conclusion": "success",
+              "name": "Check out measured source and full history",
+              "number": 4,
+              "started_at": "2026-12-28T20:12:11Z",
+              "status": "completed"
+            },
+            "Check out reporting tools": {
+              "completed_at": "2026-12-28T20:12:11Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Check out reporting tools",
+              "number": 3,
+              "started_at": "2026-12-28T20:12:10Z",
+              "status": "completed"
+            },
+            "Collect and verify all four test inventories": {
+              "completed_at": "2026-12-28T20:16:13Z",
+              "completed_elapsed_s": 55.0,
+              "conclusion": "success",
+              "name": "Collect and verify all four test inventories",
+              "number": 10,
+              "started_at": "2026-12-28T20:15:18Z",
+              "status": "completed"
+            },
+            "Complete job": {
+              "completed_at": "2026-12-29T00:03:12Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 29,
+              "started_at": "2026-12-29T00:03:12Z",
+              "status": "completed"
+            },
+            "Initialize external diagnostics directory": {
+              "completed_at": "2026-12-28T20:12:10Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Initialize external diagnostics directory",
+              "number": 2,
+              "started_at": "2026-12-28T20:12:09Z",
+              "status": "completed"
+            },
+            "Install isolated editable package": {
+              "completed_at": "2026-12-28T20:15:15Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Install isolated editable package",
+              "number": 6,
+              "started_at": "2026-12-28T20:15:13Z",
+              "status": "completed"
+            },
+            "Post Check out measured source and full history": {
+              "completed_at": "2026-12-29T00:03:11Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out measured source and full history",
+              "number": 27,
+              "started_at": "2026-12-29T00:03:11Z",
+              "status": "completed"
+            },
+            "Post Check out reporting tools": {
+              "completed_at": "2026-12-29T00:03:12Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Post Check out reporting tools",
+              "number": 28,
+              "started_at": "2026-12-29T00:03:11Z",
+              "status": "completed"
+            },
+            "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-29T00:03:11Z",
+              "completed_elapsed_s": 3.0,
+              "conclusion": "success",
+              "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 26,
+              "started_at": "2026-12-29T00:03:08Z",
+              "status": "completed"
+            },
+            "Preserve diagnostic-only historical baseline": {
+              "completed_at": "2026-12-28T20:15:18Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "skipped",
+              "name": "Preserve diagnostic-only historical baseline",
+              "number": 9,
+              "started_at": "2026-12-28T20:15:18Z",
+              "status": "completed"
+            },
+            "Record environment, isolated import and historical Git objects": {
+              "completed_at": "2026-12-28T20:15:17Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Record environment, isolated import and historical Git objects",
+              "number": 7,
+              "started_at": "2026-12-28T20:15:15Z",
+              "status": "completed"
+            },
+            "Run complete required lane": {
+              "completed_at": "2026-12-29T00:01:12Z",
+              "completed_elapsed_s": 13499.0,
+              "conclusion": "success",
+              "name": "Run complete required lane",
+              "number": 11,
+              "started_at": "2026-12-28T20:16:13Z",
+              "status": "completed"
+            },
+            "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:15:13Z",
+              "completed_elapsed_s": 84.0,
+              "conclusion": "success",
+              "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 5,
+              "started_at": "2026-12-28T20:13:49Z",
+              "status": "completed"
+            },
+            "Sanitize all published lane evidence": {
+              "completed_at": "2026-12-29T00:03:05Z",
+              "completed_elapsed_s": 112.0,
+              "conclusion": "success",
+              "name": "Sanitize all published lane evidence",
+              "number": 13,
+              "started_at": "2026-12-29T00:01:13Z",
+              "status": "completed"
+            },
+            "Set up job": {
+              "completed_at": "2026-12-28T20:12:09Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-28T20:12:08Z",
+              "status": "completed"
+            },
+            "Upload available lane evidence": {
+              "completed_at": "2026-12-29T00:03:08Z",
+              "completed_elapsed_s": 3.0,
+              "conclusion": "success",
+              "name": "Upload available lane evidence",
+              "number": 14,
+              "started_at": "2026-12-29T00:03:05Z",
+              "status": "completed"
+            },
+            "Verify installed CLI and real native runtime in separate processes": {
+              "completed_at": "2026-12-28T20:15:18Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify installed CLI and real native runtime in separate processes",
+              "number": 8,
+              "started_at": "2026-12-28T20:15:17Z",
+              "status": "completed"
+            },
+            "Verify mandatory completion and reports": {
+              "completed_at": "2026-12-29T00:01:13Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify mandatory completion and reports",
+              "number": 12,
+              "started_at": "2026-12-29T00:01:12Z",
+              "status": "completed"
+            }
+          }
+        }
+      },
+      "run_id": "52376340236",
+      "run_json_retained_snapshot": "/Users/agrudin/ariadna/ci-performance-20261228/continuation-01/ci-step-timing-analysis/api-snapshots/52376340236-run-773f0b973c8e4da4a9bfa000d74a16168316aaea20e5bde0a2812b8e235f85ab.json",
+      "run_json_sha256": "773f0b973c8e4da4a9bfa000d74a16168316aaea20e5bde0a2812b8e235f85ab",
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52376340236",
+      "workflow_conclusion": "success",
+      "workflow_status": "completed"
+    },
+    {
+      "head": "d00ed187ea5773ebebe99e4e7619d7f2bc6350a3",
+      "jobs_json_modified_at_utc": "2026-12-28T23:25:07.189828+00:00",
+      "jobs_json_retained_snapshot": "/Users/agrudin/ariadna/ci-performance-20261228/continuation-01/ci-step-timing-analysis/api-snapshots/52377245184-jobs-fec76571454c3e9fa28052841d9ed736d5ec6ff166092eb6b86144e5c4cfc240.json",
+      "jobs_json_sha256": "fec76571454c3e9fa28052841d9ed736d5ec6ff166092eb6b86144e5c4cfc240",
+      "lanes": {
+        "live": {
+          "completed_at": "2026-12-28T20:33:39Z",
+          "completed_job_elapsed_s": 887.0,
+          "completed_preparation_elapsed_s": 214.0,
+          "conclusion": "success",
+          "job_id": 162008325329,
+          "non_pytest_lane_envelope_s": 26.828349000000003,
+          "pytest_process_elapsed_s": 628.171651,
+          "pytest_process_returncode": 0,
+          "runner_labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_name": "GitHub Actions 1000066348",
+          "snapshot_timing": {
+            "after_member_count": null,
+            "after_s": null,
+            "before_member_count": null,
+            "before_s": null,
+            "both_snapshot_s": null,
+            "full_snapshot_equal": true,
+            "recorded_head": "d00ed187ea5773ebebe99e4e7619d7f2bc6350a3",
+            "separately_timed_in_api": false,
+            "source": "Previously independently verified parent-reuse audit cache; payload not reopened."
+          },
+          "started_at": "2026-12-28T20:18:52Z",
+          "status": "completed",
+          "steps": {
+            "Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:20:20Z",
+              "completed_elapsed_s": 85.0,
+              "conclusion": "success",
+              "name": "Check out measured source and full history",
+              "number": 4,
+              "started_at": "2026-12-28T20:18:55Z",
+              "status": "completed"
+            },
+            "Check out reporting tools": {
+              "completed_at": "2026-12-28T20:18:55Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Check out reporting tools",
+              "number": 3,
+              "started_at": "2026-12-28T20:18:54Z",
+              "status": "completed"
+            },
+            "Collect and verify all four test inventories": {
+              "completed_at": "2026-12-28T20:22:26Z",
+              "completed_elapsed_s": 36.0,
+              "conclusion": "success",
+              "name": "Collect and verify all four test inventories",
+              "number": 10,
+              "started_at": "2026-12-28T20:21:50Z",
+              "status": "completed"
+            },
+            "Complete job": {
+              "completed_at": "2026-12-28T20:33:37Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 29,
+              "started_at": "2026-12-28T20:33:37Z",
+              "status": "completed"
+            },
+            "Initialize external diagnostics directory": {
+              "completed_at": "2026-12-28T20:18:54Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Initialize external diagnostics directory",
+              "number": 2,
+              "started_at": "2026-12-28T20:18:53Z",
+              "status": "completed"
+            },
+            "Install isolated editable package": {
+              "completed_at": "2026-12-28T20:21:47Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Install isolated editable package",
+              "number": 6,
+              "started_at": "2026-12-28T20:21:46Z",
+              "status": "completed"
+            },
+            "Post Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:33:37Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out measured source and full history",
+              "number": 27,
+              "started_at": "2026-12-28T20:33:37Z",
+              "status": "completed"
+            },
+            "Post Check out reporting tools": {
+              "completed_at": "2026-12-28T20:33:37Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out reporting tools",
+              "number": 28,
+              "started_at": "2026-12-28T20:33:37Z",
+              "status": "completed"
+            },
+            "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:33:37Z",
+              "completed_elapsed_s": 3.0,
+              "conclusion": "success",
+              "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 26,
+              "started_at": "2026-12-28T20:33:34Z",
+              "status": "completed"
+            },
+            "Preserve diagnostic-only historical baseline": {
+              "completed_at": "2026-12-28T20:21:50Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "skipped",
+              "name": "Preserve diagnostic-only historical baseline",
+              "number": 9,
+              "started_at": "2026-12-28T20:21:50Z",
+              "status": "completed"
+            },
+            "Record environment, isolated import and historical Git objects": {
+              "completed_at": "2026-12-28T20:21:49Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Record environment, isolated import and historical Git objects",
+              "number": 7,
+              "started_at": "2026-12-28T20:21:47Z",
+              "status": "completed"
+            },
+            "Run complete required lane": {
+              "completed_at": "2026-12-28T20:33:21Z",
+              "completed_elapsed_s": 655.0,
+              "conclusion": "success",
+              "name": "Run complete required lane",
+              "number": 11,
+              "started_at": "2026-12-28T20:22:26Z",
+              "status": "completed"
+            },
+            "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:21:46Z",
+              "completed_elapsed_s": 86.0,
+              "conclusion": "success",
+              "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 5,
+              "started_at": "2026-12-28T20:20:20Z",
+              "status": "completed"
+            },
+            "Sanitize all published lane evidence": {
+              "completed_at": "2026-12-28T20:33:33Z",
+              "completed_elapsed_s": 12.0,
+              "conclusion": "success",
+              "name": "Sanitize all published lane evidence",
+              "number": 13,
+              "started_at": "2026-12-28T20:33:21Z",
+              "status": "completed"
+            },
+            "Set up job": {
+              "completed_at": "2026-12-28T20:18:53Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-28T20:18:52Z",
+              "status": "completed"
+            },
+            "Upload available lane evidence": {
+              "completed_at": "2026-12-28T20:33:34Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Upload available lane evidence",
+              "number": 14,
+              "started_at": "2026-12-28T20:33:33Z",
+              "status": "completed"
+            },
+            "Verify installed CLI and real native runtime in separate processes": {
+              "completed_at": "2026-12-28T20:21:50Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify installed CLI and real native runtime in separate processes",
+              "number": 8,
+              "started_at": "2026-12-28T20:21:49Z",
+              "status": "completed"
+            },
+            "Verify mandatory completion and reports": {
+              "completed_at": "2026-12-28T20:33:21Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Verify mandatory completion and reports",
+              "number": 12,
+              "started_at": "2026-12-28T20:33:21Z",
+              "status": "completed"
+            }
+          }
+        },
+        "portable": {
+          "completed_at": "2026-12-28T23:24:34Z",
+          "completed_job_elapsed_s": 11203.0,
+          "completed_preparation_elapsed_s": 257.0,
+          "conclusion": "success",
+          "job_id": 162008324860,
+          "non_pytest_lane_envelope_s": 39.799658330000966,
+          "pytest_process_elapsed_s": 10809.200341669999,
+          "pytest_process_returncode": 0,
+          "runner_labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_name": "GitHub Actions 1000066340",
+          "snapshot_timing": {
+            "after_member_count": null,
+            "after_s": null,
+            "before_member_count": null,
+            "before_s": null,
+            "both_snapshot_s": null,
+            "full_snapshot_equal": true,
+            "recorded_head": "d00ed187ea5773ebebe99e4e7619d7f2bc6350a3",
+            "separately_timed_in_api": false,
+            "source": "Previously independently verified parent-reuse audit cache; payload not reopened."
+          },
+          "started_at": "2026-12-28T20:17:51Z",
+          "status": "completed",
+          "steps": {
+            "Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:19:36Z",
+              "completed_elapsed_s": 101.0,
+              "conclusion": "success",
+              "name": "Check out measured source and full history",
+              "number": 4,
+              "started_at": "2026-12-28T20:17:55Z",
+              "status": "completed"
+            },
+            "Check out reporting tools": {
+              "completed_at": "2026-12-28T20:17:55Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Check out reporting tools",
+              "number": 3,
+              "started_at": "2026-12-28T20:17:53Z",
+              "status": "completed"
+            },
+            "Collect and verify all four test inventories": {
+              "completed_at": "2026-12-28T20:22:08Z",
+              "completed_elapsed_s": 47.0,
+              "conclusion": "success",
+              "name": "Collect and verify all four test inventories",
+              "number": 10,
+              "started_at": "2026-12-28T20:21:21Z",
+              "status": "completed"
+            },
+            "Complete job": {
+              "completed_at": "2026-12-28T23:24:31Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 29,
+              "started_at": "2026-12-28T23:24:31Z",
+              "status": "completed"
+            },
+            "Initialize external diagnostics directory": {
+              "completed_at": "2026-12-28T20:17:53Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Initialize external diagnostics directory",
+              "number": 2,
+              "started_at": "2026-12-28T20:17:53Z",
+              "status": "completed"
+            },
+            "Install isolated editable package": {
+              "completed_at": "2026-12-28T20:21:18Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Install isolated editable package",
+              "number": 6,
+              "started_at": "2026-12-28T20:21:17Z",
+              "status": "completed"
+            },
+            "Post Check out measured source and full history": {
+              "completed_at": "2026-12-28T23:24:31Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Post Check out measured source and full history",
+              "number": 27,
+              "started_at": "2026-12-28T23:24:30Z",
+              "status": "completed"
+            },
+            "Post Check out reporting tools": {
+              "completed_at": "2026-12-28T23:24:31Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out reporting tools",
+              "number": 28,
+              "started_at": "2026-12-28T23:24:31Z",
+              "status": "completed"
+            },
+            "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T23:24:30Z",
+              "completed_elapsed_s": 5.0,
+              "conclusion": "success",
+              "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 26,
+              "started_at": "2026-12-28T23:24:25Z",
+              "status": "completed"
+            },
+            "Preserve diagnostic-only historical baseline": {
+              "completed_at": "2026-12-28T20:21:21Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "skipped",
+              "name": "Preserve diagnostic-only historical baseline",
+              "number": 9,
+              "started_at": "2026-12-28T20:21:21Z",
+              "status": "completed"
+            },
+            "Record environment, isolated import and historical Git objects": {
+              "completed_at": "2026-12-28T20:21:20Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Record environment, isolated import and historical Git objects",
+              "number": 7,
+              "started_at": "2026-12-28T20:21:18Z",
+              "status": "completed"
+            },
+            "Run complete required lane": {
+              "completed_at": "2026-12-28T23:22:57Z",
+              "completed_elapsed_s": 10849.0,
+              "conclusion": "success",
+              "name": "Run complete required lane",
+              "number": 11,
+              "started_at": "2026-12-28T20:22:08Z",
+              "status": "completed"
+            },
+            "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:21:17Z",
+              "completed_elapsed_s": 101.0,
+              "conclusion": "success",
+              "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 5,
+              "started_at": "2026-12-28T20:19:36Z",
+              "status": "completed"
+            },
+            "Sanitize all published lane evidence": {
+              "completed_at": "2026-12-28T23:24:22Z",
+              "completed_elapsed_s": 84.0,
+              "conclusion": "success",
+              "name": "Sanitize all published lane evidence",
+              "number": 13,
+              "started_at": "2026-12-28T23:22:58Z",
+              "status": "completed"
+            },
+            "Set up job": {
+              "completed_at": "2026-12-28T20:17:53Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-28T20:17:52Z",
+              "status": "completed"
+            },
+            "Upload available lane evidence": {
+              "completed_at": "2026-12-28T23:24:25Z",
+              "completed_elapsed_s": 3.0,
+              "conclusion": "success",
+              "name": "Upload available lane evidence",
+              "number": 14,
+              "started_at": "2026-12-28T23:24:22Z",
+              "status": "completed"
+            },
+            "Verify installed CLI and real native runtime in separate processes": {
+              "completed_at": "2026-12-28T20:21:21Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify installed CLI and real native runtime in separate processes",
+              "number": 8,
+              "started_at": "2026-12-28T20:21:20Z",
+              "status": "completed"
+            },
+            "Verify mandatory completion and reports": {
+              "completed_at": "2026-12-28T23:22:58Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify mandatory completion and reports",
+              "number": 12,
+              "started_at": "2026-12-28T23:22:57Z",
+              "status": "completed"
+            }
+          }
+        }
+      },
+      "run_id": "52377245184",
+      "run_json_retained_snapshot": "/Users/agrudin/ariadna/ci-performance-20261228/continuation-01/ci-step-timing-analysis/api-snapshots/52377245184-run-405c7f5d05256dea54789bb7ac8d987cb71f4e3533462d691e3c38d1b1f2919c.json",
+      "run_json_sha256": "405c7f5d05256dea54789bb7ac8d987cb71f4e3533462d691e3c38d1b1f2919c",
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52377245184",
+      "workflow_conclusion": "success",
+      "workflow_status": "completed"
+    },
+    {
+      "head": "be8c0dd3413fc2f2eb96b91be83393f44749bd13",
+      "jobs_json_modified_at_utc": "2026-12-28T23:15:00.764784+00:00",
+      "jobs_json_retained_snapshot": "/Users/agrudin/ariadna/ci-performance-20261228/continuation-01/ci-step-timing-analysis/api-snapshots/52378517425-jobs-0b33cf7135d091347a362ce01b7fb9740447d793dbf4b57a101eb6672489f233.json",
+      "jobs_json_sha256": "0b33cf7135d091347a362ce01b7fb9740447d793dbf4b57a101eb6672489f233",
+      "lanes": {
+        "live": {
+          "completed_at": "2026-12-28T20:47:26Z",
+          "completed_job_elapsed_s": 961.0,
+          "completed_preparation_elapsed_s": 285.0,
+          "conclusion": "success",
+          "job_id": 162012706045,
+          "non_pytest_lane_envelope_s": 27.833845801000052,
+          "pytest_process_elapsed_s": 628.166154199,
+          "pytest_process_returncode": 0,
+          "runner_labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_name": "GitHub Actions 1000066409",
+          "snapshot_timing": {
+            "after_member_count": 4860,
+            "after_s": null,
+            "before_member_count": 4860,
+            "before_s": null,
+            "both_snapshot_s": null,
+            "full_snapshot_equal": true,
+            "recorded_head": "be8c0dd3413fc2f2eb96b91be83393f44749bd13",
+            "separately_timed_in_api": false,
+            "source": "Previously independently verified parent-reuse audit cache; payload not reopened."
+          },
+          "started_at": "2026-12-28T20:31:25Z",
+          "status": "completed",
+          "steps": {
+            "Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:34:07Z",
+              "completed_elapsed_s": 159.0,
+              "conclusion": "success",
+              "name": "Check out measured source and full history",
+              "number": 4,
+              "started_at": "2026-12-28T20:31:28Z",
+              "status": "completed"
+            },
+            "Check out reporting tools": {
+              "completed_at": "2026-12-28T20:31:28Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Check out reporting tools",
+              "number": 3,
+              "started_at": "2026-12-28T20:31:27Z",
+              "status": "completed"
+            },
+            "Collect and verify all four test inventories": {
+              "completed_at": "2026-12-28T20:36:10Z",
+              "completed_elapsed_s": 33.0,
+              "conclusion": "success",
+              "name": "Collect and verify all four test inventories",
+              "number": 10,
+              "started_at": "2026-12-28T20:35:37Z",
+              "status": "completed"
+            },
+            "Complete job": {
+              "completed_at": "2026-12-28T20:47:23Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 29,
+              "started_at": "2026-12-28T20:47:23Z",
+              "status": "completed"
+            },
+            "Initialize external diagnostics directory": {
+              "completed_at": "2026-12-28T20:31:27Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Initialize external diagnostics directory",
+              "number": 2,
+              "started_at": "2026-12-28T20:31:26Z",
+              "status": "completed"
+            },
+            "Install isolated editable package": {
+              "completed_at": "2026-12-28T20:35:34Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Install isolated editable package",
+              "number": 6,
+              "started_at": "2026-12-28T20:35:34Z",
+              "status": "completed"
+            },
+            "Post Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:47:23Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Post Check out measured source and full history",
+              "number": 27,
+              "started_at": "2026-12-28T20:47:22Z",
+              "status": "completed"
+            },
+            "Post Check out reporting tools": {
+              "completed_at": "2026-12-28T20:47:23Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out reporting tools",
+              "number": 28,
+              "started_at": "2026-12-28T20:47:23Z",
+              "status": "completed"
+            },
+            "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:47:22Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 26,
+              "started_at": "2026-12-28T20:47:20Z",
+              "status": "completed"
+            },
+            "Preserve diagnostic-only historical baseline": {
+              "completed_at": "2026-12-28T20:35:37Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "skipped",
+              "name": "Preserve diagnostic-only historical baseline",
+              "number": 9,
+              "started_at": "2026-12-28T20:35:37Z",
+              "status": "completed"
+            },
+            "Record environment, isolated import and historical Git objects": {
+              "completed_at": "2026-12-28T20:35:36Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Record environment, isolated import and historical Git objects",
+              "number": 7,
+              "started_at": "2026-12-28T20:35:34Z",
+              "status": "completed"
+            },
+            "Run complete required lane": {
+              "completed_at": "2026-12-28T20:47:06Z",
+              "completed_elapsed_s": 656.0,
+              "conclusion": "success",
+              "name": "Run complete required lane",
+              "number": 11,
+              "started_at": "2026-12-28T20:36:10Z",
+              "status": "completed"
+            },
+            "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:35:34Z",
+              "completed_elapsed_s": 87.0,
+              "conclusion": "success",
+              "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 5,
+              "started_at": "2026-12-28T20:34:07Z",
+              "status": "completed"
+            },
+            "Sanitize all published lane evidence": {
+              "completed_at": "2026-12-28T20:47:18Z",
+              "completed_elapsed_s": 11.0,
+              "conclusion": "success",
+              "name": "Sanitize all published lane evidence",
+              "number": 13,
+              "started_at": "2026-12-28T20:47:07Z",
+              "status": "completed"
+            },
+            "Set up job": {
+              "completed_at": "2026-12-28T20:31:26Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-28T20:31:25Z",
+              "status": "completed"
+            },
+            "Upload available lane evidence": {
+              "completed_at": "2026-12-28T20:47:20Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Upload available lane evidence",
+              "number": 14,
+              "started_at": "2026-12-28T20:47:18Z",
+              "status": "completed"
+            },
+            "Verify installed CLI and real native runtime in separate processes": {
+              "completed_at": "2026-12-28T20:35:37Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify installed CLI and real native runtime in separate processes",
+              "number": 8,
+              "started_at": "2026-12-28T20:35:36Z",
+              "status": "completed"
+            },
+            "Verify mandatory completion and reports": {
+              "completed_at": "2026-12-28T20:47:07Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify mandatory completion and reports",
+              "number": 12,
+              "started_at": "2026-12-28T20:47:06Z",
+              "status": "completed"
+            }
+          }
+        },
+        "portable": {
+          "completed_at": "2026-12-28T23:14:48Z",
+          "completed_job_elapsed_s": 9730.0,
+          "completed_preparation_elapsed_s": 256.0,
+          "conclusion": "success",
+          "job_id": 162012706036,
+          "non_pytest_lane_envelope_s": 26.03541360000054,
+          "pytest_process_elapsed_s": 9367.9645864,
+          "pytest_process_returncode": 0,
+          "runner_labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_name": "GitHub Actions 1000066415",
+          "snapshot_timing": {
+            "after_member_count": null,
+            "after_s": null,
+            "before_member_count": null,
+            "before_s": null,
+            "both_snapshot_s": null,
+            "full_snapshot_equal": true,
+            "recorded_head": "be8c0dd3413fc2f2eb96b91be83393f44749bd13",
+            "separately_timed_in_api": false,
+            "source": "Previously independently verified parent-reuse audit cache; payload not reopened."
+          },
+          "started_at": "2026-12-28T20:32:38Z",
+          "status": "completed",
+          "steps": {
+            "Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:34:57Z",
+              "completed_elapsed_s": 131.0,
+              "conclusion": "success",
+              "name": "Check out measured source and full history",
+              "number": 4,
+              "started_at": "2026-12-28T20:32:46Z",
+              "status": "completed"
+            },
+            "Check out reporting tools": {
+              "completed_at": "2026-12-28T20:32:46Z",
+              "completed_elapsed_s": 4.0,
+              "conclusion": "success",
+              "name": "Check out reporting tools",
+              "number": 3,
+              "started_at": "2026-12-28T20:32:42Z",
+              "status": "completed"
+            },
+            "Collect and verify all four test inventories": {
+              "completed_at": "2026-12-28T20:36:54Z",
+              "completed_elapsed_s": 36.0,
+              "conclusion": "success",
+              "name": "Collect and verify all four test inventories",
+              "number": 10,
+              "started_at": "2026-12-28T20:36:18Z",
+              "status": "completed"
+            },
+            "Complete job": {
+              "completed_at": "2026-12-28T23:14:44Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 29,
+              "started_at": "2026-12-28T23:14:44Z",
+              "status": "completed"
+            },
+            "Initialize external diagnostics directory": {
+              "completed_at": "2026-12-28T20:32:42Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Initialize external diagnostics directory",
+              "number": 2,
+              "started_at": "2026-12-28T20:32:41Z",
+              "status": "completed"
+            },
+            "Install isolated editable package": {
+              "completed_at": "2026-12-28T20:36:15Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Install isolated editable package",
+              "number": 6,
+              "started_at": "2026-12-28T20:36:14Z",
+              "status": "completed"
+            },
+            "Post Check out measured source and full history": {
+              "completed_at": "2026-12-28T23:14:44Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out measured source and full history",
+              "number": 27,
+              "started_at": "2026-12-28T23:14:44Z",
+              "status": "completed"
+            },
+            "Post Check out reporting tools": {
+              "completed_at": "2026-12-28T23:14:44Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out reporting tools",
+              "number": 28,
+              "started_at": "2026-12-28T23:14:44Z",
+              "status": "completed"
+            },
+            "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T23:14:44Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 26,
+              "started_at": "2026-12-28T23:14:42Z",
+              "status": "completed"
+            },
+            "Preserve diagnostic-only historical baseline": {
+              "completed_at": "2026-12-28T20:36:18Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "skipped",
+              "name": "Preserve diagnostic-only historical baseline",
+              "number": 9,
+              "started_at": "2026-12-28T20:36:18Z",
+              "status": "completed"
+            },
+            "Record environment, isolated import and historical Git objects": {
+              "completed_at": "2026-12-28T20:36:17Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Record environment, isolated import and historical Git objects",
+              "number": 7,
+              "started_at": "2026-12-28T20:36:15Z",
+              "status": "completed"
+            },
+            "Run complete required lane": {
+              "completed_at": "2026-12-28T23:13:28Z",
+              "completed_elapsed_s": 9394.0,
+              "conclusion": "success",
+              "name": "Run complete required lane",
+              "number": 11,
+              "started_at": "2026-12-28T20:36:54Z",
+              "status": "completed"
+            },
+            "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:36:14Z",
+              "completed_elapsed_s": 77.0,
+              "conclusion": "success",
+              "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 5,
+              "started_at": "2026-12-28T20:34:57Z",
+              "status": "completed"
+            },
+            "Sanitize all published lane evidence": {
+              "completed_at": "2026-12-28T23:14:40Z",
+              "completed_elapsed_s": 72.0,
+              "conclusion": "success",
+              "name": "Sanitize all published lane evidence",
+              "number": 13,
+              "started_at": "2026-12-28T23:13:28Z",
+              "status": "completed"
+            },
+            "Set up job": {
+              "completed_at": "2026-12-28T20:32:41Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-28T20:32:39Z",
+              "status": "completed"
+            },
+            "Upload available lane evidence": {
+              "completed_at": "2026-12-28T23:14:42Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Upload available lane evidence",
+              "number": 14,
+              "started_at": "2026-12-28T23:14:40Z",
+              "status": "completed"
+            },
+            "Verify installed CLI and real native runtime in separate processes": {
+              "completed_at": "2026-12-28T20:36:18Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify installed CLI and real native runtime in separate processes",
+              "number": 8,
+              "started_at": "2026-12-28T20:36:17Z",
+              "status": "completed"
+            },
+            "Verify mandatory completion and reports": {
+              "completed_at": "2026-12-28T23:13:28Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Verify mandatory completion and reports",
+              "number": 12,
+              "started_at": "2026-12-28T23:13:28Z",
+              "status": "completed"
+            }
+          }
+        }
+      },
+      "run_id": "52378517425",
+      "run_json_retained_snapshot": "/Users/agrudin/ariadna/ci-performance-20261228/continuation-01/ci-step-timing-analysis/api-snapshots/52378517425-run-639e73b49c10b63bb67bfbdfac4c90c757675ef86087e49ff62f2f86f3818b8a.json",
+      "run_json_sha256": "639e73b49c10b63bb67bfbdfac4c90c757675ef86087e49ff62f2f86f3818b8a",
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52378517425",
+      "workflow_conclusion": "success",
+      "workflow_status": "completed"
+    },
+    {
+      "head": "be8c0dd3413fc2f2eb96b91be83393f44749bd13",
+      "jobs_json_modified_at_utc": "2026-12-28T23:35:25.738621+00:00",
+      "jobs_json_retained_snapshot": "/Users/agrudin/ariadna/ci-performance-20261228/continuation-01/ci-step-timing-analysis/api-snapshots/52378599911-jobs-f249cf24bcbf3396770a66b96dae39912e9f2252d8806dfe1d1dd5db645cc25a.json",
+      "jobs_json_sha256": "f249cf24bcbf3396770a66b96dae39912e9f2252d8806dfe1d1dd5db645cc25a",
+      "lanes": {
+        "live": {
+          "completed_at": "2026-12-28T20:51:43Z",
+          "completed_job_elapsed_s": 1109.0,
+          "completed_preparation_elapsed_s": 271.0,
+          "conclusion": "success",
+          "job_id": 162012994575,
+          "non_pytest_lane_envelope_s": 26.190137916000026,
+          "pytest_process_elapsed_s": 789.809862084,
+          "pytest_process_returncode": 0,
+          "runner_labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_name": "GitHub Actions 1000066420",
+          "snapshot_timing": {
+            "after_member_count": 4860,
+            "after_s": null,
+            "before_member_count": 4860,
+            "before_s": null,
+            "both_snapshot_s": null,
+            "full_snapshot_equal": true,
+            "recorded_head": "be8c0dd3413fc2f2eb96b91be83393f44749bd13",
+            "separately_timed_in_api": false,
+            "source": "Previously independently verified parent-reuse audit cache; payload not reopened."
+          },
+          "started_at": "2026-12-28T20:33:14Z",
+          "status": "completed",
+          "steps": {
+            "Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:35:51Z",
+              "completed_elapsed_s": 147.0,
+              "conclusion": "success",
+              "name": "Check out measured source and full history",
+              "number": 4,
+              "started_at": "2026-12-28T20:33:24Z",
+              "status": "completed"
+            },
+            "Check out reporting tools": {
+              "completed_at": "2026-12-28T20:33:24Z",
+              "completed_elapsed_s": 4.0,
+              "conclusion": "success",
+              "name": "Check out reporting tools",
+              "number": 3,
+              "started_at": "2026-12-28T20:33:20Z",
+              "status": "completed"
+            },
+            "Collect and verify all four test inventories": {
+              "completed_at": "2026-12-28T20:37:45Z",
+              "completed_elapsed_s": 35.0,
+              "conclusion": "success",
+              "name": "Collect and verify all four test inventories",
+              "number": 10,
+              "started_at": "2026-12-28T20:37:10Z",
+              "status": "completed"
+            },
+            "Complete job": {
+              "completed_at": "2026-12-28T20:51:40Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 29,
+              "started_at": "2026-12-28T20:51:40Z",
+              "status": "completed"
+            },
+            "Initialize external diagnostics directory": {
+              "completed_at": "2026-12-28T20:33:20Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Initialize external diagnostics directory",
+              "number": 2,
+              "started_at": "2026-12-28T20:33:18Z",
+              "status": "completed"
+            },
+            "Install isolated editable package": {
+              "completed_at": "2026-12-28T20:37:07Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Install isolated editable package",
+              "number": 6,
+              "started_at": "2026-12-28T20:37:06Z",
+              "status": "completed"
+            },
+            "Post Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:51:40Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out measured source and full history",
+              "number": 27,
+              "started_at": "2026-12-28T20:51:40Z",
+              "status": "completed"
+            },
+            "Post Check out reporting tools": {
+              "completed_at": "2026-12-28T20:51:40Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out reporting tools",
+              "number": 28,
+              "started_at": "2026-12-28T20:51:40Z",
+              "status": "completed"
+            },
+            "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:51:40Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 26,
+              "started_at": "2026-12-28T20:51:38Z",
+              "status": "completed"
+            },
+            "Preserve diagnostic-only historical baseline": {
+              "completed_at": "2026-12-28T20:37:10Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "skipped",
+              "name": "Preserve diagnostic-only historical baseline",
+              "number": 9,
+              "started_at": "2026-12-28T20:37:10Z",
+              "status": "completed"
+            },
+            "Record environment, isolated import and historical Git objects": {
+              "completed_at": "2026-12-28T20:37:09Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Record environment, isolated import and historical Git objects",
+              "number": 7,
+              "started_at": "2026-12-28T20:37:07Z",
+              "status": "completed"
+            },
+            "Run complete required lane": {
+              "completed_at": "2026-12-28T20:51:21Z",
+              "completed_elapsed_s": 816.0,
+              "conclusion": "success",
+              "name": "Run complete required lane",
+              "number": 11,
+              "started_at": "2026-12-28T20:37:45Z",
+              "status": "completed"
+            },
+            "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:37:06Z",
+              "completed_elapsed_s": 75.0,
+              "conclusion": "success",
+              "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 5,
+              "started_at": "2026-12-28T20:35:51Z",
+              "status": "completed"
+            },
+            "Sanitize all published lane evidence": {
+              "completed_at": "2026-12-28T20:51:36Z",
+              "completed_elapsed_s": 14.0,
+              "conclusion": "success",
+              "name": "Sanitize all published lane evidence",
+              "number": 13,
+              "started_at": "2026-12-28T20:51:22Z",
+              "status": "completed"
+            },
+            "Set up job": {
+              "completed_at": "2026-12-28T20:33:18Z",
+              "completed_elapsed_s": 3.0,
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-28T20:33:15Z",
+              "status": "completed"
+            },
+            "Upload available lane evidence": {
+              "completed_at": "2026-12-28T20:51:38Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Upload available lane evidence",
+              "number": 14,
+              "started_at": "2026-12-28T20:51:36Z",
+              "status": "completed"
+            },
+            "Verify installed CLI and real native runtime in separate processes": {
+              "completed_at": "2026-12-28T20:37:10Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify installed CLI and real native runtime in separate processes",
+              "number": 8,
+              "started_at": "2026-12-28T20:37:09Z",
+              "status": "completed"
+            },
+            "Verify mandatory completion and reports": {
+              "completed_at": "2026-12-28T20:51:22Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify mandatory completion and reports",
+              "number": 12,
+              "started_at": "2026-12-28T20:51:21Z",
+              "status": "completed"
+            }
+          }
+        },
+        "portable": {
+          "completed_at": "2026-12-28T23:35:03Z",
+          "completed_job_elapsed_s": 10918.0,
+          "completed_preparation_elapsed_s": 235.0,
+          "conclusion": "success",
+          "job_id": 162012994006,
+          "non_pytest_lane_envelope_s": 40.471936955000274,
+          "pytest_process_elapsed_s": 10552.528063045,
+          "pytest_process_returncode": 0,
+          "runner_labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_name": "GitHub Actions 1000066419",
+          "snapshot_timing": {
+            "after_member_count": null,
+            "after_s": null,
+            "before_member_count": null,
+            "before_s": null,
+            "both_snapshot_s": null,
+            "full_snapshot_equal": true,
+            "recorded_head": "be8c0dd3413fc2f2eb96b91be83393f44749bd13",
+            "separately_timed_in_api": false,
+            "source": "Previously independently verified parent-reuse audit cache; payload not reopened."
+          },
+          "started_at": "2026-12-28T20:33:05Z",
+          "status": "completed",
+          "steps": {
+            "Check out measured source and full history": {
+              "completed_at": "2026-12-28T20:34:49Z",
+              "completed_elapsed_s": 101.0,
+              "conclusion": "success",
+              "name": "Check out measured source and full history",
+              "number": 4,
+              "started_at": "2026-12-28T20:33:08Z",
+              "status": "completed"
+            },
+            "Check out reporting tools": {
+              "completed_at": "2026-12-28T20:33:08Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Check out reporting tools",
+              "number": 3,
+              "started_at": "2026-12-28T20:33:07Z",
+              "status": "completed"
+            },
+            "Collect and verify all four test inventories": {
+              "completed_at": "2026-12-28T20:37:00Z",
+              "completed_elapsed_s": 45.0,
+              "conclusion": "success",
+              "name": "Collect and verify all four test inventories",
+              "number": 10,
+              "started_at": "2026-12-28T20:36:15Z",
+              "status": "completed"
+            },
+            "Complete job": {
+              "completed_at": "2026-12-28T23:35:01Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 29,
+              "started_at": "2026-12-28T23:35:01Z",
+              "status": "completed"
+            },
+            "Initialize external diagnostics directory": {
+              "completed_at": "2026-12-28T20:33:07Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Initialize external diagnostics directory",
+              "number": 2,
+              "started_at": "2026-12-28T20:33:06Z",
+              "status": "completed"
+            },
+            "Install isolated editable package": {
+              "completed_at": "2026-12-28T20:36:12Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Install isolated editable package",
+              "number": 6,
+              "started_at": "2026-12-28T20:36:11Z",
+              "status": "completed"
+            },
+            "Post Check out measured source and full history": {
+              "completed_at": "2026-12-28T23:35:01Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Post Check out measured source and full history",
+              "number": 27,
+              "started_at": "2026-12-28T23:35:00Z",
+              "status": "completed"
+            },
+            "Post Check out reporting tools": {
+              "completed_at": "2026-12-28T23:35:01Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "success",
+              "name": "Post Check out reporting tools",
+              "number": 28,
+              "started_at": "2026-12-28T23:35:01Z",
+              "status": "completed"
+            },
+            "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T23:35:00Z",
+              "completed_elapsed_s": 4.0,
+              "conclusion": "success",
+              "name": "Post Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 26,
+              "started_at": "2026-12-28T23:34:56Z",
+              "status": "completed"
+            },
+            "Preserve diagnostic-only historical baseline": {
+              "completed_at": "2026-12-28T20:36:15Z",
+              "completed_elapsed_s": 0.0,
+              "conclusion": "skipped",
+              "name": "Preserve diagnostic-only historical baseline",
+              "number": 9,
+              "started_at": "2026-12-28T20:36:15Z",
+              "status": "completed"
+            },
+            "Record environment, isolated import and historical Git objects": {
+              "completed_at": "2026-12-28T20:36:14Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Record environment, isolated import and historical Git objects",
+              "number": 7,
+              "started_at": "2026-12-28T20:36:12Z",
+              "status": "completed"
+            },
+            "Run complete required lane": {
+              "completed_at": "2026-12-28T23:33:33Z",
+              "completed_elapsed_s": 10593.0,
+              "conclusion": "success",
+              "name": "Run complete required lane",
+              "number": 11,
+              "started_at": "2026-12-28T20:37:00Z",
+              "status": "completed"
+            },
+            "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167": {
+              "completed_at": "2026-12-28T20:36:11Z",
+              "completed_elapsed_s": 82.0,
+              "conclusion": "success",
+              "name": "Run conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167",
+              "number": 5,
+              "started_at": "2026-12-28T20:34:49Z",
+              "status": "completed"
+            },
+            "Sanitize all published lane evidence": {
+              "completed_at": "2026-12-28T23:34:54Z",
+              "completed_elapsed_s": 80.0,
+              "conclusion": "success",
+              "name": "Sanitize all published lane evidence",
+              "number": 13,
+              "started_at": "2026-12-28T23:33:34Z",
+              "status": "completed"
+            },
+            "Set up job": {
+              "completed_at": "2026-12-28T20:33:06Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-28T20:33:05Z",
+              "status": "completed"
+            },
+            "Upload available lane evidence": {
+              "completed_at": "2026-12-28T23:34:56Z",
+              "completed_elapsed_s": 2.0,
+              "conclusion": "success",
+              "name": "Upload available lane evidence",
+              "number": 14,
+              "started_at": "2026-12-28T23:34:54Z",
+              "status": "completed"
+            },
+            "Verify installed CLI and real native runtime in separate processes": {
+              "completed_at": "2026-12-28T20:36:15Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify installed CLI and real native runtime in separate processes",
+              "number": 8,
+              "started_at": "2026-12-28T20:36:14Z",
+              "status": "completed"
+            },
+            "Verify mandatory completion and reports": {
+              "completed_at": "2026-12-28T23:33:34Z",
+              "completed_elapsed_s": 1.0,
+              "conclusion": "success",
+              "name": "Verify mandatory completion and reports",
+              "number": 12,
+              "started_at": "2026-12-28T23:33:33Z",
+              "status": "completed"
+            }
+          }
+        }
+      },
+      "run_id": "52378599911",
+      "run_json_retained_snapshot": "/Users/agrudin/ariadna/ci-performance-20261228/continuation-01/ci-step-timing-analysis/api-snapshots/52378599911-run-d40ff0069173c6490551ec59df8b9c597e6ff6c1a393eb61226e31faafc0a966.json",
+      "run_json_sha256": "d40ff0069173c6490551ec59df8b9c597e6ff6c1a393eb61226e31faafc0a966",
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52378599911",
+      "workflow_conclusion": "success",
+      "workflow_status": "completed"
+    }
+  ],
+  "source": "Locally refreshed GitHub jobs.json/run.json plus available immutable lane artifacts; no remote query.",
+  "timestamp_resolution_s": 1
+}

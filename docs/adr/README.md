@@ -1,5 +1,6 @@
 - [0459 — Retain the E46 recovery partial after application-coalition termination](0459-retain-coalition-terminated-recovery.md) — OS kill cause proven; six events/37 complete observations independently replayed, four accepted corrections retained; process incomplete, gates unchanged.
 
+- [0458 — Isolate synthetic CI cost from retained archives](0458-isolate-synthetic-ci-cost-from-retained-archives.md) — current9e74 integration has verified reproducible389-package Linux profiling and preserved coverage; exact final-HEAD repeated full CI is authenticated separately, independent E46.5 recovery preserved.
 - [0457 — Balance proposal blocks while preserving strict physical acceptance](0457-balance-proposal-blocks-with-strict-physical-gates.md) — E46.4 qualified: objective-only adaptation, full portable/live/native and guarded receipt pass; distinct E46.5 physical execution pending.
 
 - [0456 — Continue the accepted seam with verified surrogate proposals](0456-continue-accepted-seam-with-verified-surrogate.md) — coherent E46 design accepted; implementation/qualification/execution pending, fixed physics and gates.

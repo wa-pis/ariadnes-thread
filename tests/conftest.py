@@ -2,12 +2,24 @@
 from __future__ import annotations
 
 import ast
+from collections.abc import Iterator
 import importlib.abc
 import os
 from pathlib import Path
 import sys
 
 import pytest
+
+
+@pytest.fixture(scope="session")
+def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
+    """Build one guarded artificial parent; consumers always copy before use."""
+    from immutable_test_template import immutable_template
+    from test_native_ignition_entry import build_ignition_template
+
+    with immutable_template(build_ignition_template(tmp_path_factory)) as template:
+        yield template
+
 
 # Explicit boundaries keep pure tests in mixed files and historical snapshots intact.
 LIVE_TESTS: set[str] = set("""

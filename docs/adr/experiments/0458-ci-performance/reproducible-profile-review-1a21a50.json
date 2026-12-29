@@ -1,0 +1,76 @@
+{
+  "candidate_passes": [
+    {
+      "mode": "ordinary",
+      "pass": "pass-01",
+      "success": true
+    },
+    {
+      "mode": "ordinary",
+      "pass": "pass-02",
+      "success": true
+    },
+    {
+      "mode": "counters",
+      "pass": "pass-01",
+      "success": true
+    },
+    {
+      "mode": "cprofile",
+      "pass": "pass-01",
+      "success": true
+    },
+    {
+      "mode": "syscalls",
+      "pass": "pass-01",
+      "success": true
+    }
+  ],
+  "candidate_sha": "1a21a50587699667fc27c4cd90d242dfb11d8ae7",
+  "checks": {
+    "after_raw_counters_and_profiles_equal_interpretation": true,
+    "all_five_environment_exports_described_and_exact": true,
+    "all_twenty_raw_scaling_cases_keep_original_checks": true,
+    "before_raw_counters_and_profiles_equal_interpretation": true,
+    "candidate_all_five_passes_in_all_four_modes_passed": true,
+    "corrected_summary_json_bytes_unchanged": true,
+    "focused_115_nodes_and_345_phases_passed": true,
+    "freeze_censoring_is_explicit_and_unequal": true,
+    "git_and_import_inclusive_observations_increase": true,
+    "logical_544_ratio_is_raw_byte_ratio_only": true,
+    "no_observer_thread_warning_or_environment_iteration_keyerror": true
+  },
+  "complete": true,
+  "interpretation": "544.34 is the observed logical-byte ratio over censored baseline and unequal completed work, not completed-runtime speedup. Ordinary baseline timeouts are censored lower bounds. Git lifetime and import-inclusive observations increase in this generation. Full scientific lane qualification remains separate.",
+  "interpretation_json_sha256": "bf9ddae824879151c5fdbb19fee6e6ecac9f6968cad681f8c48169f1c090872b",
+  "interpretation_md_sha256": "f3837c4660b488f3cdc5197a11a51093252beff93fc1de821c402dddc122a737",
+  "logical_byte_ratio": 544.341090625608,
+  "raw_recomputed": {
+    "after": {
+      "freeze_calls": 6,
+      "freeze_completed": 6,
+      "git_count": 24,
+      "git_wall_s": 0.8368581809997977,
+      "hash_updates": 3281,
+      "import_inclusive_s": 0.465559309,
+      "logical_bytes": 67949569,
+      "partial_profiles": 0
+    },
+    "before": {
+      "freeze_calls": 4,
+      "freeze_completed": 3,
+      "git_count": 12,
+      "git_wall_s": 0.43583472699992853,
+      "hash_updates": 55494,
+      "import_inclusive_s": 0.324396942,
+      "logical_bytes": 36987742497,
+      "partial_profiles": 2
+    }
+  },
+  "run_id": "52471563542",
+  "scope": "Independent readonly recomputation from already-authenticated raw CI profile/counter/runtime/scaling metadata. No collection reauthentication, project tests, native/Conda execution or scientific payload reads.",
+  "success": true,
+  "summary_json_sha256": "4ae56d1e40d1c7f989bd48040cba187f14b242bd29152a0e8ae82d563e3ee8fe",
+  "summary_md_sha256": "43d962f66d049cea2a17c63ee1a28673230ec48492eb8811dacd0c069dcaba00",
+  "text_correction_sha256": "c1f25533653675c542b4250a4c4e63b70327ffabb5c2318f338c8ebde25f1fb3"
+}

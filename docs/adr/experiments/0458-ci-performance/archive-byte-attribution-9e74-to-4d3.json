@@ -1,0 +1,171 @@
+{
+  "archive_filename_predicate": "'.part' in path or suffix in ('.zip','.gz','.xz','.tar','.bz2')",
+  "case_sensitive": true,
+  "git_command": "git -C SOURCE ls-tree -r -l -z COMMIT",
+  "limits": [
+    "Git tracked blob sizes are logical byte volumes, not observed physical reads, unique extents, CPU shares or runtime percentages.",
+    "Only Git tree metadata was read. No archive or scientific payload was opened; no native/test/Conda process ran.",
+    "Three rounds describe a completed actual producer-before, producer-after and independent-auditor whole-tree pattern; censored baseline observations may finish fewer rounds.",
+    "These exact immutable trees precede later evidence/documentation archives. Such later files are not included in the measured 4d3 tree.",
+    "Filename classes are an explicit classification, not a content inspection of blobs."
+  ],
+  "revisions": [
+    {
+      "archive_blob_bytes": 8388291532,
+      "archive_blob_count": 649,
+      "archive_percent_of_tracked_bytes": 94.26366355399153,
+      "head": "9e74fa07831fad3b283495308df186c7b9173f86",
+      "largest_archive_metadata": [
+        {
+          "blob_sha": "3d2a7268ec85e8d64efa021b95def8e41b620bfe",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-000"
+        },
+        {
+          "blob_sha": "4871dc9574ae7d68dabe9686a0421b12174fbeb8",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-001"
+        },
+        {
+          "blob_sha": "cea99eba8135c0c206714b260c7834ea83d94201",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-002"
+        },
+        {
+          "blob_sha": "c7921963e823f3c40faf1032f88209dac58fc227",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-003"
+        },
+        {
+          "blob_sha": "da59752cf8182b045f9887d78c4365f096dfabce",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-004"
+        },
+        {
+          "blob_sha": "a82ad133b890369b1c13bf6c0c4b046a2ba0c0fa",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-005"
+        },
+        {
+          "blob_sha": "726ed0901348f8b97f7c3ee24b04ede53b9e46d3",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-006"
+        },
+        {
+          "blob_sha": "0cb70c33d7f0df52512192bed99bf9790e3a09b0",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-007"
+        },
+        {
+          "blob_sha": "b8898b5672cbea3ec2233d52d27d8a771cad7f42",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-008"
+        },
+        {
+          "blob_sha": "382e210d002805dc32f8f46d21fce0a38d18ccef",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-009"
+        },
+        {
+          "blob_sha": "b10830971222425ff0419d58c13d3fa77340b9df",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-010"
+        },
+        {
+          "blob_sha": "0bc1510992c6ab470f88adea7da9b3b45bb55e76",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-011"
+        }
+      ],
+      "metadata_file": "git-ls-tree-before-9e74fa07831fad3b283495308df186c7b9173f86.bin",
+      "metadata_sha256": "50c1b75ea2bb808c6b9d7ff58aa16a10866890de4f0f70211f25533280af6c16",
+      "split_part_bytes": 6858661143,
+      "split_part_count": 111,
+      "split_part_percent_of_tracked_bytes": 77.07439875548033,
+      "three_completed_tracked_hash_rounds_archive_bytes": 25164874596,
+      "tracked_blob_bytes": 8898754001,
+      "tracked_blob_count": 5027,
+      "tree_sha": "a32945feba9d59a40d5de411b0dc95c9b01e760c",
+      "variant": "before"
+    },
+    {
+      "archive_blob_bytes": 8414822024,
+      "archive_blob_count": 656,
+      "archive_percent_of_tracked_bytes": 94.27855165349146,
+      "head": "4d3f160ae5b8786f7326a174d3d975099cf57517",
+      "largest_archive_metadata": [
+        {
+          "blob_sha": "3d2a7268ec85e8d64efa021b95def8e41b620bfe",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-000"
+        },
+        {
+          "blob_sha": "4871dc9574ae7d68dabe9686a0421b12174fbeb8",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-001"
+        },
+        {
+          "blob_sha": "cea99eba8135c0c206714b260c7834ea83d94201",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-002"
+        },
+        {
+          "blob_sha": "c7921963e823f3c40faf1032f88209dac58fc227",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-003"
+        },
+        {
+          "blob_sha": "da59752cf8182b045f9887d78c4365f096dfabce",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-004"
+        },
+        {
+          "blob_sha": "a82ad133b890369b1c13bf6c0c4b046a2ba0c0fa",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-005"
+        },
+        {
+          "blob_sha": "726ed0901348f8b97f7c3ee24b04ede53b9e46d3",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-006"
+        },
+        {
+          "blob_sha": "0cb70c33d7f0df52512192bed99bf9790e3a09b0",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-007"
+        },
+        {
+          "blob_sha": "b8898b5672cbea3ec2233d52d27d8a771cad7f42",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-008"
+        },
+        {
+          "blob_sha": "382e210d002805dc32f8f46d21fce0a38d18ccef",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-009"
+        },
+        {
+          "blob_sha": "b10830971222425ff0419d58c13d3fa77340b9df",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-010"
+        },
+        {
+          "blob_sha": "0bc1510992c6ab470f88adea7da9b3b45bb55e76",
+          "bytes": 67108864,
+          "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-011"
+        }
+      ],
+      "metadata_file": "git-ls-tree-after-4d3f160ae5b8786f7326a174d3d975099cf57517.bin",
+      "metadata_sha256": "67aa3e5b2ab55877887d35b5bcb4c58c1d95886dc97828a8794ba4509680c4e2",
+      "split_part_bytes": 6858661143,
+      "split_part_count": 111,
+      "split_part_percent_of_tracked_bytes": 76.84353121193479,
+      "three_completed_tracked_hash_rounds_archive_bytes": 25244466072,
+      "tracked_blob_bytes": 8925489283,
+      "tracked_blob_count": 5055,
+      "tree_sha": "965d42b820d683a5f9b365b6efaae5d203ed5ca1",
+      "variant": "after"
+    }
+  ],
+  "source": "/Users/agrudin/ariadna/ci-performance-20261228/continued-source"
+}

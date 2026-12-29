@@ -1,0 +1,32 @@
+{
+  "archive": "shared-template-repair-01.zip",
+  "archive_sha256": "c2d1f8a87f1c4e35d75bc9dcb7200aad9d85b85c2d5ad5eef16ae631176447bb",
+  "base": "63eb71c604b58c3ad24571ee8e4406d89eb1b52e",
+  "failed": 0,
+  "full_qualification": "pending on new revision",
+  "integrated_infrastructure_tests": 92,
+  "members": {
+    "infrastructure-shared-template.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "infrastructure-shared-template.stdout": {
+      "bytes": 302,
+      "sha256": "409c30ac2f96ca9cd51655e9e63a89bebab161b4ccaeb267dfff8a43cbb3077d"
+    },
+    "infrastructure-shared-template.xml": {
+      "bytes": 14090,
+      "sha256": "ef3274fed3a007708032071170c4e1c79cce88134ed0e602e641250199a44e5f"
+    }
+  },
+  "original_test_nodes_and_assertions": "preserved by AST comparison; exact final hosted inventories pending",
+  "pytest_wall_s": 13.07,
+  "ruff": "src tests scripts passed",
+  "scientific_production_environment_and_timeouts": "unchanged from7ab4ec6",
+  "skipped": 0,
+  "template": "one lazy session fixture with full original construction/audit; independent mutable consumer copies; whole-content guard before/after session",
+  "template_saved_time": "not yet measured in controlled hosted qualification",
+  "tooling_checkout_logical_bytes_after": 223762,
+  "tooling_checkout_logical_bytes_before": 7971495368,
+  "tooling_checkout_scope": "sparse scripts cone; measured source/history/tests remain full"
+}

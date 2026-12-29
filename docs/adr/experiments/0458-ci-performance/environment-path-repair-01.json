@@ -1,0 +1,171 @@
+{
+  "actual_disk_available_bytes": 79863365632,
+  "all_members_verified": true,
+  "archive": "environment-path-repair-01.zip",
+  "archive_bytes": 304244,
+  "archive_sha256": "3645f1dc2d402e6e6e47a086190211c631e8e5e751726b552fbce5986ed68c70",
+  "base": "ac81ce56402538c3a751ae65672f0465f72b6c52",
+  "consumed_run": 52371775910,
+  "disk_required_bytes": 26653381023,
+  "failed": 0,
+  "first_failure": "setup-miniconda workspace path.join prepended workspace to absolute environment-file; ENOENT",
+  "fixes": [
+    "workspace-relative environment.yml with byte-identical before/after/tooling comparison",
+    "focus and scaling require successful scientific-environment setup",
+    "docs-only pushes do not repeat profiling",
+    "all collection plus mandatory lane partition and archive subset validation"
+  ],
+  "full_linux_performance_and_qualification": "pending",
+  "integrated_tests": 80,
+  "members": {
+    "checks/infrastructure-qualified-05.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/infrastructure-qualified-05.stdout": {
+      "bytes": 283,
+      "sha256": "76232bb3b5fc0a4c8772eeb8977316275b38e2d5b1aa7d23d2bb46b871320c7c"
+    },
+    "checks/infrastructure-qualified-05.xml": {
+      "bytes": 12311,
+      "sha256": "6123ef4aeec0e55ffecd862a24cabcf1b004078cbda0482f1e02c5245bae6bed"
+    },
+    "integrity/REVIEW.md": {
+      "bytes": 5708,
+      "sha256": "ad82cece212a6e40f26dd5094c3604800c0963ee1ce0f48aee41f13ec71845d9"
+    },
+    "run/20261228T194625Z.jobs.json": {
+      "bytes": 2864,
+      "sha256": "a542f811b3bbc2e913033d8fcc700c13272e4559a4dc9df80df000e26876ca06"
+    },
+    "run/20261228T194625Z.jobs.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/20261228T194750Z.jobs.json": {
+      "bytes": 2864,
+      "sha256": "a542f811b3bbc2e913033d8fcc700c13272e4559a4dc9df80df000e26876ca06"
+    },
+    "run/20261228T194750Z.jobs.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/20261228T194913Z.jobs.json": {
+      "bytes": 2907,
+      "sha256": "379efd6dd2f2a1b9ed84aec9a1772b781e831c8fe0125b7e0abede5798d04513"
+    },
+    "run/20261228T194913Z.jobs.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/20261228T195037Z.jobs.json": {
+      "bytes": 3669,
+      "sha256": "5e44a01ebf5367379e32149ab5ad6a320bbe40a407244e26d8f2ca4eaad9b3c6"
+    },
+    "run/20261228T195037Z.jobs.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/actionlint-env-fix.json": {
+      "bytes": 530,
+      "sha256": "8b6c3229f3882abb78d0871e0ea1f724a96e5ed4912de54124dfcf6a1e9b7db6"
+    },
+    "run/actionlint-env-fix.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/actionlint-env-fix.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/actionlint-env-guard-fix.json": {
+      "bytes": 530,
+      "sha256": "81b8f333f18988780670f60c2c9b030db98cba5e1f1a6914212a0b69be196a48"
+    },
+    "run/actionlint-env-guard-fix.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/actionlint-env-guard-fix.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/artifact-18081404329.zip": {
+      "bytes": 269787,
+      "sha256": "361410c64e4d766880d9fc0faab2b667957d551825c36969fb5529817a82319b"
+    },
+    "run/artifacts.json": {
+      "bytes": 754,
+      "sha256": "6f5d6c5b600b5f90413057011baf78cf46bd8f41143a07a607ffbbd39b2df7ff"
+    },
+    "run/env-guard-review.json": {
+      "bytes": 1374,
+      "sha256": "b29bee67452016484e28012b1f53bf57f3cf2769bf2d3228a8132624608bf3c4"
+    },
+    "run/files-manifest.json": {
+      "bytes": 3726,
+      "sha256": "be89a248a7b1eb65e8fac485feeacbededb5e11fdf6fa5aa3671f70b1807808c"
+    },
+    "run/job-161989551484.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/job-161989551484.plain.log": {
+      "bytes": 85034,
+      "sha256": "265b37c40ab1a55b01281977e430d1e72eed8ae0da5cc73cd8b2a8f8079d1522"
+    },
+    "run/job-161989551484.raw.log": {
+      "bytes": 85518,
+      "sha256": "fc3fb53b3ec3fcd47f375a65735aa755f472c79f7cdb0e3629bb3e64dda718bc"
+    },
+    "run/job-log-first-read-refusal.txt": {
+      "bytes": 268,
+      "sha256": "e01ca972b5507b1b595a05c4709bfe14344269c15b6e3d44c50ae31ee845faa5"
+    },
+    "run/run-review.json": {
+      "bytes": 2483,
+      "sha256": "dffb91067afb229eae63d90f9e99b8a25fbf1aabe4001bb5cfe4ebb48fe8d6e5"
+    },
+    "run/setup-miniconda-env-index.base64": {
+      "bytes": 3104,
+      "sha256": "e6c2dc0d42334d5a08c26e2ff782fd5b0c48f6bde672be102e4f8613805b3297"
+    },
+    "run/setup-miniconda-env-index.ts": {
+      "bytes": 2288,
+      "sha256": "e6d05322d4a22dc41db749ecf70d667cbed5ada105bf728ca857f1cb71e8f6d9"
+    },
+    "run/setup-miniconda-env-yaml.base64": {
+      "bytes": 6154,
+      "sha256": "1fb5fc6618035516010bbaf5cf91e83cda637f41c7c74d80ac24a5d4c479bf9d"
+    },
+    "run/setup-miniconda-env-yaml.ts": {
+      "bytes": 4539,
+      "sha256": "edc5f91be629d3ca0af4b69bde94a86a83d08b60e401bff5c6607117b8a5ebac"
+    },
+    "run/setup-miniconda-input.base64": {
+      "bytes": 9383,
+      "sha256": "9830ef507e8ad4efb2a0e850ebc20fa9eafd3e40919f969a43188a6fac53292f"
+    },
+    "run/setup-miniconda-input.ts": {
+      "bytes": 6920,
+      "sha256": "86a20c2fc5ad5ce201922402dd9a674ec803116120338ead85c3aa7d054c86d8"
+    },
+    "run/setup-miniconda-src-paths.txt": {
+      "bytes": 573,
+      "sha256": "414b1800994647b4dd1f4474e363733823aeb2cc528af06e83ed238cd37782a5"
+    },
+    "run/setup-miniconda-utils.base64": {
+      "bytes": 3283,
+      "sha256": "714971596e80021021b62d6725815943c5e0a49d123d84ef5161b68eb6b5ec1a"
+    },
+    "run/setup-miniconda-utils.ts": {
+      "bytes": 2419,
+      "sha256": "687a6a4d9107361f4131a6c90c2387c8f2024a07dbbc87b0687eb752545864fb"
+    }
+  },
+  "planned_controlled_measurement_completed": false,
+  "pytest_wall_s": 13.69,
+  "scientific_production_changed": false,
+  "skipped": 0,
+  "unqualified_system_python_scaling_rows_retained": 20
+}

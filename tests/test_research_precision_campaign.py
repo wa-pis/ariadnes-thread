@@ -17,6 +17,7 @@ from space_nav.research_precision_profiles import EXPLICIT_PROFILE_IDS
 from space_nav.research_sensitivity_native import expected_settings
 from test_research_precision_audit import _campaign, _put, _raw, _zip, _recipe
 from portable_artificial_inputs import source_snapshot
+from precision_test_checkout import cold_command, create_checkout
 
 REPO = Path(campaign.__file__).resolve().parents[2]
 
@@ -25,8 +26,10 @@ def _reference(path: Path) -> dict[str, str]:
     return {'path': str(path), 'sha256': sha256(path.read_bytes()).hexdigest()}
 
 
-def _legacy_artificial_request(tmp_path: Path, *, case: str = 'success', p3: bool = False) -> Path:
+def _legacy_artificial_request(tmp_path: Path, *, case: str = 'success', p3: bool = False,
+                              repository: Path | None = None) -> Path:
     """Use independently authored checker row data and real source bytes, never dynamics."""
+    repo = REPO if repository is None else repository
     directory, records, _ = _campaign(tmp_path/'independent')
     data = json.loads((directory/'input.json').read_bytes())
     rows = [deepcopy(records[index]['payload']['row']) for index in (1, 4, 8)]
@@ -34,21 +37,21 @@ def _legacy_artificial_request(tmp_path: Path, *, case: str = 'success', p3: boo
     inputs = bundle['inputs']
     inputs['flight_time_s'] = 10.
     inputs['settings'] = expected_settings()
-    inputs['native']['repository'] = str(REPO)
+    inputs['native']['repository'] = str(repo)
     with zipfile.ZipFile(REPO/'docs/adr/experiments/0403-continuous-retained-evidence.zip') as archive:
         physical_roles = json.loads(archive.read('run/science/input.json'))['inputs']['native']['prior']['source_sha256']
     # Reuse only the declared role names, never historical bytes or identities.
-    current = source_snapshot(REPO, [path.relative_to(REPO).as_posix()
-        for path in sorted((REPO/'src/space_nav').glob('*.py'))])
+    current = source_snapshot(repo, [path.relative_to(repo).as_posix()
+        for path in sorted((repo/'src/space_nav').glob('*.py'))])
     new_modules = {'research_precision_profiles.py', 'research_precision_campaign.py', 'research_precision_audit.py'}
     old = {name: digest for name, digest in current.items() if Path(name).name not in new_modules}
     for name in old:
         if Path(name).name in {'research.py', 'research_propagation.py', 'research_sensitivity_native.py',
                                'trajectory.py', '_owner_endpoint_run.py'}:
-            old[name] = sha256(('artificial prior source '+Path(name).relative_to(REPO).as_posix()).encode()).hexdigest()
-    physical_paths = source_snapshot(REPO, ['src/space_nav/'+name for name in physical_roles])
+            old[name] = sha256(('artificial prior source '+Path(name).relative_to(repo).as_posix()).encode()).hexdigest()
+    physical_paths = source_snapshot(repo, ['src/space_nav/'+name for name in physical_roles])
     physical = {name: old[name] for name in physical_paths}
-    inputs['native']['prior']['source_sha256'] = {Path(name).relative_to(REPO/'src/space_nav').as_posix(): digest
+    inputs['native']['prior']['source_sha256'] = {Path(name).relative_to(repo/'src/space_nav').as_posix(): digest
                                                 for name, digest in physical.items()}
     inputs['native']['preflight']['physical_source_sha256'] = physical
     selected['row']['id'] = selected['row']['index'] = 7
@@ -161,7 +164,7 @@ def prepare_precision_trial(inputs, deadline_s, *, numerical_source_sha256):
     return evaluate, verify
 ''')
     request = {'schema': 'ariadna-precision-campaign-request-v1', 'data_profile': 'synthetic-qualification',
-        'repository': str(REPO), 'continuous_source': continuous_ref, 'paired_source': paired_ref,
+        'repository': str(repo), 'continuous_source': continuous_ref, 'paired_source': paired_ref,
         'qualification': _reference(qpath), 'synthetic_factory': _reference(fixture)}
     path = tmp_path/'request.json'
     _put(path, request)
@@ -169,16 +172,18 @@ def prepare_precision_trial(inputs, deadline_s, *, numerical_source_sha256):
 
 
 
-def artificial_request(tmp_path: Path, *, case: str = 'success', p3: bool = False) -> Path:
+def artificial_request(tmp_path: Path, *, case: str = 'success', p3: bool = False,
+                       repository: Path | None = None) -> Path:
     import ast
     from space_nav.research_precision_profiles import FIXED_ORIGIN_PROFILE_IDS
-    path = _legacy_artificial_request(tmp_path, case=case, p3=False)
+    repo = REPO if repository is None else repository
+    path = _legacy_artificial_request(tmp_path, case=case, p3=False, repository=repo)
     request = json.loads(path.read_bytes())
     factory = Path(request['synthetic_factory']['path'])
     parsed = ast.parse(factory.read_text())
     ssb = next(ast.literal_eval(node.value) for node in parsed.body if isinstance(node, ast.Assign)
                and any(isinstance(target, ast.Name) and target.id == 'ROWS' for target in node.targets))
-    current = campaign._runtime_sources(REPO)
+    current = campaign._runtime_sources(repo)
     qpath = Path(request['qualification']['path'])
     qualification = json.loads(qpath.read_bytes())
     prior_path = tmp_path/'artificial-prior-qualification.json'
@@ -297,11 +302,17 @@ def prepare_precision_trial(inputs, deadline_s, *, numerical_source_sha256, engi
     _put(path, request)
     return path
 
+def cold_request(tmp_path: Path, *, case: str = 'success', p3: bool = False) -> Path:
+    """Keep direct admission fixtures on REPO; bound only cold synthetic work."""
+    repo = create_checkout(tmp_path/'checkout', REPO)
+    return artificial_request(tmp_path, case=case, p3=p3, repository=repo)
+
+
 def cold(tmp_path: Path, *, case: str = 'success', p3: bool = False) -> tuple[subprocess.CompletedProcess[bytes], Path]:
-    request = artificial_request(tmp_path, case=case, p3=p3)
+    request = cold_request(tmp_path, case=case, p3=p3)
     output = tmp_path/'actual-cold-output'
-    process = subprocess.run([sys.executable, '-I', '-B', '-m', 'space_nav.research_precision_campaign',
-        str(request), '--output', str(output)], capture_output=True, timeout=30)
+    repo = Path(json.loads(request.read_bytes())['repository'])
+    process = subprocess.run(cold_command(repo, request, output), capture_output=True, timeout=30)
     return process, output
 
 
@@ -399,7 +410,7 @@ def test_exact_contraction_uses_unresolved_groups_without_p0_gate() -> None:
 
 
 def test_actual_cold_bad_qualification_stops_before_factory(tmp_path: Path) -> None:
-    path = artificial_request(tmp_path)
+    path = cold_request(tmp_path)
     request = json.loads(path.read_bytes())
     qualification = Path(request['qualification']['path'])
     value = json.loads(qualification.read_bytes())
@@ -408,8 +419,7 @@ def test_actual_cold_bad_qualification_stops_before_factory(tmp_path: Path) -> N
     request['qualification'] = _reference(qualification)
     path.write_bytes(_raw(request))
     output = tmp_path/'refused-cold-output'
-    process = subprocess.run([sys.executable, '-I', '-B', '-m', 'space_nav.research_precision_campaign',
-        str(path), '--output', str(output)], capture_output=True, timeout=30)
+    process = subprocess.run(cold_command(Path(request['repository']), path, output), capture_output=True, timeout=30)
     result = json.loads((output/'result.json').read_bytes())
     assert process.returncode == 2 and result['counters']['evaluations_attempted'] == 0
     assert 'complete qualification checks' in result['first_error']
@@ -419,10 +429,10 @@ def test_actual_cold_bad_qualification_stops_before_factory(tmp_path: Path) -> N
 
 
 def test_old_two_extension_current_trajectory_refuses_before_factory(tmp_path: Path) -> None:
-    request = _legacy_artificial_request(tmp_path)
+    repo = create_checkout(tmp_path/'checkout', REPO)
+    request = _legacy_artificial_request(tmp_path, repository=repo)
     output = tmp_path/'old-refusal'
-    process = subprocess.run([sys.executable, '-I', '-B', '-m', 'space_nav.research_precision_campaign',
-        str(request), '--output', str(output)], capture_output=True, timeout=30)
+    process = subprocess.run(cold_command(repo, request, output), capture_output=True, timeout=30)
     result = json.loads((output/'result.json').read_bytes())
     assert process.returncode == 2 and result['counters']['evaluations_attempted'] == 0
     assert 'source' in result['first_error'] or 'changes' in result['first_error']
@@ -457,13 +467,12 @@ def test_rehashed_translated_ledger_only_repeat_cannot_continue(tmp_path: Path) 
 
 @pytest.mark.parametrize('field,value', [('method', 'unsupported-method'), ('origin_mode', 'moving-origin')])
 def test_unsupported_method_and_origin_retains_exact_preflight_request(tmp_path: Path, field: str, value: str) -> None:
-    path = artificial_request(tmp_path)
+    path = cold_request(tmp_path)
     request = json.loads(path.read_bytes())
     request[field] = value
     _put(path, request)
     output = tmp_path/'unsupported-output'
-    process = subprocess.run([sys.executable, '-I', '-B', '-m', 'space_nav.research_precision_campaign',
-        str(path), '--output', str(output)], capture_output=True, timeout=30)
+    process = subprocess.run(cold_command(Path(request['repository']), path, output), capture_output=True, timeout=30)
     result = json.loads((output/'result.json').read_bytes())
     assert process.returncode == 2 and result['counters']['evaluations_attempted'] == 0
     assert json.loads((output/'request.json').read_bytes()) == request
@@ -474,7 +483,7 @@ def test_unsupported_method_and_origin_retains_exact_preflight_request(tmp_path:
 
 @pytest.mark.parametrize('change', ['missing', 'extra', 'wrong', 'numerical'])
 def test_cold_engineering_qualification_refused_before_factory(tmp_path: Path, change: str) -> None:
-    path = artificial_request(tmp_path)
+    path = cold_request(tmp_path)
     request = json.loads(path.read_bytes())
     qpath = Path(request['qualification']['path'])
     qualification = json.loads(qpath.read_bytes())
@@ -492,8 +501,7 @@ def test_cold_engineering_qualification_refused_before_factory(tmp_path: Path, c
     request['qualification'] = _reference(qpath)
     _put(path, request)
     output = tmp_path/'engineering-refusal'
-    process = subprocess.run([sys.executable, '-I', '-B', '-m', 'space_nav.research_precision_campaign',
-        str(path), '--output', str(output)], capture_output=True, timeout=30)
+    process = subprocess.run(cold_command(Path(request['repository']), path, output), capture_output=True, timeout=30)
     result = json.loads((output/'result.json').read_bytes())
     assert process.returncode == 2 and result['counters']['evaluations_attempted'] == 0
     assert 'artificial prepare' not in (output/'stderr.log').read_text()

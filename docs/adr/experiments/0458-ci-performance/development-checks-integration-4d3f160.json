@@ -1,0 +1,24 @@
+{
+  "scientific_qualification": false,
+  "target_dev": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "merge_head": "fa0cfe9d4c6979584654efba9bb6d9ad160850de",
+  "infrastructure": {
+    "tests": 128,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "reported_pytest_seconds": 13.32
+  },
+  "checks": {
+    "ruff_src_tests_scripts": true,
+    "strict_openspec_all6": true,
+    "actionlint_both_workflows": true
+  },
+  "files": {
+    ".github/workflows/ci-performance.yml": "93a5ae97bacd96ac73d28d7619b28a308285651325d55421592b06a60f7dffdc",
+    "scripts/ci_performance.py": "aaa4defdaf4679f1808f0970b82a1f1b34058c4e25f6c0ae9a66dec50a767294",
+    "tests/test_ci_performance.py": "ef6cdafaedf21ec09f6afc4da35894fc79a26bf50efdaeb6203f107cef48b6cf"
+  },
+  "patch_sha256": "e382972eee17ff22e5f125157c5f66b2e5a4ba7c2ac245bd68c4c3461dc49115",
+  "scope": "Small isolated development-only CI infrastructure checks; no native/recovery route execution."
+}

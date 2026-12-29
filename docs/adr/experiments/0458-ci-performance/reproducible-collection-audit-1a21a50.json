@@ -1,0 +1,124 @@
+{
+  "auditor_sha256": "58c60723582d5508308f4056d6d06be94036a8f28623c3dde383ecf0a07154c8",
+  "base_receipt": {
+    "auditor_sha256": "790d146a6e8ed21e8a39fa7ccef88e7da4d90413c89031c82e2099d739daebba",
+    "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/actual-collection-comparison-1a21a50.base.f848e70f25394a818bbd5b1c09758f3e.json",
+    "sha256": "36e1408e99ec22adaa3d07b46c039ba63f3d15202cb76cf7aa5713935b2e2edf"
+  },
+  "baseline_sha": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "candidate_sha": "1a21a50587699667fc27c4cd90d242dfb11d8ae7",
+  "checks": {
+    "all_five_measured_environments_exact_389_dd5": true,
+    "all_four_committed_failure_sanitizers_avoid_login_activation": true,
+    "all_original_27_collection_gates_exact_candidate_and_baseline": true,
+    "all_three_committed_recipes_select_supported_conda_explicit_route": true,
+    "both_committed_original_environment_specs_unchanged": true,
+    "candidate_committed_lock_is_exact_canonical_dd5": true,
+    "complete_staging_and_verification_proof": true,
+    "exact_diagnostic_job_present": true
+  },
+  "collection_counts": {
+    "all": 13073,
+    "archive": 53,
+    "live": 532,
+    "portable": 12541
+  },
+  "collection_directory": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/run-52471563542/performance-diagnostic-52471563542-1/after/collections",
+  "complete": true,
+  "errors": [],
+  "measured_provisioning_code_sha256": {
+    ".github/workflows/ci-performance.yml": "7573a9fc84b7e6b28ffd64e440b3d68aea323012f5ff480e672a7a4d0ef65506",
+    ".github/workflows/ci.yml": "808efb5de6e169224ccc6f65cbaaee0c4fe3902c675809ca74257f38c64027d3",
+    "scripts/ci-linux-64.explicit": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+    "scripts/ci_environment.py": "13f6ec3995f201fcab1b8152b0ce567f86130a2500585ed5dd4a8ac5784dded3"
+  },
+  "original_checks": {
+    "actual_collection_python_prefix_identical": true,
+    "actual_collection_workflow_step_success": true,
+    "after_all_genuine_collection_process": true,
+    "after_archive_genuine_collection_process": true,
+    "after_live_genuine_collection_process": true,
+    "after_portable_genuine_collection_process": true,
+    "after_real_head_linux_prefix_and_import": true,
+    "after_recorded_head_text_matches": true,
+    "after_recorded_partition_matches_raw": true,
+    "after_valid_real_partition": true,
+    "all_five_resolved_conda_manifests_byte_identical": true,
+    "all_independent_coverage_checks_pass": true,
+    "all_twelve_exact_direct_version_pins_match": true,
+    "before_all_genuine_collection_process": true,
+    "before_archive_genuine_collection_process": true,
+    "before_live_genuine_collection_process": true,
+    "before_portable_genuine_collection_process": true,
+    "before_real_head_linux_prefix_and_import": true,
+    "before_recorded_head_text_matches": true,
+    "before_recorded_partition_matches_raw": true,
+    "before_valid_real_partition": true,
+    "current_dev_new_entry_inspect_check_cases_preserved_in_portable": true,
+    "current_dev_new_progress_cases_preserved_in_portable": true,
+    "current_dev_new_recovery_cases_preserved_in_portable": true,
+    "exact_run_candidate_and_fresh_attempt": true,
+    "official_artifact_and_extracted_bytes_valid": true,
+    "produced_comparator_exactly_matches_independent_recalculation": true
+  },
+  "pending": [],
+  "provisioning": {
+    "actual": {
+      "bytes": 32668,
+      "packages": 389,
+      "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/run-52471563542/performance-diagnostic-52471563542-1/resolved-conda-explicit.txt",
+      "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+    },
+    "checks": {
+      "direct_package_builds_and_urls_equal_raw_canonical_inventory": true,
+      "relative_action_path_recomposes_outside_all_sources": true,
+      "stage_and_verify_authenticate_the_same_inputs": true,
+      "stage_successful_canonical_reference_and_original_pins": true,
+      "successful_stage_setup_verify_precede_dependent_work": true,
+      "verified_actual_inventory_is_exact_389_dd5_bytes": true,
+      "verify_successful_canonical_reference_and_original_pins": true
+    },
+    "errors": [],
+    "extra_manifests": [],
+    "job": {
+      "id": 162324230963,
+      "name": "Diagnostic only, paired representative cold entries",
+      "required_steps": [
+        {
+          "conclusion": "success",
+          "name": "Verify both specifications and stage the recorded Linux environment",
+          "number": 5
+        },
+        {
+          "conclusion": "success",
+          "name": "Create one shared recorded scientific environment on this independent runner",
+          "number": 6
+        },
+        {
+          "conclusion": "success",
+          "name": "Require the complete recorded environment before measurements",
+          "number": 7
+        },
+        {
+          "conclusion": "success",
+          "name": "Collect both real partitions and compare preserved baseline coverage",
+          "number": 9
+        }
+      ]
+    },
+    "stage": {
+      "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/run-52471563542/performance-diagnostic-52471563542-1/environment-stage.json",
+      "sha256": "695dca249468c1032360059fbe6d632e965df28b8cbe547252bd116f1bad148d"
+    },
+    "success": true,
+    "verified": {
+      "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/run-52471563542/performance-diagnostic-52471563542-1/environment-verified.json",
+      "sha256": "4ea8424ddc310f74147b5e02ab1d64e0e4c4361af46758f3a5795c84e53ac727"
+    }
+  },
+  "provisioning_auditor_sha256": "a43ee8c79f168b91599dcd26b5768c80be5e907f864bfacd955d30063bd8f6f6",
+  "recorded_at_utc": "2026-12-29T07:39:25.879877+00:00",
+  "run_id": "52471563542",
+  "scope": "Independent offline metadata and CI artifact authentication; no tests, native/recovery execution or repository mutations.",
+  "success": true
+}

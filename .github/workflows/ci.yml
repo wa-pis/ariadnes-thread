@@ -39,15 +39,40 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Verify scientific specification and stage the recorded Linux environment
+        id: ci_environment
+        run: |
+          python3 scripts/ci_environment.py stage --source-environment environment.yml \
+            --output "$RUNNER_TEMP/ariadna-ci-environment/environment.yml" \
+            --report "$RUNNER_TEMP/ariadna-ci-quality/environment-stage.json" \
+            --workspace "$GITHUB_WORKSPACE" --github-output "$GITHUB_OUTPUT"
       - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        env:
+          # Conda26.11 otherwise interprets the requested .yml basename as YAML.
+          CONDA_ENVIRONMENT_SPECIFIER: explicit
         with:
-          miniforge-version: latest
-          environment-file: environment.yml
+          miniconda-version: latest
+          conda-version: '26.11.0'
+          auto-update-conda: false
+          use-mamba: false
+          channels: conda-forge
+          conda-remove-defaults: true
+          environment-file: ${{ steps.ci_environment.outputs.environment_file }}
           activate-environment: space-nav-ci-quality
           auto-activate-base: false
           channel-priority: strict
+      - name: Require the complete recorded environment before quality checks
+        run: |
+          conda list --explicit > "$RUNNER_TEMP/ariadna-ci-quality/conda-explicit.txt"
+          python scripts/ci_environment.py verify --source-environment environment.yml \
+            --actual "$RUNNER_TEMP/ariadna-ci-quality/conda-explicit.txt" \
+            --report "$RUNNER_TEMP/ariadna-ci-quality/environment-verified.json"
       - name: Lint
         run: ruff check src tests scripts
+      - name: Validate every OpenSpec change and specification strictly
+        env:
+          OPENSPEC_TELEMETRY: '0'
+        run: npm exec --yes --package=@fission-ai/openspec@1.12.0 -- openspec validate --all --strict --no-interactive
       - name: Install package for requested developer acceptance
         if: ${{ inputs.verify_make_check }}
         run: uv pip install --no-deps --no-build-isolation --editable .
@@ -59,13 +84,26 @@ jobs:
         run: env -u CONDA python scripts/ci_runner.py developer-check --output "$RUNNER_TEMP/ariadna-ci/developer-check"
       - name: Sanitize requested developer acceptance evidence
         if: ${{ always() && inputs.verify_make_check }}
-        run: python scripts/ci_runner.py sanitize --output "$RUNNER_TEMP/ariadna-ci/developer-check"
+        shell: bash --noprofile --norc -e -o pipefail {0}
+        run: python3 scripts/ci_runner.py sanitize --output "$RUNNER_TEMP/ariadna-ci/developer-check"
       - name: Upload requested developer acceptance evidence
         if: ${{ always() && inputs.verify_make_check }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: validation-make-check-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ariadna-ci/developer-check/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Sanitize all available environment preparation evidence
+        if: always()
+        shell: bash --noprofile --norc -e -o pipefail {0}
+        run: python3 scripts/ci_runner.py sanitize --output "$RUNNER_TEMP/ariadna-ci-quality"
+      - name: Upload environment preparation evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: validation-environment-quality-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ariadna-ci-quality/
           if-no-files-found: error
           retention-days: 14
 
@@ -102,6 +140,7 @@ jobs:
         with:
           path: tooling
           persist-credentials: false
+          sparse-checkout: scripts
       - name: Check out measured source and full history
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -109,13 +148,35 @@ jobs:
           ref: ${{ inputs.baseline_ref || github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify scientific specification and stage the recorded Linux environment
+        id: ci_environment
+        run: |
+          python3 "$GITHUB_WORKSPACE/tooling/scripts/ci_environment.py" stage \
+            --source-environment "$GITHUB_WORKSPACE/source/environment.yml" \
+            --output "$RUNNER_TEMP/ariadna-ci-environment/environment.yml" \
+            --report "$CI_RESULTS/environment-stage.json" \
+            --workspace "$GITHUB_WORKSPACE" --github-output "$GITHUB_OUTPUT"
       - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        env:
+          CONDA_ENVIRONMENT_SPECIFIER: explicit
         with:
-          miniforge-version: latest
-          environment-file: source/environment.yml
+          miniconda-version: latest
+          conda-version: '26.11.0'
+          auto-update-conda: false
+          use-mamba: false
+          channels: conda-forge
+          conda-remove-defaults: true
+          environment-file: ${{ steps.ci_environment.outputs.environment_file }}
           activate-environment: space-nav-ci-${{ matrix.lane }}
           auto-activate-base: false
           channel-priority: strict
+      - name: Require the complete recorded environment before tests
+        run: |
+          conda list --explicit > "$CI_RESULTS/conda-explicit.before-install.txt"
+          python "$GITHUB_WORKSPACE/tooling/scripts/ci_environment.py" verify \
+            --source-environment "$GITHUB_WORKSPACE/source/environment.yml" \
+            --actual "$CI_RESULTS/conda-explicit.before-install.txt" \
+            --report "$CI_RESULTS/environment-verified.json"
       - name: Install isolated editable package
         run: uv pip install --no-deps --no-build-isolation --editable .
       - name: Record environment, isolated import and historical Git objects
@@ -126,7 +187,7 @@ jobs:
         if: ${{ inputs.baseline_ref != '' }}
         timeout-minutes: 30
         run: python "$CI_RUNNER" diagnose --lane "${{ matrix.lane }}" --output "$CI_RESULTS"
-      - name: Collect all three test inventories
+      - name: Collect and verify all four test inventories
         if: ${{ inputs.baseline_ref == '' }}
         run: python "$CI_RUNNER" collect --output "$CI_RESULTS"
       - name: Run complete required lane
@@ -138,7 +199,8 @@ jobs:
         run: python "$CI_RUNNER" verify --lane "${{ matrix.lane }}" --output "$CI_RESULTS"
       - name: Sanitize all published lane evidence
         if: always()
-        run: python "$CI_RUNNER" sanitize --output "$CI_RESULTS"
+        shell: bash --noprofile --norc -e -o pipefail {0}
+        run: python3 "$CI_RUNNER" sanitize --output "$CI_RESULTS"
       - name: Upload available lane evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

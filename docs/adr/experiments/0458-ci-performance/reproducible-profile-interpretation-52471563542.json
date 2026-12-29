@@ -1,0 +1,1000 @@
+{
+  "after_head": "1a21a50587699667fc27c4cd90d242dfb11d8ae7",
+  "all_20_scaling_rows_keep_original_checks": true,
+  "all_three_conda_inventories_equal": true,
+  "archive_byte_attribution": {
+    "byte_share_is_not_runtime_share": true,
+    "metadata_report_sha256": "b30edccb593736d2569bce6da2bed1bf5cdcc6629c055969e78021244a11fb1c",
+    "method": "git ls-tree -r -l -z only; no payload reads",
+    "revisions": [
+      {
+        "archive_blob_bytes": 8388291532,
+        "archive_blob_count": 649,
+        "archive_percent_of_tracked_bytes": 94.26366355399153,
+        "head": "9e74fa07831fad3b283495308df186c7b9173f86",
+        "largest_archive_metadata": [
+          {
+            "blob_sha": "3d2a7268ec85e8d64efa021b95def8e41b620bfe",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-000"
+          },
+          {
+            "blob_sha": "4871dc9574ae7d68dabe9686a0421b12174fbeb8",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-001"
+          },
+          {
+            "blob_sha": "cea99eba8135c0c206714b260c7834ea83d94201",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-002"
+          },
+          {
+            "blob_sha": "c7921963e823f3c40faf1032f88209dac58fc227",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-003"
+          },
+          {
+            "blob_sha": "da59752cf8182b045f9887d78c4365f096dfabce",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-004"
+          },
+          {
+            "blob_sha": "a82ad133b890369b1c13bf6c0c4b046a2ba0c0fa",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-005"
+          },
+          {
+            "blob_sha": "726ed0901348f8b97f7c3ee24b04ede53b9e46d3",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-006"
+          },
+          {
+            "blob_sha": "0cb70c33d7f0df52512192bed99bf9790e3a09b0",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-007"
+          },
+          {
+            "blob_sha": "b8898b5672cbea3ec2233d52d27d8a771cad7f42",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-008"
+          },
+          {
+            "blob_sha": "382e210d002805dc32f8f46d21fce0a38d18ccef",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-009"
+          },
+          {
+            "blob_sha": "b10830971222425ff0419d58c13d3fa77340b9df",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-010"
+          },
+          {
+            "blob_sha": "0bc1510992c6ab470f88adea7da9b3b45bb55e76",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-011"
+          }
+        ],
+        "metadata_file": "git-ls-tree-before-9e74fa07831fad3b283495308df186c7b9173f86.bin",
+        "metadata_sha256": "50c1b75ea2bb808c6b9d7ff58aa16a10866890de4f0f70211f25533280af6c16",
+        "split_part_bytes": 6858661143,
+        "split_part_count": 111,
+        "split_part_percent_of_tracked_bytes": 77.07439875548033,
+        "three_completed_tracked_hash_rounds_archive_bytes": 25164874596,
+        "tracked_blob_bytes": 8898754001,
+        "tracked_blob_count": 5027,
+        "variant": "before"
+      },
+      {
+        "archive_blob_bytes": 8480967786,
+        "archive_blob_count": 660,
+        "archive_percent_of_tracked_bytes": 94.27421005958743,
+        "head": "1a21a50587699667fc27c4cd90d242dfb11d8ae7",
+        "largest_archive_metadata": [
+          {
+            "blob_sha": "3d2a7268ec85e8d64efa021b95def8e41b620bfe",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-000"
+          },
+          {
+            "blob_sha": "4871dc9574ae7d68dabe9686a0421b12174fbeb8",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-001"
+          },
+          {
+            "blob_sha": "cea99eba8135c0c206714b260c7834ea83d94201",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-002"
+          },
+          {
+            "blob_sha": "c7921963e823f3c40faf1032f88209dac58fc227",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-003"
+          },
+          {
+            "blob_sha": "da59752cf8182b045f9887d78c4365f096dfabce",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-004"
+          },
+          {
+            "blob_sha": "a82ad133b890369b1c13bf6c0c4b046a2ba0c0fa",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-005"
+          },
+          {
+            "blob_sha": "726ed0901348f8b97f7c3ee24b04ede53b9e46d3",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-006"
+          },
+          {
+            "blob_sha": "0cb70c33d7f0df52512192bed99bf9790e3a09b0",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-007"
+          },
+          {
+            "blob_sha": "b8898b5672cbea3ec2233d52d27d8a771cad7f42",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-008"
+          },
+          {
+            "blob_sha": "382e210d002805dc32f8f46d21fce0a38d18ccef",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-009"
+          },
+          {
+            "blob_sha": "b10830971222425ff0419d58c13d3fa77340b9df",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-010"
+          },
+          {
+            "blob_sha": "0bc1510992c6ab470f88adea7da9b3b45bb55e76",
+            "bytes": 67108864,
+            "path": "docs/adr/experiments/0452-qualification/native-controls/controls.tar.gz.part-011"
+          }
+        ],
+        "metadata_file": "git-ls-tree-after-1a21a50587699667fc27c4cd90d242dfb11d8ae7.bin",
+        "metadata_sha256": "f66353a8d811c83ac51c80bef9e2779fdf767697d1172e0dddfe52c691ff46eb",
+        "split_part_bytes": 6858661143,
+        "split_part_count": 111,
+        "split_part_percent_of_tracked_bytes": 76.24069300087211,
+        "three_completed_tracked_hash_rounds_archive_bytes": 25442903358,
+        "tracked_blob_bytes": 8996063484,
+        "tracked_blob_count": 5103,
+        "variant": "after"
+      }
+    ]
+  },
+  "before_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "collection_input_bytes_and_hashes_independently_recomputed": [
+    {
+      "bytes": 4015947,
+      "lane": "all",
+      "node_count": 12946,
+      "sha256": "5a58767e8ba101ceec344ac53d11244e71ee615adc2d2b4ee13d642b3819d84a",
+      "variant": "before"
+    },
+    {
+      "bytes": 3958272,
+      "lane": "portable",
+      "node_count": 12414,
+      "sha256": "14f90d38e4e847e05fb45a91c0d65c3faecfe8f64d60c92c8c557190e57eefe6",
+      "variant": "before"
+    },
+    {
+      "bytes": 57675,
+      "lane": "live",
+      "node_count": 532,
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659",
+      "variant": "before"
+    },
+    {
+      "bytes": 4395,
+      "lane": "archive",
+      "node_count": 53,
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835",
+      "variant": "before"
+    },
+    {
+      "bytes": 4030275,
+      "lane": "all",
+      "node_count": 13073,
+      "sha256": "936ad001744268d7b22d83a4a2b97bdce1e829be83be0d1dcbd4fd7d1669bc7c",
+      "variant": "after"
+    },
+    {
+      "bytes": 3972600,
+      "lane": "portable",
+      "node_count": 12541,
+      "sha256": "34ad2b8e900456c42f3b84f4740b4579b9a4bc117fc204ce35e83546c61dbe5d",
+      "variant": "after"
+    },
+    {
+      "bytes": 57675,
+      "lane": "live",
+      "node_count": 532,
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659",
+      "variant": "after"
+    },
+    {
+      "bytes": 4395,
+      "lane": "archive",
+      "node_count": 53,
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835",
+      "variant": "after"
+    }
+  ],
+  "coverage": {
+    "all": {
+      "added_count": 127,
+      "after_count": 13073,
+      "before_count": 12946,
+      "exact_order_identical": false,
+      "original_order_preserved": true,
+      "removed_count": 0
+    },
+    "archive": {
+      "added_count": 0,
+      "after_count": 53,
+      "before_count": 53,
+      "exact_order_identical": true,
+      "original_order_preserved": true,
+      "removed_count": 0
+    },
+    "live": {
+      "added_count": 0,
+      "after_count": 532,
+      "before_count": 532,
+      "exact_order_identical": true,
+      "original_order_preserved": true,
+      "removed_count": 0
+    },
+    "portable": {
+      "added_count": 127,
+      "after_count": 12541,
+      "before_count": 12414,
+      "exact_order_identical": false,
+      "original_order_preserved": true,
+      "removed_count": 0
+    }
+  },
+  "environment_setup_log_evidence": [
+    {
+      "line": 280,
+      "text": "2026-12-29T07:20:18.7938907Z cmp \"$BEFORE/environment.yml\" \"$AFTER/environment.yml\""
+    },
+    {
+      "line": 281,
+      "text": "2026-12-29T07:20:18.7939257Z cmp \"$GITHUB_WORKSPACE/environment.yml\" \"$AFTER/environment.yml\""
+    },
+    {
+      "line": 542,
+      "text": "2026-12-29T07:22:01.2642008Z   miniconda-version: latest"
+    },
+    {
+      "line": 543,
+      "text": "2026-12-29T07:22:01.2642233Z   conda-version: 26.11.0"
+    },
+    {
+      "line": 548,
+      "text": "2026-12-29T07:22:01.2643293Z   environment-file: ../../_temp/ariadna-ci-environment/environment.yml"
+    },
+    {
+      "line": 565,
+      "text": "2026-12-29T07:22:01.2647596Z   CONDA_ENVIRONMENT_SPECIFIER: explicit"
+    },
+    {
+      "line": 1444,
+      "text": "2026-12-29T07:22:45.5327544Z Can we conda create (from explicit)?"
+    },
+    {
+      "line": 1445,
+      "text": "2026-12-29T07:22:45.5329128Z ... will conda create (from explicit)."
+    },
+    {
+      "line": 1446,
+      "text": "2026-12-29T07:22:45.5335927Z ##[group]Updating 'space-nav-ci-performance' env from conda create (from explicit)..."
+    },
+    {
+      "line": 1447,
+      "text": "2026-12-29T07:22:45.5341227Z [command]/home/runner/miniconda3/condabin/conda create --name space-nav-ci-performance --file ../../_temp/ariadna-ci-environment/environment.yml"
+    },
+    {
+      "line": 2341,
+      "text": "2026-12-29T07:24:02.5067863Z # $ conda create --name <env> --file <this file>"
+    },
+    {
+      "line": 2757,
+      "text": "2026-12-29T07:25:19.1110338Z # $ conda create --name <env> --file <this file>"
+    },
+    {
+      "line": 3208,
+      "text": "2026-12-29T07:26:37.9343045Z # $ conda create --name <env> --file <this file>"
+    },
+    {
+      "line": 3612,
+      "text": "2026-12-29T07:36:19.2427613Z # $ conda create --name <env> --file <this file>"
+    }
+  ],
+  "guest_lscpu": {
+    "Architecture": "x86_64",
+    "CPU(s)": "4",
+    "Model name": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "history_object_inventories_equal": true,
+  "limits": [
+    "Baseline precision call timeouts are censored; their candidate speedup is a lower bound, not completed baseline runtime.",
+    "Ordinary passes measure two representative synthetic nodes, not a complete portable/live lane.",
+    "Before always precedes after on one runner; cache state is observed only through available counters, never asserted cold/warm.",
+    "Counter/cProfile/strace runs have overhead and cannot replace ordinary timing or full qualification.",
+    "Partial baseline profiles are lower bounds and omit unfinished active frames; cProfile inclusive rows overlap.",
+    "Named cProfile times use the default wall-clock timer, including waits; self_s is exclusive function time, not CPU time.",
+    "The retained top-200 rows omit small functions; missing read/observer rows are unknown, not zero. Import/hash rows have their separate retained subset.",
+    "Observer snapshot/redaction is instrumentation-only overhead. Any reported periodic-thread warnings further limit cProfile sampling completeness; warning status is recorded per pass.",
+    "Strace totals cover only the selected %file,read,write,getdents64 filter; not every system call.",
+    "Sampled /proc I/O sums can overlap through parent/child accounting and miss final child I/O; not unique physical reads.",
+    "Counter logical hash bytes omit sha256(raw) constructors/archive member hashing outside named _pin routines.",
+    "Scaling generation is outside timings and its files are generated/cached; Git timing varies independently of byte/file dimensions.",
+    "Results describe only the recorded candidate revision; full portable/live and unchanged-revision qualification are separate hosted checks.",
+    "Ordinary baseline step calls include fixture construction before their original subprocess timeout; current observed timeout durations remain censored lower bounds, not completed runtimes.",
+    "Successful YAML cmp commands and setup records establish the relative environment.yml path; actual source heads and isolated imports are verified separately.",
+    "Guest lscpu is reported as exposed to the VM, not authenticated physical CPU/provider. Provider inference from a kernel suffix remains only an inference.",
+    "This diagnostic has metadata inventory equality; mandatory bytewise full checkout snapshots belong to separate full CI qualification.",
+    "Earlier 9e74/4d3 archive-byte metadata describes its own source generation. Byte shares are not runtime shares; this candidate adds environment-staging helper/tests and previously published evidence.",
+    "Current archive-class byte shares come from exact 9e74/1a21 Git tree size metadata. They are logical-byte shares, not wall-time/CPU fractions; censored counters and exclusive cProfile wall rows remain distinct observations.",
+    "The metadata report triple-round byte value is only a hypothetical size calculation for three full-tree passes, not observed I/O or a pass count. The candidate artificial checkout intentionally excludes unrelated retained archives while preserving original producer/auditor checks."
+  ],
+  "locked_environment": {
+    "five_explicit_inventories": [
+      {
+        "bytes": 32668,
+        "packages": 389,
+        "path": "resolved-conda-explicit.txt",
+        "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+      },
+      {
+        "bytes": 32668,
+        "packages": 389,
+        "path": "before/collection-environment/conda-explicit.txt",
+        "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+      },
+      {
+        "bytes": 32668,
+        "packages": 389,
+        "path": "after/collection-environment/conda-explicit.txt",
+        "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+      },
+      {
+        "bytes": 32668,
+        "packages": 389,
+        "path": "before/environment/conda-explicit.txt",
+        "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+      },
+      {
+        "bytes": 32668,
+        "packages": 389,
+        "path": "after/environment/conda-explicit.txt",
+        "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+      }
+    ],
+    "receipt_hashes": {
+      "environment-stage.json": "695dca249468c1032360059fbe6d632e965df28b8cbe547252bd116f1bad148d",
+      "environment-verified.json": "4ea8424ddc310f74147b5e02ab1d64e0e4c4361af46758f3a5795c84e53ac727"
+    },
+    "stage": {
+      "direct_packages": {
+        "numpy": {
+          "build": "py312heda63a1_0",
+          "channel": "conda-forge",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/numpy-1.26.4-py312heda63a1_0.conda",
+          "version": "1.26.4"
+        },
+        "plotly": {
+          "build": "pyhd8ed1ab_0",
+          "channel": "conda-forge",
+          "subdir": "noarch",
+          "url": "https://conda.anaconda.org/conda-forge/noarch/plotly-6.3.0-pyhd8ed1ab_0.conda",
+          "version": "6.3.0"
+        },
+        "pytest": {
+          "build": "pyhcf101f3_1",
+          "channel": "conda-forge",
+          "subdir": "noarch",
+          "url": "https://conda.anaconda.org/conda-forge/noarch/pytest-8.4.2-pyhcf101f3_1.conda",
+          "version": "8.4.2"
+        },
+        "python": {
+          "build": "h5f976f7_3_cpython",
+          "channel": "conda-forge",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.12.14-h5f976f7_3_cpython.conda",
+          "version": "3.12.14"
+        },
+        "ruff": {
+          "build": "h40fa522_0",
+          "channel": "conda-forge",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/ruff-0.15.2-h40fa522_0.conda",
+          "version": "0.15.2"
+        },
+        "scipy": {
+          "build": "py312h54fa4ab_1",
+          "channel": "conda-forge",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/scipy-1.17.1-py312h54fa4ab_1.conda",
+          "version": "1.17.1"
+        },
+        "setuptools": {
+          "build": "pyh332efcf_0",
+          "channel": "conda-forge",
+          "subdir": "noarch",
+          "url": "https://conda.anaconda.org/conda-forge/noarch/setuptools-83.0.0-pyh332efcf_0.conda",
+          "version": "83.0.0"
+        },
+        "spiceypy": {
+          "build": "py312h0ec8046_1",
+          "channel": "conda-forge",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/spiceypy-8.2.0-py312h0ec8046_1.conda",
+          "version": "8.2.0"
+        },
+        "streamlit": {
+          "build": "pyhd8ed1ab_0",
+          "channel": "conda-forge",
+          "subdir": "noarch",
+          "url": "https://conda.anaconda.org/conda-forge/noarch/streamlit-1.49.1-pyhd8ed1ab_0.conda",
+          "version": "1.49.1"
+        },
+        "tudat-resources": {
+          "build": "h68c723b_5",
+          "channel": "tudat-team",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/tudat-team/linux-64/tudat-resources-2.4-h68c723b_5.conda",
+          "version": "2.4"
+        },
+        "tudatpy": {
+          "build": "py312h3558349_3",
+          "channel": "tudat-team",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/tudat-team/linux-64/tudatpy-1.0.0-py312h3558349_3.conda",
+          "version": "1.0.0"
+        },
+        "uv": {
+          "build": "h86a270d_0",
+          "channel": "conda-forge",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/uv-0.12.9-h86a270d_0.conda",
+          "version": "0.12.9"
+        }
+      },
+      "environment_file": "../../_temp/ariadna-ci-environment/environment.yml",
+      "expected_lock_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+      "expected_source_sha256": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7",
+      "lock_bytes": 32668,
+      "lock_file": "/home/runner/work/ariadnes-thread/ariadnes-thread/scripts/ci-linux-64.explicit",
+      "lock_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+      "operation": "stage",
+      "output": "/home/runner/work/_temp/ariadna-ci-environment/environment.yml",
+      "output_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+      "package_payload_hashes_recorded": false,
+      "packages": 389,
+      "platform": "linux-64",
+      "relative_recomposition_matches": true,
+      "runner_temp": "/home/runner/work/_temp",
+      "schema_version": 1,
+      "source_environments": [
+        {
+          "path": "/home/runner/work/_temp/ariadna-ci-performance-before/environment.yml",
+          "sha256": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7"
+        },
+        {
+          "path": "/home/runner/work/_temp/ariadna-ci-performance-after/environment.yml",
+          "sha256": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7"
+        },
+        {
+          "path": "/home/runner/work/ariadnes-thread/ariadnes-thread/environment.yml",
+          "sha256": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7"
+        }
+      ],
+      "success": true,
+      "workspace": "/home/runner/work/ariadnes-thread/ariadnes-thread"
+    },
+    "verification": {
+      "actual_bytes": 32668,
+      "actual_file": "/home/runner/work/_temp/ariadna-ci-performance/resolved-conda-explicit.txt",
+      "actual_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+      "direct_packages": {
+        "numpy": {
+          "build": "py312heda63a1_0",
+          "channel": "conda-forge",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/numpy-1.26.4-py312heda63a1_0.conda",
+          "version": "1.26.4"
+        },
+        "plotly": {
+          "build": "pyhd8ed1ab_0",
+          "channel": "conda-forge",
+          "subdir": "noarch",
+          "url": "https://conda.anaconda.org/conda-forge/noarch/plotly-6.3.0-pyhd8ed1ab_0.conda",
+          "version": "6.3.0"
+        },
+        "pytest": {
+          "build": "pyhcf101f3_1",
+          "channel": "conda-forge",
+          "subdir": "noarch",
+          "url": "https://conda.anaconda.org/conda-forge/noarch/pytest-8.4.2-pyhcf101f3_1.conda",
+          "version": "8.4.2"
+        },
+        "python": {
+          "build": "h5f976f7_3_cpython",
+          "channel": "conda-forge",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.12.14-h5f976f7_3_cpython.conda",
+          "version": "3.12.14"
+        },
+        "ruff": {
+          "build": "h40fa522_0",
+          "channel": "conda-forge",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/ruff-0.15.2-h40fa522_0.conda",
+          "version": "0.15.2"
+        },
+        "scipy": {
+          "build": "py312h54fa4ab_1",
+          "channel": "conda-forge",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/scipy-1.17.1-py312h54fa4ab_1.conda",
+          "version": "1.17.1"
+        },
+        "setuptools": {
+          "build": "pyh332efcf_0",
+          "channel": "conda-forge",
+          "subdir": "noarch",
+          "url": "https://conda.anaconda.org/conda-forge/noarch/setuptools-83.0.0-pyh332efcf_0.conda",
+          "version": "83.0.0"
+        },
+        "spiceypy": {
+          "build": "py312h0ec8046_1",
+          "channel": "conda-forge",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/spiceypy-8.2.0-py312h0ec8046_1.conda",
+          "version": "8.2.0"
+        },
+        "streamlit": {
+          "build": "pyhd8ed1ab_0",
+          "channel": "conda-forge",
+          "subdir": "noarch",
+          "url": "https://conda.anaconda.org/conda-forge/noarch/streamlit-1.49.1-pyhd8ed1ab_0.conda",
+          "version": "1.49.1"
+        },
+        "tudat-resources": {
+          "build": "h68c723b_5",
+          "channel": "tudat-team",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/tudat-team/linux-64/tudat-resources-2.4-h68c723b_5.conda",
+          "version": "2.4"
+        },
+        "tudatpy": {
+          "build": "py312h3558349_3",
+          "channel": "tudat-team",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/tudat-team/linux-64/tudatpy-1.0.0-py312h3558349_3.conda",
+          "version": "1.0.0"
+        },
+        "uv": {
+          "build": "h86a270d_0",
+          "channel": "conda-forge",
+          "subdir": "linux-64",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/uv-0.12.9-h86a270d_0.conda",
+          "version": "0.12.9"
+        }
+      },
+      "expected_lock_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+      "expected_source_sha256": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7",
+      "lock_bytes": 32668,
+      "lock_file": "/home/runner/work/ariadnes-thread/ariadnes-thread/scripts/ci-linux-64.explicit",
+      "lock_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+      "operation": "verify",
+      "package_payload_hashes_recorded": false,
+      "packages": 389,
+      "platform": "linux-64",
+      "raw_inventory_matches": true,
+      "schema_version": 1,
+      "source_environments": [
+        {
+          "path": "/home/runner/work/_temp/ariadna-ci-performance-before/environment.yml",
+          "sha256": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7"
+        },
+        {
+          "path": "/home/runner/work/_temp/ariadna-ci-performance-after/environment.yml",
+          "sha256": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7"
+        },
+        {
+          "path": "/home/runner/work/ariadnes-thread/ariadnes-thread/environment.yml",
+          "sha256": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7"
+        }
+      ],
+      "success": true
+    }
+  },
+  "logical_pin_input_reduction_factor": 544.341090625608,
+  "observer_warnings_and_environment_iteration_keyerrors": false,
+  "official_zip_digests_verified": true,
+  "ordinary_node_timings": [
+    {
+      "after_call_s": 0.7928727529999833,
+      "before_call_s": 30.050620622999986,
+      "before_censored": true,
+      "before_outcome": "failed",
+      "completed_speedup_ratio": null,
+      "node": "tests/test_research_precision_campaign.py::test_actual_cold_entry_scientific_stops[success-point-consistency-6]",
+      "pass": 1,
+      "speedup_strict_lower_bound": 37.900937457237376
+    },
+    {
+      "after_call_s": 0.8916153980001127,
+      "before_call_s": 119.46549771000002,
+      "before_censored": true,
+      "before_outcome": "failed",
+      "completed_speedup_ratio": null,
+      "node": "tests/test_research_step_refinement_campaign.py::test_step_cold_only_two_fresh_rows[success-point-consistency]",
+      "pass": 1,
+      "speedup_strict_lower_bound": 133.98770139901166
+    },
+    {
+      "after_call_s": 0.3940818630001104,
+      "before_call_s": 30.051249080000048,
+      "before_censored": true,
+      "before_outcome": "failed",
+      "completed_speedup_ratio": null,
+      "node": "tests/test_research_precision_campaign.py::test_actual_cold_entry_scientific_stops[success-point-consistency-6]",
+      "pass": 2,
+      "speedup_strict_lower_bound": 76.25636168897128
+    },
+    {
+      "after_call_s": 0.7377796189998662,
+      "before_call_s": 119.34914239,
+      "before_censored": true,
+      "before_outcome": "failed",
+      "completed_speedup_ratio": null,
+      "node": "tests/test_research_step_refinement_campaign.py::test_step_cold_only_two_fresh_rows[success-point-consistency]",
+      "pass": 2,
+      "speedup_strict_lower_bound": 161.76801217657606
+    }
+  ],
+  "profile_attribution": {
+    "after": {
+      "counter_functions": {
+        "research_precision_audit.py:_pin": {
+          "calls": 1236,
+          "completed": 1236,
+          "inclusive_cpu_s": 0.0732038950000003,
+          "inclusive_wall_s": 0.07312805599758576
+        },
+        "research_precision_campaign.py:_freeze": {
+          "calls": 6,
+          "completed": 6,
+          "inclusive_cpu_s": 0.56750496,
+          "inclusive_wall_s": 0.7047826880002503
+        },
+        "research_precision_campaign.py:_pin": {
+          "calls": 2045,
+          "completed": 2045,
+          "inclusive_cpu_s": 0.12342279600000206,
+          "inclusive_wall_s": 0.12324920399873918
+        },
+        "research_precision_campaign.py:_runtime_sources": {
+          "calls": 5,
+          "completed": 5,
+          "inclusive_cpu_s": 0.06448764199999973,
+          "inclusive_wall_s": 0.06449520699993627
+        }
+      },
+      "counter_git_count": 24,
+      "counter_git_wall_s": 0.8368581809997977,
+      "counter_hash_updates": 3281,
+      "counter_pin_logical_bytes": 67949569,
+      "cprofile_named_wall_times": {
+        "buffered_reader_read": {
+          "calls": 7511,
+          "inclusive_s": 0.019812315000000004,
+          "missing_from_retained_rows": [
+            "pytest.profile.json"
+          ],
+          "retained_processes": 3,
+          "self_s": 0.019812315000000004
+        },
+        "hash_update": {
+          "calls": 3281,
+          "inclusive_s": 0.038485775,
+          "missing_from_retained_rows": [],
+          "retained_processes": 4,
+          "self_s": 0.038485775
+        },
+        "import_find_and_load": {
+          "calls": 162,
+          "inclusive_s": 0.46555930900000003,
+          "missing_from_retained_rows": [],
+          "retained_processes": 4,
+          "self_s": 0.000741264
+        },
+        "observer_redact": {
+          "calls": 5207,
+          "inclusive_s": 2.6988101600000003,
+          "missing_from_retained_rows": [],
+          "retained_processes": 4,
+          "self_s": 0.375909435
+        },
+        "observer_snapshot": {
+          "calls": 2,
+          "inclusive_s": 1.980968183,
+          "missing_from_retained_rows": [
+            "subprocess-5260-0004.profile.json",
+            "subprocess-5260-0008.profile.json",
+            "subprocess-5260-0009.profile.json"
+          ],
+          "retained_processes": 1,
+          "self_s": 6.4251e-05
+        },
+        "sha256_constructor": {
+          "calls": 4997,
+          "inclusive_s": 0.017271557,
+          "missing_from_retained_rows": [],
+          "retained_processes": 4,
+          "self_s": 0.017271557
+        },
+        "text_io_read": {
+          "calls": 12,
+          "inclusive_s": 0.025087685000000005,
+          "missing_from_retained_rows": [
+            "pytest.profile.json"
+          ],
+          "retained_processes": 3,
+          "self_s": 0.025047877000000003
+        }
+      },
+      "cprofile_partial_process_count": 0,
+      "cprofile_process_count": 4,
+      "strace_selected_rows": [
+        {
+          "calls": 20622,
+          "errors": 332,
+          "percent": 23.59,
+          "seconds": 0.105185,
+          "syscall": "lstat"
+        },
+        {
+          "calls": 18565,
+          "errors": 1416,
+          "percent": 20.06,
+          "seconds": 0.089464,
+          "syscall": "stat"
+        },
+        {
+          "calls": 16457,
+          "errors": 0,
+          "percent": 18.72,
+          "seconds": 0.083464,
+          "syscall": "read"
+        },
+        {
+          "calls": 11198,
+          "errors": 1510,
+          "percent": 16.98,
+          "seconds": 0.075696,
+          "syscall": "openat"
+        },
+        {
+          "calls": 1585,
+          "errors": 0,
+          "percent": 2.67,
+          "seconds": 0.011923,
+          "syscall": "getdents64"
+        },
+        {
+          "calls": 549,
+          "errors": 206,
+          "percent": 0.7,
+          "seconds": 0.003102,
+          "syscall": "newfstatat"
+        },
+        {
+          "calls": 75149,
+          "errors": 4663,
+          "percent": 100.0,
+          "seconds": 0.445912,
+          "syscall": "total"
+        }
+      ]
+    },
+    "before": {
+      "counter_functions": {
+        "research_precision_audit.py:_pin": {
+          "calls": 4265,
+          "completed": 4264,
+          "inclusive_cpu_s": 6.078225196999934,
+          "inclusive_wall_s": 18.75524757299854
+        },
+        "research_precision_campaign.py:_freeze": {
+          "calls": 4,
+          "completed": 3,
+          "inclusive_cpu_s": 20.201574621000002,
+          "inclusive_wall_s": 62.50702871200008
+        },
+        "research_precision_campaign.py:_pin": {
+          "calls": 19123,
+          "completed": 19122,
+          "inclusive_cpu_s": 21.717835117000106,
+          "inclusive_wall_s": 67.70231111498924
+        },
+        "research_precision_campaign.py:_runtime_sources": {
+          "calls": 4,
+          "completed": 4,
+          "inclusive_cpu_s": 0.05452594000000022,
+          "inclusive_wall_s": 0.05454178599995885
+        }
+      },
+      "counter_git_count": 12,
+      "counter_git_wall_s": 0.43583472699992853,
+      "counter_hash_updates": 55494,
+      "counter_pin_logical_bytes": 36987742497,
+      "cprofile_named_wall_times": {
+        "buffered_reader_read": {
+          "calls": 45003,
+          "inclusive_s": 32.632144686000004,
+          "missing_from_retained_rows": [
+            "pytest.profile.json"
+          ],
+          "retained_processes": 2,
+          "self_s": 32.539805278
+        },
+        "hash_update": {
+          "calls": 31934,
+          "inclusive_s": 10.741799353000001,
+          "missing_from_retained_rows": [],
+          "retained_processes": 3,
+          "self_s": 10.655606658
+        },
+        "import_find_and_load": {
+          "calls": 107,
+          "inclusive_s": 0.324396942,
+          "missing_from_retained_rows": [],
+          "retained_processes": 3,
+          "self_s": 0.00045441000000000004
+        },
+        "observer_redact": {
+          "calls": 162344,
+          "inclusive_s": 89.180587346,
+          "missing_from_retained_rows": [],
+          "retained_processes": 3,
+          "self_s": 11.794821165
+        },
+        "observer_snapshot": {
+          "calls": 87,
+          "inclusive_s": 123.56454774900001,
+          "missing_from_retained_rows": [],
+          "retained_processes": 3,
+          "self_s": 0.164762251
+        },
+        "sha256_constructor": {
+          "calls": 13887,
+          "inclusive_s": 0.013781361,
+          "missing_from_retained_rows": [],
+          "retained_processes": 3,
+          "self_s": 0.013781361
+        },
+        "text_io_read": {
+          "calls": 6,
+          "inclusive_s": 0.142033807,
+          "missing_from_retained_rows": [
+            "pytest.profile.json"
+          ],
+          "retained_processes": 2,
+          "self_s": 0.14198843
+        }
+      },
+      "cprofile_partial_process_count": 2,
+      "cprofile_process_count": 3,
+      "strace_selected_rows": [
+        {
+          "calls": 108083,
+          "errors": 82,
+          "percent": 41.97,
+          "seconds": 1.631407,
+          "syscall": "lstat"
+        },
+        {
+          "calls": 95067,
+          "errors": 0,
+          "percent": 41.24,
+          "seconds": 1.603219,
+          "syscall": "read"
+        },
+        {
+          "calls": 78794,
+          "errors": 1212,
+          "percent": 8.86,
+          "seconds": 0.344486,
+          "syscall": "stat"
+        },
+        {
+          "calls": 35117,
+          "errors": 3306,
+          "percent": 4.96,
+          "seconds": 0.19278,
+          "syscall": "openat"
+        },
+        {
+          "calls": 13250,
+          "errors": 0,
+          "percent": 2.43,
+          "seconds": 0.094517,
+          "syscall": "getdents64"
+        },
+        {
+          "calls": 126,
+          "errors": 102,
+          "percent": 0.01,
+          "seconds": 0.000514,
+          "syscall": "newfstatat"
+        },
+        {
+          "calls": 332278,
+          "errors": 5018,
+          "percent": 100.0,
+          "seconds": 3.887097,
+          "syscall": "total"
+        }
+      ]
+    }
+  },
+  "run_id": "52471563542",
+  "runner_name": "GitHub Actions 1000066951",
+  "scaling": {
+    "first": {
+      "archive_0_to_128m_full_self_cpu_delta_s": 0.25469399999999986,
+      "archive_128m_compact_wall_s": 0.039444806000346944,
+      "archive_128m_full_wall_s": 0.28927542899964465,
+      "archive_128m_ratio": 7.333676048428284,
+      "files_32_to_512_at_16m_full_git_wall_delta_s": 0.0025493249997907697,
+      "files_32_to_512_at_16m_full_self_cpu_delta_s": 0.03914699999999993,
+      "files_32_to_512_at_16m_full_wall_delta_s": 0.04161932900001375
+    },
+    "repeat": {
+      "archive_0_to_128m_full_self_cpu_delta_s": 0.25456100000000004,
+      "archive_128m_compact_wall_s": 0.038781048000146257,
+      "archive_128m_full_wall_s": 0.2891984489999686,
+      "archive_128m_ratio": 7.45721077467731,
+      "files_32_to_512_at_16m_full_git_wall_delta_s": 0.002739442000120107,
+      "files_32_to_512_at_16m_full_self_cpu_delta_s": 0.03912399999999988,
+      "files_32_to_512_at_16m_full_wall_delta_s": 0.041781851999758146
+    }
+  },
+  "shared_conda_inventory_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+  "source_identity": {
+    "after": {
+      "environment": {
+        "architecture": "x86_64",
+        "executable": "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+        "head": "1a21a50587699667fc27c4cd90d242dfb11d8ae7",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "prefix": "/home/runner/miniconda3/envs/space-nav-ci-performance",
+        "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+      },
+      "isolated_editable_import": "/home/runner/work/_temp/ariadna-ci-performance-after/src/space_nav/__init__.py",
+      "returncode": 0
+    },
+    "before": {
+      "environment": {
+        "architecture": "x86_64",
+        "executable": "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+        "head": "9e74fa07831fad3b283495308df186c7b9173f86",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "prefix": "/home/runner/miniconda3/envs/space-nav-ci-performance",
+        "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+      },
+      "isolated_editable_import": "/home/runner/work/_temp/ariadna-ci-performance-before/src/space_nav/__init__.py",
+      "returncode": 0
+    }
+  },
+  "uname": "Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux"
+}

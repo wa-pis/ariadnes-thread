@@ -1,0 +1,521 @@
+{
+  "after_head": "4d3f160ae5b8786f7326a174d3d975099cf57517",
+  "all_20_scaling_rows_keep_original_checks": true,
+  "all_three_conda_inventories_equal": true,
+  "before_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "collection_input_bytes_and_hashes_independently_recomputed": [
+    {
+      "bytes": 4015947,
+      "lane": "all",
+      "node_count": 12946,
+      "sha256": "5a58767e8ba101ceec344ac53d11244e71ee615adc2d2b4ee13d642b3819d84a",
+      "variant": "before"
+    },
+    {
+      "bytes": 3958272,
+      "lane": "portable",
+      "node_count": 12414,
+      "sha256": "14f90d38e4e847e05fb45a91c0d65c3faecfe8f64d60c92c8c557190e57eefe6",
+      "variant": "before"
+    },
+    {
+      "bytes": 57675,
+      "lane": "live",
+      "node_count": 532,
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659",
+      "variant": "before"
+    },
+    {
+      "bytes": 4395,
+      "lane": "archive",
+      "node_count": 53,
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835",
+      "variant": "before"
+    },
+    {
+      "bytes": 4027011,
+      "lane": "all",
+      "node_count": 13047,
+      "sha256": "e9e50aa8c8be0c7d3388c50540acb46267c881b8adee4ed082e0a88449aaf18e",
+      "variant": "after"
+    },
+    {
+      "bytes": 3969336,
+      "lane": "portable",
+      "node_count": 12515,
+      "sha256": "a35f8d3b0826664fc57a64cd7d93aaec94c923a67ebaa56e6b263961b5bf139f",
+      "variant": "after"
+    },
+    {
+      "bytes": 57675,
+      "lane": "live",
+      "node_count": 532,
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659",
+      "variant": "after"
+    },
+    {
+      "bytes": 4395,
+      "lane": "archive",
+      "node_count": 53,
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835",
+      "variant": "after"
+    }
+  ],
+  "coverage": {
+    "all": {
+      "added_count": 101,
+      "after_count": 13047,
+      "before_count": 12946,
+      "exact_order_identical": false,
+      "original_order_preserved": true,
+      "removed_count": 0
+    },
+    "archive": {
+      "added_count": 0,
+      "after_count": 53,
+      "before_count": 53,
+      "exact_order_identical": true,
+      "original_order_preserved": true,
+      "removed_count": 0
+    },
+    "live": {
+      "added_count": 0,
+      "after_count": 532,
+      "before_count": 532,
+      "exact_order_identical": true,
+      "original_order_preserved": true,
+      "removed_count": 0
+    },
+    "portable": {
+      "added_count": 101,
+      "after_count": 12515,
+      "before_count": 12414,
+      "exact_order_identical": false,
+      "original_order_preserved": true,
+      "removed_count": 0
+    }
+  },
+  "environment_setup_log_evidence": [
+    {
+      "line": 278,
+      "text": "2026-12-29T00:01:56.5641698Z cmp \"$BEFORE/environment.yml\" \"$AFTER/environment.yml\""
+    },
+    {
+      "line": 279,
+      "text": "2026-12-29T00:01:56.5641928Z cmp \"$GITHUB_WORKSPACE/environment.yml\" \"$AFTER/environment.yml\""
+    },
+    {
+      "line": 522,
+      "text": "2026-12-29T00:03:36.2398881Z   environment-file: environment.yml"
+    },
+    {
+      "line": 1604,
+      "text": "2026-12-29T00:03:56.7082705Z Using 'environment-file: environment.yml' as-is"
+    },
+    {
+      "line": 1606,
+      "text": "2026-12-29T00:03:56.7090037Z [command]/home/runner/miniconda3/condabin/mamba env create --name space-nav-ci-performance --file environment.yml"
+    }
+  ],
+  "guest_lscpu": {
+    "Architecture": "x86_64",
+    "CPU(s)": "4",
+    "Model name": "AMD EPYC 9V45 96-Core Processor"
+  },
+  "history_object_inventories_equal": true,
+  "limits": [
+    "Baseline precision call timeouts are censored; their candidate speedup is a lower bound, not completed baseline runtime.",
+    "Ordinary passes measure two representative synthetic nodes, not a complete portable/live lane.",
+    "Before always precedes after on one runner; cache state is observed only through available counters, never asserted cold/warm.",
+    "Counter/cProfile/strace runs have overhead and cannot replace ordinary timing or full qualification.",
+    "Partial baseline profiles are lower bounds and omit unfinished active frames; cProfile inclusive rows overlap.",
+    "Named cProfile times use the default wall-clock timer, including waits; self_s is exclusive function time, not CPU time.",
+    "The retained top-200 rows omit small functions; missing read/observer rows are unknown, not zero. Import/hash rows have their separate retained subset.",
+    "Observer snapshot/redaction is instrumentation-only overhead. Any reported periodic-thread warnings further limit cProfile sampling completeness; warning status is recorded per pass.",
+    "Strace totals cover only the selected %file,read,write,getdents64 filter; not every system call.",
+    "Sampled /proc I/O sums can overlap through parent/child accounting and miss final child I/O; not unique physical reads.",
+    "Counter logical hash bytes omit sha256(raw) constructors/archive member hashing outside named _pin routines.",
+    "Scaling generation is outside timings and its files are generated/cached; Git timing varies independently of byte/file dimensions.",
+    "Results describe only the recorded candidate revision; full portable/live and unchanged-revision qualification are separate hosted checks.",
+    "Ordinary baseline step calls include fixture construction before their original subprocess timeout; their 118\u2013119s call durations remain censored lower bounds.",
+    "Successful YAML cmp commands and setup records establish the relative environment.yml path; actual source heads and isolated imports are verified separately.",
+    "Guest lscpu is reported as exposed to the VM, not authenticated physical CPU/provider. Provider inference from a kernel suffix remains only an inference.",
+    "This diagnostic has metadata inventory equality; mandatory bytewise full checkout snapshots belong to separate full CI qualification.",
+    "Current 9e74/4d3 tree byte volumes are in archive-byte-attribution-9e74-to-4d3.json. Byte shares are not runtime shares; later publication archives are not in measured4d3."
+  ],
+  "logical_pin_input_reduction_factor": 920.5416020029544,
+  "observer_warnings_and_environment_iteration_keyerrors": false,
+  "official_zip_digests_verified": true,
+  "ordinary_node_timings": [
+    {
+      "after_call_s": 0.3496681550000176,
+      "before_call_s": 30.03764647600002,
+      "before_censored": true,
+      "node": "tests/test_research_precision_campaign.py::test_actual_cold_entry_scientific_stops[success-point-consistency-6]",
+      "pass": 1,
+      "speedup_strict_lower_bound": 85.90329444212188
+    },
+    {
+      "after_call_s": 0.6069569130002037,
+      "before_call_s": 119.38624623999999,
+      "before_censored": true,
+      "node": "tests/test_research_step_refinement_campaign.py::test_step_cold_only_two_fresh_rows[success-point-consistency]",
+      "pass": 1,
+      "speedup_strict_lower_bound": 196.69641070544972
+    },
+    {
+      "after_call_s": 0.3389110799998889,
+      "before_call_s": 30.03768064799999,
+      "before_censored": true,
+      "node": "tests/test_research_precision_campaign.py::test_actual_cold_entry_scientific_stops[success-point-consistency-6]",
+      "pass": 2,
+      "speedup_strict_lower_bound": 88.62997529620407
+    },
+    {
+      "after_call_s": 0.604275011000027,
+      "before_call_s": 118.3609505369999,
+      "before_censored": true,
+      "node": "tests/test_research_step_refinement_campaign.py::test_step_cold_only_two_fresh_rows[success-point-consistency]",
+      "pass": 2,
+      "speedup_strict_lower_bound": 195.87265463968458
+    }
+  ],
+  "profile_attribution": {
+    "after": {
+      "counter_functions": {
+        "research_precision_audit.py:_pin": {
+          "calls": 1236,
+          "completed": 1236,
+          "inclusive_cpu_s": 0.05267303999999873,
+          "inclusive_wall_s": 0.05262164499595201
+        },
+        "research_precision_campaign.py:_freeze": {
+          "calls": 6,
+          "completed": 6,
+          "inclusive_cpu_s": 0.37766509000000004,
+          "inclusive_wall_s": 0.3887748249997003
+        },
+        "research_precision_campaign.py:_pin": {
+          "calls": 2045,
+          "completed": 2045,
+          "inclusive_cpu_s": 0.09027032099999775,
+          "inclusive_wall_s": 0.09017957199716875
+        },
+        "research_precision_campaign.py:_runtime_sources": {
+          "calls": 5,
+          "completed": 5,
+          "inclusive_cpu_s": 0.047388473999999986,
+          "inclusive_wall_s": 0.04739375899998777
+        }
+      },
+      "counter_git_count": 24,
+      "counter_git_wall_s": 0.5796109560001241,
+      "counter_hash_updates": 3281,
+      "counter_pin_logical_bytes": 67949625,
+      "cprofile_named_wall_times": {
+        "buffered_reader_read": {
+          "calls": 7511,
+          "inclusive_s": 0.012941342000000002,
+          "missing_from_retained_rows": [
+            "pytest.profile.json"
+          ],
+          "retained_processes": 3,
+          "self_s": 0.012941342000000002
+        },
+        "hash_update": {
+          "calls": 3281,
+          "inclusive_s": 0.031418243000000005,
+          "missing_from_retained_rows": [],
+          "retained_processes": 4,
+          "self_s": 0.031418243000000005
+        },
+        "import_find_and_load": {
+          "calls": 162,
+          "inclusive_s": 0.34510090000000004,
+          "missing_from_retained_rows": [],
+          "retained_processes": 4,
+          "self_s": 0.000549869
+        },
+        "observer_redact": {
+          "calls": 5207,
+          "inclusive_s": 2.1354985230000003,
+          "missing_from_retained_rows": [],
+          "retained_processes": 4,
+          "self_s": 0.293712583
+        },
+        "observer_snapshot": {
+          "calls": 2,
+          "inclusive_s": 0.038494439000000005,
+          "missing_from_retained_rows": [
+            "subprocess-5731-0004.profile.json",
+            "subprocess-5731-0008.profile.json",
+            "subprocess-5731-0009.profile.json"
+          ],
+          "retained_processes": 1,
+          "self_s": 1.9831e-05
+        },
+        "sha256_constructor": {
+          "calls": 4997,
+          "inclusive_s": 0.013363049000000002,
+          "missing_from_retained_rows": [],
+          "retained_processes": 4,
+          "self_s": 0.013363049000000002
+        },
+        "text_io_read": {
+          "calls": 12,
+          "inclusive_s": 0.016859467000000003,
+          "missing_from_retained_rows": [
+            "pytest.profile.json"
+          ],
+          "retained_processes": 3,
+          "self_s": 0.016830153
+        }
+      },
+      "cprofile_partial_process_count": 0,
+      "cprofile_process_count": 4,
+      "strace_selected_rows": [
+        {
+          "calls": 20622,
+          "errors": 332,
+          "percent": 24.87,
+          "seconds": 0.093425,
+          "syscall": "lstat"
+        },
+        {
+          "calls": 18565,
+          "errors": 1416,
+          "percent": 20.55,
+          "seconds": 0.077228,
+          "syscall": "stat"
+        },
+        {
+          "calls": 16457,
+          "errors": 0,
+          "percent": 18.02,
+          "seconds": 0.067709,
+          "syscall": "read"
+        },
+        {
+          "calls": 11196,
+          "errors": 1508,
+          "percent": 16.1,
+          "seconds": 0.060485,
+          "syscall": "openat"
+        },
+        {
+          "calls": 1585,
+          "errors": 0,
+          "percent": 2.91,
+          "seconds": 0.010918,
+          "syscall": "getdents64"
+        },
+        {
+          "calls": 549,
+          "errors": 206,
+          "percent": 0.79,
+          "seconds": 0.002975,
+          "syscall": "newfstatat"
+        },
+        {
+          "calls": 75145,
+          "errors": 4661,
+          "percent": 100.0,
+          "seconds": 0.375717,
+          "syscall": "total"
+        }
+      ]
+    },
+    "before": {
+      "counter_functions": {
+        "research_precision_audit.py:_pin": {
+          "calls": 9373,
+          "completed": 9372,
+          "inclusive_cpu_s": 9.695813728999973,
+          "inclusive_wall_s": 35.00500487599493
+        },
+        "research_precision_campaign.py:_freeze": {
+          "calls": 6,
+          "completed": 5,
+          "inclusive_cpu_s": 27.127430026,
+          "inclusive_wall_s": 103.12140804399996
+        },
+        "research_precision_campaign.py:_pin": {
+          "calls": 29537,
+          "completed": 29536,
+          "inclusive_cpu_s": 28.263987139999898,
+          "inclusive_wall_s": 103.97981619600125
+        },
+        "research_precision_campaign.py:_runtime_sources": {
+          "calls": 5,
+          "completed": 5,
+          "inclusive_cpu_s": 0.0486119580000004,
+          "inclusive_wall_s": 0.04861706899987439
+        }
+      },
+      "counter_git_count": 18,
+      "counter_git_wall_s": 5.982370406999507,
+      "counter_hash_updates": 93277,
+      "counter_pin_logical_bytes": 62550456653,
+      "cprofile_named_wall_times": {
+        "buffered_reader_read": {
+          "calls": 61258,
+          "inclusive_s": 34.486427863,
+          "missing_from_retained_rows": [
+            "pytest.profile.json"
+          ],
+          "retained_processes": 2,
+          "self_s": 34.404768859
+        },
+        "hash_update": {
+          "calls": 42760,
+          "inclusive_s": 11.893503306,
+          "missing_from_retained_rows": [],
+          "retained_processes": 3,
+          "self_s": 11.823272175
+        },
+        "import_find_and_load": {
+          "calls": 115,
+          "inclusive_s": 0.278871463,
+          "missing_from_retained_rows": [],
+          "retained_processes": 3,
+          "self_s": 0.000416048
+        },
+        "observer_redact": {
+          "calls": 184833,
+          "inclusive_s": 77.882867743,
+          "missing_from_retained_rows": [],
+          "retained_processes": 3,
+          "self_s": 10.407338612
+        },
+        "observer_snapshot": {
+          "calls": 99,
+          "inclusive_s": 119.896369325,
+          "missing_from_retained_rows": [],
+          "retained_processes": 3,
+          "self_s": 0.154420442
+        },
+        "sha256_constructor": {
+          "calls": 19207,
+          "inclusive_s": 0.009107284,
+          "missing_from_retained_rows": [],
+          "retained_processes": 3,
+          "self_s": 0.009107284
+        },
+        "text_io_read": {
+          "calls": 0,
+          "inclusive_s": 0,
+          "missing_from_retained_rows": [
+            "pytest.profile.json",
+            "subprocess-5274-0001.profile.json",
+            "subprocess-5274-0002.profile.json"
+          ],
+          "retained_processes": 0,
+          "self_s": 0
+        }
+      },
+      "cprofile_partial_process_count": 2,
+      "cprofile_process_count": 3,
+      "strace_selected_rows": [
+        {
+          "calls": 123357,
+          "errors": 82,
+          "percent": 42.6,
+          "seconds": 1.540516,
+          "syscall": "lstat"
+        },
+        {
+          "calls": 107138,
+          "errors": 0,
+          "percent": 40.63,
+          "seconds": 1.469541,
+          "syscall": "read"
+        },
+        {
+          "calls": 84487,
+          "errors": 1212,
+          "percent": 9.34,
+          "seconds": 0.337898,
+          "syscall": "stat"
+        },
+        {
+          "calls": 39304,
+          "errors": 3642,
+          "percent": 4.89,
+          "seconds": 0.176945,
+          "syscall": "openat"
+        },
+        {
+          "calls": 13250,
+          "errors": 0,
+          "percent": 2.08,
+          "seconds": 0.075157,
+          "syscall": "getdents64"
+        },
+        {
+          "calls": 126,
+          "errors": 102,
+          "percent": 0.02,
+          "seconds": 0.000618,
+          "syscall": "newfstatat"
+        },
+        {
+          "calls": 369503,
+          "errors": 5354,
+          "percent": 100.0,
+          "seconds": 3.616651,
+          "syscall": "total"
+        }
+      ]
+    }
+  },
+  "run_id": "52413056536",
+  "runner_name": "GitHub Actions 1000066740",
+  "scaling": {
+    "first": {
+      "archive_0_to_128m_full_self_cpu_delta_s": 0.20882900000000015,
+      "archive_128m_compact_wall_s": 0.037491299999601324,
+      "archive_128m_full_wall_s": 0.23789901700001792,
+      "archive_128m_ratio": 6.34544593019041,
+      "files_32_to_512_at_16m_full_git_wall_delta_s": 0.007183395000083692,
+      "files_32_to_512_at_16m_full_self_cpu_delta_s": 0.03171700000000022,
+      "files_32_to_512_at_16m_full_wall_delta_s": 0.038774952999801826
+    },
+    "repeat": {
+      "archive_0_to_128m_full_self_cpu_delta_s": 0.2049809999999999,
+      "archive_128m_compact_wall_s": 0.035699243999943064,
+      "archive_128m_full_wall_s": 0.23151279200010322,
+      "archive_128m_ratio": 6.485089488182788,
+      "files_32_to_512_at_16m_full_git_wall_delta_s": 0.012929254000255241,
+      "files_32_to_512_at_16m_full_self_cpu_delta_s": 0.030442000000000136,
+      "files_32_to_512_at_16m_full_wall_delta_s": 0.043312213000035626
+    }
+  },
+  "shared_conda_inventory_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+  "source_identity": {
+    "after": {
+      "environment": {
+        "architecture": "x86_64",
+        "executable": "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+        "head": "4d3f160ae5b8786f7326a174d3d975099cf57517",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "prefix": "/home/runner/miniconda3/envs/space-nav-ci-performance",
+        "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+      },
+      "isolated_editable_import": "/home/runner/work/_temp/ariadna-ci-performance-after/src/space_nav/__init__.py",
+      "returncode": 0
+    },
+    "before": {
+      "environment": {
+        "architecture": "x86_64",
+        "executable": "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+        "head": "9e74fa07831fad3b283495308df186c7b9173f86",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "prefix": "/home/runner/miniconda3/envs/space-nav-ci-performance",
+        "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+      },
+      "isolated_editable_import": "/home/runner/work/_temp/ariadna-ci-performance-before/src/space_nav/__init__.py",
+      "returncode": 0
+    }
+  },
+  "uname": "Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux"
+}

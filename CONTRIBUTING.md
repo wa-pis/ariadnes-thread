@@ -94,10 +94,14 @@ python -m pytest --offline -q tests/test_ci_observability.py
 
 Full history and the historical source objects are checked before testing.
 Each lane uploads separate evidence under `RUNNER_TEMP` for 14 days, including
-all three real nodeid inventories, exact SHA/environment/builds, installed CLI
+all four real nodeid inventories (all, portable, live and archive), exact SHA/environment/builds, installed CLI
 and real native smoke, streamed stdout/stderr, flushed setup/call/teardown and
 collection failures, JUnit, result JSON and before/after checkout hashes.
 Logs are redacted before publication. Hard cancellation can prevent upload.
+The CI collection step verifies that portable and live are disjoint and together
+cover the complete inventory. Missing, empty or duplicate inventories, omitted
+tests and extra nodes stop the workflow before its lane runs. The archive collection remains
+opt-in and is preserved separately; this check does not execute historical tests.
 Missing, empty or incomplete mandatory reports fail validation.
 Console lines longer than 4,096 characters use numbered `CI console part i/n`
 records to keep the runner responsive. Concatenate their payloads and JSON

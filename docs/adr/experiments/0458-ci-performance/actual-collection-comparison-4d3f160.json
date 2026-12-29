@@ -1,0 +1,715 @@
+{
+  "artifact": {
+    "bytes": 7678051,
+    "checks": {
+      "every_extracted_member_exactly_matches_zip": true,
+      "extraction_marker_matches": true,
+      "official_byte_size_matches": true,
+      "official_digest_matches": true,
+      "official_run_head_provenance_matches": true,
+      "unique_safe_member_names": true,
+      "zip_crc_members_valid": true
+    },
+    "file_members": 452,
+    "id": 18100865760,
+    "name": "performance-diagnostic-52413056536-1",
+    "sha256": "897583bcf528361a1cace9f23b990582850fb91bc60e4106800116aef9d20e26"
+  },
+  "auditor_correction": {
+    "initial_auditor_sha256": "5a831df70cfd23401957a78d6757abe1daaf712f8f64fe101d65ed2cd4112adc",
+    "initial_receipt_sha256": "f0fc61daebe3ca3687ac74fb6365682cd238520a2ca69d47f70eb3903c53f3f3",
+    "preserved_initial_auditor": "audit_actual_collections_4d3f160-first.py",
+    "preserved_initial_receipt": "actual-collection-comparison-4d3f160-first-auditor.json",
+    "reason": "Initial external verifier incorrectly required full-runtime complete=True for collect-only. Correct collection-only summaries have no execution reports and all selected nodes remain execution-incomplete. Raw coverage, order, partition and provenance gates are unchanged."
+  },
+  "auditor_sha256": "790d146a6e8ed21e8a39fa7ccef88e7da4d90413c89031c82e2099d739daebba",
+  "baseline_sha": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "candidate_sha": "4d3f160ae5b8786f7326a174d3d975099cf57517",
+  "caveats": [
+    "Collection establishes selected node coverage/order, not execution of every test.",
+    "Prior be8 receipts qualify be8 only. Final exact integrated published HEAD needs two full CI receipts.",
+    "Canonical recovery state/claims are outside frozen checkout snapshots; keep manufactured registries, avoid state caches and real recovery routes in hosted smoke."
+  ],
+  "checks": {
+    "actual_collection_python_prefix_identical": true,
+    "actual_collection_workflow_step_success": true,
+    "after_all_genuine_collection_process": true,
+    "after_archive_genuine_collection_process": true,
+    "after_live_genuine_collection_process": true,
+    "after_portable_genuine_collection_process": true,
+    "after_real_head_linux_prefix_and_import": true,
+    "after_recorded_head_text_matches": true,
+    "after_recorded_partition_matches_raw": true,
+    "after_valid_real_partition": true,
+    "all_five_resolved_conda_manifests_byte_identical": true,
+    "all_independent_coverage_checks_pass": true,
+    "all_twelve_exact_direct_version_pins_match": true,
+    "before_all_genuine_collection_process": true,
+    "before_archive_genuine_collection_process": true,
+    "before_live_genuine_collection_process": true,
+    "before_portable_genuine_collection_process": true,
+    "before_real_head_linux_prefix_and_import": true,
+    "before_recorded_head_text_matches": true,
+    "before_recorded_partition_matches_raw": true,
+    "before_valid_real_partition": true,
+    "current_dev_new_entry_inspect_check_cases_preserved_in_portable": true,
+    "current_dev_new_progress_cases_preserved_in_portable": true,
+    "current_dev_new_recovery_cases_preserved_in_portable": true,
+    "exact_run_candidate_and_fresh_attempt": true,
+    "official_artifact_and_extracted_bytes_valid": true,
+    "produced_comparator_exactly_matches_independent_recalculation": true
+  },
+  "collection_processes": {
+    "after": {
+      "all": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+          "-m",
+          "pytest",
+          "-p",
+          "ci_report",
+          "--collect-only",
+          "-q"
+        ],
+        "elapsed_s": 19.292037341000025,
+        "returncode": 0
+      },
+      "archive": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+          "-m",
+          "pytest",
+          "-p",
+          "ci_report",
+          "--collect-only",
+          "-q",
+          "--run-archive",
+          "-m",
+          "archive"
+        ],
+        "elapsed_s": 12.517499778000001,
+        "returncode": 0
+      },
+      "live": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+          "-m",
+          "pytest",
+          "-p",
+          "ci_report",
+          "--collect-only",
+          "-q",
+          "-m",
+          "live"
+        ],
+        "elapsed_s": 13.39040608800002,
+        "returncode": 0
+      },
+      "portable": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+          "-m",
+          "pytest",
+          "-p",
+          "ci_report",
+          "--collect-only",
+          "-q",
+          "--offline"
+        ],
+        "elapsed_s": 19.047903099999985,
+        "returncode": 0
+      }
+    },
+    "before": {
+      "all": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+          "-m",
+          "pytest",
+          "-p",
+          "ci_report",
+          "--collect-only",
+          "-q"
+        ],
+        "elapsed_s": 19.492619220999984,
+        "returncode": 0
+      },
+      "archive": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+          "-m",
+          "pytest",
+          "-p",
+          "ci_report",
+          "--collect-only",
+          "-q",
+          "--run-archive",
+          "-m",
+          "archive"
+        ],
+        "elapsed_s": 13.367834623999954,
+        "returncode": 0
+      },
+      "live": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+          "-m",
+          "pytest",
+          "-p",
+          "ci_report",
+          "--collect-only",
+          "-q",
+          "-m",
+          "live"
+        ],
+        "elapsed_s": 12.742425001000015,
+        "returncode": 0
+      },
+      "portable": {
+        "command": [
+          "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+          "-m",
+          "pytest",
+          "-p",
+          "ci_report",
+          "--collect-only",
+          "-q",
+          "--offline"
+        ],
+        "elapsed_s": 18.635745595999992,
+        "returncode": 0
+      }
+    }
+  },
+  "comparison": {
+    "all": {
+      "added": [
+        "tests/test_ci_observability.py::test_actual_collections_preserve_archive_selection_and_reject_an_omitted_node[False]",
+        "tests/test_ci_observability.py::test_actual_collections_preserve_archive_selection_and_reject_an_omitted_node[True]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[all-blank-blank_all]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[all-duplicate-duplicates_all]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[all-empty-empty_all]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[all-missing-missing_all]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[archive-duplicate-duplicates_archive]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[archive-empty-empty_archive]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[archive-extra-extra_archive_nodes]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[archive-missing-missing_archive]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[live-duplicate-duplicates_live]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[live-empty-empty_live]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[live-missing-missing_live]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[live-overlap-overlapping_lanes]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[portable-duplicate-duplicates_portable]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[portable-empty-empty_portable]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[portable-extra-extra_nodes]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[portable-missing-missing_portable]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[portable-omit-omitted_nodes]",
+        "tests/test_ci_observability.py::test_failed_collection_keeps_all_reports_without_validating_partial_inventories",
+        "tests/test_ci_observability.py::test_redaction_tolerates_environment_keys_disappearing_during_value_lookup",
+        "tests/test_ci_observability.py::test_standalone_lane_refuses_invalid_partition_before_starting_any_tests[missing]",
+        "tests/test_ci_observability.py::test_standalone_lane_refuses_invalid_partition_before_starting_any_tests[omitted]",
+        "tests/test_ci_observability.py::test_standalone_lane_refuses_invalid_partition_before_starting_any_tests[overlap]",
+        "tests/test_ci_performance.py::test_compare_collections_cli_accepts_identical_inventories_and_refuses_missing_inputs",
+        "tests/test_ci_performance.py::test_cprofile_includes_original_function_costs",
+        "tests/test_ci_performance.py::test_failed_process_keeps_stderr_resource_accounting_and_return_code",
+        "tests/test_ci_performance.py::test_focused_collection_rejects_omitted_module_and_duplicate_or_failed_nodes",
+        "tests/test_ci_performance.py::test_interrupt_during_proc_sampling_reaps_only_owned_process_group",
+        "tests/test_ci_performance.py::test_only_actual_isolated_precision_entries_are_wrapped",
+        "tests/test_ci_performance.py::test_original_entry_flags_argv_and_failure_survive_diagnostic_bootstrap",
+        "tests/test_ci_performance.py::test_original_pin_stream_and_path_reads_have_distinct_logical_counts",
+        "tests/test_ci_performance.py::test_paired_collections_accept_only_five_infrastructure_modules_with_original_order",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_coverage_changes_even_with_valid_partitions[archive]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_coverage_changes_even_with_valid_partitions[live]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_coverage_changes_even_with_valid_partitions[lookalike]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_coverage_changes_even_with_valid_partitions[move]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_coverage_changes_even_with_valid_partitions[omission]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_coverage_changes_even_with_valid_partitions[science]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[all-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[all-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[archive-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[archive-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[live-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[live-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[portable-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[portable-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_invalid_partition[archive_in_live]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_invalid_partition[blank]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_invalid_partition[empty]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_invalid_partition[extra_lane_node]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_invalid_partition[omitted_lane_node]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_invalid_partition[overlap]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[all-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[all-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[archive-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[archive-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[live-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[live-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[portable-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[portable-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_reordered_original_nodes[all]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_reordered_original_nodes[archive]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_reordered_original_nodes[live]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_reordered_original_nodes[portable]",
+        "tests/test_ci_performance.py::test_pilot_rejects_skips_and_missing_summary_even_with_zero_pytest_exit",
+        "tests/test_ci_performance.py::test_proc_tree_reads_only_supplied_tree_and_separates_io_fields",
+        "tests/test_ci_performance.py::test_runner_paths_are_initialized_in_steps_before_first_use",
+        "tests/test_ci_performance.py::test_subprocess_timeout_is_recorded_and_propagated",
+        "tests/test_ci_performance.py::test_timeout_keeps_incomplete_pytest_events_and_stderr",
+        "tests/test_ci_performance.py::test_workflow_bootstrap_is_limited_and_environment_shared",
+        "tests/test_ci_performance.py::test_workflow_compares_genuine_collections_before_paired_timings",
+        "tests/test_ci_performance_scaling.py::test_failed_phase_retains_resources_and_restores_real_git_observer[KeyboardInterrupt]",
+        "tests/test_ci_performance_scaling.py::test_failed_phase_retains_resources_and_restores_real_git_observer[ValueError]",
+        "tests/test_ci_performance_scaling.py::test_real_stored_zip_and_independent_hash_detect_preserved_stat_tamper",
+        "tests/test_ci_performance_scaling.py::test_scaling_negative_dimensions_cannot_create_output",
+        "tests/test_ci_performance_scaling.py::test_scaling_refuses_overlap_and_existing_output",
+        "tests/test_ci_performance_scaling.py::test_small_matrix_has_exact_work_scopes_git_cost_and_independent_roots",
+        "tests/test_immutable_test_template.py::test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown[False]",
+        "tests/test_immutable_test_template.py::test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown[True]",
+        "tests/test_immutable_test_template.py::test_copy_refuses_overlap_and_linked_parent",
+        "tests/test_immutable_test_template.py::test_mutable_consumer_copies_cannot_contaminate_the_parent_or_each_other",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[addition]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[deletion]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[directory]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[link]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[stat-preserving-bytes]",
+        "tests/test_precision_test_checkout.py::test_archive_inside_compact_checkout_keeps_full_producer_and_auditor_hashing",
+        "tests/test_precision_test_checkout.py::test_cold_preserves_original_source_identity_refusals[source-bytes-current qualified runtime inventory]",
+        "tests/test_precision_test_checkout.py::test_cold_preserves_original_source_identity_refusals[wrong-root-executing qualified repository identity]",
+        "tests/test_precision_test_checkout.py::test_compact_cold_actual_producer_and_independent_audit",
+        "tests/test_precision_test_checkout.py::test_compact_cold_retains_original_partial_failure_tail[eval-fail]",
+        "tests/test_precision_test_checkout.py::test_compact_cold_retains_original_partial_failure_tail[interrupt]",
+        "tests/test_precision_test_checkout.py::test_complete_package_copy_has_genuine_git_and_excludes_unrelated_archives",
+        "tests/test_precision_test_checkout.py::test_copy_refuses_source_symlinks[directory]",
+        "tests/test_precision_test_checkout.py::test_copy_refuses_source_symlinks[file]",
+        "tests/test_precision_test_checkout.py::test_copy_refuses_source_symlinks[package]",
+        "tests/test_precision_test_checkout.py::test_genuine_fixture_roots_remain_independent_after_source_mutation",
+        "tests/test_precision_test_checkout.py::test_original_freeze_detects_complete_content_changes[addition]",
+        "tests/test_precision_test_checkout.py::test_original_freeze_detects_complete_content_changes[deletion]",
+        "tests/test_precision_test_checkout.py::test_original_freeze_detects_complete_content_changes[same-size-restored-mtime]"
+      ],
+      "after_count": 13047,
+      "before_count": 12946,
+      "identical": false,
+      "omitted": [],
+      "original_order_preserved": true
+    },
+    "archive": {
+      "added": [],
+      "after_count": 53,
+      "before_count": 53,
+      "identical": true,
+      "omitted": [],
+      "original_order_preserved": true
+    },
+    "live": {
+      "added": [],
+      "after_count": 532,
+      "before_count": 532,
+      "identical": true,
+      "omitted": [],
+      "original_order_preserved": true
+    },
+    "portable": {
+      "added": [
+        "tests/test_ci_observability.py::test_actual_collections_preserve_archive_selection_and_reject_an_omitted_node[False]",
+        "tests/test_ci_observability.py::test_actual_collections_preserve_archive_selection_and_reject_an_omitted_node[True]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[all-blank-blank_all]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[all-duplicate-duplicates_all]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[all-empty-empty_all]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[all-missing-missing_all]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[archive-duplicate-duplicates_archive]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[archive-empty-empty_archive]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[archive-extra-extra_archive_nodes]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[archive-missing-missing_archive]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[live-duplicate-duplicates_live]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[live-empty-empty_live]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[live-missing-missing_live]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[live-overlap-overlapping_lanes]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[portable-duplicate-duplicates_portable]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[portable-empty-empty_portable]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[portable-extra-extra_nodes]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[portable-missing-missing_portable]",
+        "tests/test_ci_observability.py::test_collection_validation_rejects_incomplete_or_ambiguous_inventories[portable-omit-omitted_nodes]",
+        "tests/test_ci_observability.py::test_failed_collection_keeps_all_reports_without_validating_partial_inventories",
+        "tests/test_ci_observability.py::test_redaction_tolerates_environment_keys_disappearing_during_value_lookup",
+        "tests/test_ci_observability.py::test_standalone_lane_refuses_invalid_partition_before_starting_any_tests[missing]",
+        "tests/test_ci_observability.py::test_standalone_lane_refuses_invalid_partition_before_starting_any_tests[omitted]",
+        "tests/test_ci_observability.py::test_standalone_lane_refuses_invalid_partition_before_starting_any_tests[overlap]",
+        "tests/test_ci_performance.py::test_compare_collections_cli_accepts_identical_inventories_and_refuses_missing_inputs",
+        "tests/test_ci_performance.py::test_cprofile_includes_original_function_costs",
+        "tests/test_ci_performance.py::test_failed_process_keeps_stderr_resource_accounting_and_return_code",
+        "tests/test_ci_performance.py::test_focused_collection_rejects_omitted_module_and_duplicate_or_failed_nodes",
+        "tests/test_ci_performance.py::test_interrupt_during_proc_sampling_reaps_only_owned_process_group",
+        "tests/test_ci_performance.py::test_only_actual_isolated_precision_entries_are_wrapped",
+        "tests/test_ci_performance.py::test_original_entry_flags_argv_and_failure_survive_diagnostic_bootstrap",
+        "tests/test_ci_performance.py::test_original_pin_stream_and_path_reads_have_distinct_logical_counts",
+        "tests/test_ci_performance.py::test_paired_collections_accept_only_five_infrastructure_modules_with_original_order",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_coverage_changes_even_with_valid_partitions[archive]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_coverage_changes_even_with_valid_partitions[live]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_coverage_changes_even_with_valid_partitions[lookalike]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_coverage_changes_even_with_valid_partitions[move]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_coverage_changes_even_with_valid_partitions[omission]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_coverage_changes_even_with_valid_partitions[science]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[all-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[all-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[archive-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[archive-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[live-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[live-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[portable-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_duplicate_nodes_in_either_revision[portable-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_invalid_partition[archive_in_live]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_invalid_partition[blank]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_invalid_partition[empty]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_invalid_partition[extra_lane_node]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_invalid_partition[omitted_lane_node]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_invalid_partition[overlap]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[all-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[all-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[archive-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[archive-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[live-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[live-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[portable-after]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_missing_inventory_with_json_evidence[portable-before]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_reordered_original_nodes[all]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_reordered_original_nodes[archive]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_reordered_original_nodes[live]",
+        "tests/test_ci_performance.py::test_paired_collections_refuse_reordered_original_nodes[portable]",
+        "tests/test_ci_performance.py::test_pilot_rejects_skips_and_missing_summary_even_with_zero_pytest_exit",
+        "tests/test_ci_performance.py::test_proc_tree_reads_only_supplied_tree_and_separates_io_fields",
+        "tests/test_ci_performance.py::test_runner_paths_are_initialized_in_steps_before_first_use",
+        "tests/test_ci_performance.py::test_subprocess_timeout_is_recorded_and_propagated",
+        "tests/test_ci_performance.py::test_timeout_keeps_incomplete_pytest_events_and_stderr",
+        "tests/test_ci_performance.py::test_workflow_bootstrap_is_limited_and_environment_shared",
+        "tests/test_ci_performance.py::test_workflow_compares_genuine_collections_before_paired_timings",
+        "tests/test_ci_performance_scaling.py::test_failed_phase_retains_resources_and_restores_real_git_observer[KeyboardInterrupt]",
+        "tests/test_ci_performance_scaling.py::test_failed_phase_retains_resources_and_restores_real_git_observer[ValueError]",
+        "tests/test_ci_performance_scaling.py::test_real_stored_zip_and_independent_hash_detect_preserved_stat_tamper",
+        "tests/test_ci_performance_scaling.py::test_scaling_negative_dimensions_cannot_create_output",
+        "tests/test_ci_performance_scaling.py::test_scaling_refuses_overlap_and_existing_output",
+        "tests/test_ci_performance_scaling.py::test_small_matrix_has_exact_work_scopes_git_cost_and_independent_roots",
+        "tests/test_immutable_test_template.py::test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown[False]",
+        "tests/test_immutable_test_template.py::test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown[True]",
+        "tests/test_immutable_test_template.py::test_copy_refuses_overlap_and_linked_parent",
+        "tests/test_immutable_test_template.py::test_mutable_consumer_copies_cannot_contaminate_the_parent_or_each_other",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[addition]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[deletion]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[directory]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[link]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[stat-preserving-bytes]",
+        "tests/test_precision_test_checkout.py::test_archive_inside_compact_checkout_keeps_full_producer_and_auditor_hashing",
+        "tests/test_precision_test_checkout.py::test_cold_preserves_original_source_identity_refusals[source-bytes-current qualified runtime inventory]",
+        "tests/test_precision_test_checkout.py::test_cold_preserves_original_source_identity_refusals[wrong-root-executing qualified repository identity]",
+        "tests/test_precision_test_checkout.py::test_compact_cold_actual_producer_and_independent_audit",
+        "tests/test_precision_test_checkout.py::test_compact_cold_retains_original_partial_failure_tail[eval-fail]",
+        "tests/test_precision_test_checkout.py::test_compact_cold_retains_original_partial_failure_tail[interrupt]",
+        "tests/test_precision_test_checkout.py::test_complete_package_copy_has_genuine_git_and_excludes_unrelated_archives",
+        "tests/test_precision_test_checkout.py::test_copy_refuses_source_symlinks[directory]",
+        "tests/test_precision_test_checkout.py::test_copy_refuses_source_symlinks[file]",
+        "tests/test_precision_test_checkout.py::test_copy_refuses_source_symlinks[package]",
+        "tests/test_precision_test_checkout.py::test_genuine_fixture_roots_remain_independent_after_source_mutation",
+        "tests/test_precision_test_checkout.py::test_original_freeze_detects_complete_content_changes[addition]",
+        "tests/test_precision_test_checkout.py::test_original_freeze_detects_complete_content_changes[deletion]",
+        "tests/test_precision_test_checkout.py::test_original_freeze_detects_complete_content_changes[same-size-restored-mtime]"
+      ],
+      "after_count": 12515,
+      "before_count": 12414,
+      "identical": false,
+      "omitted": [],
+      "original_order_preserved": true
+    }
+  },
+  "complete": true,
+  "current_dev_recovery_cases": {
+    "entry_inspect_check": {
+      "after": [
+        "tests/test_e46_entry.py::test_actual_cold_inspect_and_nonclaiming_check_preserve_consumed_audit"
+      ],
+      "before": [
+        "tests/test_e46_entry.py::test_actual_cold_inspect_and_nonclaiming_check_preserve_consumed_audit"
+      ],
+      "expected_count": 1
+    },
+    "progress": {
+      "after": [
+        "tests/test_e46_progress.py::test_hard_exit_retains_only_independently_replayed_committed_state[t2]",
+        "tests/test_e46_progress.py::test_hard_exit_retains_only_independently_replayed_committed_state[refresh]",
+        "tests/test_e46_progress.py::test_hard_exit_retains_only_independently_replayed_committed_state[accepted-event]",
+        "tests/test_e46_progress.py::test_prefix_rejects_tampered_committed_event_without_adopting_orphans",
+        "tests/test_e46_progress.py::test_prefix_rejects_linked_campaign_namespace[events]",
+        "tests/test_e46_progress.py::test_prefix_rejects_linked_campaign_namespace[observations]",
+        "tests/test_e46_progress.py::test_prefix_rejects_linked_campaign_namespace[confirmation]",
+        "tests/test_e46_progress.py::test_prefix_rejects_linked_campaign_namespace[initial.json]",
+        "tests/test_e46_progress.py::test_prefix_rejects_linked_campaign_namespace[cancel.request]",
+        "tests/test_e46_progress.py::test_prefix_rejects_linked_campaign_namespace[result.json]",
+        "tests/test_e46_progress.py::test_read_only_store_rejects_linked_observation_namespace",
+        "tests/test_e46_progress.py::test_prefix_reports_uncommitted_publication_without_reading_it",
+        "tests/test_e46_progress.py::test_only_read_only_prefix_inventory_accepts_unpublished_final_case",
+        "tests/test_e46_progress.py::test_endpoint_directory_sync_precedes_next_dispatch_and_preserves_first_error[False]",
+        "tests/test_e46_progress.py::test_endpoint_directory_sync_precedes_next_dispatch_and_preserves_first_error[True]",
+        "tests/test_e46_progress.py::test_observation_raw_tree_is_synced_before_complete_marker",
+        "tests/test_e46_progress.py::test_observation_directory_ancestry_is_committed_before_native_work",
+        "tests/test_e46_progress.py::test_solver_directory_ancestry_is_committed_before_solver_call",
+        "tests/test_e46_progress.py::test_confirmation_directory_ancestry_is_committed_before_native_work"
+      ],
+      "before": [
+        "tests/test_e46_progress.py::test_hard_exit_retains_only_independently_replayed_committed_state[t2]",
+        "tests/test_e46_progress.py::test_hard_exit_retains_only_independently_replayed_committed_state[refresh]",
+        "tests/test_e46_progress.py::test_hard_exit_retains_only_independently_replayed_committed_state[accepted-event]",
+        "tests/test_e46_progress.py::test_prefix_rejects_tampered_committed_event_without_adopting_orphans",
+        "tests/test_e46_progress.py::test_prefix_rejects_linked_campaign_namespace[events]",
+        "tests/test_e46_progress.py::test_prefix_rejects_linked_campaign_namespace[observations]",
+        "tests/test_e46_progress.py::test_prefix_rejects_linked_campaign_namespace[confirmation]",
+        "tests/test_e46_progress.py::test_prefix_rejects_linked_campaign_namespace[initial.json]",
+        "tests/test_e46_progress.py::test_prefix_rejects_linked_campaign_namespace[cancel.request]",
+        "tests/test_e46_progress.py::test_prefix_rejects_linked_campaign_namespace[result.json]",
+        "tests/test_e46_progress.py::test_read_only_store_rejects_linked_observation_namespace",
+        "tests/test_e46_progress.py::test_prefix_reports_uncommitted_publication_without_reading_it",
+        "tests/test_e46_progress.py::test_only_read_only_prefix_inventory_accepts_unpublished_final_case",
+        "tests/test_e46_progress.py::test_endpoint_directory_sync_precedes_next_dispatch_and_preserves_first_error[False]",
+        "tests/test_e46_progress.py::test_endpoint_directory_sync_precedes_next_dispatch_and_preserves_first_error[True]",
+        "tests/test_e46_progress.py::test_observation_raw_tree_is_synced_before_complete_marker",
+        "tests/test_e46_progress.py::test_observation_directory_ancestry_is_committed_before_native_work",
+        "tests/test_e46_progress.py::test_solver_directory_ancestry_is_committed_before_solver_call",
+        "tests/test_e46_progress.py::test_confirmation_directory_ancestry_is_committed_before_native_work"
+      ],
+      "expected_count": 19
+    },
+    "recovery": {
+      "after": [
+        "tests/test_e46_recovery.py::test_permanent_claim_is_shared_across_checkouts_and_never_reissued",
+        "tests/test_e46_recovery.py::test_visible_legacy_claim_is_preserved_and_blocks_any_checkout",
+        "tests/test_e46_recovery.py::test_consumed_parent_requires_exact_preserved_evidence",
+        "tests/test_e46_recovery.py::test_native_output_cannot_use_mac_volatile_storage[/private/tmp/e46]",
+        "tests/test_e46_recovery.py::test_native_output_cannot_use_mac_volatile_storage[/private/var/folders/e46]",
+        "tests/test_e46_recovery.py::test_durable_publication_is_exclusive_and_tree_refuses_symlinks",
+        "tests/test_e46_recovery.py::test_inspection_is_bounded_and_ignores_uncommitted_publication",
+        "tests/test_e46_recovery.py::test_refused_preliminary_audit_never_consumes_claim",
+        "tests/test_e46_recovery.py::test_successful_preliminary_audit_is_evaluated_once_before_claim",
+        "tests/test_e46_recovery.py::test_sigkill_releases_global_lease_but_preserves_consumed_claim_and_evidence",
+        "tests/test_e46_recovery.py::test_sigkill_never_exposes_partial_final_json[False]",
+        "tests/test_e46_recovery.py::test_sigkill_never_exposes_partial_final_json[True]"
+      ],
+      "before": [
+        "tests/test_e46_recovery.py::test_permanent_claim_is_shared_across_checkouts_and_never_reissued",
+        "tests/test_e46_recovery.py::test_visible_legacy_claim_is_preserved_and_blocks_any_checkout",
+        "tests/test_e46_recovery.py::test_consumed_parent_requires_exact_preserved_evidence",
+        "tests/test_e46_recovery.py::test_native_output_cannot_use_mac_volatile_storage[/private/tmp/e46]",
+        "tests/test_e46_recovery.py::test_native_output_cannot_use_mac_volatile_storage[/private/var/folders/e46]",
+        "tests/test_e46_recovery.py::test_durable_publication_is_exclusive_and_tree_refuses_symlinks",
+        "tests/test_e46_recovery.py::test_inspection_is_bounded_and_ignores_uncommitted_publication",
+        "tests/test_e46_recovery.py::test_refused_preliminary_audit_never_consumes_claim",
+        "tests/test_e46_recovery.py::test_successful_preliminary_audit_is_evaluated_once_before_claim",
+        "tests/test_e46_recovery.py::test_sigkill_releases_global_lease_but_preserves_consumed_claim_and_evidence",
+        "tests/test_e46_recovery.py::test_sigkill_never_exposes_partial_final_json[False]",
+        "tests/test_e46_recovery.py::test_sigkill_never_exposes_partial_final_json[True]"
+      ],
+      "expected_count": 12
+    }
+  },
+  "diagnostic_run_conclusion": "failure",
+  "diagnostic_run_status": "completed",
+  "environments": {
+    "after": {
+      "architecture": "x86_64",
+      "executable": "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+      "head": "4d3f160ae5b8786f7326a174d3d975099cf57517",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "prefix": "/home/runner/miniconda3/envs/space-nav-ci-performance",
+      "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+    },
+    "before": {
+      "architecture": "x86_64",
+      "executable": "/home/runner/miniconda3/envs/space-nav-ci-performance/bin/python",
+      "head": "9e74fa07831fad3b283495308df186c7b9173f86",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "prefix": "/home/runner/miniconda3/envs/space-nav-ci-performance",
+      "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+    }
+  },
+  "errors": [],
+  "exact_direct_pinned_packages": {
+    "numpy": {
+      "build": "py312heda63a1_0",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/numpy-1.26.4-py312heda63a1_0.conda",
+      "version": "1.26.4"
+    },
+    "plotly": {
+      "build": "pyhd8ed1ab_0",
+      "url": "https://conda.anaconda.org/conda-forge/noarch/plotly-6.3.0-pyhd8ed1ab_0.conda",
+      "version": "6.3.0"
+    },
+    "pytest": {
+      "build": "pyhcf101f3_1",
+      "url": "https://conda.anaconda.org/conda-forge/noarch/pytest-8.4.2-pyhcf101f3_1.conda",
+      "version": "8.4.2"
+    },
+    "python": {
+      "build": "h5f976f7_3_cpython",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.12.14-h5f976f7_3_cpython.conda",
+      "version": "3.12.14"
+    },
+    "ruff": {
+      "build": "h40fa522_0",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/ruff-0.15.2-h40fa522_0.conda",
+      "version": "0.15.2"
+    },
+    "scipy": {
+      "build": "py312h54fa4ab_1",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/scipy-1.17.1-py312h54fa4ab_1.conda",
+      "version": "1.17.1"
+    },
+    "setuptools": {
+      "build": "pyh332efcf_0",
+      "url": "https://conda.anaconda.org/conda-forge/noarch/setuptools-83.0.0-pyh332efcf_0.conda",
+      "version": "83.0.0"
+    },
+    "spiceypy": {
+      "build": "py312h0ec8046_1",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/spiceypy-8.2.0-py312h0ec8046_1.conda",
+      "version": "8.2.0"
+    },
+    "streamlit": {
+      "build": "pyhd8ed1ab_0",
+      "url": "https://conda.anaconda.org/conda-forge/noarch/streamlit-1.49.1-pyhd8ed1ab_0.conda",
+      "version": "1.49.1"
+    },
+    "tudat-resources": {
+      "build": "h68c723b_5",
+      "url": "https://conda.anaconda.org/tudat-team/linux-64/tudat-resources-2.4-h68c723b_5.conda",
+      "version": "2.4"
+    },
+    "tudatpy": {
+      "build": "py312h3558349_3",
+      "url": "https://conda.anaconda.org/tudat-team/linux-64/tudatpy-1.0.0-py312h3558349_3.conda",
+      "version": "1.0.0"
+    },
+    "uv": {
+      "build": "h86a270d_0",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/uv-0.12.9-h86a270d_0.conda",
+      "version": "0.12.9"
+    }
+  },
+  "independent_coverage_checks": {
+    "additions_only_ci_infrastructure": true,
+    "archive_inventory_identical": true,
+    "baseline_lanes_preserved": true,
+    "baseline_nodes_preserved": true,
+    "baseline_order_preserved": true,
+    "inputs_readable": true,
+    "live_inventory_identical": true,
+    "valid_partitions": true
+  },
+  "independent_partitions": {
+    "after": {
+      "archive_subset_portable": true,
+      "disjoint": true,
+      "exact_union": true,
+      "nonempty_nonblank_unique": {
+        "all": true,
+        "archive": true,
+        "live": true,
+        "portable": true
+      }
+    },
+    "before": {
+      "archive_subset_portable": true,
+      "disjoint": true,
+      "exact_union": true,
+      "nonempty_nonblank_unique": {
+        "all": true,
+        "archive": true,
+        "live": true,
+        "portable": true
+      }
+    }
+  },
+  "inputs": {
+    "after": {
+      "all": {
+        "bytes": 4027011,
+        "path": "run-52413056536/performance-diagnostic-52413056536-1/after/collections/all.after",
+        "sha256": "e9e50aa8c8be0c7d3388c50540acb46267c881b8adee4ed082e0a88449aaf18e"
+      },
+      "archive": {
+        "bytes": 4395,
+        "path": "run-52413056536/performance-diagnostic-52413056536-1/after/collections/archive.after",
+        "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+      },
+      "live": {
+        "bytes": 57675,
+        "path": "run-52413056536/performance-diagnostic-52413056536-1/after/collections/live.after",
+        "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+      },
+      "portable": {
+        "bytes": 3969336,
+        "path": "run-52413056536/performance-diagnostic-52413056536-1/after/collections/portable.after",
+        "sha256": "a35f8d3b0826664fc57a64cd7d93aaec94c923a67ebaa56e6b263961b5bf139f"
+      }
+    },
+    "before": {
+      "all": {
+        "bytes": 4015947,
+        "path": "run-52413056536/performance-diagnostic-52413056536-1/before/collections/all.after",
+        "sha256": "5a58767e8ba101ceec344ac53d11244e71ee615adc2d2b4ee13d642b3819d84a"
+      },
+      "archive": {
+        "bytes": 4395,
+        "path": "run-52413056536/performance-diagnostic-52413056536-1/before/collections/archive.after",
+        "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+      },
+      "live": {
+        "bytes": 57675,
+        "path": "run-52413056536/performance-diagnostic-52413056536-1/before/collections/live.after",
+        "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+      },
+      "portable": {
+        "bytes": 3958272,
+        "path": "run-52413056536/performance-diagnostic-52413056536-1/before/collections/portable.after",
+        "sha256": "14f90d38e4e847e05fb45a91c0d65c3faecfe8f64d60c92c8c557190e57eefe6"
+      }
+    }
+  },
+  "moved_nodes": {},
+  "pending": [],
+  "produced_comparison_sha256": "d505179b2e873330d036b2df1c7350079e7d2b5e2ee9790f479a094ed716ebbd",
+  "recorded_at_utc": "2026-12-29T00:22:15.489330+00:00",
+  "resolved_conda_records": [
+    {
+      "bytes": 32668,
+      "path": "run-52413056536/performance-diagnostic-52413056536-1/resolved-conda-explicit.txt",
+      "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+    },
+    {
+      "bytes": 32668,
+      "path": "run-52413056536/performance-diagnostic-52413056536-1/before/collection-environment/conda-explicit.txt",
+      "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+    },
+    {
+      "bytes": 32668,
+      "path": "run-52413056536/performance-diagnostic-52413056536-1/before/environment/conda-explicit.txt",
+      "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+    },
+    {
+      "bytes": 32668,
+      "path": "run-52413056536/performance-diagnostic-52413056536-1/after/collection-environment/conda-explicit.txt",
+      "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+    },
+    {
+      "bytes": 32668,
+      "path": "run-52413056536/performance-diagnostic-52413056536-1/after/environment/conda-explicit.txt",
+      "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+    }
+  ],
+  "resolved_package_count": 389,
+  "retained_metadata_sha256": {
+    "artifacts.json": "4a9fbac17a50af7f70996c336d0008e1ed4b0a4717ba4e4d0489e28e2def2f13",
+    "download-digests.json": "1898ea1ce60968ed92a1164e451e0bfb27f2444f662fb534cf5d3933f2f3237f",
+    "jobs.json": "ae531c60772de67a9ee318c8351360f3bc5455d1a19633c649b88041b2f58b19",
+    "run.json": "46b39dd67638240bee51433c1a11802c02317b411fb0e3c2712d268cc1536dd8"
+  },
+  "run_id": "52413056536",
+  "scope": "Independent offline stdlib/Git-object audit; no GitHub polls, tests, native/recovery execution or source/Git mutations.",
+  "success": true,
+  "unexpected_additions": []
+}

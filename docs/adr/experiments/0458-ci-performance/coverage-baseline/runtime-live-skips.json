@@ -1,0 +1,199 @@
+{
+  "baseline_sha": "7ab4ec64bf8cd1c2abcbbb391792894710b15055",
+  "events_sha256": "159d0892363f2a520f1f551952eef14a95503abbe7e328bdd6e2437185e24777",
+  "skip_count": 48,
+  "skip_details": {
+    "tests/test_e46_inventory.py::test_dynamic_native_prefix_origin_transition_and_final_partial": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_e46_inventory.py', 143, 'Skipped: pinned native Time ABI')"
+    },
+    "tests/test_native_terminal_live.py::test_frozen_time_and_known_rollback_controls_qualify_bridge": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_native_terminal_live.py', 210, 'Skipped: pinned native Time ABI')"
+    },
+    "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[rollover]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_departure_grid_time.py', 102, 'Skipped: constructed Time qualification targets only the retained osx-arm64 build')"
+    },
+    "tests/test_research_departure_grid_time.py::test_constructed_time_projection_difference_and_anchors[same-hour]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_departure_grid_time.py', 102, 'Skipped: constructed Time qualification targets only the retained osx-arm64 build')"
+    },
+    "tests/test_research_departure_grid_time.py::test_native_rollover_error_can_exceed_rounding_of_the_short_word": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_departure_grid_time.py', 145, 'Skipped: constructed Time qualification targets only the retained osx-arm64 build')"
+    },
+    "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[0.01-1.99]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_departure_grid_time.py', 133, 'Skipped: constructed Time qualification targets only the retained osx-arm64 build')"
+    },
+    "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[1e-18-1.000000000000001]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_departure_grid_time.py', 133, 'Skipped: constructed Time qualification targets only the retained osx-arm64 build')"
+    },
+    "tests/test_research_departure_grid_time.py::test_native_short_difference_matches_independent_same_period_oracle[3598.75-3599.875]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_departure_grid_time.py', 133, 'Skipped: constructed Time qualification targets only the retained osx-arm64 build')"
+    },
+    "tests/test_research_departure_grid_time.py::test_pinned_clock_abi_and_source_build_without_loading_trajectory": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_departure_grid_time.py', 81, 'Skipped: constructed Time qualification targets only the retained osx-arm64 build')"
+    },
+    "tests/test_research_ignition_native.py::test_frozen_ignition_clock_origin_and_actual_controller_qualification": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_ignition_native.py', 756, 'Skipped: pinned native Time ABI')"
+    },
+    "tests/test_research_native_epoch_capture.py::test_constructed_native_normalization_subtraction_and_projection_match_independent_oracle": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_native_epoch_capture.py', 407, 'Skipped: pinned native Time ABI')"
+    },
+    "tests/test_research_native_epoch_capture.py::test_constructed_pinned_native_time_exact_alias_rollover_and_zero": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_native_epoch_capture.py', 364, 'Skipped: pinned native Time ABI')"
+    },
+    "tests/test_trajectory_ephemeris.py::test_native_arithmetic_binary_matches_static_observation": {
+      "phase": "call",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_ephemeris.py', 100, 'Skipped: No static native arithmetic observation for this platform')"
+    },
+    "tests/test_trajectory_ephemeris.py::test_native_queries_preserve_sampled_fpcr": {
+      "phase": "call",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_ephemeris.py', 43, 'Skipped: Only the Darwin/arm64 fenv ABI has been inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_loaded_spk_chain_coverage_contains_candidate_interval[native-readback]": {
+      "phase": "call",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 620, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Earth-399-expected_chain3]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7176, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Jupiter-599-expected_chain6]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7176, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mars-499-expected_chain5]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7176, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Mercury-1-expected_chain1]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7176, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Moon-301-expected_chain4]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7176, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Saturn-699-expected_chain7]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7176, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Sun-10-expected_chain0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7176, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_sampled_spk_chains_match_tudat_states[Venus-2-expected_chain2]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7176, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_saturn_junction_query_order_is_repeatable": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7391, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_saturn_source_file_segment_inventory": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7439, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[150.0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7309, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[300.0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7309, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_saturn_spk_segment_junction[75.0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7309, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_spk_position_replay_distinguishes_fused_rounding": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 484, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 264, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-19]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 264, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-1]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 264, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[-1.0-2]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 264, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 264, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-19]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 264, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-1]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 264, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[0.3-2]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 264, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 264, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-19]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 264, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-1]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 264, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type2_velocity_replay_matches_native_single_modes[1.0-2]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 264, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-1.0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 412, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[-1.0-32.0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 412, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-1.0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 412, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[0.3-32.0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 412, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-1.0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 412, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_type3_velocity_uses_stored_series_not_position_derivative[1.0-32.0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 412, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    },
+    "tests/test_trajectory_spk.py::test_unknown_spk_body_has_no_descriptor": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 7678, 'Skipped: Only the installed Darwin/arm64 CSPICE ABI was inspected')"
+    }
+  }
+}

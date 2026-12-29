@@ -6,7 +6,6 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
-import sys
 from typing import Any
 import zipfile
 
@@ -14,8 +13,9 @@ import pytest
 
 from space_nav import research_precision_campaign as campaign
 from test_research_precision_campaign import (
-    _put, _raw, _reference, artificial_request as translated_request,
+    REPO, _put, _raw, _reference, artificial_request as translated_request,
 )
+from precision_test_checkout import cold_command, create_checkout
 
 T1 = "precision-fixed-origin-rkdp87-t1-v1"
 T2 = "precision-fixed-origin-rkdp87-t2-v1"
@@ -35,8 +35,8 @@ def _archive(path: Path, members: dict[str, bytes], *, manifest_key: str = "memb
 
 
 def _launch(request: Path, output: Path) -> subprocess.CompletedProcess[bytes]:
-    return subprocess.run([sys.executable, "-I", "-B", "-m", "space_nav.research_precision_campaign",
-                           str(request), "--output", str(output)], capture_output=True, timeout=60)
+    repo = Path(json.loads(request.read_bytes())["repository"])
+    return subprocess.run(cold_command(repo, request, output), capture_output=True, timeout=60)
 
 
 def _origin(row: dict[str, Any]) -> None:
@@ -81,10 +81,12 @@ def _step_row(baseline: dict[str, Any], inputs: dict[str, Any], *, gap: float) -
     return row
 
 
-def artificial_request(tmp_path: Path, *, case: str = "success", manifest_key: str = "members") -> Path:
+def artificial_request(tmp_path: Path, *, case: str = "success", manifest_key: str = "members",
+                       repository: Path | None = None) -> Path:
     """Produce a genuine artificial old cold result; no scientific evaluator is loaded."""
     tmp_path.mkdir(parents=True, exist_ok=True)
-    old_request_path = translated_request(tmp_path/"baseline", case="floor")
+    repo = create_checkout(tmp_path/"checkout", REPO) if repository is None else repository
+    old_request_path = translated_request(tmp_path/"baseline", case="floor", repository=repo)
     old_request = json.loads(old_request_path.read_bytes())
     old_output = tmp_path/"baseline-output"
     process = _launch(old_request_path, old_output)

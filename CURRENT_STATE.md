@@ -2,6 +2,10 @@
 
 Updated: 2026-12-29 (Europe/Samara). Keep under 60 lines.
 
+## E47 preparation and completed CI integration
+
+The user authorizes E47 implementation and full qualification; the first new retained physical integration requires separate confirmation. Preserve E46 and all claims; no restart or automation. Completed `fix/ci-performance` HEAD `141a29f` is integrated with both histories; its two exact-HEAD CI receipts remain external. The merged executable tree still requires E47 qualification. [CI ADR0458](docs/adr/0458-isolate-synthetic-ci-cost-from-retained-archives.md) retains its independent scope.
+
 ## Current: preserve verified interrupted E46 recovery; lifecycle design next
 
 [ADR0459](docs/adr/0459-retain-coalition-terminated-recovery.md) records the qualified E45.4 recovery's partial result and proven stop cause. macOS Dock/LaunchServices killed scientific PID 16236 and observer PID 16226 with the ChatGPT/Codex application coalition at 2026-12-29 08:43:51.944 UTC. Separate POSIX sessions did not escape app lifecycle ownership. App-quit actor/reason and numeric signal remain unknown; no reboot or E46 resource-limit cause is established.

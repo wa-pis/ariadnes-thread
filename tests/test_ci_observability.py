@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator, Mapping
 import importlib
 import json
 import os
@@ -17,6 +18,205 @@ import xml.etree.ElementTree as ET
 import pytest
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+
+
+def test_recorded_environment_stages_identical_bytes_outside_all_compared_checkouts(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    guard = importlib.import_module("ci_environment")
+    workspace, runner_temp = tmp_path / "workspace", tmp_path / "runner-temp"
+    workspace.mkdir()
+    runner_temp.mkdir()
+    source_bytes = (SCRIPTS.parent / "environment.yml").read_bytes()
+    source_environments = []
+    for name in ("before", "after"):
+        root = runner_temp / name
+        root.mkdir()
+        source = root / "environment.yml"
+        source.write_bytes(source_bytes)
+        source_environments.append(source)
+    output = runner_temp / "ci-environment/environment.yml"
+    report, github_output = runner_temp / "stage.json", tmp_path / "github-output"
+    monkeypatch.setenv("RUNNER_TEMP", str(runner_temp))
+    arguments = ["stage", "--workspace", str(workspace), "--output", str(output),
+                 "--report", str(report), "--github-output", str(github_output)]
+    for source in source_environments:
+        arguments.extend(["--source-environment", str(source)])
+    assert guard.main(arguments) == 0
+    result = json.loads(report.read_text())
+    assert result["success"] is True and result["packages"] == 389
+    assert result["lock_sha256"] == guard.LOCK_SHA256
+    assert result["output_sha256"] == guard.LOCK_SHA256
+    assert result["package_payload_hashes_recorded"] is False
+    assert {item["sha256"] for item in result["source_environments"]} == {guard.SOURCE_SHA256}
+    assert {name: item["version"] for name, item in result["direct_packages"].items()} == guard.DIRECT_PINS
+    relative = result["environment_file"]
+    assert not Path(relative).is_absolute() and relative.startswith("..")
+    assert (workspace / relative).resolve() == output.resolve()
+    assert github_output.read_text() == f"environment_file={relative}\n"
+    assert output.read_bytes() == guard.DEFAULT_LOCK.read_bytes()
+    assert all(source.read_bytes() == source_bytes for source in source_environments)
+    verified = runner_temp / "verified.json"
+    assert guard.main(["verify", "--source-environment", str(source_environments[0]),
+                       "--actual", str(output), "--report", str(verified)]) == 0
+    assert json.loads(verified.read_text())["raw_inventory_matches"] is True
+
+
+@pytest.mark.parametrize("mutation", ["source", "lock", "inside-source", "outside-temp", "symlink"])
+def test_recorded_environment_refuses_changed_inputs_or_unisolated_stage_without_action_output(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mutation: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    guard = importlib.import_module("ci_environment")
+    workspace, runner_temp = tmp_path / "workspace", tmp_path / "runner-temp"
+    workspace.mkdir()
+    runner_temp.mkdir()
+    source, lock = workspace / "environment.yml", tmp_path / "reference.explicit"
+    source.write_bytes((SCRIPTS.parent / "environment.yml").read_bytes())
+    lock.write_bytes(guard.DEFAULT_LOCK.read_bytes())
+    output = runner_temp / "ci-environment/environment.yml"
+    if mutation == "source":
+        source.write_bytes(source.read_bytes().replace(b"numpy=1.26.4", b"numpy=1.26.3"))
+    elif mutation == "lock":
+        lock.write_bytes(lock.read_bytes().replace(b"\n", b"\r\n"))
+    elif mutation == "inside-source":
+        output = workspace / "ci-environment/environment.yml"
+    elif mutation == "outside-temp":
+        output = tmp_path / "elsewhere/environment.yml"
+    elif mutation == "symlink":
+        escape = tmp_path / "elsewhere"
+        escape.mkdir()
+        (runner_temp / "ci-environment").symlink_to(escape, target_is_directory=True)
+    report, github_output = runner_temp / "stage.json", tmp_path / "github-output"
+    assert guard.main(["stage", "--source-environment", str(source), "--lock-file", str(lock),
+                       "--output", str(output), "--workspace", str(workspace),
+                       "--runner-temp", str(runner_temp), "--report", str(report),
+                       "--github-output", str(github_output)]) == 1
+    result = json.loads(report.read_text())
+    assert result["success"] is False and result["error"]
+    assert not github_output.exists() and not output.exists()
+
+
+@pytest.mark.parametrize("mutation", ["platform", "marker", "foreign", "host", "channel",
+                                     "http", "query", "fragment", "credentials", "duplicate"])
+def test_recorded_environment_rejects_ambiguous_or_unapproved_explicit_records(
+        monkeypatch: pytest.MonkeyPatch, mutation: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    guard = importlib.import_module("ci_environment")
+    raw = guard.DEFAULT_LOCK.read_bytes()
+    original = raw.split(b"\n")[5]
+    replacements = {
+        "platform": (b"# platform: linux-64", b"# platform: osx-arm64"),
+        "marker": (b"@EXPLICIT\n", b"@EXPLICIT\n@EXPLICIT\n"),
+        "foreign": (b"/linux-64/", b"/osx-arm64/"),
+        "host": (b"conda.anaconda.org", b"other.example.invalid"),
+        "channel": (b"/conda-forge/", b"/unapproved/"),
+        "http": (b"https://", b"http://"),
+        "query": (original, original + b"?token=forbidden"),
+        "fragment": (original, original + b"#unrecorded-hash"),
+        "credentials": (b"https://conda.anaconda.org", b"https://user:pass@conda.anaconda.org"),
+        "duplicate": (original, original + b"\n" + original),
+    }
+    with pytest.raises(ValueError):
+        guard.inspect_explicit(raw.replace(*replacements[mutation], 1))
+
+
+@pytest.mark.parametrize("mutation", ["extra-package", "missing-package", "version", "header", "newlines"])
+def test_recorded_environment_keeps_mismatched_actual_inventory_and_original_failure_receipt(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mutation: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    guard = importlib.import_module("ci_environment")
+    raw = guard.DEFAULT_LOCK.read_bytes()
+    original = raw.split(b"\n")[5]
+    changed = {
+        "extra-package": raw + b"https://conda.anaconda.org/conda-forge/noarch/extra-1.0-build.conda\n",
+        "missing-package": raw.replace(original + b"\n", b"", 1),
+        "version": raw.replace(b"numpy-1.26.4-", b"numpy-1.26.3-", 1),
+        "header": raw.replace(b"# created-by: conda 26.11.0", b"# created-by: conda 26.11.1"),
+        "newlines": raw.replace(b"\n", b"\r\n"),
+    }[mutation]
+    actual, report = tmp_path / "actual.txt", tmp_path / "verification.json"
+    actual.write_bytes(changed)
+    arguments = ["verify", "--source-environment", str(SCRIPTS.parent / "environment.yml"),
+                 "--actual", str(actual), "--report", str(report)]
+    assert guard.main(arguments) == 1
+    result = json.loads(report.read_text())
+    assert result["success"] is False and result["raw_inventory_matches"] is False
+    assert result["actual_sha256"] == guard.sha256(changed)
+    assert result["lock_sha256"] == guard.LOCK_SHA256 and actual.read_bytes() == changed
+    failure_receipt = report.read_bytes()
+    actual.write_bytes(raw)
+    assert guard.main(arguments) == 1
+    assert report.read_bytes() == failure_receipt
+
+
+@pytest.mark.parametrize("operation,unsafe", [("stage", "report"), ("verify", "report"),
+                                              ("stage", "github-output")])
+def test_recorded_environment_never_writes_unsafe_reports_or_action_outputs_inside_sources(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, operation: str, unsafe: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    guard = importlib.import_module("ci_environment")
+    workspace, runner_temp = tmp_path / "workspace", tmp_path / "runner-temp"
+    workspace.mkdir()
+    runner_temp.mkdir()
+    source = workspace / "environment.yml"
+    source.write_bytes((SCRIPTS.parent / "environment.yml").read_bytes())
+    actual = runner_temp / "actual.txt"
+    actual.write_bytes(guard.DEFAULT_LOCK.read_bytes())
+    report = workspace / "forbidden-report.json" if unsafe == "report" else runner_temp / "report.json"
+    github_output = source if unsafe == "github-output" else runner_temp / "github-output"
+    arguments = [operation, "--source-environment", str(source), "--report", str(report),
+                 "--workspace", str(workspace)]
+    output = runner_temp / "environment/environment.yml"
+    if operation == "stage":
+        arguments.extend(["--output", str(output), "--runner-temp", str(runner_temp),
+                          "--github-output", str(github_output)])
+    else:
+        arguments.extend(["--actual", str(actual)])
+    before = {path.relative_to(workspace): path.read_bytes()
+              for path in workspace.rglob("*") if path.is_file()}
+    assert guard.main(arguments) == 1
+    assert {path.relative_to(workspace): path.read_bytes()
+            for path in workspace.rglob("*") if path.is_file()} == before
+    assert not output.exists() and not report.exists()
+
+
+@pytest.mark.parametrize("operation", ["stage", "verify"])
+def test_recorded_environment_uses_the_authenticated_lock_bytes_when_the_file_changes_later(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, operation: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    guard = importlib.import_module("ci_environment")
+    workspace, runner_temp = tmp_path / "workspace", tmp_path / "runner-temp"
+    workspace.mkdir()
+    runner_temp.mkdir()
+    source = workspace / "environment.yml"
+    source.write_bytes((SCRIPTS.parent / "environment.yml").read_bytes())
+    lock, actual = runner_temp / "lock.txt", runner_temp / "actual.txt"
+    reference = guard.DEFAULT_LOCK.read_bytes()
+    changed = reference.replace(b"numpy-1.26.4-", b"numpy-1.26.3-", 1)
+    lock.write_bytes(reference)
+    actual.write_bytes(changed)
+    authenticate = guard.validate_reference
+
+    def replace_after_authentication(lock_file: Path, sources: list[Path]) -> tuple[dict[str, Any], bytes]:
+        validated = authenticate(lock_file, sources)
+        lock_file.write_bytes(changed)
+        return validated
+
+    monkeypatch.setattr(guard, "validate_reference", replace_after_authentication)
+    report = runner_temp / "report.json"
+    arguments = [operation, "--source-environment", str(source), "--lock-file", str(lock),
+                 "--workspace", str(workspace), "--report", str(report)]
+    if operation == "stage":
+        output = runner_temp / "staged/environment.yml"
+        arguments.extend(["--output", str(output), "--runner-temp", str(runner_temp),
+                          "--github-output", str(runner_temp / "github-output")])
+        assert guard.main(arguments) == 0
+        assert output.read_bytes() == reference
+        assert json.loads(report.read_text())["output_sha256"] == guard.LOCK_SHA256
+    else:
+        arguments.extend(["--actual", str(actual)])
+        assert guard.main(arguments) == 1
+        assert json.loads(report.read_text())["raw_inventory_matches"] is False
 
 
 def plugin_environment(output: Path) -> dict[str, str]:
@@ -57,6 +257,173 @@ def test_explicit_skip(): pass
     assert [event["nodeid"] for event in events if event["event"] == "start"] == summary["selected"]
     assert any("declared artificial historical check" in event.get("skip_reason", "")
                for event in events)
+
+
+@pytest.mark.parametrize("omit_archive", [False, True])
+def test_actual_collections_preserve_archive_selection_and_reject_an_omitted_node(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, omit_archive: bool) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    root, output = tmp_path / "project", tmp_path / "reports"
+    project(root, """import pytest
+@pytest.mark.parametrize('value', [3, 1])
+def test_portable(value): pass
+@pytest.mark.live
+def test_live(): pass
+@pytest.mark.archive
+def test_archive(): pass
+""")
+    (root / "pytest.ini").write_text("[pytest]\nmarkers =\n live: live lane\n archive: historical lane\n")
+    (root / "conftest.py").write_text("""import pytest
+def pytest_addoption(parser):
+    parser.addoption('--offline', action='store_true')
+    parser.addoption('--run-archive', action='store_true')
+def pytest_collection_modifyitems(config, items):
+    kept, excluded = [], []
+    for item in items:
+        archive = item.get_closest_marker('archive')
+        if archive and not config.getoption('--run-archive'):
+            item.add_marker(pytest.mark.skip(reason='artificial historical environment'))
+        if config.getoption('--offline') and (item.get_closest_marker('live')
+""" + f"                                               or ({omit_archive!r} and archive)):\n" + """            excluded.append(item)
+        else:
+            kept.append(item)
+    if excluded:
+        config.hook.pytest_deselected(items=excluded)
+        items[:] = kept
+""")
+    output.mkdir()
+    monkeypatch.chdir(root)
+    assert runner.collect(output, "after") == int(omit_archive)
+    prefix = "test_example.py::test_"
+    all_nodes = [prefix + name for name in ("portable[3]", "portable[1]", "live", "archive")]
+    assert (output / "all.after").read_text().splitlines() == all_nodes
+    assert (output / "live.after").read_text().splitlines() == [prefix + "live"]
+    assert (output / "archive.after").read_text().splitlines() == [prefix + "archive"]
+    expected_portable = [all_nodes[0], all_nodes[1], *([] if omit_archive else [all_nodes[3]])]
+    assert (output / "portable.after").read_text().splitlines() == expected_portable
+    validation = json.loads((output / "collections.after.json").read_text())
+    assert validation["success"] is (not omit_archive)
+    assert validation["errors"] == ({"omitted_nodes": [prefix + "archive"]} if omit_archive else {})
+    for name, options in {"all": [], **runner.LANES}.items():
+        result = json.loads((output / f"collect-{name}.after.result.json").read_text())
+        assert result["command"] == [sys.executable, "-m", "pytest", "-p", "ci_report",
+                                     "--collect-only", "-q", *options]
+        assert (output / f"collect-{name}.after/nodeids.txt").read_text() == (output / f"{name}.after").read_text()
+    if not omit_archive:
+        monkeypatch.setattr(runner, "snapshot", lambda: {"head": "artificial-fixed", "files": {}})
+        assert runner.lane_run(output, "portable") == 0
+        assert json.loads((output / "collections.pre-lane.json").read_text()) == validation
+        result = json.loads((output / "result.json").read_text())
+        assert result["success"] is True and result["checks"]["collection_partition"] is True
+        assert result["collections"] == validation and result["tests"] == len(expected_portable)
+        summary = json.loads((output / "pytest/summary.json").read_text())
+        assert summary["selected"] == expected_portable
+        assert summary["reports"][prefix + "archive"]["setup"] == "skipped"
+
+
+@pytest.mark.parametrize("mutation", ["missing", "omitted", "overlap"])
+def test_standalone_lane_refuses_invalid_partition_before_starting_any_tests(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mutation: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    portable, live, archive = (f"test_fixture.py::test_{name}" for name in ("portable", "live", "archive"))
+    inventories = {"all": [portable, live, archive], "portable": [portable, archive],
+                   "live": [live], "archive": [archive]}
+    if mutation == "omitted":
+        inventories["portable"].remove(archive)
+    elif mutation == "overlap":
+        inventories["live"].append(portable)
+    for name, nodes in inventories.items():
+        if mutation != "missing" or name != "all":
+            (tmp_path / f"{name}.after").write_text("\n".join(nodes) + "\n")
+
+    def unexpected_execution(*args: Any, **kwargs: Any) -> Any:
+        pytest.fail("invalid partition must fail before snapshot or pytest execution")
+
+    monkeypatch.setattr(runner, "snapshot", unexpected_execution)
+    monkeypatch.setattr(runner, "run", unexpected_execution)
+    assert runner.lane_run(tmp_path, "portable") == 1
+    validation = json.loads((tmp_path / "collections.pre-lane.json").read_text())
+    assert validation["success"] is False and validation["errors"]
+    result = json.loads((tmp_path / "result.json").read_text())
+    assert result["success"] is False and result["tests_started"] is False
+    assert result["checks"]["collection_partition"] is False and result["collections"] == validation
+    assert not (tmp_path / "pytest").exists()
+
+
+@pytest.mark.parametrize("inventory,mutation,error", [
+    ("all", "missing", "missing_all"),
+    ("portable", "missing", "missing_portable"),
+    ("live", "missing", "missing_live"),
+    ("archive", "missing", "missing_archive"),
+    ("all", "empty", "empty_all"),
+    ("portable", "empty", "empty_portable"),
+    ("live", "empty", "empty_live"),
+    ("archive", "empty", "empty_archive"),
+    ("all", "duplicate", "duplicates_all"),
+    ("portable", "duplicate", "duplicates_portable"),
+    ("live", "duplicate", "duplicates_live"),
+    ("archive", "duplicate", "duplicates_archive"),
+    ("live", "overlap", "overlapping_lanes"),
+    ("portable", "omit", "omitted_nodes"),
+    ("portable", "extra", "extra_nodes"),
+    ("archive", "extra", "extra_archive_nodes"),
+    ("all", "blank", "blank_all"),
+])
+def test_collection_validation_rejects_incomplete_or_ambiguous_inventories(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+        inventory: str, mutation: str, error: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    portable, live, archive = (f"test_fixture.py::test_{name}" for name in ("portable", "live", "archive"))
+    inventories = {"all": [portable, live, archive], "portable": [portable, archive],
+                   "live": [live], "archive": [archive]}
+    nodes = inventories[inventory]
+    if mutation == "empty":
+        nodes.clear()
+    elif mutation == "duplicate":
+        nodes.append(nodes[0])
+    elif mutation == "overlap":
+        nodes.append(portable)
+    elif mutation == "omit":
+        nodes.remove(archive)
+    elif mutation == "extra":
+        nodes.append("test_fixture.py::test_not_collected")
+    elif mutation == "blank":
+        nodes.append("")
+    for name, values in inventories.items():
+        if name != inventory or mutation != "missing":
+            (tmp_path / f"{name}.after").write_text("\n".join(values) + ("\n" if values else ""))
+    before = {path.name: path.read_bytes() for path in tmp_path.iterdir()}
+    result = runner.validate_collections(tmp_path, "after")
+    assert result["success"] is False and error in result["errors"]
+    assert {path.name: path.read_bytes() for path in tmp_path.iterdir()} == before
+
+
+def test_failed_collection_keeps_all_reports_without_validating_partial_inventories(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    labels = []
+
+    def failed_collect(command: list[str], output: Path, label: str, env: dict[str, str],
+                       *, quiet_collection: bool) -> int:
+        labels.append(label)
+        report = Path(env["ARIADNA_CI_REPORT_DIR"])
+        report.mkdir()
+        (report / "nodeids.txt").write_text("test_fixture.py::test_preserved\n")
+        return 7 if label == "collect-live.after" else 0
+
+    def unexpected_validation(output: Path, suffix: str) -> dict[str, Any]:
+        pytest.fail("failed collections must retain their own original failure")
+
+    monkeypatch.setattr(runner, "run", failed_collect)
+    monkeypatch.setattr(runner, "validate_collections", unexpected_validation)
+    assert runner.collect(tmp_path, "after") == 1
+    assert labels == [f"collect-{name}.after" for name in ("all", *runner.LANES)]
+    assert all((tmp_path / f"{name}.after").is_file() for name in ("all", *runner.LANES))
+    assert not (tmp_path / "collections.after.json").exists()
 
 
 @pytest.mark.parametrize("missing", ["commit", "path", "historical-input"])
@@ -227,8 +594,17 @@ def test_missing_empty_incomplete_and_changed_reports_cannot_pass(
     (output / "snapshot.before.json").write_text('{"head": "measured", "files": {}}')
     (output / "snapshot.after.json").write_text('{"head": "measured", "files": {}}')
     (output / "portable.after").write_text("test_x.py::test_pass\n")
+    (output / "live.after").write_text("test_x.py::test_live\n")
+    (output / "all.after").write_text("test_x.py::test_pass\ntest_x.py::test_live\n")
+    (output / "archive.after").write_text("test_x.py::test_pass\n")
     (output / "junit.xml").write_text('<testsuites><testsuite><testcase name="test_pass"/></testsuite></testsuites>')
     assert runner.validate_reports(output, "portable")["success"] is True
+    (output / "all.after").write_text("test_x.py::test_pass\ntest_x.py::test_live\ntest_x.py::test_omitted\n")
+    incomplete_partition = runner.validate_reports(output, "portable")
+    assert incomplete_partition["success"] is False
+    assert incomplete_partition["checks"]["collection_partition"] is False
+    assert incomplete_partition["collections"]["errors"] == {"omitted_nodes": ["test_x.py::test_omitted"]}
+    (output / "all.after").write_text("test_x.py::test_pass\ntest_x.py::test_live\n")
     for changed in ({"complete": False}, {"selected": []}, {"exitstatus": 2}):
         (output / "pytest/summary.json").write_text(json.dumps(summary | changed))
         assert runner.validate_reports(output, "portable")["success"] is False
@@ -352,6 +728,34 @@ def test_published_diagnostics_remove_secrets_and_private_urls(
                           "https://user:pass@github.com/org/repo https://github.com/org/repo")
     assert "artificial-secret" not in value and "private.example" not in value and "user:pass" not in value
     assert "https://github.com/org/repo" in value
+
+
+def test_redaction_tolerates_environment_keys_disappearing_during_value_lookup(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    common = importlib.import_module("ci_common")
+    secret = 'artificial-secret-"<&-for-redaction'
+    values = {"PYTEST_CURRENT_TEST": "artificial test phase",
+              "ARTIFICIAL_TEST_TOKEN": secret}
+
+    class VanishingEnvironment(Mapping[str, str]):
+        def __iter__(self) -> Iterator[str]:
+            return iter(tuple(values))
+
+        def __len__(self) -> int:
+            return len(values)
+
+        def __getitem__(self, name: str) -> str:
+            if name == "PYTEST_CURRENT_TEST":
+                values.pop(name, None)
+            return values[name]
+
+    with monkeypatch.context() as context:
+        context.setattr(common.os, "environ", VanishingEnvironment())
+        value = common.redact(secret + " " + json.dumps(secret)[1:-1] +
+                              " https://private.example/path https://github.com/org/repo")
+    assert "PYTEST_CURRENT_TEST" not in values
+    assert value == "[redacted-secret] [redacted-secret] [redacted-url] https://github.com/org/repo"
 
 
 def test_redaction_is_bounded_for_realistic_two_megabyte_nodeids(tmp_path: Path) -> None:

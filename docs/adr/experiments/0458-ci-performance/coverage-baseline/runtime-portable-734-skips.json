@@ -1,0 +1,252 @@
+{
+  "archive_skips": 53,
+  "complete": true,
+  "events_sha256": "fd2fb2c1d84c270ee36af47aece45b5ec7c1c4cd20567e4fd1dc13e5ba3c5bae",
+  "exitstatus": 0,
+  "extra_skip_observation_input": {
+    "identical_734_735_final": true,
+    "path": "tests/data/m3_spk_selector_observation.json",
+    "pinned_machine": "arm64",
+    "pinned_system": "Darwin",
+    "sha256": "df14a4fb14d4e99600d47a57d94f5cdb7e124869ef76c99f1bc60e043661ad06"
+  },
+  "extra_skip_static_compatibility": {
+    "tests/test_trajectory_spk.py::test_spk_record_selector_matches_inspected_binary": {
+      "734_module_sha256": "459dd01f625131928c5ff02b6b43a56157bac3dd9df8286df4e8b7ce1926e047",
+      "735_module_sha256": "459dd01f625131928c5ff02b6b43a56157bac3dd9df8286df4e8b7ce1926e047",
+      "present_in_735_portable_inventory": true,
+      "source_module_blob_unchanged_734_735": true,
+      "test_body_and_skip_condition_unchanged": true
+    }
+  },
+  "limit": "734 is a complete portable runtime reference;735 remains the exact node-inventory baseline and lacks its final portable summary. Compatibility of the extra call skip is checked explicitly.",
+  "measured_baseline_sha": "7ab4ec64bf8cd1c2abcbbb391792894710b15055",
+  "nested_artifact": "validation-portable-51917973634-1.zip",
+  "nested_artifact_sha256": "cc5d4a9e2141798398e1c65272ed66979c1423692aa69aded388f54ff31687a8",
+  "other_skipped_nodes": [
+    "tests/test_trajectory_spk.py::test_spk_record_selector_matches_inspected_binary"
+  ],
+  "reference_run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51917973634",
+  "reference_sha": "3f4918b93fd12b6a4c7dcf0f8e61d70ff0ff098e",
+  "selected": 12342,
+  "skip_details": {
+    "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[accepted]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[command]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[endpoint]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[mass]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[residual]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_bezier_local_targeting.py::test_pure_binder_rejects_inconsistent_retained_evidence[seed]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 621, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_bezier_local_targeting.py::test_retained_pinned_binding_selects_accepted_158_without_native_work": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_bezier_local_targeting.py', 602, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_corrected_inputs.py::test_clean_process_imports_no_scientific_package": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_corrected_inputs.py', 221, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_corrected_inputs.py::test_metadata_loader_matches_frozen_contract": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_corrected_inputs.py', 42, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_corrected_integrator.py::test_pinned_controller_and_coefficients_without_native_setup[exact-runtime]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_corrected_integrator.py', 197, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_earth_coast_study.py::test_saved_a_baselines_validate_without_physics": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_earth_coast_study.py', 171, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_fixed_gravity_inputs.py::test_current_pinned_interpreter_identity": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_fixed_gravity_inputs.py', 300, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E37]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_historical_ci_admission.py', 377, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E38]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_historical_ci_admission.py', 377, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E39]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_historical_ci_admission.py', 377, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_historical_ci_admission.py::test_strict_historical_saved_positive[E40]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_historical_ci_admission.py', 377, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_moving_inputs.py::test_hash_bound_input_loader_exposes_saved_zero_reference": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_moving_inputs.py', 52, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_moving_inputs.py::test_real_metadata_preflight_stays_stdlib_only": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_moving_inputs.py', 222, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_native_epoch_workflow.py::test_strict_historical_manufactured_native_epoch_positive": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_native_epoch_workflow.py', 278, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_native_epoch_workflow.py::test_strict_historical_saved_epoch_positive": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_native_epoch_workflow.py', 270, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_native_terminal_workflow.py::test_strict_historical_checkpoint_saved_positive": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_native_terminal_workflow.py', 453, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_native_terminal_workflow.py::test_strict_historical_terminal_saved_positive": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_native_terminal_workflow.py', 179, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_research_checkpoint_contract.py::test_strict_historical_checkpoint_static_admission_positive": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_checkpoint_contract.py', 180, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_research_checkpoint_native.py::test_frozen_checkpoint_clock_and_actual_controller_qualification": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_checkpoint_native.py', 1029, 'Skipped: pinned native Time ABI')"
+    },
+    "tests/test_research_checkpoint_native.py::test_strict_historical_checkpoint_native_fixture_positive": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_research_checkpoint_native.py', 1024, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[0]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[10]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[11]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[12]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[13]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[14]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[15]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[16]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[17]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[18]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[19]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[1]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[20]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[21]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[22]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[23]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[24]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[25]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[26]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[27]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[2]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[3]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[4]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[5]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[6]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[7]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[8]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_split_coast_study.py::test_split_path_replays_archived_bits[9]": {
+      "phase": "setup",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_split_coast_study.py', 51, 'Skipped: exact historical-environment check; enable with --run-archive')"
+    },
+    "tests/test_trajectory_spk.py::test_spk_record_selector_matches_inspected_binary": {
+      "phase": "call",
+      "skip_reason": "('/home/runner/work/ariadnes-thread/ariadnes-thread/source/tests/test_trajectory_spk.py', 35, 'Skipped: No static SPK reader observation for this platform')"
+    }
+  },
+  "skipped_count": 54,
+  "summary_sha256": "616f804e2b66e95eb900bf8280bf3a66c2a05d1d7bcca0c5704aa6d1ceb8cb8b"
+}

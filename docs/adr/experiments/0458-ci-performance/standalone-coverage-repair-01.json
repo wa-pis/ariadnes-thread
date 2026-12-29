@@ -1,0 +1,44 @@
+{
+  "actionlint": "1.7.12 both workflows passed; shellcheck and pyflakes disabled",
+  "archive": "standalone-coverage-repair-01.zip",
+  "archive_sha256": "61dfc5051ffb6c32276bd5b5fc7ff2c8c92eda094a180ab8ef10f6b3baaacbbc",
+  "base": "c6261b00e2d1ab8901f1910c0e8e066fa60afe49",
+  "failed": 0,
+  "full_qualification": "pending",
+  "integrated_infrastructure_tests": 83,
+  "isolation": "independent APFS continued-source Git metadata and runtime-continued; no E46.5 resources inspected or changed",
+  "local_runtime": "independent development-only Conda copy, Python3.12.14; no Tudat provisioning",
+  "members": {
+    "infrastructure.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "infrastructure.stdout": {
+      "bytes": 286,
+      "sha256": "a6223c1823714bb9c92e917cdaa1e0612a4674ba902b30a1042d4d43e5f93ef8"
+    },
+    "infrastructure.xml": {
+      "bytes": 12773,
+      "sha256": "078331eeecc109930d838922672209edca5197172110f2e43a28138f29177e63"
+    },
+    "openspec.stderr": {
+      "bytes": 1166,
+      "sha256": "b7ad77cbd92bebc4164808f7ef53fbca732898c4319a0ed4923ad9771cba4138"
+    },
+    "openspec.stdout": {
+      "bytes": 219,
+      "sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86"
+    },
+    "standalone-and-strict.patch": {
+      "bytes": 7773,
+      "sha256": "0e90686fdf648fbba045952eb720839d787894f9c6111e5572bdfe72b2054e8c"
+    }
+  },
+  "precondition": "standalone lane refuses invalid inventories before pytest; final validation rechecks partition",
+  "pytest_wall_s": 13.76,
+  "remote_dev_read_only": "7ab4ec64bf8cd1c2abcbbb391792894710b15055",
+  "remote_diagnostic_in_progress": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52373683370",
+  "ruff": "src tests scripts passed",
+  "skipped": 0,
+  "strict_openspec": "1.12.0 --all --strict: 6 passed"
+}
