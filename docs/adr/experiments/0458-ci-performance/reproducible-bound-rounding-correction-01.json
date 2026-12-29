@@ -1,0 +1,79 @@
+{
+  "schema": "ariadna.censored-ratio-display-correction.v1",
+  "recorded_at_utc": "2026-12-29T07:55:47.986070+00:00",
+  "run_id": 52471563542,
+  "measured_revision": "1a21a50587699667fc27c4cd90d242dfb11d8ae7",
+  "raw_measurements_changed": false,
+  "original_derived_files_changed": false,
+  "original_file_sha256": {
+    "summary.json": "4ae56d1e40d1c7f989bd48040cba187f14b242bd29152a0e8ae82d563e3ee8fe",
+    "summary.md": "43d962f66d049cea2a17c63ee1a28673230ec48492eb8811dacd0c069dcaba00",
+    "interpretation.json": "bf9ddae824879151c5fdbb19fee6e6ecac9f6968cad681f8c48169f1c090872b",
+    "interpretation.md": "f3837c4660b488f3cdc5197a11a51093252beff93fc1de821c402dddc122a737"
+  },
+  "preserved_archive_sha256": "5f30e8f978d2ff64346ce99db305305390d7761f0fff706a93bb58e15cba71da",
+  "correction": [
+    "Some original derived Markdown rounds the observed ratio upward to two decimals beside a strict greater-than sign. Use the downward-rounded figures below for conservative display.",
+    "These ratios compare observed timeout-phase elapsed and successful candidate call elapsed. Timeout cleanup/reporting overhead was not separately bounded, so they are empirical censored-duration ratios, not proved counterfactual completed-baseline speedup bounds.",
+    "Original JSON field names containing strict_lower_bound and their full-precision values remain preserved historical bytes; this clarification governs current interpretation.",
+    "No raw timing, test result, scientific criterion, source, environment or CI outcome is changed."
+  ],
+  "rows": [
+    {
+      "after_call_s": 0.7928727529999833,
+      "before_call_s": 30.050620622999986,
+      "before_censored": true,
+      "before_outcome": "failed",
+      "completed_speedup_ratio": null,
+      "node": "tests/test_research_precision_campaign.py::test_actual_cold_entry_scientific_stops[success-point-consistency-6]",
+      "pass": 1,
+      "speedup_strict_lower_bound": 37.900937457237376,
+      "retained_censored_duration_ratio": 37.900937457237376,
+      "decimal_quotient_from_recorded_inputs": "37.90093745723737708723550482",
+      "downward_rounded_censored_duration_ratio": "37.90",
+      "completed_runtime_speedup_proven": false
+    },
+    {
+      "after_call_s": 0.8916153980001127,
+      "before_call_s": 119.46549771000002,
+      "before_censored": true,
+      "before_outcome": "failed",
+      "completed_speedup_ratio": null,
+      "node": "tests/test_research_step_refinement_campaign.py::test_step_cold_only_two_fresh_rows[success-point-consistency]",
+      "pass": 1,
+      "speedup_strict_lower_bound": 133.98770139901166,
+      "retained_censored_duration_ratio": 133.98770139901166,
+      "decimal_quotient_from_recorded_inputs": "133.9877013990116393055521585",
+      "downward_rounded_censored_duration_ratio": "133.98",
+      "completed_runtime_speedup_proven": false
+    },
+    {
+      "after_call_s": 0.3940818630001104,
+      "before_call_s": 30.051249080000048,
+      "before_censored": true,
+      "before_outcome": "failed",
+      "completed_speedup_ratio": null,
+      "node": "tests/test_research_precision_campaign.py::test_actual_cold_entry_scientific_stops[success-point-consistency-6]",
+      "pass": 2,
+      "speedup_strict_lower_bound": 76.25636168897128,
+      "retained_censored_duration_ratio": 76.25636168897128,
+      "decimal_quotient_from_recorded_inputs": "76.25636168897128183153543803",
+      "downward_rounded_censored_duration_ratio": "76.25",
+      "completed_runtime_speedup_proven": false
+    },
+    {
+      "after_call_s": 0.7377796189998662,
+      "before_call_s": 119.34914239,
+      "before_censored": true,
+      "before_outcome": "failed",
+      "completed_speedup_ratio": null,
+      "node": "tests/test_research_step_refinement_campaign.py::test_step_cold_only_two_fresh_rows[success-point-consistency]",
+      "pass": 2,
+      "speedup_strict_lower_bound": 161.76801217657606,
+      "retained_censored_duration_ratio": 161.76801217657606,
+      "decimal_quotient_from_recorded_inputs": "161.7680121765760576804836159",
+      "downward_rounded_censored_duration_ratio": "161.76",
+      "completed_runtime_speedup_proven": false
+    }
+  ]
+}

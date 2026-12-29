@@ -1,0 +1,46 @@
+{
+  "candidate_sha": "1a21a50587699667fc27c4cd90d242dfb11d8ae7",
+  "checks": {
+    "all_171_production_objects_identical_to_current_dev": true,
+    "all_four_always_sanitizers_use_nonlogin_bash_and_python3": true,
+    "all_three_action_recipes_use_supported_conda_backend_and_explicit_selector": true,
+    "canonical_explicit_lock_remains_measured389_dd5": true,
+    "exact_clean_isolated_head": true,
+    "five_change_paths_are_the_reviewed_backend_handler_and_guard_scope": true,
+    "helper_lock_and_26_new_guard_nodes_unchanged_from_9447": true,
+    "historical_recovery_adr_unchanged_from_current_dev": true,
+    "independent_recovery_currentstate_body_exact_target": true,
+    "independent_tasks_unchanged_from_previously_verified_frozen_revision": true,
+    "original_yaml_remains_c294": true,
+    "science_environment_model_and_build_objects_identical_to_current_dev": true
+  },
+  "complete": true,
+  "limitations": [
+    "Source design is now supported; actual hosted provisioning and all required scientific/full repeat receipts remain mandatory.",
+    "The canonical explicit lock records package URLs/versions/builds, not payload archive hashes.",
+    "The base installer remains latest; exact target lock verification fails closed if bootstrap behavior changes."
+  ],
+  "official_conda_parser_review": {
+    "commit": "9b0a02e60571d2cbce9435a4c06b0b49a0fb2205",
+    "conda_tag": "26.11.0",
+    "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/conda-explicit-parser-review/review.json",
+    "sha256": "1eec9bf4d15f1dc9df84f3efa4595ec125a5b3a1f15cea26940003d0daa7a895"
+  },
+  "previous_ci_sha": "9447eaf6182cd471b27728fe10a75ba176fde071",
+  "recorded_at_utc": "2026-12-29T07:20:04.198423+00:00",
+  "reference_sha": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "reviewed_file_sha256": {
+    ".github/workflows/ci-performance.yml": "7573a9fc84b7e6b28ffd64e440b3d68aea323012f5ff480e672a7a4d0ef65506",
+    ".github/workflows/ci.yml": "808efb5de6e169224ccc6f65cbaaee0c4fe3902c675809ca74257f38c64027d3",
+    "CURRENT_STATE.md": "9cbb7bb3b752d51241ac4947a1a4b01dfe92717b78b5577164932aac2a4a98a3",
+    "docs/adr/0458-isolate-synthetic-ci-cost-from-retained-archives.md": "64d28c995d3ccfdabc223a0fef86cd73194e6b8f5fe865966a337863c0ad6ae3",
+    "environment.yml": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7",
+    "scripts/ci-linux-64.explicit": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+    "scripts/ci_environment.py": "13f6ec3995f201fcab1b8152b0ce567f86130a2500585ed5dd4a8ac5784dded3",
+    "tests/test_ci_observability.py": "bcc2e2745627eec4c32195e5f49c8b283fa6187c77d63a94c89da75431a78542",
+    "tests/test_ci_performance.py": "01a8a8f709013c50284f4eece11d12a15f1dbb202234849d43568f68f063a7f7"
+  },
+  "scope": "Read-only isolated Git object metadata and reviewed CI/doc files; no scientific archive payloads, native execution, project tests, Conda or repository mutation.",
+  "source_entries": 171,
+  "success": true
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "ariadna.reproducible-ci-publication.v1",
+  "recorded_at_utc": "2026-12-29T07:56:14.814990+00:00",
+  "measured_executable_revision": "1a21a50587699667fc27c4cd90d242dfb11d8ae7",
+  "scientific_target": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "scope": "Documentation/evidence-only publication of finalized locked-environment Linux diagnostic; no executable, test, workflow or scientific input changes.",
+  "full_final_head_ci_qualification": false,
+  "terminal_policy": "Two complete normal CI successes on this final immutable publication HEAD; authenticated terminal receipts remain external to avoid another unqualified evidence commit.",
+  "member_count": 14,
+  "members": [
+    {
+      "path": "CURRENT_STATE.md",
+      "bytes": 8349,
+      "sha256": "b006e4ee3ab230a9ff0a0db5581f232ff0f83afcb8b4efbd7631f0c55c66e484"
+    },
+    {
+      "path": "docs/adr/0458-isolate-synthetic-ci-cost-from-retained-archives.md",
+      "bytes": 33075,
+      "sha256": "a5ab133fc11cc1c45b8f2c0e0d6751ffde344ea32ace7cd348d8155ae0a962b0"
+    },
+    {
+      "path": "docs/adr/README.md",
+      "bytes": 93439,
+      "sha256": "fc88a75f2da693520a83c2df8cde3639bb66a72fb8a1624581db9f091ef05c2d"
+    },
+    {
+      "path": "docs/adr/experiments/0458-ci-performance/reproducible-bound-rounding-correction-01.json",
+      "bytes": 4167,
+      "sha256": "3282c5d49005f1c72de196f60434f10488bb283e7bf4bbe59a1aec715955043d"
+    },
+    {
+      "path": "docs/adr/experiments/0458-ci-performance/reproducible-bound-rounding-correction-01.md",
+      "bytes": 1187,
+      "sha256": "01c01030814dee0e909e1eaaebbfd2db9ea6c0778a2eeded9a4deb5f8fc37f64"
+    },
+    {
+      "path": "docs/adr/experiments/0458-ci-performance/reproducible-collection-audit-1a21a50.json",
+      "bytes": 6029,
+      "sha256": "ee7e137ce22ce659fdfdb1d8b037bfecebf0b15952034355516a54001e0217ac"
+    },
+    {
+      "path": "docs/adr/experiments/0458-ci-performance/reproducible-linux-diagnostic-01.json",
+      "bytes": 211956,
+      "sha256": "f7df4775b38ff974651cab48124f955e40ad41f1503820024380f032c66ab0bc"
+    },
+    {
+      "path": "docs/adr/experiments/0458-ci-performance/reproducible-linux-diagnostic-01.zip",
+      "bytes": 13999770,
+      "sha256": "5f30e8f978d2ff64346ce99db305305390d7761f0fff706a93bb58e15cba71da"
+    },
+    {
+      "path": "docs/adr/experiments/0458-ci-performance/reproducible-linux-report.md",
+      "bytes": 13828,
+      "sha256": "f402105a4d6d2db17ca67b966bef96253c14e85cdb335b1acfa528c969d5b8a5"
+    },
+    {
+      "path": "docs/adr/experiments/0458-ci-performance/reproducible-profile-interpretation-52471563542.json",
+      "bytes": 38582,
+      "sha256": "bf9ddae824879151c5fdbb19fee6e6ecac9f6968cad681f8c48169f1c090872b"
+    },
+    {
+      "path": "docs/adr/experiments/0458-ci-performance/reproducible-profile-interpretation-52471563542.md",
+      "bytes": 7645,
+      "sha256": "f3837c4660b488f3cdc5197a11a51093252beff93fc1de821c402dddc122a737"
+    },
+    {
+      "path": "docs/adr/experiments/0458-ci-performance/reproducible-profile-review-1a21a50.json",
+      "bytes": 2921,
+      "sha256": "f464aceb5e11f2a057a62bd7e555d5f734a294dd06a449cfd9733a590314de91"
+    },
+    {
+      "path": "docs/adr/experiments/0458-ci-performance/reproducible-static-review-1a21a50.json",
+      "bytes": 3008,
+      "sha256": "2c69682224f019d35ffa726ee2e408e8edb532062a95225bcc8e86607780b631"
+    },
+    {
+      "path": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "bytes": 151117,
+      "sha256": "4ec0a99995aa612db5bf2559b5085e55448fa5d4f666c5946b3e92e40a99be00"
+    }
+  ],
+  "limits": [
+    "This manifest omits its own digest; the publication Git object and later terminal source authentication bind it.",
+    "Previous published evidence/manifests remain unchanged.",
+    "Raw diagnostic and environment-drift control failures retain original scope/outcomes; none supplies final full-lane qualification."
+  ],
+  "prepublication_review_correction": "Current CI-P3 link now identifies the new collection receipt. Original ratio text/raw archive remain immutable; adjacent correction clarifies downward rounding and censored-duration scope. Draft manifest bytes are retained externally."
+}

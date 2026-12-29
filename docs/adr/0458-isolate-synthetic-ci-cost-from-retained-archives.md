@@ -2,13 +2,35 @@
 
 Date: 2026-12-27
 Decision status: accepted within the user's isolated CI-performance authorization
-Implementation: historical be8 qualified twice on Linux; current9e74 integration published at4d3f160; terminal readiness is determined by two exact final-HEAD normal CI successes and external receipts
+Implementation: current9e74 integration and reproducible389-package provisioning measured at1a21a50; historical be8 qualified twice on Linux; terminal readiness requires two exact final-HEAD normal CI successes and external receipts
 Scope / milestone: test infrastructure only; no M3 scientific gate is completed
 Base revision: `7ab4ec64bf8cd1c2abcbbb391792894710b15055` (original historical measurement)
 Current integrated dev target: `9e74fa07831fad3b283495308df186c7b9173f86`
-Current measured diagnostic candidate: `4d3f160ae5b8786f7326a174d3d975099cf57517`
+Current measured diagnostic candidate: `1a21a50587699667fc27c4cd90d242dfb11d8ae7`
 Related OpenSpec: [operational tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#ci-performance-isolation), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-isolate-synthetic-ci-cost-without-weakening-integrity)
 Supersedes / Superseded by: none; ADR0454–0457 and all historical evidence remain unchanged
+
+## Current verification snapshot
+
+The [reproducible Linux report](experiments/0458-ci-performance/reproducible-linux-report.md)
+and [authenticated package](experiments/0458-ci-performance/reproducible-linux-diagnostic-01.json)
+record the current measured implementation. Diagnostic52471563542 successfully
+reproduces all five389-package exports, uses the verified relative environment.yml,
+and retains every original ordered test node/lane plus127 CI-only cases.
+All candidate ordinary/instrumented passes,115 focused tests/all345 phases and
+20 scaling rows pass. Its red status preserves original baseline timeouts.
+The independent collection/provisioning audit passes27 original plus8 new gates.
+Current pin input36.988GB→67.950MB is a censored logical-byte observation;
+Git/import costs increase in this run and receive no reduction attribution.
+
+The following documentation/evidence publication preserves measured executable,
+test and workflow bytes. Two full normal CI successes on that exact final
+immutable published HEAD, with authenticated inventories/skips/environment,
+whole-checkout equality and independent runtime gates, remain the terminal
+condition. Those receipts stay external; this is a publication-time snapshot.
+No historical or diagnostic success is relabelled as that final qualification.
+Original failure evidence and earlier source/environment generations below
+remain scoped to their recorded revisions.
 
 ## Context and constraints
 
