@@ -8,6 +8,7 @@ on:
     paths:
       - .github/workflows/ci-performance.yml
       - scripts/ci_*.py
+      - scripts/ci-linux-64.explicit
       - tests/precision_test_checkout.py
       - tests/test_ci_*.py
       - tests/test_precision_test_checkout.py
@@ -93,21 +94,42 @@ jobs:
           lscpu > "$RESULTS/lscpu.txt"
           cat /proc/meminfo > "$RESULTS/meminfo-before.txt"
           df -B1 > "$RESULTS/df-before.txt"
-      - name: Resolve one shared pinned scientific environment on this independent runner
+      - name: Verify both specifications and stage the recorded Linux environment
+        id: ci_environment
+        run: |
+          python3 scripts/ci_environment.py stage \
+            --source-environment "$BEFORE/environment.yml" \
+            --source-environment "$AFTER/environment.yml" \
+            --source-environment "$GITHUB_WORKSPACE/environment.yml" \
+            --output "$RUNNER_TEMP/ariadna-ci-environment/environment.yml" \
+            --report "$RESULTS/environment-stage.json" \
+            --workspace "$GITHUB_WORKSPACE" --github-output "$GITHUB_OUTPUT"
+      - name: Create one shared recorded scientific environment on this independent runner
         id: scientific_environment
         uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
         with:
           miniforge-version: latest
-          environment-file: environment.yml
+          conda-version: '26.11.0'
+          auto-update-conda: false
+          environment-file: ${{ steps.ci_environment.outputs.environment_file }}
           activate-environment: space-nav-ci-performance
           auto-activate-base: false
           channel-priority: strict
+      - name: Require the complete recorded environment before measurements
+        id: environment_verified
+        run: |
+          conda list --explicit > "$RESULTS/resolved-conda-explicit.txt"
+          python scripts/ci_environment.py verify \
+            --source-environment "$BEFORE/environment.yml" \
+            --source-environment "$AFTER/environment.yml" \
+            --source-environment "$GITHUB_WORKSPACE/environment.yml" \
+            --actual "$RESULTS/resolved-conda-explicit.txt" \
+            --report "$RESULTS/environment-verified.json"
       - name: Install Linux diagnostic syscall observer
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y strace
           strace --version > "$RESULTS/strace-version.txt"
-          conda list --explicit > "$RESULTS/resolved-conda-explicit.txt"
       - name: Collect both real partitions and compare preserved baseline coverage
         id: collection_comparison
         run: |
@@ -153,7 +175,7 @@ jobs:
           done
           exit "$failed"
       - name: Complete ordinary candidate focus on previously affected modules
-        if: ${{ always() && steps.scientific_environment.outcome == 'success' }}
+        if: ${{ always() && steps.scientific_environment.outcome == 'success' && steps.environment_verified.outcome == 'success' }}
         timeout-minutes: 60
         run: |
           cd "$AFTER"
@@ -161,7 +183,7 @@ jobs:
           python "$GITHUB_WORKSPACE/scripts/ci_performance.py" focused \
             --source "$AFTER" --output "$RESULTS/candidate-focused" --timeout-s 3300
       - name: Separate manufactured repository scaling diagnostic
-        if: ${{ always() && steps.scientific_environment.outcome == 'success' }}
+        if: ${{ always() && steps.scientific_environment.outcome == 'success' && steps.environment_verified.outcome == 'success' }}
         run: |
           cd "$AFTER"
           python "$GITHUB_WORKSPACE/scripts/ci_performance_scaling.py" \

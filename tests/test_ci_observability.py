@@ -20,6 +20,205 @@ import pytest
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 
 
+def test_recorded_environment_stages_identical_bytes_outside_all_compared_checkouts(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    guard = importlib.import_module("ci_environment")
+    workspace, runner_temp = tmp_path / "workspace", tmp_path / "runner-temp"
+    workspace.mkdir()
+    runner_temp.mkdir()
+    source_bytes = (SCRIPTS.parent / "environment.yml").read_bytes()
+    source_environments = []
+    for name in ("before", "after"):
+        root = runner_temp / name
+        root.mkdir()
+        source = root / "environment.yml"
+        source.write_bytes(source_bytes)
+        source_environments.append(source)
+    output = runner_temp / "ci-environment/environment.yml"
+    report, github_output = runner_temp / "stage.json", tmp_path / "github-output"
+    monkeypatch.setenv("RUNNER_TEMP", str(runner_temp))
+    arguments = ["stage", "--workspace", str(workspace), "--output", str(output),
+                 "--report", str(report), "--github-output", str(github_output)]
+    for source in source_environments:
+        arguments.extend(["--source-environment", str(source)])
+    assert guard.main(arguments) == 0
+    result = json.loads(report.read_text())
+    assert result["success"] is True and result["packages"] == 389
+    assert result["lock_sha256"] == guard.LOCK_SHA256
+    assert result["output_sha256"] == guard.LOCK_SHA256
+    assert result["package_payload_hashes_recorded"] is False
+    assert {item["sha256"] for item in result["source_environments"]} == {guard.SOURCE_SHA256}
+    assert {name: item["version"] for name, item in result["direct_packages"].items()} == guard.DIRECT_PINS
+    relative = result["environment_file"]
+    assert not Path(relative).is_absolute() and relative.startswith("..")
+    assert (workspace / relative).resolve() == output.resolve()
+    assert github_output.read_text() == f"environment_file={relative}\n"
+    assert output.read_bytes() == guard.DEFAULT_LOCK.read_bytes()
+    assert all(source.read_bytes() == source_bytes for source in source_environments)
+    verified = runner_temp / "verified.json"
+    assert guard.main(["verify", "--source-environment", str(source_environments[0]),
+                       "--actual", str(output), "--report", str(verified)]) == 0
+    assert json.loads(verified.read_text())["raw_inventory_matches"] is True
+
+
+@pytest.mark.parametrize("mutation", ["source", "lock", "inside-source", "outside-temp", "symlink"])
+def test_recorded_environment_refuses_changed_inputs_or_unisolated_stage_without_action_output(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mutation: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    guard = importlib.import_module("ci_environment")
+    workspace, runner_temp = tmp_path / "workspace", tmp_path / "runner-temp"
+    workspace.mkdir()
+    runner_temp.mkdir()
+    source, lock = workspace / "environment.yml", tmp_path / "reference.explicit"
+    source.write_bytes((SCRIPTS.parent / "environment.yml").read_bytes())
+    lock.write_bytes(guard.DEFAULT_LOCK.read_bytes())
+    output = runner_temp / "ci-environment/environment.yml"
+    if mutation == "source":
+        source.write_bytes(source.read_bytes().replace(b"numpy=1.26.4", b"numpy=1.26.3"))
+    elif mutation == "lock":
+        lock.write_bytes(lock.read_bytes().replace(b"\n", b"\r\n"))
+    elif mutation == "inside-source":
+        output = workspace / "ci-environment/environment.yml"
+    elif mutation == "outside-temp":
+        output = tmp_path / "elsewhere/environment.yml"
+    elif mutation == "symlink":
+        escape = tmp_path / "elsewhere"
+        escape.mkdir()
+        (runner_temp / "ci-environment").symlink_to(escape, target_is_directory=True)
+    report, github_output = runner_temp / "stage.json", tmp_path / "github-output"
+    assert guard.main(["stage", "--source-environment", str(source), "--lock-file", str(lock),
+                       "--output", str(output), "--workspace", str(workspace),
+                       "--runner-temp", str(runner_temp), "--report", str(report),
+                       "--github-output", str(github_output)]) == 1
+    result = json.loads(report.read_text())
+    assert result["success"] is False and result["error"]
+    assert not github_output.exists() and not output.exists()
+
+
+@pytest.mark.parametrize("mutation", ["platform", "marker", "foreign", "host", "channel",
+                                     "http", "query", "fragment", "credentials", "duplicate"])
+def test_recorded_environment_rejects_ambiguous_or_unapproved_explicit_records(
+        monkeypatch: pytest.MonkeyPatch, mutation: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    guard = importlib.import_module("ci_environment")
+    raw = guard.DEFAULT_LOCK.read_bytes()
+    original = raw.split(b"\n")[5]
+    replacements = {
+        "platform": (b"# platform: linux-64", b"# platform: osx-arm64"),
+        "marker": (b"@EXPLICIT\n", b"@EXPLICIT\n@EXPLICIT\n"),
+        "foreign": (b"/linux-64/", b"/osx-arm64/"),
+        "host": (b"conda.anaconda.org", b"other.example.invalid"),
+        "channel": (b"/conda-forge/", b"/unapproved/"),
+        "http": (b"https://", b"http://"),
+        "query": (original, original + b"?token=forbidden"),
+        "fragment": (original, original + b"#unrecorded-hash"),
+        "credentials": (b"https://conda.anaconda.org", b"https://user:pass@conda.anaconda.org"),
+        "duplicate": (original, original + b"\n" + original),
+    }
+    with pytest.raises(ValueError):
+        guard.inspect_explicit(raw.replace(*replacements[mutation], 1))
+
+
+@pytest.mark.parametrize("mutation", ["extra-package", "missing-package", "version", "header", "newlines"])
+def test_recorded_environment_keeps_mismatched_actual_inventory_and_original_failure_receipt(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mutation: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    guard = importlib.import_module("ci_environment")
+    raw = guard.DEFAULT_LOCK.read_bytes()
+    original = raw.split(b"\n")[5]
+    changed = {
+        "extra-package": raw + b"https://conda.anaconda.org/conda-forge/noarch/extra-1.0-build.conda\n",
+        "missing-package": raw.replace(original + b"\n", b"", 1),
+        "version": raw.replace(b"numpy-1.26.4-", b"numpy-1.26.3-", 1),
+        "header": raw.replace(b"# created-by: conda 26.11.0", b"# created-by: conda 26.11.1"),
+        "newlines": raw.replace(b"\n", b"\r\n"),
+    }[mutation]
+    actual, report = tmp_path / "actual.txt", tmp_path / "verification.json"
+    actual.write_bytes(changed)
+    arguments = ["verify", "--source-environment", str(SCRIPTS.parent / "environment.yml"),
+                 "--actual", str(actual), "--report", str(report)]
+    assert guard.main(arguments) == 1
+    result = json.loads(report.read_text())
+    assert result["success"] is False and result["raw_inventory_matches"] is False
+    assert result["actual_sha256"] == guard.sha256(changed)
+    assert result["lock_sha256"] == guard.LOCK_SHA256 and actual.read_bytes() == changed
+    failure_receipt = report.read_bytes()
+    actual.write_bytes(raw)
+    assert guard.main(arguments) == 1
+    assert report.read_bytes() == failure_receipt
+
+
+@pytest.mark.parametrize("operation,unsafe", [("stage", "report"), ("verify", "report"),
+                                              ("stage", "github-output")])
+def test_recorded_environment_never_writes_unsafe_reports_or_action_outputs_inside_sources(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, operation: str, unsafe: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    guard = importlib.import_module("ci_environment")
+    workspace, runner_temp = tmp_path / "workspace", tmp_path / "runner-temp"
+    workspace.mkdir()
+    runner_temp.mkdir()
+    source = workspace / "environment.yml"
+    source.write_bytes((SCRIPTS.parent / "environment.yml").read_bytes())
+    actual = runner_temp / "actual.txt"
+    actual.write_bytes(guard.DEFAULT_LOCK.read_bytes())
+    report = workspace / "forbidden-report.json" if unsafe == "report" else runner_temp / "report.json"
+    github_output = source if unsafe == "github-output" else runner_temp / "github-output"
+    arguments = [operation, "--source-environment", str(source), "--report", str(report),
+                 "--workspace", str(workspace)]
+    output = runner_temp / "environment/environment.yml"
+    if operation == "stage":
+        arguments.extend(["--output", str(output), "--runner-temp", str(runner_temp),
+                          "--github-output", str(github_output)])
+    else:
+        arguments.extend(["--actual", str(actual)])
+    before = {path.relative_to(workspace): path.read_bytes()
+              for path in workspace.rglob("*") if path.is_file()}
+    assert guard.main(arguments) == 1
+    assert {path.relative_to(workspace): path.read_bytes()
+            for path in workspace.rglob("*") if path.is_file()} == before
+    assert not output.exists() and not report.exists()
+
+
+@pytest.mark.parametrize("operation", ["stage", "verify"])
+def test_recorded_environment_uses_the_authenticated_lock_bytes_when_the_file_changes_later(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, operation: str) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    guard = importlib.import_module("ci_environment")
+    workspace, runner_temp = tmp_path / "workspace", tmp_path / "runner-temp"
+    workspace.mkdir()
+    runner_temp.mkdir()
+    source = workspace / "environment.yml"
+    source.write_bytes((SCRIPTS.parent / "environment.yml").read_bytes())
+    lock, actual = runner_temp / "lock.txt", runner_temp / "actual.txt"
+    reference = guard.DEFAULT_LOCK.read_bytes()
+    changed = reference.replace(b"numpy-1.26.4-", b"numpy-1.26.3-", 1)
+    lock.write_bytes(reference)
+    actual.write_bytes(changed)
+    authenticate = guard.validate_reference
+
+    def replace_after_authentication(lock_file: Path, sources: list[Path]) -> tuple[dict[str, Any], bytes]:
+        validated = authenticate(lock_file, sources)
+        lock_file.write_bytes(changed)
+        return validated
+
+    monkeypatch.setattr(guard, "validate_reference", replace_after_authentication)
+    report = runner_temp / "report.json"
+    arguments = [operation, "--source-environment", str(source), "--lock-file", str(lock),
+                 "--workspace", str(workspace), "--report", str(report)]
+    if operation == "stage":
+        output = runner_temp / "staged/environment.yml"
+        arguments.extend(["--output", str(output), "--runner-temp", str(runner_temp),
+                          "--github-output", str(runner_temp / "github-output")])
+        assert guard.main(arguments) == 0
+        assert output.read_bytes() == reference
+        assert json.loads(report.read_text())["output_sha256"] == guard.LOCK_SHA256
+    else:
+        arguments.extend(["--actual", str(actual)])
+        assert guard.main(arguments) == 1
+        assert json.loads(report.read_text())["raw_inventory_matches"] is False
+
+
 def plugin_environment(output: Path) -> dict[str, str]:
     env = dict(os.environ)
     env.update(PYTHONPATH=str(SCRIPTS), ARIADNA_CI_REPORT_DIR=str(output), PYTHONUNBUFFERED="1")

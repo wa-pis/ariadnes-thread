@@ -39,13 +39,28 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Verify scientific specification and stage the recorded Linux environment
+        id: ci_environment
+        run: |
+          python3 scripts/ci_environment.py stage --source-environment environment.yml \
+            --output "$RUNNER_TEMP/ariadna-ci-environment/environment.yml" \
+            --report "$RUNNER_TEMP/ariadna-ci-quality/environment-stage.json" \
+            --workspace "$GITHUB_WORKSPACE" --github-output "$GITHUB_OUTPUT"
       - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
         with:
           miniforge-version: latest
-          environment-file: environment.yml
+          conda-version: '26.11.0'
+          auto-update-conda: false
+          environment-file: ${{ steps.ci_environment.outputs.environment_file }}
           activate-environment: space-nav-ci-quality
           auto-activate-base: false
           channel-priority: strict
+      - name: Require the complete recorded environment before quality checks
+        run: |
+          conda list --explicit > "$RUNNER_TEMP/ariadna-ci-quality/conda-explicit.txt"
+          python scripts/ci_environment.py verify --source-environment environment.yml \
+            --actual "$RUNNER_TEMP/ariadna-ci-quality/conda-explicit.txt" \
+            --report "$RUNNER_TEMP/ariadna-ci-quality/environment-verified.json"
       - name: Lint
         run: ruff check src tests scripts
       - name: Validate every OpenSpec change and specification strictly
@@ -70,6 +85,17 @@ jobs:
         with:
           name: validation-make-check-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ariadna-ci/developer-check/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Sanitize all available environment preparation evidence
+        if: always()
+        run: python3 scripts/ci_runner.py sanitize --output "$RUNNER_TEMP/ariadna-ci-quality"
+      - name: Upload environment preparation evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: validation-environment-quality-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ariadna-ci-quality/
           if-no-files-found: error
           retention-days: 14
 
@@ -114,13 +140,30 @@ jobs:
           ref: ${{ inputs.baseline_ref || github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify scientific specification and stage the recorded Linux environment
+        id: ci_environment
+        run: |
+          python3 "$GITHUB_WORKSPACE/tooling/scripts/ci_environment.py" stage \
+            --source-environment "$GITHUB_WORKSPACE/source/environment.yml" \
+            --output "$RUNNER_TEMP/ariadna-ci-environment/environment.yml" \
+            --report "$CI_RESULTS/environment-stage.json" \
+            --workspace "$GITHUB_WORKSPACE" --github-output "$GITHUB_OUTPUT"
       - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
         with:
           miniforge-version: latest
-          environment-file: source/environment.yml
+          conda-version: '26.11.0'
+          auto-update-conda: false
+          environment-file: ${{ steps.ci_environment.outputs.environment_file }}
           activate-environment: space-nav-ci-${{ matrix.lane }}
           auto-activate-base: false
           channel-priority: strict
+      - name: Require the complete recorded environment before tests
+        run: |
+          conda list --explicit > "$CI_RESULTS/conda-explicit.before-install.txt"
+          python "$GITHUB_WORKSPACE/tooling/scripts/ci_environment.py" verify \
+            --source-environment "$GITHUB_WORKSPACE/source/environment.yml" \
+            --actual "$CI_RESULTS/conda-explicit.before-install.txt" \
+            --report "$CI_RESULTS/environment-verified.json"
       - name: Install isolated editable package
         run: uv pip install --no-deps --no-build-isolation --editable .
       - name: Record environment, isolated import and historical Git objects

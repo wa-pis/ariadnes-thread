@@ -400,3 +400,49 @@ snapshot; subsequent exact-HEAD Actions and external receipts determine
 terminal readiness without another evidence commit. Neither be8 receipts nor
 the4d3 diagnostic supply those terminal results. A changed executable tree
 requires fresh applicable measurements and full qualification.
+
+## Transitive-environment drift and reproducible provisioning
+
+The two subsequent normal CI controls at `9c652a4386ad6f2ce5a8184a135b87f8a66e9530`
+expose a separate preparation defect. Both live lanes pass484 tests with the
+same48 historical skips, complete ordered532-node inventories and unchanged
+5,101-entry checkouts. Their actual399-package manifest is byte-identical
+between runners, SHA256 `9abbc68fe5803978b536fceb244c23f65932dce7c664b8648a54f87cb3a9dadc`,
+but differs from the measured389-package `dd5fa8...2843` reference. All12 direct
+versions, builds and URLs remain identical. This is transitive resolution
+drift, not a failed scientific test or evidence of an isolated timing effect.
+Those controls cannot satisfy the publication's exact-environment gate;
+their results and the failed comparison remain retained, not relabelled.
+
+Keep the original `environment.yml` byte-identical to both measured sources
+and the current scientific target. Stage the authenticated389-package explicit
+listing as `environment.yml` outside every source checkout, under RUNNER_TEMP.
+Use the checked relative path from GITHUB_WORKSPACE, with exact recomposition,
+instead of supplying an absolute path to the pinned action. The action's
+`getEnvSpec` detects `@EXPLICIT` before YAML parsing regardless of filename;
+its explicit provider uses `create --file`, avoiding a fresh dependency solve.
+This is the supported explicit-file mechanism, not a replacement of the
+scientific source specification. Pin Conda26.11.0 for the recorded export
+format and verify the actual complete explicit listing before imports, native
+smoke, measurements or tests. A mismatch fails preparation. No package safety
+option or scientific/integrity criterion is disabled.
+
+The stage verifies original-spec bytes, all12 direct pins, platform, approved
+package URLs, unique identities and the whole recorded-lock SHA256. That SHA
+authenticates the recorded URL listing; it is not a claim that the listing
+contains per-package payload hash fragments. Stage/verification failure
+receipts survive unconditional sanitation/upload, including the quality job.
+Focus/scaling require both successful creation and successful environment
+verification. New Linux measurements and two complete full CI successes on
+one subsequent immutable HEAD are required before final readiness; neither
+the historical be8 checks nor the environment-drift controls supply them.
+
+Prepublication verification of this provisioning change passes all154 small
+infrastructure cases in13.99s in the separate Python3.12 development prefix,
+including26 new guards. Global Ruff, strict OpenSpec all six and semantic
+validation of both workflows pass. An initial integrated run's152 passes and
+two obsolete workflow-text expectation failures remain retained; the updated
+tests require staging/creation/verification order and both dependency guards.
+Independent review also required rejected report/output paths to leave every
+source file unchanged and authenticated lock bytes to be reused without a
+second unauthenticated read. No full scientific lane runs on the research host.

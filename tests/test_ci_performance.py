@@ -214,10 +214,18 @@ def test_workflow_bootstrap_is_limited_and_environment_shared() -> None:
     assert "for variant in before after" in workflow
     assert "cmp \"$BEFORE/environment.yml\" \"$AFTER/environment.yml\"" in workflow
     assert 'cmp "$GITHUB_WORKSPACE/environment.yml" "$AFTER/environment.yml"' in workflow
-    assert "environment-file: environment.yml\n" in workflow
+    assert "environment-file: ${{ steps.ci_environment.outputs.environment_file }}\n" in workflow
     assert "environment-file: ${{ runner.temp }}" not in workflow
+    assert 'scripts/ci_environment.py stage' in workflow
+    assert '--output "$RUNNER_TEMP/ariadna-ci-environment/environment.yml"' in workflow
+    assert workflow.index("id: ci_environment") < workflow.index("id: scientific_environment")
+    assert workflow.index("id: scientific_environment") < workflow.index("id: environment_verified")
+    assert workflow.index("id: environment_verified") < workflow.index("id: collection_comparison")
+    assert "conda-version: '26.11.0'" in workflow and "auto-update-conda: false" in workflow
     assert "id: scientific_environment" in workflow
-    assert workflow.count("if: ${{ always() && steps.scientific_environment.outcome == 'success' }}") == 2
+    verified = ("if: ${{ always() && steps.scientific_environment.outcome == 'success' "
+                "&& steps.environment_verified.outcome == 'success' }}")
+    assert workflow.count(verified) == 2
     assert "if: always()" in workflow and "fetch-depth: 0" in workflow
     assert "sudo apt-get install -y strace" in workflow
 
@@ -408,5 +416,7 @@ def test_workflow_compares_genuine_collections_before_paired_timings() -> None:
     assert 'ci_performance.py" compare-collections' in step
     assert workflow.index("id: collection_comparison") < workflow.index("- name: Ordinary first/repeat")
     assert "if: ${{ success() && steps.collection_comparison.outcome == 'success' }}" in workflow
-    assert workflow.count("if: ${{ always() && steps.scientific_environment.outcome == 'success' }}") == 2
+    verified = ("if: ${{ always() && steps.scientific_environment.outcome == 'success' "
+                "&& steps.environment_verified.outcome == 'success' }}")
+    assert workflow.count(verified) == 2
     assert workflow.count("if: always()") == 2
