@@ -23,6 +23,12 @@ ADR0456/ADR0457 physics, seven controls, balanced objective and all gates.
 - **THEN** it SHALL reconstruct the last accepted state from authenticated initial data and complete ordered events with unchanged independent scientific checks, list trailing observations/solver returns separately and perform no claims, scientific imports, propagation, optimizer calls or evidence mutation.
 - **AND** incomplete T2, orphan probes/returns and partial refreshes SHALL NOT earn T3 or accepted-state promotion; full saved verification SHALL precede acquiring the sole audit claim, and missing process/result SHALL remain incomplete rather than successful.
 
+#### Scenario: Retain an application-owned process interruption truthfully
+
+- **WHEN** application-quit cleanup stops the worker and observer before a final process receipt
+- **THEN** available OS kill/launch records, the complete raw tree including partials, exact member hashes and lossless custody SHALL be preserved; a saved-only nonclaiming prefix check SHALL distinguish committed accepted pairs, refreshes and trailing observations/solver returns.
+- **AND** the record SHALL retain the original interrupted process, consumed authority, unknown signal/actor when not logged and all original scientific gates; a valid prefix SHALL NOT imply process completion, numerical refusal, global infeasibility, safe flight, final audit or permission to resume.
+
 #### Scenario: Qualify distinct recovery before science
 
 - **WHEN** the authorized successor is prepared

@@ -1,0 +1,64 @@
+{
+  "collected_utc": "2026-12-29T16:48:39.715095+00:00",
+  "queries": [
+    {
+      "file": "process-kill-selected.log",
+      "argv": [
+        "/usr/bin/log",
+        "show",
+        "--start",
+        "2026-12-29 08:43:44+0000",
+        "--end",
+        "2026-12-29 08:43:56+0000",
+        "--style",
+        "compact",
+        "--info",
+        "--debug",
+        "--predicate",
+        "eventMessage CONTAINS[c] \"16226\" OR eventMessage CONTAINS[c] \"16236\""
+      ],
+      "display_timezone": "host local +04:00; raw timestamps12:43 correspond08:43UTC",
+      "post_filter": null
+    },
+    {
+      "file": "app-lifecycle-selected.log",
+      "argv": [
+        "/usr/bin/log",
+        "show",
+        "--start",
+        "2026-12-29 08:43:40+0000",
+        "--end",
+        "2026-12-29 08:44:20+0000",
+        "--style",
+        "compact",
+        "--info",
+        "--predicate",
+        "(process CONTAINS[c] \"codex\" AND eventMessage CONTAINS[c] \"exit handler\") OR (process == \"launchd\" AND eventMessage CONTAINS[c] \"application.com.openai.codex\" AND (eventMessage CONTAINS[c] \"exited due\" OR eventMessage CONTAINS[c] \"Successfully spawned\"))"
+      ],
+      "display_timezone": "host local +04:00",
+      "post_filter": null,
+      "selection_note": "This predicate retained codex exit-handler lines only; launchd application identity is rendered outside eventMessage, so exit/relaunch lines are retained separately."
+    },
+    {
+      "file": "app-launchd-selected.utc.log",
+      "argv": [
+        "/usr/bin/log",
+        "show",
+        "--start",
+        "2026-12-29 08:43:44+0000",
+        "--end",
+        "2026-12-29 08:44:06+0000",
+        "--timezone",
+        "UTC",
+        "--style",
+        "compact",
+        "--info",
+        "--predicate",
+        "process == \"launchd\" AND (eventMessage CONTAINS[c] \"exited due to exit(0)\" OR eventMessage CONTAINS[c] \"Successfully spawned ChatGPT\")"
+      ],
+      "display_timezone": "UTC",
+      "post_filter": "rg Timestamp|application.com.openai.codex|Successfully spawned ChatGPT"
+    }
+  ],
+  "privacy_scope": "Only targeted E46 process IDs and Codex application lifecycle lines retained; no full system log or unrelated process inventory."
+}

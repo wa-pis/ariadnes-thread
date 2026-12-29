@@ -1,0 +1,119 @@
+{
+  "authenticated_E454_T2_comparison": {
+    "baseline": {
+      "cutoff_reserve_kg": 189.25153835915376,
+      "position_m": 14393288539.23319,
+      "speed_m_s": 978.8658704565202
+    },
+    "delta": {
+      "cutoff_reserve_kg": -1.1823431123048067e-11,
+      "position_m": -2012370619.319706,
+      "speed_m_s": -417.5575259479573
+    }
+  },
+  "event": {
+    "bytes": 13537306,
+    "candidate": "case-00000000",
+    "name": "event-00000000.json",
+    "outcome": "not-started",
+    "profile_pass": true,
+    "result": {
+      "action": "accept",
+      "actual_block_closed": [
+        false,
+        false
+      ],
+      "actual_norms": [
+        1238091791.9913485,
+        5613083.445085628
+      ],
+      "block_pass": [
+        true,
+        true
+      ],
+      "confirmed": true,
+      "cutoff_reserve_kg": 189.25153835914193,
+      "fraction_of_prediction": [
+        0.8253088945646871,
+        0.9743653014772441
+      ],
+      "initial_block_closed": [
+        false,
+        false
+      ],
+      "initial_norms": [
+        1439328853.923319,
+        9788658.704565201
+      ],
+      "local_capture_eligible": true,
+      "mass_gate_pass": true,
+      "refusal": null,
+      "scaled_actual_reductions": [
+        201237061.9319706,
+        4175575.259479573
+      ],
+      "seam_closed": false
+    },
+    "sha256": "430e73fee0d8c16fe8cd37c2896d9ac94bfd167905b11320b94fd683b9f4ee69",
+    "t3": "case-00000001"
+  },
+  "observations": {
+    "case-00000000": {
+      "attempted_arcs": 4399,
+      "cutoff_reserve_kg": 189.25153835914193,
+      "eligible": true,
+      "forward_source": null,
+      "mass_pass": true,
+      "observation_sha256": "4066349ce77ba3c75da00efd1999f0986b70b843557ac5e86744dd90eb3993b4",
+      "residual": {
+        "mass_kg": 1.6484591469634324e-10,
+        "position_m": 12380917919.913485,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.99e4e5a7356eep+32",
+          "0x1.86f4a0e2cfde0p+32",
+          "0x1.d8ff23667a110p+32",
+          "0x1.f3096baf44e00p+6",
+          "0x1.0b5d3bf0ba7c3p+9",
+          "-0x1.d1ec350c0de22p+6",
+          "-0x1.6a80000000000p-33"
+        ],
+        "speed_m_s": 561.3083445085629
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    "case-00000001": {
+      "attempted_arcs": 4399,
+      "cutoff_reserve_kg": 189.25153835914193,
+      "eligible": true,
+      "forward_source": null,
+      "mass_pass": true,
+      "observation_sha256": "50438ccbab558cd9cbf63cf0dcbdd6b0efd57a3896177ce4f6dddd02907602e5",
+      "residual": {
+        "mass_kg": 1.8144419300369918e-10,
+        "position_m": 12380917918.296062,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.99e4e5a6397d6p+32",
+          "0x1.86f4a0e189520p+32",
+          "0x1.d8ff2365dc4c0p+32",
+          "0x1.f3096ba13a700p+6",
+          "0x1.0b5d3bef57d51p+9",
+          "-0x1.d1ec3510c99acp+6",
+          "-0x1.8f00000000000p-33"
+        ],
+        "speed_m_s": 561.3083443193684
+      },
+      "reused_native_arcs": 0,
+      "role": "T3",
+      "seam_pass": false,
+      "status": "complete"
+    }
+  },
+  "observed_utc": "2026-12-28T23:48:15.509691+00:00",
+  "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+  "run_path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+  "schema": "ariadna-e46-readonly-first-accepted-observation-v1",
+  "scope": "Read-only observation of atomic completion markers and controller event. Not an independent saved-package audit or execution authority. No native, optimizer, test, receipt or claim calls. Observation residuals are SI; event norm fields are dimensionless scaled values."
+}

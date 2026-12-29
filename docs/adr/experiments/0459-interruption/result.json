@@ -1,0 +1,154 @@
+{
+  "schema": "ariadna-e46-interruption-result-v1",
+  "record_kind": "verified-interrupted-prefix",
+  "qualified_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+  "original_run": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+  "execution_complete": false,
+  "stop": {
+    "collected_utc": "2026-12-29T16:49:31.428298+00:00",
+    "cause_status": "proven_by_direct_OS_process_kill_records",
+    "cause": "macOS LaunchServices/Dock cleanup of the ChatGPT/Codex application coalition explicitly killed E46.5 supervisor PID16226 and scientific PID16236.",
+    "kill_utc": "2026-12-29T08:43:51.944+00:00",
+    "kill_log_display_time": "2026-12-29 12:43:51.944 +0400",
+    "application_exit_utc": "2026-12-29T08:43:49.078+00:00",
+    "application_exit_pid": 24757,
+    "application_exit_code": 0,
+    "application_relaunch_utc": "2026-12-29T08:44:04.834+00:00",
+    "application_relaunch_pid": 26684,
+    "observed_kill_record": "killPID: pid=16226/<private> hard=NO succeeded; killPID: pid=16236/<private> hard=NO succeeded",
+    "mechanism": "The retained launch receipts identify 16226 as observer and 16236 as scientific child. Despite start_new_session=True for the scientific child, the OS explicitly lists both as ChatGPT application-coalition members during quit cleanup. The observer writes the exit receipt only after wait4 returns and has no termination handler; killing both prevents normal observer completion.",
+    "source_pins": {
+      "supervisor_sha256": "400e2f979cbfdca504af8b9e8e0e92efeab042182a967bd35aee1879ded4e037",
+      "qualified_head": "9e74fa07831fad3b283495308df186c7b9173f86"
+    },
+    "noncausal_nearby_diagnostics": {
+      "codex_disk_writes": "PID24879 diagnostic explicitly Action taken:none",
+      "jetsam": "PID967 BackgroundTaskManagementAgent per-process-limit; neither E46 PID appears in its 881-process snapshot"
+    },
+    "unknowns": [
+      "What caused the ChatGPT/Codex application to quit; the selected logs do not identify the actor or user intent.",
+      "The exact numeric signal delivered to E46.5; the OS records hard=NO and successful kill calls but no numeric signal."
+    ],
+    "scope": "Host/process forensics only. No scientific process, SPICE import, integration, test, audit, restart, original-run mutation, or canonical repository edit performed by this investigation."
+  },
+  "prefix_valid": true,
+  "committed_events_verified": 6,
+  "completed_observations_verified": 37,
+  "completed_T2": 33,
+  "completed_T3": 4,
+  "accepted_steps": 4,
+  "rejected_T2_attempts": 1,
+  "committed_refreshes": 1,
+  "last_accepted": [
+    {
+      "case": "case-00000006",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6393641999457031e-10,
+        "position_m": 8918743382.35913,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f1b47c68e00p+28",
+          "0x1.e6f48766b34c0p+31",
+          "0x1.d7baa6c809550p+32",
+          "-0x1.f6545dae0b400p+4",
+          "-0x1.8ba861802dfc0p+4",
+          "-0x1.9a44554525aa8p+4",
+          "-0x1.6880000000000p-33"
+        ],
+        "speed_m_s": 47.483507719436666
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706934,
+        "sha256": "f1c6c63ec0b21b5755e3fb2daf04f61230105167bbecd516788f6f3f25e53988"
+      }
+    },
+    {
+      "case": "case-00000007",
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 2.5352164811920375e-10,
+        "position_m": 8918743383.945583,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f1b490f78c0p+28",
+          "0x1.e6f48769a3d80p+31",
+          "0x1.d7baa6c8fd3c0p+32",
+          "-0x1.f6545d87ce000p+4",
+          "-0x1.8ba86133bf8b0p+4",
+          "-0x1.9a44552ec44d8p+4",
+          "-0x1.16c0000000000p-32"
+        ],
+        "speed_m_s": 47.483507431943956
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1707140,
+        "sha256": "02ba45daf204c64df6131130758d3baa32fb57abf1c05213ce9e7ae6642431bd"
+      }
+    }
+  ],
+  "summary": {
+    "accepted_steps": 4,
+    "current_physical_rank": null,
+    "last_center_hex": [
+      "0x1.534a3a73d8145p-3",
+      "0x1.f46bb9c8901fbp-4",
+      "0x1.5ad0850577bb1p+11",
+      "-0x1.921f8696a92dcp+1",
+      "-0x1.a762373658df0p-4",
+      "0x1.8865f5a3868cep+11",
+      "0x1.85f8c1f34ff35p+1"
+    ],
+    "last_t2": "case-00000006",
+    "last_t3": "case-00000007",
+    "orbit_closure": false,
+    "outcome": "not-started",
+    "physical_validation": false,
+    "schema": "ariadna-e46-continuation-v1"
+  },
+  "incomplete_tail": {
+    "case": "case-00000037",
+    "sealed_forward_indices": 2957,
+    "observation_complete": false,
+    "reverse_complete": false,
+    "new_native_call_total": null
+  },
+  "attempted_arcs_completed_rows": 109987,
+  "reused_native_arcs_completed_rows": 52776,
+  "resource_accounting": {
+    "complete_process_wall_s": null,
+    "complete_process_cpu_s": null,
+    "complete_process_maximum_rss_bytes": null,
+    "reason": "Observer and scientific process were killed before final receipts."
+  },
+  "checks": {
+    "mode": "maintained saved-only nonclaiming check",
+    "scientific_imports": 0,
+    "native_calls": 0,
+    "claims_acquired": 0,
+    "source_tree_equal_after_check": true,
+    "production_sources_unchanged": 171,
+    "permanent_claims_unchanged": 2
+  },
+  "archive": {
+    "external_lossless_raw_archive": "/Users/agrudin/ariadna/e46-interruption-20261229/archive",
+    "raw_archive_in_git": false,
+    "raw_tree_bytes": 19197909813,
+    "raw_tree_files": 677745,
+    "member_manifest_in_git": "members.jsonl.gz"
+  },
+  "original_process_success": false,
+  "orbit_closure": false,
+  "physical_validation": false,
+  "mission_safety_assessed": false,
+  "resume_authorized": false,
+  "scientific_dispatch": false,
+  "runtime_suites_rerun": false
+}

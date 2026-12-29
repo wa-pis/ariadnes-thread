@@ -1,0 +1,54 @@
+{
+  "source": {
+    "path": "/Library/Logs/DiagnosticReports/JetsamEvent-2026-12-29-124400.ips",
+    "bytes": 489491,
+    "sha256": "97262dd60dd9499bd372b0143815185083a649bcae6028e1057af2a2c3e4eb4e",
+    "mtime_utc": "2026-12-29T08:44:00.497681+00:00"
+  },
+  "header": {
+    "bug_type": "298",
+    "timestamp": "2026-12-29 12:44:00.00 +0400",
+    "os_version": "macOS 27.2.1 (26B131)",
+    "roots_installed": 0,
+    "incident_id": "5D2E9755-ABA3-4034-87FB-B3E2A373D0B3"
+  },
+  "date": "2026-12-29 12:44:00.42 +0400",
+  "timeDelta": 45,
+  "page_size": 16384,
+  "reported_process_count": 881,
+  "E46_pids_present": {
+    "16226": false,
+    "16236": false
+  },
+  "selected_processes": [
+    {
+      "states": [],
+      "genCount": 0,
+      "purgeable": 0,
+      "rpages": 1015,
+      "physicalPages": {
+        "internal": [
+          934,
+          52
+        ]
+      },
+      "mem_regions": 144,
+      "uuid": "bc4c18fc-b259-3e05-9be7-0401fe4afe08",
+      "fds": 25,
+      "name": "BackgroundTaskManagementAgent",
+      "priority": 0,
+      "csTrustLevel": 4294967295,
+      "cpuTime": 0.641812,
+      "freeze_skip_reason:": "none",
+      "idleDelta": 56305111,
+      "age": 755601826089,
+      "coalition": 726,
+      "csFlags": 570522369,
+      "reason": "per-process-limit",
+      "pid": 967,
+      "lifetimeMax": 1045,
+      "killDelta": 26841
+    }
+  ],
+  "selection": "exact E46 pids, nearby codex PID24879, and all processes with a reason field; no unrelated process inventory retained"
+}

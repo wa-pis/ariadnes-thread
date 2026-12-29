@@ -1,0 +1,25 @@
+{
+  "accepted_baseline": "E45.4",
+  "automatic_restart": false,
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/scientific-supervisor-approved.py",
+    "run",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0458-qualification.json",
+    "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+    "9e74fa07831fad3b283495308df186c7b9173f86",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run-execution"
+  ],
+  "detached": true,
+  "distinct_recovery_parent": "0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d",
+  "periodic_schedule": false,
+  "pid": 16226,
+  "preflight_result_sha256": "e617eee6af61a12cbc179419a4d1e8533e9fdc426878755a26b4f7acd6b20e93",
+  "preflight_sha256": "3e3dbb95d7e526af3291f453f529b2db8aa754b5cc9a32d017c3474b8b9ec342",
+  "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+  "qualified_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "research_quota": null,
+  "utc": "2026-12-28T23:27:36.780399+00:00"
+}

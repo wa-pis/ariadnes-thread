@@ -1,0 +1,9 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-29 12:43:49.087 Db loginwindow[407:191fc5] [com.apple.launchservices:quitsupport] terminateAppropriateSubprocesess: app=0x0-0x2c12c1 "ChatGPT", checking for coalition pids for non-visible terminatable apps [, 3331, 3333, 16226, 16236, 24759, 24761, 25063, 25097, 26537].
+2026-12-29 12:43:51.943 Db Dock[957:191bd3] [com.apple.launchservices:quitsupport] _LSForceQuitApplication: asn=0x0-0x2c12c1 "ChatGPT" (24757), coalition pids to consider killing:[, 3331, 3333, 16226, 16236].
+2026-12-29 12:43:51.944 Db Dock[957:191bd3] [com.apple.launchservices:quitsupport] _LSForceQuitApplication: asn=0x0-0x2c12c1 "ChatGPT" (24757) killing coalition pid 16226 (<private>)
+2026-12-29 12:43:51.944 Db Dock[957:191bd3] [com.apple.launchservices:quitsupport] killPID: pid=16226/<private> hard=NO succeeded
+2026-12-29 12:43:51.944 Db Dock[957:191bd3] [com.apple.launchservices:quitsupport] _LSForceQuitApplication: asn=0x0-0x2c12c1 "ChatGPT" (24757) killing coalition pid 16236 (<private>)
+2026-12-29 12:43:51.944 Db Dock[957:191bd3] [com.apple.launchservices:quitsupport] killPID: pid=16236/<private> hard=NO succeeded
+2026-12-29 12:43:51.944 Df cfprefsd[406:191987] [com.apple.xpc:connection] [0x76cf305900] invalidated because the client process (pid 16236) either cancelled the connection or exited
+2026-12-29 12:43:51.944 Df cfprefsd[929:191f22] [com.apple.xpc:connection] [0x7925322300] invalidated because the client process (pid 16236) either cancelled the connection or exited

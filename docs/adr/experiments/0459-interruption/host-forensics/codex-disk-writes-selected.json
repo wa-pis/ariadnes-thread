@@ -1,0 +1,27 @@
+{
+  "source": {
+    "path": "/Library/Logs/DiagnosticReports/codex_2026-12-29-124352_Black-Pearl.diag",
+    "bytes": 9840,
+    "sha256": "1b5c2b98bcde0d4c13fa7ef8166dba97088f15c2e1678e4f0e764bfebac81165",
+    "mtime_utc": "2026-12-29T08:43:54.082452+00:00"
+  },
+  "selected_header_lines": [
+    "Date/Time:        2026-12-29 10:52:43.622 +0400",
+    "End time:         2026-12-29 12:43:47.202 +0400",
+    "Command:          codex",
+    "Path:             /Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+    "Resource Coalition: \"com.openai.codex\"(14792)",
+    "PID:              24879",
+    "Event:            disk writes",
+    "Action taken:     none",
+    "Writes:           34.36 GB of file backed memory dirtied over 6664 seconds (5156.35 KB per second average), exceeding limit of 397.68 KB per second over 86400 seconds",
+    "Writes limit:     34.36 GB",
+    "Writes caused:    34.36 GB",
+    "Writes duration:  6664s",
+    "Free disk space:  251.59 GB/926.35 GB, low space threshold 3072 MB",
+    "Path:             /Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+    "Resource Coalition: 10 samples \"com.openai.codex\"(14792)",
+    "End time:         2026-12-29 12:42:37.203 +0400"
+  ],
+  "interpretation_limit": "The report explicitly says Action taken:none. It is not evidence that macOS killed E46.5 for disk writes."
+}

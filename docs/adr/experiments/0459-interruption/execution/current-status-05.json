@@ -1,0 +1,836 @@
+{
+  "accepted_steps": 4,
+  "audit_claim_consumed": false,
+  "check_claims_unchanged": true,
+  "check_resources": {
+    "new_checks": [
+      {
+        "cpu_s": 140.578857,
+        "elapsed_s": 165.70502929199938,
+        "maximum_resident_set_size_bytes": 922845184
+      },
+      {
+        "cpu_s": 45.899976,
+        "elapsed_s": 48.614086582998425,
+        "maximum_resident_set_size_bytes": 863158272
+      }
+    ],
+    "previous": {
+      "checks": [
+        {
+          "cpu_s": 190.593389,
+          "elapsed_s": 225.7793202920002,
+          "maximum_resident_set_size_bytes": 946143232
+        },
+        {
+          "cpu_s": 44.505024,
+          "elapsed_s": 48.981193042000086,
+          "maximum_resident_set_size_bytes": 877133824
+        }
+      ],
+      "total_cpu_s": 235.098413,
+      "verified_new_probe_arcs": 21995
+    }
+  },
+  "check_scientific_imports": 0,
+  "committed_refresh_events": 0,
+  "completed_T2": 14,
+  "completed_T3": 4,
+  "conventions": {
+    "epochs": "TDB seconds since J2000",
+    "mass_unit": "kg",
+    "orientation": "J2000",
+    "origin": "SSB",
+    "position_unit": "m",
+    "speed_unit": "m/s"
+  },
+  "delta_accepted_vs_pair6_7": {
+    "T2": {
+      "cutoff_reserve_kg": 0.0,
+      "position_m": 0.0,
+      "speed_m_s": 0.0
+    },
+    "T3": {
+      "cutoff_reserve_kg": 0.0,
+      "position_m": 0.0,
+      "speed_m_s": 0.0
+    }
+  },
+  "files": [
+    {
+      "bytes": 9069,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/current-status-02.json",
+      "sha256": "247b6c7e70cd2ba8aa5667f725fb7fd54385b1d28556046f16f182556bebf26d"
+    },
+    {
+      "bytes": 2485,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/current-status-02.md",
+      "sha256": "97e3df5eae6906f07fba6a7e2641e584a32a636cd866df1fcdadeea9bbae897d"
+    },
+    {
+      "bytes": 16355,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/current-status-03.json",
+      "sha256": "70a7c293c36ef0feaeca564a03ae88881934c7a91a06b9f128a9a9cb35f3d273"
+    },
+    {
+      "bytes": 3393,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/current-status-03.md",
+      "sha256": "1c2b6d3afd2b947346611fd0486dbbe3a585d4d858a72107676b9028af78da50"
+    },
+    {
+      "bytes": 20433,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/current-status-04.json",
+      "sha256": "9268b7cb08293f4a7ebfb2f0c96e341e77a88ddda92910def583e23231c80e98"
+    },
+    {
+      "bytes": 4301,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/current-status-04.md",
+      "sha256": "d16d3d81e2cfdd929f5a9984fefd01ad1fcdd4be1a32267b32e82f34579f5eb0"
+    },
+    {
+      "bytes": 4960,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-02-result.json",
+      "sha256": "447ebe07ffd71babdac97ee28c80330dbb6ed59824cd969673d069e45adfe5d8"
+    },
+    {
+      "bytes": 26593,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-02.stdout",
+      "sha256": "36b65158b013d3b52e0f0a533f0be99f350605357990f90d80de8a7e81d5f633"
+    },
+    {
+      "bytes": 281,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-03-process.json",
+      "sha256": "3f238f4266ee0a48a74fe01ef1b7f11a7282908883ba18a1c90eb53810ee3316"
+    },
+    {
+      "bytes": 7462,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-03-result.json",
+      "sha256": "3fbaa9630b8c4273236c49b29defcbfb252c9109225d63d1c908a96354b04c0f"
+    },
+    {
+      "bytes": 349,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-03-started.json",
+      "sha256": "cedfaa4a7c3da39ef5eb027fdfaf20466fe8b65ba1331b8af82d3dd84edda603"
+    },
+    {
+      "bytes": 8968,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-03.py",
+      "sha256": "3901f52bf2fa78ca26cb9aaa1d4a01b6fe2f397430650f8be5d07f7030b68bf4"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-03.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 538,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-03.stdout",
+      "sha256": "7287a102a29134d6419dce52e9c6602fd757907ddd19888bd7f539967bebcdbd"
+    },
+    {
+      "bytes": 281,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-04-process.json",
+      "sha256": "291fee203d7e1d5737849611a4d62ec9466e414942c374ff2a5577cc44d4b9d2"
+    },
+    {
+      "bytes": 2792,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-04-result.json",
+      "sha256": "35be068a932c70008a3dc6d376b574eb2810b273c045c5df88eb715b4982dc65"
+    },
+    {
+      "bytes": 286,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-04-started.json",
+      "sha256": "7558042cb5011f1948395863f699c7bdf00f815316261ee8104a1f6051a8afa4"
+    },
+    {
+      "bytes": 8969,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-04.py",
+      "sha256": "d03eed07cff2fe08f483d2167b2e79658bc4c6a40ff3d40a965c8e94efcef499"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-04.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 268,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-04.stdout",
+      "sha256": "7fa71d549cbaec794ecf514662f90b102b67926aeca96b2171c9944cca6c4b82"
+    },
+    {
+      "bytes": 281,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-05-process.json",
+      "sha256": "a848b474f0dccf99be0bacf411aa5993d4f3a2a9a71df817b3902c88e43f4130"
+    },
+    {
+      "bytes": 5908,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-05-result.json",
+      "sha256": "863a1b7ead7620213bbe3cf8fbb77055cd84bb09e929baad172cbde1f566c98b"
+    },
+    {
+      "bytes": 328,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-05-started.json",
+      "sha256": "eafeb21ef9886e4e435e18d5d0153ec8f4237ac8cb30eeb7c516acfd0a623dc1"
+    },
+    {
+      "bytes": 8969,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-05.py",
+      "sha256": "96c1b7a8bd3cb388ead542b4bc9c56bc48dc1bdf8145f1601ac1fc1319e5c103"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-05.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 448,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-05.stdout",
+      "sha256": "0c36bc383784f56feb162dd2d02c7cb0523ad509fcbfff8dbbab90eea6a175f3"
+    },
+    {
+      "bytes": 281,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-06-process.json",
+      "sha256": "0b5a1396a39e449b9d153b67fdab0b3fb84750abaf55f56f5dc202ae9d5c9ae3"
+    },
+    {
+      "bytes": 2791,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-06-result.json",
+      "sha256": "727ede99e8c9debe3fedc8b06369b92b5adaa71e4b59048636373d79ffe3e0ba"
+    },
+    {
+      "bytes": 415,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-06-started.json",
+      "sha256": "01ca94e4bde6cf63735ac6fea923ab24287c0c69da7ea604e4acd617e92f6e32"
+    },
+    {
+      "bytes": 8969,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-06.py",
+      "sha256": "f47c53eae24033103b4d44adbf6413f4c93958595fe6924e208297d110647a98"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-06.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 268,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/probe-check-06.stdout",
+      "sha256": "d7489ffadae5c2536261e75470554a189377bb613a832b196bcb5ba2490bce2e"
+    },
+    {
+      "bytes": 13608,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/progress-review-03.json",
+      "sha256": "254e22b01360ee93fd24c26c14d3e169d3a708e0035eba07b5787ca27051a7dd"
+    },
+    {
+      "bytes": 2369,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/progress-review-03.md",
+      "sha256": "226877c0f0701642aa25430b69276e417d8642788b36c9b402b9926a4d6b85a1"
+    },
+    {
+      "bytes": 17950,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/progress-review-05.json",
+      "sha256": "6fe249fb4497840e0cb543490ef46b0297ad55581cead1b18fd8d1fe04d7c373"
+    },
+    {
+      "bytes": 1909,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/progress-review-05.md",
+      "sha256": "feb55a31eadf50be559001a57a643afd9b5493371d3a1eef1e9d9afe9018db01"
+    },
+    {
+      "bytes": 13537306,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/events/event-00000000.json",
+      "sha256": "430e73fee0d8c16fe8cd37c2896d9ac94bfd167905b11320b94fd683b9f4ee69"
+    },
+    {
+      "bytes": 13532224,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/events/event-00000001.json",
+      "sha256": "65e464843a481387e5e2e8e24af3730588374f94c8df74613762f63150908939"
+    },
+    {
+      "bytes": 13532475,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/events/event-00000002.json",
+      "sha256": "6a7049906670cd68b78571c7d999ece5a8f8be692ad0da159e1a70fe82952fc8"
+    },
+    {
+      "bytes": 13532899,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/events/event-00000003.json",
+      "sha256": "d3b403b700ad54dad5e8ecacd5174845a92bae80821427f4aef50aeb4cac5338"
+    },
+    {
+      "bytes": 3812419,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/events/event-00000004.json",
+      "sha256": "febc68f15a9e49e0b8a21020d5f10ccad71e3969234631762622652d5030c5f3"
+    },
+    {
+      "bytes": 1706647,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000000/observation.json",
+      "sha256": "4066349ce77ba3c75da00efd1999f0986b70b843557ac5e86744dd90eb3993b4"
+    },
+    {
+      "bytes": 1706851,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000001/observation.json",
+      "sha256": "50438ccbab558cd9cbf63cf0dcbdd6b0efd57a3896177ce4f6dddd02907602e5"
+    },
+    {
+      "bytes": 1706823,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000002/observation.json",
+      "sha256": "483f31f1287fc90c58ffea750daf41cf7499f0f8a038eda2a22b4b4e1331f573"
+    },
+    {
+      "bytes": 1707018,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000003/observation.json",
+      "sha256": "cbabca74950dbb73461d7790b2bc0224192fcbe513a368bbb64e1afc32cd54ab"
+    },
+    {
+      "bytes": 1706876,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000004/observation.json",
+      "sha256": "3c264fb22ef192631f541af90d8c45c67bd91cd2d00c746bb3a8d84474b688a2"
+    },
+    {
+      "bytes": 1707075,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000005/observation.json",
+      "sha256": "51de8c4cf5b147813f87d27bcb0538a296bc59f4e8d104ea9a936119ef77bd93"
+    },
+    {
+      "bytes": 1706934,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000006/observation.json",
+      "sha256": "f1c6c63ec0b21b5755e3fb2daf04f61230105167bbecd516788f6f3f25e53988"
+    },
+    {
+      "bytes": 1707140,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000007/observation.json",
+      "sha256": "02ba45daf204c64df6131130758d3baa32fb57abf1c05213ce9e7ae6642431bd"
+    },
+    {
+      "bytes": 1707042,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000008/observation.json",
+      "sha256": "21b3a28b814a145f059485f4a2a95dd29d96564b4cb87f3eda5b6e0eaceb7a42"
+    },
+    {
+      "bytes": 1706933,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000009/observation.json",
+      "sha256": "f222efdb85191592a7bea11ae8dbb4b0f6e6e1bbe4f3a3de8f1d50892df92937"
+    },
+    {
+      "bytes": 1706933,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000010/observation.json",
+      "sha256": "a57a854bb1e58d2bbcd08a77d4e4a929cf772d8aaa084bfe7fd35d4329f2d4d7"
+    },
+    {
+      "bytes": 1706932,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000011/observation.json",
+      "sha256": "315fb19160a269072d9e9d73d4b562034953147d34ee5e7bd967e9f249c6fb84"
+    },
+    {
+      "bytes": 1706931,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000012/observation.json",
+      "sha256": "cd968f6abca2e277f5f52c46e79851cf5b0a2f1750fb299e8923275f2a867252"
+    },
+    {
+      "bytes": 1706931,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000013/observation.json",
+      "sha256": "af71add2a22ceccb935b92ebb0bcb413ff6a48425a4f8ee3095b5f1040804955"
+    },
+    {
+      "bytes": 1706935,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000014/observation.json",
+      "sha256": "2ab6994a2219334951860a88d1f42942536c2fa2286613506de340b5872d28da"
+    },
+    {
+      "bytes": 1706934,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000015/observation.json",
+      "sha256": "f9270e7e0fc643e155191ff8135abba35f0a8f29dc9b3d2667dc5af52d2fb336"
+    },
+    {
+      "bytes": 1706937,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000016/observation.json",
+      "sha256": "d06f227dd7e215553221a7d812ef69795d2f48cc9ec81a3d67a3db39d42dd295"
+    },
+    {
+      "bytes": 1706935,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000017/observation.json",
+      "sha256": "0cfb1c1cbf138c72f2f8460a3cf2b2cf5f1f9ede9cebf0c281b7996536001365"
+    }
+  ],
+  "incomplete_cases": [
+    "case-00000018"
+  ],
+  "independent_result_metadata_review": {
+    "passed": true,
+    "scope": "Source-only review of exact checker scripts; result/process/logs and marker metrics/deltas rechecked by a separate reviewer. Raw trees were replayed by the guarded production checkers, not rerun by this review."
+  },
+  "last_accepted_event": "event-00000003.json",
+  "last_state_sha256": "c5dc7c01d64b6e00a6d965456c406f957e213312caeb25bf9e68e70fb0016fd5",
+  "latest_raw_verified_probes": [
+    "case-00000014",
+    "case-00000015",
+    "case-00000016",
+    "case-00000017"
+  ],
+  "new_accepted_points_since_pair6_7": 0,
+  "new_arcs_in_completed_observations": 79182,
+  "notes": [
+    "Live calculation can advance immediately after this snapshot.",
+    "Cutoff reserve belongs to a candidate trajectory; probe reserve differences are not accumulated consumption by numerical experiments.",
+    "Project source, checkout, environment, claims and live run were not changed."
+  ],
+  "physical_validation": false,
+  "physically_rejected_attempts": 1,
+  "process_complete": false,
+  "process_observation": {
+    "cpu_percent": 99.2,
+    "cpu_time": "143:44.54",
+    "interrupted": false,
+    "scientific_pid": 16236,
+    "second_scientific_process_dispatched": false,
+    "utc": "2026-12-29T07:29:09+00:00"
+  },
+  "published_qualified_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+  "refresh_completed_probes_outside_verified_snapshot": [],
+  "refresh_new_probes_completed": 9,
+  "refresh_new_probes_required": 28,
+  "refresh_verified_probes": [
+    "case-00000009",
+    "case-00000010",
+    "case-00000011",
+    "case-00000012",
+    "case-00000013",
+    "case-00000014",
+    "case-00000015",
+    "case-00000016",
+    "case-00000017"
+  ],
+  "retained_science_dispatched": false,
+  "reused_arcs_in_completed_observations": 0,
+  "run": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+  "schema": "ariadna-e46-verified-current-status-v1",
+  "snapshot_ended_utc": "2026-12-29T07:35:18.128810+00:00",
+  "snapshot_started_utc": "2026-12-29T07:35:17.979963+00:00",
+  "t2": {
+    "case": "case-00000006",
+    "cutoff_reserve_kg": 159.93371319725225,
+    "mass_gap_kg": 1.6393641999457031e-10,
+    "position_m": 8918743382.35913,
+    "role": "T2",
+    "speed_m_s": 47.483507719436666
+  },
+  "t3": {
+    "case": "case-00000007",
+    "cutoff_reserve_kg": 159.93371319725225,
+    "mass_gap_kg": 2.5352164811920375e-10,
+    "position_m": 8918743383.945583,
+    "role": "T3",
+    "speed_m_s": 47.483507431943956
+  },
+  "target_closure": false,
+  "verification_scope": "Inherited raw-verified decisions0..4 and observations0..8 from check02, plus earlier raw-verified probes9..13. Newly completed probes are independently replayed by guarded production FullObservations.checked; complete selected case trees unchanged. All completed refresh probes at this snapshot have passed raw verification. No refreshed model, physical rank, new accepted pair, closure or resume claim.",
+  "verified_probe_comparisons": [
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "c516a3f79662cf0928a91198b94eb6bf63d9d3301b325eb963dda80b22d71a02",
+      "cutoff_reserve_kg": 159.93371319721177,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -4.0472514228895307e-11,
+        "position_m": -61446511.038368225,
+        "speed_m_s": 5.674062878310899
+      },
+      "marker_sha256": "f222efdb85191592a7bea11ae8dbb4b0f6e6e1bbe4f3a3de8f1d50892df92937",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000009",
+      "residual": {
+        "mass_kg": 1.6370904631912708e-10,
+        "position_m": 8857296871.320763,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.bb313be2a08e0p+28",
+          "0x1.e39892067f080p+31",
+          "0x1.d47d73c2f4da0p+32",
+          "-0x1.139b237ae4200p+5",
+          "-0x1.054d0bb265900p+5",
+          "-0x1.7eac53187d5b8p+4",
+          "-0x1.6800000000000p-33"
+        ],
+        "speed_m_s": 53.157570597747565
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "98a8761d6c0d78a3aef8287b7cac76c5b862eb4fee0acbd89739131e76343ac2",
+      "cutoff_reserve_kg": 159.93371319715675,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -9.549694368615746e-11,
+        "position_m": 63164703.78924942,
+        "speed_m_s": -5.073158640151561
+      },
+      "marker_sha256": "a57a854bb1e58d2bbcd08a77d4e4a929cf772d8aaa084bfe7fd35d4329f2d4d7",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000010",
+      "residual": {
+        "mass_kg": 1.6416379367001355e-10,
+        "position_m": 8981908086.14838,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.ca0a8430cb3e0p+28",
+          "0x1.ea8d5e4223580p+31",
+          "0x1.db02742fd0c00p+32",
+          "-0x1.c2dbc9c07e400p+4",
+          "-0x1.05663f1f6c3e0p+4",
+          "-0x1.b291104536bd8p+4",
+          "-0x1.6900000000000p-33"
+        ],
+        "speed_m_s": 42.410349079285105
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "8876175286d13aabcec51449ae985e1fecee351072bf223055213c726b953dc2",
+      "cutoff_reserve_kg": 159.9337131972236,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -2.864908310584724e-11,
+        "position_m": -30938811.011289597,
+        "speed_m_s": 2.7887649987021774
+      },
+      "marker_sha256": "315fb19160a269072d9e9d73d4b562034953147d34ee5e7bd967e9f249c6fb84",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000011",
+      "residual": {
+        "mass_kg": 1.6370904631912708e-10,
+        "position_m": 8887804571.347841,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.bda619d3072e0p+28",
+          "0x1.e53eeaa584e80p+31",
+          "0x1.d61ab6fdfa540p+32",
+          "-0x1.078c3f4d79600p+5",
+          "-0x1.cc0c02c1221a0p+4",
+          "-0x1.8ce20df2d4b98p+4",
+          "-0x1.6800000000000p-33"
+        ],
+        "speed_m_s": 50.272272718138844
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "b3c830db2d3060bf749d48318c301d5bbe5aba184c1f795c5cc3a13fb6a77f23",
+      "cutoff_reserve_kg": 159.9337131971315,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -1.2073542166035622e-10,
+        "position_m": 31368308.368110657,
+        "speed_m_s": -2.6416558181387586
+      },
+      "marker_sha256": "cd968f6abca2e277f5f52c46e79851cf5b0a2f1750fb299e8923275f2a867252",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000012",
+      "residual": {
+        "mass_kg": 1.6370904631912708e-10,
+        "position_m": 8950111690.727242,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c51369479c1c0p+28",
+          "0x1.e8b95cace0480p+31",
+          "0x1.d95d3d31ca7a0p+32",
+          "-0x1.dcea8f5199000p+4",
+          "-0x1.49709e7cef370p+4",
+          "-0x1.a6d3c81780bf0p+4",
+          "-0x1.6800000000000p-33"
+        ],
+        "speed_m_s": 44.84185190129791
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "9343b7bcf182ca8f9aee9b8d76a1d4cb00d9bb57595bb7a4f8da0a20d7b60b47",
+      "cutoff_reserve_kg": 159.9337131971913,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -6.093614501878619e-11,
+        "position_m": -19503569.885990143,
+        "speed_m_s": 1.796677116091658
+      },
+      "marker_sha256": "af71add2a22ceccb935b92ebb0bcb413ff6a48425a4f8ee3095b5f1040804955",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000013",
+      "residual": {
+        "mass_kg": 1.623448042664677e-10,
+        "position_m": 8899239812.47314,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.f572ba7570a40p+28",
+          "0x1.e32df36bbb980p+31",
+          "0x1.d72f276a66360p+32",
+          "-0x1.08737f42b3a00p+5",
+          "-0x1.93e48c292e130p+4",
+          "-0x1.a6e49063b20c0p+4",
+          "-0x1.6500000000000p-33"
+        ],
+        "speed_m_s": 49.280184835528324
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "7f7134e22220613cdafb752b65a0a3869acf7900ee58da3f45547171189e17ae",
+      "cutoff_reserve_kg": 159.93371319717426,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -7.79891706770286e-11,
+        "position_m": 20981169.700445175,
+        "speed_m_s": -2.0924924869351713
+      },
+      "marker_sha256": "2ab6994a2219334951860a88d1f42942536c2fa2286613506de340b5872d28da",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000014",
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 8939724552.059576,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.8e98cee2e44e0p+28",
+          "0x1.eae48b76cb840p+31",
+          "0x1.d84bce6813a50p+32",
+          "-0x1.da07c72b73000p+4",
+          "-0x1.7ec4390d39540p+4",
+          "-0x1.8b436cb4f39d0p+4",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 45.391015232501495
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "e2bb5e886a84849ef2d01f1dc1facfcc6137818354a27a5977e7c3f56c45b72c",
+      "cutoff_reserve_kg": 159.93371319718403,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -6.821210263296962e-11,
+        "position_m": -9939131.754844666,
+        "speed_m_s": 0.9350965525568924
+      },
+      "marker_sha256": "f9270e7e0fc643e155191ff8135abba35f0a8f29dc9b3d2667dc5af52d2fb336",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000015",
+      "residual": {
+        "mass_kg": 1.6211743059102446e-10,
+        "position_m": 8908804250.604286,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.daed279742c20p+28",
+          "0x1.e50c0b1c65300p+31",
+          "0x1.d774314d37750p+32",
+          "-0x1.01ea8226b8400p+5",
+          "-0x1.905bbdcddd720p+4",
+          "-0x1.a0e0a82557cc0p+4",
+          "-0x1.6480000000000p-33"
+        ],
+        "speed_m_s": 48.41860427199356
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "03d9f36d06c5663c4e837175599770008c2ebee1c27eb0372311742061a85dc2",
+      "cutoff_reserve_kg": 159.93371319718312,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -6.912159733474255e-11,
+        "position_m": 10308499.518072128,
+        "speed_m_s": -1.0090700042261815
+      },
+      "marker_sha256": "d06f227dd7e215553221a7d812ef69795d2f48cc9ec81a3d67a3db39d42dd295",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000016",
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 8929051881.877203,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.a78049747b1e0p+28",
+          "0x1.e8e75fb3ea140p+31",
+          "0x1.d802865273d00p+32",
+          "-0x1.e865394114800p+4",
+          "-0x1.85cb062569350p+4",
+          "-0x1.930fd73860f18p+4",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 46.474437715210485
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "69c74dc3025b42799bffd0333e211104def99d75506b593c1dc47c3daf9706e6",
+      "cutoff_reserve_kg": 159.36720419004268,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -0.5665090072095609,
+        "position_m": -46331886.16392708,
+        "speed_m_s": 10.607029233305227
+      },
+      "marker_sha256": "0cfb1c1cbf138c72f2f8460a3cf2b2cf5f1f9ede9cebf0c281b7996536001365",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000017",
+      "residual": {
+        "mass_kg": 1.6393641999457031e-10,
+        "position_m": 8872411496.195204,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.6f63ae7cfb2e0p+28",
+          "0x1.e0b3e9f73cb80p+31",
+          "0x1.d6809a4f5c7c0p+32",
+          "-0x1.19bf6fda69600p+5",
+          "-0x1.15883f98437e8p+5",
+          "-0x1.e81c067322b68p+4",
+          "-0x1.6880000000000p-33"
+        ],
+        "speed_m_s": 58.09053695274189
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    }
+  ]
+}

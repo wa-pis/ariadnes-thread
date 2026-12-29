@@ -1,0 +1,36 @@
+{
+  "collected_utc": "2026-12-29T16:48:06.227522+00:00",
+  "commands": {
+    "processes": {
+      "argv": [
+        "/bin/ps",
+        "-p",
+        "16226,16236",
+        "-o",
+        "pid,ppid,pgid,sess,lstart,etime,comm"
+      ],
+      "returncode": 1,
+      "stdout": "  PID  PPID  PGID   SESS STARTED                      ELAPSED COMM\n",
+      "stderr": ""
+    },
+    "boot": {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "kern.boottime"
+      ],
+      "returncode": 0,
+      "stdout": "kern.boottime: { sec = 1798451849, usec = 801477 } Mon Dec 28 13:57:29 2026\n",
+      "stderr": ""
+    },
+    "disk": {
+      "argv": [
+        "/bin/df",
+        "-h",
+        "/Users/agrudin/ariadna"
+      ],
+      "returncode": 0,
+      "stdout": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   926Gi   658Gi   244Gi    73%    6.0M  2.6G    0%   /System/Volumes/Data\n",
+      "stderr": ""
+    }
+  }
+}

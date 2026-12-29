@@ -1,0 +1,65 @@
+{
+  "audit_guard_sha256": "9e3ad0e1d441523e158e3c7d65cc5822ebd096f0d2155bd4d02640fb1a3ec5ad",
+  "automatic_restart": false,
+  "child_exit_code": 0,
+  "child_pid": 41730,
+  "claim_acquisition": false,
+  "claims_after": {
+    "audit_claim": "/Users/agrudin/ariadna/e46-state/claims/af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d-audit.claim",
+    "audit_claim_present": false,
+    "run_claims": {
+      "/Users/agrudin/ariadna/e46-state/claims/0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d-run.claim": {
+        "base64": "ewogICJjb25zdW1lZCI6IHRydWUsCiAgImV2aWRlbmNlIjogewogICAgImJ5dGVzIjogMTYzOTYsCiAgICAicGF0aCI6ICIvVXNlcnMvYWdydWRpbi9hcmlhZG5hL2U0Ni1yZWNvdmVyeS0yMDI2MTIyOC9ldmlkZW5jZV9pbnZlbnRvcnkvaW52ZW50b3J5LXN1bW1hcnkuanNvbiIsCiAgICAic2hhMjU2IjogImRlZjljMmRjYTg0MTFjNTEzNDAzMzRlODdjYjI2NGQwYzc0MTg2MjMwMDVlMzc0MjdhNmU0MmVmNTY1YTdiN2YiCiAgfSwKICAia2luZCI6ICJydW4iLAogICJxdWFsaWZpY2F0aW9uX3NoYTI1NiI6ICIwYmFlY2NlM2QzNzNhZjg4NDJmZGE0NGU3NDFjMThhOGNmZTQwZDg1MmE5ZmNhNTBmM2EzMjdhOWE5OTNmNzFkIiwKICAicmVhc29uIjogInByZXNlcnZlZC1pbnRlcnJ1cHRlZC1lcGlzb2RlIiwKICAic2NoZW1hIjogImFyaWFkbmEtZTQ2LXBlcm1hbmVudC1jbGFpbS12MSIKfQo=",
+        "bytes": 449,
+        "sha256": "5989dae121a442e83c25a22d5106c41dd3b085852836fea3000f5b5bd47d0ed0"
+      },
+      "/Users/agrudin/ariadna/e46-state/claims/af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d-run.claim": {
+        "base64": "ewogICJjb25zdW1lZCI6IHRydWUsCiAgImtpbmQiOiAicnVuIiwKICAib3V0cHV0IjogIi9Vc2Vycy9hZ3J1ZGluL2FyaWFkbmEvZTQ2LXJlY292ZXJ5LTIwMjYxMjI4L3NjaWVuY2UtMDEvcnVuIiwKICAicXVhbGlmaWNhdGlvbl9zaGEyNTYiOiAiYWY3MWYzY2ZiYzcwYjM3MzdjYzhlODBkYWFhM2IwYTEyMDM0ZTcwYTBkN2I2OWRhZGY4YmFhMGE5NTIwOTI4ZCIsCiAgInJlcG9zaXRvcnkiOiAiL1VzZXJzL2FncnVkaW4vZGV2L215L2FyaWFkbmEiLAogICJzY2hlbWEiOiAiYXJpYWRuYS1lNDYtcGVybWFuZW50LWNsYWltLXYxIgp9Cg==",
+        "bytes": 304,
+        "sha256": "5c47ccfa84b5297aaced4287ab35160252b4e43f1850f16f439bd1073a2b7711"
+      }
+    }
+  },
+  "claims_before": {
+    "audit_claim": "/Users/agrudin/ariadna/e46-state/claims/af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d-audit.claim",
+    "audit_claim_present": false,
+    "run_claims": {
+      "/Users/agrudin/ariadna/e46-state/claims/0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d-run.claim": {
+        "base64": "ewogICJjb25zdW1lZCI6IHRydWUsCiAgImV2aWRlbmNlIjogewogICAgImJ5dGVzIjogMTYzOTYsCiAgICAicGF0aCI6ICIvVXNlcnMvYWdydWRpbi9hcmlhZG5hL2U0Ni1yZWNvdmVyeS0yMDI2MTIyOC9ldmlkZW5jZV9pbnZlbnRvcnkvaW52ZW50b3J5LXN1bW1hcnkuanNvbiIsCiAgICAic2hhMjU2IjogImRlZjljMmRjYTg0MTFjNTEzNDAzMzRlODdjYjI2NGQwYzc0MTg2MjMwMDVlMzc0MjdhNmU0MmVmNTY1YTdiN2YiCiAgfSwKICAia2luZCI6ICJydW4iLAogICJxdWFsaWZpY2F0aW9uX3NoYTI1NiI6ICIwYmFlY2NlM2QzNzNhZjg4NDJmZGE0NGU3NDFjMThhOGNmZTQwZDg1MmE5ZmNhNTBmM2EzMjdhOWE5OTNmNzFkIiwKICAicmVhc29uIjogInByZXNlcnZlZC1pbnRlcnJ1cHRlZC1lcGlzb2RlIiwKICAic2NoZW1hIjogImFyaWFkbmEtZTQ2LXBlcm1hbmVudC1jbGFpbS12MSIKfQo=",
+        "bytes": 449,
+        "sha256": "5989dae121a442e83c25a22d5106c41dd3b085852836fea3000f5b5bd47d0ed0"
+      },
+      "/Users/agrudin/ariadna/e46-state/claims/af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d-run.claim": {
+        "base64": "ewogICJjb25zdW1lZCI6IHRydWUsCiAgImtpbmQiOiAicnVuIiwKICAib3V0cHV0IjogIi9Vc2Vycy9hZ3J1ZGluL2FyaWFkbmEvZTQ2LXJlY292ZXJ5LTIwMjYxMjI4L3NjaWVuY2UtMDEvcnVuIiwKICAicXVhbGlmaWNhdGlvbl9zaGEyNTYiOiAiYWY3MWYzY2ZiYzcwYjM3MzdjYzhlODBkYWFhM2IwYTEyMDM0ZTcwYTBkN2I2OWRhZGY4YmFhMGE5NTIwOTI4ZCIsCiAgInJlcG9zaXRvcnkiOiAiL1VzZXJzL2FncnVkaW4vZGV2L215L2FyaWFkbmEiLAogICJzY2hlbWEiOiAiYXJpYWRuYS1lNDYtcGVybWFuZW50LWNsYWltLXYxIgp9Cg==",
+        "bytes": 304,
+        "sha256": "5c47ccfa84b5297aaced4287ab35160252b4e43f1850f16f439bd1073a2b7711"
+      }
+    }
+  },
+  "claims_unchanged": true,
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/audit-guard-final.py",
+    "check",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+    "/Users/agrudin/dev/my/ariadna"
+  ],
+  "cpu_s": 1260.696003,
+  "durability_helper_sha256": "ed5191b47ea52661d911cd9b85533f256d2cfcdd425d44ab24d9279f3ca69ef4",
+  "elapsed_s": 1374.4693943329985,
+  "errors": [],
+  "maximum_resident_set_size_bytes": 2611445760,
+  "observer_exit_code": 0,
+  "observer_pid": 41728,
+  "observer_sha256": "dfe37b716585ba646d2333d195fce43b3ad9e93b627915387298ff28ceda0233",
+  "periodic_schedule": false,
+  "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+  "qualified_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "recovery_parent_qualification_sha256": "0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d",
+  "resource_scope": "wait4 directly awaited saved-only check; Darwin RSS bytes",
+  "retained_science_dispatch": false,
+  "schema": "ariadna-e46-prefix-check-observer-v1",
+  "utc": "2026-12-29T17:08:39.899284+00:00",
+  "wait_status": 0
+}

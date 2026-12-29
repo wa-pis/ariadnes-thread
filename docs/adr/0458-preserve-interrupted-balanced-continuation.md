@@ -2,7 +2,7 @@
 
 Date: 2026-12-29 (Europe/Samara)
 Decision status: accepted under the explicit post-reboot recovery authorization
-Implementation: verified and qualified; distinct scientific execution pending
+Implementation: verified and qualified; distinct execution interrupted, checked partial in [ADR0459](0459-retain-coalition-terminated-recovery.md)
 Scope / milestone: E46 interruption recovery / M3, existing seven-control method
 Base revision: `7ab4ec64bf8cd1c2abcbbb391792894710b15055`
 Related OpenSpec: [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-preserve-interrupted-continuation-without-replaying-consumed-authority), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md)
@@ -165,7 +165,7 @@ preserves its partial 1,562-pass result and identical frozen checkout but is
 not passing qualification. The successful full run uses a permanent dedicated
 pytest fixture root; tempfile, HOME and claim domains were not changed.
 
-Next: publish/verify the qualified tree, then run fresh exact-runtime,
+Historical next action at qualification publication (executed; outcome in [ADR0459](0459-retain-coalition-terminated-recovery.md)): publish/verify the qualified tree, then run fresh exact-runtime,
 SPICE/space/scientific preflight and one distinct recovery from E45.4 at
 `/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run`. The detached
 observer retains resources and never schedules, restarts or limits research.

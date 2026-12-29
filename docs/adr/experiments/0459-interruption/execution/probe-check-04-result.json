@@ -1,0 +1,71 @@
+{
+  "audit_claim_consumed": false,
+  "claims_unchanged": true,
+  "committed_events_unchanged": true,
+  "cpu_s": 44.505024,
+  "elapsed_s": 48.981193042000086,
+  "inherited_last_state_sha256": "c5dc7c01d64b6e00a6d965456c406f957e213312caeb25bf9e68e70fb0016fd5",
+  "inherited_verified_status_sha256": "247b6c7e70cd2ba8aa5667f725fb7fd54385b1d28556046f16f182556bebf26d",
+  "maximum_resident_set_size_bytes": 877133824,
+  "passed": true,
+  "physical_validation": false,
+  "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+  "qualified_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "refresh_committed": false,
+  "retained_science_dispatched": false,
+  "schema": "ariadna-e46-incremental-probe-check-v1",
+  "scientific_imports": 0,
+  "scope": "Only selected completed original T2 raw probes; inherited committed-state proof from check02; no refreshed model, new accepted pair, T3 agreement, closure or resume claim.",
+  "script_sha256": "d03eed07cff2fe08f483d2167b2e79658bc4c6a40ff3d40a965c8e94efcef499",
+  "selected_case_trees_unchanged": true,
+  "started_utc": "2026-12-29T07:02:57.840397+00:00",
+  "target_closure": false,
+  "utc": "2026-12-29T07:03:46.821563+00:00",
+  "verified_probes": [
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "9343b7bcf182ca8f9aee9b8d76a1d4cb00d9bb57595bb7a4f8da0a20d7b60b47",
+      "cutoff_reserve_kg": 159.9337131971913,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -6.093614501878619e-11,
+        "position_m": -19503569.885990143,
+        "speed_m_s": 1.796677116091658
+      },
+      "marker_sha256": "af71add2a22ceccb935b92ebb0bcb413ff6a48425a4f8ee3095b5f1040804955",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000013",
+      "residual": {
+        "mass_kg": 1.623448042664677e-10,
+        "position_m": 8899239812.47314,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.f572ba7570a40p+28",
+          "0x1.e32df36bbb980p+31",
+          "0x1.d72f276a66360p+32",
+          "-0x1.08737f42b3a00p+5",
+          "-0x1.93e48c292e130p+4",
+          "-0x1.a6e49063b20c0p+4",
+          "-0x1.6500000000000p-33"
+        ],
+        "speed_m_s": 49.280184835528324
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    }
+  ]
+}

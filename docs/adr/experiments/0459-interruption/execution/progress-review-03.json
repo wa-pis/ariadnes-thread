@@ -1,0 +1,449 @@
+{
+  "events": [
+    {
+      "classification": "accepted",
+      "file_bytes": 13537306,
+      "file_mtime_ns": 1798501680902339819,
+      "metadata": {
+        "candidate": "case-00000000",
+        "deferred_update_reason": null,
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_pass": true,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "reason": null
+        },
+        "result": {
+          "action": "accept",
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "refusal": null,
+          "seam_closed": false
+        },
+        "t3": "case-00000001",
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "reason": null
+        }
+      },
+      "name": "event-00000000.json",
+      "selected_metadata_sha256": "7024087d2b9ad46f55a9f2330c15d10dfaa276598beba70f7876ae59e324cbf0"
+    },
+    {
+      "classification": "accepted",
+      "file_bytes": 13532224,
+      "file_mtime_ns": 1798502679992688372,
+      "metadata": {
+        "candidate": "case-00000002",
+        "deferred_update_reason": null,
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_pass": true,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "reason": null
+        },
+        "result": {
+          "action": "accept",
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "refusal": null,
+          "seam_closed": false
+        },
+        "t3": "case-00000003",
+        "transition": {
+          "action": "continue",
+          "changed": false,
+          "reason": null
+        }
+      },
+      "name": "event-00000001.json",
+      "selected_metadata_sha256": "6b4f39fa8f4f68c053a285b8987f179121408917aa6a204d25fe8248d1e07968"
+    },
+    {
+      "classification": "accepted",
+      "file_bytes": 13532475,
+      "file_mtime_ns": 1798503672624194908,
+      "metadata": {
+        "candidate": "case-00000004",
+        "deferred_update_reason": null,
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_pass": true,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "reason": null
+        },
+        "result": {
+          "action": "accept",
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "refusal": null,
+          "seam_closed": false
+        },
+        "t3": "case-00000005",
+        "transition": {
+          "action": "continue",
+          "changed": false,
+          "reason": null
+        }
+      },
+      "name": "event-00000002.json",
+      "selected_metadata_sha256": "60c5320dfeef3c99ef950d11a8b4ebd33dc91bc9d2ac852b9f78f33cf23a0e80"
+    },
+    {
+      "classification": "accepted",
+      "file_bytes": 13532899,
+      "file_mtime_ns": 1798513187246156815,
+      "metadata": {
+        "candidate": "case-00000006",
+        "deferred_update_reason": null,
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_pass": true,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "reason": null
+        },
+        "result": {
+          "action": "accept",
+          "block_pass": [
+            true,
+            true
+          ],
+          "confirmed": true,
+          "refusal": null,
+          "seam_closed": false
+        },
+        "t3": "case-00000007",
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "reason": null
+        }
+      },
+      "name": "event-00000003.json",
+      "selected_metadata_sha256": "c9b45799549edcebeb2162781e5c4f28f92060feb15a0079fc6889234c972607"
+    },
+    {
+      "classification": "physical-rejection",
+      "file_bytes": 3812419,
+      "file_mtime_ns": 1798525252331052722,
+      "metadata": {
+        "candidate": "case-00000008",
+        "deferred_update_reason": null,
+        "kind": "attempt",
+        "outcome": "not-started",
+        "profile_pass": null,
+        "proposal": {
+          "action": "dispatch",
+          "admitted": true,
+          "reason": null
+        },
+        "result": {
+          "action": "contract",
+          "block_pass": [
+            true,
+            false
+          ],
+          "confirmed": false,
+          "refusal": "physical-step-not-admitted",
+          "seam_closed": false
+        },
+        "t3": null,
+        "transition": {
+          "action": "continue",
+          "changed": true,
+          "reason": null
+        }
+      },
+      "name": "event-00000004.json",
+      "selected_metadata_sha256": "bb1fec583aff9ea3a8f5028b0d2e49fe07beb2c1abf366fb1e3b1b6827d2e0b8"
+    }
+  ],
+  "last_accepted": {
+    "T2": {
+      "marker_bytes": 1706934,
+      "marker_sha256": "f1c6c63ec0b21b5755e3fb2daf04f61230105167bbecd516788f6f3f25e53988",
+      "metrics": {
+        "attempted_arcs": 4399,
+        "cutoff_reserve_kg": 159.93371319725225,
+        "eligible": true,
+        "error": null,
+        "forward_source": null,
+        "mass_pass": true,
+        "residual": {
+          "mass_kg": 1.6393641999457031e-10,
+          "position_m": 8918743382.35913,
+          "speed_m_s": 47.483507719436666
+        },
+        "reused_native_arcs": 0,
+        "role": "T2",
+        "seam_pass": false,
+        "status": "complete"
+      },
+      "reference": "case-00000006"
+    },
+    "T3": {
+      "marker_bytes": 1707140,
+      "marker_sha256": "02ba45daf204c64df6131130758d3baa32fb57abf1c05213ce9e7ae6642431bd",
+      "metrics": {
+        "attempted_arcs": 4399,
+        "cutoff_reserve_kg": 159.93371319725225,
+        "eligible": true,
+        "error": null,
+        "forward_source": null,
+        "mass_pass": true,
+        "residual": {
+          "mass_kg": 2.5352164811920375e-10,
+          "position_m": 8918743383.945583,
+          "speed_m_s": 47.483507431943956
+        },
+        "reused_native_arcs": 0,
+        "role": "T3",
+        "seam_pass": false,
+        "status": "complete"
+      },
+      "reference": "case-00000007"
+    },
+    "event_name": "event-00000003.json",
+    "profile_pass_recorded": true,
+    "unchanged_from_pair6_7": true
+  },
+  "limitations": [
+    "Read-only metadata observation; no receipt/check/audit/native/optimizer/test/claim call was made. Source, environment, index and raw run files were not mutated.",
+    "No full large model/profile/event payload was decoded or copied. Event SHA256 values identify selected bounded metadata only; whole event payloads were not rehashed. Completed observation marker SHA256 values cover the actual whole bounded marker files.",
+    "Completed unconsumed probes are not independently raw-verified or accepted. Their signed SI differences are descriptive arithmetic against the accepted same-role observation.",
+    "Active work and new atomic markers can advance immediately after this timestamp; in-flight sealed-index count is a separate instantaneous read and excludes completion accounting.",
+    "Residuals/deltas use SI fields. Candidate reserve change is not cumulative experimental fuel consumption. Event norms are scaled and are not used as SI metrics here."
+  ],
+  "new_completed_observations_case9_onward": [
+    {
+      "delta_vs_pair6_7_same_role": {
+        "cutoff_reserve_kg": -4.0472514228895307e-11,
+        "mass_kg": -2.2737367544323206e-13,
+        "position_m": -61446511.038368225,
+        "speed_m_s": 5.674062878310899
+      },
+      "is_latest_accepted_ref": false,
+      "marker_bytes": 1706933,
+      "marker_sha256": "f222efdb85191592a7bea11ae8dbb4b0f6e6e1bbe4f3a3de8f1d50892df92937",
+      "metrics": {
+        "attempted_arcs": 4399,
+        "cutoff_reserve_kg": 159.93371319721177,
+        "eligible": true,
+        "error": null,
+        "forward_source": null,
+        "mass_pass": true,
+        "residual": {
+          "mass_kg": 1.6370904631912708e-10,
+          "position_m": 8857296871.320763,
+          "speed_m_s": 53.157570597747565
+        },
+        "reused_native_arcs": 0,
+        "role": "T2",
+        "seam_pass": false,
+        "status": "complete"
+      },
+      "reference": "case-00000009"
+    },
+    {
+      "delta_vs_pair6_7_same_role": {
+        "cutoff_reserve_kg": -9.549694368615746e-11,
+        "mass_kg": 2.2737367544323206e-13,
+        "position_m": 63164703.78924942,
+        "speed_m_s": -5.073158640151561
+      },
+      "is_latest_accepted_ref": false,
+      "marker_bytes": 1706933,
+      "marker_sha256": "a57a854bb1e58d2bbcd08a77d4e4a929cf772d8aaa084bfe7fd35d4329f2d4d7",
+      "metrics": {
+        "attempted_arcs": 4399,
+        "cutoff_reserve_kg": 159.93371319715675,
+        "eligible": true,
+        "error": null,
+        "forward_source": null,
+        "mass_pass": true,
+        "residual": {
+          "mass_kg": 1.6416379367001355e-10,
+          "position_m": 8981908086.14838,
+          "speed_m_s": 42.410349079285105
+        },
+        "reused_native_arcs": 0,
+        "role": "T2",
+        "seam_pass": false,
+        "status": "complete"
+      },
+      "reference": "case-00000010"
+    },
+    {
+      "delta_vs_pair6_7_same_role": {
+        "cutoff_reserve_kg": -2.864908310584724e-11,
+        "mass_kg": -2.2737367544323206e-13,
+        "position_m": -30938811.011289597,
+        "speed_m_s": 2.7887649987021774
+      },
+      "is_latest_accepted_ref": false,
+      "marker_bytes": 1706932,
+      "marker_sha256": "315fb19160a269072d9e9d73d4b562034953147d34ee5e7bd967e9f249c6fb84",
+      "metrics": {
+        "attempted_arcs": 4399,
+        "cutoff_reserve_kg": 159.9337131972236,
+        "eligible": true,
+        "error": null,
+        "forward_source": null,
+        "mass_pass": true,
+        "residual": {
+          "mass_kg": 1.6370904631912708e-10,
+          "position_m": 8887804571.347841,
+          "speed_m_s": 50.272272718138844
+        },
+        "reused_native_arcs": 0,
+        "role": "T2",
+        "seam_pass": false,
+        "status": "complete"
+      },
+      "reference": "case-00000011"
+    }
+  ],
+  "observation_finished_utc": "2026-12-29T06:51:06.976973+00:00",
+  "observation_started_utc": "2026-12-29T06:51:06.572884+00:00",
+  "pair6_7_marker_hashes_match_progress_review02": {
+    "case-00000006": true,
+    "case-00000007": true
+  },
+  "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+  "qualified_head_recorded": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "refresh_after_rejection_event4": {
+    "committed_refresh_event_count": 0,
+    "completed_probe_count_in_window": 3,
+    "completed_probe_refs": [
+      "case-00000009",
+      "case-00000010",
+      "case-00000011"
+    ],
+    "expected_case_window": "case-00000009 through case-00000036",
+    "expected_probe_count": 28,
+    "interpretation": "Probe-window progress is metadata accounting, not an accepted model/center or independent raw verification.",
+    "status": "probe work in progress; no committed refresh event"
+  },
+  "run_path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+  "schema": "ariadna-e46-metadata-progress-review-v1",
+  "snapshot": {
+    "completed_T2_T3": {
+      "T2": 8,
+      "T3": 4
+    },
+    "completed_marker_count": 12,
+    "end": {
+      "case_directories": [
+        "case-00000000",
+        "case-00000001",
+        "case-00000002",
+        "case-00000003",
+        "case-00000004",
+        "case-00000005",
+        "case-00000006",
+        "case-00000007",
+        "case-00000008",
+        "case-00000009",
+        "case-00000010",
+        "case-00000011",
+        "case-00000012"
+      ],
+      "completed_markers": [
+        "case-00000000",
+        "case-00000001",
+        "case-00000002",
+        "case-00000003",
+        "case-00000004",
+        "case-00000005",
+        "case-00000006",
+        "case-00000007",
+        "case-00000008",
+        "case-00000009",
+        "case-00000010",
+        "case-00000011"
+      ],
+      "events": [
+        "event-00000000.json",
+        "event-00000001.json",
+        "event-00000002.json",
+        "event-00000003.json",
+        "event-00000004.json"
+      ]
+    },
+    "event_counts": {
+      "accepted": 4,
+      "other-or-terminal": 0,
+      "physical-rejection": 1,
+      "prediction-not-dispatched": 0,
+      "refresh": 0
+    },
+    "filename_inventory_stable": true,
+    "in_flight": [
+      {
+        "completed_marker_present_at_read": false,
+        "published_forward_index_count": 3653,
+        "reference": "case-00000012",
+        "reverse_directory_present": false,
+        "role": "T2"
+      }
+    ],
+    "new_attempted_physical_arcs_completed": 52788,
+    "reused_native_arcs_completed": 0,
+    "start": {
+      "case_directories": [
+        "case-00000000",
+        "case-00000001",
+        "case-00000002",
+        "case-00000003",
+        "case-00000004",
+        "case-00000005",
+        "case-00000006",
+        "case-00000007",
+        "case-00000008",
+        "case-00000009",
+        "case-00000010",
+        "case-00000011",
+        "case-00000012"
+      ],
+      "completed_markers": [
+        "case-00000000",
+        "case-00000001",
+        "case-00000002",
+        "case-00000003",
+        "case-00000004",
+        "case-00000005",
+        "case-00000006",
+        "case-00000007",
+        "case-00000008",
+        "case-00000009",
+        "case-00000010",
+        "case-00000011"
+      ],
+      "events": [
+        "event-00000000.json",
+        "event-00000001.json",
+        "event-00000002.json",
+        "event-00000003.json",
+        "event-00000004.json"
+      ]
+    }
+  }
+}

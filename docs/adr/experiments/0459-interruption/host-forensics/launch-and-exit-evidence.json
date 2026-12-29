@@ -1,0 +1,99 @@
+{
+  "collected_utc": "2026-12-29T16:47:38.268485+00:00",
+  "sources": [
+    {
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/scientific-supervisor-approved.py",
+      "bytes": 3585,
+      "sha256": "400e2f979cbfdca504af8b9e8e0e92efeab042182a967bd35aee1879ded4e037",
+      "mtime_utc": "2026-12-28T20:24:49.146521+00:00"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run-launch.json",
+      "bytes": 1215,
+      "sha256": "f3260b583453c49cf53be911caaed595d8f60510f364a0318e72ebd54b7b3eb2",
+      "mtime_utc": "2026-12-28T23:27:36.781208+00:00"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run-execution-started.json",
+      "bytes": 878,
+      "sha256": "576b7cee2c0f8be6ccced57e038ccd9f3106fe270185c1a8280b255508f2045c",
+      "mtime_utc": "2026-12-28T23:27:37.805630+00:00"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run-execution.stderr",
+      "bytes": 239,
+      "sha256": "1397844b0149dcafb73bfb3273ae8071dfffc7c14990efbae4732665ba63c1a6",
+      "mtime_utc": "2026-12-28T23:32:14.783787+00:00"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run-supervisor.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime_utc": "2026-12-28T23:27:36.778962+00:00"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run-execution.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime_utc": "2026-12-28T23:27:37.803272+00:00"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run-supervisor.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime_utc": "2026-12-28T23:27:36.778894+00:00"
+    }
+  ],
+  "run_launch": {
+    "accepted_baseline": "E45.4",
+    "automatic_restart": false,
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-IB",
+      "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/scientific-supervisor-approved.py",
+      "run",
+      "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+      "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0458-qualification.json",
+      "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+      "9e74fa07831fad3b283495308df186c7b9173f86",
+      "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run-execution"
+    ],
+    "detached": true,
+    "distinct_recovery_parent": "0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d",
+    "periodic_schedule": false,
+    "pid": 16226,
+    "preflight_result_sha256": "e617eee6af61a12cbc179419a4d1e8533e9fdc426878755a26b4f7acd6b20e93",
+    "preflight_sha256": "3e3dbb95d7e526af3291f453f529b2db8aa754b5cc9a32d017c3474b8b9ec342",
+    "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+    "qualified_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+    "research_quota": null,
+    "utc": "2026-12-28T23:27:36.780399+00:00"
+  },
+  "execution_started": {
+    "audit_guard_sha256": null,
+    "automatic_restart": false,
+    "child_pid": 16236,
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-IB",
+      "-m",
+      "space_nav.research_e41.continuation_entry",
+      "run",
+      "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+      "/Users/agrudin/dev/my/ariadna",
+      "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0458-qualification.json",
+      "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d"
+    ],
+    "mode": "run",
+    "observer_pid": 16226,
+    "observer_sha256": "400e2f979cbfdca504af8b9e8e0e92efeab042182a967bd35aee1879ded4e037",
+    "periodic_schedule": false,
+    "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+    "qualified_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+    "utc": "2026-12-28T23:27:37.802742+00:00"
+  },
+  "execution_result_present": false,
+  "execution_stderr": "Warning, the function tudatpy.dynamics.propagation_setup.mass_rate.custom is deprecated, and will be removed in a future version. Please use the functionally equivalent tudatpy.dynamics.propagation_setup.mass_rate.custom_mass_rate instead\n",
+  "supervisor_stderr": "",
+  "supervisor_sha256_matches_started_receipt": true
+}

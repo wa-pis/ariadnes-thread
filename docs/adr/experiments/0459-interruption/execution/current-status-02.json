@@ -1,0 +1,218 @@
+{
+  "accepted_steps_verified": 4,
+  "audit_claim_consumed": false,
+  "check_claims_unchanged": true,
+  "check_resources": {
+    "cpu_s": 597.344469,
+    "elapsed_s": 649.1469777499988,
+    "maximum_resident_set_size_bytes": 1224015872
+  },
+  "check_scientific_imports": 0,
+  "committed_events_verified": 5,
+  "completed_T2": 7,
+  "completed_T3": 4,
+  "completed_observations": 11,
+  "delta_T2_vs_first_verified_recovery_point": {
+    "cutoff_reserve_kg": -29.317825161889687,
+    "position_m": -3462174537.5543537,
+    "speed_m_s": -513.8248367891262
+  },
+  "delta_T2_vs_preceding_accepted": {
+    "cutoff_reserve_kg": 5.729816621169448e-11,
+    "position_m": -859147067.3551445,
+    "speed_m_s": -159.77848824559763
+  },
+  "delta_T3_vs_preceding_accepted": {
+    "cutoff_reserve_kg": 5.729816621169448e-11,
+    "position_m": -859147067.6106873,
+    "speed_m_s": -159.7784888311702
+  },
+  "files": [
+    {
+      "bytes": 1706647,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000000/observation.json",
+      "sha256": "4066349ce77ba3c75da00efd1999f0986b70b843557ac5e86744dd90eb3993b4"
+    },
+    {
+      "bytes": 1706851,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000001/observation.json",
+      "sha256": "50438ccbab558cd9cbf63cf0dcbdd6b0efd57a3896177ce4f6dddd02907602e5"
+    },
+    {
+      "bytes": 1706823,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000002/observation.json",
+      "sha256": "483f31f1287fc90c58ffea750daf41cf7499f0f8a038eda2a22b4b4e1331f573"
+    },
+    {
+      "bytes": 1707018,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000003/observation.json",
+      "sha256": "cbabca74950dbb73461d7790b2bc0224192fcbe513a368bbb64e1afc32cd54ab"
+    },
+    {
+      "bytes": 1706876,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000004/observation.json",
+      "sha256": "3c264fb22ef192631f541af90d8c45c67bd91cd2d00c746bb3a8d84474b688a2"
+    },
+    {
+      "bytes": 1707075,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000005/observation.json",
+      "sha256": "51de8c4cf5b147813f87d27bcb0538a296bc59f4e8d104ea9a936119ef77bd93"
+    },
+    {
+      "bytes": 1706934,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000006/observation.json",
+      "sha256": "f1c6c63ec0b21b5755e3fb2daf04f61230105167bbecd516788f6f3f25e53988"
+    },
+    {
+      "bytes": 1707140,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000007/observation.json",
+      "sha256": "02ba45daf204c64df6131130758d3baa32fb57abf1c05213ce9e7ae6642431bd"
+    },
+    {
+      "bytes": 1707042,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000008/observation.json",
+      "sha256": "21b3a28b814a145f059485f4a2a95dd29d96564b4cb87f3eda5b6e0eaceb7a42"
+    },
+    {
+      "bytes": 1706933,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000009/observation.json",
+      "sha256": "f222efdb85191592a7bea11ae8dbb4b0f6e6e1bbe4f3a3de8f1d50892df92937"
+    },
+    {
+      "bytes": 1706933,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000010/observation.json",
+      "sha256": "a57a854bb1e58d2bbcd08a77d4e4a929cf772d8aaa084bfe7fd35d4329f2d4d7"
+    },
+    {
+      "bytes": 13537306,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/events/event-00000000.json",
+      "sha256": "430e73fee0d8c16fe8cd37c2896d9ac94bfd167905b11320b94fd683b9f4ee69"
+    },
+    {
+      "bytes": 13532224,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/events/event-00000001.json",
+      "sha256": "65e464843a481387e5e2e8e24af3730588374f94c8df74613762f63150908939"
+    },
+    {
+      "bytes": 13532475,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/events/event-00000002.json",
+      "sha256": "6a7049906670cd68b78571c7d999ece5a8f8be692ad0da159e1a70fe82952fc8"
+    },
+    {
+      "bytes": 13532899,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/events/event-00000003.json",
+      "sha256": "d3b403b700ad54dad5e8ecacd5174845a92bae80821427f4aef50aeb4cac5338"
+    },
+    {
+      "bytes": 3812419,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/events/event-00000004.json",
+      "sha256": "febc68f15a9e49e0b8a21020d5f10ccad71e3969234631762622652d5030c5f3"
+    },
+    {
+      "bytes": 26593,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-02.stdout",
+      "sha256": "36b65158b013d3b52e0f0a533f0be99f350605357990f90d80de8a7e81d5f633"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2913,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-02-started.json",
+      "sha256": "56228458d87227d90c1da3e7583b9ce2f138e08d90b09b765a3c6254ce4ceda0"
+    },
+    {
+      "bytes": 4960,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-02-result.json",
+      "sha256": "447ebe07ffd71babdac97ee28c80330dbb6ed59824cd969673d069e45adfe5d8"
+    },
+    {
+      "bytes": 7034,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-observer-02.py",
+      "sha256": "c75376d310dcc41995ec5ad8816c007eeb3a3d74f380804aec8adfe71e71f403"
+    },
+    {
+      "bytes": 3845,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-observer-02-review.json",
+      "sha256": "ab3c032586df9800646771a844b316816be56a521ee96477c1a2bde80d98b706"
+    },
+    {
+      "bytes": 3973,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/request.json",
+      "sha256": "346b0c9c7471b783c88f1b9ed8a6027525e1bc7f8a8a02a5959b2a9ac45e688d"
+    },
+    {
+      "bytes": 867521,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/qualification.json",
+      "sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d"
+    },
+    {
+      "bytes": 32804,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/initial.json",
+      "sha256": "d4d13f28f04b56982d4598320d3b25ec1f121ae3533f44fc6949fcf9d499339b"
+    }
+  ],
+  "incomplete_cases": [
+    "case-00000011"
+  ],
+  "independent_prefix_valid": true,
+  "last_accepted_event": "event-00000003.json",
+  "last_state_sha256": "c5dc7c01d64b6e00a6d965456c406f957e213312caeb25bf9e68e70fb0016fd5",
+  "new_arcs_in_completed_observations": 48389,
+  "notes": [
+    "Live calculation can advance immediately after this snapshot.",
+    "Cutoff reserve is the candidate trajectory reserve, not cumulative fuel consumed by numerical experiments.",
+    "Raw physical artifacts remain in the permanent live run; no source, environment, claim or run mutation was performed for this status."
+  ],
+  "original_profile_gates_SI": {
+    "mass_kg": 1e-06,
+    "position_m": 10.0,
+    "speed_m_s": 0.0001
+  },
+  "original_profile_gates_passed": true,
+  "physical_validation": false,
+  "physically_rejected_attempts": 1,
+  "process_complete": false,
+  "process_observation": {
+    "cpu_percent": 99.3,
+    "interrupted": false,
+    "matching_scientific_processes": 1,
+    "scientific_pid": 16236,
+    "second_scientific_process_dispatched": false,
+    "utc": "2026-12-29T06:41:38+00:00"
+  },
+  "published_qualified_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+  "resume_authorized": false,
+  "reused_arcs_in_completed_observations": 0,
+  "run": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+  "schema": "ariadna-e46-verified-current-status-v1",
+  "snapshot_ended_utc": "2026-12-29T06:44:58.825278+00:00",
+  "snapshot_started_utc": "2026-12-29T06:44:58.722850+00:00",
+  "t2": {
+    "case": "case-00000006",
+    "cutoff_reserve_kg": 159.93371319725225,
+    "mass_gap_kg": 1.6393641999457031e-10,
+    "position_m": 8918743382.35913,
+    "role": "T2",
+    "seam_pass": false,
+    "speed_m_s": 47.483507719436666
+  },
+  "t3": {
+    "case": "case-00000007",
+    "cutoff_reserve_kg": 159.93371319725225,
+    "mass_gap_kg": 2.5352164811920375e-10,
+    "position_m": 8918743383.945583,
+    "role": "T3",
+    "seam_pass": false,
+    "speed_m_s": 47.483507431943956
+  },
+  "target_closure": false,
+  "unconsumed_observations_at_check": [
+    "case-00000009",
+    "case-00000010"
+  ],
+  "verification_scope": "Maintained saved-only check replays five committed decisions and their referenced native observations cases0..8. Complete markers for unconsumed probes are inventoried separately, without claiming their independent raw replay."
+}

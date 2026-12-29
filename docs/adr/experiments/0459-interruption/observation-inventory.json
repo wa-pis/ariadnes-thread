@@ -1,0 +1,971 @@
+{
+  "schema": "ariadna-e46-interruption-observation-inventory-v1",
+  "scope": "Saved observation metadata; scientific validation delegated to final-prefix check",
+  "completed": 37,
+  "attempted_arcs_completed_rows": 109987,
+  "reused_native_arcs_completed_rows": 52776,
+  "rows": [
+    {
+      "case": "case-00000000",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6484591469634324e-10,
+        "position_m": 12380917919.913485,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.99e4e5a7356eep+32",
+          "0x1.86f4a0e2cfde0p+32",
+          "0x1.d8ff23667a110p+32",
+          "0x1.f3096baf44e00p+6",
+          "0x1.0b5d3bf0ba7c3p+9",
+          "-0x1.d1ec350c0de22p+6",
+          "-0x1.6a80000000000p-33"
+        ],
+        "speed_m_s": 561.3083445085629
+      },
+      "reserve_kg": 189.25153835914193,
+      "observation": {
+        "bytes": 1706647,
+        "sha256": "4066349ce77ba3c75da00efd1999f0986b70b843557ac5e86744dd90eb3993b4"
+      }
+    },
+    {
+      "case": "case-00000001",
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.8144419300369918e-10,
+        "position_m": 12380917918.296062,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.99e4e5a6397d6p+32",
+          "0x1.86f4a0e189520p+32",
+          "0x1.d8ff2365dc4c0p+32",
+          "0x1.f3096ba13a700p+6",
+          "0x1.0b5d3bef57d51p+9",
+          "-0x1.d1ec3510c99acp+6",
+          "-0x1.8f00000000000p-33"
+        ],
+        "speed_m_s": 561.3083443193684
+      },
+      "reserve_kg": 189.25153835914193,
+      "observation": {
+        "bytes": 1706851,
+        "sha256": "50438ccbab558cd9cbf63cf0dcbdd6b0efd57a3896177ce4f6dddd02907602e5"
+      }
+    },
+    {
+      "case": "case-00000002",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6552803572267294e-10,
+        "position_m": 10407320465.464323,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.8da7d7d542f18p+31",
+          "0x1.4e4b3b945cb40p+32",
+          "0x1.e33c9be2a6c10p+32",
+          "0x1.73c9473af8100p+6",
+          "0x1.1b9b94ebbef13p+8",
+          "0x1.e491dea4cf491p+5",
+          "-0x1.6c00000000000p-33"
+        ],
+        "speed_m_s": 304.5345420904587
+      },
+      "reserve_kg": 173.87031547547713,
+      "observation": {
+        "bytes": 1706823,
+        "sha256": "483f31f1287fc90c58ffea750daf41cf7499f0f8a038eda2a22b4b4e1331f573"
+      }
+    },
+    {
+      "case": "case-00000003",
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 2.3169377527665347e-10,
+        "position_m": 10407320468.210936,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.8da7d7da42b8cp+31",
+          "0x1.4e4b3b96aee20p+32",
+          "0x1.e33c9be38b080p+32",
+          "0x1.73c94757d3300p+6",
+          "0x1.1b9b94f09ee6bp+8",
+          "0x1.e491deb876734p+5",
+          "-0x1.fd80000000000p-33"
+        ],
+        "speed_m_s": 304.5345425214147
+      },
+      "reserve_kg": 173.87031547547713,
+      "observation": {
+        "bytes": 1707018,
+        "sha256": "cbabca74950dbb73461d7790b2bc0224192fcbe513a368bbb64e1afc32cd54ab"
+      }
+    },
+    {
+      "case": "case-00000004",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6621015674900264e-10,
+        "position_m": 9777890449.714275,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.335f66f47f4f0p+30",
+          "0x1.417984061df00p+32",
+          "0x1.e003b93f0e910p+32",
+          "0x1.c990fa6920e00p+5",
+          "0x1.5ecfa74642037p+7",
+          "0x1.79c35c9fa77a7p+6",
+          "-0x1.6d80000000000p-33"
+        ],
+        "speed_m_s": 207.2619959650343
+      },
+      "reserve_kg": 159.93371319719495,
+      "observation": {
+        "bytes": 1706876,
+        "sha256": "3c264fb22ef192631f541af90d8c45c67bd91cd2d00c746bb3a8d84474b688a2"
+      }
+    },
+    {
+      "case": "case-00000005",
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.9986146071460098e-10,
+        "position_m": 9777890451.55627,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.335f66f9efc10p+30",
+          "0x1.41798407ed220p+32",
+          "0x1.e003b93fdd290p+32",
+          "0x1.c990fa9d29200p+5",
+          "0x1.5ecfa74c570fdp+7",
+          "0x1.79c35ca534b57p+6",
+          "-0x1.b780000000000p-33"
+        ],
+        "speed_m_s": 207.26199626311416
+      },
+      "reserve_kg": 159.93371319719495,
+      "observation": {
+        "bytes": 1707075,
+        "sha256": "51de8c4cf5b147813f87d27bcb0538a296bc59f4e8d104ea9a936119ef77bd93"
+      }
+    },
+    {
+      "case": "case-00000006",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6393641999457031e-10,
+        "position_m": 8918743382.35913,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f1b47c68e00p+28",
+          "0x1.e6f48766b34c0p+31",
+          "0x1.d7baa6c809550p+32",
+          "-0x1.f6545dae0b400p+4",
+          "-0x1.8ba861802dfc0p+4",
+          "-0x1.9a44554525aa8p+4",
+          "-0x1.6880000000000p-33"
+        ],
+        "speed_m_s": 47.483507719436666
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706934,
+        "sha256": "f1c6c63ec0b21b5755e3fb2daf04f61230105167bbecd516788f6f3f25e53988"
+      }
+    },
+    {
+      "case": "case-00000007",
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 2.5352164811920375e-10,
+        "position_m": 8918743383.945583,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f1b490f78c0p+28",
+          "0x1.e6f48769a3d80p+31",
+          "0x1.d7baa6c8fd3c0p+32",
+          "-0x1.f6545d87ce000p+4",
+          "-0x1.8ba86133bf8b0p+4",
+          "-0x1.9a44552ec44d8p+4",
+          "-0x1.16c0000000000p-32"
+        ],
+        "speed_m_s": 47.483507431943956
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1707140,
+        "sha256": "02ba45daf204c64df6131130758d3baa32fb57abf1c05213ce9e7ae6642431bd"
+      }
+    },
+    {
+      "case": "case-00000008",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 6648578385.846682,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "-0x1.3eacbd0fc6e88p+30",
+          "0x1.0368e5ded62c0p+31",
+          "0x1.6de2b58450e70p+32",
+          "-0x1.26195a77a4f80p+7",
+          "-0x1.a5c7885486a45p+8",
+          "-0x1.3945de0ef3689p+7",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 473.34598749349266
+      },
+      "reserve_kg": 141.71791990465454,
+      "observation": {
+        "bytes": 1707042,
+        "sha256": "21b3a28b814a145f059485f4a2a95dd29d96564b4cb87f3eda5b6e0eaceb7a42"
+      }
+    },
+    {
+      "case": "case-00000009",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6370904631912708e-10,
+        "position_m": 8857296871.320763,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.bb313be2a08e0p+28",
+          "0x1.e39892067f080p+31",
+          "0x1.d47d73c2f4da0p+32",
+          "-0x1.139b237ae4200p+5",
+          "-0x1.054d0bb265900p+5",
+          "-0x1.7eac53187d5b8p+4",
+          "-0x1.6800000000000p-33"
+        ],
+        "speed_m_s": 53.157570597747565
+      },
+      "reserve_kg": 159.93371319721177,
+      "observation": {
+        "bytes": 1706933,
+        "sha256": "f222efdb85191592a7bea11ae8dbb4b0f6e6e1bbe4f3a3de8f1d50892df92937"
+      }
+    },
+    {
+      "case": "case-00000010",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6416379367001355e-10,
+        "position_m": 8981908086.14838,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.ca0a8430cb3e0p+28",
+          "0x1.ea8d5e4223580p+31",
+          "0x1.db02742fd0c00p+32",
+          "-0x1.c2dbc9c07e400p+4",
+          "-0x1.05663f1f6c3e0p+4",
+          "-0x1.b291104536bd8p+4",
+          "-0x1.6900000000000p-33"
+        ],
+        "speed_m_s": 42.410349079285105
+      },
+      "reserve_kg": 159.93371319715675,
+      "observation": {
+        "bytes": 1706933,
+        "sha256": "a57a854bb1e58d2bbcd08a77d4e4a929cf772d8aaa084bfe7fd35d4329f2d4d7"
+      }
+    },
+    {
+      "case": "case-00000011",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6370904631912708e-10,
+        "position_m": 8887804571.347841,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.bda619d3072e0p+28",
+          "0x1.e53eeaa584e80p+31",
+          "0x1.d61ab6fdfa540p+32",
+          "-0x1.078c3f4d79600p+5",
+          "-0x1.cc0c02c1221a0p+4",
+          "-0x1.8ce20df2d4b98p+4",
+          "-0x1.6800000000000p-33"
+        ],
+        "speed_m_s": 50.272272718138844
+      },
+      "reserve_kg": 159.9337131972236,
+      "observation": {
+        "bytes": 1706932,
+        "sha256": "315fb19160a269072d9e9d73d4b562034953147d34ee5e7bd967e9f249c6fb84"
+      }
+    },
+    {
+      "case": "case-00000012",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6370904631912708e-10,
+        "position_m": 8950111690.727242,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c51369479c1c0p+28",
+          "0x1.e8b95cace0480p+31",
+          "0x1.d95d3d31ca7a0p+32",
+          "-0x1.dcea8f5199000p+4",
+          "-0x1.49709e7cef370p+4",
+          "-0x1.a6d3c81780bf0p+4",
+          "-0x1.6800000000000p-33"
+        ],
+        "speed_m_s": 44.84185190129791
+      },
+      "reserve_kg": 159.9337131971315,
+      "observation": {
+        "bytes": 1706931,
+        "sha256": "cd968f6abca2e277f5f52c46e79851cf5b0a2f1750fb299e8923275f2a867252"
+      }
+    },
+    {
+      "case": "case-00000013",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.623448042664677e-10,
+        "position_m": 8899239812.47314,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.f572ba7570a40p+28",
+          "0x1.e32df36bbb980p+31",
+          "0x1.d72f276a66360p+32",
+          "-0x1.08737f42b3a00p+5",
+          "-0x1.93e48c292e130p+4",
+          "-0x1.a6e49063b20c0p+4",
+          "-0x1.6500000000000p-33"
+        ],
+        "speed_m_s": 49.280184835528324
+      },
+      "reserve_kg": 159.9337131971913,
+      "observation": {
+        "bytes": 1706931,
+        "sha256": "af71add2a22ceccb935b92ebb0bcb413ff6a48425a4f8ee3095b5f1040804955"
+      }
+    },
+    {
+      "case": "case-00000014",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 8939724552.059576,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.8e98cee2e44e0p+28",
+          "0x1.eae48b76cb840p+31",
+          "0x1.d84bce6813a50p+32",
+          "-0x1.da07c72b73000p+4",
+          "-0x1.7ec4390d39540p+4",
+          "-0x1.8b436cb4f39d0p+4",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 45.391015232501495
+      },
+      "reserve_kg": 159.93371319717426,
+      "observation": {
+        "bytes": 1706935,
+        "sha256": "2ab6994a2219334951860a88d1f42942536c2fa2286613506de340b5872d28da"
+      }
+    },
+    {
+      "case": "case-00000015",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6211743059102446e-10,
+        "position_m": 8908804250.604286,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.daed279742c20p+28",
+          "0x1.e50c0b1c65300p+31",
+          "0x1.d774314d37750p+32",
+          "-0x1.01ea8226b8400p+5",
+          "-0x1.905bbdcddd720p+4",
+          "-0x1.a0e0a82557cc0p+4",
+          "-0x1.6480000000000p-33"
+        ],
+        "speed_m_s": 48.41860427199356
+      },
+      "reserve_kg": 159.93371319718403,
+      "observation": {
+        "bytes": 1706934,
+        "sha256": "f9270e7e0fc643e155191ff8135abba35f0a8f29dc9b3d2667dc5af52d2fb336"
+      }
+    },
+    {
+      "case": "case-00000016",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 8929051881.877203,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.a78049747b1e0p+28",
+          "0x1.e8e75fb3ea140p+31",
+          "0x1.d802865273d00p+32",
+          "-0x1.e865394114800p+4",
+          "-0x1.85cb062569350p+4",
+          "-0x1.930fd73860f18p+4",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 46.474437715210485
+      },
+      "reserve_kg": 159.93371319718312,
+      "observation": {
+        "bytes": 1706937,
+        "sha256": "d06f227dd7e215553221a7d812ef69795d2f48cc9ec81a3d67a3db39d42dd295"
+      }
+    },
+    {
+      "case": "case-00000017",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6393641999457031e-10,
+        "position_m": 8872411496.195204,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.6f63ae7cfb2e0p+28",
+          "0x1.e0b3e9f73cb80p+31",
+          "0x1.d6809a4f5c7c0p+32",
+          "-0x1.19bf6fda69600p+5",
+          "-0x1.15883f98437e8p+5",
+          "-0x1.e81c067322b68p+4",
+          "-0x1.6880000000000p-33"
+        ],
+        "speed_m_s": 58.09053695274189
+      },
+      "reserve_kg": 159.36720419004268,
+      "observation": {
+        "bytes": 1706935,
+        "sha256": "0cfb1c1cbf138c72f2f8460a3cf2b2cf5f1f9ede9cebf0c281b7996536001365"
+      }
+    },
+    {
+      "case": "case-00000018",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 8966033825.02176,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.0942536a17770p+29",
+          "0x1.ed362b86e2700p+31",
+          "0x1.d8f4e5d6f1a10p+32",
+          "-0x1.b93a988692400p+4",
+          "-0x1.d82e2f7f71060p+3",
+          "-0x1.4c5ac9315cda0p+4",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 37.545863640749715
+      },
+      "reserve_kg": 160.5002222044625,
+      "observation": {
+        "bytes": 1706933,
+        "sha256": "9646782ef94fa2bc3ea2a3e37b1f864f7531e48bf3c88152bcf1406e5cd4d517"
+      }
+    },
+    {
+      "case": "case-00000019",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6325429896824062e-10,
+        "position_m": 8895456763.174238,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.982a14a310e60p+28",
+          "0x1.e3d417ea15900p+31",
+          "0x1.d71d9a3c8daa0p+32",
+          "-0x1.0a73c3bfcb400p+5",
+          "-0x1.db61947505d70p+4",
+          "-0x1.c13268848d868p+4",
+          "-0x1.6700000000000p-33"
+        ],
+        "speed_m_s": 52.72838091327664
+      },
+      "reserve_kg": 159.6504586936478,
+      "observation": {
+        "bytes": 1706933,
+        "sha256": "2f02bb378ce197dfb57216078259ff9da796b7582881a5c4fde75d4d5962bdb0"
+      }
+    },
+    {
+      "case": "case-00000020",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6416379367001355e-10,
+        "position_m": 8942269640.86651,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.e9ba8f6efb360p+28",
+          "0x1.ea15388f91340p+31",
+          "0x1.d857bff917380p+32",
+          "-0x1.d7c562ecd2400p+4",
+          "-0x1.3be4e39988c60p+4",
+          "-0x1.7351cb5343758p+4",
+          "-0x1.6900000000000p-33"
+        ],
+        "speed_m_s": 42.40039677413335
+      },
+      "reserve_kg": 160.21696770085805,
+      "observation": {
+        "bytes": 1706934,
+        "sha256": "3382d8f48793133dd8a484f2171c5566a0e3f5827114904c40fbd517a65e2336"
+      }
+    },
+    {
+      "case": "case-00000021",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 8918734729.70333,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0fb0d1a1e3e0p+28",
+          "0x1.e6f42294e0740p+31",
+          "0x1.d7ba91d0cd700p+32",
+          "-0x1.be03ae834d600p+5",
+          "-0x1.e15816e0cbaa0p+3",
+          "-0x1.5bcb719aafc68p+4",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 61.70112896290741
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706944,
+        "sha256": "e3cd84e232faaeda9e80ca1be7db7167aa5435f314921ec33980007ecf3cc4bf"
+      }
+    },
+    {
+      "case": "case-00000022",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "residual": {
+        "mass_kg": 1.6370904631912708e-10,
+        "position_m": 8918752242.691486,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0e8620494ca0p+28",
+          "0x1.e6f4ee3291640p+31",
+          "0x1.d7babc20a89b0p+32",
+          "-0x1.c73b203fea000p+2",
+          "-0x1.14c34a150a840p+5",
+          "-0x1.d9ca97ea72ed0p+4",
+          "-0x1.6800000000000p-33"
+        ],
+        "speed_m_s": 46.090144888894436
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706945,
+        "sha256": "594797ba4514f409cd1f994af0764e3281843880fa819d0217bda53b49e1cc45"
+      }
+    },
+    {
+      "case": "case-00000023",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "residual": {
+        "mass_kg": 1.6416379367001355e-10,
+        "position_m": 8918739030.035683,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f660089a5a0p+28",
+          "0x1.e6f454be6ea80p+31",
+          "0x1.d7ba9c4039480p+32",
+          "-0x1.5c8449fa5de00p+5",
+          "-0x1.3dcdcdd2214d0p+4",
+          "-0x1.7ae623d6b1a00p+4",
+          "-0x1.6900000000000p-33"
+        ],
+        "speed_m_s": 53.41536397624561
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706940,
+        "sha256": "289dbeec895a397aa3ffe37012e4a315afb7c73fcdad3e883775865cb370b519"
+      }
+    },
+    {
+      "case": "case-00000024",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "residual": {
+        "mass_kg": 1.646185410209e-10,
+        "position_m": 8918747786.601952,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0ed0a79b01e0p+28",
+          "0x1.e6f4ba8d7ae00p+31",
+          "0x1.d7bab16832430p+32",
+          "-0x1.33eb81f1e6800p+4",
+          "-0x1.da3b6c8df14c0p+4",
+          "-0x1.b9e5de8bdf3a0p+4",
+          "-0x1.6a00000000000p-33"
+        ],
+        "speed_m_s": 44.851516444976696
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706947,
+        "sha256": "66fe8a673027f71d7fc63db3c6760364d3c7a45a74f57dbf4ef7a2ca6c6dac1f"
+      }
+    },
+    {
+      "case": "case-00000025",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "residual": {
+        "mass_kg": 1.6325429896824062e-10,
+        "position_m": 8918714700.07436,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f15fcaf6f20p+28",
+          "0x1.e6f4d833eb080p+31",
+          "0x1.d7ba13fbe2030p+32",
+          "-0x1.e6d722afd0c00p+4",
+          "-0x1.eafa0a7d3cc10p+4",
+          "-0x1.1f1ed12e95b80p+1",
+          "-0x1.6700000000000p-33"
+        ],
+        "speed_m_s": 43.27238340599323
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706943,
+        "sha256": "2e3762891714f7df3f37af07d9e6d511d3638e4cb0c9bd8241c862ad70b9da2e"
+      }
+    },
+    {
+      "case": "case-00000026",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "residual": {
+        "mass_kg": 1.6370904631912708e-10,
+        "position_m": 8918772254.846075,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f20ccc74440p+28",
+          "0x1.e6f438bc8ed40p+31",
+          "0x1.d7bb39d9d0ee0p+32",
+          "-0x1.033d60fd3d600p+5",
+          "-0x1.2f600c071f110p+4",
+          "-0x1.88ae6432be344p+5",
+          "-0x1.6800000000000p-33"
+        ],
+        "speed_m_s": 61.79766846738979
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706946,
+        "sha256": "804fbd9b5b8fa3ac01649cbf80dfd6f008506a208b78c4752077a10f9231cae7"
+      }
+    },
+    {
+      "case": "case-00000027",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "residual": {
+        "mass_kg": 1.6279955161735415e-10,
+        "position_m": 8918729017.33711,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f189afcc1e0p+28",
+          "0x1.e6f4af88fe580p+31",
+          "0x1.d7ba5d591f160p+32",
+          "-0x1.ee80976f7e800p+4",
+          "-0x1.baf025c1aa450p+4",
+          "-0x1.bdf95bc2d5ec0p+3",
+          "-0x1.6600000000000p-33"
+        ],
+        "speed_m_s": 43.77007973731722
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706947,
+        "sha256": "d0ae4b2a9d084260ad8196d7d8460adafa7113fde8f1949d8d78c19e6f3dcea2"
+      }
+    },
+    {
+      "case": "case-00000028",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "residual": {
+        "mass_kg": 1.6416379367001355e-10,
+        "position_m": 8918757794.932041,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f1e030aa180p+28",
+          "0x1.e6f45fcd2d500p+31",
+          "0x1.d7baf0485bb10p+32",
+          "-0x1.fe526df4b9000p+4",
+          "-0x1.5d22f28a92a80p+4",
+          "-0x1.2adcfd6501294p+5",
+          "-0x1.6900000000000p-33"
+        ],
+        "speed_m_s": 53.75006494266078
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706947,
+        "sha256": "a1591253408440b939ef384ae302cc23bd1a55a714f163e5bba2db44640ba898"
+      }
+    },
+    {
+      "case": "case-00000029",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 8918741084.807413,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f17b28dc200p+28",
+          "0x1.e6f46c1f76280p+31",
+          "0x1.d7baa3eb9b970p+32",
+          "-0x1.da9fb05fcbc00p+4",
+          "-0x1.5b6c8b37b9530p+4",
+          "-0x1.927751bf34968p+4",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 44.544137480390425
+      },
+      "reserve_kg": 159.36720419004234,
+      "observation": {
+        "bytes": 1706935,
+        "sha256": "5103695a912a911163b199ed23e88c6b5ba4a5cd8e9ab6be9507b0d53de77932"
+      }
+    },
+    {
+      "case": "case-00000030",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 8918745668.990866,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f1ed650b100p+28",
+          "0x1.e6f4a28bbb0c0p+31",
+          "0x1.d7baa9a162440p+32",
+          "-0x1.09051fa664800p+5",
+          "-0x1.bbd7738472750p+4",
+          "-0x1.a20ffaa6ad8b0p+4",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 50.494197876980614
+      },
+      "reserve_kg": 160.50022220446226,
+      "observation": {
+        "bytes": 1706938,
+        "sha256": "49d33d7082778411b3f6e4eb0e7b5ff615ccf7742015dcbf5eeb256f03a43e1c"
+      }
+    },
+    {
+      "case": "case-00000031",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6325429896824062e-10,
+        "position_m": 8918742234.94943,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f197e001280p+28",
+          "0x1.e6f479c75c680p+31",
+          "0x1.d7baa55a35220p+32",
+          "-0x1.e879e06f3a400p+4",
+          "-0x1.738c0f6757830p+4",
+          "-0x1.965dff5e39568p+4",
+          "-0x1.6700000000000p-33"
+        ],
+        "speed_m_s": 46.00400881737987
+      },
+      "reserve_kg": 159.65045869364735,
+      "observation": {
+        "bytes": 1706925,
+        "sha256": "eccea00f056bca5a0db843488706937ed420b58f518ab6679ec218e56b9b086a"
+      }
+    },
+    {
+      "case": "case-00000032",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 8918744527.03888,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f1d0fe151a0p+28",
+          "0x1.e6f494fd7ce40p+31",
+          "0x1.d7baa83518550p+32",
+          "-0x1.021793edc8e00p+5",
+          "-0x1.a3c1829e0fd50p+4",
+          "-0x1.9e2a53ab5fea8p+4",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 48.98078679125903
+      },
+      "reserve_kg": 160.21696770085725,
+      "observation": {
+        "bytes": 1706931,
+        "sha256": "100a38803278db2c794d8f67545bf379fd6d448c0eed89ea777c225714a0032e"
+      }
+    },
+    {
+      "case": "case-00000033",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "residual": {
+        "mass_kg": 1.6325429896824062e-10,
+        "position_m": 8918772203.646217,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c10b1463835a0p+28",
+          "0x1.e6f552aa72680p+31",
+          "0x1.d7bad90b842a0p+32",
+          "-0x1.284ef06ec5800p+6",
+          "-0x1.0e0114f5edca0p+3",
+          "-0x1.2b5c0aa290418p+4",
+          "-0x1.6700000000000p-33"
+        ],
+        "speed_m_s": 76.86788520075389
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706945,
+        "sha256": "59f967b553f742e2c0d70c77e6bf6c59b1f1bc897e3f70786bb8123b66825a62"
+      }
+    },
+    {
+      "case": "case-00000034",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 8918715183.995903,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0d842491c320p+28",
+          "0x1.e6f3c1f6ee680p+31",
+          "0x1.d7ba75d18cad0p+32",
+          "0x1.63acee48b1800p+3",
+          "-0x1.4aeaa26228570p+5",
+          "-0x1.05c7f3cf9f26cp+5",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 53.901189823212086
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706946,
+        "sha256": "aab26146ee3d120af2df370e5dda633237125c17628c28a4667ee941f4ef26bc"
+      }
+    },
+    {
+      "case": "case-00000035",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "residual": {
+        "mass_kg": 1.6484591469634324e-10,
+        "position_m": 8918757715.175127,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0fe66c4636c0p+28",
+          "0x1.e6f4ec4e0edc0p+31",
+          "0x1.d7babfc0289c0p+32",
+          "-0x1.a5b8e2345f600p+5",
+          "-0x1.08a3259517380p+4",
+          "-0x1.62837c4071ee8p+4",
+          "-0x1.6a80000000000p-33"
+        ],
+        "speed_m_s": 59.52649294443947
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706935,
+        "sha256": "a82627d5ae5726673cd361ada73125e0075e9b33e072ff50f0ef76d581805fc9"
+      }
+    },
+    {
+      "case": "case-00000036",
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "status": "complete",
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "residual": {
+        "mass_kg": 1.6279955161735415e-10,
+        "position_m": 8918729205.276365,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0e4fda167280p+28",
+          "0x1.e6f423f457980p+31",
+          "0x1.d7ba8e2329e50p+32",
+          "-0x1.43cc389b39800p+3",
+          "-0x1.080770d3a6168p+5",
+          "-0x1.d29e00ba8b2c8p+4",
+          "-0x1.6600000000000p-33"
+        ],
+        "speed_m_s": 45.19006058393844
+      },
+      "reserve_kg": 159.93371319725225,
+      "observation": {
+        "bytes": 1706949,
+        "sha256": "8ca39341680f8154c0c80555f474b2588cf5e5bcd91aca3eded110899422de96"
+      }
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+- [0459 — Retain the E46 recovery partial after application-coalition termination](0459-retain-coalition-terminated-recovery.md) — OS kill cause proven; six events/37 complete observations independently replayed, four accepted corrections retained; process incomplete, gates unchanged.
+
 - [0457 — Balance proposal blocks while preserving strict physical acceptance](0457-balance-proposal-blocks-with-strict-physical-gates.md) — E46.4 qualified: objective-only adaptation, full portable/live/native and guarded receipt pass; distinct E46.5 physical execution pending.
 
 - [0456 — Continue the accepted seam with verified surrogate proposals](0456-continue-accepted-seam-with-verified-surrogate.md) — coherent E46 design accepted; implementation/qualification/execution pending, fixed physics and gates.
@@ -605,4 +607,4 @@ linking the old one and mark the old one superseded; do not erase earlier outcom
 
 - [0455 — Preserve the zero-arc ignition refusal and repair context admission](0455-retain-zero-arc-ignition-refusal.md) — E45.3 consumed before any native arc; fixed-science E45.4 recovery requires fresh qualification and authority.
 
-- [0458 — Preserve interrupted balanced continuation and qualify durable recovery](0458-preserve-interrupted-balanced-continuation.md) — post-reboot inventory preserved; permanent custody/claims and distinct qualified recovery pending, all scientific gates unchanged.
+- [0458 — Preserve interrupted balanced continuation and qualify durable recovery](0458-preserve-interrupted-balanced-continuation.md) — durable custody qualified; distinct recovery interrupted by application cleanup and checked partial retained in ADR0459, scientific gates unchanged.

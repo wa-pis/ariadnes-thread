@@ -1,0 +1,18 @@
+{
+  "automatic_restart": false,
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/scientific-supervisor-approved.py",
+    "preflight",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/preflight.json",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0458-qualification.json",
+    "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+    "9e74fa07831fad3b283495308df186c7b9173f86",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/preflight-execution"
+  ],
+  "detached": true,
+  "periodic_schedule": false,
+  "pid": 15844,
+  "utc": "2026-12-28T23:22:34.757125+00:00"
+}

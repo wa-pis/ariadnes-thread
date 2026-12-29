@@ -1,0 +1,81 @@
+{
+  "Popen_calls": 1,
+  "all_runtime_and_outer_output_paths_absent_at_review": true,
+  "ast_parse": "passed",
+  "audit_claim_absent_at_review": "/Users/agrudin/ariadna/e46-state/claims/af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d-audit.claim",
+  "automatic_restart": false,
+  "check_native_receipt_or_tests_invoked": false,
+  "checkout_or_existing_evidence_mutations": false,
+  "derived_from": {
+    "path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-observer-01.py",
+    "sha256": "de156574d60401073dae0df80ca3f5e8fb64ee6cec81ead1d65a3c95342b359a"
+  },
+  "exact_child_command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/audit-guard-final.py",
+    "check",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+    "/Users/agrudin/dev/my/ariadna"
+  ],
+  "independent_review": "progress_durability: exact single-replacement byte equality and AST passed; no blocker",
+  "observer_launch": {
+    "args": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-IB",
+      "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-observer-02.py"
+    ],
+    "cwd": "/Users/agrudin/dev/my/ariadna",
+    "environment": "inherit plus GIT_OPTIONAL_LOCKS=0 and PYTHONDONTWRITEBYTECODE=1",
+    "start_new_session": true,
+    "stderr_open_xb": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-observer-02-supervisor.stderr",
+    "stdin": "subprocess.DEVNULL",
+    "stdout_open_xb": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-observer-02-supervisor.stdout"
+  },
+  "only_change": {
+    "new": "PREFIX = ROOT / 'science-01/prefix-check-02'",
+    "old": "PREFIX = ROOT / 'science-01/prefix-check-01'"
+  },
+  "periodic_schedule": false,
+  "review_grants_dispatch_authority": false,
+  "reviewed_at_utc": "2026-12-29T06:28:23.837808+00:00",
+  "runtime_outputs": [
+    "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-02.stdout",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-02.stderr",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-02-started.json",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-02-result.json"
+  ],
+  "schema": "ariadna-e46-prefix-check-observer-review-v1",
+  "script": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-observer-02.py",
+  "script_bytes": 7034,
+  "script_import_or_execution_performed": false,
+  "script_sha256": "c75376d310dcc41995ec5ad8816c007eeb3a3d74f380804aec8adfe71e71f403",
+  "status": "source-and-AST-review-passed",
+  "verified_actual_files": [
+    {
+      "bytes": 449,
+      "path": "/Users/agrudin/ariadna/e46-state/claims/0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d-run.claim",
+      "role": "old_parent_run",
+      "sha256": "5989dae121a442e83c25a22d5106c41dd3b085852836fea3000f5b5bd47d0ed0"
+    },
+    {
+      "bytes": 304,
+      "path": "/Users/agrudin/ariadna/e46-state/claims/af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d-run.claim",
+      "role": "new_Q_run",
+      "sha256": "5c47ccfa84b5297aaced4287ab35160252b4e43f1850f16f439bd1073a2b7711"
+    },
+    {
+      "bytes": 720,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/audit-guard-final.py",
+      "role": "audit_guard",
+      "sha256": "9e3ad0e1d441523e158e3c7d65cc5822ebd096f0d2155bd4d02640fb1a3ec5ad"
+    },
+    {
+      "bytes": 7103,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_recovery.py",
+      "role": "durability_helper",
+      "sha256": "ed5191b47ea52661d911cd9b85533f256d2cfcdd425d44ab24d9279f3ca69ef4"
+    }
+  ],
+  "wait4_calls": 1
+}

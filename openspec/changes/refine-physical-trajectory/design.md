@@ -1,15 +1,17 @@
-## Current — durable recovery of interrupted E46.5
+## Current — checked interrupted E46 recovery
 
-[ADR0458](../../../docs/adr/0458-preserve-interrupted-balanced-continuation.md)
-preserves the consumed E46.5 interruption and surviving public progress
-without promoting missing raw evidence. Use the existing E46 method with
-permanent output/claims, atomic durable arc/observation/event commits, a single
-active run owner and nonclaiming saved-only prefix verification. Qualify the
-actual changed entry and publish a distinct recovery Q before science. The
-recovery starts from authenticated E45.4 unless complete original physical
-custody is recovered. ADR0457 balanced objective, physical construction,
-seven controls, T2/conditional T3 and every original gate remain unchanged.
-No consumed retry/resume, arbitrary research quota or periodic automation.
+[ADR0459](../../../docs/adr/0459-retain-coalition-terminated-recovery.md) retains the consumed qualified recovery
+from E45.4: all six committed events and37 complete observations independently
+replayed, four accepted corrections, one rejected T2 and one admitted refresh.
+Case37 and solver attempt6 remain unconsumed. macOS application-coalition
+cleanup killed worker and observer; the process is incomplete, not a numerical
+refusal or target closure. Complete raw custody survives permanently, with
+the full member manifest and selected proof published in Git; raw archive
+parts remain local. No resume or new scientific execution follows.
+Next operational design is application-independent lifecycle qualification on
+artificial workers. ADR0458 qualification, ADR0457 objective, all171 production
+pins, physical/numerical model and every scientific gate remain unchanged.
+M3/task3.9 and physical validation remain open; periodic automation stays paused.
 
 ## Current — balanced E46 proposals, unchanged physical gates
 
@@ -19,7 +21,7 @@ On the authentic saved model it predicts joint improvement where the original
 position-dominated objective selected speed worsening. This changes neither
 physical residuals nor strict prediction/actual acceptance. Legacy solver
 default remains exact; current E46 records and cold replay require the explicit
-relative-block-v1 recipe. E46.4 is qualified: [fresh Q](../../../docs/adr/experiments/0457-qualification.json) and [verification](../../../docs/adr/experiments/0457-qualification/verification-index.json) bind 12,329 portable / 532 live passes, frozen checkout and same-generation native packages; guarded receipt passes with zero science imports and unchanged claims. Publish/verify before E46.5 distinct native execution from the unchanged accepted baseline. No
+relative-block-v1 recipe. E46.4 is qualified: [fresh Q](../../../docs/adr/experiments/0457-qualification.json) and [verification](../../../docs/adr/experiments/0457-qualification/verification-index.json) bind 12,329 portable / 532 live passes, frozen checkout and same-generation native packages; guarded receipt passes with zero science imports and unchanged claims. The qualified recovery was executed from E45.4; its interrupted checked partial is retained in ADR0459. No
 extra norm/component constraints, new optimizer/backend, consumed resumption,
 mission/vehicle/gate change or arbitrary quota. All ADR0456 dynamic physical
 construction, Broyden/refresh/reuse and actual unreset confirmation remain.

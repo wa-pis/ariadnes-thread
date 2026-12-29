@@ -1,0 +1,29 @@
+{
+  "audit_guard_sha256": null,
+  "automatic_restart": false,
+  "child_pid": 15851,
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "-m",
+    "space_nav.research_e41.continuation_entry",
+    "preflight",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/preflight.json",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0458-qualification.json",
+    "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d"
+  ],
+  "cpu_s": 192.614032,
+  "elapsed_s": 202.01200645800054,
+  "exit_code": 0,
+  "maximum_resident_set_size_bytes": 1184530432,
+  "mode": "preflight",
+  "observer_pid": 15844,
+  "observer_sha256": "400e2f979cbfdca504af8b9e8e0e92efeab042182a967bd35aee1879ded4e037",
+  "periodic_schedule": false,
+  "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+  "qualified_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "resource_scope": "wait4 directly awaited scientific entry; Darwin RSS bytes",
+  "retained_science_dispatch": false,
+  "utc": "2026-12-28T23:22:35.464787+00:00"
+}

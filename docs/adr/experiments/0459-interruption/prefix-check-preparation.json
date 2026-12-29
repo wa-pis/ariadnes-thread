@@ -1,0 +1,13 @@
+{
+  "original": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-observer-02.py",
+  "original_sha256": "c75376d310dcc41995ec5ad8816c007eeb3a3d74f380804aec8adfe71e71f403",
+  "observer": "/Users/agrudin/ariadna/e46-interruption-20261229/prefix-check-observer.py",
+  "observer_sha256": "dfe37b716585ba646d2333d195fce43b3ad9e93b627915387298ff28ceda0233",
+  "only_substitution": {
+    "old": "PREFIX = ROOT / 'science-01/prefix-check-02'",
+    "new": "PREFIX = Path('/Users/agrudin/ariadna/e46-interruption-20261229/final-prefix')"
+  },
+  "mode": "check",
+  "claim_acquisition": false,
+  "science_imports_permitted": false
+}

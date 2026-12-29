@@ -1,0 +1,107 @@
+{
+  "schema": "ariadna-e46-interruption-final-publication-review-v1",
+  "review_type": "independent read-only review of actual external publication stage",
+  "passed": true,
+  "reviewed_root": "/Users/agrudin/ariadna/e46-interruption-20261229/publication",
+  "measured_source_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "reviewed_paths": [
+    "docs/adr/0459-retain-coalition-terminated-recovery.md",
+    "CURRENT_STATE.md",
+    "openspec/ROADMAP.md",
+    "openspec/changes/refine-physical-trajectory/tasks.md",
+    "openspec/changes/refine-physical-trajectory/proposal.md",
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md",
+    "docs/adr/experiments/0459-interruption/README.md",
+    "docs/adr/experiments/0459-interruption/result.json",
+    "docs/adr/experiments/0459-interruption/prefix-summary.json",
+    "docs/adr/experiments/0459-interruption/final-prefix-result.json",
+    "docs/adr/experiments/0459-interruption/custody-verification.json",
+    "docs/adr/experiments/0459-interruption/observation-inventory.json",
+    "docs/adr/experiments/0459-interruption/selected-metadata-members.json",
+    "docs/adr/experiments/0459-interruption/selected-metadata.json",
+    "docs/adr/experiments/0459-interruption/check-output.json"
+  ],
+  "checks_performed": {
+    "staged_receipt_bytes_equal_external_originals": [
+      "final-prefix-result.json",
+      "custody-verification.json",
+      "observation-inventory.json"
+    ],
+    "result_summary_equal_prefix_summary": true,
+    "accepted_rows_equal_inventory_cases_6_and_7": true,
+    "completed_observation_and_role_counts_recomputed_from_inventory": true,
+    "attempted_and_reused_arc_counts_recomputed_from_inventory": true,
+    "result_failure_and_nonclaiming_flags_checked": true,
+    "published_parts_independently_reread": true,
+    "published_part_size_caps_and_sha256_checked": true,
+    "ordered_joined_part_sha256_checked": true,
+    "selected_metadata_member_names_unique": true,
+    "roadmap_prior_result_label_checked": true,
+    "jetsam_statement_scoped_to_identification": true,
+    "bounded_recovery_tasks_distinguished_from_open_E46_5": true
+  },
+  "verified_prefix_facts": {
+    "child_exit_code": 0,
+    "observer_exit_code": 0,
+    "prefix_valid": true,
+    "original_execution_complete": false,
+    "committed_events": 6,
+    "complete_observations": 37,
+    "complete_T2": 33,
+    "complete_T3": 4,
+    "accepted_steps": 4,
+    "last_accepted_T2": "case-00000006",
+    "last_accepted_T3": "case-00000007",
+    "last_model_kind": "observed",
+    "last_model_admitted": true,
+    "unconsumed_observations": [
+      "case-00000037"
+    ],
+    "unconsumed_solver_directories": [
+      "attempt-00000006"
+    ],
+    "attempted_arcs_complete_rows": 109987,
+    "reused_native_arc_dependencies_complete_rows": 52776,
+    "check_elapsed_s": 1374.4693943329985,
+    "check_cpu_s": 1260.696003,
+    "check_maximum_resident_set_size_bytes": 2611445760,
+    "resource_scope": "directly awaited saved-only checker, Darwin wait4"
+  },
+  "verified_custody_receipt_facts": {
+    "source_files": 677745,
+    "source_bytes": 19197909813,
+    "source_directories": 188,
+    "production_sources_unchanged": 171,
+    "permanent_claims_unchanged": 2
+  },
+  "published_part_rehash_results": {
+    "selected-metadata.json": {
+      "parts": 2,
+      "joined_bytes": 95794803,
+      "all_sizes_and_hashes_match": true,
+      "unique_metadata_members": 140
+    },
+    "check-output.json": {
+      "parts": 1,
+      "joined_bytes": 38892390,
+      "all_sizes_and_hashes_match": true
+    }
+  },
+  "scope_conclusions": {
+    "original_process_remains_interrupted": true,
+    "no_final_audit_claim_or_resume_grant": true,
+    "no_orphan_or_probe_promoted_to_accepted_correction": true,
+    "no_orbit_closure_or_physical_validation_claim": true,
+    "no_new_scientific_gate_or_execution_authority": true,
+    "raw_archive_explicitly_external_and_outside_git": true,
+    "no_independent_host_backup_claim": true,
+    "E46_5_and_M3_remain_open": true,
+    "lifecycle_service_is_future_proposal_only": true
+  },
+  "limitations": [
+    "This review read completed receipts and actual staged artifacts; it did not repeat the maintained prefix check, full source-tree custody verification or scientific work.",
+    "The complete raw archive remains at its documented permanent external location; this review independently rehashed the selected published metadata and compressed-check-output parts.",
+    "publication-checks.json and artifact-index.json had not yet been created and were outside this review.",
+    "This reviewer made no canonical repository, original run, source or claim changes."
+  ]
+}

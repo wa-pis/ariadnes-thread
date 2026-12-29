@@ -1,0 +1,48 @@
+{
+  "all_four_runtime_output_paths_absent_at_review": true,
+  "audit_guard_sha256": "9e3ad0e1d441523e158e3c7d65cc5822ebd096f0d2155bd4d02640fb1a3ec5ad",
+  "check_or_native_invocation_performed": false,
+  "checkout_mutations": false,
+  "durability_helper_sha256": "ed5191b47ea52661d911cd9b85533f256d2cfcdd425d44ab24d9279f3ca69ef4",
+  "exact_child_command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-preparation/audit-guard-final.py",
+    "check",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+    "/Users/agrudin/dev/my/ariadna"
+  ],
+  "independent_review": "progress_durability source/AST review passed; no operational blockers",
+  "launch_gate": "Root may launch once after a committed accepted event; this review did not evaluate or trigger that gate.",
+  "observer_launch": {
+    "args": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-IB",
+      "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-observer-01.py"
+    ],
+    "cwd": "/Users/agrudin/dev/my/ariadna",
+    "environment": "inherit plus GIT_OPTIONAL_LOCKS=0 and PYTHONDONTWRITEBYTECODE=1",
+    "start_new_session": true,
+    "stderr_open_xb": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-observer-01-supervisor.stderr",
+    "stdin": "subprocess.DEVNULL",
+    "stdout_open_xb": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-observer-01-supervisor.stdout"
+  },
+  "output_prefix": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-01",
+  "programmed_runtime_checks": [
+    "Two immutable old-parent and new-Q run-claim byte snapshots before and after the child; exact pinned size/SHA256 and byte equality.",
+    "New-Q audit claim absent before and after; no claim acquisition.",
+    "Pinned saved request head/Q/parent and archived-Q bytes.",
+    "Exclusive permanent stdout/stderr/started/result outputs; fsync logs, durable_write JSON and directory ancestry.",
+    "Exactly one detached check child, directly awaited by wait4; actual exit status, wall/CPU and Darwin RSS recorded.",
+    "No automatic restart or periodic schedule."
+  ],
+  "resource_limits": "Wall includes the observer launch and log/publication setup; CPU/RSS are direct-child wait4 measurements. A killed observer may leave started/log evidence without a final result; there is no restart.",
+  "review_grants_dispatch_authority": false,
+  "reviewed_at_utc": "2026-12-28T23:47:09.313068+00:00",
+  "schema": "ariadna-e46-prefix-check-observer-review-v1",
+  "script": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/prefix-check-observer-01.py",
+  "script_bytes": 7034,
+  "script_execution_performed": false,
+  "script_sha256": "de156574d60401073dae0df80ca3f5e8fb64ee6cec81ead1d65a3c95342b359a",
+  "status": "source-and-AST-review-passed"
+}

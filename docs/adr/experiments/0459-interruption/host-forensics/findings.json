@@ -1,0 +1,27 @@
+{
+  "collected_utc": "2026-12-29T16:49:31.428298+00:00",
+  "cause_status": "proven_by_direct_OS_process_kill_records",
+  "cause": "macOS LaunchServices/Dock cleanup of the ChatGPT/Codex application coalition explicitly killed E46.5 supervisor PID16226 and scientific PID16236.",
+  "kill_utc": "2026-12-29T08:43:51.944+00:00",
+  "kill_log_display_time": "2026-12-29 12:43:51.944 +0400",
+  "application_exit_utc": "2026-12-29T08:43:49.078+00:00",
+  "application_exit_pid": 24757,
+  "application_exit_code": 0,
+  "application_relaunch_utc": "2026-12-29T08:44:04.834+00:00",
+  "application_relaunch_pid": 26684,
+  "observed_kill_record": "killPID: pid=16226/<private> hard=NO succeeded; killPID: pid=16236/<private> hard=NO succeeded",
+  "mechanism": "The retained launch receipts identify 16226 as observer and 16236 as scientific child. Despite start_new_session=True for the scientific child, the OS explicitly lists both as ChatGPT application-coalition members during quit cleanup. The observer writes the exit receipt only after wait4 returns and has no termination handler; killing both prevents normal observer completion.",
+  "source_pins": {
+    "supervisor_sha256": "400e2f979cbfdca504af8b9e8e0e92efeab042182a967bd35aee1879ded4e037",
+    "qualified_head": "9e74fa07831fad3b283495308df186c7b9173f86"
+  },
+  "noncausal_nearby_diagnostics": {
+    "codex_disk_writes": "PID24879 diagnostic explicitly Action taken:none",
+    "jetsam": "PID967 BackgroundTaskManagementAgent per-process-limit; neither E46 PID appears in its 881-process snapshot"
+  },
+  "unknowns": [
+    "What caused the ChatGPT/Codex application to quit; the selected logs do not identify the actor or user intent.",
+    "The exact numeric signal delivered to E46.5; the OS records hard=NO and successful kill calls but no numeric signal."
+  ],
+  "scope": "Host/process forensics only. No scientific process, SPICE import, integration, test, audit, restart, original-run mutation, or canonical repository edit performed by this investigation."
+}

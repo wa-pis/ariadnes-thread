@@ -1,0 +1,161 @@
+{
+  "audit_claim_consumed": false,
+  "claims_unchanged": true,
+  "committed_events_unchanged": true,
+  "cpu_s": 140.578857,
+  "elapsed_s": 165.70502929199938,
+  "inherited_last_state_sha256": "c5dc7c01d64b6e00a6d965456c406f957e213312caeb25bf9e68e70fb0016fd5",
+  "inherited_verified_status_sha256": "247b6c7e70cd2ba8aa5667f725fb7fd54385b1d28556046f16f182556bebf26d",
+  "maximum_resident_set_size_bytes": 922845184,
+  "passed": true,
+  "physical_validation": false,
+  "qualification_sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d",
+  "qualified_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "refresh_committed": false,
+  "retained_science_dispatched": false,
+  "schema": "ariadna-e46-incremental-probe-check-v1",
+  "scientific_imports": 0,
+  "scope": "Only selected completed original T2 raw probes; inherited committed-state proof from check02; no refreshed model, new accepted pair, T3 agreement, closure or resume claim.",
+  "script_sha256": "96c1b7a8bd3cb388ead542b4bc9c56bc48dc1bdf8145f1601ac1fc1319e5c103",
+  "selected_case_trees_unchanged": true,
+  "started_utc": "2026-12-29T07:29:50.596022+00:00",
+  "target_closure": false,
+  "utc": "2026-12-29T07:32:36.301366+00:00",
+  "verified_probes": [
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "7f7134e22220613cdafb752b65a0a3869acf7900ee58da3f45547171189e17ae",
+      "cutoff_reserve_kg": 159.93371319717426,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -7.79891706770286e-11,
+        "position_m": 20981169.700445175,
+        "speed_m_s": -2.0924924869351713
+      },
+      "marker_sha256": "2ab6994a2219334951860a88d1f42942536c2fa2286613506de340b5872d28da",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000014",
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 8939724552.059576,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.8e98cee2e44e0p+28",
+          "0x1.eae48b76cb840p+31",
+          "0x1.d84bce6813a50p+32",
+          "-0x1.da07c72b73000p+4",
+          "-0x1.7ec4390d39540p+4",
+          "-0x1.8b436cb4f39d0p+4",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 45.391015232501495
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "e2bb5e886a84849ef2d01f1dc1facfcc6137818354a27a5977e7c3f56c45b72c",
+      "cutoff_reserve_kg": 159.93371319718403,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -6.821210263296962e-11,
+        "position_m": -9939131.754844666,
+        "speed_m_s": 0.9350965525568924
+      },
+      "marker_sha256": "f9270e7e0fc643e155191ff8135abba35f0a8f29dc9b3d2667dc5af52d2fb336",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000015",
+      "residual": {
+        "mass_kg": 1.6211743059102446e-10,
+        "position_m": 8908804250.604286,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.daed279742c20p+28",
+          "0x1.e50c0b1c65300p+31",
+          "0x1.d774314d37750p+32",
+          "-0x1.01ea8226b8400p+5",
+          "-0x1.905bbdcddd720p+4",
+          "-0x1.a0e0a82557cc0p+4",
+          "-0x1.6480000000000p-33"
+        ],
+        "speed_m_s": 48.41860427199356
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 4399,
+      "case_tree_files": 26397,
+      "case_tree_sha256": "03d9f36d06c5663c4e837175599770008c2ebee1c27eb0372311742061a85dc2",
+      "cutoff_reserve_kg": 159.93371319718312,
+      "delta_vs_accepted_T2_case6": {
+        "cutoff_reserve_kg": -6.912159733474255e-11,
+        "position_m": 10308499.518072128,
+        "speed_m_s": -1.0090700042261815
+      },
+      "marker_sha256": "d06f227dd7e215553221a7d812ef69795d2f48cc9ec81a3d67a3db39d42dd295",
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "ref": "case-00000016",
+      "residual": {
+        "mass_kg": 1.6439116734545678e-10,
+        "position_m": 8929051881.877203,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.a78049747b1e0p+28",
+          "0x1.e8e75fb3ea140p+31",
+          "0x1.d802865273d00p+32",
+          "-0x1.e865394114800p+4",
+          "-0x1.85cb062569350p+4",
+          "-0x1.930fd73860f18p+4",
+          "-0x1.6980000000000p-33"
+        ],
+        "speed_m_s": 46.474437715210485
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    }
+  ]
+}

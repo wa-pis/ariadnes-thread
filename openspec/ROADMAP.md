@@ -11,14 +11,17 @@ independent agreement for an ideal coast does not validate finite burns.
 
 ## Immediate priority — recover interrupted E46.5
 
-[ADR0458](../docs/adr/0458-preserve-interrupted-balanced-continuation.md)
-records the unavailable temporary package and substantial historical logged progress.
-Permanent custody/claims, single ownership and saved-only prefix inspection
-are [qualified](../docs/adr/experiments/0458-qualification/verification-index.json)
-by complete frozen portable/live suites and guarded saved replay. Publish and
-verify the distinct recovery Q before fresh preflight and science. Logs alone do not requalify
-missing raw T2/T3. Published E45.4 remains the authenticated reusable baseline;
-all ADR0457 physics/objective/gates remain fixed. CI repair stays separate.
+[ADR0459](../docs/adr/0459-retain-coalition-terminated-recovery.md) retains the independently checked interrupted
+recovery: six events /37 complete observations /four accepted corrections.
+macOS application-coalition cleanup killed worker and observer; separate
+POSIX sessions did not provide independent lifecycle ownership. Original
+process is incomplete; case37 and solver attempt6 remain unconsumed.
+The full raw tree and lossless archive survive in permanent local storage;
+Git retains the complete member manifest, selected metadata and proof.
+Next operational question: qualify application-independent ownership with
+artificial workers before any distinct reviewed scientific continuation.
+Do not restart consumed episodes. All171 production pins and original
+physics/objective/gates remain unchanged; M3/task3.9/closure stay open.
 
 ## Qualified method — next actual balanced continuation
 
@@ -26,12 +29,12 @@ all ADR0457 physics/objective/gates remain fixed. CI repair stays separate.
 selects the smallest successful saved-model policy: relative block objective
 only, existing SLSQP and unchanged physical gates. Prototype predicts joint
 2,438,324,162.714 m / 428.543099097 m/s reductions, not an actual trajectory
-result. E46.4 is qualified: [new Q](../docs/adr/experiments/0457-qualification.json) and [verification](../docs/adr/experiments/0457-qualification/verification-index.json) retain 12,329 portable / 532 live passes, 4,724 frozen entries/index/status/HEAD, same-generation native packages, independent source review and guarded zero-scientific-import receipt with 1,623 unchanged claims. Publish/verify before E46.5 runs a distinct physical
-continuation with full T2/conditional T3/unreset confirmation. No added
+result. E46.4 is qualified: [new Q](../docs/adr/experiments/0457-qualification.json) and [verification](../docs/adr/experiments/0457-qualification/verification-index.json) retain 12,329 portable / 532 live passes, 4,724 frozen entries/index/status/HEAD, same-generation native packages, independent source review and guarded zero-scientific-import receipt with 1,623 unchanged claims. The distinct recovery was executed from E45.4; its interrupted, independently
+checked partial is retained in ADR0459. Full T2/conditional T3/unreset gates remain. No added
 component/norm constraints, new optimizer, changed mission/vehicle/gates,
 arbitrary quota or automation. Current physical rank remains unknown.
 
-## Current result and next step
+## Prior audited partial result and historical next step
 
 [ADR0456](../docs/adr/0456-continue-accepted-seam-with-verified-surrogate.md) / [audited partial E46 result](../docs/adr/experiments/0456-cancelled-run/result.json):
 corrected authority published/remote-verified at `a0fdafa`; one execution and
