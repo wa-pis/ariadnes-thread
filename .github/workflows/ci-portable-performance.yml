@@ -95,6 +95,7 @@ jobs:
       - name: Two ordinary passes and separate child-only hash observation
         timeout-minutes: 60
         run: |
+          # Child instrumentation preserves original SIGTERM/SIGINT behavior.
           python "$GITHUB_WORKSPACE/tooling/scripts/ci_portable_cost.py" \
             --source "$PWD" --output "$CI_RESULTS/measurements"
       - name: Sanitize available observations including failures

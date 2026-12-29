@@ -696,5 +696,8 @@ if __name__ == "__main__":
     def interrupt(signum: int, frame: FrameType | None) -> None:
         raise KeyboardInterrupt
 
-    signal.signal(signal.SIGTERM, interrupt)
+    # Keep the original child semantics: the real supervisor installs its
+    # forwarding handlers, while a worker must terminate by the actual signal.
+    if sys.argv[1:2] != ["child"]:
+        signal.signal(signal.SIGTERM, interrupt)
     raise SystemExit(main())

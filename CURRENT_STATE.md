@@ -4,6 +4,10 @@ Updated: 2026-12-29 (Europe/Samara). Scope: isolated `fix/ci-performance`; publi
 
 ## CI performance integration
 
+Observer self-check found inherited SIGTERM translation in instrumented children (-15→-2); restricting that handler to the diagnostic driver preserves original cold worker exits. Both SIGTERM/SIGINT regressions and all65 small performance tests pass. Initial2dd0c11 measurements/full CI stay retained as separate controls; corrected observer qualification is pending, all19 hashes/scientific code/timeouts unchanged.
+
+Initial normal runs also expose a counter-fixture `Path.open` mock leaking into the active CI reporter before teardown. Scoped counter/resource substitutions restore real APIs before reporting;159 small infrastructure tests now pass with the real reporter enabled (two cold scientific cases reserved for Linux). Both failed initial portable attempts remain retained and cannot qualify a complete lane.
+
 Continuation: investigate149–234min portable variance and remaining19 real continuous-CLI freezes under the [measurement plan](docs/adr/experiments/0458-ci-performance/portable-variance-plan.md). Previous141a29 completed both normal runs52477183163/52477303733 with12487 portable passes/54 historical skips and484 live passes/48 historical skips, Ruff/strict all six and independent terminal authentication; external final receipts remain under `ci-performance-20261228/reproducible-environment-01`. New passive CPU/capacity/hash observers require fresh Linux measurements and full qualification; no new result is claimed yet. All19 checks and original timeouts remain active.
 
 [CI ADR0458](docs/adr/0458-isolate-synthetic-ci-cost-from-retained-archives.md) and the [reproducible Linux report](docs/adr/experiments/0458-ci-performance/reproducible-linux-report.md) record this repair. Work uses only `/Users/agrudin/ariadna/ci-performance-20261228/continued-source`, separate Git metadata/inodes and a development-only prefix; all heavy provisioning/tests run on independent GitHub Linux runners. No merge/push INTO dev or recovery checkout/runtime/process/claim/result/resource mutation.

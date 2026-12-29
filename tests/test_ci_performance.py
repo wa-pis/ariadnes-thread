@@ -7,6 +7,7 @@ import ast
 import hashlib
 import json
 import os
+import signal
 from pathlib import Path
 import subprocess
 import sys
@@ -15,6 +16,19 @@ from typing import Any
 import pytest
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+
+
+@pytest.mark.parametrize("signum", [signal.SIGTERM, signal.SIGINT])
+def test_diagnostic_child_preserves_original_signal_exit(
+    tmp_path: Path, performance: Any, signum: int,
+) -> None:
+    source = ("# space_nav.research_precision_campaign run_module\n"
+              f"import os,signal; os.kill(os.getpid(), {signum})")
+    original = [sys.executable, "-I", "-B", "-c", source]
+    before = subprocess.run(original, capture_output=True)
+    observed = performance.instrument_command(original, tmp_path / "signal-profile.json", "counters")
+    after = subprocess.run(observed, capture_output=True)
+    assert before.returncode == after.returncode == -signum
 
 
 def test_portable_cost_keeps_ordinary_and_child_only_failures_separate(

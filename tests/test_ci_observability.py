@@ -705,8 +705,9 @@ def test_resource_unavailability_and_lifetime_rss_are_explicit(
     observed = resources.usage_interval(before, after)
     assert observed["lifetime_maxrss_bytes"]["reaped_children"] == {"before": 2**30, "after": 2**30}
     assert "lifetime_maxrss_bytes" not in observed["interval"]["reaped_children"]
-    monkeypatch.setattr(resources, "resource", None)
-    unavailable = resources.capture_usage()
+    with monkeypatch.context() as unavailable_resource:
+        unavailable_resource.setattr(resources, "resource", None)
+        unavailable = resources.capture_usage()
     assert unavailable == {"available": False, "reason": "POSIX getrusage unavailable"}
     assert resources.usage_interval(unavailable, unavailable)["available"] is False
 
@@ -728,18 +729,20 @@ def test_host_observations_keep_missing_counters_unknown_and_do_not_dump_environ
             raise FileNotFoundError(2, "artificial missing counter")
         return io.StringIO(samples[str(path)])
 
-    monkeypatch.setattr(resources.Path, "open", optional_file)
-    before = resources.host_snapshot()
-    samples["/sys/fs/cgroup/fixture/cpu.stat"] = "usage_usec 140\nnr_throttled 5\n"
-    after = resources.host_snapshot()
+    # Restore the shared Path class before the outer CI reporter observes CALL.
+    with monkeypatch.context() as counter_files:
+        counter_files.setattr(resources.Path, "open", optional_file)
+        before = resources.host_snapshot()
+        samples["/sys/fs/cgroup/fixture/cpu.stat"] = "usage_usec 140\nnr_throttled 5\n"
+        after = resources.host_snapshot()
+        samples.pop("/sys/fs/cgroup/fixture/cpu.stat")
+        missing = resources.host_snapshot()
     measured = resources.host_interval(before, after)
     assert measured["cgroup_cpu_stat_delta"] == {"usage_usec": 40, "nr_throttled": 3}
     assert "/sys/fs/cgroup/fixture/cpu.max" in before["unavailable"]
     assert "/sys/fs/cgroup/cpu.stat" not in observed_paths
     assert "must-not-be-recorded" not in json.dumps(measured)
     assert before["thread_environment"]["OMP_NUM_THREADS"] == "3"
-    samples.pop("/sys/fs/cgroup/fixture/cpu.stat")
-    missing = resources.host_snapshot()
     assert resources.host_interval(after, missing)["cgroup_cpu_stat_delta"] is None
 
 

@@ -45,6 +45,23 @@ No `__file__`, hash scope or source-identity gate is spoofed. A separate genuine
 Conda prefix would require additional identity qualification and is deferred
 until measured benefit justifies it. The19 checks remain enabled.
 
+Observer self-check correction: the inherited diagnostic driver installed a
+SIGTERM-to-KeyboardInterrupt handler even in its instrumented child. A tiny
+stdlib subprocess demonstrates original exit-15 versus observed-2; this would
+invalidate the real continuous worker termination assertion. The handler now
+applies only to driver operations. The child keeps Python's original signal
+semantics and its real supervisor's forwarding handlers. Separate SIGTERM/SIGINT
+regression checks pass without scientific imports. Initial2dd0c11 runs remain
+retained as earlier tooling observations; corrected measurements and full
+qualification remain separately required.
+
+Initial normal runs also expose a new diagnostic test's process-global
+`Path.open` monkeypatch leaking into the active outer CI reporter before fixture
+teardown. Scope optional-counter and unavailable-resource substitutions to
+their observations, then restore the real APIs before the CALL report. Verify
+the small infrastructure suite with the actual reporting plugin enabled;
+preserve both failed initial runs as incomplete observations, not full controls.
+
 All observations live outside the measured source. Heavy execution is confined
 to independent GitHub runners. The protected recovery checkout, metadata,
 environment, processes, claims, results and resources are excluded; no push or
