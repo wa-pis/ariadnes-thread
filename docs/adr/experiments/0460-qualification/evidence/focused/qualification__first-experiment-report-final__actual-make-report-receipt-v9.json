@@ -1,0 +1,79 @@
+{
+  "claims": {
+    "additional_user_confirmation_required": false,
+    "continuous_campaign_qualification_complete": false,
+    "first_proposal_preparation_complete": false,
+    "full_qualification_complete": false,
+    "physical_validation": false,
+    "retained_E47_native_integrations": 0,
+    "retained_execution_authorized": false,
+    "user_campaign_authorized": true
+  },
+  "files": [
+    {
+      "bytes": 2411,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/first-experiment-report-final/make-results.actual-v9.json",
+      "sha256": "6dc8f89f269a1cd942821f261d31584f05b78fad3e77928060b8827502144b36"
+    },
+    {
+      "bytes": 55488,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/first-experiment-report-final/first-experiment-report.make-v9-campaign-pending.md",
+      "sha256": "ac0d2965807d788752e35213315f498eec8e1f4583b2476b9bb3145dd4991993"
+    },
+    {
+      "bytes": 682249,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/first-experiment-report-final/first-experiment-report.make-v9-campaign-pending.json",
+      "sha256": "f6c55bbbf2a9595220d3e3e8687f02bc1bbfdf20fac940ec453bd266d7a5622d"
+    },
+    {
+      "bytes": 1200,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/first-experiment-report-final/members.make-v9-campaign-pending.json",
+      "sha256": "d4ddd1e34dab54d3c3633c22e4dd7238fce485962b069b19416cd86c39de9e44"
+    },
+    {
+      "bytes": 449,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/first-experiment-report-final/review.make-v9-campaign-pending.json",
+      "sha256": "601db61ef6f8903431b03bfd2c480241e4a4bcc4aa15d8058be4a542b98a230d"
+    }
+  ],
+  "make": {
+    "cpu_s": 9730.907339,
+    "cpu_system_s": 673.698534,
+    "cpu_user_s": 9057.208805,
+    "frozen_before_after_equal": true,
+    "live": {
+      "deselected": 12659,
+      "passed": 532,
+      "pytest_elapsed_s": 1243.69,
+      "raw_summary": "532 passed, 12659 deselected in 1243.69s (0:20:43)"
+    },
+    "maximum_rss_bytes": 1956102144,
+    "passed": true,
+    "portable": {
+      "deselected": 532,
+      "passed": 12606,
+      "pytest_elapsed_s": 8699.23,
+      "raw_summary": "12606 passed, 53 skipped, 532 deselected in 8699.23s (2:24:59)",
+      "skipped": 53
+    },
+    "receipt": {
+      "bytes": 386,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/result.json",
+      "sha256": "b3ae8f6b588bbaf13861cf873e832028c932b0f02de9cc322ab371cf421df58e"
+    },
+    "source_count": 181,
+    "source_inventory_verified_after_exit": true,
+    "state": "passed",
+    "wall_s": 9970.224581916002
+  },
+  "release_states": {
+    "native_preflight": "pending",
+    "publication": "pending",
+    "qualification": "pending"
+  },
+  "review_actions": {
+    "canonical_writes": 0,
+    "native_dispatches": 0,
+    "publication_or_preflight_executed": false
+  }
+}

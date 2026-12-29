@@ -1,0 +1,185 @@
+--- before/openspec/ROADMAP.md
++++ after/openspec/ROADMAP.md
+@@ -9,20 +9,36 @@
+ independent agreement for an ideal coast does not validate finite burns.
+ 
+ 
+-## Immediate priority — implement and qualify E47
++## Immediate priority — publish qualified first E47 source and launch
+ 
+ [ADR0460](../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
+ selects closure-aware constrained proposals, structured endpoint learning and
+-measured trust decisions in the existing physical controller. Use complete
+-E46 case6/7 and observed refresh; preserve every historical episode.
+-Full frozen portable/live/native/cold qualification, published/remote-verified
+-source/Q and scientific preflight precede the concrete first integration. The
++measured trust decisions in the existing physical controller. The first181-source
++implementation passed its frozen qualification:12,606 portable /53 historical
++skips and532 live /no skips, actual saved cold/static/propose/check and native
++entry controls, same-generation fixed/dynamic native packages and independent
++source/owner review. [Q](../docs/adr/experiments/0460-qualification.json)
++SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
++retains the [suites and resources](../docs/adr/experiments/0460-qualification/suite-summary.json).
++It is pre-execution evidence: no retained E47 physics or closure is claimed.
++
++Publish/remote-verify that exact source/Q, perform actual scientific preflight
++and validate the fresh concrete one-shot owner before launching the frozen
++first proposal from authenticated E46 case6/7. The
+ [explicit full-campaign authorization](../docs/adr/experiments/0460/authorization-update/user-request.txt)
+-requires autonomous launch and continued qualified iterations without another
+-approval prompt or arbitrary iteration/refresh/time quotas. The first pair is
+-a durable checkpoint; any successor needs a correctly admitted new episode.
++requires launch and continued correctly qualified iterations without another
++approval prompt or arbitrary iteration/refresh/time quota. The first pair is a
++durable checkpoint; genuine accepted-E47 successor admission, targeted validation
++and imported-parent unreset confirmation still need their own implementation and
++qualification. Preserve immutable first-source/Q/raw evidence and consumed rights.
+ Mission, vehicle, seven controls, physics and gates remain; M3 stays open and
+ old periodic automation stays paused.
++
++Completed CI-performance HEAD141a29f has two exact-HEAD normal successes,
++[CI745](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163) and
++[CI746](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477303733), and
++was integrated/published by preserving merge `d0609e0`. Their Linux evidence
++qualifies141a29, independently of the new first181 E47 qualification.
+ 
+ ## Prior — checked interrupted E46.5
+ 
+@@ -33,10 +49,10 @@
+ process is incomplete; case37 and solver attempt6 remain unconsumed.
+ The full raw tree and lossless archive survive in permanent local storage;
+ Git retains the complete member manifest, selected metadata and proof.
+-Next operational question: qualify application-independent ownership with
+-artificial workers before any distinct reviewed scientific continuation.
+-Do not restart consumed episodes. All171 production pins and original
+-physics/objective/gates remain unchanged; M3/task3.9/closure stay open.
++The artificial application-independent owner prerequisite is now qualified for
++the first181 E47 source; actual scientific ownership is checked again at launch.
++Do not restart consumed episodes. Original E46 source/Q/physics/gates remain
++historical and immutable; M3/task3.9/closure stay open.
+ 
+ ## Historical qualified method — balanced E46 continuation
+ 
+--- before/openspec/changes/refine-physical-trajectory/design.md
++++ after/openspec/changes/refine-physical-trajectory/design.md
+@@ -11,12 +11,28 @@
+ worker/observer outside the interactive application's macOS coalition using
+ artificial application quit/relaunch, cancellation, worker/observer death and
+ duplicate-owner controls. Use only a transient one-shot user job: no schedule,
+-trigger, KeepAlive, automatic restart or installed LaunchAgent. Bind the exact
++trigger, KeepAlive, automatic restart or permanently installed LaunchAgent.
++The qualified transient job is manually bootstrapped idle and separately kicked;
++LaunchOnlyOnce may remove its service after return. Bind the exact
+ supervisor/template/runtime proof in Q and the concrete launch plan in the
+ runtime confirmation derived from the explicit full-campaign user request;
+ validate actual ownership before any retained claim. The exact confirmation
+ file remains an executable binding, not another approval request.
+ Cold replay authenticates the saved ownership facts without new OS actions.
++
++The first181-source scope is technically qualified by
++[Q](../../../docs/adr/experiments/0460-qualification.json) SHA256
++`1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`.
++[Full Make](../../../docs/adr/experiments/0460-qualification/suite-summary.json)
++passed12,606 portable /53 historical skips and532 live /no skips with exact
++before/after source/tree/index/claims custody. Same-generation fixed/dynamic
++native raw audits, authentic E46 saved cold checks and real seed assembly,
++artificial owner lifecycle controls and independent review passed. The full
++Make owner returned0; its LaunchOnlyOnce job was actually absent113 afterward,
++and the PID-bound temporary sleep assertion was released. Source was measured
++in the dirty tree based on `6a08ca2d`, not asserted to exist in that base commit.
++Publication, actual scientific preflight and retained launch are still pending;
++this Q has retained_executed=false and grants no continuous-source carry-over.
+ 
+ For both open blocks, minimize their relative quadratic subject to useful
+ fine/coarse norm reductions, existing physical Domain and trust box. Once one
+--- before/openspec/changes/refine-physical-trajectory/proposal.md
++++ after/openspec/changes/refine-physical-trajectory/proposal.md
+@@ -12,16 +12,23 @@
+ logs do not authenticate a closed-speed center or a current Jacobian.
+ Preserve all seven controls, d0004-t0001, dates, engines/TudatPy/SPICE,
+ 2000/500 kg, full T2/independent T3 and every original gate. Preserve integrated
+-CI-performance work and historical E41–E46 receipts. Complete static, analytic,
+-saved-matrix, cold-entry, portable/live and strict qualification before
+-publishing/remote-verifying the first source/Q and scientific preflight. The
++CI-performance work and historical E41–E46 receipts. Static, analytic, saved-matrix, cold-entry and complete frozen qualification
++passed for the first181-source implementation:12,606 portable /53 historical
++skips and532 live /no skips. [Q](../../../docs/adr/experiments/0460-qualification.json)
++SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
++retains exact measured dirty-tree source/runtime, raw same-generation native
++controls, owner lifecycle proof, failures and independent review. Publication,
++actual remote verification and scientific preflight remain before first dispatch. The
+ [explicit full-campaign authorization](../../../docs/adr/experiments/0460/authorization-update/user-request.txt)
+ authorizes immediate physical launch and subsequent qualified iterations
+ without another approval prompt. A first-pair checkpoint, rejection, elapsed
+ time or lack of a new message SHALL NOT alone end the campaign. No E46 restart,
+ consumed-claim reuse, arbitrary quota or old periodic automation.
+-Implementation/qualification are in progress; physical validation and M3/task3.9
+-remain open. [Current design](design.md#e47--closure-aware-constrained-correction),
++The first-source technical checks passed; publication/preflight/retained launch
++are pending. Continuous campaign readiness is separate: accepted E47 parent
++handoff, validation-plan execution/assimilation, imported closed-parent unreset
++confirmation and any changed source require their own correct qualification.
++Physical validation and M3/task3.9 remain open. [Current design](design.md#e47--closure-aware-constrained-correction),
+ [tasks](tasks.md#e47--implement-and-qualify-closure-aware-corrections).
+ 
+ ## Current — checked interrupted E46 recovery
+--- before/openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md
++++ after/openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md
+@@ -80,6 +80,12 @@
+ - **THEN** authenticated saved static-domain checks and independent analytic controls SHALL precede expensive qualification; identical-input saved E46/E47 comparisons, actual cold-process saved static/propose/check and native inventory/qualify/preflight/run/check entries with injected evaluator/data boundaries, historical replay, focused tests, Ruff, strict OpenSpec and both complete frozen portable/live Make lanes SHALL pass on the integrated executable tree.
+ - **AND** actual remote/source/runtime identities, failures, resources and independent review SHALL be retained; a separate preloaded module table or duplicated physical kernel SHALL NOT substitute for the maintained entry.
+ 
++#### Scenario: Keep first-source qualification distinct from campaign readiness
++
++- **WHEN** the first181-source Q is used for the initial frozen proposal
++- **THEN** its immutable exact source/runtime, full portable/live, native-control, owner and cold-entry evidence SHALL remain scoped to that first source and one-pair checkpoint; pre-execution qualification SHALL NOT claim retained execution, physical validation or target closure.
++- **AND** publication/actual remote verification and actual scientific preflight SHALL precede dispatch; any changed-source E47 successor, targeted-validation executor or imported closed-parent unreset contract SHALL require its own correctly reviewed qualification and distinct execution right, with the original generation preserved for genuine cold replay.
++
+ #### Scenario: Preserve the interrupted E46 prefix without resumption
+ 
+ - **WHEN** saved E46 observations are considered as E47 inputs
+@@ -95,7 +101,7 @@
+ 
+ - **WHEN** the explicitly authorized first E47 retained experiment is launched with its exact runtime confirmation
+ - **THEN** the qualification SHALL bind the exact manually initiated supervisor/template/runtime and artificial application quit/relaunch, cancellation, process-death and duplicate-owner evidence; actual worker/observer ownership outside the interactive application coalition and the confirmed concrete launch plan SHALL be validated before any retained claim.
+-- **AND** the process SHALL use no schedule, trigger, KeepAlive, automatic restart or installed LaunchAgent; first failures and interrupted custody SHALL remain truthful, and cold replay SHALL authenticate saved ownership evidence without OS actions or new dispatch.
++- **AND** the process SHALL use no schedule, trigger, KeepAlive, automatic restart or permanently installed LaunchAgent; the transient job SHALL be manually bootstrapped idle and separately kicked, and first failures and interrupted custody SHALL remain truthful, and cold replay SHALL authenticate saved ownership evidence without OS actions or new dispatch.
+ 
+ ### Requirement: Continue the authorized E47 campaign beyond a first-pair checkpoint
+ 
+--- before/openspec/changes/refine-physical-trajectory/tasks.md
++++ after/openspec/changes/refine-physical-trajectory/tasks.md
+@@ -1,12 +1,12 @@
+ ## E47 — implement and qualify closure-aware corrections
+ 
+ - [x] E47.1: reconcile the existing investigation/328 offline comparisons and actual interrupted E46 state under [ADR0460](../../../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md); verify the nonclaiming saved prefix, immutable claims/raw evidence, authentic center/model source pins, integrated CI-performance history, links/diff and strict OpenSpec. **Verified:** design/custody stage published as `6a08ca2d`, actual origin/dev verified; fresh prefix six events/37 complete observations, zero scientific imports/integrations and unchanged claims. No E46 restart or reusable near8.262-billion-m data inferred from logs.
+-- [ ] E47.2: implement joint useful-progress constraints and symmetric closed-block fine/coarse caps with independent Fraction dual-gap/KKT arithmetic, scaling and uncertainty screening. Verify analytic exact optima, rank-deficient and active-bound/fuel cases, closed/zero/boundary blocks, wrong recipe/raw/cap tamper, solver-success insufficiency and identical saved E46/E47 matrix comparisons. Record linear forecasts separately from physical outcomes.
+-- [ ] E47.3: implement physically supported left/right Broyden, secant/prediction and cumulative observed-column envelopes, minimal validation plans and no learning from rejected candidates. Verify independent affine endpoint invariants, noise/structural/drift/represented-secant faults and measured E46 full-refresh columns; no automatic expensive refresh.
+-- [ ] E47.4: integrate optional numerical-policy hooks into the existing durable controller/store and measured trust categories, preserving historical defaults and unchanged full T2/conditional T3/cutoff/mass/unreset confirmation. Verify committed-event replay, actual forecast defects, unsuitable/numerical/model/nonlinear/physical refusal distinctions, exact reuse, first failures, historical replay and tampering.
+-- [ ] E47.5: qualify actual cold-process static/propose/check and maintained native entry through injected data/evaluation boundaries, authenticated retained static domain, focused tests, Ruff, strict OpenSpec and complete frozen portable/live Make on the integrated executable tree. Qualify ADR0459's manually initiated, application-independent one-shot owner on artificial lifecycle/cancel/death/duplicate cases, with exact runtime/plan binding and no schedule/restart. Retain exact sources/runtime/remote identity, all failures, honest resources and independent review; publish and verify each completed stage. Qualification is pending.
+-- [ ] E47.6: prepare the first concrete physical experiment at the most informative authenticated center, with exact proposed controls, predicted SI effects, fine/coarse uncertainty/certificate/domain checks, original physical acceptance criteria, exact saved-dependency compatibility, estimated resources and independent review. Publish/remote-verify completed qualification/proposal, check runtime/SPICE, disk, nonconflicting owner, permanent custody and scientific preflight, then derive a concrete pinned confirmation/launch plan from the explicit full-campaign authorization and launch without another user prompt. Verify exact native ownership and retain the first T2/conditional T3/audit checkpoint; no arbitrary research quotas or old periodic automation.
+-- [ ] E47.7: automatically continue from each independently checked accepted E47 pair/model/radius through correctly qualified distinct episodes, minimal validation or necessary algorithm correction; preserve prior source/Q/raw evidence and consumed rights. Verify accepted/surrogate/validation-required successor admission, exact source/runtime lineage, no old cache/claim reuse, independent cold replay and the full source-change qualification required by the actual implementation. Stop the campaign only for authenticated final unreset result or a demonstrated objective scientific/technical blocker, never solely at the first pair, a single rejection, elapsed time or lack of another user message.
++- [x] E47.2: implement joint useful-progress constraints and symmetric closed-block fine/coarse caps with independent Fraction dual-gap/KKT arithmetic, scaling and uncertainty screening. Verify analytic exact optima, rank-deficient and active-bound/fuel cases, closed/zero/boundary blocks, wrong recipe/raw/cap tamper, solver-success insufficiency and identical saved E46/E47 matrix comparisons. Record linear forecasts separately from physical outcomes. **Verified:** independent analytic/Fraction/derivative/tamper controls and [identical saved-matrix comparison](../../../docs/adr/experiments/0460-qualification/cold-saved/comparison.json) passed in the qualified first181 source; forecasts remain linear predictions.
++- [x] E47.3: implement physically supported left/right Broyden, secant/prediction and cumulative observed-column envelopes, minimal validation plans and no learning from rejected candidates. Verify independent affine endpoint invariants, noise/structural/drift/represented-secant faults and measured E46 full-refresh columns; no automatic expensive refresh. **Verified:** focused endpoint/noise/structural/drift tests and [saved measured-column comparison](../../../docs/adr/experiments/0460-qualification/evidence/focused/model__saved-response-check.json) retain and refuse inherited surrogate defects. Minimal plans are implemented; their later physical execution/assimilation remains E47.7 work.
++- [x] E47.4: integrate optional numerical-policy hooks into the existing durable controller/store and measured trust categories, preserving historical defaults and unchanged full T2/conditional T3/cutoff/mass/unreset confirmation. Verify committed-event replay, actual forecast defects, unsuitable/numerical/model/nonlinear/physical refusal distinctions, exact reuse, first failures, historical replay and tampering. **Verified:** committed replay/refusal/tamper tests and [seven-path default-None parity](../../../docs/adr/experiments/0460-qualification/evidence/focused/custody__default-parity-02__comparison.json) passed in isolated processes; physical store/helpers and original gates are preserved.
++- [ ] E47.5: qualify actual cold-process static/propose/check and maintained native entry through injected data/evaluation boundaries, authenticated retained static domain, focused tests, Ruff, strict OpenSpec and complete frozen portable/live Make on the integrated executable tree. Qualify ADR0459's manually initiated, application-independent one-shot owner on artificial lifecycle/cancel/death/duplicate cases, with exact runtime/plan binding and no schedule/restart. Retain exact sources/runtime/remote identity, all failures, honest resources and independent review; publish and verify each completed stage. **Technical checks passed:** [Q](../../../docs/adr/experiments/0460-qualification.json) SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`, exact181 sources/runtime, [full Make](../../../docs/adr/experiments/0460-qualification/suite-summary.json)12,606 portable/53 historical skips and532 live/no skips, same-generation raw native audits, real cold saved/seed entries, raw artificial lifecycle proof and independent review. Keep open until implementation/Q publication and actual remote verification; this first-source Q is not continuous-campaign qualification.
++- [ ] E47.6: prepare the first concrete physical experiment at the most informative authenticated center, with exact proposed controls, predicted SI effects, fine/coarse uncertainty/certificate/domain checks, original physical acceptance criteria, exact saved-dependency compatibility, estimated resources and independent review. Publish/remote-verify completed qualification/proposal, check runtime/SPICE, disk, nonconflicting owner, permanent custody and scientific preflight, then derive a concrete pinned confirmation/launch plan from the explicit full-campaign authorization and launch without another user prompt. Verify exact native ownership and retain the first T2/conditional T3/audit checkpoint; no arbitrary research quotas or old periodic automation. **Status:** the authenticated radius1.5 saved proposal, physical plan and independent review are retained; actual published-Q preflight, concrete scientific owner, launch and first retained checkpoint are pending.
++- [ ] E47.7: automatically continue from each independently checked accepted E47 pair/model/radius through correctly qualified distinct episodes, minimal validation or necessary algorithm correction; preserve prior source/Q/raw evidence and consumed rights. Verify accepted/surrogate/validation-required successor admission, exact source/runtime lineage, no old cache/claim reuse, independent cold replay and the full source-change qualification required by the actual implementation. Stop the campaign only for authenticated final unreset result or a demonstrated objective scientific/technical blocker, never solely at the first pair, a single rejection, elapsed time or lack of another user message. **Pending:** genuine E47 parent cold-proof/source handoff, model-validation execution/assimilation and imported closed-parent unreset confirmation are not delivered by first181; preserve its exact generation before any successor source replacement.
+ 
+ ## E46 recovery — preserve interrupted balanced work
+ 
+@@ -561,10 +561,10 @@
+ 
+ ## CI performance isolation
+ 
+-Operational repair under [CI ADR0458](../../../docs/adr/0458-isolate-synthetic-ci-cost-from-retained-archives.md); does not advance M3 or authorize a mission run. Historical be8 completed two unchanged full-CI runs against its original7ab/16c source context. The checkboxes below record the publication-time snapshot of new9e74 integration with reproducible provisioning at1a21a50; be8 receipts cannot qualify changed recovery sources. Subsequent two exact final-HEAD normal Actions successes and external receipts determine terminal readiness without another self-including evidence commit. Preserve all independent recovery additions above.
++Operational repair under [CI ADR0458](../../../docs/adr/0458-isolate-synthetic-ci-cost-from-retained-archives.md); does not advance M3 or authorize a mission run. Historical be8/1a21a50 evidence remains separately scoped. Completed final HEAD141a29f passed two unchanged normal CI runs and was integrated/published as preserving merge `d0609e0`; [independently authenticated terminal provenance](../../../docs/adr/experiments/0460-qualification/evidence/focused/qualification__ci-745-746-provenance__provenance.json) binds the exact run/head/status and all20 merged CI code/test paths. Those Linux runs do not qualify changed first181 E47 sources; its fresh full Make/Q are recorded above.
+ 
+ - [x] CI-P1 Preserve and independently compare runs 730/732/734/735, exact source/environment identities, node phases and unfinished coverage. Verified original API/logs and all 93 retained small-artifact members; see ADR0458 evidence, without causal attribution from timing alone.
+ - [x] CI-P2 Measure original and repaired cold synthetic paths on an independent Linux runner: timing, CPU, RSS, I/O, hash/read/subprocess counts, pytest phases and isolated size/file-count scaling; retain unsuccessful measurements and cache-state limitations. Historical be8 pairs/focus/scaling are verified. New diagnostic52471563542 verifies actual9e74/candidate1a21 collections before timing in one reproducibly installed389-package environment (all five manifests identical), with all candidate modes,115 focused nodes/all345 phases and20 scaling rows passed; baseline timeouts remain failures. Historical399-package results remain separately scoped. No cold OS cache or full-suite causal percentage is inferred. See [Linux report](../../../docs/adr/experiments/0458-ci-performance/reproducible-linux-report.md).
+-- [x] CI-P3 Isolate genuine synthetic cold source checkouts and bound repeated parent construction independently of retained archive growth without production changes. Verify original assertions/nodeids plus content-tamper, same-size/mtime, added/deleted data, wrong-root, large-data and fixture-independence regressions. Historical be8 integrity checks pass; current candidate preserves all171 production entries/environment/build/model from9e74. Integrated154 infrastructure checks and final48 workflow checks pass; actual independent27+8-gate audit retains every9e74 node/order/lane and all32 new recovery cases, with127 CI-only additions (all12,946→13,073, portable12,414→12,541), exact live532/archive53. Full final-head execution remains the separate CI-P4 gate. See [current collection/provisioning receipt](../../../docs/adr/experiments/0458-ci-performance/reproducible-collection-audit-1a21a50.json).
+-- [ ] CI-P4 Pass focused failures, complete CI infrastructure tests, full portable/live on one executable revision, Ruff and strict OpenSpec; verify complete inventory and repeat unchanged hosted success before claiming stability. Historical be8 runs52378517425/52378599911 passed portable12,394+54 existing skips and live484+48 existing skips, Ruff/strict all six/aggregate. Current9e74 integration must receive two complete normal full-CI successes on the same immutable final published documentation/evidence HEAD; terminal receipts stay outside Git to avoid self-inclusion. Do not carry historical success over changed executable sources.
+-- [ ] CI-P5 Publish only fix/ci-performance with normal push, verify actual branch SHA and compatibility with current dev, and retain evidence of untouched E46.5 researcher checkout/runtime/claims. Measured implementation1a21a50 is published with9e74 recovery history preserved and both historical0458 slugs distinct. The final documentation/evidence publication preserves its executable/test/workflow bytes; actual remote-dev identity and subsequent repeated exact-HEAD full qualification remain separate terminal receipts; no merge/push INTO dev or recovery execution is authorized by this CI task. See [Linux report](../../../docs/adr/experiments/0458-ci-performance/reproducible-linux-report.md).
++- [x] CI-P3 Isolate genuine synthetic cold source checkouts and bound repeated parent construction independently of retained archive growth without production changes. Verify original assertions/nodeids plus content-tamper, same-size/mtime, added/deleted data, wrong-root, large-data and fixture-independence regressions. Historical be8 integrity checks pass; current candidate preserves all171 production entries/environment/build/model from9e74. Integrated154 infrastructure checks and final48 workflow checks pass; actual independent27+8-gate audit retains every9e74 node/order/lane and all32 new recovery cases, with127 CI-only additions (all12,946→13,073, portable12,414→12,541), exact live532/archive53. Final exact-head hosted execution is recorded in CI-P4 below. See [current collection/provisioning receipt](../../../docs/adr/experiments/0458-ci-performance/reproducible-collection-audit-1a21a50.json).
++- [x] CI-P4 Pass focused failures, complete CI infrastructure tests, full portable/live on one executable revision, Ruff and strict OpenSpec; verify complete inventory and repeat unchanged hosted success before claiming stability. **Verified:** [CI745](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163) and [CI746](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477303733), attempt1, completed/success at exact HEAD `141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2`; all four mandatory jobs passed in both. Each reports12,487 portable/54 historical skips and484 live/48 Linux skips, plus Ruff/strict/aggregate success. Timing variance is retained without an unsupported causal percentage. These runs qualify141a29 only; first181 E47 has its own full qualification above.
++- [x] CI-P5 Publish fix/ci-performance with normal push, verify actual branch SHA and compatibility with dev, and preserve E46.5 researcher/runtime/claim custody. **Verified:** terminal branch HEAD141a29f and actual remote evidence are retained; subsequent explicit E47 authorization integrated both histories by published merge `d0609e00daed5fddeaf04560db345f81ba2d6558`, preserving all20 CI code/test paths and distinct historical0458 slugs. Core CI workflows/infrastructure remain exact in first181; its later E47 test adaptation is covered by the separate fresh full Make/Q. No E46 restart or old claim reuse followed from CI completion. See [terminal provenance](../../../docs/adr/experiments/0460-qualification/evidence/focused/qualification__ci-745-746-provenance__provenance.json).

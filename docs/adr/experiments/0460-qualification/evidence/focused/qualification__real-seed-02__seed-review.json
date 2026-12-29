@@ -1,0 +1,51 @@
+{
+  "accepted_refs": {
+    "T2": "case-00000006",
+    "T3": "case-00000007"
+  },
+  "center_hex": [
+    "0x1.534a3a73d8145p-3",
+    "0x1.f46bb9c8901fbp-4",
+    "0x1.5ad0850577bb1p+11",
+    "-0x1.921f8696a92dcp+1",
+    "-0x1.a762373658df0p-4",
+    "0x1.8865f5a3868cep+11",
+    "0x1.85f8c1f34ff35p+1"
+  ],
+  "cross_context_forward_reuse": false,
+  "native_dispatch_authorized": false,
+  "new_bridge_sha256": "77f3a7a054edd27335d2e4e02c0369827061ad71f04277778211c0111d8ac241",
+  "new_physical_context_sha256": "3fa3c2b083af7e665bd1c5f7bc9f9dd3f4d96f20e5899800bd87ff76e87cc604",
+  "new_runtime_sha256": "981ee6a4b664c40522fcb9fce728e8b1e536a6d05fcf20af394454ba54d7a7d0",
+  "old_authority_reused": false,
+  "parent_bridge_sha256": "77f3a7a054edd27335d2e4e02c0369827061ad71f04277778211c0111d8ac241",
+  "parent_configuration_sha256": "7baf353295380a753a4362427d7a2abed9e7209dcb7db1f63fb19a7a85594970",
+  "parent_context_sha256": "d66e6638d17746a051e964c6373aa6ec74b470d1b9d0c6b85b11541049cf7c9c",
+  "parent_evidence_sha256": "a8fc4bb2d61b4b16813648a8cdcbd480fe6adbd2b3ff02da4bad6fa9112bdfe6",
+  "parent_invocation_sha256": "346b0c9c7471b783c88f1b9ed8a6027525e1bc7f8a8a02a5959b2a9ac45e688d",
+  "parent_prefix_sha256": "c2cdc6755712a6b4c5ffef1f2072cce743f94f9a459bb8aa33171aba4d61a7d8",
+  "parent_profile_sha256": "6fff69efd2e0d9ed4d83b2f1cb5984ead667dabb0597c4209d006ad2e0b891c9",
+  "parent_root": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+  "schema": "ariadna-e47-parent-seed-review-v1",
+  "seed_sha256": "88288ba6d7719e9d6db0c2e7c1e45521ed645328caf4de90c3325d7b8e4f6b63",
+  "source_compatibility": {
+    "added": {
+      "src/space_nav/research_e47/__init__.py": "47f4232197326f30c75093591b50fada4ef8639c43825503e76b5497b276cbed",
+      "src/space_nav/research_e47/__main__.py": "18d83487ecc1af37d138ed4761c2bf28e51c51266731490e4f3672510f668726",
+      "src/space_nav/research_e47/model.py": "2dab4807ba860902c6cd5d89bc6cace3b355453d6e80c20d0c2e783e97b56459",
+      "src/space_nav/research_e47/native_entry.py": "fe21e56774b83f6c50a42b08da2ec06807165f2750518f5acc4c38046a759a62",
+      "src/space_nav/research_e47/optimization.py": "0e4ca8c15e1edccf2c0261e50c6ee19757d0f89602806f5f1a2ee753cc4aa82e",
+      "src/space_nav/research_e47/policy.py": "1a4adc4919e866cf00706be803ee8eaeea9969e6bac97bab4b9876756db61cf5",
+      "src/space_nav/research_e47/seed.py": "271924f6444f829478365640628d3d848b67d1efa4dd4c66847678f7f68928e5",
+      "src/space_nav/research_e47/trust.py": "98e4d043583ad71f443aa840892534f91b187da6785ed7880585307147aed9f8"
+    },
+    "changed": {
+      "src/space_nav/research_e41/continuation.py": {
+        "new": "0b5b8982292269454b100a0f202953d032d6b35bc3a590f2b6e434759857b34f",
+        "old": "27c69998a76066ec9259326864e7c8fd3a27b0d61fe3694cb68308115532bb3c"
+      }
+    },
+    "new_sources_sha256": "bf20c4289d29ebf66aa027921a25bded1107c0d27b8a279a2b8554f6ad2a6704",
+    "old_sources_sha256": "3a4b3b102704b5bcb011a8f402cbd6092544faba338cc7a822b3ba980bb24ef7"
+  }
+}

@@ -9,7 +9,7 @@ from collections.abc import Callable
 from copy import deepcopy
 import inspect
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from . import campaign, continuation_model as models, numerics as n
 from .continuation_recovery import durable_write as write, sync_directory
@@ -23,10 +23,33 @@ Solver = Callable[[Record, Record, n.Domain, float], Record]
 SCHEMA = "ariadna-e46-continuation-v1"
 
 
-def _initial(value: Record, store: Observations) -> None:
+
+class Policy(Protocol):
+    """Prospective numerical recipe; native store and physical gates are shared."""
+
+    schema: str
+    recipe: str
+    first_experiment: bool
+
+    def audit_model(self, model: Record) -> Record: ...
+    def observed(self, *args: Any, **kwargs: Any) -> Record: ...
+    def accepted_update(self, *args: Any, **kwargs: Any) -> Record: ...
+    def prediction(self, model: Record, baseline: Record, proposed: Record,
+                   domain: n.Domain) -> Record: ...
+    def step_result(self, initial: Record, actual: Record, model: Record,
+                    proposed: Record) -> Record: ...
+    def transition(self, radius: float, proposed: Record, actual: Record,
+                   domain: n.Domain) -> Record: ...
+    def refresh_refusal(self, model: Record) -> str | None: ...
+
+
+def _initial(value: Record, store: Observations, policy: Policy | None = None) -> None:
     n.need(set(value) == {"center_hex", "t2", "t3", "model", "radius_hex"}, "E46 initial fields differ")
-    models.audit(value["model"])
-    n.need(value["radius_hex"] == (2.0).hex(), "E46 initial radius differs")
+    (models.audit if policy is None else policy.audit_model)(value["model"])
+    if policy is None:
+        n.need(value["radius_hex"] == (2.0).hex(), "E46 initial radius differs")
+    else:
+        n.need(n.decode([value["radius_hex"]], 1)[0] > 0.0, "E47 initial radius must be positive")
     current = store.checked(value["t2"], value["center_hex"], "T2")
     n.need(value["model"]["baseline_scaled"] == list(n.scaled(current)), "E46 initial H anchor differs")
     if "center_hex" in value["model"]["inputs"]:
@@ -56,8 +79,8 @@ def _pair_failure(t2: Record, t3: Record, profile: Record) -> str | None:
     return None
 
 
-def _summary(state: Record, outcome: str, accepted: int) -> Record:
-    return {"schema": SCHEMA, "outcome": outcome, "last_center_hex": state["center_hex"],
+def _summary(state: Record, outcome: str, accepted: int, policy: Policy | None = None) -> Record:
+    return {"schema": SCHEMA if policy is None else policy.schema, "outcome": outcome, "last_center_hex": state["center_hex"],
             "last_t2": state["t2"], "last_t3": state["t3"], "accepted_steps": accepted,
             "orbit_closure": outcome == "numerical-orbit-closed", "physical_validation": False,
             "current_physical_rank": None}
@@ -128,10 +151,10 @@ def _prediction(model: Record, baseline: Record, proposed: Record, domain: n.Dom
 
 
 def drive(root: Path, bundle: Record, base: Record, store: Observations, initial: Record,
-          *, solver: Solver = _balanced_solve) -> Record:
+          *, solver: Solver = _balanced_solve, policy: Policy | None = None) -> Record:
     """Progress to strict confirmation or a retained measured stop, without quotas."""
     n.need(not (root/"initial.json").exists(), "E46 campaign cannot be resumed")
-    _initial(initial, store)
+    _initial(initial, store, policy)
     state = deepcopy(initial)
     root.mkdir(exist_ok=True)
     sync_directory(root.parent)
@@ -171,6 +194,11 @@ def drive(root: Path, bundle: Record, base: Record, store: Observations, initial
         domain = _domain(state["center_hex"], bundle, base)
         radius = float.fromhex(state["radius_hex"])
         if refresh:
+            refusal = None if policy is None else policy.refresh_refusal(state["model"])
+            if refusal is not None:
+                retain({"kind": "refresh-stop", "state_sha256": digest(state), "reason": refusal})
+                outcome = refusal
+                break
             plan = n.plan(domain)
             if not plan["admitted"]:
                 retain({"kind": "refresh-stop", "state_sha256": digest(state), "reason": plan["reason"]})
@@ -192,7 +220,7 @@ def drive(root: Path, bundle: Record, base: Record, store: Observations, initial
             if len(rows) != 29 or any(row["status"] != "complete" for row in rows):
                 outcome = "cancelled" if (root/"cancel.request").exists() else "native-refused"
             else:
-                event["model"] = models.observed(profile["profile_anchor"], rows, plan["widths"],
+                event["model"] = (models.observed if policy is None else policy.observed)(profile["profile_anchor"], rows, plan["widths"],
                     provenance={"evidence": event["evidence"]}, noise_floor=state["model"]["noise"])
                 outcome = "not-started" if event["model"]["admitted"] else "unresolved-current-response"
             event["outcome"] = outcome
@@ -206,7 +234,7 @@ def drive(root: Path, bundle: Record, base: Record, store: Observations, initial
         proposed, solver_directory = _solve(solver, root, count, state["model"], current, domain, radius)
         n.need(digest({"model": state["model"], "baseline": current}) == frozen_prediction,
                "E46 solver changed frozen predictor operands")
-        prediction = _prediction(state["model"], current, proposed, domain)
+        prediction = (_prediction if policy is None else policy.prediction)(state["model"], current, proposed, domain)
         n.need(encode(prediction) == encode(proposed), "E46 independent prediction audit differs")
         event = {"kind": "attempt", "state_sha256": digest(state), "proposal": proposed,
                  "candidate": None, "t3": None, "profile": None, "result": {"confirmed": False},
@@ -221,7 +249,7 @@ def drive(root: Path, bundle: Record, base: Record, store: Observations, initial
             candidate = store.observe(raw, "T2")
             event["candidate"] = candidate
             actual = store.checked(candidate, raw, "T2")
-            result = n.step_result(current, actual, state["model"], proposed)
+            result = (n.step_result if policy is None else policy.step_result)(current, actual, state["model"], proposed)
             event["result"] = result
             refs = [candidate]
             if actual["status"] != "complete":
@@ -240,15 +268,15 @@ def drive(root: Path, bundle: Record, base: Record, store: Observations, initial
                     accepted_pair = True
                     if campaign.closed(actual) and campaign.closed(actual3):
                         event["deferred_update_reason"] = "closed-actual-pair"
-                    elif not models.secant_resolution(state["center_hex"], raw)["resolved"]:
+                    elif policy is None and not models.secant_resolution(state["center_hex"], raw)["resolved"]:
                         event["deferred_update_reason"] = "unresolved-H-secant"
                     else:
-                        event["next_model"] = models.accepted_update(state["model"], current, actual,
+                        event["next_model"] = (models.accepted_update if policy is None else policy.accepted_update)(state["model"], current, actual,
                             state["center_hex"], raw, paired["profile_anchor"])
             event["evidence"] = store.evidence(refs)
-        transition = _transition(radius, proposed, event["result"], domain)
+        transition = (_transition if policy is None else policy.transition)(radius, proposed, event["result"], domain)
         event["transition"] = transition
-        surrogate_stop = proposed["action"] == "stop" and not current_response
+        surrogate_stop = proposed["action"] == "stop" and not current_response and policy is None
         if outcome == "not-started" and proposed["action"] == "stop" and not surrogate_stop:
             outcome = proposed["reason"]
         if (outcome == "not-started" and transition["action"] == "stop" and not surrogate_stop
@@ -272,13 +300,18 @@ def drive(root: Path, bundle: Record, base: Record, store: Observations, initial
                 refresh = event["deferred_update_reason"] == "unresolved-H-secant"
         elif not current_response:
             refresh = True
-    final = _summary(state, outcome, accepted)
+        if policy is not None and policy.first_experiment:
+            outcome = "first-experiment-complete"
+            retain({"kind": "experiment-stop", "state_sha256": digest(state), "reason": outcome})
+            break
+    final = _summary(state, outcome, accepted, policy)
     write(root/"result.json", final)
     return final
 
 
 def audit(root: Path, bundle: Record, base: Record, store: Observations,
-          *, expected_initial: Record | None = None, prefix: bool = False) -> Record:
+          *, expected_initial: Record | None = None, prefix: bool = False,
+          policy: Policy | None = None) -> Record:
     """Replay committed transitions without dispatch, optionally checking a prefix.
 
     A prefix verdict authenticates only the committed event chain. Trailing
@@ -294,7 +327,7 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
     state = read(root/"initial.json")
     if expected_initial is not None:
         n.need(encode(state) == encode(expected_initial), "E46 authenticated initial model differs")
-    _initial(state, store)
+    _initial(state, store, policy)
     accepted, outcome = 0, "not-started"
     consumed: set[str] = set()
     baseline = {"baseline-T2", "baseline-T3"}
@@ -326,6 +359,7 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
         fields = {
             "cancel": {"kind", "state_sha256"},
             "center-stop": {"kind", "state_sha256", "reason"},
+            "experiment-stop": {"kind", "state_sha256", "reason"},
             "confirmation": {"kind", "state_sha256", "outcome", "confirmation"},
             "refresh-stop": {"kind", "state_sha256", "reason"},
             "refresh": {"kind", "state_sha256", "refs", "evidence", "model", "outcome"},
@@ -341,6 +375,16 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
             n.need((root/"cancel.request").exists(), "E46 missing cancellation")
             outcome = "cancelled"
             continue
+        if kind == "experiment-stop":
+            n.need(policy is not None and policy.first_experiment and index > 0
+                   and read(events[index - 1])["kind"] == "attempt"
+                   and event["reason"] == "first-experiment-complete",
+                   "E47 first experiment stop differs")
+            outcome = event["reason"]
+            continue
+        if policy is not None and policy.first_experiment:
+            n.need(not any(read(prior)["kind"] == "attempt" for prior in events[:index]),
+                   "E47 dispatch after first experiment")
         if kind == "center-stop":
             n.need(event["reason"] == _pair_failure(current, t3, profile), "E46 center refusal differs")
             outcome = event["reason"]
@@ -361,10 +405,14 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
         if kind in ("refresh", "refresh-stop"):
             n.need(refresh, "E46 untriggered response refresh")
             plan = n.plan(domain)
+            refusal = None if policy is None else policy.refresh_refusal(state["model"])
             if kind == "refresh-stop":
-                n.need(not plan["admitted"] and event["reason"] == plan["reason"], "E46 refresh stop differs")
+                n.need((refusal is not None and event["reason"] == refusal)
+                       or (refusal is None and not plan["admitted"] and event["reason"] == plan["reason"]),
+                       "E46 refresh stop differs")
                 outcome = event["reason"]
                 continue
+            n.need(refusal is None, "response refresh before targeted model validation")
             refs = event["refs"]
             n.need(plan["admitted"] and refs and refs[0] == state["t2"] and len(refs) <= 29,
                    "E46 refreshed baseline/plan differs")
@@ -378,7 +426,7 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
                 expected = "cancelled" if (root/"cancel.request").exists() else "native-refused"
                 n.need(event["model"] is None, "E46 fabricated refreshed model")
             else:
-                actual_model = models.observed(profile["profile_anchor"], rows, plan["widths"],
+                actual_model = (models.observed if policy is None else policy.observed)(profile["profile_anchor"], rows, plan["widths"],
                     provenance={"evidence": event["evidence"]}, spectra=event["model"]["spectra"],
                     noise_floor=state["model"]["noise"])
                 n.need(encode(actual_model) == encode(event["model"]), "E46 observed response differs")
@@ -395,7 +443,7 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
         if event["cancelled_before_t2"] or event["cancelled_before_t3"]:
             n.need(event["t3"] is event["profile"] is event["next_model"] is None,
                    "E46 T3 evidence after cancellation")
-        proposal = _prediction(state["model"], current, event["proposal"], domain)
+        proposal = (_prediction if policy is None else policy.prediction)(state["model"], current, event["proposal"], domain)
         n.need(encode(proposal) == encode(event["proposal"]), "E46 frozen prediction differs")
         result: Record = {"confirmed": False}
         refs = []
@@ -411,7 +459,7 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
             raw = _controls(state, proposal, bundle, base)
             refs.append(event["candidate"])
             actual = store.checked(event["candidate"], raw, "T2")
-            result = n.step_result(current, actual, state["model"], proposal)
+            result = (n.step_result if policy is None else policy.step_result)(current, actual, state["model"], proposal)
             if actual["status"] != "complete":
                 expected = "native-refused"
             elif result["confirmed"] and event["cancelled_before_t3"]:
@@ -429,10 +477,10 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
                     accepted_pair = True
                     if campaign.closed(actual) and campaign.closed(actual3):
                         deferred_update_reason = "closed-actual-pair"
-                    elif not models.secant_resolution(state["center_hex"], raw)["resolved"]:
+                    elif policy is None and not models.secant_resolution(state["center_hex"], raw)["resolved"]:
                         deferred_update_reason = "unresolved-H-secant"
                     else:
-                        next_model = models.accepted_update(state["model"], current, actual,
+                        next_model = (models.accepted_update if policy is None else policy.accepted_update)(state["model"], current, actual,
                             state["center_hex"], raw, paired["profile_anchor"], spectra=event["next_model"]["spectra"])
         consume(refs)
         n.need(event["evidence"] == store.evidence(refs) and encode(event["result"]) == encode(result)
@@ -442,9 +490,9 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
             n.need(event["candidate"] is None, "E46 dispatch after declined prediction")
         if not result["confirmed"]:
             n.need(event["t3"] is None and event["profile"] is None, "E46 T3 after rejected T2")
-        transition = _transition(float.fromhex(state["radius_hex"]), proposal, result, domain)
+        transition = (_transition if policy is None else policy.transition)(float.fromhex(state["radius_hex"]), proposal, result, domain)
         n.need(encode(transition) == encode(event["transition"]), "E46 radius transition differs")
-        surrogate_stop = proposal["action"] == "stop" and not current_response
+        surrogate_stop = proposal["action"] == "stop" and not current_response and policy is None
         if expected == "not-started" and proposal["action"] == "stop" and not surrogate_stop:
             expected = proposal["reason"]
         if (expected == "not-started" and transition["action"] == "stop" and not surrogate_stop
@@ -478,9 +526,10 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
                "E46 unsafe solver inventory")
         solver_entries = {path.name for path in solver_root.iterdir()} if solver_root.exists() else set()
         n.need(expected_solver_dirs <= solver_entries, "E46 missing committed solver evidence")
-        return {"schema": "ariadna-e46-progress-v1", "prefix_valid": True, "complete": False,
+        return {"schema": "ariadna-e46-progress-v1" if policy is None else "ariadna-e47-progress-v1",
+                "prefix_valid": True, "complete": False,
                 "committed_events": len(events), "last_state": state,
-                "last_state_sha256": digest(state), "summary": _summary(state, outcome, accepted),
+                "last_state_sha256": digest(state), "summary": _summary(state, outcome, accepted, policy),
                 "unconsumed_observations": sorted(references-consumed-baseline),
                 "unconsumed_solver_directories": sorted(solver_entries-expected_solver_dirs),
                 "uncommitted_event_files": [path.name for path in uncommitted_events],
@@ -492,7 +541,7 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
     confirmation_root = root/"confirmation"
     n.need(confirmation_consumed or not (confirmation_root.exists() or confirmation_root.is_symlink()),
            "E46 unconsumed confirmation evidence")
-    final = _summary(state, outcome, accepted)
+    final = _summary(state, outcome, accepted, policy)
     expected_solver_dirs = {read(path)["solver_directory"].split('/')[-1] for path in events
                             if read(path)["kind"] == "attempt"}
     solver_root = root/"solver"

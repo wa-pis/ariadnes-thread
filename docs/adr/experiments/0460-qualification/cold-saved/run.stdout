@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "sources_unchanged": true,
+  "records": [
+    {
+      "mode": "static",
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/guard.py",
+        "static",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/static.json",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/observed-e46.json",
+        "88288ba6d7719e9d6db0c2e7c1e45521ed645328caf4de90c3325d7b8e4f6b63",
+        "--radius",
+        "1.5"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.07915333300479688,
+      "cpu_s": 0.077104,
+      "maximum_rss_bytes": 32522240
+    },
+    {
+      "mode": "propose",
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/guard.py",
+        "propose",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/proposal",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/observed-e46.json",
+        "88288ba6d7719e9d6db0c2e7c1e45521ed645328caf4de90c3325d7b8e4f6b63",
+        "--radius",
+        "1.5"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.3676298330028658,
+      "cpu_s": 0.363546,
+      "maximum_rss_bytes": 77725696
+    },
+    {
+      "mode": "check",
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/guard.py",
+        "check",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/proposal",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/observed-e46.json",
+        "88288ba6d7719e9d6db0c2e7c1e45521ed645328caf4de90c3325d7b8e4f6b63",
+        "--radius",
+        "1.5"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.08301975000358652,
+      "cpu_s": 0.08082099999999999,
+      "maximum_rss_bytes": 32587776
+    }
+  ]
+}

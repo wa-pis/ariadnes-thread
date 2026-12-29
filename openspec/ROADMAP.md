@@ -9,16 +9,36 @@ open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
 
 
-## Immediate priority — implement and qualify E47
+## Immediate priority — publish qualified first E47 source and launch
 
 [ADR0460](../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
 selects closure-aware constrained proposals, structured endpoint learning and
-measured trust decisions in the existing physical controller. Use complete
-E46 case6/7 and observed refresh; preserve every historical episode.
-Full frozen portable/live/native/cold qualification precedes a concrete first
-experiment; its first retained integration needs separate user confirmation.
-Mission, vehicle, seven controls, physics and gates remain. M3 stays open;
-no arbitrary quotas or automation.
+measured trust decisions in the existing physical controller. The first181-source
+implementation passed its frozen qualification:12,606 portable /53 historical
+skips and532 live /no skips, actual saved cold/static/propose/check and native
+entry controls, same-generation fixed/dynamic native packages and independent
+source/owner review. [Q](../docs/adr/experiments/0460-qualification.json)
+SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
+retains the [suites and resources](../docs/adr/experiments/0460-qualification/suite-summary.json).
+It is pre-execution evidence: no retained E47 physics or closure is claimed.
+
+Publish/remote-verify that exact source/Q, perform actual scientific preflight
+and validate the fresh concrete one-shot owner before launching the frozen
+first proposal from authenticated E46 case6/7. The
+[explicit full-campaign authorization](../docs/adr/experiments/0460/authorization-update/user-request.txt)
+requires launch and continued correctly qualified iterations without another
+approval prompt or arbitrary iteration/refresh/time quota. The first pair is a
+durable checkpoint; genuine accepted-E47 successor admission, targeted validation
+and imported-parent unreset confirmation still need their own implementation and
+qualification. Preserve immutable first-source/Q/raw evidence and consumed rights.
+Mission, vehicle, seven controls, physics and gates remain; M3 stays open and
+old periodic automation stays paused.
+
+Completed CI-performance HEAD141a29f has two exact-HEAD normal successes,
+[CI745](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163) and
+[CI746](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477303733), and
+was integrated/published by preserving merge `d0609e0`. Their Linux evidence
+qualifies141a29, independently of the new first181 E47 qualification.
 
 ## Prior — checked interrupted E46.5
 
@@ -29,10 +49,10 @@ POSIX sessions did not provide independent lifecycle ownership. Original
 process is incomplete; case37 and solver attempt6 remain unconsumed.
 The full raw tree and lossless archive survive in permanent local storage;
 Git retains the complete member manifest, selected metadata and proof.
-Next operational question: qualify application-independent ownership with
-artificial workers before any distinct reviewed scientific continuation.
-Do not restart consumed episodes. All171 production pins and original
-physics/objective/gates remain unchanged; M3/task3.9/closure stay open.
+The artificial application-independent owner prerequisite is now qualified for
+the first181 E47 source; actual scientific ownership is checked again at launch.
+Do not restart consumed episodes. Original E46 source/Q/physics/gates remain
+historical and immutable; M3/task3.9/closure stay open.
 
 ## Historical qualified method — balanced E46 continuation
 

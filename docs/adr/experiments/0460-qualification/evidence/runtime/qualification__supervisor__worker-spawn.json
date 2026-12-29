@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/run-full.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json"
+  ],
+  "observer_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/plan.json"
+    ],
+    "birth": [
+      1798571870,
+      64655
+    ],
+    "coalitions": [
+      24020,
+      24021
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 28880,
+    "ppid": 1
+  },
+  "plan_sha256": "26d15c9b2dc3acffb84ed2d4cdaed03f4be4b90252f19e2412185e734ba62462",
+  "time_ns": 1798571870165182000,
+  "worker_pid": 28882
+}

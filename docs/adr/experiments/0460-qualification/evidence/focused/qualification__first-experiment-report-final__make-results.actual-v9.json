@@ -1,0 +1,63 @@
+{
+  "cpu_s": 9730.907339,
+  "cpu_system_s": 673.698534,
+  "cpu_user_s": 9057.208805,
+  "evidence": {
+    "after.json": {
+      "bytes": 2137016,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/after.json",
+      "sha256": "497809bce7220df4eecf0c9911255d915fb4f1cbda4cce25bc4d33a3b88651b8"
+    },
+    "before.json": {
+      "bytes": 2137016,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/before.json",
+      "sha256": "497809bce7220df4eecf0c9911255d915fb4f1cbda4cce25bc4d33a3b88651b8"
+    },
+    "make.stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/make.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "make.stdout": {
+      "bytes": 17337,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/make.stdout",
+      "sha256": "58a8f8a3bb36a587f571a31b85fc51b3f72632c8ad9c1fdbc9a3ff8a4e950901"
+    },
+    "result.json": {
+      "bytes": 386,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/result.json",
+      "sha256": "b3ae8f6b588bbaf13861cf873e832028c932b0f02de9cc322ab371cf421df58e"
+    },
+    "started.json": {
+      "bytes": 546,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/started.json",
+      "sha256": "327aeed450eda2c352827dccfa3e16d5fb51d9b1a54201eecb7ff0e7c8de1c99"
+    }
+  },
+  "frozen_before_after_equal": true,
+  "live": {
+    "deselected": 12659,
+    "passed": 532,
+    "pytest_elapsed_s": 1243.69,
+    "raw_summary": "532 passed, 12659 deselected in 1243.69s (0:20:43)"
+  },
+  "maximum_rss_bytes": 1956102144,
+  "passed": true,
+  "portable": {
+    "deselected": 532,
+    "passed": 12606,
+    "pytest_elapsed_s": 8699.23,
+    "raw_summary": "12606 passed, 53 skipped, 532 deselected in 8699.23s (2:24:59)",
+    "skipped": 53
+  },
+  "receipt": {
+    "bytes": 386,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/result.json",
+    "sha256": "b3ae8f6b588bbaf13861cf873e832028c932b0f02de9cc322ab371cf421df58e"
+  },
+  "resource_scope": "Make child OS wait4 CPU/RSS; wrapper elapsed includes before-return after-snapshot work, no independently sampled tree sum or quota.",
+  "source_count": 181,
+  "source_inventory_verified_after_exit": true,
+  "state": "passed",
+  "wall_s": 9970.224581916002
+}

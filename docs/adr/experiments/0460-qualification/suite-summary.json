@@ -1,0 +1,130 @@
+{
+  "cold_actual_seed": {
+    "path": "docs/adr/experiments/0460-qualification/cold-seed/result.json",
+    "sha256": "73d4d0148d85edcc6a0621e90bf81c4ac8632f159baf34676b2dd2d28c490049"
+  },
+  "cold_saved": {
+    "path": "docs/adr/experiments/0460-qualification/cold-saved/result.json",
+    "sha256": "cf6c61121a7bba064a8b373d4135d417415f70ef62e790f2b5d0a35112faa427"
+  },
+  "controlled_audit": {
+    "artifact_valid": true,
+    "capture_complete": true,
+    "controller_arcs": 8796,
+    "direct_internal_observation": false,
+    "errors": [],
+    "first_error": null,
+    "manifest_sha256": "12969a190574cdfdcfa052bfb99ddb2df4fa6ff6ae34cfa6eb64d1f12c6f90c5",
+    "maximum_ballistic_position_m": 0.00021316487702076358,
+    "maximum_ballistic_velocity_m_s": 0.0,
+    "maximum_profile_mass_kg": 9.094947017729282e-13,
+    "maximum_profile_position_m": 0.009088955585391823,
+    "maximum_profile_velocity_m_s": 2.0618730823235526e-11,
+    "origin_controls": 9,
+    "physical_validation": false,
+    "plan_sha256": "dbff439062c31509fc693f2377a61b4736448020b18f11efd1382c0d475da8cb",
+    "primitive_controls": 17590,
+    "qualified": true,
+    "schema": "ariadna-e45-controlled-native-audit-v1",
+    "target_closure": false
+  },
+  "controlled_process": {
+    "attempted_native_arcs": 8796,
+    "cpu_s": 351.719151,
+    "dependency_capture_errors": [],
+    "elapsed_s": 357.7839824170005,
+    "first_error": null,
+    "maximum_process_rss_to_date_bytes": 1325056000,
+    "primitive_controls": 17590,
+    "returned_native_arcs": 8796
+  },
+  "dynamic_controlled_audit": {
+    "artifact_valid": true,
+    "capture_complete": true,
+    "controller_arcs": 50,
+    "direct_internal_observation": false,
+    "errors": [],
+    "first_error": null,
+    "full_mission_claim": false,
+    "manifest_sha256": "ac45ce4fa9aa61af4d24ddf8e762d3c7bb0c4a0d54bd38655ef16d0bbeff644f",
+    "physical_validation": false,
+    "plan_sha256": "7fd4dcb4549bd2374b4ff4ff234c8b3db06be9a9f1fe34b9d216e58ea045da45",
+    "primitive_controls": 4,
+    "qualified": true,
+    "schema": "ariadna-e46-dynamic-controls-audit-v1",
+    "target_closure": false,
+    "zero_ode_native_calls": 2
+  },
+  "dynamic_controlled_process": {
+    "attempted_native_arcs": 50,
+    "cpu_s": 13.623584999999999,
+    "dependency_capture_errors": [],
+    "elapsed_s": 13.637308707999182,
+    "first_error": {
+      "message": "manufactured dynamic-prefix stop after admitted endpoint",
+      "stage": "transit-coast-0001",
+      "type": "ValueError"
+    },
+    "maximum_process_rss_to_date_bytes": 1294712832,
+    "primitive_controls": 4,
+    "returned_native_arcs": 50,
+    "unexpected_error": null
+  },
+  "dynamic_fixture": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/pytest/pytest-of-agrudin/pytest-3/test_dynamic_native_prefix_ori0",
+  "fixed_fixture": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/pytest/pytest-of-agrudin/pytest-3/test_frozen_ignition_clock_ori0",
+  "frozen_base_head": "6a08ca2d2bc2c85a9ae43b6b19fe7c1652d0d016",
+  "frozen_file_count": 5279,
+  "full_result": {
+    "cpu_system_s": 673.698534,
+    "cpu_user_s": 9057.208805,
+    "elapsed_s": 9970.224581916002,
+    "exit_code": 0,
+    "frozen_checkout": true,
+    "log_sha256": {
+      "make.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "make.stdout": "58a8f8a3bb36a587f571a31b85fc51b3f72632c8ad9c1fdbc9a3ff8a4e950901"
+    },
+    "maximum_resident_set_size_bytes": 1956102144
+  },
+  "lifecycle_proof": {
+    "path": "docs/adr/experiments/0460-qualification/lifecycle-proof.json",
+    "sha256": "da880cffe15f27b6d593c2ff1f97d4dece2d05fbc0ef99b6dffd7fa5cdff42a4"
+  },
+  "live": {
+    "cpu_s": null,
+    "deselected": 12659,
+    "errors": 0,
+    "failed": 0,
+    "maximum_rss_bytes": null,
+    "passed": 532,
+    "pytest_reported_elapsed_s": 1243.69,
+    "raw_summary": "532 passed, 12659 deselected in 1243.69s (0:20:43)",
+    "resource_scope": "pytest summary elapsed; per-lane CPU/RSS unmeasured",
+    "skipped": 0,
+    "warnings": 0,
+    "xfailed": 0,
+    "xpassed": 0
+  },
+  "native_collection_repeated": false,
+  "physical_validation": false,
+  "portable": {
+    "cpu_s": null,
+    "deselected": 532,
+    "errors": 0,
+    "failed": 0,
+    "maximum_rss_bytes": null,
+    "passed": 12606,
+    "pytest_reported_elapsed_s": 8699.23,
+    "raw_summary": "12606 passed, 53 skipped, 532 deselected in 8699.23s (2:24:59)",
+    "resource_scope": "pytest summary elapsed; per-lane CPU/RSS unmeasured",
+    "skipped": 53,
+    "warnings": 0,
+    "xfailed": 0,
+    "xpassed": 0
+  },
+  "retained_mission_dispatch": false,
+  "same_pytest_generation": true,
+  "schema": "ariadna-e47-full-qualification-suites-v1",
+  "spice_query_count": null,
+  "target_closure": false
+}

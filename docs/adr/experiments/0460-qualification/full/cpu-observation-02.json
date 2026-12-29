@@ -1,0 +1,55 @@
+{
+  "argv": [
+    "/bin/ps",
+    "-p",
+    "28880,28882,28896,28918,28921,28940",
+    "-o",
+    "pid,ppid,etime,time,pcpu,rss,comm"
+  ],
+  "child_scans": [
+    {
+      "parent": 28880,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "28882\n"
+    },
+    {
+      "parent": 28882,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "28896\n"
+    },
+    {
+      "parent": 28896,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "28918\n"
+    },
+    {
+      "parent": 28918,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "28921\n"
+    },
+    {
+      "parent": 28921,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "28940\n"
+    },
+    {
+      "parent": 28940,
+      "returncode": 1,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "observed_utc": "2026-12-29T21:11:03.810313+00:00",
+  "returncode": 0,
+  "roots": [
+    28880
+  ],
+  "scope": "known full-qualification supervisor subtree; ps CPU/load/RSS snapshot",
+  "stderr": "",
+  "stdout": "  PID  PPID  ELAPSED      TIME  %CPU    RSS COMM\n28880     1 01:53:13   0:01.01   0.0  24656 /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n28882 28880 01:53:13   0:03.84   0.0 514032 /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n28896 28882 01:53:08   0:00.01   0.0   2016 /Applications/Xcode.app/Contents/Developer/usr/bin/make\n28918 28896 01:53:07   0:00.25   0.0 106336 /opt/homebrew/Caskroom/miniforge/base/bin/python\n28921 28918 01:53:06   0:00.01   0.0   2848 /bin/bash\n28940 28921 01:53:06  22:46.50  99.1 1671792 python\n"
+}

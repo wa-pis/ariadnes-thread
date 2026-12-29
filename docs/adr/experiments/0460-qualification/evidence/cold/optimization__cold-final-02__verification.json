@@ -1,0 +1,84 @@
+{
+  "all_sources_still_current": true,
+  "claims_consumed": 0,
+  "files": {
+    "check.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "check.stdout": {
+      "bytes": 123,
+      "sha256": "03c60f5676902b4e663577d458ed560963fa0d15f5a46975b27670c4467b794d"
+    },
+    "compare.py": {
+      "bytes": 3408,
+      "sha256": "843c6bc2470d4b1a5929037fd9830845b972956c7508854fc1e70b8f240b634a"
+    },
+    "comparison.json": {
+      "bytes": 164686,
+      "sha256": "9c6b9e17955a01997a02421e8838719208ee9aef25c4f0e3ade031f48b4a525a"
+    },
+    "guard.py": {
+      "bytes": 583,
+      "sha256": "0e357dae77acc7ce9491f770eb4c1c25bb4e8f335a4a1c339e41468027f7dbe3"
+    },
+    "preparation.json": {
+      "bytes": 1050,
+      "sha256": "529202de7c1ceb0b830288529548e5ebb689dd77904f2be2a3233e29d38d5040"
+    },
+    "proposal/proposal.json": {
+      "bytes": 40812,
+      "sha256": "c674db2c89fd4bb10bd3ea154b3c3e4f0460c048b3279c0a24bec18ccf7b9ebc"
+    },
+    "proposal/return-00000000.json": {
+      "bytes": 649,
+      "sha256": "e93f47f40341b91cb99c351c34351e5f90f197eb8695c9f1d680fe507728145a"
+    },
+    "proposal/return-00000001.json": {
+      "bytes": 661,
+      "sha256": "4cd7809beed9903d98e46a9955f024cee78941489fd04c4a3db04e89b3f6a0c4"
+    },
+    "propose.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "propose.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "result.json": {
+      "bytes": 41884,
+      "sha256": "9f76ba0a9be6c653a230b67418eb105ef7e39c7b2aac6a2f16a5574e7b7a1d2c"
+    },
+    "run.py": {
+      "bytes": 2697,
+      "sha256": "5d5571ec6b4948d3993503c595a817f4b7013a14e4e1ff1df71c0094d98539be"
+    },
+    "static.json": {
+      "bytes": 22808,
+      "sha256": "ebee7624a2cdeb48850068a22db47a8309fbb9d118ac87b4cae189578c062076"
+    },
+    "static.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "static.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "forecast_position_improvement_m": 146711015.86750984,
+  "forecast_speed_change_m_s": -45.59121220284102,
+  "key_source_pins": {
+    "src/space_nav/research_e41/continuation.py": "0b5b8982292269454b100a0f202953d032d6b35bc3a590f2b6e434759857b34f",
+    "src/space_nav/research_e47/native_entry.py": "fe21e56774b83f6c50a42b08da2ec06807165f2750518f5acc4c38046a759a62",
+    "src/space_nav/research_e47/seed.py": "271924f6444f829478365640628d3d848b67d1efa4dd4c66847678f7f68928e5"
+  },
+  "physical_validation": false,
+  "previous_proposal_and_all_16_comparison_proposals_exactly_reproduced": true,
+  "proposal_admitted": true,
+  "radius": 1.5,
+  "retained_integrations": 0,
+  "schema": "ariadna-e47-final-cold-output-verification-v1",
+  "source_count": 179
+}

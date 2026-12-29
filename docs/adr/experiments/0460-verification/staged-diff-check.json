@@ -1,0 +1,34 @@
+{
+  "active_implementation_and_prose_argv": [
+    "git",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":(exclude)docs/adr/experiments/0460-qualification",
+    ":(exclude)docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff"
+  ],
+  "active_implementation_and_prose_returncode": 0,
+  "raw_check_returncode": 2,
+  "raw_output": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/staged-diff-check.raw",
+    "sha256": "d9d9d151c59ffbb67452913c328c981b3e8d49610e18e3f1e75bd4f49c893264"
+  },
+  "raw_warning_paths": [
+    "docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch",
+    "docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__focused-01.stdout",
+    "docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__caffeinate.8",
+    "docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__sleep-assertions.stdout",
+    "docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch",
+    "docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchctl.1",
+    "docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchd.plist.5",
+    "docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-before.stdout",
+    "docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout",
+    "docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__finished__assertions-after.stdout",
+    "docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff"
+  ],
+  "raw_warnings_scope": "Preserved byte-identical evidence: unified patch blank context lines, original stdout/man/pmset bytes. They are not active implementation/prose whitespace faults. Immutable evidence is not trimmed.",
+  "schema": "ariadna-e47-staged-diff-check-v1",
+  "source_or_gate_changes": false
+}

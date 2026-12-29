@@ -1,0 +1,31 @@
+{
+  "all_member_hashes_verified": true,
+  "current_production_sources_verified": 181,
+  "maintained_receipt_replayed_by_retainer": true,
+  "member_count": 1047,
+  "members": {
+    "path": "docs/adr/experiments/0460-qualification/members.json",
+    "sha256": "9b8f9883724087797843176dbcdf7bacb4bede9b6922c10bfe67d1a4247c53a7"
+  },
+  "native_recollected": false,
+  "new_retained_mission_integrations": 0,
+  "permanent_claims_unchanged": true,
+  "physical_validation": false,
+  "publication_and_preflight": "separate later actual evidence required",
+  "qualification": {
+    "path": "docs/adr/experiments/0460-qualification.json",
+    "sha256": "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473"
+  },
+  "retained_member_bytes": 1008945482,
+  "retainer_exit_evidence_scope": "Actual completed exec/write_stdin tool session48384; no separate raw wait-status claim.",
+  "retainer_observed_exit_code": 0,
+  "retainer_stderr": {
+    "path": "docs/adr/experiments/0460-verification/retention.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "retainer_stdout": {
+    "path": "docs/adr/experiments/0460-verification/retention.stdout",
+    "sha256": "5c8c20a351707e2032a32d7b3baaafd48f208d1b05c9628f15bc8db9f4430bd0"
+  },
+  "schema": "ariadna-e47-post-retention-verification-v1"
+}

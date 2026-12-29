@@ -12,12 +12,23 @@ after integrity and source compatibility checks. Historical8.262-billion-m
 logs do not authenticate a closed-speed center or a current Jacobian.
 Preserve all seven controls, d0004-t0001, dates, engines/TudatPy/SPICE,
 2000/500 kg, full T2/independent T3 and every original gate. Preserve integrated
-CI-performance work and historical E41–E46 receipts. Complete static, analytic,
-saved-matrix, cold-entry, portable/live and strict qualification before presenting
-the first concrete retained physical proposal for separately reserved user
-confirmation. No E46 restart, consumed-claim reuse, arbitrary quota or automation.
-Implementation/qualification are in progress; physical validation and M3/task3.9
-remain open. [Current design](design.md#e47--closure-aware-constrained-correction),
+CI-performance work and historical E41–E46 receipts. Static, analytic, saved-matrix, cold-entry and complete frozen qualification
+passed for the first181-source implementation:12,606 portable /53 historical
+skips and532 live /no skips. [Q](../../../docs/adr/experiments/0460-qualification.json)
+SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
+retains exact measured dirty-tree source/runtime, raw same-generation native
+controls, owner lifecycle proof, failures and independent review. Publication,
+actual remote verification and scientific preflight remain before first dispatch. The
+[explicit full-campaign authorization](../../../docs/adr/experiments/0460/authorization-update/user-request.txt)
+authorizes immediate physical launch and subsequent qualified iterations
+without another approval prompt. A first-pair checkpoint, rejection, elapsed
+time or lack of a new message SHALL NOT alone end the campaign. No E46 restart,
+consumed-claim reuse, arbitrary quota or old periodic automation.
+The first-source technical checks passed; publication/preflight/retained launch
+are pending. Continuous campaign readiness is separate: accepted E47 parent
+handoff, validation-plan execution/assimilation, imported closed-parent unreset
+confirmation and any changed source require their own correct qualification.
+Physical validation and M3/task3.9 remain open. [Current design](design.md#e47--closure-aware-constrained-correction),
 [tasks](tasks.md#e47--implement-and-qualify-closure-aware-corrections).
 
 ## Current — checked interrupted E46 recovery

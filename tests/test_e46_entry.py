@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256
+from space_nav.research_e36.trial import digest
 from space_nav.research_e37.inputs import read
 from space_nav.research_e41 import continuation_entry as entry
 from ignition_ci_admission import installed_ignition_refusal, static_ignition_operands
@@ -55,7 +56,7 @@ def invoke(wrapper: Path, mode: str, output: Path, repo: Path, *args: str,
 @pytest.mark.parametrize('mode', ['saved', 'inventory'])
 def test_current_production_entry_is_isolated_positive_or_exact_foreign_prefix_refusal(
         tmp_path: Path, mode: str) -> None:
-    """The actual pinned Mac has a mandatory genuine E46 positive admission."""
+    """Pinned native inputs admit; old source authority rejects prospective E47."""
     wrapper, output = tmp_path/'cold.py', tmp_path/'output.json'
     cold_wrapper(wrapper)
     process = invoke(wrapper, mode, output, REPO)
@@ -69,6 +70,11 @@ def test_current_production_entry_is_isolated_positive_or_exact_foreign_prefix_r
         assert process.stderr.decode().splitlines()[-1] == exception_line(refusal)
         assert not output.exists()
         assert {p.name for p in tmp_path.iterdir()} == {'cold.py'}
+        return
+    if (REPO/'src/space_nav/research_e47/native_entry.py').is_file():
+        assert process.returncode != 0
+        assert process.stderr.decode().splitlines()[-1] == 'ValueError: E37: E46 undeclared executable change'
+        assert not output.exists()
         return
     assert process.returncode == 0, process.stderr.decode()
     result = read(output)
@@ -259,13 +265,38 @@ def copy_retained_initializer(repo: Path) -> list[str]:
     return [prefix+name for name in names]
 
 
+def historical_source_scope(repo: Path, data: dict[str, Any]) -> list[str]:
+    """Project only the synthetic E46 fixture onto its historical source scope."""
+    import shutil
+
+    prefix = 'src/space_nav/research_e47/'
+    removed = sorted(name for name in data['source_paths'] if name.startswith(prefix))
+    assert removed
+    data['source_paths'] = [name for name in data['source_paths'] if not name.startswith(prefix)]
+    bundle = data['bundle']
+    previous = bundle['prior_E44_qualification']['inputs']['sources']
+    bundle['prior_E44_qualification']['inputs']['sources'] = {
+        name: pin for name, pin in previous.items() if not name.startswith(prefix)}
+    base = bundle['original_base']
+    base['manifest']['sources'] = {name: pin for name, pin in base['manifest']['sources'].items()
+                                 if not name.startswith(prefix)}
+    base['seed']['resources']['source_sha256'] = digest(base['manifest']['sources'])
+    base['seed']['resources_sha256'] = digest(base['seed']['resources'])
+    base['saved']['original'] = deepcopy(base['seed'])
+    shutil.rmtree(repo / prefix)
+    return removed
+
+
 @pytest.fixture(scope='module')
 def continuation_template(request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFactory) -> Path:
     """One fixed detached package plus the dynamic package share real auditors."""
     import shutil
+    import time
     from space_nav.research_native_epoch.continuation_qualification import audit_dynamic_qualification
+    from space_nav.research_native_epoch.ignition_qualification import audit_qualification
     from space_nav.research_native_epoch.ladder_entry import bridge
     from test_e46_inventory import artificial_dynamic_pack
+    from ignition_entry_data import build_pack
 
     temporary = tmp_path_factory.mktemp('continuation-qualified-template')
     repo = temporary/'repo'
@@ -276,6 +307,7 @@ def continuation_template(request: pytest.FixtureRequest, tmp_path_factory: pyte
     shutil.copyfile(REPO/'tests/test_e46_inventory.py', repo/'tests/test_e46_inventory.py')
     copy_retained_initializer(repo)
     data = read(repo/'fixture.json')
+    removed = historical_source_scope(repo, data)
     bundle = data['bundle']
     center = read(repo/'docs/adr/experiments/0445/campaign/nodes/node-00000001/node.json')['center_hex']
     bundle.update(center_hex=center, anchor={'controls_and_phase_hex': center,
@@ -285,15 +317,27 @@ def continuation_template(request: pytest.FixtureRequest, tmp_path_factory: pyte
     expected = entry.inventory(repo, boundary, bundle)
     authority = bridge(bundle['prior_E44_qualification']['terminal_bridge'], bundle)
     old = read(repo/'qualification.json')
-    # The reused template already replayed these exact detached raw operands.
-    # Each actual preflight/run/audit independently replays the package again;
-    # retaining its expected verdict avoids a redundant fixture-only replay.
-    for key in ('inputs', 'archive_sha256', 'design_sha256', 'plan_sha256',
+    # This additional synthetic package has the historical source scope. The
+    # all-current native qualification package remains immutable and distinct.
+    assert set(old['inputs']['sources']) - set(expected['inputs']['sources']) == set(removed)
+    assert expected['inputs']['runtime'] == old['inputs']['runtime']
+    assert all(old['inputs']['sources'][name] == pin for name, pin in expected['inputs']['sources'].items())
+    for key in ('archive_sha256', 'design_sha256', 'plan_sha256',
                 'retained_inputs_sha256', 'installed_source_binary_sha256',
                 'native_control_inputs_sha256', 'collector_source_sha256'):
         assert expected[key] == old[key]
-    fixed = old['controlled_audit']
+    started, cpu = time.monotonic(), time.process_time()
+    fixed_pack = build_pack(temporary/'historical-raw-controls', repo, bundle, expected, authority)
+    fixed = audit_qualification(repo, fixed_pack, bundle, expected, authority)
     assert fixed['artifact_valid'] is fixed['qualified'] is True, fixed
+    put(temporary/'historical-source-scope.json', {
+        'schema': 'ariadna-synthetic-e46-historical-source-scope-v1',
+        'historical_source_count': len(expected['inputs']['sources']),
+        'current_template_source_count': len(old['inputs']['sources']), 'excluded_e47_paths': removed,
+        'elapsed_s': time.monotonic()-started, 'cpu_s': time.process_time()-cpu,
+        'retained_bytes': sum(path.stat().st_size for path in (temporary/'historical-raw-controls').rglob('*')
+                              if path.is_file()), 'retained_mission_integrations': 0,
+        'current_package_changed': False})
     dynamic_root = temporary/'dynamic'
     dynamic_root.mkdir()
     _, dynamic, _, _, _ = artificial_dynamic_pack(dynamic_root, supplied=(repo, bundle, expected, authority))
@@ -305,7 +349,7 @@ def continuation_template(request: pytest.FixtureRequest, tmp_path_factory: pyte
     put(repo/'source-review.json', review)
     q = {'schema': entry.SCHEMA, **expected, **dict.fromkeys(entry.FLAGS, True),
         'source_review': {'path': 'source-review.json', 'sha256': file_sha256(repo/'source-review.json')},
-        'terminal_bridge': old['terminal_bridge'], 'controlled_evidence': old['controlled_evidence'],
+        'terminal_bridge': old['terminal_bridge'], 'controlled_evidence': fixed_pack,
         'controlled_audit': fixed, 'dynamic_controlled_evidence': dynamic,
         'dynamic_controlled_audit': dynamic_verdict, 'retained_executed': False}
     put(repo/'qualification.json', q)
@@ -342,6 +386,8 @@ def test_actual_cold_entry_all_modes_use_complete_raw_qualification_and_independ
     expected = read(temporary/'inventory.json')
     q = read(repo/'qualification.json')
     assert q['inputs'] == expected['inputs']
+    assert not any(name.startswith('src/space_nav/research_e47/') for name in q['inputs']['sources'])
+    assert not (repo/'src/space_nav/research_e47').exists()
     assert q['controlled_audit']['controller_arcs'] == 8796
     assert q['dynamic_controlled_audit']['controller_arcs'] == 50
     assert q['dynamic_controlled_audit']['primitive_controls'] == 4

@@ -1,0 +1,467 @@
+{
+  "E47_native_integrations_during_review": 0,
+  "additional_user_confirmation_required": false,
+  "additional_velocity_inputs": [
+    {
+      "bytes": 11276,
+      "path": "/Users/agrudin/ariadna/e46-velocity-constraint-analysis/RECOMMENDED_EXPERIMENT.md",
+      "sha256": "08c4cf1afc9a2dda3ffd01cf63fc53ed8eba342b8dab9195bbb7e4283cefc248"
+    },
+    {
+      "bytes": 7727484,
+      "path": "/Users/agrudin/ariadna/e46-velocity-constraint-analysis/RESULTS.json",
+      "sha256": "c631eb74a5d292ff5192218793aab888607e385ae3868114e6311f3f8a9590ab"
+    },
+    {
+      "bytes": 66319,
+      "path": "/Users/agrudin/ariadna/e46-velocity-constraint-analysis/inputs/manifest.json",
+      "sha256": "afe9c6c4b31fc495183c80007a273a1995249cf7e8fe6f2802f3a6542adad7dc"
+    },
+    {
+      "bytes": 116183,
+      "path": "/Users/agrudin/ariadna/e46-velocity-constraint-analysis/inputs/datasets.json",
+      "sha256": "0d6846625c8220a5f8f2564b0e99c4d27941c43dc4ae0b03820d5b50dd173be1"
+    },
+    {
+      "bytes": 82802,
+      "path": "/Users/agrudin/ariadna/e46-velocity-constraint-analysis/oracle/summary-final.json",
+      "sha256": "d3d6d56b9d698d5c5cd40c7d7b02fb6b847176b2c7a9658948d6c1b210d62b01"
+    },
+    {
+      "bytes": 4353245,
+      "path": "/Users/agrudin/ariadna/e46-velocity-constraint-analysis/oracle/results-corrected-02.json",
+      "sha256": "1bb96ee26c090017899f5726506ae55b275acc2a52b21faaf31f3f21ddcef1d2"
+    },
+    {
+      "bytes": 7614,
+      "path": "/Users/agrudin/ariadna/e46-velocity-constraint-analysis/history/HISTORICAL_ANALYSIS.md",
+      "sha256": "1a5be04bb536a5f4560d57ed96f8aa98e558ecc71babd232a00b6ee4c8041c99"
+    },
+    {
+      "bytes": 179283,
+      "path": "/Users/agrudin/ariadna/e46-velocity-constraint-analysis/history/historical_analysis.json",
+      "sha256": "95262cfa8a368d14ec9bca0c0e833588f469b8923c6731756afa34a99903057b"
+    },
+    {
+      "bytes": 7916,
+      "path": "/Users/agrudin/ariadna/e46-velocity-constraint-analysis/history/ORACLE_REVIEW.md",
+      "sha256": "b756fe8256900ef5db56e91293a7dbd0a3fd4e0bf4086555ac142c097d2e4e93"
+    },
+    {
+      "bytes": 165777,
+      "path": "/Users/agrudin/ariadna/e46-velocity-constraint-analysis/history/oracle_review_metrics.json",
+      "sha256": "b7a8c3b4bb6f3eb8e67aa180f779081578ef945251a421ca8dcd0c6d6fb5234c"
+    }
+  ],
+  "authorization": {
+    "bytes": 34799,
+    "path": "/Users/agrudin/.codex/attachments/29b581a2-14d9-402f-bbbc-ac3ac6c872a8/Pasted text.txt",
+    "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+  },
+  "authorization_condition": "successful qualification/publication/runtime/scientific admission, storage and conflicting-campaign checks",
+  "checkout_writes": false,
+  "claims_consumed_during_review": 0,
+  "conditional_T3_arcs": 4399,
+  "corrected_oracle_R4": [
+    {
+      "analytic_reserve_kg": 157.3842865439951,
+      "coarse_velocity_m_s": 1.298368691149468,
+      "duality_gap": 4.1733283495659634e-13,
+      "duality_gap_units": "dimensionless relative-block norm",
+      "fine_velocity_m_s": 1.30828974557529,
+      "method": "A_balanced_conic",
+      "physical_gate_coarse": false,
+      "physical_gate_fine": false,
+      "position_improvement_km": 593672.8172425232,
+      "position_improvement_pct": 6.656462595580237,
+      "position_m": 8325070565.116608,
+      "strict_domain": true
+    },
+    {
+      "analytic_reserve_kg": 155.48870137152454,
+      "coarse_velocity_m_s": 47.47559038051461,
+      "duality_gap": 0.005511283874511719,
+      "duality_gap_units": "m",
+      "fine_velocity_m_s": 47.4835077194366,
+      "method": "D_preserve_fine",
+      "physical_gate_coarse": false,
+      "physical_gate_fine": false,
+      "position_improvement_km": 801595.3462278366,
+      "position_improvement_pct": 8.987761076446663,
+      "position_m": 8117148036.131294,
+      "strict_domain": true
+    },
+    {
+      "analytic_reserve_kg": 148.59600389300618,
+      "coarse_velocity_m_s": 47.483507719436666,
+      "duality_gap": 0.0008525848388671875,
+      "duality_gap_units": "m",
+      "fine_velocity_m_s": 47.483507719436645,
+      "method": "D_preserve_both",
+      "physical_gate_coarse": false,
+      "physical_gate_fine": false,
+      "position_improvement_km": 164413.054625576,
+      "position_improvement_pct": 1.8434553790478776,
+      "position_m": 8754330327.733555,
+      "strict_domain": true
+    },
+    {
+      "analytic_reserve_kg": 157.4490091579322,
+      "coarse_velocity_m_s": 0.010820790336491835,
+      "duality_gap": 9.694693565368652,
+      "duality_gap_units": "m",
+      "fine_velocity_m_s": 9.99999899881579e-05,
+      "method": "B_velocity_cap",
+      "physical_gate_coarse": false,
+      "physical_gate_fine": true,
+      "position_improvement_km": 586414.8994566908,
+      "position_improvement_pct": 6.575084339982165,
+      "position_m": 8332328482.90244,
+      "strict_domain": true
+    },
+    {
+      "analytic_reserve_kg": 150.30002912440384,
+      "coarse_velocity_m_s": 9.999998998350783e-05,
+      "duality_gap": 28.373546600341797,
+      "duality_gap_units": "m",
+      "fine_velocity_m_s": 9.999998999600328e-05,
+      "method": "C_robust_velocity_cap",
+      "physical_gate_coarse": true,
+      "physical_gate_fine": true,
+      "position_improvement_km": 62028.44129466629,
+      "position_improvement_pct": 0.6954840904757471,
+      "position_m": 8856714941.064465,
+      "strict_domain": true
+    }
+  ],
+  "corrected_oracle_limitations": [
+    "Numerical floating conic certificates, not exact interval proofs or physical propagation.",
+    "All available observed data are anchored at case6 velocity47.4835m/s; no actual closed-velocity Jacobian recovered.",
+    "R4 is32fine stencil widths and16coarse widths; diagnostic affine extrapolation only.",
+    "A scale_factor rows are marked no-op; objective_factor is the nontrivial A scaling test.",
+    "Initial naive-conditioning result/logs are preserved as failed validation, superseded for numerical conclusions by corrected02."
+  ],
+  "corrected_oracle_method_counts": {
+    "A_balanced_conic": 14,
+    "B_velocity_cap": 140,
+    "C_robust_velocity_cap": 140,
+    "D_preserve_both": 14,
+    "D_preserve_fine": 14,
+    "min_velocity_fine": 14,
+    "min_velocity_robust": 14
+  },
+  "corrected_oracle_rows": 350,
+  "cross_context_forward_reuse": false,
+  "current_source181_scope": "first saved candidate then reserved durable stop; full-campaign policy superseded by new grant",
+  "diagonal_and_empirical_envelopes_are_error_bounds": false,
+  "elapsed_s": 0.2270321670002886,
+  "excerpt_descriptors": [
+    {
+      "bytes": 144864,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0458-recovery-public-evidence/controller-event-excerpts-v2.json",
+      "sha256": "9b8ede1c53e5c1255cc6444a0e5e31687fb4251b2083a0d19fd2843d0a45e445"
+    },
+    {
+      "bytes": 144864,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/controller-event-excerpts-v2.json",
+      "sha256": "9b8ede1c53e5c1255cc6444a0e5e31687fb4251b2083a0d19fd2843d0a45e445"
+    },
+    {
+      "bytes": 144864,
+      "path": "/Users/agrudin/ariadna/e46-convergence-analysis-20261229/historical/sources/controller-event-excerpts-v2.json",
+      "sha256": "9b8ede1c53e5c1255cc6444a0e5e31687fb4251b2083a0d19fd2843d0a45e445"
+    }
+  ],
+  "first_proposal_record": {
+    "bytes": 15241,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/first-proposal.json",
+    "sha256": "482240ae6e2c5794aa9f0a06a5fecbb714812e2c17eeacdb0417d2d16412b624"
+  },
+  "full_T2_arcs_without_reuse": 4399,
+  "full_qualification_complete": false,
+  "historical_raw_replayed": false,
+  "historical_scalar_only": [
+    {
+      "actual_SI": {
+        "position_m": "9023494081.1969850",
+        "speed_m_s": "131.4189012583553"
+      },
+      "actual_action_logged": "contract",
+      "actual_confirmed_logged": false,
+      "actual_over_forecast_scalar_reduction": {
+        "position_m": "-0.1764451647260910020837725799652296280254599729361507071213365592236651",
+        "speed_m_s": "-1.817758501631428635212896837429693617026100516017855221858952570292237"
+      },
+      "actual_reduction_SI": {
+        "position_m": "-104750698.837854860",
+        "speed_m_s": "-83.93539353891865"
+      },
+      "candidate": "case-00000037",
+      "event": 6,
+      "forecast_SI": {
+        "position_m": "8325070560.5480750",
+        "speed_m_s": "1.3082905695308444"
+      },
+      "forecast_reduction_SI": {
+        "position_m": "593672821.811054940",
+        "speed_m_s": "46.17521714990582"
+      },
+      "initial_SI": {
+        "position_m": "8918743382.359130",
+        "speed_m_s": "47.483507719436666"
+      },
+      "offset_words_available": false,
+      "provenance": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 6152,
+        "timestamp": "2026-12-26T16:01:48.137Z"
+      },
+      "radius": "4.0",
+      "raw_authenticated_for_E47": false,
+      "signed_vectors_available": false,
+      "t3": null
+    },
+    {
+      "actual_SI": {
+        "position_m": "8819161550.7073830",
+        "speed_m_s": "31.98778479059199"
+      },
+      "actual_action_logged": "accept",
+      "actual_confirmed_logged": true,
+      "actual_over_forecast_scalar_reduction": {
+        "position_m": "0.3952160833612049294207589369781072861669525215987252617654563898586363",
+        "speed_m_s": "0.3349057558507188483561599088625253150562213141304399475728511319925903"
+      },
+      "actual_reduction_SI": {
+        "position_m": "99581831.651747230",
+        "speed_m_s": "15.495722928844678"
+      },
+      "candidate": "case-00000038",
+      "event": 7,
+      "forecast_SI": {
+        "position_m": "8666775317.687190",
+        "speed_m_s": "1.214601741744979"
+      },
+      "forecast_reduction_SI": {
+        "position_m": "251968064.67194080",
+        "speed_m_s": "46.268905977691687"
+      },
+      "initial_SI": {
+        "position_m": "8918743382.359130",
+        "speed_m_s": "47.483507719436666"
+      },
+      "offset_words_available": false,
+      "provenance": {
+        "public_copy": "/Users/agrudin/ariadna/e46-recovery-20261228/evidence_inventory/rollout-2026-12-25T23-06-43-01a2ae99-2be6-7962-a37d-bebe30a59371.public.jsonl",
+        "source_record_1based": 6327,
+        "timestamp": "2026-12-26T16:20:21.466Z"
+      },
+      "radius": "2.0",
+      "raw_authenticated_for_E47": false,
+      "signed_vectors_available": false,
+      "t3": "case-00000039"
+    }
+  ],
+  "manifest_checks": {
+    "corrected_oracle": {
+      "bytes": 4992527,
+      "entries": 9,
+      "mismatches": [],
+      "passed": true
+    },
+    "original_manifest": {
+      "bytes": 136659718,
+      "entries": 507,
+      "mismatches": [],
+      "passed": true
+    },
+    "velocity_inputs": {
+      "bytes": 51572313,
+      "entries": 73,
+      "mismatches": [],
+      "passed": true
+    }
+  },
+  "mixed_curvature_measured": false,
+  "new_context_cache_empty": true,
+  "new_offline_solver_comparisons": 0,
+  "offset_r1_5_r2_cosine": 0.9987137451088691,
+  "offset_r1_5_r2_linf": 0.6230261599196529,
+  "one_reverse_arrival_angle_probe_requires_same_context_exact_forward": true,
+  "original_inputs": [
+    {
+      "bytes": 22358,
+      "path": "/Users/agrudin/ariadna/e46-convergence-analysis-20261229/CONVERGENCE_ANALYSIS.md",
+      "sha256": "f870b5996f49d084381b10d28ab6df413c42c952072d6da3c0a9c0769cad46fa"
+    },
+    {
+      "bytes": 42751,
+      "path": "/Users/agrudin/ariadna/e46-convergence-analysis-20261229/MATHEMATICAL_MODEL.md",
+      "sha256": "fd2ae0bcc0d5a1cc95921355ef4c28c9fc2cc5c604201f49c31ec6e3655ea6d0"
+    },
+    {
+      "bytes": 29029,
+      "path": "/Users/agrudin/ariadna/e46-convergence-analysis-20261229/RECOMMENDED_NEXT_STEP.md",
+      "sha256": "ab78e4138eeaf2f741b6097a9d82ab629ac4baef94c06c735e4cff1ab07cf590"
+    },
+    {
+      "bytes": 4184,
+      "path": "/Users/agrudin/ariadna/e46-convergence-analysis-20261229/FULL_REFRESH_ANALYSIS.md",
+      "sha256": "152d53064ee90f01f8f42855ae2c168830c7727fcbf29ce8213fb7bc84ed1c2f"
+    },
+    {
+      "bytes": 18653,
+      "path": "/Users/agrudin/ariadna/e46-convergence-analysis-20261229/LOCAL_EXPERIMENT_ANALYSIS.md",
+      "sha256": "061b8281ae1b25ede9fffd150dce4e7f91fa2ff57cc2f453ff1d67f16005bc8f"
+    },
+    {
+      "bytes": 21648,
+      "path": "/Users/agrudin/ariadna/e46-convergence-analysis-20261229/NUMERICAL_REVIEW.md",
+      "sha256": "93013835baed55fc0f4cc04e183208856da1edcb6c111ec44fbab28ef0158a23"
+    },
+    {
+      "bytes": 25272,
+      "path": "/Users/agrudin/ariadna/e46-convergence-analysis-20261229/HYPOTHESES.md",
+      "sha256": "0c998d4d32d5f8ec2e88e8f7d58832636aff53b60ea1b8eeb2049f354f6ade7a"
+    },
+    {
+      "bytes": 1283059,
+      "path": "/Users/agrudin/ariadna/e46-convergence-analysis-20261229/EXPERIMENT_RESULTS.json",
+      "sha256": "ff723944708f68cea05e075c0af4acc4f88fab1ef5086ee15fca15b5fe58a597"
+    },
+    {
+      "bytes": 1149600,
+      "path": "/Users/agrudin/ariadna/e46-convergence-analysis-20261229/local_experiments.json",
+      "sha256": "bd12116e2fc1554b28a808c13b3cc9506bbad1356e27cdd73e782680e364f0a2"
+    },
+    {
+      "bytes": 94573,
+      "path": "/Users/agrudin/ariadna/e46-convergence-analysis-20261229/MANIFEST.json",
+      "sha256": "d6bc69c62f96a8e01db13da56c0f2308609b1581a748e2b9d6e0bf4e5fe92fb1"
+    }
+  ],
+  "original_offline_comparisons_reused": 328,
+  "original_public_JSONL_rehashed": false,
+  "original_saved_centres": 7,
+  "physical_validation": false,
+  "qualified_continuous_campaign_entry_available": false,
+  "radii": [
+    {
+      "absolute_diagonal_sum_SI": [
+        217437919.40761134,
+        40.555736820446846
+      ],
+      "admitted": true,
+      "diagonal_hypothesis_gain_position_m": 138689236.5440941,
+      "diagonal_hypothesis_speed_m_s": 14.916054031187928,
+      "fine_gain_position_m": 251968064.67918277,
+      "fine_speed_m_s": 1.214601743194008,
+      "primal_feasible": true,
+      "radius": 2.0,
+      "reason": null
+    },
+    {
+      "absolute_diagonal_sum_SI": [
+        110816262.40041569,
+        21.4879515187946
+      ],
+      "admitted": true,
+      "diagonal_hypothesis_gain_position_m": 91809215.92508888,
+      "diagonal_hypothesis_speed_m_s": 5.677565391566411,
+      "fine_gain_position_m": 146711015.86750984,
+      "fine_speed_m_s": 1.8922955165956483,
+      "primal_feasible": true,
+      "radius": 1.5,
+      "reason": null
+    },
+    {
+      "absolute_diagonal_sum_SI": [
+        63784850.92113544,
+        13.303586866206539
+      ],
+      "admitted": false,
+      "diagonal_hypothesis_gain_position_m": 49180431.946144104,
+      "diagonal_hypothesis_speed_m_s": 1.789830674206403,
+      "fine_gain_position_m": 79760141.46520853,
+      "fine_speed_m_s": 1.9070743622135422,
+      "primal_feasible": false,
+      "radius": 1.25,
+      "reason": "uncertified-constrained-solution"
+    },
+    {
+      "absolute_diagonal_sum_SI": [
+        31049665.827230964,
+        7.346442675032583
+      ],
+      "admitted": true,
+      "diagonal_hypothesis_gain_position_m": -3683826.360157013,
+      "diagonal_hypothesis_speed_m_s": 1.3240791222057746,
+      "fine_gain_position_m": 10694305.64640522,
+      "fine_speed_m_s": 1.9218532027696396,
+      "primal_feasible": true,
+      "radius": 1.0,
+      "reason": null
+    },
+    {
+      "absolute_diagonal_sum_SI": [
+        16354757.431316633,
+        4.08606461915354
+      ],
+      "admitted": true,
+      "diagonal_hypothesis_gain_position_m": -7338049.676635742,
+      "diagonal_hypothesis_speed_m_s": 9.715426682154673,
+      "fine_gain_position_m": 6048.406163454056,
+      "fine_speed_m_s": 9.880285958598616,
+      "primal_feasible": true,
+      "radius": 0.75,
+      "reason": null
+    },
+    {
+      "absolute_diagonal_sum_SI": [
+        7139718.0185148595,
+        1.901573707804728
+      ],
+      "admitted": true,
+      "diagonal_hypothesis_gain_position_m": -3106128.5247764587,
+      "diagonal_hypothesis_speed_m_s": 19.559686967008258,
+      "fine_gain_position_m": 3911.6606283187866,
+      "fine_speed_m_s": 19.5174212499166,
+      "primal_feasible": true,
+      "radius": 0.5,
+      "reason": null
+    },
+    {
+      "absolute_diagonal_sum_SI": [
+        26995.719377189962,
+        0.009945570286951647
+      ],
+      "admitted": true,
+      "diagonal_hypothesis_gain_position_m": -10836.11601638794,
+      "diagonal_hypothesis_speed_m_s": 42.70562190544411,
+      "fine_gain_position_m": 247.26941585540771,
+      "fine_speed_m_s": 42.70304051121966,
+      "primal_feasible": true,
+      "radius": 0.03125,
+      "reason": null
+    }
+  ],
+  "same84matrices_and_noise": {
+    "coarse": true,
+    "fine": true,
+    "noise": true
+  },
+  "schema": "ariadna-e47-new-campaign-grant-evidence-review-v1",
+  "scientific_imports": [],
+  "selected_first_proposal": {
+    "bytes": 41037,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/proposal/proposal.json",
+    "sha256": "e6fe742f8085ff043e01009b02b18f465a91334bc3a7ce68dc7c0d681e2b1fa3"
+  },
+  "selected_proposal_changed": false,
+  "selected_radius": 1.5,
+  "selection_scope": "informative justified choice among seven previously studied candidates, not a physical/global optimum",
+  "source_count": 181,
+  "source_inventory_sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e",
+  "sources_unchanged": true,
+  "user_campaign_authorized": true
+}

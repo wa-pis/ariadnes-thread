@@ -1,0 +1,162 @@
+{
+  "schema": "ariadna-e47-saved-input-integrity-v1",
+  "utc": "2026-12-29T17:26:57.105770+00:00",
+  "manifest": "/Users/agrudin/ariadna/e46-convergence-analysis-20261229/MANIFEST.json",
+  "manifest_sha256": "d6bc69c62f96a8e01db13da56c0f2308609b1581a748e2b9d6e0bf4e5fe92fb1",
+  "manifest_entries": 507,
+  "manifest_mismatches": [],
+  "original_refresh_event": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/events/event-00000005.json",
+  "original_refresh_event_sha256": "c1e38228c44f206fbd63cbdd252146ddda706a81dd8594b134a0e142da426eb7",
+  "matches_independent_analysis_event_sha256": true,
+  "compact_model_exact_original": false,
+  "model_kind": "observed",
+  "model_admitted": true,
+  "model_physical_rank": null,
+  "refresh_references": [
+    "case-00000006",
+    "case-00000009",
+    "case-00000010",
+    "case-00000011",
+    "case-00000012",
+    "case-00000013",
+    "case-00000014",
+    "case-00000015",
+    "case-00000016",
+    "case-00000017",
+    "case-00000018",
+    "case-00000019",
+    "case-00000020",
+    "case-00000021",
+    "case-00000022",
+    "case-00000023",
+    "case-00000024",
+    "case-00000025",
+    "case-00000026",
+    "case-00000027",
+    "case-00000028",
+    "case-00000029",
+    "case-00000030",
+    "case-00000031",
+    "case-00000032",
+    "case-00000033",
+    "case-00000034",
+    "case-00000035",
+    "case-00000036"
+  ],
+  "center": {
+    "case-00000006": {
+      "observation_path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000006/observation.json",
+      "observation_sha256": "f1c6c63ec0b21b5755e3fb2daf04f61230105167bbecd516788f6f3f25e53988",
+      "residual": {
+        "mass_kg": 1.6393641999457031e-10,
+        "position_m": 8918743382.35913,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f1b47c68e00p+28",
+          "0x1.e6f48766b34c0p+31",
+          "0x1.d7baa6c809550p+32",
+          "-0x1.f6545dae0b400p+4",
+          "-0x1.8ba861802dfc0p+4",
+          "-0x1.9a44554525aa8p+4",
+          "-0x1.6880000000000p-33"
+        ],
+        "speed_m_s": 47.483507719436666
+      },
+      "cutoff_reserve_kg": 159.93371319725225,
+      "trial": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_hex": [
+          "0x1.534a3a73d8145p-3",
+          "0x1.f46bb9c8901fbp-4",
+          "0x1.5ad0850577bb1p+11",
+          "-0x1.921f8696a92dcp+1",
+          "-0x1.a762373658df0p-4",
+          "0x1.8865f5a3868cep+11"
+        ],
+        "elevation_margins_rad": [
+          1.4486232790457603,
+          1.4674311766550672
+        ],
+        "epochs": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de761f16ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bc3a32707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "phase_hex": "0x1.85f8c1f34ff35p+1",
+        "time_margins_s": [
+          2774.516237974167,
+          83625.48376202583,
+          15737369.904673934,
+          3139.186235189438
+        ]
+      },
+      "status": "complete",
+      "eligible": true,
+      "method": "verified-surrogate-full-hour-continuation-v1"
+    },
+    "case-00000007": {
+      "observation_path": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run/observations/case-00000007/observation.json",
+      "observation_sha256": "02ba45daf204c64df6131130758d3baa32fb57abf1c05213ce9e7ae6642431bd",
+      "residual": {
+        "mass_kg": 2.5352164811920375e-10,
+        "position_m": 8918743383.945583,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.c0f1b490f78c0p+28",
+          "0x1.e6f48769a3d80p+31",
+          "0x1.d7baa6c8fd3c0p+32",
+          "-0x1.f6545d87ce000p+4",
+          "-0x1.8ba86133bf8b0p+4",
+          "-0x1.9a44552ec44d8p+4",
+          "-0x1.16c0000000000p-32"
+        ],
+        "speed_m_s": 47.483507431943956
+      },
+      "cutoff_reserve_kg": 159.93371319725225,
+      "trial": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_hex": [
+          "0x1.534a3a73d8145p-3",
+          "0x1.f46bb9c8901fbp-4",
+          "0x1.5ad0850577bb1p+11",
+          "-0x1.921f8696a92dcp+1",
+          "-0x1.a762373658df0p-4",
+          "0x1.8865f5a3868cep+11"
+        ],
+        "elevation_margins_rad": [
+          1.4486232790457603,
+          1.4674311766550672
+        ],
+        "epochs": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de761f16ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bc3a32707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "phase_hex": "0x1.85f8c1f34ff35p+1",
+        "time_margins_s": [
+          2774.516237974167,
+          83625.48376202583,
+          15737369.904673934,
+          3139.186235189438
+        ]
+      },
+      "status": "complete",
+      "eligible": true,
+      "method": "verified-surrogate-full-hour-continuation-v1"
+    }
+  },
+  "no_science_imports": true,
+  "native_integrations": 0,
+  "optimizer_calls": 0,
+  "claim_acquisition": false,
+  "reuse_limitation": "Input integrity establishes saved compatibility evidence only. Full independent prefix replay remains separately running. New E47 execution authority and physical integration require the explicit later gate. Missing historical near8.26 raw data are not authenticated by these files.",
+  "compact_original_equality_after_documented_evidence_map_omissions": true,
+  "documented_omitted_evidence_maps": {
+    "model.inputs.provenance.evidence": 448809,
+    "model.provenance.evidence": 448809
+  },
+  "full_original_evidence_maps_authenticated": "Full original event bytes match independent analysis SHA256; retained original is unchanged. Full prefix checker validates original evidence maps separately.",
+  "previous_attempt": "static-input-integrity.json retained failed too-strong comparison; compact explicitly omits two provenance evidence maps by documented design."
+}

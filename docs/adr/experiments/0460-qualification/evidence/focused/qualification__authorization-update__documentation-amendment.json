@@ -1,0 +1,59 @@
+{
+  "after_freeze_steps": [
+    "Root verifies complete Make exit and exact frozen verdict.",
+    "Retain request/receipt under the prospective repository evidence path.",
+    "Apply/reconcile the authorization-only prose with actual qualification status.",
+    "Check links/diff and run strict OpenSpec; these prose changes do not modify the qualified181 production sources.",
+    "Publish/verify new Q and run scientific preflight, derive exact runtime confirmation from the existing explicit authorization, then launch first T2.",
+    "Audit the first checkpoint and continue qualified successor work without another user prompt."
+  ],
+  "applied": false,
+  "authorization_sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa",
+  "checkout_writes": 0,
+  "files": {
+    "CURRENT_STATE.md": {
+      "frozen_before_sha256": "9743b6699cedcb58b7e1ed376691430c78993452aa12a0e56bd5dba3102f9bb9",
+      "proposed_after_sha256": "8808c909424f1887838fab8b69469d085d66ba4f9c5fd446ed3fa7eee631df9a",
+      "source_file_changed_in_checkout": false
+    },
+    "docs/adr/0460-constrain-closure-aware-trajectory-corrections.md": {
+      "frozen_before_sha256": "a37ae7bec0fa52453536a18634fcb8294a25bb789025a5367925840531efc0ba",
+      "proposed_after_sha256": "566af7ec82297c95d7dfd619ca1ea0b28a0b600102e6e62765874b494dee0274",
+      "source_file_changed_in_checkout": false
+    },
+    "openspec/ROADMAP.md": {
+      "frozen_before_sha256": "c01032510375c59cf5b25a8df2a4b284270c69635a9cb26911fdf4fe39bd138d",
+      "proposed_after_sha256": "c2587760617401254fd9fadfe641693881fb52a647c5d1428bfeadc66510bc9b",
+      "source_file_changed_in_checkout": false
+    },
+    "openspec/changes/refine-physical-trajectory/design.md": {
+      "frozen_before_sha256": "23323896acca96a4ac6301fbfad6b9d762fcf0239d5e109d302d2c2841d01e3f",
+      "proposed_after_sha256": "d7654215577a679dadbba80ecf4bd8703a68f28531418bce97411e6ed7fa4a92",
+      "source_file_changed_in_checkout": false
+    },
+    "openspec/changes/refine-physical-trajectory/proposal.md": {
+      "frozen_before_sha256": "ebe54869649fd79aecd28ebeb44ef4e3b6056b2e83233938115b50d0ea9f8bb0",
+      "proposed_after_sha256": "7729b3dfbe470994ac0b3253faec0fe02c4906200f5df8f36a3e4be931b5f8ee",
+      "source_file_changed_in_checkout": false
+    },
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+      "frozen_before_sha256": "905c92435f7adda19f3e820d18b56761bc24df163ec33e20319e00a008dffded",
+      "proposed_after_sha256": "65359c01b096f9e5c8180f766a68a8989032dcf7b31fa4e088dd1e4542e1424e",
+      "source_file_changed_in_checkout": false
+    },
+    "openspec/changes/refine-physical-trajectory/tasks.md": {
+      "frozen_before_sha256": "a4d8926329218e4dc5ad3b48bed150875532ad610f9f0f4ff5cd0b8d4280c823",
+      "proposed_after_sha256": "122efbfea635ef528f6b68c4e93c28d305c2d0352eefcca7d375fc0dca14972d",
+      "source_file_changed_in_checkout": false
+    }
+  },
+  "frozen_base_head": "6a08ca2d2bc2c85a9ae43b6b19fe7c1652d0d016",
+  "patch": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/authorization-update/post-freeze-documentation.patch",
+    "sha256": "842c62a893950717238688d93f0143f5b0a733ff57e843f04a110e0867f25828"
+  },
+  "prospective_request_link": "docs/adr/experiments/0460/authorization-update/user-request.txt",
+  "schema": "ariadna-e47-post-freeze-authorization-doc-amendment-v1",
+  "scope_limit": "This patch changes authorization and states campaign requirements; it does not claim a continuous successor entry is already implemented/qualified.",
+  "strict_openspec_run": false
+}

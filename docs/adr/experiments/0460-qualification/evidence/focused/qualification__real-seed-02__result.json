@@ -1,0 +1,37 @@
+{
+  "actual_frozen_proposal": true,
+  "actual_native_boundary_store": true,
+  "actual_open_seed": true,
+  "cpu_s": 168.19457,
+  "elapsed_s": 174.31942558299488,
+  "initial_state_sha256": "d57b00369bb38d9a10be82d42752a212b40d82bd2613a9c4069ca86177fe395d",
+  "lineage": {
+    "parent_run": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run",
+    "prefix": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/custody/prefix-verdict.json",
+      "sha256": "c2cdc6755712a6b4c5ffef1f2072cce743f94f9a459bb8aa33171aba4d61a7d8"
+    },
+    "seed": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/observed-e46.json",
+      "sha256": "88288ba6d7719e9d6db0c2e7c1e45521ed645328caf4de90c3325d7b8e4f6b63"
+    },
+    "seed_review": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/real-seed-02/seed-review.json",
+      "sha256": "e491bb0d94c9fa7a9bd950775c9abe0ade74958086508a12faee28b5e21b0b1d"
+    }
+  },
+  "manufactured_new_qualification_is_authority": false,
+  "maximum_resident_set_size_bytes": 1854324736,
+  "native_dispatches": 0,
+  "passed": true,
+  "physical_validation": false,
+  "proposal": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-02/proposal/proposal.json",
+    "sha256": "c674db2c89fd4bb10bd3ea154b3c3e4f0460c048b3279c0a24bec18ccf7b9ebc"
+  },
+  "proposal_admitted": true,
+  "retained_execution_authorized": false,
+  "schema": "ariadna-e47-real-seed-cold-assembly-v1",
+  "scientific_imports": [],
+  "source_sha256": "bf20c4289d29ebf66aa027921a25bded1107c0d27b8a279a2b8554f6ad2a6704"
+}

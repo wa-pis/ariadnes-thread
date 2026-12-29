@@ -1,0 +1,58 @@
+{
+  "addendum": {
+    "bytes": 1447,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/protocol-addendum.json",
+    "sha256": "ba29c8b84ca33846df6acb73e6cc6b64a9aa04eb7fad07d99017c77efd980a1d"
+  },
+  "all_group_column_frobenius_checks_passed": true,
+  "canonical_accepted_updates_exact": true,
+  "claims": 0,
+  "first_proposal_unchanged": true,
+  "group_column_checks": 144,
+  "identical_scores_after_priority_fix": true,
+  "inputs": {
+    "bytes": 209643,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/inputs.json",
+    "sha256": "0b0cfdd5f22ffd40d94391298f9401d4903f52725ccf375dd12a2d8fc91fd45d"
+  },
+  "new_physical_integrations": 0,
+  "policy_rows": 12,
+  "protocol": {
+    "bytes": 3334,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/protocol.json",
+    "sha256": "7b514113b16e3151006f9ab5ef81065aea2546f425d62a336ccfa7f737d97888"
+  },
+  "qualified_production_change": false,
+  "resources": {
+    "maximum_resident_set_size_bytes": 36634624,
+    "rounding": "Darwin time -l wall/CPU printed to0.01s; RSS integer bytes",
+    "source": {
+      "bytes": 777,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/run-02/stderr",
+      "sha256": "e84acc74c9475958f7c69a3b90b958cbb3ccdc74be5a2553c39b0cd5ce210da2"
+    },
+    "system_cpu_s_rounded": 0.02,
+    "user_cpu_s_rounded": 3.3,
+    "wall_s_rounded": 3.34
+  },
+  "results": {
+    "bytes": 275660,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/run-02/results.json",
+    "sha256": "4ce6821bfacc650da0a2584b99542302179538b93d6f6f8547c868d340dd4153"
+  },
+  "run01_math_valid_but_runtime_protocol_passed": false,
+  "run01_priority_denial_stderr": {
+    "bytes": 43,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/replay.stderr",
+    "sha256": "1ae2ce53f6c4a3265acd385e7e4a21d827a2b5594337d0d9ae68b92a856b30dc"
+  },
+  "run02_runtime_protocol_passed": true,
+  "schema": "ariadna-e47-retrospective-learning-verification-v1",
+  "scope": "retrospective diagnostic; no source or physical claim",
+  "script": {
+    "bytes": 10666,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/run-02/replay.py",
+    "sha256": "f29ebb5c2964c12a632ae7cfac58e4d2d3dcd8308ffa9a02ed25e2f2dc4112be"
+  },
+  "source181_unchanged": true
+}

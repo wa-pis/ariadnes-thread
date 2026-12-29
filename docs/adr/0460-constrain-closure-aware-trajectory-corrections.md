@@ -2,9 +2,9 @@
 
 Date: 2026-12-29 (Europe/Samara)
 Decision status: accepted under the explicit E47 implementation authorization
-Implementation: partial; focused verification in progress, complete qualification pending
+Implementation: first181 experiment source qualified; publication/preflight/execution pending; continuous successor/validation remains incomplete
 Scope / milestone: E47 / M3 task3.9, fixed seven-control Moon-to-Mars transfer
-Base revision: `d0609e00daed5fddeaf04560db345f81ba2d6558` (integrated CI history); prospective uncommitted E47 source is separately measured
+Base revision: `d0609e00daed5fddeaf04560db345f81ba2d6558` (integrated CI history); implementation measured in the exact dirty tree based on `6a08ca2d2bc2c85a9ae43b6b19fe7c1652d0d016`, not claimed to exist in that base commit
 Related OpenSpec: [proposal](../../openspec/changes/refine-physical-trajectory/proposal.md), [design](../../openspec/changes/refine-physical-trajectory/design.md#e47--closure-aware-constrained-correction), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e47--implement-and-qualify-closure-aware-corrections), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-align-e47-optimization-with-open-and-closed-physical-blocks)
 Supersedes: [ADR0457](0457-balance-proposal-blocks-with-strict-physical-gates.md), prospective E47 proposal policy only; original E41–E46 recipes and receipts remain reproducible
 Superseded by: none
@@ -116,6 +116,11 @@ and actual unreset confirmation. Add a cold E47 static/propose/check entry;
 inject data/evaluation boundaries in qualification, never preload substitute
 module tables or duplicate native physics. Pure proposal/check operations
 consume no retained run/audit claims and perform no propagation.
+The saved proposal's HEAD records the measured working-tree base, not a claim
+that its uncommitted executable inventory already existed in that commit.
+Standalone replay requires exact complete source/runtime pins and that base
+commit in the current ancestry, allowing later documentation/Q publication
+without a commit/proposal self-hash cycle. Changed executable bytes still refuse.
 
 The maintained E47 native entry provides inventory/qualify/preflight/run/check.
 It independently replays both actual raw native qualification packages, binds
@@ -123,13 +128,33 @@ the distinct authority to exact current sources/runtime and the frozen proposal,
 and requires a clean pushed committed tree. The original case6/7 pair is read
 through its original FullObservations identity; no cross-context native prefix
 is imported. Exact source/resource compatibility and the full original profile
-pair are checked before baseline aliases are admitted. A separate pinned
-confirmation is mandatory before the first new run claim or retained integration.
+pair are checked before baseline aliases are admitted. A concrete pinned
+runtime confirmation remains mandatory before the first new run claim or
+retained integration. It may be derived directly from the user's later explicit
+full-campaign authorization (request SHA256 `0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa`;
+[retained request](experiments/0460/authorization-update/user-request.txt));
+it does not require another user reply. Q remains an immutable pre-execution
+qualification receipt with `retained_executed=false`.
+
+ADR0459's known lifecycle failure remains an admission prerequisite. Qualify a
+manually initiated transient one-shot worker/observer outside the interactive
+application coalition on artificial application quit/relaunch, cancellation,
+worker/observer death and duplicate ownership. Bind exact supervisor/template/
+runtime proof in Q and a concrete launch plan in the runtime confirmation,
+avoiding self-hash cycles. Validate actual ownership before a retained claim and
+retain the facts for cold replay. No schedule, trigger, KeepAlive, automatic
+restart or permanent LaunchAgent installation is introduced. The manually loaded
+transient jobs are LaunchAgents; completed LaunchOnlyOnce jobs may remove themselves.
+Retain exact job absence and actual observer wait status for each qualification job.
 
 The discriminating first experiment ends after its one proposed T2 and conditional
 independent T3, with durable accepted state and an explicit experiment-stop event.
-That stop defines the requested first experiment, not an arbitrary campaign quota.
-It cannot claim actual unreset orbit closure; that unchanged gate remains required
+That stop is the first source's durable checkpoint, not termination of the
+newly authorized full campaign. Independently check the pair, classify rejection
+or model defects and continue through the next correctly qualified episode;
+never replay the consumed first claim or bypass missing successor admission.
+No arbitrary iteration/refresh/time quota is introduced. The checkpoint cannot
+claim actual unreset orbit closure; that unchanged gate remains required
 for any later closure claim. Qualification exercises the actual cold entry through
 the evaluator/data boundary, and separately assembles the real saved parent store,
 seed and frozen proposal without scientific imports or dispatch authority.
@@ -137,9 +162,14 @@ seed and frozen proposal without scientific imports or dispatch authority.
 Before the first new retained physical E47 integration, publish complete
 qualification and a concrete authenticated-center proposal: exact controls,
 predicted SI effects, independent certificate and static plan, acceptance
-criteria, exact-reuse compatibility and measured/conditional cost. Obtain the
-user's separately reserved confirmation at that point. Preparation and testing
-continue autonomously; this decision grants no launch or consumed E46 retry.
+criteria, exact-reuse compatibility and measured/conditional cost. The later
+explicit full-campaign user request supersedes the earlier reserved approval
+step: after successful qualification/publication/preflight, derive the exact
+Q/proposal/launch-plan binding and launch without asking again. Continue until
+a scientific result or objective blocker under the unchanged physical scope.
+Ordinary algorithm fixes/validation remain authorized but require appropriate
+fresh qualification before changed execution. Old E46 claims/receipts remain
+consumed and immutable; no periodic schedule or automatic retry is enabled.
 
 ## Consequences and revisit conditions
 
@@ -160,10 +190,32 @@ different claims; M3/task3.9 and physical validation remain open.
 - [Structured model](../../src/space_nav/research_e47/model.py),
   [optimizer](../../src/space_nav/research_e47/optimization.py),
   [trust](../../src/space_nav/research_e47/trust.py) and
-  [policy adapter](../../src/space_nav/research_e47/policy.py) are prospective.
-- Required verification: authenticated saved static domain; analytic independent
-  convex/endpoint oracles; identical-input E46/E47 comparisons; tamper and cold
-  replay; focused tests, Ruff and strict OpenSpec; complete frozen portable/live
-  Make on the integrated tree, actual cold-process entry and independent review.
-- Implementation and complete qualification are pending at this decision stage.
-  No E47 retained integration, accepted correction or physical closure follows.
+  [policy adapter](../../src/space_nav/research_e47/policy.py) are implemented.
+- [First-source Q](experiments/0460-qualification.json), SHA256
+  `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`,
+  binds all181 sources (inventory digest `5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e`).
+  [Suite summary](experiments/0460-qualification/suite-summary.json):12,606 portable
+  passes,53 existing archive skips;532 live passes/no skips. Full Make elapsed
+  9,970.224581916002s, child CPU9,730.907339s, maximum child RSS1,956,102,144bytes.
+  Per-lane CPU/RSS and total ephemeris queries were not measured.
+- Authenticated saved static domain, analytic convex/endpoint oracles,16 same-input
+  E46/E47 comparisons, seven radii, independent certificates, focused/cold/history
+  and tamper checks passed. Raw controlled8796 arcs/17590 primitive calls/nine origins
+  and dynamic50-arc prefix/four primitives/two zero-ODE controls were independently
+  audited from the same completed live generation. They qualify native behavior;
+  they are not retained E47 mission integrations.
+- All1047 retained member hashes/1,008,945,482bytes, unchanged permanent claims,
+  frozen before/after/current tree and full source inventory were checked. The
+  maintained saved-only receipt replay passed before Q publication. No native
+  controls were recollected. Prior failures and original absolute lifecycle paths
+  remain in the [immutable member manifest](experiments/0460-qualification/members.json).
+- [Concrete first proposal](experiments/0460-first-experiment-plan.md) preserves
+  exact rho1.5 controls and affine forecasts, uncertainty limitations, physical
+  acceptance and measured cost context. Publication/preflight and actual ownership
+  admission still precede execution. Standing authorization is already given.
+- The first181 entry deliberately records one physical candidate and conditional
+  T3. Genuine accepted E47-parent bridging, targeted validation/assimilation and
+  imported closed-parent unreset confirmation still need their own implementation
+  and qualification. A future candidate outside the checkout is not qualified
+  by this Q. This is a local implementation boundary, not a campaign stop or
+  evidence of mission infeasibility. No E47 physical result or closure is claimed.

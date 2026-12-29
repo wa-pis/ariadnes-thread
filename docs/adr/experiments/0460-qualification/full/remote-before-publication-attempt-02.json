@@ -1,0 +1,17 @@
+{
+  "scope": "Actual read-only origin/dev check before E47 publication; actual remote equals frozen base",
+  "argv": [
+    "git",
+    "ls-remote",
+    "origin",
+    "refs/heads/dev"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "result": {
+    "chunk_id": "7ba9e0",
+    "wall_time_seconds": 0.665364,
+    "exit_code": 0,
+    "original_token_count": 14,
+    "output": "6a08ca2d2bc2c85a9ae43b6b19fe7c1652d0d016\trefs/heads/dev\n"
+  }
+}

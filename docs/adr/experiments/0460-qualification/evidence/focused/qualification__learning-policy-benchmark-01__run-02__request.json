@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "env",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "VECLIB_MAXIMUM_THREADS=1",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/run-02/replay.py"
+  ],
+  "claims": 0,
+  "inputs_sha256": "0b0cfdd5f22ffd40d94391298f9401d4903f52725ccf375dd12a2d8fc91fd45d",
+  "native_integrations": 0,
+  "previous_results_sha256": "66c969d0e261e3820520f0eb6067ca0ce0896021f0fcb2ff7e6688a85f77a769",
+  "reason": "Preserve first run whose sandbox denied nice19; repeat identical arithmetic source/input with verified per-process nice19 outside sandbox",
+  "schema": "ariadna-e47-retrospective-learning-replay-request-v1",
+  "script_sha256": "f29ebb5c2964c12a632ae7cfac58e4d2d3dcd8308ffa9a02ed25e2f2dc4112be",
+  "source_changes": false
+}

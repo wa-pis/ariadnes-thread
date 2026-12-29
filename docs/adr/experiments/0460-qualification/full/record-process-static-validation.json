@@ -1,0 +1,75 @@
+{
+  "accepted_read_only_argv_forms": [
+    [
+      "rev-parse",
+      "HEAD"
+    ],
+    [
+      "ls-remote",
+      "origin",
+      "refs/heads/dev"
+    ],
+    [
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/dev"
+    ],
+    [
+      "show",
+      "HEAD:docs/adr/experiments/0460-qualification.json"
+    ]
+  ],
+  "checkout_writes": 0,
+  "child_processes_started": 0,
+  "claims_consumed": 0,
+  "documentation": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/record-process.md",
+    "sha256": "293b24fe582d3730a61aa2eeac39f6caa7bced3037ebb9af8a80fe91bc2a1ca2"
+  },
+  "git_commands_executed": 0,
+  "preflight_executed": false,
+  "recorder": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/record-process.py",
+    "sha256": "b7d274d67ff72a63fc49eaa6afb94fe29b23c892a8cbaa46e8307d0c3db1aca6"
+  },
+  "rejected_argv_forms": [
+    [
+      "status"
+    ],
+    [
+      "push",
+      "origin",
+      "dev"
+    ],
+    [
+      "commit",
+      "-am",
+      "x"
+    ],
+    [
+      "show",
+      "HEAD:src/space_nav/research_e47/native_entry.py"
+    ]
+  ],
+  "runtime": {
+    "dont_write_bytecode": true,
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "isolated": true,
+    "machine": "arm64",
+    "optimize": 0,
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501
+  },
+  "schema": "ariadna-e47-recorder-static-validation-v1",
+  "scope": "AST parse, import of helper definitions under a non-main name, pure command-operand validation only.",
+  "syntax_passed": true,
+  "validation_did_not_execute_main": true
+}

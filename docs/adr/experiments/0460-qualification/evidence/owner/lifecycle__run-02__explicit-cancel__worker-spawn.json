@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/explicit-cancel",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/explicit-cancel-synthetic-registry",
+    "authority-explicit-cancel"
+  ],
+  "observer_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/explicit-cancel/plan.json"
+    ],
+    "birth": [
+      1798571554,
+      153817
+    ],
+    "coalitions": [
+      23859,
+      23860
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 27095,
+    "ppid": 1
+  },
+  "plan_sha256": "cfcde2516455e886e4bc91fa9faad3371e65eb12c218f43747807e633727b815",
+  "time_ns": 1798571554257824000,
+  "worker_pid": 27097
+}

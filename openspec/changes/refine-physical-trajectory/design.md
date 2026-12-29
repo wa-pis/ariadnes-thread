@@ -7,6 +7,33 @@ ADR0458 durable atomic observations/events. Static/propose/check E47 entry
 must be exercised in an actual cold process with the data boundary injected.
 It consumes no retained claims and performs no propagation.
 
+Preserve ADR0459's operational prerequisite. Qualify the manually initiated
+worker/observer outside the interactive application's macOS coalition using
+artificial application quit/relaunch, cancellation, worker/observer death and
+duplicate-owner controls. Use only a transient one-shot user job: no schedule,
+trigger, KeepAlive, automatic restart or permanently installed LaunchAgent.
+The qualified transient job is manually bootstrapped idle and separately kicked;
+LaunchOnlyOnce may remove its service after return. Bind the exact
+supervisor/template/runtime proof in Q and the concrete launch plan in the
+runtime confirmation derived from the explicit full-campaign user request;
+validate actual ownership before any retained claim. The exact confirmation
+file remains an executable binding, not another approval request.
+Cold replay authenticates the saved ownership facts without new OS actions.
+
+The first181-source scope is technically qualified by
+[Q](../../../docs/adr/experiments/0460-qualification.json) SHA256
+`1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`.
+[Full Make](../../../docs/adr/experiments/0460-qualification/suite-summary.json)
+passed12,606 portable /53 historical skips and532 live /no skips with exact
+before/after source/tree/index/claims custody. Same-generation fixed/dynamic
+native raw audits, authentic E46 saved cold checks and real seed assembly,
+artificial owner lifecycle controls and independent review passed. The full
+Make owner returned0; its LaunchOnlyOnce job was actually absent113 afterward,
+and the PID-bound temporary sleep assertion was released. Source was measured
+in the dirty tree based on `6a08ca2d`, not asserted to exist in that base commit.
+Publication, actual scientific preflight and retained launch are still pending;
+this Q has retained_executed=false and grants no continuous-source carry-over.
+
 For both open blocks, minimize their relative quadratic subject to useful
 fine/coarse norm reductions, existing physical Domain and trust box. Once one
 block closes at the original SI scalar gate, remove it from the objective and
@@ -42,9 +69,19 @@ closure, margin/refusal/lineage/tamper/cold cases, focused/Ruff/strict and froze
 full portable/live Make on the integrated CI-performance tree. Publish verified
 stages. Before the first new retained integration, present exact controls,
 predicted SI effect, criteria, costs and independent check on the best authentic
-center for separate user confirmation. The authenticated case6 speed is still
-47.48 m/s; missing near8.262-billion-m raw data cannot be reconstructed from norms.
-No changed physics/gates, E46 restart, research quota, automation or later milestone.
+center and retain the user authorization source SHA256 `0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa`.
+After passed qualification, published/verified source/Q and scientific preflight,
+launch without another user prompt. The qualified first-pair stop is a durable
+checkpoint: audit it, select the next qualified proposal or minimum validation,
+and continue the campaign until a scientific result or objective blocker.
+Current first-source seed/entry accepts only the original E46 parent and one
+frozen candidate; later accepted E47 state needs a distinct qualified successor
+bridge with preserved parent identity, current accepted model/radius and empty
+new native cache. Preserve the immutable first source/Q for its later audits.
+Do not bypass consumed claims or call an unimplemented successor ready.
+The authenticated case6 speed is still47.48 m/s; missing near8.262-billion-m raw
+data cannot be reconstructed from norms. No changed physics/gates, E46 restart,
+arbitrary iteration/refresh/time quota, old periodic automation or later milestone.
 
 ## Current — checked interrupted E46 recovery
 

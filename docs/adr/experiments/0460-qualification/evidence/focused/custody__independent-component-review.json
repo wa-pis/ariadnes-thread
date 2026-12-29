@@ -1,0 +1,33 @@
+{
+  "additional_material_implementation_issue_identified": false,
+  "checkout_changes_during_review": false,
+  "claim_acquisition": false,
+  "historical_default_parity": {
+    "all_results_calls_confirmations_and_retained_file_hashes_equal": true,
+    "artificial_scenarios": 7,
+    "isolated_processes": 2,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/custody/default-parity/comparison.json",
+    "sha256": "ea2135b0866f36623ddaf8830eb633c68547f0205e57745e17eef9bee2335f54"
+  },
+  "parent_review_must_bind_exact_final_sources": true,
+  "passed_component_checks": [
+    "Seed Ruff check",
+    "23 seed tests (previous complete run)",
+    "git diff --check"
+  ],
+  "remaining_qualification_requirement": "Root must complete cold real NativeBoundary.store/open_seed/frozen_proposal assembly against authenticated actual E46 lineage; present native entry tests replace store, while seed tests exercise actual FullObservations separately. Root acknowledged and owns this check.",
+  "retained_integrations": 0,
+  "reviewed_files": {
+    "src/space_nav/research_e41/continuation.py": "48824546087b73c848c1db83f18eca0acce4b16df3dc9957100c6cb0fdb9315f",
+    "src/space_nav/research_e47/__main__.py": "18d83487ecc1af37d138ed4761c2bf28e51c51266731490e4f3672510f668726",
+    "src/space_nav/research_e47/native_entry.py": "f2eab847b28bc520c4842b40f6d7ad57f3cd50b12bcc61cc26974c0ad52ee0cf",
+    "src/space_nav/research_e47/policy.py": "1a4adc4919e866cf00706be803ee8eaeea9969e6bac97bab4b9876756db61cf5",
+    "src/space_nav/research_e47/seed.py": "e27017ea677e87a0712796f498adc44dbb8cea16e05653402d04d53dd7ef8612",
+    "src/space_nav/research_e47/trust.py": "98e4d043583ad71f443aa840892534f91b187da6785ed7880585307147aed9f8",
+    "tests/test_e47_native_entry.py": "e915424fb8c283ec76b8529a220b01316aa483f7ce246d4854de0d846cdf567f",
+    "tests/test_e47_policy.py": "7b3f6af9667747286eea235e2a8d647a246149ecee9cd1f3b615b3f387157b01",
+    "tests/test_e47_seed.py": "2f0b480543f52e1bfdbaad83c36ad37364a3137efb03ff06c385c6ed5828a08d"
+  },
+  "schema": "ariadna-e47-independent-component-review-v1",
+  "scope": "Read-only shared-controller/default parity, measured trust decisions, cold saved and native entry, original-identity seed boundary. This is not complete native science qualification or mathematical review of optimization/model modules."
+}

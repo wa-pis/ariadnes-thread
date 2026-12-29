@@ -1,0 +1,98 @@
+{
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "documentation_patch_applied": false,
+  "files": {
+    "authorization-source.json": {
+      "bytes": 1538,
+      "sha256": "4e63681e49fcc5eb9a3f490db3982480048506b08bebaac12c8532a69005f676"
+    },
+    "capture-launch-prerequisites.py": {
+      "bytes": 4448,
+      "sha256": "cc2d8dd74f152f25dbd96ad5ba1cb4a723ad160342596617048c1e2057d8c737"
+    },
+    "documentation-amendment.json": {
+      "bytes": 3633,
+      "sha256": "458d03ac1a79bdbf19e91f18c6e2907db5ee944ff714b47acbcdcd25b02aeb0e"
+    },
+    "launch-prerequisites/caffeinate.8": {
+      "bytes": 2007,
+      "sha256": "dcde2d301a6be6151afc331cbb5ab3b855e2e7a2a88c9a7db2e58c8195d33711"
+    },
+    "launch-prerequisites/disk.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "launch-prerequisites/disk.stdout": {
+      "bytes": 290,
+      "sha256": "1afa3c85831ee27580a97ab672f4ed61fdc76c102f477029d939d53ca5af3d94"
+    },
+    "launch-prerequisites/permanent-active-lock-openers.stderr": {
+      "bytes": 572,
+      "sha256": "0787bbc06573ed1c74e1c0dc943e704e428b68995a1142c8e166abe5f4194ce8"
+    },
+    "launch-prerequisites/permanent-active-lock-openers.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "launch-prerequisites/power-source.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "launch-prerequisites/power-source.stdout": {
+      "bytes": 107,
+      "sha256": "9fe1cfd68a61102470c6c8f276f436e3ebcef73192ad10a3ec511000d2b6f81c"
+    },
+    "launch-prerequisites/processes.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "launch-prerequisites/processes.stdout": {
+      "bytes": 3227,
+      "sha256": "c2d8180561d322e0c87717c0cf0179e169d0443f6397c4286c89bc1ce6fc8a32"
+    },
+    "launch-prerequisites/sleep-assertions.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "launch-prerequisites/sleep-assertions.stdout": {
+      "bytes": 1867,
+      "sha256": "bcb896ed8c3f063a00ef708872afed2f0a277542426ffa38be6f3cc680215d50"
+    },
+    "launch-prerequisites/sleep-settings.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "launch-prerequisites/sleep-settings.stdout": {
+      "bytes": 712,
+      "sha256": "66d668a9d308b71ec360c906a91f626cbd1958402d724a53fb51afa9b7113e3f"
+    },
+    "launch-prerequisites/snapshot.json": {
+      "bytes": 4904,
+      "sha256": "1baa1650c403d0ecd6323be68eb50e4e260eb8662efe504ffae77eba7bcbe17e"
+    },
+    "post-freeze-documentation.patch": {
+      "bytes": 21070,
+      "sha256": "842c62a893950717238688d93f0143f5b0a733ff57e843f04a110e0867f25828"
+    },
+    "prepare-doc-amendment.py": {
+      "bytes": 15648,
+      "sha256": "3846345e86fcc25c7120313d415fc5a57fce72f02e7ec38d5750ac00ecd8691b"
+    },
+    "temporary-idle-sleep.py": {
+      "bytes": 7827,
+      "sha256": "555217d550fce72e444fb3367ae98014377e40059a3515d2610adb3c91b8c4f0"
+    },
+    "user-request.txt": {
+      "bytes": 34799,
+      "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+    }
+  },
+  "power_cleanup_pending_full_observer_exit": true,
+  "power_only_auxiliary_started_separately": true,
+  "power_start_receipt": "../sleep-inhibitor-full-01/started.json",
+  "schema": "ariadna-e47-authorization-update-members-v1",
+  "scientific_launch": false,
+  "scope": "Pre-freeze external authorization/documentation/prerequisite artifacts; no checkout application.",
+  "user_request_sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+}

@@ -1,0 +1,209 @@
+--- a/CURRENT_STATE.md
++++ b/CURRENT_STATE.md
+@@ -7,7 +7,7 @@
+ [ADR0460](docs/adr/0460-constrain-closure-aware-trajectory-corrections.md) defines joint useful progress, symmetric closed-block fine/coarse caps, rational numerical witnesses, structured endpoint Broyden and measured trust decisions. The physical controller/store and ADR0458 durable publication are shared; historical numerical defaults remain unchanged. Focused checks pass in their recorded scopes; full frozen portable/live/native/cold qualification is pending. No retained E47 physics or closure is claimed.
+ Use authenticated case6/7 and the observed29-row refresh; [inputs](docs/adr/experiments/0460/observed-e46.json) preserve original hashes and explicit omissions. The historical closed-speed point lacks raw custody. [Fresh nonclaiming prefix verification](docs/adr/experiments/0460/custody/prefix-summary.json) passed: six events,37 complete observations, unchanged claims and zero scientific imports/integrations;1466.35 s wall /1337.10 s CPU.
+ Completed CI-performance HEAD141a29f is merged/published as `d0609e0`; E47 design/fresh custody stage published as `6a08ca2d`, actual origin/dev verified. Both histories and all CI changes remain. No new schedule or automation.
+-Next: finish seeded physical cold entry, freeze the tree, run full qualification, publish verified implementation and present a concrete first experiment for separate confirmation BEFORE any retained E47 integration. Original E46/claims stay untouched; no intermediate approval is required.
++Next: complete the frozen full qualification, publish/verify the implementation and fresh Q, run native preflight, then launch E47 under the [explicit full-campaign authorization](docs/adr/experiments/0460/authorization-update/user-request.txt) without another approval prompt. Continue qualified iterations/validation until scientific result or an objective blocker; the first pair is a durable checkpoint, not campaign completion. Preserve original E46/claims and every physical gate.
+ 
+ ## Preserved interrupted E46 recovery
+ 
+--- a/openspec/ROADMAP.md
++++ b/openspec/ROADMAP.md
+@@ -15,10 +15,14 @@
+ selects closure-aware constrained proposals, structured endpoint learning and
+ measured trust decisions in the existing physical controller. Use complete
+ E46 case6/7 and observed refresh; preserve every historical episode.
+-Full frozen portable/live/native/cold qualification precedes a concrete first
+-experiment; its first retained integration needs separate user confirmation.
+-Mission, vehicle, seven controls, physics and gates remain. M3 stays open;
+-no arbitrary quotas or automation.
++Full frozen portable/live/native/cold qualification, published/remote-verified
++source/Q and scientific preflight precede the concrete first integration. The
++[explicit full-campaign authorization](../docs/adr/experiments/0460/authorization-update/user-request.txt)
++requires autonomous launch and continued qualified iterations without another
++approval prompt or arbitrary iteration/refresh/time quotas. The first pair is
++a durable checkpoint; any successor needs a correctly admitted new episode.
++Mission, vehicle, seven controls, physics and gates remain; M3 stays open and
++old periodic automation stays paused.
+ 
+ ## Prior — checked interrupted E46.5
+ 
+--- a/docs/adr/0460-constrain-closure-aware-trajectory-corrections.md
++++ b/docs/adr/0460-constrain-closure-aware-trajectory-corrections.md
+@@ -128,22 +128,31 @@
+ and requires a clean pushed committed tree. The original case6/7 pair is read
+ through its original FullObservations identity; no cross-context native prefix
+ is imported. Exact source/resource compatibility and the full original profile
+-pair are checked before baseline aliases are admitted. A separate pinned
+-confirmation is mandatory before the first new run claim or retained integration.
++pair are checked before baseline aliases are admitted. A concrete pinned
++runtime confirmation remains mandatory before the first new run claim or
++retained integration. It may be derived directly from the user's later explicit
++full-campaign authorization (request SHA256 `0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa`;
++[retained request](experiments/0460/authorization-update/user-request.txt));
++it does not require another user reply. Q remains an immutable pre-execution
++qualification receipt with `retained_executed=false`.
+ 
+ ADR0459's known lifecycle failure remains an admission prerequisite. Qualify a
+ manually initiated transient one-shot worker/observer outside the interactive
+ application coalition on artificial application quit/relaunch, cancellation,
+ worker/observer death and duplicate ownership. Bind exact supervisor/template/
+-runtime proof in Q and a concrete launch plan in the later separate confirmation,
++runtime proof in Q and a concrete launch plan in the runtime confirmation,
+ avoiding self-hash cycles. Validate actual ownership before a retained claim and
+ retain the facts for cold replay. No schedule, trigger, KeepAlive, automatic
+ restart or installed LaunchAgent is introduced; boot out each qualification job.
+ 
+ The discriminating first experiment ends after its one proposed T2 and conditional
+ independent T3, with durable accepted state and an explicit experiment-stop event.
+-That stop defines the requested first experiment, not an arbitrary campaign quota.
+-It cannot claim actual unreset orbit closure; that unchanged gate remains required
++That stop is the first source's durable checkpoint, not termination of the
++newly authorized full campaign. Independently check the pair, classify rejection
++or model defects and continue through the next correctly qualified episode;
++never replay the consumed first claim or bypass missing successor admission.
++No arbitrary iteration/refresh/time quota is introduced. The checkpoint cannot
++claim actual unreset orbit closure; that unchanged gate remains required
+ for any later closure claim. Qualification exercises the actual cold entry through
+ the evaluator/data boundary, and separately assembles the real saved parent store,
+ seed and frozen proposal without scientific imports or dispatch authority.
+@@ -151,9 +160,14 @@
+ Before the first new retained physical E47 integration, publish complete
+ qualification and a concrete authenticated-center proposal: exact controls,
+ predicted SI effects, independent certificate and static plan, acceptance
+-criteria, exact-reuse compatibility and measured/conditional cost. Obtain the
+-user's separately reserved confirmation at that point. Preparation and testing
+-continue autonomously; this decision grants no launch or consumed E46 retry.
++criteria, exact-reuse compatibility and measured/conditional cost. The later
++explicit full-campaign user request supersedes the earlier reserved approval
++step: after successful qualification/publication/preflight, derive the exact
++Q/proposal/launch-plan binding and launch without asking again. Continue until
++a scientific result or objective blocker under the unchanged physical scope.
++Ordinary algorithm fixes/validation remain authorized but require appropriate
++fresh qualification before changed execution. Old E46 claims/receipts remain
++consumed and immutable; no periodic schedule or automatic retry is enabled.
+ 
+ ## Consequences and revisit conditions
+ 
+--- a/openspec/changes/refine-physical-trajectory/proposal.md
++++ b/openspec/changes/refine-physical-trajectory/proposal.md
+@@ -13,9 +13,13 @@
+ Preserve all seven controls, d0004-t0001, dates, engines/TudatPy/SPICE,
+ 2000/500 kg, full T2/independent T3 and every original gate. Preserve integrated
+ CI-performance work and historical E41–E46 receipts. Complete static, analytic,
+-saved-matrix, cold-entry, portable/live and strict qualification before presenting
+-the first concrete retained physical proposal for separately reserved user
+-confirmation. No E46 restart, consumed-claim reuse, arbitrary quota or automation.
++saved-matrix, cold-entry, portable/live and strict qualification before
++publishing/remote-verifying the first source/Q and scientific preflight. The
++[explicit full-campaign authorization](../../../docs/adr/experiments/0460/authorization-update/user-request.txt)
++authorizes immediate physical launch and subsequent qualified iterations
++without another approval prompt. A first-pair checkpoint, rejection, elapsed
++time or lack of a new message SHALL NOT alone end the campaign. No E46 restart,
++consumed-claim reuse, arbitrary quota or old periodic automation.
+ Implementation/qualification are in progress; physical validation and M3/task3.9
+ remain open. [Current design](design.md#e47--closure-aware-constrained-correction),
+ [tasks](tasks.md#e47--implement-and-qualify-closure-aware-corrections).
+--- a/openspec/changes/refine-physical-trajectory/design.md
++++ b/openspec/changes/refine-physical-trajectory/design.md
+@@ -13,7 +13,9 @@
+ duplicate-owner controls. Use only a transient one-shot user job: no schedule,
+ trigger, KeepAlive, automatic restart or installed LaunchAgent. Bind the exact
+ supervisor/template/runtime proof in Q and the concrete launch plan in the
+-separate confirmation; validate actual ownership before any retained claim.
++runtime confirmation derived from the explicit full-campaign user request;
++validate actual ownership before any retained claim. The exact confirmation
++file remains an executable binding, not another approval request.
+ Cold replay authenticates the saved ownership facts without new OS actions.
+ 
+ For both open blocks, minimize their relative quadratic subject to useful
+@@ -51,9 +53,19 @@
+ full portable/live Make on the integrated CI-performance tree. Publish verified
+ stages. Before the first new retained integration, present exact controls,
+ predicted SI effect, criteria, costs and independent check on the best authentic
+-center for separate user confirmation. The authenticated case6 speed is still
+-47.48 m/s; missing near8.262-billion-m raw data cannot be reconstructed from norms.
+-No changed physics/gates, E46 restart, research quota, automation or later milestone.
++center and retain the user authorization source SHA256 `0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa`.
++After passed qualification, published/verified source/Q and scientific preflight,
++launch without another user prompt. The qualified first-pair stop is a durable
++checkpoint: audit it, select the next qualified proposal or minimum validation,
++and continue the campaign until a scientific result or objective blocker.
++Current first-source seed/entry accepts only the original E46 parent and one
++frozen candidate; later accepted E47 state needs a distinct qualified successor
++bridge with preserved parent identity, current accepted model/radius and empty
++new native cache. Preserve the immutable first source/Q for its later audits.
++Do not bypass consumed claims or call an unimplemented successor ready.
++The authenticated case6 speed is still47.48 m/s; missing near8.262-billion-m raw
++data cannot be reconstructed from norms. No changed physics/gates, E46 restart,
++arbitrary iteration/refresh/time quota, old periodic automation or later milestone.
+ 
+ ## Current — checked interrupted E46 recovery
+ 
+--- a/openspec/changes/refine-physical-trajectory/tasks.md
++++ b/openspec/changes/refine-physical-trajectory/tasks.md
+@@ -5,7 +5,8 @@
+ - [ ] E47.3: implement physically supported left/right Broyden, secant/prediction and cumulative observed-column envelopes, minimal validation plans and no learning from rejected candidates. Verify independent affine endpoint invariants, noise/structural/drift/represented-secant faults and measured E46 full-refresh columns; no automatic expensive refresh.
+ - [ ] E47.4: integrate optional numerical-policy hooks into the existing durable controller/store and measured trust categories, preserving historical defaults and unchanged full T2/conditional T3/cutoff/mass/unreset confirmation. Verify committed-event replay, actual forecast defects, unsuitable/numerical/model/nonlinear/physical refusal distinctions, exact reuse, first failures, historical replay and tampering.
+ - [ ] E47.5: qualify actual cold-process static/propose/check and maintained native entry through injected data/evaluation boundaries, authenticated retained static domain, focused tests, Ruff, strict OpenSpec and complete frozen portable/live Make on the integrated executable tree. Qualify ADR0459's manually initiated, application-independent one-shot owner on artificial lifecycle/cancel/death/duplicate cases, with exact runtime/plan binding and no schedule/restart. Retain exact sources/runtime/remote identity, all failures, honest resources and independent review; publish and verify each completed stage. Qualification is pending.
+-- [ ] E47.6: prepare the first concrete physical experiment at the most informative authenticated center, with exact proposed controls, predicted SI effects, fine/coarse uncertainty/certificate/domain checks, original physical acceptance criteria, exact saved-dependency compatibility, estimated resources and independent review. Present completed qualification/proposal and obtain the user's separately reserved confirmation before any new retained E47 integration; no arbitrary research quotas or automation.
++- [ ] E47.6: prepare the first concrete physical experiment at the most informative authenticated center, with exact proposed controls, predicted SI effects, fine/coarse uncertainty/certificate/domain checks, original physical acceptance criteria, exact saved-dependency compatibility, estimated resources and independent review. Publish/remote-verify completed qualification/proposal, check runtime/SPICE, disk, nonconflicting owner, permanent custody and scientific preflight, then derive a concrete pinned confirmation/launch plan from the explicit full-campaign authorization and launch without another user prompt. Verify exact native ownership and retain the first T2/conditional T3/audit checkpoint; no arbitrary research quotas or old periodic automation.
++- [ ] E47.7: automatically continue from each independently checked accepted E47 pair/model/radius through correctly qualified distinct episodes, minimal validation or necessary algorithm correction; preserve prior source/Q/raw evidence and consumed rights. Verify accepted/surrogate/validation-required successor admission, exact source/runtime lineage, no old cache/claim reuse, independent cold replay and the full source-change qualification required by the actual implementation. Stop the campaign only for authenticated final unreset result or a demonstrated objective scientific/technical blocker, never solely at the first pair, a single rejection, elapsed time or lack of another user message.
+ 
+ ## E46 recovery — preserve interrupted balanced work
+ 
+--- a/openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md
++++ b/openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md
+@@ -68,7 +68,7 @@
+ - **THEN** the receipt SHALL retain signed actual-minus-predicted residuals, predicted movement, fine/coarse spread, observation noise and relative model error; accepted strong boundary agreement MAY enlarge the radius, while observed-model disagreement MAY suggest a contraction derived from measured error and require directional validation.
+ - **AND** nonlinearity attribution SHALL remain conditional, first physical/native/profile/custody failures SHALL remain intact, and only a passing independent T2/T3 pair MAY advance the accepted center.
+ 
+-### Requirement: Qualify E47 on the maintained durable physical path before a reserved first experiment
++### Requirement: Qualify E47 on the maintained durable physical path before autonomous execution
+ 
+ E47 SHALL use ADR0458 permanent custody, atomic publications and committed
+ events in the existing physical controller/store; preserve integrated
+@@ -88,14 +88,38 @@
+ #### Scenario: Present a concrete experiment before the first retained integration
+ 
+ - **WHEN** E47 qualification and a first physical proposal are prepared
+-- **THEN** exact authenticated-center controls, fine/coarse predicted SI effects and uncertainty, numerical certificate, original acceptance criteria, static physical plan, exact saved-reuse compatibility, resource estimate and independent verification SHALL be presented for the user's separately reserved confirmation before any new retained physical E47 integration.
+-- **AND** preparation SHALL continue autonomously without arbitrary research quotas or automation; actual full T2/conditional independent T3, seam/profile10 m /1e-4 m/s /1e-6 kg and final actual unreset orbit1000 m /0.01 m/s SHALL remain unchanged, with M3/task3.9 and physical validation open until their own gates pass.
++- **THEN** exact authenticated-center controls, fine/coarse predicted SI effects and uncertainty, numerical certificate, original acceptance criteria, static physical plan, exact saved-reuse compatibility, resource estimate and independent verification SHALL be retained; passed qualification, published/remote-verified source/Q, runtime/SPICE, permanent storage, disk, nonconflicting owner and scientific preflight SHALL precede native dispatch.
++- **AND** the later explicit full-campaign user request SHA256 `0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa` SHALL authorize the concrete pinned runtime confirmation and launch plan without another user reply. The pre-execution Q SHALL remain immutable and SHALL NOT falsely claim retained execution. Actual full T2/conditional independent T3, seam/profile10 m /1e-4 m/s /1e-6 kg and final actual unreset orbit1000 m /0.01 m/s SHALL remain unchanged, with M3/task3.9 and physical validation open until their own gates pass.
+ 
+ #### Scenario: Preserve independently owned one-shot execution across application exit
+ 
+-- **WHEN** the separately confirmed first E47 retained experiment is launched
++- **WHEN** the explicitly authorized first E47 retained experiment is launched with its exact runtime confirmation
+ - **THEN** the qualification SHALL bind the exact manually initiated supervisor/template/runtime and artificial application quit/relaunch, cancellation, process-death and duplicate-owner evidence; actual worker/observer ownership outside the interactive application coalition and the confirmed concrete launch plan SHALL be validated before any retained claim.
+ - **AND** the process SHALL use no schedule, trigger, KeepAlive, automatic restart or installed LaunchAgent; first failures and interrupted custody SHALL remain truthful, and cold replay SHALL authenticate saved ownership evidence without OS actions or new dispatch.
++
++### Requirement: Continue the authorized E47 campaign beyond a first-pair checkpoint
++
++E47 SHALL execute and monitor successive scientifically admitted work under the
++explicit full-campaign authorization until a scientific result or objective blocker.
++It SHALL preserve each source/Q/raw identity, independent audit and consumed right.
++
++#### Scenario: Continue after a completed or rejected candidate
++
++- **WHEN** the first pair or a later proposal completes or is rejected
++- **THEN** independently check the retained result, classify actual/predicted progress and model validity, and continue with the qualified next candidate, cheapest justified validation or appropriately requalified correction without asking the user again.
++- **AND** a first-pair stop event, single rejection, accepted correction, new ADR, elapsed time, calendar day or lack of a new user message SHALL NOT alone end the campaign; no arbitrary iteration, refresh or time quota SHALL be introduced.
++
++#### Scenario: Preserve identity when changing an executable episode
++
++- **WHEN** continuation needs a changed source, different accepted-center seed or model-validation recipe
++- **THEN** preserve the previous qualified source/Q and exact raw context for independent replay, qualify the actual maintained successor entry and its source/runtime/seed lineage, acquire only a distinct correctly admitted new execution right, and retain all failures.
++- **AND** broad user authorization SHALL NOT substitute for qualification, reuse a consumed claim, promote an orphan observation or relabel an old native prefix under new physics/context.
++
++#### Scenario: Finish only at a scientific result or objective blocker
++
++- **WHEN** numerical seam closure is obtained or further work appears blocked
++- **THEN** require the unchanged independent T3/profile and actual unreset orbit gates for a result, or retain concrete reproducible scientific/technical evidence of the unresolved blocker after the qualified checks and alternatives; no local failure SHALL prove global trajectory infeasibility.
++- **AND** update/publish the factual resource and convergence record without interrupting active computation solely for reporting; old periodic automation SHALL remain paused.
+ 
+ ### Requirement: Preserve interrupted continuation without replaying consumed authority
+ 

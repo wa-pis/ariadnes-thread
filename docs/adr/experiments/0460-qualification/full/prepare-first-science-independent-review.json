@@ -1,0 +1,86 @@
+{
+  "checks": {
+    "actual_native_owner_admission_precedes_active_lease_and_run_claim": true,
+    "actual_preflight_pinned_receipt_and_process_bind_same_head_q_proposal_zero_arcs": true,
+    "base_plan_native_argv11_and_helper_derived_native_argv17_match_owner_and_entry": true,
+    "canonical_distinct_source181_q_inventory_flags_and_lifecycle_runtime_required": true,
+    "exact_argv_cwd_kind_pid_zero_raw_wait_and_returncode_no_signals_or_spawn_error_required": true,
+    "exclusive_persistent_external_outputs_and_durable_project_publication_only": true,
+    "fresh_app_identity_and_qualified_executable_hash_required_and_rechecked": true,
+    "fresh_clean_dev_origin_dev_committed_q_actual_head_and_remote_stdout_agreement_required": true,
+    "no_producer_path_to_science_run_bootstrap_kickstart_claim_or_lease": true,
+    "no_q_plan_confirmation_hash_cycle": true,
+    "recorder_runtime_matches_current_owner_runtime_subset_and_isolated_no_bytecode_no_optimize": true,
+    "recorder_source_and_request_start_spawn_stdout_stderr_process_descriptors_bound": true,
+    "standing_grant_exact_sha_and_size_bound_without_claiming_new_human_approval": true
+  },
+  "evidence": [
+    {
+      "bytes": 8420,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/record-process.py",
+      "sha256": "b7d274d67ff72a63fc49eaa6afb94fe29b23c892a8cbaa46e8307d0c3db1aca6"
+    },
+    {
+      "bytes": 22118,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+      "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+    },
+    {
+      "bytes": 4949,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+    },
+    {
+      "bytes": 27506,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py",
+      "sha256": "884e0e2d53e920e03f01cde0f086628699cf1df305ef8e4f28ff3cf6deea73e9"
+    },
+    {
+      "bytes": 7103,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_recovery.py",
+      "sha256": "ed5191b47ea52661d911cd9b85533f256d2cfcdd425d44ab24d9279f3ca69ef4"
+    },
+    {
+      "bytes": 34799,
+      "path": "/Users/agrudin/.codex/attachments/29b581a2-14d9-402f-bbbc-ac3ac6c872a8/Pasted text.txt",
+      "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+    }
+  ],
+  "material_defects": [],
+  "operational_requirements": [
+    "Record native preflight using argv[0] exactly /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12. The recorder also permits a resolving python alias, but this producer intentionally requires the direct spelling and would refuse an alias receipt.",
+    "Execute preparation only after actual full Make/retention/Q/publication/native-preflight completion. It authenticates published Q and recorded preflight; it does not independently rerun or replace those qualifications.",
+    "Plan binds the future confirmation path, confirmation binds plan SHA, and helper appends actual confirmation SHA plus plan path/SHA. Prepared files create no lease reservation; actual launch rechecks owner, current admission, lease and unconsumed claim.",
+    "Source181 remains one frozen pair. Its durable local stop is a campaign checkpoint under the standing full-campaign grant; successor execution requires its own technical qualification, with no new user permission flow."
+  ],
+  "passed": true,
+  "producer": {
+    "bytes": 15516,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/prepare-first-science.py",
+    "sha256": "19f0d5e2baa0d1ec5cd84e78a427594de00fba92b640a84975f220dde29c407e"
+  },
+  "review_actions": {
+    "bootstrap_or_kickstart": 0,
+    "canonical_writes": 0,
+    "claims_created": 0,
+    "git_commands": 0,
+    "launchctl_commands": 0,
+    "producer_executed": false,
+    "production_imports": 0,
+    "report_renderer_versions_created": 0,
+    "scientific_dispatches": 0
+  },
+  "reviewed": true,
+  "schema": "ariadna-e47-first-science-producer-independent-review-v1",
+  "scope": "Read-only source/API/AST inspection and actual byte hashes. Producer and imported production code were not executed. Future Q, publication, preflight and launch success are not asserted.",
+  "source_inventory": {
+    "all_current_files_match_saved_final03_proposal": true,
+    "count": 181,
+    "proposal": {
+      "bytes": 41037,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/proposal/proposal.json",
+      "sha256": "e6fe742f8085ff043e01009b02b18f465a91334bc3a7ce68dc7c0d681e2b1fa3"
+    },
+    "sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e"
+  }
+}

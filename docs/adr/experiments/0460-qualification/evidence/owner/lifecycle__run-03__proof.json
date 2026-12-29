@@ -1,0 +1,491 @@
+{
+  "cases": [
+    {
+      "first_client": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/ArtificialClient.app/Contents/MacOS/ArtificialClient",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/app-quit-relaunch",
+          "gui/501/org.ariadna.e47.artificial.run-03.app-quit-relaunch"
+        ],
+        "birth": [
+          1798571680,
+          77265
+        ],
+        "coalitions": [
+          23876,
+          23877
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/ArtificialClient.app/Contents/MacOS/ArtificialClient",
+        "pid": 27923,
+        "ppid": 1
+      },
+      "heartbeats_at_relaunch": 4,
+      "heartbeats_before_quit": 1,
+      "name": "app-quit-relaunch",
+      "observer": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/app-quit-relaunch/plan.json"
+        ],
+        "birth": [
+          1798571680,
+          150032
+        ],
+        "coalitions": [
+          23878,
+          23879
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 27926,
+        "ppid": 1
+      },
+      "passed": true,
+      "receipt": {
+        "max_rss_bytes": 26214400,
+        "monotonic_ns": 43370902878250,
+        "observer_identity": {
+          "argv": [
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-I",
+            "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/app-quit-relaunch/plan.json"
+          ],
+          "birth": [
+            1798571680,
+            150032
+          ],
+          "coalitions": [
+            23878,
+            23879
+          ],
+          "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "pid": 27926,
+          "ppid": 1
+        },
+        "raw_wait_status": 0,
+        "returncode": 0,
+        "system_cpu_s": 0.024492,
+        "time_ns": 1798571681978906000,
+        "user_cpu_s": 0.07463299999999999,
+        "worker_pid": 27928,
+        "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "second_client": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/ArtificialClient.app/Contents/MacOS/ArtificialClient",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/app-quit-relaunch",
+          "-"
+        ],
+        "birth": [
+          1798571680,
+          937827
+        ],
+        "coalitions": [
+          23880,
+          23881
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/ArtificialClient.app/Contents/MacOS/ArtificialClient",
+        "pid": 27948,
+        "ppid": 1
+      },
+      "worker": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/app-quit-relaunch",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/shared-synthetic-registry",
+          "authority-A"
+        ],
+        "birth": [
+          1798571680,
+          234914
+        ],
+        "coalitions": [
+          23878,
+          23879
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 27928,
+        "ppid": 27926
+      }
+    },
+    {
+      "name": "duplicate-active",
+      "passed": true,
+      "receipt": {
+        "max_rss_bytes": 25509888,
+        "monotonic_ns": 43370710429166,
+        "observer_identity": {
+          "argv": [
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-I",
+            "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/duplicate-active/plan.json"
+          ],
+          "birth": [
+            1798571681,
+            538919
+          ],
+          "coalitions": [
+            23882,
+            23883
+          ],
+          "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "pid": 27977,
+          "ppid": 1
+        },
+        "raw_wait_status": 10496,
+        "returncode": 41,
+        "system_cpu_s": 0.010225,
+        "time_ns": 1798571681786458000,
+        "user_cpu_s": 0.051954999999999994,
+        "worker_pid": 27982,
+        "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "duplicate-consumed",
+      "passed": true,
+      "receipt": {
+        "max_rss_bytes": 25198592,
+        "monotonic_ns": 43371206779458,
+        "observer_identity": {
+          "argv": [
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-I",
+            "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/duplicate-consumed/plan.json"
+          ],
+          "birth": [
+            1798571682,
+            31417
+          ],
+          "coalitions": [
+            23884,
+            23885
+          ],
+          "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "pid": 27990,
+          "ppid": 1
+        },
+        "raw_wait_status": 10752,
+        "returncode": 42,
+        "system_cpu_s": 0.010159999999999999,
+        "time_ns": 1798571682282809000,
+        "user_cpu_s": 0.052265,
+        "worker_pid": 27993,
+        "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "claim_sha256": "c205102245b7e64072b43e60748eedb129b83e0011ad1d7c6bb122b52e21edfb",
+      "lease_released": true,
+      "name": "explicit-cancel",
+      "observer": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/explicit-cancel/plan.json"
+        ],
+        "birth": [
+          1798571682,
+          342129
+        ],
+        "coalitions": [
+          23886,
+          23887
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 27998,
+        "ppid": 1
+      },
+      "passed": true,
+      "receipt": {
+        "max_rss_bytes": 25509888,
+        "monotonic_ns": 43371493727000,
+        "observer_identity": {
+          "argv": [
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-I",
+            "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/explicit-cancel/plan.json"
+          ],
+          "birth": [
+            1798571682,
+            342129
+          ],
+          "coalitions": [
+            23886,
+            23887
+          ],
+          "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "pid": 27998,
+          "ppid": 1
+        },
+        "raw_wait_status": 15,
+        "returncode": -15,
+        "system_cpu_s": 0.009659,
+        "time_ns": 1798571682569758000,
+        "user_cpu_s": 0.047368999999999994,
+        "worker_pid": 28000,
+        "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status_after": "",
+      "worker": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/explicit-cancel",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/explicit-cancel-synthetic-registry",
+          "authority-explicit-cancel"
+        ],
+        "birth": [
+          1798571682,
+          426605
+        ],
+        "coalitions": [
+          23886,
+          23887
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 28000,
+        "ppid": 27998
+      }
+    },
+    {
+      "claim_sha256": "e4988978fb607749f9ca5ac6538ed55a8ffd39743d7c5ad6e894a0a3f5c1e20f",
+      "lease_released": true,
+      "name": "worker-death",
+      "observer": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/worker-death/plan.json"
+        ],
+        "birth": [
+          1798571682,
+          846729
+        ],
+        "coalitions": [
+          23888,
+          23889
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 28034,
+        "ppid": 1
+      },
+      "passed": true,
+      "receipt": {
+        "max_rss_bytes": 26607616,
+        "monotonic_ns": 43371997381041,
+        "observer_identity": {
+          "argv": [
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-I",
+            "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/worker-death/plan.json"
+          ],
+          "birth": [
+            1798571682,
+            846729
+          ],
+          "coalitions": [
+            23888,
+            23889
+          ],
+          "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "pid": 28034,
+          "ppid": 1
+        },
+        "raw_wait_status": 9,
+        "returncode": -9,
+        "system_cpu_s": 0.010321,
+        "time_ns": 1798571683073413000,
+        "user_cpu_s": 0.048719,
+        "worker_pid": 28037,
+        "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status_after": "",
+      "worker": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/worker-death",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/worker-death-synthetic-registry",
+          "authority-worker-death"
+        ],
+        "birth": [
+          1798571682,
+          933134
+        ],
+        "coalitions": [
+          23888,
+          23889
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 28037,
+        "ppid": 28034
+      }
+    },
+    {
+      "claim_sha256": "2c86af461c4d5f8d31881378d26077fda66d8466f2092eee3fb0b0a093657756",
+      "lease_released": true,
+      "name": "observer-death",
+      "observer": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/observer-death/plan.json"
+        ],
+        "birth": [
+          1798571683,
+          350621
+        ],
+        "coalitions": [
+          23890,
+          23891
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 28050,
+        "ppid": 1
+      },
+      "passed": true,
+      "receipt": {
+        "no_success_claim": true,
+        "observer_exit_receipt_present": false,
+        "reason": "observer-killed"
+      },
+      "status_after": "",
+      "worker": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/observer-death",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/observer-death-synthetic-registry",
+          "authority-observer-death"
+        ],
+        "birth": [
+          1798571683,
+          434221
+        ],
+        "coalitions": [
+          23890,
+          23891
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 28052,
+        "ppid": 28050
+      }
+    }
+  ],
+  "cleanup": [
+    {
+      "absent": true,
+      "bootout_returncode": 3,
+      "target": "gui/501/org.ariadna.e47.artificial.run-03.observer-death"
+    },
+    {
+      "absent": true,
+      "bootout_returncode": 3,
+      "target": "gui/501/org.ariadna.e47.artificial.run-03.worker-death"
+    },
+    {
+      "absent": true,
+      "bootout_returncode": 3,
+      "target": "gui/501/org.ariadna.e47.artificial.run-03.explicit-cancel"
+    },
+    {
+      "absent": true,
+      "bootout_returncode": 3,
+      "target": "gui/501/org.ariadna.e47.artificial.run-03.duplicate-consumed"
+    },
+    {
+      "absent": true,
+      "bootout_returncode": 3,
+      "target": "gui/501/org.ariadna.e47.artificial.run-03.duplicate-active"
+    },
+    {
+      "absent": true,
+      "bootout_returncode": 3,
+      "target": "gui/501/org.ariadna.e47.artificial.run-03.app-quit-relaunch"
+    }
+  ],
+  "driver_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualify.py",
+      "03"
+    ],
+    "birth": [
+      1798571679,
+      881801
+    ],
+    "coalitions": [
+      18427,
+      21091
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 27918,
+    "ppid": 69040
+  },
+  "helper": {
+    "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+    "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+  },
+  "helper_sha256_before": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+  "interactive_app_identity": {
+    "argv": [
+      "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+    ],
+    "birth": [
+      1798564960,
+      317228
+    ],
+    "coalitions": [
+      18427,
+      21091
+    ],
+    "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+    "pid": 68882,
+    "ppid": 1
+  },
+  "interactive_app_unchanged": true,
+  "owner_sha256_before": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86",
+  "owner_source": {
+    "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+    "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+  },
+  "passed": true,
+  "runtime": {
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "machine": "arm64",
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501,
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+  },
+  "schema": "ariadna-manual-one-shot-lifecycle-proof-v1",
+  "sources_unchanged": true,
+  "synthetic": true
+}

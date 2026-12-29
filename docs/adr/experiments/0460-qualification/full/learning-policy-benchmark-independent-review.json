@@ -1,0 +1,64 @@
+{
+  "canonical_writes": 0,
+  "checks": {
+    "accepted_events_exactly_0_to_3": true,
+    "four_canonical_aggregate_update_checks_report_exact": true,
+    "independent_column_group_energy_checks": 144,
+    "physical_rank_null_all_rows": true,
+    "policy_rows": 12,
+    "priority_and_BLAS_declared_runtime_matches_protocol": true,
+    "report_matches_replayed_outcome_and_limitations": true,
+    "source181_bytes_still_equal_input_pins": true,
+    "target_information_comparators_explicitly_labelled": true
+  },
+  "claims_consumed": 0,
+  "code_review_findings": [
+    "All learning policies start from the same reconstructed endpoint root/common initial bridge; structured roots explicitly remove absent supports.",
+    "Learning candidates depend on accepted endpoint secants; heldout stencil enters scoring and labelled partial/directional/full information comparators.",
+    "Guard/damping use one fixed old-root empirical envelope, so freezing stale derivatives is not an accuracy guarantee.",
+    "One common damping alpha is constrained by all endpoint/resolution/column/block balls and directly checked after rounding.",
+    "Canonical aggregate arithmetic is replayed separately; reconstructed endpoint arithmetic difference is reported, not described as historical endpoint custody.",
+    "Directional comparator agreement is tautological on its fitted action and does not validate the seven-column model."
+  ],
+  "inputs": {
+    "inputs.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/inputs.json",
+      "sha256": "0b0cfdd5f22ffd40d94391298f9401d4903f52725ccf375dd12a2d8fc91fd45d"
+    },
+    "protocol-addendum.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/protocol-addendum.json",
+      "sha256": "ba29c8b84ca33846df6acb73e6cc6b64a9aa04eb7fad07d99017c77efd980a1d"
+    },
+    "protocol.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/protocol.json",
+      "sha256": "7b514113b16e3151006f9ab5ef81065aea2546f425d62a336ccfa7f737d97888"
+    },
+    "run-02/replay.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/run-02/replay.py",
+      "sha256": "f29ebb5c2964c12a632ae7cfac58e4d2d3dcd8308ffa9a02ed25e2f2dc4112be"
+    },
+    "run-02/results.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/run-02/results.json",
+      "sha256": "4ce6821bfacc650da0a2584b99542302179538b93d6f6f8547c868d340dd4153"
+    },
+    "verification.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/learning-policy-benchmark-01/verification.json",
+      "sha256": "981a2bd1d1b8f33804b0cd664da7df6448eefb60d2e6e1964f39c8a4de4e06cd"
+    }
+  },
+  "limits": [
+    "Read-only review of retained protocol/code/inputs/outputs; did not independently replay all large original raw observations or establish blinded prospective preregistration.",
+    "No evidence here proves physical derivative rank, nonlinear prediction accuracy, first-proposal success or a best prospective learning strategy.",
+    "Full/current scientific qualification and actual first physical data remain separate gates."
+  ],
+  "material_issues_found": [],
+  "new_native_integrations": 0,
+  "passed_within_scope": true,
+  "report": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/first-experiment-report-final/first-experiment-report.pending-v7-campaign.md",
+    "sha256": "3206855540d35f3359c20623db99659dd87a867560480f9b8b338c86ea29c31c"
+  },
+  "reviewed": true,
+  "reviewer_role": "E47 model/native-entry author; not benchmark producer. Narrow read-only arithmetic/scope review, no new physics or source edits.",
+  "schema": "ariadna-e47-learning-benchmark-independent-review-v1"
+}

@@ -68,7 +68,7 @@ nonlinearity, physical inadmissibility and native/custody failures.
 - **THEN** the receipt SHALL retain signed actual-minus-predicted residuals, predicted movement, fine/coarse spread, observation noise and relative model error; accepted strong boundary agreement MAY enlarge the radius, while observed-model disagreement MAY suggest a contraction derived from measured error and require directional validation.
 - **AND** nonlinearity attribution SHALL remain conditional, first physical/native/profile/custody failures SHALL remain intact, and only a passing independent T2/T3 pair MAY advance the accepted center.
 
-### Requirement: Qualify E47 on the maintained durable physical path before a reserved first experiment
+### Requirement: Qualify E47 on the maintained durable physical path before autonomous execution
 
 E47 SHALL use ADR0458 permanent custody, atomic publications and committed
 events in the existing physical controller/store; preserve integrated
@@ -77,8 +77,14 @@ CI-performance work; and keep all mission/model/vehicle/scientific gates fixed.
 #### Scenario: Qualify the actual entry and integrated source tree
 
 - **WHEN** E47 implementation readiness is claimed
-- **THEN** authenticated saved static-domain checks and independent analytic controls SHALL precede expensive qualification; identical-input saved E46/E47 comparisons, actual cold-process static/propose/check entry with injected evaluator/data boundaries, historical replay, focused tests, Ruff, strict OpenSpec and both complete frozen portable/live Make lanes SHALL pass on the integrated executable tree.
+- **THEN** authenticated saved static-domain checks and independent analytic controls SHALL precede expensive qualification; identical-input saved E46/E47 comparisons, actual cold-process saved static/propose/check and native inventory/qualify/preflight/run/check entries with injected evaluator/data boundaries, historical replay, focused tests, Ruff, strict OpenSpec and both complete frozen portable/live Make lanes SHALL pass on the integrated executable tree.
 - **AND** actual remote/source/runtime identities, failures, resources and independent review SHALL be retained; a separate preloaded module table or duplicated physical kernel SHALL NOT substitute for the maintained entry.
+
+#### Scenario: Keep first-source qualification distinct from campaign readiness
+
+- **WHEN** the first181-source Q is used for the initial frozen proposal
+- **THEN** its immutable exact source/runtime, full portable/live, native-control, owner and cold-entry evidence SHALL remain scoped to that first source and one-pair checkpoint; pre-execution qualification SHALL NOT claim retained execution, physical validation or target closure.
+- **AND** publication/actual remote verification and actual scientific preflight SHALL precede dispatch; any changed-source E47 successor, targeted-validation executor or imported closed-parent unreset contract SHALL require its own correctly reviewed qualification and distinct execution right, with the original generation preserved for genuine cold replay.
 
 #### Scenario: Preserve the interrupted E46 prefix without resumption
 
@@ -88,8 +94,38 @@ CI-performance work; and keep all mission/model/vehicle/scientific gates fixed.
 #### Scenario: Present a concrete experiment before the first retained integration
 
 - **WHEN** E47 qualification and a first physical proposal are prepared
-- **THEN** exact authenticated-center controls, fine/coarse predicted SI effects and uncertainty, numerical certificate, original acceptance criteria, static physical plan, exact saved-reuse compatibility, resource estimate and independent verification SHALL be presented for the user's separately reserved confirmation before any new retained physical E47 integration.
-- **AND** preparation SHALL continue autonomously without arbitrary research quotas or automation; actual full T2/conditional independent T3, seam/profile10 m /1e-4 m/s /1e-6 kg and final actual unreset orbit1000 m /0.01 m/s SHALL remain unchanged, with M3/task3.9 and physical validation open until their own gates pass.
+- **THEN** exact authenticated-center controls, fine/coarse predicted SI effects and uncertainty, numerical certificate, original acceptance criteria, static physical plan, exact saved-reuse compatibility, resource estimate and independent verification SHALL be retained; passed qualification, published/remote-verified source/Q, runtime/SPICE, permanent storage, disk, nonconflicting owner and scientific preflight SHALL precede native dispatch.
+- **AND** the later explicit full-campaign user request SHA256 `0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa` SHALL authorize the concrete pinned runtime confirmation and launch plan without another user reply. The pre-execution Q SHALL remain immutable and SHALL NOT falsely claim retained execution. Actual full T2/conditional independent T3, seam/profile10 m /1e-4 m/s /1e-6 kg and final actual unreset orbit1000 m /0.01 m/s SHALL remain unchanged, with M3/task3.9 and physical validation open until their own gates pass.
+
+#### Scenario: Preserve independently owned one-shot execution across application exit
+
+- **WHEN** the explicitly authorized first E47 retained experiment is launched with its exact runtime confirmation
+- **THEN** the qualification SHALL bind the exact manually initiated supervisor/template/runtime and artificial application quit/relaunch, cancellation, process-death and duplicate-owner evidence; actual worker/observer ownership outside the interactive application coalition and the confirmed concrete launch plan SHALL be validated before any retained claim.
+- **AND** the process SHALL use no schedule, trigger, KeepAlive, automatic restart or permanently installed LaunchAgent; the transient job SHALL be manually bootstrapped idle and separately kicked, and first failures and interrupted custody SHALL remain truthful, and cold replay SHALL authenticate saved ownership evidence without OS actions or new dispatch.
+
+### Requirement: Continue the authorized E47 campaign beyond a first-pair checkpoint
+
+E47 SHALL execute and monitor successive scientifically admitted work under the
+explicit full-campaign authorization until a scientific result or objective blocker.
+It SHALL preserve each source/Q/raw identity, independent audit and consumed right.
+
+#### Scenario: Continue after a completed or rejected candidate
+
+- **WHEN** the first pair or a later proposal completes or is rejected
+- **THEN** independently check the retained result, classify actual/predicted progress and model validity, and continue with the qualified next candidate, cheapest justified validation or appropriately requalified correction without asking the user again.
+- **AND** a first-pair stop event, single rejection, accepted correction, new ADR, elapsed time, calendar day or lack of a new user message SHALL NOT alone end the campaign; no arbitrary iteration, refresh or time quota SHALL be introduced.
+
+#### Scenario: Preserve identity when changing an executable episode
+
+- **WHEN** continuation needs a changed source, different accepted-center seed or model-validation recipe
+- **THEN** preserve the previous qualified source/Q and exact raw context for independent replay, qualify the actual maintained successor entry and its source/runtime/seed lineage, acquire only a distinct correctly admitted new execution right, and retain all failures.
+- **AND** broad user authorization SHALL NOT substitute for qualification, reuse a consumed claim, promote an orphan observation or relabel an old native prefix under new physics/context.
+
+#### Scenario: Finish only at a scientific result or objective blocker
+
+- **WHEN** numerical seam closure is obtained or further work appears blocked
+- **THEN** require the unchanged independent T3/profile and actual unreset orbit gates for a result, or retain concrete reproducible scientific/technical evidence of the unresolved blocker after the qualified checks and alternatives; no local failure SHALL prove global trajectory infeasibility.
+- **AND** update/publish the factual resource and convergence record without interrupting active computation solely for reporting; old periodic automation SHALL remain paused.
 
 ### Requirement: Preserve interrupted continuation without replaying consumed authority
 

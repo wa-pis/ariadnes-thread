@@ -1,0 +1,15 @@
+{
+  "scope": "Actual launchd absence after durable full Make observer raw wait0/return0; LaunchOnlyOnce job removed itself, no last-exit claim from print",
+  "argv": [
+    "/bin/launchctl",
+    "print",
+    "gui/501/org.ariadna.e47.fullqualification.20261229.01"
+  ],
+  "result": {
+    "chunk_id": "734b51",
+    "wall_time_seconds": 0.000007875,
+    "exit_code": 113,
+    "original_token_count": 28,
+    "output": "Bad request.\nCould not find service \"org.ariadna.e47.fullqualification.20261229.01\" in domain for user gui: 501\n"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "dynamic_package": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/pytest/pytest-of-agrudin/pytest-3/test_dynamic_native_prefix_ori0/dynamic-native-controls-pack.json",
+  "fixed_package": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/pytest/pytest-of-agrudin/pytest-3/test_frozen_ignition_clock_ori0/native-controls-pack.json",
+  "frozen_checkout": true,
+  "live": {
+    "cpu_s": null,
+    "deselected": 12659,
+    "errors": 0,
+    "failed": 0,
+    "maximum_rss_bytes": null,
+    "passed": 532,
+    "pytest_reported_elapsed_s": 1243.69,
+    "raw_summary": "532 passed, 12659 deselected in 1243.69s (0:20:43)",
+    "resource_scope": "pytest summary elapsed; per-lane CPU/RSS unmeasured",
+    "skipped": 0,
+    "warnings": 0,
+    "xfailed": 0,
+    "xpassed": 0
+  },
+  "make_result": {
+    "cpu_system_s": 673.698534,
+    "cpu_user_s": 9057.208805,
+    "elapsed_s": 9970.224581916002,
+    "exit_code": 0,
+    "frozen_checkout": true,
+    "log_sha256": {
+      "make.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "make.stdout": "58a8f8a3bb36a587f571a31b85fc51b3f72632c8ad9c1fdbc9a3ff8a4e950901"
+    },
+    "maximum_resident_set_size_bytes": 1956102144
+  },
+  "native_collection_repeated": false,
+  "observer_child_returncode": 0,
+  "observer_launchctl_outcome": "completed LaunchOnlyOnce job absent113; no launchctl last-exit claim",
+  "observer_launchctl_returncode": 113,
+  "observer_launchctl_stderr": "Bad request.\nCould not find service \"org.ariadna.e47.fullqualification.20261229.01\" in domain for user gui: 501\n",
+  "observer_launchctl_stdout": "",
+  "original_observer_exited": true,
+  "passed": true,
+  "permanent_claims_unchanged": true,
+  "portable": {
+    "cpu_s": null,
+    "deselected": 532,
+    "errors": 0,
+    "failed": 0,
+    "maximum_rss_bytes": null,
+    "passed": 12606,
+    "pytest_reported_elapsed_s": 8699.23,
+    "raw_summary": "12606 passed, 53 skipped, 532 deselected in 8699.23s (2:24:59)",
+    "resource_scope": "pytest summary elapsed; per-lane CPU/RSS unmeasured",
+    "skipped": 53,
+    "warnings": 0,
+    "xfailed": 0,
+    "xpassed": 0
+  },
+  "same_pytest_generation": true,
+  "schema": "ariadna-e47-root-final-read-only-validation-v2",
+  "scientific_imports": [],
+  "source_sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e"
+}

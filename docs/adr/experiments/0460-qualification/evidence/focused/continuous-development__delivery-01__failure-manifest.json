@@ -1,0 +1,25 @@
+{
+  "attempts": [
+    {
+      "cause": "Artificial analytic case reached its represented burn-duration domain before closure; multiple accepted steps already occurred.",
+      "id": "focused-01",
+      "resolution": "Test-only burn durations100\u2192200s and corresponding epochs; production unchanged.",
+      "result": "1 failed, 36 passed"
+    },
+    {
+      "id": "focused-02",
+      "result": "2 passed",
+      "scope": "First and continuous shared-controller scope after fixture correction."
+    },
+    {
+      "id": "focused-03",
+      "result": "41 passed",
+      "scope": "Continuous bridge, legacy seed regressions, original frozen-proposal serialization regression."
+    }
+  ],
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "full_suite_run": false,
+  "native_dispatches": 0,
+  "schema": "ariadna-e47-isolated-bridge-attempts-v1"
+}

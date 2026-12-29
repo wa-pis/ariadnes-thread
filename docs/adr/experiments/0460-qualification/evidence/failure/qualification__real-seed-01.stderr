@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/assemble-real-seed.py", line 52, in <module>
+    review = seed.review_inputs(parent, prefix, source, base, request, authority)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/seed.py", line 115, in review_inputs
+    require(rows[role]["status"] == "complete"
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 34, in require
+    raise ValueError(f"E37: {message}")
+ValueError: E37: E47 seed endpoint projection differs

@@ -1,0 +1,22 @@
+{
+  "adaptation": "Only cold subprocess Python -I becomes -IB to forbid checkout bytecode writes. guard.py and compare.py copied exactly. All prior outputs preserved.",
+  "checkout_writes": false,
+  "claims_acquired": 0,
+  "original": "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-01",
+  "retained_integrations": 0,
+  "schema": "ariadna-e47-final-driver-repetition-v1",
+  "scripts": {
+    "compare.py": {
+      "original_sha256": "843c6bc2470d4b1a5929037fd9830845b972956c7508854fc1e70b8f240b634a",
+      "repeated_sha256": "843c6bc2470d4b1a5929037fd9830845b972956c7508854fc1e70b8f240b634a"
+    },
+    "guard.py": {
+      "original_sha256": "0e357dae77acc7ce9491f770eb4c1c25bb4e8f335a4a1c339e41468027f7dbe3",
+      "repeated_sha256": "0e357dae77acc7ce9491f770eb4c1c25bb4e8f335a4a1c339e41468027f7dbe3"
+    },
+    "run.py": {
+      "original_sha256": "7adf5508fd9cfcce115f559cee168894d8b9e3a79a43f6efeddb0c8a0b741811",
+      "repeated_sha256": "5d5571ec6b4948d3993503c595a817f4b7013a14e4e1ff1df71c0094d98539be"
+    }
+  }
+}

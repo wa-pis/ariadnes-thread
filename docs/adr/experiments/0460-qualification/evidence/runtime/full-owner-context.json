@@ -1,0 +1,174 @@
+{
+  "context": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/run-full.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json"
+    ],
+    "facts": {
+      "app": {
+        "argv": [
+          "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+        ],
+        "birth": [
+          1798564960,
+          317228
+        ],
+        "coalitions": [
+          18427,
+          21091
+        ],
+        "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+        "pid": 68882,
+        "ppid": 1
+      },
+      "app_executable_sha256": "aa966b9a351ecb6aecfa31ae6dc4c54c1dff5829ea7f1435d143368594dcce57",
+      "job_plist": {
+        "AbandonProcessGroup": false,
+        "KeepAlive": false,
+        "Label": "org.ariadna.e47.fullqualification.20261229.01",
+        "LaunchOnlyOnce": true,
+        "ProcessType": "Standard",
+        "ProgramArguments": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/plan.json"
+        ],
+        "RunAtLoad": false,
+        "StandardErrorPath": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/observer.stderr",
+        "StandardOutPath": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/observer.stdout",
+        "WorkingDirectory": "/Users/agrudin/dev/my/ariadna"
+      },
+      "job_print": "gui/501/org.ariadna.e47.fullqualification.20261229.01 = {\n\tactive count = 1\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/job.plist\n\ttype = LaunchAgent\n\tstate = running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/dev/my/ariadna\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.fullqualification.20261229.01\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 1\n\tpid = 28880\n\timmediate reason = non-ipc demand\n\tforks = 2\n\texecs = 1\n\tinitialized = 1\n\ttrampolined = 1\n\tstarted suspended = 0\n\tproxy started suspended = 0\n\tchecked allocations = 0 (queried = 1)\n\tchecked allocations reason = no host\n\tchecked allocations flags = 0x0\n\tlast exit code = (never exited)\n\n\tresource coalition = {\n\t\tID = 24020\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = org.ariadna.e47.fullqualification.20261229.01\n\t}\n\n\tjetsam coalition = {\n\t\tID = 24021\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = org.ariadna.e47.fullqualification.20261229.01\n\t}\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "observer_started": {
+        "argv": [
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/plan.json"
+        ],
+        "helper_sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+        "identity": {
+          "argv": [
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-I",
+            "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/plan.json"
+          ],
+          "birth": [
+            1798571870,
+            64655
+          ],
+          "coalitions": [
+            24020,
+            24021
+          ],
+          "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "pid": 28880,
+          "ppid": 1
+        },
+        "launchctl_print": "gui/501/org.ariadna.e47.fullqualification.20261229.01 = {\n\tactive count = 1\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/job.plist\n\ttype = LaunchAgent\n\tstate = running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/dev/my/ariadna\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.fullqualification.20261229.01\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 1\n\tpid = 28880\n\timmediate reason = non-ipc demand\n\tforks = 1\n\texecs = 1\n\tinitialized = 1\n\ttrampolined = 1\n\tstarted suspended = 0\n\tproxy started suspended = 0\n\tchecked allocations = 0 (queried = 1)\n\tchecked allocations reason = no host\n\tchecked allocations flags = 0x0\n\tlast exit code = (never exited)\n\n\tresource coalition = {\n\t\tID = 24020\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = org.ariadna.e47.fullqualification.20261229.01\n\t}\n\n\tjetsam coalition = {\n\t\tID = 24021\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = org.ariadna.e47.fullqualification.20261229.01\n\t}\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+        "launchctl_target": "gui/501/org.ariadna.e47.fullqualification.20261229.01",
+        "monotonic_ns": 43559086836875,
+        "plan_sha256": "26d15c9b2dc3acffb84ed2d4cdaed03f4be4b90252f19e2412185e734ba62462",
+        "schema": "ariadna-manual-one-shot-plan-v1",
+        "time_ns": 1798571870163304000
+      },
+      "parent": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/plan.json"
+        ],
+        "birth": [
+          1798571870,
+          64655
+        ],
+        "coalitions": [
+          24020,
+          24021
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 28880,
+        "ppid": 1
+      },
+      "runtime": {
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+        "machine": "arm64",
+        "python": [
+          3,
+          12,
+          14
+        ],
+        "release": "27.2.0",
+        "system": "Darwin",
+        "uid": 501,
+        "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+      },
+      "self": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/run-full.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json"
+        ],
+        "birth": [
+          1798571870,
+          164404
+        ],
+        "coalitions": [
+          24020,
+          24021
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 28882,
+        "ppid": 28880
+      }
+    },
+    "helper": {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+    },
+    "plan": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/run-full.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "interactive_app_identity": {
+        "argv": [
+          "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+        ],
+        "birth": [
+          1798564960,
+          317228
+        ],
+        "coalitions": [
+          18427,
+          21091
+        ],
+        "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+        "pid": 68882,
+        "ppid": 1
+      },
+      "label": "org.ariadna.e47.fullqualification.20261229.01",
+      "output": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor",
+      "proposal_sha256": "87ed944bdee1f3c039dd07ce35bbf876238f4554c572e744380577331098f8a3",
+      "qualification_sha256": "80c22eb19f085ae5711757bcbdaf2ed47f9548ae5b93cb2c16a27a4429ead2c2",
+      "schema": "ariadna-manual-one-shot-plan-v1",
+      "uid": 501
+    },
+    "plan_path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/supervisor/plan.json",
+    "plan_sha256": "26d15c9b2dc3acffb84ed2d4cdaed03f4be4b90252f19e2412185e734ba62462",
+    "schema": "ariadna-e47-observed-lifecycle-context-v1"
+  },
+  "proof": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json",
+    "sha256": "da880cffe15f27b6d593c2ff1f97d4dece2d05fbc0ef99b6dffd7fa5cdff42a4"
+  },
+  "scope": "manually initiated full Make qualification; no retained scientific authority"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "ariadna-e47-retrospective-learning-benchmark-protocol-v1",
+  "scope": "Retrospective arithmetic benchmark, not blinded prospective validation or physical direction selection. Case6 held-out errors are already publicly known; no rule tuning after replay.",
+  "inputs": "Authenticated E41 endpoint stencil, common saved E45 initial L-to-L bridge, four accepted recovery H-to-H secants event0..3, complete observed case6 endpoint stencil only for scoring and labelled measurement comparators.",
+  "roots": "Every policy starts from the same initial surrogate after the saved common L-to-L bridge. Endpoint matrices are independently reconstructed from the original E41 endpoint stencil then bridged. E41 observed endpoint F/C disagreement + sqrt(2)*initial endpoint noise/fine width + 4096ULP is the fixed cumulative per-column/block envelope. This root is earlier than case6; genuine derivative curvature may invalidate it. It is not the production current-center root.",
+  "predeclared_policies": [
+    "frozen_initial: no H-to-H updates",
+    "legacy_aggregate_good: canonical aggregate good Broyden alpha1, all seven controls, exact saved arithmetic reconstruction",
+    "endpoint_unstructured_good: good rank-one update independently on left/right, all seven controls, alpha1",
+    "endpoint_unstructured_guarded: alpha1 only if every cumulative endpoint column/block change fits the original envelope; otherwise alpha0 and mark validation required",
+    "endpoint_unstructured_damped: largest alpha in [0,1] whose cumulative endpoint column/block changes fit the same fixed envelope, found by quadratic ball intersection; no fitted damping constant",
+    "endpoint_structured_good: endpoint-specific support left(0,1,2,5),right(2,3,4,5,6); rank-one denominator uses only that endpoint's supported controls",
+    "endpoint_structured_guarded: same structured update with alpha1-or0 cumulative envelope guard",
+    "endpoint_structured_damped: same structured update with maximal cumulative-envelope alpha"
+  ],
+  "information_comparators": [
+    "partial_0_to_4: replace only the five columns genuinely available in earlier partial refresh by same-center observed endpoint columns; axes5/6 remain explicitly stale; this consumes target information and is not held-out learning performance",
+    "directional_r1_5 and directional_r2: rank-one correction on the respective fixed final03 direction using observed directional action; only that one-dimensional subspace is measured, exact agreement there is tautological and not seven-column validation",
+    "full_observed: complete case6 stencil reference; zero error is by construction"
+  ],
+  "scores": "At identical final case6 center: left/right and residual aggregate per-column SI p/v errors, group errors, fine/coarse spectra and gate-normalized condition diagnostics; fixed exact final03 rho1.5/rho2 affine directional errors and norms. Physical_rank stays null. Every observation/source/recipe descriptor pinned before replay.",
+  "constraints": "Single-thread BLAS, nice19, no solver sweep, no native or scientific propagation imports, no claims, no checkout/proposal writes. Preserve failed attempts and exact raw benchmark outputs.",
+  "production_first_proposal_unchanged": true,
+  "production_source181_unchanged": true,
+  "new_physical_integrations": 0
+}

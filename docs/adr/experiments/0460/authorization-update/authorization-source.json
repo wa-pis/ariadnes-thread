@@ -1,0 +1,22 @@
+{
+  "checkout_state": "Frozen full Make still running; no checkout/claim/scientific-run action by this capture.",
+  "explicit_authorization": {
+    "arbitrary_iteration_refresh_duration_quotas": false,
+    "campaign_stops_only_for_scientific_result_or_objective_blocker": true,
+    "continuing_iterations_and_model_validation_authorized": true,
+    "full_physical_E47_after_successful_qualification_publication_and_preflight": true,
+    "no_further_user_confirmation_required": true,
+    "old_periodic_automation_reactivated": false
+  },
+  "freeze_action": "Outside-checkout retention and draft amendments only.",
+  "received_request_source": "/Users/agrudin/.codex/attachments/29b581a2-14d9-402f-bbbc-ac3ac6c872a8/Pasted text.txt",
+  "recorded_utc": "2026-12-29T20:53:53.550241+00:00",
+  "retained_request": {
+    "bytes": 34799,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/authorization-update/user-request.txt",
+    "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+  },
+  "runtime_receipts": "After fresh Q exists, concrete launch plan and pinned confirmation may be generated from this explicit user authorization without asking again; Q remains a pre-execution qualification receipt with retained_executed=false.",
+  "schema": "ariadna-e47-user-authorization-amendment-input-v1",
+  "supersedes_only": "Prior reservation requiring a separate future user confirmation before E47 science; consumed old rights and all physical/source/runtime/owner gates remain unchanged."
+}

@@ -1,0 +1,121 @@
+{
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "commands": {
+    "disk": {
+      "argv": [
+        "/bin/df",
+        "-k",
+        "/Users/agrudin/ariadna",
+        "/Users/agrudin/dev/my/ariadna"
+      ],
+      "elapsed_s": 0.0026203750021522865,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_selection": null,
+      "stdout_sha256": "1afa3c85831ee27580a97ab672f4ed61fdc76c102f477029d939d53ca5af3d94"
+    },
+    "permanent-active-lock-openers": {
+      "argv": [
+        "/usr/sbin/lsof",
+        "-nP",
+        "--",
+        "/Users/agrudin/ariadna/e46-state/claims/active.lock"
+      ],
+      "elapsed_s": 0.028248084003280383,
+      "returncode": 1,
+      "stderr_sha256": "0787bbc06573ed1c74e1c0dc943e704e428b68995a1142c8e166abe5f4194ce8",
+      "stdout_selection": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "power-source": {
+      "argv": [
+        "/usr/bin/pmset",
+        "-g",
+        "batt"
+      ],
+      "elapsed_s": 0.006916792000993155,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_selection": null,
+      "stdout_sha256": "9fe1cfd68a61102470c6c8f276f436e3ebcef73192ad10a3ec511000d2b6f81c"
+    },
+    "processes": {
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid,ppid,lstart,command"
+      ],
+      "elapsed_s": 0.031783500002347864,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_selection": "Only rows matching Ariadna/E41-E47/native/owner/power process names; full unrelated machine argv discarded.",
+      "stdout_sha256": "c2d8180561d322e0c87717c0cf0179e169d0443f6397c4286c89bc1ce6fc8a32"
+    },
+    "sleep-assertions": {
+      "argv": [
+        "/usr/bin/pmset",
+        "-g",
+        "assertions"
+      ],
+      "elapsed_s": 0.007189167001342867,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_selection": null,
+      "stdout_sha256": "bcb896ed8c3f063a00ef708872afed2f0a277542426ffa38be6f3cc680215d50"
+    },
+    "sleep-settings": {
+      "argv": [
+        "/usr/bin/pmset",
+        "-g",
+        "custom"
+      ],
+      "elapsed_s": 0.007842457998776808,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_selection": null,
+      "stdout_sha256": "66d668a9d308b71ec360c906a91f626cbd1958402d724a53fb51afa9b7113e3f"
+    }
+  },
+  "disk": {
+    "available_bytes": 213856083968,
+    "free_bytes_including_reserved": 213856083968,
+    "resource_quota": null,
+    "root": "/Users/agrudin/ariadna",
+    "total_bytes": 994662584320
+  },
+  "interpretation": [
+    "Snapshot only: recheck immediately before scientific launch and between episodes.",
+    "Active full Make and its historical native fixtures are qualification, not a retained E47 campaign.",
+    "Do not start science concurrently with this qualification; sole active-run lease remains the executable exclusion gate.",
+    "caffeinate -i -w observerPID can provide a temporary idle-sleep assertion, but must not wrap the qualified observer/native argv or change observer parentPID1.",
+    "A separate manually initiated transient launchd power-only job may wait for the observed observerPID; verify PID birth, assertion and cleanup. It grants no scientific authority.",
+    "No launcher, sleep assertion, periodic automation or system setting has been changed by this capture."
+  ],
+  "native_integrations": 0,
+  "persistent_store": {
+    "claim_files": {
+      "/Users/agrudin/ariadna/e46-state/claims/0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d-run.claim": {
+        "bytes": 449,
+        "sha256": "5989dae121a442e83c25a22d5106c41dd3b085852836fea3000f5b5bd47d0ed0"
+      },
+      "/Users/agrudin/ariadna/e46-state/claims/af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d-run.claim": {
+        "bytes": 304,
+        "sha256": "5c47ccfa84b5297aaced4287ab35160252b4e43f1850f16f439bd1073a2b7711"
+      }
+    },
+    "lease_acquired_by_snapshot": false,
+    "outside_tmp_and_checkout": true,
+    "permanent_claim_registry": "/Users/agrudin/ariadna/e46-state/claims",
+    "root": "/Users/agrudin/ariadna"
+  },
+  "power_documentation": {
+    "original": "/usr/share/man/man8/caffeinate.8",
+    "retained": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/authorization-update/launch-prerequisites/caffeinate.8",
+    "sha256": "dcde2d301a6be6151afc331cbb5ab3b855e2e7a2a88c9a7db2e58c8195d33711"
+  },
+  "recorded_utc": "2026-12-29T20:58:18.758511+00:00",
+  "schema": "ariadna-e47-launch-prerequisite-readonly-snapshot-v1",
+  "scientific_launch": false,
+  "sleep_assertion_created": false
+}

@@ -1,0 +1,79 @@
+{
+  "CI_completed_tasks": [
+    "CI-P4",
+    "CI-P5"
+  ],
+  "CI_scope": "Actual745/746 qualify141a29; preserving published merge d0609e0 integrates CI history, not CI qualification of E47.",
+  "E47_completed_tasks": [
+    "E47.1",
+    "E47.2",
+    "E47.3",
+    "E47.4"
+  ],
+  "E47_open_tasks": [
+    "E47.5",
+    "E47.6",
+    "E47.7"
+  ],
+  "claims_consumed": 0,
+  "diff_check": {
+    "bytes": 528,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/post-freeze-openspec-01/diff-check.process.json",
+    "sha256": "416464f731c2c31a78bf9b840be65eb5002da6dca3ef62530711d9a680966ebb"
+  },
+  "files": {
+    "openspec/ROADMAP.md": {
+      "bytes": 19525,
+      "path": "/Users/agrudin/dev/my/ariadna/openspec/ROADMAP.md",
+      "sha256": "7e7ff15f77aef1399f8a65d8e1694c3c20e085dfbfbd9905d847e3a92ba53bbb"
+    },
+    "openspec/changes/refine-physical-trajectory/design.md": {
+      "bytes": 143436,
+      "path": "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/design.md",
+      "sha256": "b6425c7cd11c3ecfc27982ff35d5e1f958234cb51ae7487dbe0609d6aa03c98e"
+    },
+    "openspec/changes/refine-physical-trajectory/proposal.md": {
+      "bytes": 22909,
+      "path": "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/proposal.md",
+      "sha256": "9c9b228c0136273aa97f5f18277bc584412bd0584469d46912ab36c8047e6a72"
+    },
+    "openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md": {
+      "bytes": 470376,
+      "path": "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md",
+      "sha256": "9ad0f938b56a411bc4f60a07c24ea01c8425c2364fbb97484f2a1dc0bbd9128c"
+    },
+    "openspec/changes/refine-physical-trajectory/tasks.md": {
+      "bytes": 157794,
+      "path": "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/tasks.md",
+      "sha256": "9008864035982911ffbc5656088a561f5d2fcfe65c27cb8c8aa6d3db58da31f1"
+    }
+  },
+  "local_links": {
+    "bytes": 215545,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/post-freeze-openspec-01/links.json",
+    "sha256": "8d3e0cb535a0021ba8243765b3aa7867b3b831314857a516e5b3e7f325136131"
+  },
+  "owned_diff": {
+    "bytes": 28219,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/post-freeze-openspec-01/owned.diff",
+    "sha256": "635d89213ac3d8025c428f10262f7c0a482ada0ff703d4269d38d1524bbdda37"
+  },
+  "qualification": {
+    "bytes": 890811,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460-qualification.json",
+    "sha256": "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473"
+  },
+  "qualification_mutations": 0,
+  "recorded_utc": "2026-12-29T23:00:29.694362+00:00",
+  "retained_science_started": false,
+  "runtime_tests_rerun": false,
+  "schema": "ariadna-e47-post-freeze-openspec-validation-v1",
+  "scope": "Only the five root-assigned OpenSpec/ROADMAP documents were edited; implementation, tests, immutable qualification files and Git/index were not changed by this task.",
+  "source181_unchanged": true,
+  "source_test_git_mutations": 0,
+  "strict": {
+    "bytes": 721,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/post-freeze-openspec-01/strict.process.json",
+    "sha256": "db2894849999e6d2311e461cafe39529dda89a622763852736127f7b06e45069"
+  }
+}

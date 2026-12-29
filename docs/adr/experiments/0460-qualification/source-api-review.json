@@ -1,0 +1,192 @@
+{
+  "all_source_and_collector_bytes_match_full_before": true,
+  "changed_prior_sources": {
+    "src/space_nav/research_e41/continuation.py": {
+      "new": "0b5b8982292269454b100a0f202953d032d6b35bc3a590f2b6e434759857b34f",
+      "old": "27c69998a76066ec9259326864e7c8fd3a27b0d61fe3694cb68308115532bb3c"
+    }
+  },
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "compatibility": {
+    "changed_from_E46": {
+      "src/space_nav/research_e41/continuation.py": {
+        "new": "0b5b8982292269454b100a0f202953d032d6b35bc3a590f2b6e434759857b34f",
+        "old": "27c69998a76066ec9259326864e7c8fd3a27b0d61fe3694cb68308115532bb3c"
+      }
+    },
+    "historical_case_sources_sha256": "3425291beb6fd804f6b914620f7c6d30a25c2045169b79cd3122aabaf16efb9b",
+    "new": {
+      "src/space_nav/research_e47/__init__.py": "47f4232197326f30c75093591b50fada4ef8639c43825503e76b5497b276cbed",
+      "src/space_nav/research_e47/__main__.py": "1f5509745d69dadfca7489e40fd4cbb7ff286a6ae51a8f706b39107945f40855",
+      "src/space_nav/research_e47/model.py": "2dab4807ba860902c6cd5d89bc6cace3b355453d6e80c20d0c2e783e97b56459",
+      "src/space_nav/research_e47/native_entry.py": "884e0e2d53e920e03f01cde0f086628699cf1df305ef8e4f28ff3cf6deea73e9",
+      "src/space_nav/research_e47/one_shot.py": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+      "src/space_nav/research_e47/optimization.py": "0e4ca8c15e1edccf2c0261e50c6ee19757d0f89602806f5f1a2ee753cc4aa82e",
+      "src/space_nav/research_e47/owner.py": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86",
+      "src/space_nav/research_e47/policy.py": "1a4adc4919e866cf00706be803ee8eaeea9969e6bac97bab4b9876756db61cf5",
+      "src/space_nav/research_e47/seed.py": "271924f6444f829478365640628d3d848b67d1efa4dd4c66847678f7f68928e5",
+      "src/space_nav/research_e47/trust.py": "98e4d043583ad71f443aa840892534f91b187da6785ed7880585307147aed9f8"
+    },
+    "new_sources_sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e",
+    "old_sources_sha256": "4eff79accec466b36a5a99ad43c343d16b3276032bc6005ce30045681168d4bc",
+    "previous_E46_sources_sha256": "3a4b3b102704b5bcb011a8f402cbd6092544faba338cc7a822b3ba980bb24ef7",
+    "review_required": true
+  },
+  "evidence": {
+    "cold_saved_03": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/result.json",
+      "sha256": "cf6c61121a7bba064a8b373d4135d417415f70ef62e790f2b5d0a35112faa427"
+    },
+    "full_before": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/before.json",
+      "sha256": "497809bce7220df4eecf0c9911255d915fb4f1cbda4cce25bc4d33a3b88651b8"
+    },
+    "historical_default_parity": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/custody/default-parity-02/comparison.json",
+      "sha256": "755cdb50c3e43359d04ac0de9ad035bfee725451b30d541bb0a61bb242df90d3"
+    },
+    "lifecycle_03": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json",
+      "sha256": "da880cffe15f27b6d593c2ff1f97d4dece2d05fbc0ef99b6dffd7fa5cdff42a4"
+    },
+    "lifecycle_common_cold_audit": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/cold-audit.json",
+      "sha256": "c885cddfe51f1b6f3378a34bc9e9d207b4371608f0048981cf17cd106ab6c0f4"
+    },
+    "native_owner_smoke": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/verdict.json",
+      "sha256": "5ed4be5a68492baa0f160dce33912dd6b758ae1a470fc7be768d7dbb1394e10c"
+    },
+    "real_seed_03": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/real-seed-03/result.json",
+      "sha256": "73d4d0148d85edcc6a0621e90bf81c4ac8632f159baf34676b2dd2d28c490049"
+    },
+    "review_producer": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/review-source-api.py",
+      "sha256": "92b0b29791f2bb5398fa12e932cfe8d67800c17af5d71b3d68118a9d520d54ba"
+    }
+  },
+  "full_qualification_claimed": false,
+  "historical_E46_guard": {
+    "accepted_current_E47_sources": false,
+    "observed_refusal": "E37: E46 undeclared executable change",
+    "production_whitelist_widened": false
+  },
+  "independent_countersign": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/custody-independent-final-review.json",
+    "sha256": "6d90ecac06499b43411bd539b0187ebfb0a69ddd812b5e656eb263ed7f18f7b5"
+  },
+  "independent_scope": "This reviewer did not author seed.py, optimization.py, trust.py, policy.py, one_shot.py or the shared continuation.py hooks. The separate custody reviewer independently reviewed owner/native-entry/controller/trust, discloses seed/test authorship, and relies on root seed review. This is collaborating-agent review, not unaffiliated certification.",
+  "limits": [
+    "Full Make is still running; this static review does not claim full-suite success or complete fresh Q qualification.",
+    "No retained scientific integration, production claim, actual interactive Codex shutdown or automatic launch occurred in this review. Lifecycle quit/relaunch controls use a synthetic LaunchServices client; live admission checks coalition separation from a fresh actual interactive app identity.",
+    "Darwin libproc/launchctl layout and exact runtime are qualified on this measured OS only; no general OS portability claim.",
+    "Source hashes and observed process facts are operational evidence under a frozen local checkout, not adversarial executable attestation against a concurrent privileged writer.",
+    "Fine/coarse/noise envelopes and nonlinear attribution are empirical screens, not a proof of nonlinear curvature or physical progress. Exact dual gap applies to the affine surrogate only; physical rank is unknown.",
+    "Retained raw lifecycle plans/argv/plists preserve absolute original paths; standalone Git checkout is not a replacement for pinned external raw evidence custody.",
+    "Separate explicit user confirmation of a concrete qualified proposal and manual launch plan remains required for the first actual retained experiment; later continuation/closure requires its own authorization and confirmation gates."
+  ],
+  "material_new_issues_found": [],
+  "measured_dirty_worktree_base_head": "6a08ca2d2bc2c85a9ae43b6b19fe7c1652d0d016",
+  "native_dispatches": 0,
+  "new_sources": {
+    "src/space_nav/research_e47/__init__.py": "47f4232197326f30c75093591b50fada4ef8639c43825503e76b5497b276cbed",
+    "src/space_nav/research_e47/__main__.py": "1f5509745d69dadfca7489e40fd4cbb7ff286a6ae51a8f706b39107945f40855",
+    "src/space_nav/research_e47/model.py": "2dab4807ba860902c6cd5d89bc6cace3b355453d6e80c20d0c2e783e97b56459",
+    "src/space_nav/research_e47/native_entry.py": "884e0e2d53e920e03f01cde0f086628699cf1df305ef8e4f28ff3cf6deea73e9",
+    "src/space_nav/research_e47/one_shot.py": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+    "src/space_nav/research_e47/optimization.py": "0e4ca8c15e1edccf2c0261e50c6ee19757d0f89602806f5f1a2ee753cc4aa82e",
+    "src/space_nav/research_e47/owner.py": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86",
+    "src/space_nav/research_e47/policy.py": "1a4adc4919e866cf00706be803ee8eaeea9969e6bac97bab4b9876756db61cf5",
+    "src/space_nav/research_e47/seed.py": "271924f6444f829478365640628d3d848b67d1efa4dd4c66847678f7f68928e5",
+    "src/space_nav/research_e47/trust.py": "98e4d043583ad71f443aa840892534f91b187da6785ed7880585307147aed9f8"
+  },
+  "new_sources_sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e",
+  "numerical_policy_change_explicit": true,
+  "passed": true,
+  "physical_helpers_settings_and_gates_unchanged": true,
+  "physical_integrations": 0,
+  "physical_validation": false,
+  "prior_qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0458-qualification.json",
+    "sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d"
+  },
+  "prior_source_count": 171,
+  "retained_execution_authorized": false,
+  "review_author_overlap": [
+    "src/space_nav/research_e47/model.py",
+    "src/space_nav/research_e47/native_entry.py",
+    "src/space_nav/research_e47/owner.py",
+    "associated model/native-entry tests and earlier ADR0460/OpenSpec documentation"
+  ],
+  "reviewed": true,
+  "reviewed_api_contracts": [
+    {
+      "api": "research_e41.continuation.drive/audit optional policy",
+      "evidence": "Default None retains legacy model, prediction, radius2, unresolved-H guard, update and trust branches. E47 hooks select the prospective numerical recipe, share the physical store and native control path, and mirror every event in replay.",
+      "result": "PASS"
+    },
+    {
+      "api": "research_e47.model.observed/accepted_update/propose_update/audit",
+      "evidence": "Endpoint L support0,1,2,5 and R support2,3,4,5,6; residual L-R. Observed29 complete rows and actual left/right words remain operands. Physical arrival position is never zeroed. Supported Broyden defects, column drift against original observed anchor, rank resolution, reason list and targeted validation plan are reconstructible with saved spectra. Rejected learning keeps the accepted physical baseline and stops before automatic full refresh.",
+      "result": "PASS"
+    },
+    {
+      "api": "research_e47.optimization.solve/audit_prediction",
+      "evidence": "Two-open-block useful constraints and symmetric fine/coarse closed-block caps are checked for the seven-control trust box and physical control domain. Exact Fraction primal feasibility and nonnegative dual witness/gap certify only the convex affine surrogate. Complete solver return ledger and arithmetic operands are independently replayed without SciPy.",
+      "result": "PASS"
+    },
+    {
+      "api": "research_e47.trust.step_result/transition and policy",
+      "evidence": "Calls unchanged numerics.step_result for physical acceptance; raw eligibility, mass, cutoff reserve, block progress, profile/pair/native and later unreset-confirmation gates remain. Measured forecast error and conditional nonlinearity classification are explicitly empirical. Validation refusal cannot silently trigger29 new observations.",
+      "result": "PASS"
+    },
+    {
+      "api": "research_e47.seed.review_inputs/open_seed/initial",
+      "evidence": "Read-only original E46 parent keeps original Q/base/request/bridge and authentic raw rows. Prefix and exact observed case6/7 seed are pinned; normalized physical contexts and runtime/forces must be identical while only reviewed source/Q metadata differ. New store center/anchor match seed, fixed epochs0/2/4 remain exact. Fresh trials use inherited FullObservations and empty new caches. Original partial37 and cross-context forward reuse are excluded.",
+      "result": "PASS"
+    },
+    {
+      "api": "research_e47.native_entry.inventory/receipt/authorize",
+      "evidence": "Fresh E47 Q binds all181 source bytes, installed runtime/resources, maintained collector bytes, reviewed exact compatibility, checked parent prefix/seed/review, terminal bridge, proposal and both unchanged real raw fixed/dynamic qualification auditors. Run requires clean pushed dev and exact committed Q bytes. Historical E46 authority remains separate and read-only.",
+      "result": "PASS"
+    },
+    {
+      "api": "research_e47.native_entry.confirmation/ownership_expected/main",
+      "evidence": "Separate canonical confirmation binds exact fresh Q/proposal and concrete plan descriptor. Actual raw ownership facts are admitted before recovery.active_run, run-root creation or permanent claim. Missing confirmation/plan, foreground app ownership, changed argv/birth/coalitions/plist, schedules or restart configuration refuse before those effects.",
+      "result": "PASS"
+    },
+    {
+      "api": "research_e47.owner.qualification/collect/admit/audit",
+      "evidence": "Common pure admission validates raw libproc parentPID1, birth, executable, exact worker/observer argv, both coalition identities, app separation, launchctl PID/path/argv, whole fixed plist, observer-start and helper/plan pins. Q proof replays six artificial episodes: app quit/relaunch, SIGTERM cancellation, SIGKILL worker/observer deaths, active/consumed refusal; raw status/signal/claim/cleanup descriptors are checked. Concrete plan carries fresh actual app birth; Q historical app PID need not remain alive. Cold replay uses saved context and re-pinned runtime bytes.",
+      "result": "PASS"
+    },
+    {
+      "api": "research_e47.one_shot.observe",
+      "evidence": "Maintained exact pinned helper is manually kickstarted once after idle bootstrap; KeepAlive=false, RunAtLoad=false, LaunchOnlyOnce=true, AbandonProcessGroup=false, no triggers/schedule. One child shares job ownership; wait4 raw status and resource/hash receipts are durable/exclusive. Explicit cancellation records and forwards SIGTERM; observer death leaves truthful receipt absence and launchd group cleanup. No retry path exists.",
+      "result": "PASS"
+    },
+    {
+      "api": "research_e47.native_entry.frozen_proposal/_solver/_run/audit",
+      "evidence": "Exact canonical model/baseline endpoints, source/runtime/domain/radius and independently admitted saved proposal are frozen. Shared physical controller receives a one-use solver. FirstExperimentPolicy stops durably after the single discriminating T2/conditionalT3 attempt; cold nonclaiming replay permits at most one matching attempt and authenticates archived ownership. No closure or physical-validation claim follows this stop.",
+      "result": "PASS"
+    },
+    {
+      "api": "research_e47.__main__.static/propose/check",
+      "evidence": "Saved input entry loads no ephemeris or native dispatcher; propose may use numerical packages only. Static/check and model/optimization audit use saved operands. Exact full source/runtime hashes remain required; measured HEAD must be a valid ancestor so documentation/Q publication does not create a self-hash cycle. All entry outputs explicitly deny retained execution authority and physical validation.",
+      "result": "PASS"
+    }
+  ],
+  "reviewer": "model collaborating agent; final byte/API review with disclosed authorship overlap and separate custody countersign",
+  "schema": "ariadna-e47-source-api-review-v1",
+  "scientific_imports": [],
+  "source_count": 181,
+  "source_identity_provenance": "Exact frozen working-tree bytes; base HEAD is historical provenance and does not claim the E47 implementation was committed there.",
+  "source_inventory": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/inventory-final.json",
+    "sha256": "09cfc8cee0c754098524cd715450e791dbf5e5d44958e0e07021cf5864e2c048"
+  },
+  "unchanged_prior_source_count": 170,
+  "unchanged_prior_sources_sha256": "4d09f943487850a3f59b254288861057fa260e318e0710046d758731c93ae2ac"
+}

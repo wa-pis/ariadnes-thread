@@ -1,0 +1,17 @@
+{
+  "scope": "Actual read-only origin/dev query before E47 publication; failed connection, no remote identity conclusion",
+  "argv": [
+    "git",
+    "ls-remote",
+    "origin",
+    "refs/heads/dev"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "result": {
+    "chunk_id": "d61c53",
+    "wall_time_seconds": 1.32301,
+    "exit_code": 128,
+    "original_token_count": 37,
+    "output": "fatal: unable to access 'https://github.com/wa-pis/ariadnes-thread.git/': LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to github.com:443 \n"
+  }
+}

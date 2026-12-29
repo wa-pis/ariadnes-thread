@@ -1,0 +1,11 @@
+{
+  "schema": "ariadna-e47-retrospective-learning-benchmark-protocol-addendum-v1",
+  "original_protocol_sha256": "7b514113b16e3151006f9ab5ef81065aea2546f425d62a336ccfa7f737d97888",
+  "inputs_sha256": "0b0cfdd5f22ffd40d94391298f9401d4903f52725ccf375dd12a2d8fc91fd45d",
+  "information_comparator_base": "endpoint_structured_good, chosen before scoring; partial replaces0..4 only, directional corrections respect endpoint support and identify only the fixed direction",
+  "guard_and_damping": "One common alpha across both endpoints and both fine/coarse resolutions per accepted update. Guard alpha1-or0; damping maximal alpha allowed by all cumulative root-column balls. Outward floating boundary is moved toward0 by nextafter until direct norm checks pass.",
+  "initial_structural_projection": "Structured policies project physically absent dependencies to0 in the common reconstructed initial endpoint matrices. This projection is explicit and part of the policy, not another measured initial Jacobian.",
+  "legacy_endpoint_scope": "Legacy canonical aggregate matrices are replayed independently with exact saved Python arithmetic. Endpoint decomposition is reconstructed separately and may differ in the last arithmetic bits; report that difference, never claim legacy had endpoint custody.",
+  "groups": {"departure_angles":[0,1],"duration_coupling":[2,5],"arrival_angles":[3,4],"target_phase":[6]},
+  "no_new_rule_tuning_after_scoring": true
+}

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/audit_proof.py", line 17, in <module>
+    before=inventory(); value=owner.qualification(repo,{'path':str(proof),'sha256':owner.file_sha256(proof)},before);after=inventory()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py", line 238, in qualification
+    require(any(op["argv"] == ["/bin/launchctl", "print", job["target"]] and op["returncode"] == 3
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 34, in require
+    raise ValueError(f"E37: {message}")
+ValueError: E37: E47 lifecycle cleanup lacks OS absence evidence

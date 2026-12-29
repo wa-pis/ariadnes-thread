@@ -1,0 +1,130 @@
+{
+  "artifacts": [
+    {
+      "group": "focused",
+      "label": "assemble-real-seed.py",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/assemble-real-seed.py",
+        "sha256": "97c404dacb6e34d29fb5c84df7d39b30619511261c742d73873872fc8c73267f"
+      }
+    },
+    {
+      "group": "focused",
+      "label": "focused-final-01.stderr",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/focused-final-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "focused",
+      "label": "focused-final-01.stdout",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/focused-final-01.stdout",
+        "sha256": "22d4b5fdf21eedff4511161ce3b81e0979d4a5187946995da9dc70c815145c33"
+      }
+    },
+    {
+      "group": "failure",
+      "label": "real-seed-01.stderr",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/real-seed-01.stderr",
+        "sha256": "e5a8445deff52a6df7f7481b21b46355514e2a7ced094faf6cd186f7c7bf0e37"
+      }
+    },
+    {
+      "group": "failure",
+      "label": "real-seed-01.stdout",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/real-seed-01.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "focused",
+      "label": "real-seed-02.stderr",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/real-seed-02.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "focused",
+      "label": "real-seed-02.stdout",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/real-seed-02.stdout",
+        "sha256": "e3b1881c8eb588876d991ded7ca67c65ab9a552b5b2acfd6eb0ab4a71213dd37"
+      }
+    },
+    {
+      "group": "focused",
+      "label": "run-full.py",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/run-full.py",
+        "sha256": "c20e894a0f527b8100cca8e9dd65ca6a78149ecbc1891236027bf4128c8de6db"
+      }
+    },
+    {
+      "group": "owner",
+      "label": "lifecycle-proof.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/lifecycle-proof.json",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "group": "cold",
+      "label": "cold-proof-final.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/cold-proof-final.json",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "group": "runtime",
+      "label": "runtime-final.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/runtime-final.json",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    }
+  ],
+  "cold_saved_root": "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/REQUIRES_FINAL_OWNER_SOURCE_COLD_SEQUENCE",
+  "cold_seed_root": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/REQUIRES_FINAL_OWNER_SOURCE_REAL_SEED",
+  "full": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/REQUIRES_FINAL_SUCCESSFUL_FULL_DIRECTORY",
+  "inventory": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/inventory-final.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "lifecycle_proof": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/lifecycle-proof.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "notes": [
+    "Replace every REQUIRES path and every zero digest only after final source freeze and actual successful evidence.",
+    "Refresh/add raw failure and focused logs; no native collection is repeated.",
+    "Owner proof belongs to Q; concrete launch plan and separate confirmation are constructed only after Q digest and explicit user approval.",
+    "Retainer validates exact current pre-publication full snapshot before its first checkout write. It then audits saved packages and lifecycle proof through native_entry.receipt, without claims/native integrations.",
+    "This template is deliberately non-executable. Prepared scaffold has only been parsed, never run."
+  ],
+  "output_relative": "docs/adr/experiments/0460-qualification",
+  "prefix": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/custody/prefix-verdict.json",
+    "sha256": "c2cdc6755712a6b4c5ffef1f2072cce743f94f9a459bb8aa33171aba4d61a7d8"
+  },
+  "qualification_relative": "docs/adr/experiments/0460-qualification.json",
+  "ready_for_retention": false,
+  "repo": "/Users/agrudin/dev/my/ariadna",
+  "seed": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/observed-e46.json",
+    "sha256": "88288ba6d7719e9d6db0c2e7c1e45521ed645328caf4de90c3325d7b8e4f6b63"
+  },
+  "seed_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/REQUIRES_FINAL_REAL_SEED/seed-review.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "source_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/source-api-review.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

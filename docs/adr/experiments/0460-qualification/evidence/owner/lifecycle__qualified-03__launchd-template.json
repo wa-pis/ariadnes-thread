@@ -1,0 +1,17 @@
+{
+  "AbandonProcessGroup": false,
+  "KeepAlive": false,
+  "Label": "$LABEL",
+  "LaunchOnlyOnce": true,
+  "ProcessType": "Standard",
+  "ProgramArguments": [
+    "$PYTHON",
+    "-I",
+    "$HELPER",
+    "$PLAN"
+  ],
+  "RunAtLoad": false,
+  "StandardErrorPath": "$OUTPUT/observer.stderr",
+  "StandardOutPath": "$OUTPUT/observer.stdout",
+  "WorkingDirectory": "$CWD"
+}

@@ -1,0 +1,208 @@
+{
+  "claim_mutations": 0,
+  "cold_replay_valid": true,
+  "common_owner_admitted": true,
+  "confirmation_valid": true,
+  "context": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-IB",
+      "-m",
+      "space_nav.research_e47.native_entry",
+      "run",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/run",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/qualification.json",
+      "d4c0563a96e51b3a6e1b53d5735e8a593e57e2b80b174c3f5a61a195d7294eeb",
+      "--confirmation",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/confirmation.json",
+      "--confirmation-sha256",
+      "99b14371fc264026b2bf1b8fe11b20fdac9fd8525fdd0485f51ad622ab0ae773",
+      "--launch-plan",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/plan.json",
+      "--launch-plan-sha256",
+      "2d00aae42a6f050067004f6a374c3660c413fd65c1fff208e9c692a113c6c959"
+    ],
+    "facts": {
+      "app": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/lifecycle/artificial-client"
+        ],
+        "birth": [
+          20,
+          0
+        ],
+        "coalitions": [
+          501,
+          502
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/lifecycle/artificial-client",
+        "pid": 1101,
+        "ppid": 1
+      },
+      "app_executable_sha256": "21df90a9c35a36dca4e5d1be8936d9dbafe5db100d03b9918af6b3e64bc49f00",
+      "job_plist": {
+        "AbandonProcessGroup": false,
+        "KeepAlive": false,
+        "Label": "org.ariadna.manufactured.native-smoke",
+        "LaunchOnlyOnce": true,
+        "ProcessType": "Standard",
+        "ProgramArguments": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+          "-I",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/plan.json"
+        ],
+        "RunAtLoad": false,
+        "StandardErrorPath": "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/observer.stderr",
+        "StandardOutPath": "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/observer.stdout",
+        "WorkingDirectory": "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo"
+      },
+      "job_print": "gui/501/org.ariadna.manufactured.native-smoke = {\n pid = 2101\n path = /Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/job.plist\n arguments = {\n/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python\n-I\n/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/src/space_nav/research_e47/one_shot.py\n/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/plan.json\n }\n}\n",
+      "observer_started": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/plan.json"
+        ],
+        "helper_sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+        "identity": {
+          "argv": [
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+            "-I",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/src/space_nav/research_e47/one_shot.py",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/plan.json"
+          ],
+          "birth": [
+            100,
+            0
+          ],
+          "coalitions": [
+            701,
+            702
+          ],
+          "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "pid": 2101,
+          "ppid": 1
+        },
+        "launchctl_print": "gui/501/org.ariadna.manufactured.native-smoke = {\n pid = 2101\n path = /Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/job.plist\n arguments = {\n/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python\n-I\n/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/src/space_nav/research_e47/one_shot.py\n/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/plan.json\n }\n}\n",
+        "launchctl_target": "gui/501/org.ariadna.manufactured.native-smoke",
+        "plan_sha256": "2d00aae42a6f050067004f6a374c3660c413fd65c1fff208e9c692a113c6c959",
+        "schema": "ariadna-manual-one-shot-plan-v1"
+      },
+      "parent": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+          "-I",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/plan.json"
+        ],
+        "birth": [
+          100,
+          0
+        ],
+        "coalitions": [
+          701,
+          702
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 2101,
+        "ppid": 1
+      },
+      "runtime": {
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+        "machine": "arm64",
+        "python": [
+          3,
+          12,
+          14
+        ],
+        "release": "27.2.0",
+        "system": "Darwin",
+        "uid": 501,
+        "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+      },
+      "self": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+          "-IB",
+          "-m",
+          "space_nav.research_e47.native_entry",
+          "run",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/run",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/qualification.json",
+          "d4c0563a96e51b3a6e1b53d5735e8a593e57e2b80b174c3f5a61a195d7294eeb",
+          "--confirmation",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/confirmation.json",
+          "--confirmation-sha256",
+          "99b14371fc264026b2bf1b8fe11b20fdac9fd8525fdd0485f51ad622ab0ae773",
+          "--launch-plan",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/plan.json",
+          "--launch-plan-sha256",
+          "2d00aae42a6f050067004f6a374c3660c413fd65c1fff208e9c692a113c6c959"
+        ],
+        "birth": [
+          101,
+          0
+        ],
+        "coalitions": [
+          701,
+          702
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 2102,
+        "ppid": 2101
+      }
+    },
+    "helper": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/src/space_nav/research_e47/one_shot.py",
+      "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+    },
+    "plan": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "-m",
+        "space_nav.research_e47.native_entry",
+        "run",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/run",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/qualification.json",
+        "d4c0563a96e51b3a6e1b53d5735e8a593e57e2b80b174c3f5a61a195d7294eeb",
+        "--confirmation",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo/confirmation.json"
+      ],
+      "cwd": "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/repo",
+      "interactive_app_identity": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/lifecycle/artificial-client"
+        ],
+        "birth": [
+          20,
+          0
+        ],
+        "coalitions": [
+          501,
+          502
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/lifecycle/artificial-client",
+        "pid": 1101,
+        "ppid": 1
+      },
+      "label": "org.ariadna.manufactured.native-smoke",
+      "output": "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer",
+      "proposal_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "qualification_sha256": "d4c0563a96e51b3a6e1b53d5735e8a593e57e2b80b174c3f5a61a195d7294eeb",
+      "schema": "ariadna-manual-one-shot-plan-v1",
+      "uid": 501
+    },
+    "plan_path": "/Users/agrudin/ariadna/e47-implementation-20261229/native-owner-smoke/observer/plan.json",
+    "plan_sha256": "2d00aae42a6f050067004f6a374c3660c413fd65c1fff208e9c692a113c6c959",
+    "schema": "ariadna-e47-observed-lifecycle-context-v1"
+  },
+  "execution_authority": false,
+  "proof_valid": true,
+  "retained_mission_integrations": 0,
+  "scope": "manufactured-common-entry-proof-confirmation-and-OS-data-smoke"
+}

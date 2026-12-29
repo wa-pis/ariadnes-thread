@@ -1,0 +1,31 @@
+{
+  "observed_unix_s": 1798581762.627845,
+  "rows": [
+    {
+      "child_bytes": 1,
+      "child_errno": 0,
+      "cow_faults": 345,
+      "csw": 88199,
+      "faults": 2955,
+      "messages_received": 45,
+      "messages_sent": 109,
+      "numrunning": 0,
+      "pageins": 1,
+      "pid": 28880,
+      "policy": 1,
+      "priority": 20,
+      "resident_size": 25051136,
+      "syscalls_mach": 502,
+      "syscalls_unix": 150986,
+      "task_bytes": 96,
+      "task_errno": 0,
+      "threadnum": 1,
+      "threads_system": 12452767,
+      "threads_user": 27543429,
+      "total_system": 12452767,
+      "total_user": 27543429,
+      "virtual_size": 475625963520
+    }
+  ],
+  "scope": "Read-only libproc snapshot of known qualified full-Make owner descendants; cumulative nanosecond CPU and current RSS, not peak or sampled percent"
+}

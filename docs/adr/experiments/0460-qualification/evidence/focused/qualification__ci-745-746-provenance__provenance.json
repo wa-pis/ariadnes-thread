@@ -1,0 +1,334 @@
+{
+  "all_merged_ci_code_and_test_paths_match_ci_head": true,
+  "checkout_writes": 0,
+  "ci_code_and_test_path_count": 20,
+  "ci_dispatches": 0,
+  "ci_is_ancestor_of_current_head": true,
+  "ci_qualified_head": "141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2",
+  "claims_consumed": 0,
+  "completed_terminal_receipt": {
+    "bytes": 2289,
+    "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/task-completed-141a29f.json",
+    "sha256": "1c576a96ff75ffa0f0232e76567187c71bb000fb891b6319bab516e9b060a1b6"
+  },
+  "core_workflow_and_ci_infrastructure_exact": true,
+  "current_frozen_head": "6a08ca2d2bc2c85a9ae43b6b19fe7c1652d0d016",
+  "frozen_ci_comparisons": {
+    ".github/workflows/ci-performance.yml": {
+      "ci_head_sha256": "7573a9fc84b7e6b28ffd64e440b3d68aea323012f5ff480e672a7a4d0ef65506",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "7573a9fc84b7e6b28ffd64e440b3d68aea323012f5ff480e672a7a4d0ef65506",
+      "merge_preserved_exact_bytes": true
+    },
+    ".github/workflows/ci.yml": {
+      "ci_head_sha256": "808efb5de6e169224ccc6f65cbaaee0c4fe3902c675809ca74257f38c64027d3",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "808efb5de6e169224ccc6f65cbaaee0c4fe3902c675809ca74257f38c64027d3",
+      "merge_preserved_exact_bytes": true
+    },
+    "scripts/ci-linux-64.explicit": {
+      "ci_head_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+      "merge_preserved_exact_bytes": true
+    },
+    "scripts/ci_common.py": {
+      "ci_head_sha256": "83b46cae919fddec393a8e35884e55cd53039dbd954702775fc8595a178799ca",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "83b46cae919fddec393a8e35884e55cd53039dbd954702775fc8595a178799ca",
+      "merge_preserved_exact_bytes": true
+    },
+    "scripts/ci_environment.py": {
+      "ci_head_sha256": "13f6ec3995f201fcab1b8152b0ce567f86130a2500585ed5dd4a8ac5784dded3",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "13f6ec3995f201fcab1b8152b0ce567f86130a2500585ed5dd4a8ac5784dded3",
+      "merge_preserved_exact_bytes": true
+    },
+    "scripts/ci_performance.py": {
+      "ci_head_sha256": "aaa4defdaf4679f1808f0970b82a1f1b34058c4e25f6c0ae9a66dec50a767294",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "aaa4defdaf4679f1808f0970b82a1f1b34058c4e25f6c0ae9a66dec50a767294",
+      "merge_preserved_exact_bytes": true
+    },
+    "scripts/ci_performance_scaling.py": {
+      "ci_head_sha256": "71b8f984a2859deff532d7487aeffde189b9be08fe77af48aef4daab7fa8a5ed",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "71b8f984a2859deff532d7487aeffde189b9be08fe77af48aef4daab7fa8a5ed",
+      "merge_preserved_exact_bytes": true
+    },
+    "scripts/ci_runner.py": {
+      "ci_head_sha256": "ad669cc811bf3b0f1a88a5a36aa1875732eada90b58c4f93e0addaa2b97dd130",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "ad669cc811bf3b0f1a88a5a36aa1875732eada90b58c4f93e0addaa2b97dd130",
+      "merge_preserved_exact_bytes": true
+    },
+    "tests/conftest.py": {
+      "ci_head_sha256": "f5092c4395892835afb489658718cdaf1a044167d89b18d23491232083de4bde",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "f5092c4395892835afb489658718cdaf1a044167d89b18d23491232083de4bde",
+      "merge_preserved_exact_bytes": true
+    },
+    "tests/immutable_test_template.py": {
+      "ci_head_sha256": "d30bc970911c6e9bbc09bf7ce25176eddc3bbeb3946b4bf4f8e7abd1f753b55e",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "d30bc970911c6e9bbc09bf7ce25176eddc3bbeb3946b4bf4f8e7abd1f753b55e",
+      "merge_preserved_exact_bytes": true
+    },
+    "tests/precision_test_checkout.py": {
+      "ci_head_sha256": "af3fc7829f02843ba4aa1421cb7c413dce327169fcc3aed693e10a8d6118bed9",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "af3fc7829f02843ba4aa1421cb7c413dce327169fcc3aed693e10a8d6118bed9",
+      "merge_preserved_exact_bytes": true
+    },
+    "tests/test_ci_observability.py": {
+      "ci_head_sha256": "bcc2e2745627eec4c32195e5f49c8b283fa6187c77d63a94c89da75431a78542",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "bcc2e2745627eec4c32195e5f49c8b283fa6187c77d63a94c89da75431a78542",
+      "merge_preserved_exact_bytes": true
+    },
+    "tests/test_ci_performance.py": {
+      "ci_head_sha256": "01a8a8f709013c50284f4eece11d12a15f1dbb202234849d43568f68f063a7f7",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "01a8a8f709013c50284f4eece11d12a15f1dbb202234849d43568f68f063a7f7",
+      "merge_preserved_exact_bytes": true
+    },
+    "tests/test_ci_performance_scaling.py": {
+      "ci_head_sha256": "65e4ab7acae466df0d8806572d9a52c44c1042f40ab54e6982189136c69b9f1f",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "65e4ab7acae466df0d8806572d9a52c44c1042f40ab54e6982189136c69b9f1f",
+      "merge_preserved_exact_bytes": true
+    },
+    "tests/test_e46_entry.py": {
+      "ci_head_sha256": "74bc40522a2005e73abc2cf862e71c6bbd38b4e1cd64ef7ca3060d04bc373dca",
+      "current_equals_ci_head": false,
+      "frozen_current_sha256": "042268b80d93e649de140f88e99e05e7a8e83e7fb87f9a3dab6b0f1516bee5e5",
+      "merge_preserved_exact_bytes": true
+    },
+    "tests/test_immutable_test_template.py": {
+      "ci_head_sha256": "d37fc1e2f8b6ab04ea5762bd562a6d1c855f9a2b688dc3cc2bf381db12df6cee",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "d37fc1e2f8b6ab04ea5762bd562a6d1c855f9a2b688dc3cc2bf381db12df6cee",
+      "merge_preserved_exact_bytes": true
+    },
+    "tests/test_native_ignition_entry.py": {
+      "ci_head_sha256": "6c75a2fe591750daa30536aff12fd417dd0f9af10e530e39ce0e20dcfa4e3b48",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "6c75a2fe591750daa30536aff12fd417dd0f9af10e530e39ce0e20dcfa4e3b48",
+      "merge_preserved_exact_bytes": true
+    },
+    "tests/test_precision_test_checkout.py": {
+      "ci_head_sha256": "17cf6c22e192647343c893fae98a3283daadcbd7468177a45fff3730a3274cc3",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "17cf6c22e192647343c893fae98a3283daadcbd7468177a45fff3730a3274cc3",
+      "merge_preserved_exact_bytes": true
+    },
+    "tests/test_research_precision_campaign.py": {
+      "ci_head_sha256": "e14720bea8e5ea1ef8fbc9ed811e1b7ed351d0d681efa0a690abeab852972b1a",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "e14720bea8e5ea1ef8fbc9ed811e1b7ed351d0d681efa0a690abeab852972b1a",
+      "merge_preserved_exact_bytes": true
+    },
+    "tests/test_research_step_refinement_campaign.py": {
+      "ci_head_sha256": "061fac670e6f2976afd7aac8f01837252a174bcba2a74482861ed2ae2747e56d",
+      "current_equals_ci_head": true,
+      "frozen_current_sha256": "061fac670e6f2976afd7aac8f01837252a174bcba2a74482861ed2ae2747e56d",
+      "merge_preserved_exact_bytes": true
+    }
+  },
+  "git_mutations": 0,
+  "later_frozen_E47_test_deltas": [
+    "tests/test_e46_entry.py"
+  ],
+  "merge_parents": [
+    "bc662f135d0fe88ef49eaa9d1893be103e7da135",
+    "141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2"
+  ],
+  "preserving_merge": "d0609e00daed5fddeaf04560db345f81ba2d6558",
+  "previous_e47_authentication": {
+    "bytes": 3624,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/custody/ci-evidence-authentication.json",
+    "sha256": "771b1b553cabb665ee8b16a7ae9aa8ee9e24452410c4b4680c1d57aef2eff4f1"
+  },
+  "provenance_limits": [
+    "Run/head/status facts come from retained GitHub API JSON and terminal manifests, not a fresh network request.",
+    "The passing Linux CI controls qualify the exact141a29 head; they do not replace the ongoing full181-source E47 qualification.",
+    "Later E47 test-only deltas, if listed, are frozen separately and await the current full result; no prior CI performance infrastructure has been rolled back.",
+    "Large terminal archives remain at authenticated permanent original paths rather than duplicated by this lookup."
+  ],
+  "recorded_utc": "2026-12-29T21:04:42.204578+00:00",
+  "runs": [
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "created_at": "2026-12-29T07:57:34Z",
+      "event": "workflow_dispatch",
+      "head_branch": "fix/ci-performance",
+      "head_sha": "141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "Python quality",
+          "status": "completed",
+          "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163/job/162342686727"
+        },
+        {
+          "conclusion": "success",
+          "name": "portable regression",
+          "status": "completed",
+          "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163/job/162342687157"
+        },
+        {
+          "conclusion": "success",
+          "name": "live regression",
+          "status": "completed",
+          "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163/job/162342687187"
+        },
+        {
+          "conclusion": "success",
+          "name": "Python quality and scientific tests",
+          "status": "completed",
+          "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163/job/162430322482"
+        }
+      ],
+      "number": 745,
+      "original_jobs": {
+        "bytes": 20840,
+        "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/run-52477183163/jobs.json",
+        "sha256": "45f9934c3135ac05ca3f25e4b9b8308e602510bbd9bf2d323802fd0e2bbed15d"
+      },
+      "original_run": {
+        "bytes": 13488,
+        "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/run-52477183163/run.json",
+        "sha256": "3aba478926f01ec51b7fc3391a5bec72ce297367cac547a870d74431dbd176f9"
+      },
+      "retained_jobs": {
+        "bytes": 20840,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/ci-745-746-provenance/ci-745.jobs.json",
+        "sha256": "45f9934c3135ac05ca3f25e4b9b8308e602510bbd9bf2d323802fd0e2bbed15d"
+      },
+      "retained_run": {
+        "bytes": 13488,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/ci-745-746-provenance/ci-745.run.json",
+        "sha256": "3aba478926f01ec51b7fc3391a5bec72ce297367cac547a870d74431dbd176f9"
+      },
+      "run_id": 52477183163,
+      "status": "completed",
+      "updated_at": "2026-12-29T10:41:51Z",
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "created_at": "2026-12-29T07:58:28Z",
+      "event": "workflow_dispatch",
+      "head_branch": "fix/ci-performance",
+      "head_sha": "141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "live regression",
+          "status": "completed",
+          "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52477303733/job/162343092299"
+        },
+        {
+          "conclusion": "success",
+          "name": "Python quality",
+          "status": "completed",
+          "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52477303733/job/162343092662"
+        },
+        {
+          "conclusion": "success",
+          "name": "portable regression",
+          "status": "completed",
+          "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52477303733/job/162343092729"
+        },
+        {
+          "conclusion": "success",
+          "name": "Python quality and scientific tests",
+          "status": "completed",
+          "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52477303733/job/162480922298"
+        }
+      ],
+      "number": 746,
+      "original_jobs": {
+        "bytes": 20840,
+        "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/run-52477303733/jobs.json",
+        "sha256": "c421eccd59f0f79796f4b70ee556eb59cc24e2579fec9f3ad2d9a2bef343eba0"
+      },
+      "original_run": {
+        "bytes": 13488,
+        "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/run-52477303733/run.json",
+        "sha256": "3330f7199b2ebeabe506148febdc97c319ef5924faef4fad1dc67261e194fdf4"
+      },
+      "retained_jobs": {
+        "bytes": 20840,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/ci-745-746-provenance/ci-746.jobs.json",
+        "sha256": "c421eccd59f0f79796f4b70ee556eb59cc24e2579fec9f3ad2d9a2bef343eba0"
+      },
+      "retained_run": {
+        "bytes": 13488,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/ci-745-746-provenance/ci-746.run.json",
+        "sha256": "3330f7199b2ebeabe506148febdc97c319ef5924faef4fad1dc67261e194fdf4"
+      },
+      "run_id": 52477303733,
+      "status": "completed",
+      "updated_at": "2026-12-29T12:14:28Z",
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52477303733"
+    }
+  ],
+  "schema": "ariadna-e47-ci-745-746-local-terminal-provenance-v1",
+  "science_integrations": 0,
+  "scope": "Read-only lookup of existing terminal CI records; no new CI dispatch, rerun, branch mutation or duplicate investigation.",
+  "suite_results": {
+    "four_jobs_success_in_each_run": true,
+    "live_historical_linux_skips": 48,
+    "live_passed": 484,
+    "portable_elapsed_variance_disclosed": true,
+    "portable_historical_skips": 54,
+    "portable_passed": 12487,
+    "ruff": true,
+    "strict_openspec": true
+  },
+  "terminal_evidence_verified_now": [
+    {
+      "bytes": 14247,
+      "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/terminal-qualification-report-141a29f.md",
+      "sha256": "4329982b0f4773b31022f2c1072420d9456a6f974e91f67ae12ca69e9e4dfd1b"
+    },
+    {
+      "bytes": 78951,
+      "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/independent-terminal-qualification-141a29f.json",
+      "sha256": "6a561b8728796608f0712d03127c07069d2485061600e0253199797dad60deb2"
+    },
+    {
+      "bytes": 33408,
+      "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/terminal-coverage-141a29f.json",
+      "sha256": "a1a6524e52132f370b379663720f75df80490d2130cfaf851a00fb3bfcdcfe47"
+    },
+    {
+      "bytes": 741986,
+      "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/terminal-timing-analysis/summary.json",
+      "sha256": "cb267f08b053afb8274481d66a4ef41f93504c21dfd5e9526a41b339ced7adb8"
+    },
+    {
+      "bytes": 1703,
+      "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/final-remote-identity-141a29f.json",
+      "sha256": "ffe3500ffd6b8a9e0e3976187d1a48a96297fe9b9fe27508c30501ad50509486"
+    },
+    {
+      "bytes": 382626,
+      "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/terminal-publication/terminal-linux-qualification-141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2.json",
+      "sha256": "41e2bc76989f27eb6a53f1b1d62068a9b535157ba21dcee2c8668d3bfef285a5"
+    },
+    {
+      "bytes": 46058677,
+      "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/terminal-publication/terminal-linux-qualification-141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2.zip",
+      "sha256": "dbc03559b4b990467e34f001ff854fdac57e1686c8285acba1a7edf1cf37affb"
+    },
+    {
+      "bytes": 4707,
+      "path": "/Users/agrudin/ariadna/ci-performance-20261228/reproducible-environment-01/terminal-publication/independent-terminal-capsule-review-141a29f.json",
+      "sha256": "14b9d2b5a1ca3a9ba6cc0783517a654ae5c9a7fd7ec4161c32586ca897c2e087"
+    }
+  ]
+}

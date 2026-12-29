@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "radius": 2.0,
+      "admitted": true,
+      "offset_words_equal": true,
+      "certificate_equal": true
+    },
+    {
+      "radius": 1.5,
+      "admitted": true,
+      "offset_words_equal": true,
+      "certificate_equal": true
+    },
+    {
+      "radius": 1.25,
+      "admitted": false,
+      "offset_words_equal": true,
+      "certificate_equal": true
+    },
+    {
+      "radius": 1.0,
+      "admitted": true,
+      "offset_words_equal": true,
+      "certificate_equal": true
+    },
+    {
+      "radius": 0.75,
+      "admitted": true,
+      "offset_words_equal": true,
+      "certificate_equal": true
+    },
+    {
+      "radius": 0.5,
+      "admitted": true,
+      "offset_words_equal": true,
+      "certificate_equal": true
+    },
+    {
+      "radius": 0.03125,
+      "admitted": true,
+      "offset_words_equal": true,
+      "certificate_equal": true
+    }
+  ]
+}

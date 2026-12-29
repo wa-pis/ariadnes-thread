@@ -1,0 +1,155 @@
+{
+  "actual_blockers": [
+    {
+      "fact": "Current native path uses one-use frozen solver, FirstExperimentPolicy and <=1-attempt audit. General policy exists but has no admitted continuous cold native scope.",
+      "id": "B1",
+      "where": "native_entry._solver/_run/audit"
+    },
+    {
+      "fact": "Factory hardcodes original E46 Q; review requires E46 incomplete progress and legacy observed model, and radius resets2. Genuine E47 completed/interrupted parent, surrogate/validation-required model and measured radius cannot pass.",
+      "id": "B2",
+      "where": "NativeBoundary.store + seed.review_inputs/initial"
+    },
+    {
+      "fact": "Nested original aliases have no local observation directory. Physical source resolution must recurse to actual original parent ref while preserving original request/base/Q and raw hashes.",
+      "id": "B3",
+      "where": "seed aliases + FullObservations.path/_left"
+    },
+    {
+      "fact": "Parent baseline confirmation is deliberately refused. If first pair closes both blocks, a separately reviewed terminal exact-forward-state contract is needed to run fresh unreset arrivals without repeating full forward prefix.",
+      "id": "B4",
+      "where": "SeededObservations.confirm"
+    },
+    {
+      "fact": "Targeted validation and refusal alternatives are currently recorded plans/stops, with no maintained batch executor or independent resolution-event replay.",
+      "id": "B5",
+      "where": "Policy.refresh_refusal + trust.transition"
+    },
+    {
+      "fact": "Partial or directional measurements cannot be represented as complete observed29 model. Do not fabricate missing rows/columns or label a directional stencil as seven-column knowledge.",
+      "id": "B6",
+      "where": "model audit kinds"
+    },
+    {
+      "fact": "recovery.claim only has run/audit kinds and consumes one Q once. Reusing Q with another directory or restarting drive after a stop is forbidden. New changed-source episode needs distinct qualified Q; same campaign Q can authorize many iterations inside one admitted controller run.",
+      "id": "B7",
+      "where": "permanent claim/Q source identity"
+    },
+    {
+      "fact": "Current one_shot has start/spawn/exit but no periodic heartbeat. Long-campaign heartbeat and disk monitoring need an explicit maintained/proven or external read-only observer route; no repeated expensive full-prefix audit as heartbeat.",
+      "id": "B8",
+      "where": "operational monitoring"
+    }
+  ],
+  "authorization_interpretation": "Latest user request explicitly authorizes qualification/publication, immediate first physical T2 after successful preflight, subsequent optimization/probes/T3/unreset and corrective requalification without another confirmation. Earlier separate-confirmation preference is superseded. Ordinary local code/data binding records remain necessary and may be generated under this grant; they must not pretend the user later reviewed a specific proposal.",
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "current_frozen_inventory": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/inventory-final.json",
+    "sha256": "09cfc8cee0c754098524cd715450e791dbf5e5d44958e0e07021cf5864e2c048"
+  },
+  "existing_reuse": [
+    {
+      "api": "policy.drive / continuation.drive with Policy(first_experiment=False)",
+      "capability": "Unbounded accepted iterations with structured updates, measured trust radius, dynamic solver, genuine T2/conditionalT3 and actual unreset confirmation. No count/time quota is present."
+    },
+    {
+      "api": "continuation.audit / Policy",
+      "capability": "Exact durable solver/event/model/observation reconstruction. E46 default None branch remains the historical path."
+    },
+    {
+      "api": "FullObservations",
+      "capability": "Native evaluation, all checkpoints, T3 actual-cutoff binding, physical/profile/geometry/fuel checks, within-context forward reuse, permanent raw observations and final unreset engine."
+    },
+    {
+      "api": "owner + one_shot + recovery",
+      "capability": "One independent manually initiated launchd worker, no schedules/restarts; raw process ownership before claim, single kernel lease and permanent Q-scoped claim."
+    },
+    {
+      "api": "optimization.audit_prediction + model.audit + trust",
+      "capability": "Independent exact affine certificate, structured endpoint custody, retained empirical uncertainty and per-block measured prediction quality. These are not nonlinear proof or physical rank."
+    }
+  ],
+  "freeze_active": true,
+  "full_qualification_claimed": false,
+  "immediate_first_execution_binding": {
+    "existing_api": "native_entry.confirmation + owner.native_argv/admit",
+    "hash_cycle": "Plan contains confirmation path but no confirmation digest. Binding record pins plan digest. Maintained helper derives final binding-record digest and appends plan/hash CLI fields. Preserve this order.",
+    "record_semantics": "Existing legacy-named confirmation schema accepts a canonical record with exact Q/proposal/plan and authorized=true. Add authorization_basis descriptor of the actual new request, delegated_selection=true and issuer role. This records delegated exercise of an existing user grant, not a fabricated later human confirmation.",
+    "source_change_needed": false,
+    "unchanged_gates": "Actual committed clean pushed dev/Q/native/lifecycle/runtime/source/seed/proposal/preflight/OS ownership checks all remain. No claim or science before successful admission."
+  },
+  "implementation_authorized_after_freeze": true,
+  "implemented": false,
+  "minimal_patch_manifest": [
+    {
+      "change": "Add explicitly versioned continuous-Q scope preserving first-v1 behavior. Reuse same receipt/native/owner/admission/prepare/store and process-seal path. Campaign scope selects general CampaignPolicy; frozen first proposal only on first call if declared, following calls delegate maintained optimization.solve. Audit first-only restriction conditional on scope; archive standing grant binding and immutable parent/check descriptors.",
+      "file": "src/space_nav/research_e47/native_entry.py"
+    },
+    {
+      "change": "Add separately reviewed E47-parent admission path, not a relaxation of E46 seed. Require checked accepted pair/raw context/model/provenance/center/radius, original parent Q, empty new native cache and exact physical compatibility. Preserve model kind; validation-required model must validate before proposing. Recursively resolve physical aliases. Distinct terminal reuse contract may delegate baseline path/_left to original full-forward parent and call unchanged unreset engine under fresh manifest.",
+      "file": "src/space_nav/research_e47/seed.py"
+    },
+    {
+      "change": "Auditable decision API decide(state,last_event,validation_history)->decision with reason, witness operands, selected action, expected cost and no fixed attempt limit. Select continue/propose, directional or targeted-column validation, justified full refresh, independent numerical alternative, requalification or evidenced local block. No dynamics, store clone or launcher here.",
+      "file": "src/space_nav/research_e47/campaign.py (new pure policy/decision module)"
+    },
+    {
+      "change": "Add honestly labelled validated partial/subspace response only where measured evidence supports it. Exact column/endpoint/source rows and per-column anchor/uncertainty retained; directions outside trusted subspace excluded unless independently supported. Cold reconstruction with stored spectrum. Existing observed29 semantics and old continuation_model unchanged.",
+      "file": "src/space_nav/research_e47/model.py"
+    },
+    {
+      "change": "CampaignPolicy exposes optional recovery/validation hooks. Use measured per-block actual/predicted and endpoint signed defects to choose action; no generic halving or growth from prediction alone. Current strict physical acceptance unchanged.",
+      "file": "src/space_nav/research_e47/policy.py and trust.py"
+    },
+    {
+      "change": "Small optional E47 hook only: execute/replay validated resolution/observation-batch events through existing store.observe/checked/evidence, continue only after pure decision audit. Preserve default None and first-v1 branch/event bytes. Do not call drive twice on same root or append after a terminal event under old schema.",
+      "file": "src/space_nav/research_e41/continuation.py"
+    },
+    {
+      "change": "Add lightweight durable process heartbeat and optional temporary idle-sleep assertion with exact ownership/cleanup; no scheduler/restart. Any helper change requires requalified exact helper/template/runtime lifecycle proof.",
+      "file": "src/space_nav/research_e47/one_shot.py (only if maintained heartbeat selected)"
+    }
+  ],
+  "new_user_confirmation_required": false,
+  "parent_and_claim_custody": [
+    "Before altering181 generation, retain nonclaiming first native check plus canonical last_state/check descriptors and immutable exact published source tree for future cold replay. Current receipt binds all current bytes; future changed-source imports cannot honestly replay old Q via current inventory.",
+    "New parent adapter keeps original parent request/base/bridge/Q and complete raw profiles. It may admit a complete result or checked interrupted prefix, never fabricate a process seal. Rejected/probe observations remain evidence, not accepted centers.",
+    "Each fresh qualified episode uses a new distinct Q/run claim and directory. Never delete claims, rerun a consumed authority, use an audit right as execution or silently resume a stopped root.",
+    "Terminal unreset reuse is read-only original full-forward-state reuse under a separate exact contract, not relabelled old forward receipts or native-cache import. New manifest authorizes only fresh terminal arcs; original entry epoch/state/prefix/native identities remain pinned."
+  ],
+  "physical_calls": 0,
+  "qualification_plan": [
+    "Reuse analytic/current fixtures: passing pair followed by second accepted candidate; genuine E47 observed/surrogate/validation-required seed; complete and interrupted parent checks; nested aliases; closed-parent fresh unreset with exact source-state contract.",
+    "Cold injected evaluator/data tests must exercise actual maintained entry and common native/owner admission: no preloaded alternate entry/admission. Validate targeted/directional batch labels, refusal reason/recovery event, selected subspace and independent replay.",
+    "Run meaningful refusal tests: solver nonfinite/certificate failure no science/shrink; incomplete native no model update; physical cap/mass/reserve cannot relax; partial measurement cannot certify missing columns; all-cheap-alternative exhaustion needed for full refresh.",
+    "Verify old E41-E46 None branch exact byte/call parity and unchanged170 historical physical helpers; Ruff, strict OpenSpec and full frozen portable/live under final new source/runtime pins. New raw same-generation native packages for changed source; do not repin current181 package.",
+    "Keep current OS03 proof only if exact owner/helper/template/runtime remain unchanged; otherwise repeat maintained artificial lifecycle qualification. No retained mission integration used as a substitute for cold qualification."
+  ],
+  "qualified": false,
+  "recommended_rollout": [
+    "Finish current frozen Make, preserve failure/resource receipts and same-generation fixed/dynamic controls; do not edit checkout or pretend current Q is ready before it is.",
+    "Qualify/publish/verify current181 generation, check real runtime/data/disk/conflicting owner/permanent storage and actual zero-arc native preflight. Create exact execution-binding record under standing grant, concrete plan and qualified one-shot job; automatically launch current saved first candidate. No new user confirmation is required.",
+    "Keep current FirstExperimentPolicy as one bounded discriminating episode, not a campaign stop. Preserve its permanent claim and authentic raw results; inspect/check under exact qualified181 source before changing that generation.",
+    "Develop and qualify the minimum maintained continuous extension, use genuine checked E47 accepted parent pair/model/radius and rejected-observation evidence, then consume a distinct campaign Q once. Continue accepted steps, validation/alternatives and unreset in the shared controller. Source-changing fixes require new qualified episodes; never restart a consumed run."
+  ],
+  "retained_execution_performed": false,
+  "schema": "ariadna-e47-continuous-campaign-extension-design-v1",
+  "scientific_resolution_rules": [
+    "Start with signed left/right actual T2 forecast defects, support groups and current observed-vs-surrogate status; retain every refusal category and operands.",
+    "If current model is observed and actual response demonstrates conditional directional nonlinearity, use recorded quality-derived radius decision or a signed two-width directional check; do not shrink on solver error, generic native failure or physical infeasibility.",
+    "Four signed two-width directional observations establish one direction only. Restrict next proposal to that measured direction/subspace unless remaining columns retain independent support. Never create a synthetic29-row matrix.",
+    "Target suspect endpoint columns selected by defect/drift and contribution; include representability/domain/noise checks. Partial refresh keeps mixed/partial provenance and remains surrogate, not current full observed.",
+    "Full29-row refresh is fallback only after cheaper trustworthy alternatives are excluded by recorded reasons or all relevant directions remain unresolved. Reuse accepted center and exact already-measured rows only under authenticated original custody; never import old native caches by stage name.",
+    "Pure arrival-angle/phase axes3/4/6 can cost one reverse arc only when an identical forward prefix is available in the same admitted context. First such probe from an empty new cache may need4398 forward arcs; cross-context cache reuse requires separate exact reviewed contract.",
+    "Numerical/certificate refusal prompts independent convex solver/scaling alternative or code correction with qualification, not propagation or blind radius shrink. Lack of solver success is not a proof of infeasibility.",
+    "Local no-progress conclusion must retain tested qualified alternatives, represented-direction/noise resolution and relevant primal/dual evidence; it never proves global mission impossibility. No arbitrary count/time quota substitutes for this evidence."
+  ],
+  "source_count": 181,
+  "source_sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e",
+  "standing_user_authorization": {
+    "path": "/Users/agrudin/.codex/attachments/29b581a2-14d9-402f-bbbc-ac3ac6c872a8/Pasted text.txt",
+    "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+  },
+  "status": "prospective-external-design-only"
+}

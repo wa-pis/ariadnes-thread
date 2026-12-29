@@ -1,0 +1,31 @@
+{
+  "max_rss_bytes": 25329664,
+  "monotonic_ns": 43244030139750,
+  "observer_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/worker-death/plan.json"
+    ],
+    "birth": [
+      1798571554,
+      744730
+    ],
+    "coalitions": [
+      23861,
+      23862
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 27103,
+    "ppid": 1
+  },
+  "raw_wait_status": 9,
+  "returncode": -9,
+  "system_cpu_s": 0.009105,
+  "time_ns": 1798571555105878000,
+  "user_cpu_s": 0.046605999999999995,
+  "worker_pid": 27105,
+  "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
