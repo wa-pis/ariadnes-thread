@@ -2,9 +2,11 @@
 
 Date: 2026-12-27
 Decision status: accepted within the user's isolated CI-performance authorization
-Implementation: test-only repair implemented; local infrastructure verified; Linux performance and full qualification pending
+Implementation: historical be8 qualified twice on Linux; current9e74 integration published at4d3f160; terminal readiness is determined by two exact final-HEAD normal CI successes and external receipts
 Scope / milestone: test infrastructure only; no M3 scientific gate is completed
-Base revision: `7ab4ec64bf8cd1c2abcbbb391792894710b15055`
+Base revision: `7ab4ec64bf8cd1c2abcbbb391792894710b15055` (original historical measurement)
+Current integrated dev target: `9e74fa07831fad3b283495308df186c7b9173f86`
+Current measured diagnostic candidate: `4d3f160ae5b8786f7326a174d3d975099cf57517`
 Related OpenSpec: [operational tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#ci-performance-isolation), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-isolate-synthetic-ci-cost-without-weakening-integrity)
 Supersedes / Superseded by: none; ADR0454–0457 and all historical evidence remain unchanged
 
@@ -244,3 +246,157 @@ secret/JSON/URL removal. A deterministic disappearing-key regression proves
 the failure and correction. All93 infrastructure tests pass in12.72s; Ruff,
 strict all6 and workflow semantic checks pass. Corrected-revision Linux
 profiling, complete lanes and unchanged repeated success remain required.
+
+## Historical completed Linux qualification at be8
+
+
+The [Linux qualification report](experiments/0458-ci-performance/linux-qualification-report.md)
+and [final implementation receipt](experiments/0458-ci-performance/final-linux-qualification-01.json)
+record the historical completed checks of exact implementation
+`be8c0dd3413fc2f2eb96b91be83393f44749bd13`. The historical pending statements
+and failed attempts above remain their original stage records. Both
+[first complete CI](https://github.com/wa-pis/ariadnes-thread/actions/runs/52378517425)
+and [unchanged repeat](https://github.com/wa-pis/ariadnes-thread/actions/runs/52378599911)
+finish successfully with all four quality/portable/live/aggregate jobs.
+
+| Check | Historical evidence | First be8 run | Unchanged be8 repeat |
+| --- | --- | --- | --- |
+| Full portable |735 incomplete at its unchanged300-minute limit; earlier734 completed in16,117.708582s |9,367.964586s;12,394 passed +54 existing skips |10,552.528063s;12,394 passed +54 same skips |
+| Full live |735:1,022.499226s;484 passed +48 existing skips |628.166154s;484 passed +48 same skips |789.809862s;484 passed +48 same skips |
+| Ruff `src tests scripts` |Earlier evidence preserved |Pass |Pass |
+| OpenSpec1.12.0 `validate --all --strict --no-interactive` |Earlier evidence preserved |All six pass |All six pass |
+
+All four final lane artifacts have identical complete checkout snapshots,
+four-inventory collections and explicit Conda records. Every original node
+retains its lane and order:12,382 original portable nodes plus66 new
+infrastructure cases,532 unchanged live nodes and53 unchanged archive nodes;
+the actual all collection contains12,980 nodes. No node is omitted and no new
+skip or changed skip reason appears. The54 portable skips match complete734:
+53 archive setup skips and one existing platform-observation call skip, whose
+test module and observation input are byte-identical across734/735/be8.
+Incomplete735 portable does not acquire a synthetic final result. Live retains
+the same48 inspected platform/ABI exclusions. All51 original functions and290
+assertion ASTs in the five modified baseline test modules, every original
+decorator/parameter expression, production/environment/build/model bytes and
+the full-checkout history/integrity gates remain preserved.
+
+The [final paired diagnostic](https://github.com/wa-pis/ariadnes-thread/actions/runs/52378465183)
+retains a failed job conclusion because original baseline timeouts remain
+failures. Every candidate ordinary/counters/cProfile/strace pass, all115 focused
+nodes with every phase passed, and all20 manufactured scaling rows succeed;
+the final observer is warning-free. Both revisions use one resolved399-package
+Conda environment, byte-compared before/after editable installs. The relative
+`environment.yml` correction and setup-success gating are exercised; failure
+sanitation and upload remain unconditional.
+
+Ordinary precision nodes exceed83.12x/85.75x improvement against censored30s
+baseline timeouts. The step node exceeds96.51x on the first censored baseline
+observation and measures173.45x on the completed repeat pair. Separate counters
+observe59,581,073,347 logical pin-input bytes before versus67,794,876 after,
+with one baseline profile partial. Metadata attributes94.252% of baseline
+tracked bytes to the declared archive filename predicate, not94.252% of runtime.
+The unchanged two-freeze/independent-auditor pattern hashes the complete owned
+synthetic domain. Compact scaling stays at172 files/3,201,663 bytes per phase
+and approximately0.035s for all three phases across manufactured payload/file
+counts; the full128MiB-payload domain takes approximately0.234s. The report
+keeps ordinary timing, instrumented overhead, nested spans, logical I/O and
+selected syscall counts separate.
+
+Parent reuse retains all34 E46-entry and30 native-ignition-entry nodes with
+passed setup/call/teardown in both final portable runs. Their complete genuine
+execution/audit work remains: native-ignition aggregate call time is
+2,854.968031/3,025.411264s. Observed reporting-tool checkout falls from400–566s
+in an earlier stage to1–4s in be8; scientific source/history checkout remains
+full. A retained partial console line spans20.297734s for870 of993 parts;
+its complete line duration and isolated transport contribution are unknown.
+Neither observation establishes an exact whole-suite causal percentage.
+
+Historical full-suite timings have source/environment/runner/storage/cache
+confounders;735 portable is censored and734 is an earlier reference. Historical be8
+portable elapsed is41.878%/34.528% lower than734 and live is38.566%/22.757%
+lower than735 as observations, not controlled full-suite speedup estimates.
+Fresh processes do not establish cold OS caches. Sampled process I/O/RSS can
+overlap or miss children; full normal lanes do not record isolated snapshot
+timers, CPU models or storage throughput. Existing action Node20/Node24,
+auto-activation and `nodefaults` warnings are deferred maintenance. No timeout,
+scientific threshold or integrity check is increased, relaxed or disabled.
+
+At be8 qualification, publication remained confined to `fix/ci-performance`. Docs-only dev
+`16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c` was integrated into this branch with
+the executable/environment tree unchanged. The independent recovery record
+[0458 — Preserve interrupted balanced continuation and qualify durable recovery](0458-preserve-interrupted-balanced-continuation.md)
+retains its distinct historical slug and evidence. The researcher's checkout,
+Git metadata, Conda environment, processes, claims, results and resources remain
+outside this work; no merge or push into dev and no E46/M3 scientific status
+change occurs.
+
+## Current dev integration measurement and terminal verification
+
+Remote dev subsequently published recovery implementation
+`9e74fa07831fad3b283495308df186c7b9173f86`, including three changed and one new
+production module plus new recovery test cases. Its history and recovery
+records are integrated only into the isolated CI branch. Historical be8
+source/coverage/performance results remain valid for be8; they do not qualify
+this changed executable combination or the independent recovery episode.
+
+Candidate `4d3f160ae5b8786f7326a174d3d975099cf57517` retains all171 production
+Git entries, environment/build pins and `moon_to_mars.py` byte/mode-identical
+to current target9e74. These identity claims compare4d3 to9e74, not to7ab:
+be8's earlier170-production-entry identity against7ab remains historical.
+Both historical0458 filenames and every immutable recovery record remain
+preserved. This CI task does not execute recovery Next actions or modify its
+checkout, Git metadata, environment, processes, claims, results or resources.
+
+The [new diagnostic52413056536](https://github.com/wa-pis/ariadnes-thread/actions/runs/52413056536)
+compares baseline9e74 against candidate4d3 in the same byte-verified pinned
+environment and genuine complete checkout roots. Before paired timings, it
+editable-installs baseline then candidate with the original no-deps/
+no-build-isolation options, records/prepares each actual environment, performs
+real all/portable/live/archive collections and compares explicit Conda records.
+The comparison authenticates all eight inventory-file hashes, validates both
+partitions, requires every baseline node/order/lane and exact live/archive
+inventories, and allows added nodes only in the five named CI-infrastructure
+modules. Missing/invalid/duplicate/omitted/moved/reordered/unexpected nodes
+produce retained JSON failure evidence and prevent ordinary paired profiling.
+Focus/scaling still require successful environment setup; failure sanitation
+and upload remain unconditional. Its actual hosted collection/profile result
+is now verified by the independent27-gate audit; all checks pass with no
+errors. Genuine all inventories are12,946→13,047 and portable12,414→12,515;
+all101 additions are in the five permitted CI modules. Live532/archive53
+ordered inventories and all32 new recovery cases are retained. The corrected
+collection-only verifier preserves its initial failed receipt/code; it does
+not change full-CI runtime-completion requirements.
+
+The [integrated diagnostic inventory](experiments/0458-ci-performance/integrated-target-linux-diagnostic-01.json)
+links the actual collection/static/profile/environment records. Both paired
+revisions share five byte-identical389-package manifests, SHA256
+`dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843`.
+Historical be8 used399 packages. All12 direct versions/builds/URLs remain
+identical, but the transitive environment differs; comparisons across those
+generations are confounded. Current precision lower bounds are85.90x/88.63x,
+step196.70x/195.87x, with baseline timeouts preserved. All candidate modes,
+115 focused nodes/all345 phases in44.236395s and20 scaling rows pass without
+observer errors. Separate pin counts are62,550,456,653→67,949,625 logical bytes;
+all six producer freezes remain, with censored/partial baseline observation.
+Current archive filename shares94.263664%/94.278552% describe tree bytes, not
+runtime. Full source and current archive attribution remain in the report.
+No cold OS cache or exact whole-runtime causal share is inferred.
+
+The new lightweight comparison suite passes48 tests in1.10s; integrated
+development-only verification passes128 infrastructure tests in13.32s, global
+Ruff, strict OpenSpec all six and actionlint. These supplement actual hosted
+collections/profile; full final-head portable/live and unchanged-repeat
+qualification remain separate terminal gates.
+No timeout or scientific/integrity criterion is relaxed.
+
+After this measured diagnostic and the final actual remote-dev recheck,
+publish the final documentation/evidence commit without changing its reviewed
+executable tree. Then verify two complete normal CI runs on that one immutable
+published HEAD: full portable/live, Ruff, strict OpenSpec and aggregate gates,
+with exact inventories/skips/environment and full checkout equality. These
+terminal results remain separate external receipts outside Git so no result
+is included in the checkout it measures. This document records the pre-freeze
+snapshot; subsequent exact-HEAD Actions and external receipts determine
+terminal readiness without another evidence commit. Neither be8 receipts nor
+the4d3 diagnostic supply those terminal results. A changed executable tree
+requires fresh applicable measurements and full qualification.

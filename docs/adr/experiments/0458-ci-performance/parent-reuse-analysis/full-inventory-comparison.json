@@ -1,0 +1,738 @@
+{
+  "comparisons": [
+    {
+      "added_nodes": [
+        "tests/test_immutable_test_template.py::test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown[False]",
+        "tests/test_immutable_test_template.py::test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown[True]",
+        "tests/test_immutable_test_template.py::test_copy_refuses_overlap_and_linked_parent",
+        "tests/test_immutable_test_template.py::test_mutable_consumer_copies_cannot_contaminate_the_parent_or_each_other",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[addition]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[deletion]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[directory]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[link]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[stat-preserving-bytes]"
+      ],
+      "added_skip_node_phases": [],
+      "from_run": "52374394365",
+      "lane": "portable",
+      "original_order_preserved": true,
+      "pytest_process_delta_s": -822.5916882239999,
+      "removed_original_nodes": [],
+      "removed_skip_node_phases": [],
+      "reported_phase_delta_s": -807.2055866873725,
+      "same_exact_ordered_inventory": false,
+      "to_run": "52376340236"
+    },
+    {
+      "added_nodes": [],
+      "added_skip_node_phases": [],
+      "from_run": "52374394365",
+      "lane": "live",
+      "original_order_preserved": true,
+      "pytest_process_delta_s": -225.96460667099996,
+      "removed_original_nodes": [],
+      "removed_skip_node_phases": [],
+      "reported_phase_delta_s": -222.4649971320008,
+      "same_exact_ordered_inventory": true,
+      "to_run": "52376340236"
+    },
+    {
+      "added_nodes": [
+        "tests/test_immutable_test_template.py::test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown[False]",
+        "tests/test_immutable_test_template.py::test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown[True]",
+        "tests/test_immutable_test_template.py::test_copy_refuses_overlap_and_linked_parent",
+        "tests/test_immutable_test_template.py::test_mutable_consumer_copies_cannot_contaminate_the_parent_or_each_other",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[addition]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[deletion]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[directory]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[link]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[stat-preserving-bytes]"
+      ],
+      "added_skip_node_phases": [],
+      "from_run": "52374394365",
+      "lane": "portable",
+      "original_order_preserved": true,
+      "pytest_process_delta_s": -3474.212269980002,
+      "removed_original_nodes": [],
+      "removed_skip_node_phases": [],
+      "reported_phase_delta_s": -3416.636336149397,
+      "same_exact_ordered_inventory": false,
+      "to_run": "52377245184"
+    },
+    {
+      "added_nodes": [],
+      "added_skip_node_phases": [],
+      "from_run": "52374394365",
+      "lane": "live",
+      "original_order_preserved": true,
+      "pytest_process_delta_s": -388.541600462,
+      "removed_original_nodes": [],
+      "removed_skip_node_phases": [],
+      "reported_phase_delta_s": -385.0134775130023,
+      "same_exact_ordered_inventory": true,
+      "to_run": "52377245184"
+    },
+    {
+      "added_nodes": [
+        "tests/test_ci_observability.py::test_redaction_tolerates_environment_keys_disappearing_during_value_lookup",
+        "tests/test_immutable_test_template.py::test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown[False]",
+        "tests/test_immutable_test_template.py::test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown[True]",
+        "tests/test_immutable_test_template.py::test_copy_refuses_overlap_and_linked_parent",
+        "tests/test_immutable_test_template.py::test_mutable_consumer_copies_cannot_contaminate_the_parent_or_each_other",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[addition]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[deletion]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[directory]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[link]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[stat-preserving-bytes]"
+      ],
+      "added_skip_node_phases": [],
+      "from_run": "52374394365",
+      "lane": "portable",
+      "original_order_preserved": true,
+      "pytest_process_delta_s": -4915.448025250002,
+      "removed_original_nodes": [],
+      "removed_skip_node_phases": [],
+      "reported_phase_delta_s": -4844.413601154376,
+      "same_exact_ordered_inventory": false,
+      "to_run": "52378517425"
+    },
+    {
+      "added_nodes": [],
+      "added_skip_node_phases": [],
+      "from_run": "52374394365",
+      "lane": "live",
+      "original_order_preserved": true,
+      "pytest_process_delta_s": -388.54709726300007,
+      "removed_original_nodes": [],
+      "removed_skip_node_phases": [],
+      "reported_phase_delta_s": -384.8556333610053,
+      "same_exact_ordered_inventory": true,
+      "to_run": "52378517425"
+    },
+    {
+      "added_nodes": [
+        "tests/test_ci_observability.py::test_redaction_tolerates_environment_keys_disappearing_during_value_lookup",
+        "tests/test_immutable_test_template.py::test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown[False]",
+        "tests/test_immutable_test_template.py::test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown[True]",
+        "tests/test_immutable_test_template.py::test_copy_refuses_overlap_and_linked_parent",
+        "tests/test_immutable_test_template.py::test_mutable_consumer_copies_cannot_contaminate_the_parent_or_each_other",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[addition]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[deletion]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[directory]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[link]",
+        "tests/test_immutable_test_template.py::test_shared_parent_guard_rejects_all_member_changes[stat-preserving-bytes]"
+      ],
+      "added_skip_node_phases": [],
+      "from_run": "52374394365",
+      "lane": "portable",
+      "original_order_preserved": true,
+      "pytest_process_delta_s": -3730.8845486050013,
+      "removed_original_nodes": [],
+      "removed_skip_node_phases": [],
+      "reported_phase_delta_s": -3669.363619655338,
+      "same_exact_ordered_inventory": false,
+      "to_run": "52378599911"
+    },
+    {
+      "added_nodes": [],
+      "added_skip_node_phases": [],
+      "from_run": "52374394365",
+      "lane": "live",
+      "original_order_preserved": true,
+      "pytest_process_delta_s": -226.90338937800004,
+      "removed_original_nodes": [],
+      "removed_skip_node_phases": [],
+      "reported_phase_delta_s": -223.33493726199913,
+      "same_exact_ordered_inventory": true,
+      "to_run": "52378599911"
+    }
+  ],
+  "inventory_digest_format": "SHA-256 of ordered UTF-8 node IDs, each prefixed by its 8-byte big-endian byte length.",
+  "limits": [
+    "This final comparison reads retained ordered pytest selections once after all five official artifact payloads were independently authenticated.",
+    "Node inventories and unchanged skip node/phase sets confirm coverage identity; they do not alone prove assertion semantics.",
+    "All full checkout before/after equality results and gate results are reused from the independent artifact audit; snapshots and ZIPs are not reopened.",
+    "Timed pytest process elapsed includes startup, collection, report hooks and console drain in addition to reported test phases.",
+    "Setup reports combine their requested fixtures; the removed duplicate builder has no isolated monotonic timer.",
+    "Kernel flavor and runner IDs are recorded; actual CPU model, physical provider, storage throughput and OS cache state were not measured.",
+    "Cross-run elapsed/setup differences remain observational despite equal Conda inventory and unchanged required target node IDs."
+  ],
+  "runs": [
+    {
+      "description": "compact repair; duplicate module templates",
+      "head": "63eb71c604b58c3ad24571ee8e4406d89eb1b52e",
+      "lanes": {
+        "live": {
+          "conda_explicit_sha256": "8900686a66efa163cfc1a2d319516aeab75c26de091e2b8079833e6dc351e22b",
+          "ordered_node_ids_sha256": "96189d3d76500fa22680479db3db501a7cf10a2efb015b577cdaecb2215e15ed",
+          "phase_outcomes": {
+            "call:passed": 484,
+            "call:skipped": 3,
+            "setup:passed": 487,
+            "setup:skipped": 45,
+            "teardown:passed": 532
+          },
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+          "pytest_process_elapsed_s": 1016.713251462,
+          "reported_phase_total_s": 1006.6015065850019,
+          "result_checks": {
+            "at_least_one_pass": true,
+            "checkout_unchanged": true,
+            "collection_partition": true,
+            "complete": true,
+            "junit_complete": true,
+            "junit_success": true,
+            "nonempty": true,
+            "pytest_success": true,
+            "same_order_and_collection": true
+          },
+          "runner_name": "GitHub Actions 1000066293",
+          "selected_count": 532,
+          "skip_node_phase_count": 48,
+          "snapshot_equal": true,
+          "target_largest_setups": [],
+          "target_modules": {
+            "tests/test_e46_entry.py": null,
+            "tests/test_native_ignition_entry.py": null
+          },
+          "unattributed_process_minus_phase_s": 10.11174487699816
+        },
+        "portable": {
+          "conda_explicit_sha256": "8900686a66efa163cfc1a2d319516aeab75c26de091e2b8079833e6dc351e22b",
+          "ordered_node_ids_sha256": "1026e0eb5b2adbc01490589aaf9d966c2168f78800248eca90e4981d09f19af4",
+          "phase_outcomes": {
+            "call:passed": 12384,
+            "call:skipped": 1,
+            "setup:passed": 12385,
+            "setup:skipped": 53,
+            "teardown:passed": 12438
+          },
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+          "pytest_process_elapsed_s": 14283.412611650001,
+          "reported_phase_total_s": 14096.467097414346,
+          "result_checks": {
+            "at_least_one_pass": true,
+            "checkout_unchanged": true,
+            "collection_partition": true,
+            "complete": true,
+            "junit_complete": true,
+            "junit_success": true,
+            "nonempty": true,
+            "pytest_success": true,
+            "same_order_and_collection": true
+          },
+          "runner_name": "GitHub Actions 1000066294",
+          "selected_count": 12438,
+          "skip_node_phase_count": 54,
+          "snapshot_equal": true,
+          "target_largest_setups": [
+            {
+              "duration_s": 1243.0315103609996,
+              "node": "tests/test_e46_entry.py::test_actual_cold_entry_all_modes_use_complete_raw_qualification_and_independent_audit",
+              "outcome": "passed"
+            },
+            {
+              "duration_s": 888.5080796000002,
+              "node": "tests/test_native_ignition_entry.py::test_full4398_per_profile_actual_cold_entry_and_independent_audit",
+              "outcome": "passed"
+            }
+          ],
+          "target_modules": {
+            "tests/test_e46_entry.py": {
+              "call_s": 29.723616837002282,
+              "phase_counts": {
+                "call:passed": 34,
+                "setup:passed": 34,
+                "teardown:passed": 34
+              },
+              "reported_nodes": 34,
+              "selected": 34,
+              "setup_s": 1243.2626323550012,
+              "started": 34,
+              "teardown_s": 0.0052430589989853615
+            },
+            "tests/test_native_ignition_entry.py": {
+              "call_s": 4077.0758403459986,
+              "phase_counts": {
+                "call:passed": 30,
+                "setup:passed": 30,
+                "teardown:passed": 30
+              },
+              "reported_nodes": 30,
+              "selected": 30,
+              "setup_s": 893.2826473440045,
+              "started": 30,
+              "teardown_s": 0.005038083994804765
+            }
+          },
+          "unattributed_process_minus_phase_s": 186.94551423565463
+        }
+      },
+      "run_id": "52374394365",
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52374394365",
+      "workflow_conclusion": "success",
+      "workflow_status": "completed"
+    },
+    {
+      "description": "shared template; pre-observer-race-fix",
+      "head": "d00ed187ea5773ebebe99e4e7619d7f2bc6350a3",
+      "lanes": {
+        "live": {
+          "conda_explicit_sha256": "8900686a66efa163cfc1a2d319516aeab75c26de091e2b8079833e6dc351e22b",
+          "ordered_node_ids_sha256": "96189d3d76500fa22680479db3db501a7cf10a2efb015b577cdaecb2215e15ed",
+          "phase_outcomes": {
+            "call:passed": 484,
+            "call:skipped": 3,
+            "setup:passed": 487,
+            "setup:skipped": 45,
+            "teardown:passed": 532
+          },
+          "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+          "pytest_process_elapsed_s": 790.7486447910001,
+          "reported_phase_total_s": 784.136509453001,
+          "result_checks": {
+            "at_least_one_pass": true,
+            "checkout_unchanged": true,
+            "collection_partition": true,
+            "complete": true,
+            "junit_complete": true,
+            "junit_success": true,
+            "nonempty": true,
+            "pytest_success": true,
+            "same_order_and_collection": true
+          },
+          "runner_name": "GitHub Actions 1000066305",
+          "selected_count": 532,
+          "skip_node_phase_count": 48,
+          "snapshot_equal": true,
+          "target_largest_setups": [],
+          "target_modules": {
+            "tests/test_e46_entry.py": null,
+            "tests/test_native_ignition_entry.py": null
+          },
+          "unattributed_process_minus_phase_s": 6.612135337999007
+        },
+        "portable": {
+          "conda_explicit_sha256": "8900686a66efa163cfc1a2d319516aeab75c26de091e2b8079833e6dc351e22b",
+          "ordered_node_ids_sha256": "14d60145391229da594b68235dcbd523f67d1d0efe90891dd89f672f9c0ac497",
+          "phase_outcomes": {
+            "call:passed": 12393,
+            "call:skipped": 1,
+            "setup:passed": 12394,
+            "setup:skipped": 53,
+            "teardown:passed": 12447
+          },
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+          "pytest_process_elapsed_s": 13460.820923426001,
+          "reported_phase_total_s": 13289.261510726974,
+          "result_checks": {
+            "at_least_one_pass": true,
+            "checkout_unchanged": true,
+            "collection_partition": true,
+            "complete": true,
+            "junit_complete": true,
+            "junit_success": true,
+            "nonempty": true,
+            "pytest_success": true,
+            "same_order_and_collection": true
+          },
+          "runner_name": "GitHub Actions 1000066306",
+          "selected_count": 12447,
+          "skip_node_phase_count": 54,
+          "snapshot_equal": true,
+          "target_largest_setups": [
+            {
+              "duration_s": 1224.7361692050001,
+              "node": "tests/test_e46_entry.py::test_actual_cold_entry_all_modes_use_complete_raw_qualification_and_independent_audit",
+              "outcome": "passed"
+            },
+            {
+              "duration_s": 405.75795021999966,
+              "node": "tests/test_native_ignition_entry.py::test_full4398_per_profile_actual_cold_entry_and_independent_audit",
+              "outcome": "passed"
+            }
+          ],
+          "target_modules": {
+            "tests/test_e46_entry.py": {
+              "call_s": 30.20753226299911,
+              "phase_counts": {
+                "call:passed": 34,
+                "setup:passed": 34,
+                "teardown:passed": 34
+              },
+              "reported_nodes": 34,
+              "selected": 34,
+              "setup_s": 1224.959332742,
+              "started": 34,
+              "teardown_s": 0.005157628999484132
+            },
+            "tests/test_native_ignition_entry.py": {
+              "call_s": 4030.194899295,
+              "phase_counts": {
+                "call:passed": 30,
+                "setup:passed": 30,
+                "teardown:passed": 30
+              },
+              "reported_nodes": 30,
+              "selected": 30,
+              "setup_s": 410.4699568659971,
+              "started": 30,
+              "teardown_s": 0.005067123998742318
+            }
+          },
+          "unattributed_process_minus_phase_s": 171.55941269902723
+        }
+      },
+      "run_id": "52376340236",
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52376340236",
+      "workflow_conclusion": "success",
+      "workflow_status": "completed"
+    },
+    {
+      "description": "shared template; pre-observer-race-fix repeat",
+      "head": "d00ed187ea5773ebebe99e4e7619d7f2bc6350a3",
+      "lanes": {
+        "live": {
+          "conda_explicit_sha256": "8900686a66efa163cfc1a2d319516aeab75c26de091e2b8079833e6dc351e22b",
+          "ordered_node_ids_sha256": "96189d3d76500fa22680479db3db501a7cf10a2efb015b577cdaecb2215e15ed",
+          "phase_outcomes": {
+            "call:passed": 484,
+            "call:skipped": 3,
+            "setup:passed": 487,
+            "setup:skipped": 45,
+            "teardown:passed": 532
+          },
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+          "pytest_process_elapsed_s": 628.171651,
+          "reported_phase_total_s": 621.5880290719996,
+          "result_checks": {
+            "at_least_one_pass": true,
+            "checkout_unchanged": true,
+            "collection_partition": true,
+            "complete": true,
+            "junit_complete": true,
+            "junit_success": true,
+            "nonempty": true,
+            "pytest_success": true,
+            "same_order_and_collection": true
+          },
+          "runner_name": "GitHub Actions 1000066348",
+          "selected_count": 532,
+          "skip_node_phase_count": 48,
+          "snapshot_equal": true,
+          "target_largest_setups": [],
+          "target_modules": {
+            "tests/test_e46_entry.py": null,
+            "tests/test_native_ignition_entry.py": null
+          },
+          "unattributed_process_minus_phase_s": 6.583621928000412
+        },
+        "portable": {
+          "conda_explicit_sha256": "8900686a66efa163cfc1a2d319516aeab75c26de091e2b8079833e6dc351e22b",
+          "ordered_node_ids_sha256": "14d60145391229da594b68235dcbd523f67d1d0efe90891dd89f672f9c0ac497",
+          "phase_outcomes": {
+            "call:passed": 12393,
+            "call:skipped": 1,
+            "setup:passed": 12394,
+            "setup:skipped": 53,
+            "teardown:passed": 12447
+          },
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+          "pytest_process_elapsed_s": 10809.200341669999,
+          "reported_phase_total_s": 10679.83076126495,
+          "result_checks": {
+            "at_least_one_pass": true,
+            "checkout_unchanged": true,
+            "collection_partition": true,
+            "complete": true,
+            "junit_complete": true,
+            "junit_success": true,
+            "nonempty": true,
+            "pytest_success": true,
+            "same_order_and_collection": true
+          },
+          "runner_name": "GitHub Actions 1000066340",
+          "selected_count": 12447,
+          "skip_node_phase_count": 54,
+          "snapshot_equal": true,
+          "target_largest_setups": [
+            {
+              "duration_s": 943.481622119,
+              "node": "tests/test_e46_entry.py::test_actual_cold_entry_all_modes_use_complete_raw_qualification_and_independent_audit",
+              "outcome": "passed"
+            },
+            {
+              "duration_s": 373.9345760020001,
+              "node": "tests/test_native_ignition_entry.py::test_full4398_per_profile_actual_cold_entry_and_independent_audit",
+              "outcome": "passed"
+            }
+          ],
+          "target_modules": {
+            "tests/test_e46_entry.py": {
+              "call_s": 36.18851956499964,
+              "phase_counts": {
+                "call:passed": 34,
+                "setup:passed": 34,
+                "teardown:passed": 34
+              },
+              "reported_nodes": 34,
+              "selected": 34,
+              "setup_s": 943.6643443729995,
+              "started": 34,
+              "teardown_s": 0.004331655999749273
+            },
+            "tests/test_native_ignition_entry.py": {
+              "call_s": 3035.1175433600015,
+              "phase_counts": {
+                "call:passed": 30,
+                "setup:passed": 30,
+                "teardown:passed": 30
+              },
+              "reported_nodes": 30,
+              "selected": 30,
+              "setup_s": 386.67575333900095,
+              "started": 30,
+              "teardown_s": 0.003914651002105529
+            }
+          },
+          "unattributed_process_minus_phase_s": 129.36958040504942
+        }
+      },
+      "run_id": "52377245184",
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52377245184",
+      "workflow_conclusion": "success",
+      "workflow_status": "completed"
+    },
+    {
+      "description": "exact final shared template",
+      "head": "be8c0dd3413fc2f2eb96b91be83393f44749bd13",
+      "lanes": {
+        "live": {
+          "conda_explicit_sha256": "8900686a66efa163cfc1a2d319516aeab75c26de091e2b8079833e6dc351e22b",
+          "ordered_node_ids_sha256": "96189d3d76500fa22680479db3db501a7cf10a2efb015b577cdaecb2215e15ed",
+          "phase_outcomes": {
+            "call:passed": 484,
+            "call:skipped": 3,
+            "setup:passed": 487,
+            "setup:skipped": 45,
+            "teardown:passed": 532
+          },
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+          "pytest_process_elapsed_s": 628.166154199,
+          "reported_phase_total_s": 621.7458732239966,
+          "result_checks": {
+            "at_least_one_pass": true,
+            "checkout_unchanged": true,
+            "collection_partition": true,
+            "complete": true,
+            "junit_complete": true,
+            "junit_success": true,
+            "nonempty": true,
+            "pytest_success": true,
+            "same_order_and_collection": true
+          },
+          "runner_name": "GitHub Actions 1000066409",
+          "selected_count": 532,
+          "skip_node_phase_count": 48,
+          "snapshot_equal": true,
+          "target_largest_setups": [],
+          "target_modules": {
+            "tests/test_e46_entry.py": null,
+            "tests/test_native_ignition_entry.py": null
+          },
+          "unattributed_process_minus_phase_s": 6.420280975003379
+        },
+        "portable": {
+          "conda_explicit_sha256": "8900686a66efa163cfc1a2d319516aeab75c26de091e2b8079833e6dc351e22b",
+          "ordered_node_ids_sha256": "b2889be11d84088b859f37396dd5f3e48d56e5d82273417a16a576c0b533dc9c",
+          "phase_outcomes": {
+            "call:passed": 12394,
+            "call:skipped": 1,
+            "setup:passed": 12395,
+            "setup:skipped": 53,
+            "teardown:passed": 12448
+          },
+          "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+          "pytest_process_elapsed_s": 9367.9645864,
+          "reported_phase_total_s": 9252.05349625997,
+          "result_checks": {
+            "at_least_one_pass": true,
+            "checkout_unchanged": true,
+            "collection_partition": true,
+            "complete": true,
+            "junit_complete": true,
+            "junit_success": true,
+            "nonempty": true,
+            "pytest_success": true,
+            "same_order_and_collection": true
+          },
+          "runner_name": "GitHub Actions 1000066415",
+          "selected_count": 12448,
+          "skip_node_phase_count": 54,
+          "snapshot_equal": true,
+          "target_largest_setups": [
+            {
+              "duration_s": 877.220377908,
+              "node": "tests/test_e46_entry.py::test_actual_cold_entry_all_modes_use_complete_raw_qualification_and_independent_audit",
+              "outcome": "passed"
+            },
+            {
+              "duration_s": 282.67674712100006,
+              "node": "tests/test_native_ignition_entry.py::test_full4398_per_profile_actual_cold_entry_and_independent_audit",
+              "outcome": "passed"
+            }
+          ],
+          "target_modules": {
+            "tests/test_e46_entry.py": {
+              "call_s": 31.620090877000052,
+              "phase_counts": {
+                "call:passed": 34,
+                "setup:passed": 34,
+                "teardown:passed": 34
+              },
+              "reported_nodes": 34,
+              "selected": 34,
+              "setup_s": 877.3705124920011,
+              "started": 34,
+              "teardown_s": 0.003736686999900485
+            },
+            "tests/test_native_ignition_entry.py": {
+              "call_s": 2854.968030826998,
+              "phase_counts": {
+                "call:passed": 30,
+                "setup:passed": 30,
+                "teardown:passed": 30
+              },
+              "reported_nodes": 30,
+              "selected": 30,
+              "setup_s": 294.202646476002,
+              "started": 30,
+              "teardown_s": 0.003931253000246215
+            }
+          },
+          "unattributed_process_minus_phase_s": 115.91109014002905
+        }
+      },
+      "run_id": "52378517425",
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52378517425",
+      "workflow_conclusion": "success",
+      "workflow_status": "completed"
+    },
+    {
+      "description": "exact final unchanged-revision repeat",
+      "head": "be8c0dd3413fc2f2eb96b91be83393f44749bd13",
+      "lanes": {
+        "live": {
+          "conda_explicit_sha256": "8900686a66efa163cfc1a2d319516aeab75c26de091e2b8079833e6dc351e22b",
+          "ordered_node_ids_sha256": "96189d3d76500fa22680479db3db501a7cf10a2efb015b577cdaecb2215e15ed",
+          "phase_outcomes": {
+            "call:passed": 484,
+            "call:skipped": 3,
+            "setup:passed": 487,
+            "setup:skipped": 45,
+            "teardown:passed": 532
+          },
+          "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+          "pytest_process_elapsed_s": 789.809862084,
+          "reported_phase_total_s": 783.2665693230027,
+          "result_checks": {
+            "at_least_one_pass": true,
+            "checkout_unchanged": true,
+            "collection_partition": true,
+            "complete": true,
+            "junit_complete": true,
+            "junit_success": true,
+            "nonempty": true,
+            "pytest_success": true,
+            "same_order_and_collection": true
+          },
+          "runner_name": "GitHub Actions 1000066420",
+          "selected_count": 532,
+          "skip_node_phase_count": 48,
+          "snapshot_equal": true,
+          "target_largest_setups": [],
+          "target_modules": {
+            "tests/test_e46_entry.py": null,
+            "tests/test_native_ignition_entry.py": null
+          },
+          "unattributed_process_minus_phase_s": 6.543292760997247
+        },
+        "portable": {
+          "conda_explicit_sha256": "8900686a66efa163cfc1a2d319516aeab75c26de091e2b8079833e6dc351e22b",
+          "ordered_node_ids_sha256": "b2889be11d84088b859f37396dd5f3e48d56e5d82273417a16a576c0b533dc9c",
+          "phase_outcomes": {
+            "call:passed": 12394,
+            "call:skipped": 1,
+            "setup:passed": 12395,
+            "setup:skipped": 53,
+            "teardown:passed": 12448
+          },
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+          "pytest_process_elapsed_s": 10552.528063045,
+          "reported_phase_total_s": 10427.103477759008,
+          "result_checks": {
+            "at_least_one_pass": true,
+            "checkout_unchanged": true,
+            "collection_partition": true,
+            "complete": true,
+            "junit_complete": true,
+            "junit_success": true,
+            "nonempty": true,
+            "pytest_success": true,
+            "same_order_and_collection": true
+          },
+          "runner_name": "GitHub Actions 1000066419",
+          "selected_count": 12448,
+          "skip_node_phase_count": 54,
+          "snapshot_equal": true,
+          "target_largest_setups": [
+            {
+              "duration_s": 934.1091208949999,
+              "node": "tests/test_e46_entry.py::test_actual_cold_entry_all_modes_use_complete_raw_qualification_and_independent_audit",
+              "outcome": "passed"
+            },
+            {
+              "duration_s": 321.41690578299995,
+              "node": "tests/test_native_ignition_entry.py::test_full4398_per_profile_actual_cold_entry_and_independent_audit",
+              "outcome": "passed"
+            }
+          ],
+          "target_modules": {
+            "tests/test_e46_entry.py": {
+              "call_s": 36.581196046,
+              "phase_counts": {
+                "call:passed": 34,
+                "setup:passed": 34,
+                "teardown:passed": 34
+              },
+              "reported_nodes": 34,
+              "selected": 34,
+              "setup_s": 934.2837195460002,
+              "started": 34,
+              "teardown_s": 0.004271169999867652
+            },
+            "tests/test_native_ignition_entry.py": {
+              "call_s": 3025.411264498997,
+              "phase_counts": {
+                "call:passed": 30,
+                "setup:passed": 30,
+                "teardown:passed": 30
+              },
+              "reported_nodes": 30,
+              "selected": 30,
+              "setup_s": 333.56215811800075,
+              "started": 30,
+              "teardown_s": 0.004102093998426426
+            }
+          },
+          "unattributed_process_minus_phase_s": 125.42458528599127
+        }
+      },
+      "run_id": "52378599911",
+      "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52378599911",
+      "workflow_conclusion": "success",
+      "workflow_status": "completed"
+    }
+  ],
+  "source": "/Users/agrudin/ariadna/ci-performance-20261228/continuation-01/parent-reuse-analysis/summary.json"
+}

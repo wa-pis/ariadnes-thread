@@ -1,0 +1,189 @@
+{
+  "all_static_checks_passed": true,
+  "audit_scope": "Read-only exact Git objects in isolated continued-source; static AST/tree comparison only.",
+  "baseline_sha": "7ab4ec64bf8cd1c2abcbbb391792894710b15055",
+  "baseline_test_modules": 342,
+  "candidate_sha": "be8c0dd3413fc2f2eb96b91be83393f44749bd13",
+  "candidate_test_modules": 346,
+  "caveats": [
+    "Exact parameterized nodeid preservation needs hosted inventory comparison; AST decorators include unchanged literal values and unchanged symbolic expressions but do not evaluate pytest IDs.",
+    "Production/environment/build/model Git blob and mode identity establishes static equivalence, not resolved cross-run dependency equality; hosted explicit Conda packages are required.",
+    "No tests, native calls, scientific process/claims/resources, source mutations or Git mutations performed by this audit.",
+    "Hosted full portable/live completion, no new skips, unchanged complete checkout snapshots, focused failures and repeated success must be verified separately.",
+    "Sparse reporting checkout intentionally omits large documents/archives only from tooling; measured source checkout has no sparse setting and fetch-depth0. Runtime history/snapshot checks remain unchanged."
+  ],
+  "checks": {
+    "all_original_modified_test_identities_and_assertions_preserved": true,
+    "all_original_report_checks_preserved": true,
+    "all_original_test_modules_retained": true,
+    "baseline_candidate_environment_cmp": true,
+    "conftest_all_original_functions_and_classifications_unchanged": true,
+    "environment_relative_workspace_file": true,
+    "existing_ci_timeouts_unchanged": true,
+    "failure_evidence_sanitize_and_upload_always": true,
+    "final_partition_check": true,
+    "full_ruff_enabled": true,
+    "lane_options_unchanged": true,
+    "measured_source_full_history": true,
+    "no_failure_suppression": true,
+    "one_shared_environment_for_both": true,
+    "passive_report_plugin_unchanged": true,
+    "redaction_change_limited_to_snapshot_keys_and_get_default": true,
+    "redaction_disappearing_key_regression_present": true,
+    "sparse_only_reporting_tools": true,
+    "standalone_partition_precondition": true,
+    "strict_openspec_all_enabled": true,
+    "tooling_candidate_environment_cmp": true,
+    "two_always_diagnostics_require_environment_success": true
+  },
+  "conftest_classification_assignments": {
+    "ARCHIVE_TESTS": true,
+    "LIVE_TESTS": true,
+    "_NATIVE": true,
+    "_finder": true,
+    "_offline_active": true
+  },
+  "conftest_original_function_count": 5,
+  "fixture_change": "One lazy session-scoped real artificial ignition parent replaces repeated module construction. Every consumer gets an independent copy; shared parent bytes/member inventory is checked at teardown; mutation refusal and cross-module independence have dedicated tests. This review does not execute them.",
+  "modified_baseline_test_modules": {
+    "tests/test_ci_observability.py": {
+      "added": [
+        "test_actual_collections_preserve_archive_selection_and_reject_an_omitted_node",
+        "test_collection_validation_rejects_incomplete_or_ambiguous_inventories",
+        "test_failed_collection_keeps_all_reports_without_validating_partial_inventories",
+        "test_redaction_tolerates_environment_keys_disappearing_during_value_lookup",
+        "test_standalone_lane_refuses_invalid_partition_before_starting_any_tests"
+      ],
+      "baseline_functions": 16,
+      "candidate_functions": 21,
+      "candidate_sha256": "59a14bdc1da09897c78b9079f47b83e3d964c473e397f78c169a47ec7baabd40",
+      "changed_args": [],
+      "changed_decorators_including_parameter_values": [],
+      "original_assertion_count": 78,
+      "removed": [],
+      "removed_or_changed_assertions": {}
+    },
+    "tests/test_e46_entry.py": {
+      "added": [],
+      "baseline_functions": 10,
+      "candidate_functions": 10,
+      "candidate_sha256": "4ef15b15c7ccd29aabbefeabbcf044c59a2f2e2f3ec282979ef0fda82d198783",
+      "changed_args": [],
+      "changed_decorators_including_parameter_values": [],
+      "original_assertion_count": 54,
+      "removed": [],
+      "removed_or_changed_assertions": {}
+    },
+    "tests/test_native_ignition_entry.py": {
+      "added": [],
+      "baseline_functions": 9,
+      "candidate_functions": 9,
+      "candidate_sha256": "6c75a2fe591750daa30536aff12fd417dd0f9af10e530e39ce0e20dcfa4e3b48",
+      "changed_args": [],
+      "changed_decorators_including_parameter_values": [],
+      "original_assertion_count": 64,
+      "removed": [],
+      "removed_or_changed_assertions": {}
+    },
+    "tests/test_research_precision_campaign.py": {
+      "added": [],
+      "baseline_functions": 12,
+      "candidate_functions": 12,
+      "candidate_sha256": "e14720bea8e5ea1ef8fbc9ed811e1b7ed351d0d681efa0a690abeab852972b1a",
+      "changed_args": [],
+      "changed_decorators_including_parameter_values": [],
+      "original_assertion_count": 55,
+      "removed": [],
+      "removed_or_changed_assertions": {}
+    },
+    "tests/test_research_step_refinement_campaign.py": {
+      "added": [],
+      "baseline_functions": 4,
+      "candidate_functions": 4,
+      "candidate_sha256": "061fac670e6f2976afd7aac8f01837252a174bcba2a74482861ed2ae2747e56d",
+      "changed_args": [],
+      "changed_decorators_including_parameter_values": [],
+      "original_assertion_count": 39,
+      "removed": [],
+      "removed_or_changed_assertions": {}
+    }
+  },
+  "preserved_original_report_checks": [
+    "at_least_one_pass",
+    "checkout_unchanged",
+    "complete",
+    "junit_complete",
+    "junit_success",
+    "nonempty",
+    "pytest_success",
+    "same_order_and_collection"
+  ],
+  "prior_review_preserved": "final-static-review.json (d00ed187ea5773ebebe99e4e7619d7f2bc6350a3)",
+  "production_environment_build_model": {
+    "build": {
+      "byte_and_mode_identity": true,
+      "git_tree_inventory_sha256": "831dbd97a1ae4ee72699bcde97d8fba8c0c0936d457be7e7acd38df887e6623d",
+      "paths": [
+        "pyproject.toml",
+        "setup.py",
+        "setup.cfg",
+        "Makefile"
+      ],
+      "tree_entries": 2
+    },
+    "educational_model": {
+      "byte_and_mode_identity": true,
+      "git_tree_inventory_sha256": "e664bfa42dc5b8390b1ebacee20546778a1a7afdf0b1884413d294a36b4d00e9",
+      "paths": [
+        "moon_to_mars.py"
+      ],
+      "tree_entries": 1
+    },
+    "environment": {
+      "byte_and_mode_identity": true,
+      "git_tree_inventory_sha256": "cb05118b8c3e498639c64f7836665094dfb3df60d138326357d55d4683cbfe75",
+      "paths": [
+        "environment.yml"
+      ],
+      "tree_entries": 1
+    },
+    "production": {
+      "byte_and_mode_identity": true,
+      "git_tree_inventory_sha256": "c574b2ea05fa6e6b2d5ee3c1ac13398c473ee4e067b0823886e45ff9b9e6028e",
+      "paths": [
+        "src"
+      ],
+      "tree_entries": 170
+    }
+  },
+  "protected_original_runner_functions": {
+    "history": true,
+    "prepare": true,
+    "pytest_environment": true,
+    "smoke": true,
+    "snapshot": true
+  },
+  "recorded_at_utc": "2026-12-28T20:26:26.677213+00:00",
+  "redaction_change": "Only iteration uses a snapshot of environment key names and get(name, empty default); all original secret matching, spelling escapes, URL rules and JSON redaction branches are AST-identical. Dedicated deterministic disappearing-key test added.",
+  "reviewed_file_sha256": {
+    ".github/workflows/ci-performance.yml": "40449d71afb80247d470d3876953c52ae8fd661cdd1b0ae549aa3ab8b4e5dca5",
+    ".github/workflows/ci.yml": "348dbad9c1d045b934879740f5e50af64b2dcbe21f28281f1ac41bcf4008f77f",
+    "Makefile": "6e507aeabe49c27af784d6db830b39b3d22845fce9b6f51f1319f4d956e864e9",
+    "environment.yml": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7",
+    "moon_to_mars.py": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+    "pyproject.toml": "95b324dd8d3a414e350c5ebf919cc63fa2e94b857bebe67f8a6b6f0a1e53f148",
+    "scripts/ci_common.py": "83b46cae919fddec393a8e35884e55cd53039dbd954702775fc8595a178799ca",
+    "scripts/ci_report.py": "9300b571fa442534ed63cdf78e104dd0c718566c4a6a82b3491e5682f24a6af0",
+    "scripts/ci_runner.py": "ad669cc811bf3b0f1a88a5a36aa1875732eada90b58c4f93e0addaa2b97dd130",
+    "tests/conftest.py": "f5092c4395892835afb489658718cdaf1a044167d89b18d23491232083de4bde",
+    "tests/immutable_test_template.py": "d30bc970911c6e9bbc09bf7ce25176eddc3bbeb3946b4bf4f8e7abd1f753b55e",
+    "tests/precision_test_checkout.py": "af3fc7829f02843ba4aa1421cb7c413dce327169fcc3aed693e10a8d6118bed9",
+    "tests/test_ci_observability.py": "59a14bdc1da09897c78b9079f47b83e3d964c473e397f78c169a47ec7baabd40",
+    "tests/test_e46_entry.py": "4ef15b15c7ccd29aabbefeabbcf044c59a2f2e2f3ec282979ef0fda82d198783",
+    "tests/test_immutable_test_template.py": "d37fc1e2f8b6ab04ea5762bd562a6d1c855f9a2b688dc3cc2bf381db12df6cee",
+    "tests/test_native_ignition_entry.py": "6c75a2fe591750daa30536aff12fd417dd0f9af10e530e39ce0e20dcfa4e3b48",
+    "tests/test_precision_test_checkout.py": "17cf6c22e192647343c893fae98a3283daadcbd7468177a45fff3730a3274cc3",
+    "tests/test_research_precision_campaign.py": "e14720bea8e5ea1ef8fbc9ed811e1b7ed351d0d681efa0a690abeab852972b1a",
+    "tests/test_research_step_refinement_campaign.py": "061fac670e6f2976afd7aac8f01837252a174bcba2a74482861ed2ae2747e56d"
+  }
+}

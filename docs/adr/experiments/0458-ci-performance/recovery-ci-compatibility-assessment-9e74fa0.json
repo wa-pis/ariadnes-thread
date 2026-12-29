@@ -1,0 +1,228 @@
+{
+  "all_overlap": [
+    "CURRENT_STATE.md",
+    "openspec/changes/refine-physical-trajectory/tasks.md",
+    "tests/test_e46_entry.py"
+  ],
+  "base_sha": "16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c",
+  "changed_dev_production": [
+    "src/space_nav/research_e41/continuation.py",
+    "src/space_nav/research_e41/continuation_entry.py",
+    "src/space_nav/research_e41/continuation_recovery.py",
+    "src/space_nav/research_e41/continuation_store.py"
+  ],
+  "ci_sha": "be8c0dd3413fc2f2eb96b91be83393f44749bd13",
+  "code_overlap": [
+    "tests/test_e46_entry.py"
+  ],
+  "dev_sha": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "function_ranges_at_dev": {
+    "src/space_nav/research_e41/continuation.py": {
+      "_balanced_solve": [
+        117,
+        121
+      ],
+      "_checked_pair": [
+        42,
+        46
+      ],
+      "_controls": [
+        70,
+        71
+      ],
+      "_domain": [
+        36,
+        39
+      ],
+      "_initial": [
+        26,
+        33
+      ],
+      "_pair_failure": [
+        49,
+        56
+      ],
+      "_prediction": [
+        124,
+        127
+      ],
+      "_solve": [
+        74,
+        101
+      ],
+      "_solver_returns": [
+        104,
+        114
+      ],
+      "_summary": [
+        59,
+        63
+      ],
+      "_transition": [
+        66,
+        67
+      ],
+      "audit": [
+        280,
+        505
+      ],
+      "drive": [
+        130,
+        277
+      ]
+    },
+    "src/space_nav/research_e41/continuation_entry.py": {
+      "Boundary": [
+        48,
+        60
+      ],
+      "NativeBoundary": [
+        63,
+        99
+      ],
+      "_process_seal": [
+        197,
+        203
+      ],
+      "_run": [
+        338,
+        390
+      ],
+      "audit": [
+        206,
+        244
+      ],
+      "authorize": [
+        167,
+        180
+      ],
+      "claim": [
+        183,
+        185
+      ],
+      "compatibility": [
+        102,
+        118
+      ],
+      "inspect": [
+        247,
+        268
+      ],
+      "inventory": [
+        121,
+        130
+      ],
+      "main": [
+        271,
+        335
+      ],
+      "observation_store": [
+        188,
+        194
+      ],
+      "receipt": [
+        149,
+        164
+      ],
+      "reviewed_sources": [
+        133,
+        146
+      ]
+    },
+    "src/space_nav/research_e41/continuation_recovery.py": {
+      "_descriptor": [
+        107,
+        111
+      ],
+      "_path": [
+        102,
+        104
+      ],
+      "_registry": [
+        88,
+        99
+      ],
+      "_unlinked": [
+        28,
+        30
+      ],
+      "active_run": [
+        169,
+        181
+      ],
+      "claim": [
+        148,
+        165
+      ],
+      "consumed": [
+        129,
+        145
+      ],
+      "durable_write": [
+        60,
+        64
+      ],
+      "mark_consumed": [
+        114,
+        126
+      ],
+      "require_persistent": [
+        33,
+        41
+      ],
+      "state_root": [
+        23,
+        25
+      ],
+      "sync_ancestors": [
+        54,
+        57
+      ],
+      "sync_directory": [
+        44,
+        51
+      ],
+      "sync_tree": [
+        67,
+        85
+      ]
+    },
+    "src/space_nav/research_e41/continuation_store.py": {
+      "FlightBoundary": [
+        161,
+        194
+      ],
+      "FullObservations": [
+        197,
+        695
+      ],
+      "_state_agrees": [
+        41,
+        45
+      ],
+      "baseline": [
+        76,
+        137
+      ],
+      "endpoint_decision": [
+        140,
+        158
+      ],
+      "paired_boundaries": [
+        48,
+        73
+      ]
+    }
+  },
+  "merged_production_exactly_matches_dev": true,
+  "merged_tree": "e0d86f1091cdd251eed1a5921f37e2fe6d0b2d9c",
+  "new_test_case_static_expectation": {
+    "tests/test_e46_entry.py": 1,
+    "tests/test_e46_progress.py": 19,
+    "tests/test_e46_recovery.py": 12,
+    "total": 32
+  },
+  "new_test_criteria_assessment": "recovery-ci-auto-merge-test-assessment-9e74fa0.json",
+  "production_python_modules": 171,
+  "scope": "static read-only Git-object comparison; no source/native/test execution"
+}

@@ -1,0 +1,135 @@
+{
+  "all_original_assertions_preserved": true,
+  "all_original_test_identities_preserved": true,
+  "artifacts": {
+    "validation-live-51942750368-1.zip": {
+      "bytes": 1650243,
+      "members": {
+        "archive.after": {
+          "bytes": 4395,
+          "count": 53,
+          "path": "live-job.archive.after",
+          "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+        },
+        "live.after": {
+          "bytes": 57675,
+          "count": 532,
+          "path": "live-job.live.after",
+          "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+        },
+        "portable.after": {
+          "bytes": 3955279,
+          "count": 12382,
+          "path": "live-job.portable.after",
+          "sha256": "540664718887441968bcf7af7b1b85134706fbc3c9e3f6503833f09b9b4be899"
+        }
+      },
+      "sha256": "dff8ed5b9d87f4018d406c58da0a76019dbd6d69257577da3672edfb80ceb026"
+    },
+    "validation-portable-51942750368-1.zip": {
+      "bytes": 2537639,
+      "members": {
+        "archive.after": {
+          "bytes": 4395,
+          "count": 53,
+          "path": "portable-job.archive.after",
+          "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+        },
+        "live.after": {
+          "bytes": 57675,
+          "count": 532,
+          "path": "portable-job.live.after",
+          "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+        },
+        "portable.after": {
+          "bytes": 3955279,
+          "count": 12382,
+          "path": "portable-job.portable.after",
+          "sha256": "540664718887441968bcf7af7b1b85134706fbc3c9e3f6503833f09b9b4be899"
+        }
+      },
+      "sha256": "82a3bd86b93ceaa4a7fa223ab2e0ad68b73bc1b665adc0c0c827876760ea2b44"
+    }
+  },
+  "baseline_run_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/51942750368",
+  "baseline_sha": "7ab4ec64bf8cd1c2abcbbb391792894710b15055",
+  "candidate_sha": "63eb71c604b58c3ad24571ee8e4406d89eb1b52e",
+  "inventories": {
+    "all_union": {
+      "count": 12914,
+      "path": "all.union",
+      "real_collection": false,
+      "sha256": "3d774ada569462a514c9342f91fcfae3219dc7685d206db6ccdf9f3007afa12a"
+    },
+    "archive": {
+      "count": 53,
+      "matching_independent_jobs": true,
+      "path": "archive.after",
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    "live": {
+      "count": 532,
+      "matching_independent_jobs": true,
+      "path": "live.after",
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+    },
+    "portable": {
+      "count": 12382,
+      "matching_independent_jobs": true,
+      "path": "portable.after",
+      "sha256": "540664718887441968bcf7af7b1b85134706fbc3c9e3f6503833f09b9b4be899"
+    }
+  },
+  "limits": [
+    "No local full collection or execution performed.",
+    "Baseline has three real lane inventories; all.union is constructed from portable and live, not a fourth real collection.",
+    "Static AST identity cannot replace exact hosted collection comparison or full regression execution."
+  ],
+  "partition": {
+    "archive_in_live": 0,
+    "archive_in_portable": 53,
+    "archive_subset_union": true,
+    "portable_live_disjoint": true
+  },
+  "recorded_at_utc": "2026-12-28T20:03:07.731928+00:00",
+  "source_archive": "/Users/agrudin/ariadna/ci-performance-20261228/continued-source/docs/adr/experiments/0458-ci-performance/before-evidence.zip",
+  "source_archive_sha256": "c959c57bf106aa03455e8ead849a42129c2929fa71af48ac8b45c70b0e083bda",
+  "static_modified_tests": {
+    "tests/test_ci_observability.py": {
+      "added_test_functions": [
+        "test_actual_collections_preserve_archive_selection_and_reject_an_omitted_node",
+        "test_collection_validation_rejects_incomplete_or_ambiguous_inventories",
+        "test_failed_collection_keeps_all_reports_without_validating_partial_inventories",
+        "test_standalone_lane_refuses_invalid_partition_before_starting_any_tests"
+      ],
+      "all_original_assertions_preserved": true,
+      "all_original_function_and_parameter_decorators_preserved": true,
+      "baseline_test_functions": 16,
+      "candidate_test_functions": 20,
+      "changed_test_args_or_decorators": [],
+      "removed_or_changed_assertions": {},
+      "removed_test_functions": []
+    },
+    "tests/test_research_precision_campaign.py": {
+      "added_test_functions": [],
+      "all_original_assertions_preserved": true,
+      "all_original_function_and_parameter_decorators_preserved": true,
+      "baseline_test_functions": 12,
+      "candidate_test_functions": 12,
+      "changed_test_args_or_decorators": [],
+      "removed_or_changed_assertions": {},
+      "removed_test_functions": []
+    },
+    "tests/test_research_step_refinement_campaign.py": {
+      "added_test_functions": [],
+      "all_original_assertions_preserved": true,
+      "all_original_function_and_parameter_decorators_preserved": true,
+      "baseline_test_functions": 4,
+      "candidate_test_functions": 4,
+      "changed_test_args_or_decorators": [],
+      "removed_or_changed_assertions": {},
+      "removed_test_functions": []
+    }
+  },
+  "static_scope": "All baseline-modified tests/**/*.py; test names, arguments, full decorators/parametrize AST and original assert AST. Added test modules are not baseline removals."
+}
