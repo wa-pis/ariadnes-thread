@@ -1,0 +1,147 @@
+{
+  "absent_job_observation": {
+    "argv": [
+      "/bin/launchctl",
+      "print",
+      "gui/501/org.ariadna.e47.science.20261230.first01"
+    ],
+    "returncode": 113,
+    "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.science.20261230.first01\" in domain for user gui: 501\n",
+    "stdout": ""
+  },
+  "app_identity": {
+    "argv": [
+      "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+    ],
+    "birth": [
+      1798564960,
+      317228
+    ],
+    "coalitions": [
+      18427,
+      21091
+    ],
+    "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+    "pid": 68882,
+    "ppid": 1
+  },
+  "available_disk_bytes": 230604800000,
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "confirmation": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/confirmation.json",
+    "sha256": "3a9303fe3ec591ebdf927756dd4ead1cf3ad32fdbf1be290696051d5407ca4c2"
+  },
+  "execution_binding_created": true,
+  "head": "a2a52af1c1c937c28312ec55d1be302c961b2bcc",
+  "helper": {
+    "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+    "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+  },
+  "inputs": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/first-science-inputs.json",
+    "sha256": "2ac42c29a888dbd8165875e826d791b96977317c21fb54c7f0068ef383c2746d"
+  },
+  "job": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/job.plist",
+    "sha256": "d76ddce3a2d44371d96cc4b3af1f1b0f86e56a45322f8be66f10544f9b1a53a7"
+  },
+  "launch_performed": false,
+  "launchctl_target": "gui/501/org.ariadna.e47.science.20261230.first01",
+  "manual_commands": {
+    "bootstrap_idle": [
+      "/bin/launchctl",
+      "bootstrap",
+      "gui/501",
+      "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/job.plist"
+    ],
+    "kickstart_separately": [
+      "/bin/launchctl",
+      "kickstart",
+      "gui/501/org.ariadna.e47.science.20261230.first01"
+    ],
+    "verify_loaded_idle_before_kickstart": [
+      "/bin/launchctl",
+      "print",
+      "gui/501/org.ariadna.e47.science.20261230.first01"
+    ]
+  },
+  "native_argv_after_helper_binds_confirmation_and_plan": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "space_nav.research_e47.native_entry",
+    "run",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/run",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460-qualification.json",
+    "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473",
+    "--confirmation",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/confirmation.json",
+    "--confirmation-sha256",
+    "3a9303fe3ec591ebdf927756dd4ead1cf3ad32fdbf1be290696051d5407ca4c2",
+    "--launch-plan",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/plan.json",
+    "--launch-plan-sha256",
+    "8c72a71fa3e71b39ebffda326650397e022e4c3123154872e3be007b8ace1346"
+  ],
+  "native_integrations": 0,
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/plan.json",
+    "sha256": "8c72a71fa3e71b39ebffda326650397e022e4c3123154872e3be007b8ace1346"
+  },
+  "power_assertion_created": false,
+  "preflight": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/preflight-process/process.json",
+      "sha256": "3f5f5a507c6451273e76d412ea3fce5eeaf04c298fd96e8d3869616d4ae664c7"
+    },
+    "receipt": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/native-preflight.json",
+      "sha256": "9164636adeef37f80b606febaad9c660c29b1bf5863270c7a6a2e66a4523b4b8"
+    }
+  },
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/prepare-first-science.py",
+    "sha256": "19f0d5e2baa0d1ec5cd84e78a427594de00fba92b640a84975f220dde29c407e"
+  },
+  "publication": {
+    "head": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/head-process/process.json",
+      "sha256": "394ce5f3430bf48d04a02aaea4640039f79c2d1353338a7510907af0a0d947b8"
+    },
+    "qualification": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/committed-q-process/process.json",
+      "sha256": "f3c751bf79dec158df21f309aba29b9314b98885b670ce6076142e13d906b593"
+    },
+    "remote": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/remote-process/process.json",
+      "sha256": "8c526eb25db4aa06dd40aed0aa4a4b8a1da18fd1633c705cd755d8ad39eba86f"
+    }
+  },
+  "qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460-qualification.json",
+    "sha256": "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473"
+  },
+  "runtime": {
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "machine": "arm64",
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501,
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+  },
+  "schema": "ariadna-e47-first-science-preparation-v1",
+  "scope": "Preparation only; no lease reservation. Native owner/admission/lease/claim gates recheck at actual launch; first181 performs one frozen pair. No campaign quota or global closure claim.",
+  "source_sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e",
+  "standing_authorization": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/authorization-update/user-request.txt",
+    "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+  }
+}

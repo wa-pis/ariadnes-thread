@@ -1,0 +1,52 @@
+{
+  "after": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-independent-review-01/after.json",
+    "sha256": "2cfb19654e782e43a0b4d371d13052a9f834c7fc7e1df18357622c03b34a3b86"
+  },
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/audit-genuine-first-parent.py",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/receipt.json",
+    "69adec6852817d1a5c7d309b79527bb859959b9bc9517dac579d19bbaa26883c"
+  ],
+  "before": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-independent-review-01/before.json",
+    "sha256": "d1707b7e6ec0147dcba73f3d74370e76512bfd7bfa01be531111eecfc0e3b5ab"
+  },
+  "checkout_parent_producer_writes": 0,
+  "claims_consumed": 0,
+  "cpu_s": 7.393262,
+  "cpu_system_s": 2.804359,
+  "cpu_user_s": 4.588903,
+  "cwd": "/Users/agrudin/ariadna/e47-implementation-20261229",
+  "elapsed_s": 7.400412791997951,
+  "maximum_resident_set_size_bytes": 397672448,
+  "native_calls": 0,
+  "old_checker_receipt": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/receipt.json",
+    "sha256": "69adec6852817d1a5c7d309b79527bb859959b9bc9517dac579d19bbaa26883c"
+  },
+  "raw_wait_status": 0,
+  "returncode": 0,
+  "schema": "ariadna-e47-genuine-first-parent-independent-review-process-v1",
+  "scientific_imports": [],
+  "scope": "Actual wait4 resource accounting for saved-only independent spine/custody review; original native old-generation main(check) evidence remains separate.",
+  "script": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/audit-genuine-first-parent.py",
+    "sha256": "6ee6968ccb793317d373904b9e5277f5e3225118deeb67117c4498b92217ef1b"
+  },
+  "source_head_claims_unchanged": true,
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-independent-review-01/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-independent-review-01/stdout",
+    "sha256": "f79dc1d1d684e64c1b773a1eb39f88526226e8f5eca1899d980297ff3e1cde5f"
+  },
+  "wrapper": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/review-parent-process-01.py",
+    "sha256": "0d5d255d4b38b4ba7c84e8e53f49725e4a0c6de5d6caa61fd735ddd21665bb97"
+  }
+}

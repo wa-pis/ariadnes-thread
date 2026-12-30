@@ -1,34 +1,46 @@
-## Current — implement and qualify E47 constrained correction
+## Current — qualify E47 continuation from its first accepted correction
 
 [ADR0460](../../../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
-selects closure-aware constrained proposals, endpoint-structured Jacobian
-learning and measured trust handling in the existing durable physical
-controller. Both open blocks must make useful joint progress; a closed speed
-or position block becomes an explicit fine/coarse constraint while the other
-is minimized. Independent rational dual-gap verification is required.
-The preserved E46 investigation and328 offline comparisons supply the evidence;
-the authenticated accepted case6/7 and full refresh are reusable inputs only
-after integrity and source compatibility checks. Historical8.262-billion-m
-logs do not authenticate a closed-speed center or a current Jacobian.
-Preserve all seven controls, d0004-t0001, dates, engines/TudatPy/SPICE,
-2000/500 kg, full T2/independent T3 and every original gate. Preserve integrated
-CI-performance work and historical E41–E46 receipts. Static, analytic, saved-matrix, cold-entry and complete frozen qualification
-passed for the first181-source implementation:12,606 portable /53 historical
-skips and532 live /no skips. [Q](../../../docs/adr/experiments/0460-qualification.json)
-SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
-retains exact measured dirty-tree source/runtime, raw same-generation native
-controls, owner lifecycle proof, failures and independent review. Publication,
-actual remote verification and scientific preflight remain before first dispatch. The
-[explicit full-campaign authorization](../../../docs/adr/experiments/0460/authorization-update/user-request.txt)
-authorizes immediate physical launch and subsequent qualified iterations
-without another approval prompt. A first-pair checkpoint, rejection, elapsed
-time or lack of a new message SHALL NOT alone end the campaign. No E46 restart,
-consumed-claim reuse, arbitrary quota or old periodic automation.
-The first-source technical checks passed; publication/preflight/retained launch
-are pending. Continuous campaign readiness is separate: accepted E47 parent
-handoff, validation-plan execution/assimilation, imported closed-parent unreset
-confirmation and any changed source require their own correct qualification.
-Physical validation and M3/task3.9 remain open. [Current design](design.md#e47--closure-aware-constrained-correction),
+implemented joint useful progress, symmetric closed-block fine/coarse constraints,
+independent rational certificates, structured endpoints and measured trust in the
+existing durable controller. First181 source/Q was published at `a2a52af1`, actual
+origin/dev verified, and native scientific preflight passed. Its immutable
+[Q](../../../docs/adr/experiments/0460-qualification.json) SHA256
+`1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
+retains12,606 portable /53 historical skips and532 live /no skips.
+
+[ADR0461](../../../docs/adr/0461-first-correction-result.md) /
+[result](../../../docs/adr/experiments/0461-first-correction/result.json) retain
+one accepted full T2/conditional T3 pair and passing profiles. T2 position
+8,847,136,868.446993 m /speed15.090393837281411 m/s; T3 position
+8,847,136,870.337421 m /speed15.090394134719013 m/s; reserve
+159.93371319719733 kg. Exactly8,798 new arcs, zero reuse; radius stays1.5.
+The [genuine old-generation cold receipt](../../../docs/adr/experiments/0461-first-correction/parent-check-01/receipt.json)
+returned0 on original first181 source/runtime/Q/logical repo after953.633 s
+wall /928.679 CPU, before extension. The
+[independent countersign](../../../docs/adr/experiments/0461-first-correction/parent-check-independent-review-01/countersign.json)
+passed after7.400 s and binds actual owner, pair, ordered events and process/raw
+custody. E47.5 first-source qualification/publication and E47.6 checkpoint are complete.
+
+The accepted center remains valid, while its new surrogate is not admitted:
+cumulative-column-drift and endpoint-secant-outside-measured-envelope leave all
+seven columns unresolved. The saved28-observation plan does not mandate an
+automatic full refresh. Next qualify cheaper arrival-only response measurement
+on axes3/4/6 with exact frozen complement, a measured-width local action cap
+and scoped cold numerical proof. The external183-source candidate has focused
+evidence only; it is not yet qualified, published or used for science. E47.7
+continues through genuine E47-parent admission, necessary validation and actual
+unreset confirmation, preserving immutable first-source/Q/evidence and claims.
+
+The [full-campaign authorization](../../../docs/adr/experiments/0460/authorization-update/user-request.txt)
+authorizes continued correctly qualified iterations without another approval
+prompt. A checkpoint, rejection, elapsed time or lack of another message alone
+SHALL NOT end the campaign. Preserve d0004-t0001, dates, engines/TudatPy/SPICE,
+2000/500 kg, seven controls, original full T2/conditional T3/profile/physical
+gates, integrated CI history and historical receipts. No E46 restart, consumed
+claim reuse, arbitrary quota or periodic automation. No seam/orbit closure,
+physical rank or physical validation is established; M3/task3.9 stays open.
+[Current design](design.md#e47--closure-aware-constrained-correction),
 [tasks](tasks.md#e47--implement-and-qualify-closure-aware-corrections).
 
 ## Current — checked interrupted E46 recovery

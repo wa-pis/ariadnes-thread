@@ -31,8 +31,21 @@ artificial owner lifecycle controls and independent review passed. The full
 Make owner returned0; its LaunchOnlyOnce job was actually absent113 afterward,
 and the PID-bound temporary sleep assertion was released. Source was measured
 in the dirty tree based on `6a08ca2d`, not asserted to exist in that base commit.
-Publication, actual scientific preflight and retained launch are still pending;
-this Q has retained_executed=false and grants no continuous-source carry-over.
+The exact first181 source/Q was published at `a2a52af1`, actual origin/dev
+verified, scientific preflight passed, and the first retained pair completed.
+Q remains immutable with retained_executed=false: it is a qualification receipt,
+while [ADR0461](../../../docs/adr/0461-first-correction-result.md) and its
+[result](../../../docs/adr/experiments/0461-first-correction/result.json)
+authenticate execution. One correction is accepted with passing full profiles;
+T2 position8,847,136,868.446993 m /speed15.090393837281411 m/s; T3 position
+8,847,136,870.337421 m /speed15.090394134719013 m/s; reserve
+159.93371319719733 kg,8,798 new arcs, zero reuse and unchanged radius1.5.
+The [original-generation cold receipt](../../../docs/adr/experiments/0461-first-correction/parent-check-01/receipt.json)
+returned0 before source extension (953.633 s wall /928.679 CPU); the
+[independent countersign](../../../docs/adr/experiments/0461-first-correction/parent-check-independent-review-01/countersign.json)
+passed after7.400 s with original source/runtime/logical owner and full custody.
+This completes the first-source checkpoint, not the continuous campaign.
+Runtime suites are not repeated for this evidence/documentation stage.
 
 For both open blocks, minimize their relative quadratic subject to useful
 fine/coarse norm reductions, existing physical Domain and trust box. Once one
@@ -74,13 +87,24 @@ After passed qualification, published/verified source/Q and scientific preflight
 launch without another user prompt. The qualified first-pair stop is a durable
 checkpoint: audit it, select the next qualified proposal or minimum validation,
 and continue the campaign until a scientific result or objective blocker.
-Current first-source seed/entry accepts only the original E46 parent and one
-frozen candidate; later accepted E47 state needs a distinct qualified successor
-bridge with preserved parent identity, current accepted model/radius and empty
-new native cache. Preserve the immutable first source/Q for its later audits.
-Do not bypass consumed claims or call an unimplemented successor ready.
-The authenticated case6 speed is still47.48 m/s; missing near8.262-billion-m raw
-data cannot be reconstructed from norms. No changed physics/gates, E46 restart,
+The consumed first-source seed/entry admitted the original E46 parent and one
+frozen candidate. Its genuine old-generation check now seals the accepted E47
+pair before extension; preserve that proof and immutable first source/Q. The
+new surrogate is not admitted because cumulative column drift and endpoint
+secant defect leave all seven columns unresolved. Its28-observation plan is not
+an automatic full-refresh dispatch rule. The next selected implementation is an
+explicit arrival-only measured scope on axes3/4/6: keep0/1/2/5 exactly fixed,
+leave unmeasured columns undefined, restrict action to the measured fine-width
+box within unchanged global radius1.5, and certify only that scoped affine
+problem. The local cap and uncertainty screens are empirical, not curvature
+bounds or physical-rank evidence. Preserve all original physical/T2/T3 gates.
+The external183-source candidate has focused evidence only; its accepted-parent
+bridge, scoped execution/cold replay and imported-parent unreset path still need
+fresh full/source/native qualification and publication/preflight before science.
+A scoped refusal does not establish seven-control infeasibility; broader coverage
+requires justified explicit selection. No consumed claim or old-context cache reuse.
+The original E46 case6 speed was47.48 m/s; the current accepted pair is about
+15.09 m/s. Missing near8.262-billion-m raw data cannot be reconstructed from norms. No changed physics/gates, E46 restart,
 arbitrary iteration/refresh/time quota, old periodic automation or later milestone.
 
 ## Current — checked interrupted E46 recovery

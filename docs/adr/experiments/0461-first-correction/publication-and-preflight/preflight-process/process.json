@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "space_nav.research_e47.native_entry",
+    "preflight",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/native-preflight.json",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460-qualification.json",
+    "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473"
+  ],
+  "child_side_effects_scope": "Only the explicitly recorded command; preflight authority is determined by its own receipt, never this resource wrapper.",
+  "cpu_s": 271.090831,
+  "cpu_system_s": 37.623806,
+  "cpu_user_s": 233.467025,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_s": 280.3443086670013,
+  "forwarded_signals": [],
+  "kind": "native-preflight",
+  "maximum_resident_set_size_bytes": 1742749696,
+  "maximum_resident_set_size_raw": 1742749696,
+  "maximum_resident_set_size_raw_unit": "bytes",
+  "pid": 15838,
+  "raw_wait_status": 0,
+  "recorder_changed_checkout": false,
+  "recorder_created_scientific_claims": false,
+  "request": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/preflight-process/request.json",
+    "sha256": "5080eb97f5ef1c00f3789b5866fbdecf2a6d3446f02fc85d7a34b05616c7aaa6"
+  },
+  "resource_scope": "OS wait4 usage for this child; no independently sampled process-tree sum or quota.",
+  "returncode": 0,
+  "schema": "ariadna-e47-recorded-process-v1",
+  "spawn_or_wait_error": null,
+  "started": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/preflight-process/started.json",
+    "sha256": "1f10349e92f865ce0f01d50aa033cacaf101d39bdddd91326bc266a778cc2842"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/preflight-process/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/preflight-process/stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

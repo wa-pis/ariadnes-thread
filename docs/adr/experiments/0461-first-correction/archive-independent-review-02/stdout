@@ -1,0 +1,52 @@
+{
+  "archive_bytes": 1498760096,
+  "archive_directories": 16,
+  "archive_files": 52804,
+  "checkout_parent_archive_writes": 0,
+  "claims_consumed": 0,
+  "custody": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-01/custody.json",
+    "sha256": "12a524abf4649c7db24b53585d00d430b6fcca2e89c2092a84950104a20c06ad"
+  },
+  "elapsed_s": 5.863790040995809,
+  "extracted_files": 0,
+  "joined_archive_bytes": 240807960,
+  "joined_archive_sha256": "16ff55ad4793380c33775931b38e246ab59d8fd4299ddd50ad95814640cef6e7",
+  "lossless_stream_decode_verified": true,
+  "member_manifest_exactly_equals_old_checker_parent_files": true,
+  "native_calls": 0,
+  "parent_check_before": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/before.json",
+    "sha256": "5596bb6d24dfc13b7308c3c958fbd46f68f6c9ff587ea9deadf9ca7066c5d899"
+  },
+  "parts": [
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-000",
+      "sha256": "1752878b096868129515eb40af971edee2dd42494110791829f627eddd18ceb8"
+    },
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-001",
+      "sha256": "4915e961c682752ef095dce4271f71775ed0860cb839704e9490efdd3ce2ae70"
+    },
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-002",
+      "sha256": "ebcb417f841316aec46183f8105afebf3c6f07adf513d48b458c8fc3cc7f12ca"
+    },
+    {
+      "bytes": 39481368,
+      "path": "raw.tar.gz.part-003",
+      "sha256": "61792e7334a117cd2e728250cf027a53795e181405b892f7ad24603437165b31"
+    }
+  ],
+  "passed": true,
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-run-01.py",
+    "sha256": "2923812b50666f180f439207929e006b748e990e624cdb03d41746d2d507f14b"
+  },
+  "schema": "ariadna-e47-first-pair-independent-archive-review-v1",
+  "scientific_imports": [],
+  "sealed_process_digest_map_exact": true
+}

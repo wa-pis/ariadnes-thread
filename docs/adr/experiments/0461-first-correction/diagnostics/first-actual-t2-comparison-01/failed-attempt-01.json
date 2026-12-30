@@ -1,0 +1,16 @@
+{
+  "canonical_writes": 0,
+  "cause": "Equivalent real expressions use different binary64 rounding recipes. Retained spread is norm(fsum((fine-coarse)*offset)); subtracting separately rounded affine predictions differs by -4.2992e-8 m and 1.308e-15 m/s.",
+  "claims_created": 0,
+  "correction": "v2 verifies the exact retained difference-matrix-vector recipe and separately retains the rounded-affine-subtraction diagnostic. No tolerance, gate or physical claim changed. Original failed script retained.",
+  "exit_code": 1,
+  "failure": "AssertionError at strict equality between subtraction of rounded affine vectors and the retained difference-matrix-vector spread. No output comparison file was written.",
+  "schema": "ariadna-e47-t2-diagnostic-attempt-v1",
+  "scientific_dispatches": 0,
+  "script": {
+    "bytes": 15989,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/first-actual-t2-comparison-01/compare.py",
+    "sha256": "9f8873054d23b9a7884adbd6ccd26afb25e695aafb0d6642280cb071a52275c7"
+  },
+  "solver_calls": 0
+}

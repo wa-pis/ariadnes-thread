@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-29. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-30. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -9,30 +9,44 @@ open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
 
 
-## Immediate priority — publish qualified first E47 source and launch
+## Immediate priority — qualify continuation from the accepted first E47 pair
 
 [ADR0460](../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
-selects closure-aware constrained proposals, structured endpoint learning and
-measured trust decisions in the existing physical controller. The first181-source
-implementation passed its frozen qualification:12,606 portable /53 historical
-skips and532 live /no skips, actual saved cold/static/propose/check and native
-entry controls, same-generation fixed/dynamic native packages and independent
-source/owner review. [Q](../docs/adr/experiments/0460-qualification.json)
-SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
-retains the [suites and resources](../docs/adr/experiments/0460-qualification/suite-summary.json).
-It is pre-execution evidence: no retained E47 physics or closure is claimed.
+first181 source/Q was published at `a2a52af1`, actual origin/dev verified, and
+scientific preflight passed. [ADR0461](../docs/adr/0461-first-correction-result.md)
+retains one accepted full T2/conditional T3 correction and passing profiles:
+T2 position8,847,136,868.446993 m /speed15.090393837281411 m/s; T3
+position8,847,136,870.337421 m /speed15.090394134719013 m/s; reserve
+159.93371319719733 kg. Exactly8,798 new arcs, zero reuse; radius remains1.5.
+The [result](../docs/adr/experiments/0461-first-correction/result.json),
+[genuine original-generation cold receipt](../docs/adr/experiments/0461-first-correction/parent-check-01/receipt.json)
+and [independent countersign](../docs/adr/experiments/0461-first-correction/parent-check-independent-review-01/countersign.json)
+bind original source/runtime/Q, actual owner, full pair, events and process seal.
+Old main check returned0 after953.633 s /928.679 CPU; independent saved review
+passed after7.400 s. The checkpoint is complete; campaign and closure remain open.
 
-Publish/remote-verify that exact source/Q, perform actual scientific preflight
-and validate the fresh concrete one-shot owner before launching the frozen
-first proposal from authenticated E46 case6/7. The
-[explicit full-campaign authorization](../docs/adr/experiments/0460/authorization-update/user-request.txt)
-requires launch and continued correctly qualified iterations without another
-approval prompt or arbitrary iteration/refresh/time quota. The first pair is a
-durable checkpoint; genuine accepted-E47 successor admission, targeted validation
-and imported-parent unreset confirmation still need their own implementation and
-qualification. Preserve immutable first-source/Q/raw evidence and consumed rights.
-Mission, vehicle, seven controls, physics and gates remain; M3 stays open and
-old periodic automation stays paused.
+The accepted-center surrogate is not admitted: cumulative column drift and
+endpoint secant defect leave all seven columns unresolved. Its recorded28-row
+plan is a requirement, not automatic full-refresh dispatch. Next qualify an
+explicit arrival-only measured scope on axes3/4/6 with the other controls fixed,
+a measured-fine-width local action cap and a restricted affine certificate.
+A scope refusal cannot establish seven-control infeasibility. The external183-source
+candidate has focused evidence only; it is not qualified, published or executed.
+
+The immutable [first Q](../docs/adr/experiments/0460-qualification.json)
+SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
+retains12,606 portable /53 historical skips and532 live /no skips, same-generation
+native qualification and exact first181 sources/runtime. No runtime suite was
+repeated for this result-only documentation stage. Preserve that Q, genuine old
+cold proof, raw evidence and consumed rights through any successor source change.
+
+The [full-campaign authorization](../docs/adr/experiments/0460/authorization-update/user-request.txt)
+requires continued correctly qualified iterations without another approval prompt
+or arbitrary iteration/refresh/time quota. Qualify/publish/preflight the distinct
+successor, then execute necessary validation and continue through full T2,
+conditional T3 and actual unreset confirmation. Mission, vehicle, seven controls,
+physics and original gates remain. No seam/orbit closure or physical validation
+is claimed; M3/task3.9 remains open and periodic automation stays paused.
 
 Completed CI-performance HEAD141a29f has two exact-HEAD normal successes,
 [CI745](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163) and

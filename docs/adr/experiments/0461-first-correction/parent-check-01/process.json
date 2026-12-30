@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "from importlib.abc import MetaPathFinder\nimport contextlib,io,json,sys\nfrom pathlib import Path\nclass Guard(MetaPathFinder):\n def find_spec(self,fullname,path=None,target=None):\n  if fullname.split('.')[0] in {'tudatpy','spiceypy'}: raise ImportError(fullname)\nsys.meta_path.insert(0,Guard())\nsys.dont_write_bytecode=True\nrepo,parent=map(Path,sys.argv[1:])\nsys.path.insert(0,str(repo/'src'))\nfrom space_nav.research_e47 import native_entry as entry\nassert Path(entry.__file__).resolve()==repo/'src/space_nav/research_e47/native_entry.py'\nadapter=entry.NativeBoundary()\nbefore=adapter.inputs(repo)\nraw=io.BytesIO()\nstream=io.TextIOWrapper(raw,encoding='ascii',write_through=True)\nwith contextlib.redirect_stdout(stream):\n entry.main(['check',str(parent),str(repo)])\nmain_raw=raw.getvalue()\nmain=json.loads(main_raw)\nprefix=main if main.get('schema')=='ariadna-e47-progress-v1' else entry.audit(parent,repo,adapter,prefix=True)\nassert adapter.inputs(repo)==before\nassert not any(n.split('.')[0] in {'tudatpy','spiceypy'} for n in sys.modules)\nvalue={'schema':'ariadna-e47-old-generation-cold-output-v1','entry_path':str(Path(entry.__file__).resolve()),'inputs':before,'main_argv':['check',str(parent),str(repo)],'main_stdout_hex':main_raw.hex(),'prefix':prefix}\nsys.stdout.buffer.write(entry.encode(value))\n",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/run"
+  ],
+  "child_cpu_s": 928.679489,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_s": 953.6332193329945,
+  "executable": {
+    "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+  },
+  "returncode": 0,
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/stdout",
+    "sha256": "3b11960b9f330972d068248732b41246cb489720222d5faf79efa53e2b439ada"
+  }
+}

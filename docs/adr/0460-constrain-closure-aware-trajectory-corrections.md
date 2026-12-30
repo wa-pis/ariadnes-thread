@@ -2,7 +2,7 @@
 
 Date: 2026-12-29 (Europe/Samara)
 Decision status: accepted under the explicit E47 implementation authorization
-Implementation: first181 experiment source qualified; publication/preflight/execution pending; continuous successor/validation remains incomplete
+Implementation: first181 qualified/published at `a2a52af1`, preflight passed, first correction accepted and genuine cold checkpoint complete; scoped continuous successor qualification remains pending
 Scope / milestone: E47 / M3 task3.9, fixed seven-control Moon-to-Mars transfer
 Base revision: `d0609e00daed5fddeaf04560db345f81ba2d6558` (integrated CI history); implementation measured in the exact dirty tree based on `6a08ca2d2bc2c85a9ae43b6b19fe7c1652d0d016`, not claimed to exist in that base commit
 Related OpenSpec: [proposal](../../openspec/changes/refine-physical-trajectory/proposal.md), [design](../../openspec/changes/refine-physical-trajectory/design.md#e47--closure-aware-constrained-correction), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e47--implement-and-qualify-closure-aware-corrections), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-align-e47-optimization-with-open-and-closed-physical-blocks)
@@ -211,11 +211,32 @@ different claims; M3/task3.9 and physical validation remain open.
   remain in the [immutable member manifest](experiments/0460-qualification/members.json).
 - [Concrete first proposal](experiments/0460-first-experiment-plan.md) preserves
   exact rho1.5 controls and affine forecasts, uncertainty limitations, physical
-  acceptance and measured cost context. Publication/preflight and actual ownership
-  admission still precede execution. Standing authorization is already given.
-- The first181 entry deliberately records one physical candidate and conditional
-  T3. Genuine accepted E47-parent bridging, targeted validation/assimilation and
-  imported closed-parent unreset confirmation still need their own implementation
-  and qualification. A future candidate outside the checkout is not qualified
-  by this Q. This is a local implementation boundary, not a campaign stop or
-  evidence of mission infeasibility. No E47 physical result or closure is claimed.
+  acceptance and measured cost context. Exact first181 source/Q was published at
+  `a2a52af1`, actual origin/dev verified; [native preflight](experiments/0461-first-correction/publication-and-preflight/native-preflight.json)
+  and concrete scientific ownership admission passed before retained execution.
+  Standing full-campaign authorization remains in force.
+- [ADR0461](0461-first-correction-result.md) / [first correction result](experiments/0461-first-correction/result.json)
+  retain one accepted full T2/conditional T3 pair with passing full profiles.
+  T2 position8,847,136,868.446993 m /speed15.090393837281411 m/s; T3 position
+  8,847,136,870.337421 m /speed15.090394134719013 m/s; reserve159.93371319719733 kg.
+  Exactly8,798 new arcs, zero reused; measured-useful-progress leaves radius1.5.
+  Seam/orbit closure, actual unreset arrival, physical rank and physical validation
+  remain unestablished. The first-pair stop is the completed checkpoint, not the
+  end of the authorized campaign.
+- The [genuine original-generation cold receipt](experiments/0461-first-correction/parent-check-01/receipt.json)
+  returned0 before source extension on original first181/runtime/Q/logical repo:
+  953.633 s wall /928.679 CPU. The [independent countersign](experiments/0461-first-correction/parent-check-independent-review-01/countersign.json)
+  passed after7.400 s with source/runtime, original owner, ordered events, accepted
+  pair, process seal and raw archive custody bound. This evidence/documentation
+  stage repeats no runtime suite and changes neither original Q nor source181.
+- The accepted-center surrogate is refused by cumulative-column-drift and
+  endpoint-secant-outside-measured-envelope; its saved plan leaves all seven
+  columns unresolved and lists28 signed observations. That is not an automatic
+  full-refresh selection. Next qualify cheaper explicitly scoped arrival-only
+  measurement on axes3/4/6 with the other controls fixed and a measured-width
+  local cap; unmeasured columns remain undefined and a scoped refusal cannot
+  establish seven-control infeasibility. The external183-source candidate has
+  focused evidence only; genuine E47-parent bridging, scoped execution/replay
+  and imported closed-parent unreset paths still require their own full/source/
+  native qualification and publication/preflight before science. This Q does
+  not qualify that successor. No consumed claim or old observation cache is reused.

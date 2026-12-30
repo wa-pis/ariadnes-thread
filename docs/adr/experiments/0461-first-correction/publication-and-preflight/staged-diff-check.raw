@@ -1,0 +1,251 @@
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:4: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:24: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:25: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:29: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:38: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:128: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:129: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:147: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:148: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:151: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:152: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:156: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:169: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:170: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:298: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:303: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:304: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:307: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:308: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:369: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:370: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:435: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__bridge.patch:436: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/continuous-development__delivery-01__focused-01.stdout:31: trailing whitespace.
++E             
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__caffeinate.8:39: trailing whitespace.
++Create an assertion to prevent the system from sleeping. This assertion is valid only when system is running on AC power. 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__caffeinate.8:40: trailing whitespace.
++.It Fl u 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__caffeinate.8:42: trailing whitespace.
++.It Fl t 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__caffeinate.8:44: trailing whitespace.
++.It Fl w 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__caffeinate.8:50: trailing whitespace.
++.Nm Fl i 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__caffeinate.8:54: trailing whitespace.
++.Nm 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__caffeinate.8:57: trailing whitespace.
++.Xr pmset 1 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__sleep-assertions.stdout:1: trailing whitespace.
++2026-12-30 00:58:18 +0400 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__sleep-assertions.stdout:15: trailing whitespace.
++   pid 1005(sharingd): [0x0000bce1000198fb] 00:05:22 PreventUserIdleSystemSleep named: "Handoff"  
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__sleep-assertions.stdout:16: trailing whitespace.
++   pid 346(powerd): [0x0000ba2500019725] 00:17:02 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__sleep-assertions.stdout:17: trailing whitespace.
++   pid 346(powerd): [0x0000bd4f0010826b] 00:00:46 InternalPreventDisplaySleep named: "com.apple.powermanagement.delayDisplayOff"  
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__sleep-assertions.stdout:19: trailing whitespace.
++   pid 403(WindowServer): [0x0000ba2400099721] 00:00:01 UserIsActive named: "com.apple.iohideventsystem.queue.tickle serviceID:100000d52 service:AppleMultitouchDevice product:Apple Internal Keyboard / Trackpad eventType:11"  
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__sleep-assertions.stdout:21: trailing whitespace.
++   pid 711(coreaudiod): [0x0000bdf50001988b] 00:00:46 PreventUserIdleSystemSleep named: "com.apple.audio.A4-F6-E6-85-7E-53:output.context.preventuseridlesleep"  
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__sleep-assertions.stdout:22: trailing whitespace.
++	Created for PID: 3203. 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__sleep-assertions.stdout:23: trailing whitespace.
++	Resources: audio-out A4-F6-E6-85-7E-53:output 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__sleep-assertions.stdout:24: trailing whitespace.
++   pid 3155(Google Chrome): [0x0000bd0b00019902] 00:04:40 NoIdleSleepAssertion named: "Playing audio"  
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__sleep-assertions.stdout:25: trailing whitespace.
++   pid 3155(Google Chrome): [0x0000bdf500059936] 00:00:46 NoDisplaySleepAssertion named: "Video Wake Lock"  
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__launch-prerequisites__sleep-assertions.stdout:26: trailing whitespace.
++   pid 991(useractivityd): [0x0000be200001993e] 00:00:03 PreventUserIdleSystemSleep named: "BTLEAdvertisement.52605273-A6D1-40BD-A7D6-9D1D3AF1B94D"  
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:9: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:11: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:30: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:32: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:48: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:58: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:87: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:89: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:120: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:142: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:144: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:154: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:156: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:162: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:165: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:170: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:176: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:178: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:207: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:209: trailing whitespace.
++ 
+docs/adr/experiments/0460-qualification/evidence/focused/qualification__authorization-update__post-freeze-documentation.patch:209: new blank line at EOF.
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchctl.1:11: trailing whitespace.
++.Nm 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchctl.1:104: trailing whitespace.
++bootstrap pre-defined paths as part of their creation. 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchctl.1:466: trailing whitespace.
++Jobs that are not on-demand will be started as soon as possible. All specified 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchctl.1:467: trailing whitespace.
++jobs will be loaded before any of them are allowed to start. Note that per-user 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchctl.1:477: trailing whitespace.
++Note that allowing non-root write access to the 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchctl.1:478: trailing whitespace.
++.Nm /System/Library/LaunchDaemons 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchctl.1:560: trailing whitespace.
++.It Xo Ar list 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchctl.1:561: trailing whitespace.
++.Op Ar -x 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchctl.1:572: trailing whitespace.
++the job. Thus, "-15" would indicate that the job was terminated with SIGTERM. 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchctl.1:591: trailing whitespace.
++Print the value of an environment variable that 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchctl.1:721: trailing whitespace.
++.Sh SEE ALSO 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchd.plist.5:250: trailing whitespace.
++.Nm EnablePressuredExit 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchd.plist.5:568: trailing whitespace.
++Setting this value in a system wide daemon will set the 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchd.plist.5:569: trailing whitespace.
++.Xr sysctl 3 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchd.plist.5:577: trailing whitespace.
++.Xr sysctl 3 
+docs/adr/experiments/0460-qualification/evidence/owner/lifecycle__launchd.plist.5:578: trailing whitespace.
++kern.maxproc (SoftResourceLimits) or kern.maxprocperuid (HardResourceLimits) 
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-before.stdout:1: trailing whitespace.
++2026-12-30 01:00:55 +0400 
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-before.stdout:15: trailing whitespace.
++   pid 403(WindowServer): [0x0000ba2400099721] 00:00:00 UserIsActive named: "com.apple.iohideventsystem.queue.tickle serviceID:100000d52 service:AppleMultitouchDevice product:Apple Internal Keyboard / Trackpad eventType:11"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-before.stdout:17: trailing whitespace.
++   pid 346(powerd): [0x0000ba2500019725] 00:19:40 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-before.stdout:18: trailing whitespace.
++   pid 346(powerd): [0x0000bd4f0010826b] 00:00:06 InternalPreventDisplaySleep named: "com.apple.powermanagement.delayDisplayOff"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-before.stdout:20: trailing whitespace.
++   pid 711(coreaudiod): [0x0000beba0001988b] 00:00:06 PreventUserIdleSystemSleep named: "com.apple.audio.A4-F6-E6-85-7E-53:output.context.preventuseridlesleep"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-before.stdout:21: trailing whitespace.
++	Created for PID: 3203. 
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-before.stdout:22: trailing whitespace.
++	Resources: audio-out A4-F6-E6-85-7E-53:output 
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-before.stdout:23: trailing whitespace.
++   pid 3155(Google Chrome): [0x0000bd0b00019902] 00:07:17 NoIdleSleepAssertion named: "Playing audio"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-before.stdout:24: trailing whitespace.
++   pid 3155(Google Chrome): [0x0000beba0005995a] 00:00:06 NoDisplaySleepAssertion named: "Video Wake Lock"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-before.stdout:25: trailing whitespace.
++   pid 481(mds_stores): [0x0000beb9000b9958] 00:00:07 BackgroundTask named: "com.apple.metadata.mds_stores.power"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-before.stdout:26: trailing whitespace.
++   pid 1005(sharingd): [0x0000bce1000198fb] 00:07:59 PreventUserIdleSystemSleep named: "Handoff"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:1: trailing whitespace.
++2026-12-30 01:00:56 +0400 
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:15: trailing whitespace.
++   pid 403(WindowServer): [0x0000ba2400099721] 00:00:00 UserIsActive named: "com.apple.iohideventsystem.queue.tickle serviceID:100000d52 service:AppleMultitouchDevice product:Apple Internal Keyboard / Trackpad eventType:11"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:17: trailing whitespace.
++   pid 3155(Google Chrome): [0x0000bd0b00019902] 00:07:18 NoIdleSleepAssertion named: "Playing audio"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:18: trailing whitespace.
++   pid 3155(Google Chrome): [0x0000beba0005995a] 00:00:06 NoDisplaySleepAssertion named: "Video Wake Lock"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:19: trailing whitespace.
++   pid 481(mds_stores): [0x0000beb9000b9958] 00:00:08 BackgroundTask named: "com.apple.metadata.mds_stores.power"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:20: trailing whitespace.
++   pid 711(coreaudiod): [0x0000beba0001988b] 00:00:06 PreventUserIdleSystemSleep named: "com.apple.audio.A4-F6-E6-85-7E-53:output.context.preventuseridlesleep"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:21: trailing whitespace.
++	Created for PID: 3203. 
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:22: trailing whitespace.
++	Resources: audio-out A4-F6-E6-85-7E-53:output 
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:23: trailing whitespace.
++   pid 67032(caffeinate): [0x0000bec10001995c] 00:00:00 PreventUserIdleSystemSleep named: "caffeinate command-line tool"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:25: trailing whitespace.
++	Created for PID: 28880. 
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:27: trailing whitespace.
++   pid 346(powerd): [0x0000ba2500019725] 00:19:40 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:28: trailing whitespace.
++   pid 346(powerd): [0x0000bd4f0010826b] 00:00:06 InternalPreventDisplaySleep named: "com.apple.powermanagement.delayDisplayOff"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__assertions-running.stdout:30: trailing whitespace.
++   pid 1005(sharingd): [0x0000bce1000198fb] 00:07:59 PreventUserIdleSystemSleep named: "Handoff"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__finished__assertions-after.stdout:1: trailing whitespace.
++2026-12-30 02:50:02 +0400 
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__finished__assertions-after.stdout:14: trailing whitespace.
++   pid 384(dasd): [0x0000d149000b9e77] 00:01:12 BackgroundTask named: "DASActivity:501:com.apple.Safari.SafeBrowsing.BrowsingDatabases.Update"  
+docs/adr/experiments/0460-qualification/evidence/runtime/qualification__sleep-inhibitor-full-01__finished__assertions-after.stdout:15: trailing whitespace.
++	Created for PID: 2327. 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:5: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:6: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:9: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:45: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:47: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:60: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:62: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:92: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:124: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:131: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:139: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:142: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:147: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:149: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:154: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:168: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:170: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:172: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:174: trailing whitespace.
++ 
+docs/adr/experiments/0460-verification/post-freeze-openspec/owned.diff:177: trailing whitespace.
++ 

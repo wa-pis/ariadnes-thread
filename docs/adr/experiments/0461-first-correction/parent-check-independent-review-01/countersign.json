@@ -1,0 +1,282 @@
+{
+  "actual_pair": {
+    "T2": {
+      "attempted_arcs": 4399,
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "reference": "case-00000000",
+      "residual": {
+        "mass_kg": 1.6507328837178648e-10,
+        "position_m": 8847136868.446993,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.461964c4cbe50p+30",
+          "0x1.eae63134e7880p+31",
+          "0x1.cb8ca26518b70p+32",
+          "0x1.2021c044e8000p+2",
+          "0x1.9db5666c496e0p+3",
+          "0x1.9653cc315b6e0p+2",
+          "-0x1.6b00000000000p-33"
+        ],
+        "speed_m_s": 15.090393837281411
+      },
+      "reused_native_arcs": 0,
+      "seam_pass": false,
+      "status": "complete"
+    },
+    "T3": {
+      "attempted_arcs": 4399,
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "reference": "case-00000001",
+      "residual": {
+        "mass_kg": 1.766693458193913e-10,
+        "position_m": 8847136870.337421,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.461964ca03b18p+30",
+          "0x1.eae6313895280p+31",
+          "0x1.cb8ca2660d560p+32",
+          "0x1.2021c1f71d000p+2",
+          "0x1.9db566cab5a80p+3",
+          "0x1.9653cc74016c0p+2",
+          "-0x1.8480000000000p-33"
+        ],
+        "speed_m_s": 15.090394134719013
+      },
+      "reused_native_arcs": 0,
+      "seam_pass": false,
+      "status": "complete"
+    },
+    "acceptance": {
+      "action": "accept",
+      "actual_block_closed": [
+        false,
+        false
+      ],
+      "actual_norms": [
+        884713686.8446994,
+        150903.9383728141
+      ],
+      "block_pass": [
+        true,
+        true
+      ],
+      "confirmed": true,
+      "current_observed_model": true,
+      "cutoff_reserve_kg": 159.93371319719733,
+      "empirical_directional_uncertainty": [
+        2552.5416110836095,
+        39.814084983622365
+      ],
+      "fraction_of_prediction": [
+        0.4880786455517572,
+        0.7105122306911742
+      ],
+      "initial_block_closed": [
+        false,
+        false
+      ],
+      "initial_norms": [
+        891874338.235913,
+        474835.07719436666
+      ],
+      "local_capture_eligible": true,
+      "mass_gate_pass": true,
+      "predicted_movement_norms": [
+        82829740.3304195,
+        459165.37131484755
+      ],
+      "prediction_error_norms": [
+        13012262.912646256,
+        169374.57634505501
+      ],
+      "refusal": null,
+      "relative_prediction_errors": [
+        0.15709650737450712,
+        0.36887489110958166
+      ],
+      "scaled_actual_reductions": [
+        7160651.3912136555,
+        323931.13882155257
+      ],
+      "seam_closed": false,
+      "signed_prediction_error_hex": [
+        "0x1.3b8a9b48e68f0p+23",
+        "0x1.bf859e2417a00p+22",
+        "0x1.6700eef99c600p+21",
+        "0x1.9838e1b733d80p+15",
+        "0x1.1dc6a1375e7b1p+17",
+        "0x1.0773f85b704e0p+16"
+      ],
+      "uncertainty_is_rigorous_bound": false
+    },
+    "profile_pass": true,
+    "summary": {
+      "accepted_steps": 1,
+      "current_physical_rank": null,
+      "last_center_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8ec5a95839b04p+1",
+        "-0x1.ac0cad501ee7bp-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.83ba77ff3c44dp+1"
+      ],
+      "last_t2": "case-00000000",
+      "last_t3": "case-00000001",
+      "orbit_closure": false,
+      "outcome": "first-experiment-complete",
+      "physical_validation": false,
+      "schema": "ariadna-e47-continuation-v1"
+    }
+  },
+  "archive_custody": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-01/custody.json",
+    "sha256": "12a524abf4649c7db24b53585d00d430b6fcca2e89c2092a84950104a20c06ad"
+  },
+  "checks": {
+    "actual_observer_worker_argv_identity_birth_coalition_and_exit_bound": true,
+    "actual_old_original_native_main_check_and_prefix_returned_zero": true,
+    "actual_pair_accepted_and_mass_eligibility_profile_gates_pass": true,
+    "all_archive_parts_and_lossless_streamed_file_contents_verified_without_extraction": true,
+    "archive_manifest_exactly_matches_original_check_parent_files": true,
+    "current_head_clean_tree_sources_and_permanent_claims_unchanged": true,
+    "frozen_proposal_actual_T2_T3_controls_trial_cutoff_and_full_profile_bound": true,
+    "full181_source_runtime_and_all_parent_bytes_bound_before_after": true,
+    "native_process_seal_covers_all_other_run_files": true,
+    "original_logical_repository_owner_plan_and_Q_exact": true
+  },
+  "failure_retention": {
+    "archive_instrumentation_attempt01": "Saved verifier emitted passed:true, then /usr/bin/time -l failed with sandbox sysctl kern.clockrate denial. Raw original stdout/stderr retained; direct wait4 attempt02 independently returned0. No integrity failure or scientific replay occurred."
+  },
+  "independent_archive_process": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-independent-review-02/process.json",
+    "sha256": "e0645723b0715061553f12108fb99725419642f7bb3fc26656f0330308292078"
+  },
+  "independent_process": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-independent-review-01/process.json",
+    "sha256": "dfa46fb3a51e5171f0de8e4f41b5a8912a5fc955f058a1731cc012cf56a3f868"
+  },
+  "independent_saved_review": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-independent-review-01/stdout",
+    "sha256": "f79dc1d1d684e64c1b773a1eb39f88526226e8f5eca1899d980297ff3e1cde5f"
+  },
+  "limits": [
+    "Accepted correction and valid artifacts do not establish seam/orbit closure or actual unreset physical validation.",
+    "The new surrogate is not admitted; its authenticated plan requires all seven columns (28 full observations, widths0.25/0.125) because of cumulative column drift and endpoint secant outside the measured envelope. No automatic validation dispatch is authorized by this proof itself.",
+    "The actual old cold driver blocks TudatPy and SpiceyPy imports; absence of NumPy/SciPy imports is not measured by that driver. The independent saved reviewer blocks all four.",
+    "This proof authenticates original first181 execution and lineage, not prospective182 continuous implementation qualification or terminal imported-parent support.",
+    "No fresh final-audit claim was consumed; the permanent newQ run claim and both historical claims are retained."
+  ],
+  "members": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-independent-review-01/members.json",
+    "sha256": "78ad5e4536c1de0eac7a2085da0711a446f9f8aa212810d38fd2e90f69740eff"
+  },
+  "model_status": {
+    "admitted": false,
+    "kind": "surrogate",
+    "validation_plan": {
+      "automatic_dispatch": false,
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "full_refresh_justification": "all seven columns unresolved",
+      "kind": "full-stencil",
+      "new_observations": 28,
+      "reasons": [
+        "cumulative-column-drift",
+        "endpoint-secant-outside-measured-envelope"
+      ],
+      "required": true,
+      "reuse_accepted_center": true,
+      "widths": [
+        0.25,
+        0.125
+      ]
+    },
+    "validation_required": true
+  },
+  "original_cold_receipt": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/receipt.json",
+    "sha256": "69adec6852817d1a5c7d309b79527bb859959b9bc9517dac579d19bbaa26883c"
+  },
+  "original_head": "a2a52af1c1c937c28312ec55d1be302c961b2bcc",
+  "original_source_count": 181,
+  "original_sources_digest": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e",
+  "qualification_sha256": "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473",
+  "resource_receipts": {
+    "independent_saved_review": {
+      "cpu_s": 7.393262,
+      "elapsed_s": 7.400412791997951,
+      "maximum_resident_set_size_bytes": 397672448,
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    "native_science": {
+      "cpu_s": 1271.8298140000002,
+      "elapsed_s": 1287.3845614999955,
+      "ephemeris_query_count": null,
+      "maximum_resident_set_size": 1792950272,
+      "retained_bytes": 1491148187,
+      "status": "returned"
+    },
+    "old_cold_check": {
+      "child_cpu_s": 928.679489,
+      "elapsed_s": 953.6332193329945,
+      "returncode": 0
+    }
+  },
+  "reviewer": {
+    "agent": "Codex /root/custody_ci",
+    "authorship_disclosure": "Reviewer previously contributed E47 seed.py and focused seed/owner tests, plus this external audit utility. This is not a claim of unaffiliated review of the entire scientific implementation.",
+    "role": "Independent saved evidence/process/custody reviewer for genuine first-pair producer; no scientific execution or original producer invocation performed by this reviewer."
+  },
+  "reviewer_checkout_parent_producer_archive_writes": 0,
+  "reviewer_claims_consumed": 0,
+  "reviewer_native_calls": 0,
+  "schema": "ariadna-e47-genuine-first-parent-independent-countersign-v1",
+  "scientific_run_repeated": false,
+  "sleep_cleanup": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/sleep-inhibitor-01/finished/result.json",
+    "sha256": "63b2a1367632d6a9c4a6cef4618e97c7c404d6d0178134392a55b3285743c9e1"
+  },
+  "verdict": "PASS"
+}

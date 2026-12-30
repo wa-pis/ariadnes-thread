@@ -1,0 +1,43 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "space_nav.research_e47.native_entry",
+    "run",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/run",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460-qualification.json",
+    "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473",
+    "--confirmation",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/confirmation.json",
+    "--confirmation-sha256",
+    "3a9303fe3ec591ebdf927756dd4ead1cf3ad32fdbf1be290696051d5407ca4c2",
+    "--launch-plan",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/plan.json",
+    "--launch-plan-sha256",
+    "8c72a71fa3e71b39ebffda326650397e022e4c3123154872e3be007b8ace1346"
+  ],
+  "observer_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/plan.json"
+    ],
+    "birth": [
+      1798586033,
+      928210
+    ],
+    "coalitions": [
+      36969,
+      36970
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 16544,
+    "ppid": 1
+  },
+  "plan_sha256": "8c72a71fa3e71b39ebffda326650397e022e4c3123154872e3be007b8ace1346",
+  "time_ns": 1798586034029865000,
+  "worker_pid": 16546
+}

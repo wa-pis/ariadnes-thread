@@ -1,0 +1,907 @@
+{
+  "actual_T2": {
+    "attempted_arcs": 4399,
+    "cutoff_reserve_kg": 159.93371319719733,
+    "forward_source": null,
+    "mass_kg": 1.6507328837178648e-10,
+    "official_pair_acceptance": null,
+    "position_m": 8847136868.446993,
+    "speed_m_s": 15.090393837281411
+  },
+  "claims_consumed": 0,
+  "controls": {
+    "actual_hex": [
+      "0x1.84824c7f80fa5p-3",
+      "0x1.2fd3b0cb3fe78p-3",
+      "0x1.58f0850577bb1p+11",
+      "-0x1.8ec5a95839b04p+1",
+      "-0x1.ac0cad501ee7bp-4",
+      "0x1.8a45f5a3868cep+11",
+      "0x1.83ba77ff3c44dp+1"
+    ],
+    "baseline_hex": [
+      "0x1.534a3a73d8145p-3",
+      "0x1.f46bb9c8901fbp-4",
+      "0x1.5ad0850577bb1p+11",
+      "-0x1.921f8696a92dcp+1",
+      "-0x1.a762373658df0p-4",
+      "0x1.8865f5a3868cep+11",
+      "0x1.85f8c1f34ff35p+1"
+    ],
+    "physical_change_rad_or_s": [
+      0.02403272722323191,
+      0.026179938779914938,
+      -15.0,
+      0.02617993877991509,
+      -0.0011391270930990877,
+      15.0,
+      -0.017525905779042006
+    ]
+  },
+  "coordinate_conventions": {
+    "arithmetic": "Exact Fraction.from_float operand algebra for vectors/identity; binary64 math.hypot for reported norms.",
+    "model": "gate-scaled endpoint response per normalized control; D angles1degree,durations10s",
+    "residual": "left minus right",
+    "state": "SI m and m/s, SSB/J2000, TDB seconds since J2000"
+  },
+  "decisions": {
+    "Jacobian_columns_measured": false,
+    "center_promotion": false,
+    "model_learning": false,
+    "pair_accepted": null,
+    "physical_rank": null,
+    "probe_or_width_selected": false
+  },
+  "endpoints": {
+    "left": {
+      "actual_endpoint_SI": [
+        13529837670.714264,
+        -192223274889.40134,
+        -82675401289.17197,
+        22935.68786703001,
+        -275.38533360640633,
+        -192.81292292573275
+      ],
+      "actual_endpoint_displacement_SI": [
+        896855511.8955688,
+        33270320.740325928,
+        -204266671.01400757,
+        3.822705396960373,
+        37.088689119780554,
+        42.00039376093204
+      ],
+      "baseline_endpoint_SI": [
+        12632982158.818695,
+        -192256545210.14166,
+        -82471134618.15796,
+        22931.86516163305,
+        -312.4740227261869,
+        -234.8133166866648
+      ],
+      "fine_coarse_action_disagreement_norms_SI": [
+        25515.26970992576,
+        0.0032916021922321
+      ],
+      "fine_minus_coarse_action_SI": [
+        -17498.593283027392,
+        -15083.24232814327,
+        -10831.62140937131,
+        -0.0011956760951580493,
+        -0.002807923995671991,
+        -0.001233112526051133
+      ],
+      "levels": {
+        "coarse": {
+          "actual_minus_affine_defect_SI": [
+            103383695.28515416,
+            73304409.76914121,
+            29397618.427050002,
+            5.658418385094077,
+            15.290892140189019,
+            6.933012994776376
+          ],
+          "affine_absolute_endpoint_SI": [
+            13426453975.42911,
+            -192296579299.17047,
+            -82704798907.59901,
+            22930.029448644917,
+            -290.6762257465954,
+            -199.7459359205091
+          ],
+          "affine_action_SI": [
+            793471816.6104147,
+            -40034089.02881528,
+            -233664289.44105756,
+            -1.8357129881337038,
+            21.797796979591535,
+            35.067380766155665
+          ],
+          "affine_group_contributions": [
+            {
+              "affine_contribution_SI": [
+                280662948.45437837,
+                -354812090.29910946,
+                -357190872.43814313,
+                -27.56150206619753,
+                -48.919804552179166,
+                3.751479032009413
+              ],
+              "axes": [
+                0,
+                1
+              ],
+              "block_norms_SI": [
+                576410122.5782301,
+                56.27483690332675
+              ],
+              "group": "departure_angles",
+              "not_actual_group_error_attribution": true
+            },
+            {
+              "affine_contribution_SI": [
+                512808868.1560363,
+                314778001.2702942,
+                123526582.99708557,
+                25.725789078063826,
+                70.7176015317707,
+                31.31590173414625
+              ],
+              "axes": [
+                2,
+                5
+              ],
+              "block_norms_SI": [
+                614261297.8612052,
+                81.50755235877243
+              ],
+              "group": "duration_coupling",
+              "not_actual_group_error_attribution": true
+            },
+            {
+              "affine_contribution_SI": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "axes": [
+                3,
+                4
+              ],
+              "block_norms_SI": [
+                0.0,
+                0.0
+              ],
+              "group": "arrival_angles",
+              "not_actual_group_error_attribution": true
+            },
+            {
+              "affine_contribution_SI": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "axes": [
+                6
+              ],
+              "block_norms_SI": [
+                0.0,
+                0.0
+              ],
+              "group": "target_phase",
+              "not_actual_group_error_attribution": true
+            }
+          ],
+          "defect_block_norms_SI": [
+            130099749.85217382,
+            17.717103325583533
+          ],
+          "defect_to_screen_ratios": [
+            4820.375468434325,
+            5280.194848431218
+          ],
+          "empirical_supported_column_screen_SI": [
+            26989.54691478228,
+            0.0033553881692164078
+          ],
+          "represented_offset_action_minus_frozen_action_SI": [
+            -3.406486088258147e-08,
+            8.056216013095857e-08,
+            1.0543315527098275e-07,
+            7.093739104683395e-15,
+            1.5086024223570096e-14,
+            -2.113797272303912e-15
+          ]
+        },
+        "fine": {
+          "actual_minus_affine_defect_SI": [
+            103401193.87843719,
+            73319493.01146935,
+            29408450.048459373,
+            5.6596140611892345,
+            15.29370006418469,
+            6.934246107302426
+          ],
+          "affine_absolute_endpoint_SI": [
+            13426436476.835827,
+            -192296594382.4128,
+            -82704809739.22043,
+            22930.02825296882,
+            -290.679033670591,
+            -199.74716903303516
+          ],
+          "affine_action_SI": [
+            793454318.0171317,
+            -40049172.27114342,
+            -233675121.06246695,
+            -1.836908664228862,
+            21.794989055595863,
+            35.06614765362961
+          ],
+          "affine_group_contributions": [
+            {
+              "affine_contribution_SI": [
+                280645581.739147,
+                -354827070.52584314,
+                -357201660.5367101,
+                -27.56270127278741,
+                -48.9225933485497,
+                3.7502542948043236
+              ],
+              "axes": [
+                0,
+                1
+              ],
+              "block_norms_SI": [
+                576417573.3076143,
+                56.27776691266431
+              ],
+              "group": "departure_angles",
+              "not_actual_group_error_attribution": true
+            },
+            {
+              "affine_contribution_SI": [
+                512808736.2779847,
+                314777898.2546997,
+                123526539.47424316,
+                25.72579260855855,
+                70.71758240414556,
+                31.315893358825292
+              ],
+              "axes": [
+                2,
+                5
+              ],
+              "block_norms_SI": [
+                614261126.2217002,
+                81.50753365969922
+              ],
+              "group": "duration_coupling",
+              "not_actual_group_error_attribution": true
+            },
+            {
+              "affine_contribution_SI": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "axes": [
+                3,
+                4
+              ],
+              "block_norms_SI": [
+                0.0,
+                0.0
+              ],
+              "group": "arrival_angles",
+              "not_actual_group_error_attribution": true
+            },
+            {
+              "affine_contribution_SI": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "axes": [
+                6
+              ],
+              "block_norms_SI": [
+                0.0,
+                0.0
+              ],
+              "group": "target_phase",
+              "not_actual_group_error_attribution": true
+            }
+          ],
+          "defect_block_norms_SI": [
+            130124601.38343476,
+            17.72039113709098
+          ],
+          "defect_to_screen_ratios": [
+            4821.296252000622,
+            5281.174708686319
+          ],
+          "empirical_supported_column_screen_SI": [
+            26989.54691478228,
+            0.0033553881692164078
+          ],
+          "represented_offset_action_minus_frozen_action_SI": [
+            -3.405965607427674e-08,
+            8.056584298944723e-08,
+            1.0543622584963195e-07,
+            7.094078542309342e-15,
+            1.5086781780355704e-14,
+            -2.113465258546149e-15
+          ]
+        }
+      },
+      "observed_endpoint_noise_SI": [
+        3.526253191292973,
+        8.276107502065576e-07
+      ],
+      "observed_per_column_uncertainty_SI_per_normalized_axis": [
+        [
+          14004.654633241398,
+          0.0017142169704441725
+        ],
+        [
+          4937.235999824186,
+          0.0006293517204238297
+        ],
+        [
+          155.16923163866306,
+          2.348154565802499e-05
+        ],
+        [
+          39.895000699912536,
+          9.363346778554035e-06
+        ],
+        [
+          39.895000699912536,
+          9.363346778554035e-06
+        ],
+        [
+          39.8952543469527,
+          9.363347036117569e-06
+        ],
+        [
+          39.895000699912536,
+          9.363346778554035e-06
+        ]
+      ],
+      "support": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "weighted_support_uncertainty_SI": [
+        26982.493798048134,
+        0.0033537268442003693
+      ]
+    },
+    "right": {
+      "actual_endpoint_SI": [
+        12162078517.515148,
+        -196341235747.85355,
+        -90385360046.26851,
+        22931.185807029313,
+        -288.3137271720589,
+        -199.16178752705906
+      ],
+      "actual_endpoint_displacement_SI": [
+        -151569.52794265747,
+        185673.63830566406,
+        75699.92590332031,
+        -32.07495175631266,
+        -0.5683130547870405,
+        10.009846277195692
+      ],
+      "baseline_endpoint_SI": [
+        12162230087.04309,
+        -196341421421.49185,
+        -90385435746.19441,
+        22963.260758785626,
+        -287.7454141172719,
+        -209.17163380425475
+      ],
+      "fine_coarse_action_disagreement_norms_SI": [
+        3.95290403917909,
+        0.0016322132698157353
+      ],
+      "fine_minus_coarse_action_SI": [
+        3.910661013549359,
+        0.5235652528591361,
+        0.2409568551878397,
+        -0.0013547040751479378,
+        0.000816814044093118,
+        0.00040213411234610633
+      ],
+      "levels": {
+        "coarse": {
+          "actual_minus_affine_defect_SI": [
+            4581.365766482569,
+            -2501.817617911064,
+            -1128.4294744657557,
+            0.43301496328227684,
+            0.6627911123138893,
+            0.1902512967334863
+          ],
+          "affine_absolute_endpoint_SI": [
+            12162073936.149382,
+            -196341233246.03592,
+            -90385358917.83904,
+            22930.752792066032,
+            -288.9765182843728,
+            -199.35203882379255
+          ],
+          "affine_action_SI": [
+            -156150.89370914004,
+            188175.45592357512,
+            76828.35537778607,
+            -32.50796671959493,
+            -1.2311041671009297,
+            9.819594980462206
+          ],
+          "affine_group_contributions": [
+            {
+              "affine_contribution_SI": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "axes": [
+                0,
+                1
+              ],
+              "block_norms_SI": [
+                0.0,
+                0.0
+              ],
+              "group": "departure_angles",
+              "not_actual_group_error_attribution": true
+            },
+            {
+              "affine_contribution_SI": [
+                -344448.9099884033,
+                4316.202941894533,
+                3137.577529907226,
+                -7.589764891541563,
+                -7.168368794702019,
+                -0.8124423089600724
+              ],
+              "axes": [
+                2,
+                5
+              ],
+              "block_norms_SI": [
+                344490.2401996187,
+                10.471394596285776
+              ],
+              "group": "duration_coupling",
+              "not_actual_group_error_attribution": true
+            },
+            {
+              "affine_contribution_SI": [
+                -229757.36940536374,
+                80852.96212571548,
+                22675.477969829317,
+                146.1745665488882,
+                -60.1905869472195,
+                -17.509884043723527
+              ],
+              "axes": [
+                3,
+                4
+              ],
+              "block_norms_SI": [
+                244621.80520496404,
+                159.0487557387067
+              ],
+              "group": "arrival_angles",
+              "not_actual_group_error_attribution": true
+            },
+            {
+              "affine_contribution_SI": [
+                418055.38568462705,
+                103006.29085596511,
+                51015.299878049525,
+                -171.09276837694156,
+                66.1278515748206,
+                28.141921333145806
+              ],
+              "axes": [
+                6
+              ],
+              "block_norms_SI": [
+                433570.2506831774,
+                185.573693936151
+              ],
+              "group": "target_phase",
+              "not_actual_group_error_attribution": true
+            }
+          ],
+          "defect_block_norms_SI": [
+            5340.538995123214,
+            0.8142417165052447
+          ],
+          "defect_to_screen_ratios": [
+            22.580644957612506,
+            190.06798187873736
+          ],
+          "empirical_supported_column_screen_SI": [
+            236.50958620306295,
+            0.004283949923900006
+          ],
+          "represented_offset_action_minus_frozen_action_SI": [
+            -1.7514417977463353e-09,
+            3.174364739682529e-10,
+            1.5770885106007943e-10,
+            1.0091398015295912e-12,
+            -3.982013898532726e-13,
+            -1.8350646257751357e-13
+          ]
+        },
+        "fine": {
+          "actual_minus_affine_defect_SI": [
+            4577.45510546902,
+            -2502.3411831639232,
+            -1128.6704313209434,
+            0.43436966735742477,
+            0.6619742982697961,
+            0.1898491626211402
+          ],
+          "affine_absolute_endpoint_SI": [
+            12162073940.060043,
+            -196341233245.51236,
+            -90385358917.59808,
+            22930.751437361956,
+            -288.9757014703287,
+            -199.3516366896802
+          ],
+          "affine_action_SI": [
+            -156146.98304812648,
+            188175.979488828,
+            76828.59633464126,
+            -32.50932142367008,
+            -1.2302873530568368,
+            9.819997114574551
+          ],
+          "affine_group_contributions": [
+            {
+              "affine_contribution_SI": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "axes": [
+                0,
+                1
+              ],
+              "block_norms_SI": [
+                0.0,
+                0.0
+              ],
+              "group": "departure_angles",
+              "not_actual_group_error_attribution": true
+            },
+            {
+              "affine_contribution_SI": [
+                -344448.9110298157,
+                4316.186462402346,
+                3137.575286865234,
+                -7.589766758719634,
+                -7.168366183999409,
+                -0.8124416053908587
+              ],
+              "axes": [
+                2,
+                5
+              ],
+              "block_norms_SI": [
+                344490.2410140015,
+                10.471394107846475
+              ],
+              "group": "duration_coupling",
+              "not_actual_group_error_attribution": true
+            },
+            {
+              "affine_contribution_SI": [
+                -229758.92634447713,
+                80853.58638166875,
+                22675.674559374354,
+                146.17570997672956,
+                -60.19111699691973,
+                -17.510057134925532
+              ],
+              "axes": [
+                3,
+                4
+              ],
+              "block_norms_SI": [
+                244623.4920903295,
+                159.0500262603128
+              ],
+              "group": "arrival_angles",
+              "not_actual_group_error_attribution": true
+            },
+            {
+              "affine_contribution_SI": [
+                418060.8543261663,
+                103006.2066447569,
+                51015.346488401665,
+                -171.09526464168002,
+                66.1291958278623,
+                28.142495854890942
+              ],
+              "axes": [
+                6
+              ],
+              "block_norms_SI": [
+                433575.5091153075,
+                185.57656154964408
+              ],
+              "group": "target_phase",
+              "not_actual_group_error_attribution": true
+            }
+          ],
+          "defect_block_norms_SI": [
+            5337.481014681066,
+            0.8142049398265384
+          ],
+          "defect_to_screen_ratios": [
+            22.56771533183606,
+            190.05939711949424
+          ],
+          "empirical_supported_column_screen_SI": [
+            236.50958620306295,
+            0.004283949923900006
+          ],
+          "represented_offset_action_minus_frozen_action_SI": [
+            -1.7514565843937722e-09,
+            3.1743992160156533e-10,
+            1.577105269338238e-10,
+            1.0091489783008879e-12,
+            -3.982057436034379e-13,
+            -1.8350854061499326e-13
+          ]
+        }
+      },
+      "observed_endpoint_noise_SI": [
+        3.526253191292973,
+        8.276107502065576e-07
+      ],
+      "observed_per_column_uncertainty_SI_per_normalized_axis": [
+        [
+          39.89506936446332,
+          9.416692269827587e-06
+        ],
+        [
+          39.89516437665473,
+          9.469213322943e-06
+        ],
+        [
+          39.90040886837276,
+          1.166788366468812e-05
+        ],
+        [
+          41.02183883820395,
+          0.0008584505784591804
+        ],
+        [
+          41.009764096624494,
+          0.0008490591205398725
+        ],
+        [
+          39.91109630574402,
+          1.2983446284663443e-05
+        ],
+        [
+          45.34182832582141,
+          0.002890201634863642
+        ]
+      ],
+      "support": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "weighted_support_uncertainty_SI": [
+        229.4570774362912,
+        0.004282294678557735
+      ]
+    }
+  },
+  "findings": [
+    "Both fine/coarse forecasts share the dominant LEFT endpoint error in this one mixed finite step; the right endpoint error is much smaller but still exceeds its empirical envelope.",
+    "Under the retained physical support, arrival-only3/4/6 cannot account for dominant left endpoint defect. The possible left control groups are departure_angles0/1 and duration_coupling2/5.",
+    "One mixed finite-amplitude response cannot identify individual bad columns, separate group or mixed-curvature errors, measure a local directional derivative, establish physical rank or distinguish nonlinear/model/native/profile mechanisms.",
+    "Fine/coarse agreement at the earlier stencil widths is not a prediction-error bound at this full mixed step. Endpoint/source/profile consistency still needs the official paired/cold decisions.",
+    "Endpoint vector defect norms differ from scalar residual-norm forecast miss; right subtraction and vector orientation matter."
+  ],
+  "frozen_offset": [
+    1.376973840080347,
+    1.5,
+    -1.5,
+    1.5,
+    -0.06526717476358393,
+    1.5,
+    -1.0041604332830472
+  ],
+  "frozen_offset_hex": [
+    "0x1.60815b8a97b64p+0",
+    "0x1.8000000000000p+0",
+    "-0x1.8000000000000p+0",
+    "0x1.8000000000000p+0",
+    "-0x1.0b5597d1ca61ap-4",
+    "0x1.8000000000000p+0",
+    "-0x1.0110a87ce34bfp+0"
+  ],
+  "groups": {
+    "arrival_angles": [
+      3,
+      4
+    ],
+    "departure_angles": [
+      0,
+      1
+    ],
+    "duration_coupling": [
+      2,
+      5
+    ],
+    "target_phase": [
+      6
+    ]
+  },
+  "inputs": {
+    "actual_T2": {
+      "bytes": 1706904,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000000/observation.json",
+      "sha256": "e2db74c070b81a060a7692442abf66ee9190c83b227b429c2bd44fc41eedb902"
+    },
+    "case": {
+      "bytes": 1279,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000000/case.json",
+      "sha256": "f8ebe1895d23036da7e04d4bb3bbbdb9059b87c0a761c48718996b3b552697f6"
+    },
+    "initial": {
+      "bytes": 83000,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/initial.json",
+      "sha256": "d57b00369bb38d9a10be82d42752a212b40d82bd2613a9c4069ca86177fe395d"
+    },
+    "proposal": {
+      "bytes": 41037,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/proposal/proposal.json",
+      "sha256": "e6fe742f8085ff043e01009b02b18f465a91334bc3a7ce68dc7c0d681e2b1fa3"
+    }
+  },
+  "native_integrations_by_this_diagnostic": 0,
+  "observed_widths_unchanged": [
+    0.25,
+    0.125
+  ],
+  "recorded_utc": "2026-12-29T23:31:36.905352+00:00",
+  "represented_minus_frozen": [
+    -4.440892098500626e-16,
+    -2.220446049250313e-16,
+    0.0,
+    8.43769498715119e-15,
+    2.0816681711721685e-16,
+    0.0,
+    1.1102230246251565e-15
+  ],
+  "represented_offset": [
+    1.3769738400803466,
+    1.4999999999999998,
+    -1.5,
+    1.5000000000000084,
+    -0.06526717476358372,
+    1.5,
+    -1.004160433283046
+  ],
+  "residual": {
+    "coarse": {
+      "aggregate_affine_defect_SI": [
+        103379113.9197675,
+        73306911.58666256,
+        29398746.856477067,
+        5.225403184880326,
+        14.628101168987627,
+        6.742761751733365
+      ],
+      "aggregate_defect_block_norms_SI": [
+        130097773.99303283,
+        16.933724288984187
+      ],
+      "identity": "aggregate_defect = left_defect - right_defect + actual_residual_word_rounding - baseline_residual_word_rounding + (endpoint_L_minus_R_matrix_minus_aggregate_matrix)*z*units",
+      "identity_correction_SI": [
+        0.0003798198001599003,
+        -9.655955155109633e-05,
+        -4.740011483547032e-05,
+        -2.3693147377272607e-07,
+        1.4111249770899294e-07,
+        5.369047609758808e-08
+      ],
+      "identity_correction_norms_SI": [
+        0.0003947576452403059,
+        2.8094826480576845e-07
+      ],
+      "identity_exact_fraction_check": true,
+      "left_defect_minus_right_defect_SI": [
+        103379113.91938768,
+        73306911.58675912,
+        29398746.856524467,
+        5.2254034218118,
+        14.628101027875129,
+        6.742761698042889
+      ],
+      "production_predicted_residual_norms_SI": [
+        8772051328.196957,
+        1.888752568241184
+      ]
+    },
+    "fine": {
+      "aggregate_affine_defect_SI": [
+        103396616.42384024,
+        73321995.35246447,
+        29409578.718803916,
+        5.225244085084906,
+        14.631725950222975,
+        6.7443970145243695
+      ],
+      "aggregate_defect_block_norms_SI": [
+        130122629.12646322,
+        16.937457634505495
+      ],
+      "identity": "aggregate_defect = left_defect - right_defect + actual_residual_word_rounding - baseline_residual_word_rounding + (endpoint_L_minus_R_matrix_minus_aggregate_matrix)*z*units",
+      "identity_correction_SI": [
+        0.0005085243041246514,
+        -0.00018804086872866252,
+        -8.677782441608584e-05,
+        -3.0874690400419435e-07,
+        1.8430808116474935e-07,
+        6.984308347744698e-08
+      ],
+      "identity_correction_norms_SI": [
+        0.000549078070048404,
+        3.6629520311416125e-07
+      ],
+      "identity_exact_fraction_check": true,
+      "left_defect_minus_right_defect_SI": [
+        103396616.42333172,
+        73321995.3526525,
+        29409578.718890693,
+        5.22524439383181,
+        14.631725765914895,
+        6.744396944681286
+      ],
+      "production_predicted_residual_norms_SI": [
+        8772032366.491621,
+        1.8922955165956483
+      ]
+    }
+  },
+  "schema": "ariadna-e47-first-T2-endpoint-forecast-defect-v1",
+  "scope": "Saved T2 only, before paired decision. No T3 read, model learning, center promotion, width/probe choice, optimizer, native invocation or source edit.",
+  "source_writes": 0
+}

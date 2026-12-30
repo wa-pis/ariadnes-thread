@@ -1,0 +1,22 @@
+{
+  "authorization_basis": {
+    "full_campaign_authorized": true,
+    "kind": "standing-user-instruction",
+    "new_human_exact_proposal_approval_claimed": false,
+    "no_additional_user_confirmation_required": true,
+    "request": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/authorization-update/user-request.txt",
+      "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+    },
+    "scope": "First physical E47 episode; its one-pair durable stop is a campaign checkpoint. Successors require their own correct executable/source/runtime/seed qualification."
+  },
+  "first_retained_experiment_authorized": true,
+  "launch_plan": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/plan.json",
+    "sha256": "8c72a71fa3e71b39ebffda326650397e022e4c3123154872e3be007b8ace1346"
+  },
+  "machine_execution_binding": true,
+  "proposal_sha256": "e6fe742f8085ff043e01009b02b18f465a91334bc3a7ce68dc7c0d681e2b1fa3",
+  "qualification_sha256": "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473",
+  "schema": "ariadna-e47-retained-confirmation-v1"
+}

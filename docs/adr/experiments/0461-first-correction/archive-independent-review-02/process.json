@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-independent-review-01.py"
+  ],
+  "checkout_parent_archive_writes": 0,
+  "claims_consumed": 0,
+  "cpu_system_s": 0.230602,
+  "cpu_user_s": 5.675543,
+  "elapsed_s": 5.90845645799709,
+  "maximum_resident_set_size_bytes": 167985152,
+  "native_calls": 0,
+  "prior_attempt": {
+    "reason": "Audit emitted passed:true; /usr/bin/time -l then failed because sandbox denied sysctl kern.clockrate. This direct wait4 attempt measures its actual child exit.",
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-independent-review-01.stderr",
+      "sha256": "41aab2dacdb42a277db6b3452a6eee4dc711d872e075759678e73284baeb71f9"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-independent-review-01.stdout",
+      "sha256": "0d76841a14e0146dfcb4f3c58cfe31918e6b8ee2212e15a94ddf69a631dae2ad"
+    },
+    "wrapper_returncode": 1
+  },
+  "raw_wait_status": 0,
+  "returncode": 0,
+  "schema": "ariadna-e47-saved-review-process-v1",
+  "script": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-independent-review-01.py",
+    "sha256": "6f9c8848ac41863cc7a3063786cb120cf680df7d7a3a48a4e32624092397276c"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-independent-review-02/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-independent-review-02/stdout",
+    "sha256": "bb9d8c690733d50a7000082dfd11b1d0944d05893364ff6d3f5eaff945f312a5"
+  }
+}

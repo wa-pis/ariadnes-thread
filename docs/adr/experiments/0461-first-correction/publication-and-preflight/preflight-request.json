@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "space_nav.research_e47.native_entry",
+    "preflight",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/native-preflight.json",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460-qualification.json",
+    "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "kind": "native-preflight",
+  "output": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/preflight-process",
+  "schema": "ariadna-e47-process-recording-request-v1"
+}

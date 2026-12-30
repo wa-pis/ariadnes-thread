@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "space_nav.research_e47.native_entry",
+    "preflight",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/native-preflight.json",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460-qualification.json",
+    "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473"
+  ],
+  "birth_unix_s": 1798585642.440239,
+  "cpu_percent": 99.2,
+  "cpu_system_s": 18.046078976,
+  "cpu_user_s": 103.534051328,
+  "current_rss_bytes": 1599406080,
+  "observed_unix_s": 1798585764.395298,
+  "pid": 15838,
+  "psutil_version": "7.2.2",
+  "scope": "Read-only single known preflight child, not summed process tree; current RSS and 0.25s CPU sample, 100percent means one logical CPU. No quota."
+}

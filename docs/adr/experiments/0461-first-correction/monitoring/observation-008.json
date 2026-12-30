@@ -1,0 +1,46 @@
+{
+  "active_worker": {
+    "birth_s": 1798586034.029048,
+    "cpu_percent_one_core_100": 100.1,
+    "current_rss_bytes": 1544814592,
+    "pid": 16546,
+    "system_cpu_s": 80.554942464,
+    "user_cpu_s": 1288.163295232
+  },
+  "cases": {
+    "case-00000000": {
+      "attempted_arcs": 4399,
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "forward_indices": 4398,
+      "mass_pass": true,
+      "observation_sealed": true,
+      "residual": {
+        "mass_kg": 1.6507328837178648e-10,
+        "position_m": 8847136868.446993,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.461964c4cbe50p+30",
+          "0x1.eae63134e7880p+31",
+          "0x1.cb8ca26518b70p+32",
+          "0x1.2021c044e8000p+2",
+          "0x1.9db5666c496e0p+3",
+          "0x1.9653cc315b6e0p+2",
+          "-0x1.6b00000000000p-33"
+        ],
+        "speed_m_s": 15.090393837281411
+      },
+      "reused_native_arcs": 0,
+      "reverse_sealed": true,
+      "status": "complete"
+    },
+    "case-00000001": {
+      "forward_indices": 4398,
+      "observation_sealed": false,
+      "reverse_sealed": false
+    }
+  },
+  "events": [],
+  "run/process.json": null,
+  "supervisor/observer-exit.json": null,
+  "time_ns": 1798587421068790000
+}

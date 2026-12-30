@@ -1,0 +1,371 @@
+{
+  "T2_count": 1,
+  "T3_count": 1,
+  "accepted_corrections": 1,
+  "actual_pair": {
+    "T2": {
+      "attempted_arcs": 4399,
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "reference": "case-00000000",
+      "residual": {
+        "mass_kg": 1.6507328837178648e-10,
+        "position_m": 8847136868.446993,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.461964c4cbe50p+30",
+          "0x1.eae63134e7880p+31",
+          "0x1.cb8ca26518b70p+32",
+          "0x1.2021c044e8000p+2",
+          "0x1.9db5666c496e0p+3",
+          "0x1.9653cc315b6e0p+2",
+          "-0x1.6b00000000000p-33"
+        ],
+        "speed_m_s": 15.090393837281411
+      },
+      "reused_native_arcs": 0,
+      "seam_pass": false,
+      "status": "complete"
+    },
+    "T3": {
+      "attempted_arcs": 4399,
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "reference": "case-00000001",
+      "residual": {
+        "mass_kg": 1.766693458193913e-10,
+        "position_m": 8847136870.337421,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.461964ca03b18p+30",
+          "0x1.eae6313895280p+31",
+          "0x1.cb8ca2660d560p+32",
+          "0x1.2021c1f71d000p+2",
+          "0x1.9db566cab5a80p+3",
+          "0x1.9653cc74016c0p+2",
+          "-0x1.8480000000000p-33"
+        ],
+        "speed_m_s": 15.090394134719013
+      },
+      "reused_native_arcs": 0,
+      "seam_pass": false,
+      "status": "complete"
+    },
+    "acceptance": {
+      "action": "accept",
+      "actual_block_closed": [
+        false,
+        false
+      ],
+      "actual_norms": [
+        884713686.8446994,
+        150903.9383728141
+      ],
+      "block_pass": [
+        true,
+        true
+      ],
+      "confirmed": true,
+      "current_observed_model": true,
+      "cutoff_reserve_kg": 159.93371319719733,
+      "empirical_directional_uncertainty": [
+        2552.5416110836095,
+        39.814084983622365
+      ],
+      "fraction_of_prediction": [
+        0.4880786455517572,
+        0.7105122306911742
+      ],
+      "initial_block_closed": [
+        false,
+        false
+      ],
+      "initial_norms": [
+        891874338.235913,
+        474835.07719436666
+      ],
+      "local_capture_eligible": true,
+      "mass_gate_pass": true,
+      "predicted_movement_norms": [
+        82829740.3304195,
+        459165.37131484755
+      ],
+      "prediction_error_norms": [
+        13012262.912646256,
+        169374.57634505501
+      ],
+      "refusal": null,
+      "relative_prediction_errors": [
+        0.15709650737450712,
+        0.36887489110958166
+      ],
+      "scaled_actual_reductions": [
+        7160651.3912136555,
+        323931.13882155257
+      ],
+      "seam_closed": false,
+      "signed_prediction_error_hex": [
+        "0x1.3b8a9b48e68f0p+23",
+        "0x1.bf859e2417a00p+22",
+        "0x1.6700eef99c600p+21",
+        "0x1.9838e1b733d80p+15",
+        "0x1.1dc6a1375e7b1p+17",
+        "0x1.0773f85b704e0p+16"
+      ],
+      "uncertainty_is_rigorous_bound": false
+    },
+    "profile_pass": true,
+    "summary": {
+      "accepted_steps": 1,
+      "current_physical_rank": null,
+      "last_center_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8ec5a95839b04p+1",
+        "-0x1.ac0cad501ee7bp-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.83ba77ff3c44dp+1"
+      ],
+      "last_t2": "case-00000000",
+      "last_t3": "case-00000001",
+      "orbit_closure": false,
+      "outcome": "first-experiment-complete",
+      "physical_validation": false,
+      "schema": "ariadna-e47-continuation-v1"
+    }
+  },
+  "actual_scalar_gains": {
+    "T2": {
+      "position_m": 71606513.91213799,
+      "speed_m_s": 32.393113882155255
+    },
+    "T3": {
+      "position_m": 71606513.60816193,
+      "speed_m_s": 32.39311329722494
+    }
+  },
+  "actual_unreset_performed": false,
+  "archive": {
+    "archive": "/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-01",
+    "claims_acquired": 0,
+    "elapsed_s": 36.37598450000223,
+    "joined_archive_bytes": 240807960,
+    "joined_archive_sha256": "16ff55ad4793380c33775931b38e246ab59d8fd4299ddd50ad95814640cef6e7",
+    "lossless_archive_verified": true,
+    "member_manifest": {
+      "bytes": 2424439,
+      "path": "members.jsonl.gz",
+      "sha256": "819c5d4ca4ba34742682f29bbd9ed66483e9bd92eb69b96e98166d645358ddd9"
+    },
+    "native_calls": 0,
+    "parts": [
+      {
+        "bytes": 67108864,
+        "path": "raw.tar.gz.part-000",
+        "sha256": "1752878b096868129515eb40af971edee2dd42494110791829f627eddd18ceb8"
+      },
+      {
+        "bytes": 67108864,
+        "path": "raw.tar.gz.part-001",
+        "sha256": "4915e961c682752ef095dce4271f71775ed0860cb839704e9490efdd3ce2ae70"
+      },
+      {
+        "bytes": 67108864,
+        "path": "raw.tar.gz.part-002",
+        "sha256": "ebcb417f841316aec46183f8105afebf3c6f07adf513d48b458c8fc3cc7f12ca"
+      },
+      {
+        "bytes": 39481368,
+        "path": "raw.tar.gz.part-003",
+        "sha256": "61792e7334a117cd2e728250cf027a53795e181405b892f7ad24603437165b31"
+      }
+    ],
+    "runtime_suites_rerun": false,
+    "schema": "ariadna-e47-first-pair-lossless-custody-v1",
+    "scientific_imports": 0,
+    "script_sha256": "2923812b50666f180f439207929e006b748e990e624cdb03d41746d2d507f14b",
+    "source": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run",
+    "source_bytes": 1498760096,
+    "source_directories": 16,
+    "source_files": 52804,
+    "verified_bytes": 1498760096,
+    "verified_directories": 16,
+    "verified_files": 52804
+  },
+  "before": {
+    "T2": {
+      "mass_kg": 1.6393641999457031e-10,
+      "position_m": 8918743382.35913,
+      "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+        "0x1.c0f1b47c68e00p+28",
+        "0x1.e6f48766b34c0p+31",
+        "0x1.d7baa6c809550p+32",
+        "-0x1.f6545dae0b400p+4",
+        "-0x1.8ba861802dfc0p+4",
+        "-0x1.9a44554525aa8p+4",
+        "-0x1.6880000000000p-33"
+      ],
+      "speed_m_s": 47.483507719436666
+    },
+    "T3": {
+      "mass_kg": 2.5352164811920375e-10,
+      "position_m": 8918743383.945583,
+      "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+        "0x1.c0f1b490f78c0p+28",
+        "0x1.e6f48769a3d80p+31",
+        "0x1.d7baa6c8fd3c0p+32",
+        "-0x1.f6545d87ce000p+4",
+        "-0x1.8ba86133bf8b0p+4",
+        "-0x1.9a44552ec44d8p+4",
+        "-0x1.16c0000000000p-32"
+      ],
+      "speed_m_s": 47.483507431943956
+    }
+  },
+  "campaign_complete": false,
+  "continuous_source_qualified": false,
+  "fine_forecast": {
+    "position_m": 8772032366.491621,
+    "speed_m_s": 1.8922955165956483
+  },
+  "full_refresh_count": 0,
+  "independent_countersign_sha256": "9bfadd2496e892b010d3e578d1018c2194e0a6099bb793a967b1c17c85c5ae8c",
+  "limitations": [
+    "Accepted correction and valid artifacts do not establish seam/orbit closure or actual unreset physical validation.",
+    "The new surrogate is not admitted; its authenticated plan requires all seven columns (28 full observations, widths0.25/0.125) because of cumulative column drift and endpoint secant outside the measured envelope. No automatic validation dispatch is authorized by this proof itself.",
+    "The actual old cold driver blocks TudatPy and SpiceyPy imports; absence of NumPy/SciPy imports is not measured by that driver. The independent saved reviewer blocks all four.",
+    "This proof authenticates original first181 execution and lineage, not prospective182 continuous implementation qualification or terminal imported-parent support.",
+    "No fresh final-audit claim was consumed; the permanent newQ run claim and both historical claims are retained."
+  ],
+  "measured_revision": "a2a52af1c1c937c28312ec55d1be302c961b2bcc",
+  "model_status": {
+    "admitted": false,
+    "kind": "surrogate",
+    "validation_plan": {
+      "automatic_dispatch": false,
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "full_refresh_justification": "all seven columns unresolved",
+      "kind": "full-stencil",
+      "new_observations": 28,
+      "reasons": [
+        "cumulative-column-drift",
+        "endpoint-secant-outside-measured-envelope"
+      ],
+      "required": true,
+      "reuse_accepted_center": true,
+      "widths": [
+        0.25,
+        0.125
+      ]
+    },
+    "validation_required": true
+  },
+  "new_attempted_native_arcs": 8798,
+  "next_action": "Qualify a scoped arrival-only measured response before further native work.",
+  "original_run": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run",
+  "partial_refresh_count": 0,
+  "physical_validation": false,
+  "producer_sha256": "0232b9cf268b34bc1f661dc5a572b9ea6ef2178aea6ee342c3bc052a5361bfbb",
+  "qualification_sha256": "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473",
+  "rejected_corrections": 0,
+  "resources": {
+    "full_worker": {
+      "maximum_rss_bytes": 1792950272,
+      "returncode": 0,
+      "system_cpu_s": 92.503071,
+      "user_cpu_s": 1363.563173,
+      "wall_s_between_spawn_and_observer_exit": 1474.597352
+    },
+    "independent_saved_review": {
+      "cpu_s": 7.393262,
+      "elapsed_s": 7.400412791997951,
+      "maximum_resident_set_size_bytes": 397672448,
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    "native_science": {
+      "cpu_s": 1271.8298140000002,
+      "elapsed_s": 1287.3845614999955,
+      "ephemeris_query_count": null,
+      "maximum_resident_set_size": 1792950272,
+      "retained_bytes": 1491148187,
+      "status": "returned"
+    },
+    "observation_RSS_scope": "Process-lifetime high-water marks; not separate observation peaks.",
+    "observations": {
+      "T2": {
+        "cpu_s": 460.29066099999994,
+        "elapsed_s": 462.80088416699436,
+        "ephemeris_query_count": null,
+        "ephemeris_query_count_status": "unavailable",
+        "maximum_resident_set_size": 1779417088
+      },
+      "T3": {
+        "cpu_s": 688.171708,
+        "elapsed_s": 692.4814105839978,
+        "ephemeris_query_count": null,
+        "ephemeris_query_count_status": "unavailable",
+        "maximum_resident_set_size": 1792950272
+      }
+    },
+    "old_cold_check": {
+      "child_cpu_s": 928.679489,
+      "elapsed_s": 953.6332193329945,
+      "returncode": 0
+    }
+  },
+  "reused_native_arcs": 0,
+  "runtime_suites_rerun": false,
+  "schema": "ariadna-e47-first-correction-result-v1",
+  "seam_closed": false,
+  "source_count": 181,
+  "source_digest": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e",
+  "trust_transition": {
+    "action": "continue",
+    "changed": false,
+    "classification": "measured-useful-progress",
+    "nonlinearity_attribution_is_conditional": true,
+    "radius": 1.5,
+    "radius_hex": "0x1.8000000000000p+0",
+    "reason": null
+  }
+}

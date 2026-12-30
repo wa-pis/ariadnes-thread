@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/launchctl",
+    "print",
+    "gui/501/org.ariadna.e47.science.20261230.first01"
+  ],
+  "identities": {
+    "observer": {
+      "pid": 16544,
+      "pid_exists": false
+    },
+    "worker": {
+      "pid": 16546,
+      "pid_exists": false
+    }
+  },
+  "observer_exit_sha256": "45f83edefd653e9ddfe318b8871c0afc096f2fb714b5a1a33d12c66f79830caf",
+  "returncode": 113,
+  "schema": "ariadna-e47-first-science-exit-verification-v1",
+  "script_sha256": "405dfc1f340f07ecedec8e628c12b4e6149342e5505ea821996ccb747dc222cd",
+  "stderr_sha256": "f7422e3d37cc8dc2e57aaa2b25b05404e9714131859461f764db27f1dee812f9",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "time_ns": 1798589049573434000
+}

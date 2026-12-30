@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "case": "case-00000000",
+      "observation_sealed": true,
+      "residual": {
+        "mass_kg": 1.6507328837178648e-10,
+        "position_m": 8847136868.446993,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.461964c4cbe50p+30",
+          "0x1.eae63134e7880p+31",
+          "0x1.cb8ca26518b70p+32",
+          "0x1.2021c044e8000p+2",
+          "0x1.9db5666c496e0p+3",
+          "0x1.9653cc315b6e0p+2",
+          "-0x1.6b00000000000p-33"
+        ],
+        "speed_m_s": 15.090393837281411
+      },
+      "reverse_arc_sealed": true,
+      "role": "T2",
+      "sealed_forward_indices": 4398,
+      "status": "complete"
+    },
+    {
+      "case": "case-00000001",
+      "observation_sealed": false,
+      "reverse_arc_sealed": false,
+      "role": "T3",
+      "sealed_forward_indices": 0
+    }
+  ],
+  "cpu_percent_0_25s_one_core_100": 99.8,
+  "cpu_system_s": 60.881211392,
+  "cpu_user_s": 702.7621888,
+  "current_rss_bytes": 1488781312,
+  "observed_unix_s": 1798586811.992264,
+  "observer_exited": false,
+  "pid": 16546,
+  "process_sealed": false,
+  "worker_stderr_bytes": 239
+}

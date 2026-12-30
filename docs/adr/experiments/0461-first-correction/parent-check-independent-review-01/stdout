@@ -1,0 +1,298 @@
+{
+  "attempt_result": {
+    "action": "accept",
+    "actual_block_closed": [
+      false,
+      false
+    ],
+    "actual_norms": [
+      884713686.8446994,
+      150903.9383728141
+    ],
+    "block_pass": [
+      true,
+      true
+    ],
+    "confirmed": true,
+    "current_observed_model": true,
+    "cutoff_reserve_kg": 159.93371319719733,
+    "empirical_directional_uncertainty": [
+      2552.5416110836095,
+      39.814084983622365
+    ],
+    "fraction_of_prediction": [
+      0.4880786455517572,
+      0.7105122306911742
+    ],
+    "initial_block_closed": [
+      false,
+      false
+    ],
+    "initial_norms": [
+      891874338.235913,
+      474835.07719436666
+    ],
+    "local_capture_eligible": true,
+    "mass_gate_pass": true,
+    "predicted_movement_norms": [
+      82829740.3304195,
+      459165.37131484755
+    ],
+    "prediction_error_norms": [
+      13012262.912646256,
+      169374.57634505501
+    ],
+    "refusal": null,
+    "relative_prediction_errors": [
+      0.15709650737450712,
+      0.36887489110958166
+    ],
+    "scaled_actual_reductions": [
+      7160651.3912136555,
+      323931.13882155257
+    ],
+    "seam_closed": false,
+    "signed_prediction_error_hex": [
+      "0x1.3b8a9b48e68f0p+23",
+      "0x1.bf859e2417a00p+22",
+      "0x1.6700eef99c600p+21",
+      "0x1.9838e1b733d80p+15",
+      "0x1.1dc6a1375e7b1p+17",
+      "0x1.0773f85b704e0p+16"
+    ],
+    "uncertainty_is_rigorous_bound": false
+  },
+  "checker": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/delivery-02/src/space_nav/research_e47/parent_check.py",
+    "sha256": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4"
+  },
+  "checkout_parent_writes": 0,
+  "claims_consumed_by_reviewer": 0,
+  "current181_source_bytes_unchanged": true,
+  "driver_physical_import_guard": [
+    "tudatpy",
+    "spiceypy"
+  ],
+  "model": {
+    "admitted": false,
+    "kind": "surrogate",
+    "validation_plan": {
+      "automatic_dispatch": false,
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "full_refresh_justification": "all seven columns unresolved",
+      "kind": "full-stencil",
+      "new_observations": 28,
+      "reasons": [
+        "cumulative-column-drift",
+        "endpoint-secant-outside-measured-envelope"
+      ],
+      "required": true,
+      "reuse_accepted_center": true,
+      "widths": [
+        0.25,
+        0.125
+      ]
+    },
+    "validation_required": true
+  },
+  "native_process": {
+    "cpu_s": 1271.8298140000002,
+    "elapsed_s": 1287.3845614999955,
+    "ephemeris_query_count": null,
+    "maximum_resident_set_size": 1792950272,
+    "retained_bytes": 1491148187,
+    "status": "returned"
+  },
+  "numpy_scipy_in_actual_driver": "not measured by this receipt",
+  "observer_exit": {
+    "max_rss_bytes": 1792950272,
+    "monotonic_ns": 56556624005208,
+    "observer_identity": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/plan.json"
+      ],
+      "birth": [
+        1798586033,
+        928210
+      ],
+      "coalitions": [
+        36969,
+        36970
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 16544,
+      "ppid": 1
+    },
+    "raw_wait_status": 0,
+    "returncode": 0,
+    "system_cpu_s": 92.503071,
+    "time_ns": 1798587508627217000,
+    "user_cpu_s": 1363.563173,
+    "worker_pid": 16546,
+    "worker_stderr_sha256": "1397844b0149dcafb73bfb3273ae8071dfffc7c14990efbae4732665ba63c1a6",
+    "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "old_check_process": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "-c",
+      "from importlib.abc import MetaPathFinder\nimport contextlib,io,json,sys\nfrom pathlib import Path\nclass Guard(MetaPathFinder):\n def find_spec(self,fullname,path=None,target=None):\n  if fullname.split('.')[0] in {'tudatpy','spiceypy'}: raise ImportError(fullname)\nsys.meta_path.insert(0,Guard())\nsys.dont_write_bytecode=True\nrepo,parent=map(Path,sys.argv[1:])\nsys.path.insert(0,str(repo/'src'))\nfrom space_nav.research_e47 import native_entry as entry\nassert Path(entry.__file__).resolve()==repo/'src/space_nav/research_e47/native_entry.py'\nadapter=entry.NativeBoundary()\nbefore=adapter.inputs(repo)\nraw=io.BytesIO()\nstream=io.TextIOWrapper(raw,encoding='ascii',write_through=True)\nwith contextlib.redirect_stdout(stream):\n entry.main(['check',str(parent),str(repo)])\nmain_raw=raw.getvalue()\nmain=json.loads(main_raw)\nprefix=main if main.get('schema')=='ariadna-e47-progress-v1' else entry.audit(parent,repo,adapter,prefix=True)\nassert adapter.inputs(repo)==before\nassert not any(n.split('.')[0] in {'tudatpy','spiceypy'} for n in sys.modules)\nvalue={'schema':'ariadna-e47-old-generation-cold-output-v1','entry_path':str(Path(entry.__file__).resolve()),'inputs':before,'main_argv':['check',str(parent),str(repo)],'main_stdout_hex':main_raw.hex(),'prefix':prefix}\nsys.stdout.buffer.write(entry.encode(value))\n",
+      "/Users/agrudin/dev/my/ariadna",
+      "/Users/agrudin/ariadna/e47-science-20261230/first-01/run"
+    ],
+    "child_cpu_s": 928.679489,
+    "cwd": "/Users/agrudin/dev/my/ariadna",
+    "elapsed_s": 953.6332193329945,
+    "executable": {
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+    },
+    "returncode": 0,
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/stdout",
+      "sha256": "3b11960b9f330972d068248732b41246cb489720222d5faf79efa53e2b439ada"
+    }
+  },
+  "pair_profile_pass": true,
+  "parent": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run",
+  "passed": true,
+  "permanent_claims": {
+    "/Users/agrudin/ariadna/e46-state/claims/0baecce3d373af8842fda44e741c18a8cfe40d852a9fca50f3a327a9a993f71d-run.claim": {
+      "bytes": 449,
+      "sha256": "5989dae121a442e83c25a22d5106c41dd3b085852836fea3000f5b5bd47d0ed0"
+    },
+    "/Users/agrudin/ariadna/e46-state/claims/1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473-run.claim": {
+      "bytes": 301,
+      "sha256": "8097a91cb187c595f44da3d2116795eb773eaeb3a83ee098effe3511e3a3c4d0"
+    },
+    "/Users/agrudin/ariadna/e46-state/claims/af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d-run.claim": {
+      "bytes": 304,
+      "sha256": "5c47ccfa84b5297aaced4287ab35160252b4e43f1850f16f439bd1073a2b7711"
+    }
+  },
+  "physical_validation": false,
+  "qualification_sha256": "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473",
+  "qualified_head": "a2a52af1c1c937c28312ec55d1be302c961b2bcc",
+  "receipt": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/receipt.json",
+    "sha256": "69adec6852817d1a5c7d309b79527bb859959b9bc9517dac579d19bbaa26883c"
+  },
+  "rows": {
+    "T2": {
+      "attempted_arcs": 4399,
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "profile": "precision-fixed-origin-rkdp87-t2-v1",
+      "reference": "case-00000000",
+      "residual": {
+        "mass_kg": 1.6507328837178648e-10,
+        "position_m": 8847136868.446993,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.461964c4cbe50p+30",
+          "0x1.eae63134e7880p+31",
+          "0x1.cb8ca26518b70p+32",
+          "0x1.2021c044e8000p+2",
+          "0x1.9db5666c496e0p+3",
+          "0x1.9653cc315b6e0p+2",
+          "-0x1.6b00000000000p-33"
+        ],
+        "speed_m_s": 15.090393837281411
+      },
+      "reused_native_arcs": 0,
+      "seam_pass": false,
+      "status": "complete"
+    },
+    "T3": {
+      "attempted_arcs": 4399,
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "native_audit": {
+        "accepted_endpoints": 4398,
+        "artifact_valid": true,
+        "attempted_arcs": 4398,
+        "attempted_arcs_status": "returned-evaluator",
+        "capture_complete": true,
+        "complete": true,
+        "direct_internal_observation": false,
+        "first_error": null,
+        "original_epoch_checks": 13194,
+        "physical_validation": false,
+        "target_closure": false,
+        "terminal_capsules": 4398
+      },
+      "profile": "precision-fixed-origin-rkdp87-t3-v1",
+      "reference": "case-00000001",
+      "residual": {
+        "mass_kg": 1.766693458193913e-10,
+        "position_m": 8847136870.337421,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.461964ca03b18p+30",
+          "0x1.eae6313895280p+31",
+          "0x1.cb8ca2660d560p+32",
+          "0x1.2021c1f71d000p+2",
+          "0x1.9db566cab5a80p+3",
+          "0x1.9653cc74016c0p+2",
+          "-0x1.8480000000000p-33"
+        ],
+        "speed_m_s": 15.090394134719013
+      },
+      "reused_native_arcs": 0,
+      "seam_pass": false,
+      "status": "complete"
+    }
+  },
+  "schema": "ariadna-e47-genuine-first-parent-independent-spine-review-v1",
+  "scientific_run_repeated": false,
+  "scope": "Saved owner/process/event/pair spine plus pinned common raw custody validator. Original main(check) provides physical/numerical replay; no duplicated kernel or new authority.",
+  "summary": {
+    "accepted_steps": 1,
+    "current_physical_rank": null,
+    "last_center_hex": [
+      "0x1.84824c7f80fa5p-3",
+      "0x1.2fd3b0cb3fe78p-3",
+      "0x1.58f0850577bb1p+11",
+      "-0x1.8ec5a95839b04p+1",
+      "-0x1.ac0cad501ee7bp-4",
+      "0x1.8a45f5a3868cep+11",
+      "0x1.83ba77ff3c44dp+1"
+    ],
+    "last_t2": "case-00000000",
+    "last_t3": "case-00000001",
+    "orbit_closure": false,
+    "outcome": "first-experiment-complete",
+    "physical_validation": false,
+    "schema": "ariadna-e47-continuation-v1"
+  }
+}

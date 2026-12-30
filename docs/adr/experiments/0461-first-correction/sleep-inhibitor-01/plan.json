@@ -1,0 +1,64 @@
+{
+  "argv": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "-w",
+    "16544"
+  ],
+  "caffeinate": {
+    "path": "/usr/bin/caffeinate",
+    "sha256": "3724d8f032bfc2c0e7c5481da448003bd23c72e5914b5edf723f694271380dc8"
+  },
+  "changes_system_sleep_configuration": false,
+  "created_utc": "2026-12-29T23:14:40.649269+00:00",
+  "job": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/sleep-inhibitor-01/job.plist",
+    "sha256": "01a16c491718150427e09c0ec14fafa7bbca3874d72372ee325fd6be8dd170d3"
+  },
+  "launchctl_target": "gui/501/org.ariadna.e47.science.sleep.20261230.first01",
+  "observer": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/plan.json"
+    ],
+    "birth": [
+      1798586033,
+      928210
+    ],
+    "coalitions": [
+      36969,
+      36970
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 16544,
+    "ppid": 1
+  },
+  "request": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/authorization-update/user-request.txt",
+    "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+  },
+  "restart_or_schedule": false,
+  "runtime": {
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "machine": "arm64",
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501,
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+  },
+  "schema": "ariadna-e47-temporary-idle-sleep-assertion-v1",
+  "scope": "PID-bound idle-sleep auxiliary for actual first E47 science observer only; no science launch or claim by this helper.",
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/authorization-update/temporary-idle-sleep-first-science.py",
+    "sha256": "9978c8b968b9443954b1554efce4540d21b18f9d7bb6fdb1e0e2b2824c87ceac"
+  },
+  "temporary_settings_only": true
+}

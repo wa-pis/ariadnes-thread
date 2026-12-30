@@ -1,0 +1,15 @@
+{
+  "full_staged_returncode": 2,
+  "immutable_raw_exceptions": {
+    "docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw": 125,
+    "docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/assertions-before.stdout": 3,
+    "docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/assertions-running.stdout": 5,
+    "docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/finished/assertions-after.stdout": 3
+  },
+  "raw_stderr": "",
+  "raw_stdout_sha256": "b81e04f12f8da14c57670a830b6d9fb963c83176eabc3d5840c3aa5222571d39",
+  "reason": "Preserve exact prior raw publication diagnostic and actual OS stdout; no production or authored prose exception.",
+  "remaining_staged_returncode": 0,
+  "schema": "ariadna-e47-preserve-raw-whitespace-v1",
+  "warning_count": 136
+}
