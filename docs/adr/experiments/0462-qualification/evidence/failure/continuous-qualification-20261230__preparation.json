@@ -1,0 +1,20 @@
+{
+  "checkout_writes": 0,
+  "executed": false,
+  "schema": "ariadna-e47-continuous-full-preparation-v1",
+  "scientific_authority": false,
+  "sources": {
+    "prepare-full-owner.py": {
+      "base": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/prepare-full-owner.py",
+      "base_sha256": "c96a1895a91e13d06ea2d4157a8ecc12b1153a3262552b1d2608c32b14fee939",
+      "candidate_sha256": "b221e0f173e5dfc3791707c4a689b9fe16ec39c3712f3e860e0aee0944602491",
+      "change": "unique manually kicked label only"
+    },
+    "run-full.py": {
+      "base": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/run-full.py",
+      "base_sha256": "87ed944bdee1f3c039dd07ce35bbf876238f4554c572e744380577331098f8a3",
+      "candidate_sha256": "87ed944bdee1f3c039dd07ce35bbf876238f4554c572e744380577331098f8a3",
+      "change": "byte-identical existing frozen full Make recorder"
+    }
+  }
+}

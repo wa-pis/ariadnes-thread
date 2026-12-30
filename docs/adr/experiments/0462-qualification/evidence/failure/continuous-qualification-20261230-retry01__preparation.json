@@ -1,0 +1,164 @@
+{
+  "bootstrap_or_launch_performed": false,
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "future_aux_finish_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/temporary-idle-sleep.py",
+    "finish"
+  ],
+  "future_aux_start_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/temporary-idle-sleep.py",
+    "start",
+    "<actual-retry-observer-pid-from-observer-start.json>"
+  ],
+  "future_bootstrap_argv": [
+    "/bin/launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/supervisor/job.plist"
+  ],
+  "future_commands_executed": false,
+  "future_kickstart_argv": [
+    "/bin/launchctl",
+    "kickstart",
+    "gui/501/org.ariadna.e47.continuous.fullqualification.20261230.02"
+  ],
+  "future_observer_worker_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/run-full.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json"
+  ],
+  "future_prepare_owner_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prepare-full-owner.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json",
+    "<fresh-observed-interactive-app-pid>"
+  ],
+  "members": {
+    "prepare-full-owner.py": {
+      "ast_parsed": true,
+      "byte_identical": false,
+      "delta": "Only transient job label suffix .20261230.01 -> .20261230.02",
+      "diff": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prepare-full-owner.py.diff",
+        "sha256": "9b9ec21d00b0336491d5cfa351c946dd388a5058c95515b54c4e462542b9a9da"
+      },
+      "executed_or_imported": false,
+      "origin": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-full-owner.py",
+        "sha256": "1d52d91c20fa57454adfe166e904675d02bcdcc97a82485a17e64a570e32825d"
+      },
+      "retry": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prepare-full-owner.py",
+        "sha256": "722bfb9f110b3d6c3354568ea1973329700dd0f0237ba827b00b51d78bc5975c"
+      }
+    },
+    "run-full.py": {
+      "ast_parsed": true,
+      "byte_identical": true,
+      "delta": "Byte exact",
+      "diff": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/run-full.py.diff",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "executed_or_imported": false,
+      "origin": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/run-full.py",
+        "sha256": "28eb0b8603729c07cd5f92594af7f46b0b86e344fc3bf3ba91e817bde8885c2e"
+      },
+      "retry": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/run-full.py",
+        "sha256": "28eb0b8603729c07cd5f92594af7f46b0b86e344fc3bf3ba91e817bde8885c2e"
+      }
+    },
+    "sample-full.py": {
+      "ast_parsed": true,
+      "byte_identical": true,
+      "delta": "Byte exact",
+      "diff": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/sample-full.py.diff",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "executed_or_imported": false,
+      "origin": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/sample-full.py",
+        "sha256": "0e6f7d02c653e6eb63f635adea64e23a2b37e40b834eec183fc509dfb9b84bcd"
+      },
+      "retry": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/sample-full.py",
+        "sha256": "0e6f7d02c653e6eb63f635adea64e23a2b37e40b834eec183fc509dfb9b84bcd"
+      }
+    },
+    "source-review-01/data/inventory.json": {
+      "byte_identical": true,
+      "origin": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/source-review-01/data/inventory.json",
+        "sha256": "67bfbbbd47a34e85bfe57dd42102d3b542da7cb853b6af8aa8057e874574fbaf"
+      },
+      "retry": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/source-review-01/data/inventory.json",
+        "sha256": "67bfbbbd47a34e85bfe57dd42102d3b542da7cb853b6af8aa8057e874574fbaf"
+      }
+    },
+    "source-review-01/data/source-api-review.json": {
+      "byte_identical": true,
+      "origin": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/source-review-01/data/source-api-review.json",
+        "sha256": "136490f32cc78ad81c9efe5de921118ad2e180c91692d026c06d7e05f33358e9"
+      },
+      "retry": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/source-review-01/data/source-api-review.json",
+        "sha256": "136490f32cc78ad81c9efe5de921118ad2e180c91692d026c06d7e05f33358e9"
+      }
+    },
+    "temporary-idle-sleep.py": {
+      "ast_parsed": true,
+      "byte_identical": false,
+      "delta": "Only transient job label suffix .20261230.01 -> .20261230.02",
+      "diff": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/temporary-idle-sleep.py.diff",
+        "sha256": "2de3ee604e5451b1187867963fd184f0d3dfac0e6e622efd141f62a0235bc933"
+      },
+      "executed_or_imported": false,
+      "origin": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/temporary-idle-sleep.py",
+        "sha256": "80ce51b608ad2f7dfc20aafce01f23fd4c94d612121468dcc5abe4be219b8f21"
+      },
+      "retry": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/temporary-idle-sleep.py",
+        "sha256": "d55eed3c2a8f788b104598ee250baed55f3e3fa7b9a5452f5cc46c4c9c9f8a65"
+      }
+    }
+  },
+  "native_dispatches": 0,
+  "original_full": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230",
+  "original_full_writes": 0,
+  "owner_prepared": false,
+  "readiness": false,
+  "readiness_blocks": [
+    "Original actual full exit and durable helper observer exit plus power cleanup",
+    "Final original pytest tracebacks retained and diagnosed",
+    "One-line manufactured E47Parent interpreter normalization applied after freeze ends",
+    "Actual Make-alias-focused regression PASS, with source183/runtime unchanged",
+    "Fresh actual remote proof and fresh interactive client identity before owner preparation"
+  ],
+  "retainer_or_config_changes": 0,
+  "retry_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01",
+  "schema": "ariadna-e47-full-retry-external-scaffold-v1",
+  "science_or_project_imports": false,
+  "source_count": 183,
+  "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "test_runs": 0,
+  "unchanged_constants": [
+    "All repo paths remain canonical /Users/agrudin/dev/my/ariadna.",
+    "Scripts derive their local root from __file__, so output/plan/inventory/monitor bind to retry directory without path edits.",
+    "Aux OUT remains sleep-inhibitor-full-01 inside the distinct retry root; only its launchd label changes.",
+    "Existing qualified helper/owner/lifecycle proof/runtime are reused unchanged; no owner preparation occurred."
+  ]
+}

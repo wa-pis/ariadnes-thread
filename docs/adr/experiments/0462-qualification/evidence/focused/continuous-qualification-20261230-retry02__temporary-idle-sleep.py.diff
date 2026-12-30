@@ -1,0 +1,11 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/temporary-idle-sleep.py
++++ temporary-idle-sleep.py
+@@ -15,7 +15,7 @@
+ ROOT = Path(__file__).resolve().parent
+ OUT = ROOT / 'sleep-inhibitor-full-01'
+ OBSERVER = ROOT / 'supervisor/observer-start.json'
+-LABEL = 'org.ariadna.e47.continuous.fullqualification.sleep.20261230.02'
++LABEL = 'org.ariadna.e47.continuous.fullqualification.sleep.20261230.03'
+ TARGET = 'gui/' + str(os.getuid()) + '/' + LABEL
+ CAFFEINATE = Path('/usr/bin/caffeinate')
+ 

@@ -1,0 +1,60 @@
+{
+  "canonical_source_test_or_git_writes": 0,
+  "claims": 0,
+  "findings": [
+    {
+      "id": "R5",
+      "issue": "Imported admitted coordinate-observed initializes current_response=False, unlike identical model from a same-episode scoped refresh. Rejected actual T2 with continuing transition triggers generic all-seven refresh absent selected coverage-expansion refusal/rationale.",
+      "locations": [
+        "continuation.drive initial current_response and rejected-step refresh",
+        "continuation.audit matching current_response and rejected-step refresh",
+        "Policy.refresh_refusal/refresh_plan defaults"
+      ],
+      "required_contract": "Symmetric E47 initial_current_response hook using audited observed_current_response; preserve policy=None exact kind rule. Explicitly refuse all scoped refresh absent selected starting_plan. Imported scoped rejected-T2 regression must prevent unselected full28 observations.",
+      "status": "accepted-by-root-fix-assigned"
+    }
+  ],
+  "native_dispatches": 0,
+  "resolved_structurally": [
+    "R1 exact admitted starting plan",
+    "R2 same-boundary claimless action admission and postclaim comparison",
+    "R3 explicit audited coordinate seed model kinds",
+    "R4 BOTHclosed E47 terminal-only unused predictor exception, original model audit/bytes retained"
+  ],
+  "schema": "ariadna-e47-root-source-api-review-findings-v3",
+  "scope": "read-only external candidate review; not qualification",
+  "sources_and_tests": {
+    "src/space_nav/research_e41/continuation.py": {
+      "bytes": 34840,
+      "sha256": "5bc794e884c06a2238127b320e2155d2ef5793f7c011490bb794961152be28b1"
+    },
+    "src/space_nav/research_e47/native_entry.py": {
+      "bytes": 40740,
+      "sha256": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9"
+    },
+    "src/space_nav/research_e47/policy.py": {
+      "bytes": 6346,
+      "sha256": "e04a90a6c66521f3df8481a1cb4bb3c581c0861dee9e81a62387dbbb1ad78792"
+    },
+    "src/space_nav/research_e47/seed.py": {
+      "bytes": 19089,
+      "sha256": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697"
+    },
+    "src/space_nav/research_e47/validation.py": {
+      "bytes": 13663,
+      "sha256": "cb64f4d62d6187f1906044eb385311ed902a2fa485acff3f361b9fa0eaf5d935"
+    },
+    "tests/test_e47_continuous_bridge.py": {
+      "bytes": 18532,
+      "sha256": "2c2b89d8d3d943db48983e42f3276872490b612138a13de6371a56a739a4ac7b"
+    },
+    "tests/test_e47_terminal_parent.py": {
+      "bytes": 5132,
+      "sha256": "8dfafa94bf17fad6a749bfc76aa6a83b24b14f908510bb6a0d6704d200305110"
+    }
+  },
+  "terminal_evidence": {
+    "reported": "6 passed,12 deselected; genuine deferred predictor shape plus closing shared-controller event",
+    "root_focused_result": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/root-terminal-05/result.json"
+  }
+}

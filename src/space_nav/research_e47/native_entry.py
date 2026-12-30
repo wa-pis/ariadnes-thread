@@ -1,4 +1,4 @@
-"""Qualified E47 first experiment on the maintained durable physical path."""
+"""Qualified E47 episodes on the maintained durable physical path."""
 from __future__ import annotations
 
 import argparse
@@ -31,11 +31,38 @@ from ..research_native_epoch.ladder_entry import bridge
 
 Record = dict[str, Any]
 SCHEMA = "ariadna-e47-first-experiment-qualification-v1"
+CONTINUOUS_SCHEMA = "ariadna-e47-continuous-qualification-v1"
+CAMPAIGN_GRANT_SHA256 = "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
 PRIOR_Q = "docs/adr/experiments/0458-qualification.json"
 PRIOR_SHA256 = "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d"
 FLAGS = ("portable_passed", "live_passed", "frozen_checkout_passed", "static_domain_passed",
          "cold_entry_passed", "native_controls_passed", "independent_review_passed")
 write = recovery.durable_write
+
+
+def continuous(q: Record) -> bool:
+    """A continuous authority is distinct from the frozen first experiment."""
+    require(q.get("schema") in (SCHEMA, CONTINUOUS_SCHEMA), "E47 execution scope differs")
+    return q["schema"] == CONTINUOUS_SCHEMA
+
+
+def initial_action(q: Record) -> str:
+    """Distinguish a frozen correction from measured validation or arrival."""
+    action = q.get("initial_action", "frozen-proposal")
+    require(action in ("frozen-proposal", "model-validation", "coverage-expansion", "terminal-confirmation")
+            and (continuous(q) or action == "frozen-proposal"),
+            "E47 initial execution action differs")
+    return action
+
+
+def execution_policy(q: Record, starting_plan: Record | None = None) -> policy.Policy:
+    """Keep historical first-pair execution separate from a scoped successor."""
+    action = initial_action(q)
+    require(starting_plan is None or action in ("model-validation", "coverage-expansion"),
+            "E47 unexpected starting validation")
+    return (policy.Policy(starting_plan=starting_plan,
+                          terminal_confirmation=action == "terminal-confirmation") if continuous(q)
+            else FirstExperimentPolicy())
 
 
 class Boundary(Protocol):
@@ -85,25 +112,52 @@ class NativeBoundary(legacy.NativeBoundary):
                                      ("dynamic_controlled", audit_dynamic_qualification))}
 
     @staticmethod
-    def store(root: Path, repo: Path, bundle: Record, base: Record, archive: Any,
-              manifest: Record | None, request: Record, authority: Record,
-              lineage: Record) -> tuple[Any, Record]:
+    def parent_store(parent_root: Path, repo: Path, bundle: Record, archive: Any,
+                     ancestors: frozenset[Path] = frozenset()) -> FullObservations:
+        """Open original contexts recursively; no parent claim or cache transfer."""
         from . import seed
 
-        parent_root = Path(lineage["parent_run"])
         require(parent_root.is_absolute() and parent_root.is_dir()
+                and parent_root not in ancestors
                 and not any(item.is_symlink() for item in (parent_root, *parent_root.parents)),
                 "E47 unsafe parent run")
         parent_request = read(safe_file(parent_root, "request.json"))
         parent_base = read(safe_file(parent_root, "base.json"))
         parent_q_path = safe_file(parent_root, "qualification.json")
-        require(file_sha256(parent_q_path) == parent_request["qualification_sha256"] == PRIOR_SHA256,
+        parent_q = read(parent_q_path)
+        require(file_sha256(parent_q_path) == parent_request["qualification_sha256"]
+                and parent_base["manifest"]["qualification_sha256"] == parent_request["qualification_sha256"]
+                and {key: parent_base["manifest"][key] for key in ("sources", "runtime")}
+                    == parent_q["inputs"],
                 "E47 parent authority differs")
-        parent_bridge = bridge(read(parent_q_path)["terminal_bridge"], bundle)
+        parent_bridge = bridge(parent_q["terminal_bridge"], bundle)
+        if parent_q.get("schema") in (SCHEMA, CONTINUOUS_SCHEMA):
+            expected_stage = "E47-continuation" if continuous(parent_q) else "E47-first-experiment"
+            require(parent_request["stage"] == expected_stage
+                    and parent_request["lineage"] == parent_q["lineage"], "E47 parent scope differs")
+            lineage = parent_q["lineage"]
+            older = NativeBoundary.parent_store(Path(lineage["parent_run"]), repo, bundle, archive,
+                                                ancestors | {parent_root})
+            return seed.open_seed(parent_root, bundle, parent_base, archive, None, repo=repo,
+                invocation=parent_request, bridge=parent_bridge, parent=older,
+                prefix_path=descriptor(repo, lineage["prefix"]), prefix_sha256=lineage["prefix"]["sha256"],
+                seed_path=descriptor(repo, lineage["seed"]), seed_sha256=lineage["seed"]["sha256"],
+                review_path=descriptor(repo, lineage["seed_review"]),
+                review_sha256=lineage["seed_review"]["sha256"], allow_incomplete_tail=True)
+        require(parent_request["qualification_sha256"] == PRIOR_SHA256,
+                "E47 parent is neither original E46 nor a checked E47 episode")
         report, rows = baseline(repo, bundle)
-        parent = FullObservations(parent_root, bundle, parent_base, archive, None, repo=repo,
+        return FullObservations(parent_root, bundle, parent_base, archive, None, repo=repo,
             invocation=parent_request, bridge=parent_bridge, baseline_rows=rows,
             baseline_report=report, allow_incomplete_tail=True)
+
+    @staticmethod
+    def store(root: Path, repo: Path, bundle: Record, base: Record, archive: Any,
+              manifest: Record | None, request: Record, authority: Record,
+              lineage: Record) -> tuple[Any, Record]:
+        from . import seed
+
+        parent = NativeBoundary.parent_store(Path(lineage["parent_run"]), repo, bundle, archive)
         opened = seed.open_seed(root, bundle, base, archive, manifest, repo=repo,
             invocation=request, bridge=authority, parent=parent,
             prefix_path=descriptor(repo, lineage["prefix"]), prefix_sha256=lineage["prefix"]["sha256"],
@@ -162,10 +216,16 @@ def receipt(repo: Path, raw: bytes, pin: str, boundary: Boundary,
     require(is_sha256(pin) and hashlib.sha256(raw).hexdigest() == pin, "E47 qualification digest differs")
     q = json.loads(raw)
     expected = inventory(repo, boundary, bundle)
-    require(type(q) is dict and encode(q) == raw and q.get("schema") == SCHEMA
+    require(type(q) is dict and encode(q) == raw and q.get("schema") in (SCHEMA, CONTINUOUS_SCHEMA)
             and all(q.get(key) == value for key, value in expected.items())
             and all(q.get(flag) is True for flag in FLAGS) and q.get("retained_executed") is False,
             "E47 qualification incomplete or inputs changed")
+    if continuous(q):
+        grant = q["standing_user_authorization"]
+        require(grant["sha256"] == CAMPAIGN_GRANT_SHA256,
+                "E47 continuous authority lacks the standing user grant")
+        descriptor(repo, grant)
+    initial_action(q)
     reviewed = reviewed_sources(repo, q["source_review"], expected["source_compatibility"])
     owner.qualification(repo, q["lifecycle_proof"], expected["inputs"]["sources"])
     lineage = q.get("lineage")
@@ -177,6 +237,12 @@ def receipt(repo: Path, raw: bytes, pin: str, boundary: Boundary,
     prefix = read(descriptor(repo, lineage["prefix"]))
     require(prefix.get("prefix_valid") is True and prefix.get("resume_authorized") is False,
             "E47 parent prefix is not independently valid")
+    if continuous(q):
+        from . import seed
+
+        require(prefix.get("schema") == "ariadna-e47-progress-v1"
+                and read(descriptor(repo, lineage["seed"])).get("schema") == seed.E47_INPUT,
+                "E47 continuous authority requires the checked E47 parent")
     authority = bridge(q["terminal_bridge"], bundle)
     verdicts = boundary.native_evidence(repo, q, bundle, expected, authority)
     require(set(verdicts) == {"controlled", "dynamic_controlled"}
@@ -231,12 +297,75 @@ def frozen_proposal(repo: Path, q: Record, initial: Record, store: Any, base: Re
             "E47 first proposal is not independently admitted")
     # The first experiment's radius is an explicit frozen operand, not the
     # interrupted parent's radius or a silently imposed new research quota.
-    initial["radius_hex"] = proposed["radius"].hex()
+    if q.get("schema") == CONTINUOUS_SCHEMA:
+        require(initial["radius_hex"] == proposed["radius"].hex(),
+                "E47 continuous proposal changes the checked parent radius without resolution")
+    else:
+        initial["radius_hex"] = proposed["radius"].hex()
     return proposed
 
 
-def confirmation(repo: Path, raw: Record, pin: str, proposal_pin: str) -> Record:
-    """Require the separate exact-proposal confirmation reserved by the user."""
+def terminal_plan(initial: Record, store: Any) -> Record:
+    """Bind an already closed checked E47 pair to actual unreset arrival."""
+    t2, t3, profile = continuation._checked_pair(store, initial)
+    require(continuation._pair_failure(t2, t3, profile) is None
+            and continuation.campaign.closed(t2) and continuation.campaign.closed(t3)
+            and getattr(store, "seed_review", {}).get("parent_kind") == "E47",
+            "E47 terminal plan needs a closed checked E47 parent pair")
+    return {"schema": "ariadna-e47-terminal-starting-plan-v1",
+            "initial_state_sha256": digest(initial),
+            "t2_sha256": digest(t2), "t3_sha256": digest(t3),
+            "profile_sha256": digest(profile), "center_hex": list(initial["center_hex"]),
+            "cutoff_hex": list(t2["cutoff"]),
+            "predictor_used": False, "predictor_sha256": digest(initial["model"]),
+            "method": "unchanged-actual-full-forward-arrival",
+            "new_full_forward_baseline": False,
+            "physical_validation": False}
+
+
+def prepare_initial_action(repo: Path, q: Record, initial: Record,
+                           store: Any, base: Record) -> Record:
+    """Cold-check the concrete action before any physical dispatch."""
+    action = initial_action(q)
+    if action == "frozen-proposal":
+        if continuous(q):
+            require(not continuation_needs(store, initial),
+                    "E47 successor needs an explicit validation or terminal starting plan")
+        proposed = frozen_proposal(repo, q, initial, store, base)
+        if continuous(q):
+            _reject_duplicate_parent_candidate(store, initial, proposed, base)
+        return {"kind": action, "proposal": proposed, "validation_plan": None}
+    require(continuous(q) and q["proposal_input"] == q["lineage"]["seed"],
+            "E47 starting action must bind the exact admitted seed")
+    path = descriptor(repo, q["proposal"])
+    record = read(path)
+    require(encode(record) == path.read_bytes(), "E47 noncanonical starting action")
+    if action in ("model-validation", "coverage-expansion"):
+        from . import validation
+
+        expansion = action == "coverage-expansion"
+        require(initial["model"]["admitted"] is expansion
+                and not continuation.campaign.closed(store.row(initial["t2"])),
+                "E47 starting validation needs the declared open response state")
+        require(record.get("purpose", "model-validation") == action,
+                "E47 starting validation purpose differs")
+        if expansion:
+            require(initial["model"]["kind"] == "coordinate-observed"
+                    and record["axes"] == list(range(7)),
+                    "E47 coverage expansion needs an admitted scoped model and all-seven stencil")
+        rebuilt = validation.audit_starting_plan(record, initial, store.bundle, base, store)
+        require(encode(rebuilt) == encode(record) and rebuilt["admitted"] is True,
+                "E47 starting validation is refused or changed")
+        return {"kind": action, "proposal": None, "validation_plan": rebuilt}
+    require(encode(terminal_plan(initial, store)) == encode(record),
+            "E47 terminal starting plan differs")
+    continuation._initial(initial, store, execution_policy(q))
+    return {"kind": action, "proposal": None, "validation_plan": None}
+
+
+def confirmation(repo: Path, raw: Record, pin: str, proposal_pin: str,
+                 *, standing_grant: Record | None = None) -> Record:
+    """Bind exact execution operands under the user's delegated authorization."""
     path = descriptor(repo, raw)
     value = read(path)
     require(encode(value) == path.read_bytes()
@@ -246,6 +375,10 @@ def confirmation(repo: Path, raw: Record, pin: str, proposal_pin: str) -> Record
             and type(value.get("launch_plan")) is dict
             and value.get("first_retained_experiment_authorized") is True,
             "E47 first retained experiment lacks separate confirmation")
+    if standing_grant is not None:
+        require(value.get("full_campaign_authorized") is True
+                and value.get("standing_user_authorization") == standing_grant,
+                "E47 execution binding lacks standing campaign authorization")
     return value
 
 
@@ -255,13 +388,15 @@ class FirstExperimentPolicy(policy.Policy):
     first_experiment = True
 
 
-def _solver(proposal: Record) -> Callable[..., Record]:
+def _solver(proposal: Record, *, follow: bool = False) -> Callable[..., Record]:
     used = False
 
     def frozen(model: Record, baseline_row: Record, domain: Any, radius: float,
                *, record_return: Callable[[Record], None] | None = None) -> Record:
         nonlocal used
-        require(not used, "E47 first experiment cannot propose a second candidate")
+        if used:
+            require(follow, "E47 first experiment cannot propose a second candidate")
+            return optimization.solve(model, baseline_row, domain, radius, record_return=record_return)
         used = True
         rebuilt = optimization.audit_prediction(model, baseline_row, proposal, domain)
         require(encode(rebuilt) == encode(proposal) and radius == proposal["radius"],
@@ -274,11 +409,64 @@ def _solver(proposal: Record) -> Callable[..., Record]:
     return frozen
 
 
+def continuation_needs(store: Any, initial: Record) -> list[str]:
+    """Expose unfinished scientific execution paths instead of inventing them."""
+    needs = []
+    if not initial["model"]["admitted"]:
+        needs.append("maintained-targeted-model-validation-required")
+    if continuation.campaign.closed(store.row(initial["t2"])):
+        needs.append("reviewed-parent-forward-state-unreset-reuse-required")
+    return needs
+
+
+def _reject_duplicate_parent_candidate(store: Any, initial: Record, proposed: Record,
+                                     base: Record) -> None:
+    """A rejected point is evidence, not a fresh candidate after a new Q."""
+    domain = continuation._domain(initial["center_hex"], store.bundle, base)
+    selected = domain.controls(continuation.n.decode(proposed["offset_hex"], 7))
+    _reject_duplicate_parent_controls(store, continuation.n.words(selected))
+
+
+def _reject_duplicate_parent_controls(store: Any, selected: list[str]) -> None:
+    """Compare actual control words under the checked parent's original context."""
+    from . import parent_check, seed
+
+    parent = getattr(store, "parent", None)
+    if parent is None or store.seed_review.get("parent_kind") != "E47":
+        return
+    declaration = store.seed_record["provenance"]["parent_check"]
+    receipt = parent_check.load(declaration)
+    attempts = [event for event in parent_check.events(receipt, parent.root) if event["kind"] == "attempt"]
+    if not attempts or attempts[-1].get("candidate") is None:
+        return
+    last = attempts[-1]
+    rejected = parent_check.bound_json(receipt, parent.root,
+        seed.physical_path(parent, last["candidate"]) / "case.json")["raw_hex"]
+    require(selected != rejected,
+            "E47 qualified resolution required before repeating the rejected parent candidate")
+
+
+def episode_solver(preparation: Record, store: Any) -> Callable[..., Record]:
+    """Solve after measured validation while keeping parent retries refused."""
+    proposed = preparation["proposal"]
+    solver = _solver(proposed, follow=True) if proposed is not None else optimization.solve
+
+    def solve(model: Record, baseline_row: Record, domain: Any, radius: float,
+              *, record_return: Callable[[Record], None] | None = None) -> Record:
+        value = solver(model, baseline_row, domain, radius, record_return=record_return)
+        if value["admitted"]:
+            selected = domain.controls(continuation.n.decode(value["offset_hex"], 7))
+            _reject_duplicate_parent_controls(store, continuation.n.words(selected))
+        return value
+
+    return solve
+
+
 def invocation(qualification: Path, repo: Path, pin: str, manifest: Record, q: Record,
                authority: Record, reviewed: Record, approved: Record | None,
                ownership: Record | None = None) -> Record:
     """Build the same source/custody invocation for preflight, run and replay."""
-    return {"stage": "E47-first-experiment", "qualified_head": manifest["head"],
+    return {"stage": "E47-continuation" if continuous(q) else "E47-first-experiment", "qualified_head": manifest["head"],
         "qualification_sha256": pin, "qualification_path": str(qualification.relative_to(repo)),
         "execution_protocol": recovery.PROTOCOL, "source_compatibility": reviewed,
         "terminal_bridge_sha256": authority["canonical_record_sha256"],
@@ -294,16 +482,39 @@ def ownership_expected(root: Path, repo: Path, qualification: Path, pin: str,
         "confirmation_sha256": hashlib.sha256(encode(approved)).hexdigest()}
 
 
+def readonly_initial_action(root: Path, repo: Path, boundary: Boundary, bundle: Record,
+                            manifest: Record, q: Record, authority: Record,
+                            reviewed: Record, request: Record) -> Record:
+    """Use the maintained data boundary for claimless concrete-action admission."""
+    archive = boundary.archive(repo)
+    _, base = boundary.prepare(manifest, archive, bundle)
+    verify_context(base, bundle["original_base"]["saved"], manifest["qualification_sha256"])
+    ignition_audit.admit(base, bundle, reviewed)
+    store, initial = boundary.store(root, repo, bundle, base, archive, None,
+                                   request, authority, q["lineage"])
+    return prepare_initial_action(repo, q, initial, store, base)
+
+
 def _run(root: Path, repo: Path, qualification: Path, pin: str, boundary: Boundary,
          bundle: Record, manifest: Record, q: Record, authority: Record,
          reviewed: Record, approved: Record, ownership: Record) -> None:
+    admitted = None
+    admission_elapsed = admission_cpu = 0.0
+    request = invocation(qualification, repo, pin, manifest, q, authority, reviewed, approved, ownership)
+    if continuous(q):
+        readonly_root = root.parent / (root.name + "-admission-readonly")
+        require(not root.exists() and not readonly_root.exists(), "E47 output already exists")
+        before, before_cpu = time.monotonic(), time.process_time()
+        admitted = readonly_initial_action(readonly_root, repo, boundary, bundle, manifest,
+                                           q, authority, reviewed, request)
+        admission_elapsed = time.monotonic() - before
+        admission_cpu = time.process_time() - before_cpu
     root.mkdir()
     recovery.sync_ancestors(root)
     recovery.claim(repo, pin, "run", root, registry=boundary.recovery_registry(repo))
     started, cpu = time.monotonic(), time.process_time()
     status, primary = "process-error", None
     try:
-        request = invocation(qualification, repo, pin, manifest, q, authority, reviewed, approved, ownership)
         write(root / "request.json", request)
         with (root / "qualification.json").open("xb") as stream:
             stream.write(qualification.read_bytes())
@@ -317,9 +528,14 @@ def _run(root: Path, repo: Path, qualification: Path, pin: str, boundary: Bounda
         write(root / "base.json", base)
         store, initial = boundary.store(root, repo, bundle, base, archive, manifest,
                                          request, authority, q["lineage"])
-        proposed = frozen_proposal(repo, q, initial, store, base)
+        preparation = prepare_initial_action(repo, q, initial, store, base)
+        require(admitted is None or encode(preparation) == encode(admitted),
+                "E47 concrete initial action changed after claimless admission")
+        solver = (episode_solver(preparation, store) if continuous(q)
+                  else _solver(preparation["proposal"]))
         continuation.drive(root, store.bundle, base, store, initial,
-                           solver=_solver(proposed), policy=FirstExperimentPolicy())
+                           solver=solver,
+                           policy=execution_policy(q, preparation["validation_plan"]))
         status = "returned"
     except (KeyboardInterrupt, *legacy.FAILURES) as error:
         primary = error
@@ -333,12 +549,16 @@ def _run(root: Path, repo: Path, qualification: Path, pin: str, boundary: Bounda
         try:
             recovery.sync_tree(root)
             pins = files(root)
-            write(root / "process.json", {"status": status, "elapsed_s": time.monotonic() - started,
+            process = {"status": status, "elapsed_s": time.monotonic() - started,
                 "cpu_s": time.process_time() - cpu, "digests": pins,
                 "maximum_resident_set_size": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                 "retained_bytes": sum((root / name).stat().st_size for name in pins),
                 "ownership_sha256": digest(ownership),
-                "ephemeris_query_count": None, "ephemeris_query_count_status": "unavailable"})
+                "ephemeris_query_count": None, "ephemeris_query_count_status": "unavailable"}
+            if admitted is not None:
+                process.update(preclaim_initial_admission_elapsed_s=admission_elapsed,
+                               preclaim_initial_admission_cpu_s=admission_cpu)
+            write(root / "process.json", process)
         except BaseException as secondary:
             if primary is None:
                 raise
@@ -353,7 +573,7 @@ def audit(root: Path, repo: Path, boundary: Boundary, *, prefix: bool = False) -
     raw = safe_file(root, "qualification.json").read_bytes()
     bundle = boundary.saved(repo)
     q, authority, reviewed = receipt(repo, raw, request["qualification_sha256"], boundary, bundle)
-    require(request["stage"] == "E47-first-experiment"
+    require(request["stage"] == ("E47-continuation" if continuous(q) else "E47-first-experiment")
             and request["lineage"] == q["lineage"]
             and request["proposal_sha256"] == q["proposal"]["sha256"]
             and request["source_compatibility"] == reviewed
@@ -366,6 +586,10 @@ def audit(root: Path, repo: Path, boundary: Boundary, *, prefix: bool = False) -
             and approved.get("proposal_sha256") == request["proposal_sha256"]
             and approved.get("first_retained_experiment_authorized") is True,
             "E47 archived confirmation differs")
+    if continuous(q):
+        require(approved.get("full_campaign_authorized") is True
+                and approved.get("standing_user_authorization") == q["standing_user_authorization"],
+                "E47 archived standing authorization differs")
     relative, head = request["qualification_path"], request["qualified_head"]
     require(type(relative) is str and not Path(relative).is_absolute() and ".." not in Path(relative).parts
             and type(head) is str and len(head) == 40 and all(c in "0123456789abcdef" for c in head)
@@ -383,13 +607,24 @@ def audit(root: Path, repo: Path, boundary: Boundary, *, prefix: bool = False) -
     ignition_audit.admit(base, bundle, reviewed)
     store, initial = boundary.store(root, repo, bundle, base, boundary.archive(repo), None,
                                      request, authority, q["lineage"])
-    proposed = frozen_proposal(repo, q, initial, store, base)
+    preparation = prepare_initial_action(repo, q, initial, store, base)
+    proposed = preparation["proposal"]
     events = sorted((root / "events").glob("event-*.json"))
     attempts = [read(path) for path in events if read(path).get("kind") == "attempt"]
-    require(len(attempts) <= 1 and all(encode(event["proposal"]) == encode(proposed) for event in attempts),
+    require((continuous(q) or len(attempts) <= 1)
+            and (proposed is None or not attempts
+                 or encode(attempts[0]["proposal"]) == encode(proposed)),
             "E47 first experiment proposal changed")
     result = continuation.audit(root, store.bundle, base, store, expected_initial=initial,
-                                 prefix=prefix, policy=FirstExperimentPolicy())
+                                 prefix=prefix,
+                                 policy=execution_policy(q, preparation["validation_plan"]))
+    if continuous(q):
+        from . import seed
+
+        for event in attempts:
+            if event.get("candidate") is not None:
+                selected = read(seed.physical_path(store, event["candidate"]) / "case.json")["raw_hex"]
+                _reject_duplicate_parent_controls(store, selected)
     if prefix:
         return result
     require(process is not None, "E47 missing complete process seal")
@@ -441,7 +676,8 @@ def main(argv: list[str] | None = None, *, boundary: Boundary | None = None) -> 
     approved, ownership = None, None
     if args.mode == "run":
         approved = confirmation(repo, {"path": str(args.confirmation), "sha256": args.confirmation_sha256},
-                                args.pin, q["proposal"]["sha256"])
+                                args.pin, q["proposal"]["sha256"], standing_grant=(
+                                    q["standing_user_authorization"] if continuous(q) else None))
         plan_item = {"path": str(args.launch_plan), "sha256": args.launch_plan_sha256}
         require(approved["launch_plan"] == plan_item, "E47 confirmation binds another launch plan")
         plan_path = owner.pin(repo, plan_item)
@@ -457,18 +693,18 @@ def main(argv: list[str] | None = None, *, boundary: Boundary | None = None) -> 
         recovery.require_persistent(registry)
     with recovery.active_run(registry=registry):
         if args.mode == "preflight":
-            archive = adapter.archive(repo)
-            _, base = adapter.prepare(manifest, archive, bundle)
-            verify_context(base, bundle["original_base"]["saved"], args.pin)
-            ignition_audit.admit(base, bundle, reviewed)
             request = invocation(qualification, repo, args.pin, manifest, q, authority, reviewed, None)
-            store, initial = adapter.store(root.parent / (root.name + "-readonly"), repo, bundle, base,
-                                           archive, None, request, authority, q["lineage"])
-            proposed = frozen_proposal(repo, q, initial, store, base)
-            write(root, {"head": manifest["head"], "qualification_sha256": args.pin,
+            preparation = readonly_initial_action(root.parent / (root.name + "-readonly"),
+                repo, adapter, bundle, manifest, q, authority, reviewed, request)
+            proposed = preparation["proposal"]
+            result = {"head": manifest["head"], "qualification_sha256": args.pin,
                 "proposal_sha256": q["proposal"]["sha256"], "attempted_arcs": 0,
                 "lifecycle_qualified": True, "runtime_owner_required_before_run": True,
-                "proposal_admitted": proposed["admitted"], "retained_execution_authorized": False})
+                "proposal_admitted": None if proposed is None else proposed["admitted"],
+                "retained_execution_authorized": False}
+            if continuous(q):
+                result.update(initial_action=preparation["kind"], initial_action_admitted=True)
+            write(root, result)
         else:
             require(approved is not None and ownership is not None, "E47 missing confirmed launch ownership")
             _run(root, repo, qualification, args.pin, adapter, bundle, manifest, q, authority, reviewed, approved, ownership)

@@ -1,0 +1,39 @@
+{
+  "actual_pid_bound_caffeinate_identity": {
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "-w",
+      "28142"
+    ],
+    "birth": [
+      1798593069,
+      651486
+    ],
+    "coalitions": [
+      38982,
+      38983
+    ],
+    "executable": "/usr/bin/caffeinate",
+    "pid": 28244,
+    "ppid": 1
+  },
+  "canonical_writes": 0,
+  "cause": "Undetermined; these observations alone do not distinguish clock adjustment and suspended execution.",
+  "claims_consumed": 0,
+  "earlier": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/monitor/62832159619291.json",
+    "sha256": "83e33f3585601918dcaada735f0234ccacc7999259a46a0102d10142dc558bc0"
+  },
+  "interpretation": "Retain UTC and monotonic clocks separately; CPU usage is OS process accounting. No restart, new claim or scientific dispatch.",
+  "later": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/monitor/62968111829833.json",
+    "sha256": "9ac05c1482727e82227668325848ea0a21f8dfc11bde26a3a2e7ba5b16521287"
+  },
+  "monotonic_delta_s": 135.952210542,
+  "original_observer_identity_unchanged": true,
+  "pid_bound_power_identity_unchanged": true,
+  "schema": "ariadna-e47-observed-clock-interval-v1",
+  "utc_delta_s": 1143.807337,
+  "utc_minus_monotonic_s": 1007.855126458
+}

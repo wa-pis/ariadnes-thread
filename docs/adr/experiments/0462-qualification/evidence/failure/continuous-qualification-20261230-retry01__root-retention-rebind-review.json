@@ -1,0 +1,39 @@
+{
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "executed_validator_config_or_retainer": false,
+  "original_interrupted_attempt_is_not_qualification": true,
+  "passed": true,
+  "pending": [
+    "Full retry Make0 and exact frozen before/after",
+    "Durable observer0 and temporary power cleanup",
+    "Actual root final read-only validation",
+    "Final configuration generation before retention and before checkout edits"
+  ],
+  "producer_changes_reviewed": "New FULL root, original genuine cold parity root, explicit unsuccessful interrupted history, retry focused/fix/remote evidence; same source183/seed/Q/output contract. Storage artifact groups do not override actual retained test outcomes.",
+  "ready_for_retention": false,
+  "retainer_unchanged": true,
+  "reviewer": "Root; participant in original workflow, independently inspected rebind diffs and exact bytes",
+  "runtime_checks": false,
+  "schema": "ariadna-e47-root-retry-retention-static-review-v1",
+  "scientific_dispatches": 0,
+  "scripts": {
+    "prepare-retention-config-v2.py": {
+      "ast_parsed": true,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prepare-retention-config-v2.py",
+      "sha256": "fd41015f587c1205bf92e355fb2cfdf7bd94b765ea5772d80039ce8c4015af4a"
+    },
+    "retain-e47.py": {
+      "ast_parsed": true,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/retain-e47.py",
+      "sha256": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+    },
+    "validate-full-for-retention-v2.py": {
+      "ast_parsed": true,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/validate-full-for-retention-v2.py",
+      "sha256": "70e9a9c2ce27ee2b28d7f78245e12f84084aaf40758b2cd2fb4104b390be24fc"
+    }
+  },
+  "source_generation": "183/9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "validator_only_two_label_changes": true
+}

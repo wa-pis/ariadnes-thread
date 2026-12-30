@@ -1,0 +1,212 @@
+{
+  "cancelled_full": false,
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "classification_is_artifact_inference": true,
+  "conclusion": "All four new setup contexts have the same unresolved Python alias cutoff as the initial E47Parent failures; no distinct failure cause is evidenced.",
+  "contexts": [
+    {
+      "is_symlink": true,
+      "later_fixture_outputs": {
+        "cold-persisted.py": false,
+        "repo/persisted-parent.json": false,
+        "repo/starting-plan.json": false
+      },
+      "manufactured_process_files": {
+        "after.json": true,
+        "before.json": true,
+        "process.json": false,
+        "receipt.json": false,
+        "stderr": true,
+        "stdout": true
+      },
+      "pinned_present_files": {
+        "after.json": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/original-parents/manufactured-process-facts/after.json",
+          "sha256": "09ea9762be836b66613ac25997a84170887599f5d972ab7d2753666e3712e4fc"
+        },
+        "before.json": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/original-parents/manufactured-process-facts/before.json",
+          "sha256": "09ea9762be836b66613ac25997a84170887599f5d972ab7d2753666e3712e4fc"
+        },
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/original-parents/manufactured-process-facts/stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/original-parents/manufactured-process-facts/stdout",
+          "sha256": "f2adb40c2d6524791fff48bb444ced330868c9f24b453c071993bc93e07e6bd7"
+        }
+      },
+      "recorded_sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/original-parents/new/request.json",
+        "sha256": "eda9ebc884e194392c0468f8474fc4657d2981c936f0e2a7c2de9a4a283efc45"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "test_tmp_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0"
+    },
+    {
+      "is_symlink": true,
+      "later_fixture_outputs": {
+        "cold-persisted.py": false,
+        "repo/persisted-parent.json": false,
+        "repo/starting-plan.json": false
+      },
+      "manufactured_process_files": {
+        "after.json": true,
+        "before.json": true,
+        "process.json": false,
+        "receipt.json": false,
+        "stderr": true,
+        "stdout": true
+      },
+      "pinned_present_files": {
+        "after.json": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/original-parents/manufactured-process-facts/after.json",
+          "sha256": "26f4d5d1c7f634592b11a987667763ebdec2cf5e983cc73d433fc36ff18d3ff4"
+        },
+        "before.json": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/original-parents/manufactured-process-facts/before.json",
+          "sha256": "26f4d5d1c7f634592b11a987667763ebdec2cf5e983cc73d433fc36ff18d3ff4"
+        },
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/original-parents/manufactured-process-facts/stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/original-parents/manufactured-process-facts/stdout",
+          "sha256": "84460c1f86a13e7ab8ceb1667d0a3e96681071d1fd6e60a48567684bf77174e7"
+        }
+      },
+      "recorded_sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/original-parents/new/request.json",
+        "sha256": "58695ffabfe3508584b9e1fdc59316b69f40984b3787570b8b73f878480c9baf"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "test_tmp_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1"
+    },
+    {
+      "is_symlink": true,
+      "later_fixture_outputs": {
+        "cold-persisted.py": false,
+        "repo/persisted-parent.json": false,
+        "repo/starting-plan.json": false
+      },
+      "manufactured_process_files": {
+        "after.json": true,
+        "before.json": true,
+        "process.json": false,
+        "receipt.json": false,
+        "stderr": true,
+        "stdout": true
+      },
+      "pinned_present_files": {
+        "after.json": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/original-parents/manufactured-process-facts/after.json",
+          "sha256": "30d4aa3afa687cf08011401e896ca28c1fdbbd367c362c21f3c2694c5aca1ccc"
+        },
+        "before.json": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/original-parents/manufactured-process-facts/before.json",
+          "sha256": "30d4aa3afa687cf08011401e896ca28c1fdbbd367c362c21f3c2694c5aca1ccc"
+        },
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/original-parents/manufactured-process-facts/stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/original-parents/manufactured-process-facts/stdout",
+          "sha256": "4102101e1604c19d690906409028fcff1641be1332aa9ebab7e51bf86068f8cb"
+        }
+      },
+      "recorded_sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/original-parents/new/request.json",
+        "sha256": "f182b210a65a84bd959528cd74d96f8a3a57c2c5ce713ff6fed79c4c1a6a7ead"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "test_tmp_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0"
+    },
+    {
+      "is_symlink": true,
+      "later_fixture_outputs": {
+        "cold-persisted.py": false,
+        "repo/persisted-parent.json": false,
+        "repo/starting-plan.json": false
+      },
+      "manufactured_process_files": {
+        "after.json": true,
+        "before.json": true,
+        "process.json": false,
+        "receipt.json": false,
+        "stderr": true,
+        "stdout": true
+      },
+      "pinned_present_files": {
+        "after.json": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/original-parents/manufactured-process-facts/after.json",
+          "sha256": "42b4dd94596d24bec9ee64210779f7a0f4fca78fa164206974ea954e724932bc"
+        },
+        "before.json": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/original-parents/manufactured-process-facts/before.json",
+          "sha256": "42b4dd94596d24bec9ee64210779f7a0f4fca78fa164206974ea954e724932bc"
+        },
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/original-parents/manufactured-process-facts/stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/original-parents/manufactured-process-facts/stdout",
+          "sha256": "7a19f4e2c93babc0c0f2eb68ad6b1880304b804cb55d60828b9a9a5dfc913fdb"
+        }
+      },
+      "recorded_sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/original-parents/new/request.json",
+        "sha256": "14638871a0d12a346cd7f51c783131d4de98394490ffd64972a1878391b19440"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "test_tmp_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1"
+    }
+  ],
+  "final_traceback_pending": true,
+  "fixture_mapping": {
+    "consumers": [
+      "test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt",
+      "test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes"
+    ],
+    "fixture": "persisted_fixture",
+    "fixture_source": {
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_validation_entry.py",
+      "sha256": "49de84f8656275fe23d5c82cc9a870ef5d3a5bf394860a5dac9a347070b47825"
+    },
+    "module": "tests/test_e47_validation_entry.py",
+    "parameters": [
+      "coverage-expansion",
+      "terminal-confirmation"
+    ],
+    "setup_path": "persisted_fixture -> _persisted_case -> coverage_parent or E47Parent -> process_fixture -> unresolved pc.descriptor(Path(sys.executable))"
+  },
+  "last_progress_lines": [
+    ".....................................................................FFF [ 16%]",
+    "FFFFFFFFFFFF.............................................FFFF.........EE [ 17%]",
+    "EE."
+  ],
+  "native_dispatches": 0,
+  "observed_at_utc": "2026-12-30T02:20:10.101829+00:00",
+  "previous_diagnosis": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/fixture-alias-readonly-01/review.json",
+    "sha256": "5b111608eff3cb4db9f13ed4f39841475eca8e7dce61b0c00bb513c86cb70083"
+  },
+  "schema": "ariadna-e47-four-setup-errors-readonly-review-v1",
+  "shared_cutoff": "before/after/stdout/stderr exist, process.json and receipt.json absent; later persisted-parent.json, starting-plan.json and cold-persisted.py are not created. Fixture setup fails before consumer body/cold entry modes.",
+  "source_or_wrapper_changes": 0,
+  "stdout_observed_bytes": 2727,
+  "stdout_prefix": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/fixture-alias-readonly-02/observed-make.stdout",
+    "sha256": "9a9bf1d31ee73337f9fdd5df1bace04d26d0e37c3cdbd2a4aafe295ea4a1cf1c"
+  },
+  "stdout_scope": "Snapshot prefix of active full stdout, not final-log hash.",
+  "test_runs": 0
+}

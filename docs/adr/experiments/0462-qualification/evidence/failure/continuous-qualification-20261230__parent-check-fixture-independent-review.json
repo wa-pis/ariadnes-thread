@@ -1,0 +1,22 @@
+{
+  "claims_consumed": 0,
+  "correction": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/parent-check-fixture-correction.json",
+    "sha256": "43416eade88945c51171cc73bf0cfdd80904c23afb848ba70923ffdf63e7943c"
+  },
+  "custody_error_regex_unchanged": true,
+  "failure_evidence": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01",
+  "mid_read_changed_during_read_oracle_unchanged": true,
+  "native_dispatches": 0,
+  "passed": true,
+  "physical_event_count_oracle_unchanged": true,
+  "production_edits": 0,
+  "reason": "Zero offsets satisfy the proposal API before the unchanged parent-custody guard. The four preexisting-tamper cases still require custody changed and unchanged physical event count; the mid-read mutation still requires changed during read. No permissive exception expectation was added.",
+  "review_scope": "Read-only test oracle/API inspection; no duplicate pytest run. Root separately reruns five failed cases.",
+  "schema": "ariadna-e47-parent-custody-test-input-review-v1",
+  "test": {
+    "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_parent_check.py",
+    "sha256": "674f88eccc2ea87b59886bb67756b154165185b9465eb900d1310356cfe2a0e4"
+  },
+  "valid_seven_binary64_offsets_only": true
+}

@@ -1,0 +1,47 @@
+{
+  "candidate_source_sha256": "a7d925edbcd0bdf156a1133321a364731b87ac7423e61dc1fc3098550cacab60",
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "first_entry_behavior_preserved": true,
+  "focused": {
+    "failed": 0,
+    "passed": 41,
+    "pytest_wall_s": 45.45,
+    "raw_wrapper": {
+      "canonical_writes": 0,
+      "cpu_s": 44.775082000000005,
+      "entry": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/src/space_nav/research_e47/native_entry.py",
+      "exit_code": 0,
+      "max_rss_bytes": 226918400,
+      "native_dispatches": 0,
+      "physics_imports": [],
+      "schema": "ariadna-e47-isolated-focused-v1",
+      "wall_s": 45.49960437499976
+    }
+  },
+  "frozen_first_source_sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e",
+  "full_suite_run": false,
+  "new_native_integrations": 0,
+  "owner_bootstrap": false,
+  "owner_helper_byte_identical": true,
+  "physical_validation": false,
+  "production_changed": [
+    "src/space_nav/research_e47/native_entry.py",
+    "src/space_nav/research_e47/seed.py"
+  ],
+  "publication": false,
+  "qualified": false,
+  "remaining_execution_limits": [
+    "Actual first181 result must be sealed by the original generation before canonical edits.",
+    "Production old-generation nonclaiming checked-parent wrapper/extractor still requires integration with the actual first result; artificial tests manufacture its data only.",
+    "Model validation-plan execution/assimilation is intentionally absent pending actual measured data.",
+    "Imported closed-parent unreset confirmation still requires reviewed exact forward-state reuse admission.",
+    "New radius/direction/model after refusal requires an actual justified qualified resolution; same preceding candidate cannot silently repeat.",
+    "Continuous native cold/full/independent qualification, ADR/OpenSpec integration, publication and new authority have not occurred."
+  ],
+  "ruff": "passed",
+  "schema": "ariadna-e47-isolated-continuous-bridge-result-v1",
+  "standing_grant_sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa",
+  "status": "prospective-isolated-candidate",
+  "test_scope": "Real isolated modules, general controller and optimizer; injected artificial evaluator/data boundaries; no preloaded alternate admission. Cold actual main inventory and missing-binding refusal, not complete continuous native qualification."
+}

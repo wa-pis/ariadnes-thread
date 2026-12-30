@@ -1,0 +1,14 @@
+{
+  "changes": {
+    "test_e47_frozen_compat.py": {
+      "new": "c7fe41704bcaf33863c29c1702a249682a66e0a3ab79ecc3848963d4455f62c2",
+      "old": "77a89327093db8dd16b20e4f5446985ceb4fbb226f6f92fb82c0ff93face1e0a"
+    },
+    "test_e47_validation.py": {
+      "new": "f107f2b2730cfe3d4b8c1e7602ef7f2cb940aa5805356d8bcaeb69bc28605f2f",
+      "old": "58a2aeb4d65b143ba5a775495b086e2b585c5d2ea4263a8c8f191860a73edf3f"
+    }
+  },
+  "production_changed": false,
+  "reason": "Explicit annotations for one test helper and one cold driver function per AGENTS.md; no executable behavior change."
+}

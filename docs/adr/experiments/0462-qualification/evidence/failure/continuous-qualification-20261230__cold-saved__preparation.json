@@ -1,0 +1,19 @@
+{
+  "executed": false,
+  "schema": "ariadna-e47-continuous-cold-saved-preparation-v1",
+  "scope": "Same authenticated E46 observed operands as numerical qualification; never authorizes repeating the consumed candidate. Actual next action binds separate E47 accepted-parent validation plan.",
+  "sources": {
+    "guard.py": {
+      "base": "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/guard.py",
+      "base_sha256": "0e357dae77acc7ce9491f770eb4c1c25bb4e8f335a4a1c339e41468027f7dbe3",
+      "candidate_sha256": "0e357dae77acc7ce9491f770eb4c1c25bb4e8f335a4a1c339e41468027f7dbe3",
+      "change": "byte-identical guarded actual cold static/propose/check entry"
+    },
+    "run.py": {
+      "base": "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/run.py",
+      "base_sha256": "5d5571ec6b4948d3993503c595a817f4b7013a14e4e1ff1df71c0094d98539be",
+      "candidate_sha256": "87cac77465aaf7445bc9f2ad539c24aae92f8e542514bde4c5ae4c72be6fcaca",
+      "change": "explicit actual pinned interpreter path"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/validate-full-for-retention-v2.py
++++ validate-full-for-retention-v2.py
+@@ -48,14 +48,14 @@
+ except ValueError:
+     current_observer = None
+ assert current_observer != start['identity'], 'Original observer has not exited yet'
+-job = subprocess.run(['/bin/launchctl', 'print', 'gui/' + str(os.getuid()) + '/org.ariadna.e47.continuous.fullqualification.20261230.01'],
++job = subprocess.run(['/bin/launchctl', 'print', 'gui/' + str(os.getuid()) + '/org.ariadna.e47.continuous.fullqualification.20261230.02'],
+     stdin=subprocess.DEVNULL, capture_output=True, check=False)
+ if job.returncode == 0:
+     assert not re.search(rb'(?m)^\s*pid = \d+\s*$', job.stdout)
+     assert re.search(rb'(?m)^\s*last exit code = 0\s*$', job.stdout)
+     launchctl_outcome = 'loaded completed job; launchctl last exit code0 observed'
+ else:
+-    missing = ('Bad request.\nCould not find service \"org.ariadna.e47.continuous.fullqualification.20261230.01\" in domain for user gui: '
++    missing = ('Bad request.\nCould not find service \"org.ariadna.e47.continuous.fullqualification.20261230.02\" in domain for user gui: '
+         + str(os.getuid()) + '\n').encode()
+     assert job.returncode == 113 and job.stdout == b'' and job.stderr == missing
+     launchctl_outcome = 'completed LaunchOnlyOnce job absent113; no launchctl last-exit claim'

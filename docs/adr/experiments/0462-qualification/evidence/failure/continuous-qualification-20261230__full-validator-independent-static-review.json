@@ -1,0 +1,71 @@
+{
+  "before": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/before.json",
+    "sha256": "85815be089b4f634d80e54283693ee61ef648dfcf61b643d96691e7d62970f08"
+  },
+  "canonical_writes": 0,
+  "checks": {
+    "ast_parsed_without_import_or_execution": true,
+    "exact_loaded_exit0_or_absent113_semantics": true,
+    "explicit_retainer_sha_argument_required": true,
+    "frozen_external_operands_currently_match_before": true,
+    "future_Q0462_absence_paths_match_retainer_config": true,
+    "no_cancel_request_accepted": true,
+    "no_qualification_prepare_claim_or_dispatch_entry": true,
+    "raw_helper_exit_and_exact_observer_identity_checked": true,
+    "read_only_git_has_optional_locks_zero": true,
+    "required_owner_verdict_fields_all_present": true,
+    "runpy_name_skips_retainer_main": true,
+    "same_generation_fixed_dynamic_paths": true,
+    "source183_and_both_runtime_maps_match_full_before": true
+  },
+  "claims_consumed": 0,
+  "config_producer_executed": false,
+  "configuration_producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-retention-config.py",
+    "sha256": "14e1c8e2396941775633413c48ec13e6f7a29673d4f4cfcfe83e71e29d083305"
+  },
+  "expected_future_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/validate-full-for-retention-v2.py",
+    "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+  ],
+  "full_success_assessed": false,
+  "future_stdout_destination": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/final-validation/result.json",
+  "inventory": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/source-review-01/data/inventory.json",
+    "sha256": "67bfbbbd47a34e85bfe57dd42102d3b542da7cb853b6af8aa8057e874574fbaf"
+  },
+  "material_findings": [],
+  "native_dispatches": 0,
+  "passed": true,
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/plan.json",
+    "sha256": "df78eb2ca5144fee3167ac431d274a400af0f982866e20d7fe6be5bd832232a6"
+  },
+  "retainer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retain-e47.py",
+    "sha256": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+  },
+  "retainer_executed": false,
+  "reviewer": {
+    "agent": "custody_ci",
+    "authorship_overlap": "Reviewer adapted the retainer/config; validator is root-authored. This review checks the cross-module contract and is not unaffiliated certification of the whole implementation."
+  },
+  "schema": "ariadna-e47-full-validator-independent-static-review-v1",
+  "scope": "Static source/API/byte review only while full Make is running. No claim that future full or owner has passed. No validator, retainer or config producer invocation.",
+  "source_count": 183,
+  "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "stdout_contract": "One print(json.dumps(...,sort_keys=True,indent=2)) plus newline; on actual0 its raw stdout can be retained verbatim as canonical ASCII JSON. Preserve separate raw stderr and process/wait4 record alongside. Do not replace stdout with fabricated or reassembled verdict.",
+  "supplemental_retainer_gates": [
+    "Root validator checks full outcomes, freeze and owner plus raw package descriptor locations; retainer separately audits both raw native packages and final saved-only Q receipt.",
+    "Retainer additionally requires completed PID-bound power cleanup with exact full observer identity before mutation.",
+    "For a loaded return0 job, retainer also demands empty launchctl stderr. Validator output preserves actual stderr, so any nonempty stderr is refused later rather than discarded."
+  ],
+  "validator": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/validate-full-for-retention-v2.py",
+    "sha256": "ceb473ffaad32e95ffbdcc995cc42d5a60d66a6c18d47cb1723aa7c47cf64ff9"
+  },
+  "validator_executed": false
+}

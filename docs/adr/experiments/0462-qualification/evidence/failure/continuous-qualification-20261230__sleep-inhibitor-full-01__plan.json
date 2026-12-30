@@ -1,0 +1,64 @@
+{
+  "argv": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "-w",
+    "28142"
+  ],
+  "caffeinate": {
+    "path": "/usr/bin/caffeinate",
+    "sha256": "3724d8f032bfc2c0e7c5481da448003bd23c72e5914b5edf723f694271380dc8"
+  },
+  "changes_system_sleep_configuration": false,
+  "created_utc": "2026-12-30T01:11:09.636630+00:00",
+  "job": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/sleep-inhibitor-full-01/job.plist",
+    "sha256": "197eb426c2262074ddbd9ea163fc6cdc6f8d55fa19742855cd675c14b7007561"
+  },
+  "launchctl_target": "gui/501/org.ariadna.e47.continuous.fullqualification.sleep.20261230.01",
+  "observer": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/plan.json"
+    ],
+    "birth": [
+      1798593050,
+      726816
+    ],
+    "coalitions": [
+      38944,
+      38945
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 28142,
+    "ppid": 1
+  },
+  "request": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/authorization-update/user-request.txt",
+    "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+  },
+  "restart_or_schedule": false,
+  "runtime": {
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "machine": "arm64",
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501,
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+  },
+  "schema": "ariadna-e47-temporary-idle-sleep-assertion-v1",
+  "scope": "Current full Make qualification only; no science launch or claim.",
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/temporary-idle-sleep.py",
+    "sha256": "80ce51b608ad2f7dfc20aafce01f23fd4c94d612121468dcc5abe4be219b8f21"
+  },
+  "temporary_settings_only": true
+}

@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_e47_terminal_parent.py",
+    "tests/test_e47_continuous_bridge.py",
+    "-k",
+    "terminal or scope_uses_same_controller",
+    "--basetemp",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/root-terminal-04/pytest"
+  ],
+  "cpu_s": 13.316249999999998,
+  "elapsed_s": 13.340198416997737,
+  "maximum_rss_bytes": 216612864,
+  "raw_wait_status": 0,
+  "returncode": 0,
+  "scope": "focused artificial evaluator/parent facts; not final frozen-source qualification"
+}

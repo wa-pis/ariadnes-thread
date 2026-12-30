@@ -1,0 +1,27 @@
+{
+  "V2": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/prepare-retention-config-v2.py",
+    "sha256": "72f22edc95f7f88d0c5ad08f8b7727072d33bef988fbf32411f813351f0af5a4"
+  },
+  "V3": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/cq2-cache-filter-producer-01/prepare-retention-config-v3.py",
+    "sha256": "3a9ee344455dff93bee06680d88d52988333ab7847b3615670628b6fbca69630"
+  },
+  "agent_selection_snapshot_report": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/cq2-cache-filter-producer-01/report.json",
+    "sha256": "e7a0bdbcf9328ced3a2ce25c50829c40c4a09c8a795a77a93151d5f2e615180b"
+  },
+  "all_removed_file_hashes_match": true,
+  "canonical_writes": 0,
+  "independent_AST_and_literal_diff_review": true,
+  "noncache_selection_comparison": "Root checked equal recorded digests and narrow AST delta; full selection simulation performed by agent, whose authorship is disclosed in report.",
+  "only_four_exact_generated_cache_subtrees_removed": true,
+  "pending": "Actual full/live exit, owner cleanup, root final verdict and final configuration review.",
+  "producer_executed": false,
+  "removed_count": 17,
+  "retainer_executed": false,
+  "reviewer": "root",
+  "schema": "ariadna-e47-root-four-cache-filter-static-review-v1",
+  "scientific_dispatches": 0,
+  "utc": "2026-12-30T07:22:20.778118+00:00"
+}

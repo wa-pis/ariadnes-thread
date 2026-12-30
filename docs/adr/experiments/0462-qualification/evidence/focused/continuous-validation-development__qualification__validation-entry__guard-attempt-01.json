@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--offline",
+    "--basetemp",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/continuous-validation-guard-01",
+    "tests/test_e47_validation_entry.py",
+    "-k",
+    "postvalidation"
+  ],
+  "canonical_writes": 0,
+  "failure": "manufactured parent process fixture pins symlinked sys.executable; actual parent_check.safe correctly refuses it",
+  "native_dispatches": 0,
+  "pytest_summary": "2 failed, 4 deselected in 23.10s",
+  "raw_console_retained_in_tool_result": true,
+  "raw_stdout_file": null,
+  "returncode": 1,
+  "source_before_not_recorded": true
+}

@@ -1,0 +1,5 @@
+Insert as the first statement of manufactured E47Parent.__init__, before source_fixture and synthetic request construction:
+
+monkeypatch.setattr(sys, "executable", str(Path(sys.executable).resolve(strict=True)))
+
+Proposal only. No source edited or test executed.

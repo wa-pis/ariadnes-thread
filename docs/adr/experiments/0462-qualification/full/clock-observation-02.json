@@ -1,0 +1,182 @@
+{
+  "actual_identities_after_pmset": {
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/supervisor/plan.json"
+      ],
+      "birth": [
+        1798601688,
+        104343
+      ],
+      "coalitions": [
+        41659,
+        41660
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 37100,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "37100"
+      ],
+      "birth": [
+        1798601705,
+        467281
+      ],
+      "coalitions": [
+        41697,
+        41698
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 37194,
+      "ppid": 1
+    }
+  },
+  "actual_identities_before_pmset": {
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/supervisor/plan.json"
+      ],
+      "birth": [
+        1798601688,
+        104343
+      ],
+      "coalitions": [
+        41659,
+        41660
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 37100,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "37100"
+      ],
+      "birth": [
+        1798601705,
+        467281
+      ],
+      "coalitions": [
+        41697,
+        41698
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 37194,
+      "ppid": 1
+    }
+  },
+  "actual_observer_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/supervisor/plan.json"
+    ],
+    "birth": [
+      1798601688,
+      104343
+    ],
+    "coalitions": [
+      41659,
+      41660
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 37100,
+    "ppid": 1
+  },
+  "actual_power_identity": {
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "-w",
+      "37100"
+    ],
+    "birth": [
+      1798601705,
+      467281
+    ],
+    "coalitions": [
+      41697,
+      41698
+    ],
+    "executable": "/usr/bin/caffeinate",
+    "pid": 37194,
+    "ppid": 1
+  },
+  "assertion_scope": "Raw pmset assertion snapshot at query time only; it does not establish uninterrupted awake time or the cause of the earlier UTC/monotonic difference.",
+  "cause": "undetermined; sleep, user action and clock adjustment are not established",
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "earlier": {
+    "bytes": 6481,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/monitor/76136495932250.json",
+    "sha256": "dac78ce3a35609c755c723493d09145b8e0602f68e785e4321b949f12a2fb86b"
+  },
+  "earlier_utc": "2026-12-30T05:52:29.033256+00:00",
+  "existing_or_frozen_artifact_writes": 0,
+  "later": {
+    "bytes": 6470,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/monitor/76191549815291.json",
+    "sha256": "9456febf627a3e0724e814304156756f62ed63ed43ec53e97e2fe34fd36549d3"
+  },
+  "later_utc": "2026-12-30T06:09:01.161588+00:00",
+  "matching_power_assertion_raw_lines": [
+    "   pid 37194(caffeinate): [0x00010cdc0001a762] 02:34:50 PreventUserIdleSystemSleep named: \"caffeinate command-line tool\"  "
+  ],
+  "monotonic_delta_ns": 55053883041,
+  "monotonic_delta_s": 55.053883041,
+  "monotonic_delta_s_exact": "55.053883041",
+  "observer_started": {
+    "bytes": 3555,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/supervisor/observer-start.json",
+    "sha256": "22a4ce72e8da5347f534a6cac7b8f6d21c515881a03e4fa26a00ae0cda3b0be4"
+  },
+  "original_observer_identity_unchanged": true,
+  "pmset_process": {
+    "bytes": 2037,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-02-pmset.process.json",
+    "sha256": "21f0e45e7bd849bf5089471b53f010c90e3494798da7a537f71b0612773c50a7"
+  },
+  "pmset_raw_wait_status": 0,
+  "pmset_returncode": 0,
+  "pmset_stderr": {
+    "bytes": 0,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-02-pmset.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "pmset_stdout": {
+    "bytes": 1062,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-02-pmset.stdout",
+    "sha256": "50fa9b100d12463f5d1771ff42ff6400b1439eacb91e221e1ec5fb0569ece169"
+  },
+  "power_identity_unchanged": true,
+  "power_started": {
+    "bytes": 1487,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/sleep-inhibitor-full-01/started.json",
+    "sha256": "97334d776fdf5884e1f0af524865a53feaaaee1aacb9cc76903e64aec4cec5cd"
+  },
+  "process_control_changes": 0,
+  "qualification_elapsed_clock": "Python monotonic; distinct from UTC envelope or uninterrupted awake duration",
+  "schema": "ariadna-e47-clock-envelope-observation-v1",
+  "scientific_dispatches": 0,
+  "scientific_imports": [],
+  "utc_delta_microseconds": 992128332,
+  "utc_delta_s": 992.128332,
+  "utc_delta_s_exact": "992.128332",
+  "utc_minus_monotonic_delta_s": 937.074448959,
+  "utc_minus_monotonic_delta_s_exact": "937.074448959"
+}

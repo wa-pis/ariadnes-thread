@@ -1,0 +1,17 @@
+{
+  "command": [
+    "make",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "check"
+  ],
+  "environment_overrides": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_ADDOPTS": "-o cache_dir=/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/pytest-cache",
+    "PYTEST_DEBUG_TEMPROOT": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/pytest",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "started_unix_s": 1798601692.4017978
+}

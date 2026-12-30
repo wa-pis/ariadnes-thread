@@ -1,0 +1,201 @@
+{
+  "all_source_and_collector_bytes_match_review_snapshot": true,
+  "canonical_inventory_verified": true,
+  "changed_prior_sources": {
+    "src/space_nav/research_e41/continuation.py": {
+      "new": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed",
+      "old": "27c69998a76066ec9259326864e7c8fd3a27b0d61fe3694cb68308115532bb3c"
+    }
+  },
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "collector_source_sha256": {
+    "tests/test_research_checkpoint_native.py": "aca7312d37d513a9757a2798753d016082955468c6a5e1edd9ee93c617eec71c",
+    "tests/test_research_ignition_native.py": "ed2915565787be6b019b3d37f9fba0f4b5f6574cd5d6d90400b2498138562b75"
+  },
+  "collectors_byte_identical_to_first181": true,
+  "compatibility": {
+    "changed_from_E46": {
+      "src/space_nav/research_e41/continuation.py": {
+        "new": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed",
+        "old": "27c69998a76066ec9259326864e7c8fd3a27b0d61fe3694cb68308115532bb3c"
+      }
+    },
+    "historical_case_sources_sha256": "3425291beb6fd804f6b914620f7c6d30a25c2045169b79cd3122aabaf16efb9b",
+    "new": {
+      "src/space_nav/research_e47/__init__.py": "47f4232197326f30c75093591b50fada4ef8639c43825503e76b5497b276cbed",
+      "src/space_nav/research_e47/__main__.py": "1f5509745d69dadfca7489e40fd4cbb7ff286a6ae51a8f706b39107945f40855",
+      "src/space_nav/research_e47/model.py": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672",
+      "src/space_nav/research_e47/native_entry.py": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9",
+      "src/space_nav/research_e47/one_shot.py": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+      "src/space_nav/research_e47/optimization.py": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7",
+      "src/space_nav/research_e47/owner.py": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86",
+      "src/space_nav/research_e47/parent_check.py": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+      "src/space_nav/research_e47/policy.py": "6825500957bd9b3bf046aba269b6ae89e0dd36669aaaf2be59f02b1c3aff2cf5",
+      "src/space_nav/research_e47/seed.py": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697",
+      "src/space_nav/research_e47/trust.py": "98e4d043583ad71f443aa840892534f91b187da6785ed7880585307147aed9f8",
+      "src/space_nav/research_e47/validation.py": "cb64f4d62d6187f1906044eb385311ed902a2fa485acff3f361b9fa0eaf5d935"
+    },
+    "new_sources_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+    "old_sources_sha256": "4eff79accec466b36a5a99ad43c343d16b3276032bc6005ce30045681168d4bc",
+    "previous_E46_sources_sha256": "3a4b3b102704b5bcb011a8f402cbd6092544faba338cc7a822b3ba980bb24ef7",
+    "review_required": true
+  },
+  "dynamic_collector_source_sha256": {
+    "tests/test_e46_inventory.py": "03598fe581d5a1bc094d4232966b8337d7678b1ac1d0e03502bfd1b541c33d1f"
+  },
+  "evidence": {
+    "canonical_integration": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/integration-01.json",
+      "sha256": "d1453e5ee67c662451eceba284efe46fe3005d487de5641f48331ff2daccf198"
+    },
+    "genuine_final_static": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/source-api-root-01/real-static-final-review.json",
+      "sha256": "ec45cf5da76410d70d8ac53e4b5878efc97e43e3f8382d268b8f511b6167e15e"
+    },
+    "review_producer": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/source-api-root-01/finalize-required-review.py",
+      "sha256": "47c959bda1f764f20f2329bf7e144edb188bd77e6f0292fb3ee3bbe86cf90603"
+    },
+    "source_api": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/source-api-root-01/source-api-countersign-final.json",
+      "sha256": "233c184d81740963ce901677a0e4c22bb7327c06dcbe3c1fdb1fb2c7b3cdbedc"
+    }
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "status": "resolved-in-reviewed-source"
+    },
+    {
+      "id": "R2",
+      "status": "resolved-in-reviewed-source"
+    },
+    {
+      "id": "R3",
+      "status": "resolved-in-reviewed-source"
+    },
+    {
+      "id": "R4",
+      "status": "resolved-in-reviewed-source"
+    },
+    {
+      "id": "R5",
+      "status": "resolved-in-reviewed-source"
+    }
+  ],
+  "full_qualification_claimed": false,
+  "git_provenance": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/source-review-01/data/git-provenance.json",
+    "sha256": "224ea1fb1339d51e1345efeb60de012aae30e86e5cc4f309280f446de5fba679"
+  },
+  "historical_E46_guard": {
+    "accepted_current_E47_sources": false,
+    "observed_refusal": "E37: E46 undeclared executable change",
+    "production_whitelist_widened": false
+  },
+  "independent_countersign": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/source-api-root-01/source-api-countersign-final.json",
+    "sha256": "233c184d81740963ce901677a0e4c22bb7327c06dcbe3c1fdb1fb2c7b3cdbedc"
+  },
+  "independent_scope": "Current model/optimization/validation/policy/controller/parent_check and native terminal modifications independently reviewed. Root separately reviewed seed/owner/native; model numerical review is author-disclosed. Team peer review, not unaffiliated certification.",
+  "limits": [
+    "Complete frozen183 portable/live/native qualification and cold routes remain separate gates; this review claims no full-suite success.",
+    "Synthetic evaluator/native-proof callbacks, OS/Git and old-process facts in focused tests are disclosed; genuine real-parent static review is saved-only, not new science.",
+    "Scoped zeros are computational placeholders, complement undefined; rank is surrogate only. Fine/coarse/noise and local cap empirical, not curvature/global-progress proof.",
+    "Old raw evidence retains original absolute paths/source/runtime/Q/process identity; no old claim or cross-context observation cache authority transferred.",
+    "Existing standing user grant authorizes continued campaign without another confirmation question. Fresh qualifiedQ, published provenance, actual preflight and qualified owner still precede successor science.",
+    "Source hashes are frozen local operational custody, not adversarial executable attestation against a privileged concurrent writer."
+  ],
+  "material_new_issues_found": [],
+  "measured_dirty_worktree_base_head": "9cc084f6e8886dd7f779404722b3d7f0648a274b",
+  "native_dispatches": 0,
+  "new_sources": {
+    "src/space_nav/research_e47/__init__.py": "47f4232197326f30c75093591b50fada4ef8639c43825503e76b5497b276cbed",
+    "src/space_nav/research_e47/__main__.py": "1f5509745d69dadfca7489e40fd4cbb7ff286a6ae51a8f706b39107945f40855",
+    "src/space_nav/research_e47/model.py": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672",
+    "src/space_nav/research_e47/native_entry.py": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9",
+    "src/space_nav/research_e47/one_shot.py": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+    "src/space_nav/research_e47/optimization.py": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7",
+    "src/space_nav/research_e47/owner.py": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86",
+    "src/space_nav/research_e47/parent_check.py": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+    "src/space_nav/research_e47/policy.py": "6825500957bd9b3bf046aba269b6ae89e0dd36669aaaf2be59f02b1c3aff2cf5",
+    "src/space_nav/research_e47/seed.py": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697",
+    "src/space_nav/research_e47/trust.py": "98e4d043583ad71f443aa840892534f91b187da6785ed7880585307147aed9f8",
+    "src/space_nav/research_e47/validation.py": "cb64f4d62d6187f1906044eb385311ed902a2fa485acff3f361b9fa0eaf5d935"
+  },
+  "new_sources_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "numerical_policy_change_explicit": true,
+  "passed": true,
+  "physical_helpers_settings_and_gates_unchanged": true,
+  "physical_integrations": 0,
+  "physical_validation": false,
+  "prior_qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0458-qualification.json",
+    "sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d"
+  },
+  "prior_source_count": 171,
+  "real_parent_static_countersign": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/source-api-root-01/real-static-final-review.json",
+    "sha256": "ec45cf5da76410d70d8ac53e4b5878efc97e43e3f8382d268b8f511b6167e15e"
+  },
+  "retained_execution_authorized": false,
+  "review_author_overlap": [
+    "Original first181 seed.py and some seed/owner artificial tests; current scoped/terminal changes authored root/model."
+  ],
+  "reviewed": true,
+  "reviewed_api_contracts": [
+    {
+      "evidence": "FullObservations, native helpers, physical settings, frame/units, seam/mass/profile/unreset gates, trust acceptance, owner/helper byte-identical to first181.",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Pinned original parent source/runtime/Q/raw cold stdout and complete file/event/case custody. Source snapshots are DATA, not relocated historical runtime; no reused claim or transferred observation cache.",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Continuous same-boundary prepare/admit/store(None)/concrete action BEFORE output mkdir and permanent claim; canonical-equal postclaim preparation; preclaim CPU/wall separate; original first-schema branch unchanged.",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Four explicit starting actions; refused rebuilt validation cannot pass preflight. Audited coordinate model kinds E47-only, E46 observed-only; accepted model/center/radius/endpoint words preserved.",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Scoped response only declared measured coordinates; inactive zeros computational, complement undefined, exact inactive commands. Unsupported endpoint baseline screen detects constant shift; noise/cap/even response empirical, no curvature or physical-rank claim.",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Explicit coverage bound to genuine last committed unchanged certified restricted refusal; excludes numerical/certificate/native/cancel/representation failure. Full7 rationale/state/radius/noise/prior scope/refusal plan retained before shared28 probes; scoped refusal never global exhaustion.",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Terminal-only anchor exception audits unused original predictor and exact checked E47 aliases/center/radius/model, requires BOTH physically closed full profiles. No fake reanchor; unchanged engine continues actual original prefix via two unreset arrival arcs; cold no dispatch.",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Optional hooks symmetric drive/audit; policyNone/absent hook preserves radius2/kind-observed/29row behavior. Closed-actual-pair deferred-model semantics preserved.",
+      "result": "PASS"
+    },
+    {
+      "evidence": "R5 audited observed_current_response includes imported coordinate-observed; all unselected scoped refresh refused. Production trust already stops rejectedT2; labelled continuing-transition unit injection proves latent generic fallback fixed, not observed physical28 work.",
+      "result": "PASS"
+    },
+    {
+      "evidence": "episode_solver checks raw words against latest checked parent attempt before observe; cold committed-candidate checks. Latest-attempt guard, not claimed all-history retry ban.",
+      "result": "PASS"
+    }
+  ],
+  "reviewer": "custody_ci collaborating agent; read-only current-source/API review with disclosed prior authorship",
+  "runtime_byte_identity_to_first181": true,
+  "schema": "ariadna-e47-source-api-review-v1",
+  "scientific_imports": [],
+  "source_count": 183,
+  "source_identity_provenance": "Exact canonical working-tree183 bytes match reviewed external snapshot. No assertion that dirty implementation bytes were in recorded HEAD; full-before comparison remains the final retainer responsibility.",
+  "source_inventory": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/source-review-01/data/inventory.json",
+    "sha256": "67bfbbbd47a34e85bfe57dd42102d3b542da7cb853b6af8aa8057e874574fbaf"
+  },
+  "unchanged_prior_source_count": 170,
+  "unchanged_prior_sources_sha256": "4d09f943487850a3f59b254288861057fa260e318e0710046d758731c93ae2ac"
+}

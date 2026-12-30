@@ -1,0 +1,1754 @@
+/opt/homebrew/Caskroom/miniforge/base/bin/conda run --no-capture-output -n space-nav ruff check src tests
+All checks passed!
+/opt/homebrew/Caskroom/miniforge/base/bin/conda run --no-capture-output -n space-nav python -m pytest -q -ra --offline
+........................................................................ [  0%]
+........................................................................ [  1%]
+........................................................................ [  1%]
+.....................................................................s.. [  2%]
+...ssssss............................................................... [  2%]
+........................................................................ [  3%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  7%]
+..........................s............................................. [  8%]
+...................................s.................................... [  9%]
+.......s................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 15%]
+...........FFFFFFFFF.....FF..FFFFFFFFFFFF............................... [ 16%]
+.....................................................................FFF [ 16%]
+FFFFFFFFFFFF.............................................FFFF.........EE [ 17%]
+EE....
+==================================== ERRORS ====================================
+_ ERROR at setup of test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[coverage-expansion] _
+
+request = <SubRequest 'persisted_fixture' for <Function test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[coverage-expansion]>>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0')
+
+    @pytest.fixture(params=["coverage-expansion", "terminal-confirmation"])
+    def persisted_fixture(request: pytest.FixtureRequest, tmp_path: Path) -> tuple[Path, Path, Record]:
+        original, _ = request.getfixturevalue("native_fixture")
+        repo = tmp_path / "repo"
+        copy_template(original, repo)
+        grant = repo / GRANT
+        grant.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / GRANT, grant)
+        root = tmp_path / "original-parents"
+        root.mkdir()
+>       retained = _persisted_case(repo, root, request.param)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_validation_entry.py:136: in _persisted_case
+    parent, _, _ = coverage_parent(patch, root)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ ERROR at setup of test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[terminal-confirmation] _
+
+request = <SubRequest 'persisted_fixture' for <Function test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[terminal-confirmation]>>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1')
+
+    @pytest.fixture(params=["coverage-expansion", "terminal-confirmation"])
+    def persisted_fixture(request: pytest.FixtureRequest, tmp_path: Path) -> tuple[Path, Path, Record]:
+        original, _ = request.getfixturevalue("native_fixture")
+        repo = tmp_path / "repo"
+        copy_template(original, repo)
+        grant = repo / GRANT
+        grant.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / GRANT, grant)
+        root = tmp_path / "original-parents"
+        root.mkdir()
+>       retained = _persisted_case(repo, root, request.param)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_validation_entry.py:138: in _persisted_case
+    parent = E47Parent(patch, root, closed=True, deferred_model=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ ERROR at setup of test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[coverage-expansion] _
+
+request = <SubRequest 'persisted_fixture' for <Function test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[coverage-expansion]>>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0')
+
+    @pytest.fixture(params=["coverage-expansion", "terminal-confirmation"])
+    def persisted_fixture(request: pytest.FixtureRequest, tmp_path: Path) -> tuple[Path, Path, Record]:
+        original, _ = request.getfixturevalue("native_fixture")
+        repo = tmp_path / "repo"
+        copy_template(original, repo)
+        grant = repo / GRANT
+        grant.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / GRANT, grant)
+        root = tmp_path / "original-parents"
+        root.mkdir()
+>       retained = _persisted_case(repo, root, request.param)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_validation_entry.py:136: in _persisted_case
+    parent, _, _ = coverage_parent(patch, root)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ ERROR at setup of test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[terminal-confirmation] _
+
+request = <SubRequest 'persisted_fixture' for <Function test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[terminal-confirmation]>>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1')
+
+    @pytest.fixture(params=["coverage-expansion", "terminal-confirmation"])
+    def persisted_fixture(request: pytest.FixtureRequest, tmp_path: Path) -> tuple[Path, Path, Record]:
+        original, _ = request.getfixturevalue("native_fixture")
+        repo = tmp_path / "repo"
+        copy_template(original, repo)
+        grant = repo / GRANT
+        grant.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / GRANT, grant)
+        root = tmp_path / "original-parents"
+        root.mkdir()
+>       retained = _persisted_case(repo, root, request.param)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_validation_entry.py:138: in _persisted_case
+    parent = E47Parent(patch, root, closed=True, deferred_model=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+=================================== FAILURES ===================================
+_ test_e47_parent_preserves_accepted_state_radius_and_original_raw_aliases[False] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11ebfd7f0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_preserves_acce0')
+rejected = False
+
+    @pytest.mark.parametrize("rejected", [False, True])
+    def test_e47_parent_preserves_accepted_state_radius_and_original_raw_aliases(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, rejected: bool) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, rejected=rejected)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_continuous_bridge.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_e47_parent_preserves_accepted_state_radius_and_original_raw_aliases[True] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11ea910d0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_preserves_acce1')
+rejected = True
+
+    @pytest.mark.parametrize("rejected", [False, True])
+    def test_e47_parent_preserves_accepted_state_radius_and_original_raw_aliases(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, rejected: bool) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, rejected=rejected)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_continuous_bridge.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+____________ test_e47_parent_bridge_refuses_changed_custody[radius] ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b88a990>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_bridge_refuses0')
+field = 'radius'
+
+    @pytest.mark.parametrize("field", ["radius", "candidate-center", "physics-source", "checker"])
+    def test_e47_parent_bridge_refuses_changed_custody(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, field: str) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, rejected=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_continuous_bridge.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_______ test_e47_parent_bridge_refuses_changed_custody[candidate-center] _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11e669850>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_bridge_refuses1')
+field = 'candidate-center'
+
+    @pytest.mark.parametrize("field", ["radius", "candidate-center", "physics-source", "checker"])
+    def test_e47_parent_bridge_refuses_changed_custody(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, field: str) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, rejected=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_continuous_bridge.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+________ test_e47_parent_bridge_refuses_changed_custody[physics-source] ________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11bf8f4d0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_bridge_refuses2')
+field = 'physics-source'
+
+    @pytest.mark.parametrize("field", ["radius", "candidate-center", "physics-source", "checker"])
+    def test_e47_parent_bridge_refuses_changed_custody(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, field: str) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, rejected=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_continuous_bridge.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+___________ test_e47_parent_bridge_refuses_changed_custody[checker] ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11e9c6f30>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_bridge_refuses3')
+field = 'checker'
+
+    @pytest.mark.parametrize("field", ["radius", "candidate-center", "physics-source", "checker"])
+    def test_e47_parent_bridge_refuses_changed_custody(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, field: str) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, rejected=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_continuous_bridge.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_______ test_new_context_does_not_retry_rejected_parent_candidate[False] _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11e68ad20>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_new_context_does_not_retr0')
+t2_confirmed = False
+
+    @pytest.mark.parametrize("t2_confirmed", [False, True])
+    def test_new_context_does_not_retry_rejected_parent_candidate(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, t2_confirmed: bool) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, rejected=True, rejected_t2_confirmed=t2_confirmed)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_continuous_bridge.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_______ test_new_context_does_not_retry_rejected_parent_candidate[True] ________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b94a1b0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_new_context_does_not_retr1')
+t2_confirmed = True
+
+    @pytest.mark.parametrize("t2_confirmed", [False, True])
+    def test_new_context_does_not_retry_rejected_parent_candidate(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, t2_confirmed: bool) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, rejected=True, rejected_t2_confirmed=t2_confirmed)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_continuous_bridge.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+____ test_unvalidated_surrogate_survives_handoff_without_becoming_observed _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11bffb980>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_unvalidated_surrogate_sur0')
+
+    def test_unvalidated_surrogate_survives_handoff_without_becoming_observed(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_continuous_bridge.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-observed] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b813260>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_audited_coordinate_parent0')
+kind = 'coordinate-observed'
+
+    @pytest.mark.parametrize('kind', ['coordinate-observed', 'coordinate-invalidated'])
+    def test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, kind: str) -> None:
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coordinate_handoff.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-invalidated] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b1d8680>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_audited_coordinate_parent1')
+kind = 'coordinate-invalidated'
+
+    @pytest.mark.parametrize('kind', ['coordinate-observed', 'coordinate-invalidated'])
+    def test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, kind: str) -> None:
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coordinate_handoff.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+______ test_new_coordinate_kind_still_requires_exact_model_reconstruction ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b2f5b20>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_new_coordinate_kind_still0')
+
+    def test_new_coordinate_kind_still_requires_exact_model_reconstruction(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coordinate_handoff.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_______ test_coordinate_parent_raw_custody_is_rechecked_before_alias_use _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11bc3d700>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_coordinate_parent_raw_cus0')
+
+    def test_coordinate_parent_raw_custody_is_rechecked_before_alias_use(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coordinate_handoff.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_checked_refusal_selects_full_coverage_without_faking_model_invalidation _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11bf295e0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_checked_refusal_selects_f0')
+
+    def test_checked_refusal_selects_full_coverage_without_faking_model_invalidation(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+>       f, store, initial = _parent(monkeypatch, tmp_path)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coverage_expansion.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_resealed_other_stops_are_not_scientific_coverage_authority[numerical-error] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b1d3680>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_0')
+fault = 'numerical-error'
+
+    @pytest.mark.parametrize("fault", ["numerical-error", "certificate", "radius-collapse", "candidate",
+                                       "state", "scope", "kind"])
+    def test_resealed_other_stops_are_not_scientific_coverage_authority(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str) -> None:
+>       f, store, initial = _parent(monkeypatch, tmp_path, fault=fault)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coverage_expansion.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_resealed_other_stops_are_not_scientific_coverage_authority[certificate] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11ec8ad80>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_1')
+fault = 'certificate'
+
+    @pytest.mark.parametrize("fault", ["numerical-error", "certificate", "radius-collapse", "candidate",
+                                       "state", "scope", "kind"])
+    def test_resealed_other_stops_are_not_scientific_coverage_authority(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str) -> None:
+>       f, store, initial = _parent(monkeypatch, tmp_path, fault=fault)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coverage_expansion.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_resealed_other_stops_are_not_scientific_coverage_authority[radius-collapse] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11bf3af30>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_2')
+fault = 'radius-collapse'
+
+    @pytest.mark.parametrize("fault", ["numerical-error", "certificate", "radius-collapse", "candidate",
+                                       "state", "scope", "kind"])
+    def test_resealed_other_stops_are_not_scientific_coverage_authority(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str) -> None:
+>       f, store, initial = _parent(monkeypatch, tmp_path, fault=fault)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coverage_expansion.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+__ test_resealed_other_stops_are_not_scientific_coverage_authority[candidate] __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b8889e0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_3')
+fault = 'candidate'
+
+    @pytest.mark.parametrize("fault", ["numerical-error", "certificate", "radius-collapse", "candidate",
+                                       "state", "scope", "kind"])
+    def test_resealed_other_stops_are_not_scientific_coverage_authority(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str) -> None:
+>       f, store, initial = _parent(monkeypatch, tmp_path, fault=fault)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coverage_expansion.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+____ test_resealed_other_stops_are_not_scientific_coverage_authority[state] ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11bf27f20>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_4')
+fault = 'state'
+
+    @pytest.mark.parametrize("fault", ["numerical-error", "certificate", "radius-collapse", "candidate",
+                                       "state", "scope", "kind"])
+    def test_resealed_other_stops_are_not_scientific_coverage_authority(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str) -> None:
+>       f, store, initial = _parent(monkeypatch, tmp_path, fault=fault)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coverage_expansion.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+____ test_resealed_other_stops_are_not_scientific_coverage_authority[scope] ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11bf8c740>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_5')
+fault = 'scope'
+
+    @pytest.mark.parametrize("fault", ["numerical-error", "certificate", "radius-collapse", "candidate",
+                                       "state", "scope", "kind"])
+    def test_resealed_other_stops_are_not_scientific_coverage_authority(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str) -> None:
+>       f, store, initial = _parent(monkeypatch, tmp_path, fault=fault)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coverage_expansion.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+____ test_resealed_other_stops_are_not_scientific_coverage_authority[kind] _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11bff89b0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_6')
+fault = 'kind'
+
+    @pytest.mark.parametrize("fault", ["numerical-error", "certificate", "radius-collapse", "candidate",
+                                       "state", "scope", "kind"])
+    def test_resealed_other_stops_are_not_scientific_coverage_authority(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fault: str) -> None:
+>       f, store, initial = _parent(monkeypatch, tmp_path, fault=fault)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coverage_expansion.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+__ test_checked_event_custody_is_rechecked_before_returning_coverage_binding ___
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13dd980e0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_checked_event_custody_is_0')
+
+    def test_checked_event_custody_is_rechecked_before_returning_coverage_binding(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+>       f, store, initial = _parent(monkeypatch, tmp_path)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coverage_expansion.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_admitted_parent_forces_retained_full_stencil_and_same_cold_refresh_replay _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11e669730>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_admitted_parent_forces_re0')
+
+    def test_admitted_parent_forces_retained_full_stencil_and_same_cold_refresh_replay(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+>       f, store, initial = _parent(monkeypatch, tmp_path)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coverage_expansion.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+___ test_checked_parent_mutation_fails_before_alias_or_duplicate_use[event] ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12b73a930>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_checked_parent_mutation_f0')
+which = 'event'
+
+    @pytest.mark.parametrize("which", ["event", "process", "candidate", "extra-event"])
+    def test_checked_parent_mutation_fails_before_alias_or_duplicate_use(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+        from space_nav.research_e47 import native_entry as entry, seed
+    
+>       f = E47Parent(monkeypatch, tmp_path, rejected=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+__ test_checked_parent_mutation_fails_before_alias_or_duplicate_use[process] ___
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13dd9b440>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_checked_parent_mutation_f1')
+which = 'process'
+
+    @pytest.mark.parametrize("which", ["event", "process", "candidate", "extra-event"])
+    def test_checked_parent_mutation_fails_before_alias_or_duplicate_use(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+        from space_nav.research_e47 import native_entry as entry, seed
+    
+>       f = E47Parent(monkeypatch, tmp_path, rejected=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_checked_parent_mutation_fails_before_alias_or_duplicate_use[candidate] __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11ecdd4c0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_checked_parent_mutation_f2')
+which = 'candidate'
+
+    @pytest.mark.parametrize("which", ["event", "process", "candidate", "extra-event"])
+    def test_checked_parent_mutation_fails_before_alias_or_duplicate_use(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+        from space_nav.research_e47 import native_entry as entry, seed
+    
+>       f = E47Parent(monkeypatch, tmp_path, rejected=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_checked_parent_mutation_fails_before_alias_or_duplicate_use[extra-event] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11ebfffb0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_checked_parent_mutation_f3')
+which = 'extra-event'
+
+    @pytest.mark.parametrize("which", ["event", "process", "candidate", "extra-event"])
+    def test_checked_parent_mutation_fails_before_alias_or_duplicate_use(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+        from space_nav.research_e47 import native_entry as entry, seed
+    
+>       f = E47Parent(monkeypatch, tmp_path, rejected=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_______ test_raw_old_process_identity_is_validated_not_pass_flags[argv] ________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12d15f860>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_raw_old_process_identity_0')
+which = 'argv'
+
+    @pytest.mark.parametrize("which", ["argv", "returncode", "stdout", "source", "runtime", "old-Q"])
+    def test_raw_old_process_identity_is_validated_not_pass_flags(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+    
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+____ test_raw_old_process_identity_is_validated_not_pass_flags[returncode] _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11bf3b650>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_raw_old_process_identity_1')
+which = 'returncode'
+
+    @pytest.mark.parametrize("which", ["argv", "returncode", "stdout", "source", "runtime", "old-Q"])
+    def test_raw_old_process_identity_is_validated_not_pass_flags(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+    
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+______ test_raw_old_process_identity_is_validated_not_pass_flags[stdout] _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13a39e510>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_raw_old_process_identity_2')
+which = 'stdout'
+
+    @pytest.mark.parametrize("which", ["argv", "returncode", "stdout", "source", "runtime", "old-Q"])
+    def test_raw_old_process_identity_is_validated_not_pass_flags(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+    
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+______ test_raw_old_process_identity_is_validated_not_pass_flags[source] _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b1da720>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_raw_old_process_identity_3')
+which = 'source'
+
+    @pytest.mark.parametrize("which", ["argv", "returncode", "stdout", "source", "runtime", "old-Q"])
+    def test_raw_old_process_identity_is_validated_not_pass_flags(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+    
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+______ test_raw_old_process_identity_is_validated_not_pass_flags[runtime] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11bf8fc80>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_raw_old_process_identity_4')
+which = 'runtime'
+
+    @pytest.mark.parametrize("which", ["argv", "returncode", "stdout", "source", "runtime", "old-Q"])
+    def test_raw_old_process_identity_is_validated_not_pass_flags(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+    
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_______ test_raw_old_process_identity_is_validated_not_pass_flags[old-Q] _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11ebfc0b0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_raw_old_process_identity_5')
+which = 'old-Q'
+
+    @pytest.mark.parametrize("which", ["argv", "returncode", "stdout", "source", "runtime", "old-Q"])
+    def test_raw_old_process_identity_is_validated_not_pass_flags(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+    
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_producer_uses_fixed_subprocess_and_preserves_failed_raw_evidence[False] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1021b3fe0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_producer_uses_fixed_subpr0')
+mutate = False
+
+    @pytest.mark.parametrize("mutate", [False, True])
+    def test_producer_uses_fixed_subprocess_and_preserves_failed_raw_evidence(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, mutate: bool) -> None:
+        from test_e47_continuous_bridge import E47Parent
+    
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_producer_uses_fixed_subprocess_and_preserves_failed_raw_evidence[True] __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11bc3d2b0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_producer_uses_fixed_subpr1')
+mutate = True
+
+    @pytest.mark.parametrize("mutate", [False, True])
+    def test_producer_uses_fixed_subprocess_and_preserves_failed_raw_evidence(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, mutate: bool) -> None:
+        from test_e47_continuous_bridge import E47Parent
+    
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_____ test_producer_refuses_changed_generation_and_relocated_logical_repo ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b3483e0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_producer_refuses_changed_0')
+
+    def test_producer_refuses_changed_generation_and_relocated_logical_repo(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        from test_e47_continuous_bridge import E47Parent
+    
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+__ test_second_read_authenticates_exact_bytes_even_after_custody_check[event] __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b88b920>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_second_read_authenticates0')
+which = 'event'
+
+    @pytest.mark.parametrize("which", ["event", "candidate"])
+    def test_second_read_authenticates_exact_bytes_even_after_custody_check(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+        from space_nav.research_e47 import native_entry as entry, seed
+    
+>       f = E47Parent(monkeypatch, tmp_path, rejected=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:191: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_second_read_authenticates_exact_bytes_even_after_custody_check[candidate] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b1db680>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_second_read_authenticates1')
+which = 'candidate'
+
+    @pytest.mark.parametrize("which", ["event", "candidate"])
+    def test_second_read_authenticates_exact_bytes_even_after_custody_check(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+        from space_nav.research_e47 import native_entry as entry, seed
+    
+>       f = E47Parent(monkeypatch, tmp_path, rejected=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_parent_check.py:191: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+___ test_closed_e47_parent_uses_actual_original_prefix_without_recollecting ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11ec8bc20>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_closed_e47_parent_uses_ac0')
+
+    def test_closed_e47_parent_uses_actual_original_prefix_without_recollecting(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, closed=True, deferred_model=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_terminal_parent.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_____ test_terminal_reuse_retains_open_seam_and_actual_entry_guards[False] _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13a38a660>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_terminal_reuse_retains_op0')
+closed = False
+
+    @pytest.mark.parametrize("closed", [False, True])
+    def test_terminal_reuse_retains_open_seam_and_actual_entry_guards(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, closed: bool) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, closed=closed)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_terminal_parent.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_____ test_terminal_reuse_retains_open_seam_and_actual_entry_guards[True] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11bc3c8c0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_terminal_reuse_retains_op1')
+closed = True
+
+    @pytest.mark.parametrize("closed", [False, True])
+    def test_terminal_reuse_retains_open_seam_and_actual_entry_guards(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, closed: bool) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, closed=closed)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_terminal_parent.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+________ test_terminal_reuse_refuses_parent_byte_tamper_before_arrival _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12b73b5f0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_terminal_reuse_refuses_pa0')
+
+    def test_terminal_reuse_refuses_parent_byte_tamper_before_arrival(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, closed=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_terminal_parent.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:88: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_bezier_local_targeting.py:602: exact historical-environment check; enable with --run-archive
+SKIPPED [6] tests/test_bezier_local_targeting.py:621: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_corrected_inputs.py:42: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_corrected_inputs.py:221: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_corrected_integrator.py:197: exact historical-environment check; enable with --run-archive
+ERROR tests/test_e47_validation_entry.py::test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[coverage-expansion]
+ERROR tests/test_e47_validation_entry.py::test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[terminal-confirmation]
+ERROR tests/test_e47_validation_entry.py::test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[coverage-expansion]
+ERROR tests/test_e47_validation_entry.py::test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[terminal-confirmation]
+FAILED tests/test_e47_continuous_bridge.py::test_e47_parent_preserves_accepted_state_radius_and_original_raw_aliases[False]
+FAILED tests/test_e47_continuous_bridge.py::test_e47_parent_preserves_accepted_state_radius_and_original_raw_aliases[True]
+FAILED tests/test_e47_continuous_bridge.py::test_e47_parent_bridge_refuses_changed_custody[radius]
+FAILED tests/test_e47_continuous_bridge.py::test_e47_parent_bridge_refuses_changed_custody[candidate-center]
+FAILED tests/test_e47_continuous_bridge.py::test_e47_parent_bridge_refuses_changed_custody[physics-source]
+FAILED tests/test_e47_continuous_bridge.py::test_e47_parent_bridge_refuses_changed_custody[checker]
+FAILED tests/test_e47_continuous_bridge.py::test_new_context_does_not_retry_rejected_parent_candidate[False]
+FAILED tests/test_e47_continuous_bridge.py::test_new_context_does_not_retry_rejected_parent_candidate[True]
+FAILED tests/test_e47_continuous_bridge.py::test_unvalidated_surrogate_survives_handoff_without_becoming_observed
+FAILED tests/test_e47_coordinate_handoff.py::test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-observed]
+FAILED tests/test_e47_coordinate_handoff.py::test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-invalidated]
+FAILED tests/test_e47_coordinate_handoff.py::test_new_coordinate_kind_still_requires_exact_model_reconstruction
+FAILED tests/test_e47_coordinate_handoff.py::test_coordinate_parent_raw_custody_is_rechecked_before_alias_use
+FAILED tests/test_e47_coverage_expansion.py::test_checked_refusal_selects_full_coverage_without_faking_model_invalidation
+FAILED tests/test_e47_coverage_expansion.py::test_resealed_other_stops_are_not_scientific_coverage_authority[numerical-error]
+FAILED tests/test_e47_coverage_expansion.py::test_resealed_other_stops_are_not_scientific_coverage_authority[certificate]
+FAILED tests/test_e47_coverage_expansion.py::test_resealed_other_stops_are_not_scientific_coverage_authority[radius-collapse]
+FAILED tests/test_e47_coverage_expansion.py::test_resealed_other_stops_are_not_scientific_coverage_authority[candidate]
+FAILED tests/test_e47_coverage_expansion.py::test_resealed_other_stops_are_not_scientific_coverage_authority[state]
+FAILED tests/test_e47_coverage_expansion.py::test_resealed_other_stops_are_not_scientific_coverage_authority[scope]
+FAILED tests/test_e47_coverage_expansion.py::test_resealed_other_stops_are_not_scientific_coverage_authority[kind]
+FAILED tests/test_e47_coverage_expansion.py::test_checked_event_custody_is_rechecked_before_returning_coverage_binding
+FAILED tests/test_e47_coverage_expansion.py::test_admitted_parent_forces_retained_full_stencil_and_same_cold_refresh_replay
+FAILED tests/test_e47_parent_check.py::test_checked_parent_mutation_fails_before_alias_or_duplicate_use[event]
+FAILED tests/test_e47_parent_check.py::test_checked_parent_mutation_fails_before_alias_or_duplicate_use[process]
+FAILED tests/test_e47_parent_check.py::test_checked_parent_mutation_fails_before_alias_or_duplicate_use[candidate]
+FAILED tests/test_e47_parent_check.py::test_checked_parent_mutation_fails_before_alias_or_duplicate_use[extra-event]
+FAILED tests/test_e47_parent_check.py::test_raw_old_process_identity_is_validated_not_pass_flags[argv]
+FAILED tests/test_e47_parent_check.py::test_raw_old_process_identity_is_validated_not_pass_flags[returncode]
+FAILED tests/test_e47_parent_check.py::test_raw_old_process_identity_is_validated_not_pass_flags[stdout]
+FAILED tests/test_e47_parent_check.py::test_raw_old_process_identity_is_validated_not_pass_flags[source]
+FAILED tests/test_e47_parent_check.py::test_raw_old_process_identity_is_validated_not_pass_flags[runtime]
+FAILED tests/test_e47_parent_check.py::test_raw_old_process_identity_is_validated_not_pass_flags[old-Q]
+FAILED tests/test_e47_parent_check.py::test_producer_uses_fixed_subprocess_and_preserves_failed_raw_evidence[False]
+FAILED tests/test_e47_parent_check.py::test_producer_uses_fixed_subprocess_and_preserves_failed_raw_evidence[True]
+FAILED tests/test_e47_parent_check.py::test_producer_refuses_changed_generation_and_relocated_logical_repo
+FAILED tests/test_e47_parent_check.py::test_second_read_authenticates_exact_bytes_even_after_custody_check[event]
+FAILED tests/test_e47_parent_check.py::test_second_read_authenticates_exact_bytes_even_after_custody_check[candidate]
+FAILED tests/test_e47_terminal_parent.py::test_closed_e47_parent_uses_actual_original_prefix_without_recollecting
+FAILED tests/test_e47_terminal_parent.py::test_terminal_reuse_retains_open_seam_and_actual_entry_guards[False]
+FAILED tests/test_e47_terminal_parent.py::test_terminal_reuse_retains_open_seam_and_actual_entry_guards[True]
+FAILED tests/test_e47_terminal_parent.py::test_terminal_reuse_refuses_parent_byte_tamper_before_arrival
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/selectors.py:415: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+42 failed, 2182 passed, 10 skipped, 532 deselected, 4 errors in 4124.28s (1:08:44)

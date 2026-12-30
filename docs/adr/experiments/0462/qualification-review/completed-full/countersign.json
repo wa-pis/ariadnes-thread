@@ -1,0 +1,320 @@
+{
+  "authority_limits": {
+    "Q_created_or_granted_by_review": false,
+    "new_Q_existence_or_publication_assessed": false,
+    "new_mission_science_success_claimed": false,
+    "statement": "Actual retention/publication/preflight are separate operations. Countersign does not claim a Q exists before its actual retention."
+  },
+  "authorship_disclosure": "Reviewer authored substantial E47 optimization/scope/certificate work, maintained one_shot helper and E47 cold-entry fixtures. This is an independent raw-evidence cross-check, not independence from implementation authorship.",
+  "builder_note": "First pure-static review attempt stopped before any output because it assumed19 archive summary rows. Raw log has18 rows totaling53 archive skips; final review derives and verifies that actual count. No test/product/native execution failure occurred.",
+  "clock_scope": {
+    "observations": [
+      {
+        "UTC_delta_s_exact": "1035.385913",
+        "UTC_minus_monotonic_s_exact": "935.239852",
+        "earlier_utc": "2026-12-30T04:24:40.670205+00:00",
+        "later_utc": "2026-12-30T04:41:56.056118+00:00",
+        "monotonic_delta_s_exact": "100.146061",
+        "observation": {
+          "bytes": 5788,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-observation-01.json",
+          "sha256": "65a3080cc16a1df894c1b919b95cb171a37236b2191578ead1f286ccd5643963"
+        },
+        "original_observer_and_power_identity_unchanged_at_samples": true,
+        "raw_descriptors": {
+          "earlier": {
+            "bytes": 6173,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/monitor/71803389760583.json",
+            "sha256": "f3e6da332a92059676629d707dc175c1dadc85953b3308809a512005ff178b66"
+          },
+          "later": {
+            "bytes": 6442,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/monitor/71903535821583.json",
+            "sha256": "b1bc2c5a1012d4635c6ca72f25290ed9fa6e2c124ad3b1e33ca1414e22b26c5e"
+          },
+          "observer_started": {
+            "bytes": 3555,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/supervisor/observer-start.json",
+            "sha256": "22a4ce72e8da5347f534a6cac7b8f6d21c515881a03e4fa26a00ae0cda3b0be4"
+          },
+          "pmset_process": {
+            "bytes": 2035,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-01-pmset.process.json",
+            "sha256": "a8baed5585970097ecf1eb2b0e15bdd8d10812e50eb2c32965088fe68cb9a091"
+          },
+          "pmset_stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-01-pmset.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "pmset_stdout": {
+            "bytes": 902,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-01-pmset.stdout",
+            "sha256": "6605067ff983b2e5384b63b97d3a8b1f8a4b65ef15df4271144e364b4303b119"
+          },
+          "power_started": {
+            "bytes": 1487,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/sleep-inhibitor-full-01/started.json",
+            "sha256": "97334d776fdf5884e1f0af524865a53feaaaee1aacb9cc76903e64aec4cec5cd"
+          }
+        }
+      },
+      {
+        "UTC_delta_s_exact": "992.128332",
+        "UTC_minus_monotonic_s_exact": "937.074448959",
+        "earlier_utc": "2026-12-30T05:52:29.033256+00:00",
+        "later_utc": "2026-12-30T06:09:01.161588+00:00",
+        "monotonic_delta_s_exact": "55.053883041",
+        "observation": {
+          "bytes": 5973,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-observation-02.json",
+          "sha256": "bd9ccd3768ee94d91d9d04506a7ac65201b6fb688f792cb6043d8763a32a1a4d"
+        },
+        "original_observer_and_power_identity_unchanged_at_samples": true,
+        "raw_descriptors": {
+          "earlier": {
+            "bytes": 6481,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/monitor/76136495932250.json",
+            "sha256": "dac78ce3a35609c755c723493d09145b8e0602f68e785e4321b949f12a2fb86b"
+          },
+          "later": {
+            "bytes": 6470,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/monitor/76191549815291.json",
+            "sha256": "9456febf627a3e0724e814304156756f62ed63ed43ec53e97e2fe34fd36549d3"
+          },
+          "observer_started": {
+            "bytes": 3555,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/supervisor/observer-start.json",
+            "sha256": "22a4ce72e8da5347f534a6cac7b8f6d21c515881a03e4fa26a00ae0cda3b0be4"
+          },
+          "pmset_process": {
+            "bytes": 2037,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-02-pmset.process.json",
+            "sha256": "21f0e45e7bd849bf5089471b53f010c90e3494798da7a537f71b0612773c50a7"
+          },
+          "pmset_stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-02-pmset.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "pmset_stdout": {
+            "bytes": 1062,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-02-pmset.stdout",
+            "sha256": "50fa9b100d12463f5d1771ff42ff6400b1439eacb91e221e1ec5fb0569ece169"
+          },
+          "power_started": {
+            "bytes": 1487,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/sleep-inhibitor-full-01/started.json",
+            "sha256": "97334d776fdf5884e1f0af524865a53feaaaee1aacb9cc76903e64aec4cec5cd"
+          }
+        }
+      }
+    ],
+    "observer_event_UTC_minus_monotonic_s_exact": "1872.344789333",
+    "observer_exit_time_ns": 1798615917299864000,
+    "observer_recorded_event_UTC_envelope_s_exact": "14229.096878",
+    "observer_recorded_event_monotonic_interval_s_exact": "12356.752088667",
+    "observer_start_time_ns": 1798601688202986000,
+    "qualification_elapsed_clock": "monotonic, not UTC or uninterrupted-awake duration",
+    "scope": "Observer start/exit event interval encloses qualification worker; it is separate from recorder Make duration. Two saved local observations independently recompute as below. pmset is a sampled assertion snapshot only. Cause of clock differences remains undetermined; no sleep, user-action or clock-adjustment attribution."
+  },
+  "frozen_evidence": {
+    "actual_python_binary_SHA_matches_saved_runtime": true,
+    "all7_saved_external_inputs_match": true,
+    "all_current183_source_bytes_match": true,
+    "before_after_identical_bytes_and_decoded_values": true,
+    "head_during_full": "9cc084f6e8886dd7f779404722b3d7f0648a274b",
+    "index_SHA256": "bcfdafe0cefd27c9fbb4d6852a6cece61485cf6ace02dfb87f6344fc87e7b89e",
+    "permanent_claims_unchanged": 3,
+    "recomputed_source_digest": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+    "recorded_owner_and_scientific_runtime_equal_before_after_and_expected_inventory": true,
+    "saved_status_and_semantic_index_equal": true,
+    "scope": "Raw bookends include checkout files, status/index, sources, runtimes, external inputs and permanent claims. Equal frozen status does not mean Git-clean; the tested E47 worktree/index changes were intentionally frozen.",
+    "snapshot_files": 6739,
+    "source_count": 183
+  },
+  "full_result": {
+    "Make_exit_code": 0,
+    "Make_raw_wait_status": 0,
+    "live": {
+      "deselected": 12756,
+      "passed": 532,
+      "raw_summary": "532 passed, 12756 deselected in 1235.65s (0:20:35)",
+      "reported_seconds": 1235.65,
+      "skipped": 0
+    },
+    "portable": {
+      "archive_skip_summary_rows": 18,
+      "archive_skips": 53,
+      "deselected": 532,
+      "passed": 12703,
+      "raw_summary": "12703 passed, 53 skipped, 532 deselected in 11085.31s (3:04:45)",
+      "reported_seconds": 11085.31
+    },
+    "qualification_scope": "One actual completed Make generation; prior failed/interrupted full attempts remain separate, not substituted.",
+    "ruff_passed": true
+  },
+  "observer_exit": {
+    "Make_pid": 37122,
+    "observer_PPID": 1,
+    "observer_pid": 37100,
+    "raw_wait_status": 0,
+    "returncode": 0,
+    "same_start_spawn_exit_identity": true,
+    "worker_pid": 37102,
+    "worker_stream_hashes_verified": true
+  },
+  "power_finish": {
+    "bootout_returncode": 3,
+    "bound_caffeinate_PID": 37194,
+    "exact_absence_diagnostic_verified": true,
+    "job_absence_returncode": 113,
+    "original_observer_exited_saved_probe": true,
+    "owned_assertion_absent_in_final_pmset_snapshot": true,
+    "result": {
+      "bytes": 510,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/sleep-inhibitor-full-01/finished/result.json",
+      "sha256": "a19634680b11e7d495ef7db9c46d45a917eeb3907396119a5ed5eaefb2834fe6"
+    },
+    "scope": "Saved cleanup shows original observer absent and already-absent transient power job; final pmset has PreventUserIdleSystemSleep0 and no PID37194 assertion. Review performed no new OS probes or process control.",
+    "settings_changed": false
+  },
+  "raw_descriptors": {
+    "after.json": {
+      "bytes": 2951954,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/after.json",
+      "sha256": "baf5d5914f0a7cd5fb06945a9c7d35d75562a3048ae1bd565af9acea75a03ec0"
+    },
+    "before.json": {
+      "bytes": 2951954,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/before.json",
+      "sha256": "baf5d5914f0a7cd5fb06945a9c7d35d75562a3048ae1bd565af9acea75a03ec0"
+    },
+    "child.json": {
+      "bytes": 19,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/child.json",
+      "sha256": "1dc4b728c9411b70a441687e1d8b1901629727603b638c8ca3fafb56510604c6"
+    },
+    "make.stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/make.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "make.stdout": {
+      "bytes": 17498,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/make.stdout",
+      "sha256": "fca5dbc774bb545ab240dfdcd6fab03f4591c304b06056b8d45fb4928763a612"
+    },
+    "owner-context.json": {
+      "bytes": 11764,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/owner-context.json",
+      "sha256": "08f1e3db12caf4557039b9561350ea248bfcd4982ea30da46eedb68df67b2eba"
+    },
+    "result.json": {
+      "bytes": 597,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/result.json",
+      "sha256": "48c44664a50cf498ea6d38a6591c34a4e9127e1d633f2c7c97d52d6e2e711fee"
+    },
+    "run-full.py": {
+      "bytes": 7008,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/run-full.py",
+      "sha256": "28eb0b8603729c07cd5f92594af7f46b0b86e344fc3bf3ba91e817bde8885c2e"
+    },
+    "sleep-inhibitor-full-01/finished/assertions-after.process.json": {
+      "bytes": 655,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/sleep-inhibitor-full-01/finished/assertions-after.process.json",
+      "sha256": "131b49263d88d02f1d7070b994ec8192df340aeca75cfe5617091571bc40db18"
+    },
+    "sleep-inhibitor-full-01/finished/assertions-after.stdout": {
+      "bytes": 586,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/sleep-inhibitor-full-01/finished/assertions-after.stdout",
+      "sha256": "675e46bc4bf2efbd2560a6ad9a5c4a794f4362c80ffdcaabac2d426e92194881"
+    },
+    "sleep-inhibitor-full-01/finished/bootout.process.json": {
+      "bytes": 703,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/sleep-inhibitor-full-01/finished/bootout.process.json",
+      "sha256": "d60db372b7a6647185c10a3a36f5c0f4704fb19cd0d21e5df2fd3a95186c182c"
+    },
+    "sleep-inhibitor-full-01/finished/job-absent.process.json": {
+      "bytes": 709,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/sleep-inhibitor-full-01/finished/job-absent.process.json",
+      "sha256": "abb130866d6dfb75cdebddb230ae451fb4ae6800f4964636073a77a53557fe04"
+    },
+    "sleep-inhibitor-full-01/finished/job-absent.stderr": {
+      "bytes": 129,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/sleep-inhibitor-full-01/finished/job-absent.stderr",
+      "sha256": "d1e05f99d691e4d72f0b234d4399c6d48de4fe8bd4654b44a9fe73c42f814bda"
+    },
+    "sleep-inhibitor-full-01/finished/observer-after.json": {
+      "bytes": 615,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/sleep-inhibitor-full-01/finished/observer-after.json",
+      "sha256": "b7101d14876888a8a51e26ea44d53ef6326f13cf8943672c65285da710e1603f"
+    },
+    "sleep-inhibitor-full-01/finished/result.json": {
+      "bytes": 510,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/sleep-inhibitor-full-01/finished/result.json",
+      "sha256": "a19634680b11e7d495ef7db9c46d45a917eeb3907396119a5ed5eaefb2834fe6"
+    },
+    "source-review-01/data/inventory.json": {
+      "bytes": 56524,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/source-review-01/data/inventory.json",
+      "sha256": "67bfbbbd47a34e85bfe57dd42102d3b542da7cb853b6af8aa8057e874574fbaf"
+    },
+    "started.json": {
+      "bytes": 603,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/started.json",
+      "sha256": "1e87b704bae34e6593ee67d79ceb88e80b55884e81730e86b076275ee399338f"
+    },
+    "supervisor/observer-exit.json": {
+      "bytes": 982,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/supervisor/observer-exit.json",
+      "sha256": "084357150227c93486ef3bc8a9230f594db936b6c58fd3b5ed953b5a851a8173"
+    },
+    "supervisor/observer-start.json": {
+      "bytes": 3555,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/supervisor/observer-start.json",
+      "sha256": "22a4ce72e8da5347f534a6cac7b8f6d21c515881a03e4fa26a00ae0cda3b0be4"
+    },
+    "supervisor/worker-spawn.json": {
+      "bytes": 1017,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/supervisor/worker-spawn.json",
+      "sha256": "0b4909b14b9f15619f4b26665bb118f2f2e3a6cfee86fed019785db3a169df8e"
+    },
+    "supervisor/worker.stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/supervisor/worker.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "supervisor/worker.stdout": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/supervisor/worker.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "resource_scope": {
+    "Make_child_wait4_max_RSS_bytes": 1732067328,
+    "Make_child_wait4_system_cpu_s": 754.219172,
+    "Make_child_wait4_total_cpu_s_exact": "12234.990778",
+    "Make_child_wait4_user_cpu_s": 11480.771606,
+    "observer_worker_wait4_separate": {
+      "max_RSS_bytes": 1732067328,
+      "scope": "Helper wait4 for run-full.py worker, distinct from Make-child usage and including wrapper overhead.",
+      "system_cpu_s": 756.792496,
+      "user_cpu_s": 11487.236214
+    },
+    "recorder_monotonic_elapsed_s": 12352.394255958992,
+    "scope": "run-full.py clock starts immediately before Make spawn and ends after post-Make snapshot/result preparation. CPU/RSS are raw OS wait4 usage for that Make child, not an independently sampled process-tree sum or simultaneous total-memory peak. Darwin ru_maxrss is bytes. No quota or uninterrupted-awake duration asserted."
+  },
+  "review_activity": {
+    "checkout_or_existing_evidence_writes": 0,
+    "claim_mutations": 0,
+    "external_write": "Only this new immutable countersign.",
+    "native_collection_or_science_calls": 0,
+    "project_imports": 0,
+    "tests_producer_or_retainer_executed": 0
+  },
+  "reviewed_raw_and_source_bytes_unchanged_during_review": true,
+  "schema": "ariadna-e47-cq2-completed-full-countersign-v1",
+  "scope": "Independent read-only recomputation of completed raw qualification operands. This is frozen portable/live qualification evidence, not mission science or Q/publication authority.",
+  "verdict": "PASS"
+}

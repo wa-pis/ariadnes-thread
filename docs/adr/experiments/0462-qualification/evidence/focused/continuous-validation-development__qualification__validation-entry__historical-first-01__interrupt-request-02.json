@@ -1,0 +1,9 @@
+{
+  "canonical_writes": 0,
+  "observed_command": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python -IB -m pytest -q -p no:cacheprovider --offline --maxfail=1 --basetemp /Users/agrudin/ariadna/e47-implementation-20261229/qualification/continuous-historical-first-attempt-01 tests/test_e47_native_entry.py",
+  "pid": 22735,
+  "reason": "Current source identity changed; stop only the superseded artificial pytest group, retain all evidence, then rerun frozen fixture sources",
+  "science": false,
+  "signal": 2,
+  "time_ns": 1798590162374633000
+}

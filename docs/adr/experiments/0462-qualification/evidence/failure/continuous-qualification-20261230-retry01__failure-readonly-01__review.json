@@ -1,0 +1,82 @@
+{
+  "actual_child_stderr_available": false,
+  "canonical_writes": 0,
+  "cause": "Test output name uses only tmp_path.parent.name pytest-0 and truncated tmp_path.name. Separate permanent full generations have the same basenames, so retry targets the originalfull inventory. Exclusive os.link publication refuses an existing target even if bytes identical.",
+  "claims_consumed": 0,
+  "derived_inventory": {
+    "path": "/Users/agrudin/dev/my/continuous-cold-pytest-0-test_actual_cold_entry_uses_is0.json",
+    "sha256": "c81de9601ff7af765d4f1e520fda8d8344fdf021ec98ec7f7025f59178b9b1fe"
+  },
+  "derived_outside": "/Users/agrudin/dev/my/continuous-cold-pytest-0-test_actual_cold_entry_uses_is0",
+  "final_traceback_available": true,
+  "first_F_progress_line": "........................F.................................",
+  "first_F_zero_based_offset": 24,
+  "first_alias_fix_success_evidence": {
+    "argv0_equals_direct_executable_descriptor": true,
+    "manufactured_process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_preserves_acce0/manufactured-process-facts/process.json",
+      "sha256": "353c8c3cf78c28787e8fddaf98c705d49fc0a415d36be61cabce3e85e3dc118c"
+    },
+    "receipt": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_preserves_acce0/manufactured-process-facts/receipt.json",
+      "sha256": "15946921fc6ed93529f572661e70ba1eb57c23d254a5d5fc1bad328fb5b5a2b6"
+    }
+  },
+  "full_cancelled_by_review": false,
+  "inventory_bytes": 48822,
+  "inventory_mtime_utc": "2026-12-30T02:00:25.182816+00:00",
+  "inventory_preserved_copy": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/failure-readonly-01/original-leftover-inventory.json",
+    "sha256": "c81de9601ff7af765d4f1e520fda8d8344fdf021ec98ec7f7025f59178b9b1fe"
+  },
+  "likely_failing_node": "tests/test_e47_continuous_bridge.py::test_actual_cold_entry_uses_isolated_sources_and_requires_binding_before_run",
+  "native_dispatches": 0,
+  "no_final_full_digest_claim": true,
+  "node_identification": "Strong inference from firstF offset24, deterministic preserved collection order, wrapper tmp and exact preexisting output collision; final traceback still required.",
+  "observed_at_utc": "2026-12-30T03:27:45.977500+00:00",
+  "old_output_modified_or_deleted": false,
+  "outside_directory_exists": false,
+  "proposal_scope": "Each invocation uses its actual unique tmp_path. Inventory and missing-confirmation rejection happen before permanent scientific output requirements. Production exclusive publication, outside-checkout, confirmation and physical permanent-storage guards remain unchanged. Preserve original leftover; no deletion or retry overwrite.",
+  "proposed_post_freeze_test_only_change": "outside = tmp_path / 'continuous-cold'",
+  "retry_test_tmp": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_entry_uses_is0",
+  "schema": "ariadna-e47-retry-single-failure-readonly-diagnosis-v1",
+  "signals_sent": 0,
+  "source_guards": {
+    "durable_write": {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_recovery.py",
+      "sha256": "ed5191b47ea52661d911cd9b85533f256d2cfcdd425d44ab24d9279f3ca69ef4"
+    },
+    "exclusive_publish": {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e31/tnw_refusal_capture.py",
+      "sha256": "40765fa4948643ab7fc41cbe043f52543890ca89205eb6193cc4d18a998744a2"
+    },
+    "native_entry": {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py",
+      "sha256": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9"
+    },
+    "order": [
+      "main651 isolated/outside-checkout/symlink checks",
+      "inventory659-661 writes via unchanged durable_write/_publish",
+      "run676 missing confirmation parser.error",
+      "require_persistent(root)692 later after authorization branch"
+    ],
+    "test": {
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_continuous_bridge.py",
+      "sha256": "ce3e7952727efd5ea348e1f621d38cc6164f731fd83c3485c9829a07f3d539c6"
+    }
+  },
+  "stderr_scope": "subprocess capture is in pytest memory, not written by this test; do not manufacture canonical stderr before final traceback.",
+  "stdout_prefix_bytes": 7203,
+  "stdout_prefix_snapshot": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/failure-readonly-01/observed-make.stdout",
+    "sha256": "a470d5a3553bceac2324118e1d042df89cf9b5ebef1a6a97e93c0ffde087d7c8"
+  },
+  "test_runs": 0,
+  "tmp_files": [
+    "cold-entry.py"
+  ],
+  "wrapper": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_entry_uses_is0/cold-entry.py",
+    "sha256": "74ed5b41c8a6102a8d7f7202ce3440a797e9d810070075c0c05c65a4deaff1c8"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "cold_saved_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/cold-saved",
+  "cold_source183_matches_retry_inventory": true,
+  "delta": [
+    "Retainer exact010a bytes.",
+    "Validator exact original except two label suffix01->02 occurrences; local root is self-relative.",
+    "Configv2 FULL is retry root, ORIGINAL_FULL is original failed root, cold parity remains original.",
+    "Original entire small metadata tree retained under failure with existing pytest/basetemp/cache exclusions.",
+    "One explicit interrupted-attempt index item; new retry fixture-fix/pre-freeze-focused/remote metadata included."
+  ],
+  "draft": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/retention-scaffold-draft.json",
+    "sha256": "6f27f2b9e55965562f4ccc8b8f986e84c75a5101f9111e8c7b42263c78debc38"
+  },
+  "future_config_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prepare-retention-config-v2.py",
+    "--final",
+    "--root-frozen-verdict-confirmed",
+    "--owner-verdict",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/final-validation/result.json",
+    "--label",
+    "final-01"
+  ],
+  "future_retainer_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/retain-e47.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/retention-config-final-01.json"
+  ],
+  "future_validator_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/validate-full-for-retention-v2.py",
+    "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+  ],
+  "native_dispatches": 0,
+  "original_CQ_writes": 0,
+  "original_interrupted_full": {
+    "final_traceback_review": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/fixture-alias-readonly-03/review.json",
+      "sha256": "8f2135c793346774e25cf98291378502fec7c8d729e2fac354a6fcc3f4d7b6f4"
+    },
+    "frozen_before_fix_review": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/fixture-interrupt-01/final-review.json",
+      "sha256": "cbfa90badce29d7bea79071a8f165ede40e05166ec5e5ab7b4c37343e2eb548d"
+    },
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230",
+    "power_cleanup": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/sleep-inhibitor-full-01/finished/result.json",
+      "sha256": "f2d183e207c7f585f09400635afe08c0900e61e7c4bd543c2274b7d0aadb8dc0"
+    },
+    "result": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/result.json",
+      "sha256": "3cd9322ba897f64f238decc349b7fd237546952bb497dd3a74d14622dee25732"
+    },
+    "status": "INTERRUPTED_UNSUCCESSFUL",
+    "used_for_native_qualification": false
+  },
+  "origins": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/retention-origin-manifest.json",
+    "sha256": "7df50cdc089955242ef50150dbddea7612e21dd1e2158f3dba613550aab77891"
+  },
+  "passed": true,
+  "pending": [
+    "actual alias-focused PASS and new actual remote proof retained",
+    "successful retry Make0 with exact before/after/source183/both runtimes",
+    "retry owner exit0 and auxiliary cleanup",
+    "root independent review and final config generation"
+  ],
+  "producer_executed": false,
+  "readiness": false,
+  "retainer_executed": false,
+  "schema": "ariadna-e47-retry-retention-rebind-static-review-v1",
+  "scripts": {
+    "prepare-retention-config-v2.py": {
+      "AST_parsed_without_execution": true,
+      "diff": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prepare-retention-config-v2.py.diff",
+        "sha256": "845d8a2b84d5b9d1250b1adf29eb72b8158f05e8fa60104f91bfa49c1bc596e1"
+      },
+      "origin": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-retention-config-v2.py",
+        "sha256": "80fbb1a072b2e14bba00cf689994118eb008a43fcb4837ae36fe6c7dba9be93a"
+      },
+      "preserved_original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prior-retention/prepare-retention-config-v2.py",
+        "sha256": "80fbb1a072b2e14bba00cf689994118eb008a43fcb4837ae36fe6c7dba9be93a"
+      },
+      "retry": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prepare-retention-config-v2.py",
+        "sha256": "fd41015f587c1205bf92e355fb2cfdf7bd94b765ea5772d80039ce8c4015af4a"
+      }
+    },
+    "retain-e47.py": {
+      "AST_parsed_without_execution": true,
+      "origin": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retain-e47.py",
+        "sha256": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+      },
+      "preserved_original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prior-retention/retain-e47.py",
+        "sha256": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+      },
+      "retry": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/retain-e47.py",
+        "sha256": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+      }
+    },
+    "validate-full-for-retention-v2.py": {
+      "AST_parsed_without_execution": true,
+      "diff": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/validate-full-for-retention-v2.py.diff",
+        "sha256": "45e4a12ecc065faf416686a9370d3a8bc8055946149088851eeb6af44d30ee84"
+      },
+      "origin": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/validate-full-for-retention-v2.py",
+        "sha256": "ceb473ffaad32e95ffbdcc995cc42d5a60d66a6c18d47cb1723aa7c47cf64ff9"
+      },
+      "preserved_original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prior-retention/validate-full-for-retention-v2.py",
+        "sha256": "ceb473ffaad32e95ffbdcc995cc42d5a60d66a6c18d47cb1723aa7c47cf64ff9"
+      },
+      "retry": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/validate-full-for-retention-v2.py",
+        "sha256": "70e9a9c2ce27ee2b28d7f78245e12f84084aaf40758b2cd2fb4104b390be24fc"
+      }
+    }
+  },
+  "source_changes": 0,
+  "static_seed_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-02/data",
+  "stream_rule": "Record all final validator/config/retainer streams outside FULL to avoid copying unfinished retainer streams. Retain raw validator stdout verbatim at final-validation/result.json, process evidence alongside.",
+  "validator_executed": false
+}

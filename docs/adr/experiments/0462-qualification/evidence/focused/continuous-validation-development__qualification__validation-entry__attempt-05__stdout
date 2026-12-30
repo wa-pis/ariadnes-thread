@@ -1,0 +1,79 @@
+F
+=================================== FAILURES ===================================
+_ test_actual_cold_inventory_qualify_preflight_validation_run_and_nonclaiming_check _
+
+validation_fixture = (PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/qualification/continuous-validation-entry-attempt-05/te...ion-20261229/qualification/continuous-validation-entry-attempt-05/test_actual_cold_inventory_qua0/cold-validation.py'))
+
+    def test_actual_cold_inventory_qualify_preflight_validation_run_and_nonclaiming_check(
+            validation_fixture: tuple[Path, Path]) -> None:
+        repo, wrapper = validation_fixture
+        q = read(repo / "qualification.json")
+        pin = file_sha256(repo / "qualification.json")
+        assert q["proposal_input"] == q["lineage"]["seed"]
+        assert q["standing_user_authorization"]["sha256"] == entry.CAMPAIGN_GRANT_SHA256
+        assert read(entry.descriptor(repo, q["proposal"]))["schema"] == validation.SCHEMA
+        assert _claims(repo) == {}
+        for mode in ("inventory", "qualify", "preflight"):
+            output = repo.parent / (mode + ".json")
+            before = _claims(repo)
+            args = () if mode == "inventory" else (str(repo / "qualification.json"), pin)
+            process = _invoke(repo, wrapper, mode, output, *args)
+            (repo.parent / (mode + ".stdout")).write_bytes(process.stdout)
+            (repo.parent / (mode + ".stderr")).write_bytes(process.stderr)
+            assert process.returncode == 0, process.stderr.decode()
+            assert b"science-imports:0" in process.stdout
+            assert _claims(repo) == before
+        preflight = read(repo.parent / "preflight.json")
+        assert preflight["initial_action"] == "model-validation" and preflight["initial_action_admitted"]
+        assert preflight["proposal_admitted"] is None and preflight["attempted_arcs"] == 0
+        assert not preflight["retained_execution_authorized"]
+        root = repo.parent / "validation-episode"
+        process = _invoke(repo, wrapper, "run", root, *_run_args(repo))
+        (repo.parent / "run.stdout").write_bytes(process.stdout)
+        (repo.parent / "run.stderr").write_bytes(process.stderr)
+        assert process.returncode == 0, process.stderr.decode()
+        assert b"native-imports:0" in process.stdout
+        result = read(root / "result.json")
+        assert result["outcome"] == "cancelled" and result["accepted_steps"] == 0
+        assert result["last_center_hex"] == read(repo / "fixture.json")["bundle"]["center_hex"]
+        assert not result["physical_validation"] and not result["orbit_closure"]
+        events = [read(path) for path in sorted((root / "events").glob("event-*.json"))]
+        assert [event["kind"] for event in events] == ["refresh", "attempt"]
+        refreshed, attempt = events
+        assert refreshed["model"]["kind"] == "coordinate-observed" and len(refreshed["refs"]) == 13
+        assert refreshed["model"]["scope"]["axes"] == [3, 4, 6]
+        assert refreshed["model"]["scope"]["radius_cap_normalized"] == 0.125
+        assert attempt["proposal"]["admitted"] and attempt["proposal"]["solver_returns"]
+        assert attempt["cancelled_before_t3"] and attempt["t3"] is None
+        offset = n.decode(attempt["proposal"]["offset_hex"], 7)
+        assert all(offset[axis] == 0.0 for axis in (0, 1, 2, 5))
+        assert all(abs(value) <= 0.125 for value in offset)
+        assert read(root / "process.json")["status"] == "returned"
+        before = _claims(repo)
+        assert len(before) == 1
+        checked = _invoke(repo, wrapper, "check", root)
+        (repo.parent / "check.stdout").write_bytes(checked.stdout)
+        (repo.parent / "check.stderr").write_bytes(checked.stderr)
+>       assert checked.returncode == 0, checked.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/continuous-validation-entry-attempt-05/test_actual_cold_inventory_qua0/cold-validation.py", line 14, in <module>
+E             native_entry.main(boundary=EntryBoundary(Path(sys.argv[3]),Path(sys.argv[2]),sys.argv[1]))
+E           File "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/native_entry.py", line 646, in main
+E             sys.stdout.buffer.write(encode(audit(root, repo, adapter, prefix=prefix)))
+E                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/native_entry.py", line 616, in audit
+E             selected = read(seed.physical_path(store, event["candidate"]) / "case.json")["raw_hex"]
+E                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/seed.py", line 70, in physical_path
+E             return parent.path(ref)
+E                    ^^^^^^^^^^^
+E         AttributeError: 'PersistentEndpoints' object has no attribute 'path'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python', '-IB', '/Users/agrudin/ariad... parent.path(ref)\n           ^^^^^^^^^^^\nAttributeError: \'PersistentEndpoints\' object has no attribute \'path\'\n').returncode
+
+tests/test_e47_validation_entry.py:179: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e47_validation_entry.py::test_actual_cold_inventory_qualify_preflight_validation_run_and_nonclaiming_check
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 699.98s (0:11:39)

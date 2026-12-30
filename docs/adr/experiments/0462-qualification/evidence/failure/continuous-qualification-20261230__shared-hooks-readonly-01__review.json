@@ -1,0 +1,87 @@
+{
+  "authorship_disclosure": "Reviewer authored the successor hook additions; this is a fresh static review, not an independent-author numerical qualification.",
+  "canonical_writes": 0,
+  "claims": 0,
+  "concrete_default_policy_regression_found": false,
+  "failure_hypothesis_from_parallel_review": "Root reports parent-check manufactured executable descriptor may receive a symlink through full Make Python launcher. Final traceback is pending; this review did not run or confirm a failing test.",
+  "full_run_action": "none; left running",
+  "prior_committed_source": {
+    "path": "src/space_nav/research_e41/continuation.py",
+    "revision": "a2a52af1",
+    "sha256": "0b5b8982292269454b100a0f202953d032d6b35bc3a590f2b6e434759857b34f"
+  },
+  "related_sources": [
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/numerics.py",
+      "sha256": "35c317a5a72a53f49fc9d3d8930a7f06bd8785a4f085b3dac99ae2fe21dec45c"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/policy.py",
+      "sha256": "6825500957bd9b3bf046aba269b6ae89e0dd36669aaaf2be59f02b1c3aff2cf5"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e46_continuation_controller.py",
+      "sha256": "26a05c81640e816f258a5256e5416010c34e9bedce347fc3d3717ba6b060f66d"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e46_entry.py",
+      "sha256": "042268b80d93e649de140f88e99e05e7a8e83e7fb87f9a3dab6b0f1516bee5e5"
+    }
+  ],
+  "remaining_behavior_difference": {
+    "description": "The new root/validation-plans namespace is checked even for policy=None. Historical audit ignored that namespace. Existing historical fixtures contain no such directory; this is a potential compatibility restriction, not a demonstrated cause of current full-suite failures.",
+    "lines": [
+      580,
+      586
+    ]
+  },
+  "reviewed_source": {
+    "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation.py",
+    "sha256": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed"
+  },
+  "schema": "ariadna-e47-shared-hooks-static-compatibility-review-v1",
+  "science_calls": 0,
+  "scope": "Read-only review during actual frozen full suite; no test/rerun/cancel or production change",
+  "static_findings": [
+    {
+      "finding": "policy=None forces initial anchor exemption false; prior baseline/inputcenter checks remain.",
+      "lines": [
+        54,
+        60
+      ]
+    },
+    {
+      "finding": "policy=None skips optional hooks; both drive/audit retain refresh=not admitted and current_response=(kind==observed). Boolean checks accept these built-in bool results.",
+      "lines": [
+        193,
+        209,
+        404,
+        411
+      ]
+    },
+    {
+      "finding": "No-policy plan/observed functions and arguments are unchanged. Admitted legacy numerics.plan has baseline+7*2*2=29 trials, so dynamic trial count is equivalent for legacy.",
+      "lines": [
+        157,
+        168,
+        267,
+        489
+      ]
+    },
+    {
+      "finding": "Legacy plan lacks validation_record; helper returnsNone without publishing or reading any validation evidence, and legacy event.get(validation_plan) isNone.",
+      "lines": [
+        476,
+        479
+      ]
+    },
+    {
+      "finding": "Solver callback selection/return retention unchanged versus a2a52af1.",
+      "lines": [
+        111,
+        138
+      ]
+    }
+  ],
+  "tests_run": 0
+}

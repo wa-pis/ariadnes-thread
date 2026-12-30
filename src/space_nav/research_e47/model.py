@@ -284,6 +284,12 @@ def accepted_update(model: Record, previous: Record, actual: Record,
     n.need(actual.get("status") == "complete" and actual.get("eligible") is True,
            "E47 secant observation is not complete and eligible")
     physical_noise = n._noise(profile_anchor, actual)
+    if model.get("scope") is not None:
+        return _build_scoped_invalidated({"kind": "coordinate-invalidated",
+            "prior_model": deepcopy(model), "previous": legacy._row(previous),
+            "actual": legacy._row(actual), "previous_hex": list(previous_hex),
+            "current_hex": list(current_hex),
+            "noise": [max(a, b) for a, b in zip(model["noise"], physical_noise, strict=True)]})
     return _build_update({"kind": "surrogate", "reference": deepcopy(model["reference"]),
         "prior_endpoints": deepcopy(model["endpoint_response"]),
         "noise": [max(a, b) for a, b in zip(model["noise"], physical_noise, strict=True)],
@@ -305,8 +311,185 @@ def audit(model: Record) -> Record:
     """Reconstruct all structured updates and SVD witnesses without native imports."""
     n.need(model.get("schema") == SCHEMA, "E47 model schema differs")
     inputs = model["inputs"]
-    n.need(inputs.get("kind") in ("observed", "surrogate"), "E47 model kind differs")
-    rebuilt = (_build_observed(inputs) if inputs["kind"] == "observed"
-               else _build_update(inputs, model["spectra"]))
+    n.need(inputs.get("kind") in ("observed", "surrogate", "coordinate-observed",
+        "coordinate-invalidated"), "E47 model kind differs")
+    if inputs["kind"] == "coordinate-observed":
+        rebuilt = _build_scoped(inputs, model["spectra"])
+    elif inputs["kind"] == "coordinate-invalidated":
+        rebuilt = _build_scoped_invalidated(inputs)
+    else:
+        rebuilt = (_build_observed(inputs) if inputs["kind"] == "observed"
+                   else _build_update(inputs, model["spectra"]))
     n.need(encode(rebuilt) == encode(model), "E47 model differs from saved operands")
     return rebuilt
+
+
+def _scope(axes: object) -> Record:
+    n.need(type(axes) in (list, tuple) and len(axes) > 0
+           and all(type(axis) is int and 0 <= axis < 7 for axis in axes)
+           and list(axes) == sorted(set(axes)), "E47 coordinate scope differs")
+    return {"kind": "coordinate", "axes": list(axes), "unmeasured_columns": "undefined"}
+
+
+def _build_scoped(inputs: Record, spectra: Record | None = None) -> Record:
+    scope = _scope(inputs["axes"])
+    axes, rows = scope["axes"], inputs["rows"]
+    n.need(len(axes) < 7 and type(rows) is list and len(rows) == 1 + 4 * len(axes),
+           "E47 scoped response incomplete")
+    n.decode(inputs["center_hex"], 7)
+    widths = list(n._vector(inputs["widths"], 2, "E47 scoped widths"))
+    n.need(0.0 < widths[1] < widths[0] and widths[0] == 2.0 * widths[1],
+           "E47 scoped widths differ")
+    scope["radius_cap_normalized"] = widths[1]
+    represented = inputs["represented_offsets"]
+    n.need(type(represented) is list and len(represented) == len(rows),
+           "E47 scoped represented offsets differ")
+    offsets = [n._vector(value, 7, "E47 scoped represented offset") for value in represented]
+    n.need(offsets[0] == (0.0,) * 7, "E47 scoped baseline offset differs")
+    for k, axis in enumerate(axes):
+        for level in range(2):
+            plus, minus = offsets[1 + 4*k + 2*level:3 + 4*k + 2*level]
+            for sign, offset in zip((1.0, -1.0), (plus, minus), strict=True):
+                nominal = tuple(sign * widths[level] if j == axis else 0.0 for j in range(7))
+                raw = n.words(n.Probe("scoped-input", nominal).controls(inputs["center_hex"]))
+                expected = legacy.secant_resolution(inputs["center_hex"], raw)
+                n.need(expected["resolved"] and list(offset) == expected["offset"],
+                       "E47 scoped represented point differs from commanded width")
+            n.need(plus[axis] > 0.0 > minus[axis]
+                   and all(value == 0.0 for offset in (plus, minus)
+                           for j, value in enumerate(offset) if j != axis),
+                   "E47 scoped signed points leave coordinate scope")
+    noise = [max(a, b) for a, b in zip(n._noise(inputs["profile_anchor"], rows[0]),
+        n._vector(inputs["noise_floor"], 2, "E47 scoped noise floor"), strict=True)]
+    n.need(all(value >= 0.0 for value in noise), "E47 scoped noise is negative")
+    endpoint_noise = _noise({"inputs": {"profile_anchor": inputs["profile_anchor"],
+        "baseline": rows[0]}, "noise": noise})
+    response: Record = {}
+    uncertainty: Record = {}
+    failures: list[Record] = []
+    fixed_failures: list[Record] = []
+    fixed_screen: Record = {}
+    even_response: Record = {}
+    for side, support in SUPPORT.items():
+        fixed_screen[side] = {"applies": not any(axis in support for axis in axes), "comparisons": []}
+        even_response[side] = {}
+        if fixed_screen[side]["applies"]:
+            baseline = _endpoint(rows[0], side)
+            for row_index, row in enumerate(rows[1:], 1):
+                endpoint = _endpoint(row, side)
+                difference = _endpoint_delta(row, rows[0], side)
+                for block in range(2):
+                    indices = range(3 * block, 3 * block + 3)
+                    error = math.hypot(*(difference[i] for i in indices))
+                    allowance = (2.0 * endpoint_noise[side][block]
+                        + _roundoff(*(value / n.PROFILE_GATES[block] for i in indices
+                                      for value in (baseline[i], endpoint[i]))))
+                    comparison = {"row": row_index, "block": block, "error": error,
+                                  "empirical_allowance": allowance, "passed": error <= allowance}
+                    fixed_screen[side]["comparisons"].append(comparison)
+                    if error > allowance:
+                        fixed_failures.append({"side": side, **comparison})
+        for k, axis in enumerate(axes):
+            even_response[side][str(axis)] = {}
+            for level, key in enumerate(LEVELS):
+                plus = 1 + 4*k + 2*level
+                first, second, center = (_endpoint(rows[index], side)
+                    for index in (plus, plus + 1, 0))
+                even = tuple(math.fsum((a / 2.0, b / 2.0, -c)) / n.PROFILE_GATES[i // 3]
+                    for i, (a, b, c) in enumerate(zip(first, second, center, strict=True)))
+                even_response[side][str(axis)][key] = {"signed_gate_units_hex": n.words(even),
+                    "norms_gate_units": list(n.norms(even))}
+        response[side] = {}
+        measured: Record = {}
+        for level, key in enumerate(LEVELS):
+            matrix = [[0.0] * 7 for _ in range(6)]
+            for k, axis in enumerate(axes):
+                plus = 1 + 4*k + 2*level
+                span = offsets[plus][axis] - offsets[plus + 1][axis]
+                column = _endpoint_delta(rows[plus], rows[plus + 1], side)
+                for i, value in enumerate(column):
+                    matrix[i][axis] = value / span
+            measured[key] = matrix
+            response[side][key] = [[value if axis in support else 0.0
+                for axis, value in enumerate(row)] for row in matrix]
+        bounds: list[list[float | None]] = [[None, None] for _ in range(7)]
+        for k, axis in enumerate(axes):
+            half_span = (offsets[3 + 4*k][axis] - offsets[4 + 4*k][axis]) / 2.0
+            for block in range(2):
+                fine = _column(measured["fine"], axis, block)
+                coarse = _column(measured["coarse"], axis, block)
+                observation = (math.sqrt(2.0) * endpoint_noise[side][block] / half_span
+                               + _roundoff(*fine, *coarse))
+                bounds[axis][block] = math.hypot(*n.delta(fine, coarse)) + observation
+                if axis not in support and max(math.hypot(*fine), math.hypot(*coarse)) > observation:
+                    failures.append({"side": side, "axis": axis, "block": block,
+                                     "bound": observation})
+        uncertainty[side] = bounds
+    matrices = {key: [list(n.delta(left, right)) for left, right in zip(
+        response["left"][key], response["right"][key], strict=True)] for key in LEVELS}
+    spectral = _spectral(matrices, noise, widths, 0.0, spectra)
+    reasons = ["measured-absent-dependency"] if failures else []
+    if fixed_failures:
+        reasons.append("fixed-endpoint-baseline-disagreement")
+    reference = {"endpoints": deepcopy(response), "column_uncertainty": uncertainty,
+        "endpoint_noise": endpoint_noise, "structural_failures": failures,
+        "observed_sha256": _digest(inputs), "widths": widths, "scope": scope}
+    return matrices | spectral | {"schema": SCHEMA, "kind": "coordinate-observed",
+        "scope": scope, "inputs": deepcopy(inputs), "reference": reference,
+        "endpoint_response": response, "noise": noise, "widths": widths,
+        "admitted": not reasons, "physical_rank": None,
+        "observed_current_response": True, "validation_required": bool(reasons),
+        "validation_plan": _validation(axes, reasons, widths),
+        "baseline_scaled": list(n.scaled(rows[0])),
+        "diagnostics": {"reasons": reasons, "structural_failures": failures,
+            "fixed_endpoint_baseline_screen": fixed_screen,
+            "fixed_endpoint_failures": fixed_failures, "even_response": even_response,
+            "even_response_is_not_a_curvature_bound": True,
+            "inactive_matrix_entries_are_computational_placeholders": True,
+            "surrogate_rank_applies_only_to_measured_scope": True},
+        "provenance": deepcopy(inputs["provenance"])}
+
+
+def scoped_observed(profile_anchor: Record, rows: list[Record], widths: object, *,
+                    axes: object, center_hex: list[str], represented_offsets: list[list[float]],
+                    provenance: Record, spectra: Record | None = None,
+                    noise_floor: object = (0.0, 0.0)) -> Record:
+    """Measure declared coordinate columns; every complement column is undefined.
+
+    The six-by-seven arrays are a computational zero extension inside the
+    declared subspace. Those zeros claim no derivative outside that subspace.
+    """
+    n.need(all(row.get("status") == "complete" for row in rows),
+           "E47 scoped native observations incomplete")
+    return _build_scoped({"kind": "coordinate-observed", "axes": list(_scope(axes)["axes"]),
+        "center_hex": list(center_hex), "rows": [legacy._row(row) for row in rows],
+        "widths": list(n._vector(widths, 2, "E47 scoped widths")),
+        "represented_offsets": deepcopy(represented_offsets),
+        "profile_anchor": legacy._anchor(profile_anchor), "noise_floor": list(noise_floor),
+        "provenance": deepcopy(provenance)}, spectra)
+
+
+def _build_scoped_invalidated(inputs: Record) -> Record:
+    prior = audit(inputs["prior_model"])
+    n.need(prior["admitted"] and prior.get("scope") is not None,
+           "E47 invalidated response lacks admitted coordinate parent")
+    n.need(list(n.scaled(inputs["previous"])) == prior["baseline_scaled"],
+           "E47 scoped secant baseline differs")
+    n.need(inputs["previous_hex"] == prior["inputs"]["center_hex"],
+           "E47 scoped previous control center differs")
+    movement = legacy.secant_resolution(inputs["previous_hex"], inputs["current_hex"])
+    axes = prior["scope"]["axes"]
+    n.need(all(value == 0.0 for j, value in enumerate(movement["offset"]) if j not in axes),
+           "E47 accepted step leaves measured coordinate scope")
+    noise = list(n._vector(inputs["noise"], 2, "E47 scoped retained noise"))
+    n.need(all(value >= floor for value, floor in zip(noise, prior["noise"], strict=True)),
+           "E47 scoped uncertainty decreased")
+    result = deepcopy(prior)
+    result.update({"kind": "coordinate-invalidated", "inputs": deepcopy(inputs),
+        "admitted": False, "observed_current_response": False, "validation_required": True,
+        "baseline_scaled": list(n.scaled(inputs["actual"])), "noise": noise,
+        "validation_plan": _validation(axes, ["measured-scope-center-changed"], prior["widths"]),
+        "diagnostics": {"reasons": ["measured-scope-center-changed"],
+                        "accepted_secant": movement, "no_column_update_admitted": True},
+        "provenance": {"parent_sha256": _digest(prior)}})
+    return result

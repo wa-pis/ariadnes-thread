@@ -1,0 +1,246 @@
+{
+  "cancelled_before_t2": false,
+  "cancelled_before_t3": false,
+  "candidate": "case-00000000",
+  "deferred_update_reason": null,
+  "evidence": {
+    "case-00000000": "64767822617c17795af6ebb56befe4af8fb5b3bb9bb8a20746f3b959c5dd183b"
+  },
+  "kind": "attempt",
+  "next_model": null,
+  "outcome": "not-started",
+  "profile": null,
+  "proposal": {
+    "action": "dispatch",
+    "admitted": true,
+    "block_predictions_pass": [
+      true,
+      true
+    ],
+    "coarse_norms": [
+      0.0,
+      0.0
+    ],
+    "coarse_reductions": [
+      10.0,
+      10.0
+    ],
+    "domain_margins": {
+      "analytic_reserve_kg": 460.0,
+      "controls_and_phase_hex": [
+        "-0x1.1df46a2529d39p-5",
+        "0x0.0p+0",
+        "0x1.4000000000000p+4",
+        "-0x1.1df46a2529d39p-5",
+        "0x0.0p+0",
+        "0x1.4000000000000p+4",
+        "0x0.0p+0"
+      ],
+      "elevation_margins_rad": [
+        1.5707963267948966,
+        1.5707963267948966
+      ],
+      "epochs_tdb_s_hex": [
+        "0x0.0p+0",
+        "0x1.4000000000000p+4",
+        "0x1.9000000000000p+6",
+        "0x1.ea00000000000p+9",
+        "0x1.f400000000000p+9"
+      ],
+      "feasible": true,
+      "represented_reserve_kg": 460.0,
+      "time_margins_s": [
+        20.0,
+        80.0,
+        880.0,
+        20.0
+      ]
+    },
+    "fine_norms": [
+      0.0,
+      0.0
+    ],
+    "fine_reductions": [
+      10.0,
+      10.0
+    ],
+    "initial_batch": 64,
+    "initial_norms": [
+      10.0,
+      10.0
+    ],
+    "objective_common_hex": "0x1.0000000000000p+0",
+    "objective_kind": "relative-block-v1",
+    "offset_hex": [
+      "-0x1.0000000000000p+0",
+      "-0x0.0p+0",
+      "-0x0.0p+0",
+      "-0x1.0000000000000p+0",
+      "-0x0.0p+0",
+      "-0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "original_offset_hex": [
+      "-0x1.0000000000000p+0",
+      "-0x0.0p+0",
+      "-0x0.0p+0",
+      "-0x1.0000000000000p+0",
+      "-0x0.0p+0",
+      "-0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "radius": 1.0,
+    "ray_factor_hex": "0x1.0000000000000p+0",
+    "reason": null,
+    "solver_calls": 1,
+    "solver_iterations": 1,
+    "solver_returns": [
+      {
+        "analytic_gradient_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "constraint_values_hex": [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "continue": false,
+        "domain_margins": {
+          "analytic_reserve_kg": 460.0,
+          "controls_and_phase_hex": [
+            "-0x1.1df46a2529d39p-5",
+            "0x0.0p+0",
+            "0x1.4000000000000p+4",
+            "-0x1.1df46a2529d39p-5",
+            "0x0.0p+0",
+            "0x1.4000000000000p+4",
+            "0x0.0p+0"
+          ],
+          "elevation_margins_rad": [
+            1.5707963267948966,
+            1.5707963267948966
+          ],
+          "epochs_tdb_s_hex": [
+            "0x0.0p+0",
+            "0x1.4000000000000p+4",
+            "0x1.9000000000000p+6",
+            "0x1.ea00000000000p+9",
+            "0x1.f400000000000p+9"
+          ],
+          "feasible": true,
+          "represented_reserve_kg": 460.0,
+          "time_margins_s": [
+            20.0,
+            80.0,
+            880.0,
+            20.0
+          ]
+        },
+        "finite": true,
+        "fun_hex": "0x0.0p+0",
+        "jac_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "maxiter": 64,
+        "message": "analytic artificial return",
+        "multipliers_hex": [],
+        "nfev": 1,
+        "nit": 1,
+        "njev": 1,
+        "objective_hex": "0x0.0p+0",
+        "status": 0,
+        "success": true,
+        "violation_hex": "0x0.0p+0",
+        "x_hex": [
+          "-0x1.0000000000000p+0",
+          "-0x0.0p+0",
+          "-0x0.0p+0",
+          "-0x1.0000000000000p+0",
+          "-0x0.0p+0",
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      }
+    ],
+    "solver_status": 0
+  },
+  "result": {
+    "action": "contract",
+    "actual_block_closed": [
+      false,
+      false
+    ],
+    "actual_norms": [
+      20.0,
+      20.0
+    ],
+    "block_pass": [
+      false,
+      false
+    ],
+    "confirmed": false,
+    "cutoff_reserve_kg": 100.0,
+    "fraction_of_prediction": [
+      -1.0,
+      -1.0
+    ],
+    "initial_block_closed": [
+      false,
+      false
+    ],
+    "initial_norms": [
+      10.0,
+      10.0
+    ],
+    "local_capture_eligible": true,
+    "mass_gate_pass": true,
+    "refusal": "physical-step-not-admitted",
+    "scaled_actual_reductions": [
+      -10.0,
+      -10.0
+    ],
+    "seam_closed": false
+  },
+  "solver_directory": "solver/attempt-00000005",
+  "state_sha256": "c0cfbd88076df0e76ea316b9bf9abed4c21aa6b1f6b0bcb579c6d1e2075d2831",
+  "t3": null,
+  "transition": {
+    "action": "continue",
+    "changed": true,
+    "radius": 0.5,
+    "radius_hex": "0x1.0000000000000p-1",
+    "reason": null
+  }
+}

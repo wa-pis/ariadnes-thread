@@ -1,0 +1,81 @@
+{
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "current_pins": {
+    "src/space_nav/research_e41/continuation.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e41/continuation.py",
+      "sha256": "4e2926943fd2d6792fa83b80120419214b89ea30384031f9d07657efc177ba19"
+    },
+    "src/space_nav/research_e47/model.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/model.py",
+      "sha256": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672"
+    },
+    "src/space_nav/research_e47/native_entry.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/native_entry.py",
+      "sha256": "3f2cd6038994d80c2960221b7b092b6e9ad3a0a6de8cc1a8e1cdd8b146f4f314"
+    },
+    "src/space_nav/research_e47/policy.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/policy.py",
+      "sha256": "c56283a0c853ecc3ab5078e9f5b6e5ac822b2b87514267b463eaa09f30b6f338"
+    },
+    "src/space_nav/research_e47/seed.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/seed.py",
+      "sha256": "8ff6e6546a74500443f4408d9f019d163a9b8611f1bcb5b918823d1ee5bea4dc"
+    },
+    "src/space_nav/research_e47/validation.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/validation.py",
+      "sha256": "60d65ecd4f1ead626ef3f34fdd7047d60b518a7f65cdf376b2a6cc49bf189344"
+    },
+    "tests/test_e47_terminal_parent.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_terminal_parent.py",
+      "sha256": "cd70c900d07cc7ffe7b07c67ee5e89cfb1f1358f751f2901faea05ae7d63505a"
+    }
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "issue": "An exact rebuilt model-validation record could have admitted:false (represented-stencil-collapse), while preflight labelled initial_action_admitted:true.",
+      "resolution": "prepare_initial_action now requires rebuilt.admitted is True before returning the preparation.",
+      "severity": "material",
+      "status": "resolved-in-current-native-source-static-review"
+    },
+    {
+      "id": "R2",
+      "issue": "Continuous run consumed its permanent run claim before checking concrete frozen/validation/terminal starting action.",
+      "resolution": "Same-boundary readonly_initial_action verifies context/resources and opens store(manifest=None), then prepares action before _run mkdir/claim; actual postclaim preparation must canonically equal admitted action. First-experiment branch skips new preclaim admission; preclaim resources retained separately.",
+      "severity": "material",
+      "status": "resolved-in-current-native-source-static-review"
+    },
+    {
+      "id": "R3",
+      "issue": "E47 seed.review_inputs explicitly allows model.kind only observed/surrogate, but maintained scoped implementation emits coordinate-observed and coordinate-invalidated. Genuine successor seed of such a parent is rejected before model.audit.",
+      "resolution_needed": "Allow these two explicitly audited kinds for E47 parents only. Keep original E46 observed-only rule and all source/runtime/context/raw custody/model audit constraints; add scoped observed/invalidated handoff regressions.",
+      "severity": "material",
+      "status": "reported-to-root-awaiting-fix-and-regression"
+    }
+  ],
+  "limits": [
+    "This report is a source/API review, not full new183 qualification or actual continuous native execution.",
+    "Focused native entry tests were still being extended; final source/test freeze and result pins remain pending.",
+    "Duplicate guard precisely checks the last parent attempt; it is not a ban on every historical point.",
+    "A still-admitted scoped model with restricted-subspace-refusal cannot currently request broader coverage through model-validation action. Explicit coverage expansion remains prospective; scoped refusal is not all-seven-control exhaustion."
+  ],
+  "native_calls": 0,
+  "prior_snapshot": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/source-api-root-01/snapshot-01.json",
+    "sha256": "89d3b09f02d56b9753a02cfb103bacebd34a91086d0b3dc6f5452c7307a1e39c"
+  },
+  "reviewed_positive_contracts": [
+    "Imported E47 baseline aliases resolve original case and _left paths recursively, revalidating full raw parent custody; no alias enters fresh observation cache.",
+    "Unchanged FullObservations.confirm/_confirm_one enforces eligible closed actual full-forward seam, profile pair, exact entry state and retained prefix linkage for fresh unreset arrival.",
+    "Typed initial_action distinguishes frozen proposal, explicit validation and closed terminal route; first-Q schema remains frozen-only.",
+    "episode_solver checks actual selected raw control words against last parent attempted candidate before observation; cold audit repeats guard on committed attempts.",
+    "New scoped model explicitly labels unknown complement, exact zero inactive offsets, fine-width empirical local cap, no physical rank/curvature bound, and invalidates response after center movement.",
+    "Constant fresh fixed-left shift is screened against imported accepted baseline; even responses do not become curvature bounds."
+  ],
+  "reviewer_authorship_disclosure": "Reviewer contributed original E47 seed implementation/tests; current new native entry and terminal changes are root-owned. Independent from root-owned implementation here, not unaffiliated with the full E47 codebase.",
+  "schema": "ariadna-e47-root-source-api-review-findings-v1",
+  "scientific_imports": [],
+  "scope": "Independent read-only review of root-owned native entry, seed and terminal adapters; reviewed integration contracts of shared controller and scoped models. No scientific dispatch or new qualification authority.",
+  "source_or_test_edits": 0
+}

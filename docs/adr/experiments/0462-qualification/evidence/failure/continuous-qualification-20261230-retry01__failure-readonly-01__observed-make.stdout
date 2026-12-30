@@ -1,0 +1,86 @@
+/opt/homebrew/Caskroom/miniforge/base/bin/conda run --no-capture-output -n space-nav ruff check src tests
+All checks passed!
+/opt/homebrew/Caskroom/miniforge/base/bin/conda run --no-capture-output -n space-nav python -m pytest -q -ra --offline
+........................................................................ [  0%]
+........................................................................ [  1%]
+........................................................................ [  1%]
+.....................................................................s.. [  2%]
+...ssssss............................................................... [  2%]
+........................................................................ [  3%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  7%]
+..........................s............................................. [  8%]
+...................................s.................................... [  9%]
+.......s................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 15%]
+........................F.................................
+=================================== FAILURES ===================================
+_ test_actual_cold_entry_uses_isolated_sources_and_requires_binding_before_run _
+
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_entry_uses_is0')
+
+    def test_actual_cold_entry_uses_isolated_sources_and_requires_binding_before_run(tmp_path: Path) -> None:
+        wrapper = tmp_path / "cold-entry.py"
+        wrapper.write_text("from importlib.abc import MetaPathFinder\nimport sys\nfrom pathlib import Path\n"
+            "class Guard(MetaPathFinder):\n def find_spec(self,fullname,path=None,target=None):\n"
+            "  if fullname.split('.')[0] in {'numpy','scipy','tudatpy','spiceypy'}: raise AssertionError(fullname)\n"
+            "sys.meta_path.insert(0,Guard())\n"
+            f"sys.path[:0]=[{str(REPO / 'src')!r},{str(REPO / 'tests')!r}]\n"
+            "from types import SimpleNamespace\n"
+            "from test_research_ignition_workflow import fixture_data\n"
+            "from space_nav.research_e47 import native_entry as entry\n"
+            f"assert Path(entry.__file__).resolve().is_relative_to(Path({str(REPO / 'src')!r}))\n"
+            "class Data(entry.NativeBoundary):\n"
+            " @staticmethod\n def saved(repo):\n"
+            "  value=fixture_data()[0]\n"
+            "  return value|{'source_receipts':{},'installed_source_binary_sha256':{},'native_control_inputs_sha256':{}}\n"
+            " @staticmethod\n def archive(repo): return SimpleNamespace(sha256='a'*64)\n"
+            "entry.main(sys.argv[1:],boundary=Data())\n"
+            "assert not any(n.split('.')[0] in {'numpy','scipy','tudatpy','spiceypy'} for n in sys.modules)\n")
+        outside = REPO.parent / ("continuous-cold-" + tmp_path.parent.name + "-" + tmp_path.name)
+        inventory = outside.with_suffix(".json")
+        result = subprocess.run([sys.executable, "-IB", str(wrapper), "inventory", str(inventory), str(REPO)],
+                                capture_output=True, check=False)
+>       assert result.returncode == 0, result.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_entry_uses_is0/cold-entry.py", line 20, in <module>
+E             entry.main(sys.argv[1:],boundary=Data())
+E           File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py", line 660, in main
+E             write(root, inventory(repo, adapter, bundle))
+E           File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_recovery.py", line 63, in durable_write
+E             _publish(path, encode(payload))
+E           File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e31/tnw_refusal_capture.py", line 57, in _publish
+E             os.link(temporary, path, follow_symlinks=False)
+E         FileExistsError: [Errno 17] File exists: '/Users/agrudin/dev/my/.tnw-refusal-7r602of_.tmp' -> '/Users/agrudin/dev/my/continuous-cold-pytest-0-test_actual_cold_entry_uses_is0.json'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python', '-IB', '/Users/agrudin/ariad...w-refusal-7r602of_.tmp\' -> \'/Users/agrudin/dev/my/continuous-cold-pytest-0-test_actual_cold_entry_uses_is0.json\'\n').returncode
+
+tests/test_e47_continuous_bridge.py:309: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_bezier_local_targeting.py:602: exact historical-environment check; enable with --run-archive
+SKIPPED [6] tests/test_bezier_local_targeting.py:621: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_corrected_inputs.py:42: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_corrected_inputs.py:221: exact historical-environment check; enable with --run-archive
+SKIPPED [1] tests/test_corrected_integrator.py:197: exact historical-environment check; enable with --run-archive
+FAILED tests/test_e47_continuous_bridge.py::test_actual_cold_entry_uses_isolated_sources_and_requires_binding_before_run
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/selectors.py:415: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+1 failed, 2063 passed, 10 skipped, 532 deselected in 1276.52s (0:21:16)

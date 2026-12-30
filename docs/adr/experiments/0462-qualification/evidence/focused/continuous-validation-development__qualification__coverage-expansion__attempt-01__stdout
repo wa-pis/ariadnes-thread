@@ -1,0 +1,82 @@
+F........F.........                                                      [100%]
+=================================== FAILURES ===================================
+_ test_checked_refusal_selects_full_coverage_without_faking_model_invalidation _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103c01c40>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coverage-expansion/attempt-01/pytest/test_checked_refusal_selects_f0')
+
+    def test_checked_refusal_selects_full_coverage_without_faking_model_invalidation(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        f, store, initial = _parent(monkeypatch, tmp_path)
+        before = files(f.parent.root)
+        calls = len(f.original.physical.events)
+        refusal = validation.coverage_refusal(store, initial)
+        assert refusal["parent_state_sha256"] != digest(initial)  # Alias refs differ.
+        assert refusal["event"]["path"].endswith("event-00000001.json")
+        plan = _plan(f, store, initial)
+        assert initial["model"]["admitted"] and not initial["model"]["validation_required"]
+        assert plan["purpose"] == "coverage-expansion" and plan["scope"] is None
+        assert plan["prior_scope"] == initial["model"]["scope"] == refusal["prior_scope"]
+        assert plan["unresolved_axes"] == [0, 1, 2, 5]
+        assert plan["axes"] == list(range(7)) and plan["new_observations"] == 28
+        assert plan["radius_hex"] == initial["radius_hex"] == (0.75).hex()
+        assert plan["noise_floor"] == initial["model"]["noise"]
+        assert validation.audit_starting_plan(plan, initial, store.bundle, f.base, store) == plan
+        assert policy.Policy(plan).initial_refresh(initial)
+        assert not policy.Policy().initial_refresh(initial)
+        assert files(f.parent.root) == before and len(f.original.physical.events) == calls
+>       assert not store.cache and not (store.root / "observations").exists()
+E       AssertionError: assert (not {} and not True)
+E        +  where {} = <space_nav.research_e47.seed.SeededObservations object at 0x10608f710>.cache
+E        +  and   True = exists()
+E        +    where exists = (PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coverage-expansion/attempt-01/pytest/test_checked_refusal_selects_f0/campaign') / 'observations').exists
+E        +      where PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coverage-expansion/attempt-01/pytest/test_checked_refusal_selects_f0/campaign') = <space_nav.research_e47.seed.SeededObservations object at 0x10608f710>.root
+
+tests/test_e47_coverage_expansion.py:93: AssertionError
+_ test_admitted_parent_forces_retained_full_stencil_and_same_cold_refresh_replay _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105773080>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coverage-expansion/attempt-01/pytest/test_admitted_parent_forces_re0')
+
+    def test_admitted_parent_forces_retained_full_stencil_and_same_cold_refresh_replay(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        f, store, initial = _parent(monkeypatch, tmp_path)
+        plan = _plan(f, store, initial)
+        run = tmp_path / "controller"
+        original = store.observe
+        calls: list[list[str]] = []
+        def observe(raw: list[str], role: str, frozen: list[str] | None = None) -> str:
+            retained = c.read(run / "validation-plans/refresh-00000000.json")
+            assert encode(retained) == encode(plan)
+            assert initial["model"]["admitted"] and not initial["model"]["validation_required"]
+            calls.append(raw)
+            return original(raw, role, frozen)
+        store.observe = observe
+        def no_solver(*args: Any, **kwargs: Any) -> Record:
+            pytest.fail("artificial constant-response full refresh cannot admit a correction")
+>       result = c.drive(run, store.bundle, f.base, store, initial,
+                         solver=no_solver, policy=policy.Policy(plan))
+
+tests/test_e47_coverage_expansion.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_e41/continuation.py:250: in drive
+    ref = store.observe(raw, "T2")
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = ['0x1.483712ccc1ea9p-2', '0x1.d0ad2c80276eap-3', '0x1.4950850577bb1p+11', '0x1.8da8124947cdfp+1', '-0x1.d0ad62325447ep-3', '0x1.89b9d2107f326p+11', ...]
+role = 'T2', frozen = None
+
+    def observe(raw: list[str], role: str, frozen: list[str] | None = None) -> str:
+        retained = c.read(run / "validation-plans/refresh-00000000.json")
+>       assert encode(retained) == encode(plan)
+E       assert b'{\n  "admit...125\n  ]\n}\n' == b'{\n  "accep...125\n  ]\n}\n'
+E         
+E         At index 6 diff: b'd' != b'c'
+E         Use -v to get more diff
+
+tests/test_e47_coverage_expansion.py:137: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e47_coverage_expansion.py::test_checked_refusal_selects_full_coverage_without_faking_model_invalidation
+FAILED tests/test_e47_coverage_expansion.py::test_admitted_parent_forces_retained_full_stencil_and_same_cold_refresh_replay
+2 failed, 17 passed in 28.63s

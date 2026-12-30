@@ -1,0 +1,67 @@
+{
+  "adapted_scripts": {
+    "prepare-retention-config.py": {
+      "adapted": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-retention-config.py",
+        "sha256": "14e1c8e2396941775633413c48ec13e6f7a29673d4f4cfcfe83e71e29d083305"
+      },
+      "ast_parsed": true,
+      "diff": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-retention-config.py.diff",
+        "sha256": "ae2ff2d5e2a800da347b128fe9362bd1a23a3422f141e3406c9a9c1d28242b27"
+      },
+      "imported_or_executed": false,
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prior-retention/prepare-retention-config.py",
+        "sha256": "7990099cb357e37d78e2676d62b29bdc1f9f7176024aecdf4c841c67d18819ed"
+      }
+    },
+    "retain-e47.py": {
+      "adapted": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retain-e47.py",
+        "sha256": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+      },
+      "ast_parsed": true,
+      "diff": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retain-e47.py.diff",
+        "sha256": "93b7fd7278bbadad874106b23a91688e88c8a174fb4343e3f6c708c8d59231b4"
+      },
+      "imported_or_executed": false,
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prior-retention/retain-e47.py",
+        "sha256": "7df1aa2ac889532d6aba1674f19ef933a543f4af069fdced4dc2291d7da788b5"
+      }
+    }
+  },
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "config_producer_executed": false,
+  "draft_configuration": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retention-scaffold-draft.json",
+    "sha256": "0e0c69b7885c9b68ecb8c7834346cc93eb0834165942c1d1a444968ea0c4877e"
+  },
+  "native_dispatches": 0,
+  "original_bytes_preserved": true,
+  "pending": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/result.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/after.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/observer-exit.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/final-validation/result.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/sleep-inhibitor-full-01/finished/result.json",
+    "Root independent final scaffold review and actual final configuration generation after full/owner cleanup."
+  ],
+  "prepared_failure_index": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retention-failure-evidence-prepared.json",
+    "sha256": "895c3f0b8a50a2c0d273eb39a729b7c84913c529e086d62fd1d825e87ef1fd1c"
+  },
+  "readme": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retention-scaffold.md",
+    "sha256": "68c7d3b3d054b220f721a6d5067364be1c1dad296cf51ee0610fe8c1ead2b28b"
+  },
+  "ready_for_retention": false,
+  "retainer_executed": false,
+  "schema": "ariadna-e47-continuous-retention-scaffold-v1",
+  "scope": "External operand/schema preparation only; no full success, native qualification or execution authority claimed.",
+  "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "static_ast_checks_passed": true
+}

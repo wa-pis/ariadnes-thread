@@ -1,0 +1,205 @@
+{
+  "cache_root_count": 4,
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "created_utc": "2026-12-30T04:01:32.098405+00:00",
+  "existing_or_frozen_artifact_writes": 0,
+  "finding": "Current tree selection admits four generated pytest-cache roots containing17files. The previous proposed single-root exclusion is insufficient.",
+  "generated_cache_roots": [
+    {
+      "CACHEDIR_TAG": {
+        "bytes": 191,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache/CACHEDIR.TAG",
+        "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+      },
+      "README": {
+        "bytes": 302,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache/README.md",
+        "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+      },
+      "file_count": 5,
+      "files": [
+        {
+          "bytes": 37,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache/.gitignore",
+          "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
+        },
+        {
+          "bytes": 191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache/CACHEDIR.TAG",
+          "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+        },
+        {
+          "bytes": 302,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache/README.md",
+          "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+        },
+        {
+          "bytes": 596,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache/v/cache/lastfailed",
+          "sha256": "4e07bdd04b7c2cda8c67d91743a205f6fc225878b438d98943d88153bab0206b"
+        },
+        {
+          "bytes": 10656,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache/v/cache/nodeids",
+          "sha256": "09273043053e2741f7ab737b127d5ee8418b196028355ec959d4d15e05268ada"
+        }
+      ],
+      "generated_cache_type": "pytest cache plugin",
+      "proposed_publication_exclusion": "continuous-qualification-20261230/pre-freeze-focused-01/cache/**",
+      "raw_external_tree_to_remain_unchanged": true,
+      "root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache",
+      "root_relative_to_work": "continuous-qualification-20261230/pre-freeze-focused-01/cache"
+    },
+    {
+      "CACHEDIR_TAG": {
+        "bytes": 191,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-02/cache/CACHEDIR.TAG",
+        "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+      },
+      "README": {
+        "bytes": 302,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-02/cache/README.md",
+        "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+      },
+      "file_count": 4,
+      "files": [
+        {
+          "bytes": 37,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-02/cache/.gitignore",
+          "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
+        },
+        {
+          "bytes": 191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-02/cache/CACHEDIR.TAG",
+          "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+        },
+        {
+          "bytes": 302,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-02/cache/README.md",
+          "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+        },
+        {
+          "bytes": 678,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-02/cache/v/cache/nodeids",
+          "sha256": "90cdd4befb8411731b8af518b2fb15f15b886cb6e899188b1ea8222e38264f60"
+        }
+      ],
+      "generated_cache_type": "pytest cache plugin",
+      "proposed_publication_exclusion": "continuous-qualification-20261230/pre-freeze-focused-02/cache/**",
+      "raw_external_tree_to_remain_unchanged": true,
+      "root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-02/cache",
+      "root_relative_to_work": "continuous-qualification-20261230/pre-freeze-focused-02/cache"
+    },
+    {
+      "CACHEDIR_TAG": {
+        "bytes": 191,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache/CACHEDIR.TAG",
+        "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+      },
+      "README": {
+        "bytes": 302,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache/README.md",
+        "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+      },
+      "file_count": 4,
+      "files": [
+        {
+          "bytes": 37,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache/.gitignore",
+          "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
+        },
+        {
+          "bytes": 191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache/CACHEDIR.TAG",
+          "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+        },
+        {
+          "bytes": 302,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache/README.md",
+          "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+        },
+        {
+          "bytes": 12649,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache/v/cache/nodeids",
+          "sha256": "1d3b46610c95663c9e27463b94f8bfd5d5053a5d290c885c58d8e60c2f54f3aa"
+        }
+      ],
+      "generated_cache_type": "pytest cache plugin",
+      "proposed_publication_exclusion": "continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache/**",
+      "raw_external_tree_to_remain_unchanged": true,
+      "root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache",
+      "root_relative_to_work": "continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache"
+    },
+    {
+      "CACHEDIR_TAG": {
+        "bytes": 191,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache/CACHEDIR.TAG",
+        "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+      },
+      "README": {
+        "bytes": 302,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache/README.md",
+        "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+      },
+      "file_count": 4,
+      "files": [
+        {
+          "bytes": 37,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache/.gitignore",
+          "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
+        },
+        {
+          "bytes": 191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache/CACHEDIR.TAG",
+          "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+        },
+        {
+          "bytes": 302,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache/README.md",
+          "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+        },
+        {
+          "bytes": 121,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache/v/cache/nodeids",
+          "sha256": "18eeaaf28944e2093e5bd81ab02a56d95a02a525b022f6958aebf6767d27850e"
+        }
+      ],
+      "generated_cache_type": "pytest cache plugin",
+      "proposed_publication_exclusion": "continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache/**",
+      "raw_external_tree_to_remain_unchanged": true,
+      "root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache",
+      "root_relative_to_work": "continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache"
+    }
+  ],
+  "generated_entry_count": 17,
+  "native_dispatches": 0,
+  "only_write": "This new immutable report.json in a new external folder; no script or infrastructure added.",
+  "process_changes": 0,
+  "producer": {
+    "bytes": 27589,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/prepare-retention-config-v2.py",
+    "sha256": "72f22edc95f7f88d0c5ad08f8b7727072d33bef988fbf32411f813351f0af5a4"
+  },
+  "producer_or_main_executed": false,
+  "project_or_scientific_imports": [],
+  "recommendation": {
+    "change_after_full_exit_only": "In a preserved new producer version, exclude these four exact roots and their descendants from publication selection. Keep all original external cache trees and existing producer bytes unchanged.",
+    "four_exact_root_exclusions_suffice_for_observed_current_set": true,
+    "raw_logs_process_source_and_fixture_fix_evidence_to_remain_selected": true,
+    "retainer_change_required": false
+  },
+  "reviewer": "custody_ci",
+  "reviewer_authorship_disclosure": "Reviewer adapted the external retention producer in earlier work; this report records a factual read-only publication-filter omission identified during root review, without claiming unaffiliated authorship independence.",
+  "schema": "ariadna-e47-generated-cache-publication-filter-read-only-review-v1",
+  "selection_review": {
+    "excluded_trees_pruned": 60,
+    "existing_tree_roots_reviewed": 31,
+    "method": "Manual translation of current tree/add root selection into a stdlib-only os.walk simulation, pruning excluded pytest/basetemp/cache fixture trees before descent. No producer code was executed or imported. All selected directories with cache-like names or CACHEDIR.TAG were inspected; pytest identification used canonical CACHEDIR.TAG signature plus README.",
+    "other_admitted_generated_cache_roots_observed": [],
+    "retainer_whole_cold_and_seed_roots_top_level_cache_dirs_observed": [],
+    "scope_limit": "Current existing selection at read-only observation; final post-exit selection should be checked after the four exact-root exclusions. The active full is not represented as completed or qualified.",
+    "selected_regular_files_at_observation": 1905
+  },
+  "tests_run": 0
+}

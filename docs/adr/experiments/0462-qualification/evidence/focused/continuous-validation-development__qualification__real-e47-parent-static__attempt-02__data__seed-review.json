@@ -1,0 +1,72 @@
+{
+  "accepted_radius_hex": "0x1.8000000000000p+0",
+  "accepted_refs": {
+    "T2": "case-00000000",
+    "T3": "case-00000001"
+  },
+  "center_hex": [
+    "0x1.84824c7f80fa5p-3",
+    "0x1.2fd3b0cb3fe78p-3",
+    "0x1.58f0850577bb1p+11",
+    "-0x1.8ec5a95839b04p+1",
+    "-0x1.ac0cad501ee7bp-4",
+    "0x1.8a45f5a3868cep+11",
+    "0x1.83ba77ff3c44dp+1"
+  ],
+  "cross_context_forward_reuse": false,
+  "cross_context_forward_reuse_scope": "observation-cache",
+  "native_dispatch_authorized": false,
+  "new_bridge_sha256": "77f3a7a054edd27335d2e4e02c0369827061ad71f04277778211c0111d8ac241",
+  "new_physical_context_sha256": "3fa3c2b083af7e665bd1c5f7bc9f9dd3f4d96f20e5899800bd87ff76e87cc604",
+  "new_runtime_sha256": "981ee6a4b664c40522fcb9fce728e8b1e536a6d05fcf20af394454ba54d7a7d0",
+  "old_authority_reused": false,
+  "parent_bridge_sha256": "77f3a7a054edd27335d2e4e02c0369827061ad71f04277778211c0111d8ac241",
+  "parent_check_sha256": "69adec6852817d1a5c7d309b79527bb859959b9bc9517dac579d19bbaa26883c",
+  "parent_configuration_sha256": "3d2ea585b63ea5f087c0ee2a7e205d69049dcb6b809f160dd84a9607b77e8cef",
+  "parent_context_sha256": "40db74386ff573073cec08fc499f7566dd73b8dc692e41851b805f3a3f3fa15a",
+  "parent_evidence_sha256": "eb17b64412ac1c56f320d5de614552a401a1241552809c0c51525b7de6548574",
+  "parent_invocation_sha256": "fd0f14e94066057945489a45d643be6ccb954b4b1b242134ffe6c469fe290d64",
+  "parent_kind": "E47",
+  "parent_model_kind": "surrogate",
+  "parent_prefix_sha256": "1e935584a580f529b309ee31427c7b41983a2e1bfbd4874f445d59fea0ced65c",
+  "parent_profile_sha256": "d9a7dbb5672b17f1280a2425822fa77ac37899ed28fdc65e74d0f7fe0e2eb298",
+  "parent_root": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run",
+  "schema": "ariadna-e47-parent-seed-review-v1",
+  "seed_sha256": "624ca7531d41fe4faa7dabac767dd82ae3f73249b55b198e3fd3eb1e222bf312",
+  "source_compatibility": {
+    "added": {
+      "src/space_nav/research_e47/parent_check.py": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+      "src/space_nav/research_e47/validation.py": "cb64f4d62d6187f1906044eb385311ed902a2fa485acff3f361b9fa0eaf5d935"
+    },
+    "changed": {
+      "src/space_nav/research_e41/continuation.py": {
+        "new": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed",
+        "old": "0b5b8982292269454b100a0f202953d032d6b35bc3a590f2b6e434759857b34f"
+      },
+      "src/space_nav/research_e47/model.py": {
+        "new": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672",
+        "old": "2dab4807ba860902c6cd5d89bc6cace3b355453d6e80c20d0c2e783e97b56459"
+      },
+      "src/space_nav/research_e47/native_entry.py": {
+        "new": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9",
+        "old": "884e0e2d53e920e03f01cde0f086628699cf1df305ef8e4f28ff3cf6deea73e9"
+      },
+      "src/space_nav/research_e47/optimization.py": {
+        "new": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7",
+        "old": "0e4ca8c15e1edccf2c0261e50c6ee19757d0f89602806f5f1a2ee753cc4aa82e"
+      },
+      "src/space_nav/research_e47/policy.py": {
+        "new": "6825500957bd9b3bf046aba269b6ae89e0dd36669aaaf2be59f02b1c3aff2cf5",
+        "old": "1a4adc4919e866cf00706be803ee8eaeea9969e6bac97bab4b9876756db61cf5"
+      },
+      "src/space_nav/research_e47/seed.py": {
+        "new": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697",
+        "old": "271924f6444f829478365640628d3d848b67d1efa4dd4c66847678f7f68928e5"
+      }
+    },
+    "new_sources_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+    "old_sources_sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e"
+  },
+  "terminal_parent_prefix_scope": "actual-unreset-arrival-only",
+  "validation_required": true
+}

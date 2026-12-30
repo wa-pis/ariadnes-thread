@@ -1,0 +1,61 @@
+{
+  "current_driver": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/reopen-current-seed.py",
+    "sha256": "e51b0c31b1a01418322874ca2278d4fc12e236522fc6e34d66a714ecd1415347"
+  },
+  "current_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-02/process.json",
+    "sha256": "7690c44b1f0e20e0ee14796b1db771bac28efb3d75b0c985562cc4a2c1d5af4c"
+  },
+  "current_result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-02/data/result.json",
+    "sha256": "9b31f74c62f8bc392bff6416d4f1058d385b80c212ef13c7eda3ee0be0c8c086"
+  },
+  "earlier_driver": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/assemble-real-e47-seed.py",
+    "sha256": "8294e70f1848f79cf4c523704b8147f37da5ab52275c3a03d38b93bcb75a7d96"
+  },
+  "earlier_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-01/process.json",
+    "sha256": "1ea1bd85fd6d166c493d41b9fe64a2e5e58c09ed712b6571863e400cee1bef9f"
+  },
+  "earlier_result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-01/data/result.json",
+    "sha256": "b4369182765efd44f543aaec8b9e99bec775ccd82e12da1126c66780f8ad92cc"
+  },
+  "failure_manifest": [],
+  "final_candidate_sources_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "final_source_count": 183,
+  "passed": true,
+  "qualification_authority": false,
+  "qualified": false,
+  "r5_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/imported-scope-refresh/review.json",
+    "sha256": "7b0eb81a54842d255b0b867f88ec5a4b6584e16b72e5c2e2a187fd39e3884bea"
+  },
+  "resources": {
+    "actual_native_dispatches": 0,
+    "canonical_writes": 0,
+    "claims": 0,
+    "final_cpu_s": 327.058776,
+    "final_peak_rss_bytes": 1561313280,
+    "final_process_wall_s": 327.21592654200504,
+    "first_cpu_s": 409.460685,
+    "first_peak_rss_bytes": 1658716160,
+    "first_process_wall_s": 413.5714514170031,
+    "optimizer_calls": 0,
+    "scientific_imports": []
+  },
+  "schema": "ariadna-e47-real-parent-static-evidence-index-v1",
+  "scope": [
+    "Actual original logical repo parent_store/store with real retained oldcold receipt; no old main rerun or extra audit claim",
+    "Pre-R5 first assembly retains earlier source6c845986 pins; final reopen pins9e7a496 and same raw seed/prefix",
+    "Current descriptive source/resource/review projection is independently reconstructed and matched by actual open_seed, never an admission bypass",
+    "Exact initial state and plan bytes unchanged;13 represented statically admitted right-only points, globalradius1.5/finecap.125",
+    "Retained static prequalification evidence only: no fresh Q/full/native/cold entry readiness claim"
+  ],
+  "source_api_countersign": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/source-api-root-01/source-api-countersign-final.json",
+    "sha256": "233c184d81740963ce901677a0e4c22bb7327c06dcbe3c1fdb1fb2c7b3cdbedc"
+  }
+}

@@ -1,0 +1,18 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/prepare-retention-config-v2.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/cq2-cache-filter-producer-01/prepare-retention-config-v3.py
+@@ -126,7 +126,15 @@
+         artifacts[(group, label)] = value
+ 
+     def tree(path, group):
++        excluded_generated_caches = (
++            ORIGINAL_FULL / 'pre-freeze-focused-01/cache',
++            ORIGINAL_FULL / 'pre-freeze-focused-02/cache',
++            ORIGINAL_FAILED_RETRY / 'pre-freeze-focused-01/cache',
++            ORIGINAL_FAILED_RETRY / 'fixture-output-fix-01/checks/cache',
++        )
+         for p in sorted(path.rglob('*')):
++            if any(p.is_relative_to(cache) for cache in excluded_generated_caches):
++                continue
+             fixtures = any(name.startswith(('test_', 'ignition-qualified-template', 'e47-native-entry'))
+                            for name in p.parent.relative_to(path).parts)
+             if not fixtures and not {'__pycache__', '.pytest_cache', 'pytest', 'pytest-cache', 'basetemp'} & set(p.parts):

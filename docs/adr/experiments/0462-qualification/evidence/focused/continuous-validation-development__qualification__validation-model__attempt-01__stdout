@@ -1,0 +1,37 @@
+............F...............................                             [100%]
+=================================== FAILURES ===================================
+_ test_authentic_retained_e41_endpoints_reconstruct_with_existing_source_pins __
+
+    def test_authentic_retained_e41_endpoints_reconstruct_with_existing_source_pins() -> None:
+        repo = Path(__file__).resolve().parents[1]
+        root = repo / "docs/adr/experiments/0445"
+        retention_path = repo / old.RETENTION
+>       assert hashlib.sha256(retention_path.read_bytes()).hexdigest() == old.RETENTION_SHA256
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_model.py:220: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0445/retention.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0445/retention.json'
+
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_e47_model.py::test_authentic_retained_e41_endpoints_reconstruct_with_existing_source_pins
+1 failed, 43 passed in 1.49s

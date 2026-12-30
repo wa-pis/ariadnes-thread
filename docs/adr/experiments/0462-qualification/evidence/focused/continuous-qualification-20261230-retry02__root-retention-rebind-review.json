@@ -1,0 +1,24 @@
+{
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "executed_validator_config_or_retainer": false,
+  "passed": true,
+  "pending": [
+    "Complete new Make0 and exact frozen source/runtime/index/claims",
+    "Actual supervisor0 and transient power cleanup",
+    "Root actual final read-only validator",
+    "Final config and retention before any checkout edits"
+  ],
+  "producer_reviewed_delta": "Current full root retry02; both interrupted prior roots retained as unsuccessful history; genuine unchanged-source cold parity from original root; final native packages only from successful current full.",
+  "ready_for_retention": false,
+  "retainer_unchanged": true,
+  "reviewer": "Root; original workflow participant independently read exact rebind diffs and checked file hashes",
+  "schema": "ariadna-e47-root-retry02-static-review-v1",
+  "scientific_dispatches": 0,
+  "scripts": {
+    "prepare-retention-config-v2.py": "72f22edc95f7f88d0c5ad08f8b7727072d33bef988fbf32411f813351f0af5a4",
+    "retain-e47.py": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292",
+    "validate-full-for-retention-v2.py": "7a74a6f0ceb8651f87269d377f902a9cd7f6f64abee958d73eb8218b0b1939ce"
+  },
+  "validator_only_label_changes": true
+}

@@ -1,0 +1,9 @@
+{
+  "cause": "Five parent custody tests supplied an empty proposal; current helper converts valid commanded offsets before custody guard, so KeyError prevented reaching the intended mutation check. Supply exact seven zero offsets; production unchanged.",
+  "failed_attempt": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/result.json",
+  "failed_tests": 5,
+  "new_test_sha256": "674f88eccc2ea87b59886bb67756b154165185b9465eb900d1310356cfe2a0e4",
+  "old_test_sha256": "6fc20b74b5ad1588803b25d164205690e5608038663bed4b57cf2a2045daabf5",
+  "passed_tests": 92,
+  "production_changed": false
+}

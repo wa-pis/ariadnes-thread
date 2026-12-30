@@ -1,0 +1,216 @@
+{
+  "ast_parsed": true,
+  "bytes": 30640,
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "exact_diff": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-retention-config-v2.py.diff",
+    "sha256": "a614b923591801af728d4b62fc024291f612c66741c8521b7fc52c65ee58f72d"
+  },
+  "file_count": 16,
+  "files": [
+    {
+      "bytes": 651,
+      "relative_path": "completion.json",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__completion.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/completion.json",
+        "sha256": "7cbe0e2b72f98f6e476ad56c0c59299367600e2e54b994f541c29043be3dc705"
+      }
+    },
+    {
+      "bytes": 1915,
+      "relative_path": "remote-after-process/process.json",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-after-process__process.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-after-process/process.json",
+        "sha256": "8e40a1945cb21c31b7da1002d44d8a69555bdfd2778983903402cd64a32027b2"
+      }
+    },
+    {
+      "bytes": 384,
+      "relative_path": "remote-after-process/request.json",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-after-process__request.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-after-process/request.json",
+        "sha256": "a6c877239b5a8786fff7135b2174f2343a9f29ad446cf00a04fc00604f2429c1"
+      }
+    },
+    {
+      "bytes": 155,
+      "relative_path": "remote-after-process/spawn.json",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-after-process__spawn.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-after-process/spawn.json",
+        "sha256": "73343508d9746dd39b9fa1c6f5d26d7cff28d8b0113331122bd316fa0787c3fb"
+      }
+    },
+    {
+      "bytes": 1244,
+      "relative_path": "remote-after-process/started.json",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-after-process__started.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-after-process/started.json",
+        "sha256": "85397f5fa4fea367894f9ac67187f2b8bfc42b53508aab4b294fa11ddf6b70a7"
+      }
+    },
+    {
+      "bytes": 0,
+      "relative_path": "remote-after-process/stderr",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-after-process__stderr",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-after-process/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "bytes": 56,
+      "relative_path": "remote-after-process/stdout",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-after-process__stdout",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-after-process/stdout",
+        "sha256": "2db22eba1da0d60d55013642768cc4178c42f0aabfed86849019e2fc21e646ac"
+      }
+    },
+    {
+      "bytes": 384,
+      "relative_path": "remote-after-request.json",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-after-request.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-after-request.json",
+        "sha256": "a6c877239b5a8786fff7135b2174f2343a9f29ad446cf00a04fc00604f2429c1"
+      }
+    },
+    {
+      "bytes": 1895,
+      "relative_path": "remote-before-process/process.json",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-before-process__process.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-before-process/process.json",
+        "sha256": "c46321732d2d73413b6eb2cf3cc0571328c2c2209ee63b314ac2006e1820a98c"
+      }
+    },
+    {
+      "bytes": 385,
+      "relative_path": "remote-before-process/request.json",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-before-process__request.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-before-process/request.json",
+        "sha256": "2f716cd2932893b80a97282e322969639735febd39628e79f0fe9b374658606e"
+      }
+    },
+    {
+      "bytes": 155,
+      "relative_path": "remote-before-process/spawn.json",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-before-process__spawn.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-before-process/spawn.json",
+        "sha256": "8c8e97e1bfa57e3b2e5e42a4f7ec9a884dbe39f478f4a2c5d6d2a8ce9cda9d83"
+      }
+    },
+    {
+      "bytes": 1245,
+      "relative_path": "remote-before-process/started.json",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-before-process__started.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-before-process/started.json",
+        "sha256": "081aa8bd3745b7dc434e72568634009ebfb18c5104f4c766f6f5090fca0aba8a"
+      }
+    },
+    {
+      "bytes": 0,
+      "relative_path": "remote-before-process/stderr",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-before-process__stderr",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-before-process/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "bytes": 56,
+      "relative_path": "remote-before-process/stdout",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-before-process__stdout",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-before-process/stdout",
+        "sha256": "dbd5a06aa6ac45f8c84603b6c5e367bfc2e7c3df16fedffca464a0e9ee121b0f"
+      }
+    },
+    {
+      "bytes": 385,
+      "relative_path": "remote-before-request.json",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__remote-before-request.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/remote-before-request.json",
+        "sha256": "2f716cd2932893b80a97282e322969639735febd39628e79f0fe9b374658606e"
+      }
+    },
+    {
+      "bytes": 21730,
+      "relative_path": "staged-diff-check.raw",
+      "retained_group": "focused",
+      "retained_label": "first-result-publication__staged-diff-check.raw",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01/staged-diff-check.raw",
+        "sha256": "b81e04f12f8da14c57670a830b6d9fb963c83176eabc3d5840c3aa5222571d39"
+      }
+    }
+  ],
+  "full_operand_changes": 0,
+  "full_success_claimed": false,
+  "future_config_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-retention-config-v2.py",
+    "--final",
+    "--root-frozen-verdict-confirmed",
+    "--owner-verdict",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/final-validation/result.json",
+    "--label",
+    "final-01"
+  ],
+  "future_retainer_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retain-e47.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retention-config-final-01.json"
+  ],
+  "native_dispatches": 0,
+  "new_remote_query_performed": false,
+  "only_change": "One explicit loop adds all regular small publication files outside WORK under unique first-result-publication__relativepath labels; all original producer text otherwise identical.",
+  "operational_scope": "Use v2 only after actual full0, root frozen verdict and owner/power cleanup. Preserve old v1 reports unchanged. Recorder streams for config/retainer stay outside FULL. Publication metadata is historical first-result evidence, not continuous-source qualification. No raw archive is duplicated.",
+  "original_producer_unchanged": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-retention-config.py",
+    "sha256": "14e1c8e2396941775633413c48ec13e6f7a29673d4f4cfcfe83e71e29d083305"
+  },
+  "original_publication_head": "9cc084f6e8886dd7f779404722b3d7f0648a274b",
+  "passed": true,
+  "producer_imported_or_executed": false,
+  "publication_folder": "/Users/agrudin/ariadna/e47-science-20261230/first-01/result-stage-publication-01",
+  "remote_after_process_and_stdout_bound": true,
+  "retainer_executed": false,
+  "retainer_unchanged": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retain-e47.py",
+    "sha256": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+  },
+  "retention_ready": false,
+  "schema": "ariadna-e47-retention-config-publication-amendment-v2",
+  "versioned_producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-retention-config-v2.py",
+    "sha256": "80fbb1a072b2e14bba00cf689994118eb008a43fcb4837ae36fe6c7dba9be93a"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/explicit-cancel/plan.json"
+  ],
+  "helper_sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+  "identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/explicit-cancel/plan.json"
+    ],
+    "birth": [
+      1798571682,
+      342129
+    ],
+    "coalitions": [
+      23886,
+      23887
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 27998,
+    "ppid": 1
+  },
+  "launchctl_print": "gui/501/org.ariadna.e47.artificial.run-03.explicit-cancel = {\n\tactive count = 1\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/explicit-cancel/job.plist\n\ttype = LaunchAgent\n\tstate = running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/explicit-cancel/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/explicit-cancel/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/explicit-cancel/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.artificial.run-03.explicit-cancel\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 1\n\tpid = 27998\n\timmediate reason = non-ipc demand\n\tforks = 1\n\texecs = 1\n\tinitialized = 1\n\ttrampolined = 1\n\tstarted suspended = 0\n\tproxy started suspended = 0\n\tchecked allocations = 0 (queried = 1)\n\tchecked allocations reason = no host\n\tchecked allocations flags = 0x0\n\tlast exit code = (never exited)\n\n\tresource coalition = {\n\t\tID = 23886\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = org.ariadna.e47.artificial.run-03.explicit-cancel\n\t}\n\n\tjetsam coalition = {\n\t\tID = 23887\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = org.ariadna.e47.artificial.run-03.explicit-cancel\n\t}\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+  "launchctl_target": "gui/501/org.ariadna.e47.artificial.run-03.explicit-cancel",
+  "monotonic_ns": 43371349398250,
+  "plan_sha256": "389c003a8ee8daff60eeecd013eed677f4bf4a932480e580fcbd44ae2ecba82f",
+  "schema": "ariadna-manual-one-shot-plan-v1",
+  "time_ns": 1798571682425429000
+}

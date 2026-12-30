@@ -1,0 +1,48 @@
+{
+  "schema": "ariadna-e47-model-focused-attempt-summary-v1",
+  "scope": "Summary of tool-visible attempts; not verbatim stdout retention or complete qualification",
+  "attempts": [
+    {
+      "test_count": 11,
+      "passed": 9,
+      "failed": 2,
+      "causes": [
+        "Test incorrectly demanded exact decimal10 velocity derivative after binary64 SI conversion; changed oracle assertion to explicit1e-12 gate-unit arithmetic tolerance (1e-16m/s).",
+        "Retained-profile test used nonexistent profile.json filename instead of profile-audit.json."
+      ],
+      "production_change": false
+    },
+    {
+      "test_count": 11,
+      "passed": 10,
+      "failed": 1,
+      "causes": [
+        "Retained-profile test used result rather than the actual profile object key."
+      ],
+      "production_change": false
+    },
+    {
+      "test_count": 11,
+      "passed": 11,
+      "failed": 0,
+      "elapsed_s": 0.4
+    },
+    {
+      "test_count": 12,
+      "passed": 12,
+      "failed": 0,
+      "elapsed_s": 0.33
+    },
+    {
+      "test_count": 13,
+      "passed": 13,
+      "failed": 0,
+      "elapsed_s": 0.28
+    }
+  ],
+  "other_failed_attempts": [
+    "A static code comparison was first invoked through system python3, which is older than supported3.12 and refused the existing type-alias syntax; rerun with pinned Conda Python passed. No physical or optimizer operation occurred."
+  ],
+  "ruff_passed": true,
+  "full_qualification_claimed": false
+}

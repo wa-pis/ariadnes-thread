@@ -1,6 +1,7 @@
 """Actual cold E47 entry; only data and evaluator are manufactured."""
 from __future__ import annotations
 
+from collections.abc import Callable
 from copy import deepcopy
 import math
 from pathlib import Path
@@ -14,13 +15,14 @@ import pytest
 
 from space_nav.research_e31.tnw_refusal_contract import file_sha256
 from space_nav.research_e37.inputs import read
-from space_nav.research_e41 import continuation, numerics as n
-from space_nav.research_e47 import native_entry as entry, optimization, owner
+from space_nav.research_e41 import continuation, continuation_store, numerics as n
+from space_nav.research_e47 import native_entry as entry, optimization, owner, seed
 from space_nav.research_native_epoch.continuation_qualification import audit_dynamic_qualification
 from space_nav.research_native_epoch.ladder_entry import bridge
 from ignition_entry_data import put
 from immutable_test_template import copy_template
 from test_e46_inventory import artificial_dynamic_pack
+from test_e46_store import StoreBoundary
 from test_e47_model import _fixture
 from test_e47_owner import facts, make_proof
 from test_e47_policy import EndpointStore
@@ -30,8 +32,88 @@ REPO = Path(__file__).resolve().parents[1]
 Record = dict[str, Any]
 
 
+def _export_store(store: continuation_store.FullObservations) -> Record:
+    """Save constructor operands, never dynamic caches or regenerated receipts."""
+    value = {"kind": "full", "root": str(store.root), "repo": str(store.repo),
+        "bundle": store.bundle, "base": store.base, "invocation": store.invocation,
+        "bridge": store.bridge, "configuration": store._configuration(),
+        "baseline_rows": store.baseline_rows, "baseline_report": store.baseline_report}
+    if isinstance(store, seed.SeededObservations):
+        value.update(kind="seeded", parent=_export_store(store.parent),
+            pins=[[str(path), pin] for path, pin in store.pinned_inputs[:3]])
+    return value
+
+
+def _load_store(value: Record, archive: Any) -> continuation_store.FullObservations:
+    """Reopen original raw trees with maintained store/seed admission unchanged."""
+    assert value["kind"] in ("full", "seeded")
+    common = {"repo": Path(value["repo"]), "invocation": value["invocation"],
+              "bridge": value["bridge"], "allow_incomplete_tail": True}
+    if value["kind"] == "seeded":
+        parent = _load_store(value["parent"], archive)
+        bundle = deepcopy(value["bundle"])
+        bundle["anchor"] = deepcopy(parent.bundle["anchor"])
+        prefix, selected, review = value["pins"]
+        store = seed.open_seed(Path(value["root"]), bundle, value["base"], archive, None,
+            parent=parent, prefix_path=Path(prefix[0]), prefix_sha256=prefix[1],
+            seed_path=Path(selected[0]), seed_sha256=selected[1],
+            review_path=Path(review[0]), review_sha256=review[1], **common)
+    else:
+        store = continuation_store.FullObservations(Path(value["root"]), value["bundle"],
+            value["base"], archive, None, baseline_rows=value["baseline_rows"],
+            baseline_report=value["baseline_report"], **common)
+    assert store._configuration() == value["configuration"]
+    assert entry.encode(store.bundle) == entry.encode(value["bundle"])
+    return store
+
+
+class PersistedEvaluator(StoreBoundary):
+    """Restore only the explicit artificial evaluator law, without making data."""
+
+    def __init__(self, bundle: Record, base: Record, law: Record) -> None:
+        self.bundle, self.base = bundle, base
+        self.events: list[tuple[str, str, object]] = []
+        self.fail_prepare: BaseException | None = None
+        self.forward_blocked = False
+        self.blocked_role: str | None = None
+        signed = tuple(law["residual_si"])
+        assert len(signed) == 6 and all(math.isfinite(value) for value in signed)
+        self.residual_for_trial: Callable[[Record], tuple[float, ...]] = lambda trial: signed
+        self.reverse_blocked = False
+        self.forge_arrival_entry = False
+        self.boundary_count = law["boundary_count"]
+        assert type(self.boundary_count) is int and self.boundary_count > 0
+        self.shift_last_position_m = 0.0
+        self._native_setup = object()
+        self._monkeypatch = pytest.MonkeyPatch()
+        patch = self._monkeypatch
+        patch.setattr(continuation_store.native, "prepare", self.prepare)
+        patch.setattr(continuation_store, "require_setup", self.require_setup)
+        patch.setattr(continuation_store.ignition_workflow, "collect_trial_profile", self.collect)
+        patch.setattr(continuation_store.ignition_audit, "audit_trial_profile", self.audit)
+        patch.setattr(continuation_store.arrival, "evaluate", self.evaluate_arrival)
+        patch.setattr(continuation_store.evidence, "check_leg", self.check_leg)
+        patch.setattr(continuation_store, "conic", lambda *_: {
+            "eccentricity": 2.0, "incoming_vinf_m_s": [1.0, 0.0, 0.0]})
+
+    def audit(self, root: Path, bundle: Record, base: Record, invocation: Record,
+              bridge: Record, reference: list[Record] | None, *,
+              decision_policy: Callable[..., Record]) -> Record:
+        self.events.append(("audit-forward", "", None))
+        assert decision_policy is continuation_store.endpoint_decision
+        continuation_store.require(entry.encode(read(root / "base.json")) == entry.encode(base),
+                                   "E45 profile context differs")
+        complete = read(root / "index.json")["manufactured_complete"]
+        return {"artifact_valid": True, "capture_complete": True, "complete": complete,
+            "attempted_arcs": self.boundary_count,
+            "first_error": None if complete else {"type": "ValueError",
+                "message": "manufactured original native refusal"}}
+
+
 class PersistentEndpoints(EndpointStore):
     """Artificial endpoint observations survive a real cold audit process."""
+
+    cancel_after_observations: int | None = None
 
     def __init__(self, root: Path, center: list[str], bundle: Record, base: Record) -> None:
         super().__init__(center, bundle, base)
@@ -46,7 +128,15 @@ class PersistentEndpoints(EndpointStore):
         path = self.root / ("manufactured-" + ref + ".json")
         assert not path.exists()
         put(path, self.records[ref])
+        put(self.path(ref) / "case.json", {"raw_hex": raw, "manufactured": True})
+        if len(self.calls) == self.cancel_after_observations:
+            put(self.root / "cancel.request", {"manufactured": True, "observation_count": len(self.calls)})
         return ref
+
+
+    def path(self, ref: str) -> Path:
+        assert ref in self.records
+        return self.root / "manufactured-physical" / ref
 
 
 class EntryBoundary(IgnitionBoundary):
@@ -74,16 +164,54 @@ class EntryBoundary(IgnitionBoundary):
     @staticmethod
     def store(root: Path, repo: Path, bundle: Record, base: Record, archive: Any,
               manifest: Record | None, request: Record, authority: Record,
-              lineage: Record) -> tuple[PersistentEndpoints, Record]:
+              lineage: Record) -> tuple[PersistentEndpoints | seed.SeededObservations, Record]:
         fixture = read(repo / "fixture.json")
+        if "persisted_parent" in fixture:
+            retained = read(entry.descriptor(repo, fixture["persisted_parent"]))
+            PersistedEvaluator(bundle, base, retained["evaluator"])
+            physical_archive = SimpleNamespace(sha256=archive.sha256,
+                candidate=SimpleNamespace(arrival_v_infinity_m_s=tuple(retained["arrival_vinf_m_s"])))
+            parent = _load_store(retained["parent"], physical_archive)
+            pins = {name + "_path": entry.descriptor(repo, lineage[name])
+                    for name in ("prefix", "seed", "seed_review")}
+            store = seed.open_seed(root, bundle, base, physical_archive, manifest, repo=repo,
+                invocation=request, bridge=authority, parent=parent,
+                prefix_path=pins["prefix_path"], prefix_sha256=lineage["prefix"]["sha256"],
+                seed_path=pins["seed_path"], seed_sha256=lineage["seed"]["sha256"],
+                review_path=pins["seed_review_path"], review_sha256=lineage["seed_review"]["sha256"],
+                allow_incomplete_tail=manifest is None)
+            return store, seed.initial(read(pins["seed_path"]), store)
         center = bundle["center_hex"]
         store = PersistentEndpoints(root, center, bundle, base)
+        store.cancel_after_observations = fixture.get("manufactured_cancel_after_observations")
+        store.fail_native = fixture.get("manufactured_native_refusal", False)
         return store, {"center_hex": center, "t2": "baseline-T2", "t3": "baseline-T3",
-                       "model": fixture["e47_model"], "radius_hex": (2.0).hex()}
+                       "model": fixture["e47_model"],
+                       "radius_hex": fixture.get("e47_radius_hex", (2.0).hex())}
 
 
 def _pin(repo: Path, name: str) -> Record:
     return {"path": name, "sha256": file_sha256(repo / name)}
+
+
+def _cold_wrapper(path: Path) -> None:
+    """Bind isolated execution to this source tree and inject only data/eval."""
+    path.write_text("import sys,json\nfrom pathlib import Path\nfrom importlib.abc import MetaPathFinder\n"
+        "allow_solver=sys.argv[1]=='run' and json.loads((Path(sys.argv[3])/'qualification.json').read_text()).get('initial_action')!='terminal-confirmation'\n"
+        "class Guard(MetaPathFinder):\n"
+        " def find_spec(self, fullname, path=None, target=None):\n"
+        "  if fullname.split('.')[0] in ({'tudatpy','spiceypy'} | (set() if allow_solver else {'numpy','scipy'})):\n"
+        "   raise AssertionError('cold scientific import '+fullname)\n"
+        "sys.meta_path.insert(0,Guard())\n"
+        f"sys.path.insert(0,{str(REPO / 'tests')!r})\n"
+        "sys.path.insert(0,str(Path(sys.argv[3])/'src'))\n"
+        "from test_e47_native_entry import EntryBoundary\n"
+        "from space_nav.research_e47 import native_entry\n"
+        "assert Path(native_entry.__file__).resolve()==(Path(sys.argv[3])/'src/space_nav/research_e47/native_entry.py').resolve()\n"
+        "native_entry.main(boundary=EntryBoundary(Path(sys.argv[3]),Path(sys.argv[2]),sys.argv[1]))\n"
+        "assert not any(name.split('.')[0] in {'tudatpy','spiceypy'} for name in sys.modules)\n"
+        "assert allow_solver or not any(name.split('.')[0] in {'numpy','scipy'} for name in sys.modules)\n"
+        "print('native-imports:0' if sys.argv[1]=='run' else 'science-imports:0',flush=True)\n")
 
 
 @pytest.fixture(scope="module")
@@ -158,17 +286,7 @@ def native_fixture(ignition_template: Path, tmp_path_factory: pytest.TempPathFac
         "qualification_sha256": pin, "proposal_sha256": q["proposal"]["sha256"],
         "first_retained_experiment_authorized": True, "manufactured_not_user_authority": True})
     wrapper = temporary / "cold.py"
-    wrapper.write_text("import sys\nfrom pathlib import Path\nfrom importlib.abc import MetaPathFinder\n"
-        "class Guard(MetaPathFinder):\n"
-        " def find_spec(self, fullname, path=None, target=None):\n"
-        "  if fullname.split('.')[0] in ({'scipy','tudatpy','spiceypy'} | (set() if sys.argv[1]=='run' else {'numpy'})):\n"
-        "   raise AssertionError('cold scientific import '+fullname)\n"
-        "sys.meta_path.insert(0,Guard())\n"
-        f"sys.path.insert(0,{str(REPO / 'tests')!r})\n"
-        "from test_e47_native_entry import EntryBoundary\n"
-        "from space_nav.research_e47.native_entry import main\n"
-        "main(boundary=EntryBoundary(Path(sys.argv[3]),Path(sys.argv[2]),sys.argv[1]))\n"
-        "print('native-imports:0' if sys.argv[1]=='run' else 'science-imports:0',flush=True)\n")
+    _cold_wrapper(wrapper)
     return repo, wrapper
 
 

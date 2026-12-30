@@ -1,0 +1,169 @@
+{
+  "adr": {
+    "bytes": 8224,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/0462-measure-scoped-e47-response.md",
+    "sha256": "62b69292f0c74523d237d37801ae6760ef2d11c0412d002c6ce60984d665dc8f"
+  },
+  "changes": {
+    "bytes": 8435,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/changes.patch",
+    "sha256": "5138e8e46792f7c3c34308549f94c1df94593caae52b27974c88d7bc641e645d"
+  },
+  "checker": {
+    "bytes": 5224,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/check-wrappers.py",
+    "sha256": "c6845ea33bd669f49db336102216af84e827f7a4953981ff7d37217144aa2e81"
+  },
+  "checks": {
+    "bytes": 5841,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/checks-final/result.json",
+    "sha256": "bd935d975a5dacf0845fd3c2142592bea1e84c964b75300f93b56b127c13e715"
+  },
+  "corrected": [
+    {
+      "bytes": 2935,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-full-owner.py",
+      "sha256": "1d52d91c20fa57454adfe166e904675d02bcdcc97a82485a17e64a570e32825d"
+    },
+    {
+      "bytes": 7008,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/run-full.py",
+      "sha256": "28eb0b8603729c07cd5f92594af7f46b0b86e344fc3bf3ba91e817bde8885c2e"
+    }
+  ],
+  "corrections": [
+    "Preparer requires an explicit current client PID, freshly observes its OS identity and matches executable path plus exact bytes to the qualified static app identity; no historical PID liveness dependency remains.",
+    "Both wrappers require exact reviewed183 fingerprint. Plan binds that marker and actual run-full.py bytes; recorder independently validates plan argv/cwd/output/path before OS ownership collection.",
+    "Recorder compares owner.runtime and production sources before/after Make. Existing native.qualification_inputs runtime must equal completed source-review baseline before dispatch and remain exact after Make, including pinned Conda Python/Tudat/SPICE/NumPy/SciPy metadata.",
+    "External recorder/preparer/proof/plan/helper/plist/source-review bytes are frozen alongside existing checkout/index/claims. Full Make command and maintained owner/helper/OS03 proof unchanged; raw wait4 status retained."
+  ],
+  "current_sources": {
+    "bytes": 21039,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/current-sources.json",
+    "sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c"
+  },
+  "earlier_six_checks_preserved": {
+    "bytes": 5793,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/checks/result.json",
+    "sha256": "2b2593c10da30bd4340be3d07a3f009e84e35869fb23c37f9b263566bf39db2f"
+  },
+  "evidence_limits": [
+    "Historical OS03 and prior full qualification support the unchanged manual one-shot owner path. No new launchd job or fresh full suite success claimed.",
+    "Positive preparation wrote only an isolated test plan/plist; six final raw subprocess receipts retained. Negative recorder checks fail before owner.collect or Make.",
+    "PID68882 happens still to match the historical client PID/birth, but was freshly queried. At later preparation pass the actually live current client PID.",
+    "Scientific runtime observation uses existing lazy inventory, reading exact Conda records without importing scientific packages or making package-manager calls.",
+    "Freeze covers tracked/nonignored untracked checkout, source/index/claims and declared external inputs; ignored caches are not claimed as snapshotted."
+  ],
+  "historical_successful_full_result": {
+    "bytes": 386,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/result.json",
+    "sha256": "b3ae8f6b588bbaf13861cf873e832028c932b0f02de9cc322ab371cf421df58e"
+  },
+  "historical_successful_owner_context": {
+    "bytes": 11109,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/owner-context.json",
+    "sha256": "58f2a10b8e589ead2621df307ad4c2dd8f68bc23edd0cf7630d9526f11ec9430"
+  },
+  "maintained_helper": {
+    "bytes": 4949,
+    "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+    "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+  },
+  "maintained_owner": {
+    "bytes": 22118,
+    "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+    "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+  },
+  "observed_actions": {
+    "canonical_writes": 0,
+    "claims": 0,
+    "final_negative_checks": 5,
+    "isolated_plan_preparation_per_check_generation": 1,
+    "kickstart": 0,
+    "launchctl_bootstrap": 0,
+    "make": 0,
+    "native_science": 0
+  },
+  "observed_client": {
+    "executable_sha256": "aa966b9a351ecb6aecfa31ae6dc4c54c1dff5829ea7f1435d143368594dcce57",
+    "identity": {
+      "argv": [
+        "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+      ],
+      "birth": [
+        1798564960,
+        317228
+      ],
+      "coalitions": [
+        18427,
+        21091
+      ],
+      "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+      "pid": 68882,
+      "ppid": 1
+    },
+    "observed_time_ns": 1798592857779962000
+  },
+  "observed_client_record": {
+    "bytes": 443,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/checks-final/observed-client.json",
+    "sha256": "029270e48e4f0605ae3bb58bb20cb1f41b75d7c09585e01db47298a5e9e37516"
+  },
+  "originals": [
+    {
+      "bytes": 2161,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/attempt-01/prepare-full-owner.py",
+      "sha256": "b221e0f173e5dfc3791707c4a689b9fe16ec39c3712f3e860e0aee0944602491"
+    },
+    {
+      "bytes": 4564,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/attempt-01/run-full.py",
+      "sha256": "87ed944bdee1f3c039dd07ce35bbf876238f4554c572e744380577331098f8a3"
+    }
+  ],
+  "passed": true,
+  "preparation_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-full-owner.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json",
+    "68882"
+  ],
+  "production_owner_and_helper_unchanged": true,
+  "proof": {
+    "bytes": 3744,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json",
+    "sha256": "da880cffe15f27b6d593c2ff1f97d4dece2d05fbc0ef99b6dffd7fa5cdff42a4"
+  },
+  "real_output_supervisor_absent": true,
+  "reviewed": true,
+  "runtime": {
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "machine": "arm64",
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501,
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+  },
+  "schema": "ariadna-e47-full-owner-wrapper-review-v1",
+  "scientific_runtime_observation": {
+    "bytes": 1601,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/scientific-runtime-observation.json",
+    "sha256": "286a4795ce779fa6b675181c4db2c60c2c8425f7e26ca795381cc65bf630a023"
+  },
+  "scope": "External qualification preparation and recording only; no scientific authority",
+  "source_count": 183,
+  "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "temporary_idle_sleep_helper": {
+    "bytes": 7917,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/temporary-idle-sleep.py",
+    "sha256": "80ce51b608ad2f7dfc20aafce01f23fd4c94d612121468dcc5abe4be219b8f21"
+  },
+  "temporary_idle_sleep_static_review": "Exact observed supervisor PID/birth/argv is checked before manual unique caffeinate launch, -i -w binds lifetime to it, no physics/claims/owner argv alteration; explicit finish checks release/absence. Not executed by reviewer."
+}

@@ -1,0 +1,74 @@
+{
+  "artifacts": {
+    "duplicate_attempt": "/Users/agrudin/ariadna/e47-implementation-20261229/native-entry-02",
+    "first_attempt": "/Users/agrudin/ariadna/e47-implementation-20261229/native-entry-01"
+  },
+  "attempts": [
+    {
+      "committed_events": 0,
+      "corrected_test_source_requires_final_fresh_full_suite": true,
+      "elapsed_s": 756.52,
+      "failed": 1,
+      "manufactured_observations": 2,
+      "name": "native-entry-01",
+      "passed": 13,
+      "run_status": "process-error",
+      "stages_passed": [
+        "inventory",
+        "qualify",
+        "preflight"
+      ],
+      "status": "stale-generated-test-wrapper-blocked-legitimate-run-only-numpy-svd"
+    },
+    {
+      "elapsed_s": 173.19,
+      "exit_code": 2,
+      "name": "native-entry-02",
+      "signal": "SIGINT",
+      "status": "accidental-duplicate-pytest-interrupted-during-manufactured-fixture-build",
+      "tests_run": 0
+    },
+    {
+      "elapsed_s": 5.23,
+      "failed": 2,
+      "name": "historical-current-guard",
+      "passed": 0,
+      "status": "test-expectation-corrections-saved-also-checks-source-and-error-has-E37-prefix"
+    },
+    {
+      "elapsed_s": 5.21,
+      "failed": 0,
+      "name": "historical-current-guard-02",
+      "passed": 2
+    },
+    {
+      "checks": [
+        "descriptor-raw-pin-and-symlink-and-traversal",
+        "tuple-list-canonical-parity-and-one-ulp-refusal"
+      ],
+      "elapsed_s": 0.37,
+      "failed": 0,
+      "name": "native-entry-parity",
+      "passed": 4
+    }
+  ],
+  "checks": {
+    "git_diff_check": "passed",
+    "ruff": "passed"
+  },
+  "execution_authority": false,
+  "qualification_complete": false,
+  "resource_limits": {
+    "cpu_s": null,
+    "maximum_resident_set_size": null,
+    "status": "not-captured-for-these-development-invocations"
+  },
+  "retained_mission_integrations": 0,
+  "schema": "ariadna-e47-native-entry-development-attempts-v1",
+  "source_sha256": {
+    "src/space_nav/research_e47/native_entry.py": "fe21e56774b83f6c50a42b08da2ec06807165f2750518f5acc4c38046a759a62",
+    "tests/test_e46_entry.py": "042268b80d93e649de140f88e99e05e7a8e83e7fb87f9a3dab6b0f1516bee5e5",
+    "tests/test_e47_native_entry.py": "b2a8d4f3ec0cbe50413f5294f1f048c0b7040851cf135c240f2ba790cb029fd1"
+  },
+  "summary_only_not_verbatim_full_logs": true
+}

@@ -1,0 +1,66 @@
+.........F.........                                                      [100%]
+=================================== FAILURES ===================================
+_ test_admitted_parent_forces_retained_full_stencil_and_same_cold_refresh_replay _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1067185f0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coverage-expansion/attempt-02/pytest/test_admitted_parent_forces_re0')
+
+    def test_admitted_parent_forces_retained_full_stencil_and_same_cold_refresh_replay(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        f, store, initial = _parent(monkeypatch, tmp_path)
+        plan = _plan(f, store, initial)
+        run = tmp_path / "controller"
+        original = store.observe
+        calls: list[list[str]] = []
+        def observe(raw: list[str], role: str, frozen: list[str] | None = None) -> str:
+            retained = c.read(run / "validation-plans/refresh-00000000.json")
+            expected = deepcopy(plan)
+            expected.pop("accepted_profile_sha256")
+            assert encode(retained) == encode(expected)
+            assert initial["model"]["admitted"] and not initial["model"]["validation_required"]
+            calls.append(raw)
+            return original(raw, role, frozen)
+        store.observe = observe
+        def no_solver(*args: Any, **kwargs: Any) -> Record:
+            pytest.fail("artificial constant-response full refresh cannot admit a correction")
+>       result = c.drive(run, store.bundle, f.base, store, initial,
+                         solver=no_solver, policy=policy.Policy(plan))
+
+tests/test_e47_coverage_expansion.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_e41/continuation.py:254: in drive
+    ref = store.observe(raw, "T2")
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_coverage_expansion.py:148: in observe
+    return original(raw, role, frozen)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/seed.py:241: in observe
+    return super().observe(raw, role, frozen)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e41/continuation_store.py:372: in observe
+    require_setup(setup, self.base)
+tests/test_e46_store.py:62: in <lambda>
+    monkeypatch.setattr(store_module, "require_setup", lambda actual, base: self.require_setup(actual, base))
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_e46_store.StoreBoundary object at 0x106718da0>
+setup = <object object at 0x1055768f0>
+base = {'cutoff': [], 'manifest': {'forces': {'collision': {'surfaces': [{'body': 'Moon', 'guard_radius_m': 1.0}, {'body': 'M...580d34fc3a4956d501475c2'}, ...}, 'mass_rate': '0x1.646aa98667af0p-12', 'runtime_tangent': '-0x1.0000000000000p+0', ...}
+
+    def require_setup(self, setup: object, base: CaseData) -> None:
+>       assert setup is self._native_setup and base == self.base
+E       AssertionError: assert (<object object at 0x1055768f0> is <object object at 0x1055768f0> and {'cutoff': []...0000p+0', ...} == {'cutoff': []...0000p+0', ...}
+E        +  where <object object at 0x1055768f0> = <test_e46_store.StoreBoundary object at 0x106718da0>._native_setup
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'seed': {'candidate_id': 'd0004-t0001', 'dry_mass_kg_hex': '0x1.f400000000000p+8', 'goal': {'argument_of_periapsis_ra..., 'boundary': 'f0-free-mars-phase-v1', 'eccentricity': 0.0, ...}, 'initial_mass_kg_hex': '0x1.f400000000000p+10', ...}} != {'seed': {'candidate_id': 'd0004-t0001', 'dry_mass_kg_hex': '0x1.f400000000000p+8', 'goal': {'argument_of_periapsis_ra..., 'boundary': 'f0-free-mars-phase-v1', 'eccentricity': 0.0, ...}, 'initial_mass_kg_hex': '0x1.f400000000000p+10', ...}}
+E         {'manifest': {'forces': {'collisi...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show)
+
+tests/test_e46_store.py:83: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e47_coverage_expansion.py::test_admitted_parent_forces_retained_full_stencil_and_same_cold_refresh_replay
+1 failed, 18 passed in 30.20s

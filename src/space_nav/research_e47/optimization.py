@@ -28,11 +28,63 @@ SOLVER_OBJECTIVE_SCALE = 1.0
 SOLVER_FTOL = 1e-16
 
 
+def _scope(model: Record, fine: n.Matrix, coarse: n.Matrix) -> Record | None:
+    """Validate a computational extension without claiming absent derivatives."""
+    if "scope" not in model:
+        return None
+    value = model["scope"]
+    n.need(type(value) is dict and set(value) == {"kind", "axes", "unmeasured_columns", "radius_cap_normalized"}
+           and value["kind"] == "coordinate" and value["unmeasured_columns"] == "undefined",
+           "E47 coordinate response scope differs")
+    axes = value["axes"]
+    n.need(type(axes) is list and 0 < len(axes) < 7
+           and all(type(axis) is int and 0 <= axis < 7 for axis in axes)
+           and axes == sorted(set(axes)), "E47 validated response axes differ")
+    n.need(model.get("physical_rank") is None, "E47 scoped response claims physical rank")
+    cap = n._number(value["radius_cap_normalized"], "E47 measured scope radius cap")
+    widths = n._vector(model.get("widths"), 2, "E47 scoped measured widths")
+    n.need(widths[0] > widths[1] > 0.0 and cap == widths[1],
+           "E47 scope radius cap differs from its measured fine width")
+    n.need(all(row[j] == 0.0 for matrix in (fine, coarse) for row in matrix
+               for j in range(7) if j not in axes),
+           "E47 undefined response complement is not a zero computational extension")
+    return deepcopy(value)
+
+
+def _scope_point(problem: Record, z: Vector) -> None:
+    """Require an exactly fixed undefined complement in original coordinates."""
+    n.need(all(value == 0.0 for j, value in enumerate(z) if j not in problem["axes"]),
+           "E47 offset leaves the validated coordinate scope")
+
+
+def _represented_scope(problem: Record, dom: n.Domain) -> bool:
+    """Check representability only for the coordinates this model permits."""
+    if problem["scope"] is None:
+        return n._distinct(dom, problem["radius"])
+    for axis in problem["axes"]:
+        width = n.D[axis] * problem["active_radius"]
+        lo, hi = dom.center[axis] - width, dom.center[axis] + width
+        if not (math.isfinite(lo) and math.isfinite(hi) and lo < dom.center[axis] < hi):
+            return False
+    return True
+
+
+def _projection_kind(problem: Record) -> str:
+    return ("componentwise-trust-box-before-certification-v1" if problem["scope"] is None
+            else "coordinate-scope-trust-box-before-certification-v1")
+
+
 def _problem(model: Record, baseline: Record, dom: n.Domain, radius: float) -> Record:
     fine, coarse, noise = n._model(model)
+    scope = _scope(model, fine, coarse)
+    axes = tuple(range(7)) if scope is None else tuple(scope["axes"])
     radius = n._number(radius, "E47 radius")
     n.need(radius > 0.0, "E47 radius must be positive")
+    active_radius = radius if scope is None else min(radius, scope["radius_cap_normalized"])
     base = n.scaled(baseline)
+    if scope is not None:
+        n.need(n._vector(model.get("baseline_scaled"), 6, "E47 scoped baseline") == base,
+               "E47 scoped response baseline differs")
     initial = n.norms(base)
     closed = n._closed_blocks(baseline)
     active = tuple(i for i in range(2) if not closed[i])
@@ -42,7 +94,9 @@ def _problem(model: Record, baseline: Record, dom: n.Domain, radius: float) -> R
     caps = tuple(1.0 - 5.0 * noise[i] if closed[i] else max(
         1.0, initial[i] - max(5.0 * noise[i], 4096.0 * math.ulp(initial[i])))
         for i in range(2))
-    rows, limits = n._constraints(dom, radius)
+    # This stronger box implies the original global trust restriction; its
+    # empirical local cap never rewrites the controller's measured radius.
+    rows, limits = n._constraints(dom, active_radius)
     objective_matrix = tuple(tuple(v / scales[i // 3] for v in row)
                              for i, row in enumerate(fine) if i // 3 in active)
     objective_base = tuple(v / scales[i // 3] for i, v in enumerate(base)
@@ -60,6 +114,8 @@ def _problem(model: Record, baseline: Record, dom: n.Domain, radius: float) -> R
             "radius": radius, "rows": rows, "limits": limits,
             "objective_matrix": objective_matrix, "objective_base": objective_base,
             "constraints": constraints,
+            "scope": scope, "axes": axes, "active_radius": active_radius,
+            "box_halfwidths": tuple(active_radius if j in axes else 0.0 for j in range(7)),
             "regime": "closed" if not active else "joint-open" if len(active) == 2
             else "position-open" if active == (0,) else "velocity-open"}
 
@@ -119,18 +175,28 @@ def _exact_certificate(problem: Record, z: Vector, multipliers: Vector) -> Recor
     stationarity = tuple(gradient[j] + sum((v * row[j] for v, row in zip(dual, derivatives, strict=True)), Fraction())
                          for j in range(7))
     lagrangian = objective + sum((v * g for v, g in zip(dual, values, strict=True)), Fraction())
-    radius = Fraction(problem["radius"])
-    lower = lagrangian - sum((radius * abs(v) + v * x for v, x in zip(stationarity, q, strict=True)), Fraction())
+    halfwidths = tuple(map(Fraction, problem["box_halfwidths"]))
+    lower = lagrangian - sum((radius * abs(v) + v * x
+                             for radius, v, x in zip(halfwidths, stationarity, q, strict=True)), Fraction())
     gap = objective - lower
-    feasible = all(v <= 0 for v in values)
+    box_violations = tuple(abs(x) - radius for x, radius in zip(q, halfwidths, strict=True))
+    feasible = all(v <= 0 for v in (*values, *box_violations))
     tolerance = Fraction(GAP_TOLERANCE) * max(Fraction(1), abs(objective))
-    return {"method": "exact-rational-convex-box-lower-bound-v1", "feasible": feasible,
+    result = {"method": "exact-rational-convex-box-lower-bound-v1", "feasible": feasible,
             "objective": float(objective), "lower_bound": float(lower), "gap": float(gap),
             "gap_fraction": [str(gap.numerator), str(gap.denominator)],
             "tolerance": float(tolerance), "stationarity_inf": float(max(map(abs, stationarity))),
-            "primal_violation": float(max(Fraction(), *values)),
+            "primal_violation": float(max(Fraction(), *values, *box_violations)),
             "complementarity_inf": float(max((abs(v * g) for v, g in zip(dual, values, strict=True)), default=Fraction())),
             "passed": feasible and Fraction() <= gap <= tolerance}
+    if problem["scope"] is not None:
+        result |= {"method": "exact-rational-convex-scoped-box-lower-bound-v1",
+            "response_scope": deepcopy(problem["scope"]),
+            "box_halfwidths_hex": n.words(problem["box_halfwidths"]),
+            "stationarity_inf": float(max(abs(stationarity[j]) for j in problem["axes"])),
+            "full_gradient_stationarity_inf": float(max(map(abs, stationarity))),
+            "full_seven_control_optimality_claim": False}
+    return result
 
 
 def _dual(problem: Record, z: Vector) -> tuple[Vector, list[Record]]:
@@ -168,7 +234,7 @@ def _dual(problem: Record, z: Vector) -> tuple[Vector, list[Record]]:
     count = len(values)
     objective = np.asarray([n._dot(tuple(row), z) - g / scale
                             for row, g, scale in zip(normalized, values, scales, strict=True)]
-                           + [problem["radius"]] * 7)
+                           + list(problem["box_halfwidths"]))
     inequalities = np.vstack((np.c_[normalized.T, -np.eye(7)],
                               np.c_[-normalized.T, -np.eye(7)]))
     answer = linprog(objective, A_ub=inequalities, b_ub=np.r_[-np.asarray(gradient), gradient],
@@ -194,6 +260,29 @@ def _coordinates(problem: Record) -> tuple[tuple[Vector, ...], Record]:
     import numpy as np
 
     closed = [i for i, value in enumerate(problem["closed"]) if value]
+    if problem["scope"] is not None:
+        axes = problem["axes"]
+        transform = [[0.0] * 7 for _ in range(7)]
+        if len(closed) == 1:
+            block = closed[0]
+            matrix = np.asarray([[row[j] for j in axes]
+                                 for row in problem["fine"][3 * block:3 * block + 3]])
+            _, values, vt = np.linalg.svd(matrix, full_matrices=True)
+            threshold = max(matrix.shape) * np.finfo(float).eps * max(1.0, float(values[0]))
+            scales = [1.0 / max(1.0, float(value)) if value > threshold else problem["active_radius"]
+                      for value in values] + [problem["active_radius"]] * (len(axes) - len(values))
+            reduced = vt.T * np.asarray(scales)
+            for i, axis in enumerate(axes):
+                for j, coordinate in enumerate(axes):
+                    transform[axis][coordinate] = float(reduced[i, j])
+            diagnostics = {"kind": "scoped-closed-block-normal-null",
+                "singular_values": [float(value) for value in values], "rank_threshold": threshold}
+        else:
+            for axis in axes:
+                transform[axis][axis] = problem["active_radius"]
+            diagnostics = {"kind": "scoped-trust-box-scaled"}
+        return tuple(tuple(row) for row in transform), diagnostics | {
+            "response_scope": deepcopy(problem["scope"])}
     if len(closed) == 1:
         block = closed[0]
         matrix = np.asarray(problem["fine"])[3 * block:3 * block + 3]
@@ -209,14 +298,15 @@ def _coordinates(problem: Record) -> tuple[tuple[Vector, ...], Record]:
         "kind": "trust-box-scaled"}
 
 
-def _represented_box(z: Vector, radius: float) -> Vector:
+def _represented_box(z: Vector, radius: float, *, axes: tuple[int, ...] | None = None) -> Vector:
     """Project raw optimizer words onto the exact trust box before certification.
 
     Original words remain in the ledger. Every other constraint and the exact
     suboptimality bound are checked anew after projection; projection alone
     supplies no feasibility or optimality claim.
     """
-    return tuple(max(-radius, min(radius, v)) for v in z)
+    return tuple(max(-radius, min(radius, v)) if axes is None or j in axes else 0.0
+                 for j, v in enumerate(z))
 
 
 def _uncertainty_screen(model: Record, problem: Record, z: Vector, predicted: list[tuple[float, float]]) -> Record:
@@ -236,6 +326,9 @@ def _uncertainty_screen(model: Record, problem: Record, z: Vector, predicted: li
             columns = uncertainties[side]
             n.need(type(columns) is list and len(columns) == 7, "E47 uncertainty columns differ")
             for axis, column in enumerate(columns):
+                if problem["scope"] is not None and axis not in problem["axes"]:
+                    n.need(column == [None, None], "E47 undefined uncertainty complement differs")
+                    continue
                 values = n._vector(column, 2, "E47 column uncertainty")
                 n.need(all(v >= 0 for v in values), "negative E47 column uncertainty")
                 if axis in support:
@@ -252,6 +345,12 @@ def _uncertainty_screen(model: Record, problem: Record, z: Vector, predicted: li
 def _audit_ledger(problem: Record, raw: Record) -> None:
     transform = tuple(n.decode(row, 7) for row in raw["coordinate_transform_hex"])
     n.need(len(transform) == 7, "E47 coordinate transform size differs")
+    if problem["scope"] is not None:
+        n.need(all(value == 0.0 for i, row in enumerate(transform) for j, value in enumerate(row)
+                   if i not in problem["axes"] or j not in problem["axes"]),
+               "E47 coordinate transform leaves the validated scope")
+        n.need(raw["conditioning"].get("response_scope") == problem["scope"],
+               "E47 scoped conditioning differs")
     ledger = raw["solver_returns"]
     n.need(type(ledger) is list and all(type(row) is dict for row in ledger), "E47 solver ledger differs")
     traces = raw["numerical_trace"]
@@ -280,6 +379,7 @@ def _audit_ledger(problem: Record, raw: Record) -> None:
                    "E47 continued after numerical refusal")
             break
         z = n.decode(trace["offset_hex"], 7)
+        _scope_point(problem, z)
         value, _, constraints, _ = _values(problem, z)
         continuation = returned["status"] == 9 and n._progress(previous, z,
             max(0.0, *old_g), max(0.0, *constraints), old_f, value)
@@ -287,6 +387,7 @@ def _audit_ledger(problem: Record, raw: Record) -> None:
                "E47 numerical batch continuation differs")
         old_f, old_g, previous, batch = value, constraints, z, batch * 2
     n.need(raw["original_offset_hex"] == n.words(previous), "E47 last safe coordinates differ")
+    _scope_point(problem, previous)
     for field, key in (("solver_calls", "nfev"), ("solver_iterations", "nit")):
         n.need(type(raw[field]) is int and raw[field] == sum(row[key] for row in ledger),
                "E47 solver accounting differs")
@@ -370,7 +471,7 @@ def audit_prediction(model: Record, baseline: Record, rawproposal: Record, dom: 
     n.need(raw["solver_objective_scale_hex"] == SOLVER_OBJECTIVE_SCALE.hex(),
            "E47 solver objective scale differs")
     n.need(raw["solver_ftol_hex"] == SOLVER_FTOL.hex()
-           and raw["projection_kind"] == "componentwise-trust-box-before-certification-v1",
+           and raw["projection_kind"] == _projection_kind(problem),
            "E47 numerical recipe differs")
     for key in ("admitted", "action", "reason", "classification", "certificate", "fine_reductions",
                 "coarse_reductions", "fine_norms", "coarse_norms", "initial_norms", "block_predictions_pass",
@@ -378,8 +479,15 @@ def audit_prediction(model: Record, baseline: Record, rawproposal: Record, dom: 
         raw.pop(key, None)
     expected_operands = {"regime": problem["regime"], "caps_gate_units": list(problem["caps"]),
                          "noise_gate_units": list(problem["noise"])}
+    if problem["scope"] is not None:
+        expected_operands |= {"response_scope": problem["scope"],
+                              "box_halfwidths_hex": n.words(problem["box_halfwidths"])}
+        n.need(raw.get("response_scope") == problem["scope"], "E47 proposal response scope differs")
+    else:
+        n.need("response_scope" not in raw, "E47 unexpected proposal response scope")
     n.need(encode(raw["constraint_operands"]) == encode(expected_operands), "E47 constraint operands differ")
     z = n.decode(raw["offset_hex"], 7)
+    _scope_point(problem, z)
     multipliers = n.decode(raw["dual_multipliers_hex"], len(problem["rows"]) + 4)
     n.need(all(v >= 0.0 for v in multipliers), "E47 dual multipliers must be nonnegative")
     objective, gradient, values, derivatives = _values(problem, z)
@@ -398,7 +506,9 @@ def audit_prediction(model: Record, baseline: Record, rawproposal: Record, dom: 
                and ledger[-1]["success"] is raw["solver_success"], "E47 solver final return differs")
         n.need(raw["numerical_refusal"] == raw["numerical_trace"][-1]["refusal"],
                "E47 numerical refusal differs")
-    n.need(n.words(_represented_box(n.decode(raw["original_offset_hex"], 7), problem["radius"]))
+    original = n.decode(raw["original_offset_hex"], 7)
+    _scope_point(problem, original)
+    n.need(n.words(_represented_box(original, problem["active_radius"], axes=problem["axes"]))
            == raw["offset_hex"], "E47 represented box repair differs")
     certificate = _exact_certificate(problem, z, multipliers)
     spectrum = saved_model._check_spectrum(problem["fine"], raw["conditioning"]["fine_response_svd"])
@@ -411,13 +521,15 @@ def audit_prediction(model: Record, baseline: Record, rawproposal: Record, dom: 
     passes = [all(value[i] <= 1.0 for value in predicted) if problem["closed"][i] else
               (predicted[0][i] <= 1.0 or reductions[0][i] > 5.0 * problem["noise"][i])
               and (predicted[1][i] <= 1.0 or reductions[1][i] > 0.0) for i in range(2)]
-    exact = dom.feasible(z) and all(abs(v) <= problem["radius"] for v in z)
+    exact = dom.feasible(z) and all(abs(v) <= width
+                                  for v, width in zip(z, problem["box_halfwidths"], strict=True))
     changing = dom.controls(z) != dom.center
     valid_model = model["admitted"] and all(v > 0 for v in problem["caps"])
     if not valid_model:
         admitted, classification, reason = False, "unreliable-linear-model", "unresolved-response-or-margin"
-    elif not n._distinct(dom, problem["radius"]):
-        admitted, classification, reason = False, "physical-infeasibility", "represented-radius-collapse"
+    elif not _represented_scope(problem, dom):
+        admitted, classification, reason = False, ("physical-infeasibility" if problem["scope"] is None
+            else "restricted-subspace-refusal"), "represented-radius-collapse"
     elif raw["numerical_refusal"] is not None:
         admitted, classification, reason = False, "numerical-error", raw["numerical_refusal"]
     elif not certificate["passed"] or any(value[i] > problem["caps"][i]
@@ -428,9 +540,11 @@ def audit_prediction(model: Record, baseline: Record, rawproposal: Record, dom: 
     elif not exact:
         admitted, classification, reason = False, "physical-infeasibility", "represented-domain-refused"
     elif not changing or not all(passes):
-        admitted, classification, reason = False, "unsuitable-direction", "no-robust-two-block-prediction"
+        admitted, classification, reason = False, ("unsuitable-direction" if problem["scope"] is None
+            else "restricted-subspace-refusal"), "no-robust-two-block-prediction"
     else:
-        admitted, classification, reason = True, "certified-affine-proposal", None
+        admitted, classification, reason = True, ("certified-affine-proposal" if problem["scope"] is None
+            else "certified-scoped-affine-proposal"), None
     return raw | {"admitted": admitted, "action": "dispatch" if admitted else "stop", "reason": reason,
         "classification": classification, "certificate": certificate,
         "uncertainty_screen": uncertainty,
@@ -476,7 +590,7 @@ def solve(model: Record, baseline: Record, dom: n.Domain, radius: float, *,
     traces: list[Record] = []
     batch = 64
     numerical_refusal = None
-    if model["admitted"] and all(v > 0 for v in problem["caps"]) and n._distinct(dom, radius):
+    if model["admitted"] and all(v > 0 for v in problem["caps"]) and _represented_scope(problem, dom):
         while True:
             before = offset(q)
             old_f, _, old_g, _ = _values(problem, before)
@@ -505,7 +619,7 @@ def solve(model: Record, baseline: Record, dom: n.Domain, radius: float, *,
                 break
             batch *= 2
     original = offset(q)
-    z = _represented_box(original, radius)
+    z = _represented_box(original, problem["active_radius"], axes=problem["axes"])
     if numerical_refusal is not None:
         dual, dual_returns = (0.0,) * (len(problem["rows"]) + 4), []
     else:
@@ -521,7 +635,7 @@ def solve(model: Record, baseline: Record, dom: n.Domain, radius: float, *,
            "solver_iterations": sum(row["nit"] for row in ledger),
            "solver_objective_scale_hex": SOLVER_OBJECTIVE_SCALE.hex(),
            "solver_ftol_hex": SOLVER_FTOL.hex(),
-           "projection_kind": "componentwise-trust-box-before-certification-v1",
+           "projection_kind": _projection_kind(problem),
            "conditioning": conditioning, "coordinate_transform_hex": [n.words(row) for row in transform],
            "constraint_operands": {"regime": problem["regime"], "caps_gate_units": list(problem["caps"]),
                                    "noise_gate_units": list(problem["noise"])},
@@ -530,4 +644,8 @@ def solve(model: Record, baseline: Record, dom: n.Domain, radius: float, *,
            "arithmetic": {"objective_hex": objective_value.hex(), "gradient_hex": n.words(objective_gradient),
                           "constraints_hex": n.words(values),
                           "constraint_gradients_hex": [n.words(row) for row in derivatives]}}
+    if problem["scope"] is not None:
+        raw["response_scope"] = deepcopy(problem["scope"])
+        raw["constraint_operands"] |= {"response_scope": deepcopy(problem["scope"]),
+                                       "box_halfwidths_hex": n.words(problem["box_halfwidths"])}
     return audit_prediction(model, baseline, raw, dom)

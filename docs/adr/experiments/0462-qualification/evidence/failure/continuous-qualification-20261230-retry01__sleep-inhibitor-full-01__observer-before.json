@@ -1,0 +1,44 @@
+{
+  "actual": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/supervisor/plan.json"
+    ],
+    "birth": [
+      1798599062,
+      703747
+    ],
+    "coalitions": [
+      40875,
+      40876
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 33757,
+    "ppid": 1
+  },
+  "expected": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/supervisor/plan.json"
+    ],
+    "birth": [
+      1798599062,
+      703747
+    ],
+    "coalitions": [
+      40875,
+      40876
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 33757,
+    "ppid": 1
+  },
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/supervisor/observer-start.json",
+    "sha256": "624323c31fff3830ad3b3b7d3c423488701b334da028984437de210c1eaa62d3"
+  }
+}

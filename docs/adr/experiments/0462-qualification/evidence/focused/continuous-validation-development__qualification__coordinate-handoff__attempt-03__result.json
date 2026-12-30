@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--offline",
+    "tests/test_e47_coordinate_handoff.py",
+    "tests/test_e47_seed.py",
+    "tests/test_e47_continuous_bridge.py",
+    "-k",
+    "not actual_cold_entry and not checked_in_authorization and not scope_uses_same_controller"
+  ],
+  "canonical_writes": 0,
+  "cpu_s": 143.554596,
+  "elapsed_s": 143.6597989590009,
+  "manufactured_evaluator_fixture_only": true,
+  "maximum_rss_bytes": 233504768,
+  "native_dispatches": 0,
+  "raw_wait_status": 0,
+  "returncode": 0,
+  "source_after": {
+    "src/space_nav/research_e47/seed.py": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697",
+    "tests/test_e47_coordinate_handoff.py": "c9a8c3ae075095e09f96871211d679caea328fd70a255f37bd029cddf47b928a"
+  },
+  "source_before": {
+    "src/space_nav/research_e47/seed.py": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697",
+    "tests/test_e47_coordinate_handoff.py": "c9a8c3ae075095e09f96871211d679caea328fd70a255f37bd029cddf47b928a"
+  }
+}

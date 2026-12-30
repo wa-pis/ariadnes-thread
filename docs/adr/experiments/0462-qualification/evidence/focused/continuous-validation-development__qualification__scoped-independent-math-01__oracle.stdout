@@ -1,0 +1,179 @@
+{
+  "active_halfwidth": "1/8",
+  "cases": [
+    {
+      "case": 0,
+      "feasible_grid_points": 729,
+      "independent_lower_fraction": [
+        "-1308755",
+        "262144"
+      ],
+      "lower_exactly_matches_reduced_oracle": true,
+      "minimum_grid_objective_fraction": [
+        "11259",
+        "8192"
+      ]
+    },
+    {
+      "case": 1,
+      "feasible_grid_points": 729,
+      "independent_lower_fraction": [
+        "-42233",
+        "8192"
+      ],
+      "lower_exactly_matches_reduced_oracle": true,
+      "minimum_grid_objective_fraction": [
+        "9855",
+        "8192"
+      ]
+    },
+    {
+      "case": 2,
+      "feasible_grid_points": 729,
+      "independent_lower_fraction": [
+        "-2870527",
+        "524288"
+      ],
+      "lower_exactly_matches_reduced_oracle": true,
+      "minimum_grid_objective_fraction": [
+        "6341",
+        "4096"
+      ]
+    },
+    {
+      "case": 3,
+      "feasible_grid_points": 729,
+      "independent_lower_fraction": [
+        "-268015",
+        "65536"
+      ],
+      "lower_exactly_matches_reduced_oracle": true,
+      "minimum_grid_objective_fraction": [
+        "707",
+        "2048"
+      ]
+    },
+    {
+      "case": 4,
+      "feasible_grid_points": 729,
+      "independent_lower_fraction": [
+        "-3295811",
+        "524288"
+      ],
+      "lower_exactly_matches_reduced_oracle": true,
+      "minimum_grid_objective_fraction": [
+        "4767",
+        "4096"
+      ]
+    },
+    {
+      "case": 5,
+      "feasible_grid_points": 729,
+      "independent_lower_fraction": [
+        "-263449",
+        "65536"
+      ],
+      "lower_exactly_matches_reduced_oracle": true,
+      "minimum_grid_objective_fraction": [
+        "5123",
+        "8192"
+      ]
+    },
+    {
+      "case": 6,
+      "feasible_grid_points": 729,
+      "independent_lower_fraction": [
+        "-840453",
+        "524288"
+      ],
+      "lower_exactly_matches_reduced_oracle": true,
+      "minimum_grid_objective_fraction": [
+        "69229",
+        "65536"
+      ]
+    },
+    {
+      "case": 7,
+      "feasible_grid_points": 729,
+      "independent_lower_fraction": [
+        "-1079517",
+        "262144"
+      ],
+      "lower_exactly_matches_reduced_oracle": true,
+      "minimum_grid_objective_fraction": [
+        "1029",
+        "1024"
+      ]
+    },
+    {
+      "case": 8,
+      "feasible_grid_points": 729,
+      "independent_lower_fraction": [
+        "-180303",
+        "131072"
+      ],
+      "lower_exactly_matches_reduced_oracle": true,
+      "minimum_grid_objective_fraction": [
+        "6235",
+        "4096"
+      ]
+    },
+    {
+      "case": 9,
+      "feasible_grid_points": 729,
+      "independent_lower_fraction": [
+        "-930125",
+        "1048576"
+      ],
+      "lower_exactly_matches_reduced_oracle": true,
+      "minimum_grid_objective_fraction": [
+        "59583",
+        "131072"
+      ]
+    },
+    {
+      "case": 10,
+      "feasible_grid_points": 729,
+      "independent_lower_fraction": [
+        "-1055523",
+        "524288"
+      ],
+      "lower_exactly_matches_reduced_oracle": true,
+      "minimum_grid_objective_fraction": [
+        "32141",
+        "32768"
+      ]
+    },
+    {
+      "case": 11,
+      "feasible_grid_points": 729,
+      "independent_lower_fraction": [
+        "-158171",
+        "32768"
+      ],
+      "lower_exactly_matches_reduced_oracle": true,
+      "minimum_grid_objective_fraction": [
+        "5973",
+        "8192"
+      ]
+    }
+  ],
+  "controller_global_radius": "3/2",
+  "native_dispatches": 0,
+  "passed": true,
+  "schema": "ariadna-e47-independent-scoped-box-oracle-v1",
+  "science_imports_blocked": [
+    "numpy",
+    "scipy",
+    "tudatpy",
+    "spiceypy"
+  ],
+  "scope": "Independent exact Fraction reduced-dimension derivation and exhaustive feasible rational grid; finite check supports implementation, not a physical nonlinear bound.",
+  "total_feasible_grid_points": 8748,
+  "undefined_axes_fixed_exactly": [
+    0,
+    1,
+    2,
+    5
+  ]
+}

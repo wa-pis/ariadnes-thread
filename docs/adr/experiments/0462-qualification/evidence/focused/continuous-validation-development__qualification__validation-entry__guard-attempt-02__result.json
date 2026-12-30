@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--offline",
+    "--basetemp",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/continuous-validation-guard-02",
+    "tests/test_e47_validation_entry.py",
+    "-k",
+    "postvalidation"
+  ],
+  "canonical_writes": 0,
+  "cpu_s": 5.117989,
+  "maximum_rss_bytes": 134447104,
+  "native_dispatches": 0,
+  "raw_wait_status": 0,
+  "returncode": 0,
+  "source_after": {
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/native_entry.py": "259a05c8a82f23638fefd26b4191eacaa525912425dd5a5e617b3af33d33e55b",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/parent_check.py": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_native_entry.py": "846ecd1c5dd400fb5ca5c6d4e9452be0c29c62fd54d48f013d790b65202456e4",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_validation_entry.py": "c9e8678f83358ceafa0eef38f3bcc502155cd4a3f5d2884516cd895d1a530e3d"
+  },
+  "source_before": {
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/native_entry.py": "259a05c8a82f23638fefd26b4191eacaa525912425dd5a5e617b3af33d33e55b",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/parent_check.py": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_native_entry.py": "846ecd1c5dd400fb5ca5c6d4e9452be0c29c62fd54d48f013d790b65202456e4",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_validation_entry.py": "c9e8678f83358ceafa0eef38f3bcc502155cd4a3f5d2884516cd895d1a530e3d"
+  },
+  "sources_unchanged": true,
+  "wall_s": 5.125118832998851
+}

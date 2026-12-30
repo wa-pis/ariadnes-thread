@@ -1,0 +1,127 @@
+{
+  "all_current181_match_frozen_before": true,
+  "approved_for_scientific_execution": false,
+  "canonical_writes": 0,
+  "changed_sources": {
+    "src/space_nav/research_e47/native_entry.py": {
+      "candidate": "343db09335ad7ba996da59b94bae37dbde682edf6585a83e2ecc4f62f0d62073",
+      "current": "884e0e2d53e920e03f01cde0f086628699cf1df305ef8e4f28ff3cf6deea73e9"
+    },
+    "src/space_nav/research_e47/seed.py": {
+      "candidate": "82d2eab89c36d708aace17d299eace7981e90ba503d4d6920968915b34e46443",
+      "current": "271924f6444f829478365640628d3d848b67d1efa4dd4c66847678f7f68928e5"
+    }
+  },
+  "claims_consumed": 0,
+  "current179_other_sources_exact": true,
+  "current_frozen_source_sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e",
+  "delivery_members": {
+    "bytes": 3507,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/delivery-01/members.json",
+    "sha256": "313207a9f5b6a3228e17a5e1e0cf21e06c31b139f03cf10d21e092caf676c521"
+  },
+  "explicit_remaining_execution_blockers": [
+    "R1 genuine oldgeneration checker/extractor and R2 immutable event/seal validation remain unimplemented.",
+    "Targeted model-validation plan execution/assimilation remains absent; unresolved or rejected surrogate must not become observed or silentlydispatch.",
+    "Imported closed parent unresetconfirmation remains blocked; needs an explicit reviewed exact original fullforward identity contract and newunresetarrival admission.",
+    "No qualified radius/direction/model resolution exists after a parentrefusal; freshQ alone cannot justify repeating the same candidate.",
+    "The actual continuous native qualify/preflight/run/check with genuineparent lineage, independent review, full integrated tests, publication and freshQ are not complete."
+  ],
+  "findings": [
+    {
+      "file": "src/space_nav/research_e47/seed.py",
+      "id": "R1",
+      "line": 73,
+      "observation": "_checked_e47_parent authenticates authored wrapper fields and only one checker_source file SHA equal to old native_entry.py. It does not authenticate or execute the complete preserved181-source old generation/runtime, bind the actual coldargv/return/rawprefix stdout, or establish that old Q/native/owner/committedauthority replay occurred. NativeBoundary.parent_store accepts arbitrary E47parent Q bytes when request/base agree, relying on this missing old-check boundary for qualification. Existing test intentionally supplies a comment-only artificial checker and manufactured wrapper.",
+      "required_resolution": "Implement and qualify a producer/validator using the preserved exact old generation and pinned runtime; invoke its actual nonclaiming audit(prefix=True), retain processargv/return/rawoutput descriptor and fullsource inventory/Q authority association, and bind its canonical verified output to the seed. Qualification must include genuinefirst181 completed/interrupted parent and changed-generation cold admission, not only a hand-built wrapper. Keep the currently qualified first181 immutable and do not claim this delivery ready.",
+      "severity": "blocking-before-scientific-use",
+      "topic": "Old-generation check is a manufactured contract, not an executable authenticated checker bridge"
+    },
+    {
+      "file": "src/space_nav/research_e47/native_entry.py",
+      "id": "R2",
+      "line": 348,
+      "observation": "The seed review pins accepted-pair physical evidence and parent in-memoryconfiguration, but neither includes ordered parent events or the completed processseal. _reject_duplicate_parent_candidate rereads those events without comparing them to the checked-parent evidence. Its own retained test mutates a committed event afterstoreopen without changing parentprefix/check, then continues the guard. A changed rejected/cancelled event can therefore alter duplicate protection without invalidating the seedcheck.",
+      "required_resolution": "Have the genuine generation-check receipt pin the original root request/base/Q/processseal whenpresent and each committed ordered event; revalidate relevant original bytes before seedadmission and before reading the lastattempt. Preserve uncommitted tails separately and do not let them gain acceptedstatus. Add actual event/seal mutation refusal tests around the cold successor boundary.",
+      "severity": "blocking-before-scientific-use",
+      "topic": "Committed parent event/seal custody is not reauthenticated at handoff/use"
+    }
+  ],
+  "full_tests_run_by_reviewer": false,
+  "future_candidate_source_sha256": "a7d925edbcd0bdf156a1133321a364731b87ac7423e61dc1fc3098550cacab60",
+  "integrated": false,
+  "native_integrations": 0,
+  "owner_jobs_started": 0,
+  "positive_checks": [
+    {
+      "evidence": "SCHEMA retains FirstExperimentPolicy; continuous scope is a separate Q schema. _solver follow defaultsfalse and still refuses reuse; first audit condition is equivalent for0/1attempt. Shared controller, numerical policy, optimizer, owner/helper and physical engine are179byte-identical first181 sources.",
+      "result": "PASS_STATIC",
+      "topic": "first scope/defaults"
+    },
+    {
+      "evidence": "New Q inventory remains exactsource/runtime/collectors and requires independent review, actual fixed/dynamic native evidence and owner rawproof. Continuous schema additionally authenticates standing grant SHA. Clean pushed/committed Q, concrete pinned execution binding, observedowner, permanentoutput and solelease still precede newscience.",
+      "result": "PASS_STATIC",
+      "topic": "current generation authority"
+    },
+    {
+      "evidence": "_physical_context comparison is unchanged and retains runtime, forces, resource and physics fields; only existing normalizedQ/head/source metadata may differ after fingerprint recomputation. Candidate source changes are exactly seed/nativeentry, no physical helper/settings/gate delta.",
+      "result": "PASS_STATIC",
+      "topic": "physical/context invariants"
+    },
+    {
+      "evidence": "E47 state/model kind, validity and radius are retained; recursive physical_path resolves baseline aliases to original rawrefs. No forward cache is imported, parent stores manifestNone, profiles reuse original raw pair and new observations use existing FullObservations. OriginalE46 PR IOR_Q digest anchor remains.",
+      "result": "PASS_STATIC_WITH_BLOCKERS_BELOW",
+      "topic": "state and raw identity"
+    },
+    {
+      "evidence": "Parent opening/checking calls no claim or dispatch. Newrun still takes distinct Q/run claim and shared active lease; consumed rights are not reset. Continuousexecution binding is derived fromstandinggrant, not another userapproval flow.",
+      "result": "PASS_STATIC",
+      "topic": "claims and delegated authorization"
+    },
+    {
+      "evidence": "continuation_needs refuses nonadmitted initial model and closed imported parent before native preflight dispatch; directrun failure afterclaim stays a consumed firstfailure. .confirm still refuses importedaliases; no false terminalclosure route is added.",
+      "result": "PASS_STATIC",
+      "topic": "honest remaining dispatch needs"
+    }
+  ],
+  "qualified": false,
+  "recorded_utc": "2026-12-29T21:35:40.477436+00:00",
+  "retained_test_evidence": {
+    "failure_manifest": {
+      "bytes": 847,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/delivery-01/failure-manifest.json",
+      "sha256": "2e56badbdeec82af1869ffd96c6797997e5a405837ca1985b2a5c4160e67c9a3"
+    },
+    "focused03": {
+      "bytes": 367,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/delivery-01/focused-03.json",
+      "sha256": "20ce8b7c4ebdcd1027e5aa18d97d5335a469b0502f7f61a6d431f43d3df21faa"
+    },
+    "focused_stdout": {
+      "bytes": 100,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/delivery-01/focused-03.stdout",
+      "sha256": "de811fee69932e78fec639a1abf23cba091a21cc2f67bec9f5b1ba10e90dbe29"
+    },
+    "result": {
+      "bytes": 2426,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/delivery-01/result.json",
+      "sha256": "d9965f2d6ee25c2cdc201ff2d44e2adaf9f862854511ca03ae58fe3e76ba4e27"
+    },
+    "ruff_stdout": {
+      "bytes": 19,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/delivery-01/ruff.stdout",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    }
+  },
+  "review_conclusion": "Prospective scoped implementation with preserved firstscope/physical gates; readiness blocked by genuine parent-check custody bridge and declared validation/terminal gaps. No global trajectory infeasibility conclusion.",
+  "reviewer": "custody_ci agent; authored original seed.py, independent of prospective two-file changes by model agent. Authorship overlap is disclosed; this is not an unaffiliated certification.",
+  "schema": "ariadna-e47-prospective-continuous-bridge-independent-review-v1",
+  "scope": "Independent read-only static review of delivery01 prospective two-file bridge, source/member authentication and retained test receipts only. No test/optimizer/native call, integration or canonical mutation.",
+  "source_inventory": {
+    "bytes": 44943,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/delivery-01/source-inventory.json",
+    "sha256": "04075753d061cdea359e439b9f2cc2a090815c9471a2b7bc5896496070c4059d"
+  },
+  "tests_rerun_by_reviewer": false,
+  "verified_delivery_members": 23
+}

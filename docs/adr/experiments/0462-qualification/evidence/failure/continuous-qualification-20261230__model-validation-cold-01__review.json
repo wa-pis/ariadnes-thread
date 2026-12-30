@@ -1,0 +1,130 @@
+{
+  "after": {
+    "bytes": 67867,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/after.json",
+    "sha256": "50778ce0a72794fdb01e700400a44505efb971f5da5ca69dad9efe7013de7917"
+  },
+  "before": {
+    "bytes": 67867,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/before.json",
+    "sha256": "50778ce0a72794fdb01e700400a44505efb971f5da5ca69dad9efe7013de7917"
+  },
+  "canonical_source_tests_config_head_index_status_unchanged": true,
+  "clock_note": "UTC envelope and monotonic elapsed differ; no cause inferred. Completion timestamp is observation after process exit, not an exact in-child exit timestamp.",
+  "cold_mode_streams": [
+    {
+      "mode": "inventory",
+      "output_text": "cold-entry-pid:29083\nscience-imports:0\n",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/inventory.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 39,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/inventory.stdout",
+        "sha256": "93ef2148edab3fb1245e87c934cff927c2ab989ee44444c8b9db2c83416a5e1a"
+      }
+    },
+    {
+      "mode": "qualify",
+      "output_text": "cold-entry-pid:29084\nscience-imports:0\n",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/qualify.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 39,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/qualify.stdout",
+        "sha256": "3b5abd024d39d9771acab3b23e2b3450e7d01440ebd567645d6678c0d3c07447"
+      }
+    },
+    {
+      "mode": "preflight",
+      "output_text": "cold-entry-pid:29357\nignition-prepare-pid:29357\nscience-imports:0\n",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/preflight.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 66,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/preflight.stdout",
+        "sha256": "6f1c45acb1714c599963e96cd36342e7f0c3a80bfcec22278be59fcac4789a28"
+      }
+    },
+    {
+      "mode": "run",
+      "output_text": "cold-entry-pid:29760\nignition-prepare-pid:29760\nignition-prepare-pid:29760\nnative-imports:0\n",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/run.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 92,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/run.stdout",
+        "sha256": "527c9a0159418fd6df76baafcee752a538e789e12057785cb4ac97382e8434ba"
+      }
+    },
+    {
+      "mode": "check",
+      "output_text": "cold-entry-pid:29863\n{\n  \"accepted_steps\": 0,\n  \"artifact_valid\": true,\n  \"cpu_s\": 0.42410699999999224,\n  \"current_physical_rank\": null,\n  \"elapsed_s\": 0.5155169999998179,\n  \"last_center_hex\": [\n    \"0x1.41b2f769cf0e0p-2\",\n    \"0x1.d0ad2c80276eap-3\",\n    \"0x1.4950850577bb1p+11\",\n    \"0x1.8da8124947cdfp+1\",\n    \"-0x1.d0ad62325447ep-3\",\n    \"0x1.89b9d2107f326p+11\",\n    \"0x1.8da7ff24b2942p+1\"\n  ],\n  \"last_t2\": \"baseline-T2\",\n  \"last_t3\": \"baseline-T3\",\n  \"orbit_closure\": false,\n  \"outcome\": \"cancelled\",\n  \"physical_validation\": false,\n  \"retained_bytes\": 403788,\n  \"schema\": \"ariadna-e47-continuation-v1\"\n}\nscience-imports:0\n",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/check.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 628,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/check.stdout",
+        "sha256": "92a1e2741bc66095c733480496d84abc4cba09e8cbcda1f77a8cbeedf1a4b4e8"
+      }
+    }
+  ],
+  "completion_observed_time_ns": 1798595167695889000,
+  "completion_observed_utc": "2026-12-30T01:46:07.695889+00:00",
+  "elapsed_monotonic_s": 1190.3351924580056,
+  "elapsed_s_field_clock": "time.monotonic",
+  "evidence_scope": "One canonical final183 cold inventory/qualification/preflight/model-validation run/nonclaiming check. Fixture data, evaluator, Git and OS facts manufactured; actual cold entry and common admission unchanged.",
+  "limits": [
+    "No actual physical observation or native-owner launch qualification is established by this fixture route.",
+    "Full frozen Make remains a separate pending gate."
+  ],
+  "manufactured_run_assertions": [
+    "coordinate-observed refresh13 rows axes3/4/6 cap0.125",
+    "inactive offsets0/1/2/5 exactlyzero and active offsets bounded",
+    "manufactured cancellation before T3, no acceptedcenter promotion",
+    "nonclaiming cold check preserves manufactured claim set"
+  ],
+  "observed_native_science": false,
+  "passed": true,
+  "process": {
+    "bytes": 1493,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/process.json",
+    "sha256": "907c80463e29561c370834b2b4f2f675976dbb13730a2d97700aaa2715832347"
+  },
+  "pytest": "1 passed",
+  "real_claims_consumed": false,
+  "schema": "ariadna-e47-one-model-validation-cold-review-v1",
+  "source_count": 183,
+  "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "started": {
+    "bytes": 1175,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/started.json",
+    "sha256": "802b1adb6010757108f00e890d77868ba930f9cee8fc0d80d280ebb9893fb417"
+  },
+  "started_utc": "2026-12-30T01:09:02.008478+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 111,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/stdout",
+    "sha256": "faae14871f1ec556ab9462cc6b845f88829b71551f3ae577d70b64e58a72b915"
+  },
+  "utc_envelope_to_completion_observation_s": 2225.687411
+}

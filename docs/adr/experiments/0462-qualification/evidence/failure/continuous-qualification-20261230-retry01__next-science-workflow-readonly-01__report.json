@@ -1,0 +1,519 @@
+{
+  "existing_driver_assessment": {
+    "first_preparation_driver": {
+      "blockers": [
+        {
+          "fact": "Fixed Q0460 path and Git show path.",
+          "lines": "132,148,166"
+        },
+        {
+          "fact": "Requires entry.SCHEMA FIRST instead of CONTINUOUS_SCHEMA.",
+          "lines": "150"
+        },
+        {
+          "fact": "Requires sourcecount181 and historical5cf7123... digest rather than current183/9e7a496... exact inventory.",
+          "lines": "38,156"
+        },
+        {
+          "fact": "Pins old recorder source/name; any separately reviewed recorder rebind must itself be pinned, not bypassed.",
+          "lines": "104 and recorder pin constant"
+        },
+        {
+          "fact": "Expects old frozen proposal_admitted=true shape. Model-validation must have proposal_admitted=null plus initial_action=model-validation and initial_action_admitted=true.",
+          "lines": "177-179"
+        },
+        {
+          "fact": "Generated confirmation has full_campaign_authorized only nested inside authorization_basis, lacks required top-level full_campaign_authorized and standing_user_authorization, and calls entry.confirmation without standing_grant.",
+          "lines": "203-210,223"
+        },
+        {
+          "fact": "One frozen-pair/first181 scope text is historical and must not describe continuous execution.",
+          "lines": "210,244"
+        }
+      ],
+      "descriptor": {
+        "bytes": 15516,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/prepare-first-science.py",
+        "sha256": "19f0d5e2baa0d1ec5cd84e78a427594de00fba92b640a84975f220dde29c407e"
+      },
+      "minimum_future_external_rebind": "Retain old producer. A separately reviewed exact external continuous preparation version should bind new Q path/schema/source inventory and actual new publication/preflight descriptors, preserve fresh app/plan/claim/idle-job checks, add continuous confirmation top-level fields, and call entry.confirmation(...,standing_grant=q[standing_user_authorization]). No maintained entry/owner/supervisor or scheduler changes are needed. This review creates no such producer.",
+      "reusable_unchanged": false
+    },
+    "maintained_supervisor": {
+      "descriptor": {
+        "bytes": 4949,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+      },
+      "reason": "Action-agnostic helper invokes exact plan argv, pins confirmation and plan, records actual worker/observer exit. Current Q must independently bind exact helper/owner/template/runtime proof.",
+      "reusable_unchanged": true,
+      "source_refs": [
+        {
+          "file": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "lines": "29-147"
+        },
+        {
+          "file": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+          "lines": "99-134,342-360"
+        }
+      ]
+    },
+    "process_recorder": {
+      "blocking_literal": "publication-read git show accepts only HEAD:docs/adr/experiments/0460-qualification.json at line90. It rejects committed Q0462 proof.",
+      "descriptor": {
+        "bytes": 8420,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/record-process.py",
+        "sha256": "b7d274d67ff72a63fc49eaa6afb94fe29b23c892a8cbaa46e8307d0c3db1aca6"
+      },
+      "minimum_future_external_rebind": "Preserve old recorder bytes; create separately pinned external version changing only committed-Q allowed relative path to0462 (and any matching exact descriptor binding). Keep exact argv/runtime/raw-wait/stream hashes and command allowlist checks. Native preflight branch itself needs no relaxation.",
+      "reusable_unchanged_for": [
+        "native-preflight with exact new Q0462 path+SHA",
+        "publication rev-parse HEAD",
+        "publication ls-remote origin refs/heads/dev"
+      ],
+      "source_lines": "62-91,103-182"
+    }
+  },
+  "frozen_identity": {
+    "digest_basis": "Parent final frozen inventory and ADR0462, plus exact reviewed source file descriptors below; this review did not execute inventory().",
+    "reviewed_source_files": {
+      "src/space_nav/research_e41/continuation_entry.py": {
+        "bytes": 22390,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_entry.py",
+        "sha256": "11684f652de19c144e5eaaca551c92dd561c6fcf808632ef0a566accfe0c3e42"
+      },
+      "src/space_nav/research_e41/continuation_recovery.py": {
+        "bytes": 7103,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_recovery.py",
+        "sha256": "ed5191b47ea52661d911cd9b85533f256d2cfcdd425d44ab24d9279f3ca69ef4"
+      },
+      "src/space_nav/research_e47/native_entry.py": {
+        "bytes": 40740,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py",
+        "sha256": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9"
+      },
+      "src/space_nav/research_e47/one_shot.py": {
+        "bytes": 4949,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+      },
+      "src/space_nav/research_e47/owner.py": {
+        "bytes": 22118,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+        "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+      },
+      "src/space_nav/research_e47/parent_check.py": {
+        "bytes": 16748,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/parent_check.py",
+        "sha256": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4"
+      },
+      "src/space_nav/research_e47/policy.py": {
+        "bytes": 6697,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/policy.py",
+        "sha256": "6825500957bd9b3bf046aba269b6ae89e0dd36669aaaf2be59f02b1c3aff2cf5"
+      },
+      "src/space_nav/research_e47/seed.py": {
+        "bytes": 19089,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/seed.py",
+        "sha256": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697"
+      },
+      "src/space_nav/research_e47/validation.py": {
+        "bytes": 13663,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/validation.py",
+        "sha256": "cb64f4d62d6187f1906044eb385311ed902a2fa485acff3f361b9fa0eaf5d935"
+      }
+    },
+    "source_count": 183,
+    "source_digest": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+    "standing_grant": {
+      "bytes": 34799,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/authorization-update/user-request.txt",
+      "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+    }
+  },
+  "historical_references_not_reusable_operands": {
+    "first_confirmation": {
+      "bytes": 1134,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/confirmation.json",
+      "sha256": "3a9303fe3ec591ebdf927756dd4ead1cf3ad32fdbf1be290696051d5407ca4c2"
+    },
+    "first_launch_plan": {
+      "bytes": 1277,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/plan.json",
+      "sha256": "8c72a71fa3e71b39ebffda326650397e022e4c3123154872e3be007b8ace1346"
+    },
+    "first_loaded_idle": {
+      "bytes": 1733,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/loaded-idle.json",
+      "sha256": "127fa42da6cc7cc0c73ac658b023ed062332b72535a4e9b8ea5f814bfdfbd9f2"
+    },
+    "first_manual_operations": {
+      "bytes": 463,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/supervisor/manual-launch-operations.json",
+      "sha256": "0dbab841a8598f0c07f14bb3ac7ccfe6081f87bf701cd279a8101aa20bfa3743"
+    },
+    "first_native_preflight": {
+      "bytes": 410,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/native-preflight.json",
+      "sha256": "9164636adeef37f80b606febaad9c660c29b1bf5863270c7a6a2e66a4523b4b8"
+    },
+    "first_preflight_request": {
+      "bytes": 680,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/release-01/preflight-request.json",
+      "sha256": "5080eb97f5ef1c00f3789b5866fbdecf2a6d3446f02fc85d7a34b05616c7aaa6"
+    },
+    "first_preparation": {
+      "bytes": 5860,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/preparation.json",
+      "sha256": "5b6e171973058b787f1253c4ec5948f4a300d2a7284a160c85457b9f46ca3d8b"
+    }
+  },
+  "limits": [
+    "Report command arrays are unexecuted templates and deliberately contain PENDING operands. No binding exists before new Q/publication/preflight.",
+    "First-01 physical pair stays accepted, open and model-unadmitted; this review does not learn/promote a center or select new physical controls.",
+    "No scan of historical science/research or native execution was performed; no filesystem source/test/doc/Git changes were made."
+  ],
+  "next_action": {
+    "active_radius_cap_normalized": 0.125,
+    "controls_outside_scope": "exact zero offsets; columns undefined, no full-seven model claim",
+    "execution": "Admit starting plan, collect twelve signed two-width observations with fresh context, then dynamic scoped optimization. No frozen first-01 proposal is dispatched.",
+    "global_radius": 1.5,
+    "initial_action": "model-validation",
+    "input_custody": {
+      "bytes": 2145,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462/input-custody.json",
+      "sha256": "d36554e0ce823dc302dc85cc05e8a0094cb4fc449a63f3d598effe9d8114dbbe"
+    },
+    "later_strategy": "Continuous Policy has no first-pair quota. Repeated measured scope validation is explicit; a restricted refusal cannot prove global infeasibility or silently authorize full28. Any later new episode needs its own correctly qualified unconsumed Q.",
+    "lineage": {
+      "parent_run": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run",
+      "prefix": {
+        "bytes": 52891,
+        "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462/checked-prefix.json",
+        "sha256": "1e935584a580f529b309ee31427c7b41983a2e1bfbd4874f445d59fea0ced65c"
+      },
+      "seed": {
+        "bytes": 154843,
+        "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462/accepted-e47-seed.json",
+        "sha256": "624ca7531d41fe4faa7dabac767dd82ae3f73249b55b198e3fd3eb1e222bf312"
+      },
+      "seed_review": {
+        "bytes": 3791,
+        "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462/seed-review.json",
+        "sha256": "5d4c5c7c0a96cf95a3a93fdc3057a810c069a260285216df0d7b8ed1c95986e6"
+      }
+    },
+    "measurement_cost": "Conditional F+12 new native arcs; if forward count remains4398,4410 arcs. Accepted baseline is authenticated alias; no old-context native forward cache authority. Actual costs must come from retained new raw records.",
+    "proposal": {
+      "bytes": 22846,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462/starting-validation-plan.json",
+      "sha256": "7a5f34d1796c7b906ed389aa405e761e111b657c95ba3f374beda32f6aa87fe7"
+    },
+    "proposal_input": "must equal Q.lineage.seed exactly",
+    "qualification_path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+    "qualification_schema": "ariadna-e47-continuous-qualification-v1",
+    "scope_axes": [
+      3,
+      4,
+      6
+    ],
+    "widths_normalized": [
+      0.25,
+      0.125
+    ]
+  },
+  "ordered_future_workflow": [
+    {
+      "checks": [
+        "Q.schema continuous; initial_action model-validation; all seven entry.FLAGS true; retained_executed false.",
+        "Q.inputs exact current183 source/runtime/resource inventory; source review and actual native evidence replay valid.",
+        "Q.lineage is exact genuine first-01 accepted seed/prefix/review. Q.proposal is exact selected starting plan; Q.proposal_input==Q.lineage.seed.",
+        "Q.standing_user_authorization descriptor SHA equals latest full grant0ec011...efa.",
+        "Recorded actual commands rc0/raw stdout SHA must establish HEAD, actual remote HEAD and exact committed Q bytes; cached origin/dev alone is insufficient external publication proof."
+      ],
+      "command_templates": [
+        [
+          "/usr/bin/git",
+          "-C",
+          "/Users/agrudin/dev/my/ariadna",
+          "rev-parse",
+          "HEAD"
+        ],
+        [
+          "/usr/bin/git",
+          "-C",
+          "/Users/agrudin/dev/my/ariadna",
+          "ls-remote",
+          "origin",
+          "refs/heads/dev"
+        ],
+        [
+          "/usr/bin/git",
+          "-C",
+          "/Users/agrudin/dev/my/ariadna",
+          "show",
+          "HEAD:docs/adr/experiments/0462-qualification.json"
+        ]
+      ],
+      "phase": "1 qualification and publication",
+      "pointers": [
+        "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prepare-retention-config-v2.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/retain-e47.py"
+      ],
+      "required_actual_evidence": "Wait for observed successful frozen portable+live Make exit and independent frozen-input verdict; retain distinct Q0462 via existing retainer, publish clean dev, and verify actual remote refs/heads/dev equals exact published HEAD. No claim from input-custody or a previous Q."
+    },
+    {
+      "checks": [
+        "Use exact regular python3.12 path, not Conda bin/python alias. Retain actual recorder process/started/runtime/source/rawstdout/stderr/exit/time/CPU/RSS facts.",
+        "Preflight occurs after actual publication proofs, in fresh permanent external receipt paths; it prepares real native context and recursively opens original parent readonly.",
+        "Preflight takes/relinquishes the common active-run lease. It consumes no run claim and performs zero native arcs. It is not lifetime-owner run admission or physical validation."
+      ],
+      "expected_preflight_receipt": {
+        "attempted_arcs": 0,
+        "head": "PENDING_PUBLICATION_HEAD",
+        "initial_action": "model-validation",
+        "initial_action_admitted": true,
+        "lifecycle_qualified": true,
+        "proposal_admitted": null,
+        "proposal_sha256": "7a5f34d1796c7b906ed389aa405e761e111b657c95ba3f374beda32f6aa87fe7",
+        "qualification_sha256": "PENDING_Q0462_SHA256",
+        "retained_execution_authorized": false,
+        "runtime_owner_required_before_run": true
+      },
+      "optional_receipt_command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "-m",
+        "space_nav.research_e47.native_entry",
+        "qualify",
+        "PENDING_FRESH_RELEASE_DIRECTORY/qualification-check.json",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+        "PENDING_Q0462_SHA256"
+      ],
+      "phase": "2 actual isolated claim-neutral admission/preflight",
+      "preflight_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "-m",
+        "space_nav.research_e47.native_entry",
+        "preflight",
+        "PENDING_FRESH_RELEASE_DIRECTORY/native-preflight.json",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+        "PENDING_Q0462_SHA256"
+      ],
+      "record_request": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "space_nav.research_e47.native_entry",
+          "preflight",
+          "PENDING_FRESH_RELEASE_DIRECTORY/native-preflight.json",
+          "/Users/agrudin/dev/my/ariadna",
+          "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+          "PENDING_Q0462_SHA256"
+        ],
+        "cwd": "/Users/agrudin/dev/my/ariadna",
+        "kind": "native-preflight",
+        "output": "PENDING_FRESH_RELEASE_DIRECTORY/preflight-process",
+        "schema": "ariadna-e47-process-recording-request-v1"
+      },
+      "recorder_invocation": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/record-process.py",
+        "PENDING_PINNED_PREFLIGHT_REQUEST_JSON",
+        "PENDING_REQUEST_SHA256"
+      ]
+    },
+    {
+      "claim_checks": [
+        "Persistent registry /Users/agrudin/ariadna/e46-state; require QSHA-run.claim absent under claims/ and any matching legacy tempfile claim absent.",
+        "Check current lease/process idleness without reserving or deleting lease/claim. Preparation is not a reservation; maintained entry arbitrates actual launch.",
+        "Never reuse old first-01 Q/claim/confirmation/plan/episode/label/app birth or old publication/preflight receipts."
+      ],
+      "confirmation_template": {
+        "authorization_basis": {
+          "kind": "standing-user-instruction",
+          "new_human_exact_proposal_approval_claimed": false,
+          "no_additional_user_confirmation_required": true,
+          "request": {
+            "bytes": 34799,
+            "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/authorization-update/user-request.txt",
+            "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+          }
+        },
+        "first_retained_experiment_authorized": true,
+        "full_campaign_authorized": true,
+        "launch_plan": {
+          "path": "PENDING_FRESH_PERMANENT_EPISODE/supervisor/plan.json",
+          "sha256": "PENDING_CANONICAL_PLAN_SHA256"
+        },
+        "machine_execution_binding": true,
+        "proposal_sha256": "7a5f34d1796c7b906ed389aa405e761e111b657c95ba3f374beda32f6aa87fe7",
+        "qualification_sha256": "PENDING_Q0462_SHA256",
+        "schema": "ariadna-e47-retained-confirmation-v1",
+        "standing_user_authorization": "EXACT_Q_STANDING_USER_AUTHORIZATION_DESCRIPTOR"
+      },
+      "hash_order": "Canonical plan first binds Q/starting-plan and confirmation PATH only. Confirmation then binds plan SHA and standing grant. Helper computes confirmation SHA and appends it plus plan path/SHA at launch; no hash cycle.",
+      "phase": "3 create new exact machine execution binding under standing grant",
+      "plan_template": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "space_nav.research_e47.native_entry",
+          "run",
+          "PENDING_FRESH_PERMANENT_EPISODE/run",
+          "/Users/agrudin/dev/my/ariadna",
+          "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+          "PENDING_Q0462_SHA256",
+          "--confirmation",
+          "PENDING_FRESH_PERMANENT_EPISODE/supervisor/confirmation.json"
+        ],
+        "cwd": "/Users/agrudin/dev/my/ariadna",
+        "interactive_app_identity": "PENDING_FRESH_OWNER_IDENTITY",
+        "label": "PENDING_FRESH_LAUNCHD_LABEL",
+        "output": "PENDING_FRESH_PERMANENT_EPISODE/supervisor",
+        "proposal_sha256": "7a5f34d1796c7b906ed389aa405e761e111b657c95ba3f374beda32f6aa87fe7",
+        "qualification_sha256": "PENDING_Q0462_SHA256",
+        "schema": "ariadna-manual-one-shot-plan-v1",
+        "uid": "PENDING_ACTUAL_UID"
+      },
+      "plist_template_call": "owner.plist(plan,exact_Q_bound_maintained_one_shot_path,plan_path); store plist at supervisor/job.plist. Do not edit owner.TEMPLATE.",
+      "required_actual_inputs": [
+        "New Q pin and actually published HEAD",
+        "Actual passed preflight receipt + exact recorder receipt",
+        "Fresh absent permanent episode path, absent run and run-admission-readonly siblings; unique unused launchd label",
+        "Current UID and fresh real interactive app PID/birth/executable/coalitions, matching Q static app executable/hash",
+        "Exact Q lifecycle helper/template/runtime proof; latest grant descriptor identical to Q"
+      ],
+      "validation_call_template": "entry.confirmation(repo,confirmation_descriptor,QSHA,Q[proposal][sha256],standing_grant=Q[standing_user_authorization])"
+    },
+    {
+      "checks": [
+        "Before bootstrap, actual launchctl print must show exact label absence; preserve rc113 and exact diagnostic.",
+        "After bootstrap and before kickstart, retain loaded-idle print: exact plist/helper/plan argv, state not running/runs0/no worker; fresh app identity, HEAD and clean status unchanged.",
+        "KeepAlive=false,RunAtLoad=false,LaunchOnlyOnce=true,no triggers/schedule; no kickstart -k or automatic restart.",
+        "Retain actual bootstrap/kickstart raw streams and returncodes. Those prove control operations, not native or mission success.",
+        "Actual native main validates plan+confirmation+Q, exact observer PPID1/worker ancestry/birth/argv, OS coalitions and Q-bound runtime/helper/template before acquiring active lease.",
+        "Within lease, continuous readonly initial action must admit exact model-validation plan before root.mkdir and permanent run claim; actual postclaim preparation must equal preclaim bytes.",
+        "Only then maintained Policy(starting_plan) dispatches scoped measurements/dynamic proposals; duplicate latest parent attempted controls are refused before observe."
+      ],
+      "manual_command_templates": [
+        [
+          "/bin/launchctl",
+          "bootstrap",
+          "gui/PENDING_ACTUAL_UID",
+          "PENDING_FRESH_PERMANENT_EPISODE/supervisor/job.plist"
+        ],
+        [
+          "/bin/launchctl",
+          "print",
+          "gui/PENDING_ACTUAL_UID/PENDING_FRESH_LAUNCHD_LABEL"
+        ],
+        [
+          "/bin/launchctl",
+          "kickstart",
+          "gui/PENDING_ACTUAL_UID/PENDING_FRESH_LAUNCHD_LABEL"
+        ]
+      ],
+      "phase": "4 one explicitly initiated transient owner job"
+    },
+    {
+      "check_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "-m",
+        "space_nav.research_e47.native_entry",
+        "check",
+        "PENDING_FRESH_PERMANENT_EPISODE/run",
+        "/Users/agrudin/dev/my/ariadna"
+      ],
+      "checks": [
+        "Observe retained actual process.json/first-error if emitted, partial validation plans/observations/events and helper observer-exit/raw wait/CPU/RSS. Distinguish numerical/native/model/restricted-scope/physical outcomes.",
+        "Check is claim-neutral and audits saved complete/prefix material; use maintained entry, not a preloaded or alternate admission path.",
+        "After actual worker/observer absence, retain explicit launchctl bootout and exact print absence cleanup receipts. Permanent claim remains consumed once taken, including failure; do not delete/retry consumed Q.",
+        "No new frozen proposal or full28 is inferred from a scoped refusal. Later coverage-expansion or terminal-confirmation requires its own authenticated plan/Q under the same standing grant."
+      ],
+      "phase": "5 preserve native result and cold replay"
+    }
+  ],
+  "pending_factual_operands": [
+    "Observed full retry result and exact frozen after-verdict",
+    "Retained new Q0462 bytes/SHA and lifecycle proof descriptor actually in that Q",
+    "Actual new publication commit, exact committed Q bytes, actual remote proof",
+    "Actual new preflight receipt/process/resource facts",
+    "Separately reviewed continuous external prep/committed-Q-recorder rebind with exact source descriptors",
+    "Fresh episode/release paths, UID/label and live interactive app identity",
+    "Actual registry/legacy claim absence and active worker/lease idleness at preparation/launch",
+    "Exact canonical plan/confirmation/plist pins; none created by this review"
+  ],
+  "reviewed_source_files_unchanged_during_review": true,
+  "runtime_and_custody_checks": {
+    "expanded_native_argv_template": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "-m",
+      "space_nav.research_e47.native_entry",
+      "run",
+      "PENDING_FRESH_PERMANENT_EPISODE/run",
+      "/Users/agrudin/dev/my/ariadna",
+      "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+      "PENDING_Q0462_SHA256",
+      "--confirmation",
+      "PENDING_FRESH_PERMANENT_EPISODE/supervisor/confirmation.json",
+      "--confirmation-sha256",
+      "PENDING_CONFIRMATION_SHA256",
+      "--launch-plan",
+      "PENDING_FRESH_PERMANENT_EPISODE/supervisor/plan.json",
+      "--launch-plan-sha256",
+      "PENDING_PLAN_SHA256"
+    ],
+    "helper_expanded_native_argv_count": 17,
+    "important_distinction": "CLI still names confirmation legacy first_retained_experiment_authorized. Continuous admission ALSO requires top-level full_campaign_authorized and exact standing_user_authorization. Satisfying those fields documents delegated standing authorization, not another user approval.",
+    "native_base_argv_count": 11,
+    "source_refs": [
+      {
+        "file": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py",
+        "lines": "213-271 receipt/authorize;326-385 action/confirmation;477-560 preclaim/claim/process;637-712 CLI/owner/lease"
+      },
+      {
+        "file": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+        "lines": "99-134 plan/argv/plist;204-225 qualification;342-360 runtime admit"
+      },
+      {
+        "file": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_recovery.py",
+        "lines": "22-39 permanent registry paths;88-105 registry/claim path;148-190 permanent claim and kernel lease"
+      },
+      {
+        "file": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/policy.py",
+        "lines": "25-34 continuous policy;57-108 validation/scope refresh"
+      },
+      {
+        "file": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py",
+        "lines": "449-461 dynamic solver and latest-parent duplicate guard"
+      }
+    ]
+  },
+  "schema": "ariadna-e47-next-science-workflow-readonly-review-v1",
+  "scope": "Read-only map of maintained current183 entry and retained actual first-01 preparation/launch receipts. No future success or execution binding is asserted.",
+  "status": {
+    "additional_human_confirmation_required": false,
+    "checkout_writes_by_review": 0,
+    "full_qualification_passed": false,
+    "full_retry_status": "running at parent task assignment; not polled or independently reclassified",
+    "new_claims_created_by_review": 0,
+    "new_launch_performed": false,
+    "new_native_preflight_performed": false,
+    "new_plan_or_confirmation_created": false,
+    "new_qualification_file_present_at_review": false,
+    "publication_verified": false,
+    "review_complete": true,
+    "scientific_dispatches_by_review": 0,
+    "standing_full_campaign_authorization_already_present": true,
+    "tests_run_by_review": 0
+  }
+}

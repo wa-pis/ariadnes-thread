@@ -1,0 +1,59 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-retention-config-v2.py
++++ prepare-retention-config-v2.py
+@@ -11,7 +11,8 @@
+ from pathlib import Path
+ 
+ ROOT = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+-FULL = ROOT / 'continuous-qualification-20261230'
++ORIGINAL_FULL = ROOT / 'continuous-qualification-20261230'
++FULL = ROOT / 'continuous-qualification-20261230-retry01'
+ PRIOR = ROOT / 'qualification'
+ CANDIDATE = ROOT / 'continuous-validation-development'
+ EXPECTED_SOURCES = '9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c'
+@@ -50,7 +51,7 @@
+     assert not index_path.exists() and not config_path.exists()
+     inventory_path = FULL / 'source-review-01/data/inventory.json'
+     review_path = FULL / 'source-review-01/data/source-api-review.json'
+-    cold = FULL / 'cold-saved'
++    cold = ORIGINAL_FULL / 'cold-saved'
+     seeded = CANDIDATE / 'qualification/real-e47-parent-static/attempt-02/data'
+     lifecycle = ROOT / 'lifecycle/qualified-03/proof.json'
+     cold_result = json.loads((cold / 'result.json').read_bytes())
+@@ -188,12 +189,14 @@
+     # Keep exact API fixes and RED cases. Huge old manufactured pytest trees
+     # remain external; native Q packages come from one final full generation.
+     tree(CANDIDATE / 'qualification', 'focused')
++    # Entire interrupted generation is history only; final native packs use FULL.
++    tree(ORIGINAL_FULL, 'failure')
+     tree(ROOT / 'continuous-development/delivery-02', 'focused')
+     tree(FULL / 'prior-retention', 'focused')
+     for path in sorted(FULL.iterdir()):
+         if path.is_file():
+             add(path, 'focused')
+-        elif path.name.startswith(('pre-freeze-', 'source-review-', 'wrapper-review-', 'remote-',
++        elif path.name.startswith(('pre-freeze-', 'fixture-fix-', 'source-review-', 'wrapper-review-', 'remote-',
+                                    'model-validation-cold-')):
+             tree(path, 'failure' if path.name == 'pre-freeze-focused-01' else 'focused')
+         elif args.final and path.name.startswith(('sleep-inhibitor', 'monitor', 'final-validation')):
+@@ -228,6 +231,12 @@
+         {'name': 'lifecycle-01', 'result': 'six actual OS cases passed, prototype only', 'cause': 'External prototype compact JSON was incompatible with project canonical read; no common qualification was attempted. Old helper bytes retained.', 'evidence': 'lifecycle/run-01/proof.json', 'raw_stdout_retained': True},
+         {'name': 'documentation-fetches', 'result': 'DNS/API403/TLSEOF attempts; pinned public header curl succeeded', 'cause': 'Local/primary documentation evidence records network failures; no science or authority.', 'evidence': 'lifecycle/primary-documentation.json', 'raw_stdout_retained': False},
+     ]
++    attempts.append({
++        'name': 'continuous-full-original-interrupted-alias-fixture',
++        'result': 'INTERRUPTED_UNSUCCESSFUL:2182PASS42FAIL4ERROR10skip532deselected; no live suite',
++        'cause': 'All46 actual tracebacks show unresolved Python alias rejected by strict old-check descriptor in manufactured E47Parent setup. Root deliberately sent one identity-checked SIGINT to failed pytest to correct the proven fixture and rerun full Make; not a duration quota or science stop. Make and observer returned2; frozen source183/runtime remained unchanged. No complete/PASS qualification.',
++        'evidence': 'continuous-qualification-20261230/fixture-alias-readonly-03/review.json',
++        'raw_stdout_retained': True})
+     for extra in (
+         {'name': 'prospective-continuous-bridge-focused-01', 'result': '36 passed, 1 failed on future candidate, not frozen first181', 'cause': 'Artificial analytic fixture reached represented burn-duration domain; test-only duration/epoch correction preceded focused03 with41passes. Future bridge remains unqualified with explicit parent-check/validation/terminal blockers.', 'evidence': 'continuous-development/delivery-01/failure-manifest.json', 'raw_stdout_retained': True},
+         {'name': 'learning-policy-benchmark-first-priority-request', 'result': 'Finite saved-only benchmark completed, requested nice19 was not applied', 'cause': 'Sandbox reported nice: setpriority: Operation not permitted; initial process remained nice0. Independently retained escalated read-only run02 verified nice19 and identical12policy scores. This was not an approval rejection or a scientific run.', 'evidence': 'qualification/learning-policy-benchmark-01/replay.stderr', 'raw_stdout_retained': True},
+@@ -258,6 +267,8 @@
+         'attempts': attempts, 'full_result': full_result, 'full_make_pending': not args.final,
+         'root_owner_verdict': pin(owner_verdict_path) if args.final else None,
+         'power_cleanup': power_cleanup,
++        'original_interrupted_full': {'path': str(ORIGINAL_FULL), 'result': pin(ORIGINAL_FULL / 'result.json'),
++            'completion_status': 'INTERRUPTED_UNSUCCESSFUL', 'used_as_native_qualification': False},
+         'historical_qualification_not_relabelled': pin(REPO / 'docs/adr/experiments/0460-qualification.json'),
+         'genuine_first_parent_producer': pin(Path('/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/receipt.json')),
+         'genuine_first_parent_countersign': pin(Path('/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-independent-review-01/countersign.json')),

@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--offline",
+    "--basetemp",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coverage-expansion/attempt-01/pytest",
+    "tests/test_e47_coverage_expansion.py",
+    "tests/test_e47_validation.py"
+  ],
+  "canonical_writes": 0,
+  "cpu_s": 28.716652,
+  "elapsed_s": 28.758045624999795,
+  "manufactured_evaluator_fixture_only": true,
+  "maximum_rss_bytes": 239583232,
+  "native_dispatches": 0,
+  "raw_wait_status": 256,
+  "returncode": 1,
+  "source_after": {
+    "src/space_nav/research_e41/continuation.py": "0ac4ecbbcc08c90813d88fe629c01a3b57531a74172c8fc437a4d4ffa85b2177",
+    "src/space_nav/research_e47/policy.py": "ed0d4627e088e8a97f1ea1f1190c58d80ddad27076102c94bd347e3a8b98ae4b",
+    "src/space_nav/research_e47/validation.py": "ccaec0da8b2278d57f419a9f1a36642adbaae82c87402844ed9161e945054d9e",
+    "tests/test_e47_coverage_expansion.py": "366d583d7ae35055b10f441fabe4d2da7751435a6cbf5006ce1a2266ca305cf2"
+  },
+  "source_before": {
+    "src/space_nav/research_e41/continuation.py": "0ac4ecbbcc08c90813d88fe629c01a3b57531a74172c8fc437a4d4ffa85b2177",
+    "src/space_nav/research_e47/policy.py": "ed0d4627e088e8a97f1ea1f1190c58d80ddad27076102c94bd347e3a8b98ae4b",
+    "src/space_nav/research_e47/validation.py": "ccaec0da8b2278d57f419a9f1a36642adbaae82c87402844ed9161e945054d9e",
+    "tests/test_e47_coverage_expansion.py": "366d583d7ae35055b10f441fabe4d2da7751435a6cbf5006ce1a2266ca305cf2"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "failure_manifest": [
+    {
+      "attempt": 1,
+      "reason": "fixture safe-path admission rejected symlink sys.executable; rerun used resolved executable, no production guard weakened",
+      "result": "4 failed, 2 passed"
+    },
+    {
+      "attempt": 2,
+      "reason": "intended RED current E47 kind whitelist rejects legitimate independently auditable coordinate models",
+      "result": "4 failed, 2 passed"
+    }
+  ],
+  "limits": [
+    "No claim of continuous campaign qualification",
+    "Actual successor old-generation producer, native/full Q and publication remain separate gates"
+  ],
+  "passed": true,
+  "production_change": "E47 parent allowed kinds add coordinate-observed/coordinate-invalidated; E46 remains observed-only; common model.audit and all custody guards remain",
+  "runs": [
+    {
+      "result": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coordinate-handoff/attempt-01/result.json",
+        "sha256": "c80dee9acc34f16dc82b6930a155c0774c696bad05e512f5cb72531255bcab2b"
+      },
+      "stderr": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coordinate-handoff/attempt-01/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coordinate-handoff/attempt-01/stdout",
+        "sha256": "6714f48ce58aa4ab8f060ed85d7142de370a87f15f5e187e9757526d27a88426"
+      }
+    },
+    {
+      "result": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coordinate-handoff/attempt-02/result.json",
+        "sha256": "10744911d51ee05771494a07d6cab7a4ec7e9dbdcda04645cb00ae30cd8c8323"
+      },
+      "stderr": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coordinate-handoff/attempt-02/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coordinate-handoff/attempt-02/stdout",
+        "sha256": "38352846e192c1d5855d1a6886158838bab4e0dc36e7d1496d6fb242ba190059"
+      }
+    },
+    {
+      "result": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coordinate-handoff/attempt-03/result.json",
+        "sha256": "649f49aaf305dbfd85eebcf6f8d0f4772441c48ab68e17913e9d2c477869d266"
+      },
+      "stderr": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coordinate-handoff/attempt-03/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/coordinate-handoff/attempt-03/stdout",
+        "sha256": "7e0c97c4fc113f63e4560f590db5a18e28426249aa20cf0dade2d9ccd7647b0d"
+      }
+    }
+  ],
+  "schema": "ariadna-e47-coordinate-handoff-review-v1",
+  "scope": "prospective external candidate only",
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/seed.py",
+    "sha256": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697"
+  },
+  "test": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_coordinate_handoff.py",
+    "sha256": "c9a8c3ae075095e09f96871211d679caea328fd70a255f37bd029cddf47b928a"
+  },
+  "verification": {
+    "actual_parent_custody_checks": true,
+    "actual_scoped_model_audit": true,
+    "canonical_writes": 0,
+    "focused": "43 passed, 3 deselected",
+    "manufactured_evaluator_and_oldprocess_facts": true,
+    "native_science_dispatches": 0,
+    "ruff": "All checks passed"
+  }
+}

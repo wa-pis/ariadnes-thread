@@ -1,0 +1,27 @@
+{
+  "actual_conda_python_alias": true,
+  "checks_result_sha256": "89b444f98ce52a2a5e7d6e1c5b6fff976b6380a4a596ac0e70fec63d23d1414b",
+  "claims_consumed": 0,
+  "full_qualification": false,
+  "identical_inventory_bytes": true,
+  "inventory_outputs": [
+    {
+      "bytes": 48822,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/repeat-a/pytest/test_actual_cold_entry_uses_is0/continuous-cold.json",
+      "sha256": "c81de9601ff7af765d4f1e520fda8d8344fdf021ec98ec7f7025f59178b9b1fe"
+    },
+    {
+      "bytes": 48822,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/repeat-b/pytest/test_actual_cold_entry_uses_is0/continuous-cold.json",
+      "sha256": "c81de9601ff7af765d4f1e520fda8d8344fdf021ec98ec7f7025f59178b9b1fe"
+    }
+  ],
+  "native_science": 0,
+  "original_external_inventory_unchanged": true,
+  "passed": true,
+  "production_changes": 0,
+  "schema": "ariadna-e47-cold-output-repeatability-v1",
+  "separate_fixture_directories_with_same_basename": true,
+  "source183_unchanged": true,
+  "unchanged_missing_confirmation_refusal_and_no_run_creation": true
+}

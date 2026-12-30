@@ -1,0 +1,38 @@
+........F............................                                    [100%]
+=================================== FAILURES ===================================
+________ test_scope_uses_same_controller_and_later_dynamic_solver[True] ________
+
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/pytest-01/test_scope_uses_same_controlle1')
+campaign = True
+
+    @pytest.mark.parametrize("campaign", [False, True])
+    def test_scope_uses_same_controller_and_later_dynamic_solver(
+            tmp_path: Path, campaign: bool) -> None:
+        response, _, _ = _fixture()
+        center = n.words((0.0, 0.0, 100.0, 0.0, 0.0, 100.0, 0.0))
+        base = {"seed": {"initial_mass_kg_hex": (2000.0).hex(), "dry_mass_kg_hex": (500.0).hex()},
+                "mass_rate": (1.0).hex()}
+        bundle = {"anchor": {"epochs_tdb_s_hex": n.words((0.0, 100.0, 1000.0, 9900.0, 10000.0))}}
+        store = EndpointStore(center, bundle, base)
+        store.records["baseline-T3"]["frozen"] = store.records["baseline-T2"]["row"]["cutoff"]
+        store.records["baseline-T3"]["row"]["cutoff"] = store.records["baseline-T2"]["row"]["cutoff"]
+        initial = {"center_hex": center, "t2": "baseline-T2", "t3": "baseline-T3",
+                   "model": response, "radius_hex": (2.0).hex()}
+        q = {"schema": entry.CONTINUOUS_SCHEMA if campaign else entry.SCHEMA}
+        domain = continuation._domain(center, bundle, base)
+        proposal = optimization.solve(response, store.row("baseline-T2"), domain, 2.0)
+        chosen = entry.execution_policy(q)
+        result = continuation.drive(tmp_path, bundle, base, store, initial,
+            solver=entry._solver(proposal, follow=campaign), policy=chosen)
+        if campaign:
+            assert result["accepted_steps"] > 1
+>           assert result["outcome"] == "numerical-orbit-closed"
+E           AssertionError: assert 'represented-domain-refused' == 'numerical-orbit-closed'
+E             
+E             - numerical-orbit-closed
+E             + represented-domain-refused
+
+tests/test_e47_continuous_bridge.py:189: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e47_continuous_bridge.py::test_scope_uses_same_controller_and_later_dynamic_solver[True]
+1 failed, 36 passed in 41.34s

@@ -1,0 +1,49 @@
+gui/501/org.ariadna.e47.continuous.fullqualification.20261230.01 = {
+	active count = 0
+	path = /Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/job.plist
+	type = LaunchAgent
+	state = not running
+
+	program = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12
+	arguments = {
+		/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12
+		-I
+		/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py
+		/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/plan.json
+	}
+
+	working directory = /Users/agrudin/dev/my/ariadna
+
+	stdout path = /Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/observer.stdout
+	stderr path = /Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/observer.stderr
+	inherited environment = {
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		XPC_SERVICE_NAME => org.ariadna.e47.continuous.fullqualification.20261230.01
+	}
+
+	domain = gui/501 [100020]
+	asid = 100020
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 0
+	last exit code = (never exited)
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	sanitizer flags = 0x0
+
+	properties = launch only once | inferred program
+}

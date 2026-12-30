@@ -1,0 +1,359 @@
+{
+  "accepted_center_promoted": false,
+  "actual": {
+    "attempted_arcs": 4399,
+    "cutoff_reserve_kg": 159.93371319719733,
+    "eligible": true,
+    "forward_source": null,
+    "mass_pass": true,
+    "profile": "precision-fixed-origin-rkdp87-t2-v1",
+    "residual": {
+      "mass_kg": 1.6507328837178648e-10,
+      "position_m": 8847136868.446993,
+      "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+        "0x1.461964c4cbe50p+30",
+        "0x1.eae63134e7880p+31",
+        "0x1.cb8ca26518b70p+32",
+        "0x1.2021c044e8000p+2",
+        "0x1.9db5666c496e0p+3",
+        "0x1.9653cc315b6e0p+2",
+        "-0x1.6b00000000000p-33"
+      ],
+      "speed_m_s": 15.090393837281411
+    },
+    "reused_native_arcs": 0,
+    "role": "T2",
+    "seam_pass": false,
+    "status": "complete"
+  },
+  "actual_residual_scaled_hex": [
+    "0x1.04e11d6a3cb73p+27",
+    "0x1.88b8275d86066p+28",
+    "0x1.6fa3b51dad5f3p+29",
+    "0x1.5fb933341d340p+15",
+    "0x1.f903ef872fa2cp+16",
+    "0x1.f0014ac2401bcp+15"
+  ],
+  "campaign_finished": false,
+  "closure": false,
+  "diagnostic_actions": {
+    "canonical_writes": 0,
+    "claims_created": 0,
+    "native_dispatches": 0,
+    "probes": 0,
+    "production_imports": 0,
+    "solver_calls": 0,
+    "source_changes": 0
+  },
+  "diagonal_hypotheses": [
+    {
+      "abs_diagonal_sum_position_m_speed_m_s": [
+        110812066.29936938,
+        21.48746972429143
+      ],
+      "actual_gain_m_minus_diagnostic_gain_m": -20204160.588474274,
+      "actual_over_diagnostic_position_gain": 0.7799366936538568,
+      "actual_speed_m_s_minus_diagnostic_speed_m_s": 9.413158715781657,
+      "signed_diagonal_position_gain_m": 91810674.50061226,
+      "signed_diagonal_speed_m_s": 5.677235121499754,
+      "width": 0.25
+    },
+    {
+      "abs_diagonal_sum_position_m_speed_m_s": [
+        110816262.40041569,
+        21.4879515187946
+      ],
+      "actual_gain_m_minus_diagnostic_gain_m": -20202702.012950897,
+      "actual_over_diagnostic_position_gain": 0.7799490845294316,
+      "actual_speed_m_s_minus_diagnostic_speed_m_s": 9.412828445715,
+      "signed_diagonal_position_gain_m": 91809215.92508888,
+      "signed_diagonal_speed_m_s": 5.677565391566411,
+      "width": 0.125
+    }
+  ],
+  "empirical_screening": {
+    "empirical_column_envelope_si": [
+      27211.950875484432,
+      0.007636021522758104
+    ],
+    "empirical_column_plus_5noise_si": [
+      27229.582141440893,
+      0.007640159576509136
+    ],
+    "fine_coarse_vector_spread_si": [
+      25518.363604496502,
+      0.003979753276860515
+    ],
+    "noise_si": [
+      3.526253191292973,
+      8.276107502065576e-07
+    ],
+    "spread_recipe": "norm(fsum((fine-coarse)*offset)) per block, multiplied by SI gate; exactly replays retained report",
+    "subtraction_of_rounded_affine_vectors_spread_si": [
+      25518.36360445351,
+      0.003979753276861823
+    ],
+    "subtraction_recipe_rounding_difference_si": [
+      -4.2993633542209864e-08,
+      1.3079815008865125e-15
+    ]
+  },
+  "exact_controls_match": true,
+  "fine_coarse_affine_forecast": {
+    "coarse": {
+      "actual_minus_predicted_norms_si": [
+        75085540.25003791,
+        13.201641269040225
+      ],
+      "actual_over_predicted_gain": [
+        0.48814173556375745,
+        0.7104570202150964
+      ],
+      "predicted_gains_si": [
+        146692054.16217446,
+        45.594755151195486
+      ],
+      "predicted_norms_si": [
+        8772051328.196957,
+        1.888752568241184
+      ],
+      "predicted_residual_scaled_hex": [
+        "0x1.e2529cfb6348cp+26",
+        "0x1.81ba6f2afc20dp+28",
+        "0x1.6e3cd608312a6p+29",
+        "-0x1.c416e8d2fa680p+12",
+        "-0x1.09944ddbafc58p+14",
+        "-0x1.ec5f168fb4640p+11"
+      ],
+      "predicted_residual_si_hex": [
+        "0x1.2d73a21d1e0d8p+30",
+        "0x1.e2290af5bb290p+31",
+        "0x1.c9cc0b8a3d750p+32",
+        "-0x1.725a09afb3540p-1",
+        "-0x1.b320099916276p+0",
+        "-0x1.9359c64bf1931p-2"
+      ],
+      "signed_actual_minus_affine_scaled_hex": [
+        "0x1.3b7ceec8b12d0p+23",
+        "0x1.bf6e0ca279640p+22",
+        "0x1.66df157c34d00p+21",
+        "0x1.983c104e7c810p+15",
+        "0x1.1db4817f0dca1p+17",
+        "0x1.07639e159db10p+16"
+      ],
+      "vector_error_over_empirical_column_plus_5noise": [
+        4777.810152107898,
+        2216.4097646663777
+      ],
+      "vector_error_over_fine_coarse_vector_spread": [
+        5098.202063791744,
+        4254.968363853599
+      ],
+      "vector_forecast_error_norms_si": [
+        130097773.9930322,
+        16.933724288984187
+      ]
+    },
+    "fine": {
+      "actual_minus_predicted_norms_si": [
+        75104501.95537329,
+        13.19809832068576
+      ],
+      "actual_over_predicted_gain": [
+        0.4880786455517572,
+        0.7105122306911742
+      ],
+      "predicted_gains_si": [
+        146711015.86750984,
+        45.59121220284102
+      ],
+      "predicted_norms_si": [
+        8772032366.491621,
+        1.8922955165956483
+      ],
+      "predicted_residual_scaled_hex": [
+        "0x1.e250e76b5c9c8p+26",
+        "0x1.81ba10e4f5a7ep+28",
+        "0x1.6e3cb42eb3c2dp+29",
+        "-0x1.c3fd7418b5200p+12",
+        "-0x1.0a254b9e354d8p+14",
+        "-0x1.ee6a5f4a08040p+11"
+      ],
+      "predicted_residual_si_hex": [
+        "0x1.2d7290a319e1dp+30",
+        "0x1.e228951e3311ep+31",
+        "0x1.c9cbe13a60b38p+32",
+        "-0x1.72452f2edd495p-1",
+        "-0x1.b40d9755f291dp+0",
+        "-0x1.950672ecc6426p-2"
+      ],
+      "signed_actual_minus_affine_scaled_hex": [
+        "0x1.3b8a9b48e68f0p+23",
+        "0x1.bf859e2417a00p+22",
+        "0x1.6700eef99c600p+21",
+        "0x1.9838e1b733d80p+15",
+        "0x1.1dc6a1375e7b1p+17",
+        "0x1.0773f85b704e0p+16"
+      ],
+      "vector_error_over_empirical_column_plus_5noise": [
+        4778.722951037432,
+        2216.8984122507545
+      ],
+      "vector_error_over_fine_coarse_vector_spread": [
+        5099.1760734820045,
+        4255.906448519054
+      ],
+      "vector_forecast_error_norms_si": [
+        130122629.12646256,
+        16.937457634505503
+      ]
+    }
+  },
+  "inputs": {
+    "actual_case": {
+      "bytes": 1279,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000000/case.json",
+      "sha256": "f8ebe1895d23036da7e04d4bb3bbbdb9059b87c0a761c48718996b3b552697f6"
+    },
+    "actual_observation": {
+      "bytes": 1706904,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000000/observation.json",
+      "sha256": "e2db74c070b81a060a7692442abf66ee9190c83b227b429c2bd44fc41eedb902"
+    },
+    "actual_qualification": {
+      "bytes": 890811,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/qualification.json",
+      "sha256": "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473"
+    },
+    "actual_request": {
+      "bytes": 16432,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/request.json",
+      "sha256": "fd0f14e94066057945489a45d643be6ccb954b4b1b242134ffe6c469fe290d64"
+    },
+    "actual_resources": {
+      "bytes": 194,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000000/resources.json",
+      "sha256": "4fb97c20125d2172d95f44661adc0a73c6b0bc0f5405e4b3a7dcbeb382aed566"
+    },
+    "affine_replay_source": {
+      "bytes": 31190,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/optimization.py",
+      "sha256": "0e4ca8c15e1edccf2c0261e50c6ee19757d0f89602806f5f1a2ee753cc4aa82e"
+    },
+    "frozen_first_study": {
+      "bytes": 15241,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/first-proposal.json",
+      "sha256": "482240ae6e2c5794aa9f0a06a5fecbb714812e2c17eeacdb0417d2d16412b624"
+    },
+    "frozen_proposal": {
+      "bytes": 41037,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/optimization/cold-final-03/proposal/proposal.json",
+      "sha256": "e6fe742f8085ff043e01009b02b18f465a91334bc3a7ce68dc7c0d681e2b1fa3"
+    },
+    "make_v9_report": {
+      "bytes": 682249,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/first-experiment-report-final/first-experiment-report.make-v9-campaign-pending.json",
+      "sha256": "f6c55bbbf2a9595220d3e3e8687f02bc1bbfdf20fac940ec453bd266d7a5622d"
+    },
+    "observed_input": {
+      "bytes": 161547,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/observed-e46.json",
+      "sha256": "88288ba6d7719e9d6db0c2e7c1e45521ed645328caf4de90c3325d7b8e4f6b63"
+    },
+    "physical_gate_source": {
+      "bytes": 34582,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/numerics.py",
+      "sha256": "35c317a5a72a53f49fc9d3d8930a7f06bd8785a4f085b3dac99ae2fe21dec45c"
+    },
+    "resource_writer_source": {
+      "bytes": 39745,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_store.py",
+      "sha256": "725cdaf79d234ab6a4cd9cb24b3e518a30dd011c46b47e54500d0042c7f20c72"
+    },
+    "script": {
+      "bytes": 17013,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/first-actual-t2-comparison-01/compare.v2.py",
+      "sha256": "bf9aa429be1ac15679129b3a23d1f39b3549de43adff60b04e5cfe67c484028c"
+    }
+  },
+  "interpretation": [
+    "Both original blocks remain open. The represented T2 progress/mass/eligibility gate passes and can permit conditional independent T3; this is not pair acceptance or closure.",
+    "Fine/coarse here are the two observed finite-difference response widths, not an actual new T2/T3 profile comparison. No T3 result is read by this diagnostic.",
+    "The observed affine vector forecast errors exceed both empirical screening and fine/coarse directional spread by large factors. These quantities were screening diagnostics, not rigorous nonlinear error bounds; no bound violation or unique curvature cause is claimed.",
+    "The retained diagonal-only hypotheses are closer in scalar position forecast but still miss actual residual. Their two widths extrapolate six/twelve measured half-widths and omit mixed/higher terms; this one T2 neither validates them nor identifies a seven-column Jacobian.",
+    "Stored scalar norms and controller gate-normalized arithmetic differ by about 1.4 micrometers in position gain through rounding. Both are retained; physical ratio/quarter/noise checks use the exact controller arithmetic recipe."
+  ],
+  "learning_applied": false,
+  "mass_gate_kg": 1e-06,
+  "observed_cost": {
+    "fresh_forward_arcs": 4398,
+    "fresh_reverse_arcs": 1,
+    "resource_scope": "resources.json wall/process CPU deltas cover this observation through store audit/durable publication. RSS is this worker process lifetime high-water mark, not an isolated T2 peak; startup/admission/T3/final pair/observer costs are excluded. SPICE query count is unavailable.",
+    "resources": {
+      "cpu_s": 460.29066099999994,
+      "elapsed_s": 462.80088416699436,
+      "ephemeris_query_count": null,
+      "ephemeris_query_count_status": "unavailable",
+      "maximum_resident_set_size": 1779417088
+    },
+    "reused_native_arcs": 0,
+    "total_fresh_native_arcs": 4399
+  },
+  "pair_accepted": false,
+  "physical_gate_arithmetic": [
+    {
+      "actual_over_fine_forecast": 0.4880786455517572,
+      "actual_reduction_scaled": 7160651.3912136555,
+      "actual_reduction_si": 71606513.91213655,
+      "after_scaled": 884713686.8446994,
+      "before_scaled": 891874338.235913,
+      "block": "position",
+      "closed": false,
+      "fine_forecast_reduction_si": 146711015.86750984,
+      "five_noise_si": 17.631265956464865,
+      "gate_vs_scalar_reduction_si_difference": -1.430511474609375e-06,
+      "physical_progress_subgate_pass": true,
+      "quarter_forecast_pass": true,
+      "quarter_forecast_si": 36677753.96687746,
+      "represented_ratio_exact": {
+        "denominator": "61535060069716",
+        "numerator": "30033948772773"
+      },
+      "stored_scalar_reduction_si": 71606513.91213799,
+      "strict_noise_pass": true,
+      "unit": "m"
+    },
+    {
+      "actual_over_fine_forecast": 0.7105122306911742,
+      "actual_reduction_scaled": 323931.13882155257,
+      "actual_reduction_si": 32.393113882155255,
+      "after_scaled": 150903.9383728141,
+      "before_scaled": 474835.07719436666,
+      "block": "speed",
+      "closed": false,
+      "fine_forecast_reduction_si": 45.59121220284102,
+      "five_noise_si": 4.1380537510327885e-06,
+      "gate_vs_scalar_reduction_si_difference": 0.0,
+      "physical_progress_subgate_pass": true,
+      "quarter_forecast_pass": true,
+      "quarter_forecast_si": 11.397803050710255,
+      "represented_ratio_exact": {
+        "denominator": "7832510615847932",
+        "numerator": "5565094589578417"
+      },
+      "stored_scalar_reduction_si": 32.393113882155255,
+      "strict_noise_pass": true,
+      "unit": "m/s"
+    }
+  ],
+  "physical_validation_claimed": false,
+  "proposal_sha256": "e6fe742f8085ff043e01009b02b18f465a91334bc3a7ce68dc7c0d681e2b1fa3",
+  "published_head": "a2a52af1c1c937c28312ec55d1be302c961b2bcc",
+  "qualification_sha256": "1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473",
+  "radius": 1.5,
+  "schema": "ariadna-e47-sealed-t2-vs-final03-diagnostic-v1",
+  "scope": "Sealed first T2 only; read-only metadata and standard-library arithmetic, not a new raw native audit or pair decision.",
+  "source_count": 181,
+  "t2_progress_mass_eligibility_subgate_pass": true,
+  "t3_result_included": false
+}

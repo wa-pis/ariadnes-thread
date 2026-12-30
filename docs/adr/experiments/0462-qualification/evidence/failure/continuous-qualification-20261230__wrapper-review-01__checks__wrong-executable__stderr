@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/checks/wrong-executable/prepare-full-owner.py", line 25, in <module>
+    require(app['executable'] == proof['scope']['interactive_app_identity']['executable']
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 34, in require
+    raise ValueError(f"E37: {message}")
+ValueError: E37: current interactive client executable differs from qualified proof

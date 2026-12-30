@@ -1,0 +1,11 @@
+--- before
++++ after
+@@ -302,7 +302,7 @@
+         " @staticmethod\n def archive(repo): return SimpleNamespace(sha256='a'*64)\n"
+         "entry.main(sys.argv[1:],boundary=Data())\n"
+         "assert not any(n.split('.')[0] in {'numpy','scipy','tudatpy','spiceypy'} for n in sys.modules)\n")
+-    outside = REPO.parent / ("continuous-cold-" + tmp_path.parent.name + "-" + tmp_path.name)
++    outside = tmp_path / "continuous-cold"
+     inventory = outside.with_suffix(".json")
+     result = subprocess.run([sys.executable, "-IB", str(wrapper), "inventory", str(inventory), str(REPO)],
+                             capture_output=True, check=False)

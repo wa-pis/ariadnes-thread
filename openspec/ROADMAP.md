@@ -9,7 +9,7 @@ open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
 
 
-## Immediate priority — qualify continuation from the accepted first E47 pair
+## Immediate priority — publish/preflight qualified scoped E47 continuation
 
 [ADR0460](../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
 first181 source/Q was published at `a2a52af1`, actual origin/dev verified, and
@@ -27,22 +27,25 @@ passed after7.400 s. The checkpoint is complete; campaign and closure remain ope
 
 The accepted-center surrogate is not admitted: cumulative column drift and
 endpoint secant defect leave all seven columns unresolved. Its recorded28-row
-plan is a requirement, not automatic full-refresh dispatch. Next qualify an
-explicit arrival-only measured scope on axes3/4/6 with the other controls fixed,
-a measured-fine-width local action cap and a restricted affine certificate.
-A scope refusal cannot establish seven-control infeasibility. The external183-source
-candidate has focused evidence only; it is not qualified, published or executed.
+plan is a requirement, not automatic full-refresh dispatch. The fresh
+[ADR0462 Q](../docs/adr/experiments/0462-qualification.json) qualifies the183-source
+arrival-only scope3/4/6, frozen complement, measured-width cap and restricted
+affine certificate; full portable/live and independent admission passed. Preserve
+both failed test-only attempts and separate monotonic/UTC records in ADR0462.
+Next publish/remote-verify source/Q, pass zero-arc preflight and immediately
+measure the selected13-point scope. Actual scoped validation has not executed;
+a restricted refusal cannot establish seven-control infeasibility.
 
 The immutable [first Q](../docs/adr/experiments/0460-qualification.json)
 SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
 retains12,606 portable /53 historical skips and532 live /no skips, same-generation
-native qualification and exact first181 sources/runtime. No runtime suite was
-repeated for this result-only documentation stage. Preserve that Q, genuine old
+native qualification and exact first181 sources/runtime. At ADR0461 result-only
+publication, no runtime suite was repeated. Preserve that Q, genuine old
 cold proof, raw evidence and consumed rights through any successor source change.
 
 The [full-campaign authorization](../docs/adr/experiments/0460/authorization-update/user-request.txt)
 requires continued correctly qualified iterations without another approval prompt
-or arbitrary iteration/refresh/time quota. Qualify/publish/preflight the distinct
+or arbitrary iteration/refresh/time quota. Publish/preflight the qualified
 successor, then execute necessary validation and continue through full T2,
 conditional T3 and actual unreset confirmation. Mission, vehicle, seven controls,
 physics and original gates remain. No seam/orbit closure or physical validation

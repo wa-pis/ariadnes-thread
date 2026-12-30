@@ -1,0 +1,60 @@
+...........F
+=================================== FAILURES ===================================
+________ test_historical_guard_rejects_new_e47_sources_without_widening ________
+
+native_fixture = (PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-cold-complete-attempt-01/pyt...dna/e47-implementation-20261229/qualification/native-entry-cold-complete-attempt-01/pytest/e47-native-entry0/cold.py'))
+
+    def test_historical_guard_rejects_new_e47_sources_without_widening(
+            native_fixture: tuple[Path, Path]) -> None:
+        from space_nav.research_e41 import continuation_entry as historical
+    
+        repo, _ = native_fixture
+        destination = repo / historical.PRIOR_Q
+        destination.parent.mkdir(parents=True, exist_ok=True)
+>       shutil.copyfile(REPO / historical.PRIOR_Q, destination)
+
+tests/test_e47_native_entry.py:390: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0455-recovery-qualification.json')
+dst = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-cold-complete-attempt-01/pytest/e47-native-entry0/repo/docs/adr/experiments/0455-recovery-qualification.json')
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0455-recovery-qualification.json'
+
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/shutil.py:260: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_e47_native_entry.py::test_historical_guard_rejects_new_e47_sources_without_widening
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 11 passed in 1153.95s (0:19:13)

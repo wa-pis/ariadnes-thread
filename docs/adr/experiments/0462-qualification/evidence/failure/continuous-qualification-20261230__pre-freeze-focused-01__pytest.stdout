@@ -1,0 +1,238 @@
+...........................................FFFF..........F.............. [ 74%]
+.........................                                                [100%]
+=================================== FAILURES ===================================
+___ test_checked_parent_mutation_fails_before_alias_or_duplicate_use[event] ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10673de20>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/pytest/test_checked_parent_mutation_f0')
+which = 'event'
+
+    @pytest.mark.parametrize("which", ["event", "process", "candidate", "extra-event"])
+    def test_checked_parent_mutation_fails_before_alias_or_duplicate_use(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+        from space_nav.research_e47 import native_entry as entry, seed
+    
+        f = E47Parent(monkeypatch, tmp_path, rejected=True)
+        store = f.open()
+        initial = seed.initial(f.value, store)
+        paths = {"event": "events/event-00000000.json", "process": "process.json",
+                 "candidate": "observations/case-00000000/case.json",
+                 "extra-event": "events/event-00000001.json"}
+        path = f.parent.root / paths[which]
+        put(path, {"tampered": True})
+        calls = len(f.original.physical.events)
+        with pytest.raises(ValueError, match="custody changed"):
+            store.row("baseline-T2")
+        with pytest.raises(ValueError, match="custody changed"):
+>           entry._reject_duplicate_parent_candidate(store, initial, {}, f.base)
+
+tests/test_e47_parent_check.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+store = <space_nav.research_e47.seed.SeededObservations object at 0x1117d9490>
+initial = {'center_hex': ['0x1.42b91c46fe28ap-2', '0x1.d0ad2c80276eap-3', '0x1.4950850577bb1p+11', '0x1.8da8124947cdfp+1', '-0x1...ics': {'reasons': [], 'structural_failures': []}, ...}, 'radius_hex': '0x1.8000000000000p-1', 't2': 'baseline-T2', ...}
+proposed = {}
+base = {'cutoff': [], 'manifest': {'forces': {'collision': {'surfaces': [{'body': 'Moon', 'guard_radius_m': 1.0}, {'body': 'M...580d34fc3a4956d501475c2'}, ...}, 'mass_rate': '0x1.646aa98667af0p-12', 'runtime_tangent': '-0x1.0000000000000p+0', ...}
+
+    def _reject_duplicate_parent_candidate(store: Any, initial: Record, proposed: Record,
+                                         base: Record) -> None:
+        """A rejected point is evidence, not a fresh candidate after a new Q."""
+        domain = continuation._domain(initial["center_hex"], store.bundle, base)
+>       selected = domain.controls(continuation.n.decode(proposed["offset_hex"], 7))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'offset_hex'
+
+src/space_nav/research_e47/native_entry.py:426: KeyError
+__ test_checked_parent_mutation_fails_before_alias_or_duplicate_use[process] ___
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1067333b0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/pytest/test_checked_parent_mutation_f1')
+which = 'process'
+
+    @pytest.mark.parametrize("which", ["event", "process", "candidate", "extra-event"])
+    def test_checked_parent_mutation_fails_before_alias_or_duplicate_use(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+        from space_nav.research_e47 import native_entry as entry, seed
+    
+        f = E47Parent(monkeypatch, tmp_path, rejected=True)
+        store = f.open()
+        initial = seed.initial(f.value, store)
+        paths = {"event": "events/event-00000000.json", "process": "process.json",
+                 "candidate": "observations/case-00000000/case.json",
+                 "extra-event": "events/event-00000001.json"}
+        path = f.parent.root / paths[which]
+        put(path, {"tampered": True})
+        calls = len(f.original.physical.events)
+        with pytest.raises(ValueError, match="custody changed"):
+            store.row("baseline-T2")
+        with pytest.raises(ValueError, match="custody changed"):
+>           entry._reject_duplicate_parent_candidate(store, initial, {}, f.base)
+
+tests/test_e47_parent_check.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+store = <space_nav.research_e47.seed.SeededObservations object at 0x1067a4440>
+initial = {'center_hex': ['0x1.42b91c46fe28ap-2', '0x1.d0ad2c80276eap-3', '0x1.4950850577bb1p+11', '0x1.8da8124947cdfp+1', '-0x1...ics': {'reasons': [], 'structural_failures': []}, ...}, 'radius_hex': '0x1.8000000000000p-1', 't2': 'baseline-T2', ...}
+proposed = {}
+base = {'cutoff': [], 'manifest': {'forces': {'collision': {'surfaces': [{'body': 'Moon', 'guard_radius_m': 1.0}, {'body': 'M...580d34fc3a4956d501475c2'}, ...}, 'mass_rate': '0x1.646aa98667af0p-12', 'runtime_tangent': '-0x1.0000000000000p+0', ...}
+
+    def _reject_duplicate_parent_candidate(store: Any, initial: Record, proposed: Record,
+                                         base: Record) -> None:
+        """A rejected point is evidence, not a fresh candidate after a new Q."""
+        domain = continuation._domain(initial["center_hex"], store.bundle, base)
+>       selected = domain.controls(continuation.n.decode(proposed["offset_hex"], 7))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'offset_hex'
+
+src/space_nav/research_e47/native_entry.py:426: KeyError
+_ test_checked_parent_mutation_fails_before_alias_or_duplicate_use[candidate] __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11187f8c0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/pytest/test_checked_parent_mutation_f2')
+which = 'candidate'
+
+    @pytest.mark.parametrize("which", ["event", "process", "candidate", "extra-event"])
+    def test_checked_parent_mutation_fails_before_alias_or_duplicate_use(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+        from space_nav.research_e47 import native_entry as entry, seed
+    
+        f = E47Parent(monkeypatch, tmp_path, rejected=True)
+        store = f.open()
+        initial = seed.initial(f.value, store)
+        paths = {"event": "events/event-00000000.json", "process": "process.json",
+                 "candidate": "observations/case-00000000/case.json",
+                 "extra-event": "events/event-00000001.json"}
+        path = f.parent.root / paths[which]
+        put(path, {"tampered": True})
+        calls = len(f.original.physical.events)
+        with pytest.raises(ValueError, match="custody changed"):
+            store.row("baseline-T2")
+        with pytest.raises(ValueError, match="custody changed"):
+>           entry._reject_duplicate_parent_candidate(store, initial, {}, f.base)
+
+tests/test_e47_parent_check.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+store = <space_nav.research_e47.seed.SeededObservations object at 0x1067a5310>
+initial = {'center_hex': ['0x1.42b91c46fe28ap-2', '0x1.d0ad2c80276eap-3', '0x1.4950850577bb1p+11', '0x1.8da8124947cdfp+1', '-0x1...ics': {'reasons': [], 'structural_failures': []}, ...}, 'radius_hex': '0x1.8000000000000p-1', 't2': 'baseline-T2', ...}
+proposed = {}
+base = {'cutoff': [], 'manifest': {'forces': {'collision': {'surfaces': [{'body': 'Moon', 'guard_radius_m': 1.0}, {'body': 'M...580d34fc3a4956d501475c2'}, ...}, 'mass_rate': '0x1.646aa98667af0p-12', 'runtime_tangent': '-0x1.0000000000000p+0', ...}
+
+    def _reject_duplicate_parent_candidate(store: Any, initial: Record, proposed: Record,
+                                         base: Record) -> None:
+        """A rejected point is evidence, not a fresh candidate after a new Q."""
+        domain = continuation._domain(initial["center_hex"], store.bundle, base)
+>       selected = domain.controls(continuation.n.decode(proposed["offset_hex"], 7))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'offset_hex'
+
+src/space_nav/research_e47/native_entry.py:426: KeyError
+_ test_checked_parent_mutation_fails_before_alias_or_duplicate_use[extra-event] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1063358b0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/pytest/test_checked_parent_mutation_f3')
+which = 'extra-event'
+
+    @pytest.mark.parametrize("which", ["event", "process", "candidate", "extra-event"])
+    def test_checked_parent_mutation_fails_before_alias_or_duplicate_use(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+        from space_nav.research_e47 import native_entry as entry, seed
+    
+        f = E47Parent(monkeypatch, tmp_path, rejected=True)
+        store = f.open()
+        initial = seed.initial(f.value, store)
+        paths = {"event": "events/event-00000000.json", "process": "process.json",
+                 "candidate": "observations/case-00000000/case.json",
+                 "extra-event": "events/event-00000001.json"}
+        path = f.parent.root / paths[which]
+        put(path, {"tampered": True})
+        calls = len(f.original.physical.events)
+        with pytest.raises(ValueError, match="custody changed"):
+            store.row("baseline-T2")
+        with pytest.raises(ValueError, match="custody changed"):
+>           entry._reject_duplicate_parent_candidate(store, initial, {}, f.base)
+
+tests/test_e47_parent_check.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+store = <space_nav.research_e47.seed.SeededObservations object at 0x10624ec60>
+initial = {'center_hex': ['0x1.42b91c46fe28ap-2', '0x1.d0ad2c80276eap-3', '0x1.4950850577bb1p+11', '0x1.8da8124947cdfp+1', '-0x1...ics': {'reasons': [], 'structural_failures': []}, ...}, 'radius_hex': '0x1.8000000000000p-1', 't2': 'baseline-T2', ...}
+proposed = {}
+base = {'cutoff': [], 'manifest': {'forces': {'collision': {'surfaces': [{'body': 'Moon', 'guard_radius_m': 1.0}, {'body': 'M...580d34fc3a4956d501475c2'}, ...}, 'mass_rate': '0x1.646aa98667af0p-12', 'runtime_tangent': '-0x1.0000000000000p+0', ...}
+
+    def _reject_duplicate_parent_candidate(store: Any, initial: Record, proposed: Record,
+                                         base: Record) -> None:
+        """A rejected point is evidence, not a fresh candidate after a new Q."""
+        domain = continuation._domain(initial["center_hex"], store.bundle, base)
+>       selected = domain.controls(continuation.n.decode(proposed["offset_hex"], 7))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'offset_hex'
+
+src/space_nav/research_e47/native_entry.py:426: KeyError
+_ test_second_read_authenticates_exact_bytes_even_after_custody_check[candidate] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104e313d0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/pytest/test_second_read_authenticates1')
+which = 'candidate'
+
+    @pytest.mark.parametrize("which", ["event", "candidate"])
+    def test_second_read_authenticates_exact_bytes_even_after_custody_check(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
+        from test_e47_continuous_bridge import E47Parent
+        from space_nav.research_e47 import native_entry as entry, seed
+    
+        f = E47Parent(monkeypatch, tmp_path, rejected=True)
+        store = f.open()
+        initial = seed.initial(f.value, store)
+        receipt = pc.read(f.check_path)
+        if which == "event":
+            actual = pc.validate
+    
+            def validated(value: Record, **kwargs: Any) -> Record:
+                checked = actual(value, **kwargs)
+                put(f.parent.root / "events/event-00000000.json", {"changed_after_check": True})
+                return checked
+    
+            monkeypatch.setattr(pc, "validate", validated)
+            with pytest.raises(ValueError, match="changed during read"):
+                pc.events(receipt, f.parent.root)
+        else:
+            original = pc.events
+    
+            def checked_events(value: Record, parent: Path) -> list[Record]:
+                result = original(value, parent)
+                put(parent / "observations/case-00000000/case.json", {"changed_after_check": True})
+                return result
+    
+            monkeypatch.setattr(pc, "events", checked_events)
+            with pytest.raises(ValueError, match="changed during read"):
+>               entry._reject_duplicate_parent_candidate(store, initial, {}, f.base)
+
+tests/test_e47_parent_check.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+store = <space_nav.research_e47.seed.SeededObservations object at 0x111e72a20>
+initial = {'center_hex': ['0x1.42b91c46fe28ap-2', '0x1.d0ad2c80276eap-3', '0x1.4950850577bb1p+11', '0x1.8da8124947cdfp+1', '-0x1...ics': {'reasons': [], 'structural_failures': []}, ...}, 'radius_hex': '0x1.8000000000000p-1', 't2': 'baseline-T2', ...}
+proposed = {}
+base = {'cutoff': [], 'manifest': {'forces': {'collision': {'surfaces': [{'body': 'Moon', 'guard_radius_m': 1.0}, {'body': 'M...580d34fc3a4956d501475c2'}, ...}, 'mass_rate': '0x1.646aa98667af0p-12', 'runtime_tangent': '-0x1.0000000000000p+0', ...}
+
+    def _reject_duplicate_parent_candidate(store: Any, initial: Record, proposed: Record,
+                                         base: Record) -> None:
+        """A rejected point is evidence, not a fresh candidate after a new Q."""
+        domain = continuation._domain(initial["center_hex"], store.bundle, base)
+>       selected = domain.controls(continuation.n.decode(proposed["offset_hex"], 7))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'offset_hex'
+
+src/space_nav/research_e47/native_entry.py:426: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_e47_parent_check.py::test_checked_parent_mutation_fails_before_alias_or_duplicate_use[event]
+FAILED tests/test_e47_parent_check.py::test_checked_parent_mutation_fails_before_alias_or_duplicate_use[process]
+FAILED tests/test_e47_parent_check.py::test_checked_parent_mutation_fails_before_alias_or_duplicate_use[candidate]
+FAILED tests/test_e47_parent_check.py::test_checked_parent_mutation_fails_before_alias_or_duplicate_use[extra-event]
+FAILED tests/test_e47_parent_check.py::test_second_read_authenticates_exact_bytes_even_after_custody_check[candidate]
+5 failed, 92 passed in 225.69s (0:03:45)

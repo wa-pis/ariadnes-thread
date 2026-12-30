@@ -1,0 +1,11 @@
+--- before
++++ after
+@@ -34,6 +34,8 @@
+     def __init__(self, monkeypatch: pytest.MonkeyPatch, root: Path, *, rejected: bool = False,
+                  rejected_t2_confirmed: bool = False, closed: bool = False,
+                  deferred_model: bool = False) -> None:
++        # Manufactured old-process facts pin the actual interpreter, including under Conda's alias.
++        monkeypatch.setattr(sys, "executable", str(Path(sys.executable).resolve(strict=True)))
+         repo, old_sources, new_sources, runtime = source_fixture(root)
+         f = self.original = SeedFixture(monkeypatch, root, sources=old_sources,
+             next_sources=new_sources, runtime=runtime,

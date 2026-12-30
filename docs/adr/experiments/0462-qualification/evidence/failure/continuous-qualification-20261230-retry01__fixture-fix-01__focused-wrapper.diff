@@ -1,0 +1,20 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/run-focused.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/run-focused.py
+@@ -10,14 +10,14 @@
+ root = Path(__file__).resolve().parent / 'pre-freeze-focused-01'
+ root.mkdir()
+ python = '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12'
+-files = ['test_e47_coordinate_handoff.py', 'test_e47_coverage_expansion.py',
++files = ['test_e47_continuous_bridge.py', 'test_e47_validation_entry.py', 'test_e47_coordinate_handoff.py', 'test_e47_coverage_expansion.py',
+          'test_e47_frozen_compat.py', 'test_e47_imported_scope_refresh.py',
+          'test_e47_optimization_scope.py', 'test_e47_parent_check.py',
+          'test_e47_terminal_parent.py', 'test_e47_validation.py', 'test_e47_seed.py']
+ commands = [
+-    ('ruff', [python, '-IB', '-m', 'ruff', 'check', 'src', 'tests']),
++    ('ruff', ['/opt/homebrew/Caskroom/miniforge/base/bin/conda', 'run', '--no-capture-output', '-n', 'space-nav', 'ruff', 'check', 'src', 'tests']),
+     ('openspec', ['openspec', 'validate', 'refine-physical-trajectory', '--strict']),
+-    ('pytest', [python, '-IB', '-m', 'pytest', '-q', '-ra', '--offline',
++    ('pytest', ['/opt/homebrew/Caskroom/miniforge/base/bin/conda', 'run', '--no-capture-output', '-n', 'space-nav', 'python', '-m', 'pytest', '-q', '-ra', '--offline', '-k', 'not actual_cold and not persisted_recursive and not semantic_starting_plan',
+                 *['tests/' + name for name in files],
+                 '--basetemp', str(root / 'pytest')]),
+ ]

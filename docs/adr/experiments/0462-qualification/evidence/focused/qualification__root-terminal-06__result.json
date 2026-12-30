@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_e47_terminal_parent.py",
+    "tests/test_e47_continuous_bridge.py",
+    "-k",
+    "terminal or scope_uses_same_controller",
+    "--basetemp",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/root-terminal-06/pytest"
+  ],
+  "cpu_s": 23.079811999999997,
+  "elapsed_s": 23.100904582999647,
+  "maximum_rss_bytes": 205012992,
+  "pins_unchanged": true,
+  "raw_wait_status": 0,
+  "returncode": 0,
+  "scope": "focused artificial evaluator/parent facts; not full frozen-source qualification",
+  "source_test_pins": {
+    "src/space_nav/research_e41/continuation.py": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed",
+    "src/space_nav/research_e47/native_entry.py": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9",
+    "src/space_nav/research_e47/policy.py": "6825500957bd9b3bf046aba269b6ae89e0dd36669aaaf2be59f02b1c3aff2cf5",
+    "src/space_nav/research_e47/seed.py": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697",
+    "tests/test_e47_continuous_bridge.py": "2c2b89d8d3d943db48983e42f3276872490b612138a13de6371a56a739a4ac7b",
+    "tests/test_e47_seed.py": "e4ffaef6da6ae08b0058fb0f1a3b64ebccfb8c58223c009482c9d1c0b6bbd65e",
+    "tests/test_e47_terminal_parent.py": "8dfafa94bf17fad6a749bfc76aa6a83b24b14f908510bb6a0d6704d200305110"
+  }
+}

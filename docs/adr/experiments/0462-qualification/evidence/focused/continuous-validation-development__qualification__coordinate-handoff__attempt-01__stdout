@@ -1,0 +1,140 @@
+FF..FF                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-observed] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105f21b80>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-289/test_audited_coordinate_parent0')
+kind = 'coordinate-observed'
+
+    @pytest.mark.parametrize('kind', ['coordinate-observed', 'coordinate-invalidated'])
+    def test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, kind: str) -> None:
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coordinate_handoff.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:84: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_ test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-invalidated] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106d97fe0>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-289/test_audited_coordinate_parent1')
+kind = 'coordinate-invalidated'
+
+    @pytest.mark.parametrize('kind', ['coordinate-observed', 'coordinate-invalidated'])
+    def test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, kind: str) -> None:
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coordinate_handoff.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:84: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+______ test_new_coordinate_kind_still_requires_exact_model_reconstruction ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105f22690>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-289/test_new_coordinate_kind_still0')
+
+    def test_new_coordinate_kind_still_requires_exact_model_reconstruction(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coordinate_handoff.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:84: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+_______ test_coordinate_parent_raw_custody_is_rechecked_before_alias_use _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107512180>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-289/test_coordinate_parent_raw_cus0')
+
+    def test_coordinate_parent_raw_custody_is_rechecked_before_alias_use(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+>       f = E47Parent(monkeypatch, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_coordinate_handoff.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:84: in __init__
+    process_fixture(self.parent, self.prefix, repo, self.receipt_root)
+tests/test_e47_parent_check.py:57: in process_fixture
+    "executable": pc.descriptor(Path(sys.executable)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:89: in descriptor
+    return {"path": str(safe(path)), "sha256": sha(path)}
+                        ^^^^^^^^^^
+src/space_nav/research_e47/parent_check.py:74: in safe
+    require(path.is_absolute() and ".." not in path.parts
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False, message = 'unsafe old-check path'
+
+    def require(value: bool, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: unsafe old-check path
+
+src/space_nav/research_e47/parent_check.py:58: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_e47_coordinate_handoff.py::test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-observed]
+FAILED tests/test_e47_coordinate_handoff.py::test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-invalidated]
+FAILED tests/test_e47_coordinate_handoff.py::test_new_coordinate_kind_still_requires_exact_model_reconstruction
+FAILED tests/test_e47_coordinate_handoff.py::test_coordinate_parent_raw_custody_is_rechecked_before_alias_use
+4 failed, 2 passed in 12.65s

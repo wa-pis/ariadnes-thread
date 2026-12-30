@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/checks-final/recorder-pin/run-full.py", line 73, in <module>
+    require(launch['qualification_sha256'] == digest({
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 34, in require
+    raise ValueError(f"E37: {message}")
+ValueError: E37: full qualification plan source, recorder or concrete operands differ

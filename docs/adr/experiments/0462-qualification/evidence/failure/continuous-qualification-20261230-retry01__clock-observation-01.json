@@ -1,0 +1,55 @@
+{
+  "actual_power_identity": {
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "-w",
+      "33757"
+    ],
+    "birth": [
+      1798599081,
+      500278
+    ],
+    "coalitions": [
+      40911,
+      40912
+    ],
+    "executable": "/usr/bin/caffeinate",
+    "pid": 33867,
+    "ppid": 1
+  },
+  "cause": "undetermined; sleep, user action and clock adjustment are not established",
+  "checkout_writes": 0,
+  "earlier": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/monitor/67958632011583.json",
+    "sha256": "bf005131092e4b818b931fdc7e9a0d1b81cf927dfd5d84ee83c5b27a934da832"
+  },
+  "later": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/monitor/68060898501125.json",
+    "sha256": "027ec4ae02f54d74f743c85a94315bd5cac99f859064cbf481d37d59aeaa0900"
+  },
+  "monotonic_delta_s": 102.266489542,
+  "original_observer_identity_unchanged": true,
+  "pmset_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/clock-01-pmset.process.json",
+    "sha256": "f42320a11c360133df83e6d8d1674e6f4497df8271b98e3113e8a851992e666d"
+  },
+  "pmset_stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/clock-01-pmset.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "pmset_stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/clock-01-pmset.stdout",
+    "sha256": "e482028a4c19804c9af1f49be0ae1735ab1a308a682e91a526df846c355f0d33"
+  },
+  "power_identity_unchanged": true,
+  "power_started": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/sleep-inhibitor-full-01/started.json",
+    "sha256": "a3341983a1d9772c2f969fef462f8dd2884ea20817fdd2656c2e1610e1e3a748"
+  },
+  "qualification_elapsed_clock": "Python monotonic; distinct from UTC envelope or uninterrupted awake duration",
+  "schema": "ariadna-e47-clock-envelope-observation-v1",
+  "scientific_dispatches": 0,
+  "utc_delta_s": 1019.598298,
+  "utc_minus_monotonic_delta_s": 917.331808458
+}

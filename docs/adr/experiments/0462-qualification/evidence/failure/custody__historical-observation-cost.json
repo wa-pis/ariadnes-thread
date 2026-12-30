@@ -1,0 +1,97 @@
+{
+  "utc": "2026-12-29T17:28:34.668857+00:00",
+  "read_only": true,
+  "historical_rows": [
+    {
+      "case": "case-00000000",
+      "observation_sha256": "4066349ce77ba3c75da00efd1999f0986b70b843557ac5e86744dd90eb3993b4",
+      "resources": {
+        "cpu_s": 460.159854,
+        "elapsed_s": 464.2134980419978,
+        "ephemeris_query_count": null,
+        "ephemeris_query_count_status": "unavailable",
+        "maximum_resident_set_size": 1233747968
+      },
+      "resource_sha256_matches_observation": false,
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "forward_source": null
+    },
+    {
+      "case": "case-00000001",
+      "observation_sha256": "50438ccbab558cd9cbf63cf0dcbdd6b0efd57a3896177ce4f6dddd02907602e5",
+      "resources": {
+        "cpu_s": 538.3414949999999,
+        "elapsed_s": 545.5531169159985,
+        "ephemeris_query_count": null,
+        "ephemeris_query_count_status": "unavailable",
+        "maximum_resident_set_size": 1300856832
+      },
+      "resource_sha256_matches_observation": false,
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "forward_source": null
+    },
+    {
+      "case": "case-00000006",
+      "observation_sha256": "f1c6c63ec0b21b5755e3fb2daf04f61230105167bbecd516788f6f3f25e53988",
+      "resources": {
+        "cpu_s": 455.46400300000005,
+        "elapsed_s": 458.99000087499735,
+        "ephemeris_query_count": null,
+        "ephemeris_query_count_status": "unavailable",
+        "maximum_resident_set_size": 1393868800
+      },
+      "resource_sha256_matches_observation": false,
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "forward_source": null
+    },
+    {
+      "case": "case-00000007",
+      "observation_sha256": "02ba45daf204c64df6131130758d3baa32fb57abf1c05213ce9e7ae6642431bd",
+      "resources": {
+        "cpu_s": 499.8610579999995,
+        "elapsed_s": 508.0004267910008,
+        "ephemeris_query_count": null,
+        "ephemeris_query_count_status": "unavailable",
+        "maximum_resident_set_size": 1473724416
+      },
+      "resource_sha256_matches_observation": false,
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "forward_source": null
+    },
+    {
+      "case": "case-00000009",
+      "observation_sha256": "f222efdb85191592a7bea11ae8dbb4b0f6e6e1bbe4f3a3de8f1d50892df92937",
+      "resources": {
+        "cpu_s": 479.7416859999994,
+        "elapsed_s": 486.84178820799934,
+        "ephemeris_query_count": null,
+        "ephemeris_query_count_status": "unavailable",
+        "maximum_resident_set_size": 1473724416
+      },
+      "resource_sha256_matches_observation": false,
+      "attempted_arcs": 4399,
+      "reused_native_arcs": 0,
+      "forward_source": null
+    },
+    {
+      "case": "case-00000021",
+      "observation_sha256": "e3cd84e232faaeda9e80ca1be7db7167aa5435f314921ec33980007ecf3cc4bf",
+      "resources": {
+        "cpu_s": 21.74180499999966,
+        "elapsed_s": 24.106946250001783,
+        "ephemeris_query_count": null,
+        "ephemeris_query_count_status": "unavailable",
+        "maximum_resident_set_size": 1784152064
+      },
+      "resource_sha256_matches_observation": false,
+      "attempted_arcs": 1,
+      "reused_native_arcs": 4398,
+      "forward_source": "case-00000006"
+    }
+  ],
+  "scope": "Measured elapsed/CPU for completed observations; maximum RSS is process-lifetime maximum at observation seal, not independent per-observation peak. Exact next-step cost depends on control words and qualified dependency reuse; these are observations, not a hard resource budget. Full independent prefix validation remains separate."
+}

@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-29T17:25:05.462975+00:00",
+  "target_scientific_pid": 16236,
+  "target_observer_pid": 16226,
+  "selected_process_rows": [
+    "72166 72157 Tue Dec 29 21:24:40 2026     /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python -IB /Users/agrudin/ariadna/e47-implementation-20261229/custody/audit-guard.py check /Users/agrudin/ariadna/e46-recovery-20261228/science-01/run /Users/agrudin/ariadna/e47-implementation-20261229/custody/frozen-source"
+  ],
+  "original_pids_present": false,
+  "selection": "Original PIDs plus Python e46/continuation_entry/scientific-supervisor commands; does not classify independently running E47 saved-only checker as physical science.",
+  "remote_command": [
+    "git",
+    "ls-remote",
+    "origin",
+    "refs/heads/dev",
+    "refs/heads/fix/ci-performance"
+  ],
+  "remote_returncode": 0,
+  "remote_stdout": "bc662f135d0fe88ef49eaa9d1893be103e7da135\trefs/heads/dev\n141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2\trefs/heads/fix/ci-performance\n",
+  "remote_stderr": "",
+  "read_only": true,
+  "signals_sent": false,
+  "restart": false,
+  "claim_acquisition": false
+}

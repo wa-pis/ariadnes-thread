@@ -1,0 +1,32 @@
+{
+  "original_context_sha256": "d66e6638d17746a051e964c6373aa6ec74b470d1b9d0c6b85b11541049cf7c9c",
+  "original_resource_sha256": "8f3ad59cf47f979baefd4fe2708f8126ce69d1a08e36109ad20e9a7930b6532d",
+  "manufactured_new_qualification_resource_sha256": "54dd255102d603bbb7742ed4d1ea510e8179b233a4e4b5dc99bf48dd2ae6a444",
+  "exact_original_physical_context_equal_after_allowed_metadata_update": true,
+  "original_sources": 171,
+  "new_sources": 179,
+  "compatibility": {
+    "old_sources_sha256": "3a4b3b102704b5bcb011a8f402cbd6092544faba338cc7a822b3ba980bb24ef7",
+    "new_sources_sha256": "5a95f39a35c505de32ec9a3a3f1d5dc46617cffae422ae257c2be4ee81a53cb9",
+    "changed": {
+      "src/space_nav/research_e41/continuation.py": {
+        "old": "27c69998a76066ec9259326864e7c8fd3a27b0d61fe3694cb68308115532bb3c",
+        "new": "1612aa140690effedb0c2f11ede9f8847f2950d34352d74fc7c93ec415276749"
+      }
+    },
+    "added": {
+      "src/space_nav/research_e47/__init__.py": "47f4232197326f30c75093591b50fada4ef8639c43825503e76b5497b276cbed",
+      "src/space_nav/research_e47/__main__.py": "18d83487ecc1af37d138ed4761c2bf28e51c51266731490e4f3672510f668726",
+      "src/space_nav/research_e47/model.py": "2dab4807ba860902c6cd5d89bc6cace3b355453d6e80c20d0c2e783e97b56459",
+      "src/space_nav/research_e47/native_entry.py": "d48429a4a0a6171826bd0c8d87f1f3c0bc7789a1a03242efe8fd53695e118421",
+      "src/space_nav/research_e47/optimization.py": "0e4ca8c15e1edccf2c0261e50c6ee19757d0f89602806f5f1a2ee753cc4aa82e",
+      "src/space_nav/research_e47/policy.py": "5948a1a303a21265ab9afe7c616a982e05caf5e1c4ebebff6ec5977a659753c2",
+      "src/space_nav/research_e47/seed.py": "e27017ea677e87a0712796f498adc44dbb8cea16e05653402d04d53dd7ef8612",
+      "src/space_nav/research_e47/trust.py": "98e4d043583ad71f443aa840892534f91b187da6785ed7880585307147aed9f8"
+    }
+  },
+  "scientific_imports": [],
+  "native_integrations": 0,
+  "optimizer_calls": 0,
+  "status": "Static original retained-domain receipt check only; dummy newQ supplies no execution authority."
+}

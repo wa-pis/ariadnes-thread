@@ -1,0 +1,148 @@
+{
+  "cold_actual_seed": {
+    "path": "docs/adr/experiments/0462-qualification/cold-seed/result.json",
+    "sha256": "9b31f74c62f8bc392bff6416d4f1058d385b80c212ef13c7eda3ee0be0c8c086"
+  },
+  "cold_saved": {
+    "path": "docs/adr/experiments/0462-qualification/cold-saved/result.json",
+    "sha256": "acc9c21def5b422145035cc66eb617c790a011faf8149a03f030fe3880fe85b6"
+  },
+  "cold_saved_scope": "Historical observed-E46 regression/parity, not the next scientific proposal",
+  "controlled_audit": {
+    "artifact_valid": true,
+    "capture_complete": true,
+    "controller_arcs": 8796,
+    "direct_internal_observation": false,
+    "errors": [],
+    "first_error": null,
+    "manifest_sha256": "4656a93d1eedee4e3dcfb022c1e1a58def9422242efd0779c08f4f4b267c1f3a",
+    "maximum_ballistic_position_m": 0.00021316487702076358,
+    "maximum_ballistic_velocity_m_s": 0.0,
+    "maximum_profile_mass_kg": 9.094947017729282e-13,
+    "maximum_profile_position_m": 0.009088955585391823,
+    "maximum_profile_velocity_m_s": 2.0618730823235526e-11,
+    "origin_controls": 9,
+    "physical_validation": false,
+    "plan_sha256": "dbff439062c31509fc693f2377a61b4736448020b18f11efd1382c0d475da8cb",
+    "primitive_controls": 17590,
+    "qualified": true,
+    "schema": "ariadna-e45-controlled-native-audit-v1",
+    "target_closure": false
+  },
+  "controlled_process": {
+    "attempted_native_arcs": 8796,
+    "cpu_s": 355.348045,
+    "dependency_capture_errors": [],
+    "elapsed_s": 362.87871345799067,
+    "first_error": null,
+    "maximum_process_rss_to_date_bytes": 1331822592,
+    "primitive_controls": 17590,
+    "returned_native_arcs": 8796
+  },
+  "dynamic_controlled_audit": {
+    "artifact_valid": true,
+    "capture_complete": true,
+    "controller_arcs": 50,
+    "direct_internal_observation": false,
+    "errors": [],
+    "first_error": null,
+    "full_mission_claim": false,
+    "manifest_sha256": "e845bb8a7c635bfefb27c21441f866b2729c176dbae952030ab83af71fee6cad",
+    "physical_validation": false,
+    "plan_sha256": "7fd4dcb4549bd2374b4ff4ff234c8b3db06be9a9f1fe34b9d216e58ea045da45",
+    "primitive_controls": 4,
+    "qualified": true,
+    "schema": "ariadna-e46-dynamic-controls-audit-v1",
+    "target_closure": false,
+    "zero_ode_native_calls": 2
+  },
+  "dynamic_controlled_process": {
+    "attempted_native_arcs": 50,
+    "cpu_s": 13.720122000000003,
+    "dependency_capture_errors": [],
+    "elapsed_s": 13.737027708993992,
+    "first_error": {
+      "message": "manufactured dynamic-prefix stop after admitted endpoint",
+      "stage": "transit-coast-0001",
+      "type": "ValueError"
+    },
+    "maximum_process_rss_to_date_bytes": 1307574272,
+    "primitive_controls": 4,
+    "returned_native_arcs": 50,
+    "unexpected_error": null
+  },
+  "dynamic_fixture": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/pytest/pytest-of-agrudin/pytest-3/test_dynamic_native_prefix_ori0",
+  "fixed_fixture": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/pytest/pytest-of-agrudin/pytest-3/test_frozen_ignition_clock_ori0",
+  "frozen_base_head": "9cc084f6e8886dd7f779404722b3d7f0648a274b",
+  "frozen_file_count": 6739,
+  "full_result": {
+    "cpu_system_s": 754.219172,
+    "cpu_user_s": 11480.771606,
+    "elapsed_s": 12352.394255958992,
+    "exit_code": 0,
+    "frozen_checkout": true,
+    "log_sha256": {
+      "make.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "make.stdout": "fca5dbc774bb545ab240dfdcd6fab03f4591c304b06056b8d45fb4928763a612"
+    },
+    "maximum_resident_set_size_bytes": 1732067328,
+    "owner_runtime_unchanged": true,
+    "raw_wait_status": 0,
+    "scientific_runtime_unchanged": true,
+    "source_count": 183,
+    "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c"
+  },
+  "lifecycle_proof": {
+    "path": "docs/adr/experiments/0462-qualification/lifecycle-proof.json",
+    "sha256": "da880cffe15f27b6d593c2ff1f97d4dece2d05fbc0ef99b6dffd7fa5cdff42a4"
+  },
+  "live": {
+    "cpu_s": null,
+    "deselected": 12756,
+    "errors": 0,
+    "failed": 0,
+    "maximum_rss_bytes": null,
+    "passed": 532,
+    "pytest_reported_elapsed_s": 1235.65,
+    "raw_summary": "532 passed, 12756 deselected in 1235.65s (0:20:35)",
+    "resource_scope": "pytest summary elapsed; per-lane CPU/RSS unmeasured",
+    "skipped": 0,
+    "warnings": 0,
+    "xfailed": 0,
+    "xpassed": 0
+  },
+  "native_collection_repeated": false,
+  "physical_validation": false,
+  "portable": {
+    "cpu_s": null,
+    "deselected": 532,
+    "errors": 0,
+    "failed": 0,
+    "maximum_rss_bytes": null,
+    "passed": 12703,
+    "pytest_reported_elapsed_s": 11085.31,
+    "raw_summary": "12703 passed, 53 skipped, 532 deselected in 11085.31s (3:04:45)",
+    "resource_scope": "pytest summary elapsed; per-lane CPU/RSS unmeasured",
+    "skipped": 53,
+    "warnings": 0,
+    "xfailed": 0,
+    "xpassed": 0
+  },
+  "power_cleanup": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/sleep-inhibitor-full-01/finished/result.json",
+      "sha256": "a19634680b11e7d495ef7db9c46d45a917eeb3907396119a5ed5eaefb2834fe6"
+    }
+  ],
+  "represented_starting_points": 13,
+  "retained_mission_dispatch": false,
+  "root_owner_verdict": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/final-validation/result.json",
+    "sha256": "c575d3428d1ebcfbdd570d33691037f86ecfc8148f6b87655e301d7d2c1489cd"
+  },
+  "same_pytest_generation": true,
+  "schema": "ariadna-e47-full-qualification-suites-v1",
+  "spice_query_count": null,
+  "starting_action": "model-validation",
+  "target_closure": false
+}

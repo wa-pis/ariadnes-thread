@@ -1,0 +1,63 @@
+{
+  "claims_consumed": 0,
+  "coverage_review": "Explicit coverage action and original-parent refusal binding/typed symmetric initial-refresh hooks inspected. No material gap found in this delta. Full28 shared engine; model flags unchanged; excludes numerical-error/cancellation/representation-collapse. Not final tests or newQ.",
+  "findings": [
+    {
+      "fix": "Exact rebuilt plan must admitted is True.",
+      "id": "R1",
+      "issue": "Refused model-validation plan labelled initial_action_admitted true.",
+      "status": "resolved-structurally"
+    },
+    {
+      "fix": "Same-boundary read-only action before mkdir/claim; exact postclaim comparison; preclaim resources separate.",
+      "id": "R2",
+      "issue": "Continuous initial-action failure after permanent claim.",
+      "status": "resolved-structurally"
+    },
+    {
+      "fix": "Both explicit coordinate kinds now allowed E47-only, retaining full model audit/custody.",
+      "id": "R3",
+      "issue": "E47 seed rejected maintained coordinate model kinds.",
+      "status": "source-fixed-regression-pending"
+    },
+    {
+      "id": "R4",
+      "issue": "Real closed-pair handoff retains OLD predictor (deferred_update_reason closed-actual-pair), anchored at previous accepted center. terminal_plan accepts new closed pair but shared _initial requires old predictor baseline/inputcenter match new pair, potentially failing after claim. Existing closed fixture rebuilds predictor at new point and misses reachable state.",
+      "required_contract": "Terminal-only unused historical predictor exception: original model still audited and unchanged, BOTHactualclosed rows/fullprofile/physical gates; same preclaim/drive/audit rule. No fake model reanchor; first/None anchor guards strict. Deferred-predictor-shape regression and original controller branch evidence.",
+      "status": "material-assigned-to-root-and-model"
+    }
+  ],
+  "native_calls": 0,
+  "reviewer_source_test_or_canonical_writes": 0,
+  "schema": "ariadna-e47-root-source-api-review-findings-v2",
+  "snapshot": {
+    "src/space_nav/research_e41/continuation.py": {
+      "bytes": 34840,
+      "sha256": "5bc794e884c06a2238127b320e2155d2ef5793f7c011490bb794961152be28b1"
+    },
+    "src/space_nav/research_e47/native_entry.py": {
+      "bytes": 40740,
+      "sha256": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9"
+    },
+    "src/space_nav/research_e47/policy.py": {
+      "bytes": 6346,
+      "sha256": "e04a90a6c66521f3df8481a1cb4bb3c581c0861dee9e81a62387dbbb1ad78792"
+    },
+    "src/space_nav/research_e47/seed.py": {
+      "bytes": 19089,
+      "sha256": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697"
+    },
+    "src/space_nav/research_e47/validation.py": {
+      "bytes": 13663,
+      "sha256": "cb64f4d62d6187f1906044eb385311ed902a2fa485acff3f361b9fa0eaf5d935"
+    },
+    "tests/test_e47_continuous_bridge.py": {
+      "bytes": 17307,
+      "sha256": "1f911d4218dc44fe4e112158c491b5ee0a55abd2665fc5ffb7ade42f5e992f29"
+    },
+    "tests/test_e47_terminal_parent.py": {
+      "bytes": 3488,
+      "sha256": "cd70c900d07cc7ffe7b07c67ee5e89cfb1f1358f751f2901faea05ae7d63505a"
+    }
+  }
+}

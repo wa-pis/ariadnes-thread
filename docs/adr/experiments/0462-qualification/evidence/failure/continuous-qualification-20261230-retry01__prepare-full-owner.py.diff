@@ -1,0 +1,11 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-full-owner.py
++++ prepare-full-owner.py
+@@ -29,7 +29,7 @@
+ output.mkdir()
+ plan_path = output/'plan.json'
+ helper = Path(proof['helper_descriptor']['path'])
+-value = owner.plan({'schema': owner.PLAN, 'label': 'org.ariadna.e47.continuous.fullqualification.20261230.01',
++value = owner.plan({'schema': owner.PLAN, 'label': 'org.ariadna.e47.continuous.fullqualification.20261230.02',
+     'uid': os.getuid(), 'argv': [current_runtime['executable'], '-IB', str(root/'run-full.py'), str(proof_path)],
+     'cwd': str(repo), 'output': str(output), 'interactive_app_identity': app,
+     'qualification_sha256': digest({'purpose': 'full Make qualification only', 'sources': current_sources}),

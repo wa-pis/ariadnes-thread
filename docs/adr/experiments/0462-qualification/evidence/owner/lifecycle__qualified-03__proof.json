@@ -1,0 +1,101 @@
+{
+  "cases": {
+    "app_quit_relaunch": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/app_quit_relaunch.json",
+      "sha256": "79153a9cd0947ea20611b29a242d550992ac232fc7b2e7156bef74498248bfe7"
+    },
+    "duplicates": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/duplicates.json",
+      "sha256": "0b41d9e3ed5b644602101518b13047116571064c95cbaba59d7812bd508047cf"
+    },
+    "explicit_cancel": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/explicit_cancel.json",
+      "sha256": "f39ee032d26f8b1d9e721846efcd523e474dc51112a4c71fa27e261373a50392"
+    },
+    "observer_death": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/observer_death.json",
+      "sha256": "3f452b0d0e5d6b29759c05374d27c7fb442c3c3b113b5a6786c5b7b41ddf617f"
+    },
+    "worker_death": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/worker_death.json",
+      "sha256": "9e05c796a797b3c3710787df5d72bff29cb3c595518122f5e341c27275f6a161"
+    }
+  },
+  "cleanup": {
+    "jobs": [
+      {
+        "absent": true,
+        "bootout_returncode": 3,
+        "target": "gui/501/org.ariadna.e47.artificial.run-03.observer-death"
+      },
+      {
+        "absent": true,
+        "bootout_returncode": 3,
+        "target": "gui/501/org.ariadna.e47.artificial.run-03.worker-death"
+      },
+      {
+        "absent": true,
+        "bootout_returncode": 3,
+        "target": "gui/501/org.ariadna.e47.artificial.run-03.explicit-cancel"
+      },
+      {
+        "absent": true,
+        "bootout_returncode": 3,
+        "target": "gui/501/org.ariadna.e47.artificial.run-03.duplicate-consumed"
+      },
+      {
+        "absent": true,
+        "bootout_returncode": 3,
+        "target": "gui/501/org.ariadna.e47.artificial.run-03.duplicate-active"
+      },
+      {
+        "absent": true,
+        "bootout_returncode": 3,
+        "target": "gui/501/org.ariadna.e47.artificial.run-03.app-quit-relaunch"
+      }
+    ],
+    "operations": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-03/operations.json",
+      "sha256": "cd8d76338e83450414c3c1241fb008f93407148caf8a70f976894d2b019badf5"
+    }
+  },
+  "helper_descriptor": {
+    "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+    "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+  },
+  "owner_sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86",
+  "reviewed": true,
+  "runtime_descriptor": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/runtime.json",
+    "sha256": "d4802305b0d813508ea2a7b66754ef77295c4a21bbb14f3ff2e97459cf06e8d9"
+  },
+  "schema": "ariadna-manual-one-shot-lifecycle-proof-v1",
+  "scope": {
+    "app_quit_relaunch_target": "synthetic-launchservices-client",
+    "artificial": true,
+    "interactive_app_executable_sha256": "aa966b9a351ecb6aecfa31ae6dc4c54c1dff5829ea7f1435d143368594dcce57",
+    "interactive_app_identity": {
+      "argv": [
+        "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+      ],
+      "birth": [
+        1798564960,
+        317228
+      ],
+      "coalitions": [
+        18427,
+        21091
+      ],
+      "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+      "pid": 68882,
+      "ppid": 1
+    },
+    "no_restart": true,
+    "no_schedule": true,
+    "science": false
+  },
+  "template_descriptor": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/launchd-template.json",
+    "sha256": "45bbe94097cc7a822cea2ff7ac3155f173b37d98fd040c7e75d1e7e2a8a7fc6f"
+  }
+}

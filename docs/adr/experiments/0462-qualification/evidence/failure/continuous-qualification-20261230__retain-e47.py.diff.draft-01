@@ -1,0 +1,234 @@
+--- prior-retention/retain-e47.py
++++ retain-e47.py
+@@ -1,4 +1,4 @@
+-"""Prepare E47 Q only from completed, frozen, same-generation evidence.
++"""Prepare continuous E47 Q from completed, frozen, same-generation evidence.
+ 
+ Scaffold: do not invoke until the final source freeze, full Make result, source
+ review, cold seed check and lifecycle proof exist. This never recollects native
+@@ -40,6 +40,20 @@
+ CHUNK = 64 * 1024 * 1024
+ COMMAND = ['make', 'CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda', 'ENV=space-nav', 'check']
+ CLAIMS = Path('/Users/agrudin/ariadna/e46-state/claims')
++EXPECTED_SOURCES = '9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c'
++PINNED_INPUTS = {
++    'proposal': ('docs/adr/experiments/0462/starting-validation-plan.json',
++        '7a5f34d1796c7b906ed389aa405e761e111b657c95ba3f374beda32f6aa87fe7'),
++    'seed': ('docs/adr/experiments/0462/accepted-e47-seed.json',
++        '624ca7531d41fe4faa7dabac767dd82ae3f73249b55b198e3fd3eb1e222bf312'),
++    'prefix': ('docs/adr/experiments/0462/checked-prefix.json',
++        '1e935584a580f529b309ee31427c7b41983a2e1bfbd4874f445d59fea0ced65c'),
++    'seed_review': ('docs/adr/experiments/0462/seed-review.json',
++        '5d4c5c7c0a96cf95a3a93fdc3057a810c069a260285216df0d7b8ed1c95986e6'),
++    'standing_grant': ('docs/adr/experiments/0460/authorization-update/user-request.txt',
++        '0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa'),
++}
++PARENT_RUN = '/Users/agrudin/ariadna/e47-science-20261230/first-01/run'
+ 
+ 
+ def sha(path: Path) -> str:
+@@ -128,6 +142,57 @@
+             regular(path)
+             current_claims[str(path)] = {'bytes': path.stat().st_size, 'sha256': sha(path)}
+     assert current_claims == before['permanent_claims'], 'Permanent claim custody changed after full snapshot'
++
++
++def completed_owner(full: Path, config: Record, result: Record) -> Record:
++    """Bind the actual root OS verdict to durable helper exit0 and aux cleanup."""
++    verdict = read(pinned(config['owner_verdict']))
++    assert verdict['schema'] == 'ariadna-e47-root-final-read-only-validation-v2'
++    assert all(verdict[k] is True for k in ('passed', 'frozen_checkout',
++        'permanent_claims_unchanged', 'original_observer_exited', 'same_pytest_generation'))
++    assert verdict['source_sha256'] == EXPECTED_SOURCES
++    assert verdict['make_result'] == result and verdict['observer_child_returncode'] == 0
++    assert verdict['scientific_imports'] == [] and verdict['claims_consumed'] == verdict['checkout_writes'] == 0
++    assert verdict['native_collection_repeated'] is False
++    supervisor = full / 'supervisor'
++    start, spawn, end, plan = (read(supervisor / n) for n in (
++        'observer-start.json', 'worker-spawn.json', 'observer-exit.json', 'plan.json'))
++    assert end['returncode'] == end['raw_wait_status'] == 0
++    assert start['identity'] == spawn['observer_identity'] == end['observer_identity']
++    assert spawn['worker_pid'] == end['worker_pid']
++    assert start['plan_sha256'] == spawn['plan_sha256'] == sha(supervisor / 'plan.json')
++    assert end['worker_stdout_sha256'] == sha(supervisor / 'worker.stdout')
++    assert end['worker_stderr_sha256'] == sha(supervisor / 'worker.stderr')
++    assert not (supervisor / 'cancel-request.json').exists()
++    try:
++        current = entry.owner.identity(start['identity']['pid'])
++    except ValueError:
++        current = None
++    assert current != start['identity'], 'Original full observer remains alive'
++    code = verdict['observer_launchctl_returncode']
++    if code == 113:
++        missing = ('Bad request.\nCould not find service "' + plan['label']
++                   + '" in domain for user gui: ' + str(plan['uid']) + '\n')
++        assert verdict['observer_launchctl_stdout'] == ''
++        assert verdict['observer_launchctl_stderr'] == missing
++    else:
++        assert code == 0 and verdict['observer_launchctl_stderr'] == ''
++        text = verdict['observer_launchctl_stdout']
++        assert not re.search(r'(?m)^\s*pid = \d+\s*$', text)
++        assert re.search(r'(?m)^\s*last exit code = 0\s*$', text)
++    cleanup = []
++    for path in sorted(full.glob('sleep-inhibitor*/started.json')):
++        finish = path.parent / 'finished/result.json'
++        value = read(finish)
++        assert value['schema'] == 'ariadna-e47-temporary-idle-sleep-cleanup-v1'
++        assert all(value[k] is True for k in ('job_absent', 'original_observer_exited',
++                                             'pid_bound_assertion_released'))
++        assert value['settings_changed'] is False
++        assert value['checkout_writes'] == value['claims_consumed'] == 0
++        assert pinned(value['started']) == path
++        cleanup.append({'path': str(finish), 'sha256': sha(finish)})
++    assert cleanup == config['power_cleanup']
++    return verdict
+ 
+ 
+ def suite(line: str) -> Record:
+@@ -227,7 +292,13 @@
+     parser.add_argument('configuration', type=Path)
+     args = parser.parse_args()
+     config = read(args.configuration.absolute())
++    assert config['schema'] == 'ariadna-e47-continuous-retention-config-v1'
+     assert config['ready_for_retention'] is True, 'Scaffold is not an authorization to run'
++    assert config['root_make_exit_and_frozen_verdict_confirmed'] is True
++    assert config['pending_external_inputs'] == []
++    assert config['initial_action'] == 'model-validation'
++    assert config['parent_run'] == PARENT_RUN
++    assert pinned(config['retainer']) == Path(__file__).resolve()
+     repo, full = Path(config['repo']), Path(config['full'])
+     unlinked(repo)
+     unlinked(full)
+@@ -237,6 +308,15 @@
+     result, started = read(full / 'result.json'), read(full / 'started.json')
+     assert before == after and result['frozen_checkout'] is True and result['exit_code'] == 0
+     assert started['command'] == COMMAND
++    assert result['raw_wait_status'] == 0 and result['source_count'] == 183
++    assert result['source_sha256'] == EXPECTED_SOURCES
++    assert result['owner_runtime_unchanged'] is result['scientific_runtime_unchanged'] is True
++    owner_verdict = completed_owner(full, config, result)
++    for name, pin in before['external_input_sha256'].items():
++        regular(Path(name))
++        assert sha(Path(name)) == pin, name
++    for key, (name, pin) in PINNED_INPUTS.items():
++        assert pinned(config[key]) == repo / name and config[key]['sha256'] == pin
+     for name, pin in result['log_sha256'].items():
+         assert name in {'make.stdout', 'make.stderr'} and sha(full / name) == pin
+     stdout = (full / 'make.stdout').read_text(errors='replace')
+@@ -254,6 +334,11 @@
+     boundary = entry.NativeBoundary()
+     bundle = boundary.saved(repo)
+     inventory = entry.inventory(repo, boundary, bundle)
++    assert len(inventory['inputs']['sources']) == 183
++    assert digest(inventory['inputs']['sources']) == EXPECTED_SOURCES
++    assert before['sources'] == inventory['inputs']['sources']
++    assert before['scientific_runtime'] == inventory['inputs']['runtime']
++    assert before['owner_runtime'] == inventory['lifecycle_runtime']
+     inventory_path = pinned(config['inventory'])
+     assert read(inventory_path) == inventory and inventory_path.read_bytes() == encode(inventory)
+     for collection in (inventory['inputs']['sources'], inventory['collector_source_sha256'],
+@@ -273,12 +358,34 @@
+     assert all(r['exit_code'] == 0 for r in cold['records'])
+     assert cold['physical_integrations'] == cold['claims_consumed'] == 0
+     assert read(cold_root / 'static.json')['static_admitted'] is True
+-    assert all(actual_seed[k] is True for k in ('passed', 'actual_native_boundary_store', 'actual_open_seed',
+-                                               'actual_frozen_proposal', 'proposal_admitted'))
+-    assert actual_seed['source_sha256'] == digest(inventory['inputs']['sources'])
+-    assert actual_seed['scientific_imports'] == [] and actual_seed['native_dispatches'] == 0
+-    assert actual_seed['manufactured_new_qualification_is_authority'] is False
+-    assert actual_seed['retained_execution_authorized'] is actual_seed['physical_validation'] is False
++    assert actual_seed['schema'] == 'ariadna-e47-genuine-parent-current-source-static-v1'
++    assert all(actual_seed[k] is True for k in ('passed', 'actual_native_boundary_store',
++        'actual_open_seed_review_reconstruction', 'original_seed_and_prefix_bytes_reused',
++        'initial_state_unchanged', 'plan_bytes_unchanged', 'source_runtime_unchanged',
++        'parent_custody_unchanged', 'static_admitted'))
++    assert actual_seed['candidate_sources_count'] == 183
++    assert actual_seed['candidate_sources_sha256'] == EXPECTED_SOURCES
++    assert actual_seed['runtime_sha256'] == digest(inventory['inputs']['runtime'])
++    assert actual_seed['scientific_imports'] == actual_seed['forbidden_import_attempts'] == []
++    assert actual_seed['native_dispatches'] == actual_seed['optimizer_calls'] == 0
++    assert actual_seed['claims'] == actual_seed['canonical_writes'] == 0
++    assert all(actual_seed[k] is False for k in ('qualified', 'qualification_authority',
++        'retained_execution_authorized', 'physical_validation',
++        'preliminary_review_source_projection_is_admission', 'initial_model_admitted'))
++    assert actual_seed['initial_model_kind'] == 'surrogate'
++    assert actual_seed['represented_points'] == 13 and actual_seed['selected_axes'] == [3, 4, 6]
++    assert actual_seed['global_radius_hex'] == (1.5).hex()
++    assert actual_seed['local_cap'] == .125 and actual_seed['widths'] == [.25, .125]
++    proposal_path = pinned(config['proposal'])
++    assert actual_seed['plan']['sha256'] == sha(proposal_path)
++    assert pinned(actual_seed['plan']).read_bytes() == proposal_path.read_bytes()
++    selected_plan = read(proposal_path)
++    assert selected_plan['admitted'] is True and selected_plan['axes'] == [3, 4, 6]
++    assert len(selected_plan['probes']) == 13 and selected_plan['new_observations'] == 12
++    assert selected_plan['global_radius_unchanged'] is True
++    assert selected_plan['empirical_local_response_only'] is True
++    assert selected_plan['local_cap_is_curvature_bound'] is False
++    # The standing grant is plain text, authenticated above as exact bytes.
+     lifecycle = pinned(config['lifecycle_proof'])
+     assert read(lifecycle)['schema'] == 'ariadna-manual-one-shot-lifecycle-proof-v1'
+     # Reject changed raw OS operands before any checkout write. The final receipt
+@@ -293,7 +400,18 @@
+     prefix_path, seed_path = pinned(config['prefix']), pinned(config['seed'])
+     assert actual_seed['lineage']['prefix']['sha256'] == sha(prefix_path)
+     assert actual_seed['lineage']['seed']['sha256'] == sha(seed_path)
+-    assert actual_seed['proposal']['sha256'] == sha(cold_root / 'proposal/proposal.json')
++    assert actual_seed['lineage']['parent_run'] == config['parent_run']
++    assert seed_review_path.read_bytes() == pinned(actual_seed['lineage']['seed_review']).read_bytes()
++    assert prefix_path.read_bytes() == pinned(actual_seed['lineage']['prefix']).read_bytes()
++    assert seed_path.read_bytes() == pinned(actual_seed['lineage']['seed']).read_bytes()
++    input_custody = read(repo / 'docs/adr/experiments/0462/input-custody.json')
++    assert input_custody['actual_static_result'] == {'path': str(seed_root / 'result.json'),
++                                                  'sha256': sha(seed_root / 'result.json')}
++    assert input_custody['source_digest'] == EXPECTED_SOURCES
++    for path in (proposal_path, seed_path, prefix_path, seed_review_path):
++        item = input_custody['files'][path.name]
++        assert item['sha256'] == sha(path) and item['bytes'] == path.stat().st_size
++        assert pinned(item['original']).read_bytes() == path.read_bytes()
+     artifacts = config['artifacts']
+     assert {'failure', 'focused', 'owner', 'cold', 'runtime'} <= {a['group'] for a in artifacts}
+     for a in artifacts:
+@@ -307,6 +425,8 @@
+     raw_bridge = prior['terminal_bridge']
+     authority = bridge(raw_bridge, bundle)
+     assert authority['artifact_valid'] is authority['qualified'] is True
++    assert Path(owner_verdict['fixed_package']) == fixed / 'native-controls-pack.json'
++    assert Path(owner_verdict['dynamic_package']) == dynamic / 'dynamic-native-controls-pack.json'
+     frozen(repo, before)
+     assert not any(n.split('.')[0] in {'numpy', 'scipy', 'tudatpy', 'spiceypy'} for n in sys.modules)
+     # First checkout mutation: every full/freeze/source/provenance check is above.
+@@ -337,7 +457,7 @@
+     put(output / 'focused-artifacts.json', {'artifacts': retained_artifacts, 'failed_attempts_preserved': True,
+         'scope': 'Raw attempts, including failures, are retained without changing their outcome.'})
+     lineage = {'parent_run': actual_seed['lineage']['parent_run'],
+-        'prefix': {'path': str(prefix_path), 'sha256': sha(prefix_path)},
++        'prefix': descriptor(repo, prefix_path),
+         'seed': descriptor(repo, seed_path), 'seed_review': descriptor(repo, output / 'seed-review.json')}
+     summary = {'schema': 'ariadna-e47-full-qualification-suites-v1', 'portable': portable, 'live': live,
+         'full_result': result, 'frozen_base_head': before['head'], 'frozen_file_count': len(before['files']),
+@@ -346,18 +466,23 @@
+         'controlled_process': native['process'], 'dynamic_controlled_process': changed['process'],
+         'cold_saved': descriptor(repo, output / 'cold-saved/result.json'),
+         'cold_actual_seed': descriptor(repo, output / 'cold-seed/result.json'),
++        'cold_saved_scope': 'Historical observed-E46 regression/parity, not the next scientific proposal',
++        'starting_action': 'model-validation', 'represented_starting_points': 13,
++        'root_owner_verdict': config['owner_verdict'], 'power_cleanup': config['power_cleanup'],
+         'lifecycle_proof': descriptor(repo, output / 'lifecycle-proof.json'),
+         'retained_mission_dispatch': False, 'native_collection_repeated': False,
+         'physical_validation': False, 'target_closure': False, 'spice_query_count': None}
+     put(output / 'suite-summary.json', summary)
+-    q = {'schema': entry.SCHEMA, **inventory, **dict.fromkeys(entry.FLAGS, True),
++    q = {'schema': entry.CONTINUOUS_SCHEMA, **inventory, **dict.fromkeys(entry.FLAGS, True),
++        'initial_action': 'model-validation',
++        'standing_user_authorization': descriptor(repo, pinned(config['standing_grant'])),
+         'source_review': descriptor(repo, output / 'source-api-review.json'), 'terminal_bridge': raw_bridge,
+         'controlled_evidence': controlled, 'controlled_audit': native['audit'],
+         'dynamic_controlled_evidence': dynamic_controlled, 'dynamic_controlled_audit': changed['audit'],
+         'test_evidence': descriptor(repo, output / 'suite-summary.json'),
+         'qualified_worktree_snapshot': descriptor(repo, output / 'full/before.json'),
+         'lifecycle_proof': descriptor(repo, output / 'lifecycle-proof.json'),
+-        'proposal': descriptor(repo, output / 'cold-saved/proposal/proposal.json'),
++        'proposal': descriptor(repo, proposal_path),
+         'proposal_input': descriptor(repo, seed_path), 'lineage': lineage,
+         'qualification_only': True, 'retained_executed': False, 'physical_validation': False, 'target_closure': False}
+     raw = encode(q)

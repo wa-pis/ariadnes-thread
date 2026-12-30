@@ -1,0 +1,235 @@
+--- prior-retention/prepare-retention-config.py
++++ prepare-retention-config.py
+@@ -1,7 +1,7 @@
+-"""Prepare external E47 retention operands; never run the retainer or edit repo.
+-
+-Draft mode is safe during Make. Final mode requires the root's explicit frozen
+-verdict acknowledgement and completed successful same-directory Make evidence.
++"""Prepare external continuous E47 operands; never run retainer or edit repo.
++
++Do not invoke during frozen Make. Final mode requires the root's completed
++frozen verdict, successful same-directory Make, durable owner exit and cleanup.
+ """
+ from __future__ import annotations
+ 
+@@ -11,7 +11,10 @@
+ from pathlib import Path
+ 
+ ROOT = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+-FULL = ROOT / 'qualification'
++FULL = ROOT / 'continuous-qualification-20261230'
++PRIOR = ROOT / 'qualification'
++CANDIDATE = ROOT / 'continuous-validation-development'
++EXPECTED_SOURCES = '9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c'
+ REPO = Path('/Users/agrudin/dev/my/ariadna')
+ 
+ 
+@@ -36,30 +39,56 @@
+     parser.add_argument('--final', action='store_true')
+     parser.add_argument('--root-frozen-verdict-confirmed', action='store_true')
+     parser.add_argument('--label')
++    parser.add_argument('--owner-verdict', type=Path)
+     args = parser.parse_args()
+-    assert not args.final or args.root_frozen_verdict_confirmed
++    assert not args.final or (args.root_frozen_verdict_confirmed and args.owner_verdict)
++    owner_verdict_path = args.owner_verdict or FULL / 'final-validation/result.json'
+     suffix = args.label or ('final' if args.final else 'prepared')
+     assert suffix and suffix.replace('-', '').replace('_', '').isalnum()
+     index_path = FULL / ('failure-evidence-index-' + suffix + '.json')
+     config_path = FULL / ('retention-config-' + suffix + '.json')
+     assert not index_path.exists() and not config_path.exists()
+-    inventory_path = FULL / 'inventory-final.json'
+-    review_path = FULL / 'source-api-review.json'
+-    cold = ROOT / 'optimization/cold-final-03'
+-    seeded = FULL / 'real-seed-03'
++    inventory_path = FULL / 'source-review-01/data/inventory.json'
++    review_path = FULL / 'source-review-01/data/source-api-review.json'
++    cold = FULL / 'cold-saved'
++    seeded = CANDIDATE / 'qualification/real-e47-parent-static/attempt-02/data'
+     lifecycle = ROOT / 'lifecycle/qualified-03/proof.json'
+     cold_result = json.loads((cold / 'result.json').read_bytes())
+     seed_result = json.loads((seeded / 'result.json').read_bytes())
+     assert cold_result['passed'] is seed_result['passed'] is True
+-    assert seed_result['proposal'] == pin(cold / 'proposal/proposal.json')
++    proposal = REPO / 'docs/adr/experiments/0462/starting-validation-plan.json'
++    seed = REPO / 'docs/adr/experiments/0462/accepted-e47-seed.json'
++    prefix = REPO / 'docs/adr/experiments/0462/checked-prefix.json'
++    seed_review = REPO / 'docs/adr/experiments/0462/seed-review.json'
++    grant = REPO / 'docs/adr/experiments/0460/authorization-update/user-request.txt'
++    assert seed_result['plan']['sha256'] == pin(proposal)['sha256']
++    assert seed_result['candidate_sources_sha256'] == EXPECTED_SOURCES
++    assert seed_result['static_admitted'] is True and seed_result['represented_points'] == 13
++    assert seed_result['selected_axes'] == [3, 4, 6]
++    assert seed_result['actual_native_boundary_store'] is True
++    assert seed_result['actual_open_seed_review_reconstruction'] is True
++    assert seed_result['qualified'] is seed_result['qualification_authority'] is False
++    assert pin(grant)['sha256'] == '0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa'
++    for key, path in (('seed', seed), ('prefix', prefix), ('seed_review', seed_review)):
++        original = seed_result['lineage'][key]
++        assert pin(path)['sha256'] == original['sha256']
++        assert path.read_bytes() == Path(original['path']).read_bytes()
+     blockers = []
+-    for path in (inventory_path, review_path, FULL / 'result.json', FULL / 'after.json'):
++    for path in (inventory_path, review_path, FULL / 'result.json', FULL / 'after.json', owner_verdict_path):
+         if not path.is_file():
+             blockers.append(str(path))
+-    sleep_started = FULL / 'sleep-inhibitor-full-01/started.json'
+-    sleep_finished = FULL / 'sleep-inhibitor-full-01/finished/result.json'
+-    if sleep_started.is_file() and not sleep_finished.is_file():
+-        blockers.append(str(sleep_finished))
++    power_cleanup = []
++    for sleep_started in sorted(FULL.glob('sleep-inhibitor*/started.json')):
++        sleep_finished = sleep_started.parent / 'finished/result.json'
++        if not sleep_finished.is_file():
++            blockers.append(str(sleep_finished))
++        else:
++            value = json.loads(sleep_finished.read_bytes())
++            assert value['schema'] == 'ariadna-e47-temporary-idle-sleep-cleanup-v1'
++            assert value['job_absent'] is value['original_observer_exited'] is value['pid_bound_assertion_released'] is True
++            assert value['settings_changed'] is False and value['checkout_writes'] == value['claims_consumed'] == 0
++            assert value['started'] == pin(sleep_started)
++            power_cleanup.append(pin(sleep_finished))
+     full_result = None
+     if args.final:
+         assert not blockers, blockers
+@@ -67,6 +96,16 @@
+         after = json.loads((FULL / 'after.json').read_bytes())
+         full_result = json.loads((FULL / 'result.json').read_bytes())
+         assert before == after and full_result['frozen_checkout'] is True and full_result['exit_code'] == 0
++        assert full_result['raw_wait_status'] == 0 and full_result['source_sha256'] == EXPECTED_SOURCES
++        owner_verdict = json.loads(owner_verdict_path.read_bytes())
++        assert owner_verdict['schema'] == 'ariadna-e47-root-final-read-only-validation-v2'
++        assert all(owner_verdict[k] is True for k in ('passed', 'frozen_checkout',
++            'permanent_claims_unchanged', 'original_observer_exited', 'same_pytest_generation'))
++        assert owner_verdict['source_sha256'] == EXPECTED_SOURCES
++        assert owner_verdict['make_result'] == full_result and owner_verdict['observer_child_returncode'] == 0
++        assert owner_verdict['observer_launchctl_returncode'] in (0, 113)
++        assert owner_verdict['claims_consumed'] == owner_verdict['checkout_writes'] == 0
++        assert owner_verdict['scientific_imports'] == [] and owner_verdict['native_collection_repeated'] is False
+         for name, sha in full_result['log_sha256'].items():
+             assert pin(FULL / name)['sha256'] == sha
+     artifacts = {}
+@@ -77,6 +116,8 @@
+             return
+         assert not any(p.is_symlink() for p in path.parents)
+         label = label or str(path.relative_to(ROOT)).replace('/', '__')
++        if len(label.encode('utf-8')) > 220:
++            label = label[:140] + '__sha256_' + hashlib.sha256(label.encode()).hexdigest()
+         assert '/' not in label and '/' not in group
+         value = {'group': group, 'label': label, 'source': pin(path)}
+         assert (group, label) not in artifacts or artifacts[(group, label)] == value
+@@ -84,7 +125,9 @@
+ 
+     def tree(path, group):
+         for p in sorted(path.rglob('*')):
+-            if '__pycache__' not in p.parts and '.pytest_cache' not in p.parts:
++            fixtures = any(name.startswith(('test_', 'ignition-qualified-template', 'e47-native-entry'))
++                           for name in p.parent.relative_to(path).parts)
++            if not fixtures and not {'__pycache__', '.pytest_cache', 'pytest', 'pytest-cache', 'basetemp'} & set(p.parts):
+                 add(p, group)
+ 
+     # All three actual-OS episodes, failed common audit, prototypes, documentation,
+@@ -141,6 +184,29 @@
+     add(Path(__file__).resolve(), 'focused', 'prepare-retention-config.py')
+     if args.final:
+         tree(FULL / 'supervisor', 'runtime')
++        add(owner_verdict_path, 'runtime', 'root-final-read-only-verdict.json')
++    # Keep exact API fixes and RED cases. Huge old manufactured pytest trees
++    # remain external; native Q packages come from one final full generation.
++    tree(CANDIDATE / 'qualification', 'focused')
++    tree(ROOT / 'continuous-development/delivery-02', 'focused')
++    tree(FULL / 'prior-retention', 'focused')
++    for path in sorted(FULL.iterdir()):
++        if path.is_file():
++            add(path, 'focused')
++        elif path.name.startswith(('pre-freeze-', 'source-review-', 'wrapper-review-', 'remote-',
++                                   'model-validation-cold-')):
++            tree(path, 'failure' if path.name == 'pre-freeze-focused-01' else 'focused')
++        elif args.final and path.name.startswith(('sleep-inhibitor', 'monitor', 'final-validation')):
++            tree(path, 'runtime')
++    for path in sorted(PRIOR.iterdir()):
++        if path.is_dir() and (path.name.startswith(('continuous-', 'root-terminal-', 'native-entry-'))
++                             or path.name == 'validation-entry'):
++            tree(path, 'focused')
++    for name in ('reference-script-review.json', 'root-docs-factual-review-final.json',
++                 'first-actual-t2-comparison-01/comparison.json',
++                 'first-actual-t2-comparison-01/verification.json'):
++        add(PRIOR / name, 'focused')
++    tree(PRIOR / 'ci-745-746-provenance', 'focused')
+     attempts = [
+         {'name': 'model-initial-1', 'result': '9 passed, 2 failed', 'cause': 'Manufactured SI arithmetic oracle and incorrect profile filename.', 'evidence': 'model/focused-attempt-summary.json', 'raw_stdout_retained': False},
+         {'name': 'model-initial-2', 'result': '10 passed, 1 failed', 'cause': 'Manufactured profile object key was incorrect.', 'evidence': 'model/focused-attempt-summary.json', 'raw_stdout_retained': False},
+@@ -161,6 +227,21 @@
+     ):
+         if (ROOT / extra['evidence']).is_file():
+             attempts.append(extra)
++    for name, evidence, result, cause in (
++        ('imported-scope-refresh-intentional-RED', 'continuous-validation-development/qualification/imported-scope-refresh/review.json',
++         'Intentional2F1P then129P5deselected', 'Regression exposed missing current-response hook; production rejected-T2 already stops. Artificial continuing-transition test is labelled as such.'),
++        ('native-entry-cold-old-fixture', 'qualification/native-entry-cold-complete-attempt-01/result.json',
++         '11PASS/1FAIL; source_unchanged=false; not a frozen qualification', 'Historical external fixture lacked0455 recovery qualification JSON. During that development run policy.py and continuation.py changed for R5; both facts remain in its raw before/after maps. Fixture copy correction is separate from production qualification.'),
++        ('canonical-pre-freeze-focused', 'continuous-qualification-20261230/pre-freeze-focused-01/result.json',
++         '92PASS/5FAIL', 'Five parent-custody tests passed an invalid empty proposal and reached KeyError before intended guard; two test callsites corrected to seven zero offsets without weakening tamper assertions.'),
++        ('root-terminal-fixture-03', 'qualification/root-terminal-03/result.json',
++         'Failed fixture retained before corrected04/05', 'The manufactured prior baseline was accidentally already closed; correction makes old anchor genuinely open, so the regression covers deferred old predictor rather than a trivial closed prior.'),
++        ('source-review-assembly-first', 'continuous-validation-development/qualification/source-api-root-01/review-assembly-attempt-01.json',
++         'External report generator failed; source snapshot correct', 'Report assumed170total historical E46 sources; actual171=170unchanged+controller. Corrected report count only.'),
++    ):
++        if (ROOT / evidence).is_file():
++            attempts.append({'name': name, 'evidence': evidence, 'result': result,
++                             'cause': cause, 'raw_stdout_retained': name != 'source-review-assembly-first'})
+     for attempt in attempts:
+         path = ROOT / attempt['evidence']
+         attempt['descriptor'] = pin(path)
+@@ -168,6 +249,14 @@
+         'scope': 'Known retained development/diagnostic attempts; summaries are explicitly distinguished from verbatim process logs. This is not a universal conversation transcript.',
+         'source_provenance': 'Final source measured in dirty worktree based on full/before.json head; no claim that implementation existed in that base commit.',
+         'attempts': attempts, 'full_result': full_result, 'full_make_pending': not args.final,
++        'root_owner_verdict': pin(owner_verdict_path) if args.final else None,
++        'power_cleanup': power_cleanup,
++        'historical_qualification_not_relabelled': pin(REPO / 'docs/adr/experiments/0460-qualification.json'),
++        'genuine_first_parent_producer': pin(Path('/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/receipt.json')),
++        'genuine_first_parent_countersign': pin(Path('/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-independent-review-01/countersign.json')),
++        'genuine_first_archive_reference': pin(Path('/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-01/custody.json')),
++        'historical_raw_archives_duplicated': False,
++        'historical_manufactured_pytest_trees_copied': False,
+         'deferred_supervisor_stream_retention': not args.final,
+         'lifecycle_original_absolute_paths_preserved': True,
+         'restoration': 'Retained artifact manifest records each original absolute path and exact SHA. Lifecycle case plan/argv/plist paths are historical operands; restore exact bytes to those original locations for raw cold replay. Do not rewrite or relabel them.',
+@@ -180,21 +269,29 @@
+     add(index_path, 'failure', index_path.name)
+     def maybe(path):
+         return pin(path) if path.is_file() else {'path': str(path), 'sha256': None}
+-    config = {'repo': str(REPO), 'full': str(FULL), 'ready_for_retention': args.final,
++    config = {'schema': 'ariadna-e47-continuous-retention-config-v1',
++        'repo': str(REPO), 'full': str(FULL), 'ready_for_retention': args.final,
++        'initial_action': 'model-validation', 'parent_run': seed_result['lineage']['parent_run'],
++        'owner_verdict': maybe(owner_verdict_path), 'power_cleanup': power_cleanup,
++        'retainer': pin(FULL / 'retain-e47.py'), 'standing_grant': pin(grant),
++        'proposal': pin(proposal),
+         'root_make_exit_and_frozen_verdict_confirmed': args.final,
+         'pending_external_inputs': blockers,
+-        'output_relative': 'docs/adr/experiments/0460-qualification',
+-        'qualification_relative': 'docs/adr/experiments/0460-qualification.json',
++        'output_relative': 'docs/adr/experiments/0462-qualification',
++        'qualification_relative': 'docs/adr/experiments/0462-qualification.json',
+         'inventory': maybe(inventory_path), 'source_review': maybe(review_path),
+         'cold_saved_root': str(cold), 'cold_seed_root': str(seeded),
+-        'lifecycle_proof': pin(lifecycle), 'prefix': pin(ROOT / 'custody/prefix-verdict.json'),
+-        'seed': pin(REPO / 'docs/adr/experiments/0460/observed-e46.json'),
+-        'seed_review': pin(seeded / 'seed-review.json'), 'artifacts': list(artifacts.values()),
++        'lifecycle_proof': pin(lifecycle), 'prefix': pin(prefix),
++        'seed': pin(seed),
++        'seed_review': pin(seed_review), 'artifacts': list(artifacts.values()),
+         'notes': ['Only final mode prepares executable retainer configuration, after explicit root frozen-verdict acknowledgement.',
+             'This producer never executes the retainer or writes checkout files.',
+             'Retainer independently rechecks full success, exact snapshot/runtime/source/native/owner evidence before its first checkout mutation.',
+             'Full native packages come from one completed pytest generation; no native recollection.',
+-            'Complete cold-final03 atomic ledger is retained byte-for-byte.',
++            'The current183-source complete cold-saved atomic ledger is retained byte-for-byte as historical E46 regression/parity; it is not the next scientific proposal.',
++            'Continuous Q binds the genuine E47 accepted seed exactly as proposal_input and lineage.seed, the selected admitted13point starting-validation-plan as proposal, and the standing full-campaign grant.',
++            'The authentic current-source common-store reopening is saved-only13point static admission, not physical validation; earlier and final attempts remain separate.',
++            'Continuous API/source fixes, intentional RED cases and fixture failures retain raw streams where available. Huge historical manufactured pytest trees remain at original paths; Q native packages come only from the final same full generation.',
+             'Owner proof keeps exact historical absolute paths; all raw lifecycle bytes are retained with original-path hashes.',
+             'The later explicit full-campaign request SHA2560ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa authorizes physical launch after passed qualification/publication/preflight and successive correctly qualified E47 episodes without another user prompt. A concrete pinned confirmation/launch-plan binding may be derived directly from that standing authorization; it is not another approval flow. Q remains pre-execution evidence with retained_executed=false.',
+             'The qualified first-pair durable stop is a campaign checkpoint, not overall completion; any successor executable still needs correct source/runtime/seed qualification and a distinct unconsumed execution right.']}

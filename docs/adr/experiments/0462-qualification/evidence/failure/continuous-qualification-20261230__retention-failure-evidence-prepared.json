@@ -1,0 +1,37 @@
+{
+  "complete_final_index": false,
+  "full_make_pending": true,
+  "known_failure_and_correction_descriptors": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/result.json",
+      "sha256": "e55387f80d5231b89e78849dbc3332d5e3651f4b94fc7fde43f5b9943d3e34f3"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/parent-check-fixture-correction.json",
+      "sha256": "43416eade88945c51171cc73bf0cfdd80904c23afb848ba70923ffdf63e7943c"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/parent-check-fixture-independent-review.json",
+      "sha256": "5e7eefb9b7a9b41ac7b9aee3ea9a60fee1cc6b264bb5b3249edcb70446de040e"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-cold-complete-attempt-01/result.json",
+      "sha256": "d4a3ac571a98f5c9038232d126fc1119c682f82799be2ed95d27fed8a49c36ce"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/root-terminal-03/result.json",
+      "sha256": "3fca49c424967569504dcc28f7de4c175ca5a8b9fe201c81745ec82054c2d82a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/imported-scope-refresh/review.json",
+      "sha256": "7b0eb81a54842d255b0b867f88ec5a4b6584e16b72e5c2e2a187fd39e3884bea"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/source-api-root-01/review-assembly-attempt-01.json",
+      "sha256": "264065bf55eb8d51c5c03af8284352d1adb4c0e65ea6ebe2cf3eda5065b6612e"
+    }
+  ],
+  "note": "Complete final producer also enumerates inherited and current API/owner/cold evidence with original paths. Known historical source-review generator failure is a transcribed tool result, not a captured process stdout. Old native cold11P1F was not frozen: its raw maps show R5 policy/controller drift.",
+  "retainer_executed": false,
+  "schema": "ariadna-e47-continuous-retention-prepared-evidence-v1"
+}

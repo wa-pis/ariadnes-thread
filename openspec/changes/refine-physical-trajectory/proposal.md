@@ -1,4 +1,12 @@
-## Current — qualify E47 continuation from its first accepted correction
+## Current — publish/preflight qualified scoped E47 continuation
+
+[ADR0462](../../../docs/adr/0462-measure-scoped-e47-response.md) specifies the
+scoped measurement, empirical local action cap, evidence-bound coverage
+expansion and original-context parent/unreset contracts. Fresh
+[Q](../../../docs/adr/experiments/0462-qualification.json) now qualifies the183-source
+implementation with complete frozen portable/live and independent native
+admission. Source/Q publication, actual remote verification and zero-arc
+preflight remain pending; next execute the selected scoped science.
 
 [ADR0460](../../../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
 implemented joint useful progress, symmetric closed-block fine/coarse constraints,
@@ -25,10 +33,11 @@ custody. E47.5 first-source qualification/publication and E47.6 checkpoint are c
 The accepted center remains valid, while its new surrogate is not admitted:
 cumulative-column-drift and endpoint-secant-outside-measured-envelope leave all
 seven columns unresolved. The saved28-observation plan does not mandate an
-automatic full refresh. Next qualify cheaper arrival-only response measurement
-on axes3/4/6 with exact frozen complement, a measured-width local action cap
-and scoped cold numerical proof. The external183-source candidate has focused
-evidence only; it is not yet qualified, published or used for science. E47.7
+automatic full refresh. The qualified cheaper arrival-only response on
+axes3/4/6 keeps its complement fixed and uses a measured-width cap and scoped
+cold numerical proof. The actual13-point measurement and assimilation have not
+executed. Both unsuccessful test-only full attempts and clock caveats remain
+retained in ADR0462. E47.7
 continues through genuine E47-parent admission, necessary validation and actual
 unreset confirmation, preserving immutable first-source/Q/evidence and claims.
 

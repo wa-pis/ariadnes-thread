@@ -1,0 +1,66 @@
+{
+  "R1_R2_candidate_changes": [
+    "Actual fixed cold process imports original logical repo/src and calls unchanged old main(check); optional old prefix replay extracts state.",
+    "Producer requires exact old source/runtime/Q/owner-plan logical identity before and after; preserves full source tree, raw stdout/stderr/argv/return.",
+    "Successor verifies raw process/tree/Q identity and complete ordered parent file/event/process custody; alias and duplicate reads reauthenticate.",
+    "Exact decoded event/candidate buffers are matched to retained hashes, including mutation-after-check tests."
+  ],
+  "candidate_source_sha256": "c0bbc99ba5ff5be80b62201355bd847a41ee88fc9c9198b20f3b00cea60a2934",
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "delivery01_unchanged": true,
+  "focused": {
+    "failed": 0,
+    "passed": 56,
+    "pytest_wall_s": 78.26,
+    "raw_wrapper": {
+      "canonical_writes": 0,
+      "cpu_s": 77.54430400000001,
+      "entry": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/src/space_nav/research_e47/native_entry.py",
+      "exit_code": 0,
+      "max_rss_bytes": 249577472,
+      "native_dispatches": 0,
+      "physics_imports": [],
+      "producer_process_positive_facts": "manufactured unit boundary only; no genuine E47 parent exists",
+      "pytest_args": [
+        "--strict-config",
+        "--strict-markers",
+        "-q",
+        "-ra",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/pytest-06",
+        "tests/test_e47_continuous_bridge.py",
+        "tests/test_e47_parent_check.py",
+        "tests/test_e47_seed.py",
+        "tests/test_e47_frozen_compat.py"
+      ],
+      "schema": "ariadna-e47-isolated-focused-v2",
+      "wall_s": 78.29757225000503
+    }
+  },
+  "frozen_first_source_sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e",
+  "full_suite_run": false,
+  "new_native_integrations": 0,
+  "owner_bootstrap": false,
+  "owner_helper_byte_identical": true,
+  "physical_validation": false,
+  "prior_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/continuous-bridge-independent-review-01/review.json",
+    "sha256": "abebd00b6f8825f3ad9fc7caf9370efce874354db2249fc7083a8dbe930edfd3"
+  },
+  "publication": false,
+  "qualified": false,
+  "remaining_execution_limits": [
+    "Genuine original-generation completed/interrupted producer execution cannot occur before actual first E47 science; unit subprocess facts are manufactured and explicitly labelled.",
+    "Run genuine producer while original logical repo is still exact first181, before canonical integration. A clone/new generation is refused, never reinterpreted.",
+    "Continuous actual native cold/full/independent qualification, ADR/OpenSpec integration, publication and freshQ remain pending.",
+    "Targeted model-validation execution/assimilation remains absent pending actual model defects.",
+    "Imported closed-parent unreset confirmation still needs reviewed exact original forward-state reuse.",
+    "Measured radius/direction/model resolution is still explicit future work; freshQ cannot repeat an unchanged consumed candidate."
+  ],
+  "ruff": "passed",
+  "schema": "ariadna-e47-isolated-continuous-bridge-result-v2",
+  "status": "prospective-isolated-candidate"
+}

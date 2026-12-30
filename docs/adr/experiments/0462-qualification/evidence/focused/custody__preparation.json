@@ -1,0 +1,12 @@
+{
+  "source_observer": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0459-interruption/scripts/prefix-check-observer.py",
+  "source_observer_sha256": "dfe37b716585ba646d2333d195fce43b3ad9e93b627915387298ff28ceda0233",
+  "observer_sha256": "6bcc0dba55100a8257651b01caa7c87e000c35bf5972f5952994512f822740e7",
+  "source_guard_sha256": "9e3ad0e1d441523e158e3c7d65cc5822ebd096f0d2155bd4d02640fb1a3ec5ad",
+  "guard_sha256": "564072892a79f537274cb537094fc8fdafc1cb4b04307172de0dd90baff5dd7b",
+  "frozen_source": "/Users/agrudin/ariadna/e47-implementation-20261229/custody/frozen-source",
+  "frozen_head": "bc662f135d0fe88ef49eaa9d1893be103e7da135",
+  "changes": "Output paths and ordinary cold import search root point to the independent frozen copy. No preloaded modules or injected admission boundary. Original request source/runtime identity and claims unchanged.",
+  "science_dispatch": false,
+  "claim_acquisition": false
+}

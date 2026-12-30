@@ -1,0 +1,256 @@
+{
+  "AST_identical_except_exact_filter_addition": true,
+  "AST_parsed_both": true,
+  "FULL_unchanged": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02",
+  "V3": {
+    "bytes": 28005,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/cq2-cache-filter-producer-01/prepare-retention-config-v3.py",
+    "sha256": "3a9ee344455dff93bee06680d88d52988333ab7847b3615670628b6fbca69630"
+  },
+  "behavioral_delta": "tree() skips descendants of exactly four existing generated pytest cache roots; all other source AST is identical after removing this local tuple and continue guard.",
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "created_utc": "2026-12-30T07:21:25.947172+00:00",
+  "diff": {
+    "bytes": 1108,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/cq2-cache-filter-producer-01/prepare-retention-config-v2-to-v3.diff",
+    "sha256": "7f435cdd71079940164db7f1ac4ec57afcefac7ca41588801ecaac5395a72914"
+  },
+  "excluded_cache_roots": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-02/cache",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache"
+  ],
+  "existing_or_frozen_artifact_writes": 0,
+  "future_command_after_actual_full_exit_cleanup_and_root_verdict": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/cq2-cache-filter-producer-01/prepare-retention-config-v3.py",
+    "--final",
+    "--root-frozen-verdict-confirmed",
+    "--owner-verdict",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/final-validation/result.json",
+    "--label",
+    "final-01"
+  ],
+  "original_current_V2": {
+    "bytes": 27589,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/prepare-retention-config-v2.py",
+    "sha256": "72f22edc95f7f88d0c5ad08f8b7727072d33bef988fbf32411f813351f0af5a4"
+  },
+  "original_preserved_copy": {
+    "bytes": 27589,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/cq2-cache-filter-producer-01/prepare-retention-config-v2.original.py",
+    "sha256": "72f22edc95f7f88d0c5ad08f8b7727072d33bef988fbf32411f813351f0af5a4"
+  },
+  "pending": [
+    "Actual successful full/live exit and frozen after snapshot",
+    "Actual observer exit and PID-bound power cleanup",
+    "Fresh passed root final read-only v2 verdict",
+    "Root review of this preserved V3 copy and then final configuration"
+  ],
+  "prior_static_comparison_attempt": {
+    "cause": "Local stdlib AST selection evaluator initially omitted support for ast.Eq used by path.name comparison; ValueError raised before selection and before all writes. The local read-only evaluator was corrected; no producer or project execution occurred.",
+    "observed_exception": "ValueError: Compare(left=Attribute(value=Name(id='path', ctx=Load()), attr='name', ctx=Load()), ops=[Eq()], comparators=[Constant(value='pre-freeze-focused-01')])",
+    "raw_traceback_location": "Original functions.exec tool result in this agent conversation; no raw stderr file was created by that failed inline comparison.",
+    "status": "FAILED before any output-folder creation or file write"
+  },
+  "producer_main_or_retainer_invoked": false,
+  "project_or_scientific_code_imported": false,
+  "raw_external_cache_trees_unchanged": true,
+  "ready_for_execution": false,
+  "reviewer_and_author": "custody_ci; authored this narrow producer copy and performed static comparison; root independent review remains separate.",
+  "schema": "ariadna-e47-cq2-four-root-cache-filter-producer-static-review-v1",
+  "schema_paths_final_gates_native_root_verdict_and_first_write_invariants_unchanged": true,
+  "selection_comparison": {
+    "all_noncache_substantive_operands_identical": true,
+    "changed_noncache_substantive_operands": 0,
+    "exact_removed_operand_count": 17,
+    "excluded_trees_pruned": 60,
+    "existing_tree_roots": 30,
+    "identity_digest_scope": "Group,label,source-path inclusion snapshot; not a claim of frozen bytes for currently growing live logs.",
+    "method": "Interpret only source AST selection statements using a stdlib whitelist; collect one currently existing path snapshot with os.walk pruning of already excluded pytest/basetemp/fixture/cache directories. Producer/main/helper code never executed or imported.",
+    "necessary_self_descriptor_change": {
+      "explanation": "Producer explicitly retains its own executing file. V3 therefore truthfully records new path/hash; the original V2 remains retained through unchanged FULL top-level selection. This provenance descriptor is the only expected noncache identity change.",
+      "label": "prepare-retention-config.py",
+      "new": {
+        "bytes": 28005,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/cq2-cache-filter-producer-01/prepare-retention-config-v3.py",
+        "sha256": "3a9ee344455dff93bee06680d88d52988333ab7847b3615670628b6fbca69630"
+      },
+      "old": {
+        "bytes": 27589,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/prepare-retention-config-v2.py",
+        "sha256": "72f22edc95f7f88d0c5ad08f8b7727072d33bef988fbf32411f813351f0af5a4"
+      }
+    },
+    "new_noncache_operand_identity_sha256": "51f3d34e0267e859e179a6f88c2f071d7a62e9bf878131ce3889baa0ed7f0351",
+    "new_operand_count_excluding_self_descriptor": 2116,
+    "new_substantive_operands": 0,
+    "old_noncache_operand_identity_sha256": "51f3d34e0267e859e179a6f88c2f071d7a62e9bf878131ce3889baa0ed7f0351",
+    "old_operand_count_excluding_self_descriptor": 2133,
+    "removed_operands": [
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230-retry01__fixture-output-fix-01__checks__cache__.gitignore",
+        "source": {
+          "bytes": 37,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache/.gitignore",
+          "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230-retry01__fixture-output-fix-01__checks__cache__CACHEDIR.TAG",
+        "source": {
+          "bytes": 191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache/CACHEDIR.TAG",
+          "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230-retry01__fixture-output-fix-01__checks__cache__README.md",
+        "source": {
+          "bytes": 302,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache/README.md",
+          "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230-retry01__fixture-output-fix-01__checks__cache__v__cache__nodeids",
+        "source": {
+          "bytes": 121,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/checks/cache/v/cache/nodeids",
+          "sha256": "18eeaaf28944e2093e5bd81ab02a56d95a02a525b022f6958aebf6767d27850e"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230-retry01__pre-freeze-focused-01__cache__.gitignore",
+        "source": {
+          "bytes": 37,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache/.gitignore",
+          "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230-retry01__pre-freeze-focused-01__cache__CACHEDIR.TAG",
+        "source": {
+          "bytes": 191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache/CACHEDIR.TAG",
+          "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230-retry01__pre-freeze-focused-01__cache__README.md",
+        "source": {
+          "bytes": 302,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache/README.md",
+          "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230-retry01__pre-freeze-focused-01__cache__v__cache__nodeids",
+        "source": {
+          "bytes": 12649,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/cache/v/cache/nodeids",
+          "sha256": "1d3b46610c95663c9e27463b94f8bfd5d5053a5d290c885c58d8e60c2f54f3aa"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230__pre-freeze-focused-01__cache__.gitignore",
+        "source": {
+          "bytes": 37,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache/.gitignore",
+          "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230__pre-freeze-focused-01__cache__CACHEDIR.TAG",
+        "source": {
+          "bytes": 191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache/CACHEDIR.TAG",
+          "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230__pre-freeze-focused-01__cache__README.md",
+        "source": {
+          "bytes": 302,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache/README.md",
+          "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230__pre-freeze-focused-01__cache__v__cache__lastfailed",
+        "source": {
+          "bytes": 596,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache/v/cache/lastfailed",
+          "sha256": "4e07bdd04b7c2cda8c67d91743a205f6fc225878b438d98943d88153bab0206b"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230__pre-freeze-focused-01__cache__v__cache__nodeids",
+        "source": {
+          "bytes": 10656,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-01/cache/v/cache/nodeids",
+          "sha256": "09273043053e2741f7ab737b127d5ee8418b196028355ec959d4d15e05268ada"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230__pre-freeze-focused-02__cache__.gitignore",
+        "source": {
+          "bytes": 37,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-02/cache/.gitignore",
+          "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230__pre-freeze-focused-02__cache__CACHEDIR.TAG",
+        "source": {
+          "bytes": 191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-02/cache/CACHEDIR.TAG",
+          "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230__pre-freeze-focused-02__cache__README.md",
+        "source": {
+          "bytes": 302,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-02/cache/README.md",
+          "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+        }
+      },
+      {
+        "group": "failure",
+        "label": "continuous-qualification-20261230__pre-freeze-focused-02__cache__v__cache__nodeids",
+        "source": {
+          "bytes": 678,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pre-freeze-focused-02/cache/v/cache/nodeids",
+          "sha256": "90cdd4befb8411731b8af518b2fb15f15b886cb6e899188b1ea8222e38264f60"
+        }
+      }
+    ]
+  },
+  "source_V2_still_exact": true,
+  "source_cache_finding": {
+    "bytes": 11806,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/cache-publication-filter-review-01/report.json",
+    "sha256": "265d8b52395df7133dcb0c93ebfeb3de2103d2bff5d75883ad415ea57f4af5f5"
+  },
+  "tests_or_native_collection": 0
+}

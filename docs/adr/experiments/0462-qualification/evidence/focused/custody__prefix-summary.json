@@ -1,0 +1,47 @@
+{
+  "schema": "ariadna-e47-fresh-saved-prefix-summary-v1",
+  "prefix_path": "/Users/agrudin/ariadna/e47-implementation-20261229/custody/prefix-verdict.json",
+  "prefix_bytes": 135733298,
+  "prefix_sha256": "c2cdc6755712a6b4c5ffef1f2072cce743f94f9a459bb8aa33171aba4d61a7d8",
+  "raw_stdout_sha256": "7c747077cc8306d9242c61b730b880f8c792c58cf3c24b078dd71894bee36cad",
+  "prefix_valid": true,
+  "committed_events": 6,
+  "complete": false,
+  "resume_authorized": false,
+  "summary": {
+    "accepted_steps": 4,
+    "current_physical_rank": null,
+    "last_center_hex": [
+      "0x1.534a3a73d8145p-3",
+      "0x1.f46bb9c8901fbp-4",
+      "0x1.5ad0850577bb1p+11",
+      "-0x1.921f8696a92dcp+1",
+      "-0x1.a762373658df0p-4",
+      "0x1.8865f5a3868cep+11",
+      "0x1.85f8c1f34ff35p+1"
+    ],
+    "last_t2": "case-00000006",
+    "last_t3": "case-00000007",
+    "orbit_closure": false,
+    "outcome": "not-started",
+    "physical_validation": false,
+    "schema": "ariadna-e46-continuation-v1"
+  },
+  "last_state_sha256": "2a2a25bfafb032062311416f82ffd1d7048b3daa790a2a9c7bfc89db94627d75",
+  "unconsumed_observations": [
+    "case-00000037"
+  ],
+  "unconsumed_solver_directories": [
+    "attempt-00000006"
+  ],
+  "scientific_imports": 0,
+  "retained_integrations": 0,
+  "claims_unchanged": true,
+  "audit_claim_present": false,
+  "elapsed_s": 1466.3468782080017,
+  "cpu_s": 1337.102288,
+  "maximum_resident_set_size_bytes": 2555346944,
+  "child_exit_code": 0,
+  "observer_exit_code": 0,
+  "uncommitted_event_files": []
+}

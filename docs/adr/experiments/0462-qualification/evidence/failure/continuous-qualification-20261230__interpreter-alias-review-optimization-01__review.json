@@ -1,0 +1,171 @@
+{
+  "canonical_writes": 0,
+  "claim_mutations": 0,
+  "filesystem": {
+    "alias": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "is_symlink": true,
+    "resolved": {
+      "bytes": 6829984,
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+    },
+    "target": "python3.12"
+  },
+  "findings": [
+    {
+      "fact": "process_fixture passes unresolved Path(sys.executable) to descriptor; safe rejects symlinks. The active Conda bin/python is a symlink to python3.12.",
+      "id": "alias-descriptor",
+      "locations": [
+        "tests/test_e47_parent_check.py:57",
+        "src/space_nav/research_e47/parent_check.py:72-76"
+      ],
+      "propagation": "All E47Parent constructors; continuous bridge, coordinate handoff, coverage expansion, duplicate guard and persisted coverage/terminal fixtures. They fail during artificial-parent preparation before their cold entry calls.",
+      "status": "code-and-filesystem-confirmed; failure not reexecuted"
+    },
+    {
+      "fact": "argv() also retains the alias. validate requires argv[0] to equal the exact pinned executable descriptor path. Resolving only the descriptor causes an argv mismatch; both operands must stay coherent.",
+      "id": "argv-consistency",
+      "locations": [
+        "src/space_nav/research_e47/parent_check.py:176-177",
+        "src/space_nav/research_e47/parent_check.py:255-260"
+      ],
+      "status": "code-confirmed"
+    },
+    {
+      "fact": "produce has the same unresolved executable descriptor after the child returns and stdout/stderr have been saved, before process.json is written. Alias invocation can therefore lose the structured returncode/argv/CPU/elapsed process record even when cold stdout/stderr survive.",
+      "id": "real-producer-late-capture",
+      "locations": [
+        "src/space_nav/research_e47/parent_check.py:208-218"
+      ],
+      "status": "code-confirmed; production path not executed"
+    },
+    {
+      "fact": "Both required Make lanes hard-code $(RUN) python. There is no PYTHON variable override in this Makefile. Direct-python focused success alone does not establish this default alias recipe.",
+      "id": "make-default",
+      "locations": [
+        "Makefile:16",
+        "Makefile:19"
+      ],
+      "status": "code-confirmed"
+    }
+  ],
+  "generated_at_unix_ns": 1798596613668668000,
+  "limits": [
+    "Read-only source/filesystem inspection; no tests, producer, native entry, science, claims, cancellation or services executed",
+    "No source/Makefile/test/canonical changes; full checkout freeze remains active",
+    "No recommendation to weaken safe(), descriptor pinning, argv equality, or custody checks",
+    "Complete full-Make observed result remains pending; current failures are diagnosed, not converted to success"
+  ],
+  "native_dispatches": 0,
+  "not_the_same_failure": [
+    {
+      "reason": "Uses PersistentEndpoints and no E47Parent/process_fixture; _bind_launch uses resolved owner.runtime executable. The subprocess alias does not reach a safe() executable descriptor.",
+      "scope": "positive model-validation cold route",
+      "status": "read-only prediction, not alias-retested"
+    },
+    {
+      "reason": "No parent-check descriptor dependency. Its plan retains sys.executable, but manufactured argv facts agree with that plan; executable identities come from resolved owner.runtime. Owner validation does not require argv[0] text to equal resolved executable path.",
+      "scope": "historical frozen-first native cold fixture",
+      "status": "read-only prediction, not alias-retested"
+    },
+    {
+      "reason": "Runtime helpers hash interpreter bytes without path-pinning safe(); hashes follow the alias target. owner.runtime already resolves the binary.",
+      "scope": "pure cold model and saved proposal subprocesses",
+      "status": "code-confirmed absence of the same symlink gate"
+    }
+  ],
+  "prior_resolved_interpreter_cold_evidence": {
+    "bytes": 16580,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/summary.json",
+    "sha256": "59550b302239e26a1751f598b6c628445968ecf17fdfc3e75d3e94687612a224"
+  },
+  "production_sources": {
+    "count": 183,
+    "digest": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c"
+  },
+  "reviewed_files": {
+    "Makefile": {
+      "bytes": 540,
+      "path": "/Users/agrudin/dev/my/ariadna/Makefile",
+      "sha256": "6e507aeabe49c27af784d6db830b39b3d22845fce9b6f51f1319f4d956e864e9"
+    },
+    "src/space_nav/research_e33/native.py": {
+      "bytes": 8127,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e33/native.py",
+      "sha256": "258013071c33fa50addef63dcef4ffcbc22460478bd37382429ba327ede939f7"
+    },
+    "src/space_nav/research_e47/__main__.py": {
+      "bytes": 6978,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/__main__.py",
+      "sha256": "1f5509745d69dadfca7489e40fd4cbb7ff286a6ae51a8f706b39107945f40855"
+    },
+    "src/space_nav/research_e47/native_entry.py": {
+      "bytes": 40740,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py",
+      "sha256": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9"
+    },
+    "src/space_nav/research_e47/owner.py": {
+      "bytes": 22118,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+      "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+    },
+    "src/space_nav/research_e47/parent_check.py": {
+      "bytes": 16748,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/parent_check.py",
+      "sha256": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4"
+    },
+    "tests/test_e47_continuous_bridge.py": {
+      "bytes": 18532,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_continuous_bridge.py",
+      "sha256": "2c2b89d8d3d943db48983e42f3276872490b612138a13de6371a56a739a4ac7b"
+    },
+    "tests/test_e47_coordinate_handoff.py": {
+      "bytes": 7467,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_coordinate_handoff.py",
+      "sha256": "c9a8c3ae075095e09f96871211d679caea328fd70a255f37bd029cddf47b928a"
+    },
+    "tests/test_e47_coverage_expansion.py": {
+      "bytes": 9062,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_coverage_expansion.py",
+      "sha256": "d807ff1917dd9d1709c76da533bcb12cf7596b3af0c9e197c2e5ef79c863f9d8"
+    },
+    "tests/test_e47_native_entry.py": {
+      "bytes": 24802,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_native_entry.py",
+      "sha256": "1ad9ca7323ec244f9766e7b89c3a2911475cd8bdadab3d8a44f2a7380fadca80"
+    },
+    "tests/test_e47_one_shot.py": {
+      "bytes": 5053,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_one_shot.py",
+      "sha256": "c6ce13e0656873e2e429befc34b6cc96892f519c71acfb22f475cdea9ef3126b"
+    },
+    "tests/test_e47_owner.py": {
+      "bytes": 12220,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_owner.py",
+      "sha256": "b8e8d4995a5733af1e9523a4fc22ad638ef785335035e4cf5ff9f68564fc56c8"
+    },
+    "tests/test_e47_parent_check.py": {
+      "bytes": 10084,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_parent_check.py",
+      "sha256": "674f88eccc2ea87b59886bb67756b154165185b9465eb900d1310356cfe2a0e4"
+    },
+    "tests/test_e47_policy.py": {
+      "bytes": 11190,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_policy.py",
+      "sha256": "2e5dc3f9f9fd8ceb0501ab38ef509f675f0c6653020f919238d012b9bc7f1ba4"
+    },
+    "tests/test_e47_validation.py": {
+      "bytes": 12641,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_validation.py",
+      "sha256": "f107f2b2730cfe3d4b8c1e7602ef7f2cb940aa5805356d8bcaeb69bc28605f2f"
+    },
+    "tests/test_e47_validation_entry.py": {
+      "bytes": 25325,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_validation_entry.py",
+      "sha256": "49de84f8656275fe23d5c82cc9a870ef5d3a5bf394860a5dac9a347070b47825"
+    }
+  },
+  "reviewer": "optimization",
+  "schema": "ariadna-e47-readonly-interpreter-alias-review-v1",
+  "test_executions": 0
+}

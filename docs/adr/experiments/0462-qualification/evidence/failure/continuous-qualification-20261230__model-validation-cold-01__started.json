@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-ra",
+    "--offline",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp",
+    "-o",
+    "cache_dir=/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/pytest-cache",
+    "tests/test_e47_validation_entry.py::test_actual_cold_inventory_qualify_preflight_validation_run_and_nonclaiming_check"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "environment_overrides": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DEBUG_TEMPROOT": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/pytest",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "scope": "One positive cold model-validation route; all fixture data/evaluator/OS facts manufactured, common actual entry/admission unchanged; no real science/claim authority",
+  "time_ns": 1798592942008478000
+}

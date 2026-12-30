@@ -1,0 +1,272 @@
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:2: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:4: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:6: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:8: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:10: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:12: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:14: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:16: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:18: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:20: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:22: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:24: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:26: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:28: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:30: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:32: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:34: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:36: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:38: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:40: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:42: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:44: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:46: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:48: trailing whitespace.
+++E             
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:50: trailing whitespace.
+++Create an assertion to prevent the system from sleeping. This assertion is valid only when system is running on AC power. 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:52: trailing whitespace.
+++.It Fl u 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:54: trailing whitespace.
+++.It Fl t 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:56: trailing whitespace.
+++.It Fl w 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:58: trailing whitespace.
+++.Nm Fl i 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:60: trailing whitespace.
+++.Nm 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:62: trailing whitespace.
+++.Xr pmset 1 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:64: trailing whitespace.
+++2026-12-30 00:58:18 +0400 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:66: trailing whitespace.
+++   pid 1005(sharingd): [0x0000bce1000198fb] 00:05:22 PreventUserIdleSystemSleep named: "Handoff"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:68: trailing whitespace.
+++   pid 346(powerd): [0x0000ba2500019725] 00:17:02 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:70: trailing whitespace.
+++   pid 346(powerd): [0x0000bd4f0010826b] 00:00:46 InternalPreventDisplaySleep named: "com.apple.powermanagement.delayDisplayOff"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:72: trailing whitespace.
+++   pid 403(WindowServer): [0x0000ba2400099721] 00:00:01 UserIsActive named: "com.apple.iohideventsystem.queue.tickle serviceID:100000d52 service:AppleMultitouchDevice product:Apple Internal Keyboard / Trackpad eventType:11"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:74: trailing whitespace.
+++   pid 711(coreaudiod): [0x0000bdf50001988b] 00:00:46 PreventUserIdleSystemSleep named: "com.apple.audio.A4-F6-E6-85-7E-53:output.context.preventuseridlesleep"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:76: trailing whitespace.
+++	Created for PID: 3203. 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:78: trailing whitespace.
+++	Resources: audio-out A4-F6-E6-85-7E-53:output 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:80: trailing whitespace.
+++   pid 3155(Google Chrome): [0x0000bd0b00019902] 00:04:40 NoIdleSleepAssertion named: "Playing audio"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:82: trailing whitespace.
+++   pid 3155(Google Chrome): [0x0000bdf500059936] 00:00:46 NoDisplaySleepAssertion named: "Video Wake Lock"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:84: trailing whitespace.
+++   pid 991(useractivityd): [0x0000be200001993e] 00:00:03 PreventUserIdleSystemSleep named: "BTLEAdvertisement.52605273-A6D1-40BD-A7D6-9D1D3AF1B94D"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:86: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:88: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:90: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:92: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:94: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:96: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:98: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:100: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:102: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:104: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:106: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:108: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:110: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:112: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:114: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:116: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:118: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:120: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:122: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:124: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:127: trailing whitespace.
+++.Nm 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:129: trailing whitespace.
+++bootstrap pre-defined paths as part of their creation. 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:131: trailing whitespace.
+++Jobs that are not on-demand will be started as soon as possible. All specified 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:133: trailing whitespace.
+++jobs will be loaded before any of them are allowed to start. Note that per-user 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:135: trailing whitespace.
+++Note that allowing non-root write access to the 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:137: trailing whitespace.
+++.Nm /System/Library/LaunchDaemons 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:139: trailing whitespace.
+++.It Xo Ar list 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:141: trailing whitespace.
+++.Op Ar -x 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:143: trailing whitespace.
+++the job. Thus, "-15" would indicate that the job was terminated with SIGTERM. 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:145: trailing whitespace.
+++Print the value of an environment variable that 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:147: trailing whitespace.
+++.Sh SEE ALSO 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:149: trailing whitespace.
+++.Nm EnablePressuredExit 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:151: trailing whitespace.
+++Setting this value in a system wide daemon will set the 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:153: trailing whitespace.
+++.Xr sysctl 3 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:155: trailing whitespace.
+++.Xr sysctl 3 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:157: trailing whitespace.
+++kern.maxproc (SoftResourceLimits) or kern.maxprocperuid (HardResourceLimits) 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:159: trailing whitespace.
+++2026-12-30 01:00:55 +0400 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:161: trailing whitespace.
+++   pid 403(WindowServer): [0x0000ba2400099721] 00:00:00 UserIsActive named: "com.apple.iohideventsystem.queue.tickle serviceID:100000d52 service:AppleMultitouchDevice product:Apple Internal Keyboard / Trackpad eventType:11"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:163: trailing whitespace.
+++   pid 346(powerd): [0x0000ba2500019725] 00:19:40 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:165: trailing whitespace.
+++   pid 346(powerd): [0x0000bd4f0010826b] 00:00:06 InternalPreventDisplaySleep named: "com.apple.powermanagement.delayDisplayOff"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:167: trailing whitespace.
+++   pid 711(coreaudiod): [0x0000beba0001988b] 00:00:06 PreventUserIdleSystemSleep named: "com.apple.audio.A4-F6-E6-85-7E-53:output.context.preventuseridlesleep"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:169: trailing whitespace.
+++	Created for PID: 3203. 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:171: trailing whitespace.
+++	Resources: audio-out A4-F6-E6-85-7E-53:output 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:173: trailing whitespace.
+++   pid 3155(Google Chrome): [0x0000bd0b00019902] 00:07:17 NoIdleSleepAssertion named: "Playing audio"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:175: trailing whitespace.
+++   pid 3155(Google Chrome): [0x0000beba0005995a] 00:00:06 NoDisplaySleepAssertion named: "Video Wake Lock"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:177: trailing whitespace.
+++   pid 481(mds_stores): [0x0000beb9000b9958] 00:00:07 BackgroundTask named: "com.apple.metadata.mds_stores.power"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:179: trailing whitespace.
+++   pid 1005(sharingd): [0x0000bce1000198fb] 00:07:59 PreventUserIdleSystemSleep named: "Handoff"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:181: trailing whitespace.
+++2026-12-30 01:00:56 +0400 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:183: trailing whitespace.
+++   pid 403(WindowServer): [0x0000ba2400099721] 00:00:00 UserIsActive named: "com.apple.iohideventsystem.queue.tickle serviceID:100000d52 service:AppleMultitouchDevice product:Apple Internal Keyboard / Trackpad eventType:11"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:185: trailing whitespace.
+++   pid 3155(Google Chrome): [0x0000bd0b00019902] 00:07:18 NoIdleSleepAssertion named: "Playing audio"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:187: trailing whitespace.
+++   pid 3155(Google Chrome): [0x0000beba0005995a] 00:00:06 NoDisplaySleepAssertion named: "Video Wake Lock"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:189: trailing whitespace.
+++   pid 481(mds_stores): [0x0000beb9000b9958] 00:00:08 BackgroundTask named: "com.apple.metadata.mds_stores.power"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:191: trailing whitespace.
+++   pid 711(coreaudiod): [0x0000beba0001988b] 00:00:06 PreventUserIdleSystemSleep named: "com.apple.audio.A4-F6-E6-85-7E-53:output.context.preventuseridlesleep"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:193: trailing whitespace.
+++	Created for PID: 3203. 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:195: trailing whitespace.
+++	Resources: audio-out A4-F6-E6-85-7E-53:output 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:197: trailing whitespace.
+++   pid 67032(caffeinate): [0x0000bec10001995c] 00:00:00 PreventUserIdleSystemSleep named: "caffeinate command-line tool"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:199: trailing whitespace.
+++	Created for PID: 28880. 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:201: trailing whitespace.
+++   pid 346(powerd): [0x0000ba2500019725] 00:19:40 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:203: trailing whitespace.
+++   pid 346(powerd): [0x0000bd4f0010826b] 00:00:06 InternalPreventDisplaySleep named: "com.apple.powermanagement.delayDisplayOff"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:205: trailing whitespace.
+++   pid 1005(sharingd): [0x0000bce1000198fb] 00:07:59 PreventUserIdleSystemSleep named: "Handoff"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:207: trailing whitespace.
+++2026-12-30 02:50:02 +0400 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:209: trailing whitespace.
+++   pid 384(dasd): [0x0000d149000b9e77] 00:01:12 BackgroundTask named: "DASActivity:501:com.apple.Safari.SafeBrowsing.BrowsingDatabases.Update"  
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:211: trailing whitespace.
+++	Created for PID: 2327. 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:213: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:215: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:217: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:219: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:221: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:223: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:225: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:227: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:229: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:231: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:233: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:235: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:237: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:239: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:241: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:243: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:245: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:247: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:249: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/publication-and-preflight/staged-diff-check.raw:251: trailing whitespace.
+++ 
+docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/assertions-before.stdout:1: trailing whitespace.
++2026-12-30 03:14:40 +0400 
+docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/assertions-before.stdout:14: trailing whitespace.
++   pid 384(dasd): [0x0000d149000b9e77] 00:25:50 BackgroundTask named: "DASActivity:501:com.apple.Safari.SafeBrowsing.BrowsingDatabases.Update"  
+docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/assertions-before.stdout:15: trailing whitespace.
++	Created for PID: 2327. 
+docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/assertions-running.stdout:1: trailing whitespace.
++2026-12-30 03:14:40 +0400 
+docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/assertions-running.stdout:14: trailing whitespace.
++   pid 384(dasd): [0x0000d149000b9e77] 00:25:50 BackgroundTask named: "DASActivity:501:com.apple.Safari.SafeBrowsing.BrowsingDatabases.Update"  
+docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/assertions-running.stdout:15: trailing whitespace.
++	Created for PID: 2327. 
+docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/assertions-running.stdout:16: trailing whitespace.
++   pid 16667(caffeinate): [0x0000d75800019f4b] 00:00:00 PreventUserIdleSystemSleep named: "caffeinate command-line tool"  
+docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/assertions-running.stdout:18: trailing whitespace.
++	Created for PID: 16544. 
+docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/finished/assertions-after.stdout:1: trailing whitespace.
++2026-12-30 03:39:25 +0400 
+docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/finished/assertions-after.stdout:14: trailing whitespace.
++   pid 384(dasd): [0x0000d149000b9e77] 00:50:35 BackgroundTask named: "DASActivity:501:com.apple.Safari.SafeBrowsing.BrowsingDatabases.Update"  
+docs/adr/experiments/0461-first-correction/sleep-inhibitor-01/finished/assertions-after.stdout:15: trailing whitespace.
++	Created for PID: 2327. 

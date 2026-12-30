@@ -1,0 +1,419 @@
+{
+  "operations": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/app-quit-relaunch/job.plist"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798571551637063000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.app-quit-relaunch"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "gui/501/org.ariadna.e47.artificial.run-02.app-quit-relaunch = {\n\tactive count = 0\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/app-quit-relaunch/job.plist\n\ttype = LaunchAgent\n\tstate = not running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/app-quit-relaunch/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/app-quit-relaunch/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/app-quit-relaunch/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.artificial.run-02.app-quit-relaunch\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 0\n\tlast exit code = (never exited)\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "time_ns": 1798571551641570000
+    },
+    {
+      "argv": [
+        "/usr/bin/open",
+        "-n",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/ArtificialClient.app",
+        "--args",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/app-quit-relaunch",
+        "gui/501/org.ariadna.e47.artificial.run-02.app-quit-relaunch"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798571551645356000
+    },
+    {
+      "argv": [
+        "/usr/bin/open",
+        "-n",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/ArtificialClient.app",
+        "--args",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/app-quit-relaunch",
+        "-"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798571552603583000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/duplicate-active/job.plist"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798571553282564000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.duplicate-active"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "gui/501/org.ariadna.e47.artificial.run-02.duplicate-active = {\n\tactive count = 0\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/duplicate-active/job.plist\n\ttype = LaunchAgent\n\tstate = not running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/duplicate-active/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/duplicate-active/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/duplicate-active/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.artificial.run-02.duplicate-active\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 0\n\tlast exit code = (never exited)\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "time_ns": 1798571553292715000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kickstart",
+        "-p",
+        "gui/501/org.ariadna.e47.artificial.run-02.duplicate-active"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "27083\n",
+      "time_ns": 1798571553300263000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/duplicate-consumed/job.plist"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798571553833610000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.duplicate-consumed"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "gui/501/org.ariadna.e47.artificial.run-02.duplicate-consumed = {\n\tactive count = 0\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/duplicate-consumed/job.plist\n\ttype = LaunchAgent\n\tstate = not running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/duplicate-consumed/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/duplicate-consumed/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/duplicate-consumed/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.artificial.run-02.duplicate-consumed\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 0\n\tlast exit code = (never exited)\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "time_ns": 1798571553838120000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kickstart",
+        "-p",
+        "gui/501/org.ariadna.e47.artificial.run-02.duplicate-consumed"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "27089\n",
+      "time_ns": 1798571553842532000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/explicit-cancel/job.plist"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798571554132122000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.explicit-cancel"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "gui/501/org.ariadna.e47.artificial.run-02.explicit-cancel = {\n\tactive count = 0\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/explicit-cancel/job.plist\n\ttype = LaunchAgent\n\tstate = not running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/explicit-cancel/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/explicit-cancel/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/explicit-cancel/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.artificial.run-02.explicit-cancel\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 0\n\tlast exit code = (never exited)\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "time_ns": 1798571554142968000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kickstart",
+        "-p",
+        "gui/501/org.ariadna.e47.artificial.run-02.explicit-cancel"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "27095\n",
+      "time_ns": 1798571554149731000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kill",
+        "SIGTERM",
+        "gui/501/org.ariadna.e47.artificial.run-02.explicit-cancel"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798571554335604000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.explicit-cancel"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.artificial.run-02.explicit-cancel\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798571554519700000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/worker-death/job.plist"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798571554734616000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.worker-death"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "gui/501/org.ariadna.e47.artificial.run-02.worker-death = {\n\tactive count = 0\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/worker-death/job.plist\n\ttype = LaunchAgent\n\tstate = not running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/worker-death/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/worker-death/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/worker-death/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.artificial.run-02.worker-death\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 0\n\tlast exit code = (never exited)\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "time_ns": 1798571554738541000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kickstart",
+        "-p",
+        "gui/501/org.ariadna.e47.artificial.run-02.worker-death"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "27103\n",
+      "time_ns": 1798571554742156000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.worker-death"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.artificial.run-02.worker-death\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798571555166039000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/observer-death/job.plist"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798571555380644000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.observer-death"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "gui/501/org.ariadna.e47.artificial.run-02.observer-death = {\n\tactive count = 0\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/observer-death/job.plist\n\ttype = LaunchAgent\n\tstate = not running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/observer-death/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/observer-death/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/run-02/observer-death/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.artificial.run-02.observer-death\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 0\n\tlast exit code = (never exited)\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "time_ns": 1798571555384395000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kickstart",
+        "-p",
+        "gui/501/org.ariadna.e47.artificial.run-02.observer-death"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "27112\n",
+      "time_ns": 1798571555387909000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kill",
+        "SIGKILL",
+        "gui/501/org.ariadna.e47.artificial.run-02.observer-death"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798571555560848000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.observer-death"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.artificial.run-02.observer-death\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798571555624604000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootout",
+        "gui/501/org.ariadna.e47.artificial.run-02.observer-death"
+      ],
+      "returncode": 3,
+      "stderr": "Boot-out failed: 3: No such process\n",
+      "stdout": "",
+      "time_ns": 1798571555838592000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.observer-death"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.artificial.run-02.observer-death\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798571555844228000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootout",
+        "gui/501/org.ariadna.e47.artificial.run-02.worker-death"
+      ],
+      "returncode": 3,
+      "stderr": "Boot-out failed: 3: No such process\n",
+      "stdout": "",
+      "time_ns": 1798571555849241000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.worker-death"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.artificial.run-02.worker-death\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798571555864074000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootout",
+        "gui/501/org.ariadna.e47.artificial.run-02.explicit-cancel"
+      ],
+      "returncode": 3,
+      "stderr": "Boot-out failed: 3: No such process\n",
+      "stdout": "",
+      "time_ns": 1798571555868521000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.explicit-cancel"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.artificial.run-02.explicit-cancel\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798571555873047000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootout",
+        "gui/501/org.ariadna.e47.artificial.run-02.duplicate-consumed"
+      ],
+      "returncode": 3,
+      "stderr": "Boot-out failed: 3: No such process\n",
+      "stdout": "",
+      "time_ns": 1798571555876514000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.duplicate-consumed"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.artificial.run-02.duplicate-consumed\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798571555880071000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootout",
+        "gui/501/org.ariadna.e47.artificial.run-02.duplicate-active"
+      ],
+      "returncode": 3,
+      "stderr": "Boot-out failed: 3: No such process\n",
+      "stdout": "",
+      "time_ns": 1798571555883298000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.duplicate-active"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.artificial.run-02.duplicate-active\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798571555886529000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootout",
+        "gui/501/org.ariadna.e47.artificial.run-02.app-quit-relaunch"
+      ],
+      "returncode": 3,
+      "stderr": "Boot-out failed: 3: No such process\n",
+      "stdout": "",
+      "time_ns": 1798571555889609000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.artificial.run-02.app-quit-relaunch"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.artificial.run-02.app-quit-relaunch\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798571555892559000
+    }
+  ]
+}

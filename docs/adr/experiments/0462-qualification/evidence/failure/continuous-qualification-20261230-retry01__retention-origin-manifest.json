@@ -1,0 +1,60 @@
+{
+  "adapted_scripts_executed": false,
+  "members": {
+    "prepare-retention-config-v2.py": {
+      "AST_parsed_without_execution": true,
+      "diff": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prepare-retention-config-v2.py.diff",
+        "sha256": "845d8a2b84d5b9d1250b1adf29eb72b8158f05e8fa60104f91bfa49c1bc596e1"
+      },
+      "origin": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-retention-config-v2.py",
+        "sha256": "80fbb1a072b2e14bba00cf689994118eb008a43fcb4837ae36fe6c7dba9be93a"
+      },
+      "preserved_original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prior-retention/prepare-retention-config-v2.py",
+        "sha256": "80fbb1a072b2e14bba00cf689994118eb008a43fcb4837ae36fe6c7dba9be93a"
+      },
+      "retry": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prepare-retention-config-v2.py",
+        "sha256": "fd41015f587c1205bf92e355fb2cfdf7bd94b765ea5772d80039ce8c4015af4a"
+      }
+    },
+    "retain-e47.py": {
+      "AST_parsed_without_execution": true,
+      "origin": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retain-e47.py",
+        "sha256": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+      },
+      "preserved_original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prior-retention/retain-e47.py",
+        "sha256": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+      },
+      "retry": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/retain-e47.py",
+        "sha256": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+      }
+    },
+    "validate-full-for-retention-v2.py": {
+      "AST_parsed_without_execution": true,
+      "diff": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/validate-full-for-retention-v2.py.diff",
+        "sha256": "45e4a12ecc065faf416686a9370d3a8bc8055946149088851eeb6af44d30ee84"
+      },
+      "origin": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/validate-full-for-retention-v2.py",
+        "sha256": "ceb473ffaad32e95ffbdcc995cc42d5a60d66a6c18d47cb1723aa7c47cf64ff9"
+      },
+      "preserved_original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/prior-retention/validate-full-for-retention-v2.py",
+        "sha256": "ceb473ffaad32e95ffbdcc995cc42d5a60d66a6c18d47cb1723aa7c47cf64ff9"
+      },
+      "retry": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/validate-full-for-retention-v2.py",
+        "sha256": "70e9a9c2ce27ee2b28d7f78245e12f84084aaf40758b2cd2fb4104b390be24fc"
+      }
+    }
+  },
+  "original_files_changed": false,
+  "schema": "ariadna-e47-retry-retention-origin-manifest-v1"
+}

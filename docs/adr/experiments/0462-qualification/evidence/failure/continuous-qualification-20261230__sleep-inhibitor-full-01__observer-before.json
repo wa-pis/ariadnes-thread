@@ -1,0 +1,44 @@
+{
+  "actual": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/plan.json"
+    ],
+    "birth": [
+      1798593050,
+      726816
+    ],
+    "coalitions": [
+      38944,
+      38945
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 28142,
+    "ppid": 1
+  },
+  "expected": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/plan.json"
+    ],
+    "birth": [
+      1798593050,
+      726816
+    ],
+    "coalitions": [
+      38944,
+      38945
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 28142,
+    "ppid": 1
+  },
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/observer-start.json",
+    "sha256": "ae341203a16ca73259208b0f5b8953bc0f1ce212defb6ab727e42bd0d4c081cd"
+  }
+}

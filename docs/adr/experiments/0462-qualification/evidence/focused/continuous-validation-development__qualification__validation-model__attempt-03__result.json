@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--offline",
+    "tests/test_e47_model.py",
+    "tests/test_e47_validation.py",
+    "tests/test_e46_continuation_controller.py",
+    "tests/test_e47_policy.py",
+    "-k",
+    "not actual_cold_entry and not saved_check and not measured_revision"
+  ],
+  "canonical_writes": 0,
+  "cpu_s": 1.872327,
+  "maximum_rss_bytes": 91897856,
+  "native_dispatches": 0,
+  "raw_wait_status": 0,
+  "returncode": 0,
+  "source_after": {
+    "src/space_nav/research_e41/continuation.py": "4e2926943fd2d6792fa83b80120419214b89ea30384031f9d07657efc177ba19",
+    "src/space_nav/research_e47/model.py": "0307d1725a0cc9b2d8fde813b42bb6bcc3ec0fd9a378ddb9baf6b0fc0a9c0af5",
+    "src/space_nav/research_e47/policy.py": "c56283a0c853ecc3ab5078e9f5b6e5ac822b2b87514267b463eaa09f30b6f338",
+    "src/space_nav/research_e47/validation.py": "60d65ecd4f1ead626ef3f34fdd7047d60b518a7f65cdf376b2a6cc49bf189344",
+    "tests/test_e47_validation.py": "8ac65ba0127e12522d280fc11237c5b37b5ad10760a473d10a336493805bcc2b"
+  },
+  "source_before": {
+    "src/space_nav/research_e41/continuation.py": "4e2926943fd2d6792fa83b80120419214b89ea30384031f9d07657efc177ba19",
+    "src/space_nav/research_e47/model.py": "0307d1725a0cc9b2d8fde813b42bb6bcc3ec0fd9a378ddb9baf6b0fc0a9c0af5",
+    "src/space_nav/research_e47/policy.py": "c56283a0c853ecc3ab5078e9f5b6e5ac822b2b87514267b463eaa09f30b6f338",
+    "src/space_nav/research_e47/validation.py": "60d65ecd4f1ead626ef3f34fdd7047d60b518a7f65cdf376b2a6cc49bf189344",
+    "tests/test_e47_validation.py": "8ac65ba0127e12522d280fc11237c5b37b5ad10760a473d10a336493805bcc2b"
+  },
+  "wall_s": 1.9198727499970119
+}

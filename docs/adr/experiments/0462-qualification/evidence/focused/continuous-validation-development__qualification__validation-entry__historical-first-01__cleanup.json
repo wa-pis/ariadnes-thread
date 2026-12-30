@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/bin/ps",
+    "-g",
+    "22735",
+    "-o",
+    "pid=,command="
+  ],
+  "canonical_writes": 0,
+  "group_absent": true,
+  "initial_sandbox_signal_attempt": {
+    "delivered": false,
+    "errno": 1,
+    "message": "Operation not permitted"
+  },
+  "returncode": 1,
+  "science": false,
+  "stderr": "",
+  "stdout": "",
+  "successful_signal_request": "interrupt-request-02.json",
+  "time_ns": 1798590381316455000
+}

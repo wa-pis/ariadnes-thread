@@ -1,0 +1,100 @@
+{
+  "canonical_writes": 0,
+  "files": {
+    "README.md": {
+      "bytes": 3541,
+      "sha256": "0181f156c40ce24a6b81e1fdc074a688864ba14c456af1d9fefd6b892a830fdb"
+    },
+    "bridge.patch": {
+      "bytes": 48290,
+      "sha256": "669380a739b4fb337eca83c3fd0a64c8a5cbfe9354d2c9c3e63d71d8551269c2"
+    },
+    "copied-inputs.json": {
+      "bytes": 23632,
+      "sha256": "2e70f15343fd9bb8266ab32e932d3366974febaa10a5e5acddc9689a7cdb8004"
+    },
+    "failure-manifest.json": {
+      "bytes": 847,
+      "sha256": "2e56badbdeec82af1869ffd96c6797997e5a405837ca1985b2a5c4160e67c9a3"
+    },
+    "first181-original/src/space_nav/research_e47/native_entry.py": {
+      "bytes": 27506,
+      "sha256": "884e0e2d53e920e03f01cde0f086628699cf1df305ef8e4f28ff3cf6deea73e9"
+    },
+    "first181-original/src/space_nav/research_e47/seed.py": {
+      "bytes": 14722,
+      "sha256": "271924f6444f829478365640628d3d848b67d1efa4dd4c66847678f7f68928e5"
+    },
+    "focused-01.json": {
+      "bytes": 323,
+      "sha256": "d20995651ba772f90f785ccfd35f3a367f6e8350f6e9404fdd9a5985cbe98606"
+    },
+    "focused-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused-01.stdout": {
+      "bytes": 2331,
+      "sha256": "b3c8007de18ebcb5153d91a9e31d9f6e7520b222e79676a4d5aa343f8759af49"
+    },
+    "focused-02.json": {
+      "bytes": 322,
+      "sha256": "7bf40944cd3e9382334bafae900782b57c382af87c8cdde23aacd12a9a53e0cb"
+    },
+    "focused-02.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused-02.stdout": {
+      "bytes": 98,
+      "sha256": "5c0e5479bf2508f5f86527ef49743d95561dfa018b5caf1286ec8e831f81020c"
+    },
+    "focused-03.json": {
+      "bytes": 367,
+      "sha256": "20ce8b7c4ebdcd1027e5aa18d97d5335a469b0502f7f61a6d431f43d3df21faa"
+    },
+    "focused-03.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused-03.stdout": {
+      "bytes": 100,
+      "sha256": "de811fee69932e78fec639a1abf23cba091a21cc2f67bec9f5b1ba10e90dbe29"
+    },
+    "result.json": {
+      "bytes": 2426,
+      "sha256": "d9965f2d6ee25c2cdc201ff2d44e2adaf9f862854511ca03ae58fe3e76ba4e27"
+    },
+    "ruff.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ruff.stdout": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "source-inventory.json": {
+      "bytes": 44943,
+      "sha256": "04075753d061cdea359e439b9f2cc2a090815c9471a2b7bc5896496070c4059d"
+    },
+    "src/space_nav/research_e47/native_entry.py": {
+      "bytes": 34031,
+      "sha256": "343db09335ad7ba996da59b94bae37dbde682edf6585a83e2ecc4f62f0d62073"
+    },
+    "src/space_nav/research_e47/seed.py": {
+      "bytes": 19097,
+      "sha256": "82d2eab89c36d708aace17d299eace7981e90ba503d4d6920968915b34e46443"
+    },
+    "tests/test_e47_continuous_bridge.py": {
+      "bytes": 16811,
+      "sha256": "d8aedee763cbd26f8c7074cb94991b1a6a1d14f0f8c4c55d6cc80f58120d5031"
+    },
+    "tests/test_e47_frozen_compat.py": {
+      "bytes": 2694,
+      "sha256": "77a89327093db8dd16b20e4f5446985ceb4fbb226f6f92fb82c0ff93face1e0a"
+    }
+  },
+  "qualified": false,
+  "root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/delivery-01",
+  "schema": "ariadna-e47-isolated-delivery-members-v1"
+}

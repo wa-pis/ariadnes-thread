@@ -1,0 +1,336 @@
+{
+  "cancelled_before_t2": false,
+  "cancelled_before_t3": false,
+  "candidate": "case-00000000",
+  "deferred_update_reason": "closed-actual-pair",
+  "evidence": {
+    "case-00000000": "5054a7fc562a2eecc7d74d88872d4ddaa8b49394ffc911e2e38e7581a67056b1",
+    "case-00000001": "fe1623afa34070e7d1298310480fd6c9757011811193c9517b5ee25a6c1ffe9c"
+  },
+  "kind": "attempt",
+  "next_model": null,
+  "outcome": "not-started",
+  "profile": {
+    "admitted": true,
+    "profile_anchor": {
+      "left_profile_spread": {
+        "position_m": 0.01,
+        "speed_m_s": 1e-08
+      },
+      "right_profile_spread": {
+        "position_m": 0.02,
+        "speed_m_s": 2e-08
+      },
+      "states": {
+        "T2": {
+          "cutoff": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.c200000000000p+9"
+          ],
+          "cutoff_reserve_kg": 100.0,
+          "eligible": true,
+          "left_state_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.f400000000000p+9"
+          ],
+          "residual": {
+            "mass_kg": 0.0,
+            "position_m": 0.0,
+            "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ],
+            "speed_m_s": 0.0
+          },
+          "right_state_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.f400000000000p+9"
+          ],
+          "status": "complete",
+          "trial": {
+            "analytic_reserve_kg": 460.0,
+            "controls_hex": [
+              "-0x1.1df46a2529d39p-5",
+              "0x0.0p+0",
+              "0x1.4000000000000p+4",
+              "-0x1.1df46a2529d39p-5",
+              "0x0.0p+0",
+              "0x1.4000000000000p+4"
+            ],
+            "elevation_margins_rad": [
+              1.5707963267948966,
+              1.5707963267948966
+            ],
+            "epochs": [
+              "0x0.0p+0",
+              "0x1.4000000000000p+4",
+              "0x1.9000000000000p+6",
+              "0x1.ea00000000000p+9",
+              "0x1.f400000000000p+9"
+            ],
+            "phase_hex": "0x0.0p+0",
+            "time_margins_s": [
+              20.0,
+              80.0,
+              880.0,
+              20.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "proposal": {
+    "action": "dispatch",
+    "admitted": true,
+    "block_predictions_pass": [
+      true,
+      true
+    ],
+    "coarse_norms": [
+      0.0,
+      0.0
+    ],
+    "coarse_reductions": [
+      20.0,
+      20.0
+    ],
+    "domain_margins": {
+      "analytic_reserve_kg": 460.0,
+      "controls_and_phase_hex": [
+        "-0x1.1df46a2529d39p-5",
+        "0x0.0p+0",
+        "0x1.4000000000000p+4",
+        "-0x1.1df46a2529d39p-5",
+        "0x0.0p+0",
+        "0x1.4000000000000p+4",
+        "0x0.0p+0"
+      ],
+      "elevation_margins_rad": [
+        1.5707963267948966,
+        1.5707963267948966
+      ],
+      "epochs_tdb_s_hex": [
+        "0x0.0p+0",
+        "0x1.4000000000000p+4",
+        "0x1.9000000000000p+6",
+        "0x1.ea00000000000p+9",
+        "0x1.f400000000000p+9"
+      ],
+      "feasible": true,
+      "represented_reserve_kg": 460.0,
+      "time_margins_s": [
+        20.0,
+        80.0,
+        880.0,
+        20.0
+      ]
+    },
+    "fine_norms": [
+      0.0,
+      0.0
+    ],
+    "fine_reductions": [
+      20.0,
+      20.0
+    ],
+    "initial_batch": 64,
+    "initial_norms": [
+      20.0,
+      20.0
+    ],
+    "objective_common_hex": "0x1.0000000000000p+0",
+    "objective_kind": "relative-block-v1",
+    "offset_hex": [
+      "-0x1.0000000000000p+1",
+      "-0x0.0p+0",
+      "-0x0.0p+0",
+      "-0x1.0000000000000p+1",
+      "-0x0.0p+0",
+      "-0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "original_offset_hex": [
+      "-0x1.0000000000000p+1",
+      "-0x0.0p+0",
+      "-0x0.0p+0",
+      "-0x1.0000000000000p+1",
+      "-0x0.0p+0",
+      "-0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "radius": 2.0,
+    "ray_factor_hex": "0x1.0000000000000p+0",
+    "reason": null,
+    "solver_calls": 1,
+    "solver_iterations": 1,
+    "solver_returns": [
+      {
+        "analytic_gradient_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "constraint_values_hex": [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "continue": false,
+        "domain_margins": {
+          "analytic_reserve_kg": 460.0,
+          "controls_and_phase_hex": [
+            "-0x1.1df46a2529d39p-5",
+            "0x0.0p+0",
+            "0x1.4000000000000p+4",
+            "-0x1.1df46a2529d39p-5",
+            "0x0.0p+0",
+            "0x1.4000000000000p+4",
+            "0x0.0p+0"
+          ],
+          "elevation_margins_rad": [
+            1.5707963267948966,
+            1.5707963267948966
+          ],
+          "epochs_tdb_s_hex": [
+            "0x0.0p+0",
+            "0x1.4000000000000p+4",
+            "0x1.9000000000000p+6",
+            "0x1.ea00000000000p+9",
+            "0x1.f400000000000p+9"
+          ],
+          "feasible": true,
+          "represented_reserve_kg": 460.0,
+          "time_margins_s": [
+            20.0,
+            80.0,
+            880.0,
+            20.0
+          ]
+        },
+        "finite": true,
+        "fun_hex": "0x0.0p+0",
+        "jac_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "maxiter": 64,
+        "message": "analytic artificial return",
+        "multipliers_hex": [],
+        "nfev": 1,
+        "nit": 1,
+        "njev": 1,
+        "objective_hex": "0x0.0p+0",
+        "status": 0,
+        "success": true,
+        "violation_hex": "0x0.0p+0",
+        "x_hex": [
+          "-0x1.0000000000000p+1",
+          "-0x0.0p+0",
+          "-0x0.0p+0",
+          "-0x1.0000000000000p+1",
+          "-0x0.0p+0",
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      }
+    ],
+    "solver_status": 0
+  },
+  "result": {
+    "action": "accept",
+    "actual_block_closed": [
+      true,
+      true
+    ],
+    "actual_norms": [
+      0.0,
+      0.0
+    ],
+    "block_pass": [
+      true,
+      true
+    ],
+    "confirmed": true,
+    "cutoff_reserve_kg": 100.0,
+    "fraction_of_prediction": [
+      1.0,
+      1.0
+    ],
+    "initial_block_closed": [
+      false,
+      false
+    ],
+    "initial_norms": [
+      20.0,
+      20.0
+    ],
+    "local_capture_eligible": true,
+    "mass_gate_pass": true,
+    "refusal": null,
+    "scaled_actual_reductions": [
+      20.0,
+      20.0
+    ],
+    "seam_closed": true
+  },
+  "solver_directory": "solver/attempt-00000000",
+  "state_sha256": "4041a02c4140093b897995440b5ce0ee2b990d8960393ac5dc84d4b2e0cec551",
+  "t3": "case-00000001",
+  "transition": {
+    "action": "continue",
+    "changed": true,
+    "radius": 4.0,
+    "radius_hex": "0x1.0000000000000p+2",
+    "reason": null
+  }
+}

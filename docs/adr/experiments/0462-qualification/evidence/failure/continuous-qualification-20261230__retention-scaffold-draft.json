@@ -1,0 +1,68 @@
+{
+  "artifacts": [],
+  "cold_saved_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/cold-saved",
+  "cold_seed_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-02/data",
+  "full": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230",
+  "initial_action": "model-validation",
+  "inventory": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/source-review-01/data/inventory.json",
+    "sha256": "67bfbbbd47a34e85bfe57dd42102d3b542da7cb853b6af8aa8057e874574fbaf"
+  },
+  "lifecycle_proof": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json",
+    "sha256": "da880cffe15f27b6d593c2ff1f97d4dece2d05fbc0ef99b6dffd7fa5cdff42a4"
+  },
+  "notes": [
+    "Manually prepared read-only scaffold operands. Adapted config producer was not executed.",
+    "Final producer regenerates the complete pinned artifact index only after actual full and owner cleanup.",
+    "Empty artifact list and missing future SHA are deliberate: ready_for_retention=false must reject execution.",
+    "The old observed-E46 cold result is parity only. Q proposal will be the genuine E47 seed-bound13point starting model-validation plan."
+  ],
+  "output_relative": "docs/adr/experiments/0462-qualification",
+  "owner_verdict": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/final-validation/result.json",
+    "sha256": null
+  },
+  "parent_run": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run",
+  "pending_external_inputs": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/result.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/after.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/observer-exit.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/final-validation/result.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/sleep-inhibitor-full-01/finished/result.json"
+  ],
+  "power_cleanup": [],
+  "prefix": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462/checked-prefix.json",
+    "sha256": "1e935584a580f529b309ee31427c7b41983a2e1bfbd4874f445d59fea0ced65c"
+  },
+  "proposal": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462/starting-validation-plan.json",
+    "sha256": "7a5f34d1796c7b906ed389aa405e761e111b657c95ba3f374beda32f6aa87fe7"
+  },
+  "qualification_relative": "docs/adr/experiments/0462-qualification.json",
+  "ready_for_retention": false,
+  "repo": "/Users/agrudin/dev/my/ariadna",
+  "retainer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retain-e47.py",
+    "sha256": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+  },
+  "root_make_exit_and_frozen_verdict_confirmed": false,
+  "schema": "ariadna-e47-continuous-retention-config-v1",
+  "seed": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462/accepted-e47-seed.json",
+    "sha256": "624ca7531d41fe4faa7dabac767dd82ae3f73249b55b198e3fd3eb1e222bf312"
+  },
+  "seed_review": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462/seed-review.json",
+    "sha256": "5d4c5c7c0a96cf95a3a93fdc3057a810c069a260285216df0d7b8ed1c95986e6"
+  },
+  "source_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/source-review-01/data/source-api-review.json",
+    "sha256": "136490f32cc78ad81c9efe5de921118ad2e180c91692d026c06d7e05f33358e9"
+  },
+  "standing_grant": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/authorization-update/user-request.txt",
+    "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+  }
+}

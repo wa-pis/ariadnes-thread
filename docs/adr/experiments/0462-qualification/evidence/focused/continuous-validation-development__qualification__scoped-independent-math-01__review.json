@@ -1,0 +1,91 @@
+{
+  "authorship_disclosure": {
+    "implemented_by_reviewer": [
+      "model.py",
+      "validation.py",
+      "policy.py",
+      "shared continuation.py hooks",
+      "tests/test_e47_validation.py"
+    ],
+    "independent_implementation_review": [
+      "optimization.py",
+      "native_entry.py",
+      "seed.py terminal adapter"
+    ],
+    "not_independent_of_own_model_contract": true
+  },
+  "initial_actions": {
+    "continuous_terminal": "Closed genuine E47 parent pair requires explicit terminal plan. Imported actual forward prefix is reserved for new unreset arrival, never inserted into fresh observation cache.",
+    "continuous_validation": "Accepted state/pair/profile/radius and exact selected plan checked by entry and common controller initial hook. Bad unscoped model is never globally admitted. Plan durable before probes and descriptor rechecked in cold refresh replay.",
+    "historical_first_q": "Frozen-proposal only; first-experiment policy retained."
+  },
+  "limits": [
+    "Reviewer authored model/validation/controller code; root/optimization peer reviews complement this report.",
+    "Fine-width local cap is an empirical action restriction, not a curvature/error bound.",
+    "This artifact performs no native integration, creates no actual candidate controls and claims no physical success, rank or whole-generation qualification.",
+    "A still-admitted scoped model after no-useful-direction refusal cannot request broader coverage by pretending it is unadmitted; an explicit coverage-expansion action remains prospective if actual data require it.",
+    "Full new-generation cold/native/full-suite/Q qualification and publication are not established by these focused checks.",
+    "Native entry remained under root development; report applies only to exact pinned source bytes, and subsequent changes require a narrow delta review."
+  ],
+  "mathematics": {
+    "box": "h_j=min(global_rho,measured_fine_width) for measured axes; h_j=0 otherwise",
+    "claim": "Restricted affine convex problem with exact represented binary64 operands, not a nonlinear physical optimum",
+    "feasibility": "Exact rational domain linear rows, fine/coarse block quadratics and scoped box checked; represented Domain.feasible and predicted scalar caps checked separately before dispatch.",
+    "full_seven_control_optimality_claim": false,
+    "inactive_gradient": "Inactive gradients may be nonzero, but their support contribution is zero because x_j=z_j=0. The full gradient is retained separately; projected stationarity is labeled.",
+    "lower_bound": "L(z)-sum_j(h_j*abs(dL_j)+dL_j*z_j)",
+    "oracle_cases": 12,
+    "oracle_exact_reduced_lower_matches": true,
+    "oracle_feasible_grid_points": 8748,
+    "passed": true,
+    "physical_rank": null,
+    "rank_six_required": false,
+    "why_valid": "For nonnegative multipliers and convex objective/constraints, every feasible x has f(x)>=L(x)>=L(z)+gradL(z).(x-z). Minimize the affine support over the declared fixed-coordinate box."
+  },
+  "meaningful_existing_oracles": [
+    "Closed-form z3 box optimum; other active columns add nonnegative squares.",
+    "Exact rank-one rational dual .5 optimum with nonzero inactive full gradient.",
+    "Symmetric closed position/speed cases controlled by coarse cap.",
+    "Fine-width cap min(global,fine) analytic optimum and exact frozen complement.",
+    "Cold import-blocked scope/transform/offset/uncertainty tampering refusals."
+  ],
+  "open_findings": [],
+  "physical_validation": false,
+  "preserved_gates": {
+    "both_resolutions_closed_caps": "Position and speed closed blocks independently use 1-5*noise and active-column empirical uncertainty margins.",
+    "joint_open": "Every open block remains independently useful, with the original strict fine reduction screen and coarse cap; objective decrease alone cannot authorize dispatch.",
+    "native": "Only existing FullObservations preparation/profile/native evidence engine dispatches; T2 gate, conditional T3, paired full profiles, mass/reserve/capture and unreset terminal checks remain required.",
+    "ownership": "Current receipt/source/runtime/standing grant, actual supervisor ownership and per-Q active/permanent claim gates remain required before physical dispatch."
+  },
+  "refusal_scope": {
+    "no_useful_right_span": "restricted-subspace-refusal carries response_scope and explicitly denies full-seven-control optimality.",
+    "numerical_failure": "Numerical/certificate refusal is not proof of physical infeasibility.",
+    "represented_domain_refusal": "Candidate-specific represented domain failure, not proof every seven-control direction is infeasible."
+  },
+  "resolved_finding": {
+    "finding": "Signed derivative pairs alone miss a constant fresh-forward left-endpoint displacement relative to imported accepted-center left endpoint.",
+    "id": "S1",
+    "qualification": "qualification/validation-model/attempt-04:116 passed,5 deselected; Ruff passed. This code is authored by reviewer and requires complementary peer review.",
+    "resolution": "All fresh right-only probe left endpoints are screened against accepted baseline using retained endpoint noise plus arithmetic allowance. A constant-shift counterexample keeps all signed columns unchanged and is refused. Even responses retained; no curvature-bound claim."
+  },
+  "review_scope": [
+    "optimization.py coordinate scope/cap/box lower bound",
+    "native_entry.py initial actions and physical-dispatch path",
+    "declared partial response contract"
+  ],
+  "schema": "ariadna-e47-scoped-independent-math-review-v1",
+  "source_bytes_stable_during_oracle": true,
+  "sources": {
+    "src/space_nav/research_e41/continuation.py": "4e2926943fd2d6792fa83b80120419214b89ea30384031f9d07657efc177ba19",
+    "src/space_nav/research_e47/model.py": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672",
+    "src/space_nav/research_e47/native_entry.py": "3f2cd6038994d80c2960221b7b092b6e9ad3a0a6de8cc1a8e1cdd8b146f4f314",
+    "src/space_nav/research_e47/optimization.py": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7",
+    "src/space_nav/research_e47/parent_check.py": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+    "src/space_nav/research_e47/policy.py": "c56283a0c853ecc3ab5078e9f5b6e5ac822b2b87514267b463eaa09f30b6f338",
+    "src/space_nav/research_e47/seed.py": "8ff6e6546a74500443f4408d9f019d163a9b8611f1bcb5b918823d1ee5bea4dc",
+    "src/space_nav/research_e47/validation.py": "60d65ecd4f1ead626ef3f34fdd7047d60b518a7f65cdf376b2a6cc49bf189344",
+    "tests/test_e47_optimization_scope.py": "0c1ded806513ff3fc729d4bc2cc0206e052acede08a8e8f3debc863524edcb22",
+    "tests/test_e47_validation.py": "58a2aeb4d65b143ba5a775495b086e2b585c5d2ea4263a8c8f191860a73edf3f"
+  },
+  "status": "passed_for_pinned_scoped_mathematics_and_read_entry_contract"
+}

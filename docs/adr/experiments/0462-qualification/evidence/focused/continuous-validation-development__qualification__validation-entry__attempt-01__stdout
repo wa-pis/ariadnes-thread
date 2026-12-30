@@ -1,0 +1,80 @@
+E
+==================================== ERRORS ====================================
+_ ERROR at setup of test_actual_cold_inventory_qualify_preflight_validation_run_and_nonclaiming_check _
+
+request = <SubRequest 'validation_fixture' for <Function test_actual_cold_inventory_qualify_preflight_validation_run_and_nonclaiming_check>>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/validation-entry/attempt-01/pytest/test_actual_cold_inventory_qua0')
+
+    @pytest.fixture
+    def validation_fixture(request: pytest.FixtureRequest, tmp_path: Path) -> tuple[Path, Path]:
+        """Use real saved-input/native auditors with a manufactured invalid model."""
+>       original, _ = request.getfixturevalue("native_fixture")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/fixtures.py:1084: in execute
+    fixturedef = request._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/fixtures.py:1128: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/fixtures.py:1196: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/fixtures.py:923: in call_fixture_func
+    fixture_result = next(generator)
+                     ^^^^^^^^^^^^^^^
+tests/conftest.py:20: in ignition_template
+    with immutable_template(build_ignition_template(tmp_path_factory)) as template:
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_native_ignition_entry.py:149: in build_ignition_template
+    bundle, raw_bridge = synthetic_bundle(temporary)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/ignition_entry_data.py:42: in synthetic_bundle
+    base = deepcopy(read(REPO/"docs/adr/experiments/0443/base.json")["base"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e37/inputs.py:38: in read
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0443/base.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0443/base.json'
+
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ============================
+ERROR tests/test_e47_validation_entry.py::test_actual_cold_inventory_qualify_preflight_validation_run_and_nonclaiming_check
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 error in 0.44s

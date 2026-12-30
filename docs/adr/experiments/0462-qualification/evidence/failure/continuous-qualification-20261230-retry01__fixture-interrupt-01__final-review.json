@@ -1,0 +1,77 @@
+{
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "clock_discontinuity_observation": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/clock-observation-01.json",
+    "sha256": "23b71a3332cf14cd95bb1f8bdd966ba46644f66214a7a1a743867bf4521981e3"
+  },
+  "elapsed_s_clock": "monotonic; not UTC envelope",
+  "frozen_checkout_verified_before_any_fix": true,
+  "full_qualification_completed": false,
+  "make_result": {
+    "cpu_system_s": 59.066054,
+    "cpu_user_s": 1213.381117,
+    "elapsed_s": 1285.7383088750066,
+    "exit_code": 2,
+    "frozen_checkout": true,
+    "log_sha256": {
+      "make.stderr": "28ee1b4cb82e7c0785d72251dae5c7c6284f20de72eee1182052e8bdaadc3398",
+      "make.stdout": "a470d5a3553bceac2324118e1d042df89cf9b5ebef1a6a97e93c0ffde087d7c8"
+    },
+    "maximum_resident_set_size_bytes": 1142980608,
+    "owner_runtime_unchanged": true,
+    "raw_wait_status": 512,
+    "scientific_runtime_unchanged": true,
+    "source_count": 183,
+    "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c"
+  },
+  "monotonic_ns": 68460891347375,
+  "permanent_claims_unchanged": true,
+  "power_cleanup": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/sleep-inhibitor-full-01/finished/result.json",
+    "sha256": "3bb92d68acc74e3b8839fbfa7a6ad52c51878ed687007ee7da57411965bb53d2"
+  },
+  "processes_absent": {
+    "33757": {
+      "absent": true,
+      "diagnostic": "E37: E47 BSD process identity unavailable"
+    },
+    "33759": {
+      "absent": true,
+      "diagnostic": "E37: E47 BSD process identity unavailable"
+    },
+    "33774": {
+      "absent": true,
+      "diagnostic": "E37: E47 BSD process identity unavailable"
+    },
+    "33796": {
+      "absent": true,
+      "diagnostic": "E37: E47 BSD process identity unavailable"
+    },
+    "33797": {
+      "absent": true,
+      "diagnostic": "E37: E47 BSD process identity unavailable"
+    },
+    "33817": {
+      "absent": true,
+      "diagnostic": "E37: E47 BSD process identity unavailable"
+    },
+    "36223": {
+      "absent": true,
+      "diagnostic": "E37: E47 BSD process identity unavailable"
+    }
+  },
+  "qualified": false,
+  "reason": "Root sent identity-bound SIGINT after independent diagnosis of the cold test output filename collision; entire Make will be rerun after fixture correction.",
+  "resource_scope": "Actual Make wait4 resource usage; unreaped descendant usage is not asserted complete. Live per-process samples retained separately.",
+  "schema": "ariadna-e47-interrupted-full-attempt-review-v1",
+  "scientific_campaign_interrupted": false,
+  "test_summary": {
+    "deselected": 532,
+    "errors": 0,
+    "failed": 1,
+    "passed": 2063,
+    "skipped": 10
+  },
+  "utc": "2026-12-30T03:28:58.214270+00:00"
+}

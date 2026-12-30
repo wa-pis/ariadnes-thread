@@ -1,0 +1,96 @@
+{
+  "after": {
+    "bytes": 18727,
+    "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_continuous_bridge.py",
+    "sha256": "ce3e7952727efd5ea348e1f621d38cc6164f731fd83c3485c9829a07f3d539c6"
+  },
+  "all_reviewed_python_files": 569,
+  "before": {
+    "bytes": 18532,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-fix-01/test_e47_continuous_bridge.py.before",
+    "sha256": "2c2b89d8d3d943db48983e42f3276872490b612138a13de6371a56a739a4ac7b"
+  },
+  "binary_identity": {
+    "alias": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "filesystem_alias_was_not_changed": true,
+    "resolved": {
+      "bytes": 6829984,
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+    },
+    "same_bytes": true,
+    "same_device_and_inode": true
+  },
+  "canonical_writes": 0,
+  "changed_python_files": {
+    "tests/test_e47_continuous_bridge.py": {
+      "after": "ce3e7952727efd5ea348e1f621d38cc6164f731fd83c3485c9829a07f3d539c6",
+      "before": "2c2b89d8d3d943db48983e42f3276872490b612138a13de6371a56a739a4ac7b"
+    }
+  },
+  "claims_consumed": 0,
+  "effect": "Normalization before source_fixture makes manufactured native argv, pc.argv, executable descriptor and runtime hash use the same real interpreter target. No raw evidence is rewritten after construction.",
+  "exact_diff_is_only_comment_and_one_setattr": true,
+  "frozen_original_after": {
+    "bytes": 2951913,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/after.json",
+    "sha256": "85815be089b4f634d80e54283693ee61ef648dfcf61b643d96691e7d62970f08"
+  },
+  "generated_at_unix_ns": 1798598468538084000,
+  "independent_before_fix_review": {
+    "bytes": 2840,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/fixture-interrupt-01/final-review.json",
+    "sha256": "cbfa90badce29d7bea79071a8f165ede40e05166ec5e5ab7b4c37343e2eb548d"
+  },
+  "limits": [
+    "Focused Conda-alias execution and the new full Make are root-owned pending evidence; this review runs neither",
+    "Production parent_check.produce remains dependent on being invoked through the regular interpreter; this test-only normalization does not change that production behavior",
+    "Previous interrupted full attempt remains unsuccessful and preserved; this review does not promote it",
+    "No canonical/production/test changes were made by reviewer"
+  ],
+  "native_dispatches": 0,
+  "passed": true,
+  "production_sources": {
+    "count": 183,
+    "digest": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+    "unchanged": true
+  },
+  "restoration": {
+    "context_finally_undo_lines": [
+      155,
+      160
+    ],
+    "fixture_teardown_lines": [
+      56,
+      57
+    ],
+    "lifetime": "Normalization lasts for the passed MonkeyPatch scope, not merely the constructor; caller still owns that scope.",
+    "pytest_source": {
+      "bytes": 14625,
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/monkeypatch.py",
+      "sha256": "9df03b926213009d706e3cbe451d22079d97c623da42982caa720419abadd5c5"
+    },
+    "reason": "Pytest setattr retains the prior sys.executable string and undo restores it in reverse order. Function-scoped monkeypatch teardown and the persisted-parent MonkeyPatch.context both execute undo. Repeated constructors remain LIFO-correct.",
+    "setattr_saves_old_value_line": 250,
+    "undo_lifo_lines": [
+      392,
+      396
+    ]
+  },
+  "retained_after": {
+    "bytes": 18727,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-fix-01/test_e47_continuous_bridge.py.after",
+    "sha256": "ce3e7952727efd5ea348e1f621d38cc6164f731fd83c3485c9829a07f3d539c6"
+  },
+  "reviewer": "optimization",
+  "schema": "ariadna-e47-independent-test-fixture-fix-review-v1",
+  "scope": "Read-only exact-byte/source inspection, no test execution",
+  "test_executions": 0,
+  "unchanged_checks": [
+    "All production parent_check.safe/descriptor/argv/validate/runtime logic",
+    "All raw subprocess stdout/stderr/returncode/source/tree/Q/argv equality and binary hash checks",
+    "Native/model/seed/lifecycle admission, physical settings, numerical/scientific gates and tolerances",
+    "Manufactured process_fixture and its pc.validate assertion; no direct passed flag substituted",
+    "The Make recipe and calling Conda alias are unchanged"
+  ]
+}

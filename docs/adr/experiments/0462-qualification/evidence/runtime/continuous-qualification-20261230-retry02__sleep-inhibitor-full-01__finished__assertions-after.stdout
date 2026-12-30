@@ -1,0 +1,15 @@
+2026-12-30 11:32:27 +0400 
+Assertion status system-wide:
+   BackgroundTask                 0
+   ApplePushServiceTask           0
+   UserIsActive                   0
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     0
+   NetworkClientActive            0
+Listed by owning process:
+   pid 481(mds_stores): [0x00013d2c000b8851] 00:00:01 BackgroundTask named: "com.apple.metadata.mds_stores.power"  
+No kernel assertions.

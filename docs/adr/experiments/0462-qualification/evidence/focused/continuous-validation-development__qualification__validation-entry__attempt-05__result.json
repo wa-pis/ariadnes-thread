@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--offline",
+    "--maxfail=1",
+    "--basetemp",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/continuous-validation-entry-attempt-05",
+    "tests/test_e47_validation_entry.py"
+  ],
+  "canonical_writes": 0,
+  "cpu_s": 699.608366,
+  "maximum_rss_bytes": 385286144,
+  "native_dispatches": 0,
+  "raw_wait_status": 256,
+  "returncode": 1,
+  "source_after": {
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/model.py": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/native_entry.py": "3f2cd6038994d80c2960221b7b092b6e9ad3a0a6de8cc1a8e1cdd8b146f4f314",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/optimization.py": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/validation.py": "60d65ecd4f1ead626ef3f34fdd7047d60b518a7f65cdf376b2a6cc49bf189344",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_native_entry.py": "1c4c775d57e422e8d81a57c72731d881e2d306ab82aba090fcdfa7d662730d9a",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_validation_entry.py": "c9e8678f83358ceafa0eef38f3bcc502155cd4a3f5d2884516cd895d1a530e3d"
+  },
+  "source_before": {
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/model.py": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/native_entry.py": "3f2cd6038994d80c2960221b7b092b6e9ad3a0a6de8cc1a8e1cdd8b146f4f314",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/optimization.py": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/validation.py": "60d65ecd4f1ead626ef3f34fdd7047d60b518a7f65cdf376b2a6cc49bf189344",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_native_entry.py": "1c4c775d57e422e8d81a57c72731d881e2d306ab82aba090fcdfa7d662730d9a",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_validation_entry.py": "c9e8678f83358ceafa0eef38f3bcc502155cd4a3f5d2884516cd895d1a530e3d"
+  },
+  "sources_unchanged": true,
+  "wall_s": 700.1183616249982
+}

@@ -1,0 +1,18 @@
+{
+  "canonical_writes": 0,
+  "changes": {
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/native_entry.py": {
+      "before": "3f2cd6038994d80c2960221b7b092b6e9ad3a0a6de8cc1a8e1cdd8b146f4f314",
+      "now": "259a05c8a82f23638fefd26b4191eacaa525912425dd5a5e617b3af33d33e55b"
+    },
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_native_entry.py": {
+      "before": "1c4c775d57e422e8d81a57c72731d881e2d306ab82aba090fcdfa7d662730d9a",
+      "now": "846ecd1c5dd400fb5ca5c6d4e9452be0c29c62fd54d48f013d790b65202456e4"
+    }
+  },
+  "pid": 22735,
+  "reason": "Source identity changed during superseded pre-final cold tests; preserve interruption and rerun final fixture-bound sources after stabilization",
+  "science": false,
+  "signal": 2,
+  "time_ns": 1798590137804522000
+}

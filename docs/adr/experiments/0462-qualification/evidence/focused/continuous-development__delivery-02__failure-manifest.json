@@ -1,0 +1,39 @@
+{
+  "attempts": [
+    {
+      "cause": "Analytic fixture duration domain exhausted before closure",
+      "id": "focused-01",
+      "resolution": "Test-only durations/epochs corrected; production constraints unchanged.",
+      "result": "1 failed,36 passed"
+    },
+    {
+      "id": "focused-02",
+      "result": "2 passed"
+    },
+    {
+      "id": "focused-03",
+      "result": "41 passed",
+      "scope": "Delivery01; old manufactured-wrapper gap later independently identified."
+    },
+    {
+      "id": "focused-04",
+      "result": "2 passed",
+      "scope": "New full process/custody fixture seed admission."
+    },
+    {
+      "id": "focused-05",
+      "result": "6 passed",
+      "scope": "Producer raw boundary and parent mutation refusal."
+    },
+    {
+      "id": "focused-06",
+      "result": "56 passed",
+      "scope": "Final combined delivery02 focused regression."
+    }
+  ],
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "genuine_parent_producer_runs": 0,
+  "native_dispatches": 0,
+  "schema": "ariadna-e47-isolated-bridge-attempts-v2"
+}

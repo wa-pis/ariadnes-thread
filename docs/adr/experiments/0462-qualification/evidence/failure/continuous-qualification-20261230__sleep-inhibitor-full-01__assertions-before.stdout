@@ -1,0 +1,17 @@
+2026-12-30 05:11:09 +0400 
+Assertion status system-wide:
+   BackgroundTask                 1
+   ApplePushServiceTask           0
+   UserIsActive                   0
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     0
+   NetworkClientActive            0
+Listed by owning process:
+   pid 360(mds): [0x0000f22a000ba330] 00:02:03 BackgroundTask named: "com.apple.metadata.mds.power"  
+   pid 384(dasd): [0x0000d149000b9e77] 02:22:19 BackgroundTask named: "DASActivity:501:com.apple.Safari.SafeBrowsing.BrowsingDatabases.Update"  
+	Created for PID: 2327. 
+No kernel assertions.

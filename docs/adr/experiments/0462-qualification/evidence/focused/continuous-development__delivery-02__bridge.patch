@@ -1,0 +1,1419 @@
+--- a/src/space_nav/research_e47/native_entry.py
++++ b/src/space_nav/research_e47/native_entry.py
+@@ -31,11 +31,23 @@
+ 
+ Record = dict[str, Any]
+ SCHEMA = "ariadna-e47-first-experiment-qualification-v1"
++CONTINUOUS_SCHEMA = "ariadna-e47-continuous-qualification-v1"
++CAMPAIGN_GRANT_SHA256 = "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+ PRIOR_Q = "docs/adr/experiments/0458-qualification.json"
+ PRIOR_SHA256 = "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d"
+ FLAGS = ("portable_passed", "live_passed", "frozen_checkout_passed", "static_domain_passed",
+          "cold_entry_passed", "native_controls_passed", "independent_review_passed")
+ write = recovery.durable_write
++
++
++def continuous(q: Record) -> bool:
++    """A continuous authority is distinct from the frozen first experiment."""
++    require(q.get("schema") in (SCHEMA, CONTINUOUS_SCHEMA), "E47 execution scope differs")
++    return q["schema"] == CONTINUOUS_SCHEMA
++
++
++def execution_policy(q: Record) -> policy.Policy:
++    return policy.Policy() if continuous(q) else FirstExperimentPolicy()
+ 
+ 
+ class Boundary(Protocol):
+@@ -85,25 +97,52 @@
+                                      ("dynamic_controlled", audit_dynamic_qualification))}
+ 
+     @staticmethod
+-    def store(root: Path, repo: Path, bundle: Record, base: Record, archive: Any,
+-              manifest: Record | None, request: Record, authority: Record,
+-              lineage: Record) -> tuple[Any, Record]:
++    def parent_store(parent_root: Path, repo: Path, bundle: Record, archive: Any,
++                     ancestors: frozenset[Path] = frozenset()) -> FullObservations:
++        """Open original contexts recursively; no parent claim or cache transfer."""
+         from . import seed
+ 
+-        parent_root = Path(lineage["parent_run"])
+         require(parent_root.is_absolute() and parent_root.is_dir()
++                and parent_root not in ancestors
+                 and not any(item.is_symlink() for item in (parent_root, *parent_root.parents)),
+                 "E47 unsafe parent run")
+         parent_request = read(safe_file(parent_root, "request.json"))
+         parent_base = read(safe_file(parent_root, "base.json"))
+         parent_q_path = safe_file(parent_root, "qualification.json")
+-        require(file_sha256(parent_q_path) == parent_request["qualification_sha256"] == PRIOR_SHA256,
++        parent_q = read(parent_q_path)
++        require(file_sha256(parent_q_path) == parent_request["qualification_sha256"]
++                and parent_base["manifest"]["qualification_sha256"] == parent_request["qualification_sha256"]
++                and {key: parent_base["manifest"][key] for key in ("sources", "runtime")}
++                    == parent_q["inputs"],
+                 "E47 parent authority differs")
+-        parent_bridge = bridge(read(parent_q_path)["terminal_bridge"], bundle)
++        parent_bridge = bridge(parent_q["terminal_bridge"], bundle)
++        if parent_q.get("schema") in (SCHEMA, CONTINUOUS_SCHEMA):
++            expected_stage = "E47-continuation" if continuous(parent_q) else "E47-first-experiment"
++            require(parent_request["stage"] == expected_stage
++                    and parent_request["lineage"] == parent_q["lineage"], "E47 parent scope differs")
++            lineage = parent_q["lineage"]
++            older = NativeBoundary.parent_store(Path(lineage["parent_run"]), repo, bundle, archive,
++                                                ancestors | {parent_root})
++            return seed.open_seed(parent_root, bundle, parent_base, archive, None, repo=repo,
++                invocation=parent_request, bridge=parent_bridge, parent=older,
++                prefix_path=descriptor(repo, lineage["prefix"]), prefix_sha256=lineage["prefix"]["sha256"],
++                seed_path=descriptor(repo, lineage["seed"]), seed_sha256=lineage["seed"]["sha256"],
++                review_path=descriptor(repo, lineage["seed_review"]),
++                review_sha256=lineage["seed_review"]["sha256"], allow_incomplete_tail=True)
++        require(parent_request["qualification_sha256"] == PRIOR_SHA256,
++                "E47 parent is neither original E46 nor a checked E47 episode")
+         report, rows = baseline(repo, bundle)
+-        parent = FullObservations(parent_root, bundle, parent_base, archive, None, repo=repo,
++        return FullObservations(parent_root, bundle, parent_base, archive, None, repo=repo,
+             invocation=parent_request, bridge=parent_bridge, baseline_rows=rows,
+             baseline_report=report, allow_incomplete_tail=True)
++
++    @staticmethod
++    def store(root: Path, repo: Path, bundle: Record, base: Record, archive: Any,
++              manifest: Record | None, request: Record, authority: Record,
++              lineage: Record) -> tuple[Any, Record]:
++        from . import seed
++
++        parent = NativeBoundary.parent_store(Path(lineage["parent_run"]), repo, bundle, archive)
+         opened = seed.open_seed(root, bundle, base, archive, manifest, repo=repo,
+             invocation=request, bridge=authority, parent=parent,
+             prefix_path=descriptor(repo, lineage["prefix"]), prefix_sha256=lineage["prefix"]["sha256"],
+@@ -162,10 +201,15 @@
+     require(is_sha256(pin) and hashlib.sha256(raw).hexdigest() == pin, "E47 qualification digest differs")
+     q = json.loads(raw)
+     expected = inventory(repo, boundary, bundle)
+-    require(type(q) is dict and encode(q) == raw and q.get("schema") == SCHEMA
++    require(type(q) is dict and encode(q) == raw and q.get("schema") in (SCHEMA, CONTINUOUS_SCHEMA)
+             and all(q.get(key) == value for key, value in expected.items())
+             and all(q.get(flag) is True for flag in FLAGS) and q.get("retained_executed") is False,
+             "E47 qualification incomplete or inputs changed")
++    if continuous(q):
++        grant = q["standing_user_authorization"]
++        require(grant["sha256"] == CAMPAIGN_GRANT_SHA256,
++                "E47 continuous authority lacks the standing user grant")
++        descriptor(repo, grant)
+     reviewed = reviewed_sources(repo, q["source_review"], expected["source_compatibility"])
+     owner.qualification(repo, q["lifecycle_proof"], expected["inputs"]["sources"])
+     lineage = q.get("lineage")
+@@ -177,6 +221,12 @@
+     prefix = read(descriptor(repo, lineage["prefix"]))
+     require(prefix.get("prefix_valid") is True and prefix.get("resume_authorized") is False,
+             "E47 parent prefix is not independently valid")
++    if continuous(q):
++        from . import seed
++
++        require(prefix.get("schema") == "ariadna-e47-progress-v1"
++                and read(descriptor(repo, lineage["seed"])).get("schema") == seed.E47_INPUT,
++                "E47 continuous authority requires the checked E47 parent")
+     authority = bridge(q["terminal_bridge"], bundle)
+     verdicts = boundary.native_evidence(repo, q, bundle, expected, authority)
+     require(set(verdicts) == {"controlled", "dynamic_controlled"}
+@@ -231,12 +281,17 @@
+             "E47 first proposal is not independently admitted")
+     # The first experiment's radius is an explicit frozen operand, not the
+     # interrupted parent's radius or a silently imposed new research quota.
+-    initial["radius_hex"] = proposed["radius"].hex()
++    if q.get("schema") == CONTINUOUS_SCHEMA:
++        require(initial["radius_hex"] == proposed["radius"].hex(),
++                "E47 continuous proposal changes the checked parent radius without resolution")
++    else:
++        initial["radius_hex"] = proposed["radius"].hex()
+     return proposed
+ 
+ 
+-def confirmation(repo: Path, raw: Record, pin: str, proposal_pin: str) -> Record:
+-    """Require the separate exact-proposal confirmation reserved by the user."""
++def confirmation(repo: Path, raw: Record, pin: str, proposal_pin: str,
++                 *, standing_grant: Record | None = None) -> Record:
++    """Bind exact execution operands under the user's delegated authorization."""
+     path = descriptor(repo, raw)
+     value = read(path)
+     require(encode(value) == path.read_bytes()
+@@ -246,6 +301,10 @@
+             and type(value.get("launch_plan")) is dict
+             and value.get("first_retained_experiment_authorized") is True,
+             "E47 first retained experiment lacks separate confirmation")
++    if standing_grant is not None:
++        require(value.get("full_campaign_authorized") is True
++                and value.get("standing_user_authorization") == standing_grant,
++                "E47 execution binding lacks standing campaign authorization")
+     return value
+ 
+ 
+@@ -255,13 +314,15 @@
+     first_experiment = True
+ 
+ 
+-def _solver(proposal: Record) -> Callable[..., Record]:
++def _solver(proposal: Record, *, follow: bool = False) -> Callable[..., Record]:
+     used = False
+ 
+     def frozen(model: Record, baseline_row: Record, domain: Any, radius: float,
+                *, record_return: Callable[[Record], None] | None = None) -> Record:
+         nonlocal used
+-        require(not used, "E47 first experiment cannot propose a second candidate")
++        if used:
++            require(follow, "E47 first experiment cannot propose a second candidate")
++            return optimization.solve(model, baseline_row, domain, radius, record_return=record_return)
+         used = True
+         rebuilt = optimization.audit_prediction(model, baseline_row, proposal, domain)
+         require(encode(rebuilt) == encode(proposal) and radius == proposal["radius"],
+@@ -274,11 +335,43 @@
+     return frozen
+ 
+ 
++def continuation_needs(store: Any, initial: Record) -> list[str]:
++    """Expose unfinished scientific execution paths instead of inventing them."""
++    needs = []
++    if not initial["model"]["admitted"]:
++        needs.append("maintained-targeted-model-validation-required")
++    if continuation.campaign.closed(store.row(initial["t2"])):
++        needs.append("reviewed-parent-forward-state-unreset-reuse-required")
++    return needs
++
++
++def _reject_duplicate_parent_candidate(store: Any, initial: Record, proposed: Record,
++                                     base: Record) -> None:
++    """A rejected point is evidence, not a fresh candidate after a new Q."""
++    from . import parent_check, seed
++
++    parent = getattr(store, "parent", None)
++    if parent is None or store.seed_review.get("parent_kind") != "E47":
++        return
++    declaration = store.seed_record["provenance"]["parent_check"]
++    receipt = parent_check.load(declaration)
++    attempts = [event for event in parent_check.events(receipt, parent.root) if event["kind"] == "attempt"]
++    if not attempts or attempts[-1].get("candidate") is None:
++        return
++    last = attempts[-1]
++    rejected = parent_check.bound_json(receipt, parent.root,
++        seed.physical_path(parent, last["candidate"]) / "case.json")["raw_hex"]
++    domain = continuation._domain(initial["center_hex"], store.bundle, base)
++    selected = domain.controls(continuation.n.decode(proposed["offset_hex"], 7))
++    require(continuation.n.words(selected) != rejected,
++            "E47 qualified resolution required before repeating the rejected parent candidate")
++
++
+ def invocation(qualification: Path, repo: Path, pin: str, manifest: Record, q: Record,
+                authority: Record, reviewed: Record, approved: Record | None,
+                ownership: Record | None = None) -> Record:
+     """Build the same source/custody invocation for preflight, run and replay."""
+-    return {"stage": "E47-first-experiment", "qualified_head": manifest["head"],
++    return {"stage": "E47-continuation" if continuous(q) else "E47-first-experiment", "qualified_head": manifest["head"],
+         "qualification_sha256": pin, "qualification_path": str(qualification.relative_to(repo)),
+         "execution_protocol": recovery.PROTOCOL, "source_compatibility": reviewed,
+         "terminal_bridge_sha256": authority["canonical_record_sha256"],
+@@ -317,9 +410,14 @@
+         write(root / "base.json", base)
+         store, initial = boundary.store(root, repo, bundle, base, archive, manifest,
+                                          request, authority, q["lineage"])
++        if continuous(q):
++            require(not continuation_needs(store, initial),
++                    "E47 continuous entry needs maintained validation or terminal reuse execution")
+         proposed = frozen_proposal(repo, q, initial, store, base)
++        if continuous(q):
++            _reject_duplicate_parent_candidate(store, initial, proposed, base)
+         continuation.drive(root, store.bundle, base, store, initial,
+-                           solver=_solver(proposed), policy=FirstExperimentPolicy())
++                           solver=_solver(proposed, follow=continuous(q)), policy=execution_policy(q))
+         status = "returned"
+     except (KeyboardInterrupt, *legacy.FAILURES) as error:
+         primary = error
+@@ -353,7 +451,7 @@
+     raw = safe_file(root, "qualification.json").read_bytes()
+     bundle = boundary.saved(repo)
+     q, authority, reviewed = receipt(repo, raw, request["qualification_sha256"], boundary, bundle)
+-    require(request["stage"] == "E47-first-experiment"
++    require(request["stage"] == ("E47-continuation" if continuous(q) else "E47-first-experiment")
+             and request["lineage"] == q["lineage"]
+             and request["proposal_sha256"] == q["proposal"]["sha256"]
+             and request["source_compatibility"] == reviewed
+@@ -366,6 +464,10 @@
+             and approved.get("proposal_sha256") == request["proposal_sha256"]
+             and approved.get("first_retained_experiment_authorized") is True,
+             "E47 archived confirmation differs")
++    if continuous(q):
++        require(approved.get("full_campaign_authorized") is True
++                and approved.get("standing_user_authorization") == q["standing_user_authorization"],
++                "E47 archived standing authorization differs")
+     relative, head = request["qualification_path"], request["qualified_head"]
+     require(type(relative) is str and not Path(relative).is_absolute() and ".." not in Path(relative).parts
+             and type(head) is str and len(head) == 40 and all(c in "0123456789abcdef" for c in head)
+@@ -384,12 +486,17 @@
+     store, initial = boundary.store(root, repo, bundle, base, boundary.archive(repo), None,
+                                      request, authority, q["lineage"])
+     proposed = frozen_proposal(repo, q, initial, store, base)
++    if continuous(q):
++        require(not continuation_needs(store, initial),
++                "E47 continuous replay has unimplemented validation or terminal reuse")
++        _reject_duplicate_parent_candidate(store, initial, proposed, base)
+     events = sorted((root / "events").glob("event-*.json"))
+     attempts = [read(path) for path in events if read(path).get("kind") == "attempt"]
+-    require(len(attempts) <= 1 and all(encode(event["proposal"]) == encode(proposed) for event in attempts),
++    require((continuous(q) or len(attempts) <= 1)
++            and (not attempts or encode(attempts[0]["proposal"]) == encode(proposed)),
+             "E47 first experiment proposal changed")
+     result = continuation.audit(root, store.bundle, base, store, expected_initial=initial,
+-                                 prefix=prefix, policy=FirstExperimentPolicy())
++                                 prefix=prefix, policy=execution_policy(q))
+     if prefix:
+         return result
+     require(process is not None, "E47 missing complete process seal")
+@@ -441,7 +548,8 @@
+     approved, ownership = None, None
+     if args.mode == "run":
+         approved = confirmation(repo, {"path": str(args.confirmation), "sha256": args.confirmation_sha256},
+-                                args.pin, q["proposal"]["sha256"])
++                                args.pin, q["proposal"]["sha256"], standing_grant=(
++                                    q["standing_user_authorization"] if continuous(q) else None))
+         plan_item = {"path": str(args.launch_plan), "sha256": args.launch_plan_sha256}
+         require(approved["launch_plan"] == plan_item, "E47 confirmation binds another launch plan")
+         plan_path = owner.pin(repo, plan_item)
+@@ -464,7 +572,12 @@
+             request = invocation(qualification, repo, args.pin, manifest, q, authority, reviewed, None)
+             store, initial = adapter.store(root.parent / (root.name + "-readonly"), repo, bundle, base,
+                                            archive, None, request, authority, q["lineage"])
++            if continuous(q):
++                require(not continuation_needs(store, initial),
++                        "E47 continuous preflight needs maintained validation or terminal reuse execution")
+             proposed = frozen_proposal(repo, q, initial, store, base)
++            if continuous(q):
++                _reject_duplicate_parent_candidate(store, initial, proposed, base)
+             write(root, {"head": manifest["head"], "qualification_sha256": args.pin,
+                 "proposal_sha256": q["proposal"]["sha256"], "attempted_arcs": 0,
+                 "lifecycle_qualified": True, "runtime_owner_required_before_run": True,
+--- a/src/space_nav/research_e47/seed.py
++++ b/src/space_nav/research_e47/seed.py
+@@ -9,14 +9,17 @@
+ from copy import deepcopy
+ from pathlib import Path
+ 
+-from . import model
++from . import model, parent_check
+ from ..research_e31.tnw_refusal_contract import encode, file_sha256, is_sha256
+ from ..research_e33.admission import ArchiveAdmission
+ from ..research_e36.trial import CaseData, digest
+ from ..research_e37.inputs import read, require
++from ..research_e41 import numerics as n
+ from ..research_e41.continuation_store import FullObservations
+ 
+ SCHEMA = "ariadna-e47-parent-seed-review-v1"
++E47_INPUT = "ariadna-e47-authenticated-parent-input-v1"
++E47_CHECK = parent_check.SCHEMA
+ ALIASES = ("baseline-T2", "baseline-T3")
+ 
+ 
+@@ -40,7 +43,7 @@
+     return read(path)
+ 
+ 
+-def _source_compatibility(old: CaseData, new: CaseData) -> CaseData:
++def _source_compatibility(old: CaseData, new: CaseData, *, e47_parent: bool = False) -> CaseData:
+     require(type(old) is dict and type(new) is dict and bool(old)
+             and set(old) <= set(new)
+             and all(type(path) is str and is_sha256(pin)
+@@ -49,12 +52,35 @@
+     changed = {path: {"old": pin, "new": new[path]}
+                for path, pin in old.items() if new[path] != pin}
+     added = {path: pin for path, pin in new.items() if path not in old}
+-    require(set(changed) <= {"src/space_nav/research_e41/continuation.py"}
++    require(all(path == "src/space_nav/research_e41/continuation.py"
++                or (e47_parent and path.startswith("src/space_nav/research_e47/")
++                    and path.endswith(".py") and ".." not in Path(path).parts)
++                for path in changed)
+             and all(path.startswith("src/space_nav/research_e47/")
+                     and path.endswith(".py") and ".." not in Path(path).parts for path in added),
+             "E47 undeclared physical source change")
+     return {"old_sources_sha256": digest(old), "new_sources_sha256": digest(new),
+             "changed": changed, "added": added}
++
++
++def physical_path(parent: FullObservations, ref: str) -> Path:
++    """Resolve an original observation without importing its native cache."""
++    if isinstance(parent, SeededObservations) and ref in parent.parent_refs:
++        return physical_path(parent.parent, parent.parent_refs[ref])
++    return parent.path(ref)
++
++
++def _checked_e47_parent(parent: FullObservations, prefix: CaseData, seed: CaseData) -> CaseData:
++    """Authenticate real old cold stdout, full tree/runtime/Q and parent bytes."""
++    declaration = seed["provenance"]["parent_check"]
++    require(set(declaration) == {"path", "sha256"}
++            and Path(declaration["path"]).is_absolute(), "E47 parent check descriptor differs")
++    check = parent_check.load(declaration)
++    parent_check.validate(check, parent=parent.root, prefix=prefix)
++    require(encode(parent_check.read(parent.root / "base.json")) == encode(parent.base)
++            and encode(parent_check.read(parent.root / "request.json")) == encode(parent.invocation),
++            "E47 parent store differs from old checked context")
++    return check
+ 
+ 
+ def _physical_context(base: CaseData, qualification_sha256: str) -> CaseData:
+@@ -85,28 +111,38 @@
+     """
+     require(isinstance(parent, FullObservations) and parent.manifest is None,
+             "E47 parent must be a read-only original observation store")
+-    require(prefix.get("schema") == "ariadna-e46-progress-v1"
++    e47_parent = prefix.get("schema") == "ariadna-e47-progress-v1"
++    require(prefix.get("schema") in {"ariadna-e46-progress-v1", "ariadna-e47-progress-v1"}
+             and prefix.get("prefix_valid") is True and prefix.get("complete") is False
+             and prefix.get("resume_authorized") is False
+             and prefix.get("last_state_sha256") == digest(prefix["last_state"]),
+             "E47 requires the checked interrupted prefix, not resume authority")
+     state, center = prefix["last_state"], seed["center_hex"]
+     require(state["center_hex"] == center == seed["domain"]["center_hex"]
+-            and seed["schema"] == "ariadna-e47-authenticated-observed-e46-input-v1"
++            and seed["schema"] == (E47_INPUT if e47_parent
++                                    else "ariadna-e47-authenticated-observed-e46-input-v1")
+             and _model_projection(state["model"]) == seed["model"]
+-            and seed["model"]["kind"] == "observed",
+-            "E47 seed is not the prefix's accepted observed center")
++            and seed["model"]["kind"] in (("observed", "surrogate") if e47_parent else ("observed",)),
++            "E47 seed is not the prefix's accepted center/model")
++    checked = None
++    if e47_parent:
++        model.audit(seed["model"])
++        require(seed["radius_hex"] == state["radius_hex"]
++                and n.decode([seed["radius_hex"]], 1)[0] > 0.0,
++                "E47 seed changes the checked radius or unresolved model state")
++        checked = _checked_e47_parent(parent, prefix, seed)
+     require(encode(_physical_context(parent.base, parent.invocation["qualification_sha256"]))
+             == encode(_physical_context(base, invocation["qualification_sha256"])),
+             "E47 parent physics or runtime differs")
+     require(invocation["qualification_sha256"] != parent.invocation["qualification_sha256"],
+             "E47 cannot reuse the consumed parent qualification")
+-    sources = _source_compatibility(parent.base["manifest"]["sources"], base["manifest"]["sources"])
++    sources = _source_compatibility(parent.base["manifest"]["sources"], base["manifest"]["sources"],
++                                    e47_parent=e47_parent)
+     rows: dict[str, CaseData] = {}
+     for role, field in (("T2", "baseline"), ("T3", "t3")):
+         ref = state[role.lower()]
+         declaration = seed["provenance"]["observation_inputs"][role]
+-        path = parent.path(ref) / "observation.json"
++        path = physical_path(parent, ref) / "observation.json"
+         require(str(path.resolve()) == declaration["path"]
+                 and file_sha256(path) == declaration["sha256"],
+                 "E47 original observation custody differs")
+@@ -119,7 +155,7 @@
+     require(paired["admitted"] is True and paired["pass"] is True,
+             "E47 parent accepted profile pair is not admitted")
+     custody = parent.evidence((state["t2"], state["t3"]))
+-    return {"schema": SCHEMA, "parent_root": str(parent.root.resolve()),
++    result = {"schema": SCHEMA, "parent_root": str(parent.root.resolve()),
+             "parent_prefix_sha256": digest(prefix), "seed_sha256": digest(seed),
+             "parent_configuration_sha256": parent._configuration(),
+             "parent_context_sha256": digest(parent.base),
+@@ -137,6 +173,11 @@
+             "accepted_refs": {"T2": state["t2"], "T3": state["t3"]},
+             "center_hex": list(center), "old_authority_reused": False,
+             "cross_context_forward_reuse": False, "native_dispatch_authorized": False}
++    if e47_parent:
++        result.update(parent_kind="E47", parent_check_sha256=digest(checked),
++                      accepted_radius_hex=state["radius_hex"], parent_model_kind=seed["model"]["kind"],
++                      validation_required=seed["model"]["validation_required"])
++    return result
+ 
+ 
+ class SeededObservations(FullObservations):
+@@ -153,11 +194,18 @@
+         self.parent_refs = {alias: review["accepted_refs"][role]
+                             for alias, role in zip(ALIASES, ("T2", "T3"), strict=True)}
+         self._seed_configuration_sha256 = self._seed_configuration()
+-        require(bundle["anchor"] == parent.bundle["anchor"], "E47 seed changes mission anchor")
++        e47_parent = review.get("parent_kind") == "E47"
++        if not e47_parent:
++            require(bundle["anchor"] == parent.bundle["anchor"], "E47 seed changes mission anchor")
++        else:
++            require(all(bundle["anchor"]["epochs_tdb_s_hex"][i]
++                        == parent.bundle["anchor"]["epochs_tdb_s_hex"][i] for i in (0, 2, 4)),
++                    "E47 parent changes fixed mission epochs")
+         epochs = seed["baseline"]["trial"]["epochs"]
+         require(all(epochs[i] == bundle["anchor"]["epochs_tdb_s_hex"][i] for i in (0, 2, 4)),
+                 "E47 seed changes fixed mission epochs")
+-        rebound = bundle | {"center_hex": list(seed["center_hex"]), "anchor": bundle["anchor"] | {
++        anchor = parent.bundle["anchor"] if e47_parent else bundle["anchor"]
++        rebound = bundle | {"center_hex": list(seed["center_hex"]), "anchor": anchor | {
+             "controls_and_phase_hex": list(seed["center_hex"]), "epochs_tdb_s_hex": list(epochs)}}
+         baseline_rows = {alias: parent.row(ref) for alias, ref in self.parent_refs.items()}
+         super().__init__(root, rebound, base, archive, manifest, repo=repo,
+@@ -178,6 +226,8 @@
+                 and all(not any(part.is_symlink() for part in (path, *path.parents))
+                         and file_sha256(path) == pin
+                         for path, pin in self.pinned_inputs), "E47 original seed binding changed")
++        if self.seed_review.get("parent_kind") == "E47":
++            _checked_e47_parent(self.parent, _pinned(*self.pinned_inputs[0]), self.seed_record)
+         custody = self.parent.evidence(self.parent_refs.values())
+         require(digest(custody) == self.seed_review["parent_evidence_sha256"],
+                 "E47 original seed raw evidence changed")
+@@ -189,6 +239,7 @@
+ 
+     def row(self, ref: str) -> CaseData:
+         if ref in self.parent_refs:
++            self._validate_seed()
+             require(self.parent._configuration() == self.seed_review["parent_configuration_sha256"],
+                     "E47 original observation context changed")
+             return self.parent.row(self.parent_refs[ref])
+@@ -239,6 +290,9 @@
+     prefix, seed, review = (_pinned(path, pin) for path, pin in pins)
+     expected = review_inputs(parent, prefix, seed, base, invocation, bridge)
+     require(review == expected, "E47 seed compatibility review differs")
++    if prefix["schema"] == "ariadna-e47-progress-v1":
++        check = seed["provenance"]["parent_check"]
++        pins += ((Path(check["path"]), check["sha256"]),)
+     return SeededObservations(root, bundle, base, archive, manifest, repo=repo,
+         invocation=invocation, bridge=bridge, parent=parent, seed=seed, review=review,
+         pinned_inputs=pins, allow_incomplete_tail=allow_incomplete_tail)
+@@ -253,4 +307,5 @@
+     store.checked("baseline-T3", seed["center_hex"], "T3", seed["baseline"]["cutoff"])
+     store.profiles(*ALIASES)
+     return {"center_hex": list(seed["center_hex"]), "t2": ALIASES[0], "t3": ALIASES[1],
+-            "model": response, "radius_hex": (2.0).hex()}
++            "model": response, "radius_hex": seed["radius_hex"] if seed["schema"] == E47_INPUT
++            else (2.0).hex()}
+--- a/tests/test_e47_seed.py
++++ b/tests/test_e47_seed.py
+@@ -33,7 +33,9 @@
+ class SeedFixture:
+     """Real store, small artificial evaluator, and independently pinned old inputs."""
+ 
+-    def __init__(self, monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
++    def __init__(self, monkeypatch: pytest.MonkeyPatch, root: Path, *,
++                 sources: Record | None = None, next_sources: Record | None = None,
++                 runtime: Record | None = None) -> None:
+         parent_root = root / "parent"
+         parent_root.mkdir()
+         f = self.physical = StoreBoundary(monkeypatch, parent_root)
+@@ -41,6 +43,10 @@
+             "src/space_nav/trajectory.py": "1" * 64,
+             "src/space_nav/research_e41/continuation.py": "2" * 64}
+         f.base["manifest"]["runtime"] = {"id": "artificial-same-runtime"}
++        if sources is not None:
++            f.base["manifest"]["sources"] = sources
++        if runtime is not None:
++            f.base["manifest"]["runtime"] = runtime
+         f.store.invocation["qualification_sha256"] = "a" * 64
+         _resource_metadata(f.base, "a" * 64)
+         f.store._configuration_sha256 = f.store._configuration()
+@@ -71,6 +77,8 @@
+         self.base = deepcopy(f.base)
+         self.base["manifest"]["sources"]["src/space_nav/research_e41/continuation.py"] = "3" * 64
+         self.base["manifest"]["sources"]["src/space_nav/research_e47/seed.py"] = "4" * 64
++        if next_sources is not None:
++            self.base["manifest"]["sources"] = next_sources
+         self.invocation = f.store.invocation | {"qualification_sha256": "b" * 64}
+         _resource_metadata(self.base, "b" * 64)
+         self.bridge = f.store.bridge | {"canonical_record_sha256": "c" * 64}
+--- /dev/null
++++ b/src/space_nav/research_e47/parent_check.py
+@@ -0,0 +1,344 @@
++"""Seal an actual original-generation, nonclaiming E47 cold check before edits.
++
++The logical repository is never relocated. Later generations verify the retained
++process bytes and source snapshot; they do not reinterpret an old Q as current.
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import platform
++import resource
++import subprocess
++import sys
++import time
++from typing import Any
++
++Record = dict[str, Any]
++SCHEMA = "ariadna-e47-old-generation-cold-check-v2"
++OUTPUT = "ariadna-e47-old-generation-cold-output-v1"
++FIRST = "ariadna-e47-first-experiment-qualification-v1"
++CONTINUOUS = "ariadna-e47-continuous-qualification-v1"
++FIRST_SOURCES = "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e"
++
++# Fixed program, not caller-supplied code or a preloaded replacement module.
++DRIVER = '''from importlib.abc import MetaPathFinder
++import contextlib,io,json,sys
++from pathlib import Path
++class Guard(MetaPathFinder):
++ def find_spec(self,fullname,path=None,target=None):
++  if fullname.split('.')[0] in {'tudatpy','spiceypy'}: raise ImportError(fullname)
++sys.meta_path.insert(0,Guard())
++sys.dont_write_bytecode=True
++repo,parent=map(Path,sys.argv[1:])
++sys.path.insert(0,str(repo/'src'))
++from space_nav.research_e47 import native_entry as entry
++assert Path(entry.__file__).resolve()==repo/'src/space_nav/research_e47/native_entry.py'
++adapter=entry.NativeBoundary()
++before=adapter.inputs(repo)
++raw=io.BytesIO()
++stream=io.TextIOWrapper(raw,encoding='ascii',write_through=True)
++with contextlib.redirect_stdout(stream):
++ entry.main(['check',str(parent),str(repo)])
++main_raw=raw.getvalue()
++main=json.loads(main_raw)
++prefix=main if main.get('schema')=='ariadna-e47-progress-v1' else entry.audit(parent,repo,adapter,prefix=True)
++assert adapter.inputs(repo)==before
++assert not any(n.split('.')[0] in {'tudatpy','spiceypy'} for n in sys.modules)
++value={'schema':'ariadna-e47-old-generation-cold-output-v1','entry_path':str(Path(entry.__file__).resolve()),'inputs':before,'main_argv':['check',str(parent),str(repo)],'main_stdout_hex':main_raw.hex(),'prefix':prefix}
++sys.stdout.buffer.write(entry.encode(value))
++'''
++
++
++def require(value: bool, message: str) -> None:
++    if not value:
++        raise ValueError(message)
++
++
++def encode(value: object) -> bytes:
++    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode("ascii")
++
++
++def sha(path: Path) -> str:
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def digest(value: object) -> str:
++    return hashlib.sha256(encode(value)).hexdigest()
++
++
++def safe(path: Path) -> Path:
++    require(path.is_absolute() and ".." not in path.parts
++            and not any(p.is_symlink() for p in (path, *path.parents)), "unsafe old-check path")
++    return path
++
++
++def read(path: Path, *, sha256: str | None = None) -> Record:
++    raw = safe(path).read_bytes()
++    require(sha256 is None or hashlib.sha256(raw).hexdigest() == sha256,
++            "old-check JSON changed during read")
++    value = json.loads(raw)
++    require(type(value) is dict and encode(value) == raw, "noncanonical old-check JSON")
++    return value
++
++
++def descriptor(path: Path) -> Record:
++    return {"path": str(safe(path)), "sha256": sha(path)}
++
++
++def pin(raw: Record) -> Path:
++    require(type(raw) is dict and set(raw) == {"path", "sha256"}, "old-check descriptor differs")
++    path = safe(Path(raw["path"]))
++    require(path.is_file() and sha(path) == raw["sha256"], "old-check retained bytes changed")
++    return path
++
++
++def load(raw: Record) -> Record:
++    return read(pin(raw), sha256=raw["sha256"])
++
++
++def files(root: Path) -> Record:
++    """Bind every regular parent byte, including tails without promoting them."""
++    safe(root)
++    require(root.is_dir(), "missing old-check directory")
++    result = {}
++    for path in sorted(root.rglob("*")):
++        require(not path.is_symlink() and (path.is_file() or path.is_dir()),
++                "nonregular old-check evidence")
++        if path.is_file():
++            result[str(path.relative_to(root))] = sha(path)
++    return result
++
++
++def sources(repo: Path) -> Record:
++    return {"src/space_nav/" + name: value
++            for name, value in files(repo / "src/space_nav").items() if name.endswith(".py")}
++
++
++def runtime(expected: Record) -> Record:
++    """Read exact interpreter and Conda records without scientific imports."""
++    packages = {}
++    for name, item in expected["packages"].items():
++        build = item["build"]
++        require(type(build) is str and Path(build).name == build, "unsafe old runtime build")
++        path = Path(sys.prefix) / "conda-meta" / (build + ".json")
++        packages[name] = {"build": build, "sha256": sha(safe(path))}
++    identity = f"CPython {platform.python_version()} ({sys.platform}; {platform.machine()})"
++    return {"id": identity, "packages": packages, "python_sha256": sha(Path(sys.executable))}
++
++
++def custody(root: Path) -> Record:
++    """An ordered committed namespace plus all original bytes and seal presence."""
++    mapping = files(root)
++    events = sorted(name for name in mapping if name.startswith("events/"))
++    return {"files": mapping, "ordered_events": events,
++            "process_sha256": mapping.get("process.json"),
++            "request_sha256": mapping.get("request.json"),
++            "base_sha256": mapping.get("base.json"),
++            "qualification_sha256": mapping.get("qualification.json")}
++
++
++def logical_authority(request: Record, repo: Path, parent: Path) -> None:
++    """A preserved clone cannot acquire the observed original launch identity."""
++    plan = request["ownership"]["plan"]
++    native = plan["argv"]
++    require(plan["cwd"] == str(repo) and len(native) == 11
++            and native[1:5] == ["-IB", "-m", "space_nav.research_e47.native_entry", "run"]
++            and native[5:9] == [str(parent), str(repo), str(repo / request["qualification_path"]),
++                               request["qualification_sha256"]]
++            and native[9] == "--confirmation", "original logical launch identity differs")
++
++
++def snapshot(repo: Path, parent: Path) -> Record:
++    """Only the original, still-unmodified logical repository may produce proof."""
++    safe(repo), safe(parent)
++    request, base, q = (read(parent / name) for name in ("request.json", "base.json", "qualification.json"))
++    qualification = safe(repo / request["qualification_path"])
++    logical_authority(request, repo, parent)
++    require(q["schema"] in (FIRST, CONTINUOUS)
++            and sha(qualification) == sha(parent / "qualification.json") == request["qualification_sha256"]
++            and base["manifest"]["qualification_sha256"] == request["qualification_sha256"]
++            and {key: base["manifest"][key] for key in ("sources", "runtime")} == q["inputs"],
++            "old logical authority differs")
++    current = {"sources": sources(repo), "runtime": runtime(q["inputs"]["runtime"])}
++    require(current == q["inputs"], "old generation changed before cold check")
++    if q["schema"] == FIRST:
++        require(len(current["sources"]) == 181 and digest(current["sources"]) == FIRST_SOURCES,
++                "first181 generation differs")
++    return {"logical_repo": str(repo), "parent_root": str(parent), "inputs": current,
++            "qualified_head": request["qualified_head"], "qualification": descriptor(qualification),
++            "parent_custody": custody(parent)}
++
++
++def argv(repo: Path, parent: Path) -> list[str]:
++    return [str(Path(sys.executable)), "-IB", "-c", DRIVER, str(repo), str(parent)]
++
++
++def _write(path: Path, value: bytes) -> None:
++    with path.open("xb") as stream:
++        stream.write(value)
++        stream.flush()
++        os.fsync(stream.fileno())
++    for directory in (path.parent, *path.parent.parents):
++        descriptor = os.open(safe(directory), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++        try:
++            os.fsync(descriptor)
++        finally:
++            os.close(descriptor)
++
++
++def produce(repo: Path, parent: Path, output: Path) -> Record:
++    """Run real old main(check), with no injectable admission or native dispatch."""
++    before = snapshot(repo, parent)
++    require(not output.exists() and not output.is_relative_to(repo)
++            and not output.is_relative_to(parent), "old-check output must be fresh and external")
++    safe(output)
++    output.mkdir()
++    _write(output / "before.json", encode(before))
++    for name, value in before["inputs"]["sources"].items():
++        target = output / "old-source" / name
++        target.parent.mkdir(parents=True, exist_ok=True)
++        raw = (repo / name).read_bytes()
++        require(hashlib.sha256(raw).hexdigest() == value, "old source changed during preservation")
++        _write(target, raw)
++    _write(output / "qualification.json", (parent / "qualification.json").read_bytes())
++    started, usage = time.monotonic(), resource.getrusage(resource.RUSAGE_CHILDREN)
++    result = subprocess.run(argv(repo, parent), cwd=repo, capture_output=True, check=False)
++    finished = resource.getrusage(resource.RUSAGE_CHILDREN)
++    _write(output / "stdout", result.stdout)
++    _write(output / "stderr", result.stderr)
++    process = {"argv": result.args, "cwd": str(repo), "returncode": result.returncode,
++               "executable": descriptor(Path(sys.executable)),
++               "elapsed_s": time.monotonic() - started,
++               "child_cpu_s": finished.ru_utime + finished.ru_stime - usage.ru_utime - usage.ru_stime,
++               "stdout": descriptor(output / "stdout"), "stderr": descriptor(output / "stderr")}
++    _write(output / "process.json", encode(process))
++    # Failures remain durable, and cannot produce an admitted receipt.
++    after = snapshot(repo, parent)
++    _write(output / "after.json", encode(after))
++    require(result.returncode == 0 and before == after, "old cold process failed or mutated its inputs")
++    receipt = {"schema": SCHEMA, "producer_source": descriptor(Path(__file__).resolve()),
++        "driver_sha256": hashlib.sha256(DRIVER.encode("ascii")).hexdigest(),
++        "before": descriptor(output / "before.json"), "after": descriptor(output / "after.json"),
++        "process": descriptor(output / "process.json"),
++        "source_root": str(output / "old-source"), "qualification": descriptor(output / "qualification.json")}
++    validate(receipt, parent=parent)
++    _write(output / "receipt.json", encode(receipt))
++    return receipt
++
++
++def validate(receipt: Record, *, parent: Path, prefix: Record | None = None) -> Record:
++    """Verify raw process/tree/Q/custody, never a caller's passed flag."""
++    require(receipt.get("schema") == SCHEMA
++            and receipt["producer_source"]["sha256"] == sha(Path(__file__).resolve())
++            and receipt["driver_sha256"] == hashlib.sha256(DRIVER.encode("ascii")).hexdigest(),
++            "unrecognized old cold producer")
++    pin(receipt["producer_source"])
++    before, after, process = (load(receipt[key]) for key in ("before", "after", "process"))
++    require(before == after and before["parent_root"] == str(parent)
++            and before["parent_custody"] == custody(parent), "checked parent custody changed")
++    q = load(receipt["qualification"])
++    source_root = safe(Path(receipt["source_root"]))
++    require(sources(source_root) == q["inputs"]["sources"] == before["inputs"]["sources"]
++            and q["inputs"]["runtime"] == before["inputs"]["runtime"]
++            and runtime(q["inputs"]["runtime"]) == before["inputs"]["runtime"]
++            and sha(parent / "qualification.json") == receipt["qualification"]["sha256"]
++                == before["parent_custody"]["qualification_sha256"], "old source/runtime/Q identity differs")
++    if q["schema"] == FIRST:
++        require(len(q["inputs"]["sources"]) == 181
++                and digest(q["inputs"]["sources"]) == FIRST_SOURCES, "old first181 snapshot differs")
++    else:
++        require(q["schema"] == CONTINUOUS, "unsupported old authority scope")
++    executable = pin(process["executable"])
++    expected_argv = [str(executable), "-IB", "-c", DRIVER, before["logical_repo"], str(parent)]
++    require(process["argv"] == expected_argv and process["cwd"] == before["logical_repo"]
++            and type(process["returncode"]) is int and process["returncode"] == 0
++            and process["executable"]["sha256"] == q["inputs"]["runtime"]["python_sha256"],
++            "old cold process operands or return differ")
++    value = load(process["stdout"])
++    pin(process["stderr"])
++    require(value.get("schema") == OUTPUT and value["inputs"] == q["inputs"]
++            and value["entry_path"] == str(Path(before["logical_repo"]) /
++                                         "src/space_nav/research_e47/native_entry.py")
++            and value["main_argv"] == ["check", str(parent), before["logical_repo"]],
++            "old cold output identity differs")
++    main_raw = bytes.fromhex(value["main_stdout_hex"])
++    main = json.loads(main_raw)
++    checked = value["prefix"]
++    require(encode(main) == main_raw and checked.get("schema") == "ariadna-e47-progress-v1"
++            and checked.get("prefix_valid") is True and checked.get("complete") is False
++            and checked.get("resume_authorized") is False
++            and checked["last_state_sha256"] == digest(checked["last_state"]),
++            "old native main/prefix output differs")
++    if main.get("schema") == "ariadna-e47-progress-v1":
++        require(main == checked, "old main and prefix disagree")
++    else:
++        require(main.get("artifact_valid") is True
++                and all(main.get(key) == item for key, item in checked["summary"].items()),
++                "old complete main and prefix disagree")
++    events = before["parent_custody"]["ordered_events"]
++    committed = [name for name in events if not (Path(name).name.startswith(".tnw-refusal-")
++                                                 and name.endswith(".tmp"))]
++    require(type(checked["committed_events"]) is int
++            and checked["committed_events"] == len(committed), "old committed event count differs")
++    request, base = (bound_json(receipt, parent, parent / name)
++                     for name in ("request.json", "base.json"))
++    logical_authority(request, Path(before["logical_repo"]), parent)
++    require(request["qualification_sha256"] == receipt["qualification"]["sha256"]
++            == base["manifest"]["qualification_sha256"]
++            and {key: base["manifest"][key] for key in ("sources", "runtime")} == q["inputs"]
++            and before["qualified_head"] == request["qualified_head"]
++            and before["qualification"]["path"] == str(Path(before["logical_repo"]) /
++                                                       request["qualification_path"])
++            and before["qualification"]["sha256"] == receipt["qualification"]["sha256"],
++            "old logical request/base/Q binding differs")
++    pin(before["qualification"])
++    if prefix is not None:
++        require(encode(checked) == encode(prefix), "seed differs from actual old cold stdout")
++    return checked
++
++
++def events(receipt: Record, parent: Path) -> list[Record]:
++    """Read only the exact event bytes authenticated by the old cold check."""
++    validate(receipt, parent=parent)
++    mapping = load(receipt["before"])["parent_custody"]
++    result = []
++    for name in mapping["ordered_events"]:
++        if Path(name).name.startswith(".tnw-refusal-") and name.endswith(".tmp"):
++            continue
++        raw = (parent / name).read_bytes()
++        require(hashlib.sha256(raw).hexdigest() == mapping["files"][name],
++                "checked event changed during read")
++        event = json.loads(raw)
++        require(encode(event) == raw, "noncanonical checked event")
++        result.append(event)
++    return result
++
++
++def bound_json(receipt: Record, parent: Path, path: Path) -> Record:
++    """Authenticate exactly the bytes being decoded, closing a second-read gap."""
++    mapping = load(receipt["before"])["parent_custody"]["files"]
++    name = str(safe(path).relative_to(parent))
++    raw = path.read_bytes()
++    require(name in mapping and hashlib.sha256(raw).hexdigest() == mapping[name],
++            "checked parent record changed during read")
++    value = json.loads(raw)
++    require(type(value) is dict and encode(value) == raw, "noncanonical checked parent record")
++    return value
++
++
++def main(argv_input: list[str] | None = None) -> None:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("repo", type=Path)
++    parser.add_argument("parent", type=Path)
++    parser.add_argument("output", type=Path)
++    args = parser.parse_args(argv_input)
++    require(bool(sys.flags.isolated), "old-check producer requires isolated Python")
++    produce(args.repo, args.parent, args.output)
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ b/tests/test_e47_continuous_bridge.py
+@@ -0,0 +1,291 @@
++"""Prospective bridge: real stores/controller, artificial evaluation and data."""
++from __future__ import annotations
++
++from copy import deepcopy
++from pathlib import Path
++import subprocess
++import sys
++from typing import Any
++
++import pytest
++
++from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256
++from space_nav.research_e36.trial import digest
++from space_nav.research_e41 import continuation, numerics as n
++from space_nav.research_e47 import model, native_entry as entry, optimization, parent_check as pc, seed
++from test_e47_model import _fixture
++from test_e47_policy import EndpointStore
++from test_e47_seed import SeedFixture, _resource_metadata
++from test_e47_parent_check import process_fixture, source_fixture
++
++Record = dict[str, Any]
++REPO = Path(__file__).resolve().parents[1]
++assert Path(entry.__file__).resolve().is_relative_to(REPO / "src")
++
++
++def put(path: Path, value: Record) -> None:
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_bytes(encode(value))
++
++
++class E47Parent:
++    """A FullObservations episode with its original E46 baseline."""
++
++    def __init__(self, monkeypatch: pytest.MonkeyPatch, root: Path, *, rejected: bool = False,
++                 rejected_t2_confirmed: bool = False) -> None:
++        repo, old_sources, new_sources, runtime = source_fixture(root)
++        f = self.original = SeedFixture(monkeypatch, root, sources=old_sources,
++                                       next_sources=new_sources, runtime=runtime)
++        q = {"schema": pc.CONTINUOUS, "inputs": {
++            key: f.base["manifest"][key] for key in ("sources", "runtime")}}
++        put(repo / "q.json", q)
++        f.invocation.update(qualification_sha256=file_sha256(repo / "q.json"),
++                            qualification_path="q.json", qualified_head="e" * 40)
++        f.invocation["ownership"] = {"plan": {"cwd": str(repo), "argv": [sys.executable, "-IB", "-m",
++            "space_nav.research_e47.native_entry", "run", str(f.root), str(repo), str(repo / "q.json"),
++            f.invocation["qualification_sha256"], "--confirmation", str(root / "binding.json")]}}
++        _resource_metadata(f.base, f.invocation["qualification_sha256"])
++        f.review = seed.review_inputs(f.parent, f.prefix, f.value, f.base, f.invocation, f.bridge)
++        put(f.paths["review"], f.review)
++        f.kwargs["review_sha256"] = file_sha256(f.paths["review"])
++        live = f.open({})
++        f.physical.residual_for_trial = lambda trial: (1000.0, 0.0, 0.0, 0.001, 0.0, 0.0)
++        candidate = list(f.center)
++        candidate[0] = (float.fromhex(candidate[0]) + 0.001).hex()
++        ref2 = live.observe(candidate, "T2")
++        actual = live.row(ref2)
++        if not rejected:
++            ref3 = live.observe(candidate, "T3", actual["cutoff"])
++        self.parent = f.open()
++        self.center = f.center if rejected else candidate
++        t2, t3 = seed.ALIASES if rejected else (ref2, ref3)
++        a = self.parent.checked(t2, self.center, "T2")
++        b = self.parent.checked(t3, self.center, "T3", a["cutoff"])
++        profile = self.parent.profiles(t2, t3)
++        old = continuation.models.observed(profile["profile_anchor"],
++            [deepcopy(a) for _ in range(29)], (0.25, 0.125), provenance={"artificial": True})
++        response = model.from_legacy(old)
++        self.prefix = {"schema": "ariadna-e47-progress-v1", "prefix_valid": True,
++            "complete": False, "resume_authorized": False, "committed_events": 1,
++            "last_state": {"center_hex": self.center, "t2": t2, "t3": t3,
++                           "model": response, "radius_hex": (0.75).hex()}}
++        self.prefix["last_state_sha256"] = digest(self.prefix["last_state"])
++        put(self.parent.root / "events/event-00000000.json", {"kind": "attempt",
++            "candidate": ref2, "t3": None if rejected else ref3,
++            "result": {"confirmed": not rejected or rejected_t2_confirmed}})
++        put(self.parent.root / "request.json", self.parent.invocation)
++        put(self.parent.root / "base.json", self.parent.base)
++        put(self.parent.root / "qualification.json", q)
++        put(self.parent.root / "process.json", {"status": "manufactured-stopped-fixture"})
++        self.old_repo = repo
++        self.receipt_root = root / "manufactured-process-facts"
++        process_fixture(self.parent, self.prefix, repo, self.receipt_root)
++        self.check_path = self.receipt_root / "receipt.json"
++        self.value = {"schema": seed.E47_INPUT, "center_hex": self.center,
++            "domain": {"center_hex": self.center}, "radius_hex": (0.75).hex(),
++            "model": response, "baseline": seed._project(a), "t3": seed._project(b),
++            "provenance": {"parent_check": {"path": str(self.check_path),
++                "sha256": file_sha256(self.check_path)}, "observation_inputs": {
++                    role: {"path": str(seed.physical_path(self.parent, ref) / "observation.json"),
++                           "sha256": file_sha256(seed.physical_path(self.parent, ref) / "observation.json")}
++                    for role, ref in (("T2", t2), ("T3", t3))}}}
++        self.base = deepcopy(f.base)
++        self.base["manifest"]["sources"]["src/space_nav/research_e47/native_entry.py"] = "5" * 64
++        self.base["manifest"]["sources"]["src/space_nav/research_e47/seed.py"] = "6" * 64
++        _resource_metadata(self.base, "c" * 64)
++        self.request = f.invocation | {"qualification_sha256": "c" * 64, "stage": "E47-continuation"}
++        self.bridge = f.bridge | {"canonical_record_sha256": "7" * 64}
++        self.paths = {name: root / ("campaign-" + name + ".json") for name in ("prefix", "seed", "review")}
++        self.root = root / "campaign"
++        self.root.mkdir()
++        self.persist()
++
++    def persist(self) -> None:
++        review = seed.review_inputs(self.parent, self.prefix, self.value, self.base, self.request, self.bridge)
++        for key, value in (("prefix", self.prefix), ("seed", self.value), ("review", review)):
++            put(self.paths[key], value)
++
++    def open(self) -> seed.SeededObservations:
++        return seed.open_seed(self.root, self.original.physical.bundle, self.base, self.parent.archive,
++            None, repo=self.original.repo, invocation=self.request, bridge=self.bridge, parent=self.parent,
++            prefix_path=self.paths["prefix"], prefix_sha256=file_sha256(self.paths["prefix"]),
++            seed_path=self.paths["seed"], seed_sha256=file_sha256(self.paths["seed"]),
++            review_path=self.paths["review"], review_sha256=file_sha256(self.paths["review"]))
++
++
++@pytest.mark.parametrize("rejected", [False, True])
++def test_e47_parent_preserves_accepted_state_radius_and_original_raw_aliases(
++        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, rejected: bool) -> None:
++    f = E47Parent(monkeypatch, tmp_path, rejected=rejected)
++    calls = len(f.original.physical.events)
++    store = f.open()
++    initial = seed.initial(f.value, store)
++    assert initial["center_hex"] == f.prefix["last_state"]["center_hex"]
++    assert initial["radius_hex"] == (0.75).hex()
++    assert initial["model"]["kind"] == "observed"
++    assert initial["model"]["admitted"] is False  # Unresolved artificial zero derivative.
++    assert "maintained-targeted-model-validation-required" in entry.continuation_needs(store, initial)
++    assert not store.cache and not (f.root / "observations").exists()
++    assert len(f.original.physical.events) == calls
++    assert store.profiles(*seed.ALIASES)["pass"]
++    for role, alias in zip(("T2", "T3"), seed.ALIASES, strict=True):
++        ref = f.prefix["last_state"][role.lower()]
++        assert store.row(alias) == f.parent.row(ref)
++        assert seed.physical_path(store, alias) == seed.physical_path(f.parent, ref)
++    if rejected:
++        assert seed.physical_path(store, "baseline-T2").is_relative_to(f.original.parent.root)
++    assert store.seed_review["cross_context_forward_reuse"] is False
++    assert len(store.pinned_inputs) == 4  # Receipt reauthenticates all process/tree bytes.
++
++
++@pytest.mark.parametrize("field", ["radius", "candidate-center", "physics-source", "checker"])
++def test_e47_parent_bridge_refuses_changed_custody(
++        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, field: str) -> None:
++    f = E47Parent(monkeypatch, tmp_path, rejected=True)
++    if field == "radius":
++        f.value["radius_hex"] = (1.0).hex()
++    elif field == "candidate-center":
++        f.value["center_hex"] = list(f.value["center_hex"])
++        f.value["center_hex"][0] = (float.fromhex(f.value["center_hex"][0]) + 0.001).hex()
++    elif field == "physics-source":
++        f.base["manifest"]["sources"]["src/space_nav/trajectory.py"] = "9" * 64
++        _resource_metadata(f.base, "c" * 64)
++    else:
++        check = entry.read(f.check_path)
++        (Path(check["source_root"]) / "src/space_nav/research_e47/native_entry.py").write_text("changed checker")
++    with pytest.raises(ValueError):
++        f.persist()
++
++
++@pytest.mark.parametrize("t2_confirmed", [False, True])
++def test_new_context_does_not_retry_rejected_parent_candidate(
++        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, t2_confirmed: bool) -> None:
++    f = E47Parent(monkeypatch, tmp_path, rejected=True, rejected_t2_confirmed=t2_confirmed)
++    store = f.open()
++    initial = seed.initial(f.value, store)
++    last = entry.read(f.parent.root / "events/event-00000000.json")
++    raw = entry.read(seed.physical_path(f.parent, last["candidate"]) / "case.json")["raw_hex"]
++    z = tuple((float.fromhex(v) - float.fromhex(a)) / d
++              for v, a, d in zip(raw, initial["center_hex"], n.D, strict=True))
++    with pytest.raises(ValueError, match="before repeating the rejected parent candidate"):
++        entry._reject_duplicate_parent_candidate(store, initial, {"offset_hex": n.words(z)}, f.base)
++    z = (2.0 * z[0], *z[1:])
++    entry._reject_duplicate_parent_candidate(store, initial, {"offset_hex": n.words(z)}, f.base)
++
++
++def test_unvalidated_surrogate_survives_handoff_without_becoming_observed(
++        monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
++    f = E47Parent(monkeypatch, tmp_path)
++    observed = f.value["model"]
++    previous = list(f.center)
++    previous[0] = (float.fromhex(previous[0]) - n.D[0]).hex()
++    value = model._build_update({"kind": "surrogate", "reference": observed["reference"],
++        "prior_endpoints": observed["endpoint_response"], "noise": observed["noise"],
++        "resolution_floor": observed["surrogate_resolution_floor"],
++        "previous": continuation.models._row(f.value["baseline"]),
++        "actual": continuation.models._row(f.value["baseline"]),
++        "previous_hex": previous, "current_hex": f.center, "parent_sha256": digest(observed)})
++    assert model.audit(value)["validation_required"] and not value["admitted"]
++    f.value["model"] = f.prefix["last_state"]["model"] = value
++    f.prefix["last_state_sha256"] = digest(f.prefix["last_state"])
++    fresh = tmp_path / "manufactured-surrogate-process-facts"
++    process_fixture(f.parent, f.prefix, f.old_repo, fresh)
++    f.check_path = fresh / "receipt.json"
++    f.value["provenance"]["parent_check"]["path"] = str(f.check_path)
++    f.value["provenance"]["parent_check"]["sha256"] = file_sha256(f.check_path)
++    f.persist()
++    store = f.open()
++    initial = seed.initial(f.value, store)
++    assert initial["model"]["kind"] == "surrogate" and initial["model"]["validation_required"]
++    assert "maintained-targeted-model-validation-required" in entry.continuation_needs(store, initial)
++
++
++@pytest.mark.parametrize("campaign", [False, True])
++def test_scope_uses_same_controller_and_later_dynamic_solver(
++        tmp_path: Path, campaign: bool) -> None:
++    response, _, _ = _fixture()
++    center = n.words((0.0, 0.0, 200.0, 0.0, 0.0, 200.0, 0.0))
++    base = {"seed": {"initial_mass_kg_hex": (2000.0).hex(), "dry_mass_kg_hex": (500.0).hex()},
++            "mass_rate": (1.0).hex()}
++    bundle = {"anchor": {"epochs_tdb_s_hex": n.words((0.0, 200.0, 1000.0, 9800.0, 10000.0))}}
++    store = EndpointStore(center, bundle, base)
++    store.records["baseline-T3"]["frozen"] = store.records["baseline-T2"]["row"]["cutoff"]
++    store.records["baseline-T3"]["row"]["cutoff"] = store.records["baseline-T2"]["row"]["cutoff"]
++    initial = {"center_hex": center, "t2": "baseline-T2", "t3": "baseline-T3",
++               "model": response, "radius_hex": (2.0).hex()}
++    q = {"schema": entry.CONTINUOUS_SCHEMA if campaign else entry.SCHEMA}
++    domain = continuation._domain(center, bundle, base)
++    proposal = optimization.solve(response, store.row("baseline-T2"), domain, 2.0)
++    chosen = entry.execution_policy(q)
++    result = continuation.drive(tmp_path, bundle, base, store, initial,
++        solver=entry._solver(proposal, follow=campaign), policy=chosen)
++    if campaign:
++        assert result["accepted_steps"] > 1
++        assert result["outcome"] == "numerical-orbit-closed"
++        assert store.confirmations == 1
++    else:
++        assert result["accepted_steps"] == 1 and result["outcome"] == "first-experiment-complete"
++        assert store.confirmations == 0
++    store.observe = lambda *args: pytest.fail("cold audit dispatched")
++    assert continuation.audit(tmp_path, bundle, base, store, expected_initial=initial, policy=chosen) == result
++
++
++def test_standing_grant_record_is_binding_not_new_user_interaction(tmp_path: Path) -> None:
++    grant = {"path": "/retained/user-request.txt", "sha256": entry.CAMPAIGN_GRANT_SHA256}
++    record = {"schema": "ariadna-e47-retained-confirmation-v1",
++        "qualification_sha256": "1" * 64, "proposal_sha256": "2" * 64,
++        "launch_plan": {"path": "/retained/plan.json", "sha256": "3" * 64},
++        "first_retained_experiment_authorized": True, "full_campaign_authorized": True,
++        "standing_user_authorization": grant, "delegated_selection": True}
++    path = tmp_path / "execution-binding.json"
++    put(path, record)
++    assert entry.confirmation(tmp_path, {"path": str(path), "sha256": file_sha256(path)},
++                              "1" * 64, "2" * 64, standing_grant=grant) == record
++    record["full_campaign_authorized"] = False
++    put(path, record)
++    with pytest.raises(ValueError, match="standing campaign authorization"):
++        entry.confirmation(tmp_path, {"path": str(path), "sha256": file_sha256(path)},
++                           "1" * 64, "2" * 64, standing_grant=grant)
++
++
++def test_scope_is_explicit_and_first_solver_still_one_use(monkeypatch: pytest.MonkeyPatch) -> None:
++    with pytest.raises(ValueError, match="execution scope"):
++        entry.execution_policy({"schema": "unknown"})
++    monkeypatch.setattr(optimization, "audit_prediction", lambda *args: args[2])
++    proposal = {"radius": 1.0, "solver_returns": []}
++    first = entry._solver(proposal)
++    assert first({}, {}, None, 1.0) == proposal
++    with pytest.raises(ValueError, match="second candidate"):
++        first({}, {}, None, 1.0)
++
++
++def test_actual_cold_entry_uses_isolated_sources_and_requires_binding_before_run(tmp_path: Path) -> None:
++    wrapper = tmp_path / "cold-entry.py"
++    wrapper.write_text("from importlib.abc import MetaPathFinder\nimport sys\nfrom pathlib import Path\n"
++        "class Guard(MetaPathFinder):\n def find_spec(self,fullname,path=None,target=None):\n"
++        "  if fullname.split('.')[0] in {'numpy','scipy','tudatpy','spiceypy'}: raise AssertionError(fullname)\n"
++        "sys.meta_path.insert(0,Guard())\n"
++        f"sys.path[:0]=[{str(REPO / 'src')!r},{str(REPO / 'tests')!r}]\n"
++        "from types import SimpleNamespace\n"
++        "from test_research_ignition_workflow import fixture_data\n"
++        "from space_nav.research_e47 import native_entry as entry\n"
++        f"assert Path(entry.__file__).resolve().is_relative_to(Path({str(REPO / 'src')!r}))\n"
++        "class Data(entry.NativeBoundary):\n"
++        " @staticmethod\n def saved(repo):\n"
++        "  value=fixture_data()[0]\n"
++        "  return value|{'source_receipts':{},'installed_source_binary_sha256':{},'native_control_inputs_sha256':{}}\n"
++        " @staticmethod\n def archive(repo): return SimpleNamespace(sha256='a'*64)\n"
++        "entry.main(sys.argv[1:],boundary=Data())\n"
++        "assert not any(n.split('.')[0] in {'numpy','scipy','tudatpy','spiceypy'} for n in sys.modules)\n")
++    outside = REPO.parent / ("continuous-cold-" + tmp_path.parent.name + "-" + tmp_path.name)
++    inventory = outside.with_suffix(".json")
++    result = subprocess.run([sys.executable, "-IB", str(wrapper), "inventory", str(inventory), str(REPO)],
++                            capture_output=True, check=False)
++    assert result.returncode == 0, result.stderr.decode()
++    value = entry.read(inventory)
++    assert len(value["inputs"]["sources"]) == 182
++    assert value["inputs"]["sources"]["src/space_nav/research_e47/native_entry.py"] == file_sha256(Path(entry.__file__))
++    failed = subprocess.run([sys.executable, "-IB", str(wrapper), "run", str(outside), str(REPO),
++                             str(REPO / entry.PRIOR_Q), "a" * 64], capture_output=True, check=False)
++    assert failed.returncode == 2 and b"pinned first retained experiment confirmation required" in failed.stderr
++    assert not outside.exists()
+--- /dev/null
++++ b/tests/test_e47_parent_check.py
+@@ -0,0 +1,215 @@
++"""Raw process/data fixtures for a cold-check protocol; no native qualification."""
++from __future__ import annotations
++
++import hashlib
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++from typing import Any
++
++import pytest
++
++from space_nav.research_e33.native import qualification_inputs
++from space_nav.research_e47 import parent_check as pc
++
++Record = dict[str, Any]
++REPO = Path(__file__).resolve().parents[1]
++
++
++def put(path: Path, value: Record) -> None:
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_bytes(pc.encode(value))
++
++
++def source_fixture(root: Path) -> tuple[Path, Record, Record, Record]:
++    """Small real files, explicitly no claim that their package is qualified."""
++    repo = root / "artificial-old-repo"
++    names = ("trajectory.py", "research_e41/continuation.py", "research_e47/seed.py",
++             "research_e47/native_entry.py")
++    for name in names:
++        path = repo / "src/space_nav" / name
++        path.parent.mkdir(parents=True, exist_ok=True)
++        path.write_text("# manufactured old-generation source/data fixture\n")
++    current = pc.sources(repo)
++    old = {name: value for name, value in current.items() if "research_e47" not in name}
++    return repo, old, current, qualification_inputs(REPO)["runtime"]
++
++
++def process_fixture(parent: Any, prefix: Record, repo: Path, output: Path) -> Record:
++    """Manufacture raw subprocess facts only; production validate is unchanged."""
++    output.mkdir()
++    before = pc.snapshot(repo, parent.root)
++    put(output / "before.json", before)
++    put(output / "after.json", before)
++    for name in before["inputs"]["sources"]:
++        path = output / "old-source" / name
++        path.parent.mkdir(parents=True, exist_ok=True)
++        shutil.copyfile(repo / name, path)
++    shutil.copyfile(parent.root / "qualification.json", output / "qualification.json")
++    stdout = {"schema": pc.OUTPUT, "inputs": before["inputs"],
++        "entry_path": str(repo / "src/space_nav/research_e47/native_entry.py"),
++        "main_argv": ["check", str(parent.root), str(repo)],
++        "main_stdout_hex": pc.encode(prefix).hex(), "prefix": prefix}
++    put(output / "stdout", stdout)
++    (output / "stderr").write_bytes(b"")
++    process = {"argv": pc.argv(repo, parent.root), "cwd": str(repo), "returncode": 0,
++        "executable": pc.descriptor(Path(sys.executable)),
++        "stdout": pc.descriptor(output / "stdout"), "stderr": pc.descriptor(output / "stderr")}
++    put(output / "process.json", process)
++    receipt = {"schema": pc.SCHEMA, "producer_source": pc.descriptor(Path(pc.__file__).resolve()),
++        "driver_sha256": hashlib.sha256(pc.DRIVER.encode("ascii")).hexdigest(),
++        "before": pc.descriptor(output / "before.json"), "after": pc.descriptor(output / "after.json"),
++        "process": pc.descriptor(output / "process.json"), "source_root": str(output / "old-source"),
++        "qualification": pc.descriptor(output / "qualification.json")}
++    put(output / "receipt.json", receipt)
++    assert pc.validate(receipt, parent=parent.root, prefix=prefix) == prefix
++    return receipt
++
++
++@pytest.mark.parametrize("which", ["event", "process", "candidate", "extra-event"])
++def test_checked_parent_mutation_fails_before_alias_or_duplicate_use(
++        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
++    from test_e47_continuous_bridge import E47Parent
++    from space_nav.research_e47 import native_entry as entry, seed
++
++    f = E47Parent(monkeypatch, tmp_path, rejected=True)
++    store = f.open()
++    initial = seed.initial(f.value, store)
++    paths = {"event": "events/event-00000000.json", "process": "process.json",
++             "candidate": "observations/case-00000000/case.json",
++             "extra-event": "events/event-00000001.json"}
++    path = f.parent.root / paths[which]
++    put(path, {"tampered": True})
++    calls = len(f.original.physical.events)
++    with pytest.raises(ValueError, match="custody changed"):
++        store.row("baseline-T2")
++    with pytest.raises(ValueError, match="custody changed"):
++        entry._reject_duplicate_parent_candidate(store, initial, {}, f.base)
++    assert len(f.original.physical.events) == calls
++
++
++@pytest.mark.parametrize("which", ["argv", "returncode", "stdout", "source", "runtime", "old-Q"])
++def test_raw_old_process_identity_is_validated_not_pass_flags(
++        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
++    from test_e47_continuous_bridge import E47Parent
++
++    f = E47Parent(monkeypatch, tmp_path)
++    receipt = pc.read(f.check_path)
++    process_path = pc.pin(receipt["process"])
++    process = pc.read(process_path)
++    if which in ("argv", "returncode"):
++        if which == "argv":
++            process["argv"][1] = "-B"  # Removing isolation is not another accepted entry.
++        else:
++            process["returncode"] = 9
++        put(process_path, process)
++        receipt["process"] = pc.descriptor(process_path)
++    elif which == "stdout":
++        path = pc.pin(process["stdout"])
++        output = pc.read(path)
++        output["prefix"]["last_state"]["radius_hex"] = (9.0).hex()
++        output["prefix"]["last_state_sha256"] = pc.digest(output["prefix"]["last_state"])
++        put(path, output)
++        process["stdout"] = pc.descriptor(path)
++        put(process_path, process)
++        receipt["process"] = pc.descriptor(process_path)
++    elif which == "source":
++        (Path(receipt["source_root"]) / "src/space_nav/research_e47/native_entry.py").write_text("changed")
++    elif which == "runtime":
++        for role in ("before", "after"):
++            path = pc.pin(receipt[role])
++            value = pc.read(path)
++            value["inputs"]["runtime"]["python_sha256"] = "a" * 64
++            put(path, value)
++            receipt[role] = pc.descriptor(path)
++    else:
++        path = pc.pin(receipt["qualification"])
++        value = pc.read(path)
++        value["invented"] = True
++        put(path, value)
++        receipt["qualification"] = pc.descriptor(path)
++    with pytest.raises(ValueError):
++        pc.validate(receipt, parent=f.parent.root, prefix=f.prefix)
++
++
++@pytest.mark.parametrize("mutate", [False, True])
++def test_producer_uses_fixed_subprocess_and_preserves_failed_raw_evidence(
++        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, mutate: bool) -> None:
++    from test_e47_continuous_bridge import E47Parent
++
++    f = E47Parent(monkeypatch, tmp_path)
++    raw = (f.receipt_root / "stdout").read_bytes()
++    calls = []
++
++    def process(args: list[str], **kwargs: Any) -> subprocess.CompletedProcess[bytes]:
++        calls.append(args)
++        assert args == pc.argv(f.old_repo, f.parent.root)
++        assert kwargs == {"cwd": f.old_repo, "capture_output": True, "check": False}
++        if mutate:
++            (f.old_repo / "src/space_nav/research_e47/native_entry.py").write_text("changed while checking")
++        return subprocess.CompletedProcess(args, 0, raw, b"manufactured process boundary\n")
++
++    monkeypatch.setattr(pc.subprocess, "run", process)  # Raw process boundary only.
++    output = tmp_path / "produced"
++    if mutate:
++        with pytest.raises(ValueError, match="generation changed"):
++            pc.produce(f.old_repo, f.parent.root, output)
++        assert (output / "stdout").read_bytes() == raw and (output / "process.json").is_file()
++        assert not (output / "receipt.json").exists()
++    else:
++        receipt = pc.produce(f.old_repo, f.parent.root, output)
++        assert pc.validate(receipt, parent=f.parent.root, prefix=f.prefix) == f.prefix
++    assert len(calls) == 1
++
++
++def test_producer_refuses_changed_generation_and_relocated_logical_repo(
++        monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
++    from test_e47_continuous_bridge import E47Parent
++
++    f = E47Parent(monkeypatch, tmp_path)
++    monkeypatch.setattr(pc.subprocess, "run", lambda *a, **k: pytest.fail("must fail before launching"))
++    clone = tmp_path / "clone"
++    shutil.copytree(f.old_repo, clone)
++    with pytest.raises(ValueError, match="logical launch identity"):
++        pc.produce(clone, f.parent.root, tmp_path / "clone-check")
++    (f.old_repo / "src/space_nav/research_e47/native_entry.py").write_text("next generation")
++    with pytest.raises(ValueError, match="generation changed"):
++        pc.produce(f.old_repo, f.parent.root, tmp_path / "late-check")
++    # Later admission verifies the preserved old process/tree; it does not run
++    # a relocated clone or pretend current source bytes still belong to old Q.
++    assert pc.validate(pc.read(f.check_path), parent=f.parent.root, prefix=f.prefix) == f.prefix
++
++
++@pytest.mark.parametrize("which", ["event", "candidate"])
++def test_second_read_authenticates_exact_bytes_even_after_custody_check(
++        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, which: str) -> None:
++    from test_e47_continuous_bridge import E47Parent
++    from space_nav.research_e47 import native_entry as entry, seed
++
++    f = E47Parent(monkeypatch, tmp_path, rejected=True)
++    store = f.open()
++    initial = seed.initial(f.value, store)
++    receipt = pc.read(f.check_path)
++    if which == "event":
++        actual = pc.validate
++
++        def validated(value: Record, **kwargs: Any) -> Record:
++            checked = actual(value, **kwargs)
++            put(f.parent.root / "events/event-00000000.json", {"changed_after_check": True})
++            return checked
++
++        monkeypatch.setattr(pc, "validate", validated)
++        with pytest.raises(ValueError, match="changed during read"):
++            pc.events(receipt, f.parent.root)
++    else:
++        original = pc.events
++
++        def checked_events(value: Record, parent: Path) -> list[Record]:
++            result = original(value, parent)
++            put(parent / "observations/case-00000000/case.json", {"changed_after_check": True})
++            return result
++
++        monkeypatch.setattr(pc, "events", checked_events)
++        with pytest.raises(ValueError, match="changed during read"):
++            entry._reject_duplicate_parent_candidate(store, initial, {}, f.base)
+--- /dev/null
++++ b/tests/test_e47_frozen_compat.py
+@@ -0,0 +1,46 @@
++"""Original first-entry regression extracted unchanged for cheap bridge verification."""
++from copy import deepcopy
++import math
++from pathlib import Path
++from types import SimpleNamespace
++import pytest
++from space_nav.research_e31.tnw_refusal_contract import file_sha256
++from space_nav.research_e41 import continuation, numerics as n
++from space_nav.research_e47 import native_entry as entry, optimization
++from test_e47_model import _fixture
++from test_e47_continuous_bridge import put
++
++def _pin(repo, name):
++    return {"path": name, "sha256": file_sha256(repo / name)}
++
++
++def test_frozen_baseline_uses_exact_serialized_operands_across_tuple_list_parity(tmp_path: Path) -> None:
++    response, center, before = _fixture()
++    before["residual"]["residual_si"] = list(n.decode(
++        before["residual"]["signed_rL_minus_rR_vL_minus_vR_mass_kg_hex"], 7))
++    base = {"seed": {"initial_mass_kg_hex": (2000.0).hex(), "dry_mass_kg_hex": (500.0).hex()},
++            "mass_rate": (1.0).hex()}
++    bundle = {"anchor": {"epochs_tdb_s_hex": n.words((0.0, 20.0, 100.0, 980.0, 1000.0))}}
++    domain = continuation._domain(center, bundle, base)
++    proposed = optimization.solve(response, before, domain, 0.25)
++    assert proposed["admitted"]
++    put(tmp_path / "input.json", {"model": response, "baseline": before, "domain": {
++        "center_hex": center, "epochs_tdb_s_hex": n.words(domain.epochs_tdb_s),
++        "initial_mass_kg": 2000.0, "dry_mass_kg": 500.0, "mass_rate_kg_s": 1.0}})
++    put(tmp_path / "proposal.json", {"schema": entry.saved_entry.SCHEMA,
++        "input_sha256": file_sha256(tmp_path / "input.json"), "sources": {}, "runtime": {},
++        "retained_execution_authorized": False, "physical_validation": False, "proposal": proposed})
++    q = {"proposal": _pin(tmp_path, "proposal.json"), "proposal_input": _pin(tmp_path, "input.json"),
++         "proposal_sources": {}, "proposal_runtime": {}}
++    actual = deepcopy(before)
++    actual["residual"]["residual_si"] = tuple(actual["residual"]["residual_si"])
++    actual["left_state_hex"] = tuple(actual["left_state_hex"])
++    store = SimpleNamespace(bundle=bundle, checked=lambda *args: deepcopy(actual))
++    initial = {"center_hex": center, "t2": "baseline-T2", "model": response, "radius_hex": (2.0).hex()}
++    assert entry.frozen_proposal(tmp_path, q, initial, store, base) == proposed
++    assert initial["radius_hex"] == (0.25).hex()
++    damaged = list(actual["residual"]["residual_si"])
++    damaged[0] = math.nextafter(damaged[0], math.inf)
++    actual["residual"]["residual_si"] = tuple(damaged)
++    with pytest.raises(ValueError, match="frozen proposal baseline differs"):
++        entry.frozen_proposal(tmp_path, q, initial, store, base)

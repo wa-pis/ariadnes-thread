@@ -1,0 +1,98 @@
+{
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "deltas": [
+    "run-full.py, sample-full.py and generic retainer010a byte exact",
+    "owner/power/validator label suffix02->03 only",
+    "copied source-review inventory/API review exact",
+    "config FULL=retry02; ORIGINAL_FULL=first failed; ORIGINAL_FAILED_RETRY=retry01; cold parity first original",
+    "both failed roots retained through existing small-evidence tree exclusions; second explicit2063P1F interruption entry"
+  ],
+  "executed_or_imported_scripts": false,
+  "future_bootstrap_argv": [
+    "/bin/launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/supervisor/job.plist"
+  ],
+  "future_config_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/prepare-retention-config-v2.py",
+    "--final",
+    "--root-frozen-verdict-confirmed",
+    "--owner-verdict",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/final-validation/result.json",
+    "--label",
+    "final-01"
+  ],
+  "future_kickstart_argv": [
+    "/bin/launchctl",
+    "kickstart",
+    "gui/501/org.ariadna.e47.continuous.fullqualification.20261230.03"
+  ],
+  "future_prepare_owner_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/prepare-full-owner.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json",
+    "<fresh-observed-interactive-app-pid>"
+  ],
+  "future_retainer_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/retain-e47.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/retention-config-final-01.json"
+  ],
+  "future_validator_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/validate-full-for-retention-v2.py",
+    "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+  ],
+  "history": [
+    {
+      "result": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/result.json",
+        "sha256": "3cd9322ba897f64f238decc349b7fd237546952bb497dd3a74d14622dee25732"
+      },
+      "root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230",
+      "status": "INTERRUPTED_UNSUCCESSFUL",
+      "test_summary": "2182P42F4E10skip532deselected"
+    },
+    {
+      "actual_cause": "FileExistsError at unchanged exclusive inventory publication",
+      "power_cleanup": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/sleep-inhibitor-full-01/finished/result.json",
+        "sha256": "3bb92d68acc74e3b8839fbfa7a6ad52c51878ed687007ee7da57411965bb53d2"
+      },
+      "result": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/result.json",
+        "sha256": "7c2b51f130f7b58dbb028fd73e0d7cd0c813f2e265823eb15ba0140fa426f4cd"
+      },
+      "root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01",
+      "status": "INTERRUPTED_UNSUCCESSFUL",
+      "test_summary": "2063P1F0E10skip532deselected"
+    }
+  ],
+  "members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/retention-origin-manifest.json",
+    "sha256": "6df1cabd310179a0be996f245f02edc8e9c0444b05793918957a8d9cb7ca5bd0"
+  },
+  "native_dispatches": 0,
+  "owner_prepared_or_launched": false,
+  "pending": [
+    "root exact known-PID/freeze proof before test fix for retry01",
+    "postfreeze one-line tmp_path continuous-cold fixture output correction",
+    "actual focused cold/alias tests and fresh remote evidence",
+    "fresh current interactive client identity then root owner preparation/manual launch",
+    "complete retry02 Make0, exact frozen source/runtime verdict and owner/auxiliary cleanup",
+    "final root review/config generation/retention"
+  ],
+  "prior_root_writes": 0,
+  "readiness": false,
+  "schema": "ariadna-e47-full-retry02-external-preparation-v1",
+  "source_count": 183,
+  "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "streams": "Config/retainer streams outside FULL. Completed validator raw stdout at final-validation/result.json and stderr/process alongside before config scan."
+}

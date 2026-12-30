@@ -48,8 +48,38 @@ and never learn a derivative from a rejected physical candidate.
 #### Scenario: Select the cheapest justified validation before refresh
 
 - **WHEN** a model-validation screen fails
-- **THEN** unresolved represented secants SHALL first request a zero-integration representability check; identified suspect axes SHALL request their two-width signed column observations with exact accepted-center/dependency reuse; only all seven unresolved axes MAY justify a full stencil.
+- **THEN** unresolved represented secants SHALL first request a zero-integration representability check; identified suspect axes SHALL request their two-width signed column observations with exact accepted-center/dependency reuse. A full stencil SHALL require all seven unresolved axes or ADR0462's explicitly selected, authenticated restricted-refusal coverage expansion, with retained cheaper-scope inadequacy and conditional cost.
 - **AND** the plan SHALL record scope, observations and reason without automatically dispatching physical work; a numerical solver failure SHALL NOT by itself trigger a costly full refresh.
+
+### Requirement: Measure and replay an explicit E47 coordinate response scope
+
+E47 SHALL follow ADR0462 on the existing seven-control physical path, with
+explicit measured scope and fresh qualification for changed executable bytes.
+
+#### Scenario: Measure arrival-only response without inventing other columns
+
+- **WHEN** the checked accepted open center has an unadmitted model and arrival-only validation is selected
+- **THEN** a pure starting plan SHALL bind the exact accepted pair/profile, model, center, radius, noise, represented controls, widths and Domain margins before any run claim; the accepted baseline and12 fresh signed two-width T2 observations SHALL measure axes3/4/6 while all complementary offsets remain exactly zero.
+- **AND** unmeasured columns SHALL remain explicitly undefined, reverse-position derivatives SHALL remain, and fresh forward endpoints SHALL be screened against the retained baseline so that a constant common shift cannot disappear through central differences.
+
+#### Scenario: Certify only the measured local subspace
+
+- **WHEN** a scoped measured response is used for a proposal
+- **THEN** active offsets SHALL fit the measured fine-width local box inside the unchanged global radius, inactive offsets SHALL equal zero, and the original fine/coarse progress or closed-block constraints and exact-rational dual-gap checks SHALL certify only the represented restricted affine problem.
+- **AND** the empirical local cap SHALL NOT be called a curvature bound, absent columns SHALL NOT earn physical rank, and an accepted center movement SHALL invalidate the local response and require revalidation at the new center before another proposal.
+
+#### Scenario: Expand coverage only from authenticated restricted refusal
+
+- **WHEN** an admitted scoped parent ends at a certified restricted-subspace refusal and a broader measurement is selected
+- **THEN** a distinct coverage-expansion action SHALL bind the checked parent's exact last refusal, unchanged accepted center/model/radius and passing T2/T3 pair, explicit cheaper-scope inadequacy and all-seven stencil; symmetric durable execution/cold replay SHALL perform the selected initial refresh without falsifying model admission or changing historical defaults.
+- **AND** numerical failure alone SHALL NOT authorize expansion, a restricted refusal SHALL NOT establish seven-control infeasibility, and no automatic28-probe refresh SHALL follow an arbitrary rejection.
+
+#### Scenario: Preserve original parent context through continued execution
+
+- **WHEN** an accepted E47 parent is imported under a new continuous qualification
+- **THEN** a genuine cold check under its original source generation and logical repository SHALL precede source replacement; checked source/runtime/Q/raw/event identity, accepted scoped or invalidated model and radius SHALL survive exactly, without consumed-right reuse or cross-context observation-cache transfer.
+- **AND** an unchanged repeat of the last parent attempted candidate SHALL refuse before dispatch; only a genuinely closed full-profile pair MAY pass its exact original actual forward entry/prefix to the unchanged unreset arrival engine, which SHALL retain every original physical/profile/orbit gate.
+- **AND** only that explicit terminal action MAY leave a deferred historical predictor unused when its anchor precedes the closed accepted center; the predictor SHALL still audit and retain its exact identity, normal initialization SHALL keep its anchor checks, and terminal admission/execution/cold replay SHALL enforce the same checked closed-pair guard.
 
 ### Requirement: Adapt E47 trust handling from measured prediction quality
 

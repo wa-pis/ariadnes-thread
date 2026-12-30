@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/validate-full-for-retention-v2.py",
+    "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+  ],
+  "cpu_s": 6.449099,
+  "cpu_system_s": 0.86547,
+  "cpu_user_s": 5.583629,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_clock": "monotonic",
+  "elapsed_s": 6.5785836660070345,
+  "ended_unix_ns": 1798619268401614000,
+  "maximum_resident_set_size_raw": 699777024,
+  "maximum_resident_set_size_raw_unit": "bytes",
+  "pid": 64673,
+  "raw_wait_status": 0,
+  "resource_scope": "Actual OS wait4 for this child; not an independent process-tree sum or awake UTC duration.",
+  "returncode": 0,
+  "schema": "ariadna-e47-auxiliary-actual-process-v1",
+  "started": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/final-validation/started.json",
+    "sha256": "11c433ae0dc92e9aba2a80e0c821db17ff8783459aa70fd013b74bae84461aab"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/final-validation/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/final-validation/result.json",
+    "sha256": "c575d3428d1ebcfbdd570d33691037f86ecfc8148f6b87655e301d7d2c1489cd"
+  }
+}

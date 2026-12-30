@@ -1,0 +1,720 @@
+{
+  "after": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/after.json",
+    "sha256": "85815be089b4f634d80e54283693ee61ef648dfcf61b643d96691e7d62970f08"
+  },
+  "alias_binary_equivalence": {
+    "alias": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "bytes_equal": true,
+    "matches_both_frozen_runtime_hashes": true,
+    "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12"
+  },
+  "all_42_failures_and_4_setup_errors_one_cause": true,
+  "before": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/before.json",
+    "sha256": "85815be089b4f634d80e54283693ee61ef648dfcf61b643d96691e7d62970f08"
+  },
+  "before_after_identical": true,
+  "canonical_writes_by_review": 0,
+  "cases": [
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "ERROR at setup of test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[coverage-expansion]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/original-parents/new/request.json",
+        "sha256": "eda9ebc884e194392c0468f8474fc4657d2981c936f0e2a7c2de9a4a283efc45"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "ERROR at setup of test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[terminal-confirmation]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/original-parents/new/request.json",
+        "sha256": "58695ffabfe3508584b9e1fdc59316b69f40984b3787570b8b73f878480c9baf"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "ERROR at setup of test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[coverage-expansion]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/original-parents/new/request.json",
+        "sha256": "f182b210a65a84bd959528cd74d96f8a3a57c2c5ce713ff6fed79c4c1a6a7ead"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "ERROR at setup of test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[terminal-confirmation]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/original-parents/new/request.json",
+        "sha256": "14638871a0d12a346cd7f51c783131d4de98394490ffd64972a1878391b19440"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_e47_parent_preserves_accepted_state_radius_and_original_raw_aliases[False]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_preserves_acce0/new/request.json",
+        "sha256": "5a29468f16afdfa75fda26fac551b99b435f16468733ee5e5241f87e45133c30"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_e47_parent_preserves_accepted_state_radius_and_original_raw_aliases[True]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_preserves_acce1/new/request.json",
+        "sha256": "658f40dcb70ffcb90aff3b4d75e590dc58cac26a12833564320d9c855d57fcc4"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_e47_parent_bridge_refuses_changed_custody[radius]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_bridge_refuses0/new/request.json",
+        "sha256": "59b0ca2499163b0297986ede70e2971c2eee428d914eb759ecb1478e4f325aab"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_e47_parent_bridge_refuses_changed_custody[candidate-center]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_bridge_refuses1/new/request.json",
+        "sha256": "d32122aeda00f3956321e92d2ff8538832a4961c47b33267982557cd205c9aaa"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_e47_parent_bridge_refuses_changed_custody[physics-source]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_bridge_refuses2/new/request.json",
+        "sha256": "d44956075d5eb5473d6b01775d91b1f730126ee0d2c9a88b7307e7f46c967cef"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_e47_parent_bridge_refuses_changed_custody[checker]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_e47_parent_bridge_refuses3/new/request.json",
+        "sha256": "bfd9808fc825222ef455a776f93b05de845158779973db834efc419183adc79d"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_new_context_does_not_retry_rejected_parent_candidate[False]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_new_context_does_not_retr0/new/request.json",
+        "sha256": "415f05bfa432f99322c5a7686a84c5d91b6fc1f3a7dfb51ed9692e671e9f9038"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_new_context_does_not_retry_rejected_parent_candidate[True]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_new_context_does_not_retr1/new/request.json",
+        "sha256": "e8b7e0949c059d744ea89418fc11d61cb2c62b7eec5536910c7cf191b91f54e8"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_unvalidated_surrogate_survives_handoff_without_becoming_observed",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_unvalidated_surrogate_sur0/new/request.json",
+        "sha256": "3bf573e60915b1655066ffc64f5c910e602a46751e92a080640bb326eda28c32"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-observed]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_audited_coordinate_parent0/new/request.json",
+        "sha256": "9875782299ba8bbb57aeae4e30f0b0a019a5c6dda811fe518ec235b675797644"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-invalidated]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_audited_coordinate_parent1/new/request.json",
+        "sha256": "6c3e25d47d9b1097e44ff5734746e43287576433788f02350396f677745b6c36"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_new_coordinate_kind_still_requires_exact_model_reconstruction",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_new_coordinate_kind_still0/new/request.json",
+        "sha256": "d235385bc17b1eec78b60b1879df300cb6e76daab64022bbca5440ceefae9d9c"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_coordinate_parent_raw_custody_is_rechecked_before_alias_use",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_coordinate_parent_raw_cus0/new/request.json",
+        "sha256": "52283f173e66bf1a4ca5240010ecc75c21091f1db9561c0ed361b790bfe0f14a"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_checked_refusal_selects_full_coverage_without_faking_model_invalidation",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_checked_refusal_selects_f0/new/request.json",
+        "sha256": "4dd3fc7965efcb025797fb49da8e55e3669f416c54f6e29f25e7b99636baa20e"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_resealed_other_stops_are_not_scientific_coverage_authority[numerical-error]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_0/new/request.json",
+        "sha256": "7531133318b58fcbd3a0fbf23ec6701fb55437758cd75d9f0285c8e88714d904"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_resealed_other_stops_are_not_scientific_coverage_authority[certificate]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_1/new/request.json",
+        "sha256": "9037efbc388816ea70b608dc7dbd68f2d1975acf2dda68d0524d33e6340fc6e7"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_resealed_other_stops_are_not_scientific_coverage_authority[radius-collapse]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_2/new/request.json",
+        "sha256": "26c33a428ef6bbbaf6e5f034386d3e672cb8c6d9d117983abd65eb089706ae2f"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_resealed_other_stops_are_not_scientific_coverage_authority[candidate]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_3/new/request.json",
+        "sha256": "5417c33a090fd39a933542d7b3aefbbbd847980c88baab2d54f5f302ce9c81e6"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_resealed_other_stops_are_not_scientific_coverage_authority[state]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_4/new/request.json",
+        "sha256": "2f1baeb98669ab3498cdbdc0e40a7535842334aec25272b5a753514c52cc9c34"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_resealed_other_stops_are_not_scientific_coverage_authority[scope]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_5/new/request.json",
+        "sha256": "7e8792b6a4e1e27ffa2e548572f9f5936395114f8291227c2d322bf5560df16a"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_resealed_other_stops_are_not_scientific_coverage_authority[kind]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_resealed_other_stops_are_6/new/request.json",
+        "sha256": "040dce32ea9db857795cd45753e309088aba15bb71ad92bb46a60e2f0ab04405"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_checked_event_custody_is_rechecked_before_returning_coverage_binding",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_checked_event_custody_is_0/new/request.json",
+        "sha256": "56c4942a16cf85ea36a534d4b5486d88abe02d3d436f4c7361f2bc4c16660e87"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_admitted_parent_forces_retained_full_stencil_and_same_cold_refresh_replay",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_admitted_parent_forces_re0/new/request.json",
+        "sha256": "5d389364ae6197255b1eb829fb8f8047b34fe1da418da738c73bceedf4dc93e2"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_checked_parent_mutation_fails_before_alias_or_duplicate_use[event]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_checked_parent_mutation_f0/new/request.json",
+        "sha256": "5e6f13ddacbd51ba444a020633e173f5b18cd4df0eb82119aaca3d231a684833"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_checked_parent_mutation_fails_before_alias_or_duplicate_use[process]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_checked_parent_mutation_f1/new/request.json",
+        "sha256": "7bc431c67e778a8b7c99963c3387928a23ebc907e0f5700a2458d32277f08cc4"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_checked_parent_mutation_fails_before_alias_or_duplicate_use[candidate]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_checked_parent_mutation_f2/new/request.json",
+        "sha256": "666bb1247ffbe6854555c95a36318f16502faaae24689928abe218e04a5ea5c4"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_checked_parent_mutation_fails_before_alias_or_duplicate_use[extra-event]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_checked_parent_mutation_f3/new/request.json",
+        "sha256": "f67718cd9b8b2654283c9cc1f3c40912857dac65fab9a54cbb4dd253c3cdbc32"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_raw_old_process_identity_is_validated_not_pass_flags[argv]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_raw_old_process_identity_0/new/request.json",
+        "sha256": "0621e3e1d7b3dedbf5030c1b268abf7a423d798f1bc9abd745e2faf904d1c774"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_raw_old_process_identity_is_validated_not_pass_flags[returncode]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_raw_old_process_identity_1/new/request.json",
+        "sha256": "593b15ea191b9b917773187af637bede750320665511f7f4030fa84982095acf"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_raw_old_process_identity_is_validated_not_pass_flags[stdout]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_raw_old_process_identity_2/new/request.json",
+        "sha256": "604fb1bf26cd98a30d30c67b3d1faba1ea81104d95df202465e0429ed856ae63"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_raw_old_process_identity_is_validated_not_pass_flags[source]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_raw_old_process_identity_3/new/request.json",
+        "sha256": "1a5667419b3228ddef83b3af68f3e79c6300f60c50fc67b1a45d4e7884fe768a"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_raw_old_process_identity_is_validated_not_pass_flags[runtime]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_raw_old_process_identity_4/new/request.json",
+        "sha256": "be7b04c87de268068965250137b95e68d623c2ef0054d60d2e43f35d056f459f"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_raw_old_process_identity_is_validated_not_pass_flags[old-Q]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_raw_old_process_identity_5/new/request.json",
+        "sha256": "b28b3050a0b3c63bde8743f101321809e502565eb499072f7ed65a4e3d3d52ea"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_producer_uses_fixed_subprocess_and_preserves_failed_raw_evidence[False]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_producer_uses_fixed_subpr0/new/request.json",
+        "sha256": "ec4a80add9213f15e515a630129540a83318f71f5f7420250d11b99763649060"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_producer_uses_fixed_subprocess_and_preserves_failed_raw_evidence[True]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_producer_uses_fixed_subpr1/new/request.json",
+        "sha256": "7003000a7ee544fdf87c8b67435f02d8d068def896f6769467454f3101a2d818"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_producer_refuses_changed_generation_and_relocated_logical_repo",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_producer_refuses_changed_0/new/request.json",
+        "sha256": "dba278b1272bd8bb134e3d32e52140be334cc0dd5586b79e997de3b5a61baf67"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_second_read_authenticates_exact_bytes_even_after_custody_check[event]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_second_read_authenticates0/new/request.json",
+        "sha256": "4062963101a64504f60caa00ce24737147c259c8144a39d82f2c59816825a89d"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_second_read_authenticates_exact_bytes_even_after_custody_check[candidate]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_second_read_authenticates1/new/request.json",
+        "sha256": "e0839107e92457e908abc2d5f791316df2d314a58553beae6fc376d80cded719"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_closed_e47_parent_uses_actual_original_prefix_without_recollecting",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_closed_e47_parent_uses_ac0/new/request.json",
+        "sha256": "9df52f4ea7f52c7b40cf934beeedcf6b5267aaaeaa51388c7c828a754b5780b8"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_terminal_reuse_retains_open_seam_and_actual_entry_guards[False]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_terminal_reuse_retains_op0/new/request.json",
+        "sha256": "38e8c1c1084c6252ac545d25d0fecab37cdefe3b098eeaf02ea6ca821732c22a"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_terminal_reuse_retains_open_seam_and_actual_entry_guards[True]",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_terminal_reuse_retains_op1/new/request.json",
+        "sha256": "1cf82071f252c8718e70ca883aa91ffd0cbfaed6eca1dd93d3490220186d9e04"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    },
+    {
+      "fixture57_and_E47Parent88_confirmed": true,
+      "heading": "test_terminal_reuse_refuses_parent_byte_tamper_before_arrival",
+      "process_json_present": false,
+      "receipt_json_present": false,
+      "request": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_terminal_reuse_refuses_pa0/new/request.json",
+        "sha256": "1afd029bf114f23ea176ae2b06d83ecb49fb30f140bfd7b5b871e837a9297577"
+      },
+      "resolved_target": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "strict_safe_exception": "ValueError: unsafe old-check path",
+      "sys_executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+    }
+  ],
+  "claims_consumed_by_review": 0,
+  "common_stack": [
+    "tests/test_e47_continuous_bridge.py:88 E47Parent.__init__",
+    "tests/test_e47_parent_check.py:57 process_fixture",
+    "src/space_nav/research_e47/parent_check.py:89 descriptor",
+    "src/space_nav/research_e47/parent_check.py:74 safe",
+    "ValueError: unsafe old-check path"
+  ],
+  "final_stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/fixture-alias-readonly-03/final-make.stderr",
+    "sha256": "28ee1b4cb82e7c0785d72251dae5c7c6284f20de72eee1182052e8bdaadc3398"
+  },
+  "final_stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/fixture-alias-readonly-03/final-make.stdout",
+    "sha256": "281925ecb452a7c01056ed5305615dc9096402988c80aec635063832b1251176"
+  },
+  "final_tracebacks_confirmed": true,
+  "fixture-interrupt-01/request.json": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/fixture-interrupt-01/request.json",
+    "sha256": "2080be39327eb2a39a4ee2612c2ffaa606a6b09d01c7fa30a9f57698c8a1f7c0"
+  },
+  "fixture-interrupt-01/signal-sent.json": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/fixture-interrupt-01/signal-sent.json",
+    "sha256": "1ed06cace91844f95f526e9937131a74b4bc26bcadb7adaeee89be9a998ddef0"
+  },
+  "freeze_release_claimed": false,
+  "groups": [
+    {
+      "count": 4,
+      "kind": "ERROR",
+      "module": "tests/test_e47_validation_entry.py"
+    },
+    {
+      "count": 9,
+      "kind": "FAILED",
+      "module": "tests/test_e47_continuous_bridge.py"
+    },
+    {
+      "count": 4,
+      "kind": "FAILED",
+      "module": "tests/test_e47_coordinate_handoff.py"
+    },
+    {
+      "count": 10,
+      "kind": "FAILED",
+      "module": "tests/test_e47_coverage_expansion.py"
+    },
+    {
+      "count": 15,
+      "kind": "FAILED",
+      "module": "tests/test_e47_parent_check.py"
+    },
+    {
+      "count": 4,
+      "kind": "FAILED",
+      "module": "tests/test_e47_terminal_parent.py"
+    }
+  ],
+  "known_cold_child_exit_assessed": false,
+  "known_cold_child_pid": 32817,
+  "live_suite_completed": false,
+  "make_result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/result.json",
+    "sha256": "3cd9322ba897f64f238decc349b7fd237546952bb497dd3a74d14622dee25732"
+  },
+  "make_result_values": {
+    "cpu_system_s": 168.569598,
+    "cpu_user_s": 3941.221655,
+    "elapsed_s": 4135.837811291996,
+    "exit_code": 2,
+    "frozen_checkout": true,
+    "log_sha256": {
+      "make.stderr": "28ee1b4cb82e7c0785d72251dae5c7c6284f20de72eee1182052e8bdaadc3398",
+      "make.stdout": "281925ecb452a7c01056ed5305615dc9096402988c80aec635063832b1251176"
+    },
+    "maximum_resident_set_size_bytes": 1072857088,
+    "owner_runtime_unchanged": true,
+    "raw_wait_status": 512,
+    "scientific_runtime_unchanged": true,
+    "source_count": 183,
+    "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c"
+  },
+  "native_dispatches_by_review": 0,
+  "observer_exit": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/observer-exit.json",
+    "sha256": "e898e236594807753f3b5a9443dacefce8741c664fd969c88bd4f56757b7adf8"
+  },
+  "observer_raw_wait_status": 512,
+  "observer_returncode": 2,
+  "prior_proposed_fixture_fix": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/fixture-alias-readonly-01/proposed-normalization.txt",
+    "sha256": "b550776878fafff964109d3aec70b30678d7937986b432d54f4b79d5e297d2f9"
+  },
+  "pytest_summary": "42 failed, 2182 passed, 10 skipped, 532 deselected, 4 errors in 4124.28s (1:08:44)",
+  "qualification_status": "INTERRUPTED_UNSUCCESSFUL",
+  "retainer_or_newQ_executed": false,
+  "schema": "ariadna-e47-interrupted-full-final-alias-traceback-review-v1",
+  "scope": "Read-only examination of final failed/interrupted Make receipts and all46 actual tracebacks. Root separately owns signal/cold-child/auxiliary cleanup and freeze release. This is never a completed or PASS qualification.",
+  "signals_sent_by_review": 0,
+  "test_runs_by_review": 0
+}

@@ -7,6 +7,18 @@ ADR0458 durable atomic observations/events. Static/propose/check E47 entry
 must be exercised in an actual cold process with the data boundary injected.
 It consumes no retained claims and performs no propagation.
 
+[ADR0462](../../../docs/adr/0462-measure-scoped-e47-response.md) extends that
+path with an explicit measured coordinate scope, symmetric durable validation
+plans and an evidence-bound coverage-expansion initial action. Keep inactive
+offsets exactly zero and complementary derivatives undefined; the measured
+fine-width action cap is empirical. Parent aliases retain original raw context
+without transferring observation caches. Only the declared terminal action
+on a fully checked closed E47 pair may leave its audited historical predictor
+unused and continue the original actual forward entry into unreset arrival;
+never fabricate a new predictor anchor. The fresh [ADR0462 Q](../../../docs/adr/experiments/0462-qualification.json)
+qualifies this183-source implementation with full portable/live and independent
+admission; source/Q publication and preflight still precede changed-source science.
+
 Preserve ADR0459's operational prerequisite. Qualify the manually initiated
 worker/observer outside the interactive application's macOS coalition using
 artificial application quit/relaunch, cancellation, worker/observer death and
@@ -45,7 +57,8 @@ returned0 before source extension (953.633 s wall /928.679 CPU); the
 [independent countersign](../../../docs/adr/experiments/0461-first-correction/parent-check-independent-review-01/countersign.json)
 passed after7.400 s with original source/runtime/logical owner and full custody.
 This completes the first-source checkpoint, not the continuous campaign.
-Runtime suites are not repeated for this evidence/documentation stage.
+ADR0461 result-only publication did not repeat runtime suites; the separate183
+qualification is retained in ADR0462.
 
 For both open blocks, minimize their relative quadratic subject to useful
 fine/coarse norm reductions, existing physical Domain and trust box. Once one
@@ -98,9 +111,11 @@ leave unmeasured columns undefined, restrict action to the measured fine-width
 box within unchanged global radius1.5, and certify only that scoped affine
 problem. The local cap and uncertainty screens are empirical, not curvature
 bounds or physical-rank evidence. Preserve all original physical/T2/T3 gates.
-The external183-source candidate has focused evidence only; its accepted-parent
-bridge, scoped execution/cold replay and imported-parent unreset path still need
-fresh full/source/native qualification and publication/preflight before science.
+The accepted-parent bridge, scoped execution/cold replay and imported-parent
+unreset implementation are qualified by the fresh183-source Q. Preserve both
+unsuccessful test-only full attempts and the separate resource/clock observations
+in ADR0462. Actual scoped measurement, model assimilation and any unreset
+confirmation have not executed; publication/preflight remain next.
 A scoped refusal does not establish seven-control infeasibility; broader coverage
 requires justified explicit selection. No consumed claim or old-context cache reuse.
 The original E46 case6 speed was47.48 m/s; the current accepted pair is about

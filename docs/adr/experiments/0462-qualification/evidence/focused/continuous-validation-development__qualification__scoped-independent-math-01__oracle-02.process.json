@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/scoped-independent-math-01/check_support.py"
+  ],
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "cpu_s": 0.385712,
+  "elapsed_s": 0.38748041600047145,
+  "maximum_rss_bytes": 31670272,
+  "native_dispatches": 0,
+  "raw_wait_status": 0,
+  "returncode": 0,
+  "sources_after": {
+    "src/space_nav/research_e41/continuation.py": "4e2926943fd2d6792fa83b80120419214b89ea30384031f9d07657efc177ba19",
+    "src/space_nav/research_e47/model.py": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672",
+    "src/space_nav/research_e47/native_entry.py": "3f2cd6038994d80c2960221b7b092b6e9ad3a0a6de8cc1a8e1cdd8b146f4f314",
+    "src/space_nav/research_e47/optimization.py": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7",
+    "src/space_nav/research_e47/parent_check.py": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+    "src/space_nav/research_e47/policy.py": "c56283a0c853ecc3ab5078e9f5b6e5ac822b2b87514267b463eaa09f30b6f338",
+    "src/space_nav/research_e47/seed.py": "8ff6e6546a74500443f4408d9f019d163a9b8611f1bcb5b918823d1ee5bea4dc",
+    "src/space_nav/research_e47/validation.py": "60d65ecd4f1ead626ef3f34fdd7047d60b518a7f65cdf376b2a6cc49bf189344",
+    "tests/test_e47_optimization_scope.py": "0c1ded806513ff3fc729d4bc2cc0206e052acede08a8e8f3debc863524edcb22",
+    "tests/test_e47_validation.py": "58a2aeb4d65b143ba5a775495b086e2b585c5d2ea4263a8c8f191860a73edf3f"
+  },
+  "sources_before": {
+    "src/space_nav/research_e41/continuation.py": "4e2926943fd2d6792fa83b80120419214b89ea30384031f9d07657efc177ba19",
+    "src/space_nav/research_e47/model.py": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672",
+    "src/space_nav/research_e47/native_entry.py": "3f2cd6038994d80c2960221b7b092b6e9ad3a0a6de8cc1a8e1cdd8b146f4f314",
+    "src/space_nav/research_e47/optimization.py": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7",
+    "src/space_nav/research_e47/parent_check.py": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+    "src/space_nav/research_e47/policy.py": "c56283a0c853ecc3ab5078e9f5b6e5ac822b2b87514267b463eaa09f30b6f338",
+    "src/space_nav/research_e47/seed.py": "8ff6e6546a74500443f4408d9f019d163a9b8611f1bcb5b918823d1ee5bea4dc",
+    "src/space_nav/research_e47/validation.py": "60d65ecd4f1ead626ef3f34fdd7047d60b518a7f65cdf376b2a6cc49bf189344",
+    "tests/test_e47_optimization_scope.py": "0c1ded806513ff3fc729d4bc2cc0206e052acede08a8e8f3debc863524edcb22",
+    "tests/test_e47_validation.py": "58a2aeb4d65b143ba5a775495b086e2b585c5d2ea4263a8c8f191860a73edf3f"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "actual_native_dispatches": 0,
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--offline",
+    "tests/test_e47_model.py",
+    "tests/test_e47_validation.py",
+    "tests/test_e46_continuation_controller.py",
+    "tests/test_e47_policy.py",
+    "tests/test_e47_optimization.py",
+    "tests/test_e47_optimization_scope.py",
+    "tests/test_e47_imported_scope_refresh.py",
+    "tests/test_e47_coverage_expansion.py",
+    "-k",
+    "not actual_cold_entry and not saved_check and not measured_revision"
+  ],
+  "canonical_writes": 0,
+  "cpu_s": 63.411061999999994,
+  "elapsed_s": 63.4528170420017,
+  "manufactured_evaluator_fixture": true,
+  "maximum_rss_bytes": 255213568,
+  "raw_wait_status": 0,
+  "returncode": 0,
+  "source_after": {
+    "src/space_nav/research_e41/continuation.py": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed",
+    "src/space_nav/research_e47/policy.py": "6825500957bd9b3bf046aba269b6ae89e0dd36669aaaf2be59f02b1c3aff2cf5",
+    "tests/test_e47_imported_scope_refresh.py": "3766ea25c340481ba09b360d34895409a9de4187849d9c42dd8db0442382ef2e"
+  },
+  "source_before": {
+    "src/space_nav/research_e41/continuation.py": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed",
+    "src/space_nav/research_e47/policy.py": "6825500957bd9b3bf046aba269b6ae89e0dd36669aaaf2be59f02b1c3aff2cf5",
+    "tests/test_e47_imported_scope_refresh.py": "3766ea25c340481ba09b360d34895409a9de4187849d9c42dd8db0442382ef2e"
+  }
+}

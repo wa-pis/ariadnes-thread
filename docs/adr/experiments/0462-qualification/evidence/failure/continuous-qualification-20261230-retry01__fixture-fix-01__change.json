@@ -1,0 +1,9 @@
+{
+  "focused_invokes_exact_make_conda_python_alias": true,
+  "focused_is_full_qualification": false,
+  "new_sha256": "ce3e7952727efd5ea348e1f621d38cc6164f731fd83c3485c9829a07f3d539c6",
+  "old_sha256": "2c2b89d8d3d943db48983e42f3276872490b612138a13de6371a56a739a4ac7b",
+  "production_changes": 0,
+  "reason": "Manufactured original process requires a regular interpreter target consistent with argv and runtime hash; pytest MonkeyPatch restores the invoking alias. No guard/tolerance/source-admission relaxation.",
+  "schema": "ariadna-e47-interpreter-fixture-correction-v1"
+}

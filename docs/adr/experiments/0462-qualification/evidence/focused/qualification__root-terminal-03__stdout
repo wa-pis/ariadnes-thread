@@ -1,0 +1,30 @@
+F.....                                                                   [100%]
+=================================== FAILURES ===================================
+___ test_closed_e47_parent_uses_actual_original_prefix_without_recollecting ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1019fa270>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/qualification/root-terminal-03/pytest/test_closed_e47_parent_uses_ac0')
+
+    def test_closed_e47_parent_uses_actual_original_prefix_without_recollecting(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        f = E47Parent(monkeypatch, tmp_path, closed=True, deferred_model=True)
+        before = files(f.parent.root)
+        f.original.physical.base = f.base
+        store = f.open({})
+        initial = seed.initial(f.value, store)
+        plan = entry.terminal_plan(initial, store)
+        assert plan["new_full_forward_baseline"] is False
+        assert plan["physical_validation"] is False
+        assert plan["predictor_used"] is False
+>       assert initial["model"]["baseline_scaled"] != list(n.scaled(store.row(initial["t2"])))
+E       AssertionError: assert [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] != [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+E        +  where [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] = list((0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+E        +    where (0.0, 0.0, 0.0, 0.0, 0.0, 0.0) = <function scaled at 0x101c751c0>({'attempted_arcs': 13, 'cutoff': ['-0x1.e7fbde2156d22p+19', '0x1.10a06eb7fc730p+15', '0x0.0p+0', '-0x1.1ddeab712eb92p-5', '-0x1.ffb02b63ebd2ep-1', '0x0.0p+0', ...], 'cutoff_reserve_kg': 1498.033877307539, 'eligible': True, ...})
+E        +      where <function scaled at 0x101c751c0> = n.scaled
+E        +      and   {'attempted_arcs': 13, 'cutoff': ['-0x1.e7fbde2156d22p+19', '0x1.10a06eb7fc730p+15', '0x0.0p+0', '-0x1.1ddeab712eb92p-5', '-0x1.ffb02b63ebd2ep-1', '0x0.0p+0', ...], 'cutoff_reserve_kg': 1498.033877307539, 'eligible': True, ...} = row('baseline-T2')
+E        +        where row = <space_nav.research_e47.seed.SeededObservations object at 0x103406e70>.row
+
+tests/test_e47_terminal_parent.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e47_terminal_parent.py::test_closed_e47_parent_uses_actual_original_prefix_without_recollecting
+1 failed, 5 passed, 12 deselected in 11.21s

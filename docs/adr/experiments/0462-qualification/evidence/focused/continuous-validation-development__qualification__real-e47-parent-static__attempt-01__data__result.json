@@ -1,0 +1,74 @@
+{
+  "actual_native_boundary_parent_store": true,
+  "actual_native_boundary_store": true,
+  "actual_seed_review_inputs": true,
+  "actual_starting_plan": true,
+  "candidate_runtime_sha256": "981ee6a4b664c40522fcb9fce728e8b1e536a6d05fcf20af394454ba54d7a7d0",
+  "candidate_sources_count": 183,
+  "candidate_sources_sha256": "6c845986f7a55dd742afb97603624bd6f6fc197e6019e71f1a8576a01b5156d3",
+  "canonical_sources_count": 181,
+  "canonical_sources_sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e",
+  "canonical_writes": 0,
+  "claims": 0,
+  "countersign": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-independent-review-01/countersign.json",
+    "sha256": "9bfadd2496e892b010d3e578d1018c2194e0a6099bb793a967b1c17c85c5ae8c"
+  },
+  "cpu_s": 408.580275,
+  "elapsed_s": 412.6915067919981,
+  "forbidden_import_attempts": [],
+  "global_radius_hex": "0x1.8000000000000p+0",
+  "initial": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-01/data/initial.json",
+    "sha256": "b529925913ca15919b29af2a92d91cd07cc332cb3fb4cd72a9b41d3a7d198f7c"
+  },
+  "initial_model_admitted": false,
+  "initial_model_kind": "surrogate",
+  "lineage": {
+    "parent_run": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run",
+    "prefix": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-01/data/checked-prefix.json",
+      "sha256": "1e935584a580f529b309ee31427c7b41983a2e1bfbd4874f445d59fea0ced65c"
+    },
+    "seed": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-01/data/accepted-e47-seed.json",
+      "sha256": "624ca7531d41fe4faa7dabac767dd82ae3f73249b55b198e3fd3eb1e222bf312"
+    },
+    "seed_review": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-01/data/seed-review.json",
+      "sha256": "b44619b40c1d547c83784130dd12818adef6579b7f15bc4788167678d2cf7118"
+    }
+  },
+  "local_cap": 0.125,
+  "maximum_resident_set_size_bytes": 1658716160,
+  "native_dispatches": 0,
+  "new_qualification_is_authority": false,
+  "optimizer_calls": 0,
+  "parent_check": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/receipt.json",
+    "sha256": "69adec6852817d1a5c7d309b79527bb859959b9bc9517dac579d19bbaa26883c"
+  },
+  "parent_custody_unchanged": true,
+  "passed": true,
+  "physical_validation": false,
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-01/data/starting-validation-plan.json",
+    "sha256": "7a5f34d1796c7b906ed389aa405e761e111b657c95ba3f374beda32f6aa87fe7"
+  },
+  "qualified": false,
+  "represented_points": 13,
+  "retained_execution_authorized": false,
+  "schema": "ariadna-e47-genuine-parent-static-assembly-v1",
+  "scientific_imports": [],
+  "selected_axes": [
+    3,
+    4,
+    6
+  ],
+  "source_runtime_unchanged": true,
+  "static_admitted": true,
+  "widths": [
+    0.25,
+    0.125
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "amendment": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retention-config-publication-amendment-v2.json",
+    "sha256": "d212a7445ee97d20fc6b3d0abddd62f042f52fe37585ae03e0f34bbd9ce8a9e7"
+  },
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "executed": false,
+  "full_qualification_complete": false,
+  "original_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retainer-root-static-review.json",
+    "sha256": "93098af1d0a0e7d6d037acc2303fa1bbae8030aae96f14ebc86e1be54b5e40c7"
+  },
+  "passed": true,
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/prepare-retention-config-v2.py",
+    "sha256": "80fbb1a072b2e14bba00cf689994118eb008a43fcb4837ae36fe6c7dba9be93a"
+  },
+  "retainer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/retain-e47.py",
+    "sha256": "010a9477ca4c519038222fbbada55934c80d25ebe97fb9bd1496d454d424e292"
+  },
+  "review": "Exact diff adds only external first-result publication metadata with unique explicit labels; all16 source files/pins verified. Original14e1 producer and010a retainer unchanged. Use v2 final configuration command after full/owner exit and cleanup.",
+  "schema": "ariadna-e47-retainer-root-amendment-static-review-v1"
+}

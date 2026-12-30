@@ -1,0 +1,55 @@
+{
+  "argv": [
+    "/usr/bin/pmset",
+    "-g",
+    "assertions"
+  ],
+  "cwd": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02",
+  "elapsed_s": 0.012475958,
+  "executable": {
+    "bytes": 565168,
+    "path": "/usr/bin/pmset",
+    "sha256": "27505cf49c18025eee1f15beef1ad8288d1b0c149a49e6aa65ef29635c494cbd"
+  },
+  "monotonic_ns_start": 76246457878958,
+  "monotonic_ns_stop": 76246470354916,
+  "pid": 45451,
+  "raw_wait_status": 0,
+  "resource_scope": "Actual pmset subprocess only, measured by os.wait4; not qualification/science process resources.",
+  "returncode": 0,
+  "runtime": {
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "machine": "arm64",
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501,
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+  },
+  "schema": "ariadna-read-only-process-wait4-observation-v1",
+  "stderr": {
+    "bytes": 0,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-02-pmset.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1062,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry02/clock-02-pmset.stdout",
+    "sha256": "50fa9b100d12463f5d1771ff42ff6400b1439eacb91e221e1ec5fb0569ece169"
+  },
+  "time_ns_start": 1798610996070024000,
+  "time_ns_stop": 1798610996082501000,
+  "utc_start": "2026-12-30T06:09:56.069953+00:00",
+  "utc_stop": "2026-12-30T06:09:56.082504+00:00",
+  "wait4_cpu_system_s": 0.004631,
+  "wait4_cpu_total_s": 0.007632,
+  "wait4_cpu_user_s": 0.0030009999999999998,
+  "wait4_pid": 45451,
+  "wait4_ru_maxrss_raw": 4096000,
+  "wait4_ru_maxrss_unit": "bytes on this Darwin host"
+}

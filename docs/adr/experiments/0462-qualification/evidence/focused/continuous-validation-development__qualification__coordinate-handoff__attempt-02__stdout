@@ -1,0 +1,158 @@
+FF..FF                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-observed] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1021d6360>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-290/test_audited_coordinate_parent0')
+kind = 'coordinate-observed'
+
+    @pytest.mark.parametrize('kind', ['coordinate-observed', 'coordinate-invalidated'])
+    def test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, kind: str) -> None:
+        f = E47Parent(monkeypatch, tmp_path)
+        value = _parent_model(f, kind)
+        calls = len(f.original.physical.events)
+>       _seal_model(f, value, tmp_path)
+
+tests/test_e47_coordinate_handoff.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coordinate_handoff.py:74: in _seal_model
+    f.persist()
+tests/test_e47_continuous_bridge.py:106: in persist
+    review = seed.review_inputs(self.parent, self.prefix, self.value, self.base, self.request, self.bridge)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/seed.py:121: in review_inputs
+    require(state["center_hex"] == center == seed["domain"]["center_hex"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = "E47 seed is not the prefix's accepted center/model"
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E47 seed is not the prefix's accepted center/model
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+_ test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-invalidated] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10305bd10>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-290/test_audited_coordinate_parent1')
+kind = 'coordinate-invalidated'
+
+    @pytest.mark.parametrize('kind', ['coordinate-observed', 'coordinate-invalidated'])
+    def test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, kind: str) -> None:
+        f = E47Parent(monkeypatch, tmp_path)
+        value = _parent_model(f, kind)
+        calls = len(f.original.physical.events)
+>       _seal_model(f, value, tmp_path)
+
+tests/test_e47_coordinate_handoff.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coordinate_handoff.py:74: in _seal_model
+    f.persist()
+tests/test_e47_continuous_bridge.py:106: in persist
+    review = seed.review_inputs(self.parent, self.prefix, self.value, self.base, self.request, self.bridge)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/seed.py:121: in review_inputs
+    require(state["center_hex"] == center == seed["domain"]["center_hex"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = "E47 seed is not the prefix's accepted center/model"
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E47 seed is not the prefix's accepted center/model
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+______ test_new_coordinate_kind_still_requires_exact_model_reconstruction ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1021d4080>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-290/test_new_coordinate_kind_still0')
+
+    def test_new_coordinate_kind_still_requires_exact_model_reconstruction(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        f = E47Parent(monkeypatch, tmp_path)
+        value = _parent_model(f, 'coordinate-observed')
+        value['fine'][0][0] = 1.0  # Invented derivative in the undefined complement.
+        f.value['model'] = f.prefix['last_state']['model'] = value
+        f.prefix['last_state_sha256'] = digest(f.prefix['last_state'])
+        count = len(f.original.physical.events)
+        with pytest.raises(ValueError, match='model differs from saved operands'):
+>           seed.review_inputs(f.parent, f.prefix, f.value, f.base, f.request, f.bridge)
+
+tests/test_e47_coordinate_handoff.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_e47/seed.py:121: in review_inputs
+    require(state["center_hex"] == center == seed["domain"]["center_hex"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = "E47 seed is not the prefix's accepted center/model"
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E47 seed is not the prefix's accepted center/model
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1021d4080>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-290/test_new_coordinate_kind_still0')
+
+    def test_new_coordinate_kind_still_requires_exact_model_reconstruction(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        f = E47Parent(monkeypatch, tmp_path)
+        value = _parent_model(f, 'coordinate-observed')
+        value['fine'][0][0] = 1.0  # Invented derivative in the undefined complement.
+        f.value['model'] = f.prefix['last_state']['model'] = value
+        f.prefix['last_state_sha256'] = digest(f.prefix['last_state'])
+        count = len(f.original.physical.events)
+>       with pytest.raises(ValueError, match='model differs from saved operands'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'model differs from saved operands'
+E        Input: "E37: E47 seed is not the prefix's accepted center/model"
+
+tests/test_e47_coordinate_handoff.py:128: AssertionError
+_______ test_coordinate_parent_raw_custody_is_rechecked_before_alias_use _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x101d4a8a0>
+tmp_path = PosixPath('/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/pytest-of-agrudin/pytest-290/test_coordinate_parent_raw_cus0')
+
+    def test_coordinate_parent_raw_custody_is_rechecked_before_alias_use(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        f = E47Parent(monkeypatch, tmp_path)
+>       _seal_model(f, _parent_model(f, 'coordinate-invalidated'), tmp_path)
+
+tests/test_e47_coordinate_handoff.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coordinate_handoff.py:74: in _seal_model
+    f.persist()
+tests/test_e47_continuous_bridge.py:106: in persist
+    review = seed.review_inputs(self.parent, self.prefix, self.value, self.base, self.request, self.bridge)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/seed.py:121: in review_inputs
+    require(state["center_hex"] == center == seed["domain"]["center_hex"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = "E47 seed is not the prefix's accepted center/model"
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E47 seed is not the prefix's accepted center/model
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_e47_coordinate_handoff.py::test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-observed]
+FAILED tests/test_e47_coordinate_handoff.py::test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-invalidated]
+FAILED tests/test_e47_coordinate_handoff.py::test_new_coordinate_kind_still_requires_exact_model_reconstruction
+FAILED tests/test_e47_coordinate_handoff.py::test_coordinate_parent_raw_custody_is_rechecked_before_alias_use
+4 failed, 2 passed in 12.61s

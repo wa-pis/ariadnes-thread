@@ -1,0 +1,27 @@
+.....................................................F                   [100%]
+=================================== FAILURES ===================================
+____ test_scope_representability_uses_only_active_axes_and_their_local_cap _____
+
+    def test_scope_representability_uses_only_active_axes_and_their_local_cap() -> None:
+        row = baseline()
+        value = scoped(row)
+        dom = domain()
+        center = list(dom.center)
+        center[0] = 1e100  # An undefined angle must not enter a stencil test.
+        shifted = n.Domain(tuple(center), dom.epochs_tdb_s, dom.initial_mass_kg, dom.dry_mass_kg, dom.mass_rate_kg_s)
+        problem = o._problem(value, row, shifted, 1.5)
+        assert not n._distinct(shifted, 1.5)
+        assert o._represented_scope(problem, shifted)
+        value["widths"] = [2e-300, 1e-300]
+        value["scope"]["radius_cap_normalized"] = 1e-300
+>       assert not o._represented_scope(o._problem(value, row, dom, 1.5), dom)
+E       AssertionError: assert not True
+E        +  where True = <function _represented_scope at 0x105d2dd00>({'active_radius': 1e-300, 'axes': (3, 4, 6), 'base': (20.0, 0.0, 0.0, 20.0, 0.0, 0.0), 'box_halfwidths': (0.0, 0.0, 0.0, 1e-300, 1e-300, 0.0, ...), ...}, Domain(center=(0.0, 0.0, 20.0, 0.0, 0.0, 20.0, 0.0), epochs_tdb_s=(0.0, 20.0, 100.0, 980.0, 1000.0), initial_mass_kg=2000.0, dry_mass_kg=500.0, mass_rate_kg_s=1.0))
+E        +    where <function _represented_scope at 0x105d2dd00> = o._represented_scope
+E        +    and   {'active_radius': 1e-300, 'axes': (3, 4, 6), 'base': (20.0, 0.0, 0.0, 20.0, 0.0, 0.0), 'box_halfwidths': (0.0, 0.0, 0.0, 1e-300, 1e-300, 0.0, ...), ...} = <function _problem at 0x105d2de40>({'admitted': True, 'baseline_scaled': [20.0, 0.0, 0.0, 20.0, 0.0, 0.0], 'coarse': [[0.0, 0.0, 0.0, -10.0, 0.0, 0.0, ..... [0.0, 0.0, 0.0, -10.0, 0.0, 0.0, ...], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, ...], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, ...]], ...}, {'cutoff_reserve_kg': 100.0, 'eligible': True, 'residual': {'mass_kg': 0.0, 'position_m': 200.0, 'signed_rL_minus_rR_v...0x0.0p+0', '0x0.0p+0', '0x1.0624dd2f1a9fcp-9', '0x0.0p+0', '0x0.0p+0', ...], 'speed_m_s': 0.002}, 'status': 'complete'}, Domain(center=(0.0, 0.0, 20.0, 0.0, 0.0, 20.0, 0.0), epochs_tdb_s=(0.0, 20.0, 100.0, 980.0, 1000.0), initial_mass_kg=2000.0, dry_mass_kg=500.0, mass_rate_kg_s=1.0), 1.5)
+E        +      where <function _problem at 0x105d2de40> = o._problem
+
+tests/test_e47_optimization_scope.py:227: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e47_optimization_scope.py::test_scope_representability_uses_only_active_axes_and_their_local_cap
+1 failed, 53 passed in 0.61s

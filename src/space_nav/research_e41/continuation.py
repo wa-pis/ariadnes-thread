@@ -51,9 +51,13 @@ def _initial(value: Record, store: Observations, policy: Policy | None = None) -
     else:
         n.need(n.decode([value["radius_hex"]], 1)[0] > 0.0, "E47 initial radius must be positive")
     current = store.checked(value["t2"], value["center_hex"], "T2")
-    n.need(value["model"]["baseline_scaled"] == list(n.scaled(current)), "E46 initial H anchor differs")
-    if "center_hex" in value["model"]["inputs"]:
-        n.need(value["model"]["inputs"]["center_hex"] == value["center_hex"], "E46 model center differs")
+    anchor_hook = None if policy is None else getattr(policy, "initial_anchor_exemption", None)
+    anchor_exempt = False if anchor_hook is None else anchor_hook(value, store)
+    n.need(type(anchor_exempt) is bool, "E47 initial anchor selection differs")
+    if not anchor_exempt:
+        n.need(value["model"]["baseline_scaled"] == list(n.scaled(current)), "E46 initial H anchor differs")
+        if "center_hex" in value["model"]["inputs"]:
+            n.need(value["model"]["inputs"]["center_hex"] == value["center_hex"], "E46 model center differs")
 
 
 def _domain(center: list[str], bundle: Record, base: Record) -> n.Domain:
@@ -150,19 +154,59 @@ def _prediction(model: Record, baseline: Record, proposed: Record, domain: n.Dom
     return n.audit_prediction(model, baseline, proposed, domain)
 
 
+def _refresh_plan(state: Record, domain: n.Domain, policy: Policy | None) -> Record:
+    hook = None if policy is None else getattr(policy, "refresh_plan", None)
+    return n.plan(domain) if hook is None else hook(state, domain)
+
+
+def _refresh_observed(policy: Policy | None, anchor: Record, rows: list[Record],
+                      plan: Record, **kwargs: Any) -> Record:
+    hook = None if policy is None else getattr(policy, "refresh_observed", None)
+    if hook is not None:
+        return hook(anchor, rows, plan, **kwargs)
+    return (models.observed if policy is None else policy.observed)(
+        anchor, rows, plan["widths"], **kwargs)
+
+
+def _validation_plan(root: Path, index: int, plan: Record, *, publish: bool) -> Record | None:
+    if "validation_record" not in plan:
+        return None
+    directory = root / "validation-plans"
+    n.need(not directory.is_symlink(), "E47 symbolic validation plan namespace")
+    relative = f"validation-plans/refresh-{index:08d}.json"
+    path = root / relative
+    if publish:
+        directory.mkdir(exist_ok=True)
+        sync_directory(root)
+        write(path, plan["validation_record"])
+    n.need(path.is_file() and not path.is_symlink()
+           and path.read_bytes() == encode(plan["validation_record"]),
+           "E47 validation plan was not retained before observations")
+    return {"path": relative, "sha256": digest(plan["validation_record"])}
+
+
 def drive(root: Path, bundle: Record, base: Record, store: Observations, initial: Record,
           *, solver: Solver = _balanced_solve, policy: Policy | None = None) -> Record:
     """Progress to strict confirmation or a retained measured stop, without quotas."""
     n.need(not (root/"initial.json").exists(), "E46 campaign cannot be resumed")
     _initial(initial, store, policy)
+    initial_hook = None if policy is None else getattr(policy, "initial_validation", None)
+    if initial_hook is not None:
+        initial_hook(initial, bundle, base, store)
     state = deepcopy(initial)
     root.mkdir(exist_ok=True)
     sync_directory(root.parent)
     (root/"events").mkdir()
     write(root/"initial.json", state)
     count = accepted = 0
-    refresh = not state["model"]["admitted"]
-    current_response = state["model"]["kind"] == "observed"
+    refresh_hook = None if policy is None else getattr(policy, "initial_refresh", None)
+    selected_refresh = False if refresh_hook is None else refresh_hook(state)
+    n.need(type(selected_refresh) is bool, "E47 initial refresh selection differs")
+    refresh = not state["model"]["admitted"] or selected_refresh
+    response_hook = None if policy is None else getattr(policy, "initial_current_response", None)
+    current_response = (state["model"]["kind"] == "observed" if response_hook is None
+                        else response_hook(state))
+    n.need(type(current_response) is bool, "E47 initial current-response selection differs")
     outcome = "not-started"
 
     def retain(event: Record) -> None:
@@ -199,11 +243,12 @@ def drive(root: Path, bundle: Record, base: Record, store: Observations, initial
                 retain({"kind": "refresh-stop", "state_sha256": digest(state), "reason": refusal})
                 outcome = refusal
                 break
-            plan = n.plan(domain)
+            plan = _refresh_plan(state, domain, policy)
             if not plan["admitted"]:
                 retain({"kind": "refresh-stop", "state_sha256": digest(state), "reason": plan["reason"]})
                 outcome = plan["reason"]
                 break
+            validation_pin = _validation_plan(root, count, plan, publish=True)
             refs, rows = [state["t2"]], [current]
             for probe in plan["trials"][1:]:
                 if (root/"cancel.request").exists():
@@ -217,10 +262,12 @@ def drive(root: Path, bundle: Record, base: Record, store: Observations, initial
                     break
             event: Record = {"kind": "refresh", "state_sha256": digest(state), "refs": refs,
                              "evidence": store.evidence(refs), "model": None}
-            if len(rows) != 29 or any(row["status"] != "complete" for row in rows):
+            if validation_pin is not None:
+                event["validation_plan"] = validation_pin
+            if len(rows) != len(plan["trials"]) or any(row["status"] != "complete" for row in rows):
                 outcome = "cancelled" if (root/"cancel.request").exists() else "native-refused"
             else:
-                event["model"] = (models.observed if policy is None else policy.observed)(profile["profile_anchor"], rows, plan["widths"],
+                event["model"] = _refresh_observed(policy, profile["profile_anchor"], rows, plan,
                     provenance={"evidence": event["evidence"]}, noise_floor=state["model"]["noise"])
                 outcome = "not-started" if event["model"]["admitted"] else "unresolved-current-response"
             event["outcome"] = outcome
@@ -328,8 +375,12 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
     if expected_initial is not None:
         n.need(encode(state) == encode(expected_initial), "E46 authenticated initial model differs")
     _initial(state, store, policy)
+    initial_hook = None if policy is None else getattr(policy, "initial_validation", None)
+    if initial_hook is not None:
+        initial_hook(state, bundle, base, store)
     accepted, outcome = 0, "not-started"
     consumed: set[str] = set()
+    consumed_validation: set[str] = set()
     baseline = {"baseline-T2", "baseline-T3"}
 
     def consume(refs: list[str]) -> None:
@@ -350,8 +401,14 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
         n.need(all(path.is_file() and not path.is_symlink() for path in uncommitted_events),
                "E46 unsafe uncommitted event publication")
     events = [path for path in event_entries if path not in uncommitted_events]
-    refresh = not state["model"]["admitted"]
-    current_response = state["model"]["kind"] == "observed"
+    refresh_hook = None if policy is None else getattr(policy, "initial_refresh", None)
+    selected_refresh = False if refresh_hook is None else refresh_hook(state)
+    n.need(type(selected_refresh) is bool, "E47 initial refresh selection differs")
+    refresh = not state["model"]["admitted"] or selected_refresh
+    response_hook = None if policy is None else getattr(policy, "initial_current_response", None)
+    current_response = (state["model"]["kind"] == "observed" if response_hook is None
+                        else response_hook(state))
+    n.need(type(current_response) is bool, "E47 initial current-response selection differs")
     for index, path in enumerate(events):
         n.need(path.name == f"event-{index:08d}.json" and outcome == "not-started" and not path.is_symlink(),
                "E46 unexpected event or dispatch after stop")
@@ -367,6 +424,8 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
                         "next_model", "deferred_update_reason", "evidence", "transition", "cancelled_before_t2", "cancelled_before_t3", "outcome",
                         "solver_directory"},
         }
+        if event.get("kind") == "refresh" and policy is not None and getattr(policy, "validation_plans", False):
+            fields["refresh"] = fields["refresh"] | {"validation_plan"}
         n.need(event.get("kind") in fields and set(event) == fields[event["kind"]], "E46 event fields differ")
         n.need(event["state_sha256"] == digest(state), "E46 event accepted state differs")
         current, t3, profile = _checked_pair(store, state)
@@ -404,8 +463,9 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
         domain = _domain(state["center_hex"], bundle, base)
         if kind in ("refresh", "refresh-stop"):
             n.need(refresh, "E46 untriggered response refresh")
-            plan = n.plan(domain)
             refusal = None if policy is None else policy.refresh_refusal(state["model"])
+            plan = (_refresh_plan(state, domain, policy) if refusal is None else
+                    {"admitted": False, "reason": refusal})
             if kind == "refresh-stop":
                 n.need((refusal is not None and event["reason"] == refusal)
                        or (refusal is None and not plan["admitted"] and event["reason"] == plan["reason"]),
@@ -413,8 +473,12 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
                 outcome = event["reason"]
                 continue
             n.need(refusal is None, "response refresh before targeted model validation")
+            expected_validation = _validation_plan(root, index, plan, publish=False)
+            n.need(event.get("validation_plan") == expected_validation, "E47 refreshed validation plan differs")
+            if expected_validation is not None:
+                consumed_validation.add(expected_validation["path"])
             refs = event["refs"]
-            n.need(plan["admitted"] and refs and refs[0] == state["t2"] and len(refs) <= 29,
+            n.need(plan["admitted"] and refs and refs[0] == state["t2"] and len(refs) <= len(plan["trials"]),
                    "E46 refreshed baseline/plan differs")
             consume(refs)
             rows = [current]
@@ -422,11 +486,11 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
                 rows.append(store.checked(ref, n.words(probe.controls(state["center_hex"])), "T2"))
                 n.need(rows[-1]["status"] == "complete" or len(rows) == len(refs), "E46 refresh after refusal")
             n.need(event["evidence"] == store.evidence(refs), "E46 refreshed evidence differs")
-            if len(rows) != 29 or any(row["status"] != "complete" for row in rows):
+            if len(rows) != len(plan["trials"]) or any(row["status"] != "complete" for row in rows):
                 expected = "cancelled" if (root/"cancel.request").exists() else "native-refused"
                 n.need(event["model"] is None, "E46 fabricated refreshed model")
             else:
-                actual_model = (models.observed if policy is None else policy.observed)(profile["profile_anchor"], rows, plan["widths"],
+                actual_model = _refresh_observed(policy, profile["profile_anchor"], rows, plan,
                     provenance={"evidence": event["evidence"]}, spectra=event["model"]["spectra"],
                     noise_floor=state["model"]["noise"])
                 n.need(encode(actual_model) == encode(event["model"]), "E46 observed response differs")
@@ -513,6 +577,13 @@ def audit(root: Path, bundle: Record, base: Record, store: Observations,
                     refresh = deferred_update_reason == "unresolved-H-secant"
             elif not current_response:
                 refresh = True
+    validation_root = root / "validation-plans"
+    if validation_root.exists():
+        n.need(not validation_root.is_symlink() and all(path.is_file() and not path.is_symlink()
+            for path in validation_root.iterdir()), "E47 symbolic validation plan evidence")
+        if not prefix:
+            n.need({str(path.relative_to(root)) for path in validation_root.iterdir()} == consumed_validation,
+                   "E47 unconsumed validation plans")
     references = store.references()
     n.need(type(references) is set and all(type(ref) is str for ref in references),
            "E46 invalid observation reference inventory")

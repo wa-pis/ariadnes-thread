@@ -1,0 +1,26 @@
+{
+  "canonical_writes": 0,
+  "cpu_s": 77.54430400000001,
+  "entry": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/src/space_nav/research_e47/native_entry.py",
+  "exit_code": 0,
+  "max_rss_bytes": 249577472,
+  "native_dispatches": 0,
+  "physics_imports": [],
+  "producer_process_positive_facts": "manufactured unit boundary only; no genuine E47 parent exists",
+  "pytest_args": [
+    "--strict-config",
+    "--strict-markers",
+    "-q",
+    "-ra",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-development/pytest-06",
+    "tests/test_e47_continuous_bridge.py",
+    "tests/test_e47_parent_check.py",
+    "tests/test_e47_seed.py",
+    "tests/test_e47_frozen_compat.py"
+  ],
+  "schema": "ariadna-e47-isolated-focused-v2",
+  "wall_s": 78.29757225000503
+}

@@ -1,0 +1,408 @@
+{
+  "CLI_guards": {
+    "confirmed_run_or_preflight": "Unchanged NativeBoundary permanent root/registry requirements still run after actual authorization/owner checks and before active lease/dispatch. Moving this early-refusal test under tmp_path neither reaches nor weakens them.",
+    "inventory": "The existing isolated/outside-checkout/symlink guard remains in force. inventory writes and returns before qualification, owner, persistent-root, lease or claim gates, so normal pytest tmp storage is compatible with this claim-neutral mode.",
+    "line_pointers": {
+      "active_lease": 694,
+      "authorize": 675,
+      "confirmation_required": 671,
+      "inventory_early_return": 659,
+      "isolated_outside_checkout_symlink": 651,
+      "persistent_root_and_registry": 692,
+      "qualification_required": 662
+    },
+    "maintained_source": {
+      "bytes": 40740,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py",
+      "sha256": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9"
+    },
+    "missing_confirmation": "The test supplies existing PRIOR_Q and a valid-shaped pin, then parser.error(2) for missing confirmation occurs before authorize, OS owner, require_persistent, active lease or run claim. Test asserts exact error substring and absent output.",
+    "unchanged_from_previously_reviewed_current183": true,
+    "unchanged_test_oracles": [
+      "Actual isolated -IB process and exact source-origin assertion",
+      "Scientific import blocker",
+      "Actual inventory source-count/native_entry digest checks",
+      "Exact missing-confirmation returncode2/error and absent run output"
+    ]
+  },
+  "activity": {
+    "canonical_source_or_test_writes": 0,
+    "claim_mutations": 0,
+    "external_writes": "Only this independent-review.json",
+    "native_or_scientific_dispatches": 0,
+    "project_imports": 0,
+    "tests_executed": 0
+  },
+  "additional_output_scan": {
+    "absolute_literal_lines": [
+      {
+        "file": "tests/test_e47_continuous_bridge.py",
+        "line": 259,
+        "value": "/retained/user-request.txt"
+      },
+      {
+        "file": "tests/test_e47_continuous_bridge.py",
+        "line": 262,
+        "value": "/retained/plan.json"
+      },
+      {
+        "file": "tests/test_e47_model.py",
+        "line": 224,
+        "value": "/observation.json"
+      },
+      {
+        "file": "tests/test_e47_one_shot.py",
+        "line": 19,
+        "value": "/synthetic/app"
+      },
+      {
+        "file": "tests/test_e47_one_shot.py",
+        "line": 20,
+        "value": "/synthetic/app"
+      },
+      {
+        "file": "tests/test_e47_one_shot.py",
+        "line": 22,
+        "value": "/synthetic/python"
+      },
+      {
+        "file": "tests/test_e47_one_shot.py",
+        "line": 22,
+        "value": "/synthetic/worker"
+      },
+      {
+        "file": "tests/test_e47_owner.py",
+        "line": 40,
+        "value": "/"
+      },
+      {
+        "file": "tests/test_e47_owner.py",
+        "line": 126,
+        "value": "/bin/launchctl"
+      },
+      {
+        "file": "tests/test_e47_validation_entry.py",
+        "line": 129,
+        "value": "/research_e47/"
+      }
+    ],
+    "additional_concrete_cross_run_collision_found": false,
+    "candidate_lines": {
+      "tests/test_e47_native_entry.py": [
+        {
+          "line": 158,
+          "source": "return repo.parent / \"manufactured-e47-state\""
+        },
+        {
+          "line": 219,
+          "source": "temporary = tmp_path_factory.mktemp(\"e47-native-entry\")"
+        },
+        {
+          "line": 262,
+          "source": "lifecycle, proof = make_proof(repo.parent / \"lifecycle\", repo)"
+        },
+        {
+          "line": 275,
+          "source": "observer = repo.parent / \"observer\""
+        },
+        {
+          "line": 281,
+          "source": "str(repo.parent / \"first-experiment\"), str(repo), str(repo / \"qualification.json\"), pin,"
+        },
+        {
+          "line": 301,
+          "source": "root = repo.parent / \"first-experiment\""
+        },
+        {
+          "line": 308,
+          "source": "(\"inventory\", repo.parent / \"inventory.json\", ()),"
+        },
+        {
+          "line": 309,
+          "source": "(\"qualify\", repo.parent / \"qualified.json\", (str(qualification), pin)),"
+        },
+        {
+          "line": 310,
+          "source": "(\"preflight\", repo.parent / \"preflight.json\", (str(qualification), pin)),"
+        },
+        {
+          "line": 317,
+          "source": "(repo.parent / (mode + \".stdout\")).write_bytes(process.stdout)"
+        },
+        {
+          "line": 318,
+          "source": "(repo.parent / (mode + \".stderr\")).write_bytes(process.stderr)"
+        },
+        {
+          "line": 337,
+          "source": "output = repo.parent / \"unconfirmed\""
+        },
+        {
+          "line": 358,
+          "source": "result = _invoke(repo, wrapper, \"run\", repo.parent / \"first-experiment\","
+        },
+        {
+          "line": 380,
+          "source": "EntryBoundary(repo, repo.parent / \"unused\", \"qualify\"), read(repo / \"fixture.json\")[\"bundle\"])"
+        }
+      ],
+      "tests/test_e47_validation_entry.py": [
+        {
+          "line": 46,
+          "source": "store = PersistentEndpoints(repo.parent / \"pure-readonly\", center, bundle, base)"
+        },
+        {
+          "line": 67,
+          "source": "observer = repo.parent / \"validation-observer\""
+        },
+        {
+          "line": 73,
+          "source": "\"run\", str(repo.parent / \"validation-episode\"), str(repo), str(repo / \"qualification.json\"),"
+        },
+        {
+          "line": 102,
+          "source": "return {str(path.relative_to(repo.parent)): path.read_bytes()"
+        },
+        {
+          "line": 215,
+          "source": "output = repo.parent / (mode + \".json\")"
+        },
+        {
+          "line": 218,
+          "source": "(repo.parent / (mode + \".stdout\")).write_bytes(process.stdout)"
+        },
+        {
+          "line": 219,
+          "source": "(repo.parent / (mode + \".stderr\")).write_bytes(process.stderr)"
+        },
+        {
+          "line": 222,
+          "source": "preflight = read(repo.parent / \"preflight.json\")"
+        },
+        {
+          "line": 225,
+          "source": "root = repo.parent / \"validation-episode\""
+        },
+        {
+          "line": 227,
+          "source": "(repo.parent / \"run.stdout\").write_bytes(run.stdout)"
+        },
+        {
+          "line": 228,
+          "source": "(repo.parent / \"run.stderr\").write_bytes(run.stderr)"
+        },
+        {
+          "line": 259,
+          "source": "(repo.parent / \"check.stdout\").write_bytes(checked.stdout)"
+        },
+        {
+          "line": 260,
+          "source": "(repo.parent / \"check.stderr\").write_bytes(checked.stderr)"
+        },
+        {
+          "line": 321,
+          "source": "output = repo.parent / (mode + \".json\")"
+        },
+        {
+          "line": 325,
+          "source": "(repo.parent / (mode + \".stdout\")).write_bytes(process.stdout)"
+        },
+        {
+          "line": 326,
+          "source": "(repo.parent / (mode + \".stderr\")).write_bytes(process.stderr)"
+        },
+        {
+          "line": 330,
+          "source": "preflight = read(repo.parent / \"preflight.json\")"
+        },
+        {
+          "line": 334,
+          "source": "root = repo.parent / \"validation-episode\""
+        },
+        {
+          "line": 336,
+          "source": "(repo.parent / \"run.stdout\").write_bytes(process.stdout)"
+        },
+        {
+          "line": 337,
+          "source": "(repo.parent / \"run.stderr\").write_bytes(process.stderr)"
+        },
+        {
+          "line": 359,
+          "source": "(repo.parent / \"check.stdout\").write_bytes(checked.stdout)"
+        },
+        {
+          "line": 360,
+          "source": "(repo.parent / \"check.stderr\").write_bytes(checked.stderr)"
+        },
+        {
+          "line": 384,
+          "source": "root = repo.parent / \"validation-episode\""
+        },
+        {
+          "line": 387,
+          "source": "(\"preflight\", repo.parent / \"refused-preflight.json\","
+        },
+        {
+          "line": 392,
+          "source": "(repo.parent / (mode + \".refused.stderr\")).write_bytes(process.stderr)"
+        },
+        {
+          "line": 407,
+          "source": "root = repo.parent / \"validation-episode\""
+        }
+      ]
+    },
+    "files_scanned": 17,
+    "limit": "Static provenance review does not replace the planned two actual Conda-alias cold runs with distinct basetemp roots sharing basename pytest. Their results remain future evidence.",
+    "negative_pattern_result": "No remaining uppercase REPO.parent, basename-only tmp_path.name/parent naming, Path.home/cwd, tempfile or mkdtemp output construction found in these17files.",
+    "provenance_findings": [
+      {
+        "location": "test_e47_native_entry.py:217-220,158,262-318",
+        "result": "Remaining lowercase repo.parent targets derive from module fixture tmp_path_factory.mktemp(e47-native-entry)/repo, not canonical uppercase REPO. Unique parent path is retained across distinct basetemps. Shared module outputs are consumed by one positive entry sequence; later checks/refusals deliberately inspect that fixture."
+      },
+      {
+        "location": "test_e47_validation_entry.py:169-181,280-285 and downstream outputs",
+        "result": "persisted_fixture and validation_fixture each copy template into the individual tmp_path/repo. Observer/episode/claim/receipt/rawstream parent paths stay under the full unique per-test tmp_path."
+      },
+      {
+        "location": "test_e47_seed.py,continuous_bridge.py,parent_check.py,coordinate_handoff.py,coverage_expansion.py,terminal_parent.py",
+        "result": "Artificial parent repos, original process records and new stores use explicit root arguments coming from tmp_path or its descendants. Canonical REPO supplies read-only source/runtime inputs."
+      },
+      {
+        "location": "test_e47_one_shot.py and test_e47_owner.py",
+        "result": "Proof/observer/claim output roots derive from tmp_path. Absolute /synthetic and /retained literals are manufactured identity/binding data, not global file publication targets; unit OS/evaluator boundaries are injected."
+      },
+      {
+        "location": "test_e47_policy.py,validation.py,frozen_compat.py,imported_scope_refresh.py and remaining numerical/model tests",
+        "result": "Created receipts, cold outputs, cancel markers and mutated files are tmp_path descendants. Canonical paths only supply input/source bytes or read-only Git facts."
+      }
+    ],
+    "source_file_pins": {
+      "tests/test_e47_continuous_bridge.py": {
+        "bytes": 18676,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_continuous_bridge.py",
+        "sha256": "ef65b616a6b90d58f9f5aea398aa5f201ba36edf854b9272ef393fd4f080a8c1"
+      },
+      "tests/test_e47_coordinate_handoff.py": {
+        "bytes": 7467,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_coordinate_handoff.py",
+        "sha256": "c9a8c3ae075095e09f96871211d679caea328fd70a255f37bd029cddf47b928a"
+      },
+      "tests/test_e47_coverage_expansion.py": {
+        "bytes": 9062,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_coverage_expansion.py",
+        "sha256": "d807ff1917dd9d1709c76da533bcb12cf7596b3af0c9e197c2e5ef79c863f9d8"
+      },
+      "tests/test_e47_frozen_compat.py": {
+        "bytes": 2723,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_frozen_compat.py",
+        "sha256": "c7fe41704bcaf33863c29c1702a249682a66e0a3ab79ecc3848963d4455f62c2"
+      },
+      "tests/test_e47_imported_scope_refresh.py": {
+        "bytes": 4134,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_imported_scope_refresh.py",
+        "sha256": "3766ea25c340481ba09b360d34895409a9de4187849d9c42dd8db0442382ef2e"
+      },
+      "tests/test_e47_model.py": {
+        "bytes": 11651,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_model.py",
+        "sha256": "2844bb7c55139b0405363798788ac77c751ddf7b29cac50169b979a62bbbd78e"
+      },
+      "tests/test_e47_native_entry.py": {
+        "bytes": 24802,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_native_entry.py",
+        "sha256": "1ad9ca7323ec244f9766e7b89c3a2911475cd8bdadab3d8a44f2a7380fadca80"
+      },
+      "tests/test_e47_one_shot.py": {
+        "bytes": 5053,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_one_shot.py",
+        "sha256": "c6ce13e0656873e2e429befc34b6cc96892f519c71acfb22f475cdea9ef3126b"
+      },
+      "tests/test_e47_optimization.py": {
+        "bytes": 17079,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_optimization.py",
+        "sha256": "7ed40fda033ae1ce201a98ee7e16f75522187e960246dfa5f1bb8b6f53bb4378"
+      },
+      "tests/test_e47_optimization_scope.py": {
+        "bytes": 11091,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_optimization_scope.py",
+        "sha256": "0c1ded806513ff3fc729d4bc2cc0206e052acede08a8e8f3debc863524edcb22"
+      },
+      "tests/test_e47_owner.py": {
+        "bytes": 12220,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_owner.py",
+        "sha256": "b8e8d4995a5733af1e9523a4fc22ad638ef785335035e4cf5ff9f68564fc56c8"
+      },
+      "tests/test_e47_parent_check.py": {
+        "bytes": 10084,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_parent_check.py",
+        "sha256": "674f88eccc2ea87b59886bb67756b154165185b9465eb900d1310356cfe2a0e4"
+      },
+      "tests/test_e47_policy.py": {
+        "bytes": 11190,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_policy.py",
+        "sha256": "2e5dc3f9f9fd8ceb0501ab38ef509f675f0c6653020f919238d012b9bc7f1ba4"
+      },
+      "tests/test_e47_seed.py": {
+        "bytes": 15542,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_seed.py",
+        "sha256": "e4ffaef6da6ae08b0058fb0f1a3b64ebccfb8c58223c009482c9d1c0b6bbd65e"
+      },
+      "tests/test_e47_terminal_parent.py": {
+        "bytes": 5132,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_terminal_parent.py",
+        "sha256": "8dfafa94bf17fad6a749bfc76aa6a83b24b14f908510bb6a0d6704d200305110"
+      },
+      "tests/test_e47_validation.py": {
+        "bytes": 12641,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_validation.py",
+        "sha256": "f107f2b2730cfe3d4b8c1e7602ef7f2cb940aa5805356d8bcaeb69bc28605f2f"
+      },
+      "tests/test_e47_validation_entry.py": {
+        "bytes": 25325,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_validation_entry.py",
+        "sha256": "49de84f8656275fe23d5c82cc9a870ef5d3a5bf394860a5dac9a347070b47825"
+      }
+    }
+  },
+  "all_reviewed_bytes_unchanged_during_review": true,
+  "collision_and_custody": {
+    "cause": "Old output discarded the full unique basetemp ancestry and used only tmp_path.parent.name + tmp_path.name under canonical REPO.parent. Distinct basetemps sharing those basenames selected the same exclusive inventory file.",
+    "failed_full_final_review_sha256": "b85e47aef254d8f63e9ecff5ac0351384062b32c4201f37c3d1a10a244482e08",
+    "fix": "Full unique tmp_path now owns continuous-cold.json and the refused continuous-cold run target.",
+    "old_original": {
+      "bytes": 48822,
+      "path": "/Users/agrudin/dev/my/continuous-cold-pytest-0-test_actual_cold_entry_uses_is0.json",
+      "sha256": "c81de9601ff7af765d4f1e520fda8d8344fdf021ec98ec7f7025f59178b9b1fe"
+    },
+    "original_and_copy_byte_equal": true,
+    "original_modified_by_review": false,
+    "retained_copy": {
+      "bytes": 48822,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/original-inventory.json",
+      "sha256": "c81de9601ff7af765d4f1e520fda8d8344fdf021ec98ec7f7025f59178b9b1fe"
+    }
+  },
+  "one_line_fix": {
+    "after": {
+      "bytes": 18676,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_continuous_bridge.py",
+      "sha256": "ef65b616a6b90d58f9f5aea398aa5f201ba36edf854b9272ef393fd4f080a8c1"
+    },
+    "before": {
+      "bytes": 18727,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/test_e47_continuous_bridge.py.before",
+      "sha256": "ce3e7952727efd5ea348e1f621d38cc6164f731fd83c3485c9829a07f3d539c6"
+    },
+    "diff": "--- /Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/fixture-output-fix-01/test_e47_continuous_bridge.py.before\n+++ /Users/agrudin/dev/my/ariadna/tests/test_e47_continuous_bridge.py\n@@ -302,7 +302,7 @@\n         \" @staticmethod\\n def archive(repo): return SimpleNamespace(sha256='a'*64)\\n\"\n         \"entry.main(sys.argv[1:],boundary=Data())\\n\"\n         \"assert not any(n.split('.')[0] in {'numpy','scipy','tudatpy','spiceypy'} for n in sys.modules)\\n\")\n-    outside = REPO.parent / (\"continuous-cold-\" + tmp_path.parent.name + \"-\" + tmp_path.name)\n+    outside = tmp_path / \"continuous-cold\"\n     inventory = outside.with_suffix(\".json\")\n     result = subprocess.run([sys.executable, \"-IB\", str(wrapper), \"inventory\", str(inventory), str(REPO)],\n                             capture_output=True, check=False)\n",
+    "new": "outside = tmp_path / \"continuous-cold\"",
+    "old": "outside = REPO.parent / (\"continuous-cold-\" + tmp_path.parent.name + \"-\" + tmp_path.name)",
+    "only_this_line_changed": true,
+    "reverse_exact_bytes_and_ast": true
+  },
+  "review_builder_note": "An earlier static review builder stopped before writing its report because it expected a fixture name continuous_fixture; source actually names it validation_fixture. The corrected source check above inspects the real fixture. This was not a product/test/native execution failure.",
+  "schema": "ariadna-e47-fixture-output-fix-independent-review-v1",
+  "scope": "Read-only exact-diff and CLI-order review plus static output-path provenance scan of all17 test_e47*.py files; no tests/native/import of project code.",
+  "verdict": "PASS"
+}

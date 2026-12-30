@@ -1,0 +1,121 @@
+{
+  "actual_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-02/process.json",
+    "sha256": "7690c44b1f0e20e0ee14796b1db771bac28efb3d75b0c985562cc4a2c1d5af4c"
+  },
+  "actual_result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/attempt-02/data/result.json",
+    "sha256": "9b31f74c62f8bc392bff6416d4f1058d385b80c212ef13c7eda3ee0be0c8c086"
+  },
+  "authority": {
+    "native_dispatch_authorized": false,
+    "physical_validation": false,
+    "qualified": false,
+    "retained_execution_authorized": false
+  },
+  "common_admission_review": "External producer changes only descriptive source/resource/review metadata; actual unchanged NativeBoundary.store\u2192open_seed reconstructs complete review and exact-compares it. No monkeypatch or alternate admission path. Full factory audit was executed by producer, not repeated by this reviewer.",
+  "current_sources_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "earlier_independent_static_math_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/source-api-root-01/real-static-attempt-01-review.json",
+    "sha256": "bf6ec9affb7b842bff4bcb285757bdcd1bccf4cf2b617f13ce912040ef6594d2"
+  },
+  "index": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/index.json",
+    "sha256": "38584459979c9af51038c551d01d0f65d92b24e020283769c4653817cd07e273"
+  },
+  "initial_and13point_plan_bytes_identical": true,
+  "members": {
+    "data/canonical-source-after.json": {
+      "bytes": 20809,
+      "sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e"
+    },
+    "data/canonical-source-before.json": {
+      "bytes": 20809,
+      "sha256": "5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e"
+    },
+    "data/descriptive-new-base.json": {
+      "bytes": 85750,
+      "sha256": "55327053829536afe95c64d362881ebc438340867b396818455542d89ea809a2"
+    },
+    "data/descriptive-new-request.json": {
+      "bytes": 199,
+      "sha256": "a34fd9e61c1254501bbeb195e51954c5d6f9f2c5bac879823853b5c5129505a2"
+    },
+    "data/driver.json": {
+      "bytes": 241,
+      "sha256": "8fdb77f193054d0d97bac146275116c87feaf0e0431a9497241f3185e23c4fcb"
+    },
+    "data/initial.json": {
+      "bytes": 48133,
+      "sha256": "b529925913ca15919b29af2a92d91cd07cc332cb3fb4cd72a9b41d3a7d198f7c"
+    },
+    "data/inputs-after.json": {
+      "bytes": 22587,
+      "sha256": "aa1a7e4b3a27710cd621e3e5253ea48f792c707d3467405dbf506e27f2ffcd83"
+    },
+    "data/inputs-before.json": {
+      "bytes": 22587,
+      "sha256": "aa1a7e4b3a27710cd621e3e5253ea48f792c707d3467405dbf506e27f2ffcd83"
+    },
+    "data/lineage.json": {
+      "bytes": 901,
+      "sha256": "77654855f883b9a00174054925cd22c4e1a90138cfb0ba54f75ffa4faf5a8439"
+    },
+    "data/result.json": {
+      "bytes": 2930,
+      "sha256": "9b31f74c62f8bc392bff6416d4f1058d385b80c212ef13c7eda3ee0be0c8c086"
+    },
+    "data/seed-review.json": {
+      "bytes": 3791,
+      "sha256": "5d4c5c7c0a96cf95a3a93fdc3057a810c069a260285216df0d7b8ed1c95986e6"
+    },
+    "data/starting-validation-plan.json": {
+      "bytes": 22846,
+      "sha256": "7a5f34d1796c7b906ed389aa405e761e111b657c95ba3f374beda32f6aa87fe7"
+    },
+    "process.json": {
+      "bytes": 1083,
+      "sha256": "7690c44b1f0e20e0ee14796b1db771bac28efb3d75b0c985562cc4a2c1d5af4c"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 337,
+      "sha256": "e4409ac29da85f32f7bd3abba367475610f3ef98b0ad12e48f8dab66c5cb84e1"
+    }
+  },
+  "passed": true,
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/real-e47-parent-static/reopen-current-seed.py",
+    "sha256": "e51b0c31b1a01418322874ca2278d4fc12e236522fc6e34d66a714ecd1415347"
+  },
+  "raw_original_prefix_and_seed_descriptors_unchanged": true,
+  "remaining_gates": [
+    "Final183 actual isolated cold-entry artificial routes",
+    "Integrated frozen183 portable+live full/native qualification/freshQ",
+    "Published verified Q+preflight+qualified owner before successor science"
+  ],
+  "resources": {
+    "cpu_s": 327.058776,
+    "elapsed_s": 327.21592654200504,
+    "maximum_resident_set_size_bytes": 1561313280
+  },
+  "review_fields_changed": [
+    "source_compatibility"
+  ],
+  "reviewer_actions": {
+    "native_dispatches": 0,
+    "optimizer_calls": 0,
+    "source_test_canonical_git_or_claim_writes": 0,
+    "writes": "External review artifact only"
+  },
+  "schema": "ariadna-e47-current-source-real-static-factual-countersign-v1",
+  "scope": "Final183 exact process/input/descriptor/static handoff factual review; no duplicate raw parent audit, native or optimizer execution",
+  "source_api_countersign": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/source-api-root-01/source-api-countersign-final.json",
+    "sha256": "233c184d81740963ce901677a0e4c22bb7327c06dcbe3c1fdb1fb2c7b3cdbedc"
+  },
+  "source_api_pending_reopen_resolved": true
+}

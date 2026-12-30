@@ -1,0 +1,91 @@
+{
+  "change": [
+    "Shared optional initial_current_response hook has bool semantics and is mirrored in drive/cold audit; historical None/default lacking hook retains kind==observed rule",
+    "E47 derives current response from real model.audit observed_current_response, including admitted coordinate-observed",
+    "E47 Policy without selected validation plan refuses every scoped refresh as explicit-new-validation-selection-required"
+  ],
+  "changed_source_and_test": {
+    "src/space_nav/research_e41/continuation.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e41/continuation.py",
+      "sha256": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed"
+    },
+    "src/space_nav/research_e47/policy.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/src/space_nav/research_e47/policy.py",
+      "sha256": "6825500957bd9b3bf046aba269b6ae89e0dd36669aaaf2be59f02b1c3aff2cf5"
+    },
+    "tests/test_e47_imported_scope_refresh.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_imported_scope_refresh.py",
+      "sha256": "3766ea25c340481ba09b360d34895409a9de4187849d9c42dd8db0442382ef2e"
+    }
+  },
+  "failure_manifest": [
+    {
+      "attempt": 1,
+      "reason": "intentional RED: imported coordinate-observed mislabelled non-current, continuing-transition controller unit branch purchases unselected full stencil; explicit hook absent",
+      "result": "2 failed,1 passed"
+    }
+  ],
+  "passed": true,
+  "qualified": false,
+  "runs": [
+    {
+      "result": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/imported-scope-refresh/attempt-01/result.json",
+        "sha256": "48e6842566a4dd8ad183eefa64637f0adfec7b626d0452637fd8acc5f6108fc8"
+      },
+      "stderr": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/imported-scope-refresh/attempt-01/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/imported-scope-refresh/attempt-01/stdout",
+        "sha256": "6a1c0d35190ea40d251f9ecd6d8057f5a34c811aa18234eeef4acbc62ab4b9eb"
+      }
+    },
+    {
+      "result": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/imported-scope-refresh/attempt-02/result.json",
+        "sha256": "f46db3110b09c37a2ad8fabaf81ad887abefdc65ddd669de20af4c35268ac6cf"
+      },
+      "stderr": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/imported-scope-refresh/attempt-02/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/imported-scope-refresh/attempt-02/stdout",
+        "sha256": "ec5aa5e4874d0d7c1bd1bdbd9edafa7b28bcaf45be5180b63b8e5709a970c047"
+      }
+    }
+  ],
+  "schema": "ariadna-e47-imported-scope-refresh-review-v1",
+  "scope": "prospective external candidate only",
+  "source_count": 183,
+  "source_inventory": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/imported-scope-refresh/source-inventory.json",
+    "sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c"
+  },
+  "sources_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "test_limits": [
+    "Production trust already stops complete rejectedT2; test separately labels artificial continuing-transition unit injection to exercise formerly unsafe generic controller branch",
+    "Artificial continuing branch retains original measured scope and cancels before any second observation; this is no physical campaign/quota policy",
+    "Actual default physical-rejection and cold replay also tested; no full28 dispatch or model relabeling",
+    "Previous real static assembly is preserved under earlier source pins; current-source common-store reopen pending"
+  ],
+  "verification": {
+    "actual_native_dispatches": 0,
+    "canonical_writes": 0,
+    "focused": "129 passed,5 deselected",
+    "manufactured_evaluator": true,
+    "ruff": {
+      "returncode": 0,
+      "stderr": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/imported-scope-refresh/ruff.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/imported-scope-refresh/ruff.stdout",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    }
+  }
+}

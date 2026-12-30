@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "bytes": 56524,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/source-review-01/data/inventory.json",
+    "sha256": "67bfbbbd47a34e85bfe57dd42102d3b542da7cb853b6af8aa8057e874574fbaf"
+  },
+  "matches_baseline": true,
+  "runtime": {
+    "id": "CPython 3.12.14 (darwin; arm64)",
+    "packages": {
+      "numpy": {
+        "build": "numpy-1.26.4-py312h8442bc7_0",
+        "sha256": "6d744345532cde670532e62b9bb7764cb4523d4e13553fac0c856ae5d6229642"
+      },
+      "python": {
+        "build": "python-3.12.14-hd05a0c4_3_cpython",
+        "sha256": "1ac066bc02e3b470f5e7fa74b0f91f9cfe21a8c87d76417f2a8c7531f38e5201"
+      },
+      "scipy": {
+        "build": "scipy-1.17.1-py312h4519d97_1",
+        "sha256": "dfa871d30291cb51ada809623a668e1dfee292fd10057016924f1a4200fdbd23"
+      },
+      "spiceypy": {
+        "build": "spiceypy-8.2.0-py312hf57c059_0",
+        "sha256": "c5f76727768f4e5aa937585f394426c02c3d6163394960a363e75d61e2fd0ea8"
+      },
+      "tudat-resources": {
+        "build": "tudat-resources-2.4-h947b425_5",
+        "sha256": "e4f61d504a68b7e47cc211d59124e8e35adfb73b3c4506dae7a175f29605e14d"
+      },
+      "tudatpy": {
+        "build": "tudatpy-1.0.0-py312h2196d89_3",
+        "sha256": "26b84d68ee96cc430a708bd90d42d574954abfa79145c6fe12aed517a4390cc9"
+      }
+    },
+    "python_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+  },
+  "scientific_imports_needed": false,
+  "source_count": 183,
+  "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c"
+}

@@ -1,0 +1,222 @@
+{
+  "active_cpu_s": 15.749866010000002,
+  "active_rss_bytes": 1019117568,
+  "checkout_writes": 0,
+  "monotonic_ns": 67126904453791,
+  "processes": [
+    {
+      "cpu_system_s": 0.021657958,
+      "cpu_user_s": 0.075512664,
+      "identity": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/supervisor/plan.json"
+        ],
+        "birth": [
+          1798599062,
+          703747
+        ],
+        "coalitions": [
+          40875,
+          40876
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 33757,
+        "ppid": 1
+      },
+      "rss_bytes": 25477120,
+      "status": "running"
+    },
+    {
+      "cpu_system_s": 0.908665984,
+      "cpu_user_s": 3.18786432,
+      "identity": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/run-full.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json"
+        ],
+        "birth": [
+          1798599062,
+          805140
+        ],
+        "coalitions": [
+          40875,
+          40876
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 33759,
+        "ppid": 33757
+      },
+      "rss_bytes": 518193152,
+      "status": "running"
+    },
+    {
+      "cpu_system_s": 0.003448083,
+      "cpu_user_s": 0.003009333,
+      "identity": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/make",
+          "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "ENV=space-nav",
+          "check"
+        ],
+        "birth": [
+          1798599066,
+          993113
+        ],
+        "coalitions": [
+          40875,
+          40876
+        ],
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake",
+        "pid": 33774,
+        "ppid": 33759
+      },
+      "rss_bytes": 2080768,
+      "status": "running"
+    },
+    {
+      "cpu_system_s": 0.050337876,
+      "cpu_user_s": 0.19195584,
+      "identity": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/bin/python",
+          "/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav",
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "-ra",
+          "--offline"
+        ],
+        "birth": [
+          1798599068,
+          153911
+        ],
+        "coalitions": [
+          40875,
+          40876
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/bin/python3.14",
+        "pid": 33796,
+        "ppid": 33774
+      },
+      "rss_bytes": 105185280,
+      "status": "running"
+    },
+    {
+      "cpu_system_s": 0.00304325,
+      "cpu_user_s": 0.001909625,
+      "identity": {
+        "argv": [
+          "/bin/bash",
+          "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/tmpaif__xjm"
+        ],
+        "birth": [
+          1798599068,
+          397244
+        ],
+        "coalitions": [
+          40875,
+          40876
+        ],
+        "executable": "/bin/bash",
+        "pid": 33797,
+        "ppid": 33796
+      },
+      "rss_bytes": 2965504,
+      "status": "running"
+    },
+    {
+      "cpu_system_s": 0.768762432,
+      "cpu_user_s": 10.2392064,
+      "identity": {
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "-ra",
+          "--offline"
+        ],
+        "birth": [
+          1798599069,
+          136801
+        ],
+        "coalitions": [
+          40875,
+          40876
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 33817,
+        "ppid": 33797
+      },
+      "rss_bytes": 340901888,
+      "status": "running"
+    },
+    {
+      "cpu_system_s": 0.005239125,
+      "cpu_user_s": 0.28925312,
+      "identity": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+          "-I",
+          "-S",
+          "-B",
+          "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0213-phase-runner.py",
+          "child",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/r559e-archives0/artificial",
+          "{\"attempt.json\": \"203833f1c7101aff70f8fae134d61943fd123d345aeaf95b739817b049caeb74\", \"report.json\": \"6a43113f44e8da85d8d8e852041b74f2365ee3514289b5ea9f01ff8a17d13df9\", \"receipt.json\": \"f8fd9089ebf16d105f8bcad65b9e5cef3f611951e0730e3d69a9cdcc90c22809\", \"completion.json\": \"b8a81a8261245973e3a279067e0c99702159fd12a78717c53092b7f1a58fdcc5\"}",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_late_parent_invalidates_c0/late",
+          "9887c53388d941daadc61bdcde160e90",
+          "67126603653000",
+          "30000000000"
+        ],
+        "birth": [
+          1798599086,
+          578930
+        ],
+        "coalitions": [
+          40875,
+          40876
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 33887,
+        "ppid": 33817
+      },
+      "rss_bytes": 24313856,
+      "status": "running"
+    }
+  ],
+  "root_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/supervisor/plan.json"
+    ],
+    "birth": [
+      1798599062,
+      703747
+    ],
+    "coalitions": [
+      40875,
+      40876
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 33757,
+    "ppid": 1
+  },
+  "schema": "ariadna-e47-full-live-process-sample-v1",
+  "scientific_dispatches": 0,
+  "scope": "Exact launchd observer and children queried by parent PID only; active process CPU/RSS, not completed-tree lifetime totals.",
+  "utc": "2026-12-30T02:51:26.878202+00:00"
+}

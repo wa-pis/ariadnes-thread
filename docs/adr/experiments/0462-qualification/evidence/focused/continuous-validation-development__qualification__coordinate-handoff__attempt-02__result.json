@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--offline",
+    "tests/test_e47_coordinate_handoff.py"
+  ],
+  "canonical_writes": 0,
+  "cpu_s": 12.740212999999999,
+  "elapsed_s": 12.761242499997024,
+  "manufactured_evaluator_fixture_only": true,
+  "maximum_rss_bytes": 186040320,
+  "native_dispatches": 0,
+  "raw_wait_status": 256,
+  "returncode": 1,
+  "source_after": {
+    "src/space_nav/research_e47/seed.py": "8ff6e6546a74500443f4408d9f019d163a9b8611f1bcb5b918823d1ee5bea4dc",
+    "tests/test_e47_coordinate_handoff.py": "c9a8c3ae075095e09f96871211d679caea328fd70a255f37bd029cddf47b928a"
+  },
+  "source_before": {
+    "src/space_nav/research_e47/seed.py": "8ff6e6546a74500443f4408d9f019d163a9b8611f1bcb5b918823d1ee5bea4dc",
+    "tests/test_e47_coordinate_handoff.py": "c9a8c3ae075095e09f96871211d679caea328fd70a255f37bd029cddf47b928a"
+  }
+}

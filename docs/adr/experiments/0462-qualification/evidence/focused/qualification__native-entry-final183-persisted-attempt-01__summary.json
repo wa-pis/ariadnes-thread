@@ -1,0 +1,308 @@
+{
+  "actual_native_dispatches": 0,
+  "additional_test_runs_after_this_result": 0,
+  "assertions_verified_by_pinned_tests": [
+    "Original parent file inventories unchanged",
+    "Cold checks add no claims",
+    "Coverage measures28 fresh observations and29 references without falsifying initial admission",
+    "Coverage constant-response full model refuses with unresolved-current-response",
+    "Terminal runs two original unreset arrivals with no solver,refresh,new baseline",
+    "Terminal historical predictor differs from actual closed baseline and is declared unused",
+    "Terminal runtime blocks NumPy/SciPy as well as TudatPy/SPICE imports"
+  ],
+  "canonical_writes": 0,
+  "cases": [
+    {
+      "accepted_steps": 0,
+      "action": "coverage-expansion",
+      "event": {
+        "bytes": 132013,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/validation-episode/events/event-00000000.json",
+        "sha256": "c18193f3eda0585aa49104d0c5df4bfe6dde887252f0c34a68a52954f8cf67a1"
+      },
+      "event_kind": "refresh",
+      "modes_verified_by_pytest": [
+        "inventory",
+        "qualify",
+        "preflight",
+        "run",
+        "check"
+      ],
+      "outcome": "unresolved-current-response",
+      "physical_validation": false,
+      "process": {
+        "bytes": 19528,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/validation-episode/process.json",
+        "sha256": "b48bc35a19cc73260b9782bb896d97837b1d12aaf1ef9b1fa5e4983bdf0051f0"
+      },
+      "qualification": {
+        "bytes": 149382,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/repo/qualification.json",
+        "sha256": "e1ef35ad847cf2486e679cab5350cf8486d6c13735adb754f5b8da108d0236d5"
+      },
+      "run_result": {
+        "bytes": 486,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/validation-episode/result.json",
+        "sha256": "e53be0b37f1b6894230d4135b3302f1ee0964df593977ea668f2c9fdeb1ea283"
+      },
+      "seed": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/original-parents/campaign-seed.json",
+        "sha256": "18065c399bb636f3a2b455f0c51e8675de5532928b38f2e0f81082c4552961d6"
+      },
+      "standing_user_authorization": {
+        "path": "docs/adr/experiments/0460/authorization-update/user-request.txt",
+        "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+      },
+      "starting_plan": {
+        "path": "starting-plan.json",
+        "sha256": "915b56d7173bd5ec9171a7de340cd6b1b159b740e4e5d85b5ed7876a5d1056fa"
+      },
+      "stdout_stderr": {
+        "check": {
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/check.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 645,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/check.stdout",
+            "sha256": "ffd779c161ff7af03227bbdcd5c2082bf7f5feae17855898dba23c046f1aef7e"
+          }
+        },
+        "inventory": {
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/inventory.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 39,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/inventory.stdout",
+            "sha256": "5e46347af585ace48d1199ac76d5ba476f93907d4886dba0497aaa91e9aa8e7b"
+          }
+        },
+        "preflight": {
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/preflight.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 66,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/preflight.stdout",
+            "sha256": "0ac9fc3548ee114e0258efe4edf30113c1e12626453300265855e79ea610cd46"
+          }
+        },
+        "qualify": {
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/qualify.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 39,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/qualify.stdout",
+            "sha256": "4860cef34ffd17bd3297ba219187737b16b1a6af1c3c92afa44ada8e10b19809"
+          }
+        },
+        "run": {
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/run.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 92,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/run.stdout",
+            "sha256": "8dd4f21a418d1721062d2b10c7b7761ef88559b3220d9d5f78cf5f62a6ad491f"
+          }
+        }
+      },
+      "wrapper": {
+        "bytes": 1246,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/cold-persisted.py",
+        "sha256": "627695b73bd867fcaf3e12dabf486861e659403a1402b4523c1f1d58d1cbc49c"
+      }
+    },
+    {
+      "accepted_steps": 0,
+      "action": "terminal-confirmation",
+      "event": {
+        "bytes": 6776,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/validation-episode/events/event-00000000.json",
+        "sha256": "bf92469e2edeae9c73b2e41dcacfbd13c753a51c0630c8b78085210589929955"
+      },
+      "event_kind": "confirmation",
+      "modes_verified_by_pytest": [
+        "inventory",
+        "qualify",
+        "preflight",
+        "run",
+        "check"
+      ],
+      "outcome": "numerical-orbit-closed",
+      "physical_validation": false,
+      "process": {
+        "bytes": 1635,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/validation-episode/process.json",
+        "sha256": "c1e63b0cb745b4708ecf711d73af312ce642c6b660791b22a042e4b7077a29ea"
+      },
+      "qualification": {
+        "bytes": 149385,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/repo/qualification.json",
+        "sha256": "da68f01e7efb942950cf57222668a2c526e0932083ff98cbf08d0e8e5aeb2843"
+      },
+      "run_result": {
+        "bytes": 480,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/validation-episode/result.json",
+        "sha256": "0bd358d2685a782ca8c5ecc3ddcd49b1267ea99ecacd5c5733dd103f4b13ccf3"
+      },
+      "seed": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/original-parents/campaign-seed.json",
+        "sha256": "ce70f4044e002f107c1c113898c3be4318508af006025b37c5bc86cf84d08e47"
+      },
+      "standing_user_authorization": {
+        "path": "docs/adr/experiments/0460/authorization-update/user-request.txt",
+        "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+      },
+      "starting_plan": {
+        "path": "starting-plan.json",
+        "sha256": "f4f0fcaa97abbff0b281d00c90bb2028052afbb44094f339ae77b6d915027723"
+      },
+      "stdout_stderr": {
+        "check": {
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/check.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 639,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/check.stdout",
+            "sha256": "00cea987669d5d2c49e91f53aa2bc08ae655c01596ceebeadebc336e3c0e02c7"
+          }
+        },
+        "inventory": {
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/inventory.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 39,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/inventory.stdout",
+            "sha256": "38098f1da0877db0d887c87a6726bd6f19c557b01a56da60dadfe9cc89b02a21"
+          }
+        },
+        "preflight": {
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/preflight.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 66,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/preflight.stdout",
+            "sha256": "2cec6163dd2db863d469f65a14635d6728b1f03e78c4b696558df0795879c0e8"
+          }
+        },
+        "qualify": {
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/qualify.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 39,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/qualify.stdout",
+            "sha256": "f7ab0eb66dde07f8012cc42e06e014ea5c1817c5bea496da32d5889dcf1395cd"
+          }
+        },
+        "run": {
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/run.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 92,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/run.stdout",
+            "sha256": "0e63337de03ac6cdced68c585919184b176618bdacd4048dcdec66ec212f422d"
+          }
+        }
+      },
+      "wrapper": {
+        "bytes": 1246,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/cold-persisted.py",
+        "sha256": "627695b73bd867fcaf3e12dabf486861e659403a1402b4523c1f1d58d1cbc49c"
+      }
+    }
+  ],
+  "fixture_copy_receipt": {
+    "bytes": 577,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/validation-entry/fixture-retention-04.json",
+    "sha256": "f5f0975b549efc822cfef113da636c9e294ea8e31b11fbb59aed6744e6900389"
+  },
+  "generated_at_unix_ns": 1798595320599020000,
+  "limitations": [
+    "All physical inputs, evaluator/native-profile/check_leg proof callbacks, OS/Git and old-process facts are manufactured",
+    "Maintained native entry, seed/custody/model admission and Q/native-evidence auditors execute unchanged",
+    "No physical qualification, physical success or actual campaign claim is established",
+    "Complete canonical Make qualification remains pending; checkout/source/test freeze remains active",
+    "Observed UTC/monotonic discontinuity is not explained; measured duration is explicitly monotonic"
+  ],
+  "prior_failed_attempt": {
+    "bytes": 44567,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-cold-complete-attempt-01/result.json",
+    "sha256": "d4a3ac571a98f5c9038232d126fc1119c682f82799be2ed95d27fed8a49c36ce"
+  },
+  "prior_failure_reason": "External WORK lacked0455-recovery-qualification.json;11passed then1failed; raw failure preserved; canonical has exact file",
+  "pytest": {
+    "deselected": 10,
+    "passed": 2,
+    "raw_result": {
+      "bytes": 44577,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/result.json",
+      "sha256": "94a58b15a8241b34d09a900d763eb5559bc773f3f1dcced673aab5fdcacb096a"
+    },
+    "returncode": 0,
+    "started": {
+      "bytes": 22561,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/started.json",
+      "sha256": "a4cd7bcc7e24df1a966e145a35d0147a9eda3a04e004815190ab7edc462431b3"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 126,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/stdout",
+      "sha256": "0d0ba9eb2c12d7a4be74281d7065ffbdf80cefb4801c3c35f57a640932b8d996"
+    }
+  },
+  "resources": {
+    "cpu_s": 1945.6627179999998,
+    "maximum_rss_bytes": 414908416,
+    "monotonic_elapsed_s": 1949.1119040409976,
+    "raw_field_wall_s_uses": "time.monotonic difference; not UTC-envelope elapsed"
+  },
+  "schema": "ariadna-e47-manufactured-cold-entry-routes-summary-v1",
+  "source_count": 183,
+  "source_digest": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "tests": {
+    "test_e47_native_entry.py": {
+      "bytes": 24802,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_native_entry.py",
+      "sha256": "1ad9ca7323ec244f9766e7b89c3a2911475cd8bdadab3d8a44f2a7380fadca80"
+    },
+    "test_e47_validation_entry.py": {
+      "bytes": 25325,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_validation_entry.py",
+      "sha256": "49de84f8656275fe23d5c82cc9a870ef5d3a5bf394860a5dac9a347070b47825"
+    }
+  },
+  "tracked_source_and_test_pins_unchanged": true
+}

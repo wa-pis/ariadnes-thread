@@ -1,0 +1,9 @@
+{
+  "canonical_writes": 0,
+  "cause": "Read-only verification glob matched both actual pytest directory and pytest current symlink; assertion expected one match. Test processes themselves passed.",
+  "observed_tool_exit_code": 1,
+  "process_resource_measurements_available": false,
+  "schema": "ariadna-e47-diagnostic-attempt-v1",
+  "scientific_dispatches": 0,
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\nAssertionError\n"
+}

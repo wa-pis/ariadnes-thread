@@ -1,0 +1,188 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+___ test_closed_e47_parent_uses_actual_original_prefix_without_recollecting ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103f71d90>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/root-terminal-01/test_closed_e47_parent_uses_ac0')
+
+    def test_closed_e47_parent_uses_actual_original_prefix_without_recollecting(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, closed=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_terminal_parent.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:37: in __init__
+    f = self.original = SeedFixture(monkeypatch, root, sources=old_sources,
+tests/test_e47_seed.py:41: in __init__
+    f = self.physical = StoreBoundary(monkeypatch, parent_root)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e46_store.py:34: in __init__
+    self.bundle, self.base, invocation, bridge = manufactured.fixture_data()
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:77: in fixture_data
+    plan = json.loads(gzip.decompress((REPO/PLAN_PATH).read_bytes()))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0452-ignition-plan.json.gz')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0452-ignition-plan.json.gz'
+
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_____ test_terminal_reuse_retains_open_seam_and_actual_entry_guards[False] _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1041c1790>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/root-terminal-01/test_terminal_reuse_retains_op0')
+closed = False
+
+    @pytest.mark.parametrize("closed", [False, True])
+    def test_terminal_reuse_retains_open_seam_and_actual_entry_guards(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, closed: bool) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, closed=closed)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_terminal_parent.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:37: in __init__
+    f = self.original = SeedFixture(monkeypatch, root, sources=old_sources,
+tests/test_e47_seed.py:41: in __init__
+    f = self.physical = StoreBoundary(monkeypatch, parent_root)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e46_store.py:34: in __init__
+    self.bundle, self.base, invocation, bridge = manufactured.fixture_data()
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:77: in fixture_data
+    plan = json.loads(gzip.decompress((REPO/PLAN_PATH).read_bytes()))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0452-ignition-plan.json.gz')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0452-ignition-plan.json.gz'
+
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_____ test_terminal_reuse_retains_open_seam_and_actual_entry_guards[True] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1041396d0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/root-terminal-01/test_terminal_reuse_retains_op1')
+closed = True
+
+    @pytest.mark.parametrize("closed", [False, True])
+    def test_terminal_reuse_retains_open_seam_and_actual_entry_guards(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, closed: bool) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, closed=closed)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_terminal_parent.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:37: in __init__
+    f = self.original = SeedFixture(monkeypatch, root, sources=old_sources,
+tests/test_e47_seed.py:41: in __init__
+    f = self.physical = StoreBoundary(monkeypatch, parent_root)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e46_store.py:34: in __init__
+    self.bundle, self.base, invocation, bridge = manufactured.fixture_data()
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:77: in fixture_data
+    plan = json.loads(gzip.decompress((REPO/PLAN_PATH).read_bytes()))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0452-ignition-plan.json.gz')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0452-ignition-plan.json.gz'
+
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/pathlib.py:1013: FileNotFoundError
+________ test_terminal_reuse_refuses_parent_byte_tamper_before_arrival _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10412c170>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/qualification/root-terminal-01/test_terminal_reuse_refuses_pa0')
+
+    def test_terminal_reuse_refuses_parent_byte_tamper_before_arrival(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+>       f = E47Parent(monkeypatch, tmp_path, closed=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_terminal_parent.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_continuous_bridge.py:37: in __init__
+    f = self.original = SeedFixture(monkeypatch, root, sources=old_sources,
+tests/test_e47_seed.py:41: in __init__
+    f = self.physical = StoreBoundary(monkeypatch, parent_root)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e46_store.py:34: in __init__
+    self.bundle, self.base, invocation, bridge = manufactured.fixture_data()
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_research_ignition_workflow.py:77: in fixture_data
+    plan = json.loads(gzip.decompress((REPO/PLAN_PATH).read_bytes()))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0452-ignition-plan.json.gz')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/docs/adr/experiments/0452-ignition-plan.json.gz'
+
+/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_e47_terminal_parent.py::test_closed_e47_parent_uses_actual_original_prefix_without_recollecting
+FAILED tests/test_e47_terminal_parent.py::test_terminal_reuse_retains_open_seam_and_actual_entry_guards[False]
+FAILED tests/test_e47_terminal_parent.py::test_terminal_reuse_retains_open_seam_and_actual_entry_guards[True]
+FAILED tests/test_e47_terminal_parent.py::test_terminal_reuse_refuses_parent_byte_tamper_before_arrival
+4 failed in 0.60s

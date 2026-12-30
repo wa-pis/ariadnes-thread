@@ -1,0 +1,143 @@
+{
+  "canonical_writes": 0,
+  "cases": [
+    {
+      "case": "fresh real client preparation, no launch",
+      "passed": true,
+      "process": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/checks-final/fresh-client-preparation/prepare-full-owner.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json",
+          "68882"
+        ],
+        "cpu_s": 0.094496,
+        "elapsed_s": 0.09709858299902407,
+        "raw_wait_status": 0,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "07e2de3c77ada27b1826ca05b2b975b8db3a7a4c8c1e3942c7dd5af33df7192d"
+      }
+    },
+    {
+      "case": "missing-pid",
+      "passed": true,
+      "process": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/checks-final/missing-pid/prepare-full-owner.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json"
+        ],
+        "cpu_s": 0.06405699999999999,
+        "elapsed_s": 0.06524370799888857,
+        "raw_wait_status": 256,
+        "returncode": 1,
+        "stderr_sha256": "06327839ad071c74d0138bbbf405cd6b210dce508c0a98863669b3a7986f332c",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "wrong-executable",
+      "passed": true,
+      "process": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/checks-final/wrong-executable/prepare-full-owner.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json",
+          "27859"
+        ],
+        "cpu_s": 0.09184699999999998,
+        "elapsed_s": 0.09341491599479923,
+        "raw_wait_status": 256,
+        "returncode": 1,
+        "stderr_sha256": "f861dde5d4fa2fbbc1865fcdc4707b8d60640ef3b3e7937c38965f47b9b4c16d",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "source-marker",
+      "passed": true,
+      "process": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/checks-final/source-marker/run-full.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json"
+        ],
+        "cpu_s": 0.107322,
+        "elapsed_s": 0.10906495800008997,
+        "raw_wait_status": 256,
+        "returncode": 1,
+        "stderr_sha256": "6b5dd9699b192109f2f14c076b9e546cd64552353ce98c096f7a4cc15dad9361",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "recorder-pin",
+      "passed": true,
+      "process": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/checks-final/recorder-pin/run-full.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json"
+        ],
+        "cpu_s": 0.109192,
+        "elapsed_s": 0.11083712500112597,
+        "raw_wait_status": 256,
+        "returncode": 1,
+        "stderr_sha256": "948ac34671b808a9e3ead64ac812c94828e408fe4cbf3d0a48a45ea0238f224e",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "source-fingerprint",
+      "passed": true,
+      "process": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/wrapper-review-01/checks-final/source-fingerprint/run-full.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/qualified-03/proof.json"
+        ],
+        "cpu_s": 0.077222,
+        "elapsed_s": 0.07889129199611489,
+        "raw_wait_status": 256,
+        "returncode": 1,
+        "stderr_sha256": "d28a4541c2317aee7232f327a42897745e7669279ef02a43aaec2801b5766653",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "claims": 0,
+  "explicit_client_pid": 68882,
+  "launches": 0,
+  "limits": [
+    "Valid preparation writes an isolated plan/plist only",
+    "Actual launchd ownership remains a launch-time gate; no actual supervisor job launched"
+  ],
+  "make_invocations": 0,
+  "native_science": 0,
+  "owner_runtime": {
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "machine": "arm64",
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501,
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+  },
+  "passed": true,
+  "schema": "ariadna-e47-external-wrapper-checks-v1",
+  "source_count": 183,
+  "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "source_unchanged": true
+}

@@ -33,14 +33,23 @@ def _resource_metadata(base: Record, qualification: str) -> None:
 class SeedFixture:
     """Real store, small artificial evaluator, and independently pinned old inputs."""
 
-    def __init__(self, monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
+    def __init__(self, monkeypatch: pytest.MonkeyPatch, root: Path, *,
+                 sources: Record | None = None, next_sources: Record | None = None,
+                 runtime: Record | None = None,
+                 initial_residual: tuple[float, ...] | None = None) -> None:
         parent_root = root / "parent"
         parent_root.mkdir()
         f = self.physical = StoreBoundary(monkeypatch, parent_root)
+        if initial_residual is not None:
+            f.residual_for_trial = lambda trial: initial_residual
         f.base["manifest"]["sources"] = {
             "src/space_nav/trajectory.py": "1" * 64,
             "src/space_nav/research_e41/continuation.py": "2" * 64}
         f.base["manifest"]["runtime"] = {"id": "artificial-same-runtime"}
+        if sources is not None:
+            f.base["manifest"]["sources"] = sources
+        if runtime is not None:
+            f.base["manifest"]["runtime"] = runtime
         f.store.invocation["qualification_sha256"] = "a" * 64
         _resource_metadata(f.base, "a" * 64)
         f.store._configuration_sha256 = f.store._configuration()
@@ -71,6 +80,8 @@ class SeedFixture:
         self.base = deepcopy(f.base)
         self.base["manifest"]["sources"]["src/space_nav/research_e41/continuation.py"] = "3" * 64
         self.base["manifest"]["sources"]["src/space_nav/research_e47/seed.py"] = "4" * 64
+        if next_sources is not None:
+            self.base["manifest"]["sources"] = next_sources
         self.invocation = f.store.invocation | {"qualification_sha256": "b" * 64}
         _resource_metadata(self.base, "b" * 64)
         self.bridge = f.store.bridge | {"canonical_record_sha256": "c" * 64}
@@ -235,7 +246,7 @@ def test_baseline_cannot_mix_profiles_or_receive_unreviewed_forward_confirmation
     store = example.open({})
     with pytest.raises(ValueError, match="cannot pair"):
         store.profiles("baseline-T2", "case-00000000")
-    with pytest.raises(ValueError, match="distinct exact-forward reuse review"):
+    with pytest.raises(ValueError, match="terminal reuse requires one checked original E47 pair"):
         store.confirm(*seed.ALIASES)
 
 
