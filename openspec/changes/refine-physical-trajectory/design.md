@@ -17,7 +17,9 @@ on a fully checked closed E47 pair may leave its audited historical predictor
 unused and continue the original actual forward entry into unreset arrival;
 never fabricate a new predictor anchor. The fresh [ADR0462 Q](../../../docs/adr/experiments/0462-qualification.json)
 qualifies this183-source implementation with full portable/live and independent
-admission; source/Q publication and preflight still precede changed-source science.
+admission; its source/Q was published at `0c0adc26`, actual remote verified and
+zero-arc preflight passed. ADR0463 retains the measured scoped response and
+genuine original-generation cold checkpoint; later source changes require a new Q.
 
 Preserve ADR0459's operational prerequisite. Qualify the manually initiated
 worker/observer outside the interactive application's macOS coalition using
@@ -114,8 +116,17 @@ bounds or physical-rank evidence. Preserve all original physical/T2/T3 gates.
 The accepted-parent bridge, scoped execution/cold replay and imported-parent
 unreset implementation are qualified by the fresh183-source Q. Preserve both
 unsuccessful test-only full attempts and the separate resource/clock observations
-in ADR0462. Actual scoped measurement, model assimilation and any unreset
-confirmation have not executed; publication/preflight remain next.
+in ADR0462. [ADR0463](../../../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md)
+records actual publication/preflight,12 complete T2 probes and an admitted
+coordinate refresh. The following feasible point failed the exact gap tolerance
+before correction dispatch; it is numerical error, not a certified restricted
+refusal or expansion grant. Genuine original-generation cold and independent
+full-file custody checks passed before source extension. Preserve the original183
+source/Q/runtime/logical paths and raw event/process seal. Next combine the
+minimal open-block cushion repair and independently justified CI755 analytic
+oracle in one reviewed fresh full/native Q before distinct further science;
+closed cushion1e-8, exact gap1e-7 and all physical gates stay fixed. Any actual
+unreset confirmation and accepted successor correction remain open.
 A scoped refusal does not establish seven-control infeasibility; broader coverage
 requires justified explicit selection. No consumed claim or old-context cache reuse.
 The original E46 case6 speed was47.48 m/s; the current accepted pair is about

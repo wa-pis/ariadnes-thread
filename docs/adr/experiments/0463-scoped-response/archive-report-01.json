@@ -1,0 +1,112 @@
+{
+  "all_current_source_file_hashes_verified": true,
+  "authorship_disclosure": "custody_ci adapted both scripts from the proven first01 producer/verifier and executed them. Separate full stream decode, independent part/join hashes and full current-source rehash are algorithmic cross-verification, not unaffiliated authorship.",
+  "canonical_after": {
+    "checker_before": {
+      "bytes": 3889607,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01/before.json",
+      "sha256": "e75d9abe91880cbbf4f5722c406fbd27e1940c6057b8086b715f994a0d10da25"
+    },
+    "head": "0c0adc26fe38b72b5de6f029a0ab75a600b87711",
+    "qualification": {
+      "bytes": 891940,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+      "sha256": "26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b"
+    },
+    "run_process": {
+      "bytes": 3813128,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/process.json",
+      "sha256": "737399ee4274b087c6084aced18e357b93ba71cce1c60f748d1e5d3ad96f3a62"
+    },
+    "source_count": 183,
+    "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c"
+  },
+  "canonical_before": {
+    "checker_before": {
+      "bytes": 3889607,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01/before.json",
+      "sha256": "e75d9abe91880cbbf4f5722c406fbd27e1940c6057b8086b715f994a0d10da25"
+    },
+    "head": "0c0adc26fe38b72b5de6f029a0ab75a600b87711",
+    "qualification": {
+      "bytes": 891940,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+      "sha256": "26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b"
+    },
+    "run_process": {
+      "bytes": 3813128,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/process.json",
+      "sha256": "737399ee4274b087c6084aced18e357b93ba71cce1c60f748d1e5d3ad96f3a62"
+    },
+    "source_count": 183,
+    "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c"
+  },
+  "canonical_or_parent_run_writes": 0,
+  "canonical_source_Q_run_process_checker_before_unchanged": true,
+  "claims_consumed": 0,
+  "custody": {
+    "bytes": 1433,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-01/custody.json",
+    "sha256": "53bb79703a3299a63ff69312fe10accfaff285f29446f46b7b3451c227b8d6f1"
+  },
+  "extracted_files": 0,
+  "joined_archive_bytes": 143711701,
+  "joined_archive_sha256": "9675e968aa188af66b77b5ae00f9847a0d3dd4ff9cf8b5440f48a7ae5e0505c1",
+  "lossless_stream_decode_verified": true,
+  "member_manifest": {
+    "bytes": 1214279,
+    "path": "members.jsonl.gz",
+    "sha256": "673baa84f8524c54c3e0728cd2417f02ea81381dc807342d44a3668083b898ba"
+  },
+  "member_manifest_exactly_equals_old_checker_parent_files": true,
+  "native_audit_rerun": false,
+  "only_writes": "New external scoped01 archive parts/manifest/custody, preparation/scripts/diffs and actual raw stdout/stderr/process receipts/result report. Existing source/run/Q/claims/parent-check files untouched.",
+  "parts": [
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-000",
+      "sha256": "0cee9bf99df2beb9143e5f915e1e5bc236b5b6d997c11c46f8a4f48b76e4bc78"
+    },
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-001",
+      "sha256": "dd9f7aa98535316cf2fde153a8bfddb5fc563408db7809f86960c2de71f5f7a2"
+    },
+    {
+      "bytes": 9493973,
+      "path": "raw.tar.gz.part-002",
+      "sha256": "68e05f347a6c4696b4897b24d1ea030860dbdf4b21f70e57f58e0a6851148ba4"
+    }
+  ],
+  "passed": true,
+  "preparation": {
+    "bytes": 25251,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-run-01-preparation.json",
+    "sha256": "c46369cf3079562f8d06a5dcf7d6e673373b06d28180776f9335472a9de5c6bd"
+  },
+  "process_receipts": [
+    {
+      "bytes": 2253,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-run-01.process.json",
+      "sha256": "3dddf580617466626fc4691ca79726a1b709306182d711f53863c0e0c20c4972"
+    },
+    {
+      "bytes": 2311,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-independent-review-01.process.json",
+      "sha256": "220da39aabcf143895cdf4e81be067cd1be288c3c135219c8b12366c7870a824"
+    }
+  ],
+  "schema": "ariadna-e47-scoped01-lossless-archive-result-v1",
+  "scientific_native_or_test_runs": 0,
+  "sealed_bytes_excluding_process_json": 827359163,
+  "sealed_files_excluding_process_json": 26461,
+  "sealed_process_digest_map_exact": true,
+  "source_bytes_including_process_json": 831172291,
+  "source_directories": 33,
+  "source_files_including_process_json": 26462,
+  "stream_verdict": {
+    "bytes": 1950,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-independent-review-01.stdout",
+    "sha256": "ca3778be5b4ac6bcfda6b5249903a98358f0f03fcb8835f29c571d7ef01d9873"
+  }
+}

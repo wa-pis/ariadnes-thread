@@ -1,12 +1,18 @@
-## Current — publish/preflight qualified scoped E47 continuation
+## Current — retain measured scope and resolve certificate refusal
 
 [ADR0462](../../../docs/adr/0462-measure-scoped-e47-response.md) specifies the
 scoped measurement, empirical local action cap, evidence-bound coverage
 expansion and original-context parent/unreset contracts. Fresh
 [Q](../../../docs/adr/experiments/0462-qualification.json) now qualifies the183-source
 implementation with complete frozen portable/live and independent native
-admission. Source/Q publication, actual remote verification and zero-arc
-preflight remain pending; next execute the selected scoped science.
+admission. Source/Q `0c0adc26` was published/remote-verified and preflight passed.
+[ADR0463](../../../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md)
+retains12 completed T2 probes and an admitted scoped refresh, followed by a
+numerical certificate refusal before correction dispatch. Genuine original-generation
+cold and independent custody checks passed before source extension; accepted
+center/pair/radius and admitted response scope held. Retain that result checkpoint
+separately, then combine the evidenced minimal numerical repair and independently
+justified CI755 analytic oracle in one freshly qualified implementation stage.
 
 [ADR0460](../../../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
 implemented joint useful progress, symmetric closed-block fine/coarse constraints,
@@ -30,18 +36,19 @@ wall /928.679 CPU, before extension. The
 passed after7.400 s and binds actual owner, pair, ordered events and process/raw
 custody. E47.5 first-source qualification/publication and E47.6 checkpoint are complete.
 
-The accepted center remains valid, while its new surrogate is not admitted:
-cumulative-column-drift and endpoint-secant-outside-measured-envelope leave all
-seven columns unresolved. The saved28-observation plan does not mandate an
+The accepted center remains valid. Its original first-pair surrogate was not
+admitted: cumulative-column-drift and endpoint-secant-outside-measured-envelope
+left all seven columns unresolved before the selected scoped measurement. The saved28-observation plan does not mandate an
 automatic full refresh. The qualified cheaper arrival-only response on
 axes3/4/6 keeps its complement fixed and uses a measured-width cap and scoped
-cold numerical proof. The actual13-point measurement and assimilation have not
-executed. Both unsuccessful test-only full attempts and clock caveats remain
-retained in ADR0462. E47.7
+cold numerical proof. The actual13-point refresh is recorded and admitted;
+its first feasible numerical point failed the unchanged certificate tolerance,
+not a physical T2 gate. No coverage expansion follows. Both unsuccessful
+test-only full attempts and clock caveats remain retained in ADR0462. E47.7
 continues through genuine E47-parent admission, necessary validation and actual
 unreset confirmation, preserving immutable first-source/Q/evidence and claims.
 
-The [full-campaign authorization](../../../docs/adr/experiments/0460/authorization-update/user-request.txt)
+The [latest CI755/full-campaign authorization](../../../docs/adr/experiments/0463-scoped-response/authorization/user-request.txt)
 authorizes continued correctly qualified iterations without another approval
 prompt. A checkpoint, rejection, elapsed time or lack of another message alone
 SHALL NOT end the campaign. Preserve d0004-t0001, dates, engines/TudatPy/SPICE,

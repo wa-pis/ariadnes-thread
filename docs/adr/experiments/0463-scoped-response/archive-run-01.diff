@@ -1,0 +1,32 @@
+--- /Users/agrudin/ariadna/e47-science-20261230/first-01/archive-run-01.py
++++ /Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-run-01.py
+@@ -10,8 +10,8 @@
+ import tarfile
+ import time
+ 
+-SOURCE = Path('/Users/agrudin/ariadna/e47-science-20261230/first-01/run')
+-OUT = Path('/Users/agrudin/ariadna/e47-science-20261230/first-01/archive-01')
++SOURCE = Path('/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run')
++OUT = Path('/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-01')
+ PART = 64 * 1024 * 1024
+ 
+ class Parts(io.RawIOBase):
+@@ -78,7 +78,8 @@
+ def main():
+     started = time.monotonic()
+     assert json.loads((SOURCE / 'process.json').read_text())['status'] == 'returned'
+-    assert json.loads((SOURCE.parent / 'supervisor/observer-exit.json').read_text())['returncode'] == 0
++    observer_exit = json.loads((SOURCE.parent / 'supervisor/observer-exit.json').read_text())
++    assert observer_exit['returncode'] == observer_exit['raw_wait_status'] == 0
+     OUT.mkdir(exist_ok=False)
+     parts = Parts()
+     manifest = OUT / 'members.jsonl.gz'
+@@ -148,7 +149,7 @@
+     if (count, size, directories) != (checked, checked_bytes, checked_dirs):
+         raise ValueError('archive coverage differs')
+     with manifest.open('rb') as stream: manifest_sha = hashlib.file_digest(stream, 'sha256').hexdigest()
+-    result = {'schema': 'ariadna-e47-first-pair-lossless-custody-v1',
++    result = {'schema': 'ariadna-e47-saved-run-lossless-custody-v1',
+         'source': str(SOURCE), 'archive': str(OUT), 'source_files': count,
+         'source_bytes': size, 'source_directories': directories,
+         'member_manifest': {'path': manifest.name, 'bytes': manifest.stat().st_size,

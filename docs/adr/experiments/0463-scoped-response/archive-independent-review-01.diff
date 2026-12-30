@@ -1,0 +1,55 @@
+--- /Users/agrudin/ariadna/e47-science-20261230/first-01/archive-independent-review-01.py
++++ /Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-independent-review-01.py
+@@ -14,10 +14,10 @@
+         if fullname.split('.')[0] in {'numpy', 'scipy', 'tudatpy', 'spiceypy'}:
+             raise AssertionError('scientific import: ' + fullname)
+ sys.meta_path.insert(0, Guard())
+-ROOT = Path('/Users/agrudin/ariadna/e47-science-20261230/first-01')
++ROOT = Path('/Users/agrudin/ariadna/e47-science-20261230/scoped-01')
+ ARCHIVE = ROOT / 'archive-01'
+ PRODUCER = ROOT / 'archive-run-01.py'
+-PRODUCER_SHA = '2923812b50666f180f439207929e006b748e990e624cdb03d41746d2d507f14b'
++PRODUCER_SHA = 'e0dfcfd6e9d2baad7fc16dfd61b94d4cbd580fd159afcfb15861d048592c7717'
+ 
+ def sha(path):
+     with path.open('rb') as stream:
+@@ -66,7 +66,7 @@
+     assert sys.flags.isolated and sys.flags.dont_write_bytecode
+     assert sha(PRODUCER) == PRODUCER_SHA
+     custody = json.loads((ARCHIVE / 'custody.json').read_bytes())
+-    assert custody['schema'] == 'ariadna-e47-first-pair-lossless-custody-v1'
++    assert custody['schema'] == 'ariadna-e47-saved-run-lossless-custody-v1'
+     assert custody['source'] == str(ROOT / 'run') and custody['archive'] == str(ARCHIVE)
+     assert custody['lossless_archive_verified'] is True
+     manifest = ARCHIVE / custody['member_manifest']['path']
+@@ -93,8 +93,11 @@
+     assert sum(row['bytes'] for row in expected.values()) == custody['source_bytes'] == custody['verified_bytes']
+     source = ROOT / 'run'
+     assert {str(p.relative_to(source)) for p in source.rglob('*') if p.is_dir()} == directories
+-    for name in ['process.json', 'request.json', 'base.json', 'qualification.json', 'result.json']:
+-        assert sha(source / name) == expected[name]['sha256']
++    assert {str(p.relative_to(source)) for p in source.rglob('*') if p.is_file()} == set(expected)
++    for name, row in expected.items():
++        path = source / name
++        assert not path.is_symlink() and path.stat().st_size == row['bytes']
++        assert sha(path) == row['sha256']
+     process = json.loads((source / 'process.json').read_bytes())
+     assert process['status'] == 'returned'
+     assert process['digests'] == {name: row['sha256'] for name, row in expected.items() if name != 'process.json'}
+@@ -125,12 +128,14 @@
+     assert joined.total == custody['joined_archive_bytes']
+     assert joined.digest.hexdigest() == custody['joined_archive_sha256']
+     assert (verified_files, verified_bytes, verified_directories) == (custody['source_files'], custody['source_bytes'], custody['source_directories'])
+-    print(json.dumps({'schema': 'ariadna-e47-first-pair-independent-archive-review-v1', 'passed': True,
++    print(json.dumps({'schema': 'ariadna-e47-saved-run-stream-archive-review-v1', 'passed': True,
+         'producer': pin(PRODUCER), 'custody': pin(ARCHIVE / 'custody.json'), 'parent_check_before': pin(before_path),
+         'archive_files': verified_files, 'archive_bytes': verified_bytes, 'archive_directories': verified_directories,
+         'parts': joined.checked, 'joined_archive_bytes': joined.total, 'joined_archive_sha256': joined.digest.hexdigest(),
+         'member_manifest_exactly_equals_old_checker_parent_files': True, 'sealed_process_digest_map_exact': True,
+-        'lossless_stream_decode_verified': True, 'extracted_files': 0, 'scientific_imports': [],
++        'lossless_stream_decode_verified': True, 'all_current_source_file_hashes_verified': True,
++        'authorship_disclosure': 'Custody agent adapted producer and this separate stream verifier from the previously proven first01 scripts; algorithmic cross-check, not unaffiliated authorship.',
++        'extracted_files': 0, 'scientific_imports': [],
+         'native_calls': 0, 'claims_consumed': 0, 'checkout_parent_archive_writes': 0,
+         'elapsed_s': time.monotonic() - started}, sort_keys=True, indent=2))
+ 

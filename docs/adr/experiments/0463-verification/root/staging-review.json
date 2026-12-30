@@ -1,0 +1,15 @@
+{
+  "bytes": 233311532,
+  "checks": [
+    "every source and staged byte matched declared size and SHA",
+    "exact file set",
+    "no selected cache or symlink",
+    "each member below100MiB"
+  ],
+  "elapsed_monotonic_s": 0.18292445898987353,
+  "manifest_sha256": "cb40b47cdbc52f6d6f08a34ce39f626adf00de49f5c5808dc5b50caed00a6c25",
+  "members": 373,
+  "passed": true,
+  "schema": "ariadna-e47-scoped-result-root-staging-review-v1",
+  "scope": "Root independently checked retainer bytes; does not replace native or mathematical audits."
+}

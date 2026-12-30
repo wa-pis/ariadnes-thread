@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "space_nav.research_e47.native_entry",
+    "preflight",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/native-preflight.json",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+    "26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b"
+  ],
+  "child_side_effects_scope": "Only the explicitly recorded command; preflight authority is determined by its own receipt, never this resource wrapper.",
+  "cpu_s": 426.168897,
+  "cpu_system_s": 69.313143,
+  "cpu_user_s": 356.855754,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_s": 440.1277289999998,
+  "forwarded_signals": [],
+  "kind": "native-preflight",
+  "maximum_resident_set_size_bytes": 1782939648,
+  "maximum_resident_set_size_raw": 1782939648,
+  "maximum_resident_set_size_raw_unit": "bytes",
+  "pid": 68054,
+  "raw_wait_status": 0,
+  "recorder_changed_checkout": false,
+  "recorder_created_scientific_claims": false,
+  "request": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/preflight-process/request.json",
+    "sha256": "feadf7fa256b4c0a44e30fcde6fde4ca01443ea418437c53c11809b8a2d85b50"
+  },
+  "resource_scope": "OS wait4 usage for this child; no independently sampled process-tree sum or quota.",
+  "returncode": 0,
+  "schema": "ariadna-e47-recorded-process-v1",
+  "spawn_or_wait_error": null,
+  "started": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/preflight-process/started.json",
+    "sha256": "0cda2d71de510b0e283e2bcda6acc74844a1c5d796e0e6f609242dc7b256e843"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/preflight-process/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/preflight-process/stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

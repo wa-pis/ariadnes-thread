@@ -1,0 +1,259 @@
+{
+  "authorization_sha256": "55c44ca29d489b255cac35d05cee183d27ddfffa539d3bf9b958ce6bc22383b6",
+  "canonical_document_writes": 0,
+  "cold_receipt_sha256": "047cb876637c5d084c2b9962361213467de39dced81d4a91363cb634f58189ad",
+  "current_state_lines": 36,
+  "draft_only": true,
+  "files": {
+    "CURRENT_STATE.md": {
+      "base_sha256": "28240e437d392a13b724adaeea5a11c0fb36ff6e33483d30f26f6f76a9e30032",
+      "draft_bytes": 7632,
+      "draft_sha256": "5203e00ddfacf3833cb4dc8c37527354b1c623085167890c6ff38975fd2f0e88"
+    },
+    "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md": {
+      "base_sha256": null,
+      "draft_bytes": 10058,
+      "draft_sha256": "ddc6a96acc8f24078d3f6764a9fe1f665e38f55347c798fe32898a6c4d3bd835"
+    },
+    "docs/adr/README.md": {
+      "base_sha256": "9b3109c4c28e0a306670309784385e447c63d40f7d1a9d8f827c50a9ebd1266c",
+      "draft_bytes": 95630,
+      "draft_sha256": "5caeb28cf7c748c103b175f4431f308eade97c270e71dcb63ce0508afa0915e3"
+    },
+    "openspec/ROADMAP.md": {
+      "base_sha256": "0fbbf5baf3af74c276bfce48009a2ba333eb5b2b51f8185f9dd97219358b7d31",
+      "draft_bytes": 21611,
+      "draft_sha256": "5a7105ad879954e29791e99a3819b57f8e68fc5ca6fa1d130367a39ed0ec62fb"
+    },
+    "openspec/changes/refine-physical-trajectory/design.md": {
+      "base_sha256": "8f6d73744f2314cf7fec1cad89896ff4b121684636b4ceed3fd35f420b210f70",
+      "draft_bytes": 147375,
+      "draft_sha256": "53cd89ff85e1ae8e574f37984f9d7dd0b7d0567b88008f9445bc9ef5315ed0c6"
+    },
+    "openspec/changes/refine-physical-trajectory/proposal.md": {
+      "base_sha256": "d19bf8ea8c823f13e1eb3800bc77b0be5d2805ff97da85139495327e48bb3bca",
+      "draft_bytes": 24791,
+      "draft_sha256": "2914d1b8b98c65398bc84967efba0f42da7b26d284a5bcd975ddb8df222cadfc"
+    },
+    "openspec/changes/refine-physical-trajectory/tasks.md": {
+      "base_sha256": "c74725d697666d1383153554451a0aa69b54ad50277ce3639eb9a5b73fbe8c4c",
+      "draft_bytes": 163700,
+      "draft_sha256": "2ea8158c96bbe3fc825eefe4963048368bd26bf832c895dd566780146173ed3b"
+    }
+  },
+  "independent_cold_report_sha256": "5d0196d8c540925c0b32fa8fd76b11ac1c22e5a70e76995b71673dc80bdb82d5",
+  "links": [
+    {
+      "document": "CURRENT_STATE.md",
+      "exists": true,
+      "target": "docs/adr/0462-measure-scoped-e47-response.md"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "exists": true,
+      "target": "docs/adr/experiments/0462-qualification.json"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "exists": true,
+      "target": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "exists": true,
+      "target": "docs/adr/experiments/0463-scoped-response/parent-check-01/receipt.json"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "exists": true,
+      "target": "docs/adr/experiments/0463-scoped-response/reviews/scoped01-cold-independent-review-01/report.json"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "exists": true,
+      "target": "docs/adr/0461-first-correction-result.md"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "exists": true,
+      "target": "docs/adr/experiments/0460-qualification.json"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "exists": true,
+      "target": "docs/adr/experiments/0461-first-correction/parent-check-01/receipt.json"
+    },
+    {
+      "document": "CURRENT_STATE.md",
+      "exists": true,
+      "target": "docs/adr/experiments/0463-scoped-response/authorization/user-request.txt"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0462-qualification.json"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "0461-first-correction-result.md"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "0462-measure-scoped-e47-response.md"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "../../openspec/changes/refine-physical-trajectory/tasks.md"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/publication-and-preflight/native-preflight.json"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/run/events/event-00000000.json"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/run/events/event-00000001.json"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/run/result.json"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/reviews/actual-scoped-response-independent-review-01/report-v2.md"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/reviews/actual-scoped-response-independent-review-01/countersign.json"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/parent-check-01/receipt.json"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/reviews/scoped01-cold-independent-review-01/report.json"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/authorization/user-request.txt"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/cold-clock-observation-01.json"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/cold-sleep-inhibitor-01/cleanup-observation-01.json"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/archive-report-01.json"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/archive-01/custody.json"
+    },
+    {
+      "document": "docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md",
+      "exists": true,
+      "target": "experiments/0463-scoped-response/retained-members.json"
+    },
+    {
+      "document": "docs/adr/README.md",
+      "exists": true,
+      "target": "0463-retain-scoped-e47-response-and-certificate-refusal.md"
+    },
+    {
+      "document": "docs/adr/README.md",
+      "exists": true,
+      "target": "0462-measure-scoped-e47-response.md"
+    },
+    {
+      "document": "docs/adr/README.md",
+      "exists": true,
+      "target": "0461-first-correction-result.md"
+    },
+    {
+      "document": "docs/adr/README.md",
+      "exists": true,
+      "target": "0460-constrain-closure-aware-trajectory-corrections.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "exists": true,
+      "target": "../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "exists": true,
+      "target": "../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md"
+    },
+    {
+      "document": "openspec/ROADMAP.md",
+      "exists": true,
+      "target": "../docs/adr/experiments/0463-scoped-response/authorization/user-request.txt"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/design.md",
+      "exists": true,
+      "target": "../../../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/proposal.md",
+      "exists": true,
+      "target": "../../../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/proposal.md",
+      "exists": true,
+      "target": "../../../docs/adr/experiments/0463-scoped-response/authorization/user-request.txt"
+    },
+    {
+      "document": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "exists": true,
+      "target": "../../../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md"
+    }
+  ],
+  "new_local_links_checked": 38,
+  "next_stage_limits": [
+    "Saved numerical improvement is unqualified and not physically executed.",
+    "Closed cushion1e-8/certificate1e-7/physicalgates unchanged.",
+    "CI755 analytic norm-point tolerance unsupported by objectivecertificate; original Linux scale4096 failure not yet reproduced by toy rerun; full RCA attribution pending.",
+    "No runtime suites or science rerun by this docstage; root performs strict/link/diff beforepublication."
+  ],
+  "patch_sha256": "c67c10eb9a97f2402780f187fec7b2ecec04f672f3739dcc042bb182ac7899eb",
+  "preserved_static_attempt": "doc-static-attempt-01.json",
+  "prior_draft_preserved": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-result-doc-draft-01",
+  "retained_members_sha256": "cb40b47cdbc52f6d6f08a34ce39f626adf00de49f5c5808dc5b50caed00a6c25",
+  "schema": "ariadna-e47-scoped-result-doc-draft-v2",
+  "semantics": {
+    "7": "open campaign",
+    "7a_b": "existing implemented qualified tasks remain complete",
+    "7c": "completed actual publication/remote/preflight/scoped-start",
+    "7d": "completed12probe13pointresponse and first numericaldecision; no correction inferred",
+    "7e": "completed genuineoriginal-generation cold+independentcustodycheckpoint",
+    "7f": "open combinedminimalnumericalrepair/CIoracle/regressions/fullnativeQ/hostedCI/publication/preflight/distinctfurther-science",
+    "M3_task3.9_closure_physical_validation": "open"
+  },
+  "source_or_test_or_git_or_claim_writes": 0
+}

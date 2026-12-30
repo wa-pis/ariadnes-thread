@@ -1,0 +1,30 @@
+{
+  "checks": [
+    "Only standard-library imports.",
+    "Fixed newly created external staging; destination existence fails closed.",
+    "Source/selection size and SHA checked before dispatch, while copying and after copying.",
+    "Sources and ancestors reject symlinks; relative destinations reject traversal.",
+    "Exclusive files; copied bytes are not rebased or transformed.",
+    "Every destination member has original absolute source, size, SHA and category.",
+    "Complete member set checked; manifest externally pinned to avoid self-hash cycle.",
+    "Maximum selected file64MiB is below100MiB.",
+    "No project import, process launch, claim, Git or canonical writes."
+  ],
+  "imports": [
+    "__future__",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "stat",
+    "time",
+    "typing"
+  ],
+  "passed": true,
+  "reviewer_prior_authorship_disclosed": true,
+  "schema": "ariadna-e47-external-retainer-static-review-v1",
+  "script": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-result-doc-draft-02/retain-scoped-result.py",
+    "sha256": "bd0837998a2c0cc91261ddda917482e3cee530276c74ef8b21df069f03ca4818"
+  }
+}

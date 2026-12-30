@@ -1,0 +1,38 @@
+{
+  "app_pid": 68882,
+  "episode": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01",
+  "label": "org.ariadna.e47.science.20261230.scoped01",
+  "preflight": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/preflight-process/process.json",
+      "sha256": "74c87935950e6f9c0540b926a887c2f944a07f5dc18841b2cf1a7a8f95589f06"
+    },
+    "receipt": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/native-preflight.json",
+      "sha256": "94d061df4d332d4492e38be6e9859b334bb8b89f4d96636f7283e95683ad9a57"
+    }
+  },
+  "publication": {
+    "head": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/head-process/process.json",
+      "sha256": "ea3f1dc5955be0d14a7616687362b2d15a6761b2583c59c5883cf292bfbd9455"
+    },
+    "qualification": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/committed-q-process/process.json",
+      "sha256": "12647c61c5da786b91062460d9cf74578032429cdfb3cede7b08a348744993bb"
+    },
+    "remote": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/remote-process/process.json",
+      "sha256": "5755e7ac63b42e1ac8cd96dc84341f775c96f385cf2acf933019bc08781b004f"
+    }
+  },
+  "qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+    "sha256": "26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b"
+  },
+  "schema": "ariadna-e47-continuous-science-preparation-inputs-v1",
+  "standing_authorization": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/authorization-update/user-request.txt",
+    "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+  }
+}

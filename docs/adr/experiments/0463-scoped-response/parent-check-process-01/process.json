@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "space_nav.research_e47.parent_check",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run",
+    "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01"
+  ],
+  "cpu_s": 1269.6012329999999,
+  "cpu_system_s": 254.162594,
+  "cpu_user_s": 1015.438639,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_clock": "monotonic",
+  "elapsed_s": 1295.4341822499991,
+  "ended_unix_ns": 1798625631523972000,
+  "maximum_resident_set_size_raw": 1774796800,
+  "maximum_resident_set_size_raw_unit": "bytes",
+  "pid": 74127,
+  "raw_wait_status": 0,
+  "resource_scope": "Actual OS wait4 for this child; not an independent process-tree sum or awake UTC duration.",
+  "returncode": 0,
+  "schema": "ariadna-e47-auxiliary-actual-process-v1",
+  "started": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-process-01/started.json",
+    "sha256": "28ec085a0caf9ec865c6695324c2fa5dee6ab35de1abdbfd3d08af1ca72076f1"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-process-01/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-process-01/stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-independent-review-01.py"
+  ],
+  "canonical_or_run_writes": 0,
+  "claims_consumed": 0,
+  "cpu_s": 4.263091,
+  "cpu_system_s": 0.912987,
+  "cpu_user_s": 3.350104,
+  "cwd": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01",
+  "elapsed_s": 4.267373458,
+  "finished_unix_ns": 1798623141852712000,
+  "finished_utc": "2026-12-30T09:32:21.852702+00:00",
+  "maximum_resident_set_size_bytes": 108527616,
+  "monotonic_ns_start": 85271379142000,
+  "monotonic_ns_stop": 85275646515458,
+  "native_or_scientific_calls": 0,
+  "pid": 74903,
+  "preparation": {
+    "bytes": 25251,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-run-01-preparation.json",
+    "sha256": "c46369cf3079562f8d06a5dcf7d6e673373b06d28180776f9335472a9de5c6bd"
+  },
+  "raw_wait_status": 0,
+  "resource_measurement": "Actual os.wait4 child resources; Darwin ru_maxrss bytes.",
+  "returncode": 0,
+  "runtime": {
+    "dont_write_bytecode": true,
+    "executable": {
+      "bytes": 6829984,
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+    },
+    "isolated": true,
+    "optimize": 0,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": [
+      3,
+      12,
+      14
+    ]
+  },
+  "schema": "ariadna-e47-saved-archive-recorded-process-v1",
+  "script": {
+    "bytes": 7256,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-independent-review-01.py",
+    "sha256": "954a073e9c70fa3c784c2f212bfbababb1ff2042924b7ae549964245546a306c"
+  },
+  "started_unix_ns": 1798623137585270000,
+  "started_utc": "2026-12-30T09:32:17.585267+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-independent-review-01.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1950,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-independent-review-01.stdout",
+    "sha256": "ca3778be5b4ac6bcfda6b5249903a98358f0f03fcb8835f29c571d7ef01d9873"
+  },
+  "wait4_pid": 74903
+}

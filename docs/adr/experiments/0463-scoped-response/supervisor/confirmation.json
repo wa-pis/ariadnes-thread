@@ -1,0 +1,27 @@
+{
+  "authorization_basis": {
+    "full_campaign_authorized": true,
+    "kind": "standing-user-instruction",
+    "new_human_exact_proposal_approval_claimed": false,
+    "no_additional_user_confirmation_required": true,
+    "request": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/authorization-update/user-request.txt",
+      "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+    },
+    "scope": "Continuous E47 model-validation episode under the standing full-campaign grant. Subsequent steps use the qualified measured scope and original physical rules without an arbitrary pair quota; successors require their own correct executable/source/runtime/seed qualification."
+  },
+  "first_retained_experiment_authorized": true,
+  "full_campaign_authorized": true,
+  "launch_plan": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/supervisor/plan.json",
+    "sha256": "e3b793eac314b93f608f72c7d3a1030b98073d5265b5f668a9a206c03878d18b"
+  },
+  "machine_execution_binding": true,
+  "proposal_sha256": "7a5f34d1796c7b906ed389aa405e761e111b657c95ba3f374beda32f6aa87fe7",
+  "qualification_sha256": "26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b",
+  "schema": "ariadna-e47-retained-confirmation-v1",
+  "standing_user_authorization": {
+    "path": "docs/adr/experiments/0460/authorization-update/user-request.txt",
+    "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+  }
+}

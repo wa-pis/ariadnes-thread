@@ -1,0 +1,361 @@
+--- a/CURRENT_STATE.md
++++ b/CURRENT_STATE.md
+@@ -2,19 +2,19 @@
+ 
+ Updated: 2026-12-30 (Europe/Samara). Keep under 60 lines.
+ 
+-## Current:183 Q admitted; publish/preflight, then scoped science
++## Current: scoped checkpoint complete; qualify combined numerical/CI repair
+ 
+-First-result evidence/ADR0461 stage is published at `9cc084f6`, with actual origin/dev verified. [ADR0462](docs/adr/0462-measure-scoped-e47-response.md) qualifies the implemented scoped response, explicit coverage expansion and original-context terminal continuation. New Q/source publication, actual remote verification and zero-arc preflight precede changed-source science.
++[ADR0462](docs/adr/0462-measure-scoped-e47-response.md) source/Q was published and actual-remote-verified at `0c0adc26`; zero-arc native preflight passed. Immutable [Q](docs/adr/experiments/0462-qualification.json) SHA `26aeb75f…` binds183 production digest `9e7a4963…`, source/runtime and genuine parent lineage. Frozen Make passed12,703 portable/53 archive skips and532 live/no skips. Both unsuccessful test-only attempts and separate monotonic/UTC caveats remain in ADR0462.
+ 
+-[ADR0460](docs/adr/0460-constrain-closure-aware-trajectory-corrections.md) first181 source/Q was published at `a2a52af1`, actual origin/dev verified, and [native preflight](docs/adr/experiments/0461-first-correction/publication-and-preflight/native-preflight.json) passed with zero arcs. Its immutable [Q](docs/adr/experiments/0460-qualification.json) SHA256 is `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`; source inventory digest `5cf7123d737fd45e293f722a1b57cba6349876753cfeefbee50239e09565569e`.
+-[ADR0461](docs/adr/0461-first-correction-result.md) / [result](docs/adr/experiments/0461-first-correction/result.json) retain one accepted full T2/conditional T3 correction and passing paired profiles. T2 position8,847,136,868.446993 m /speed15.090393837281411 m/s; T3 position8,847,136,870.337421 m /speed15.090394134719013 m/s; reserve159.93371319719733 kg. Exactly8,798 newly attempted arcs, zero reused; radius remains1.5 under measured-useful-progress. No seam/orbit closure, actual unreset arrival or physical validation; current physical rank remains unknown.
+-The [genuine old-generation cold check](docs/adr/experiments/0461-first-correction/parent-check-01/receipt.json) ran before source extension on original first181/logical repo/Q and returned0:953.633 s wall /928.679 CPU. The [independent countersign](docs/adr/experiments/0461-first-correction/parent-check-independent-review-01/countersign.json) passed after7.400 s. Full source/runtime, owner, ordered events, accepted pair, process seal and raw custody are bound; no consumed restart or new final-audit claim.
+-Accepted state remains valid; its surrogate is not admitted and all seven columns remain unresolved. The saved28-row plan does not force full refresh. Next is the selected [13-point validation](docs/adr/experiments/0462/starting-validation-plan.json) on axes3/4/6, with0/1/2/5 fixed, fine-width0.125 cap and unchanged radius1.5; no scoped measurement or successor correction has executed.
+-Fresh continuous [Q](docs/adr/experiments/0462-qualification.json) SHA256 `26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b` binds exact183 production digest `9e7a4963…`, source/runtime/seed lineage, same-generation native audits and independent admission. Frozen full Make passed12,703 portable/53 archive skips and532 live/no skips; checkout/index/claims/runtime held. Q is pre-execution evidence (`retained_executed=false`), separate from first181 Q.
+-Both unsuccessful test-only full attempts remain immutable: interpreter-alias descriptor failure, then cross-run inventory-output collision. [ADR0462](docs/adr/0462-measure-scoped-e47-response.md#completed-frozen-qualification) records their custody and the completed repeat:12,352.394255958992 monotonic Make seconds /12,234.990778 wait4 CPU seconds /1,732,067,328 maximum RSS bytes. UTC Make-launch/observer-exit endpoints and two unexplained clock differences are separate observations, not exact Make-end or uninterrupted-awake duration.
+-Frozen first-source full Make passed12,606 portable /532 live, with53 existing archive skips; wall9,970.22 s /CPU9,730.91 s /maximum RSS1,956,102,144bytes. [Suite evidence](docs/adr/experiments/0460-qualification/suite-summary.json) retains exact sources/runtime, failures and qualified transient owner scope. ADR0461 result-only publication did not repeat runtime suites; first-source Q/evidence remain immutable.
+-Initial authenticated E46 case6/7 and observed29-row [inputs](docs/adr/experiments/0460/observed-e46.json) preserve original hashes and omissions. [Fresh saved prefix verification](docs/adr/experiments/0460/custody/prefix-summary.json) passed with unchanged claims and zero scientific integrations. Earlier CI/design stages `d0609e0` /`6a08ca2d` remain published with both histories preserved.
+-Continue under the [full-campaign grant](docs/adr/experiments/0460/authorization-update/user-request.txt) after correct successor qualification/publication/preflight, without another approval prompt or arbitrary quota. The first-pair checkpoint and its genuine cold audit are complete; campaign, scoped validation and M3/task3.9 remain open. No E46 replay or periodic automation.
++[ADR0463](docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md) records12 completed T2 probes:4,410 new arcs/48,378 reused dependencies; admitted13-point coordinate response on axes3/4/6, widths0.25/0.125/cap0.125 and unchanged global radius1.5. Complementary derivatives remain undefined; physical rank unknown. The feasible first numerical point failed its exact gap1.816236565887532e-7>1e-7 before correction T2/T3; no accepted/rejected correction or coverage grant.
++
++The [genuine original-generation cold receipt](docs/adr/experiments/0463-scoped-response/parent-check-01/receipt.json) passed before extension: `047cb876…`, actual raw0/exit0/empty stderr and identical before/after. [Independent custody countersign](docs/adr/experiments/0463-scoped-response/reviews/scoped01-cold-independent-review-01/report.json) rehashed all26,462 files/831,172,291B, exact183 source/runtime/Q/driver/argv and two valid nonresume events. Cold outer resources1295.43418225 monotonic s/1269.601233 CPU s; UTC discrepancy cause undetermined. Driver guards TudatPy/SPICE only; no NumPy/SciPy-absence claim.
++
++Accepted [ADR0461 pair](docs/adr/0461-first-correction-result.md) remains unchanged: T2 position8,847,136,868.446993m/speed15.090393837281411m/s; T3 position8,847,136,870.337421m/speed15.090394134719013m/s; reserve159.93371319719733kg/radius1.5. Cumulative E47:13,208 new arcs, one accepted correction, zero physically rejected correction T2s. Immutable first181 [Q](docs/adr/experiments/0460-qualification.json), published `a2a52af1`, [first cold receipt](docs/adr/experiments/0461-first-correction/parent-check-01/receipt.json) and raw evidence retain original context; first-result stage published `9cc084f6`.
++
++Next combine prospective open-block `SOLVER_INTERIOR`1e-10→1e-12 repair and independent exact analytic objective/primal/weak-duality/norm-rounding CI755 oracle. Closed cushion1e-8, exact gap1e-7 and physical gates stay fixed. External saved candidate gap≈1.8173e-9 remains unqualified/unexecuted; original Linux CI scale4096 deviation is not yet reproduced by the toy replay. Review/regressions, fresh frozen full/source/native Q and hosted CI, publication/actual remote/preflight precede a distinct further episode from the measured response.
++
++The [latest grant](docs/adr/experiments/0463-scoped-response/authorization/user-request.txt) explicitly authorizes CI repair and continued campaign without another confirmation or arbitrary quota. E47.7/M3/task3.9, successor correction, actual unreset orbit, closure, physical validation and safety stay open. No consumed restart, old cache transfer or periodic automation. This result checkpoint changes no runtime source; runtime suites were not repeated.
+ 
+ ## Preserved interrupted E46 recovery
+ 
+--- /dev/null
++++ b/docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md
+@@ -0,0 +1,145 @@
++# 0463 — Retain the scoped E47 response and numerical certificate refusal
++
++Date: 2026-12-30 (Europe/Samara)
++Status: accepted result checkpoint; genuine original-generation cold check and independent custody review passed
++Scope / milestone: E47 / M3 task 3.9; unchanged mission and physical gates
++Measured source: published and actual-remote-verified `0c0adc26fe38b72b5de6f029a0ab75a600b87711`
++Qualification: [ADR0462 Q](experiments/0462-qualification.json), SHA256 `26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b`
++Related: [accepted pair](0461-first-correction-result.md), [scoped method](0462-measure-scoped-e47-response.md), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md)
++Supersedes: prospective execution status only; historical receipts, evidence and claims remain immutable
++Implementation / verification: this result-only checkpoint changes no runtime source and repeats no runtime suites
++
++## Context and actual result
++
++Published-source/Q verification and a passing zero-arc [native preflight](experiments/0463-scoped-response/publication-and-preflight/native-preflight.json)
++preceded `scoped-01`. It completed 12 signed T2 probes: 4,410 new arcs and
++48,378 reused native dependencies. The historical accepted baseline plus these
++12 rows forms the 13-point refresh. The [committed refresh](experiments/0463-scoped-response/run/events/event-00000000.json)
++records an admitted `coordinate-observed` response on axes 3/4/6 at normalized
++widths 0.25/0.125, local cap 0.125 and unchanged global radius 1.5. Complementary
++controls 0/1/2/5 stayed exact; their derivatives remain undefined outside this
++scope. The measured-width cap is empirical; no full-seven-control or physical
++rank follows. Actual new-arc cost matches the conditional 4,410 estimate; the
++conditional full-refresh estimate of 74,794 arcs was not executed or measured.
++
++The [next numerical attempt](experiments/0463-scoped-response/run/events/event-00000001.json)
++stopped with `numerical-error` / `uncertified-constrained-solution`. The represented
++point was feasible, but its exact-rational gap 1.816236565887532e-7 exceeded the
++unchanged 1e-7 tolerance. No correction candidate T2 or conditional T3 was
++dispatched; no correction was accepted or physically rejected, and no
++coverage-expansion condition was met. The [result](experiments/0463-scoped-response/run/result.json)
++retains the first accepted center: position 8,847,136,868.446993 m, speed
++15.090393837281411 m/s and reserve 159.93371319719733 kg. Across the first and
++scoped E47 episodes: 13,208 new arcs, one accepted correction and zero physically
++rejected correction T2s. Diagnostic probes are not accepted steps.
++
++## Verification and interpretation
++
++The [saved-data review](experiments/0463-scoped-response/reviews/actual-scoped-response-independent-review-01/report-v2.md)
++and [85-check countersign](experiments/0463-scoped-response/reviews/actual-scoped-response-independent-review-01/countersign.json)
++reconstructed represented controls/domain, endpoint columns, fine/coarse noise,
++restricted constraints and the exact certificate. The fixed left endpoint
++matched the baseline; genuine right-position columns were retained. These
++arithmetic checks alone are not a raw-native audit or physical-success claim.
++The failed gap is dominated by fine-position complementarity, not primal
++violation. This numerical failure is neither a certified restricted-subspace
++refusal nor seven-control infeasibility, a radius-shrink trigger or authority
++to buy broader coverage.
++
++The genuine [original-generation cold receipt](experiments/0463-scoped-response/parent-check-01/receipt.json),
++SHA256 `047cb876637c5d084c2b9962361213467de39dced81d4a91363cb634f58189ad`,
++was produced before source extension by the maintained producer on the original
++logical repository and exact 183-source digest
++`9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c`,
++runtime, Q and ordered event/process custody. Actual outer wait4 returned raw 0 /
++exit 0 with empty stderr; inner main check returned `artifact_valid=true`.
++Before/after bytes are identical, SHA256
++`e75d9abe91880cbbf4f5722c406fbd27e1940c6057b8086b715f994a0d10da25`.
++The checked prefix has two committed events and `resume_authorized=false`;
++its admitted coordinate model and accepted center/pair/radius are preserved.
++The prefix-view `complete=false` is not a claim that the separately sealed
++native process was interrupted.
++
++An [independent static custody countersign](experiments/0463-scoped-response/reviews/scoped01-cold-independent-review-01/report.json),
++SHA256 `5d0196d8c540925c0b32fa8fd76b11ac1c22e5a70e76995b71673dc80bdb82d5`,
++passed 26,568 comparisons, including every 26,462 raw files / 831,172,291 bytes,
++actual producer/driver/Python argv and original logical paths. It reran no
++project auditor, solver, test or science. Prior producer/model implementation
++authorship is disclosed. The saved cold driver guards TudatPy and SPICE only;
++NumPy/SciPy absence was not measured and is not asserted.
++
++## Decision, alternatives and next action
++
++Retain this completed measurement and honest numerical refusal as a separate
++result checkpoint. Repeating consumed `scoped-01`, silently widening scope,
++shrinking the radius for a numerical error, accepting solver success without
++the certificate, or loosening physical/gap gates are rejected alternatives.
++
++Saved external replay isolates the open-block solver cushion: multiplier
++1815.2316809251295 times its approximately 1e-10 cap slack accounts for almost
++the entire failed gap. A prospective one-line `SOLVER_INTERIOR` change from
++1e-10 to 1e-12 reports a genuine saved-input gap approximately 1.8173e-9; it
++remains unqualified and unexecuted for science. Closed-block cushion 1e-8,
++certificate tolerance 1e-7, measured scope/cap, objective and physical gates
++remain unchanged. A larger-multiplier stress case still honestly refuses;
++this change is not a universal convergence guarantee or physical progress.
++
++The [latest explicit authorization](experiments/0463-scoped-response/authorization/user-request.txt),
++SHA256 `55c44ca29d489b255cac35d05cee183d27ddfffa539d3bf9b958ce6bc22383b6`,
++also requires CI755 diagnosis and autonomous continuation without another
++confirmation or arbitrary research quota. The independent diagonal-fixture
++oracle finds that the old 2e-12 norm-point tolerance is not implied by its
++objective certificate. The proposed test checks exact analytic objective gap,
++primal feasibility, independent weak-duality and affine-norm rounding instead;
++it does not merely enlarge a tolerance. The original scale-4096 CI deviation
++has not been reproduced by the saved Linux toy rerun; platform/root-cause
++attribution remains open pending the full factual RCA.
++
++Next combine the evidenced numerical repair and mathematically justified CI
++oracle in one reviewed implementation stage: meaningful regressions and
++independent arithmetic, complete frozen portable/live/source/native qualification,
++new Q, publication and actual remote verification, then fresh zero-arc preflight
++and a distinct correctly admitted E47 episode. Preserve the measured response
++and accepted center; do not repeat its 12 probes without a measured reason.
++The implementation/Q stage is separate from this result publication. Continue
++the campaign after qualification; no further user approval is required.
++
++## Resources and custody
++
++| Recorded scope | Monotonic elapsed s | CPU s | Maximum RSS bytes |
++| --- | ---: | ---: | ---: |
++| Preclaim initial admission | 255.590636334 | 242.689929 | Not separately measured |
++| Recorded native-run phase | 1122.409299333 | 1117.98843 | Not isolated to this phase |
++| Observer wait4: worker lifetime | Not stated here | 1556.481162 | 1900380160 |
++| Cold producer outer wait4 | 1295.43418225 | 1269.601233 | 1774796800 |
++| Cold child: recorded internal process | 1289.761320667 | 1263.998918 | Not separately measured |
++| Independent static custody review | 2.877759583 | Not separately measured | Not separately measured |
++
++These scopes are not a measured partition or interchangeable episode totals.
++The native worker returned 0; that process return does not make the numerical
++certificate pass. Ephemeris query count is unavailable. The retained
++[cold clock observation](experiments/0463-scoped-response/cold-clock-observation-01.json)
++records a 1,593.900493792 s UTC-minus-monotonic interval difference with cause
++undetermined; no uninterrupted-awake duration or manual-sleep cause is inferred.
++[Targeted post-exit observations](experiments/0463-scoped-response/cold-sleep-inhibitor-01/cleanup-observation-01.json)
++found the three known cold/power PIDs and the corresponding temporary power
++assertion absent. Unrelated Apple assertions remained; no global-assertion or
++application-independent cold-verifier ownership claim follows.
++
++The [lossless archive report](experiments/0463-scoped-response/archive-report-01.json)
++passed complete member/part/stream verification: 26,462 native-run files,
++831,172,291 source bytes; three parts totaling 143,711,701 compressed bytes.
++Joined archive SHA256 is `9675e968aa188af66b77b5ae00f9847a0d3dd4ff9cf8b5440f48a7ae5e0505c1`;
++[custody](experiments/0463-scoped-response/archive-01/custody.json) SHA256 is
++`53bb79703a3299a63ff69312fe10accfaff285f29446f46b7b3451c227b8d6f1`.
++The [retained member manifest](experiments/0463-scoped-response/retained-members.json)
++selects original metadata, probes, owner/raw logs, publication/preflight, full old
++183-source snapshot, cold process/output, both independent reviews and latest
++authorization. Original absolute identities are preserved. The full Q tree and
++unrelated live monitoring/caches are not duplicated. No separate-host backup is
++established by this local archive.
++
++The scoped measurement and its original-generation checkpoint are complete.
++Campaign/M3/task 3.9, successor correction, actual unreset arrival, closure,
++physical validation and mission safety remain open. Revisit scope only on a
++certified/measured scientific reason under the unchanged physical contract.
+--- a/docs/adr/README.md
++++ b/docs/adr/README.md
+@@ -1,8 +1,10 @@
+-- [0462 — Measure an explicit E47 response scope](0462-measure-scoped-e47-response.md) — qualified arrival-only measurement with frozen complement, empirical local cap, explicit coverage expansion and original-context parent/unreset continuity; fresh183-source full/native Q retained, publication/preflight and scientific execution next.
+-
+-- [0461 — Retain the first E47 correction](0461-first-correction-result.md) — published/remote-verified `a2a52af1`, passed preflight and one accepted full T2/conditional T3 pair;8,798 new arcs/zero reuse, radius1.5, genuine old-generation cold check and independent custody review pass. Surrogate remains unadmitted/all seven columns unresolved; scoped successor qualified in ADR0462, with publication/preflight and execution next; closure/physical validation open.
+-
+-- [0460 — Constrain closure-aware trajectory corrections](0460-constrain-closure-aware-trajectory-corrections.md) — first181 source qualified/published: joint useful progress, symmetric closed-block caps, independent convex certificate, structured endpoints and measured trust handling;12,606 portable/532 live passes. First-pair execution/cold checkpoint complete in ADR0461; distinct scoped continuous successor is qualified in ADR0462 and awaits publication/preflight and execution.
++- [0463 — Retain the scoped E47 response and numerical certificate refusal](0463-retain-scoped-e47-response-and-certificate-refusal.md) —12 T2 probes/4,410 new arcs; scope3/4/6 refresh admitted, then certificate gap failed before correction dispatch. Accepted center unchanged; genuine original-generation cold and independent custody checks passed. Numerical/CI repair requires a distinct qualified stage; campaign/closure open.
++
++- [0462 — Measure an explicit E47 response scope](0462-measure-scoped-e47-response.md) — qualified arrival-only measurement with frozen complement, empirical local cap, explicit coverage expansion and original-context parent/unreset continuity; fresh183-source full/native Q published/remote-verified at `0c0adc26`, preflight passed; measured scoped result and numerical refusal are retained in ADR0463.
++
++- [0461 — Retain the first E47 correction](0461-first-correction-result.md) — published/remote-verified `a2a52af1`, passed preflight and one accepted full T2/conditional T3 pair;8,798 new arcs/zero reuse, radius1.5, genuine old-generation cold check and independent custody review pass. Surrogate remains unadmitted/all seven columns unresolved; scoped successor published/executed under ADR0462, with its measured response and certificate refusal in ADR0463; closure/physical validation open.
++
++- [0460 — Constrain closure-aware trajectory corrections](0460-constrain-closure-aware-trajectory-corrections.md) — first181 source qualified/published: joint useful progress, symmetric closed-block caps, independent convex certificate, structured endpoints and measured trust handling;12,606 portable/532 live passes. First-pair execution/cold checkpoint complete in ADR0461; distinct scoped continuous successor was published/preflighted and measured under ADR0462; ADR0463 retains its numerical refusal before correction dispatch.
+ 
+ - [0459 — Retain the E46 recovery partial after application-coalition termination](0459-retain-coalition-terminated-recovery.md) — OS kill cause proven; six events/37 complete observations independently replayed, four accepted corrections retained; process incomplete, gates unchanged.
+ 
+--- a/openspec/ROADMAP.md
++++ b/openspec/ROADMAP.md
+@@ -9,7 +9,7 @@
+ independent agreement for an ideal coast does not validate finite burns.
+ 
+ 
+-## Immediate priority — publish/preflight qualified scoped E47 continuation
++## Immediate priority — retain scoped checkpoint; qualify combined numerical/CI repair
+ 
+ [ADR0460](../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
+ first181 source/Q was published at `a2a52af1`, actual origin/dev verified, and
+@@ -25,16 +25,25 @@
+ Old main check returned0 after953.633 s /928.679 CPU; independent saved review
+ passed after7.400 s. The checkpoint is complete; campaign and closure remain open.
+ 
+-The accepted-center surrogate is not admitted: cumulative column drift and
+-endpoint secant defect leave all seven columns unresolved. Its recorded28-row
++The original first-pair surrogate was not admitted: cumulative column drift
++and endpoint secant defect left all seven columns unresolved. Its recorded28-row
+ plan is a requirement, not automatic full-refresh dispatch. The fresh
+ [ADR0462 Q](../docs/adr/experiments/0462-qualification.json) qualifies the183-source
+ arrival-only scope3/4/6, frozen complement, measured-width cap and restricted
+ affine certificate; full portable/live and independent admission passed. Preserve
+ both failed test-only attempts and separate monotonic/UTC records in ADR0462.
+-Next publish/remote-verify source/Q, pass zero-arc preflight and immediately
+-measure the selected13-point scope. Actual scoped validation has not executed;
+-a restricted refusal cannot establish seven-control infeasibility.
++[ADR0463](../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md) records
++published/remote-verified `0c0adc26`, passed zero-arc preflight and12 complete
++T2 probes/4,410 new arcs. Scoped response admitted; certificate gap then failed
++before any correction dispatch. Accepted center and radius remain unchanged.
++Genuine original-generation cold and independent full-file custody checks now
++pass before extension; [ADR0463](../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md)
++retains exact receipt/process/resource pins. Next combine the minimal open-block
++solver-cushion repair and independently justified CI755 analytic oracle in one
++reviewed, freshly qualified/published stage before distinct further science.
++The saved candidate remains unqualified/unexecuted; the original Linux CI
++scale4096 discrepancy has not yet been reproduced by the toy replay. This
++numerical refusal grants no coverage expansion or seven-control infeasibility.
+ 
+ The immutable [first Q](../docs/adr/experiments/0460-qualification.json)
+ SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
+@@ -43,10 +52,10 @@
+ publication, no runtime suite was repeated. Preserve that Q, genuine old
+ cold proof, raw evidence and consumed rights through any successor source change.
+ 
+-The [full-campaign authorization](../docs/adr/experiments/0460/authorization-update/user-request.txt)
++The [latest CI755/full-campaign authorization](../docs/adr/experiments/0463-scoped-response/authorization/user-request.txt)
+ requires continued correctly qualified iterations without another approval prompt
+-or arbitrary iteration/refresh/time quota. Publish/preflight the qualified
+-successor, then execute necessary validation and continue through full T2,
++or arbitrary iteration/refresh/time quota. Retain the completed checkpoint and
++qualify/publish/preflight the necessary numerical repair, then continue through full T2,
+ conditional T3 and actual unreset confirmation. Mission, vehicle, seven controls,
+ physics and original gates remain. No seam/orbit closure or physical validation
+ is claimed; M3/task3.9 remains open and periodic automation stays paused.
+--- a/openspec/changes/refine-physical-trajectory/design.md
++++ b/openspec/changes/refine-physical-trajectory/design.md
+@@ -17,7 +17,9 @@
+ unused and continue the original actual forward entry into unreset arrival;
+ never fabricate a new predictor anchor. The fresh [ADR0462 Q](../../../docs/adr/experiments/0462-qualification.json)
+ qualifies this183-source implementation with full portable/live and independent
+-admission; source/Q publication and preflight still precede changed-source science.
++admission; its source/Q was published at `0c0adc26`, actual remote verified and
++zero-arc preflight passed. ADR0463 retains the measured scoped response and
++genuine original-generation cold checkpoint; later source changes require a new Q.
+ 
+ Preserve ADR0459's operational prerequisite. Qualify the manually initiated
+ worker/observer outside the interactive application's macOS coalition using
+@@ -114,8 +116,17 @@
+ The accepted-parent bridge, scoped execution/cold replay and imported-parent
+ unreset implementation are qualified by the fresh183-source Q. Preserve both
+ unsuccessful test-only full attempts and the separate resource/clock observations
+-in ADR0462. Actual scoped measurement, model assimilation and any unreset
+-confirmation have not executed; publication/preflight remain next.
++in ADR0462. [ADR0463](../../../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md)
++records actual publication/preflight,12 complete T2 probes and an admitted
++coordinate refresh. The following feasible point failed the exact gap tolerance
++before correction dispatch; it is numerical error, not a certified restricted
++refusal or expansion grant. Genuine original-generation cold and independent
++full-file custody checks passed before source extension. Preserve the original183
++source/Q/runtime/logical paths and raw event/process seal. Next combine the
++minimal open-block cushion repair and independently justified CI755 analytic
++oracle in one reviewed fresh full/native Q before distinct further science;
++closed cushion1e-8, exact gap1e-7 and all physical gates stay fixed. Any actual
++unreset confirmation and accepted successor correction remain open.
+ A scoped refusal does not establish seven-control infeasibility; broader coverage
+ requires justified explicit selection. No consumed claim or old-context cache reuse.
+ The original E46 case6 speed was47.48 m/s; the current accepted pair is about
+--- a/openspec/changes/refine-physical-trajectory/proposal.md
++++ b/openspec/changes/refine-physical-trajectory/proposal.md
+@@ -1,12 +1,18 @@
+-## Current — publish/preflight qualified scoped E47 continuation
++## Current — retain measured scope and resolve certificate refusal
+ 
+ [ADR0462](../../../docs/adr/0462-measure-scoped-e47-response.md) specifies the
+ scoped measurement, empirical local action cap, evidence-bound coverage
+ expansion and original-context parent/unreset contracts. Fresh
+ [Q](../../../docs/adr/experiments/0462-qualification.json) now qualifies the183-source
+ implementation with complete frozen portable/live and independent native
+-admission. Source/Q publication, actual remote verification and zero-arc
+-preflight remain pending; next execute the selected scoped science.
++admission. Source/Q `0c0adc26` was published/remote-verified and preflight passed.
++[ADR0463](../../../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md)
++retains12 completed T2 probes and an admitted scoped refresh, followed by a
++numerical certificate refusal before correction dispatch. Genuine original-generation
++cold and independent custody checks passed before source extension; accepted
++center/pair/radius and admitted response scope held. Retain that result checkpoint
++separately, then combine the evidenced minimal numerical repair and independently
++justified CI755 analytic oracle in one freshly qualified implementation stage.
+ 
+ [ADR0460](../../../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
+ implemented joint useful progress, symmetric closed-block fine/coarse constraints,
+@@ -30,18 +36,19 @@
+ passed after7.400 s and binds actual owner, pair, ordered events and process/raw
+ custody. E47.5 first-source qualification/publication and E47.6 checkpoint are complete.
+ 
+-The accepted center remains valid, while its new surrogate is not admitted:
+-cumulative-column-drift and endpoint-secant-outside-measured-envelope leave all
+-seven columns unresolved. The saved28-observation plan does not mandate an
++The accepted center remains valid. Its original first-pair surrogate was not
++admitted: cumulative-column-drift and endpoint-secant-outside-measured-envelope
++left all seven columns unresolved before the selected scoped measurement. The saved28-observation plan does not mandate an
+ automatic full refresh. The qualified cheaper arrival-only response on
+ axes3/4/6 keeps its complement fixed and uses a measured-width cap and scoped
+-cold numerical proof. The actual13-point measurement and assimilation have not
+-executed. Both unsuccessful test-only full attempts and clock caveats remain
+-retained in ADR0462. E47.7
++cold numerical proof. The actual13-point refresh is recorded and admitted;
++its first feasible numerical point failed the unchanged certificate tolerance,
++not a physical T2 gate. No coverage expansion follows. Both unsuccessful
++test-only full attempts and clock caveats remain retained in ADR0462. E47.7
+ continues through genuine E47-parent admission, necessary validation and actual
+ unreset confirmation, preserving immutable first-source/Q/evidence and claims.
+ 
+-The [full-campaign authorization](../../../docs/adr/experiments/0460/authorization-update/user-request.txt)
++The [latest CI755/full-campaign authorization](../../../docs/adr/experiments/0463-scoped-response/authorization/user-request.txt)
+ authorizes continued correctly qualified iterations without another approval
+ prompt. A checkpoint, rejection, elapsed time or lack of another message alone
+ SHALL NOT end the campaign. Preserve d0004-t0001, dates, engines/TudatPy/SPICE,
+--- a/openspec/changes/refine-physical-trajectory/tasks.md
++++ b/openspec/changes/refine-physical-trajectory/tasks.md
+@@ -6,11 +6,16 @@
+ - [x] E47.4: integrate optional numerical-policy hooks into the existing durable controller/store and measured trust categories, preserving historical defaults and unchanged full T2/conditional T3/cutoff/mass/unreset confirmation. Verify committed-event replay, actual forecast defects, unsuitable/numerical/model/nonlinear/physical refusal distinctions, exact reuse, first failures, historical replay and tampering. **Verified:** committed replay/refusal/tamper tests and [seven-path default-None parity](../../../docs/adr/experiments/0460-qualification/evidence/focused/custody__default-parity-02__comparison.json) passed in isolated processes; physical store/helpers and original gates are preserved.
+ - [x] E47.5: qualify actual cold-process static/propose/check and maintained native entry through injected data/evaluation boundaries, authenticated retained static domain, focused tests, Ruff, strict OpenSpec and complete frozen portable/live Make on the integrated executable tree. Qualify ADR0459's manually initiated, application-independent one-shot owner on artificial lifecycle/cancel/death/duplicate cases, with exact runtime/plan binding and no schedule/restart. Retain exact sources/runtime/remote identity, all failures, honest resources and independent review; publish and verify each completed stage. **First-source qualification/publication complete:** [Q](../../../docs/adr/experiments/0460-qualification.json) SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`, exact181 sources/runtime, [full Make](../../../docs/adr/experiments/0460-qualification/suite-summary.json)12,606 portable/53 historical skips and532 live/no skips, same-generation raw native audits, real cold saved/seed entries, raw artificial lifecycle proof and independent review. Implementation/Q published at `a2a52af1`, actual origin/dev verified and [native preflight](../../../docs/adr/experiments/0461-first-correction/publication-and-preflight/native-preflight.json) passed. This immutable first-source Q is not continuous-campaign qualification.
+ - [x] E47.6: prepare the first concrete physical experiment at the most informative authenticated center, with exact proposed controls, predicted SI effects, fine/coarse uncertainty/certificate/domain checks, original physical acceptance criteria, exact saved-dependency compatibility, estimated resources and independent review. Publish/remote-verify completed qualification/proposal, check runtime/SPICE, disk, nonconflicting owner, permanent custody and scientific preflight, then derive a concrete pinned confirmation/launch plan from the explicit full-campaign authorization and launch without another user prompt. Verify exact native ownership and retain the first T2/conditional T3/audit checkpoint; no arbitrary research quotas or old periodic automation. **Checkpoint complete [ADR0461](../../../docs/adr/0461-first-correction-result.md):** published/remote-verified `a2a52af1`, passed actual preflight/owner, one accepted T2/conditional T3 pair with passing profiles; T2 position8,847,136,868.446993 m /speed15.090393837281411 m/s; T3 position8,847,136,870.337421 m /speed15.090394134719013 m/s; reserve159.93371319719733 kg. Exactly8,798 new arcs/zero reuse, unchanged radius1.5. [Genuine old-generation cold check](../../../docs/adr/experiments/0461-first-correction/parent-check-01/receipt.json) returned0 before extension (953.633 s wall /928.679 CPU); [independent countersign](../../../docs/adr/experiments/0461-first-correction/parent-check-independent-review-01/countersign.json) passed after7.400 s. No seam/orbit closure, unreset arrival, physical-rank or physical-validation claim.
+-- [ ] E47.7: automatically continue from each independently checked accepted E47 pair/model/radius through correctly qualified distinct episodes, minimal validation or necessary algorithm correction; preserve prior source/Q/raw evidence and consumed rights. Verify accepted/surrogate/validation-required successor admission, exact source/runtime lineage, no old cache/claim reuse, independent cold replay and the full source-change qualification required by the actual implementation. Stop the campaign only for authenticated final unreset result or a demonstrated objective scientific/technical blocker, never solely at the first pair, a single rejection, elapsed time or lack of another user message. **Ongoing:** genuine first181 E47-parent cold proof and independent custody review are complete. Accepted-center surrogate is not admitted: cumulative column drift/endpoint secant defect leave all seven columns unresolved; the saved28-observation plan does not force a full refresh. The183-source scoped implementation is qualified by fresh ADR0462 Q after12,703 portable/532 live passes and independent native admission; both failed test-only attempts and separate monotonic/UTC observations remain preserved. Publish/remote-verify source/Q and pass zero-arc preflight, then immediately execute the selected13-point validation on axes3/4/6 with frozen complement and fine-width0.125 cap. Actual scoped response/assimilation, successor corrections and any unreset result remain open; preserve original source/Q/parent proof and consumed rights.
++- [ ] E47.7: automatically continue from each independently checked accepted E47 pair/model/radius through correctly qualified distinct episodes, minimal validation or necessary algorithm correction; preserve prior source/Q/raw evidence and consumed rights. Verify accepted/surrogate/validation-required successor admission, exact source/runtime lineage, no old cache/claim reuse, independent cold replay and the full source-change qualification required by the actual implementation. Stop the campaign only for authenticated final unreset result or a demonstrated objective scientific/technical blocker, never solely at the first pair, a single rejection, elapsed time or lack of another user message. **Ongoing:** genuine first181 E47-parent cold proof and independent custody review are complete. The original first-pair surrogate was not admitted: cumulative column drift/endpoint secant defect left all seven columns unresolved; its saved28-observation plan did not force a full refresh. The183-source scoped implementation is qualified by fresh ADR0462 Q after12,703 portable/532 live passes and independent native admission; both failed test-only attempts and separate monotonic/UTC observations remain preserved. Published/remote-verified `0c0adc26` passed zero-arc preflight; [ADR0463](../../../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md) records12 complete T2 probes/4,410 new arcs and an admitted13-point scope3/4/6 refresh. The feasible next numerical point failed its exact gap certificate before correction dispatch. Genuine original-generation cold and independent full-file custody checks passed before source extension; exact183 source/runtime/Q, admitted scope and accepted center/pair/radius held. Successor correction/unreset outcome remain open; numerical refusal grants no broader coverage or radius shrink, and consumed rights stay permanent.
+ 
+ - [x] E47.7a: implement ADR0462 original-context parent admission, explicit preclaim starting actions and deferred historical-predictor terminal route. Verify genuine saved first-parent assembly, scoped model-kind handoff, unchanged source/runtime/raw context, last-parent candidate refusal, real-store imported closed-prefix arrivals and cold replay without dispatch; retain all fixture failures. **Implementation qualified:** fresh [ADR0462 Q](../../../docs/adr/experiments/0462-qualification.json), full frozen regression and independent native admission passed. This closes implementation/qualification, not actual imported-terminal science.
+-- [x] E47.7b: implement selected arrival-only validation, unknown complementary columns, measured fine-width action cap and exact restricted-box certificate. Verify fixed-forward common-shift rejection, represented controls/domain, partial probes, accepted-center revalidation, independent rational oracle and explicit authenticated-refusal coverage expansion with symmetric durable replay. Verify imported observed scoped response cannot trigger an unselected full refresh. **Implementation qualified:** ADR0462 full/native Q and independent oracles passed. Actual13-point measurement and model assimilation remain E47.7 scientific work.
+-- [ ] E47.7c: qualify all integrated successor actions through actual cold entry/data boundaries, independent source/API review, authenticated static retained domain, Ruff/strict OpenSpec and frozen full portable/live Make with exact source/runtime/remote/index/claims snapshots. Publish the distinct Q/source, actually verify origin/dev, preflight and start the next uniquely owned episode under the standing grant; no first181 Q carry-over. **Qualification complete; task still open:** new Q is admitted, but publication, actual remote verification, zero-arc preflight and actual distinct episode start are pending. Starting the episode does not complete scoped validation, E47.7 or M3.
++- [x] E47.7b: implement selected arrival-only validation, unknown complementary columns, measured fine-width action cap and exact restricted-box certificate. Verify fixed-forward common-shift rejection, represented controls/domain, partial probes, accepted-center revalidation, independent rational oracle and explicit authenticated-refusal coverage expansion with symmetric durable replay. Verify imported observed scoped response cannot trigger an unselected full refresh. **Implementation qualified:** ADR0462 full/native Q and independent oracles passed. The actual13-point scoped refresh and genuine original-generation cold replay are now verified in ADR0463. No successor correction is inferred.
++- [x] E47.7c: qualify all integrated successor actions through actual cold entry/data boundaries, independent source/API review, authenticated static retained domain, Ruff/strict OpenSpec and frozen full portable/live Make with exact source/runtime/remote/index/claims snapshots. Publish the distinct Q/source, actually verify origin/dev, preflight and start the next uniquely owned episode under the standing grant; no first181 Q carry-over. **Published/preflighted/started:** actual source/Q `0c0adc26` was remote-verified, native preflight returned0 with zero arcs and uniquely owned scoped01 executed. Actual scoped measurement and numerical refusal are retained in ADR0463; this closes publication/startup, not campaign/M3 or original-generation cold verification.
++
++
++- [x] E47.7d: execute the selected signed two-width scope3/4/6 measurement under published Q, actual zero-arc preflight and qualified one-shot ownership; retain probes, admitted/refused response and first numerical decision without promoting diagnostics to a correction. **Measured ADR0463:**12 complete T2 probes/4,410 new arcs/48,378 reused dependencies, admitted13-point coordinate refresh, widths0.25/0.125/cap0.125/radius1.5. First numerical gap failed before any correction T2/T3; zero accepted or physically rejected corrections. Original-generation cold verification remains separate.
++- [x] E47.7e: finish the original-generation cold check and independently retain its genuine receipt/source/event/process custody before source extension. **Verified ADR0463:** receipt `047cb876…`, actual outer raw0/exit0/empty stderr, identical before/after; independent26,568 checks rehashed all26,462 files/831,172,291B and verified exact183 source/runtime/Q/driver/argv/logical paths, two valid nonresume events and unchanged accepted center/pair/radius with admitted coordinate scope. This closes the measured checkpoint only; no correction or wider-coverage grant.
++- [ ] E47.7f: under the latest explicit CI755/campaign grant, combine the evidenced open-block `SOLVER_INTERIOR`1e-10→1e-12 repair and independently derived analytic objective/primal/weak-duality/norm-rounding CI oracle. Verify meaningful old-source regressions, saved actual operands, all four objective scales and platform/BLAS facts without an arbitrary point-tolerance relaxation; preserve original CI failure and incomplete reproduction evidence. Closed cushion1e-8, exact gap1e-7 and physical gates remain fixed. Complete reviewed fresh frozen portable/live/source/native Q and hosted CI, publish/verify actual remote and preflight, then immediately continue a distinct correctly admitted episode from the measured response. External candidate remains unqualified/unexecuted; do not repeat consumed scoped01 or classify numerical error as coverage refusal. Campaign/E47.7/M3 remain open.
+ 
+ ## E46 recovery — preserve interrupted balanced work
+ 

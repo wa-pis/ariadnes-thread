@@ -1,0 +1,20 @@
+2026-12-30 14:38:22 +0400 
+Assertion status system-wide:
+   BackgroundTask                 1
+   ApplePushServiceTask           0
+   UserIsActive                   0
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            0
+Listed by owning process:
+   pid 92238(AddressBookSourceSync): [0x0001523900018deb] 00:00:27 PreventUserIdleSystemSleep named: "Address Book Source Sync"  
+	Timeout will fire in 1772 secs Action=TimeoutActionTurnOff
+   pid 384(dasd): [0x00015239000b8ded] 00:00:27 ApplePushServiceTask named: "DASActivity:501:com.apple.AddressBook.ScheduledSync"  
+	Created for PID: 92238. 
+   pid 384(dasd): [0x000150fa000b8d6a] 00:05:46 BackgroundTask named: "DASActivity:501:com.apple.Safari.SafeBrowsing.BrowsingDatabases.Update"  
+	Created for PID: 2327. 
+No kernel assertions.

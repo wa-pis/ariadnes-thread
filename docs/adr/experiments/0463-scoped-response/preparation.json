@@ -1,0 +1,147 @@
+{
+  "absent_job_observation": {
+    "argv": [
+      "/bin/launchctl",
+      "print",
+      "gui/501/org.ariadna.e47.science.20261230.scoped01"
+    ],
+    "returncode": 113,
+    "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.science.20261230.scoped01\" in domain for user gui: 501\n",
+    "stdout": ""
+  },
+  "app_identity": {
+    "argv": [
+      "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+    ],
+    "birth": [
+      1798564960,
+      317228
+    ],
+    "coalitions": [
+      18427,
+      21091
+    ],
+    "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+    "pid": 68882,
+    "ppid": 1
+  },
+  "available_disk_bytes": 168755200000,
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "confirmation": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/supervisor/confirmation.json",
+    "sha256": "e7d88d23cb9f91e395a08ec92bd44603ac5b94f6eff4c81e5606f70d2daadd0f"
+  },
+  "execution_binding_created": true,
+  "head": "0c0adc26fe38b72b5de6f029a0ab75a600b87711",
+  "helper": {
+    "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+    "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+  },
+  "inputs": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/science-inputs.json",
+    "sha256": "ad891ade708a49363ffa174c1e17764e627ce6c731f69a99b5069001602ed86a"
+  },
+  "job": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/supervisor/job.plist",
+    "sha256": "5c575230253cb7a6d0903451fb5d77bccdd6ae95ba2ed5e794f2efe3e01c9670"
+  },
+  "launch_performed": false,
+  "launchctl_target": "gui/501/org.ariadna.e47.science.20261230.scoped01",
+  "manual_commands": {
+    "bootstrap_idle": [
+      "/bin/launchctl",
+      "bootstrap",
+      "gui/501",
+      "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/supervisor/job.plist"
+    ],
+    "kickstart_separately": [
+      "/bin/launchctl",
+      "kickstart",
+      "gui/501/org.ariadna.e47.science.20261230.scoped01"
+    ],
+    "verify_loaded_idle_before_kickstart": [
+      "/bin/launchctl",
+      "print",
+      "gui/501/org.ariadna.e47.science.20261230.scoped01"
+    ]
+  },
+  "native_argv_after_helper_binds_confirmation_and_plan": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "space_nav.research_e47.native_entry",
+    "run",
+    "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+    "26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b",
+    "--confirmation",
+    "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/supervisor/confirmation.json",
+    "--confirmation-sha256",
+    "e7d88d23cb9f91e395a08ec92bd44603ac5b94f6eff4c81e5606f70d2daadd0f",
+    "--launch-plan",
+    "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/supervisor/plan.json",
+    "--launch-plan-sha256",
+    "e3b793eac314b93f608f72c7d3a1030b98073d5265b5f668a9a206c03878d18b"
+  ],
+  "native_integrations": 0,
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/supervisor/plan.json",
+    "sha256": "e3b793eac314b93f608f72c7d3a1030b98073d5265b5f668a9a206c03878d18b"
+  },
+  "power_assertion_created": false,
+  "preflight": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/preflight-process/process.json",
+      "sha256": "74c87935950e6f9c0540b926a887c2f944a07f5dc18841b2cf1a7a8f95589f06"
+    },
+    "receipt": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/native-preflight.json",
+      "sha256": "94d061df4d332d4492e38be6e9859b334bb8b89f4d96636f7283e95683ad9a57"
+    }
+  },
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-science-preparation-02/prepare-continuous-science.py",
+    "sha256": "4637f846c7975f8b2a8f163fde2eae15837edeeb8a66fdbf151907eb8b8741b0"
+  },
+  "publication": {
+    "head": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/head-process/process.json",
+      "sha256": "ea3f1dc5955be0d14a7616687362b2d15a6761b2583c59c5883cf292bfbd9455"
+    },
+    "qualification": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/committed-q-process/process.json",
+      "sha256": "12647c61c5da786b91062460d9cf74578032429cdfb3cede7b08a348744993bb"
+    },
+    "remote": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/remote-process/process.json",
+      "sha256": "5755e7ac63b42e1ac8cd96dc84341f775c96f385cf2acf933019bc08781b004f"
+    }
+  },
+  "qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+    "sha256": "26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b"
+  },
+  "runtime": {
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "machine": "arm64",
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501,
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+  },
+  "schema": "ariadna-e47-continuous-science-preparation-v1",
+  "scope": "Preparation only; no lease reservation. Native owner/admission/lease/claim gates recheck at actual launch; the continuous183 entry validates the selected measured scope before dynamic proposals. No arbitrary pair quota or global closure claim.",
+  "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+  "standing_authorization": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/authorization-update/user-request.txt",
+    "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "claim_preserved": true,
+  "claims_deleted": 0,
+  "cold_check_separate_and_pending": true,
+  "identities": {
+    "parent": {
+      "actual": null,
+      "exact_original_identity_gone": true,
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/supervisor/plan.json"
+        ],
+        "birth": [
+          1798621083,
+          914247
+        ],
+        "coalitions": [
+          50113,
+          50114
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 70035,
+        "ppid": 1
+      }
+    },
+    "self": {
+      "actual": null,
+      "exact_original_identity_gone": true,
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "space_nav.research_e47.native_entry",
+          "run",
+          "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run",
+          "/Users/agrudin/dev/my/ariadna",
+          "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+          "26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b",
+          "--confirmation",
+          "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/supervisor/confirmation.json",
+          "--confirmation-sha256",
+          "e7d88d23cb9f91e395a08ec92bd44603ac5b94f6eff4c81e5606f70d2daadd0f",
+          "--launch-plan",
+          "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/supervisor/plan.json",
+          "--launch-plan-sha256",
+          "e3b793eac314b93f608f72c7d3a1030b98073d5265b5f668a9a206c03878d18b"
+        ],
+        "birth": [
+          1798621084,
+          6694
+        ],
+        "coalitions": [
+          50113,
+          50114
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 70038,
+        "ppid": 70035
+      }
+    }
+  },
+  "native_process_sealed_members": 26461,
+  "observer_exit": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/supervisor/observer-exit.json",
+    "sha256": "b804d99da838e54788c80b7988c3bf121a9e2d4e3a48c68a40a5a4caa1b30f25"
+  },
+  "power_cleanup": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/sleep-inhibitor-scoped-01/finished/result.json",
+    "sha256": "7d9a0594a5911e9ee50097ed90f9d19e0c90dc0cfd21310a78138a49ca865e05"
+  },
+  "restart_performed": false,
+  "result": {
+    "accepted_steps": 0,
+    "current_physical_rank": null,
+    "last_center_hex": [
+      "0x1.84824c7f80fa5p-3",
+      "0x1.2fd3b0cb3fe78p-3",
+      "0x1.58f0850577bb1p+11",
+      "-0x1.8ec5a95839b04p+1",
+      "-0x1.ac0cad501ee7bp-4",
+      "0x1.8a45f5a3868cep+11",
+      "0x1.83ba77ff3c44dp+1"
+    ],
+    "last_t2": "baseline-T2",
+    "last_t3": "baseline-T3",
+    "orbit_closure": false,
+    "outcome": "uncertified-constrained-solution",
+    "physical_validation": false,
+    "schema": "ariadna-e47-continuation-v1"
+  },
+  "run_process": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/process.json",
+    "sha256": "737399ee4274b087c6084aced18e357b93ba71cce1c60f748d1e5d3ad96f3a62"
+  },
+  "run_process_resources": {
+    "cpu_s": 1117.9884299999999,
+    "elapsed_s": 1122.4092993329978,
+    "ephemeris_query_count": null,
+    "ephemeris_query_count_status": "unavailable",
+    "maximum_resident_set_size": 1900380160,
+    "ownership_sha256": "49cf3a0887911791fd87fb105051e1da7fa6da95e3b8892651a21642a31a58f3",
+    "preclaim_initial_admission_cpu_s": 242.689929,
+    "preclaim_initial_admission_elapsed_s": 255.59063633400365,
+    "retained_bytes": 827359163,
+    "status": "returned"
+  },
+  "schema": "ariadna-e47-scoped-exit-verification-v1",
+  "science_job": {
+    "argv": [
+      "/bin/launchctl",
+      "print",
+      "gui/501/org.ariadna.e47.science.20261230.scoped01"
+    ],
+    "returncode": 113,
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/exit-verification-01/job.stderr",
+      "sha256": "c22556aa4bc95d37c7aa9451367c86806aa5e9db347c156c351e0b84b498c1b4"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/exit-verification-01/job.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope": "OS process/job/power completion and saved scalar summary; not independent replay of native/model/certificate decisions.",
+  "utc": "2026-12-30T09:26:29.733939+00:00"
+}

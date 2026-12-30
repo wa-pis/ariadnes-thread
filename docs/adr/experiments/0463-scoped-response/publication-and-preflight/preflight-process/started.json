@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "space_nav.research_e47.native_entry",
+    "preflight",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/native-preflight.json",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification.json",
+    "26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "environment_overrides": {
+    "GIT_OPTIONAL_LOCKS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "kind": "native-preflight",
+  "recorder": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-science-preparation-02/record-process.py",
+    "sha256": "22a460fe793851b4e7ffbe89bc2fbb211fe9b69a4b1d15f236a46a886fd68ed8"
+  },
+  "request": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/preflight-request.json",
+    "sha256": "feadf7fa256b4c0a44e30fcde6fde4ca01443ea418437c53c11809b8a2d85b50"
+  },
+  "runtime": {
+    "dont_write_bytecode": true,
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "isolated": true,
+    "machine": "arm64",
+    "optimize": 0,
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501
+  },
+  "schema": "ariadna-e47-recorded-process-start-v1",
+  "started_unix_ns": 1798620577865501000
+}

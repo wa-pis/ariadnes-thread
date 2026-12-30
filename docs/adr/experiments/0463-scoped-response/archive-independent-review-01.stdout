@@ -1,0 +1,49 @@
+{
+  "all_current_source_file_hashes_verified": true,
+  "archive_bytes": 831172291,
+  "archive_directories": 33,
+  "archive_files": 26462,
+  "authorship_disclosure": "Custody agent adapted producer and this separate stream verifier from the previously proven first01 scripts; algorithmic cross-check, not unaffiliated authorship.",
+  "checkout_parent_archive_writes": 0,
+  "claims_consumed": 0,
+  "custody": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-01/custody.json",
+    "sha256": "53bb79703a3299a63ff69312fe10accfaff285f29446f46b7b3451c227b8d6f1"
+  },
+  "elapsed_s": 4.229703208009596,
+  "extracted_files": 0,
+  "joined_archive_bytes": 143711701,
+  "joined_archive_sha256": "9675e968aa188af66b77b5ae00f9847a0d3dd4ff9cf8b5440f48a7ae5e0505c1",
+  "lossless_stream_decode_verified": true,
+  "member_manifest_exactly_equals_old_checker_parent_files": true,
+  "native_calls": 0,
+  "parent_check_before": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01/before.json",
+    "sha256": "e75d9abe91880cbbf4f5722c406fbd27e1940c6057b8086b715f994a0d10da25"
+  },
+  "parts": [
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-000",
+      "sha256": "0cee9bf99df2beb9143e5f915e1e5bc236b5b6d997c11c46f8a4f48b76e4bc78"
+    },
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-001",
+      "sha256": "dd9f7aa98535316cf2fde153a8bfddb5fc563408db7809f86960c2de71f5f7a2"
+    },
+    {
+      "bytes": 9493973,
+      "path": "raw.tar.gz.part-002",
+      "sha256": "68e05f347a6c4696b4897b24d1ea030860dbdf4b21f70e57f58e0a6851148ba4"
+    }
+  ],
+  "passed": true,
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/archive-run-01.py",
+    "sha256": "e0dfcfd6e9d2baad7fc16dfd61b94d4cbd580fd159afcfb15861d048592c7717"
+  },
+  "schema": "ariadna-e47-saved-run-stream-archive-review-v1",
+  "scientific_imports": [],
+  "sealed_process_digest_map_exact": true
+}

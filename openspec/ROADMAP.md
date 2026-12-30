@@ -9,7 +9,7 @@ open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
 
 
-## Immediate priority — publish/preflight qualified scoped E47 continuation
+## Immediate priority — retain scoped checkpoint; qualify combined numerical/CI repair
 
 [ADR0460](../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
 first181 source/Q was published at `a2a52af1`, actual origin/dev verified, and
@@ -25,16 +25,25 @@ bind original source/runtime/Q, actual owner, full pair, events and process seal
 Old main check returned0 after953.633 s /928.679 CPU; independent saved review
 passed after7.400 s. The checkpoint is complete; campaign and closure remain open.
 
-The accepted-center surrogate is not admitted: cumulative column drift and
-endpoint secant defect leave all seven columns unresolved. Its recorded28-row
+The original first-pair surrogate was not admitted: cumulative column drift
+and endpoint secant defect left all seven columns unresolved. Its recorded28-row
 plan is a requirement, not automatic full-refresh dispatch. The fresh
 [ADR0462 Q](../docs/adr/experiments/0462-qualification.json) qualifies the183-source
 arrival-only scope3/4/6, frozen complement, measured-width cap and restricted
 affine certificate; full portable/live and independent admission passed. Preserve
 both failed test-only attempts and separate monotonic/UTC records in ADR0462.
-Next publish/remote-verify source/Q, pass zero-arc preflight and immediately
-measure the selected13-point scope. Actual scoped validation has not executed;
-a restricted refusal cannot establish seven-control infeasibility.
+[ADR0463](../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md) records
+published/remote-verified `0c0adc26`, passed zero-arc preflight and12 complete
+T2 probes/4,410 new arcs. Scoped response admitted; certificate gap then failed
+before any correction dispatch. Accepted center and radius remain unchanged.
+Genuine original-generation cold and independent full-file custody checks now
+pass before extension; [ADR0463](../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md)
+retains exact receipt/process/resource pins. Next combine the minimal open-block
+solver-cushion repair and independently justified CI755 analytic oracle in one
+reviewed, freshly qualified/published stage before distinct further science.
+The saved candidate remains unqualified/unexecuted; the original Linux CI
+scale4096 discrepancy has not yet been reproduced by the toy replay. This
+numerical refusal grants no coverage expansion or seven-control infeasibility.
 
 The immutable [first Q](../docs/adr/experiments/0460-qualification.json)
 SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
@@ -43,10 +52,10 @@ native qualification and exact first181 sources/runtime. At ADR0461 result-only
 publication, no runtime suite was repeated. Preserve that Q, genuine old
 cold proof, raw evidence and consumed rights through any successor source change.
 
-The [full-campaign authorization](../docs/adr/experiments/0460/authorization-update/user-request.txt)
+The [latest CI755/full-campaign authorization](../docs/adr/experiments/0463-scoped-response/authorization/user-request.txt)
 requires continued correctly qualified iterations without another approval prompt
-or arbitrary iteration/refresh/time quota. Publish/preflight the qualified
-successor, then execute necessary validation and continue through full T2,
+or arbitrary iteration/refresh/time quota. Retain the completed checkpoint and
+qualify/publish/preflight the necessary numerical repair, then continue through full T2,
 conditional T3 and actual unreset confirmation. Mission, vehicle, seven controls,
 physics and original gates remain. No seam/orbit closure or physical validation
 is claimed; M3/task3.9 remains open and periodic automation stays paused.

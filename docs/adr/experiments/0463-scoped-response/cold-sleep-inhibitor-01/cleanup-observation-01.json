@@ -1,0 +1,31 @@
+{
+  "schema": "ariadna-e47-cold-temporary-power-cleanup-v1",
+  "observed_command_outputs": true,
+  "known_pids": [
+    74127,
+    74142,
+    78080
+  ],
+  "targeted_ps_argv": [
+    "/bin/ps",
+    "-p",
+    "74127,74142,78080",
+    "-o",
+    "pid=,ppid=,lstart=,command="
+  ],
+  "targeted_ps_returncode": 1,
+  "known_pids_absent": true,
+  "pmset_argv": [
+    "/usr/bin/pmset",
+    "-g",
+    "assertions"
+  ],
+  "pmset_returncode": 0,
+  "power_pid_assertion_absent": true,
+  "cold_actual_exit": 0,
+  "caffeinate_actual_exit": 0,
+  "claims_deleted": 0,
+  "system_settings_changed": false,
+  "restart_performed": false,
+  "scope": "Targeted post-exit OS observations; does not assert absence of unrelated system power assertions or app-independent ownership of the saved-only verifier."
+}

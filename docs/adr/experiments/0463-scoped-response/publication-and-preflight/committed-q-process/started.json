@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/Users/agrudin/dev/my/ariadna",
+    "show",
+    "HEAD:docs/adr/experiments/0462-qualification.json"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "environment_overrides": {
+    "GIT_OPTIONAL_LOCKS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "kind": "publication-read",
+  "recorder": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-science-preparation-02/record-process.py",
+    "sha256": "22a460fe793851b4e7ffbe89bc2fbb211fe9b69a4b1d15f236a46a886fd68ed8"
+  },
+  "request": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-release-01/committed-q-request.json",
+    "sha256": "51a67da2059017626cd809fb4d99ff54f48077ac2b76c466f0436dece8a5be08"
+  },
+  "runtime": {
+    "dont_write_bytecode": true,
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "isolated": true,
+    "machine": "arm64",
+    "optimize": 0,
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501
+  },
+  "schema": "ariadna-e47-recorded-process-start-v1",
+  "started_unix_ns": 1798620568445600000
+}

@@ -1,0 +1,53 @@
+{
+  "app_lifecycle_independence_claimed_for_cold_check": false,
+  "assertion_observed": true,
+  "automatic_release_on_guarded_PID_exit": true,
+  "guarded_cold_producer": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "-m",
+      "space_nav.research_e47.parent_check",
+      "/Users/agrudin/dev/my/ariadna",
+      "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run",
+      "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01"
+    ],
+    "birth": [
+      1798622742,
+      182917
+    ],
+    "coalitions": [
+      18427,
+      21091
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 74127,
+    "ppid": 74125
+  },
+  "monotonic_ns": 85757795004375,
+  "pmset_returncode": 0,
+  "power": {
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "-w",
+      "74127"
+    ],
+    "birth": [
+      1798625192,
+      446635
+    ],
+    "coalitions": [
+      18427,
+      21091
+    ],
+    "executable": "/usr/bin/caffeinate",
+    "pid": 78080,
+    "ppid": 78078
+  },
+  "purpose": "Saved-only original-generation verification; no scientific process/claim/dispatch. Power guard only.",
+  "schema": "ariadna-e47-cold-temporary-power-guard-v1",
+  "science_observer_and_its_original_power_job_already_finished": true,
+  "system_settings_changed": false,
+  "utc": "2026-12-30T10:06:57.902983+00:00"
+}

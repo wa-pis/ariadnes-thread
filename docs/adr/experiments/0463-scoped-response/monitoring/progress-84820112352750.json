@@ -1,0 +1,426 @@
+{
+  "canonical_writes": 0,
+  "confirmed_new_attempted_arcs_lower_bound": 4410,
+  "events": [
+    {
+      "file": "event-00000000.json",
+      "kind": "refresh",
+      "model": {
+        "admission": null,
+        "admitted": true,
+        "kind": "coordinate-observed",
+        "noise": [
+          0.3526253191292973,
+          0.008276107502065576
+        ],
+        "rank": null,
+        "scope": {
+          "axes": [
+            3,
+            4,
+            6
+          ],
+          "kind": "coordinate",
+          "radius_cap_normalized": 0.125,
+          "unmeasured_columns": "undefined"
+        },
+        "validation_required": false
+      },
+      "outcome": "not-started",
+      "reason": null
+    },
+    {
+      "candidate": null,
+      "deferred_update_reason": null,
+      "file": "event-00000001.json",
+      "kind": "attempt",
+      "outcome": "uncertified-constrained-solution",
+      "proposal": {
+        "action": "stop",
+        "admitted": false,
+        "classification": "numerical-error",
+        "coarse": null,
+        "fine": null,
+        "numerical_refusal": null,
+        "offset_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.7f08313762397p-6",
+          "-0x1.0813ad02bbed3p-5",
+          "0x0.0p+0",
+          "-0x1.5a6b49de486f1p-6"
+        ],
+        "predicted": null,
+        "prediction": null,
+        "reason": "uncertified-constrained-solution",
+        "response_scope": {
+          "axes": [
+            3,
+            4,
+            6
+          ],
+          "kind": "coordinate",
+          "radius_cap_normalized": 0.125,
+          "unmeasured_columns": "undefined"
+        }
+      },
+      "reason": null,
+      "result": {
+        "confirmed": false
+      },
+      "t3": null,
+      "transition": {
+        "action": "stop",
+        "changed": false,
+        "classification": "numerical-error",
+        "nonlinearity_attribution_is_conditional": true,
+        "radius": 1.5,
+        "radius_hex": "0x1.8000000000000p+0",
+        "reason": "uncertified-constrained-solution"
+      }
+    }
+  ],
+  "first_error": null,
+  "monotonic_ns": 84820112352750,
+  "process_seal_exists": true,
+  "read_window_start_monotonic_ns": 84820036376708,
+  "result": {
+    "accepted_steps": 0,
+    "current_physical_rank": null,
+    "last_center_hex": [
+      "0x1.84824c7f80fa5p-3",
+      "0x1.2fd3b0cb3fe78p-3",
+      "0x1.58f0850577bb1p+11",
+      "-0x1.8ec5a95839b04p+1",
+      "-0x1.ac0cad501ee7bp-4",
+      "0x1.8a45f5a3868cep+11",
+      "0x1.83ba77ff3c44dp+1"
+    ],
+    "last_t2": "baseline-T2",
+    "last_t3": "baseline-T3",
+    "orbit_closure": false,
+    "outcome": "uncertified-constrained-solution",
+    "physical_validation": false,
+    "schema": "ariadna-e47-continuation-v1"
+  },
+  "reused_dependencies_from_published_rows": 48378,
+  "rows": [
+    {
+      "attempted_arcs": 4399,
+      "case": "case-00000000",
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "published_row": true,
+      "residual": {
+        "mass_kg": 1.6575540939811617e-10,
+        "position_m": 8847132120.198763,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.461bc03d1c998p+30",
+          "0x1.eae5cc8465a00p+31",
+          "0x1.cb8c8d3c84200p+32",
+          "-0x1.3f7ff86917800p+4",
+          "0x1.67b9226b18420p+4",
+          "0x1.47e1bace40210p+3",
+          "-0x1.6c80000000000p-33"
+        ],
+        "speed_m_s": 31.768053113670298
+      },
+      "reused_native_arcs": 0,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 1,
+      "case": "case-00000001",
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "published_row": true,
+      "residual": {
+        "mass_kg": 1.6416379367001355e-10,
+        "position_m": 8847141836.374533,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.46170ad0cdf40p+30",
+          "0x1.eae697e487e40p+31",
+          "0x1.cb8cb7efd2b30p+32",
+          "0x1.ce6b20b045c00p+4",
+          "0x1.98a365b0e1a00p+1",
+          "0x1.31512f4727ac0p+1",
+          "-0x1.6900000000000p-33"
+        ],
+        "speed_m_s": 29.17461728894984
+      },
+      "reused_native_arcs": 4398,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 1,
+      "case": "case-00000002",
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "published_row": true,
+      "residual": {
+        "mass_kg": 1.653006620472297e-10,
+        "position_m": 8847134466.84104,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.461a9250efc10p+30",
+          "0x1.eae5fe9ca9680p+31",
+          "0x1.cb8c97c484260p+32",
+          "-0x1.ee5dc5ae2d000p+2",
+          "0x1.1ba711559bff0p+4",
+          "0x1.09c9af6bec790p+3",
+          "-0x1.6b80000000000p-33"
+        ],
+        "speed_m_s": 21.046309844913296
+      },
+      "reused_native_arcs": 4398,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 1,
+      "case": "case-00000003",
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "published_row": true,
+      "residual": {
+        "mass_kg": 1.6348167264368385e-10,
+        "position_m": 8847139324.973043,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.46183799bcbc8p+30",
+          "0x1.eae6644ced6c0p+31",
+          "0x1.cb8cad1e36ab0p+32",
+          "0x1.0b5ee38a2e800p+4",
+          "0x1.02a8be0473ca0p+3",
+          "0x1.1805564eda3e0p+2",
+          "-0x1.6780000000000p-33"
+        ],
+        "speed_m_s": 19.07161033964822
+      },
+      "reused_native_arcs": 4398,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 1,
+      "case": "case-00000004",
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "published_row": true,
+      "residual": {
+        "mass_kg": 1.653006620472297e-10,
+        "position_m": 8847108385.848276,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.46194e856c048p+30",
+          "0x1.eae6824e60900p+31",
+          "0x1.cb8c0e0d8fb10p+32",
+          "0x1.60cae56cb7000p+2",
+          "0x1.bef6729a95c80p+2",
+          "0x1.de2663e4471c0p+4",
+          "-0x1.6b80000000000p-33"
+        ],
+        "speed_m_s": 31.18069036509689
+      },
+      "reused_native_arcs": 4398,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 1,
+      "case": "case-00000005",
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "published_row": true,
+      "residual": {
+        "mass_kg": 1.6393641999457031e-10,
+        "position_m": 8847165549.65975,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.46197bf4c3a78p+30",
+          "0x1.eae5e243dcf00p+31",
+          "0x1.cb8d37023ec80p+32",
+          "0x1.b97d623090000p+1",
+          "0x1.2aea926d9ac30p+4",
+          "-0x1.13b34bfa80d48p+4",
+          "-0x1.6880000000000p-33"
+        ],
+        "speed_m_s": 25.6484016717259
+      },
+      "reused_native_arcs": 4398,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 1,
+      "case": "case-00000006",
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "published_row": true,
+      "residual": {
+        "mass_kg": 1.6348167264368385e-10,
+        "position_m": 8847122602.217226,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.4619598704650p+30",
+          "0x1.eae6597ca7f00p+31",
+          "0x1.cb8c58307da30p+32",
+          "0x1.40cd9fd3fb000p+2",
+          "0x1.3f5b694d50360p+3",
+          "0x1.21f4f0b50c2f8p+4",
+          "-0x1.6780000000000p-33"
+        ],
+        "speed_m_s": 21.28713200611283
+      },
+      "reused_native_arcs": 4398,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 1,
+      "case": "case-00000007",
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "published_row": true,
+      "residual": {
+        "mass_kg": 1.646185410209e-10,
+        "position_m": 8847151184.330584,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.4619703eb8f00p+30",
+          "0x1.eae6097743000p+31",
+          "0x1.cb8cecab1b180p+32",
+          "0x1.fd8ece80ae000p+1",
+          "0x1.fa88c70f5f1e0p+3",
+          "-0x1.5be2f91f8ef20p+2",
+          "-0x1.6a00000000000p-33"
+        ],
+        "speed_m_s": 17.203439562526803
+      },
+      "reused_native_arcs": 4398,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 1,
+      "case": "case-00000008",
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "published_row": true,
+      "residual": {
+        "mass_kg": 1.653006620472297e-10,
+        "position_m": 8847175598.556875,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.461fe67b2d090p+30",
+          "0x1.eae6f2d57f380p+31",
+          "0x1.cb8cd26979800p+32",
+          "-0x1.31a9610ae1a00p+5",
+          "0x1.d5c83bcc26630p+4",
+          "0x1.ab436c72e0b20p+3",
+          "-0x1.6b80000000000p-33"
+        ],
+        "speed_m_s": 50.00195008205861
+      },
+      "reused_native_arcs": 4398,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 1,
+      "case": "case-00000009",
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "published_row": true,
+      "residual": {
+        "mass_kg": 1.6484591469634324e-10,
+        "position_m": 8847098751.04059,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.4612dede35758p+30",
+          "0x1.eae5758c65200p+31",
+          "0x1.cb8c73b5e18d0p+32",
+          "0x1.7845714c26600p+5",
+          "-0x1.ecac937ce2000p+1",
+          "-0x1.9b245b7ca5e00p-1",
+          "-0x1.6a80000000000p-33"
+        ],
+        "speed_m_s": 47.19796830171828
+      },
+      "reused_native_arcs": 4398,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 1,
+      "case": "case-00000010",
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "published_row": true,
+      "residual": {
+        "mass_kg": 1.653006620472297e-10,
+        "position_m": 8847156157.003267,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.461ca628bd900p+30",
+          "0x1.eae6914621480p+31",
+          "0x1.cb8cba3ca3170p+32",
+          "-0x1.0d4b4cc0a6400p+4",
+          "0x1.5302833a0fb90p+4",
+          "0x1.3bcf983b195f0p+3",
+          "-0x1.6b80000000000p-33"
+        ],
+        "speed_m_s": 28.80301647885643
+      },
+      "reused_native_arcs": 4398,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    },
+    {
+      "attempted_arcs": 1,
+      "case": "case-00000011",
+      "cutoff_reserve_kg": 159.93371319719733,
+      "eligible": true,
+      "mass_pass": true,
+      "published_row": true,
+      "residual": {
+        "mass_kg": 1.6484591469634324e-10,
+        "position_m": 8847117733.068903,
+        "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+          "0x1.46162254ce558p+30",
+          "0x1.eae5d2a1b45c0p+31",
+          "0x1.cb8c8ae2d9060p+32",
+          "0x1.9ca5fb7535800p+4",
+          "0x1.2548cb5df6e80p+2",
+          "0x1.654e269c55a80p+1",
+          "-0x1.6a80000000000p-33"
+        ],
+        "speed_m_s": 26.342801405122223
+      },
+      "reused_native_arcs": 4398,
+      "role": "T2",
+      "seam_pass": false,
+      "status": "complete"
+    }
+  ],
+  "schema": "ariadna-e47-scoped-live-data-sample-v1",
+  "scientific_dispatches": 0,
+  "scope": "Read-only live progress, not an independent scientific audit. Counts include published observations and sealed attempted partial endpoints; unfinished/unsealed integrations may be absent. Input tree can grow during this read window. Baseline aliases are excluded.",
+  "utc": "2026-12-30T09:24:46.316827+00:00"
+}

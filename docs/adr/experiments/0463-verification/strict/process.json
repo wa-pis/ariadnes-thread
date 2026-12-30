@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/usr/bin/env",
+    "OPENSPEC_TELEMETRY=0",
+    "/opt/homebrew/bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "cpu_s": 0.196048,
+  "cpu_system_s": 0.032390999999999996,
+  "cpu_user_s": 0.163657,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_clock": "monotonic",
+  "elapsed_s": 0.16143454100529198,
+  "ended_unix_ns": 1798627778409388000,
+  "maximum_resident_set_size_raw": 111345664,
+  "maximum_resident_set_size_raw_unit": "bytes",
+  "pid": 98299,
+  "raw_wait_status": 0,
+  "resource_scope": "Actual OS wait4 for this child; not an independent process-tree sum or awake UTC duration.",
+  "returncode": 0,
+  "schema": "ariadna-e47-auxiliary-actual-process-v1",
+  "started": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-result-release-01/strict/started.json",
+    "sha256": "469109bb70b4b63c34a59692e991fe177e7d3e2d0a4c7b71f175a6781d56956d"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-result-release-01/strict/stderr",
+    "sha256": "b7ad77cbd92bebc4164808f7ef53fbca732898c4319a0ed4923ad9771cba4138"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-result-release-01/strict/stdout",
+    "sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86"
+  }
+}

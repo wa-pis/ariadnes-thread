@@ -1,0 +1,867 @@
+{
+  "admitted": true,
+  "axes": [
+    3,
+    4,
+    6
+  ],
+  "center_hex": [
+    "0x1.84824c7f80fa5p-3",
+    "0x1.2fd3b0cb3fe78p-3",
+    "0x1.58f0850577bb1p+11",
+    "-0x1.8ec5a95839b04p+1",
+    "-0x1.ac0cad501ee7bp-4",
+    "0x1.8a45f5a3868cep+11",
+    "0x1.83ba77ff3c44dp+1"
+  ],
+  "cheaper_scope_inadequacy": null,
+  "cost": {
+    "count_is_conditional_on_complete_rows": true,
+    "forward_families_fresh_alias_episode": 1,
+    "reverse_arrival_arcs": 12
+  },
+  "empirical_local_response_only": true,
+  "global_radius_unchanged": true,
+  "local_cap_is_curvature_bound": false,
+  "model_sha256": "28b269fb9e90864150b87ffc96052856f55ee883edcbb51b2d2d9144780bd2e0",
+  "new_observations": 12,
+  "noise_floor": [
+    0.3526253191292973,
+    0.008276107502065576
+  ],
+  "physical_rank": null,
+  "prior_scope": null,
+  "probes": [
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8ec5a95839b04p+1",
+        "-0x1.ac0cad501ee7bp-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.83ba77ff3c44dp+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8ec5a95839b04p+1",
+          "-0x1.ac0cad501ee7bp-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.83ba77ff3c44dp+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.466292049561968
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "baseline",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ]
+    },
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8e36af23271b5p+1",
+        "-0x1.ac0cad501ee7bp-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.83ba77ff3c44dp+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8e36af23271b5p+1",
+          "-0x1.ac0cad501ee7bp-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.83ba77ff3c44dp+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.466292049561968
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "d3-0-plus",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p-2",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.00000000000b2p-2",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ]
+    },
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8f54a38d4c453p+1",
+        "-0x1.ac0cad501ee7bp-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.83ba77ff3c44dp+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8f54a38d4c453p+1",
+          "-0x1.ac0cad501ee7bp-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.83ba77ff3c44dp+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.466292049561968
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "d3-0-minus",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p-2",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.00000000000b2p-2",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ]
+    },
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8e7e2c3db065dp+1",
+        "-0x1.ac0cad501ee7bp-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.83ba77ff3c44dp+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8e7e2c3db065dp+1",
+          "-0x1.ac0cad501ee7bp-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.83ba77ff3c44dp+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.466292049561968
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "d3-1-plus",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p-3",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.ffffffffffdd0p-4",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ]
+    },
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8f0d2672c2fabp+1",
+        "-0x1.ac0cad501ee7bp-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.83ba77ff3c44dp+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8f0d2672c2fabp+1",
+          "-0x1.ac0cad501ee7bp-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.83ba77ff3c44dp+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.466292049561968
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "d3-1-minus",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p-3",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.ffffffffffdd0p-4",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ]
+    },
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8ec5a95839b04p+1",
+        "-0x1.9a2d66adcc4a7p-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.83ba77ff3c44dp+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8ec5a95839b04p+1",
+          "-0x1.9a2d66adcc4a7p-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.83ba77ff3c44dp+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.470655372691954
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "d4-0-plus",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p-2",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000006p-2",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ]
+    },
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8ec5a95839b04p+1",
+        "-0x1.bdebf3f27184fp-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.83ba77ff3c44dp+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8ec5a95839b04p+1",
+          "-0x1.bdebf3f27184fp-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.83ba77ff3c44dp+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.4619287264319822
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "d4-0-minus",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p-2",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000006p-2",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ]
+    },
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8ec5a95839b04p+1",
+        "-0x1.a31d09fef5991p-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.83ba77ff3c44dp+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8ec5a95839b04p+1",
+          "-0x1.a31d09fef5991p-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.83ba77ff3c44dp+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.468473711126961
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "d4-1-plus",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p-3",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000006p-3",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ]
+    },
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8ec5a95839b04p+1",
+        "-0x1.b4fc50a148365p-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.83ba77ff3c44dp+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8ec5a95839b04p+1",
+          "-0x1.b4fc50a148365p-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.83ba77ff3c44dp+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.4641103879969752
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "d4-1-minus",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p-3",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000006p-3",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ]
+    },
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8ec5a95839b04p+1",
+        "-0x1.ac0cad501ee7bp-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.844972344ed9cp+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8ec5a95839b04p+1",
+          "-0x1.ac0cad501ee7bp-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.844972344ed9cp+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.466292049561968
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "d6-0-plus",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p-2"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.00000000000b2p-2"
+      ]
+    },
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8ec5a95839b04p+1",
+        "-0x1.ac0cad501ee7bp-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.832b7dca29afep+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8ec5a95839b04p+1",
+          "-0x1.ac0cad501ee7bp-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.832b7dca29afep+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.466292049561968
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "d6-0-minus",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p-2"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.00000000000b2p-2"
+      ]
+    },
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8ec5a95839b04p+1",
+        "-0x1.ac0cad501ee7bp-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.8401f519c58f4p+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8ec5a95839b04p+1",
+          "-0x1.ac0cad501ee7bp-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.8401f519c58f4p+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.466292049561968
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "d6-1-plus",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p-3"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.ffffffffffdd0p-4"
+      ]
+    },
+    {
+      "controls_hex": [
+        "0x1.84824c7f80fa5p-3",
+        "0x1.2fd3b0cb3fe78p-3",
+        "0x1.58f0850577bb1p+11",
+        "-0x1.8ec5a95839b04p+1",
+        "-0x1.ac0cad501ee7bp-4",
+        "0x1.8a45f5a3868cep+11",
+        "0x1.8372fae4b2fa6p+1"
+      ],
+      "margins": {
+        "analytic_reserve_kg": 159.93371319792547,
+        "controls_and_phase_hex": [
+          "0x1.84824c7f80fa5p-3",
+          "0x1.2fd3b0cb3fe78p-3",
+          "0x1.58f0850577bb1p+11",
+          "-0x1.8ec5a95839b04p+1",
+          "-0x1.ac0cad501ee7bp-4",
+          "0x1.8a45f5a3868cep+11",
+          "0x1.8372fae4b2fa6p+1"
+        ],
+        "elevation_margins_rad": [
+          1.4224433402658454,
+          1.466292049561968
+        ],
+        "epochs_tdb_s_hex": [
+          "0x1.d3de1f6af5aacp+29",
+          "0x1.d3de75a716ec2p+29",
+          "0x1.d3e8ab6af5aacp+29",
+          "0x1.db69bbc232707p+29",
+          "0x1.db6a1e53afd95p+29"
+        ],
+        "feasible": true,
+        "represented_reserve_kg": 159.9337131971999,
+        "time_margins_s": [
+          2759.516237974167,
+          83640.48376202583,
+          15737354.904673934,
+          3154.186235189438
+        ]
+      },
+      "name": "d6-1-minus",
+      "offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p-3"
+      ],
+      "represented_offset_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.ffffffffffdd0p-4"
+      ]
+    }
+  ],
+  "purpose": "model-validation",
+  "radius_hex": "0x1.8000000000000p+0",
+  "rationale": "The accepted center has no admitted seven-control response. Choose cheaper right-only axes3,4,6 measurements with left controls0,1,2,5 fixed. The saved right endpoint defect also exceeds its measured envelope. Twelve signed two-width observations support only a measured3 scope with exact inactive offsets and an empirical fine-width cap, without seven-control rank or progress claims.",
+  "reason": null,
+  "refusal": null,
+  "restrictions": {
+    "accepted_step_requires_revalidation_at_new_center": true,
+    "inactive_offsets_exact_zero": true,
+    "no_cross_context_forward_reuse": true
+  },
+  "schema": "ariadna-e47-starting-validation-plan-v1",
+  "scope": {
+    "axes": [
+      3,
+      4,
+      6
+    ],
+    "kind": "coordinate",
+    "radius_cap_normalized": 0.125,
+    "unmeasured_columns": "undefined"
+  },
+  "scoped_local_radius_cap_normalized": 0.125,
+  "state_sha256": "b529925913ca15919b29af2a92d91cd07cc332cb3fb4cd72a9b41d3a7d198f7c",
+  "t2": "baseline-T2",
+  "t3": "baseline-T3",
+  "unresolved_axes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "widths": [
+    0.25,
+    0.125
+  ]
+}

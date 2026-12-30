@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "-w",
+    "74127"
+  ],
+  "cpu_s": 0.0030889999999999997,
+  "cpu_system_s": 0.0016619999999999998,
+  "cpu_user_s": 0.0014269999999999999,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_clock": "monotonic",
+  "elapsed_s": 439.0730713340017,
+  "ended_unix_ns": 1798625631524061000,
+  "maximum_resident_set_size_raw": 1900544,
+  "maximum_resident_set_size_raw_unit": "bytes",
+  "pid": 78080,
+  "raw_wait_status": 0,
+  "resource_scope": "Actual OS wait4 for this child; not an independent process-tree sum or awake UTC duration.",
+  "returncode": 0,
+  "schema": "ariadna-e47-auxiliary-actual-process-v1",
+  "started": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/cold-sleep-inhibitor-01/started.json",
+    "sha256": "93538c1de4ad585bb3f5faa6f54cd39b84bfc78f5a9e2dc06164f23801746a01"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/cold-sleep-inhibitor-01/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/cold-sleep-inhibitor-01/stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

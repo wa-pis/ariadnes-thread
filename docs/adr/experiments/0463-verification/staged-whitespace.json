@@ -1,0 +1,23 @@
+{
+  "each_exception_byte_equal_to_pinned_original": true,
+  "exact_immutable_raw_files": [
+    "docs/adr/experiments/0463-scoped-response/archive-independent-review-01.diff",
+    "docs/adr/experiments/0463-scoped-response/archive-run-01.diff",
+    "docs/adr/experiments/0463-scoped-response/cold-sleep-inhibitor-01/assertions.stdout",
+    "docs/adr/experiments/0463-scoped-response/cold-sleep-inhibitor-01/cleanup-pmset-01.stdout",
+    "docs/adr/experiments/0463-scoped-response/sleep-inhibitor-scoped-01/assertions-before.stdout",
+    "docs/adr/experiments/0463-scoped-response/sleep-inhibitor-scoped-01/assertions-running.stdout",
+    "docs/adr/experiments/0463-scoped-response/sleep-inhibitor-scoped-01/finished/assertions-after.stdout",
+    "docs/adr/experiments/0463-verification/doc-and-retainer/proposed.patch"
+  ],
+  "files_before_this_supplement": 404,
+  "no_cache_symlink_or_100MiB_members": true,
+  "no_production_test_script_changes": true,
+  "passed": true,
+  "remaining_staged_check_returncode": 0,
+  "remaining_stderr_bytes": 0,
+  "remaining_stdout_bytes": 0,
+  "schema": "ariadna-e47-immutable-raw-staged-whitespace-exception-v1",
+  "unfiltered_actual_returncode": 2,
+  "warnings": 55
+}
