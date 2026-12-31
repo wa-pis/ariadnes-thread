@@ -37,7 +37,7 @@ def scoped(row: Record, *, axes: list[int] | None = None) -> Record:
 def test_coordinate_box_optimum_has_closed_form_and_exactly_fixed_complement() -> None:
     row = baseline()
     value = scoped(row)
-    proposal = o.solve(value, row, domain(), 1.0)
+    proposal = o.solve_legacy(value, row, domain(), 1.0)
     assert proposal["admitted"], proposal
     offset = n.decode(proposal["offset_hex"], 7)
     # Min .5*((20-10*z3)/20)^2 twice, with z3<=1. Columns4/6
@@ -91,7 +91,7 @@ def test_closed_block_both_resolutions_remain_explicit_in_scoped_solve(closed_bl
     value["coarse"] = deepcopy(value["fine"])
     value["coarse"][3 * closed_block][3] = 2.0
     value["noise"] = [0.001, 0.001]
-    proposal = o.solve(value, row, domain(), 2.0)
+    proposal = o.solve_legacy(value, row, domain(), 2.0)
     assert proposal["admitted"], proposal
     # Coarse cap .995 controls z3: .1+2*z3<=.995.
     assert n.decode(proposal["offset_hex"], 7)[3] == pytest.approx((0.995 - 0.1) / 2, abs=1e-6)
@@ -128,7 +128,7 @@ def test_unmeasured_complement_and_baseline_cannot_masquerade_as_observed() -> N
 def test_cold_scope_audit_rejects_complement_transform_and_scope_tampering(monkeypatch: pytest.MonkeyPatch) -> None:
     row = baseline()
     value = scoped(row)
-    proposal = o.solve(value, row, domain(), 1.0)
+    proposal = o.solve_legacy(value, row, domain(), 1.0)
     original = builtins.__import__
 
     def guarded(name: str, *args: Any, **kwargs: Any) -> Any:
@@ -161,7 +161,7 @@ def test_only_measured_uncertainty_columns_may_be_used() -> None:
     value = scoped(row)
     columns = [[0.0, 0.0] if j in (3, 4, 6) else [None, None] for j in range(7)]
     value["reference"] = {"column_uncertainty": {side: deepcopy(columns) for side in ("left", "right")}}
-    proposal = o.solve(value, row, domain(), 1.0)
+    proposal = o.solve_legacy(value, row, domain(), 1.0)
     assert proposal["admitted"]
     value["reference"]["column_uncertainty"]["right"][0] = [0.0, 0.0]
     with pytest.raises(ValueError, match="undefined uncertainty complement"):
@@ -181,7 +181,7 @@ def test_measured_fine_width_caps_local_box_without_rewriting_global_radius(
     value = scoped(row)
     value["widths"] = [0.25, 0.125]
     value["scope"]["radius_cap_normalized"] = 0.125
-    proposal = o.solve(value, row, domain(), global_radius)
+    proposal = o.solve_legacy(value, row, domain(), global_radius)
     assert proposal["admitted"], proposal
     assert proposal["radius"] == global_radius
     assert n.decode(proposal["offset_hex"], 7) == pytest.approx(

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator, Mapping
 import importlib
+import io
 import json
 import os
 from pathlib import Path
@@ -628,6 +629,123 @@ def test_stream_runner_preserves_exit_code_and_separate_pipes(
     assert json.loads((tmp_path / "probe.result.json").read_text())["returncode"] == 7
 
 
+def test_resource_accounting_measures_reaped_child_and_grandchild_cpu(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    runner = importlib.import_module("ci_runner")
+    child = "import time\nstart=time.process_time()\nwhile time.process_time()-start<.03: pass\n"
+    code = ("import json,resource,subprocess,sys,time\n"
+            "start=time.process_time()\nwhile time.process_time()-start<.04: pass\n"
+            f"subprocess.run([sys.executable,'-c',{child!r}],check=True)\n"
+            "own=resource.getrusage(resource.RUSAGE_SELF)\n"
+            "children=resource.getrusage(resource.RUSAGE_CHILDREN)\n"
+            "print(json.dumps({'cpu_s':own.ru_utime+own.ru_stime+children.ru_utime+children.ru_stime}))\n"
+            "raise SystemExit(7)\n")
+    assert runner.run([sys.executable, "-c", code], tmp_path, "resource-probe") == 7
+    measured = json.loads((tmp_path / "resource-probe.result.json").read_text())
+    child_cpu = json.loads((tmp_path / "resource-probe.stdout").read_text())["cpu_s"]
+    usage = measured["resources"]["process"]
+    assert usage["available"] is True and not usage["counter_regression_observed"]
+    actual = usage["interval"]["reaped_children"]
+    assert actual["user_cpu_s"] + actual["system_cpu_s"] >= child_cpu - .005
+    assert child_cpu >= .07
+    assert "RSS values are process-lifetime" in " ".join(usage["limits"])
+    assert set(usage["lifetime_maxrss_bytes"]["reaped_children"]) == {"before", "after"}
+    assert measured["resources"]["host"]["before"]["monotonic_s"] <= measured["resources"]["host"]["after"]["monotonic_s"]
+
+
+def test_phase_resources_preserve_failure_skip_and_actual_child_cpu(tmp_path: Path) -> None:
+    root, output = tmp_path / "project", tmp_path / "report"
+    project(root, """import pytest, subprocess, sys
+def child():
+    subprocess.run([sys.executable, '-c',
+                    'import time; start=time.process_time()\\nwhile time.process_time()-start<.02: pass'], check=True)
+@pytest.fixture
+def prepared():
+    child()
+    yield
+    child()
+def test_failure(prepared):
+    child()
+    assert False, 'original artificial failure'
+@pytest.mark.skip(reason='original artificial platform skip')
+def test_skip(): pass
+""")
+    result = invoke(root, output)
+    assert result.returncode == 1
+    summary = json.loads((output / "summary.json").read_text())
+    assert summary["complete"] is True and summary["exitstatus"] == 1
+    failed = "test_example.py::test_failure"
+    skipped = "test_example.py::test_skip"
+    assert summary["reports"][failed] == {"setup": "passed", "call": "failed", "teardown": "passed"}
+    assert summary["reports"][skipped] == {"setup": "skipped", "teardown": "passed"}
+    events = [json.loads(line) for line in (output / "events.jsonl").read_text().splitlines()]
+    reports = [event for event in events if event["event"] == "report"]
+    assert len(reports) == 5
+    for event in reports:
+        assert event["resources"]["available"] is True
+        assert not event["resources"]["counter_regression_observed"]
+        if event["nodeid"] == failed:
+            cpu = event["resources"]["interval"]["reaped_children"]
+            assert cpu["user_cpu_s"] + cpu["system_cpu_s"] >= .02
+        if event["outcome"] == "failed":
+            assert "original artificial failure" in event["traceback"]
+        if event["outcome"] == "skipped":
+            assert "original artificial platform skip" in event["skip_reason"]
+
+
+def test_resource_unavailability_and_lifetime_rss_are_explicit(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    resources = importlib.import_module("ci_resources")
+    before = resources.capture_usage()
+    after = resources.capture_usage()
+    before["reaped_children"]["lifetime_maxrss_bytes"] = 2**30
+    after["reaped_children"]["lifetime_maxrss_bytes"] = 2**30
+    observed = resources.usage_interval(before, after)
+    assert observed["lifetime_maxrss_bytes"]["reaped_children"] == {"before": 2**30, "after": 2**30}
+    assert "lifetime_maxrss_bytes" not in observed["interval"]["reaped_children"]
+    with monkeypatch.context() as unavailable_resource:
+        unavailable_resource.setattr(resources, "resource", None)
+        unavailable = resources.capture_usage()
+    assert unavailable == {"available": False, "reason": "POSIX getrusage unavailable"}
+    assert resources.usage_interval(unavailable, unavailable)["available"] is False
+
+
+def test_host_observations_keep_missing_counters_unknown_and_do_not_dump_environment(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    resources = importlib.import_module("ci_resources")
+    monkeypatch.setenv("UNRELATED_SECRET_TOKEN", "must-not-be-recorded")
+    monkeypatch.setenv("OMP_NUM_THREADS", "3")
+    observed_paths = []
+    samples = {"/proc/self/cgroup": "0::/fixture\n",
+               "/proc/cpuinfo": "model name : Artificial CPU\nserial : must-not-be-recorded\n",
+               "/sys/fs/cgroup/fixture/cpu.stat": "usage_usec 100\nnr_throttled 2\n"}
+
+    def optional_file(path: Path, *args: Any, **kwargs: Any) -> io.StringIO:
+        observed_paths.append(str(path))
+        if str(path) not in samples:
+            raise FileNotFoundError(2, "artificial missing counter")
+        return io.StringIO(samples[str(path)])
+
+    # Restore the shared Path class before the outer CI reporter observes CALL.
+    with monkeypatch.context() as counter_files:
+        counter_files.setattr(resources.Path, "open", optional_file)
+        before = resources.host_snapshot()
+        samples["/sys/fs/cgroup/fixture/cpu.stat"] = "usage_usec 140\nnr_throttled 5\n"
+        after = resources.host_snapshot()
+        samples.pop("/sys/fs/cgroup/fixture/cpu.stat")
+        missing = resources.host_snapshot()
+    measured = resources.host_interval(before, after)
+    assert measured["cgroup_cpu_stat_delta"] == {"usage_usec": 40, "nr_throttled": 3}
+    assert "/sys/fs/cgroup/fixture/cpu.max" in before["unavailable"]
+    assert "/sys/fs/cgroup/cpu.stat" not in observed_paths
+    assert "must-not-be-recorded" not in json.dumps(measured)
+    assert before["thread_environment"]["OMP_NUM_THREADS"] == "3"
+    assert resources.host_interval(after, missing)["cgroup_cpu_stat_delta"] is None
+
+
 @pytest.mark.parametrize("mode", ["pass", "failure", "mutation"])
 def test_developer_macro_runs_real_make_and_detects_failure_or_mutation(
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mode: str) -> None:
@@ -851,7 +969,7 @@ def test_workflow_independence_and_event_groups_are_explicit() -> None:
     assert 'test "$RUFF_RESULT" = success' in text and 'test "$REGRESSION_RESULT" = success' in text
     assert "continue-on-error" not in text and "|| true" not in text
     assert "if: always()\n    needs: [ruff, regression]" in text
-    assert "pytest_minutes: 300" in text and "job_minutes: 330" in text
+    assert "pytest_minutes: 345" in text and "job_minutes: 360" in text
     assert "pytest_minutes: 60" in text and "job_minutes: 90" in text
     assert "fetch-depth: 0" in text
 

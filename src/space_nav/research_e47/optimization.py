@@ -19,10 +19,11 @@ from ..research_e41 import continuation_model as saved_model
 Record = dict[str, Any]
 Vector = tuple[float, ...]
 RECIPE = "joint-closure-constrained-v1"
+PARETO_RECIPE = "joint-open-attainable-gain-regret-v1"
 # Relative accuracy of the dimensionless convex objective, not a physical gate.
 GAP_TOLERANCE = 1e-7
 # Solve strictly inside the separately audited caps; protects boundary rounding.
-SOLVER_INTERIOR = 1e-10
+SOLVER_INTERIOR = 1e-12
 CLOSED_SOLVER_INTERIOR = 1e-8
 SOLVER_OBJECTIVE_SCALE = 1.0
 SOLVER_FTOL = 1e-16
@@ -465,6 +466,10 @@ def _audit_dual(problem: Record, z: Vector, raw: Record) -> None:
 
 def audit_prediction(model: Record, baseline: Record, rawproposal: Record, dom: n.Domain) -> Record:
     """Recompute all affine gates and the dual bound without scientific imports."""
+    if rawproposal.get("objective_kind") == PARETO_RECIPE:
+        from . import pareto
+
+        return pareto.audit_prediction(model, baseline, rawproposal, dom)
     n.need(rawproposal.get("objective_kind") == RECIPE, "E47 proposal recipe differs")
     raw = deepcopy(rawproposal)
     problem = _problem(model, baseline, dom, raw["radius"])
@@ -554,9 +559,9 @@ def audit_prediction(model: Record, baseline: Record, rawproposal: Record, dom: 
         "domain_margins": dom.margins(z)}
 
 
-def solve(model: Record, baseline: Record, dom: n.Domain, radius: float, *,
-          record_return: Callable[[Record], None] | None = None) -> Record:
-    """Generate a seven-control proposal; physical acceptance remains separate."""
+def solve_legacy(model: Record, baseline: Record, dom: n.Domain, radius: float, *,
+                 record_return: Callable[[Record], None] | None = None) -> Record:
+    """Retain the original quadratic recipe for replay and closed-block solves."""
     import numpy as np
     from scipy.optimize import minimize
 
@@ -649,3 +654,22 @@ def solve(model: Record, baseline: Record, dom: n.Domain, radius: float, *,
         raw["constraint_operands"] |= {"response_scope": deepcopy(problem["scope"]),
                                        "box_halfwidths_hex": n.words(problem["box_halfwidths"])}
     return audit_prediction(model, baseline, raw, dom)
+
+
+def solve(model: Record, baseline: Record, dom: n.Domain, radius: float, *,
+          record_return: Callable[[Record], None] | None = None) -> Record:
+    """Select attainable norm gains jointly, retaining the closed-block recipe."""
+    problem = _problem(model, baseline, dom, radius)
+    if problem["regime"] == "joint-open" and model["admitted"] and all(
+            value > 0.0 for value in problem["caps"]) and _represented_scope(problem, dom):
+        from . import pareto
+
+        return pareto.solve(model, baseline, dom, radius, record_return=record_return)
+    return solve_legacy(model, baseline, dom, radius, record_return=record_return)
+
+
+def require_current_proposal(model: Record, baseline: Record, proposal: Record, dom: n.Domain) -> None:
+    """Refuse historical joint-open selection at a new native dispatch boundary."""
+    problem = _problem(model, baseline, dom, proposal["radius"])
+    n.need(problem["regime"] != "joint-open" or proposal.get("objective_kind") == PARETO_RECIPE,
+           "E47 joint-open execution requires the Pareto proposal recipe")

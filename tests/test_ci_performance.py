@@ -2,8 +2,12 @@
 from __future__ import annotations
 
 import importlib
+import argparse
+import ast
+import hashlib
 import json
 import os
+import signal
 from pathlib import Path
 import subprocess
 import sys
@@ -13,6 +17,61 @@ import pytest
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 
+
+@pytest.mark.parametrize("signum", [signal.SIGTERM, signal.SIGINT])
+def test_diagnostic_child_preserves_original_signal_exit(
+    tmp_path: Path, performance: Any, signum: int,
+) -> None:
+    source = ("# space_nav.research_precision_campaign run_module\n"
+              f"import os,signal; os.kill(os.getpid(), {signum})")
+    original = [sys.executable, "-I", "-B", "-c", source]
+    before = subprocess.run(original, capture_output=True)
+    observed = performance.instrument_command(original, tmp_path / "signal-profile.json", "counters")
+    after = subprocess.run(observed, capture_output=True)
+    assert before.returncode == after.returncode == -signum
+
+
+def test_portable_cost_keeps_ordinary_and_child_only_failures_separate(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    import ci_portable_cost as cost
+
+    source = tmp_path / "source"
+    source.mkdir()
+    seen = []
+    calibrations = []
+
+    def observed(args: argparse.Namespace) -> int:
+        seen.append(args)
+        return 0 if args.mode == "ordinary" else 7
+
+    monkeypatch.setattr(cost, "benchmark", observed)
+    monkeypatch.setattr(cost, "calibration", lambda path: calibrations.append(path.name))
+    monkeypatch.setattr(cost, "host_snapshot", lambda: {"artificial_observation": True})
+    output = tmp_path / "observations"
+    assert cost.run(source, output) == 7
+    assert [(args.mode, args.repetitions, args.child_only) for args in seen] == [
+        ("ordinary", 2, False), ("counters", 1, True)]
+    assert all(args.timeout_s == 900. and args.focused
+               and args.node == ["tests/test_research_continuous_cli.py"] for args in seen)
+    assert calibrations == ["calibration-before", "calibration-after-ordinary", "calibration-after-counters"]
+    result = json.loads((output / "result.json").read_text())
+    assert result["returncodes"] == [0, 7] and result["success"] is False
+    assert result["diagnostic_only"] is True and result["full_lane_qualified"] is False
+
+
+def test_portable_cost_rejects_observations_inside_measured_source(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    import ci_portable_cost as cost
+
+    source = tmp_path / "source"
+    source.mkdir()
+    with pytest.raises(ValueError, match="disjoint"):
+        cost.run(source, source / "observations")
+    assert not (source / "observations").exists()
 
 @pytest.fixture
 def performance(monkeypatch: pytest.MonkeyPatch) -> Any:
@@ -50,6 +109,179 @@ def test_only_actual_isolated_precision_entries_are_wrapped(tmp_path: Path, perf
     for other in ([sys.executable, "-m", performance.MODULE],
                   [sys.executable, "-I", "-B", "-m", "other_module"], ["git", "status"]):
         assert performance.instrument_command(other, tmp_path / "report", "counters") == other
+
+
+def test_actual_continuous_launchers_preserve_combined_flags_and_exact_argv(
+    tmp_path: Path, performance: Any,
+) -> None:
+    from portable_artificial_inputs import continuous_command
+
+    owner = continuous_command(tmp_path / "locks", tmp_path / "request", tmp_path / "output")
+    assert owner[1:3] == ["-IB", "-c"]
+    assert owner[3].strip() == performance.CONTINUOUS_LAUNCHER.strip()
+    worker = [sys.executable, "-I", "-B", "-m", performance.CONTINUOUS_MODULE,
+              "--worker", "request", "output"]
+    for original in (owner, worker):
+        changed = performance.instrument_command(original, tmp_path / "profile.json", "counters")
+        index = original.index("-c" if original is owner else "-m")
+        assert changed[:index] == original[:index]
+        assert changed[-len(original[index:]):] == original[index:]
+        assert changed != original
+
+
+@pytest.mark.parametrize("damage", ["comment", "lookalike", "no-worker", "no-isolation", "no-bytecode", "fake-flags", "foreign-binary"])
+def test_continuous_observer_refuses_unapproved_launcher_or_flags(
+    tmp_path: Path, performance: Any, damage: str,
+) -> None:
+    original = [sys.executable, "-IB", "-c", performance.CONTINUOUS_LAUNCHER,
+                "locks", "request", "output"]
+    if damage == "comment":
+        original[3] += "\n# an unreviewed launcher change\n"
+    elif damage == "lookalike":
+        original[3] = "# " + performance.CONTINUOUS_MODULE + "\nraise SystemExit(0)"
+    elif damage == "no-worker":
+        original = [sys.executable, "-IB", "-m", performance.CONTINUOUS_MODULE, "request", "output"]
+    elif damage == "no-isolation":
+        original[1] = "-B"
+    elif damage == "no-bytecode":
+        original[1] = "-I"
+    elif damage == "fake-flags":
+        original[1] = "--INVALID-B"
+    else:
+        original[0] = "/untrusted/interpreter"
+    assert performance.instrument_command(original, tmp_path / "profile.json", "counters") == original
+
+
+def test_combined_interpreter_flags_keep_real_exit_and_argument_order(
+    tmp_path: Path, performance: Any,
+) -> None:
+    original = [sys.executable, "-IB", "-c", """
+import json, sys
+# space_nav.research_precision_campaign run_module: harmless launcher marker
+assert sys.flags.isolated and sys.flags.dont_write_bytecode
+assert not any(name.split('.')[0] in ('numpy', 'scipy', 'tudatpy', 'spiceypy') for name in sys.modules)
+print(json.dumps(sys.argv))
+raise SystemExit(9)
+""", "locks", "request", "output"]
+    actual = subprocess.run(performance.instrument_command(original, tmp_path / "profile.json", "counters"),
+                            capture_output=True, text=True, check=False)
+    assert actual.returncode == 9 and actual.stderr == ""
+    assert json.loads(actual.stdout) == ["-c", "locks", "request", "output"]
+
+
+@pytest.mark.parametrize("child_only", [False, True])
+def test_child_only_profiles_cold_child_without_profiling_parent_fixtures(
+    tmp_path: Path, performance: Any, child_only: bool,
+) -> None:
+    source = tmp_path / "test_observed_child.py"
+    source.write_text('''
+import json, subprocess, sys
+def test_observe():
+    command = [sys.executable, '-IB', '-c', ''' + repr('''
+import json, sys
+# space_nav.research_precision_campaign run_module: artificial marker
+assert sys.flags.isolated and sys.flags.dont_write_bytecode
+print(json.dumps(sys.argv))
+''') + ''', 'kept-argument']
+    result = subprocess.run(command, capture_output=True, text=True)
+    assert result.returncode == 0
+    assert json.loads(result.stdout) == ['-c', 'kept-argument']
+''')
+    profiles = tmp_path / "profiles"
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(SCRIPTS),
+               ARIADNA_PERFORMANCE_DIR=str(profiles), ARIADNA_PERFORMANCE_MODE="counters",
+               ARIADNA_PERFORMANCE_CHILD_ONLY="1" if child_only else "0")
+    actual = subprocess.run([sys.executable, "-B", "-m", "pytest", "-p", "ci_performance",
+                             "-p", "no:cacheprovider", "-q", str(source)],
+                            capture_output=True, text=True, cwd=tmp_path, env=env)
+    assert actual.returncode == 0, actual.stdout + actual.stderr
+    assert (profiles / "pytest.profile.json").exists() is not child_only
+    children = list(profiles.glob("subprocess-*.profile.json"))
+    assert len(children) == 1
+    child = json.loads(children[0].read_text())
+    assert child["instrumented"] is True and child["complete"] is True
+    assert child["mode"] == "counters"
+
+
+def _real_continuous_freeze(root: Path) -> Any:
+    """Compile only unchanged stdlib freeze functions into a tiny genuine Git tree."""
+    source = (SCRIPTS.parent / "src/space_nav/research_continuous_cli.py").read_bytes()
+    module_file = root / "src/space_nav/research_continuous_cli.py"
+    module_file.parent.mkdir(parents=True)
+    module_file.write_bytes(source)
+    (root / "a-input.bin").write_bytes(b"abcde")
+    (root / "b-input.bin").write_bytes(b"12345")
+    subprocess.run(["git", "init", "-q", str(root)], check=True, capture_output=True)
+    subprocess.run(["git", "-C", str(root), "add", "."], check=True, capture_output=True)
+    subprocess.run(["git", "-C", str(root), "-c", "core.hooksPath=/dev/null",
+                    "-c", "commit.gpgsign=false", "-c", "user.name=Diagnostic fixture",
+                    "-c", "user.email=diagnostic@example.invalid", "commit", "-qm", "artificial freeze"],
+                   check=True, capture_output=True)
+    tree = ast.parse(source)
+    functions = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in {"_pin", "_frozen"}]
+    assert len(functions) == 2
+    namespace: dict[str, Any] = {"__file__": str(module_file), "sha256": hashlib.sha256,
+                                 "Path": Path, "os": os, "subprocess": subprocess, "Any": Any}
+    exec(compile(ast.Module(body=functions, type_ignores=[]), str(module_file), "exec"), namespace)
+    return namespace["_frozen"]
+
+
+def test_continuous_freeze_observer_counts_real_git_content_and_same_size_mutation(
+    tmp_path: Path, performance: Any,
+) -> None:
+    root = tmp_path / "checkout"
+    freeze = _real_continuous_freeze(root)
+    probe = performance.Probe(tmp_path / "profile.json", "counters")
+    probe.start()
+    try:
+        before = freeze()
+        path = root / "a-input.bin"
+        metadata = path.stat()
+        path.write_bytes(b"VWXYZ")
+        os.utime(path, ns=(metadata.st_atime_ns, metadata.st_mtime_ns))
+        after = freeze()
+    finally:
+        probe.stop()
+    assert before["status"] == "" and before["files"] != after["files"]
+    assert before["files"]["a-input.bin"] == hashlib.sha256(b"abcde").hexdigest()
+    assert after["files"]["a-input.bin"] == hashlib.sha256(b"VWXYZ").hexdigest()
+    report = json.loads((tmp_path / "profile.json").read_text())
+    expected_bytes = sum((root / name).stat().st_size for name in before["files"])
+    rows = report["continuous_frozen_calls"]
+    assert len(rows) == 2
+    for row in rows:
+        assert row["complete"] and row["returned"]
+        assert row["repository"] == str(root.resolve()) and row["head"] == before["head"]
+        assert row["frozen_file_count"] == row["completed_pin_calls"] == 3
+        assert row["pin_sha256_update_logical_input_bytes"] == expected_bytes
+        assert row["hash_update_calls"] == row["pin_sha256_update_calls"] == 3
+        assert row["buffered_read_calls"] == 6
+        assert row["inclusive_wall_s"] >= row["hash_update_wall_s"] >= 0
+        assert row["inclusive_wall_s"] >= row["buffered_read_wall_s"] >= 0
+        assert row["inclusive_process_cpu_s"] >= 0 and row["self_user_cpu_s"] >= 0
+        assert row["process_lifetime_maxrss_after_bytes"] >= row["process_lifetime_maxrss_before_bytes"]
+    assert rows[0]["status"] == "" and rows[1]["status"] != ""
+
+
+def test_continuous_failed_freeze_keeps_observed_partial_work_and_original_error(
+    tmp_path: Path, performance: Any,
+) -> None:
+    root = tmp_path / "checkout"
+    freeze = _real_continuous_freeze(root)
+    (root / "b-input.bin").unlink()
+    probe = performance.Probe(tmp_path / "profile.json", "counters")
+    probe.start()
+    try:
+        with pytest.raises(FileNotFoundError):
+            freeze()
+    finally:
+        probe.stop()
+    report = json.loads((tmp_path / "profile.json").read_text())
+    row, = report["continuous_frozen_calls"]
+    assert report["complete"] and row["returned"] and not row["complete"]
+    assert row["pin_sha256_update_logical_input_bytes"] == 5 and row["completed_pin_calls"] == 1
+    assert row["hash_update_calls"] == 1 and row["buffered_read_calls"] == 2
+    assert report["functions"][str(root / "src/space_nav/research_continuous_cli.py") + ":_frozen"]["completed"] == 0
 
 
 def test_original_pin_stream_and_path_reads_have_distinct_logical_counts(

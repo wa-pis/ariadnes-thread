@@ -116,10 +116,11 @@ jobs:
       matrix:
         include:
           - lane: portable
-            # Merged E45 qualification reached 150 min with 4,386 tests
-            # unstarted; retain all independent pack checks and report margin.
-            pytest_minutes: 300
-            job_minutes: 330
+            # CI757 exhausted 300 min before the remaining native audit cases.
+            # Keep complete coverage; reserve 15 min of the hosted 360-min job
+            # for environment preparation and failure/success evidence upload.
+            pytest_minutes: 345
+            job_minutes: 360
           - lane: live
             pytest_minutes: 60
             job_minutes: 90

@@ -21,6 +21,23 @@ def ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path
         yield template
 
 
+@pytest.fixture(scope="session")
+def e47_ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
+    """Share only a new artificial parent bound to this session's actual runtime."""
+    from copy import deepcopy
+
+    from immutable_test_template import immutable_template
+    from space_nav.research_e33.native import qualification_inputs
+    from test_native_ignition_entry import build_ignition_template
+
+    runtime = qualification_inputs(Path(__file__).resolve().parents[1])["runtime"]
+    original = deepcopy(runtime)
+    parent = build_ignition_template(tmp_path_factory, runtime=runtime)
+    assert runtime == original
+    with immutable_template(parent) as template:
+        yield template
+
+
 # Explicit boundaries keep pure tests in mixed files and historical snapshots intact.
 LIVE_TESTS: set[str] = set("""
 test_bezier_local_physics.py::test_actual_bezier_native_guard_counts_attempt_and_stops

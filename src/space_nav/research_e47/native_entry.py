@@ -293,6 +293,7 @@ def frozen_proposal(repo: Path, q: Record, initial: Record, store: Any, base: Re
     physical_domain = continuation._domain(initial["center_hex"], store.bundle, base)
     require(dom == physical_domain, "E47 frozen proposal physical domain differs")
     proposed = optimization.audit_prediction(current, observed, record["proposal"], dom)
+    optimization.require_current_proposal(current, observed, proposed, dom)
     require(encode(proposed) == encode(record["proposal"]) and proposed["admitted"] is True,
             "E47 first proposal is not independently admitted")
     # The first experiment's radius is an explicit frozen operand, not the

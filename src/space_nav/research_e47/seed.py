@@ -31,6 +31,9 @@ def _project(value: CaseData) -> CaseData:
 
 def _model_projection(value: CaseData) -> CaseData:
     result = deepcopy(value)
+    # Scoped references hash the complete operands, including raw provenance.
+    if result.get("kind") in ("coordinate-observed", "coordinate-invalidated"):
+        return result
     for provenance in (result.get("provenance", {}), result.get("inputs", {}).get("provenance", {})):
         provenance.pop("evidence", None)
     return result

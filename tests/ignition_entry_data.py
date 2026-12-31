@@ -36,10 +36,13 @@ def put(path: Path, value: object) -> None:
     path.write_bytes(encode(value))
 
 
-def synthetic_bundle(scratch: Path) -> tuple[CaseData, CaseData]:
+def synthetic_bundle(scratch: Path, *, runtime: CaseData | None = None) -> tuple[CaseData, CaseData]:
     """Expand synthetic physical inputs for the actual context/target verifiers."""
     bundle, minimal, _, _ = fixture_data()
     base = deepcopy(read(REPO/"docs/adr/experiments/0443/base.json")["base"])
+    if runtime is not None:
+        # Manufactured logical metadata, never a replay of historical native data.
+        base["manifest"]["runtime"] = deepcopy(runtime)
     seed = base["seed"]
     seed.update(deepcopy({k: v for k, v in minimal["seed"].items()
                           if k not in {"resources", "resources_sha256"}}))

@@ -13,7 +13,7 @@ class Policy:
     """Explicit recipe hooks; historical controller defaults remain untouched."""
 
     schema: str = "ariadna-e47-continuation-v1"
-    recipe: str = optimization.RECIPE
+    recipe: str = optimization.PARETO_RECIPE
     first_experiment: bool = False
 
     audit_model = staticmethod(model.audit)

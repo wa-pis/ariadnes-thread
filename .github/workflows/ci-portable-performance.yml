@@ -1,0 +1,115 @@
+name: Portable cost diagnostic
+
+on:
+  push:
+    branches: [fix/ci-performance]
+    paths: [.github/workflows/ci-portable-performance.yml]
+  workflow_dispatch:
+    inputs:
+      subject_ref:
+        description: Exact unchanged source revision to observe
+        required: true
+        default: 141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portable-cost-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    name: Unchanged portable cost, runner ${{ matrix.observation }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        observation: [1, 2]
+    env:
+      SUBJECT_REF: ${{ inputs.subject_ref || '141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2' }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      GIT_OPTIONAL_LOCKS: '0'
+    defaults:
+      run:
+        shell: bash -el {0}
+        working-directory: source
+    steps:
+      - name: Validate exact subject and initialize external evidence
+        working-directory: ${{ github.workspace }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          assert re.fullmatch('[0-9a-f]{40}', os.environ['SUBJECT_REF'])
+          PY
+          echo "CI_RESULTS=$RUNNER_TEMP/portable-cost-${{ matrix.observation }}" >> "$GITHUB_ENV"
+      - name: Check out observation tools without another archive tree
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: tooling
+          sparse-checkout: scripts
+          persist-credentials: false
+      - name: Check out unchanged subject with full history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: source
+          ref: ${{ env.SUBJECT_REF }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate exact source and stage recorded environment
+        id: ci_environment
+        run: |
+          test "$(git rev-parse HEAD)" = "$SUBJECT_REF"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          python3 "$GITHUB_WORKSPACE/tooling/scripts/ci_environment.py" stage \
+            --source-environment environment.yml \
+            --output "$RUNNER_TEMP/ariadna-ci-environment/environment.yml" \
+            --report "$CI_RESULTS/environment-stage.json" \
+            --workspace "$GITHUB_WORKSPACE" --github-output "$GITHUB_OUTPUT"
+      - name: Create recorded scientific environment
+        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        env:
+          CONDA_ENVIRONMENT_SPECIFIER: explicit
+        with:
+          miniconda-version: latest
+          conda-version: '26.11.0'
+          auto-update-conda: false
+          use-mamba: false
+          channels: conda-forge
+          conda-remove-defaults: true
+          environment-file: ${{ steps.ci_environment.outputs.environment_file }}
+          activate-environment: space-nav-portable-cost
+          auto-activate-base: false
+          channel-priority: strict
+      - name: Require exact package inventory before observations
+        run: |
+          conda list --explicit > "$CI_RESULTS/conda-explicit.txt"
+          python "$GITHUB_WORKSPACE/tooling/scripts/ci_environment.py" verify \
+            --source-environment environment.yml --actual "$CI_RESULTS/conda-explicit.txt" \
+            --report "$CI_RESULTS/environment-verified.json"
+          uv pip install --no-deps --no-build-isolation --editable .
+          python "$GITHUB_WORKSPACE/tooling/scripts/ci_runner.py" prepare --output "$CI_RESULTS/environment"
+          cmp "$CI_RESULTS/conda-explicit.txt" "$CI_RESULTS/environment/conda-explicit.txt"
+      - name: Two ordinary passes and separate child-only hash observation
+        timeout-minutes: 60
+        run: |
+          # Child instrumentation preserves original SIGTERM/SIGINT behavior.
+          python "$GITHUB_WORKSPACE/tooling/scripts/ci_portable_cost.py" \
+            --source "$PWD" --output "$CI_RESULTS/measurements"
+      - name: Sanitize available observations including failures
+        if: always()
+        working-directory: ${{ github.workspace }}
+        shell: bash --noprofile --norc -e -o pipefail {0}
+        run: |
+          find "$CI_RESULTS" -name manufactured.bin -type f -delete
+          python3 tooling/scripts/ci_runner.py sanitize --output "$CI_RESULTS"
+      - name: Retain successful, failed and partial observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: portable-cost-${{ matrix.observation }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/portable-cost-${{ matrix.observation }}/
+          if-no-files-found: error
+          retention-days: 14

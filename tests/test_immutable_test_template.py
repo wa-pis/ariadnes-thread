@@ -74,21 +74,31 @@ def test_copy_refuses_overlap_and_linked_parent(tmp_path: Path) -> None:
             pytest.fail("linked template must not be yielded")
 
 
+@pytest.mark.parametrize("fixture_name", ["ignition_template", "e47_ignition_template"])
 @pytest.mark.parametrize("tamper", [False, True])
 def test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown(
-    tmp_path: Path, tamper: bool,
+    tmp_path: Path, tamper: bool, fixture_name: str,
 ) -> None:
     # Exercise the actual conftest fixture in a fresh pytest process. Its delayed
     # builder import resolves to tiny explicit artificial data in this sandbox.
     for name in ("conftest.py", "immutable_test_template.py"):
         shutil.copyfile(TESTS / name, tmp_path / name)
+    runtime_module = tmp_path / "space_nav/research_e33"
+    runtime_module.mkdir(parents=True)
+    for directory in (runtime_module.parent, runtime_module):
+        (directory / "__init__.py").write_text("")
+    (runtime_module / "native.py").write_text('''
+def qualification_inputs(repo):
+    return {"runtime": {"manufactured_runtime_provider": True}}
+''')
     (tmp_path / "test_native_ignition_entry.py").write_text('''
 import sys
 from pathlib import Path
 
-def build_ignition_template(tmp_path_factory):
+def build_ignition_template(tmp_path_factory, *, runtime=None):
     assert not any(name.split('.')[0] in ('tudatpy', 'spiceypy', 'numpy', 'scipy')
                    for name in sys.modules)
+    assert runtime is None or runtime == {"manufactured_runtime_provider": True}
     marker = Path(__file__).with_name('builder-calls.txt')
     with marker.open('a') as stream:
         stream.write('built\\n')
@@ -110,8 +120,8 @@ def test_first_consumer(ignition_template, tmp_path):
     (copy / 'controls.bin').write_bytes(b'changed first consumer')
     assert (ignition_template / 'controls.bin').read_bytes() == b'immutable artificial controls'
     Path(__file__).with_name('first-parent.txt').write_text(str(ignition_template))
-''')
-    (tmp_path / "test_b.py").write_text('''
+'''.replace("ignition_template", fixture_name))
+    (tmp_path / "test_b.py").write_text(('''
 from pathlib import Path
 from immutable_test_template import copy_template
 
@@ -123,7 +133,7 @@ def test_second_consumer(ignition_template, tmp_path):
     (copy / 'controls.bin').write_bytes(b'changed second consumer')
     if ''' + repr(tamper) + ''':
         (ignition_template / 'controls.bin').write_bytes(b'corrupted shared parent')
-''')
+''').replace("ignition_template", fixture_name))
     env = dict(os.environ, PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PYTEST_ADDOPTS="",
                PYTHONDONTWRITEBYTECODE="1")
     env.pop("PYTEST_PLUGINS", None)

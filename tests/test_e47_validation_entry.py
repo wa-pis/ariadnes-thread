@@ -12,6 +12,8 @@ import pytest
 from ignition_entry_data import put
 from immutable_test_template import copy_template
 from space_nav.research_e31.tnw_refusal_contract import file_sha256
+from space_nav.research_e33.native import qualification_inputs
+from space_nav.research_e36.trial import digest
 from space_nav.research_e37.inputs import read
 from space_nav.research_e41 import numerics as n
 from space_nav.research_e41.storage import files
@@ -469,3 +471,57 @@ def test_coverage_entry_prepares_real_checked_store_without_faking_invalidation(
     q["proposal"] = _pin(repo, "wrong-purpose.json")
     with pytest.raises(ValueError, match="purpose differs"):
         entry.prepare_initial_action(repo, q, initial, store, parent.base)
+
+
+def test_supplied_manufactured_runtime_is_copied_before_resource_hashes(tmp_path: Path) -> None:
+    from ignition_entry_data import synthetic_bundle
+
+    supplied = qualification_inputs(REPO)["runtime"]
+    original = deepcopy(supplied)
+    bundle, _ = synthetic_bundle(tmp_path, runtime=supplied)
+    base = bundle["original_base"]
+    assert supplied == original
+    assert base["manifest"]["runtime"] == base["saved"]["reference_manifest"] == original
+    assert base["seed"]["resources"]["runtime_sha256"] == digest(original)
+    assert base["seed"]["resources_sha256"] == digest(base["seed"]["resources"])
+    base["manifest"]["runtime"]["id"] = "deliberately changed manufactured copy"
+    base["manifest"]["runtime"]["packages"]["numpy"]["build"] = "changed manufactured build"
+    assert supplied == original
+    assert base["saved"]["reference_manifest"] == original
+
+
+def test_manufactured_native_stack_binds_current_runtime_before_qualification(
+        request: pytest.FixtureRequest) -> None:
+    repo, _ = request.getfixturevalue("native_fixture")
+    data = read(repo / "fixture.json")
+    runtime = qualification_inputs(REPO)["runtime"]
+    base = data["bundle"]["original_base"]
+    assert data["runtime"] == base["manifest"]["runtime"] == runtime
+    assert base["saved"]["reference_manifest"] == runtime
+    assert base["seed"]["resources"]["runtime_sha256"] == digest(runtime)
+    assert base["seed"]["resources_sha256"] == digest(base["seed"]["resources"])
+    q = read(repo / "qualification.json")
+    assert q["inputs"]["runtime"] == runtime
+    assert read(repo / "committed-qualification.json") == q
+
+
+def test_fully_rehashed_wrong_runtime_is_refused_by_actual_entry(
+        request: pytest.FixtureRequest, tmp_path: Path) -> None:
+    original, wrapper = request.getfixturevalue("native_fixture")
+    repo = tmp_path / "wrong-runtime-repo"
+    copy_template(original, repo)
+    actual = deepcopy(EntryBoundary.inputs(repo)["runtime"])
+    q = read(repo / "qualification.json")
+    q["inputs"]["runtime"]["id"] = "deliberately wrong manufactured runtime"
+    put(repo / "qualification.json", q)
+    put(repo / "committed-qualification.json", q)
+    pin = file_sha256(repo / "qualification.json")
+    assert read(repo / "qualification.json")["inputs"]["runtime"] != actual
+    assert EntryBoundary.inputs(repo)["runtime"] == actual
+    output = tmp_path / "wrong-runtime-preflight"
+    before = _claims(repo)
+    process = _invoke(repo, wrapper, "preflight", output, str(repo / "qualification.json"), pin)
+    assert process.returncode != 0
+    assert b"E47 qualification incomplete or inputs changed" in process.stderr
+    assert b"qualification digest differs" not in process.stderr
+    assert not output.exists() and _claims(repo) == before

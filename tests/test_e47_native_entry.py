@@ -215,10 +215,11 @@ def _cold_wrapper(path: Path) -> None:
 
 
 @pytest.fixture(scope="module")
-def native_fixture(ignition_template: Path, tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
+def native_fixture(e47_ignition_template: Path,
+                   tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
     temporary = tmp_path_factory.mktemp("e47-native-entry")
     repo = temporary / "repo"
-    copy_template(ignition_template, repo)
+    copy_template(e47_ignition_template, repo)
     prior = repo / entry.PRIOR_Q
     prior.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(REPO / entry.PRIOR_Q, prior)

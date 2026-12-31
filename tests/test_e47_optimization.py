@@ -2,6 +2,7 @@
 from copy import deepcopy
 import builtins
 from decimal import Decimal, localcontext
+from fractions import Fraction
 import math
 from typing import Any
 
@@ -34,13 +35,11 @@ def diagonal(value: float = 10.0) -> list[list[float]]:
 
 def test_box_quadratic_optimum_has_independent_exact_oracle() -> None:
     baseline = row((20.0, 0.0, 0.0, 20.0, 0.0, 0.0))
-    proposal = o.solve(model(diagonal()), baseline, domain(), 1.0)
+    proposal = o.solve_legacy(model(diagonal()), baseline, domain(), 1.0)
     assert proposal["admitted"], proposal
     # Six independent diagonal columns: the unique relevant optimum clips
     # each unconstrained root -r_i/10 to the trust box [-1,1].
-    assert n.decode(proposal["offset_hex"], 7)[:6] == pytest.approx((-1.0, 0, 0, -1.0, 0, 0), abs=2e-12)
-    assert proposal["certificate"]["gap"] < 1e-10
-    assert proposal["fine_norms"] == pytest.approx([10.0, 10.0], abs=2e-12)
+    _assert_diagonal_analytic_certificate(proposal)
 
 
 @pytest.mark.parametrize("closed_block", [0, 1])
@@ -54,7 +53,7 @@ def test_closed_block_is_an_explicit_symmetric_constraint(closed_block: int) -> 
     values = [0.0] * 6
     values[3 * open_block], values[3 * closed_block] = 10.0, 0.1
     baseline = row(tuple(values))
-    proposal = o.solve(model(matrix, noise=(0.01, 0.01)), baseline, domain(), 2.0)
+    proposal = o.solve_legacy(model(matrix, noise=(0.01, 0.01)), baseline, domain(), 2.0)
     assert proposal["admitted"], proposal
     # Independent scalar interval oracle: .1+.5*z <= .95 => z<=1.7.
     assert n.decode(proposal["offset_hex"], 7)[0] == pytest.approx(1.7, abs=1e-6)
@@ -68,7 +67,7 @@ def test_coarse_model_cannot_reopen_closed_speed() -> None:
     matrix[0][0], matrix[3][0] = -1.0, 0.1
     value = model(matrix, noise=(0.0, 0.001))
     value["coarse"][3][0] = 2.0
-    proposal = o.solve(value, row((10.0, 0, 0, 0.1, 0, 0)), domain(), 2.0)
+    proposal = o.solve_legacy(value, row((10.0, 0, 0, 0.1, 0, 0)), domain(), 2.0)
     assert proposal["admitted"], proposal
     # Coarse speed, rather than fine speed, is the active independent cap.
     assert n.decode(proposal["offset_hex"], 7)[0] == pytest.approx((0.995 - 0.1) / 2, abs=1e-6)
@@ -80,7 +79,7 @@ def test_joint_open_objective_cannot_purchase_speed_worsening() -> None:
     matrix[0][0], matrix[3][0] = -10.0, 1.0
     matrix[0][1], matrix[3][1] = 0.1, -0.1
     baseline = row((20.0, 0, 0, 20.0, 0, 0))
-    proposal = o.solve(model(matrix), baseline, domain(), 1.0)
+    proposal = o.solve_legacy(model(matrix), baseline, domain(), 1.0)
     # The legacy relative optimum spends speed; new explicit joint caps force
     # a different face, while the independent exact certificate bounds loss.
     assert proposal["admitted"], proposal
@@ -92,7 +91,7 @@ def test_noise_that_consumes_closed_cap_refuses_without_optimizer(monkeypatch: p
     import scipy.optimize
 
     monkeypatch.setattr(scipy.optimize, "minimize", lambda *args, **kwargs: pytest.fail("optimizer called"))
-    proposal = o.solve(model(diagonal(), noise=(0.0, 0.2)), row((20.0, 0, 0, 0.1, 0, 0)), domain(), 2.0)
+    proposal = o.solve_legacy(model(diagonal(), noise=(0.0, 0.2)), row((20.0, 0, 0, 0.1, 0, 0)), domain(), 2.0)
     assert not proposal["admitted"]
     assert proposal["classification"] == "unreliable-linear-model"
     assert proposal["solver_returns"] == []
@@ -100,7 +99,7 @@ def test_noise_that_consumes_closed_cap_refuses_without_optimizer(monkeypatch: p
 
 def test_cold_replay_uses_no_scientific_imports_and_rejects_tampering(monkeypatch: pytest.MonkeyPatch) -> None:
     value, baseline, dom = model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain()
-    proposal = o.solve(value, baseline, dom, 1.0)
+    proposal = o.solve_legacy(value, baseline, dom, 1.0)
     original = builtins.__import__
 
     def guarded(name: str, *args: Any, **kwargs: Any) -> Any:
@@ -127,7 +126,7 @@ def test_false_success_without_kkt_certificate_is_not_admitted(monkeypatch: pyte
     monkeypatch.setattr(scipy.optimize, "minimize", lambda *args, **kwargs: SimpleNamespace(
         x=[0.0] * 7, jac=[0.0] * 7, fun=0.0, status=0, success=True,
         message="false success", nit=1, nfev=1, njev=1))
-    proposal = o.solve(model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain(), 1.0)
+    proposal = o.solve_legacy(model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain(), 1.0)
     assert not proposal["admitted"]
     assert not proposal["certificate"]["passed"]
     assert proposal["classification"] == "numerical-error"
@@ -135,7 +134,7 @@ def test_false_success_without_kkt_certificate_is_not_admitted(monkeypatch: pyte
 
 def test_raw_returns_published_before_certification() -> None:
     records: list[dict[str, Any]] = []
-    proposal = o.solve(model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain(), 1.0,
+    proposal = o.solve_legacy(model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain(), 1.0,
                        record_return=records.append)
     assert records == proposal["solver_returns"]
 
@@ -174,7 +173,7 @@ def test_closed_directional_error_requires_validation_without_radius_contraction
     uncertainty = {side: [[0.0, 0.0] for _ in range(7)] for side in ("left", "right")}
     uncertainty["left"][0][1] = 0.1
     value["reference"] = {"column_uncertainty": uncertainty}
-    proposal = o.solve(value, row((10.0, 0, 0, 0.1, 0, 0)), domain(), 2.0)
+    proposal = o.solve_legacy(value, row((10.0, 0, 0, 0.1, 0, 0)), domain(), 2.0)
     assert proposal["certificate"]["passed"]
     assert not proposal["admitted"]
     assert proposal["classification"] == "unreliable-linear-model"
@@ -186,7 +185,7 @@ def test_closed_directional_error_requires_validation_without_radius_contraction
 def test_closed_speed_normal_null_coordinates_resolve_large_derivative() -> None:
     matrix = [[0.0] * 7 for _ in range(6)]
     matrix[0][0], matrix[3][0], matrix[0][1] = -1.0, 1e8, -1.0
-    proposal = o.solve(model(matrix, noise=(0.0, 0.001)), row((10.0, 0, 0, 0.1, 0, 0)), domain(), 2.0)
+    proposal = o.solve_legacy(model(matrix, noise=(0.0, 0.001)), row((10.0, 0, 0, 0.1, 0, 0)), domain(), 2.0)
     assert proposal["admitted"], proposal
     z = n.decode(proposal["offset_hex"], 7)
     assert z[1] == pytest.approx(2.0, abs=2e-12)
@@ -198,7 +197,7 @@ def test_closed_speed_normal_null_coordinates_resolve_large_derivative() -> None
 @pytest.mark.parametrize("field", ["maxiter", "nit", "nfev", "njev", "continue", "coordinate_hex"])
 def test_cold_ledger_rejects_tampering(field: str) -> None:
     value, baseline, dom = model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain()
-    proposal = o.solve(value, baseline, dom, 1.0)
+    proposal = o.solve_legacy(value, baseline, dom, 1.0)
     changed = deepcopy(proposal)
     if field == "coordinate_hex":
         changed["solver_returns"][0][field][0] = (0.5).hex()
@@ -210,15 +209,58 @@ def test_cold_ledger_rejects_tampering(field: str) -> None:
         o.audit_prediction(value, baseline, changed, dom)
 
 
+def _assert_diagonal_analytic_certificate(proposal: dict[str, Any]) -> None:
+    """Check this exact fixture independently of optimizer arithmetic."""
+    z = tuple(Fraction(float.fromhex(word)) for word in proposal["offset_hex"])
+    assert len(z) == 7 and all(abs(value) <= 1 for value in z)
+    # Throughout this box the manufactured Domain has durations10..30s,
+    # strictly ordered epochs, elevation<=1degree and reserve>=1440kg.
+    residual = tuple(Fraction(20 if j in (0, 3) else 0) + 10 * z[j]
+                     for j in range(6))
+    squared = tuple(sum((value * value for value in residual[k:k + 3]), Fraction())
+                    for k in (0, 3))
+    cap = Fraction(20.0 - 4096.0 * math.ulp(20.0))
+    assert all(100 <= value <= cap * cap for value in squared)
+    delta0, delta3 = z[0] + 1, z[3] + 1
+    true_gap = ((delta0 + delta3) / 4
+                + (delta0**2 + z[1]**2 + z[2]**2
+                   + delta3**2 + z[4]**2 + z[5]**2) / 8)
+    objective = sum(squared, Fraction()) / 800
+    assert objective - Fraction(1, 4) == true_gap
+    certificate = proposal["certificate"]
+    gap = Fraction(*map(int, certificate["gap_fraction"]))
+    # The analytic primal/dual optimum is1/4. Retain the existing1e-10
+    # objective requirement and independently verify the claimed lower bound.
+    assert 0 <= true_gap <= gap < Fraction(1, 10**10)
+    assert certificate["feasible"] is certificate["passed"] is True
+    assert certificate["primal_violation"] == 0.0
+    assert certificate["objective"] == float(objective)
+    assert certificate["lower_bound"] == float(objective - gap)
+    # Each diagonal affine component uses one rounded product and one rounded
+    # addition. Python3.12 hypot has error below one ulp. Neighbor squares
+    # reconcile the reported norms without a point-to-optimum tolerance.
+    rounded = tuple((20.0 if j in (0, 3) else 0.0) + 10.0 * float(z[j])
+                    for j in range(6))
+    for key in ("fine_norms", "coarse_norms"):
+        norms = proposal[key]
+        assert len(norms) == 2
+        for block, norm in enumerate(norms):
+            assert math.isfinite(norm) and norm > 0.0
+            actual_squared = sum((Fraction(value)**2
+                                  for value in rounded[3 * block:3 * block + 3]), Fraction())
+            lower = Fraction(math.nextafter(norm, -math.inf))**2
+            upper = Fraction(math.nextafter(norm, math.inf))**2
+            assert lower <= actual_squared <= upper
+
+
 @pytest.mark.parametrize("objective_scale", [1.0 / 256.0, 1.0, 256.0, 4096.0])
 def test_equivalent_objective_scaling_preserves_certified_physical_optimum(
     monkeypatch: pytest.MonkeyPatch, objective_scale: float,
 ) -> None:
     monkeypatch.setattr(o, "SOLVER_OBJECTIVE_SCALE", objective_scale)
-    proposal = o.solve(model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain(), 1.0)
+    proposal = o.solve_legacy(model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain(), 1.0)
     assert proposal["admitted"], proposal
-    assert proposal["fine_norms"] == pytest.approx([10.0, 10.0], abs=2e-12)
-    assert proposal["certificate"]["gap"] < 1e-10
+    _assert_diagonal_analytic_certificate(proposal)
 
 
 def test_projection_retains_original_words_and_rechecks_other_constraints() -> None:
@@ -241,7 +283,7 @@ def test_retained_observed_matrix_joint_progress_without_native_imports() -> Non
     assert hashlib.sha256(path.read_bytes()).hexdigest() == "88288ba6d7719e9d6db0c2e7c1e45521ed645328caf4de90c3325d7b8e4f6b63"
     dom = n.domain(inputs["center_hex"], inputs["base"], inputs["baseline"]["trial"]["epochs"])
     old = n.solve(inputs["model"], inputs["baseline"], dom, 0.03125, balance_blocks=True)
-    new = o.solve(inputs["model"], inputs["baseline"], dom, 0.03125)
+    new = o.solve_legacy(inputs["model"], inputs["baseline"], dom, 0.03125)
     assert old["fine_reductions"][0] < 0.0
     assert new["admitted"], new
     assert new["fine_reductions"][0] > 5.0 * inputs["model"]["noise"][0]
@@ -267,7 +309,7 @@ def test_nonfinite_raw_return_is_published_before_numerical_refusal(
     monkeypatch.setattr(scipy.optimize, "linprog", lambda *args, **kwargs: pytest.fail("dual after nonfinite"))
     saved: list[dict[str, Any]] = []
     value_model, baseline, dom = model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain()
-    proposal = o.solve(value_model, baseline, dom, 1.0, record_return=saved.append)
+    proposal = o.solve_legacy(value_model, baseline, dom, 1.0, record_return=saved.append)
     assert saved == proposal["solver_returns"] and len(saved) == 1
     assert saved[0]["finite"] is False
     raw_field = "coordinate_hex" if field == "x" else "raw_jac_hex" if field == "jac" else "raw_fun_hex"
@@ -309,7 +351,7 @@ def test_finite_huge_return_is_durable_before_coordinate_or_affine_overflow(
 
     monkeypatch.setattr(o, "_numerical_trace", trace)
     value_model, baseline, dom = model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain()
-    proposal = o.solve(value_model, baseline, dom, 2.0, record_return=saved.append)
+    proposal = o.solve_legacy(value_model, baseline, dom, 2.0, record_return=saved.append)
     assert saved == proposal["solver_returns"] and saved[0]["finite"] is True
     assert saved[0]["coordinate_hex"][0] == coordinate.hex()
     assert proposal["numerical_refusal"] == f"solver-{cause}-overflow"
@@ -328,3 +370,18 @@ def test_finite_huge_return_is_durable_before_coordinate_or_affine_overflow(
 
     monkeypatch.setattr(builtins, "__import__", guarded)
     assert o.audit_prediction(value_model, baseline, proposal, dom) == proposal
+
+
+@pytest.mark.parametrize("mutation", ["outside-box", "objective-gap", "reported-norm"])
+def test_diagonal_oracle_rejects_invalid_or_unresolved_points(mutation: str) -> None:
+    proposal = o.solve_legacy(model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain(), 1.0)
+    _assert_diagonal_analytic_certificate(proposal)
+    changed = deepcopy(proposal)
+    if mutation == "outside-box":
+        changed["offset_hex"][0] = math.nextafter(-1.0, -math.inf).hex()
+    elif mutation == "objective-gap":
+        changed["offset_hex"][0] = (-0.999).hex()
+    else:
+        changed["fine_norms"][0] = 10.000000001
+    with pytest.raises(AssertionError):
+        _assert_diagonal_analytic_certificate(changed)

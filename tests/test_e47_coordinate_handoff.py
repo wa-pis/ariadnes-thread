@@ -45,7 +45,9 @@ def _coordinate_response(baseline: Record, center: list[str], anchor: Record) ->
                 rows.append(row)
                 offsets.append(represented)
     value = model.scoped_observed(anchor, rows, n.WIDTHS, axes=[3, 4, 6], center_hex=center,
-        represented_offsets=offsets, provenance={'oracle': 'manufactured analytic scoped parent'})
+        represented_offsets=offsets, provenance={
+            'oracle': 'manufactured analytic scoped parent',
+            'evidence': {'explicitly-manufactured-model-input': '1' * 64}})
     assert value['admitted'] and model.audit(value) == value
     return value
 
@@ -62,6 +64,23 @@ def _parent_model(f: E47Parent, kind: str) -> Record:
         assert not value['admitted'] and value['validation_required']
     assert value['kind'] == kind and model.audit(value) == value
     return value
+
+
+@pytest.mark.parametrize('kind', ['coordinate-observed', 'coordinate-invalidated'])
+def test_coordinate_projection_preserves_hashed_provenance_and_rejects_tampering(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path, kind: str) -> None:
+    f = E47Parent(monkeypatch, tmp_path)
+    value = _parent_model(f, kind)
+    original = deepcopy(value)
+    projected = seed._model_projection(value)
+    assert projected == value and digest(projected) == digest(value)
+    assert model.audit(projected) == value
+    inputs = (projected['inputs'] if kind == 'coordinate-observed'
+              else projected['inputs']['prior_model']['inputs'])
+    inputs['provenance']['evidence']['explicitly-manufactured-model-input'] = 'f' * 64
+    assert value == original  # Projection must not alias original operands.
+    with pytest.raises(ValueError, match='model differs from saved operands'):
+        model.audit(projected)
 
 
 def _seal_model(f: E47Parent, value: Record, root: Path) -> None:

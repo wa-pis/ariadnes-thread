@@ -137,7 +137,8 @@ def entry_at(repo: Path, temporary: Path) -> Entry:
     return Entry(repo, temporary, invoke)
 
 
-def build_ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+def build_ignition_template(tmp_path_factory: pytest.TempPathFactory, *,
+                            runtime: CaseData | None = None) -> Path:
     """Construct and independently audit the full immutable artificial parent."""
     temporary = tmp_path_factory.mktemp("ignition-qualified-template")
     repo = temporary/"repo"
@@ -146,7 +147,7 @@ def build_ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
         destination = repo/name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO/name, destination)
-    bundle, raw_bridge = synthetic_bundle(temporary)
+    bundle, raw_bridge = synthetic_bundle(temporary, runtime=runtime)
     source_paths = sorted(str(path.relative_to(repo)) for path in (repo/"src").rglob("*.py"))
     sources = {name: file_sha256(repo/name) for name in source_paths}
     previous = {name: pin for name, pin in sources.items() if not Path(name).name.startswith("ignition_")}
