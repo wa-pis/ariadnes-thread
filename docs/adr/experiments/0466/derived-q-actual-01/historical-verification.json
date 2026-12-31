@@ -1,0 +1,214 @@
+{
+  "claims_consumed": 0,
+  "completed_owner_verdict": {
+    "attribution_contract_replayed": true,
+    "checkout_writes": 0,
+    "claims_consumed": 0,
+    "dedicated_owner_exited": true,
+    "dynamic_package": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/pytest/pytest-of-agrudin/pytest-5/test_dynamic_native_prefix_ori0/dynamic-native-controls-pack.json",
+    "finite_owner": {
+      "completion": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/owner-completion.json",
+        "sha256": "9c2d4fe7c42b21a00f130ddea03fcbafd982e6e03f74d19b72f0c12d961d97cf"
+      },
+      "component_proof": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/core-qualified-01/proof.json",
+        "sha256": "4b9e7338e695354074e66a4847dec4a8f592c24154250a9716a9b63620ffc363"
+      },
+      "controller": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/intent.json",
+          "4de9bb04008847a5b73309e64959bab7eab41596e93d3f24ab0cb0657a130c5a"
+        ],
+        "birth": [
+          1798678966,
+          567950
+        ],
+        "coalitions": [
+          80162,
+          80163
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 97091,
+        "ppid": 97089
+      },
+      "diagnostic_evidence": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-evidence-04.json",
+        "sha256": "e1ca04d97bba39eb08f8675035b6b87f6f1708946ffde925aa10b6db06321be6"
+      },
+      "intent": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/intent.json",
+        "sha256": "4de9bb04008847a5b73309e64959bab7eab41596e93d3f24ab0cb0657a130c5a"
+      },
+      "native_owner": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/intent.json",
+          "4de9bb04008847a5b73309e64959bab7eab41596e93d3f24ab0cb0657a130c5a"
+        ],
+        "birth": [
+          1798678966,
+          382083
+        ],
+        "coalitions": [
+          80162,
+          80163
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 97089,
+        "ppid": 1
+      },
+      "observer": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/supervisor/plan.json"
+        ],
+        "birth": [
+          1798678966,
+          729169
+        ],
+        "coalitions": [
+          80166,
+          80167
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 97099,
+        "ppid": 1
+      },
+      "power_cleanup": [
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/owner-completion.json",
+          "sha256": "9c2d4fe7c42b21a00f130ddea03fcbafd982e6e03f74d19b72f0c12d961d97cf"
+        }
+      ]
+    },
+    "fixed_package": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/pytest/pytest-of-agrudin/pytest-5/test_frozen_ignition_clock_ori0/native-controls-pack.json",
+    "frozen_checkout": true,
+    "live": {
+      "cpu_s": null,
+      "deselected": 12898,
+      "errors": 0,
+      "failed": 0,
+      "maximum_rss_bytes": null,
+      "passed": 532,
+      "pytest_reported_elapsed_s": 1429.94,
+      "raw_summary": "532 passed, 12898 deselected in 1429.94s (0:23:49)",
+      "resource_scope": "pytest summary elapsed; per-lane CPU/RSS unmeasured",
+      "skipped": 0,
+      "warnings": 0,
+      "xfailed": 0,
+      "xpassed": 0
+    },
+    "make_result": {
+      "cancelled_signals": [],
+      "command": [
+        "make",
+        "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+        "ENV=space-nav",
+        "check"
+      ],
+      "cpu_system_s": 780.814822,
+      "cpu_user_s": 11692.380486,
+      "diagnostic_lifecycle_frozen": true,
+      "elapsed_s": 12582.627681792,
+      "exit_code": 0,
+      "frozen_checkout": true,
+      "intent_sha256": "4de9bb04008847a5b73309e64959bab7eab41596e93d3f24ab0cb0657a130c5a",
+      "log_sha256": {
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "fe91c7fd287a3ea074cf92a2cb7a93c2104d8daa1ea36dc88201963ab7614e4f"
+      },
+      "maxrss_bytes": 1998553088,
+      "mode": "full",
+      "raw_wait_status": 0,
+      "schema": "ariadna-full-qualification-work-result-v1",
+      "source_count": 184,
+      "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+      "success": true
+    },
+    "native_collection_repeated": false,
+    "observer_child_returncode": 0,
+    "observer_launchctl_outcome": "dedicated-owner cleanup complete; exact target absent113",
+    "observer_launchctl_returncode": 113,
+    "observer_launchctl_stderr": "Bad request.\nCould not find service \"org.ariadna.e47.paretoqualification04.work\" in domain for user gui: 501\n",
+    "observer_launchctl_stdout": "",
+    "original_observer_exited": true,
+    "passed": true,
+    "permanent_claims_unchanged": true,
+    "portable": {
+      "cpu_s": null,
+      "deselected": 532,
+      "errors": 0,
+      "failed": 0,
+      "maximum_rss_bytes": null,
+      "passed": 12845,
+      "pytest_reported_elapsed_s": 11104.89,
+      "raw_summary": "12845 passed, 53 skipped, 532 deselected in 11104.89s (3:05:04)",
+      "resource_scope": "pytest summary elapsed; per-lane CPU/RSS unmeasured",
+      "skipped": 53,
+      "warnings": 0,
+      "xfailed": 0,
+      "xpassed": 0
+    },
+    "same_pytest_generation": true,
+    "schema": "ariadna-e47-root-final-read-only-validation-v3",
+    "scientific_imports": [],
+    "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+    "workflow_sha256": "bbb60fe364c3eb4f53efe36038c15e56accb1837f37578df2eb54ce604c3bd60"
+  },
+  "live": {
+    "cpu_s": null,
+    "deselected": 12898,
+    "errors": 0,
+    "failed": 0,
+    "maximum_rss_bytes": null,
+    "passed": 532,
+    "pytest_reported_elapsed_s": 1429.94,
+    "raw_summary": "532 passed, 12898 deselected in 1429.94s (0:23:49)",
+    "resource_scope": "pytest summary elapsed; per-lane CPU/RSS unmeasured",
+    "skipped": 0,
+    "warnings": 0,
+    "xfailed": 0,
+    "xpassed": 0
+  },
+  "native_recollected": false,
+  "old_snapshot_relabelled_as_current": false,
+  "original_after": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/after.json",
+    "sha256": "7f9354e0a3e54ba4b62f96aa89f7f9797eea07c8c81478098047a05e71ae3c54"
+  },
+  "original_before": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/before.json",
+    "sha256": "7f9354e0a3e54ba4b62f96aa89f7f9797eea07c8c81478098047a05e71ae3c54"
+  },
+  "original_full_head": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+  "original_full_root": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04",
+  "original_result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/result.json",
+    "sha256": "be2aa3b582680eeee58c3b7a3bc73f21c107b8c84cb4b13a1e98befb8733d4b8"
+  },
+  "passed": true,
+  "portable": {
+    "cpu_s": null,
+    "deselected": 532,
+    "errors": 0,
+    "failed": 0,
+    "maximum_rss_bytes": null,
+    "passed": 12845,
+    "pytest_reported_elapsed_s": 11104.89,
+    "raw_summary": "12845 passed, 53 skipped, 532 deselected in 11104.89s (3:05:04)",
+    "resource_scope": "pytest summary elapsed; per-lane CPU/RSS unmeasured",
+    "skipped": 53,
+    "warnings": 0,
+    "xfailed": 0,
+    "xpassed": 0
+  },
+  "schema": "ariadna-e47-derived-historical-verification-v1",
+  "scientific_imports": []
+}

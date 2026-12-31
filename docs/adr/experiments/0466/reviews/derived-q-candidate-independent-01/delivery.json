@@ -1,0 +1,55 @@
+{
+  "actual_raw_final": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-execution-01/review-02.process.json",
+      "sha256": "70f9ed5653a1ae2b5615dc4ff896d890aed3b9e08be67dec82d26de761197462"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-execution-01/review-02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-execution-01/review-02.stdout",
+      "sha256": "b9878c823c5218196185e0f5ae04c84a5c6a130936e7a5cb36bbbb347a0c2128"
+    }
+  },
+  "bytes": 22049505,
+  "canonical_writes": 0,
+  "context": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-independent-review-01/historical-provenance-context.json",
+    "sha256": "8086cfc6cbe49498ce0b1d44d7d2be9f44e49995cdbbd67c164e9e0a67eba75a"
+  },
+  "curation_manifest": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-independent-review-01/curation-manifest.json",
+    "sha256": "9e4489cf99fde55f70a280ca0674734bf8bda2ac813a302caf4d2a563552ecba"
+  },
+  "external_absolute_original_dependencies_preserved": true,
+  "files": 14,
+  "final_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-execution-01/review-02.py",
+    "sha256": "0611023b37eb63ed570852318ba303963d902074539b26e21b95529260b029b5"
+  },
+  "original_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-preparation-01/review.py",
+    "sha256": "877eccea8c3a591ed6bc96201bf27dce6ced28c42fc543c7cf1a222a0d75731f"
+  },
+  "preserved_failed_raw": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-execution-01/review-01.process.json",
+      "sha256": "8528d3f43e6b026cd630348062311988d0c42c1b80ccb7e953c28644e5760e24"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-execution-01/review-01.stderr",
+      "sha256": "6801bf3a4fb4831e50a6933e48434110b2418c9f646c2c697166b334c6e51612"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-execution-01/review-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "report": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-independent-review-01/report.json",
+    "sha256": "aebb4aa643223d3ca47fa1feef27112c4f52875e07b412017d9e3a45d04c0be3"
+  },
+  "schema": "ariadna-e47-actual-derived-q-review-delivery-v1"
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "from space_nav.research_e47.owner import identity; import json; print(json.dumps(identity(83075),sort_keys=True))"
+  ],
+  "cpu_s_host_recorder": 0.056486999999999996,
+  "elapsed_s": 0.08550812501925975,
+  "maxrss_bytes_host_recorder": 24117248,
+  "pid": 74460,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "35f7d9ca3f6891ba8e9163a24ea2414e7cdf1b4de3fc644ce67db9728c724d52"
+}

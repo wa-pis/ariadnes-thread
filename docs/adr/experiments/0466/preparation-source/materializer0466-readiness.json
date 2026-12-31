@@ -1,0 +1,149 @@
+{
+  "ast_parse": true,
+  "command_argv_template": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-01/materialize-science-inputs-0466.py",
+    "--qualification-sha256",
+    "UNFILLED_ACTUAL_0466_Q_SHA256",
+    "--head",
+    "UNFILLED_ACTUAL_PUBLISHED_0466_HEAD",
+    "--ci-verdict",
+    "UNFILLED_ABSOLUTE_ACTUAL_CI_VERDICT_PATH",
+    "--ci-verdict-sha256",
+    "UNFILLED_ACTUAL_CI_VERDICT_SHA256",
+    "--preflight",
+    "UNFILLED_ABSOLUTE_ACTUAL_PREFLIGHT_PATH",
+    "--preflight-sha256",
+    "UNFILLED_ACTUAL_PREFLIGHT_SHA256",
+    "--requester-pid",
+    "UNFILLED_ACTUAL_REQUESTER_PID",
+    "--owner-output",
+    "UNFILLED_FRESH_EXTERNAL_OWNER_ROOT",
+    "--label",
+    "UNFILLED_FRESH_ORG_ARIADNA_E47_LABEL",
+    "--output",
+    "UNFILLED_FRESH_EXTERNAL_MATERIALIZATION_ROOT"
+  ],
+  "diff": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-01/materializer.diff",
+    "sha256": "f919102c189829110909d1f621b787a69813ac4964219d55879cc7fc5708d37d"
+  },
+  "exact_science_inputs_field_count": 11,
+  "exact_science_inputs_fields": [
+    "ci_validator",
+    "confirmation_template",
+    "head",
+    "hosted_ci",
+    "preflight",
+    "proposal",
+    "qualification",
+    "runtime",
+    "schema",
+    "source_count",
+    "source_sha256"
+  ],
+  "expected_model_validation_preflight": {
+    "attempted_arcs": 0,
+    "head": null,
+    "initial_action": "model-validation",
+    "initial_action_admitted": true,
+    "lifecycle_qualified": true,
+    "proposal_admitted": null,
+    "proposal_sha256": null,
+    "qualification_sha256": null,
+    "retained_execution_authorized": false,
+    "runtime_owner_required_before_run": true
+  },
+  "future_authority": {
+    "actual0466Q": null,
+    "actual_head": null,
+    "actual_hosted_ci_verdict": null,
+    "actual_preflight": null,
+    "actual_requester": null,
+    "new_intent": null
+  },
+  "guards": [
+    "fixed canonical Q0466 path and caller-supplied actual Q SHA",
+    "actual Q proposal descriptor resolved as absolute or repo-relative, hash checked and canonical starting plan required",
+    "exact current184 source map",
+    "root-selected all7 model-validation with actual pareto-01/cold0c32/counter482 in derived Q provenance/lineage",
+    "preserved actual sameHEAD clean dev/origin/required-all4-CI validator and live remote check",
+    "actual zero-arc preflight with proposal_admitted JSONnull",
+    "fresh disjoint external outputs before mkdir",
+    "standard11-field science inputs and confirmation template; final native plan/confirmation remains maintained controller generated"
+  ],
+  "held_known_operands_bytechecked": [
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+      "sha256": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+      "sha256": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/hosted-ci-gate-current.py",
+      "sha256": "9b87c05403367b834ff0d1f01dd72e6e04ae00f7c296ee2b204cef6a8775b620"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "sha256": "fbb19d42f8abf6fa01351661a7fc96cfd1b3e7e1c14a43d322a68d847f648326"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-evidence-02.json",
+      "sha256": "d83e5629dab2fdc049d13f1a47608ed7d080430bf9b5b18407ff0ae7579f1c38"
+    },
+    {
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/parent-check-01/receipt.json",
+      "sha256": "0c32d7de019a5f97de7ad22f5e3c3b48b250adc9c407000b343f9f6c987992a7"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/countersign.json",
+      "sha256": "482acd7b11c20f75cc4f14085c8eb768c8dab05c588b33ae0d1b2f2f8f75c879"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/next-model-validation-selection-01/selection.json",
+      "sha256": "baca9ecbe9993be3b8cecd19c016c04c188a6dd3e39161e06b90d33dd7fedf4b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py",
+      "sha256": "e891ada650b9c5629619344fc4e378da5009c11e9bbe7871de1b3f1876087f47"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-independent-review-01/report.json",
+      "sha256": "2be8b5ae071ee078e1eb0e76d9eaec90ab3f6d47ac94a84103734da1a2a3fc54"
+    }
+  ],
+  "limitations": [
+    "Source/API alignment checked against final828 controller scientific_inputs and reviewed e891 emitted Q schema; actual forthcoming0466 bytes do not exist yet and have not been fabricated or admitted.",
+    "Materializer creates only external canonical JSON after all actual guards pass. Its confirmation template intentionally contains no launch_plan; native freeze must generate and admit the actual plan later.",
+    "This preparation grants no publication, CI, preflight or physical-run verdict."
+  ],
+  "not_executed": [
+    "materializer",
+    "project API/admission",
+    "CI validator",
+    "remote network query",
+    "preflight",
+    "freeze",
+    "launch",
+    "worker",
+    "native workload",
+    "claims"
+  ],
+  "original": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-01/materialize-science-inputs.py",
+    "sha256": "928207f8b6584dae29d28b3957d758d752bfc0882b8c7d9ba8315c8aa7f03e56"
+  },
+  "schema": "ariadna-e47-0466-science-materializer-source-preparation-v1",
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-01/materialize-science-inputs-0466.py",
+    "sha256": "a03f2ebc7af49e2ba7f85a98ea99fd88e46fb19ff0d193cabe443829e2012e71"
+  },
+  "status": "PREPARED_SOURCE_ONLY_NOT_EXECUTED"
+}

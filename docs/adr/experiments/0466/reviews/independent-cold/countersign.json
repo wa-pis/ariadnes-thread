@@ -1,0 +1,77 @@
+{
+  "accepted_state_sha256": "7c23cbc7913fda69622bd332c5f7cd5ff25f544999d6092a2029d29d0e7c92c0",
+  "checked_prefix_sha256": "86561880dcdb0c153691e2a30ddd138f3334aa633c5034b27e35fb602a87e707",
+  "independent_review": true,
+  "independent_review_report": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/report.json",
+    "sha256": "129fa661ed9aee8c1b947181b33817f568ade587dd890f6627268fe25af5f40e"
+  },
+  "native_dispatch_authorized": false,
+  "outer_scientific_owner": {
+    "intent": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/intent.json",
+      "sha256": "02a501385b711a6a836f133abdfa801343fab77dd8e095d1f7503636c01db772"
+    },
+    "live_admission": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/live-admission.json",
+      "sha256": "09ee3b7e5a995e2088927002ff2d046295a2f81294370d6e86e4dec05b3ee0dd"
+    },
+    "native_terminal": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/native-owner-terminal.json",
+      "sha256": "4a327edf2983173448b1c26b89a68a14fa6325155fb0558266887a1fde83780e"
+    },
+    "owner_completion": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/owner-completion.json",
+      "sha256": "802502d097759d2fd3ba0aa3ac46dd7daef382efdadc08ea9d07508efa1f2f6a"
+    },
+    "owner_files": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/outer-owner-files.json",
+      "sha256": "652f37462be2bfcdd38036f51e6cddd71a66b46a128398a3b15a821c7d875a4d"
+    },
+    "raw_worker_exit": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/supervisor/observer-exit.json",
+      "sha256": "f396a6e795cab823fd294e9f30252b6f6630f0cafc2876eb66dfce6b8e5a3e4a"
+    },
+    "scientific_worker_admission_request": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/request.json",
+      "sha256": "b420eeb9b9526be2c0d78778a3023763be52c0da465b9b4c11454db319fb0bd2"
+    },
+    "work_release": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/work-release.json",
+      "sha256": "0c4fa7f4c494bda41e89b27067c202618838345f66cb9e5c67961be148eb321f"
+    }
+  },
+  "parent_check": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/parent-check-01/receipt.json",
+    "sha256": "0c32d7de019a5f97de7ad22f5e3c3b48b250adc9c407000b343f9f6c987992a7"
+  },
+  "parent_check_capture": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/science-parent-check-01.process.json",
+      "sha256": "002cb92a0b307b6bb651719e78933fa5370eec83b2cc7cc5db7bcbc0c9a28350"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/science-parent-check-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/science-parent-check-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "parent_custody_sha256": "c2e47c53bce9a0783cc0e922d63d10ed96d3f21052c0cb0616fd24d24df52402",
+  "parent_run": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run",
+  "passed": true,
+  "qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+    "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+  },
+  "resumption_authorized": false,
+  "review_operands": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/operands.json",
+    "sha256": "1532c79e3f50cdf6de895cad7c1da4871c4e9dcfaff65d82fad5b805291aeac4"
+  },
+  "reviewed": true,
+  "schema": "ariadna-e47-derived-selection-parent-countersign-v1",
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+}

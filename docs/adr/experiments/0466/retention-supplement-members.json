@@ -1,0 +1,578 @@
+{
+  "base_payloads_reaudited": false,
+  "base_staging": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-result-publication-staging-01/staging/0466",
+  "bytes_excluding_manifest": 62933468,
+  "canonical_retention_authorized": false,
+  "canonical_writes": 0,
+  "files_excluding_manifest": 48,
+  "inert_source_copy_count": 4,
+  "intended_repo_destination": "docs/adr/experiments/0466",
+  "limits": [
+    "Only new copied supplement members were rehashed; existing base manifests were pinned without repeating their533MB payload audit.",
+    "No compression was necessary: bounded58MB original assembly plus small reviews/metadata; largest member under20MB.",
+    "Final canonical0466/docs scope needs separate root verification after actual candidate Q."
+  ],
+  "max_member_bytes": 19502918,
+  "members": [
+    {
+      "bytes": 875,
+      "destination": "ALL7-SUPPLEMENT-README.md",
+      "role": "document-or-evidence",
+      "scope": "generated supplemental explanatory note",
+      "sha256": "17a2be6f43cafe8d7b13799082e4cc0e72b9d18e08c125ed252c4f03f0579252"
+    },
+    {
+      "bytes": 19390992,
+      "destination": "actual-all7-assembly/accepted-e47-seed.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/accepted-e47-seed.json",
+        "sha256": "09af9f536219b1c59022bbc31448131b3e9d2fd01a12d7cfbdac4004d23adcf4"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "09af9f536219b1c59022bbc31448131b3e9d2fd01a12d7cfbdac4004d23adcf4"
+    },
+    {
+      "bytes": 21149,
+      "destination": "actual-all7-assembly/canonical-source-after.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/canonical-source-after.json",
+        "sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+    },
+    {
+      "bytes": 21149,
+      "destination": "actual-all7-assembly/canonical-source-before.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/canonical-source-before.json",
+        "sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+    },
+    {
+      "bytes": 19502918,
+      "destination": "actual-all7-assembly/checked-prefix.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/checked-prefix.json",
+        "sha256": "86561880dcdb0c153691e2a30ddd138f3334aa633c5034b27e35fb602a87e707"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "86561880dcdb0c153691e2a30ddd138f3334aa633c5034b27e35fb602a87e707"
+    },
+    {
+      "bytes": 85864,
+      "destination": "actual-all7-assembly/descriptive-new-base.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/descriptive-new-base.json",
+        "sha256": "a90ad28dd6e34b27f8d7c9ea1cc2ced439cff671cf87d1d57498dc00938ca77f"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "a90ad28dd6e34b27f8d7c9ea1cc2ced439cff671cf87d1d57498dc00938ca77f"
+    },
+    {
+      "bytes": 199,
+      "destination": "actual-all7-assembly/descriptive-new-request.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/descriptive-new-request.json",
+        "sha256": "53c65bcef16e724c910991a3ce4f647f61de1552a7b296a2aff34d483af9b400"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "53c65bcef16e724c910991a3ce4f647f61de1552a7b296a2aff34d483af9b400"
+    },
+    {
+      "bytes": 223,
+      "destination": "actual-all7-assembly/driver.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/driver.json",
+        "sha256": "18dd3eeb741b47e63054ac5037f80d909835e9108539df33dde0b71bb42d25ff"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "18dd3eeb741b47e63054ac5037f80d909835e9108539df33dde0b71bb42d25ff"
+    },
+    {
+      "bytes": 19283919,
+      "destination": "actual-all7-assembly/initial.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/initial.json",
+        "sha256": "72aa416bb1d385fbb7c01e1f6e58db39e947405828135515f7734ab160c291bd"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "72aa416bb1d385fbb7c01e1f6e58db39e947405828135515f7734ab160c291bd"
+    },
+    {
+      "bytes": 22699,
+      "destination": "actual-all7-assembly/inputs-after.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/inputs-after.json",
+        "sha256": "5630f96e7a303b94ed115eda3d399f3cbe04355aa210ae1929b60c9284e140dc"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "5630f96e7a303b94ed115eda3d399f3cbe04355aa210ae1929b60c9284e140dc"
+    },
+    {
+      "bytes": 22699,
+      "destination": "actual-all7-assembly/inputs-before.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/inputs-before.json",
+        "sha256": "5630f96e7a303b94ed115eda3d399f3cbe04355aa210ae1929b60c9284e140dc"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "5630f96e7a303b94ed115eda3d399f3cbe04355aa210ae1929b60c9284e140dc"
+    },
+    {
+      "bytes": 761,
+      "destination": "actual-all7-assembly/lineage.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/lineage.json",
+        "sha256": "d49837c12fc8657a6b3f04440d20ac5d374cc8689f361298236f8973e68c8429"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "d49837c12fc8657a6b3f04440d20ac5d374cc8689f361298236f8973e68c8429"
+    },
+    {
+      "bytes": 3578,
+      "destination": "actual-all7-assembly/result.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/result.json",
+        "sha256": "c483c7cc96e1c7acffc6b2366b3ea4ba7b5e2c506c7dc4eef0467915775988f3"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "c483c7cc96e1c7acffc6b2366b3ea4ba7b5e2c506c7dc4eef0467915775988f3"
+    },
+    {
+      "bytes": 2212,
+      "destination": "actual-all7-assembly/seed-review.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/seed-review.json",
+        "sha256": "bec5e973d55cc3894a833f1926c612b6ab4f4ea23a6fd65d944d78283954471c"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "bec5e973d55cc3894a833f1926c612b6ab4f4ea23a6fd65d944d78283954471c"
+    },
+    {
+      "bytes": 219,
+      "destination": "actual-all7-assembly/source-compatibility.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/source-compatibility.json",
+        "sha256": "890467fec936890ac393419b455f15b60abe1aff2c140f1328c58b8e0ec9d44c"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "890467fec936890ac393419b455f15b60abe1aff2c140f1328c58b8e0ec9d44c"
+    },
+    {
+      "bytes": 48596,
+      "destination": "actual-all7-assembly/starting-plan.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/starting-plan.json",
+        "sha256": "2dd1974c1411a25ae4504123be2f8bb8f5a043c24888c2c3f4ce203ab9415233"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual completed saved-data assembly",
+      "sha256": "2dd1974c1411a25ae4504123be2f8bb8f5a043c24888c2c3f4ce203ab9415233"
+    },
+    {
+      "bytes": 1414,
+      "destination": "all7-root-selection-binding.json",
+      "role": "document-or-evidence",
+      "scope": "generated immutable root-selection dependency binding",
+      "sha256": "e9771ca6f38252c75e4d630ce9ff7692af276929f50235df72791794640523a6"
+    },
+    {
+      "bytes": 869,
+      "destination": "preparation-source/all7-seed-assembly-01.process.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/all7-seed-assembly-01.process.json",
+        "sha256": "a4f3453942d6ac0d266db6d42d70db7be7f653dee1bda44d42eb99bc708f6df4"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual root raw assembly capture",
+      "sha256": "a4f3453942d6ac0d266db6d42d70db7be7f653dee1bda44d42eb99bc708f6df4"
+    },
+    {
+      "bytes": 0,
+      "destination": "preparation-source/all7-seed-assembly-01.stderr",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/all7-seed-assembly-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual root raw assembly capture",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 337,
+      "destination": "preparation-source/all7-seed-assembly-01.stdout",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/all7-seed-assembly-01.stdout",
+        "sha256": "e65dd16980f7381b6cba979d9894e9f92fcebeeeb436801053a6f19b4855915f"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual root raw assembly capture",
+      "sha256": "e65dd16980f7381b6cba979d9894e9f92fcebeeeb436801053a6f19b4855915f"
+    },
+    {
+      "bytes": 18720,
+      "destination": "preparation-source/assemble-accepted-all7-seed.py",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-preparation-01/assemble-accepted-all7-seed.py",
+        "sha256": "8ddffce71986d380476409c2dd2406113b0c47eba834a202c621f5047e512958"
+      },
+      "role": "inert-evidence-copy",
+      "scope": "actually executed source; copied inertly",
+      "sha256": "8ddffce71986d380476409c2dd2406113b0c47eba834a202c621f5047e512958",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-preparation-01/assemble-accepted-all7-seed.py",
+        "sha256": "8ddffce71986d380476409c2dd2406113b0c47eba834a202c621f5047e512958"
+      }
+    },
+    {
+      "bytes": 1278,
+      "destination": "preparation-source/inputs.actual-01.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-preparation-01/inputs.actual-01.json",
+        "sha256": "65b89c8d36bf59c2f531a7b2ee804510a0385718550c656333ebbaf062c858b8"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual executed operand configuration",
+      "sha256": "65b89c8d36bf59c2f531a7b2ee804510a0385718550c656333ebbaf062c858b8"
+    },
+    {
+      "bytes": 15776,
+      "destination": "preparation-source/materialize-science-inputs-0466.py",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-01/materialize-science-inputs-0466.py",
+        "sha256": "a03f2ebc7af49e2ba7f85a98ea99fd88e46fb19ff0d193cabe443829e2012e71"
+      },
+      "role": "inert-evidence-copy",
+      "scope": "prospective source only; not executed here",
+      "sha256": "a03f2ebc7af49e2ba7f85a98ea99fd88e46fb19ff0d193cabe443829e2012e71",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-01/materialize-science-inputs-0466.py",
+        "sha256": "a03f2ebc7af49e2ba7f85a98ea99fd88e46fb19ff0d193cabe443829e2012e71"
+      }
+    },
+    {
+      "bytes": 6401,
+      "destination": "preparation-source/materializer0466-readiness.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-01/readiness.json",
+        "sha256": "e40bee5c52b33a73d70b0b7a41982d35a721bc6f11ad2967656b2e0a2bf77c46"
+      },
+      "role": "document-or-evidence",
+      "scope": "prospective source-only readiness; future authority absent",
+      "sha256": "e40bee5c52b33a73d70b0b7a41982d35a721bc6f11ad2967656b2e0a2bf77c46"
+    },
+    {
+      "bytes": 28450,
+      "destination": "reviews/all7-actual-review-01/checks.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-actual-review-01/checks.json",
+        "sha256": "e962a550bd54c41356f5188149418d451ef9be5a298719200619ffc99d94aa72"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual saved-output independent review",
+      "sha256": "e962a550bd54c41356f5188149418d451ef9be5a298719200619ffc99d94aa72"
+    },
+    {
+      "bytes": 808,
+      "destination": "reviews/all7-actual-review-01/delivery.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-actual-review-01/delivery.json",
+        "sha256": "158860cf4bc210c9d11d9780c8dab6c69cb3c8f8a0687fc0d2c16e06bfe87213"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual saved-output independent review",
+      "sha256": "158860cf4bc210c9d11d9780c8dab6c69cb3c8f8a0687fc0d2c16e06bfe87213"
+    },
+    {
+      "bytes": 0,
+      "destination": "reviews/all7-actual-review-01/git-status.porcelain-z",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-actual-review-01/git-status.porcelain-z",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual saved-output independent review",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1010,
+      "destination": "reviews/all7-actual-review-01/independent-cost-source-review.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-actual-review-01/independent-cost-source-review.json",
+        "sha256": "619fdd9ab706ad7ff5396dcb28a7a51a57f02683d97216ec26512a6bbb9c053b"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual saved-output independent review",
+      "sha256": "619fdd9ab706ad7ff5396dcb28a7a51a57f02683d97216ec26512a6bbb9c053b"
+    },
+    {
+      "bytes": 1512,
+      "destination": "reviews/all7-actual-review-01/members.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-actual-review-01/members.json",
+        "sha256": "f99f7410a5d58c9ce14022bb5acbf50c28be3d038d9084d8f1989970ebc50a13"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual saved-output independent review",
+      "sha256": "f99f7410a5d58c9ce14022bb5acbf50c28be3d038d9084d8f1989970ebc50a13"
+    },
+    {
+      "bytes": 3716,
+      "destination": "reviews/all7-actual-review-01/report.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-actual-review-01/report.json",
+        "sha256": "27daeeb91d4a443bf1bcf58ea86fd839954196fa6083a42094de7a5969118126"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual saved-output independent review",
+      "sha256": "27daeeb91d4a443bf1bcf58ea86fd839954196fa6083a42094de7a5969118126"
+    },
+    {
+      "bytes": 641,
+      "destination": "reviews/all7-actual-review-01/review-command-01.process.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-actual-review-01/review-command-01.process.json",
+        "sha256": "418df9c8ed00f5e578b63e21d24dc1c0bf9c74e6bf7333364315f8e06b988d92"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual saved-output independent review",
+      "sha256": "418df9c8ed00f5e578b63e21d24dc1c0bf9c74e6bf7333364315f8e06b988d92"
+    },
+    {
+      "bytes": 0,
+      "destination": "reviews/all7-actual-review-01/review-command-01.stderr",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-actual-review-01/review-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual saved-output independent review",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 291,
+      "destination": "reviews/all7-actual-review-01/review-command-01.stdout",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-actual-review-01/review-command-01.stdout",
+        "sha256": "3bebe314735cf932bd01a7e05f271dd9a1b7c03611b6e4be357a7aec86918f89"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual saved-output independent review",
+      "sha256": "3bebe314735cf932bd01a7e05f271dd9a1b7c03611b6e4be357a7aec86918f89"
+    },
+    {
+      "bytes": 17397,
+      "destination": "reviews/all7-actual-review-01/review.py",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-actual-review-01/review.py",
+        "sha256": "a6d7b3b9a700d333a7f9886d090c25a151deed02c4a2fb099265edf3e88a52ef"
+      },
+      "role": "inert-evidence-copy",
+      "scope": "actual saved-output independent review",
+      "sha256": "a6d7b3b9a700d333a7f9886d090c25a151deed02c4a2fb099265edf3e88a52ef",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-actual-review-01/review.py",
+        "sha256": "a6d7b3b9a700d333a7f9886d090c25a151deed02c4a2fb099265edf3e88a52ef"
+      }
+    },
+    {
+      "bytes": 399,
+      "destination": "reviews/all7-assembly-source-review-01/members.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-independent-review-01/members.json",
+        "sha256": "7b63083de6ec6423d17dcb064acaaa49f54d277066501bd1e5cf9b98032861e9"
+      },
+      "role": "document-or-evidence",
+      "scope": "source-only independent review",
+      "sha256": "7b63083de6ec6423d17dcb064acaaa49f54d277066501bd1e5cf9b98032861e9"
+    },
+    {
+      "bytes": 8512,
+      "destination": "reviews/all7-assembly-source-review-01/review.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-independent-review-01/review.json",
+        "sha256": "f2e1feabfaa6b655fbefbe5f992d24f07d7db936191f14b763395c7b8cbd7b6f"
+      },
+      "role": "document-or-evidence",
+      "scope": "source-only independent review",
+      "sha256": "f2e1feabfaa6b655fbefbe5f992d24f07d7db936191f14b763395c7b8cbd7b6f"
+    },
+    {
+      "bytes": 676,
+      "destination": "reviews/all7-assembly-source-review-01/review.md",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-independent-review-01/review.md",
+        "sha256": "8166ed62dc2fc60d71022adcbfdb367372135536502245016d2ec9729ce9b793"
+      },
+      "role": "document-or-evidence",
+      "scope": "source-only independent review",
+      "sha256": "8166ed62dc2fc60d71022adcbfdb367372135536502245016d2ec9729ce9b793"
+    },
+    {
+      "bytes": 3356490,
+      "destination": "reviews/derived-document-map/current-files.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-document-changes-independent-review-01/current-files.json",
+        "sha256": "272ffd647777035e5277f08ee4b4276e33213135c3458baf93515c04ca0d4027"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual clean6f pre-retention file-scope review only",
+      "sha256": "272ffd647777035e5277f08ee4b4276e33213135c3458baf93515c04ca0d4027"
+    },
+    {
+      "bytes": 967347,
+      "destination": "reviews/derived-document-map/document-changes.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/published-derived-q-document-map-01/document-changes.json",
+        "sha256": "45145e4c69de1dca618b9aa653ebeddd9d44470bf57ea9f5ce4018db501038ca"
+      },
+      "role": "document-or-evidence",
+      "scope": "original1771-change pre-retention declaration",
+      "sha256": "45145e4c69de1dca618b9aa653ebeddd9d44470bf57ea9f5ce4018db501038ca"
+    },
+    {
+      "bytes": 66815,
+      "destination": "reviews/derived-document-map/inert-copies.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-document-changes-independent-review-01/inert-copies.json",
+        "sha256": "aeb64452b43fc281bb6263a221e56b13baaff881ff00b09873ac03ba2b31d200"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual clean6f pre-retention file-scope review only",
+      "sha256": "aeb64452b43fc281bb6263a221e56b13baaff881ff00b09873ac03ba2b31d200"
+    },
+    {
+      "bytes": 658,
+      "destination": "reviews/derived-document-map/review-01.process.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-document-changes-independent-review-01/review-01.process.json",
+        "sha256": "b1994e4d3c8ded6f6a3799d334505a48b8a547f8f17f1b3794b22d6c1ef874de"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual clean6f pre-retention file-scope review only",
+      "sha256": "b1994e4d3c8ded6f6a3799d334505a48b8a547f8f17f1b3794b22d6c1ef874de"
+    },
+    {
+      "bytes": 0,
+      "destination": "reviews/derived-document-map/review-01.stderr",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-document-changes-independent-review-01/review-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual clean6f pre-retention file-scope review only",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 765,
+      "destination": "reviews/derived-document-map/review-01.stdout",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-document-changes-independent-review-01/review-01.stdout",
+        "sha256": "039357108920befe8428812861ce5c6162a825a8f3489fb2cd06525239a94acf"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual clean6f pre-retention file-scope review only",
+      "sha256": "039357108920befe8428812861ce5c6162a825a8f3489fb2cd06525239a94acf"
+    },
+    {
+      "bytes": 4220,
+      "destination": "reviews/derived-document-map/review.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-document-changes-independent-review-01/review.json",
+        "sha256": "b1bf1239f076aca3f45166c6c5fdcbdba19f437d55ab848b9ea3b35383ffcf1c"
+      },
+      "role": "document-or-evidence",
+      "scope": "actual clean6f pre-retention file-scope review only",
+      "sha256": "b1bf1239f076aca3f45166c6c5fdcbdba19f437d55ab848b9ea3b35383ffcf1c"
+    },
+    {
+      "bytes": 13179,
+      "destination": "reviews/derived-document-map/review.py",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-document-changes-independent-review-01/review.py",
+        "sha256": "3e52e8684fd5f8848c28a53efcfb9828058e6fa7142fa2358100aec3067f13c2"
+      },
+      "role": "inert-evidence-copy",
+      "scope": "actual clean6f pre-retention file-scope review only",
+      "sha256": "3e52e8684fd5f8848c28a53efcfb9828058e6fa7142fa2358100aec3067f13c2",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-document-changes-independent-review-01/review.py",
+        "sha256": "3e52e8684fd5f8848c28a53efcfb9828058e6fa7142fa2358100aec3067f13c2"
+      }
+    },
+    {
+      "bytes": 399,
+      "destination": "reviews/materializer0466-source-review-01/members.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-independent-review-01/members.json",
+        "sha256": "04fd301710219182dc15794e9c45efe891da314f832cf1cd225fbb518a2ab37a"
+      },
+      "role": "document-or-evidence",
+      "scope": "source-only independent review; no actual0466 Q or launch admission",
+      "sha256": "04fd301710219182dc15794e9c45efe891da314f832cf1cd225fbb518a2ab37a"
+    },
+    {
+      "bytes": 6698,
+      "destination": "reviews/materializer0466-source-review-01/review.json",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-independent-review-01/review.json",
+        "sha256": "34b11504f0f3d61b609bc7d1d4ab22e105b1c8f975ee35f2a9191a3292508239"
+      },
+      "role": "document-or-evidence",
+      "scope": "source-only independent review; no actual0466 Q or launch admission",
+      "sha256": "34b11504f0f3d61b609bc7d1d4ab22e105b1c8f975ee35f2a9191a3292508239"
+    },
+    {
+      "bytes": 638,
+      "destination": "reviews/materializer0466-source-review-01/review.md",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-independent-review-01/review.md",
+        "sha256": "56a3bf72fe7d442318e7becc4fb232db66942f7cecec83b2dd6e32a13daceabd"
+      },
+      "role": "document-or-evidence",
+      "scope": "source-only independent review; no actual0466 Q or launch admission",
+      "sha256": "56a3bf72fe7d442318e7becc4fb232db66942f7cecec83b2dd6e32a13daceabd"
+    }
+  ],
+  "native_or_science_or_tests_or_claims_executed": false,
+  "new_Q_issued": false,
+  "original_embedded_absolute_descriptors_unchanged": true,
+  "original_staging_manifests_unchanged": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-result-publication-staging-01/staging/0466/publication-members.json",
+      "sha256": "3f9153add40dcd83f3a137df12d92816b85ab04fa4df35a55f9e08523f12b986"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-result-publication-staging-01/staging/0466/retained-members.json",
+      "sha256": "bb80f17bbfb11173708a88092fa56dfbf9a7a8f3eda75239efd0cffc8a2fe69b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-result-publication-staging-01/delivery.json",
+      "sha256": "37c76aa6386a997b1a18b8e13ade5aa3ef8f802da8fac3ff7fc6ac4d4e74bf54"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-result-publication-staging-01/staging/0466/selection.json",
+      "sha256": "baca9ecbe9993be3b8cecd19c016c04c188a6dd3e39161e06b90d33dd7fedf4b"
+    }
+  ],
+  "physical_execution_authorized": false,
+  "schema": "ariadna-e47-0466-retention-supplement-members-v1",
+  "staging_only": true
+}

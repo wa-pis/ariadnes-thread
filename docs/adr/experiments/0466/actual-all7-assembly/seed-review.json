@@ -1,0 +1,44 @@
+{
+  "accepted_radius_hex": "0x1.8000000000000p+0",
+  "accepted_refs": {
+    "T2": "case-00000000",
+    "T3": "case-00000001"
+  },
+  "center_hex": [
+    "0x1.84824c7f80fa5p-3",
+    "0x1.2fd3b0cb3fe78p-3",
+    "0x1.58f0850577bb1p+11",
+    "-0x1.8e7e2c3db065dp+1",
+    "-0x1.ada442540d533p-4",
+    "0x1.8a45f5a3868cep+11",
+    "0x1.838b03a462b1bp+1"
+  ],
+  "cross_context_forward_reuse": false,
+  "cross_context_forward_reuse_scope": "observation-cache",
+  "native_dispatch_authorized": false,
+  "new_bridge_sha256": "77f3a7a054edd27335d2e4e02c0369827061ad71f04277778211c0111d8ac241",
+  "new_physical_context_sha256": "3fa3c2b083af7e665bd1c5f7bc9f9dd3f4d96f20e5899800bd87ff76e87cc604",
+  "new_runtime_sha256": "981ee6a4b664c40522fcb9fce728e8b1e536a6d05fcf20af394454ba54d7a7d0",
+  "old_authority_reused": false,
+  "parent_bridge_sha256": "77f3a7a054edd27335d2e4e02c0369827061ad71f04277778211c0111d8ac241",
+  "parent_check_sha256": "0c32d7de019a5f97de7ad22f5e3c3b48b250adc9c407000b343f9f6c987992a7",
+  "parent_configuration_sha256": "b0a19a9c5488afc64e2cf26ed46cf6d6be0a26c552ebdaeb43169ffe03687714",
+  "parent_context_sha256": "ea9ade930f7063b9a7f4b587b7962a46c9746afa26b1f712d177d5c3f596d0b5",
+  "parent_evidence_sha256": "1d583b7f08ea0af508a3c8bdefd05631eac4edc195b2a5a0e97b860779e3fc9f",
+  "parent_invocation_sha256": "b420eeb9b9526be2c0d78778a3023763be52c0da465b9b4c11454db319fb0bd2",
+  "parent_kind": "E47",
+  "parent_model_kind": "coordinate-invalidated",
+  "parent_prefix_sha256": "86561880dcdb0c153691e2a30ddd138f3334aa633c5034b27e35fb602a87e707",
+  "parent_profile_sha256": "548a6fc9bcee36ed581c391a48ae84c6d4579634c7dbe4bf0e48d06626ceef0f",
+  "parent_root": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run",
+  "schema": "ariadna-e47-parent-seed-review-v1",
+  "seed_sha256": "09af9f536219b1c59022bbc31448131b3e9d2fd01a12d7cfbdac4004d23adcf4",
+  "source_compatibility": {
+    "added": {},
+    "changed": {},
+    "new_sources_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+    "old_sources_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+  },
+  "terminal_parent_prefix_scope": "actual-unreset-arrival-only",
+  "validation_required": true
+}

@@ -1,0 +1,34 @@
+{
+  "actual_data_approval_issued": false,
+  "checks_count": 104,
+  "passed": true,
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py",
+    "sha256": "e891ada650b9c5629619344fc4e378da5009c11e9bbe7871de1b3f1876087f47"
+  },
+  "project_api_imports": 0,
+  "pure_control_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/pure-controls.py",
+    "sha256": "d54256a498b9284484a6e73e5daf3ba3a28c9c7af39878d86c7299108703ca1f"
+  },
+  "pure_controls": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/pure-controls-05.process.json",
+      "sha256": "13fc4b08b190570eec75c0ab6772878aacf122a059044598783740c2af8ccbce"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/pure-controls-05.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/pure-controls-05.stdout",
+      "sha256": "00c49683c46356acf52ade86982817442dc9bd468f64fb2c47698dbd65e4c172"
+    }
+  },
+  "review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-independent-review-01/report.json",
+    "sha256": "2be8b5ae071ee078e1eb0e76d9eaec90ab3f6d47ac94a84103734da1a2a3fc54"
+  },
+  "review_is_source_only": true,
+  "schema": "ariadna-e47-derived-peer-source-review-binding-v1"
+}

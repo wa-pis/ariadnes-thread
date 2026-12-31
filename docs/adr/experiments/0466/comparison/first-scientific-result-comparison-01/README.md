@@ -1,0 +1,9 @@
+Reader is specific to actual owner /Users/agrudin/ariadna/e47-science-20261230/pareto-01, Q8f545, published head6f523137, source184a2db, proposal12691ff0, seed e136e60d and pinned preregistration. It refuses missing first committed attempt, candidate=null, changed saved authority/model/controls/offset or consumed metric-record pins. It does not import or call any project/native API, create claims or mutate the run. No reader execution or tests have occurred; only stdlib syntax parsing.
+
+Root executes after the first actual committed attempt (or terminal):
+
+    python3 -IB /Users/agrudin/ariadna/e47-implementation-20261229/first-scientific-result-comparison-01/compare.py /Users/agrudin/ariadna/e47-implementation-20261229/first-scientific-result-comparison-01/actual-first-attempt-01.json
+
+Output must be an absent absolute file directly beside this reader. Refusal writes no result. Output binds every consumed record's hash, preserves recorded scalar norms, reports independent signed-word norm gains against separate accepted T2/T3 baselines, primary-receipt versus stable-SI forecast errors/ratios separately and exact-rational actual-minus-affine T2 vector defects. Decimal strings use100-digit arithmetic and do not claim physical precision. Other preregistered points remain unobserved, distinct counterfactual rows.
+
+Conditional absent T3 remains null with reason. Actual event result/refusal/profile/outcome and unique referenced-observation attempted/reused native arc counts and resource totals are retained. The per-observation cost sum excludes solver/admission/refresh and whole-episode scopes; RSS is process high-water. Available terminal costs are separate. No independent acceptance/native-arc replay, physical model-bound, campaign adequacy or final/unreset inference is issued.

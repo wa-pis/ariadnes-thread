@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AbandonProcessGroup</key>
+	<false/>
+	<key>KeepAlive</key>
+	<false/>
+	<key>Label</key>
+	<string>org.ariadna.e47.science.20261231.pareto01.power</string>
+	<key>LaunchOnlyOnce</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Standard</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/caffeinate</string>
+		<string>-i</string>
+		<string>-w</string>
+		<string>75981</string>
+	</array>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>StandardErrorPath</key>
+	<string>/Users/agrudin/ariadna/e47-science-20261230/pareto-01/power/stderr</string>
+	<key>StandardOutPath</key>
+	<string>/Users/agrudin/ariadna/e47-science-20261230/pareto-01/power/stdout</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/agrudin/ariadna/e47-science-20261230/pareto-01/power</string>
+</dict>
+</plist>

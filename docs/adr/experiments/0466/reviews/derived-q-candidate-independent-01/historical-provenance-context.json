@@ -1,0 +1,24 @@
+{
+  "actual_full_root": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04",
+  "actual_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-independent-review-01/report.json",
+    "sha256": "aebb4aa643223d3ca47fa1feef27112c4f52875e07b412017d9e3a45d04c0be3"
+  },
+  "no_new_authority": true,
+  "observation": "That source-only review retained stale Full03 wording. Actual config9451 selects numerical-ci-qualification-20261230-04; original retainerf26a/root raw0 and original full result/before/after/test_evidence/qualified_snapshot bind ACTUAL Full04. Failed Full03 is never used as passed qualification. Original2be8 report remains byte-identical.",
+  "producer_source_review_original": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-independent-review-01/report.json",
+    "sha256": "2be8b5ae071ee078e1eb0e76d9eaec90ab3f6d47ac94a84103734da1a2a3fc54"
+  },
+  "qualified_production_scope_counts": {
+    "all_active_including_inert_retained_source_copies": 2862,
+    "non_docs_active": 744,
+    "source_test_scripts_workflow_and_named_config": 668
+  },
+  "reviewer_assumption_correction": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-execution-01/assumption-correction-02.json",
+    "sha256": "cd522d51227f100e3688b32036a7997d640f99af6db116883fe8fee3f18c8968"
+  },
+  "schema": "ariadna-e47-actual-derived-q-review-context-v1",
+  "unchanged_original_future_fact": "Actual completed frozen Full03, true retained0465 Q/retainer raw0 and original publication lineage; no pending receipt may satisfy them."
+}

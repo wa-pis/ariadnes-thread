@@ -1,0 +1,119 @@
+{
+  "schema": "ariadna-science-worker-saved-sample-source-review-v1",
+  "sample": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/science-worker-profile-01.txt",
+    "sha256": "8467bc7259c1e679db32f6beeaef7d533e93bcdfd0c48e8458cca0f636a8fbd2",
+    "bytes": 163862
+  },
+  "sample_scope": {
+    "pid": 76235,
+    "sample_time_utc": "2026-12-31T12:15:33.272Z",
+    "observed_interval_s": 1,
+    "main_thread_samples": 588,
+    "visible_inclusive_branches": {
+      "io_open_primary": 147,
+      "openssl_sha256_constructor": 131,
+      "os_stat_primary": 56
+    },
+    "branch_counts_are_not_disjoint_workload_totals": true,
+    "python_function_names_and_operands_visible": false
+  },
+  "source_pins": [
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py",
+      "sha256": "188eb67fe1939b1479c34e26b622bd4f432fc60917a801e99bb2a76a5e2a7a8e",
+      "bytes": 40816
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/seed.py",
+      "sha256": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f",
+      "bytes": 19269
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/parent_check.py",
+      "sha256": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+      "bytes": 16748
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_store.py",
+      "sha256": "725cdaf79d234ab6a4cd9cb24b3e518a30dd011c46b47e54500d0042c7f20c72",
+      "bytes": 39745
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/storage.py",
+      "sha256": "f5dc2df37f6b5dea592da8c0f6768686e747c6943034d6baa137a1d152616f11",
+      "bytes": 11853
+    }
+  ],
+  "narrow_hypothesis": "Repeated full saved-parent custody hashing during recursive seed alias admission, plus selected observation subtree evidence hashing, is a source-supported candidate consistent with observed open/stat/SHA256 stacks. The sample does not identify Python callers or file operands and does not establish whole-duration causation.",
+  "repeated_paths": [
+    {
+      "path": "native_entry._run -> readonly_initial_action -> NativeBoundary.store/parent_store -> seed.open_seed -> seed.initial",
+      "lines": "native_entry.py:115,155,486,499; seed.py:305,327",
+      "scope": "claimless initial concrete-action admission before creating new run; source also repeats store/prepare_initial_action after claim and request/base persistence"
+    },
+    {
+      "path": "SeededObservations.row/path/_left/profiles/evidence/observe -> _validate_seed -> _checked_e47_parent -> parent_check.validate -> custody(parent) -> files(parent)",
+      "lines": "seed.py:76,228,241,246,254,263,272,284; parent_check.py:65,103,133,233",
+      "scope": "unconditional alias checks; custody walks and hashes every regular file of each saved E47 parent root; no invocation count measured"
+    },
+    {
+      "path": "_validate_seed -> parent.evidence(parent_refs) -> nested SeededObservations.evidence -> FullObservations.evidence -> storage.files(selected_observation_path)",
+      "lines": "seed.py:237,284; continuation_store.py:594; storage.py:22",
+      "scope": "recursive inherited seed checks plus selected observation subtrees; does not establish a repeated whole E46 run walk"
+    },
+    {
+      "path": "prepare_initial_action -> _reject_duplicate_parent_controls -> parent_check.events -> validate -> custody(parent)",
+      "lines": "native_entry.py:327,431; parent_check.py:304",
+      "scope": "another whole saved-parent custody verification during frozen-proposal admission"
+    }
+  ],
+  "saved_original_parent_tree_sizes": [
+    {
+      "parent_root": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run",
+      "saved_regular_file_count": 26462,
+      "metadata": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01/before.json",
+        "sha256": "e75d9abe91880cbbf4f5722c406fbd27e1940c6057b8086b715f994a0d10da25",
+        "bytes": 3889607
+      },
+      "scope": "saved parent-check before metadata; no live tree walk or data rehash performed"
+    },
+    {
+      "parent_root": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run",
+      "saved_regular_file_count": 52804,
+      "metadata": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/before.json",
+        "sha256": "5596bb6d24dfc13b7308c3c958fbd46f68f6c9ff587ea9deadf9ca7066c5d899",
+        "bytes": 7740944
+      },
+      "scope": "saved parent-check before metadata; no live tree walk or data rehash performed"
+    }
+  ],
+  "stage_evidence_from_root_messages": [
+    {
+      "time_utc": "2026-12-31T12:17:01Z",
+      "fact": "worker healthy/current100%; request/base/Q exist since approximately12:11; no case/initial events yet",
+      "consequence": "sample12:15 is consistent with the postclaim store/admission stage, not solely the earlier claimless stage; exact Python function remains unobserved"
+    },
+    {
+      "time_utc": "2026-12-31T12:19:16Z",
+      "fact": "case-00000000 now exists, role T2, preregistered seven words match; initial/events/solver created",
+      "consequence": "preparation progressed naturally into the first physical case; no further profiling or lsof performed"
+    }
+  ],
+  "limits": [
+    "One saved second cannot attribute all preceding elapsed time, establish I/O latency, or quantify duplicate bytes/checks.",
+    "No observation here demonstrates a deadlock/infinite loop, hardware cause, or full-duration absence of numerical work.",
+    "Parent counts are saved metadata counts, not measured current worker file accesses.",
+    "Potential later correction should target redundant custody recomputation only if actual need is established, preserve mutation detection and qualification/source/runtime/raw-evidence checks, and be qualified before use. Current qualified source and running worker remain unchanged."
+  ],
+  "actions": {
+    "new_profiling": false,
+    "lsof": false,
+    "project_api_or_native_or_test_execution": false,
+    "claims_mutation": false,
+    "canonical_writes": false,
+    "saved_metadata_and_source_reads_only": true
+  }
+}

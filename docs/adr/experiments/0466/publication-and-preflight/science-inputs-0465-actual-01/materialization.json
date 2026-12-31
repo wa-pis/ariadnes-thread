@@ -1,0 +1,81 @@
+{
+  "claims_written": 0,
+  "confirmation_template": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-inputs-0465-actual-01/confirmation-template.json",
+    "sha256": "bbc1d5f3217b3ab31bd265dd57ea11accda8818f41ba39a81dd94c0e3b108ac1"
+  },
+  "controller": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+    "sha256": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334"
+  },
+  "evidence": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-evidence-02.json",
+    "sha256": "d83e5629dab2fdc049d13f1a47608ed7d080430bf9b5b18407ff0ae7579f1c38"
+  },
+  "freeze_executed": false,
+  "head": "6f523137e440defc64d8fa38eab77f4c5bedfa34",
+  "hosted_ci": {
+    "jobs_metadata": [
+      {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-01/observation-0224/jobs.stdout",
+        "sha256": "efcd186975cfc1d314c5e06fcdfcd6146a514cfd7914aa1edc623ffd0948253b"
+      }
+    ],
+    "published_head": "6f523137e440defc64d8fa38eab77f4c5bedfa34",
+    "repository": "wa-pis/ariadnes-thread",
+    "required_job_ids": {
+      "Python quality": 163827900018,
+      "Python quality and scientific tests": 163963073335,
+      "live regression": 163827900319,
+      "portable regression": 163827900523
+    },
+    "root_review": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/root-review.json",
+      "sha256": "981f526a07bc4e063b582606c87332afce76e9ea3abd8a3a85d079e33bde98a4"
+    },
+    "run_attempt": 1,
+    "run_id": 52917024781,
+    "run_metadata": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-01/observation-0224/run.stdout",
+      "sha256": "6f5685f0aec3ee11e92e28aca67ff55ef4cdef656ecfbe95d4c57fc871afd8ed"
+    },
+    "schema": "ariadna-e47-hosted-ci-binding-v1",
+    "validator": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/hosted-ci-gate-current.py",
+      "sha256": "9b87c05403367b834ff0d1f01dd72e6e04ae00f7c296ee2b204cef6a8775b620"
+    },
+    "verdict": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/root-verdict.json",
+      "sha256": "d15b5a23b2293909b0d8d723172cc61fdbe43cc733cfc5777a96f2a98f730763"
+    },
+    "workflow_id": 352026617,
+    "workflow_name": "CI",
+    "workflow_path": ".github/workflows/ci.yml",
+    "workflow_sha256": "bbb60fe364c3eb4f53efe36038c15e56accb1837f37578df2eb54ce604c3bd60"
+  },
+  "inputs": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-inputs-0465-actual-01/science-inputs.json",
+    "sha256": "4cb17ce0653b27eed44b545ff28d973566450517f96ed18fa4a4e43615c87d6e"
+  },
+  "intent": null,
+  "native_launched": false,
+  "owner_output": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01",
+  "physical_arcs": 0,
+  "preflight": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0465-actual-01.json",
+    "sha256": "a7bc609959a46e18bdea5403a60db9e831dfcec3fb0ea38814f8c36319d32b4d"
+  },
+  "preflight_executed": false,
+  "project_admission_called": false,
+  "proposal": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465/proposal.json",
+    "sha256": "12691ff0f2b91025c97e95e15bc2e9b34e22593699a461eb3156d69126489565"
+  },
+  "qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+    "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+  },
+  "requester_identity": null,
+  "requester_pid_to_observe_at_freeze": 83075,
+  "schema": "ariadna-e47-science-input-materialization-v1"
+}

@@ -1,0 +1,91 @@
+{
+  "actual_native_boundary_parent_store": true,
+  "actual_native_boundary_store": true,
+  "actual_open_seed_review_reconstruction": true,
+  "actual_seed_review_inputs": true,
+  "candidate_sources_count": 184,
+  "candidate_sources_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "canonical_sources_count": 184,
+  "canonical_sources_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "canonical_writes": 0,
+  "claims": 0,
+  "conditional_cost": {
+    "complete_row_arc_total": 74794,
+    "conditional_on_complete_rows": true,
+    "forward_families": 17,
+    "forward_family_arcs": 4398,
+    "reverse_arcs": 28
+  },
+  "countersign": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/countersign.json",
+    "sha256": "482acd7b11c20f75cc4f14085c8eb768c8dab05c588b33ae0d1b2f2f8f75c879"
+  },
+  "cpu_s": 811.202834,
+  "elapsed_s": 818.8643304169818,
+  "forbidden_import_attempts": [],
+  "global_radius_hex": "0x1.8000000000000p+0",
+  "initial": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/initial.json",
+    "sha256": "72aa416bb1d385fbb7c01e1f6e58db39e947405828135515f7734ab160c291bd"
+  },
+  "initial_model_admitted": false,
+  "initial_model_kind": "coordinate-invalidated",
+  "initial_model_validation_required": true,
+  "intended_qualification_relative": "docs/adr/experiments/0466-qualification.json",
+  "lineage": {
+    "parent_run": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run",
+    "prefix": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/checked-prefix.json",
+      "sha256": "86561880dcdb0c153691e2a30ddd138f3334aa633c5034b27e35fb602a87e707"
+    },
+    "seed": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/accepted-e47-seed.json",
+      "sha256": "09af9f536219b1c59022bbc31448131b3e9d2fd01a12d7cfbdac4004d23adcf4"
+    },
+    "seed_review": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/seed-review.json",
+      "sha256": "bec5e973d55cc3894a833f1926c612b6ab4f4ea23a6fd65d944d78283954471c"
+    }
+  },
+  "local_cap": null,
+  "maximum_resident_set_size_bytes": 1841610752,
+  "native_dispatches": 0,
+  "new_qualification_is_authority": false,
+  "new_validation_plans": 1,
+  "optimizer_calls": 0,
+  "parent_check": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/parent-check-01/receipt.json",
+    "sha256": "0c32d7de019a5f97de7ad22f5e3c3b48b250adc9c407000b343f9f6c987992a7"
+  },
+  "parent_custody_unchanged": true,
+  "passed": true,
+  "physical_validation": false,
+  "prior_native_cache_authority_reused": false,
+  "proposed_initial_action": "model-validation",
+  "qualification_authority": false,
+  "qualified": false,
+  "retained_execution_authorized": false,
+  "runtime_sha256": "981ee6a4b664c40522fcb9fce728e8b1e536a6d05fcf20af394454ba54d7a7d0",
+  "schema": "ariadna-e47-genuine-accepted-all7-parent-static-v1",
+  "scientific_imports": [],
+  "selected_axes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "source_runtime_unchanged": true,
+  "starting_plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/starting-plan.json",
+    "sha256": "2dd1974c1411a25ae4504123be2f8bb8f5a043c24888c2c3f4ce203ab9415233"
+  },
+  "starting_plan_admitted": true,
+  "static_admitted": false,
+  "widths": [
+    0.25,
+    0.125
+  ]
+}

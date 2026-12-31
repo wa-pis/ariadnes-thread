@@ -1,26 +1,20 @@
 ## E47 — closure-aware constrained correction
 
-[ADR0465](../../../docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md)
-defines the prospective joint-open Pareto selector; historical ADR0460 and
-E41–E46 receipts keep their original recipes and auditors. Two certified robust
-endpoints set attainable norm-gain scales; minimize their worst normalized
-regret and use an epsilon-constrained Pareto polish with explicit ties. Keep
-the existing one-open/closed-block objective. Exact rational conic support/box
-certificates must cover every endpoint/selection/polish stage, including norm
-enclosures, raw returns, empirical uncertainty and numerical failure. The
-current184 candidate retains genuine saved/cold/frozen-proposal checks. Full03
-failed one outer elapsed assertion after the expected watchdog TimeoutError;
-12,844 portable passes/53 historical skips do not supply Q and live did not run.
-Historical freeze and exact cleanup/power release were verified before root
-released the snapshot. The test-only timer/handler/real-delivery/restoration
-oracle passes35 affected checks and whole-tree Ruff02.
+[ADR0466](../../../docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md) retains the controller-accepted Pareto T2/T3 pair on published `6f523137`, unchanged 184-source `a2dbd04c…` and Q0465. T2 gains 12625.041199307208 m /0.3327600908377952 m/s; T3 gains 12625.041077225222 m /0.3327600973999426 m/s. Profiles pass; reserve 159.93371319719733 kg/radius 1.5 stay unchanged. Genuine parent cold 0c32 and independent 691,564-check countersign 482 pass. Campaign accounting: 22006 new arcs/two accepted corrections/zero physically rejected T2s/one scoped refresh/zero full refreshes.
 
-Full04 passed:12,845 portable/53 skipped/532 deselected and532 live/12,898 deselected.
-[Q0465](../../../docs/adr/experiments/0465-qualification.json), the [retainer](../../../docs/adr/experiments/0465/science-owner-evidence/postfull-retention-readiness-02/retainer-process.process.json) and
-[independent cold admission](../../../docs/adr/experiments/0465/actual-full04-q-independent-admission-01/custody-review.json) are retained.
-As of2026-12-31T09:41:09+04:00, publication, actual remote verification, all four exact-head CI jobs and scientific preflight remain pending.
+The accepted-center response is invalidated. Root selected all seven coordinates: repeating 3/4/6 misses the undefined complement; complement-only probes cannot establish a coherent current matrix. Seed input review passed for 09af9f; starting plan 2dd197 is admitted through the maintained boundary: 28 signed observations, widths 0.25/0.125, local cap null and global radius 1.5. Complete-row conditional cost is 17×4398+28=74,794 new arcs; no old native-cache authority is transferred. Assembly and independent 275-check saved-output review pass; no validation episode has executed.
 
-After actual publication/remote, four-job exact-head CI, preflight and native-owner admission, continue the full campaign automatically without another confirmation or iteration quota. Compare full T2/conditional T3 gains, model error/adequacy and cost before selecting the next scope. E47.7/f/g, campaign and unreset closure remain open; keep later receipts external.
+As of 2026-12-31T15:09:23+00:00, derived Q0466 `7ea618ca…`, genuine final-Q cold admission and independent candidate review pass on clean 6f and its reviewed 1771-change document map. Canonical retention completed; local links, diff and strict validation passed. Final independent doc-only closure, result-stage publication/actual remote, four exact-head CI jobs and next preflight/native-owner admission remain pending. ADR0466 retains the exact receipt fields; no future HEAD or verdict is asserted. After actual gates, continue automatically without another confirmation or arbitrary quota. E47.7/f/g, model validation, actual unreset closure and M3/task3.9 remain open. [ADR0465](../../../docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md) preserves completed Full04 and immutable failure/qualification history.
+
+Use the accepted exact center with a newly measured seven-coordinate response.
+The old scope3/4/6 model is coordinate-invalidated after the accepted step;
+complementary columns0/1/2/5 were never measured. Select all-seven validation
+explicitly through the maintained starting-action protocol, with genuine
+parent cold/countersign and distinct derived Q/final-Q cold admission now
+passed; canonical retention completed; publication and actual launch admission remain required. Rebuild and
+assess one coherent matrix before another model-based correction. Preserve the
+original signed two-width validation and replay/acceptance rules; the actual
+plan 2dd197 and its conditional 17×4398+28 cost are retained in ADR0466.
 
 The qualified lifecycle route uses a finite self-responsible native owner
 to perform actual registration and retain it through the concrete one-shot's
@@ -47,7 +41,7 @@ retains its failed coordinate-parent handoff and independent deepcopy remedy,
 legacy projection/audit predicates and112 affected focused checks. Those repairs
 are integrated into current184 `a2dbd04c…`; genuine saved-parent, cold
 static/propose/check and real-store frozen-proposal admission pass without new
-physical work. Fresh Full04/full/native Q must bind the entire corrected tree.
+physical work. Completed Full04/Q0465 binds that corrected tree; ADR0466 records the subsequent actual pair and pending successor admission.
 
 [ADR0462](../../../docs/adr/0462-measure-scoped-e47-response.md) extends that
 path with an explicit measured coordinate scope, symmetric durable validation

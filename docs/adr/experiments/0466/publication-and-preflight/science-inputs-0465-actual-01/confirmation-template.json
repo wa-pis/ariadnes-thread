@@ -1,0 +1,50 @@
+{
+  "first_retained_experiment_authorized": true,
+  "full_campaign_authorized": true,
+  "hosted_ci": {
+    "jobs_metadata": [
+      {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-01/observation-0224/jobs.stdout",
+        "sha256": "efcd186975cfc1d314c5e06fcdfcd6146a514cfd7914aa1edc623ffd0948253b"
+      }
+    ],
+    "published_head": "6f523137e440defc64d8fa38eab77f4c5bedfa34",
+    "repository": "wa-pis/ariadnes-thread",
+    "required_job_ids": {
+      "Python quality": 163827900018,
+      "Python quality and scientific tests": 163963073335,
+      "live regression": 163827900319,
+      "portable regression": 163827900523
+    },
+    "root_review": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/root-review.json",
+      "sha256": "981f526a07bc4e063b582606c87332afce76e9ea3abd8a3a85d079e33bde98a4"
+    },
+    "run_attempt": 1,
+    "run_id": 52917024781,
+    "run_metadata": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-01/observation-0224/run.stdout",
+      "sha256": "6f5685f0aec3ee11e92e28aca67ff55ef4cdef656ecfbe95d4c57fc871afd8ed"
+    },
+    "schema": "ariadna-e47-hosted-ci-binding-v1",
+    "validator": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/hosted-ci-gate-current.py",
+      "sha256": "9b87c05403367b834ff0d1f01dd72e6e04ae00f7c296ee2b204cef6a8775b620"
+    },
+    "verdict": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/root-verdict.json",
+      "sha256": "d15b5a23b2293909b0d8d723172cc61fdbe43cc733cfc5777a96f2a98f730763"
+    },
+    "workflow_id": 352026617,
+    "workflow_name": "CI",
+    "workflow_path": ".github/workflows/ci.yml",
+    "workflow_sha256": "bbb60fe364c3eb4f53efe36038c15e56accb1837f37578df2eb54ce604c3bd60"
+  },
+  "proposal_sha256": "12691ff0f2b91025c97e95e15bc2e9b34e22593699a461eb3156d69126489565",
+  "qualification_sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40",
+  "schema": "ariadna-e47-retained-confirmation-v1",
+  "standing_user_authorization": {
+    "path": "docs/adr/experiments/0460/authorization-update/user-request.txt",
+    "sha256": "0ec011e3683b7f7f61d45bc5812e7a16602d5dce934f3a824a0e70e10d152efa"
+  }
+}

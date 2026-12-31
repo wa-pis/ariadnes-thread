@@ -1,0 +1,54 @@
+{
+  "action": "model-validation",
+  "actual_inputs": {
+    "accepted_event": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/events/event-00000000.json",
+      "sha256": "69f050ec0dc081564d630480c9d300579ba720bf80f4be01a9a223b5a006d259"
+    },
+    "comparison": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/first-scientific-result-comparison-01/actual-first-attempt-01.json",
+      "sha256": "157bccfb50914f1fd5e015eb40d1cc42e84e81194b9bd3b7afd5bf64f1fe2c2e"
+    },
+    "independent_T2_comparison": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/first-actual-t2-independent-comparison-01/report.json",
+      "sha256": "65bc98c51e46d38197250f22aea00578f46364bfa42d4b57e7bfa70de1959785"
+    },
+    "owner_completion": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/owner-completion.json",
+      "sha256": "802502d097759d2fd3ba0aa3ac46dd7daef382efdadc08ea9d07508efa1f2f6a"
+    },
+    "owner_intent": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/intent.json",
+      "sha256": "02a501385b711a6a836f133abdfa801343fab77dd8e095d1f7503636c01db772"
+    },
+    "qualification": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+      "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+    },
+    "run_result": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/result.json",
+      "sha256": "8b384951ae6b62a8dc40806eb34487f1abc5ed24e88e39f31302d1b9f5881629"
+    }
+  },
+  "axes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "cheaper_scope_inadequacy": "Repeating axes3/4/6 cannot measure the four complementary directions or establish their interaction with the residual blocks. Complement-only measurements cannot supply a coherent fresh seven-coordinate response while the existing three-coordinate model is invalidated at this center. Old derivatives and native observation caches are not transferred as measurements at the new center.",
+  "cold_parent_check_complete": false,
+  "cost_status": "To be computed from the actual maintained starting plan and saved dependency compatibility; no elapsed-time forecast or campaign quota.",
+  "independent_parent_countersign_complete": false,
+  "new_physical_run_authorized_by_this_file": false,
+  "new_qualification_issued": false,
+  "physical_or_unreset_closure_claim": false,
+  "prospective_arc_cost": null,
+  "rationale": "The accepted Pareto T2/T3 pair leaves both target blocks open. Its coordinate response is invalidated at the new accepted center; the previous scope measures only axes3/4/6 and leaves axes0/1/2/5 undefined. A coherent fresh seven-coordinate response is selected to measure complementary leverage and assess full-model rank and adequacy before further corrections.",
+  "schema": "ariadna-e47-prospective-actual-result-selection-v1",
+  "selected_utc": "2026-12-31T12:38:21.683695+00:00",
+  "standing_campaign_authorization_remains_authority": true
+}

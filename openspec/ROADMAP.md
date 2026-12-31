@@ -9,72 +9,13 @@ open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
 
 
-## Immediate priority — publish the Full04 checkpoint and continue E47
+## Immediate priority — retain the checked pair and admit all-seven validation
 
-[ADR0465](../docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md)
-implements endpoint-normalized norm-gain regret and epsilon polish with exact
-conic certificates. Selected184 production digest `a2dbd04c…`, genuine saved
-parent/cold/frozen-proposal checks and finite full/scientific owners are reviewed.
-CI756 portability repair and reviewed performance changes are integrated;
-historical recipes, exact certificate and physical gates remain fixed.
+[ADR0466](../docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md) retains the controller-accepted Pareto T2/T3 pair on published `6f523137`, unchanged 184-source `a2dbd04c…` and Q0465. T2 gains 12625.041199307208 m /0.3327600908377952 m/s; T3 gains 12625.041077225222 m /0.3327600973999426 m/s. Profiles pass; reserve 159.93371319719733 kg/radius 1.5 stay unchanged. Genuine parent cold 0c32 and independent 691,564-check countersign 482 pass. Campaign accounting: 22006 new arcs/two accepted corrections/zero physically rejected T2s/one scoped refresh/zero full refreshes.
 
-Full03 failed one outer150ms watchdog-test assertion after catching the expected
-TimeoutError:12,844 portable passes/53 historical skips/532 deselected; live did
-not run and that failed attempt wrote no Q. Terminal cleanup/power and historical freeze were
-verified before root released the snapshot. The test-only timer/handler/delivery/
-restoration oracle passes35 affected checks and whole-tree Ruff02. Production184
-and owner pins are unchanged; completed Full04/full-native Q is recorded below.
+The accepted-center response is invalidated. Root selected all seven coordinates: repeating 3/4/6 misses the undefined complement; complement-only probes cannot establish a coherent current matrix. Seed input review passed for 09af9f; starting plan 2dd197 is admitted through the maintained boundary: 28 signed observations, widths 0.25/0.125, local cap null and global radius 1.5. Complete-row conditional cost is 17×4398+28=74,794 new arcs; no old native-cache authority is transferred. Assembly and independent 275-check saved-output review pass; no validation episode has executed.
 
-Full04 passed:12,845 portable/53 skipped/532 deselected and532 live/12,898 deselected.
-[Q0465](../docs/adr/experiments/0465-qualification.json), the [retainer](../docs/adr/experiments/0465/science-owner-evidence/postfull-retention-readiness-02/retainer-process.process.json) and
-[independent cold admission](../docs/adr/experiments/0465/actual-full04-q-independent-admission-01/custody-review.json) are retained.
-As of2026-12-31T09:41:09+04:00, publication, actual remote verification, all four exact-head CI jobs and scientific preflight remain pending.
-
-After actual publication/remote, four-job exact-head CI, preflight and native-owner admission, continue the full campaign automatically without another confirmation or iteration quota. Compare full T2/conditional T3 gains, model error/adequacy and cost before selecting the next scope. E47.7/f/g, campaign and unreset closure remain open; keep later receipts external.
-
-[ADR0464](../docs/adr/0464-refine-open-block-solver-cushion-and-analytic-ci-oracle.md)
-retains the earlier183-source cushion/seed-provenance repair and analytic CI
-oracle, including failures and saved regressions. It is integrated into the
-current184 candidate; its prior focused/portable results do not qualify changed
-selector/test bytes. The0463 result checkpoint remains published/remote-verified
-at `ea9676c4`; preserve its admitted response and accepted center, with no oldQ
-carry-over or consumed scoped01 repetition.
-
-[ADR0460](../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
-first181 source/Q was published at `a2a52af1`, actual origin/dev verified, and
-scientific preflight passed. [ADR0461](../docs/adr/0461-first-correction-result.md)
-retains one accepted full T2/conditional T3 correction and passing profiles:
-T2 position8,847,136,868.446993 m /speed15.090393837281411 m/s; T3
-position8,847,136,870.337421 m /speed15.090394134719013 m/s; reserve
-159.93371319719733 kg. Exactly8,798 new arcs, zero reuse; radius remains1.5.
-The [result](../docs/adr/experiments/0461-first-correction/result.json),
-[genuine original-generation cold receipt](../docs/adr/experiments/0461-first-correction/parent-check-01/receipt.json)
-and [independent countersign](../docs/adr/experiments/0461-first-correction/parent-check-independent-review-01/countersign.json)
-bind original source/runtime/Q, actual owner, full pair, events and process seal.
-Old main check returned0 after953.633 s /928.679 CPU; independent saved review
-passed after7.400 s. The checkpoint is complete; campaign and closure remain open.
-
-The original first-pair surrogate was not admitted: cumulative column drift
-and endpoint secant defect left all seven columns unresolved. Its recorded28-row
-plan is a requirement, not automatic full-refresh dispatch. The fresh
-[ADR0462 Q](../docs/adr/experiments/0462-qualification.json) qualifies the183-source
-arrival-only scope3/4/6, frozen complement, measured-width cap and restricted
-affine certificate; full portable/live and independent admission passed. Preserve
-both failed test-only attempts and separate monotonic/UTC records in ADR0462.
-[ADR0463](../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md) records
-published/remote-verified `0c0adc26`, passed zero-arc preflight and12 complete
-T2 probes/4,410 new arcs. Scoped response admitted; certificate gap then failed
-before any correction dispatch. Accepted center and radius remain unchanged.
-Genuine original-generation cold and independent full-file custody checks now
-pass before extension; [ADR0463](../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md)
-retains exact receipt/process/resource pins. The ADR0464 cushion/analytic-oracle repair is integrated into ADR0465's current184
-candidate. Full04 qualification is complete; publication, exact-head CI and preflight
-still precede distinct science.
-The actual Full04 and publication/CI/preflight statuses above remain
-authoritative; earlier Q cannot qualify changed bytes. The original CI755 point
-and exact gap were not retained. Same-build Linux emulation did not reproduce
-the exact scale4096 endpoint; no particular BLAS cause is established. This
-numerical refusal grants no coverage expansion or seven-control infeasibility.
+As of 2026-12-31T15:09:23+00:00, derived Q0466 `7ea618ca…`, genuine final-Q cold admission and independent candidate review pass on clean 6f and its reviewed 1771-change document map. Canonical retention completed; local links, diff and strict validation passed. Final independent doc-only closure, result-stage publication/actual remote, four exact-head CI jobs and next preflight/native-owner admission remain pending. ADR0466 retains the exact receipt fields; no future HEAD or verdict is asserted. After actual gates, continue automatically without another confirmation or arbitrary quota. E47.7/f/g, model validation, actual unreset closure and M3/task3.9 remain open. [ADR0465](../docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md) preserves completed Full04 and immutable failure/qualification history.
 
 The immutable [first Q](../docs/adr/experiments/0460-qualification.json)
 SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
@@ -87,9 +28,9 @@ The [latest plan correction](../docs/adr/experiments/0465/baseline-evidence/qual
 and [standing full-campaign grant](../docs/adr/experiments/0460/authorization-update/user-request.txt)
 authorize correctly qualified continuation without another confirmation or
 arbitrary quota. Preserve failures and consumed rights, satisfy actual
-publication/remote/final-head CI/preflight, then full T2/conditional T3 and actual
-unreset confirmation. Compare efficacy/model adequacy/cost before selecting scope;
-no automatic arrival-only micro loop or unselected refresh. Mission, vehicle,
+publication/remote/final-head CI/preflight, then execute the selected full-response validation and continue full
+T2/conditional T3 and actual unreset confirmation. Compare efficacy/model
+adequacy/cost at each actual result; no automatic arrival-only micro loop. Mission, vehicle,
 seven controls, physics and original gates remain; M3/task3.9/closure stay open
 and periodic automation remains paused.
 

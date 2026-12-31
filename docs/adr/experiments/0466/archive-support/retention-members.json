@@ -1,0 +1,117 @@
+{
+  "schema": "ariadna-e47-pareto01-retention-candidate-members-v1",
+  "root": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-result-retention-preparation-01",
+  "canonical_retention_authorized_by_this_manifest": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1290,
+      "sha256": "e677d202997e337eded617d5b6a38f6a47641e7988ae8107c580e201dd8c4b0b",
+      "role": "external-retention-support"
+    },
+    {
+      "path": "archive-command-01.process.json",
+      "bytes": 650,
+      "sha256": "d5c267f7197d4992ac89280d2299cb82e544182c373afff17b0a9be33f3e3d6d",
+      "role": "external-retention-support"
+    },
+    {
+      "path": "archive-command-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "external-retention-support"
+    },
+    {
+      "path": "archive-command-01.stdout",
+      "bytes": 3701,
+      "sha256": "dbea5296d3ef2dbd235ce4c83f64fb53d4b0cff0f2cff4585be4fc04c67b1cbf",
+      "role": "external-retention-support"
+    },
+    {
+      "path": "archive-run.py",
+      "bytes": 17706,
+      "sha256": "b302d4bfb4da78ee58586497845ead2350430975bf071a2eb9d8fa083be800fa",
+      "role": "external-retention-support"
+    },
+    {
+      "path": "preparation.json",
+      "bytes": 809,
+      "sha256": "12982af4b9dba056410ee4fe9e82bc5600527d3f1d95a2dd2b6ce01378da7f9d",
+      "role": "external-retention-support"
+    },
+    {
+      "path": "report.json",
+      "bytes": 3291,
+      "sha256": "561dea93bb77fb3c511c78c93ff556d3d068a92d7f7707fd31b4c6396a19e5bc",
+      "role": "external-retention-support"
+    },
+    {
+      "path": "static-independent-review.json",
+      "bytes": 1019,
+      "sha256": "1cbe5848b7410fd0839cea322315834c2a4573a3117bca97cdb1c333eed17b52",
+      "role": "external-retention-support"
+    },
+    {
+      "path": "archive-01/custody.json",
+      "bytes": 3197,
+      "sha256": "84066b7a210146a00e4760da390001d64278bf188edf6615492a3acdbb96605f",
+      "role": "archive-custody-or-member-manifest"
+    },
+    {
+      "path": "archive-01/members.jsonl.gz",
+      "bytes": 3519456,
+      "sha256": "e307aade088d6f2cce76e40014269a9d669797aeabe0e29e986fd80ba9e5a99b",
+      "role": "archive-custody-or-member-manifest"
+    },
+    {
+      "path": "archive-01/raw.tar.gz.part-000",
+      "bytes": 67108864,
+      "sha256": "b9417a6e20dc4c6377d04801a2a1270cec20da88f526336832f52532ccf23201",
+      "role": "original-byte-scientific-evidence-archive-part"
+    },
+    {
+      "path": "archive-01/raw.tar.gz.part-001",
+      "bytes": 67108864,
+      "sha256": "16a6b23b5bce75ca45521471ec7c761043947735d4580760e838df90d453c526",
+      "role": "original-byte-scientific-evidence-archive-part"
+    },
+    {
+      "path": "archive-01/raw.tar.gz.part-002",
+      "bytes": 67108864,
+      "sha256": "811655854de142f1227ea8458df8f8e2d6812c5db7184abeffbfb7e2fd4636f2",
+      "role": "original-byte-scientific-evidence-archive-part"
+    },
+    {
+      "path": "archive-01/raw.tar.gz.part-003",
+      "bytes": 67108864,
+      "sha256": "c1f37770c9a296a81869ae649ec9f19306e72e58c3c036ee795a4f9aba9d67b1",
+      "role": "original-byte-scientific-evidence-archive-part"
+    },
+    {
+      "path": "archive-01/raw.tar.gz.part-004",
+      "bytes": 67108864,
+      "sha256": "5d76151c994aebc3def79e1163f2bed382d26e8720ce4de3c336e6d9e8125aa4",
+      "role": "original-byte-scientific-evidence-archive-part"
+    },
+    {
+      "path": "archive-01/raw.tar.gz.part-005",
+      "bytes": 67108864,
+      "sha256": "e94afc8cd8f2ad9e6b0c4b9960c51cd1b69e7b510c0d54769c1c217531f8c8a4",
+      "role": "original-byte-scientific-evidence-archive-part"
+    },
+    {
+      "path": "archive-01/raw.tar.gz.part-006",
+      "bytes": 13841902,
+      "sha256": "b1d3f4a5001063eb69e6a96a5cf7682c71d00b8450bc106fd3a1e378dc661948",
+      "role": "original-byte-scientific-evidence-archive-part"
+    }
+  ],
+  "file_count": 17,
+  "bytes": 420046205,
+  "excluded_from_canonical_candidate": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-result-retention-preparation-01/extracted-verification-01",
+      "reason": "Full external disk extraction verification, retained here; original bytes already preserved in verified archive."
+    }
+  ]
+}

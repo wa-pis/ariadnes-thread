@@ -1,0 +1,512 @@
+{
+  "actual_api_source_analysis": [
+    {
+      "functions": {
+        "NativeBoundary.parent_store": {
+          "end_line": 152,
+          "line": 115
+        },
+        "NativeBoundary.store": {
+          "end_line": 167,
+          "line": 155
+        },
+        "audit": {
+          "end_line": 635,
+          "line": 569
+        },
+        "authorize": {
+          "end_line": 271,
+          "line": 257
+        },
+        "inventory": {
+          "end_line": 197,
+          "line": 189
+        },
+        "invocation": {
+          "end_line": 475,
+          "line": 466
+        },
+        "main": {
+          "end_line": 711,
+          "line": 638
+        },
+        "prepare_initial_action": {
+          "end_line": 364,
+          "line": 327
+        },
+        "readonly_initial_action": {
+          "end_line": 496,
+          "line": 486
+        },
+        "receipt": {
+          "end_line": 254,
+          "line": 213
+        },
+        "reviewed_sources": {
+          "end_line": 210,
+          "line": 200
+        }
+      },
+      "source": {
+        "bytes": 40816,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py",
+        "sha256": "188eb67fe1939b1479c34e26b622bd4f432fc60917a801e99bb2a76a5e2a7a8e"
+      }
+    },
+    {
+      "functions": {
+        "SeededObservations.__init__": {
+          "end_line": 221,
+          "line": 192
+        },
+        "SeededObservations._validate_seed": {
+          "end_line": 239,
+          "line": 228
+        },
+        "_physical_context": {
+          "end_line": 105,
+          "line": 89
+        },
+        "initial": {
+          "end_line": 337,
+          "line": 327
+        },
+        "open_seed": {
+          "end_line": 324,
+          "line": 305
+        },
+        "review_inputs": {
+          "end_line": 186,
+          "line": 108
+        }
+      },
+      "source": {
+        "bytes": 19269,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/seed.py",
+        "sha256": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f"
+      }
+    },
+    {
+      "functions": {
+        "bound_json": {
+          "end_line": 330,
+          "line": 321
+        },
+        "logical_authority": {
+          "end_line": 152,
+          "line": 144
+        },
+        "produce": {
+          "end_line": 230,
+          "line": 193
+        },
+        "snapshot": {
+          "end_line": 173,
+          "line": 155
+        },
+        "validate": {
+          "end_line": 301,
+          "line": 233
+        }
+      },
+      "source": {
+        "bytes": 16748,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/parent_check.py",
+        "sha256": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4"
+      }
+    },
+    {
+      "functions": {
+        "_axes": {
+          "end_line": 23,
+          "line": 18
+        },
+        "_record": {
+          "end_line": 173,
+          "line": 109
+        },
+        "audit_starting_plan": {
+          "end_line": 203,
+          "line": 197
+        },
+        "refresh_plan": {
+          "end_line": 226,
+          "line": 206
+        },
+        "starting_plan": {
+          "end_line": 194,
+          "line": 176
+        }
+      },
+      "source": {
+        "bytes": 13663,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/validation.py",
+        "sha256": "cb64f4d62d6187f1906044eb385311ed902a2fa485acff3f361b9fa0eaf5d935"
+      }
+    },
+    {
+      "functions": {
+        "Policy.refresh_observed": {
+          "end_line": 104,
+          "line": 95
+        },
+        "Policy.refresh_plan": {
+          "end_line": 93,
+          "line": 90
+        },
+        "Policy.refresh_refusal": {
+          "end_line": 88,
+          "line": 75
+        }
+      },
+      "source": {
+        "bytes": 6704,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/policy.py",
+        "sha256": "1e8ce8acb0344f8dcf6d0f5bc2f6a1643813b33d8b262dbe3eb0a09efbdf4e29"
+      }
+    },
+    {
+      "functions": {
+        "admit": {
+          "end_line": 358,
+          "line": 342
+        },
+        "audit": {
+          "end_line": 371,
+          "line": 361
+        },
+        "qualification": {
+          "end_line": 243,
+          "line": 204
+        }
+      },
+      "source": {
+        "bytes": 22118,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+        "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+      }
+    },
+    {
+      "functions": {
+        "current_inventory": {
+          "end_line": 49,
+          "line": 23
+        }
+      },
+      "source": {
+        "bytes": 2555,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/continuation_inventory.py",
+        "sha256": "6c4e6440ac117cfcd2d8b2c039ea05195b0c7fa2e3c634c768f77641dd0736fc"
+      }
+    },
+    {
+      "functions": {
+        "audit_qualification": {
+          "end_line": 112,
+          "line": 105
+        },
+        "saved_pack": {
+          "end_line": 102,
+          "line": 27
+        }
+      },
+      "source": {
+        "bytes": 5790,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_qualification.py",
+        "sha256": "005707a0a4fb8fd519234edca8b9a9f1ecfcfb906d050b90da250464099af34c"
+      }
+    },
+    {
+      "functions": {
+        "audit_controls": {
+          "end_line": 394,
+          "line": 253
+        }
+      },
+      "source": {
+        "bytes": 26772,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_controls_audit.py",
+        "sha256": "4eb4071d45ebbf877649f75f2b429b159e8fdb3b424253fcea20f80a67da387d"
+      }
+    },
+    {
+      "functions": {
+        "audit_dynamic_qualification": {
+          "end_line": 188,
+          "line": 114
+        },
+        "manufactured_plan": {
+          "end_line": 40,
+          "line": 26
+        }
+      },
+      "source": {
+        "bytes": 12473,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/continuation_qualification.py",
+        "sha256": "edfd10095c48130d374ec86a71a13978725757674f6801cc38e584a97835f797"
+      }
+    },
+    {
+      "functions": {
+        "NativeBoundary.prepare": {
+          "end_line": 62,
+          "line": 55
+        }
+      },
+      "source": {
+        "bytes": 19410,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/workflow.py",
+        "sha256": "32f76d589994036ee22aeb589c984821aacf717759693f0956e5a5636aa75cc0"
+      }
+    },
+    {
+      "functions": {
+        "prepare": {
+          "end_line": 157,
+          "line": 104
+        }
+      },
+      "source": {
+        "bytes": 8127,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e33/native.py",
+        "sha256": "258013071c33fa50addef63dcef4ffcbc22460478bd37382429ba327ede939f7"
+      }
+    },
+    {
+      "functions": {
+        "verify_context": {
+          "end_line": 157,
+          "line": 136
+        }
+      },
+      "source": {
+        "bytes": 15622,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e38/evidence.py",
+        "sha256": "2f46738f4396d62138ff5bd11b6fe696db3a83a68a3fe418d0b81f6e3ed9b4e6"
+      }
+    },
+    {
+      "functions": {
+        "admit": {
+          "end_line": 112,
+          "line": 88
+        }
+      },
+      "source": {
+        "bytes": 48454,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_audit.py",
+        "sha256": "effb7a847b3ef69244d0b6dd563e3f49d12c4930e32bd68748b3efc7b5d0d365"
+      }
+    },
+    {
+      "functions": {
+        "_checked_pair": {
+          "end_line": 73,
+          "line": 69
+        },
+        "_domain": {
+          "end_line": 66,
+          "line": 63
+        },
+        "_initial": {
+          "end_line": 60,
+          "line": 46
+        }
+      },
+      "source": {
+        "bytes": 35376,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation.py",
+        "sha256": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed"
+      }
+    },
+    {
+      "functions": {
+        "FullObservations.__init__": {
+          "end_line": 236,
+          "line": 200
+        },
+        "FullObservations._configuration": {
+          "end_line": 273,
+          "line": 271
+        },
+        "FullObservations.observe": {
+          "end_line": 419,
+          "line": 346
+        }
+      },
+      "source": {
+        "bytes": 39745,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_store.py",
+        "sha256": "725cdaf79d234ab6a4cd9cb24b3e518a30dd011c46b47e54500d0042c7f20c72"
+      }
+    },
+    {
+      "functions": {
+        "active_run": {
+          "end_line": 181,
+          "line": 169
+        },
+        "claim": {
+          "end_line": 165,
+          "line": 148
+        }
+      },
+      "source": {
+        "bytes": 7103,
+        "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_recovery.py",
+        "sha256": "ed5191b47ea52661d911cd9b85533f256d2cfcdd425d44ab24d9279f3ca69ef4"
+      }
+    },
+    {
+      "functions": {
+        "scientific_inputs": {
+          "end_line": 235,
+          "line": 139
+        }
+      },
+      "source": {
+        "bytes": 48070,
+        "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+        "sha256": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334"
+      }
+    }
+  ],
+  "actual_api_source_count": 18,
+  "all_actual_api_source_pins_unchanged": true,
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py",
+    "sha256": "e891ada650b9c5629619344fc4e378da5009c11e9bbe7871de1b3f1876087f47"
+  },
+  "producer_function_locations": {
+    "RecordPreparation": {
+      "end_line": 547,
+      "line": 531
+    },
+    "absolute": {
+      "end_line": 78,
+      "line": 73
+    },
+    "active": {
+      "end_line": 255,
+      "line": 251
+    },
+    "capture_custody": {
+      "end_line": 453,
+      "line": 452
+    },
+    "capture_worker": {
+      "end_line": 433,
+      "line": 420
+    },
+    "check_scope": {
+      "end_line": 320,
+      "line": 288
+    },
+    "check_shape": {
+      "end_line": 196,
+      "line": 161
+    },
+    "claim_custody": {
+      "end_line": 338,
+      "line": 330
+    },
+    "completed_capture": {
+      "end_line": 149,
+      "line": 137
+    },
+    "countersign": {
+      "end_line": 449,
+      "line": 436
+    },
+    "current_files": {
+      "end_line": 327,
+      "line": 323
+    },
+    "desc": {
+      "end_line": 112,
+      "line": 111
+    },
+    "digest": {
+      "end_line": 70,
+      "line": 69
+    },
+    "document_approval": {
+      "end_line": 285,
+      "line": 268
+    },
+    "encode": {
+      "end_line": 66,
+      "line": 65
+    },
+    "git": {
+      "end_line": 134,
+      "line": 129
+    },
+    "historical_custody": {
+      "end_line": 503,
+      "line": 456
+    },
+    "historical_worker": {
+      "end_line": 417,
+      "line": 359
+    },
+    "load_module": {
+      "end_line": 347,
+      "line": 341
+    },
+    "main": {
+      "end_line": 752,
+      "line": 737
+    },
+    "need": {
+      "end_line": 62,
+      "line": 60
+    },
+    "pin": {
+      "end_line": 108,
+      "line": 99
+    },
+    "preproject": {
+      "end_line": 248,
+      "line": 199
+    },
+    "produce": {
+      "end_line": 734,
+      "line": 550
+    },
+    "project": {
+      "end_line": 356,
+      "line": 350
+    },
+    "publication_markdown": {
+      "end_line": 265,
+      "line": 258
+    },
+    "put": {
+      "end_line": 126,
+      "line": 122
+    },
+    "read": {
+      "end_line": 119,
+      "line": 115
+    },
+    "rehash_sources": {
+      "end_line": 158,
+      "line": 152
+    },
+    "relative": {
+      "end_line": 86,
+      "line": 81
+    },
+    "sha": {
+      "end_line": 96,
+      "line": 89
+    },
+    "snapshot": {
+      "end_line": 528,
+      "line": 506
+    }
+  },
+  "project_modules_imported_by_reviewer": 0,
+  "schema": "ariadna-e47-derived-producer-independent-source-analysis-v1"
+}

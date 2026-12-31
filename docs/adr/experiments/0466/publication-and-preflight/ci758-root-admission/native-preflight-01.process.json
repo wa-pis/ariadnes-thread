@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "space_nav.research_e47.native_entry",
+    "preflight",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0465-actual-01.json",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+    "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+  ],
+  "cpu_s_host_recorder": 519.011339,
+  "elapsed_s": 537.7722062910034,
+  "maxrss_bytes_host_recorder": 1808498688,
+  "pid": 74372,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

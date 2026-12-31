@@ -1,0 +1,83 @@
+{
+  "canonical_writes": 0,
+  "elapsed_since_first_snapshot_s": 0.0,
+  "intent": {
+    "bytes": 3893,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/intent.json",
+    "sha256": "02a501385b711a6a836f133abdfa801343fab77dd8e095d1f7503636c01db772"
+  },
+  "monotonic_ns": 157239168878333,
+  "processes": [
+    {
+      "argv": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner /Users/agrudin/ariadna/e47-science-20261230/pareto-01/intent.json 02a501385b711a6a836f133abdfa801343fab77dd8e095d1f7503636c01db772",
+      "cpu_percent": 0.0,
+      "cpu_time": "0:00.05",
+      "elapsed": "01:37",
+      "local_lstart": "Thu Dec 31 15:58:40 2026",
+      "pgid": 75981,
+      "pid": 75981,
+      "ppid": 1,
+      "rss_kib": 59776,
+      "state": "S"
+    },
+    {
+      "argv": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py supervise /Users/agrudin/ariadna/e47-science-20261230/pareto-01/intent.json 02a501385b711a6a836f133abdfa801343fab77dd8e095d1f7503636c01db772",
+      "cpu_percent": 99.4,
+      "cpu_time": "1:36.23",
+      "elapsed": "01:37",
+      "local_lstart": "Thu Dec 31 15:58:40 2026",
+      "pgid": 75982,
+      "pid": 75982,
+      "ppid": 75981,
+      "rss_kib": 1004080,
+      "state": "R"
+    }
+  ],
+  "raw_process": {
+    "bytes": 584,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-startup-independent-01/sample-01.process.json",
+    "sha256": "82978183183fd48b8e676fa58ba2f3378c4e9ca11f84e88d6fde627b9846a1af"
+  },
+  "raw_stderr": {
+    "bytes": 0,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-startup-independent-01/sample-01.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "raw_stdout": {
+    "bytes": 704,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-startup-independent-01/sample-01.stdout",
+    "sha256": "f9b0ed1c61d1f316c0138a0d94f9f832e5e5f7326dc283481447f173c54acced"
+  },
+  "raw_wait_status": 0,
+  "receipts": {
+    "native-owner-ready.json": {
+      "content": {
+        "controller_pid": 75982,
+        "intent_sha256": "02a501385b711a6a836f133abdfa801343fab77dd8e095d1f7503636c01db772",
+        "pid": 75981,
+        "ppid": 1,
+        "responsible_pid": 75981,
+        "time_s": 1798718320.163731
+      },
+      "original": {
+        "bytes": 180,
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/native-owner-ready.json",
+        "sha256": "7b8e953aeff9f7bb5abd221df1986e99b0c09d4a8f28969b877f860015ece913"
+      }
+    }
+  },
+  "returncode": 0,
+  "root_names": [
+    "controller.stderr",
+    "controller.stdout",
+    "intent.json",
+    "native-owner-ready.json"
+  ],
+  "sample": 1,
+  "schema": "ariadna-e47-read-only-science-startup-sample-v1",
+  "scientific_dispatches": 0,
+  "signals": 0,
+  "terminal_present": false,
+  "time_ns": 1798718458388968000,
+  "work_release_present": false
+}

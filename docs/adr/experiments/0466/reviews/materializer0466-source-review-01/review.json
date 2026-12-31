@@ -1,0 +1,135 @@
+{
+  "actions": {
+    "canonical_writes": 0,
+    "ci_preflight_remote_native_calls": 0,
+    "claims": 0,
+    "imports_of_reviewed_sources": 0,
+    "new_q_reads": 0,
+    "project_calls": 0,
+    "source_or_ast_reads_only": true,
+    "tests": 0
+  },
+  "checks": [
+    {
+      "id": "M1",
+      "result": "Exact a03f source matches root pin; original9282/controller828 source pins verified. Required caller actual0466 Q SHA is checked against fixed canonical0466 path; initial_action must be model-validation."
+    },
+    {
+      "id": "M2",
+      "result": "Derived provenance source e891/review2be8, historical Q/root6f, parentpareto01, fresh cold0c32/counter482, exact rootselectionbaca and all7 rationale are bound. Proposal/seed/review/prefix/initial descriptors are followed and hashed, with exact lineage equality."
+    },
+    {
+      "id": "M3",
+      "result": "Accepted coordinate-invalidated model is compared consistently: maintained seed._model_projection returns the complete coordinate-invalidated object unchanged; no false seed/state equality refusal. Plan binds initial aliases, center/radius/model/state and all7 purpose=model-validation/refusalNone."
+    },
+    {
+      "id": "M4",
+      "result": "Inherited validator9b87 requires actual clean dev HEAD==origin/dev, same-head exact workflow, all4 terminal successful jobs and root review. Materializer additionally makes actual ls-remote; future actual preflight must exactly match model-validation with proposal_admitted JSONnull."
+    },
+    {
+      "id": "M5",
+      "result": "184/a2db Q source inventory, pinned interpreter/native executable/controller828/helper960/diagnosticsd83 and current owner.runtime-shaped runtime are retained. Actual Q/runtime/native lifecycle/component replay remains the unchanged controller scientific_inputs/owner.qualification gate, not a materializer claim."
+    },
+    {
+      "id": "M6",
+      "result": "Exact11-field science inputs and confirmation template match controller scientific_inputs. Template has no launch_plan; make_plan later observes actual native app and writes exact bound plan/confirmation. No manual plan is emitted."
+    },
+    {
+      "id": "M7",
+      "result": "Fresh disjoint external directories and actual prerequisite checks precede mkdir. Freeze argv positions --installation after freeze; launch/audit placeholders remain unfilled until actual frozen intent. Code emits commands only and calls no preflight/admission/freeze/launch/native worker."
+    }
+  ],
+  "controller": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+    "sha256": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334"
+  },
+  "expected_preflight_source": {
+    "attempted_arcs": "0",
+    "head": "args.head",
+    "initial_action": "'model-validation'",
+    "initial_action_admitted": "True",
+    "lifecycle_qualified": "True",
+    "proposal_admitted": "None",
+    "proposal_sha256": "proposal_sha",
+    "qualification_sha256": "q_sha",
+    "retained_execution_authorized": "False",
+    "runtime_owner_required_before_run": "True"
+  },
+  "original_recipe": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-01/materialize-science-inputs.py",
+    "sha256": "928207f8b6584dae29d28b3957d758d752bfc0882b8c7d9ba8315c8aa7f03e56"
+  },
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py",
+    "sha256": "e891ada650b9c5629619344fc4e378da5009c11e9bbe7871de1b3f1876087f47"
+  },
+  "reviewed_source_operands": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-01/materialize-science-inputs-0466.py",
+      "sha256": "a03f2ebc7af49e2ba7f85a98ea99fd88e46fb19ff0d193cabe443829e2012e71"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-01/materialize-science-inputs.py",
+      "sha256": "928207f8b6584dae29d28b3957d758d752bfc0882b8c7d9ba8315c8aa7f03e56"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+      "sha256": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py",
+      "sha256": "e891ada650b9c5629619344fc4e378da5009c11e9bbe7871de1b3f1876087f47"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/seed.py",
+      "sha256": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/hosted-ci-gate-current.py",
+      "sha256": "9b87c05403367b834ff0d1f01dd72e6e04ae00f7c296ee2b204cef6a8775b620"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-01/readiness.json",
+      "sha256": "e40bee5c52b33a73d70b0b7a41982d35a721bc6f11ad2967656b2e0a2bf77c46"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-01/materializer.diff",
+      "sha256": "f919102c189829110909d1f621b787a69813ac4964219d55879cc7fc5708d37d"
+    }
+  ],
+  "schema": "ariadna-e47-0466-materializer-independent-source-review-v1",
+  "science_inputs_fields": [
+    "ci_validator",
+    "confirmation_template",
+    "head",
+    "hosted_ci",
+    "preflight",
+    "proposal",
+    "qualification",
+    "runtime",
+    "schema",
+    "source_count",
+    "source_sha256"
+  ],
+  "scope_limits": [
+    "Actual0466 Q/retained operands do not yet exist for this source review; none were read or invented.",
+    "No materializer/CI validator/remote/preflight/project/native/science/claim execution occurred.",
+    "Runtime component/Q admission is intentionally deferred to unchanged actual controller gates; source review grants no qualification/publication/CI/preflight/native authority.",
+    "Root supplies actual final Q SHA, published head, green same-head CI verdict, exact successful preflight and requester only after their genuine events."
+  ],
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0466-01/materialize-science-inputs-0466.py",
+    "sha256": "a03f2ebc7af49e2ba7f85a98ea99fd88e46fb19ff0d193cabe443829e2012e71"
+  },
+  "template_fields": [
+    "schema",
+    "qualification_sha256",
+    "proposal_sha256",
+    "first_retained_experiment_authorized",
+    "full_campaign_authorized",
+    "standing_user_authorization",
+    "hosted_ci"
+  ],
+  "unresolved_source_blockers": [],
+  "verdict": "CONDITIONAL_SOURCE_PASS"
+}

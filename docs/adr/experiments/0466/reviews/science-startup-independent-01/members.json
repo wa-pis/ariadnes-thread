@@ -1,0 +1,90 @@
+{
+  "excludes": [
+    "members.json",
+    "delivery.json"
+  ],
+  "files": {
+    "initial-identity.original.json": {
+      "bytes": 1529,
+      "sha256": "bb52a1504f020f6e1d4b450b9e754c483a9d33e042d6ed0051a0d5cb4b50652b"
+    },
+    "report.json": {
+      "bytes": 8866,
+      "sha256": "41c9a650d7732d0de3e80e9be13edd0a81bc7416d4ff5470c2070752b0eb2435"
+    },
+    "sample-01.native-owner-ready.json": {
+      "bytes": 180,
+      "sha256": "7b8e953aeff9f7bb5abd221df1986e99b0c09d4a8f28969b877f860015ece913"
+    },
+    "sample-01.process.json": {
+      "bytes": 584,
+      "sha256": "82978183183fd48b8e676fa58ba2f3378c4e9ca11f84e88d6fde627b9846a1af"
+    },
+    "sample-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sample-01.stdout": {
+      "bytes": 704,
+      "sha256": "f9b0ed1c61d1f316c0138a0d94f9f832e5e5f7326dc283481447f173c54acced"
+    },
+    "sample-02.native-owner-ready.json": {
+      "bytes": 180,
+      "sha256": "7b8e953aeff9f7bb5abd221df1986e99b0c09d4a8f28969b877f860015ece913"
+    },
+    "sample-02.process.json": {
+      "bytes": 572,
+      "sha256": "a953f4c60a85d7c4f2658da2c7a83ad7399daa6cfc89b049f0acd0353f5eb2fd"
+    },
+    "sample-02.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sample-02.stdout": {
+      "bytes": 704,
+      "sha256": "85cf61dcd7d1fcbf2e46045089af4b842488fb017511b138d14e11ba8a8706a9"
+    },
+    "sample-03.live-admission.json": {
+      "bytes": 1760,
+      "sha256": "09ee3b7e5a995e2088927002ff2d046295a2f81294370d6e86e4dec05b3ee0dd"
+    },
+    "sample-03.native-owner-ready.json": {
+      "bytes": 180,
+      "sha256": "7b8e953aeff9f7bb5abd221df1986e99b0c09d4a8f28969b877f860015ece913"
+    },
+    "sample-03.power-admission.json": {
+      "bytes": 1204,
+      "sha256": "2fd23e3ccb2db704eda941b765d0aec18345ff125602494d455633e7e7b6c7ca"
+    },
+    "sample-03.process.json": {
+      "bytes": 571,
+      "sha256": "960810bfa92557ffcffffbf1d296d033e05745d34d5eca99b66a47764538d537"
+    },
+    "sample-03.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sample-03.stdout": {
+      "bytes": 703,
+      "sha256": "506a7631c5e078a4a81d4dbfab8ccdcb7f53ffdc139a863bddb82529e4652eda"
+    },
+    "sample-03.work-release.json": {
+      "bytes": 2395,
+      "sha256": "0c4fa7f4c494bda41e89b27067c202618838345f66cb9e5c67961be148eb321f"
+    },
+    "snapshot-01.json": {
+      "bytes": 3052,
+      "sha256": "8c3775092169106e384e69e0afcdfa8dee7ef9aa291c99d8f669aef55ca324b6"
+    },
+    "snapshot-02.json": {
+      "bytes": 3062,
+      "sha256": "88812da9e31a0df79ccc8a4e090aaeae6bd353e1d9be9d83d085873f69e0b3ef"
+    },
+    "snapshot-03.json": {
+      "bytes": 11272,
+      "sha256": "baa8cbeedd046b9f74e08b94bced3a5eb1e0eede14316e0844a087b0776e23e8"
+    }
+  },
+  "schema": "ariadna-independent-read-only-startup-members-v1",
+  "total_bytes": 37518
+}

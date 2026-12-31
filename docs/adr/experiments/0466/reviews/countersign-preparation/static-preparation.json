@@ -1,0 +1,68 @@
+{
+  "actual_run_files_read": false,
+  "checks": "AST parsed only, literal import/source/DRIVER pin comparisons; review.py was neither imported nor executed; no numerical/native/test calls.",
+  "current_immutable_sources_read_only": true,
+  "executed_review": false,
+  "fixed_current_source_pins": {
+    ".github/workflows/ci.yml": {
+      "actual": "bbb60fe364c3eb4f53efe36038c15e56accb1837f37578df2eb54ce604c3bd60",
+      "expected": "bbb60fe364c3eb4f53efe36038c15e56accb1837f37578df2eb54ce604c3bd60"
+    },
+    "scripts/e47_qualification_owner.py": {
+      "actual": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc",
+      "expected": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc"
+    },
+    "scripts/e47_science_owner.py": {
+      "actual": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334",
+      "expected": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334"
+    },
+    "src/space_nav/research_e47/native_entry.py": {
+      "actual": "188eb67fe1939b1479c34e26b622bd4f432fc60917a801e99bb2a76a5e2a7a8e",
+      "expected": "188eb67fe1939b1479c34e26b622bd4f432fc60917a801e99bb2a76a5e2a7a8e"
+    },
+    "src/space_nav/research_e47/one_shot.py": {
+      "actual": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+      "expected": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+    },
+    "src/space_nav/research_e47/owner.py": {
+      "actual": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86",
+      "expected": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+    }
+  },
+  "fixed_driver_sha256": "dd4c43c788851edda13e6665e439da4083357750f108a707214ebbf81bc69922",
+  "parent_check_source": {
+    "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/parent_check.py",
+    "sha256": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4"
+  },
+  "preparation_only": true,
+  "reference_originals": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped01-cold-independent-review-01/review.py",
+      "sha256": "45aa6c2d161d34f4892279238073aa5d4c0d03d504add80688e8930d4752049c"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/review-contracts.json",
+      "sha256": "d1631592f0602d410cecfba60209fe108334e34fc33442b9a7043fccb201f612"
+    }
+  ],
+  "review_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-countersign-preparation-01/review.py",
+    "sha256": "afa9c40095acf12689eb83a4076fc8056d87d6570d81f2b2d9cc79a26390f774"
+  },
+  "schema": "ariadna-e47-countersign-static-preparation-v1",
+  "stdlib_imports": [
+    "pathlib",
+    "argparse",
+    "ast",
+    "datetime",
+    "hashlib",
+    "json",
+    "os",
+    "platform",
+    "plistlib",
+    "re",
+    "subprocess",
+    "sys",
+    "time"
+  ]
+}

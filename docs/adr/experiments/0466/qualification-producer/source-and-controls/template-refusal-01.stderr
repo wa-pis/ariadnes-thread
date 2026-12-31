@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py", line 756, in <module>
+    main()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py", line 752, in main
+    produce(config, path, args.sha256, producer)
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py", line 553, in produce
+    preproject(config, producer)
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py", line 201, in preproject
+    check_shape(config)
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py", line 166, in check_shape
+    need(config['after_actual_result'] is True, 'actual first result is not supplied')
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py", line 62, in need
+    raise ValueError(message)
+ValueError: actual first result is not supplied

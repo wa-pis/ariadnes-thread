@@ -1,0 +1,48 @@
+{
+  "descriptor_shape": {
+    "path": "absolute original regular file, no symlink components",
+    "sha256": "actual lowercase64 digest"
+  },
+  "document_review": {
+    "canonical_retention_authorized": "must be false",
+    "document_changes_sha256": "canonical digest of the complete actual declared map",
+    "no_preexisting_data_or_retained_evidence_changed": "must be independently checked true",
+    "passed": "actual independent reviewer must set true",
+    "physical_execution_authorized": "must be false",
+    "publication_markdown_paths": "unique exact set of declared root5 or modified permitted ADR publication markdown paths; no wildcard",
+    "reviewed": "actual independent reviewer must set true",
+    "schema": "ariadna-e47-derived-document-changes-review-v1",
+    "source_full_before": "actual original full/before.json descriptor"
+  },
+  "instructional_only": true,
+  "is_successful_review": false,
+  "parent_countersign": {
+    "accepted_state_sha256": "canonical digest of prefix.last_state",
+    "checked_prefix_sha256": "canonical digest of the actual checked prefix",
+    "independent_review": "must be true",
+    "native_dispatch_authorized": "must be false",
+    "parent_check": "genuine fresh maintained old-generation cold receipt descriptor",
+    "parent_custody_sha256": "canonical digest of actual parent_check.custody",
+    "parent_run": "actual unchanged original run root",
+    "passed": "actual independent reviewer must set true",
+    "qualification": "original canonical0465 Q descriptor",
+    "resumption_authorized": "must be false",
+    "reviewed": "actual independent reviewer must set true",
+    "schema": "ariadna-e47-derived-selection-parent-countersign-v1",
+    "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+  },
+  "producer_review": {
+    "canonical_retention_authorized": "must be false",
+    "future_actual_inputs_required": "must be true",
+    "passed": "actual independent reviewer must set true",
+    "physical_execution_authorized": "must be false",
+    "producer": "exact main producer descriptor",
+    "pure_control_source": "exact control source descriptor",
+    "pure_controls": "process/stdout/stderr descriptors; raw0/return0; exact pinned-Python -IB control-source argv; streams and current producer bound",
+    "reviewed": "actual independent reviewer must set true",
+    "schema": "ariadna-e47-derived-selection-producer-review-v1",
+    "scope": "unchanged184-open-unresolved-model-validation"
+  },
+  "schema": "ariadna-e47-derived-review-contract-description-v1",
+  "trust_limit": "Pinned reports record reviewed provenance. Independence is not mechanically proved, and no review substitutes for raw maintained admission or grants physical execution."
+}

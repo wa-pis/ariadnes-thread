@@ -1,0 +1,62 @@
+{
+  "controller": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+      "supervise",
+      "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/intent.json",
+      "02a501385b711a6a836f133abdfa801343fab77dd8e095d1f7503636c01db772"
+    ],
+    "birth": [
+      1798718320,
+      163501
+    ],
+    "coalitions": [
+      90965,
+      90966
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 75982,
+    "ppid": 75981
+  },
+  "intent": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/intent.json",
+    "sha256": "02a501385b711a6a836f133abdfa801343fab77dd8e095d1f7503636c01db772"
+  },
+  "native_owner": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/intent.json",
+      "02a501385b711a6a836f133abdfa801343fab77dd8e095d1f7503636c01db772"
+    ],
+    "birth": [
+      1798718320,
+      79060
+    ],
+    "coalitions": [
+      90965,
+      90966
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 75981,
+    "ppid": 1
+  },
+  "requester": {
+    "argv": [
+      "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+    ],
+    "birth": [
+      1798647661,
+      815876
+    ],
+    "coalitions": [
+      18427,
+      69648
+    ],
+    "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+    "pid": 83075,
+    "ppid": 1
+  },
+  "time_ns": 1798718507079068000
+}

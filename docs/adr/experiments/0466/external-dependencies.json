@@ -1,0 +1,36 @@
+{
+  "archive_groups": [
+    {
+      "destination": "support-archives/parent-check-old-source-184",
+      "original_root": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/parent-check-01/old-source"
+    },
+    {
+      "destination": "support-archives/independent-cold-full-output",
+      "original_root": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01"
+    }
+  ],
+  "external_dependencies": [
+    "Original source/runtime/Q/head and absolute paths embedded in all receipts remain original authority operands; archival copies are not rebased.",
+    "Original accepted parent/earlier observation dependencies, source tree, native installation, Conda/Python/SPICE remain external or historical canonical operands.",
+    "Full run represented losslessly in7 archive parts; selected-native is a convenient original-byte subset, not a standalone executable run.",
+    "Full original run and extracted verification tree remain at their original external paths.",
+    "CI watcher history before final observation0224 and passive progress snapshots remain external; final CI metadata and actual admission/raw receipts are staged.",
+    "Later all7 assembly/source-plan/builder/derived-Q outputs deliberately absent; root adds only actual successful outputs."
+  ],
+  "intended_repo_destination": "docs/adr/experiments/0466",
+  "new_seed_plan_builder_or_Q_created": false,
+  "not_self_contained_qualification": true,
+  "original_descriptor_spelling_rewritten": false,
+  "schema": "ariadna-e47-pareto01-retained-external-dependencies-v1",
+  "selective_exclusions": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01",
+      "scope": "Nested progress telemetry and current all7-* files omitted; completed flat CI758/science receipts copied."
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-countersign-preparation-01/inputs.pending.json",
+      "scope": "Unexecuted prospective inputs template omitted; actual-inputs and executed reviewer source/raw checks retained."
+    }
+  ],
+  "staging_only": true
+}

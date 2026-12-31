@@ -1,0 +1,44 @@
+{
+  "audit_argv_after_natural_terminal": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+    "audit",
+    "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/intent.json",
+    "<ACTUAL_FREEZE_STDOUT_SHA256>"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "freeze_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+    "freeze",
+    "--mode",
+    "science",
+    "--installation",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+    "--output",
+    "/Users/agrudin/ariadna/e47-science-20261230/pareto-01",
+    "--label",
+    "org.ariadna.e47.science.20261231.pareto01",
+    "--requester-pid",
+    "83075",
+    "--inputs",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-inputs-0465-actual-01/science-inputs.json",
+    "--inputs-sha256",
+    "4cb17ce0653b27eed44b545ff28d973566450517f96ed18fa4a4e43615c87d6e",
+    "--evidence",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-evidence-02.json"
+  ],
+  "freeze_executed": false,
+  "intent": null,
+  "launch_argv_after_actual_freeze": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+    "launch",
+    "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/intent.json",
+    "<ACTUAL_FREEZE_STDOUT_SHA256>"
+  ],
+  "launch_executed": false
+}

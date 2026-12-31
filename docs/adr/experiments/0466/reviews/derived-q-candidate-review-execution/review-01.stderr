@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-preparation-01/review.py", line 435, in <module>
+    review(arguments)
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-preparation-01/review.py", line 286, in review
+    retainer_stdout = read(pin(retainer['stdout']))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-preparation-01/review.py", line 95, in read
+    need(type(value) is dict and (not canonical or encode(value) == raw), 'JSON encoding differs ' + str(path))
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-actual-review-preparation-01/review.py", line 43, in need
+    raise ValueError(message)
+ValueError: JSON encoding differs /Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-02/retainer-process.stdout

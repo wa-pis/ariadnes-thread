@@ -1,0 +1,50 @@
+{
+  "reviewer": "/root/qualification_stop_review/conditional_publication_review",
+  "scope": "Independent read-only JSON/source oracle; no imports/APIs/rebuild/tests/native execution.",
+  "discrepancy_found": false,
+  "axes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "widths": [
+    0.25,
+    0.125
+  ],
+  "new_observations": 28,
+  "probe_records_including_baseline": 29,
+  "forward_families": 17,
+  "family_cardinalities": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    12
+  ],
+  "forward_arcs_per_family": 4398,
+  "reverse_arcs": 28,
+  "prospective_complete_row_cost": 74794,
+  "within_episode_dependency_reuses": 48378,
+  "no_old_cache_authority_transfer": true,
+  "caveats": [
+    "Conditional cost is not actual execution or elapsed forecast.",
+    "Inherited unresolved_axes3/4/6 differs from selected measurement axes0\u20136.",
+    "Model/physical rank remains unknown; assembly issues noQ/launch authority."
+  ]
+}

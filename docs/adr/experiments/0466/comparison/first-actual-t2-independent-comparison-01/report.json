@@ -1,0 +1,486 @@
+{
+  "actual_gain_position_m": {
+    "lower_decimal": "12625.04119930720887327118093272973520115096074536332928",
+    "midpoint": {
+      "decimal": "12625.04119930720887327118093272973520115096074536332929",
+      "float": 12625.041199307208
+    },
+    "upper_decimal": "12625.0411993072088732711809327297352011509607453633293"
+  },
+  "actual_gain_speed_m_s": {
+    "lower_decimal": "0.33276009083779515847280427738328803552765051409096",
+    "midpoint": {
+      "decimal": "0.33276009083779515847280427738328803552765051409097",
+      "float": 0.3327600908377952
+    },
+    "upper_decimal": "0.33276009083779515847280427738328803552765051409098"
+  },
+  "actual_norms": [
+    {
+      "decimal": "8847124243.405794512544424279648482375195113917172972575948855",
+      "float": 8847124243.405794
+    },
+    {
+      "decimal": "14.757633746443615459454347140002905758696806672435615",
+      "float": 14.757633746443615
+    }
+  ],
+  "actual_signed_SI": [
+    {
+      "decimal": "1367743114.7740306854248046875",
+      "float": 1367743114.7740307
+    },
+    {
+      "decimal": "4117945357.311187744140625",
+      "float": 4117945357.3111877
+    },
+    {
+      "decimal": "7709955394.452423095703125",
+      "float": 7709955394.452423
+    },
+    {
+      "decimal": "6.337138095273985527455806732177734375",
+      "float": 6.3371380952739855
+    },
+    {
+      "decimal": "12.75504105623662098878412507474422454833984375",
+      "float": 12.755041056236621
+    },
+    {
+      "decimal": "3.864888382517250420278287492692470550537109375",
+      "float": 3.8648883825172504
+    }
+  ],
+  "baseline_norms": [
+    {
+      "decimal": "8847136868.446993819753297550829415104930315068133717939278145",
+      "float": 8847136868.446993
+    },
+    {
+      "decimal": "15.090393837281410617927151417386193794224457186526585",
+      "float": 15.090393837281411
+    }
+  ],
+  "checks": [
+    "regular unsymlinked input: /Users/agrudin/ariadna/e47-implementation-20261229/first-physical-comparison-preregistration-01/comparison.json",
+    "regular unsymlinked input: /Users/agrudin/ariadna/e47-implementation-20261229/first-physical-comparison-preregistration-01/saved-model-words.json",
+    "regular unsymlinked input: /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+    "regular unsymlinked input: /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465/accepted-e47-seed.json",
+    "regular unsymlinked input: /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465/proposal.json",
+    "regular unsymlinked input: /Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000000/case.json",
+    "regular unsymlinked input: /Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000000/observation.json",
+    "regular unsymlinked input: /Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000000/resources.json",
+    "exact actual Q8f545",
+    "exact completed immutable T2 marker e15d5ff1",
+    "preregistered exact seed descriptor",
+    "preregistered exact seed descriptor",
+    "Q/proposal bind exact seed",
+    "registration binds exact current proposal descriptor",
+    "Q binds exact proposal",
+    "Q/proposal/preregistration exact source184 map (metadata, no source imports)",
+    "exact accepted center",
+    "exact registered normalized point",
+    "actual seven raw control/phase words equal registered point",
+    "frozen complement unchanged",
+    "actual case/observation T2 and trial equality",
+    "actual raw point equals trial words",
+    "case/observation exact context equality",
+    "T2 observation completed without recorded error",
+    "exact baseline signed SI words from seed",
+    "saved scaled baseline words agree with seed model",
+    "exact coarse matrix words from seed",
+    "exact fine matrix words from seed",
+    "actual saved scoped346 model",
+    "independent stable SI coarse/position_gain_m matches preregistered interval",
+    "primary coarse/position_gain_m equals saved gate reduction converted once",
+    "independent stable SI coarse/speed_gain_m_s matches preregistered interval",
+    "primary coarse/speed_gain_m_s equals saved gate reduction converted once",
+    "independent stable SI fine/position_gain_m matches preregistered interval",
+    "primary fine/position_gain_m equals saved gate reduction converted once",
+    "independent stable SI fine/speed_gain_m_s matches preregistered interval",
+    "primary fine/speed_gain_m_s equals saved gate reduction converted once"
+  ],
+  "input_pins": [
+    {
+      "bytes": 27199,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/first-physical-comparison-preregistration-01/comparison.json",
+      "sha256": "fb712f1a4494a2f7f6162be88e56c5556cfdfebbe4e1c8797394ce1725c41634"
+    },
+    {
+      "bytes": 4245,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/first-physical-comparison-preregistration-01/saved-model-words.json",
+      "sha256": "8a68565048dcb409e7c6c0125ee89a5f935a985b9e84b75f4e458a181fcb80e1"
+    },
+    {
+      "bytes": 892496,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+      "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+    },
+    {
+      "bytes": 18933449,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465/accepted-e47-seed.json",
+      "sha256": "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1"
+    },
+    {
+      "bytes": 960363,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465/proposal.json",
+      "sha256": "12691ff0f2b91025c97e95e15bc2e9b34e22593699a461eb3156d69126489565"
+    },
+    {
+      "bytes": 1279,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000000/case.json",
+      "sha256": "453e246076f6f7d0b944612df0ce95742047856b25d7c417bb2a14de14509ad1"
+    },
+    {
+      "bytes": 1706911,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000000/observation.json",
+      "sha256": "e15d5ff1e1883bf3bda9d1cd59e0de05ef4719d69a4927be0252811ee40874cf"
+    },
+    {
+      "bytes": 193,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000000/resources.json",
+      "sha256": "27f237e8f1fadef21497e598d672f5df4a65c46db37d3355c4d1f505d95ab5fe"
+    }
+  ],
+  "limitations": [
+    "T3 is still running according to root; no pair acceptance, committed event, trust-radius/model update, closure or campaign continuation verdict is asserted.",
+    "The completed marker hash, exact seven controls, case/observation context and Q/seed/proposal/source-map chain were checked; runtime resources.json is separately pinned. Its SHA differs from observation.resource_sha256, whose semantics are not established by these allowed saved operands. These three actual case files contain no Q/source descriptor, so independently rebuilding their run-level Q/source/context authority requires the later genuine parent receipt; no missing run-level binding was invented.",
+    "Source184 equality here is equality of pinned Q/proposal/preregistered source maps, not a new whole source-tree audit.",
+    "Empirical column envelopes, diagonal even-response proxies and fine/coarse agreement are diagnostics, not bounds on this physical result or the vector defects.",
+    "Fine/coarse refer to model resolutions, not physical T2/T3. Only this T2 baseline is used.",
+    "No project/native imports, optimizer, dispatch, integration, tests, claims, live process operations or canonical writes occurred."
+  ],
+  "method": "Only listed saved JSON operands and Python stdlib. Every binary64 signed word, matrix, gate and offset lifted exactly to Fraction; exact rational products/sums; independent integer-isqrt norm enclosures on1e50 grid;100-digit Decimal display/ratios. Author compare.py was neither read nor copied.",
+  "point": "pareto-current",
+  "recorded_cost": {
+    "attempted_arcs": 4399,
+    "forward_source": null,
+    "native_audit_accepted_endpoints": 4398,
+    "native_audit_attempted_arcs": 4398,
+    "resource_field_comparison": {
+      "equal": false,
+      "observation_resource_sha256": "c1f63789856b2e3e8dd9264857d090ba3e88e1c7706251856ef9fde589df046f",
+      "runtime_resources_json_sha256": "27f237e8f1fadef21497e598d672f5df4a65c46db37d3355c4d1f505d95ab5fe",
+      "semantic_binding_not_assumed": true
+    },
+    "resources": {
+      "cpu_s": 441.23242600000003,
+      "elapsed_s": 443.2980278749892,
+      "ephemeris_query_count": null,
+      "ephemeris_query_count_status": "unavailable",
+      "maximum_resident_set_size": 1991540736
+    },
+    "reused_native_arcs": 0,
+    "scope": "one separately recorded completed T2 case resource file only; not worker/preparation/pair totals"
+  },
+  "reserve_and_mass": {
+    "accepted_baseline_cutoff_reserve_kg": 159.93371319719733,
+    "actual_minus_analytic_reserve_kg": {
+      "decimal": "-7.28135773897520266473293304443359375E-10",
+      "float": -7.281357738975203e-10
+    },
+    "actual_minus_baseline_reserve_kg": {
+      "decimal": "0",
+      "float": 0.0
+    },
+    "extra_fuel_consumed_relative_to_baseline_cutoff_kg": {
+      "decimal": "0",
+      "float": 0.0
+    },
+    "observed_absolute_endpoint_mass_residual_kg": 1.6439116734545678e-10,
+    "observed_cutoff_reserve_kg": 159.93371319719733,
+    "signed_endpoint_mass_residual_kg": {
+      "decimal": "-1.64391167345456779003143310546875E-10",
+      "float": -1.6439116734545678e-10
+    },
+    "whole_mission_fuel_change_not_inferred": true
+  },
+  "resolution_comparisons": {
+    "coarse": {
+      "actual_minus_affine_vector_SI": [
+        {
+          "decimal": "-27.59442785333613166234225615817928158452212255302435912180346322397639369228272698819637298583984375",
+          "float": -27.594427853336132
+        },
+        {
+          "decimal": "18.4961110146296762897551515384131711727104319860720224068251216209546328173018991947174072265625",
+          "float": 18.496111014629676
+        },
+        {
+          "decimal": "7.33576336803143412359736687552497359801249352785230679711847567858740148949436843395233154296875",
+          "float": 7.335763368031434
+        },
+        {
+          "decimal": "-0.001488344706387481096033451623267556355770157807577570942768391123437210655171967399079490923934483678",
+          "float": -0.001488344706387481
+        },
+        {
+          "decimal": "-0.005673357922929197189703129060968121962172533036439393868837092450563294222146760047649442964271195746",
+          "float": -0.005673357922929197
+        },
+        {
+          "decimal": "-0.001577159471969063245557365443455937886002619897937844328415702425484681878693472139011660556598538090",
+          "float": -0.0015771594719690633
+        }
+      ],
+      "block_results": {
+        "position_m": {
+          "actual_gain_divided_by_primary_receipt_gain": {
+            "decimal": "0.9991503529258594148757909863881810724978388453101852582280422338704278789669255001686479392301540143",
+            "float": 0.9991503529258594
+          },
+          "actual_gain_divided_by_stable_affine_gain": {
+            "decimal": "0.9991503529215137338764261428282426135606134799759462238991579379911630443425219413004870533438227044",
+            "float": 0.9991503529215138
+          },
+          "actual_gain_minus_primary_receipt_gain": {
+            "decimal": "-10.73595108532347536163156727026479884903925463667071",
+            "float": -10.735951085323475
+          },
+          "actual_gain_minus_stable_affine_gain": {
+            "decimal": "-10.73595114028122672919046342017401803310661075589654",
+            "float": -10.735951140281227
+          },
+          "actual_minus_affine_vector_defect_norm": {
+            "decimal": "34.020170420064477312837375267387650903643733210254505",
+            "float": 34.020170420064474
+          },
+          "actual_norm_minus_affine_norm": {
+            "decimal": "10.735951140281226729190463420174018033106610755896540",
+            "float": 10.735951140281227
+          },
+          "affine_norm": {
+            "decimal": "8847124232.669843372263197550458018955021095884066361820052315",
+            "float": 8847124232.669844
+          },
+          "primary_receipt_gain": {
+            "decimal": "12635.7771503925323486328125",
+            "float": 12635.777150392532
+          },
+          "stable_affine_gain": {
+            "lower_decimal": "12635.77715044749010000037139614990921918406735611922582",
+            "midpoint": {
+              "decimal": "12635.77715044749010000037139614990921918406735611922583",
+              "float": 12635.77715044749
+            },
+            "upper_decimal": "12635.77715044749010000037139614990921918406735611922584"
+          }
+        },
+        "speed_m_s": {
+          "actual_gain_divided_by_primary_receipt_gain": {
+            "decimal": "1.018224046032363885790604198005244513471180813786118198860506525177654765157751220441117319213448379",
+            "float": 1.018224046032364
+          },
+          "actual_gain_divided_by_stable_affine_gain": {
+            "decimal": "1.018224046032365586936158343971777902504788264475841786518951820081445780968359962351968426784201136",
+            "float": 1.0182240460323655
+          },
+          "actual_gain_minus_primary_receipt_gain": {
+            "decimal": "0.005955698293309425087730832504489126042310395682766875",
+            "float": 0.005955698293309425
+          },
+          "actual_gain_minus_stable_affine_gain": {
+            "decimal": "0.00595569829330997107939309850622547571274315249659",
+            "float": 0.005955698293309971
+          },
+          "actual_minus_affine_vector_defect_norm": {
+            "decimal": "0.006073680275312231667465442767319957075756306333615",
+            "float": 0.006073680275312232
+          },
+          "actual_norm_minus_affine_norm": {
+            "decimal": "-0.005955698293309971079393098506225475712743152496590",
+            "float": -0.005955698293309971
+          },
+          "affine_norm": {
+            "decimal": "14.763589444736925430533740238509131234409549824932205",
+            "float": 14.763589444736926
+          },
+          "primary_receipt_gain": {
+            "decimal": "0.326804392544485733385073444878798909485340118408203125",
+            "float": 0.32680439254448573
+          },
+          "stable_affine_gain": {
+            "lower_decimal": "0.32680439254448518739341117887706255981490736159437",
+            "midpoint": {
+              "decimal": "0.32680439254448518739341117887706255981490736159438",
+              "float": 0.3268043925444852
+            },
+            "upper_decimal": "0.32680439254448518739341117887706255981490736159439"
+          }
+        }
+      },
+      "signed_affine_endpoint_SI": [
+        {
+          "decimal": "1367743142.368458538760936349842256158179281584522122553024359121803463223976393692282726988196372986",
+          "float": 1367743142.3684585
+        },
+        {
+          "decimal": "4117945338.815076729510948710244848461586828827289568013927977593174878379045367182698100805282592773",
+          "float": 4117945338.815077
+        },
+        {
+          "decimal": "7709955387.116659727671690876402633124475026401987506472147693202881524321412598510505631566047668457",
+          "float": 7709955387.11666
+        },
+        {
+          "decimal": "6.338626439980373008551840183801001931355770157807577570942768391123437210655171967399079490923934484",
+          "float": 6.338626439980373
+        },
+        {
+          "decimal": "12.76071441415955018597382820380519267030201628303643939386883709245056329422214676004764944296427120",
+          "float": 12.76071441415955
+        },
+        {
+          "decimal": "3.866465541989219483523844858135926488423111994897937844328415702425484681878693472139011660556598538",
+          "float": 3.8664655419892195
+        }
+      ]
+    },
+    "fine": {
+      "actual_minus_affine_vector_SI": [
+        {
+          "decimal": "-27.273602238766895378427083074845980338359711308267869091064017350589665511506609618663787841796875",
+          "float": -27.273602238766895
+        },
+        {
+          "decimal": "18.531087790158878972600377237708836201920485541798193362961200136851402930915355682373046875",
+          "float": 18.531087790158878
+        },
+        {
+          "decimal": "7.33089950546006570487462328091390017037941812965662585592496736097700704704038798809051513671875",
+          "float": 7.330899505460065
+        },
+        {
+          "decimal": "-0.001591506467151736461169633480653802963179977573311198491545027760180383283422062084305936783749448647",
+          "float": -0.0015915064671517365
+        },
+        {
+          "decimal": "-0.005605133819326556072222635663347865508704667962199342821596096816609503561345091792597639199998193531",
+          "float": -0.005605133819326556
+        },
+        {
+          "decimal": "-0.001528212053427738258713712531530970835231192566541906976641354620418931707392599056783540106730973967",
+          "float": -0.0015282120534277383
+        }
+      ],
+      "block_results": {
+        "position_m": {
+          "actual_gain_divided_by_primary_receipt_gain": {
+            "decimal": "0.9991454788239034586319460825986393324160629899725885014217141536645254490281005981843274489627899425",
+            "float": 0.9991454788239035
+          },
+          "actual_gain_divided_by_stable_affine_gain": {
+            "decimal": "0.9991454788549430846297073488394854034404204009150610569067568102298488300886144898591005578293257670",
+            "float": 0.9991454788549431
+          },
+          "actual_gain_minus_primary_receipt_gain": {
+            "decimal": "-10.79759182476439333038156727026479884903925463667071",
+            "float": -10.797591824764392
+          },
+          "actual_gain_minus_stable_affine_gain": {
+            "decimal": "-10.79759143221724324546188492929647928813483740772423",
+            "float": -10.797591432217244
+          },
+          "actual_minus_affine_vector_defect_norm": {
+            "decimal": "33.778583175204384644654292139526776531920774105392305",
+            "float": 33.77858317520438
+          },
+          "actual_norm_minus_affine_norm": {
+            "decimal": "10.797591432217243245461884929296479288134837407724230",
+            "float": 10.797591432217244
+          },
+          "affine_norm": {
+            "decimal": "8847124232.608203080327181034186597445898634629038135168224625",
+            "float": 8847124232.608204
+          },
+          "primary_receipt_gain": {
+            "decimal": "12635.8387911319732666015625",
+            "float": 12635.838791131973
+          },
+          "stable_affine_gain": {
+            "lower_decimal": "12635.83879073942611651664281765903168043909558277105351",
+            "midpoint": {
+              "decimal": "12635.83879073942611651664281765903168043909558277105352",
+              "float": 12635.838790739426
+            },
+            "upper_decimal": "12635.83879073942611651664281765903168043909558277105353"
+          }
+        },
+        "speed_m_s": {
+          "actual_gain_divided_by_primary_receipt_gain": {
+            "decimal": "1.018138386133813188183760140362379856236947369670863832173866341558205271646836395783010595380126832",
+            "float": 1.0181383861338131
+          },
+          "actual_gain_divided_by_stable_affine_gain": {
+            "decimal": "1.018138386133812308104466182481678062100382018028010683515459032831578892674073960741070066884459377",
+            "float": 1.0181383861338122
+          },
+          "actual_gain_minus_primary_receipt_gain": {
+            "decimal": "0.005928202982757796627570232206521222726289430106595",
+            "float": 0.005928202982757797
+          },
+          "actual_gain_minus_stable_affine_gain": {
+            "decimal": "0.00592820298275751411393453811068507436480874960968",
+            "float": 0.005928202982757514
+          },
+          "actual_minus_affine_vector_defect_norm": {
+            "decimal": "0.006023773738096902596110294316118249292293367898445",
+            "float": 0.006023773738096903
+          },
+          "actual_norm_minus_affine_norm": {
+            "decimal": "-0.005928202982757514113934538110685074364808749609680",
+            "float": -0.005928202982757514
+          },
+          "affine_norm": {
+            "decimal": "14.763561949426372973568281678113590833061615422045295",
+            "float": 14.763561949426373
+          },
+          "primary_receipt_gain": {
+            "decimal": "0.326831887855037361845234045176766812801361083984375",
+            "float": 0.32683188785503736
+          },
+          "stable_affine_gain": {
+            "lower_decimal": "0.32683188785503764435886973927260296116284176448128",
+            "midpoint": {
+              "decimal": "0.32683188785503764435886973927260296116284176448129",
+              "float": 0.32683188785503764
+            },
+            "upper_decimal": "0.3268318878550376443588697392726029611628417644813"
+          }
+        }
+      },
+      "signed_affine_endpoint_SI": [
+        {
+          "decimal": "1367743142.047632924191700065927083074845980338359711308267869091064017350589665511506609618663787842",
+          "float": 1367743142.047633
+        },
+        {
+          "decimal": "4117945338.780099953981746027399622762291163798079514458201806637038799863148597069084644317626953125",
+          "float": 4117945338.7801
+        },
+        {
+          "decimal": "7709955387.121523590243059295125376719086099829620581870343374144075032639022992952959612011909484863",
+          "float": 7709955387.121524
+        },
+        {
+          "decimal": "6.338729601741137263916976365658388177963179977573311198491545027760180383283422062084305936783749449",
+          "float": 6.338729601741138
+        },
+        {
+          "decimal": "12.76064619005594754485634771040757241384854841796219934282159609681660950356134509179259763919999819",
+          "float": 12.760646190055947
+        },
+        {
+          "decimal": "3.866416594570678158537001205224001521372340567566541906976641354620418931707392599056783540106730974",
+          "float": 3.866416594570678
+        }
+      ]
+    }
+  },
+  "saved_scalar_norms": {
+    "position_m": 8847124243.405794,
+    "speed_m_s": 14.757633746443615
+  },
+  "schema": "ariadna-independent-provisional-actual-T2-comparison-v1",
+  "status": "PROVISIONAL_T2_ONLY_EVENT_NOT_YET_COMMITTED"
+}

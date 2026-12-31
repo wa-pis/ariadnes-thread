@@ -1,0 +1,91 @@
+{
+  "actual_inputs": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-countersign-execution-01/actual-inputs.json",
+    "sha256": "00a7d9f239cee3ce158688258618e24994c4b761d7f7805db370ebd366662d06"
+  },
+  "actual_result": {
+    "accepted_steps": 1,
+    "current_physical_rank": null,
+    "last_center_hex": [
+      "0x1.84824c7f80fa5p-3",
+      "0x1.2fd3b0cb3fe78p-3",
+      "0x1.58f0850577bb1p+11",
+      "-0x1.8e7e2c3db065dp+1",
+      "-0x1.ada442540d533p-4",
+      "0x1.8a45f5a3868cep+11",
+      "0x1.838b03a462b1bp+1"
+    ],
+    "last_t2": "case-00000000",
+    "last_t3": "case-00000001",
+    "orbit_closure": false,
+    "outcome": "explicit-new-validation-selection-required",
+    "physical_validation": false,
+    "schema": "ariadna-e47-continuation-v1"
+  },
+  "canonical_writes": 0,
+  "checks_count": 691564,
+  "countersign": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/countersign.json",
+    "sha256": "482acd7b11c20f75cc4f14085c8eb768c8dab05c588b33ae0d1b2f2f8f75c879"
+  },
+  "execution": {
+    "cpu_s_host_recorder": 17.602894,
+    "elapsed_s": 17.629267375014024,
+    "maxrss_bytes_host_recorder": 808026112,
+    "raw_wait_status": 0,
+    "returncode": 0
+  },
+  "external_dependencies_not_copied": [
+    "Original immutable pareto-01 run52807 files and original scientific-owner raw records; hashes recorded in operands and namespace maps.",
+    "Actual completed parent-check receipt/before/after/old-source/qualification/inner streams and root outer raw capture remain at original paths.",
+    "Original published repository HEAD6f, Q0465, source184/current controller/helper/native installation/Python/Conda bytes and explicit launch/CI/preflight descriptors remain original external operands."
+  ],
+  "failed_attempts": [],
+  "first_attempt_passed": true,
+  "no_new_qualification_or_admission_or_physical_authority": true,
+  "outer_owner": {
+    "files": 64,
+    "fresh_live_absence_probes": 0,
+    "namespace_sha256": "652f37462be2bfcdd38036f51e6cddd71a66b46a128398a3b15a821c7d875a4d",
+    "recorded_services_absent": true,
+    "saved_birth_cleanup_and_power_released": true
+  },
+  "passed": true,
+  "prefix": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/checked-prefix.json",
+    "sha256": "86561880dcdb0c153691e2a30ddd138f3334aa633c5034b27e35fb602a87e707"
+  },
+  "raw_capture": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-countersign-execution-01/review-01.process.json",
+      "sha256": "95056c88f3bfb646d4597e417afeaa0622386c0c0cd02d59e55def7a78af4ff8"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-countersign-execution-01/review-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-countersign-execution-01/review-01.stdout",
+      "sha256": "eb267bced914aac44dee9fac00bd4f9890301450a6e2a30a7b28826b3df6dd35"
+    }
+  },
+  "raw_custody": {
+    "bytes": 1562649526,
+    "custody_sha256": "c2e47c53bce9a0783cc0e922d63d10ed96d3f21052c0cb0616fd24d24df52402",
+    "files": 52807
+  },
+  "report": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/report.json",
+    "sha256": "129fa661ed9aee8c1b947181b33817f568ade587dd890f6627268fe25af5f40e"
+  },
+  "review_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-countersign-preparation-01/review.py",
+    "sha256": "a483f1d060b85f0eb0a72e0d93d28f9a63880c4a73bf23b6563ded4374370554"
+  },
+  "review_source_copy": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-countersign-execution-01/review-source.py",
+    "sha256": "a483f1d060b85f0eb0a72e0d93d28f9a63880c4a73bf23b6563ded4374370554"
+  },
+  "schema": "ariadna-e47-pareto01-countersign-execution-delivery-v1",
+  "scientific_imports_or_dispatches_or_claims_or_signals": 0
+}

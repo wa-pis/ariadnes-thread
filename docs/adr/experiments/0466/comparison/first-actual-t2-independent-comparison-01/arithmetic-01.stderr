@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/first-actual-t2-independent-comparison-01/compute.py", line 112, in <module>
+    require(observation['resource_sha256'] == pins[str(OBS / 'resources.json')]['sha256'], 'resource bytes bound by completed observation')
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/first-actual-t2-independent-comparison-01/compute.py", line 21, in require
+    raise ValueError(message)
+ValueError: resource bytes bound by completed observation

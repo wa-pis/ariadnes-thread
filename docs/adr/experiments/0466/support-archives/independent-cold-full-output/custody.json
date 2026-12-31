@@ -1,0 +1,80 @@
+{
+  "authority": "Original absolute descriptors remain unchanged; archive members are archival copies, not rebased scientific authority.",
+  "destination": "support-archives/independent-cold-full-output",
+  "determinism": "Sorted relative members; original mode/uid/gid/nanosecond mtime; empty uname/gname; gzip empty filename/mtime0/level6.",
+  "external_extraction": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-result-publication-staging-01/verification/independent-cold-full-output",
+  "full_member_decode_and_disk_extraction_verified": true,
+  "joined_archive_bytes": 9247048,
+  "joined_archive_sha256": "b52ba28341bf26d618bd7d4c73230f66576cbc6ee640d0c1116c938175d61c0e",
+  "member_count": 7,
+  "members": [
+    {
+      "bytes": 19502918,
+      "member": "checked-prefix.json",
+      "mode": 420,
+      "mtime_ns": 1798723032675613260,
+      "sha256": "86561880dcdb0c153691e2a30ddd138f3334aa633c5034b27e35fb602a87e707",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/checked-prefix.json"
+    },
+    {
+      "bytes": 101678016,
+      "member": "checks.json",
+      "mode": 420,
+      "mtime_ns": 1798723032900148977,
+      "sha256": "f8ecf7c54950423f069a69299201dadd5a238bbf37c2d7e1ce6a612d7ef224e8",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/checks.json"
+    },
+    {
+      "bytes": 3973,
+      "member": "countersign.json",
+      "mode": 420,
+      "mtime_ns": 1798723032599538085,
+      "sha256": "482acd7b11c20f75cc4f14085c8eb768c8dab05c588b33ae0d1b2f2f8f75c879",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/countersign.json"
+    },
+    {
+      "bytes": 1538,
+      "member": "inputs.json",
+      "mode": 420,
+      "mtime_ns": 1798723032983172354,
+      "sha256": "00a7d9f239cee3ce158688258618e24994c4b761d7f7805db370ebd366662d06",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/inputs.json"
+    },
+    {
+      "bytes": 12771551,
+      "member": "operands.json",
+      "mode": 420,
+      "mtime_ns": 1798723032982724727,
+      "sha256": "1532c79e3f50cdf6de895cad7c1da4871c4e9dcfaff65d82fad5b805291aeac4",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/operands.json"
+    },
+    {
+      "bytes": 6302,
+      "member": "outer-owner-files.json",
+      "mode": 420,
+      "mtime_ns": 1798723032983298896,
+      "sha256": "652f37462be2bfcdd38036f51e6cddd71a66b46a128398a3b15a821c7d875a4d",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/outer-owner-files.json"
+    },
+    {
+      "bytes": 6123,
+      "member": "report.json",
+      "mode": 420,
+      "mtime_ns": 1798723032599365959,
+      "sha256": "129fa661ed9aee8c1b947181b33817f568ade587dd890f6627268fe25af5f40e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/report.json"
+    }
+  ],
+  "original_root": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01",
+  "part_limit_bytes": 67108864,
+  "parts": [
+    {
+      "bytes": 9247048,
+      "path": "raw.tar.gz.part-000",
+      "sha256": "b52ba28341bf26d618bd7d4c73230f66576cbc6ee640d0c1116c938175d61c0e"
+    }
+  ],
+  "schema": "ariadna-e47-pareto01-support-lossless-archive-v1",
+  "source_after_byte_hashes_and_identities_unchanged": true,
+  "uncompressed_bytes": 133970421
+}

@@ -1,0 +1,24 @@
+{
+  "after_actual_parent_check_and_countersign": true,
+  "countersign": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/countersign.json",
+    "sha256": "482acd7b11c20f75cc4f14085c8eb768c8dab05c588b33ae0d1b2f2f8f75c879"
+  },
+  "intended_qualification_relative": "docs/adr/experiments/0466-qualification.json",
+  "output": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01",
+  "parent_check": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/parent-check-01/receipt.json",
+    "sha256": "0c32d7de019a5f97de7ad22f5e3c3b48b250adc9c407000b343f9f6c987992a7"
+  },
+  "parent_qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+    "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+  },
+  "parent_run": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run",
+  "repo": "/Users/agrudin/dev/my/ariadna",
+  "schema": "ariadna-e47-accepted-all7-assembly-inputs-v1",
+  "selection": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/next-model-validation-selection-01/selection.json",
+    "sha256": "baca9ecbe9993be3b8cecd19c016c04c188a6dd3e39161e06b90d33dd7fedf4b"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "ariadna-e47-pareto01-result-retention-report-v1",
+  "status": "COMPLETE_LOSSLESS_ARCHIVE_AND_FULL_EXTRACTION_VERIFIED",
+  "source": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run",
+  "source_files": 52807,
+  "source_bytes": 1562649526,
+  "source_directories": 16,
+  "process_seal_sha256": "74a209910a5f70ec681cb4911c3ef156ee41afd1e1f8665d7bf25283c723da01",
+  "sealed_digest_files": 52806,
+  "joined_archive_bytes": 416495086,
+  "joined_archive_sha256": "f9a2c56ba0b93b027821cb540aa54e7dab072bf0ba4fb2c44d709e8b311d5cc7",
+  "archive_to_source_byte_ratio": 0.266531348885457,
+  "parts": [
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-000",
+      "sha256": "b9417a6e20dc4c6377d04801a2a1270cec20da88f526336832f52532ccf23201"
+    },
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-001",
+      "sha256": "16a6b23b5bce75ca45521471ec7c761043947735d4580760e838df90d453c526"
+    },
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-002",
+      "sha256": "811655854de142f1227ea8458df8f8e2d6812c5db7184abeffbfb7e2fd4636f2"
+    },
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-003",
+      "sha256": "c1f37770c9a296a81869ae649ec9f19306e72e58c3c036ee795a4f9aba9d67b1"
+    },
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-004",
+      "sha256": "5d76151c994aebc3def79e1163f2bed382d26e8720ce4de3c336e6d9e8125aa4"
+    },
+    {
+      "bytes": 67108864,
+      "path": "raw.tar.gz.part-005",
+      "sha256": "e94afc8cd8f2ad9e6b0c4b9960c51cd1b69e7b510c0d54769c1c217531f8c8a4"
+    },
+    {
+      "bytes": 13841902,
+      "path": "raw.tar.gz.part-006",
+      "sha256": "b1d3f4a5001063eb69e6a96a5cf7682c71d00b8450bc106fd3a1e378dc661948"
+    }
+  ],
+  "member_manifest": {
+    "bytes": 3519456,
+    "path": "members.jsonl.gz",
+    "sha256": "e307aade088d6f2cce76e40014269a9d669797aeabe0e29e986fd80ba9e5a99b"
+  },
+  "custody_sha256": "84066b7a210146a00e4760da390001d64278bf188edf6615492a3acdbb96605f",
+  "actual_command_receipt": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-result-retention-preparation-01/archive-command-01.process.json",
+    "sha256": "d5c267f7197d4992ac89280d2299cb82e544182c373afff17b0a9be33f3e3d6d",
+    "raw_wait_status": 0,
+    "returncode": 0,
+    "wall_s": 35.95826750001288,
+    "cpu_s": 35.520076,
+    "RSS_bytes": 348979200,
+    "stdout_sha256": "dbea5296d3ef2dbd235ce4c83f64fb53d4b0cff0f2cff4585be4fc04c67b1cbf",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0
+  },
+  "full_stream_and_disk_extraction_verified": true,
+  "source_after_all_bytes_identity_unchanged": true,
+  "canonical_or_source_mutations": false,
+  "native_or_project_imports_physics_tests_network_claims": false,
+  "extraction_preserved_external_path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-result-retention-preparation-01/extracted-verification-01",
+  "canonical_retention_not_performed": true,
+  "metadata_scope": "Original stat signatures retained; tar retains uid/gid/mode/mtime. Extraction verifies all bytes, mode and mtime. Inode/ctime/atime/xattrs/ACL are not promoted to byte-custody requirements.",
+  "static_review_sha256": "1cbe5848b7410fd0839cea322315834c2a4573a3117bca97cdb1c333eed17b52"
+}

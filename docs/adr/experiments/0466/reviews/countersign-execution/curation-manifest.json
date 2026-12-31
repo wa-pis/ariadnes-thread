@@ -1,0 +1,75 @@
+{
+  "base": "/Users/agrudin/ariadna/e47-implementation-20261229",
+  "bytes": 134014820,
+  "files": 13,
+  "manifest_excludes_itself_and_delivery": true,
+  "members": [
+    {
+      "bytes": 1538,
+      "path": "pareto01-cold-countersign-execution-01/actual-inputs.json",
+      "sha256": "00a7d9f239cee3ce158688258618e24994c4b761d7f7805db370ebd366662d06"
+    },
+    {
+      "bytes": 4106,
+      "path": "pareto01-cold-countersign-execution-01/result.json",
+      "sha256": "00efc458d2ad49958d15bcbbd3574b9fd30587638c7452ee6a0b2ede780a2549"
+    },
+    {
+      "bytes": 762,
+      "path": "pareto01-cold-countersign-execution-01/review-01.process.json",
+      "sha256": "95056c88f3bfb646d4597e417afeaa0622386c0c0cd02d59e55def7a78af4ff8"
+    },
+    {
+      "bytes": 0,
+      "path": "pareto01-cold-countersign-execution-01/review-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 451,
+      "path": "pareto01-cold-countersign-execution-01/review-01.stdout",
+      "sha256": "eb267bced914aac44dee9fac00bd4f9890301450a6e2a30a7b28826b3df6dd35"
+    },
+    {
+      "bytes": 37542,
+      "path": "pareto01-cold-countersign-execution-01/review-source.py",
+      "sha256": "a483f1d060b85f0eb0a72e0d93d28f9a63880c4a73bf23b6563ded4374370554"
+    },
+    {
+      "bytes": 19502918,
+      "path": "pareto01-cold-independent-review-01/checked-prefix.json",
+      "sha256": "86561880dcdb0c153691e2a30ddd138f3334aa633c5034b27e35fb602a87e707"
+    },
+    {
+      "bytes": 101678016,
+      "path": "pareto01-cold-independent-review-01/checks.json",
+      "sha256": "f8ecf7c54950423f069a69299201dadd5a238bbf37c2d7e1ce6a612d7ef224e8"
+    },
+    {
+      "bytes": 3973,
+      "path": "pareto01-cold-independent-review-01/countersign.json",
+      "sha256": "482acd7b11c20f75cc4f14085c8eb768c8dab05c588b33ae0d1b2f2f8f75c879"
+    },
+    {
+      "bytes": 1538,
+      "path": "pareto01-cold-independent-review-01/inputs.json",
+      "sha256": "00a7d9f239cee3ce158688258618e24994c4b761d7f7805db370ebd366662d06"
+    },
+    {
+      "bytes": 12771551,
+      "path": "pareto01-cold-independent-review-01/operands.json",
+      "sha256": "1532c79e3f50cdf6de895cad7c1da4871c4e9dcfaff65d82fad5b805291aeac4"
+    },
+    {
+      "bytes": 6302,
+      "path": "pareto01-cold-independent-review-01/outer-owner-files.json",
+      "sha256": "652f37462be2bfcdd38036f51e6cddd71a66b46a128398a3b15a821c7d875a4d"
+    },
+    {
+      "bytes": 6123,
+      "path": "pareto01-cold-independent-review-01/report.json",
+      "sha256": "129fa661ed9aee8c1b947181b33817f568ade587dd890f6627268fe25af5f40e"
+    }
+  ],
+  "original_external_inputs_not_copied": true,
+  "schema": "ariadna-external-selected-members-v1"
+}

@@ -1,0 +1,130 @@
+{
+  "accepted_state_sha256": "7c23cbc7913fda69622bd332c5f7cd5ff25f544999d6092a2029d29d0e7c92c0",
+  "actions": {
+    "existing_artifact_or_claim_writes": 0,
+    "project_auditor_reruns": 0,
+    "project_imports": 0,
+    "signals": 0,
+    "tests_native_solver_science": 0
+  },
+  "actual_result": {
+    "accepted_steps": 1,
+    "current_physical_rank": null,
+    "last_center_hex": [
+      "0x1.84824c7f80fa5p-3",
+      "0x1.2fd3b0cb3fe78p-3",
+      "0x1.58f0850577bb1p+11",
+      "-0x1.8e7e2c3db065dp+1",
+      "-0x1.ada442540d533p-4",
+      "0x1.8a45f5a3868cep+11",
+      "0x1.838b03a462b1bp+1"
+    ],
+    "last_t2": "case-00000000",
+    "last_t3": "case-00000001",
+    "orbit_closure": false,
+    "outcome": "explicit-new-validation-selection-required",
+    "physical_validation": false,
+    "schema": "ariadna-e47-continuation-v1"
+  },
+  "checked_prefix_sha256": "86561880dcdb0c153691e2a30ddd138f3334aa633c5034b27e35fb602a87e707",
+  "checks_count": 691564,
+  "completed_observed_utc": "2026-12-31T13:17:12.329639+00:00",
+  "driver_sha256": "dd4c43c788851edda13e6665e439da4083357750f108a707214ebbf81bc69922",
+  "elapsed_monotonic_s": 16.90758695799741,
+  "head": "6f523137e440defc64d8fa38eab77f4c5bedfa34",
+  "limits": [
+    "Numerical/native/policy acceptance semantics are evidenced by the genuine pinned maintained cold check; they were not independently rerun.",
+    "Q suite/snapshot/native qualification are inherited only under exact Q8f545; this review does not relabel old qualification or replace its prior explicit custody review.",
+    "The saved driver guards TudatPy and SPICE only; no claim that NumPy/SciPy were absent from the saved child.",
+    "Cleanup is replayed from exact raw job/power terminal receipts and recorded birth checks; no new OS process probes were performed.",
+    "No new qualification, scope-selection rationale, resumption, admission, launch, physical validation or closure authority is issued."
+  ],
+  "outer_native_terminal": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/native-owner-terminal.json",
+    "sha256": "4a327edf2983173448b1c26b89a68a14fa6325155fb0558266887a1fde83780e"
+  },
+  "outer_owner": {
+    "files": 64,
+    "fresh_live_absence_probes": 0,
+    "namespace_sha256": "652f37462be2bfcdd38036f51e6cddd71a66b46a128398a3b15a821c7d875a4d",
+    "recorded_services_absent": true,
+    "saved_birth_cleanup_and_power_released": true
+  },
+  "outer_owner_completion": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/owner-completion.json",
+    "sha256": "802502d097759d2fd3ba0aa3ac46dd7daef382efdadc08ea9d07508efa1f2f6a"
+  },
+  "parent_check": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/parent-check-01/receipt.json",
+    "sha256": "0c32d7de019a5f97de7ad22f5e3c3b48b250adc9c407000b343f9f6c987992a7"
+  },
+  "parent_check_capture": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/science-parent-check-01.process.json",
+      "sha256": "002cb92a0b307b6bb651719e78933fa5370eec83b2cc7cc5db7bcbc0c9a28350"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/science-parent-check-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-root-admission-01/science-parent-check-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "passed": true,
+  "prior_authorship": "Reviewer authored scientific-owner controller and portions of parent_check/entry/model/policy/controller. This is independent arithmetic/custody cross-verification, not unaffiliated authorship.",
+  "qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+    "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+  },
+  "raw_parent": {
+    "bytes": 1562649526,
+    "custody_sha256": "c2e47c53bce9a0783cc0e922d63d10ed96d3f21052c0cb0616fd24d24df52402",
+    "files": 52807
+  },
+  "recorded_event_state_chain": [
+    {
+      "kind": "attempt",
+      "outcome": "not-started",
+      "path": "events/event-00000000.json",
+      "resulting_state_sha256": "7c23cbc7913fda69622bd332c5f7cd5ff25f544999d6092a2029d29d0e7c92c0"
+    },
+    {
+      "kind": "refresh-stop",
+      "outcome": "explicit-new-validation-selection-required",
+      "path": "events/event-00000001.json",
+      "resulting_state_sha256": "7c23cbc7913fda69622bd332c5f7cd5ff25f544999d6092a2029d29d0e7c92c0"
+    }
+  ],
+  "resources": {
+    "inner_child_cpu_s": 1394.281272,
+    "inner_elapsed_s": 1434.5229509590135,
+    "outer_cwd_evidence": "not recorded by host recorder; inner pinned producer child has exact recorded logical cwd",
+    "outer_parent_check": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "-m",
+        "space_nav.research_e47.parent_check",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run",
+        "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/parent-check-01"
+      ],
+      "cpu_s_host_recorder": 1404.476451,
+      "elapsed_s": 1444.8310734170082,
+      "maxrss_bytes_host_recorder": 1831682048,
+      "pid": 77840,
+      "raw_wait_status": 0,
+      "resource_scope": "direct host child; excludes virtual-machine process resources",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scope": "Distinct parent-check process scopes; not additional physical integration or awake UTC duration."
+  },
+  "review_mode": "stdlib-only saved-byte/raw-process custody and recorded state-chain replay",
+  "schema": "ariadna-e47-pareto01-independent-cold-custody-review-v1",
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+}

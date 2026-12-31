@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+    "freeze",
+    "--mode",
+    "science",
+    "--installation",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+    "--output",
+    "/Users/agrudin/ariadna/e47-science-20261230/pareto-01",
+    "--label",
+    "org.ariadna.e47.science.20261231.pareto01",
+    "--requester-pid",
+    "83075",
+    "--inputs",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-inputs-0465-actual-01/science-inputs.json",
+    "--inputs-sha256",
+    "4cb17ce0653b27eed44b545ff28d973566450517f96ed18fa4a4e43615c87d6e",
+    "--evidence",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-evidence-02.json"
+  ],
+  "cpu_s_host_recorder": 180.48839900000002,
+  "elapsed_s": 183.51360016700346,
+  "maxrss_bytes_host_recorder": 1212825600,
+  "pid": 75259,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "cc1c5d0f44bb4b961cc3e6ce50a06ef3565a1254880b4d78a6dd21c244f3e47f"
+}

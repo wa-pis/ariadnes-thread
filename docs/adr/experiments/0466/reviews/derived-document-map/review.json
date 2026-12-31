@@ -1,0 +1,76 @@
+{
+  "canonical_retention_authorized": false,
+  "counts": {
+    "added": 1765,
+    "changes": 1771,
+    "checks": 135439,
+    "current_files": 15462,
+    "current_profile_bytes_hashed": 13501038299,
+    "deleted": 0,
+    "historical_files": 13697,
+    "inert_source_copies": 116,
+    "modified_preexisting_publication": 6,
+    "retained_inputs_rehashed": 33,
+    "source_count": 184,
+    "unchanged_preexisting_active": 2746,
+    "unchanged_preexisting_active_modes_available": 2007,
+    "unchanged_preexisting_protected": 13691
+  },
+  "current_files": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-document-changes-independent-review-01/current-files.json",
+    "sha256": "272ffd647777035e5277f08ee4b4276e33213135c3458baf93515c04ca0d4027"
+  },
+  "document_changes_sha256": "45145e4c69de1dca618b9aa653ebeddd9d44470bf57ea9f5ce4018db501038ca",
+  "elapsed_s": 7.981344416999491,
+  "independent_review": true,
+  "inert_copies": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-document-changes-independent-review-01/inert-copies.json",
+    "sha256": "aeb64452b43fc281bb6263a221e56b13baaff881ff00b09873ac03ba2b31d200"
+  },
+  "input_descriptors": {
+    "current_qualification": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+      "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+    },
+    "document_map": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/published-derived-q-document-map-01/document-changes.json",
+      "sha256": "45145e4c69de1dca618b9aa653ebeddd9d44470bf57ea9f5ce4018db501038ca"
+    },
+    "reviewed_producer": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py",
+      "sha256": "e891ada650b9c5629619344fc4e378da5009c11e9bbe7871de1b3f1876087f47"
+    },
+    "source_full_before": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/before.json",
+      "sha256": "7f9354e0a3e54ba4b62f96aa89f7f9797eea07c8c81478098047a05e71ae3c54"
+    }
+  },
+  "limitations": [
+    "This review does not cover future0466 Q/data retention, later publication markdown, later HEAD or CI/preflight. Those later changes require a separate exact closure review.",
+    "The qualified source/test/config and every preexisting nonpublication data/evidence file were compared by complete saved file set, exact size and streaming SHA256; new active-suffix files are only byte-identical pinned inert copies under docs.",
+    "Profile scope follows the maintained producer cached/other/exclude-standard Git file list. Ignored build/cache/git internals are not included. Original snapshot has no permission metadata for originally untracked files; recorded active tracked modes were separately compared.",
+    "Allowed publication markdown changes are not new physical measurements and this report grants neither native/scientific dispatch nor publication/retention authority.",
+    "No producer/project API imports, tests, native calls, scientific workloads, claims, network calls or canonical writes occurred."
+  ],
+  "no_preexisting_data_or_retained_evidence_changed": true,
+  "passed": true,
+  "physical_execution_authorized": false,
+  "publication_markdown_paths": [
+    "CURRENT_STATE.md",
+    "docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md",
+    "openspec/ROADMAP.md",
+    "openspec/changes/refine-physical-trajectory/design.md",
+    "openspec/changes/refine-physical-trajectory/proposal.md",
+    "openspec/changes/refine-physical-trajectory/tasks.md"
+  ],
+  "reviewed": true,
+  "reviewed_before_head": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+  "reviewed_current_head": "6f523137e440defc64d8fa38eab77f4c5bedfa34",
+  "reviewer_authored_document_map": false,
+  "schema": "ariadna-e47-derived-document-changes-review-v1",
+  "scope": "CURRENT clean published6f pre-retention document/evidence map only",
+  "source_full_before": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/before.json",
+    "sha256": "7f9354e0a3e54ba4b62f96aa89f7f9797eea07c8c81478098047a05e71ae3c54"
+  }
+}

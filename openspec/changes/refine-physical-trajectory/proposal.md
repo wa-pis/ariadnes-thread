@@ -1,90 +1,16 @@
-## Current — actual Full04 checkpoint and remaining E47 gates
+## Current — checked Pareto pair and admitted all-seven starting plan
 
-[ADR0465](../../../docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md)
-implements certified endpoint norm-gain scales, minimax regret and epsilon
-polish, preserving historical/closed-block recipes and all physical gates.
-Current184 digest `a2dbd04c…` passes independent arithmetic, genuine saved-parent,
-cold static/propose/check and frozen-proposal admission. Finite full-owner960573
-and separate scientific owner828348 are qualified in their artificial scopes;
-CI portability/performance repairs are integrated without weaker identity guards.
+[ADR0466](../../../docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md) retains the controller-accepted Pareto T2/T3 pair on published `6f523137`, unchanged 184-source `a2dbd04c…` and Q0465. T2 gains 12625.041199307208 m /0.3327600908377952 m/s; T3 gains 12625.041077225222 m /0.3327600973999426 m/s. Profiles pass; reserve 159.93371319719733 kg/radius 1.5 stay unchanged. Genuine parent cold 0c32 and independent 691,564-check countersign 482 pass. Campaign accounting: 22006 new arcs/two accepted corrections/zero physically rejected T2s/one scoped refresh/zero full refreshes.
 
-Full03 portable failed only the watchdog test's outer150ms assertion after the
-expected TimeoutError, with12,844 passed/53 historical skips/532 deselected.
-Full03 live never ran; that failed attempt wrote no Q. Historical freeze, exact process/job cleanup and
-temporary power release were verified before root released the snapshot. The
-test-only armed timer/handler/real-signal/restoration oracle passes35 affected
-checks; whole src/tests/scripts Ruff02 passes. The completed Full04/full-native qualification is recorded below.
+The accepted-center response is invalidated. Root selected all seven coordinates: repeating 3/4/6 misses the undefined complement; complement-only probes cannot establish a coherent current matrix. Seed input review passed for 09af9f; starting plan 2dd197 is admitted through the maintained boundary: 28 signed observations, widths 0.25/0.125, local cap null and global radius 1.5. Complete-row conditional cost is 17×4398+28=74,794 new arcs; no old native-cache authority is transferred. Assembly and independent 275-check saved-output review pass; no validation episode has executed.
 
-Full04 passed:12,845 portable/53 skipped/532 deselected and532 live/12,898 deselected.
-[Q0465](../../../docs/adr/experiments/0465-qualification.json), the [retainer](../../../docs/adr/experiments/0465/science-owner-evidence/postfull-retention-readiness-02/retainer-process.process.json) and
-[independent cold admission](../../../docs/adr/experiments/0465/actual-full04-q-independent-admission-01/custody-review.json) are retained.
-As of2026-12-31T09:41:09+04:00, publication, actual remote verification, all four exact-head CI jobs and scientific preflight remain pending.
+As of 2026-12-31T15:09:23+00:00, derived Q0466 `7ea618ca…`, genuine final-Q cold admission and independent candidate review pass on clean 6f and its reviewed 1771-change document map. Canonical retention completed; local links, diff and strict validation passed. Final independent doc-only closure, result-stage publication/actual remote, four exact-head CI jobs and next preflight/native-owner admission remain pending. ADR0466 retains the exact receipt fields; no future HEAD or verdict is asserted. After actual gates, continue automatically without another confirmation or arbitrary quota. E47.7/f/g, model validation, actual unreset closure and M3/task3.9 remain open. [ADR0465](../../../docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md) preserves completed Full04 and immutable failure/qualification history.
 
-After actual publication/remote, four-job exact-head CI, preflight and native-owner admission, continue the full campaign automatically without another confirmation or iteration quota. Compare full T2/conditional T3 gains, model error/adequacy and cost before selecting the next scope. E47.7/f/g, campaign and unreset closure remain open; keep later receipts external.
-
-[ADR0464](../../../docs/adr/0464-refine-open-block-solver-cushion-and-analytic-ci-oracle.md)
-retains the earlier cushion/analytic-oracle/seed-provenance repair, original
-failures and saved regressions. Its183-source results remain historical;
-current184 qualifies separately. No CI755 endpoint or BLAS cause is invented.
-
-[ADR0462](../../../docs/adr/0462-measure-scoped-e47-response.md) specifies the
-scoped measurement, empirical local action cap, evidence-bound coverage
-expansion and original-context parent/unreset contracts. Fresh
-[Q](../../../docs/adr/experiments/0462-qualification.json) now qualifies the183-source
-implementation with complete frozen portable/live and independent native
-admission. Source/Q `0c0adc26` was published/remote-verified and preflight passed.
-[ADR0463](../../../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md)
-retains12 completed T2 probes and an admitted scoped refresh, followed by a
-numerical certificate refusal before correction dispatch. Genuine original-generation
-cold and independent custody checks passed before source extension; accepted
-center/pair/radius and admitted response scope held. That result checkpoint was separately published/remote-verified at `ea9676c4`.
-The ADR0464 repair is integrated into the current ADR0465 candidate.
-The actual Full04/Q checkpoint above is authoritative; distinct scientific execution remains separately gated.
-
-[ADR0460](../../../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
-implemented joint useful progress, symmetric closed-block fine/coarse constraints,
-independent rational certificates, structured endpoints and measured trust in the
-existing durable controller. First181 source/Q was published at `a2a52af1`, actual
-origin/dev verified, and native scientific preflight passed. Its immutable
-[Q](../../../docs/adr/experiments/0460-qualification.json) SHA256
-`1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
-retains12,606 portable /53 historical skips and532 live /no skips.
-
-[ADR0461](../../../docs/adr/0461-first-correction-result.md) /
-[result](../../../docs/adr/experiments/0461-first-correction/result.json) retain
-one accepted full T2/conditional T3 pair and passing profiles. T2 position
-8,847,136,868.446993 m /speed15.090393837281411 m/s; T3 position
-8,847,136,870.337421 m /speed15.090394134719013 m/s; reserve
-159.93371319719733 kg. Exactly8,798 new arcs, zero reuse; radius stays1.5.
-The [genuine old-generation cold receipt](../../../docs/adr/experiments/0461-first-correction/parent-check-01/receipt.json)
-returned0 on original first181 source/runtime/Q/logical repo after953.633 s
-wall /928.679 CPU, before extension. The
-[independent countersign](../../../docs/adr/experiments/0461-first-correction/parent-check-independent-review-01/countersign.json)
-passed after7.400 s and binds actual owner, pair, ordered events and process/raw
-custody. E47.5 first-source qualification/publication and E47.6 checkpoint are complete.
-
-The accepted center remains valid. Its original first-pair surrogate was not
-admitted: cumulative-column-drift and endpoint-secant-outside-measured-envelope
-left all seven columns unresolved before the selected scoped measurement. The saved28-observation plan does not mandate an
-automatic full refresh. The qualified cheaper arrival-only response on
-axes3/4/6 keeps its complement fixed and uses a measured-width cap and scoped
-cold numerical proof. The actual13-point refresh is recorded and admitted;
-its first feasible numerical point failed the unchanged certificate tolerance,
-not a physical T2 gate. No coverage expansion follows. Both unsuccessful
-test-only full attempts and clock caveats remain retained in ADR0462. E47.7
-continues through genuine E47-parent admission, necessary validation and actual
-unreset confirmation, preserving immutable first-source/Q/evidence and claims.
-
-The [latest CI755/full-campaign authorization](../../../docs/adr/experiments/0463-scoped-response/authorization/user-request.txt)
-authorizes continued correctly qualified iterations without another approval
-prompt. A checkpoint, rejection, elapsed time or lack of another message alone
-SHALL NOT end the campaign. Preserve d0004-t0001, dates, engines/TudatPy/SPICE,
-2000/500 kg, seven controls, original full T2/conditional T3/profile/physical
-gates, integrated CI history and historical receipts. No E46 restart, consumed
-claim reuse, arbitrary quota or periodic automation. No seam/orbit closure,
-physical rank or physical validation is established; M3/task3.9 stays open.
-[Current design](design.md#e47--closure-aware-constrained-correction),
-[tasks](tasks.md#e47--implement-and-qualify-closure-aware-corrections).
+The original mission, controls, physical/numerical gates and standing campaign
+authority remain unchanged. Passing profiles and useful local progress do not
+establish full-model adequacy, physical rank, final physical accuracy or closure.
+The actual next starting plan and independent accepted-parent checks determine
+readiness; no old claim or native cache is reused as fresh evidence.
 
 ## Current — checked interrupted E46 recovery
 

@@ -1,0 +1,49 @@
+{
+  "argv": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "-w",
+    "75981"
+  ],
+  "assertions": {
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/power-assertions-start.stdout",
+    "sha256": "e181b8c6d45e2974e8315db070aaecafde2d3c5f1f5bcd9801a46dc9fcca6f1b"
+  },
+  "identity": {
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "-w",
+      "75981"
+    ],
+    "birth": [
+      1798718507,
+      98790
+    ],
+    "coalitions": [
+      90975,
+      90976
+    ],
+    "executable": "/usr/bin/caffeinate",
+    "pid": 76224,
+    "ppid": 1
+  },
+  "native_owner": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/intent.json",
+      "02a501385b711a6a836f133abdfa801343fab77dd8e095d1f7503636c01db772"
+    ],
+    "birth": [
+      1798718320,
+      79060
+    ],
+    "coalitions": [
+      90965,
+      90966
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 75981,
+    "ppid": 1
+  }
+}

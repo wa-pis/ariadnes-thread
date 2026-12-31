@@ -1,0 +1,14 @@
+{
+  "schema": "ariadna-e47-archive-static-independent-review-message-v1",
+  "reviewer": "/root/qualification_stop_review/conditional_publication_review",
+  "scope": "Independent static read of exact helper and source process seal; reviewer did not execute helper or inspect archive outputs.",
+  "script_sha256": "b302d4bfb4da78ee58586497845ead2350430975bf071a2eb9d8fa083be800fa",
+  "real_safety_or_custody_defect_found": false,
+  "findings": [
+    "Exact source process pin, 52806 digest entries and retained byte total confirmed.",
+    "Distinct canonical roots/fresh output; symlinks/special files rejected; O_NOFOLLOW/source identity checks.",
+    "Exact sealed coverage/hash/count; sorted relative tar/fixed gzip headers/64MiB cap.",
+    "Full extraction/header/content/hash verification, disk rehashes and repeated unchanged source identity/content checks."
+  ],
+  "metadata_limit": "UID/GID in tar headers; extraction verifies bytes/modes/mtime; inode/ctime/atime/xattrs/ACL outside byte-custody requirements."
+}

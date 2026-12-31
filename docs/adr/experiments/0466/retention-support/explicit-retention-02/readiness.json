@@ -1,0 +1,115 @@
+{
+  "additional_evidence_contract": {
+    "canonical_prefix": "docs/adr/experiments/0466/",
+    "config_field": "additional_evidence",
+    "dependency_discovery": false,
+    "guards": [
+      "exact source pin before planning",
+      "relative nonempty file target with no path escape",
+      "shared exclusive copy plan rejects target collisions",
+      "external regular nonsymlink source",
+      "copied source byte hashes checked before and after",
+      "all additional destinations absent before first mutation",
+      "inert source role and source descriptor for code suffixes"
+    ],
+    "item_schema": {
+      "source": {
+        "path": "ACTUAL_ABSOLUTE_EXTERNAL_PATH",
+        "sha256": "ACTUAL_SHA256"
+      },
+      "target": "RELATIVE_FILE_PATH_UNDER_0466"
+    },
+    "pending_template": [],
+    "root_fills_finite_explicit_files": true
+  },
+  "ast_parsed": true,
+  "canonical_writes": 0,
+  "command_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/adr0466-explicit-retention-preparation-02/retain-0466.py",
+    "ACTUAL_FILLED_CONFIG_PATH",
+    "ACTUAL_CONFIG_SHA256"
+  ],
+  "diff_vs01": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/adr0466-explicit-retention-preparation-02/diff-vs01.patch",
+    "sha256": "f3be4fd1a47ea7330e047d772fb87cdd6926e32036a57b5179e3796d8b86845e"
+  },
+  "fixed_destinations": {
+    "base_and_supplement": "docs/adr/experiments/0466",
+    "candidate_packet": "docs/adr/experiments/0466/derived-q-actual-01",
+    "canonical_Q": "docs/adr/experiments/0466-qualification.json",
+    "documents": [
+      "CURRENT_STATE.md",
+      "docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md",
+      "docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md",
+      "docs/adr/README.md",
+      "openspec/ROADMAP.md",
+      "openspec/changes/refine-physical-trajectory/design.md",
+      "openspec/changes/refine-physical-trajectory/proposal.md",
+      "openspec/changes/refine-physical-trajectory/tasks.md"
+    ],
+    "independent_review": "docs/adr/experiments/0466/reviews/derived-q-candidate-independent-01",
+    "root_raw_producer": "docs/adr/experiments/0466/derived-q-actual-01/root-producer.{process.json,stdout,stderr}"
+  },
+  "future_authority": {
+    "CI": null,
+    "candidate_Q_pass": null,
+    "independent_candidate_review_pass": null,
+    "preflight": null,
+    "publication": null,
+    "retention_executed": false,
+    "science": null
+  },
+  "guards": [
+    "all missing future descriptors/refusal flag rejected before mutation",
+    "actual independent review schema/Q/member/source/pre-retention-head/raw-capture/cold/seed/plan binding",
+    "source184/a2db, exact clean6f locally pusheddev and absent0466 data/Q before first canonical mutation",
+    "every base/supplement/candidate/review member bytechecked and exclusive destinations; original manifests pinned",
+    "only eight explicit document targets permit hash-bound replacement; missing UNFILLED tokens required",
+    "all copied and critical original sources recorded before/after; exact copies independently rehashed",
+    "full external additions-map includes exact inert sourcepins and changed document before/current hashes",
+    "partial copies preserved on failure; no automatic deletion/overwrite recovery",
+    "explicit additional_evidence uses the same pinned source/exclusive destination/copy and source-before-after guards; no dependency crawling"
+  ],
+  "helper_executed": false,
+  "limits": [
+    "No helper execution, project API import/reconstruction, native/science/test/claim operation or canonical mutation occurred during preparation.",
+    "Original external absolute dependencies are copied verbatim and never rebased; original authority paths must remain durable.",
+    "Retained Q is exact candidate bytes; publication/sameHEAD CI/preflight/fresh-owner/claim gates remain future actual steps.",
+    "Original stage manifests are copied unchanged; this helper does not rewrite or merge their embedded member sets."
+  ],
+  "original_version_01_unchanged": {
+    "inputs.pending.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/adr0466-explicit-retention-preparation-01/inputs.pending.json",
+      "sha256": "a329f91c70eedd495ece1f7cc354284607bb19589f266abeb0c6c57a3323d2d9"
+    },
+    "readiness.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/adr0466-explicit-retention-preparation-01/readiness.json",
+      "sha256": "2fb2e901d8d1186f50ee2edfb5d54b50a8e942230fe38b125bc79d9ab97a647f"
+    },
+    "retain-0466.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/adr0466-explicit-retention-preparation-01/retain-0466.py",
+      "sha256": "225502c3f6c84f5bedfe1929a7d1d4d5af8a51b058f46e857dadb0de3a253381"
+    }
+  },
+  "pending_inputs": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/adr0466-explicit-retention-preparation-02/inputs.pending.json",
+    "sha256": "f2ccac4034f2f35e6a05e6218d77636152361a9a8f33bcd27ad59983e3358629"
+  },
+  "required_actual_inputs": [
+    "root flips ready flag only after actual successful candidate+independent review",
+    "exact candidateQ/members and independent report hashes",
+    "complete independent review packet file fingerprints",
+    "complete root producer process/stdout/stderr pins with raw0/return0",
+    "eight filled external document descriptors; explicit current before-hashes are already bound",
+    "root explicitly fills additional_evidence finite source descriptors/0466-relative destinations for reviewer/producer/helper/config evidence as required"
+  ],
+  "schema": "ariadna-e47-explicit0466-retention-source-preparation-v1",
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/adr0466-explicit-retention-preparation-02/retain-0466.py",
+    "sha256": "e255ed990fdd16352570504234d8e909faa1ebbf650f86020a63a66a6c52e761"
+  },
+  "status": "PREPARED_SOURCE_ONLY_DO_NOT_EXECUTE_PENDING_INPUTS",
+  "version": "02"
+}

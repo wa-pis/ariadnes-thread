@@ -1,0 +1,135 @@
+{
+  "actual_candidate_qualification_approved": false,
+  "actual_data_modes_executed_by_reviewer": 0,
+  "actual_inherited_reuse_approved": false,
+  "admission_calls_by_reviewer": 0,
+  "canonical_retention_authorized": false,
+  "canonical_writes": 0,
+  "checks": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-independent-review-01/checks.json",
+    "sha256": "6450d399cd3870ce86db0deb086f892929555539960684db19842b1b93ec2f15"
+  },
+  "claims_consumed": 0,
+  "external_ruff": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/ruff-05.process.json",
+      "sha256": "e210f94e3276844a1a049026ed831b5ecc172a0cabda5a8f2674855f3143f694"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/ruff-05.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/ruff-05.stdout",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    }
+  },
+  "future_actual_inputs_required": true,
+  "git_mutations": 0,
+  "independent_review": true,
+  "native_or_physical_operations_by_reviewer": 0,
+  "packaging_documentation_outside_source_review": true,
+  "passed": true,
+  "physical_execution_authorized": false,
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py",
+    "sha256": "e891ada650b9c5629619344fc4e378da5009c11e9bbe7871de1b3f1876087f47"
+  },
+  "project_api_imports_by_reviewer": 0,
+  "pure_control_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/pure-controls.py",
+    "sha256": "d54256a498b9284484a6e73e5daf3ba3a28c9c7af39878d86c7299108703ca1f"
+  },
+  "pure_controls": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/pure-controls-05.process.json",
+      "sha256": "13fc4b08b190570eec75c0ab6772878aacf122a059044598783740c2af8ccbce"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/pure-controls-05.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/pure-controls-05.stdout",
+      "sha256": "00c49683c46356acf52ade86982817442dc9bd468f64fb2c47698dbd65e4c172"
+    }
+  },
+  "pure_controls_review": {
+    "checks_are_unique": true,
+    "checks_count": 104,
+    "harmless_python_child_count_recorded": 1,
+    "producer_bound_exactly": true,
+    "raw_wait_status": 0,
+    "returncode": 0,
+    "reviewer_reran_controls": false,
+    "stderr_empty": true
+  },
+  "ready_for_issuance": false,
+  "ready_for_science": false,
+  "required_future_facts": [
+    "Actual completed frozen Full03, true retained0465 Q/retainer raw0 and original publication lineage; no pending receipt may satisfy them.",
+    "Actual successful first science result and quiescent original parent with genuine checked prefix, independent exact custody/state countersign and complete fresh seed/review.",
+    "Actual selected model-validation scope/plan and independent exact document-change review; template placeholders remain inert until those facts exist.",
+    "Independent actual-data candidate review of all raw outputs, exact closure/custody and genuine final-Q cold admission before ordinary canonical retention.",
+    "Durable unchanged absolute operands or separately reviewed rebasing/replay, then clean pushed exact-head publication, actual remote/hosted CI and genuine maintained preflight.",
+    "Fresh science-owner inputs/intent/native plan/confirmation and ordinary permanent-claim/active-run admission for the later scientific run."
+  ],
+  "resolved_findings": [
+    {
+      "defect": "Required five publication status/OpenSpec markdown paths outside docs were rejected by blanket active-path guard.",
+      "id": "F01",
+      "observed_in": "01",
+      "resolution": "Exact five-path allowlist, complete prior/current/reason/role map and independent exact publication review; neighboring executable/config/spec paths refuse.",
+      "verified_in": "05"
+    },
+    {
+      "defect": "Arbitrary preexisting docs evidence/data could change when declared passive.",
+      "id": "F02",
+      "observed_in": "02",
+      "resolution": "Every preexisting path is immutable except reviewed narrow publication markdown; retained/design names remain unconditionally immutable. JSON, grants, binary/numeric/native fixtures and nested report markdown modification/deletion negative controls pass.",
+      "verified_in": "05"
+    },
+    {
+      "defect": "Nested review/raw full/native/lifecycle/diagnostic dependencies and the original full component-proof path were not all held at custody checkpoints.",
+      "id": "F03",
+      "observed_in": "02-04",
+      "resolution": "Expanded historical_custody/capture_custody and snapshot pin complete reviewed operand closure, including copied and original proof identities and full installation/diagnostic/owner-verdict operands.",
+      "verified_in": "05"
+    },
+    {
+      "defect": "Source184 identity was checked only after importing/using actual project APIs.",
+      "id": "F04",
+      "observed_in": "03",
+      "resolution": "Standard-library-only exact source path/byte rehash and fixed184 aggregate run in preproject before imports/output creation.",
+      "verified_in": "05"
+    }
+  ],
+  "resource_policy": "Standing autonomous full-campaign/no-arbitrary-quota authority is preserved. The listed gates are factual existing workflow prerequisites and do not request new user confirmation.",
+  "review_scope": "Independent static source/API review of final external producer05 and read-only verification of its raw pure-control/lint receipts. No produce/historical-worker mode with actual inputs, project import, native collection, admission or scientific execution was performed by this reviewer.",
+  "reviewed": true,
+  "reviewed_variant": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/source-variants/produce-derived-selection-05.py",
+    "sha256": "e891ada650b9c5629619344fc4e378da5009c11e9bbe7871de1b3f1876087f47"
+  },
+  "schema": "ariadna-e47-derived-selection-producer-review-v1",
+  "scientific_limits": [
+    "No actual inherited full/native/lifecycle reuse or new Q issuance is approved by this source-only review.",
+    "Only the checked coordinate-invalidated, not-admitted, validation-required accepted model and axes346/all7 route are covered. No coverage-expansion refusal, new physical correction, automatic later all7 refresh, closure or physical validation is inferred.",
+    "Unchanged manufactured auditors can reuse exact historical packages only after actual proof replay; changed source/runtime/executable/test/config/retained operands require corresponding fresh qualification.",
+    "SPICE preparation/resource queries are real and their count is unmeasured; trajectory arcs/claims remain unavailable to this external producer."
+  ],
+  "scope": "unchanged184-open-unresolved-model-validation",
+  "signals": 0,
+  "source_analysis": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-independent-review-01/source-analysis.json",
+    "sha256": "5b30d7bb7181496f251dfaaff4a6d122e18f01aad76bf9a642bcc6734b01d2d6"
+  },
+  "source_delivery": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/source-delivery-05.json",
+    "sha256": "b92775187672ef2331db8894cee41b51fbab362d4f18ab64f1675a1fa5d90622"
+  },
+  "standing_user_campaign_authority_restricted_by_this_review": false,
+  "status": "PASS_CONDITIONAL_SOURCE_ONLY",
+  "tests_run_by_reviewer": 0,
+  "unresolved_source_blockers": []
+}

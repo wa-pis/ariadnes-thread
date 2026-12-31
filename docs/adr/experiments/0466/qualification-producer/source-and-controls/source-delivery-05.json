@@ -1,0 +1,49 @@
+{
+  "actual_data_or_project_apis_executed": false,
+  "canonical_retention_authorized": false,
+  "checks_count": 104,
+  "passed": true,
+  "physical_execution_authorized": false,
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/produce-derived-selection.py",
+    "sha256": "e891ada650b9c5629619344fc4e378da5009c11e9bbe7871de1b3f1876087f47"
+  },
+  "pure_control_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/pure-controls.py",
+    "sha256": "d54256a498b9284484a6e73e5daf3ba3a28c9c7af39878d86c7299108703ca1f"
+  },
+  "pure_controls": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/pure-controls-05.process.json",
+      "sha256": "13fc4b08b190570eec75c0ab6772878aacf122a059044598783740c2af8ccbce"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/pure-controls-05.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/pure-controls-05.stdout",
+      "sha256": "00c49683c46356acf52ade86982817442dc9bd468f64fb2c47698dbd65e4c172"
+    }
+  },
+  "reviewed_variant": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/source-variants/produce-derived-selection-05.py",
+    "sha256": "e891ada650b9c5629619344fc4e378da5009c11e9bbe7871de1b3f1876087f47"
+  },
+  "ruff": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/ruff-05.process.json",
+      "sha256": "e210f94e3276844a1a049026ed831b5ecc172a0cabda5a8f2674855f3143f694"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/ruff-05.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-selection-q-producer-01/ruff-05.stdout",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    }
+  },
+  "schema": "ariadna-e47-derived-producer-source-delivery-v1",
+  "source_only": true
+}

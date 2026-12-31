@@ -2,7 +2,7 @@
 
 Date: 2026-12-31 (Europe/Samara)
 Decision status: accepted under the explicit prospective plan correction
-Implementation / verification status: selector and finite owners verified; Full03 failed one test-only latency assertion; the actual Full04/full/native Q checkpoint below is authoritative; publication, exact-head hosted CI, scientific preflight and distinct physical execution remain separate gates; no new physical correction
+Implementation / verification status: selector and finite owners verified; Full03 failure and completed Full04/Q0465 retained below. Published184-source execution now has a controller-accepted Pareto T2/T3 pair in [ADR0466](0466-retain-pareto-pair-and-select-full-response-validation.md); its genuine cold/countersign and actual all-seven starting plan passed; distinct derived Q0466, final-Q cold admission and independent candidate review now pass; canonical retention completed; publication/CI/preflight and next execution remain pending in that result record. The checkpoint below preserves its recorded historical status.
 Scope / milestone: E47.7 / M3 task3.9, unchanged d0004-t0001
 Measured base: published `ea9676c41b8e8c8bee094aca5467e86aaec9e5b4`; prior uncommitted183-source repair `b3e90d2a19c9179734c18caf7e5549e17f4e85d2f55c127ea45d427735243b2e`
 Supersedes: [ADR0460](0460-constrain-closure-aware-trajectory-corrections.md) and [ADR0464](0464-refine-open-block-solver-cushion-and-analytic-ci-oracle.md), prospective joint-open selection/discovery only
